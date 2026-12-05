@@ -1,0 +1,425 @@
+\chapter{Order-Tail Extensions: \texorpdfstring{$\omega_1$}{omega1}-Tails and Natural-Number Tails}
+\label{ch:tails-extensions}
+
+\begin{summarybox}[Chapter Roadmap]
+This chapter showcases a single parametric mechanism---attaching a downward-closed well-ordered tail above an open copy of a base space $X$---that simultaneously resolves twenty-nine $\ZFC$ combinations in the ultraconnected, non-compact, non-paracompact regime:
+\begin{enumerate}
+  \item \textbf{The right-order $\omega_1$-tail construction $T_{\omega_1}(X)$} (twenty spaces): attaching $\omega_1$ with downward-closed open sets above $X$ produces an ultraconnected, \emph{countably compact} (hence countably metacompact), non-compact, non-paracompact space. A single Master Transfer Theorem (Theorem~\ref{thm:omega-one-tail-master}) reduces every remaining separation, connectedness, local-connectedness, and scatteredness property to elementary invariants of $X$, instantiated across twenty base spaces spanning all four $(\Tzero, \Tfive)$ quadrants.
+  \item \textbf{The open-$\N$ extension $T_{\N}(B)$} (six spaces): replacing $\omega_1$ by the countable ordinal $\N = \{0, 1, 2, \dots\}$ with downward-closed open sets preserves every separation, connectedness, and scatteredness transfer law while flipping the covering behaviour from countably compact to \emph{not countably metacompact} (Theorem~\ref{thm:open-nat-master}).
+  \item \textbf{The reverse-$\N$ extension} (three spaces): applying the same downward-closed $\N$-tail to $\Tzero$, completely normal, totally path-disconnected and scattered bases $X$ (Bernstein's connected set, the Cantor set, and $\omega_1$) yields non-arc-connected, non-countably-metacompact ultraconnected spaces---including a scattered witness that the right-order real extensions of Chapter~\ref{ch:erdos-dowker-bing} cannot provide.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{The Right-Order \texorpdfstring{$\omega_1$}{omega1}-Tail Construction}
+\label{sec:omega-one-tail}
+% ============================================================================
+
+Let $\omega_1$ be the first uncountable ordinal, linearly ordered by $<$. A subset $D \subseteq \omega_1$ is \emph{downward closed} if $\alpha \in D$ and $\beta \le \alpha$ imply $\beta \in D$. Notice that the downward-closed subsets of $\omega_1$ form the left-order topology on $\omega_1$, equivalently the right-order topology on the reversed order $(\omega_1, \ge)$.
+
+\begin{construction}[The $\omega_1$-tail extension $T_{\omega_1}(X)$]
+\label{con:omega-one-tail}
+Let $X$ be a topological space. The underlying set of the \emph{$\omega_1$-tail extension} $T_{\omega_1}(X)$ is the disjoint union
+\[
+Y = X \sqcup \omega_1,
+\]
+with canonical inclusions $\iota_1 : X \to Y$ and $\iota_2 : \omega_1 \to Y$. For each $\alpha \in \omega_1$, define
+\[
+R_\alpha = \iota_1(X) \cup \iota_2(\{\beta \in \omega_1 : \beta \le \alpha\}).
+\]
+A subset $W \subseteq Y$ is declared \emph{open} if and only if:
+\begin{enumerate}
+  \item $\iota_1^{-1}(W)$ is open in $X$;
+  \item $\iota_2^{-1}(W)$ is downward closed in $\omega_1$; and
+  \item whenever $\iota_2^{-1}(W)$ is nonempty, $\iota_1(X) \subseteq W$.
+\end{enumerate}
+\end{construction}
+
+Because $\emptyset$ and $Y$ satisfy (1)--(3) and all three conditions are preserved by arbitrary unions and finite intersections, Construction~\ref{con:omega-one-tail} defines a topology on $Y = T_{\omega_1}(X)$. The map $\iota_1 : X \to Y$ is an open embedding (every open $U \subseteq X$ maps to the open set $\iota_1(U)$), and for each $\alpha \in \omega_1$ the set $R_\alpha$ is the smallest open neighbourhood of $\iota_2(\alpha)$. In terms of the specialization preorder $a \leadsto b$ ($b \in \cl{\{a\}}$), every point $\iota_1(x)$ specializes to every tail point $\iota_2(\alpha)$, and $\iota_2(\beta) \leadsto \iota_2(\alpha)$ whenever $\beta \le \alpha$.
+
+\begin{theorem}[Master Transfer Theorem for $T_{\omega_1}(X)$]
+\label{thm:omega-one-tail-master}
+Let $X$ be any topological space and put $Y = T_{\omega_1}(X)$.
+\begin{enumerate}
+  \item \emph{Universal properties.} Regardless of $X$, the space $Y$ is:
+    \begin{enumerate}
+      \item nontrivial and ultraconnected (hence normal, strongly connected, connected, and path connected);
+      \item countably compact (hence countably paracompact and countably metacompact);
+      \item not Lindel\"of (hence neither compact, nor metacompact, nor paracompact);
+      \item not biconnected;
+      \item neither $\Tone$ nor regular (hence not $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$, or $\Tsix$).
+    \end{enumerate}
+  \item \emph{Exact equivalences.}
+    \begin{enumerate}
+      \item $Y$ is $\Tzero$ if and only if $X$ is $\Tzero$ (and when $Y$ is $\Tzero$, $Y$ is not $\Rzero$).
+      \item $Y$ is completely normal ($\Tfive$) if and only if $X$ is completely normal.
+      \item $Y$ is scattered if and only if $X$ is scattered.
+      \item $Y$ is locally connected if and only if $X$ is locally connected.
+      \item $Y$ is locally path connected if and only if $X$ is locally path connected.
+    \end{enumerate}
+  \item \emph{Arc connectedness and local arc connectedness.}
+    \begin{enumerate}
+      \item If $X$ is nontrivial and arc connected, then $Y$ is arc connected.
+      \item If $X$ is nontrivial, arc connected, and locally arc connected, then $Y$ is locally arc connected. Conversely, if $Y$ is locally arc connected, then $X$ is locally arc connected.
+      \item \emph{(Arc obstructions.)} If $Y$ is arc connected, then for every $x \in X$ there exists a continuous injection $f : \I \to X$ with $f(0) = x$. Consequently, $Y$ is \emph{not} arc connected whenever any of the following holds: (i)~$X$ has an isolated point; (ii)~$X$ is nonempty and $|X| < \cont$; or (iii)~$X$ is nonempty and totally path disconnected.
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1).}
+(a) Since $\omega_1$ contains $0 < 1$, $Y$ is nontrivial. For any $x \in X$ and $\alpha \in \omega_1$, every open neighbourhood of $\iota_2(\alpha)$ contains $\iota_1(X)$, so $\iota_2(\alpha) \in \cl{\{\iota_1(x)\}}$. For any $\beta \le \alpha$ in $\omega_1$, every open neighbourhood of $\iota_2(\alpha)$ is downward closed on $\omega_1$ and thus contains $\iota_2(\beta)$, so $\iota_2(\alpha) \in \cl{\{\iota_2(\beta)\}}$. Hence for any $z_1, z_2 \in Y$, the closures $\cl{\{z_1\}}$ and $\cl{\{z_2\}}$ meet (at $\iota_2(0)$, $\iota_2(\alpha)$, or $\iota_2(\max(\alpha_1, \alpha_2))$). Thus $Y$ is ultraconnected, which implies normality, strong connectedness, connectedness, and path connectedness.
+
+(b) Let $\mathcal{U}$ be any countable open cover of $Y$. We claim that $Y \in \mathcal{U}$, which immediately gives a one-element subcover and proves countable compactness (and hence countable paracompactness and countable metacompactness). Suppose $Y \notin \mathcal{U}$. Then every $U \in \mathcal{U}$ omits some tail point $\iota_2(\gamma_U)$ (if $U$ contained all of $\iota_2(\omega_1)$, condition (3) would force $\iota_1(X) \subseteq U$ and hence $U = Y$). Since $\mathcal{U}$ is countable and $\omega_1$ has uncountable cofinality, there exists $\beta \in \omega_1$ with $\gamma_U \le \beta$ for all $U \in \mathcal{U}$. Picking $U \in \mathcal{U}$ containing $\iota_2(\beta)$, downward closure forces $\iota_2(\gamma_U) \in U$, a contradiction.
+
+(c) The open cover $\{R_\alpha : \alpha \in \omega_1\}$ of $Y$ admits no countable subcover: for any countable $S \subseteq \omega_1$, pick $\gamma \in \omega_1$ strictly above all $\alpha \in S$; then $\iota_2(\gamma) \notin \bigcup_{\alpha \in S} R_\alpha$. Hence $Y$ is not Lindel\"of and not compact. Because every ultraconnected metacompact space is compact, $Y$ is neither metacompact nor paracompact.
+
+(d) The two-point sets $S_1 = \{\iota_2(0), \iota_2(1)\}$ and $S_2 = \{\iota_2(2), \iota_2(3)\}$ are disjoint, nondegenerate, and path connected (since $\iota_2(0) \leadsto \iota_2(1)$ and $\iota_2(2) \leadsto \iota_2(3)$, the map sending $[0, 1)$ to the smaller point and $1$ to the larger point is a path). Thus $Y$ contains two disjoint nondegenerate connected subsets; in fact, $Y = (\iota_1(X) \cup \{\iota_2(0), \iota_2(1)\}) \sqcup \iota_2(\{\alpha \in \omega_1 : \alpha \ge 2\})$ partitions $Y$ into two disjoint nondegenerate connected sets, so $Y$ is not biconnected.
+
+(e) Because $\iota_2(0) \leadsto \iota_2(1)$ with $\iota_2(0) \ne \iota_2(1)$, the singleton $\{\iota_2(0)\}$ is not closed, so $Y$ is not $\Tone$. If $Y$ were regular, specialization would be symmetric, forcing $\iota_2(1) \leadsto \iota_2(0)$ and hence $\iota_2(1) \in R_0$, contradicting $1 \not\le 0$.
+
+\emph{Part (2).}
+(a) Since $\iota_1 : X \to Y$ is an embedding, $\Tzero$ reflects to $X$. Conversely, if $X$ is $\Tzero$, distinct points of $\iota_1(X)$ are separated by $\iota_1(U)$, any point of $\iota_1(X)$ is separated from $\iota_2(\alpha)$ by $\iota_1(X)$, and for $\alpha < \beta$ the open set $R_\alpha$ contains $\iota_2(\alpha)$ and omits $\iota_2(\beta)$. A nontrivial ultraconnected $\Rzero$ space is indiscrete, so $\Tzero$ implies $\neg\Rzero$.
+
+(b) Complete normality is hereditary, so it passes from $Y$ to $X$. Conversely, assume $X$ is completely normal and let $A, B \subseteq Y$ be nonempty separated sets ($\cl{A} \cap B = \emptyset = A \cap \cl{B}$). Neither $A$ nor $B$ can meet $\iota_2(\omega_1)$: if $\iota_2(\alpha) \in A$ and $b \in B$, then either $b = \iota_1(x)$ (giving $\iota_2(\alpha) \in \cl{\{b\}} \subseteq \cl{B}$) or $b = \iota_2(\beta)$ with $\beta \le \alpha$ (giving $\iota_2(\alpha) \in \cl{B}$) or $\alpha \le \beta$ (giving $b \in \cl{A}$), contradicting separatedness. Thus $A, B \subseteq \iota_1(X)$, so $\iota_1^{-1}(A)$ and $\iota_1^{-1}(B)$ are separated in $X$; pushing their disjoint open separating neighbourhoods forward via the open embedding $\iota_1$ separates $A$ and $B$ in $Y$.
+
+(c) Scatteredness is hereditary, so it reflects to $X$. Conversely, assume $X$ is scattered and let $S \subseteq Y$ be nonempty. If $S \cap \iota_1(X) \ne \emptyset$, pick an isolated point $x$ of $\iota_1^{-1}(S)$ in $X$ with open $U \subseteq X$ satisfying $U \cap \iota_1^{-1}(S) = \{x\}$; then $\iota_1(U) \cap S = \{\iota_1(x)\}$ isolates $\iota_1(x)$ in $S$. Otherwise $S \subseteq \iota_2(\omega_1)$; let $\alpha = \min(\iota_2^{-1}(S))$ by well-foundedness of $\omega_1$. Then $R_\alpha \cap S = \{\iota_2(\alpha)\}$ isolates $\iota_2(\alpha)$ in $S$.
+
+(d)--(e) Local connectedness and local path connectedness are open-hereditary, hence reflect to the open subspace $\iota_1(X) \cong X$. Conversely, at any $\iota_1(x)$ images under $\iota_1$ of connected (respectively path-connected) open neighbourhoods in $X$ form a local base; at any $\iota_2(\alpha)$, the smallest open neighbourhood $R_\alpha$ is path connected (every $z \in R_\alpha$ satisfies $z \leadsto \iota_2(\alpha)$, so sending $[0, 1)$ to $z$ and $1$ to $\iota_2(\alpha)$ is a continuous path inside $R_\alpha$) and hence connected.
+
+\emph{Part (3).}
+(a) Suppose $X$ is nontrivial and arc connected. Distinct points in $\iota_1(X)$ are joined by $\iota_1 \circ q$ for an arc $q$ in $X$. Given $x \in X$ and $\alpha \in \omega_1$, pick $x' \in X \setminus \{x\}$ and an injective path $q : \I \to X$ from $x$ to $x'$; define $g : \I \to Y$ by $g(t) = \iota_1(q(t))$ for $t < 1$ and $g(1) = \iota_2(\alpha)$. Then $g$ is injective, and for any open $W \subseteq Y$: if $W$ meets $\iota_2(\omega_1)$, then $\iota_1(X) \subseteq W$, so $g^{-1}(W)$ is $\I$ or $[0, 1)$; if $W = \iota_1(U)$, then $g^{-1}(W) = q^{-1}(U) \cap [0, 1)$. Thus $g$ is an arc from $\iota_1(x)$ to $\iota_2(\alpha)$ (and reversing joins $\iota_2(\alpha)$ to $\iota_1(x)$). Finally, given distinct $\alpha_1, \alpha_2 \in \omega_1$, choose distinct $x_1, x_2 \in X$ and an injective path $q : \I \to X$ from $x_1$ to $x_2$; define $h : \I \to Y$ by $h(0) = \iota_2(\alpha_1)$, $h(1) = \iota_2(\alpha_2)$, and $h(t) = \iota_1(q(t))$ for $0 < t < 1$. Then $h$ is injective, and for open $W \subseteq Y$, $h^{-1}(W)$ is cofinite in $\{0, 1\}$ (hence open) if $W$ meets $\iota_2(\omega_1)$, and equals $q^{-1}(U) \cap (0, 1)$ if $W = \iota_1(U)$. Thus $h$ is an arc from $\iota_2(\alpha_1)$ to $\iota_2(\alpha_2)$, proving $Y$ is arc connected.
+
+(b) Local arc connectedness is open-hereditary, so it reflects to $X$. Conversely, if $X$ is nontrivial, arc connected, and locally arc connected, points of $\iota_1(X)$ inherit arc-connected open neighbourhood bases via $\iota_1$, while every basic neighbourhood $R_\alpha$ of $\iota_2(\alpha)$ is arc connected because all arcs constructed in (a) between points of $R_\alpha$ remain inside $\iota_1(X) \cup \{\iota_2(\beta_1), \iota_2(\beta_2)\} \subseteq R_\alpha$.
+
+(c) Suppose $Y$ is arc connected and let $x \in X$. Choose an injective continuous map $\gamma : \I \to Y$ with $\gamma(0) = \iota_1(x)$ and $\gamma(1) = \iota_2(0)$. Because $\iota_1(X)$ is open in $Y$ and $0 \in \gamma^{-1}(\iota_1(X))$, there exists $\varepsilon \in (0, 1]$ such that $\gamma([0, \varepsilon]) \subseteq \iota_1(X)$. Since $\iota_1 : X \to \iota_1(X)$ is a homeomorphism, defining $f : \I \to X$ by $\iota_1(f(t)) = \gamma(\varepsilon t)$ yields a continuous injection $f : \I \to X$ with $f(0) = x$.
+\begin{itemize}
+  \item If $x$ is isolated in $X$, then $f^{-1}(\{x\}) = \{0\}$ is clopen in $\I$, contradicting connectedness of $\I$.
+  \item If $|X| < \cont$, the injection $f : \I \to X$ contradicts $|\I| = \cont$.
+  \item If $X$ is totally path disconnected, the continuous map $f : \I \to X$ must be constant, contradicting $f(0) \ne f(1)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{The Twenty \texorpdfstring{$\omega_1$}{omega1}-Tail Instantiations}
+
+Write $I_2$ for the two-point indiscrete space and $\{p\}$ for a one-point space. Every space $Y = T_{\omega_1}(X)$ below satisfies the universal profile of Theorem~\ref{thm:omega-one-tail-master}(1): it is ultraconnected (hence normal, strongly connected, connected, and path connected), countably compact (hence countably metacompact), not compact, not paracompact, not biconnected, not $\Tone$, and not regular. Table~\ref{tab:omega-one-tail} summarises the seven varying properties across all twenty instantiations, grouped into the four $(\Tzero, \Tfive)$ quadrants; the remarks following the table supply the exact verification for each space.
+
+\begin{table}[htbp]
+\centering
+\caption{The twenty $\omega_1$-tail extensions $T_{\omega_1}(X)$ of Section~\ref{sec:omega-one-tail}. Every space is ultraconnected, countably compact (hence $\mathrm{CM}$), non-compact, non-paracompact, non-biconnected, non-$\Tone$, and non-regular.}
+\label{tab:omega-one-tail}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{5.5cm}cccccccc@{}}
+\toprule
+Base space $X$ & $\Tzero$ & $\Tfive$ & $\mathrm{A}$ & $\mathrm{LC}$ & $\mathrm{LP}$ & $\mathrm{LA}$ & $\mathrm{Sc}$ & Ref. \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Quadrant I: $\Tzero$ and completely normal}} \\
+Circle $S^1$ & 1 & 1 & 1 & 1 & 1 & 1 & 0 & \ref{sp:omega-one-tail-circle} \\
+Sierpi\'nski circle & 1 & 1 & 1 & 1 & 1 & 0 & 0 & \ref{sp:omega-one-tail-sierpinski-circle} \\
+Long circle & 1 & 1 & 1 & 1 & 0 & 0 & 0 & \ref{sp:omega-one-tail-long-circle} \\
+Comb space & 1 & 1 & 1 & 0 & 0 & 0 & 0 & \ref{sp:omega-one-tail-comb} \\
+Circle plus isolated point $S^1 \sqcup \{p\}$ & 1 & 1 & 0 & 1 & 1 & 0 & 0 & \ref{sp:omega-one-tail-circle-plus-point} \\
+Bernstein connected set $A_{\mathrm{B}}$ & 1 & 1 & 0 & 1 & 0 & 0 & 0 & \ref{sp:omega-one-tail-bernstein} \\
+Rationals $\Q$ & 1 & 1 & 0 & 0 & 0 & 0 & 0 & \ref{sp:omega-one-tail-rationals} \\
+First uncountable ordinal $\omega_1$ & 1 & 1 & 0 & 0 & 0 & 0 & 1 & \ref{sp:omega-one-tail-omega-one} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Quadrant II: $\Tzero$ and not completely normal}} \\
+Half-disc topology & 1 & 0 & 1 & 1 & 1 & 1 & 0 & \ref{sp:omega-one-tail-half-disc} \\
+Open-$\N$ ext.\ of Hewitt star & 1 & 0 & 1 & 1 & 1 & 0 & 0 & \ref{sp:omega-one-tail-open-nat-hewitt-star} \\
+Kirch space $K$ & 1 & 0 & 0 & 1 & 0 & 0 & 0 & \ref{sp:omega-one-tail-kirch} \\
+Khalimsky topology on $\omega_1 + 1$ & 1 & 0 & 0 & 1 & 0 & 0 & 1 & \ref{sp:omega-one-tail-khalimsky-omega-one} \\
+Nov\'ak space $N_{\mathrm{Nov}}$ & 1 & 0 & 0 & 0 & 0 & 0 & 0 & \ref{sp:omega-one-tail-novak} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Quadrant III: not $\Tzero$ and completely normal}} \\
+$\LoopB{S^1}$ & 0 & 1 & 1 & 1 & 1 & 0 & 0 & \ref{sp:omega-one-tail-indiscrete-loop-circle} \\
+Indiscrete pair $I_2$ & 0 & 1 & 0 & 1 & 1 & 0 & 0 & \ref{sp:omega-one-tail-indiscrete-pair} \\
+$(A_{\mathrm{B}} \times I_2) \sqcup \{p\}$ & 0 & 1 & 0 & 1 & 0 & 0 & 0 & \ref{sp:omega-one-tail-bernstein-indiscrete} \\
+$\Q \times I_2$ & 0 & 1 & 0 & 0 & 0 & 0 & 0 & \ref{sp:omega-one-tail-rationals-indiscrete} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Quadrant IV: not $\Tzero$ and not completely normal}} \\
+Hewitt star indiscrete loop & 0 & 0 & 1 & 1 & 1 & 0 & 0 & \ref{sp:omega-one-tail-hewitt-star-indiscrete-loop} \\
+$(K \times I_2) \sqcup \{p\}$ & 0 & 0 & 0 & 1 & 0 & 0 & 0 & \ref{sp:omega-one-tail-kirch-indiscrete} \\
+$(N_{\mathrm{Nov}} \times I_2) \sqcup \{p\}$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \ref{sp:omega-one-tail-novak-indiscrete} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Quadrant I: $\Tzero$ and Completely Normal}
+
+\begin{example}[$\omega_1$-tail extension of the circle]
+\spacelabel{omega-one-tail-circle}
+Take $X = S^1$, which is compact metrizable (hence $\Tzero$ and completely normal), nontrivial, arc connected, and locally arc connected. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(S^1)$ is $\Tzero$, completely normal, arc connected, and locally arc connected (hence locally path connected and locally connected, and not scattered).
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the Sierpi\'nski circle]
+\spacelabel{omega-one-tail-sierpinski-circle}
+Take $X$ to be the Sierpi\'nski circle $\{d\} \sqcup S^1$ (obtained by adjoining a duplicate point $d$ of $-1 \in S^1$ whose open neighbourhoods are those of $-1$ together with $d$, while $S^1$ remains open, with retraction $\pi : X \to S^1$ sending $d \mapsto -1$). Then $X$ is $\Tzero$, completely normal, nontrivial, arc connected, and locally path connected, yet not locally arc connected: inside the open neighbourhood $W = \pi^{-1}(\{z \in S^1 : \operatorname{Re} z < 0\})$ of $d$, any open neighbourhood $V \subseteq W$ of $d$ also contains $-1$, and by the intermediate value theorem applied to $t \mapsto \operatorname{Im}(\pi(\gamma(t)))$ no injective continuous map $\gamma : \I \to V$ can join $d$ to $-1$. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X)$ is $\Tzero$, completely normal, arc connected, and locally path connected, yet not locally arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the long circle]
+\spacelabel{omega-one-tail-long-circle}
+Take $X$ to be the long circle (the one-point compactification of the open long ray $(\omega_1 \times [0, 1)) \setminus \{(0, 0)\}$). Then $X$ is compact Hausdorff, completely normal, nontrivial, arc connected (every point joins $\infty$ through the short end), and locally connected, yet not locally path connected (no path approaches $\infty$ from the long end inside a small neighbourhood). By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X)$ is $\Tzero$, completely normal, arc connected, and locally connected, yet not locally path connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the comb space]
+\spacelabel{omega-one-tail-comb}
+Take $X = X_{\mathrm{comb}}$, the comb space~\cite[27.8(b)]{willard}, which is compact metrizable (hence $\Tzero$ and completely normal), nontrivial, and arc connected, yet not locally connected. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X_{\mathrm{comb}})$ is $\Tzero$, completely normal, and arc connected, yet not locally connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the circle with an isolated point]
+\spacelabel{omega-one-tail-circle-plus-point}
+Take $X = S^1 \sqcup \{p\}$, which is compact metrizable (hence $\Tzero$ and completely normal), locally path connected, and not scattered, and possesses the isolated point $p$. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(S^1 \sqcup \{p\})$ is $\Tzero$, completely normal, locally path connected, not scattered, and \emph{not} arc connected (and hence not locally arc connected).
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the Bernstein connected set]
+\spacelabel{omega-one-tail-bernstein}
+Take $X = A_{\mathrm{B}}$, Bernstein's connected set~\cite{bernstein-1908}, which is metrizable (hence $\Tzero$ and completely normal), connected, locally connected, totally path disconnected, not locally path connected, and not scattered. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(A_{\mathrm{B}})$ is $\Tzero$, completely normal, locally connected, not locally path connected, not scattered, and not arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the rational numbers]
+\spacelabel{omega-one-tail-rationals}
+Take $X = \Q$, which is countable metrizable (hence $\Tzero$, completely normal, and $|\Q| < \cont$), neither locally connected nor scattered. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(\Q)$ is $\Tzero$, completely normal, not arc connected, not locally connected, and not scattered.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of $\omega_1$]
+\spacelabel{omega-one-tail-omega-one}
+Take $X = \omega_1$ with the order topology, which is linearly orderable (hence $\Tzero$, Hausdorff, and completely normal), scattered (hence totally disconnected and totally path disconnected), and not locally connected (the limit ordinal $\omega$ is not isolated). By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(\omega_1)$ is $\Tzero$, completely normal, scattered, not locally connected, and not arc connected.
+\end{example}
+
+\subsubsection*{Quadrant II: $\Tzero$ and Not Completely Normal}
+
+\begin{example}[$\omega_1$-tail extension of the half-disc topology]
+\spacelabel{omega-one-tail-half-disc}
+Take $X$ to be the half-disc topology~\cite[Example~78]{steen-seebach-2e} on $\{(x, y) \in \R^2 : y \ge 0\}$ (Euclidean open balls in $y > 0$, and sets $\{(x, 0)\} \cup (B((x, 0), r) \cap \{y > 0\})$ along the $x$-axis). Then $X$ is Hausdorff (hence $\Tzero$), nontrivial, arc connected, and locally arc connected (open half-discs plus their centre are arc connected via straight radial segments), yet not normal and hence not completely normal. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X)$ is $\Tzero$, not completely normal, arc connected, and locally arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the open-natural extension of the Hewitt star]
+\spacelabel{omega-one-tail-open-nat-hewitt-star}
+Take $X = T_{\N}(H_{\mathrm{star}})$, the open-$\N$ extension of the Hewitt star condensation over the doubled-sequence circle (Example~\ref{sp:open-nat-hewitt-star} in Section~\ref{sec:open-nat} below). As shown in Theorem~\ref{thm:open-nat-master} and Example~\ref{sp:open-nat-hewitt-star}, $X$ is $\Tzero$, nontrivial, arc connected, and locally path connected, yet neither completely normal nor locally arc connected. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X)$ inherits exactly these properties while becoming countably compact (hence countably metacompact).
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the Kirch space]
+\spacelabel{omega-one-tail-kirch}
+Take $X = K$, the Kirch space~\cite{kirch-1969}, a countable, Hausdorff, connected, locally connected space without isolated points that is not Urysohn (hence not completely normal) and not locally path connected (a nontrivial countable Hausdorff space admits no nonconstant path, since Hausdorff path-connected subspaces are arc connected and hence of size at least $\cont$). Because $|K| = \aleph_0 < \cont$, Theorem~\ref{thm:omega-one-tail-master} shows that $T_{\omega_1}(K)$ is $\Tzero$, not completely normal, locally connected, not locally path connected, not scattered, and not arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the Khalimsky topology on $\omega_1 + 1$]
+\spacelabel{omega-one-tail-khalimsky-omega-one}
+Take $X$ to be the Khalimsky topology on $\omega_1 + 1$ (\cref{sp:khalimsky-omega-one} of Chapter~8, generalising~\cite{khalimsky-kopperman-meyer-1990}), which is $\Tzero$, scattered, and locally connected, yet neither completely normal nor locally path connected (and being scattered and nontrivial, not arc connected). By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X)$ is $\Tzero$, not completely normal, locally connected, not locally path connected, scattered, and not arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the Nov\'ak space]
+\spacelabel{omega-one-tail-novak}
+Take $X = N_{\mathrm{Nov}}$, the Nov\'ak space~\cite{novak-1953}, \cite[Example~112]{steen-seebach-2e}, \cite[Example~9.15]{gillman-jerison}, a Tychonoff space built inside $\beta\N$ that is $\Tzero$, has isolated points (the principal ultrafilters), is not normal (hence not completely normal), not locally connected, and not scattered. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(N_{\mathrm{Nov}})$ is $\Tzero$, not completely normal, not locally connected, not scattered, and not arc connected.
+\end{example}
+
+\subsubsection*{Quadrant III: Not $\Tzero$ and Completely Normal}
+
+Recall that for any space $Z$ with a closed point $z_0$, the \emph{indiscrete loop blow-up} $\LoopB{Z}$ is obtained by forming the wedge $Z \vee S^1$ at $z_0 \sim 1 \in S^1$ and replacing $-1 \in S^1$ by an indiscrete pair $\{(-1)_a, (-1)_b\}$ carrying the topology induced by the retraction $r : \LoopB{Z} \to Z \vee S^1$. This operator always destroys $\Tzero$ and local arc connectedness, preserves complete normality and local path connectedness, and yields an arc-connected space whenever $Z$ is arc connected. Likewise, multiplying a space $Z$ by the indiscrete pair $I_2$ preserves complete normality, connectedness, local connectedness, and local path connectedness while destroying $\Tzero$.
+
+\begin{example}[$\omega_1$-tail extension of $\LoopB{S^1}$]
+\spacelabel{omega-one-tail-indiscrete-loop-circle}
+Take $X = \LoopB{S^1}$, which is not $\Tzero$, completely normal, nontrivial, arc connected, and locally path connected, yet not locally arc connected. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(\LoopB{S^1})$ is not $\Tzero$, completely normal, arc connected, and locally path connected, yet not locally arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of the indiscrete two-point space]
+\spacelabel{omega-one-tail-indiscrete-pair}
+Take $X = I_2$, which is not $\Tzero$, completely normal, locally path connected, and satisfies $|I_2| = 2 < \cont$. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(I_2)$ is not $\Tzero$, completely normal, locally path connected, and not arc connected (hence not locally arc connected).
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of $(A_{\mathrm{B}} \times I_2) \sqcup \{p\}$]
+\spacelabel{omega-one-tail-bernstein-indiscrete}
+Take $X = (A_{\mathrm{B}} \times I_2) \sqcup \{p\}$, which is not $\Tzero$, completely normal (since both $A_{\mathrm{B}} \times I_2$ and $\{p\}$ are completely normal), locally connected, not locally path connected (reflecting to $A_{\mathrm{B}}$), and possesses the isolated point $p$. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(X)$ is not $\Tzero$, completely normal, locally connected, not locally path connected, and not arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of $\Q \times I_2$]
+\spacelabel{omega-one-tail-rationals-indiscrete}
+Take $X = \Q \times I_2$, which is countable ($|X| = \aleph_0 < \cont$), not $\Tzero$, completely normal, and not locally connected. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(\Q \times I_2)$ is not $\Tzero$, completely normal, not locally connected, and not arc connected.
+\end{example}
+
+\subsubsection*{Quadrant IV: Not $\Tzero$ and Not Completely Normal}
+
+\begin{example}[$\omega_1$-tail extension of the Hewitt star indiscrete loop]
+\spacelabel{omega-one-tail-hewitt-star-indiscrete-loop}
+Take $X$ to be the Hewitt star indiscrete loop (\cref{sp:hewitt-star-indiscrete-loop} of Chapter~11), obtained from the Hewitt star condensation over $S^1$ by blowing up one unattached point into an indiscrete pair. Here $X$ is not $\Tzero$, not completely normal, nontrivial, arc connected, and locally path connected, yet not locally arc connected. By Theorem~\ref{thm:omega-one-tail-master}, $T_{\omega_1}(X)$ is not $\Tzero$, not completely normal, arc connected, and locally path connected, yet not locally arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of $(K \times I_2) \sqcup \{p\}$]
+\spacelabel{omega-one-tail-kirch-indiscrete}
+Take $X = (K \times I_2) \sqcup \{p\}$, where $K$ is the Kirch space. Then $X$ is not $\Tzero$, not completely normal, locally connected, not locally path connected, and has the isolated point $p$ (and in fact is countable). By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(X)$ is not $\Tzero$, not completely normal, locally connected, not locally path connected, and not arc connected.
+\end{example}
+
+\begin{example}[$\omega_1$-tail extension of $(N_{\mathrm{Nov}} \times I_2) \sqcup \{p\}$]
+\spacelabel{omega-one-tail-novak-indiscrete}
+Take $X = (N_{\mathrm{Nov}} \times I_2) \sqcup \{p\}$, where $N_{\mathrm{Nov}}$ is the Nov\'ak space. Then $X$ is not $\Tzero$, not completely normal, not locally connected, and has the isolated point $p$. By Theorem~\ref{thm:omega-one-tail-master}(2)--(3c), $T_{\omega_1}(X)$ is not $\Tzero$, not completely normal, not locally connected, and not arc connected.
+\end{example}
+
+% ============================================================================
+\section{The Open-\texorpdfstring{$\N$}{N} Extension Construction}
+\label{sec:open-nat}
+% ============================================================================
+
+Replacing the uncountable well-ordered tail $\omega_1$ in Construction~\ref{con:omega-one-tail} by the countable well-ordered tail $\N = \{0, 1, 2, \dots\}$ leaves every separation, connectedness, local connectedness, and scatteredness transfer law intact, while inverting the covering property from countably compact to \emph{not countably metacompact}.
+
+\begin{construction}[The open-$\N$ extension $T_{\N}(B)$]
+\label{con:open-nat-extension}
+Let $B$ be a topological space, and let $\N = \{0, 1, 2, \dots\}$ carry the left-order topology, whose nonempty open sets are $\N$ and the finite initial segments $\{0, 1, \dots, n\}$ ($n \in \N$). The underlying set of the \emph{open-natural extension} $T_{\N}(B)$ is the disjoint union
+\[
+Y = B \sqcup \N,
+\]
+with canonical inclusions $\iota_1 : B \to Y$ and $\iota_2 : \N \to Y$. For each $n \in \N$, put
+\[
+U_n = \iota_1(B) \cup \iota_2(\{0, 1, \dots, n\}).
+\]
+A subset $W \subseteq Y$ is open if and only if $\iota_1^{-1}(W)$ is open in $B$, $\iota_2^{-1}(W)$ is downward closed in $\N$, and whenever $\iota_2^{-1}(W) \ne \emptyset$ one has $\iota_1(B) \subseteq W$. Equivalently, the open subsets of $T_{\N}(B)$ are precisely the sets $\iota_1(U)$ ($U \subseteq B$ open), the sets $U_n$ ($n \in \N$), and $Y$ itself.
+\end{construction}
+
+\begin{theorem}[Master Transfer Theorem for $T_{\N}(B)$]
+\label{thm:open-nat-master}
+Let $B$ be any topological space and put $Y = T_{\N}(B)$.
+\begin{enumerate}
+  \item \emph{Universal properties.} Regardless of $B$, the space $Y$ is:
+    \begin{enumerate}
+      \item nontrivial and ultraconnected (hence normal, strongly connected, connected, and path connected);
+      \item \emph{not} countably metacompact (hence neither countably paracompact, nor countably compact, nor compact, nor paracompact);
+      \item not biconnected;
+      \item neither $\Tone$ nor regular (nor $\Rzero$ when $B$ is $\Tzero$).
+    \end{enumerate}
+  \item \emph{Exact equivalences.} The space $Y$ is $\Tzero$ (respectively completely normal, scattered, locally connected, locally path connected) if and only if $B$ has that property.
+  \item \emph{Arc connectedness and local arc connectedness.}
+    \begin{enumerate}
+      \item If $B$ is nontrivial and arc connected, then $Y$ is arc connected.
+      \item Local arc connectedness reflects from $Y$ to the open subspace $B$ (and conversely holds whenever $B$ is nontrivial, arc connected, and locally arc connected).
+      \item \emph{(Countable-tail fibre obstruction.)} Suppose there is a continuous map $\pi : B \to A$ into a totally path-disconnected space $A$ such that every fibre $\pi^{-1}(\{a\})$ ($a \in A$) has cardinality strictly less than $\cont$. Then $Y$ is \emph{not} arc connected.
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verification of the topology axioms and the fact that $\iota_1 : B \to Y$ is an open embedding is identical to Construction~\ref{con:omega-one-tail}.
+
+\emph{Part (1).}
+(a) Every open neighbourhood of $\iota_2(n)$ contains $\iota_1(B)$ and $\iota_2(\{0, \dots, n\})$, so $\iota_2(n) \in \cl{\{\iota_1(x)\}}$ for all $x \in B$ and $\iota_2(n) \in \cl{\{\iota_2(m)\}}$ whenever $m \le n$. Thus any two point closures meet (at $\iota_2(0)$, $\iota_2(n)$, or $\iota_2(\max(m, n))$), so $Y$ is ultraconnected.
+
+(b) Consider the countable open cover $\{U_n : n \in \N\}$ of $Y$. Suppose for a contradiction that $\mathcal{V}$ is a point-finite open refinement of $\{U_n : n \in \N\}$. For each $k \in \N$, choose $V_k \in \mathcal{V}$ with $\iota_2(k) \in V_k$. Because $\mathcal{V}$ refines $\{U_n : n \in \N\}$, each $V_k$ is contained in some $U_n$, so $\iota_2(n + 1) \notin V_k$, which implies $V_{n+1} \ne V_k$. Hence the set $\{V_k : k \in \N\} \subseteq \mathcal{V}$ is infinite. On the other hand, every $V_k$ is an open set meeting $\iota_2(\N)$ at $\iota_2(k)$ and is therefore downward closed on $\iota_2(\N)$, forcing $\iota_2(0) \in V_k$ for all $k \in \N$. Thus infinitely many distinct members of $\mathcal{V}$ contain $\iota_2(0)$, contradicting point-finiteness. Hence $Y$ is not countably metacompact.
+
+(c)--(d) The partition $Y = (\iota_1(B) \cup \{\iota_2(0), \iota_2(1)\}) \sqcup \iota_2(\{n \in \N : n \ge 2\})$ splits $Y$ into two disjoint nondegenerate connected subsets (in the first piece $\iota_2(1)$ lies in the closure of every point; in the second piece $\iota_2(\max(m, n))$ lies in the closure of both $\iota_2(m)$ and $\iota_2(n)$), so $Y$ is not biconnected. Failure of $\Tone$ and regularity follows from $\iota_2(0) \leadsto \iota_2(1)$ with $\iota_2(1) \notin U_0$.
+
+\emph{Part (2).}
+The proofs of the exact equivalences for $\Tzero$, complete normality, scatteredness (using well-foundedness of $\N$), local connectedness, and local path connectedness (using that each $U_n$ is path connected via specialization to $\iota_2(n)$) are verbatim identical to Theorem~\ref{thm:omega-one-tail-master}(2), replacing $\omega_1$ by $\N$ and $R_\alpha$ by $U_n$.
+
+\emph{Part (3).}
+(a)--(b) Identical to Theorem~\ref{thm:omega-one-tail-master}(3a)--(3b), using $U_n$ in place of $R_\alpha$.
+
+(c) Suppose for a contradiction that $Y$ is arc connected, and choose an injective continuous map $\gamma : \I \to Y$ from $\iota_2(0)$ to $\iota_2(1)$. Consider the open subset $W = \gamma^{-1}(\iota_1(B)) \subseteq \I$. Because $\gamma$ is injective and $\iota_2(\N)$ is countable, $\I \setminus W = \gamma^{-1}(\iota_2(\N))$ is countable. Since $|\I| = \cont > \aleph_0$, $W$ is nonempty and open in $\I$, hence contains a nondegenerate closed interval $[a, b] \subseteq W$ ($0 \le a < b \le 1$). Lifting $\gamma|_{[a, b]}$ through the open embedding $\iota_1$ gives a continuous injection $g : [a, b] \to B$. Because $A$ is totally path disconnected, the continuous map $\pi \circ g : [a, b] \to A$ is constant, say with value $a_0 \in A$. Thus $g$ maps the interval $[a, b]$ of cardinality $\cont$ injectively into the fibre $\pi^{-1}(\{a_0\})$, contradicting $|\pi^{-1}(\{a_0\})| < \cont$.
+\end{proof}
+
+\subsection{The Six Open-\texorpdfstring{$\N$}{N} Extension Instantiations}
+
+Table~\ref{tab:open-nat} lists all six open-$\N$ extensions, all of which are ultraconnected (hence normal, strongly connected, path connected) and \emph{not} countably metacompact.
+
+\begin{table}[htbp]
+\centering
+\caption{The six open-$\N$ extensions $T_{\N}(B)$ of Section~\ref{sec:open-nat}. Every space is ultraconnected, non-biconnected, non-$\Tone$, non-regular, and not countably metacompact.}
+\label{tab:open-nat}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}p{5.6cm}ccccccc@{}}
+\toprule
+Base space $B$ & $\Tzero$ & $\Tfive$ & $\mathrm{A}$ & $\mathrm{LC}$ & $\mathrm{LP}$ & $\mathrm{LA}$ & Ref. \\
+\midrule
+Sierpi\'nski circle & 1 & 1 & 1 & 1 & 1 & 0 & \ref{sp:open-nat-sierpinski-circle} \\
+Hewitt star over doubled-sequence circle & 1 & 0 & 1 & 1 & 1 & 0 & \ref{sp:open-nat-hewitt-star} \\
+$\LoopB{S^1}$ & 0 & 1 & 1 & 1 & 1 & 0 & \ref{sp:open-nat-indiscrete-loop-circle} \\
+$\LoopB{\I^{\cont}}$ & 0 & 0 & 1 & 1 & 1 & 0 & \ref{sp:open-nat-indiscrete-loop-cube} \\
+$A_{\mathrm{B}} \times I_2$ & 0 & 1 & 0 & 1 & 0 & 0 & \ref{sp:open-nat-bernstein-indiscrete} \\
+$\Cset \times I_2$ & 0 & 1 & 0 & 0 & 0 & 0 & \ref{sp:open-nat-cantor-indiscrete} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Open-natural extension of the Sierpi\'nski circle]
+\spacelabel{open-nat-sierpinski-circle}
+Take $B$ to be the Sierpi\'nski circle $\{d\} \sqcup S^1$, which is $\Tzero$, completely normal, nontrivial, arc connected, and locally path connected, yet not locally arc connected. By Theorem~\ref{thm:open-nat-master}, $T_{\N}(B)$ is $\Tzero$, ultraconnected, completely normal, arc connected, and locally path connected, yet not locally arc connected and not countably metacompact.
+\end{example}
+
+\begin{example}[Open-natural extension of the Hewitt star condensation over the doubled-sequence circle]
+\spacelabel{open-nat-hewitt-star}
+Take $B = H_{\mathrm{star}}$ to be the Hewitt star condensation over the doubled-sequence circle, which is $\Tzero$, nontrivial, arc connected, and locally path connected, yet neither completely normal nor locally arc connected. By Theorem~\ref{thm:open-nat-master}, $T_{\N}(H_{\mathrm{star}})$ is $\Tzero$, ultraconnected, arc connected, and locally path connected, yet not completely normal, not locally arc connected, and not countably metacompact. (Applying $T_{\omega_1}$ to this space yields Example~\ref{sp:omega-one-tail-open-nat-hewitt-star}.)
+\end{example}
+
+\begin{example}[Open-natural extension of the indiscrete loop blow-up of the circle]
+\spacelabel{open-nat-indiscrete-loop-circle}
+Take $B = \LoopB{S^1}$, which is not $\Tzero$, completely normal, nontrivial, arc connected, and locally path connected, yet not locally arc connected. By Theorem~\ref{thm:open-nat-master}, $T_{\N}(\LoopB{S^1})$ is not $\Tzero$, ultraconnected, completely normal, arc connected, and locally path connected, yet not locally arc connected and not countably metacompact.
+\end{example}
+
+\begin{example}[Open-natural extension of the indiscrete loop blow-up of the continuum cube]
+\spacelabel{open-nat-indiscrete-loop-cube}
+Take $B = \LoopB{\I^{\cont}}$, where the continuum cube $\I^{\cont}$ is compact Hausdorff, arc connected, and locally arc connected, yet not completely normal. Thus $B$ is not $\Tzero$, not completely normal, nontrivial, arc connected, and locally path connected, yet not locally arc connected. By Theorem~\ref{thm:open-nat-master}, $T_{\N}(\LoopB{\I^{\cont}})$ is not $\Tzero$, ultraconnected, not completely normal, arc connected, and locally path connected, yet not locally arc connected and not countably metacompact.
+\end{example}
+
+\begin{example}[Open-natural extension of Bernstein's connected set times the indiscrete pair]
+\spacelabel{open-nat-bernstein-indiscrete}
+Take $B = A_{\mathrm{B}} \times I_2$, where $A_{\mathrm{B}}$ is Bernstein's connected set~\cite{bernstein-1908}. Then $B$ is not $\Tzero$, completely normal (product of a metrizable space with an indiscrete space), locally connected, and not locally path connected. Moreover, the first projection $\pi_1 : A_{\mathrm{B}} \times I_2 \to A_{\mathrm{B}}$ maps into a totally path-disconnected space with two-element fibres ($2 < \cont$). By Theorem~\ref{thm:open-nat-master}(2)--(3c), $T_{\N}(A_{\mathrm{B}} \times I_2)$ is not $\Tzero$, ultraconnected, completely normal, locally connected, not locally path connected, not arc connected, not biconnected, and not countably metacompact.
+\end{example}
+
+\begin{example}[Open-natural extension of the Cantor set times the indiscrete pair]
+\spacelabel{open-nat-cantor-indiscrete}
+Take $B = \Cset \times I_2$, where $\Cset = \{0, 1\}^{\N}$ is the Cantor set. Then $B$ is not $\Tzero$, completely normal, and not locally connected, and the first projection $\pi_1 : \Cset \times I_2 \to \Cset$ maps into a totally path-disconnected space with two-element fibres. By Theorem~\ref{thm:open-nat-master}(2)--(3c), $T_{\N}(\Cset \times I_2)$ is not $\Tzero$, ultraconnected, completely normal, not locally connected, not arc connected, not biconnected, and not countably metacompact.
+\end{example}
+
+% ============================================================================
+\section{The Reverse-\texorpdfstring{$\N$}{N} Extension Construction}
+\label{sec:reverse-nat}
+% ============================================================================
+
+The left-order topology on $\N = \{0, 1, 2, \dots\}$ is equally the right-order topology on the reversed natural numbers $(\N, \ge)$. Viewing Construction~\ref{con:open-nat-extension} from this order-theoretic angle highlights its contrast with the right-order real extension $R_\R(X)$ of Construction~\ref{con:ray-extension}: whereas $\R$ is dense and therefore destroys scatteredness (and admits linear arcs along the tail $\iota_2(\R)$), the well-ordered discrete tail $\N$ \emph{preserves scatteredness} and contributes only countably many points to any injective path. When applied to $\Tzero$, completely normal, totally path-disconnected bases $X$, we refer to $T_{\N}(X)$ as the \emph{reverse-natural extension} of $X$.
+
+\begin{theorem}[Master Theorem for reverse-$\N$ extensions of TPD bases]
+\label{thm:reverse-nat-master}
+Let $X$ be a $\Tzero$, completely normal, totally path-disconnected space, and let $Y = T_{\N}(X)$ be its reverse-natural extension (Construction~\ref{con:open-nat-extension}). Then:
+\begin{enumerate}
+  \item $Y$ is $\Tzero$, ultraconnected (hence normal, strongly connected, and path connected), completely normal, not $\Rzero$ (hence not $\Tone$), not biconnected, not countably metacompact, and \emph{not} arc connected (hence not locally arc connected).
+  \item $Y$ is locally connected (respectively locally path connected) if and only if $X$ is.
+  \item $Y$ is scattered if and only if $X$ is scattered.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every claim except failure of arc connectedness follows directly from Theorem~\ref{thm:open-nat-master}(1)--(2). For failure of arc connectedness, apply Theorem~\ref{thm:open-nat-master}(3c) to the identity map $\mathrm{id}_X : X \to X$, whose fibres are singletons ($1 < \cont$): any injective path $\gamma : \I \to Y$ between $\iota_2(0)$ and $\iota_2(1)$ must map some nondegenerate closed subinterval $[a, b] \subseteq \gamma^{-1}(\iota_1(X))$ injectively and continuously into the totally path-disconnected space $X$, which is impossible. (Equivalently, if $X$ is scattered, then $Y$ is scattered by (3), and every arc-connected scattered space has at most one point.)
+\end{proof}
+
+Instantiating Theorem~\ref{thm:reverse-nat-master} on three canonical $\Tzero$, completely normal, totally path-disconnected spaces completes the chapter (Table~\ref{tab:reverse-nat}).
+
+\begin{table}[htbp]
+\centering
+\caption{The three reverse-$\N$ extensions $T_{\N}(X)$ of Section~\ref{sec:reverse-nat}. Every space is $\Tzero$, ultraconnected, completely normal, not arc connected, not biconnected, and not countably metacompact.}
+\label{tab:reverse-nat}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{5.5cm}cccc@{}}
+\toprule
+Base space $X$ & $\mathrm{LC}$ & $\mathrm{LP}$ & $\mathrm{Sc}$ & Ref. \\
+\midrule
+Bernstein connected set $A_{\mathrm{B}}$ & 1 & 0 & 0 & \ref{sp:reverse-nat-extension-bernstein} \\
+Cantor set $\Cset$ & 0 & 0 & 0 & \ref{sp:reverse-nat-extension-cantor} \\
+First uncountable ordinal $\omega_1$ & 0 & 0 & 1 & \ref{sp:reverse-nat-extension-omega-one} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Reverse-natural extension of Bernstein's connected set]
+\spacelabel{reverse-nat-extension-bernstein}
+Take $X = A_{\mathrm{B}}$, Bernstein's connected set~\cite{bernstein-1908}, which is metrizable (hence $\Tzero$ and completely normal), locally connected, totally path disconnected, not locally path connected, and not scattered. By Theorem~\ref{thm:reverse-nat-master}, $T_{\N}(A_{\mathrm{B}})$ is $\Tzero$, ultraconnected, completely normal, and locally connected, yet not locally path connected, not arc connected, not biconnected, not scattered, and not countably metacompact.
+\end{example}
+
+\begin{example}[Reverse-natural extension of the Cantor set]
+\spacelabel{reverse-nat-extension-cantor}
+Take $X = \Cset = \{0, 1\}^{\N}$, the Cantor set, which is compact metrizable (hence $\Tzero$ and completely normal), totally disconnected (hence totally path disconnected), not locally connected, and not scattered (having no isolated points). By Theorem~\ref{thm:reverse-nat-master}, $T_{\N}(\Cset)$ is $\Tzero$, ultraconnected, and completely normal, yet not arc connected, not locally connected, not biconnected, not scattered, and not countably metacompact.
+\end{example}
+
+\begin{example}[Reverse-natural extension of $\omega_1$]
+\spacelabel{reverse-nat-extension-omega-one}
+Take $X = \omega_1$ with the order topology, which is linearly orderable (hence $\Tzero$ and completely normal), scattered (hence totally disconnected and totally path disconnected), and not locally connected (since $\omega$ is a limit point in a totally disconnected space). By Theorem~\ref{thm:reverse-nat-master}, $T_{\N}(\omega_1)$ is $\Tzero$, ultraconnected, completely normal, and \emph{scattered}, yet not locally connected, not arc connected, not biconnected, and not countably metacompact.
+\end{example}

@@ -1,0 +1,160 @@
+"""Series-aware build script for the Topology by Example monographs.
+
+Discovers numbered volumes under monographs/*/monograph.yaml and WIP monographs
+under monographs/wip/*/monograph.yaml, runs each monograph's generate.py, compiles
+LaTeX/BibTeX cleanly in work/monograph-build/<id>/, and verifies clean logs.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MONOGRAPHS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from topology_by_example.yaml_load import safe_load_yaml
+
+
+def discover_monographs() -> list[tuple[dict, Path]]:
+    """Return all (metadata, directory) pairs ordered by (status, volume, id)."""
+    found: list[tuple[dict, Path]] = []
+    candidates = sorted(MONOGRAPHS_DIR.glob("*/monograph.yaml")) + sorted(
+        (MONOGRAPHS_DIR / "wip").glob("*/monograph.yaml")
+    )
+    for yml in candidates:
+        meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
+        found.append((meta, yml.parent))
+    found.sort(key=lambda item: (0 if item[0].get("status") == "series" else 1,
+                                 item[0].get("volume") or 9999,
+                                 item[0].get("id", item[1].name)))
+    return found
+
+
+def run(cmd: list[str], cwd: Path, env: dict[str, str] | None = None) -> None:
+    res = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, errors="replace")
+    if res.returncode != 0:
+        print(f"Command failed ({res.returncode}): {' '.join(cmd)}", file=sys.stderr)
+        print(res.stdout[-4000:], file=sys.stderr)
+        print(res.stderr[-2000:], file=sys.stderr)
+        sys.exit(res.returncode)
+
+
+def verify_log_and_aux(build_dir: Path, label: str) -> None:
+    log_path = build_dir / "main.log"
+    aux_path = build_dir / "main.aux"
+    log = log_path.read_text(errors="replace")
+    bad = re.findall(r"(?:LaTeX|Package cleveref) Warning: .*(?:undefined|multiply defined).*", log)
+    if bad:
+        print(f"[{label}] LaTeX log warnings:", file=sys.stderr)
+        for line in bad:
+            print("  " + line, file=sys.stderr)
+        sys.exit(1)
+    if aux_path.is_file():
+        aux = aux_path.read_text(errors="replace")
+        # Guard against cleveref shared-counter regression (e.g. prop:/lem:/con:/rem: recorded as [theorem])
+        prefix_non_thm = ("prop:", "lem:", "cor:", "def:", "con:", "rem:", "oq:")
+        bad_cref = []
+        for name, env in re.findall(r"\\newlabel\{([^}]+)@cref\}\{\{\[([^\]]+)\]", aux):
+            if name.startswith(prefix_non_thm) and env == "theorem":
+                bad_cref.append(f"{name} -> [{env}]")
+        if bad_cref:
+            print(f"[{label}] cleveref shared-counter regression:", ", ".join(bad_cref[:10]), file=sys.stderr)
+            sys.exit(1)
+
+
+def build_one(meta: dict, mdir: Path, *, no_generate: bool, out_pdf: Path | None, check_log: bool) -> Path:
+    mid = meta["id"]
+    gen_script = mdir / "generate.py"
+    if not no_generate and gen_script.is_file():
+        run([sys.executable, str(gen_script)], cwd=ROOT)
+
+    build_dir = ROOT / "work" / "monograph-build" / mid
+    build_dir.mkdir(parents=True, exist_ok=True)
+
+    tex_env = os.environ.copy()
+    tex_env["TEXINPUTS"] = f"{mdir}:{MONOGRAPHS_DIR}:{tex_env.get('TEXINPUTS', '')}"
+    bib_env = os.environ.copy()
+    bib_env["BIBINPUTS"] = f"{mdir}:{mdir / 'generated'}:{bib_env.get('BIBINPUTS', '')}"
+
+    pdflatex = [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        f"-output-directory={build_dir}",
+        "main.tex",
+    ]
+    run(pdflatex, cwd=mdir, env=tex_env)
+    run(["bibtex", "main"], cwd=build_dir, env=bib_env)
+    run(pdflatex, cwd=mdir, env=tex_env)
+    run(pdflatex, cwd=mdir, env=tex_env)
+
+    if check_log:
+        verify_log_and_aux(build_dir, mid)
+
+    pdf_src = build_dir / "main.pdf"
+    out = out_pdf if out_pdf is not None else (build_dir / f"{mid}.pdf")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(pdf_src, out)
+    print(f"Built {out} ({out.stat().st_size:,} bytes)")
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", nargs="?", default=None,
+                        help="Monograph id (e.g. 01-separation-connectedness-covering); omit with --all")
+    parser.add_argument("--all", action="store_true", help="Operate on all discovered monographs")
+    parser.add_argument("--check", action="store_true",
+                        help="Only verify that every target monograph's generated files are up to date")
+    parser.add_argument("--no-generate", action="store_true", help="Skip running generate.py")
+    parser.add_argument("--no-check-log", action="store_true", help="Skip LaTeX warning/cleveref log check")
+    parser.add_argument("--out", type=Path, default=None,
+                        help="Output PDF path (only valid when building a single monograph)")
+    parser.add_argument("--out-dir", type=Path, default=None,
+                        help="Output directory receiving <id>.pdf for each built monograph")
+    args = parser.parse_args()
+
+    all_m = discover_monographs()
+    if not all_m:
+        print("No monographs found under monographs/.", file=sys.stderr)
+        sys.exit(1)
+
+    if args.all or args.target is None:
+        selected = all_m
+    else:
+        selected = [(meta, d) for meta, d in all_m if meta["id"] == args.target or d.name == args.target]
+        if not selected:
+            avail = ", ".join(m["id"] for m, _ in all_m)
+            print(f"Unknown monograph {args.target!r}. Available: {avail}", file=sys.stderr)
+            sys.exit(1)
+
+    if args.out is not None and len(selected) != 1:
+        print("--out can only be used with a single monograph (use --out-dir for multiple).", file=sys.stderr)
+        sys.exit(1)
+
+    if args.check:
+        for meta, mdir in selected:
+            gen_script = mdir / "generate.py"
+            if gen_script.is_file():
+                run([sys.executable, str(gen_script), "--check"], cwd=ROOT)
+                print(f"{meta['id']}: generated files up to date.")
+        return
+
+    for meta, mdir in selected:
+        if args.out is not None:
+            dest = args.out
+        elif args.out_dir is not None:
+            dest = args.out_dir / f"{meta['id']}.pdf"
+        else:
+            dest = None
+        build_one(meta, mdir, no_generate=args.no_generate, out_pdf=dest, check_log=not args.no_check_log)
+
+
+if __name__ == "__main__":
+    main()

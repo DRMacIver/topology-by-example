@@ -1,0 +1,1139 @@
+\chapter{Elementary, Order-Ray, and Metric Building Blocks}
+\label{ch:elementary-metric}
+
+Part~IV constructs the $\ZFC$ base spaces that, together with the eleven
+topological operators of Chapter~6, generate the $\ZFC$-realisable truth
+assignments over the thirty study properties. We begin at the base of the
+hierarchy with thirty-five spaces drawn from three foundational families:
+trivial, finite, indiscrete, and small poset topologies; cofinite, linear
+order-ray, and classical interval topologies; and the standard Euclidean,
+metric, and planar continua and counterexamples (together with the collapsed
+Bernstein quotient).
+
+Throughout Part~IV, every space is defined from first principles at its first
+appearance, and every property claim matches our unbundled conventions:
+$\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$, and $\Tsix$ do not include
+$\Tone$ or $\Tzero$; compactness and paracompactness do not include $\Ttwo$;
+an arc is an injective continuous map $\gamma \colon \I \to X$; and both the
+empty space and singletons count as connected and biconnected. Full thirty-bit
+profiles for every base space are indexed in Appendix~\ref{app:spaces}.
+
+% ============================================================================
+\section{Trivial, Finite, Indiscrete, and Poset Topologies}
+\label{sec:elem-finite-indiscrete}
+% ============================================================================
+
+The simplest topologies already separate surprising combinations of separation,
+covering, and connectedness properties---especially once $\Tzero$ is dropped
+and unbundled normality, zero-dimensionality, arc connectedness, and dispersion
+points come into play.
+
+\subsection{The Empty Space, Singletons, and Discrete Spaces}
+
+\begin{example}[Empty space]\spacelabel{empty-space}
+The \emph{empty space} is the empty set $\emptyset$ equipped with its unique
+topology $\{\emptyset\}$. Because it has no points, every universal property
+holds vacuously: it satisfies twenty-nine of the thirty study properties,
+including all ten separation axioms $\Tzero$--$\Tsix$, all six connectedness
+and local connectedness properties, biconnectedness, strong connectedness, all
+six disconnectedness properties from total path-disconnectedness through
+discreteness, complete metrizability, and all three covering properties. The
+sole property it fails is \emph{having a dispersion point}: a dispersion point
+must belong to the space, and $\emptyset$ has no elements.
+\end{example}
+
+\begin{example}[One-point space]\spacelabel{one-point-space}
+The \emph{one-point space} is a singleton $\{\ast\}$ with its unique topology
+$\{\emptyset, \{\ast\}\}$ (see~\cite[Example~1]{steen-seebach-2e}). It
+satisfies all thirty study properties without exception: it is simultaneously
+discrete and indiscrete, compact and completely metrizable, connected and
+totally disconnected, and its unique point $\ast$ is a dispersion point because
+$\{\ast\} \setminus \{\ast\} = \emptyset$ is totally disconnected.
+\end{example}
+
+\begin{example}[Finite discrete space]\spacelabel{finite-discrete}
+A \emph{finite discrete space with at least two points} is a finite set $X$
+with $\card{X} \ge 2$---concretely $\{0, 1\}$---in which every subset is open.
+Every point is clopen, so $X$ is completely metrizable (via the discrete
+$0$--$1$ metric), satisfies $\Tzero$--$\Tsix$, is locally arc-connected (each
+singleton $\{x\}$ is an open arc-connected neighbourhood of $x$), satisfies all
+six disconnectedness properties (total path-disconnectedness through
+discreteness), and is compact, paracompact, and countably metacompact. Because
+$\card{X} \ge 2$ and every singleton is clopen, $X$ fails all six global
+connectedness properties: it is not connected, path-connected, arc-connected,
+biconnected, strongly connected, nor does it have a dispersion point.
+\end{example}
+
+\begin{example}[Countably infinite discrete space]\spacelabel{discrete-naturals}
+The \emph{countably infinite discrete space} is $\N$ with every subset open
+(\cite[Example~2]{steen-seebach-2e}). It shares every study property of the
+finite discrete space except compactness: the cover $\{\{n\} : n \in \N\}$ has
+no finite subcover, though it is already locally finite (giving paracompactness
+and countable metacompactness), and the discrete $0$--$1$ metric is complete.
+\end{example}
+
+\subsection{The Trichotomy of Indiscrete Spaces}
+
+A topology on $X$ is \emph{indiscrete} if its only open sets are $\emptyset$
+and $X$. Because our higher separation axioms $\Tthree$--$\Tsix$ and
+zero-dimensionality do not assume $\Tzero$, an indiscrete space satisfies far
+more properties than a $\Tzero$-biased intuition might suggest; moreover,
+among indiscrete spaces with at least two points, the thirty study properties
+split cleanly into three regimes governed purely by cardinality.
+
+\begin{proposition}[Trichotomy of indiscrete spaces]\label{prop:indiscrete-trichotomy}
+Let $X$ be a set with $\card{X} \ge 2$ equipped with the indiscrete topology
+$\{\emptyset, X\}$.
+\begin{enumerate}
+  \item For every $\card{X} \ge 2$, the space $X$ satisfies $\Tthree$,
+        $\Tthreehalf$, $\Tfour$, $\Tfive$, $\Tsix$, zero-dimensionality,
+        connectedness, path connectedness, local connectedness, local path
+        connectedness, strong connectedness, compactness, paracompactness, and
+        countable metacompactness. It fails $\Tzero$, $\Tone$, $\Ttwo$,
+        $\Ttwohalf$, $\FH$, total path-disconnectedness, total
+        disconnectedness, total separation, scatteredness, discreteness,
+        metrizability, and complete metrizability.
+  \item $X$ has a dispersion point if and only if $\card{X} = 2$.
+  \item $X$ is biconnected if and only if $\card{X} \le 3$.
+  \item $X$ is arc-connected (equivalently, locally arc-connected) if and only
+        if $\card{X} \ge \cont$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The only open sets are $\emptyset$ and $X$, both of which are clopen. Thus
+clopen sets form a base (zero-dimensionality), every closed set is trivially a
+$G_\delta$ set, and any point outside a closed set $F$ forces $F = \emptyset$
+(giving $\Tthree$ and $\Tthreehalf$); likewise any two disjoint closed sets, or
+any two separated sets $A, B \subseteq X$ (since $\cl{A} = X$ whenever
+$A \neq \emptyset$), have at least one empty member, yielding $\Tfour$,
+$\Tfive$, and $\Tsix$. Every cover by open sets contains $X$ itself, giving
+compactness, paracompactness, and countable metacompactness. Every function
+from any topological space into $X$ is continuous, so any two points are joined
+by a constant-then-jump path $\I \to X$, and the whole space $X$ is a
+path-connected open neighbourhood of every point. Because $X$ is
+hyperconnected, every continuous real-valued function on $X$ is constant, so
+$X$ is strongly connected. Conversely, $\card{X} \ge 2$ yields two distinct
+points that no open set distinguishes, so $\Tzero$--$\FH$ and metrizability
+fail, $X$ itself is a nondegenerate connected subset with no isolated points
+(refuting scatteredness and all stronger disconnectedness notions), and the
+nonconstant path refutes total path-disconnectedness.
+
+(2) For any $p \in X$, the subspace $X \setminus \{p\}$ is again indiscrete; it
+is totally disconnected if and only if $\card{X \setminus \{p\}} \le 1$, that
+is, $\card{X} = 2$.
+
+(3) Every subset of $X$ is indiscrete and therefore connected. Hence $X$ can be
+partitioned into two connected subsets of size at least $2$ if and only if
+$\card{X} \ge 4$.
+
+(4) Every map $\gamma \colon \I \to X$ is continuous into the indiscrete
+topology, so an injective continuous map joining two distinct points exists
+precisely when there is an injection $\I \hookrightarrow X$, i.e., when
+$\card{X} \ge \card{\I} = \cont$. Since the only nonempty open set is $X$
+itself, local arc connectedness coincides with arc connectedness.
+\end{proof}
+
+Proposition~\ref{prop:indiscrete-trichotomy} immediately yields three distinct
+base spaces (see~\cite[Example~4]{steen-seebach-2e}):
+
+\begin{example}[Two-point indiscrete space]\spacelabel{indiscrete-pair}
+The \emph{two-point indiscrete space} $\{0, 1\}$ with topology
+$\{\emptyset, \{0, 1\}\}$ satisfies all properties of
+Proposition~\ref{prop:indiscrete-trichotomy}(1), is biconnected, and has a
+dispersion point (both $0$ and $1$ are dispersion points), while failing arc
+connectedness and local arc connectedness.
+\end{example}
+
+\begin{example}[Three-point indiscrete space]\spacelabel{indiscrete-three}
+The \emph{three-point indiscrete space} $\{0, 1, 2\}$ with topology
+$\{\emptyset, \{0, 1, 2\}\}$ differs from the two-point indiscrete space in
+exactly one of the thirty properties: it remains biconnected, but has no
+dispersion point.
+\end{example}
+
+\begin{example}[Indiscrete real line]\spacelabel{indiscrete-reals}
+The \emph{indiscrete real line} is $\R$ with topology $\{\emptyset, \R\}$.
+Because $\card{\R} = \cont$, it is arc-connected and locally arc-connected,
+while failing both biconnectedness and the existence of a dispersion point.
+\end{example}
+
+\subsection{Small Non-Discrete Spaces and Alexandrov Posets}
+
+Recall that a topology is \emph{Alexandrov}~\cite{alexandroff-1937} if
+arbitrary intersections of open sets are open, so that every point $x$ has a
+smallest open neighbourhood $U_x$. On a poset $(P, \le)$, the \emph{upper-set
+topology} declares $U \subseteq P$ open when $x \in U$ and $x \le y$ imply
+$y \in U$; then $U_x = \{y \in P : y \ge x\}$ and $\cl{\{x\}} = \{y \in P :
+y \le x\}$. This topology is $\Tzero$ (because $\le$ is antisymmetric), compact
+whenever $P$ has a finite set of minimal elements, and locally path-connected
+(for $y \in U_x$, the map $\gamma \colon \I \to U_x$ sending $0 \mapsto x$ and
+$(0, 1] \mapsto y$ is continuous because $\gamma^{-1}(V) \in \{\emptyset,
+(0, 1], \I\}$ for every upper set $V$). Five small spaces in our basis arise
+directly from these constructions.
+
+\begin{example}[Open extension of the indiscrete pair]\spacelabel{indiscrete-pair-open-extension}
+Let $X = \{0, 1, 2\}$ with open sets $\emptyset$, $\{0, 1\}$, and $\{0, 1, 2\}$
+(the open extension $\OpExt{\{0, 1\}_{\mathrm{ind}}}$ of the two-point
+indiscrete space). Because the open sets form a finite chain, every subset is
+connected (so $X$ is hereditarily connected), and no two nonempty subsets are
+separated (for $0$ and $1$ both have closure $X$, so any nonempty set meeting
+$\{0, 1\}$ has closure $X$, while $\{2\}$ is a singleton). Thus every pair of
+separated sets has an empty member, giving $\Tfour$ and $\Tfive$. The space is compact, paracompact,
+countably metacompact, connected, path-connected, locally connected, locally
+path-connected, strongly connected, and biconnected (since $\card{X} = 3$).
+However, $0$ and $1$ are topologically indistinguishable (not $\Tzero$), the
+closed set $\{2\}$ cannot be separated from $0$ by disjoint open sets (not
+$\Tthree$, hence not $\Tthreehalf$ and not zero-dimensional) and is not a
+$G_\delta$ set (not $\Tsix$), the indiscrete subspace $\{0, 1\}$ has no isolated
+point (not scattered), $\card{X} < \cont$ (not arc-connected), and deleting any
+single point leaves a connected two-point space (no dispersion point).
+\end{example}
+
+\begin{example}[Sierpi\'nski space]\spacelabel{sierpinski-space}
+The \emph{Sierpi\'nski space} is $\{0, 1\}$ with open sets $\emptyset$,
+$\{1\}$, and $\{0, 1\}$ (the upper-set topology on $0 < 1$). It is $\Tzero$,
+not $\Tone$ (as $0 \in \cl{\{1\}}$), hence neither $\Tthree$ nor $\Tsix$ (since
+$\Tzero + \Tthree \implies \Ttwo$ and $\Tsix \implies \Rzero$). As in the
+preceding example, its open sets form a chain, yielding $\Tfour$, $\Tfive$,
+connectedness, path connectedness, local connectedness, local path
+connectedness, strong connectedness, compactness, paracompactness, and
+countable metacompactness. Because $\card{X} = 2$, it is biconnected, has a
+dispersion point (both $0$ and $1$ are dispersion points), and is not
+arc-connected. It is scattered: in any nonempty subset $S$, the point $1$ is
+isolated if $1 \in S$, and otherwise $S = \{0\}$.
+\end{example}
+
+\begin{example}[Odd--even topology]\spacelabel{odd-even}
+The \emph{odd--even topology}~\cite[Example~6, p.~43]{steen-seebach-2e} is the
+product $X = \N \times \{0, 1\}$ of the discrete space $\N$ with the two-point
+indiscrete space $\{0, 1\}$; via $(k, b) \mapsto 2k + b$, it is equivalently
+$\N$ with open sets equal to arbitrary unions of the pairs $\{2k, 2k+1\}$. The
+pairs $\{k\} \times \{0, 1\}$ partition $X$ into infinitely many clopen
+indiscrete pairs. Consequently $X$ is not $\Tzero$ (hence not metrizable), not
+connected, not compact, not scattered, and not locally arc-connected (every
+connected open set containing $(k, 0)$ lies inside $\{k\} \times \{0, 1\}$ and
+has only two points). On the other hand, clopen sets form a base
+(zero-dimensionality), every open set is closed (hence every closed set is
+open and $G_\delta$, giving $\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$,
+$\Tsix$), the partition into clopen pairs is locally finite (giving
+paracompactness and countable metacompactness), and each pair is an open
+path-connected neighbourhood of its points (giving local connectedness and
+local path connectedness).
+\end{example}
+
+\begin{example}[Poset with two zeros]\spacelabel{poset-two-zeros}
+Let $X = \{-1, 0_a, 0_b\} \cup \{1/n : n \ge 1\}$ be ordered by setting $-1$
+below every other element, $0_a$ and $0_b$ incomparable and each below every
+$1/n$, and ordering the points $1/n$ as real numbers; endow $X$ with the
+upper-set topology. Then $X$ is $\Tzero$ (not $\Tone$, hence not $\Tthree$ or
+$\Tsix$). Every nonempty open set contains $1$ (hyperconnectedness, hence
+strong connectedness) and every nonempty closed set contains $-1$ (since
+$-1 \in \cl{\{x\}}$ for all $x$), so any two disjoint closed sets have an empty
+member and $X$ is normal ($\Tfour$). The only open set containing $-1$ is $X$,
+making $X$ compact, paracompact, and countably metacompact. Being an Alexandrov
+poset with a greatest element $1$ in every nonempty open set, $X$ is connected,
+path-connected, locally connected, and locally path-connected, while
+countability precludes arc connectedness and local arc connectedness. Every
+nonempty subset $S \subseteq X$ has a maximal element under $\le$ (if $S$ meets
+$\{1/n\}$, take the largest $1/n \in S$; otherwise pick $0_a$, $0_b$, or $-1$
+as available), and its upper set meets $S$ in that single point, so $X$ is
+scattered. Two key negative properties distinguish this space:
+\begin{itemize}
+  \item \emph{Not completely normal ($\Tfive$).} Because
+        $\cl{\{0_a\}} = \{-1, 0_a\}$ and $\cl{\{0_b\}} = \{-1, 0_b\}$, the
+        singletons $\{0_a\}$ and $\{0_b\}$ are separated; yet every open
+        neighbourhood of either contains $1$, so no disjoint open sets separate
+        them.
+  \item \emph{Not biconnected.} The disjoint two-point sets $\{-1, 0_a\}$ and
+        $\{0_b, 1\}$ are each connected (since $0_a \in U_{-1}$ and
+        $1 \in U_{0_b}$), and every subset of $X$ containing $1$ or $-1$ can be
+        absorbed to partition $X$ into two connected subsets of size at least
+        $2$ (concretely, $\{-1, 0_a\}$ and $X \setminus \{-1, 0_a\}$).
+\end{itemize}
+\end{example}
+
+\begin{example}[Four-point pseudocircle]\spacelabel{pseudocircle}
+The \emph{pseudocircle} in our basis is McCord's finite four-point model of the
+circle~\cite{mccord-1966}: the set $X = \{a_0, a_1, b_0, b_1\}$ with upper-set topology for the
+partial order $a_i < b_j$ ($i, j \in \{0, 1\}$), whose open sets are
+\[
+  \emptyset,\quad \{b_0\},\quad \{b_1\},\quad \{b_0, b_1\},\quad
+  \{a_0, b_0, b_1\},\quad \{a_1, b_0, b_1\},\quad X.
+\]
+(This finite Alexandrov space---the quotient of $S^1$ obtained by collapsing
+the open upper and lower semicircles to $b_0$ and $b_1$---should not be
+confused with Bing's planar hereditarily indecomposable continuum of the same
+name.) Being a finite $\Tzero$ poset space, $X$ is scattered, compact,
+paracompact, countably metacompact, locally connected, and locally
+path-connected, and it is connected (hence path-connected) because every
+nonempty open set meets $\{b_0, b_1\}$ and both $a_0, a_1$ lie in the closures
+of both $b_0$ and $b_1$. Every continuous function $f \colon X \to \R$ is
+constant (for $f(a_i) = f(b_j)$ whenever $a_i < b_j$), giving strong
+connectedness. Unlike the poset with two zeros, $X$ is \emph{not normal}: the
+disjoint closed singletons $\{a_0\}$ and $\{a_1\}$ cannot be separated by open
+sets, since every open set containing either $a_0$ or $a_1$ contains both $b_0$
+and $b_1$. It is not $\Tone$ (hence not $\Tthree$ or $\Tsix$), not
+arc-connected (being finite), and not biconnected (the disjoint connected pairs
+$\{a_0, b_0\}$ and $\{a_1, b_1\}$ partition $X$).
+\end{example}
+
+% ============================================================================
+\section{Cofinite, Order-Ray, and Interval Topologies}
+\label{sec:elem-cofinite-order}
+% ============================================================================
+
+We turn next to infinite non-Hausdorff topologies defined directly from
+cardinalities or linear orders. These supply our primary $\Tone$ non-Hausdorff
+and $\Tzero$ non-$\Tone$ building blocks across every combination of covering
+and arc-connectedness properties.
+
+\subsection{Cofinite Topologies and the Discrete Tail}
+
+Recall that a space is \emph{hyperconnected} if every two nonempty open sets
+intersect; every hyperconnected space is connected and strongly connected, and
+no hyperconnected space with at least two points is $\Ttwo$. For any infinite
+set $X$, the \emph{cofinite topology} has open sets $\emptyset$ and
+$X \setminus F$ for finite $F \subseteq X$. Every cofinite space is $\Tone$
+(singletons are finite, hence closed), hyperconnected (the intersection of two
+cofinite sets is cofinite and therefore nonempty), compact (the first nonempty
+member of any open cover omits only finitely many points), paracompact,
+countably metacompact, locally connected (every nonempty open set is again
+infinite cofinite, hence connected), and not biconnected (partition $X$ into
+two infinite subsets, each connected).
+
+What distinguishes countable from continuum-sized cofinite spaces is path and
+arc connectedness. To prove total path-disconnectedness in the countable case,
+we recall Sierpi\'nski's theorem~\cite[Theorem~6.1.27]{engelking}: no compact
+connected Hausdorff space (in particular $\I$) can be partitioned into a
+countably infinite family of pairwise disjoint nonempty closed subsets.
+
+\begin{example}[Cofinite topology on $\N$]\spacelabel{cofinite-naturals}
+Let $\N$ carry the cofinite topology (\cite[Example~18]{steen-seebach-2e}). By
+the general remarks above, it is $\Tzero$, $\Tone$, connected, locally
+connected, strongly connected, compact, paracompact, and countably metacompact,
+while failing $\Ttwo$--$\Tsix$, biconnectedness, dispersion point,
+scatteredness, zero-dimensionality, and metrizability. Moreover, it is
+\emph{totally path-disconnected}: if $\gamma \colon \I \to \N$ is continuous,
+then the fibres $\{\gamma^{-1}(\{n\}) : n \in \gamma(\I)\}$ form a countable
+partition of $\I$ into pairwise disjoint nonempty closed subsets (since $\N$ is
+$\Tone$). If $\gamma(\I)$ were finite with at least two points, $\I$ would be
+disconnected; if $\gamma(\I)$ were countably infinite, this would contradict
+Sierpi\'nski's theorem. Hence $\gamma$ is constant. Because $\N$ is connected
+with more than one point, it fails path connectedness, arc connectedness, local
+path connectedness, local arc connectedness, and total disconnectedness.
+\end{example}
+
+\begin{example}[Cofinite topology on $\R$]\spacelabel{cofinite-reals}
+Let $\R$ (or any set $X$ of cardinality at least $\cont$) carry the cofinite
+topology (\cite[Example~19]{steen-seebach-2e}). In contrast to the countable
+case, every injection $f \colon Y \to X$ from a $\Tone$ space $Y$ is
+continuous, because the preimage of any finite set is finite and hence closed
+in $Y$. Since every nonempty open subset $U \subseteq X$ has cardinality at
+least $\cont = \card{\I}$, any two distinct points $x, y \in U$ are joined by
+an injection $\gamma \colon \I \to U$ with $\gamma(0) = x$ and $\gamma(1) = y$,
+which is automatically continuous. Therefore $X$ is path-connected,
+arc-connected, locally path-connected, and locally arc-connected, while keeping
+all other properties of the cofinite naturals (and failing total
+path-disconnectedness).
+\end{example}
+
+\begin{example}[Cofinite line with a discrete tail]\spacelabel{cofinite-with-discrete-tail}
+Let $X = \R \sqcup \N$ be the disjoint union of $\R$ and $\N$, declaring
+$U \subseteq X$ open if and only if $U = \emptyset$ or
+$\R \setminus (U \cap \R)$ is finite. Every singleton is closed ($\Tone$), and
+every nonempty open set misses only finitely many points of $\R$, so $X$ is
+hyperconnected (hence connected, strongly connected, not $\Ttwo$, and not
+$\Tthree$--$\Tsix$). Just as for the cofinite reals, every nonempty open set
+$U \subseteq X$ satisfies $\card{U \cap \R} = \cont$: given distinct
+$x, y \in U$, any injection $\gamma \colon \I \to U$ sending $0 \mapsto x$,
+$1 \mapsto y$, and $(0, 1) \hookrightarrow (U \cap \R) \setminus \{x, y\}$ is
+continuous, because every proper closed set $F \subseteq X$ meets $\R$ in a
+finite set, making $\gamma^{-1}(F)$ finite and hence closed in $\I$. Thus $X$
+is path-connected, arc-connected, locally connected, locally path-connected, and
+locally arc-connected (and therefore neither biconnected nor totally
+path-disconnected).
+
+Where this space breaks cleanly from the cofinite reals is in covering: it is
+\emph{not countably metacompact} (hence neither compact nor paracompact).
+Indeed, the sets $U_n = \R \cup \{n\}$ ($n \in \N$) form a countable open cover
+of $X$. Suppose $\mathcal{V}$ is an open refinement of $\{U_n : n \in \N\}$.
+For each $n \in \N$, choose $V_n \in \mathcal{V}$ with $n \in V_n$. Because
+$U_n$ is the unique member of the cover containing $n$, we have
+$V_n \subseteq U_n$, so $V_n \cap \N = \{n\}$; hence the sets $V_n$ are
+pairwise distinct. Each $V_n$ is nonempty and open, so $\R \setminus V_n$ is
+finite; consequently $\bigcup_{n \in \N} (\R \setminus V_n)$ is countable. Any
+real number $r \in \R \setminus \bigcup_{n \in \N} (\R \setminus V_n)$ belongs
+to $V_n$ for every $n \in \N$, showing that $\mathcal{V}$ is not point-finite.
+\end{example}
+
+\subsection{Right-Order Topologies on Linear Orders}
+
+Let $(X, <)$ be a linearly ordered set. The \emph{right-order topology} on $X$
+(\cite[Examples~49--50, p.~74]{steen-seebach-2e}) is generated by the open
+upper rays $(a, \to) = \{x \in X : x > a\}$ for $a \in X$; its open sets are
+$\emptyset$, $X$, and arbitrary unions of open rays. Reversing the order turns
+the right-order topology into the \emph{left-order topology}, generated by the
+lower rays $(\leftarrow, a) = \{x \in X : x < a\}$. A single proposition
+governs all six order-ray spaces in our basis.
+
+\begin{proposition}[Right-order topologies on linear orders]\label{prop:right-order}
+Let $(X, <)$ be a linearly ordered set with $\card{X} \ge 2$, equipped with its
+right-order topology.
+\begin{enumerate}
+  \item $X$ is $\Tzero$, normal ($\Tfour$), completely normal ($\Tfive$),
+        connected, path-connected, locally connected, locally path-connected,
+        and strongly connected. It fails $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$,
+        $\Tthree$, $\Tthreehalf$, $\Tsix$, total path-disconnectedness, total
+        disconnectedness, total separation, zero-dimensionality, discreteness,
+        metrizability, and complete metrizability.
+  \item $X$ is biconnected if and only if $\card{X} \le 3$, and has a
+        dispersion point if and only if $\card{X} = 2$.
+  \item $X$ is scattered if and only if $(X, <)$ is conversely well-ordered
+        (every nonempty subset has a greatest element).
+  \item $X$ is compact if and only if $(X, <)$ has a least element; it is
+        paracompact if and only if it is compact.
+  \item If $(X, <)$ has a least element, or has no countable coinitial subset,
+        then $X$ is countably metacompact (in fact countably compact). If
+        $(X, <)$ has no least element and possesses a countable coinitial
+        subset, then $X$ is not countably metacompact.
+  \item If $X$ is countable, or if every compact subset of $X$ is countable,
+        then $X$ is neither arc-connected nor locally arc-connected. If $X$ is
+        a nondegenerate real interval with its usual order, then $X$ is both
+        arc-connected and locally arc-connected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $x < y$, the open ray $(x, \to)$ contains $y$ but not $x$, giving
+$\Tzero$, while every open neighbourhood of $x$ contains $y$, so
+$x \in \cl{\{y\}}$ and $\cl{\{y\}} = (\leftarrow, y]$. Since $\card{X} \ge 2$,
+this refutes $\Tone$, hence also $\Ttwo$--$\FH$, $\Tthree$, $\Tthreehalf$,
+$\Tsix$, zero-dimensionality, discreteness, and metrizability. Because the
+open sets are upper sets forming a chain under inclusion, any two nonempty open
+sets intersect (hyperconnectedness, hence connectedness and strong
+connectedness). Moreover, if $A, B \subseteq X$ are both nonempty, pick
+$a \in A$ and $b \in B$; linearity forces $a \le b$ (so $a \in \cl{B}$) or
+$b \le a$ (so $b \in \cl{A}$). Hence no two nonempty subsets are separated.
+This proves both hereditary connectedness and vacuous complete normality
+($\Tfive$, hence $\Tfour$). For path connectedness and local path
+connectedness, let $U \subseteq X$ be any open set and $x < y$ in $U$; define
+$\gamma \colon \I \to U$ by $\gamma(0) = x$ and $\gamma(t) = y$ for
+$t \in (0, 1]$. For any open set $V \subseteq X$, since $V$ is an upper set,
+$\gamma^{-1}(V)$ is $\emptyset$ (if $y \notin V$), $(0, 1]$ (if $x \notin V$ and
+$y \in V$), or $\I$ (if $x \in V$)---always open in $\I$. Thus every open set
+$U$ is path-connected, refuting total path-disconnectedness as well.
+
+(2) Because every subset of $X$ is connected, $X$ partitions into two connected
+sets of size $\ge 2$ iff $\card{X} \ge 4$, and $X \setminus \{p\}$ is totally
+disconnected iff $\card{X} \le 2$.
+
+(3) If $(X, <)$ is conversely well-ordered and $\emptyset \neq S \subseteq X$,
+let $m = \max S$. If $m$ is least in $X$ then $S = \{m\}$; otherwise
+$(\leftarrow, m)$ is nonempty and has a greatest element $a < m$, so
+$(a, \to)$ is open and $(a, \to) \cap S = \{m\}$. Conversely, if $S$ has no
+greatest element, every open ray $(a, \to)$ meeting $S$ at $s$ also contains
+any $s' \in S$ with $s' > s$, so $S$ has no isolated point.
+
+(4) If $X$ has a least element $\bot$, the only open set containing $\bot$ is
+$X$, so $X$ is compact (and hence paracompact). If $X$ has no least element,
+the open cover $\{(a, \to) : a \in X\}$ has no finite subcover. Because $X$ is
+hyperconnected, any locally finite open family must be finite (every nonempty
+open set meets all others), so a noncompact hyperconnected space is never
+paracompact.
+
+(5) If $X$ has a least element it is compact. If $X$ has no countable coinitial
+subset, then for any countable open cover $\{U_n : n \in \N\}$ not containing
+$X$, each $U_n$ misses some $a_n \in X$; since $\{a_n : n \in \N\}$ is not
+coinitial, some $b \in X$ lies strictly below every $a_n$, so $b \notin \bigcup
+U_n$, a contradiction. Thus every countable open cover already contains $X$,
+making $X$ countably compact and hence countably metacompact. Conversely, if
+$X$ has no least element and has a countable coinitial subset, we may extract a
+strictly decreasing coinitial sequence $x_0 > x_1 > x_2 > \cdots$. Then
+$\{(x_n, \to) : n \in \N\}$ is a countable open cover of $X$. Suppose
+$\mathcal{V}$ is an open refinement. For each $n \ge 1$, pick
+$V_n \in \mathcal{V}$ with $x_n \in V_n$. Because each $V \in \mathcal{V}$ lies
+inside some $(x_k, \to)$, no single $V \in \mathcal{V}$ contains all $x_n$, so
+$\{V_n : n \ge 1\}$ contains infinitely many distinct sets. Yet every $V_n$ is
+an upper set containing $x_n < x_0$, so $x_0 \in V_n$ for all $n \ge 1$,
+refuting point-finiteness.
+
+(6) If every compact subset of $X$ is countable (in particular if $X$ itself is
+countable), then for any continuous $\gamma \colon \I \to X$, the compact image
+$\gamma(\I)$ is countable, so $\gamma$ cannot be injective (since
+$\card{\I} = \cont$). For local arc connectedness, choose $x < y$ in $X$ (since $\card{X} \ge 2$); every open neighbourhood $U$ of $x$ contains both $x$ and $y$, so any arc in $U$ joining $x$ to $y$ would have compact image of cardinality $\cont$ inside $X$, a contradiction. If $X \subseteq \R$ is a
+nondegenerate interval, then the right-order topology is coarser than the
+Euclidean topology and every open set $U \subseteq X$ is an upper set and hence
+convex; thus the straight line segment $\gamma(t) = (1 - t)x + ty$ is a
+continuous injection into $U$ for all distinct $x, y \in U$, giving arc
+connectedness and local arc connectedness.
+\end{proof}
+
+Applying Proposition~\ref{prop:right-order} to six specific linear orders
+produces six distinct profiles in our basis:
+
+\begin{example}[Right-order naturals]\spacelabel{right-order-naturals}
+Take $X = \N$ with its usual order and the right-order topology (open sets
+$\emptyset$ and $\{n, n+1, \dots\}$). It has least element $0$, is countable,
+and is not conversely well-ordered. Hence it is compact, paracompact, and
+countably metacompact, while failing arc connectedness, local arc
+connectedness, biconnectedness, and scatteredness.
+\end{example}
+
+\begin{example}[Right-order reals]\spacelabel{right-order-reals}
+Take $X = \R$ with its usual order and the right-order topology (open sets
+$\emptyset$, $\R$, and $(a, \infty)$). It is an uncountable real interval with
+no least element and a countable coinitial subset $\Z$, and is not conversely
+well-ordered. Hence it is arc-connected and locally arc-connected, while
+failing scatteredness, biconnectedness, compactness, paracompactness, and
+countable metacompactness.
+\end{example}
+
+\begin{example}[Right-order reverse naturals]\spacelabel{right-order-reverse-naturals}
+Take $X = \N$ with the reverse order $\cdots < 2 < 1 < 0$ and its right-order
+topology (equivalently, the left-order topology on $\N$, whose nonempty open
+sets are $\N$ and the finite initial segments $\{0, 1, \dots, n\}$). It is
+countable and conversely well-ordered, with no least element and a countable
+coinitial subset (all of $\N$). Hence it is scattered, while failing arc
+connectedness, local arc connectedness, biconnectedness, and all three covering
+properties.
+\end{example}
+
+\begin{example}[Three-point chain (right-order reverse well-ordered)]\spacelabel{right-order-reverse-well-ordered}
+Take the three-point chain $0 < 1 < 2$ with its right-order topology (open sets
+$\emptyset$, $\{2\}$, $\{1, 2\}$, $\{0, 1, 2\}$). It is finite (of size $3$),
+conversely well-ordered, and has least element $0$. Hence it is scattered,
+biconnected (without a dispersion point), compact, paracompact, and countably
+metacompact, while failing arc connectedness and local arc connectedness.
+\end{example}
+
+\begin{example}[Right-order unit interval]\spacelabel{right-order-unit-interval}
+Take $X = \I$ with its usual order and the right-order topology. It is a real
+interval with least element $0$ that is not conversely well-ordered. Hence it
+is arc-connected, locally arc-connected, compact, paracompact, and countably
+metacompact, while failing biconnectedness and scatteredness.
+\end{example}
+
+\begin{example}[Left ray topology on $\omega_1$]\spacelabel{left-ray-omega-one}
+Let $\omega_1$ be the first uncountable ordinal (the set of all countable
+ordinals, well-ordered by $<$). The \emph{left ray topology} on $\omega_1$ has
+as its open sets all lower sets, equivalently $\omega_1$ itself and the open
+initial segments $[0, \alpha) = \{\beta \in \omega_1 : \beta < \alpha\}$ for
+$\alpha \in \omega_1$. This is precisely the right-order topology on $\omega_1$
+with the reversed order: it has no least element (since $\omega_1$ has no
+greatest ordinal), is conversely well-ordered (since $\omega_1$ is
+well-ordered), and has no countable coinitial subset (since every countable
+subset of $\omega_1$ has a countable upper bound). By
+Proposition~\ref{prop:right-order}, it is $\Tzero$, $\Tfour$, $\Tfive$,
+connected, path-connected, locally connected, locally path-connected, strongly
+connected, scattered, and countably metacompact (in fact countably compact),
+while failing compactness, paracompactness, and biconnectedness. Moreover, any
+compact subset $K \subseteq \omega_1$ is covered by the open initial segments
+$[0, \alpha)$, hence by finitely many of them, so $K \subseteq [0, \beta)$ for
+some $\beta < \omega_1$ and $K$ is countable. By
+Proposition~\ref{prop:right-order}(6), the left ray topology on $\omega_1$ is
+neither arc-connected nor locally arc-connected.
+\end{example}
+
+\begin{example}[Real line with a lower-ray positive half]\spacelabel{mixed-ray}
+Equip $\R$ with the topology $\tau$ whose open sets are the Euclidean open
+subsets $U \subseteq \R$ satisfying
+\[
+  y \in U \text{ and } y \ge 0 \implies [0, y] \subseteq U.
+\]
+Clearly $\emptyset$ and $\R$ belong to $\tau$, and both Euclidean openness and
+the lower-ray condition on $[0, \infty)$ are preserved under arbitrary unions
+and finite intersections, so $\tau$ is a topology on $\R$. The open negative
+half-line $(-\infty, 0)$ inherits its usual Euclidean topology, whereas every
+$\tau$-open neighbourhood of a point $y \ge 0$ contains $[0, y]$ together with
+a Euclidean neighbourhood of $[0, y]$. We verify its full profile:
+\begin{enumerate}
+  \item \emph{$\Tzero$, closed point, and failure of $\Tone$.} For any $x < y$
+        in $\R$, the interval $(-\infty, y)$ is $\tau$-open and contains $x$
+        while missing $y$, so $(\R, \tau)$ is $\Tzero$. The complement
+        $\R \setminus \{-1\}$ is Euclidean open and contains $[0, \infty)$, so
+        $\{-1\}$ is a closed singleton. However, every $\tau$-open
+        neighbourhood of $1$ contains $[0, 1]$ and hence $0$, so
+        $1 \in \cl{\{0\}}^\tau$, refuting $\Tone$ (and therefore $\Rzero$,
+        $\Ttwo$--$\FH$, $\Tthree$, $\Tthreehalf$, $\Tsix$, and metrizability).
+  \item \emph{Completely normal ($\Tfive$, hence $\Tfour$).} Let $A, B
+        \subseteq \R$ be $\tau$-separated, i.e., $\cl{A}^\tau \cap B =
+        A \cap \cl{B}^\tau = \emptyset$. Because $\tau$ is coarser than the
+        Euclidean topology, $A$ and $B$ are also Euclidean separated. If both
+        $A$ and $B$ lie in $(-\infty, 0)$, choose disjoint Euclidean open
+        neighbourhoods $U \supseteq A$ and $V \supseteq B$ (since the
+        Euclidean line is completely normal); then $U \cap (-\infty, 0)$ and
+        $V \cap (-\infty, 0)$ are disjoint $\tau$-open neighbourhoods of $A$
+        and $B$. Otherwise, interchanging $A$ and $B$ if necessary, fix
+        $a \in A$ with $a \ge 0$. No $b \in B$ can satisfy $b \ge 0$, because
+        every $\tau$-open neighbourhood of $\max(a, b)$ contains $\min(a, b)$,
+        putting $\max(a, b)$ in the $\tau$-closure of $\{\min(a, b)\}$ and
+        contradicting $\tau$-separation of $A$ and $B$. Moreover, $0$ cannot
+        belong to the Euclidean closure $\cl{B}^{\mathrm{Euc}}$: every
+        $\tau$-open neighbourhood of $a$ contains $0$ and is Euclidean open,
+        hence contains a Euclidean neighbourhood of $0$ and would therefore
+        meet $B$, placing $a \in \cl{B}^\tau \cap A$, impossible. Since
+        $B \subseteq (-\infty, 0)$ and $0 \notin \cl{B}^{\mathrm{Euc}}$, we
+        have $\cl{B}^{\mathrm{Euc}} \cap [0, \infty) = \emptyset$, while
+        $\cl{A \cup [0, \infty)}^{\mathrm{Euc}} \cap B =
+        (\cl{A}^{\mathrm{Euc}} \cup [0, \infty)) \cap B = \emptyset$. Thus
+        $A \cup [0, \infty)$ and $B$ are Euclidean separated. Choosing disjoint
+        Euclidean open sets $U \supseteq A \cup [0, \infty)$ and
+        $V \supseteq B$, the set $U$ contains all of $[0, \infty)$ while $V$
+        misses $[0, \infty)$, so both $U$ and $V$ are $\tau$-open.
+  \item \emph{Arc-connected and locally arc-connected.} Because the identity
+        map from the Euclidean real line to $(\R, \tau)$ is continuous and
+        bijective, straight line segments remain continuous injective paths,
+        giving arc connectedness (hence path connectedness and connectedness).
+        For local arc connectedness (hence local path connectedness and local
+        connectedness), let $U$ be a $\tau$-open neighbourhood of $x \in \R$,
+        and let $V$ be the Euclidean connected component of $x$ in $U$. Then
+        $V$ is a Euclidean open interval containing $x$. If $y \ge 0$ lies in
+        $V$, then the Euclidean connected set $[0, y] \subseteq U$ meets $V$ at
+        $y$, so $[0, y] \subseteq V$; hence $V$ is $\tau$-open, and straight
+        segments inside the interval $V$ join any two distinct points of $V$ by
+        arcs in $V$.
+  \item \emph{Failure of countable metacompactness.} The bounded initial
+        intervals $(-\infty, n)$ ($n \in \N$) form a countable $\tau$-open
+        cover of $\R$. Let $\mathcal{V}$ be any $\tau$-open refinement covering
+        $\R$. Each $V \in \mathcal{V}$ lies inside some $(-\infty, n)$ and is
+        therefore bounded above, so finitely many members of $\mathcal{V}$
+        cannot cover $[0, \infty)$; yet every $V \in \mathcal{V}$ meeting
+        $[0, \infty)$ must contain $0$ by the lower-ray condition. Hence
+        infinitely many distinct members of $\mathcal{V}$ contain $0$,
+        contradicting point-finiteness. Thus $(\R, \tau)$ is not countably
+        metacompact (and hence neither compact nor paracompact).
+  \item \emph{Remaining failures.} The map $f(x) = \min(x, 0)$ is continuous
+        into $\R$ (for $c < 0$, $f^{-1}((-\infty, c)) = (-\infty, c)$ and
+        $f^{-1}((c, \infty)) = (c, \infty)$ are $\tau$-open; for $c \ge 0$,
+        $f^{-1}((-\infty, c))$ is $(-\infty, 0)$ when $c = 0$ and $\R$ when
+        $c > 0$, while $f^{-1}((c, \infty)) = \emptyset$) and nonconstant,
+        so $(\R, \tau)$ is not strongly connected (hence not ultraconnected).
+        The partition into $(-\infty, -1]$ and $(-1, \infty)$ refutes
+        biconnectedness (and the existence of a dispersion point), and because
+        nonempty $\tau$-open sets are Euclidean open, $(\R, \tau)$ has no
+        isolated points and is not scattered (nor totally path-disconnected).
+\end{enumerate}
+Together with the operator calculus of Chapter~6, this single elementary $\ZFC$
+space eliminates eighteen formerly $\Diam$-dependent truth assignments in
+Regime~R5 (non-$\Tone$, non-strongly-connected, completely normal spaces
+failing countable metacompactness).
+\end{example}
+
+\subsection{The Three Classical Interval Topologies}
+
+Steen and Seebach~\cite[Examples~52--54, pp.~76--77]{steen-seebach-2e}
+introduced three companion interval topologies that fine-tune separation,
+arc connectedness, and countable metacompactness outside the right-order
+family.
+
+\begin{example}[Countable nested interval model]\spacelabel{nested-interval}
+Let $N$ be the natural numbers with the right-order reverse-naturals topology
+(open sets $\emptyset$, $\N$, and $\{0, 1, \dots, n\}$), and let $Y = \{0, 1\}$
+be the two-point indiscrete space. The \emph{countable nested interval model}
+is the product $X = N \times Y$, whose nonempty open sets are $X$ and the
+nested chain $\{0, 1, \dots, n\} \times Y$ ($n \in \N$). (It is the countable
+analogue of Steen and Seebach's nested interval topology on $(0, 1)$ with open
+sets $(0, 1 - 1/n)$.) Because the open sets form a chain, $X$ is $\Tfour$,
+$\Tfive$, connected, path-connected, locally connected, locally path-connected,
+and strongly connected. Doubling each point breaks $\Tzero$ (and hence $\Tone$
+through $\FH$, $\Tthree$, $\Tthreehalf$, $\Tsix$, and scatteredness, as each
+$\{n\} \times Y$ is indiscrete); countability breaks arc connectedness and
+local arc connectedness; and the open cover $\{\{0, \dots, n\} \times Y :
+n \in \N\}$ has no point-finite refinement by the same argument as in
+Proposition~\ref{prop:right-order}(5), refuting countable metacompactness,
+compactness, and paracompactness.
+\end{example}
+
+\begin{example}[Overlapping interval topology]\spacelabel{overlapping-interval}
+On $X = [-1, 1]$, the \emph{overlapping interval topology}
+(\cite[Example~53, p.~77]{steen-seebach-2e}) is generated by the intervals
+$[-1, b)$ for $b > 0$ and $(a, 1]$ for $a < 0$. Because every generating set
+contains $0$ and is an interval containing $0$, every nonempty open set is a
+convex interval containing $0$. Thus $X$ is hyperconnected (hence connected and
+strongly connected), and its topology is coarser than the Euclidean topology on
+$[-1, 1]$: consequently $X$ is compact, paracompact, and countably
+metacompact, and Euclidean line segments inside every nonempty open set witness
+arc connectedness and local arc connectedness (hence also path connectedness,
+local connectedness, and local path connectedness, while refuting
+biconnectedness and scatteredness). Distinct points $x < y$ are separated by
+$[-1, y)$ if $y > 0$ or $(x, 1]$ if $x < 0$, so $X$ is $\Tzero$. However, $X$
+is not $\Tone$ (every open set contains $0$, so $1 \in \cl{\{0\}}$), hence not
+$\Tthree$ or $\Tsix$. Finally, $X$ is \emph{not normal} ($\Tfour$): the sets
+$\{-1\} = X \setminus (-1, 1]$ and $\{1\} = X \setminus [-1, 1)$ are disjoint
+closed singletons, yet every two nonempty open sets intersect at $0$.
+\end{example}
+
+\begin{example}[Interlocking interval topology]\spacelabel{interlocking-interval}
+Let $X = (0, \infty) \setminus \Z$ be the set of positive non-integer reals,
+and for each $n \ge 1$ define
+\[
+  S_n = (0, 1/n) \cup (n, n + 1) \subseteq X.
+\]
+The \emph{interlocking interval topology}
+(\cite[Example~54, p.~77]{steen-seebach-2e}) is generated by the family
+$\{S_n : n \ge 1\}$. Since $S_m \cap S_n = (0, 1/n)$ for $1 \le m < n$, the open sets
+are $\emptyset$, $X$, and unions of sets $S_n$ ($n \ge 1$) and $(0, 1/n)$ ($n \ge 2$). Every point of
+$X$ lies in only finitely many $S_n$, so $X$ is Alexandrov: for $x \in (n, n+1)$
+the smallest open neighbourhood is $U_x = S_n$; for $x \in [1/2, 1)$ it is
+$U_x = S_1$; and for $x \in (0, 1/2)$ it is $U_x = (0, 1/m)$, where $m \ge 2$ is
+maximal with $x < 1/m$.
+
+Points inside $(n, n+1)$ share the same smallest neighbourhood $S_n$, so $X$ is
+\emph{not $\Tzero$} (and fails $\Tone$--$\FH$ and metrizability). Every
+nonempty open set contains some $(0, 1/m)$, so $X$ is hyperconnected (hence
+connected and strongly connected), yet the disjoint closed sets
+$\cl{\{3/2\}} = [1/2, 2) \setminus \{1\}$ and $\cl{\{5/2\}} = (2, 3)$
+have no disjoint open neighbourhoods, refuting $\Tfour$ (and $\Tfive$, $\Tsix$,
+$\Tthree$, $\Tthreehalf$). To see that $X$ is \emph{locally arc-connected} (and
+hence arc-connected, path-connected, locally connected, and locally
+path-connected, while not biconnected or scattered), let $U \subseteq X$ be
+open and $x, y \in U$ be distinct; their smallest neighbourhoods $U_x, U_y
+\subseteq U$ both contain some common interval $(0, 1/m)$. Pick $c = \min(1/m, x, y) > 0$, and define $\gamma \colon \I \to U$ by
+$\gamma(0) = x$, $\gamma(1) = y$, and $\gamma(t) = ct$ for $t \in (0, 1)$. Then
+$\gamma$ is injective, with $\gamma((0, 1)) = (0, c) \subseteq (0, 1/m) \setminus
+\{x, y\}$. For any open set $V \subseteq X$, the intersection $V \cap (0, c)$
+is either empty or an initial interval $(0, r)$ with $r \le c$, so its
+preimage under $\gamma|_{(0,1)}$ is open in $(0, 1)$. Moreover, if $x \in V$
+then $U_x \subseteq V$ and hence $(0, c) \subseteq (0, 1/m) \subseteq V$, so
+$[0, 1) \subseteq \gamma^{-1}(V)$; symmetrically, if $y \in V$ then
+$(0, 1] \subseteq \gamma^{-1}(V)$. Thus $\gamma$ is continuous and injective.
+
+Finally, the cover $\{S_n : n \ge 1\}$ has no finite subcover (so $X$ is not
+compact, and being hyperconnected it is not paracompact), yet $X$ \emph{is
+countably metacompact} (indeed metacompact): given any open cover $\mathcal{U}$
+of $X$, for each $n \ge 1$ choose $U_n \in \mathcal{U}$ containing
+$n + \tfrac{1}{2}$; since $S_n$ is the smallest open neighbourhood of
+$n + \tfrac{1}{2}$, we have $S_n \subseteq U_n$. Thus $\{S_n : n \ge 1\}$ is a
+point-finite open refinement of $\mathcal{U}$, since each point of $(n, n+1)$
+lies only in $S_n$ and each $x \in (0, 1)$ lies only in $S_k$ for $k < 1/x$.
+\end{example}
+
+% ============================================================================
+\section{Euclidean, Metric, and Planar Spaces}
+\label{sec:elem-metric}
+% ============================================================================
+
+Every metrizable space satisfies all ten separation axioms $\Tzero$--$\Tsix$
+and all three covering properties except possibly compactness (by Stone's
+theorem, every metrizable space is paracompact and hence countably
+metacompact; see~\cite[Theorem~20.9]{willard}). The eight metrizable spaces
+below populate the core metric regimes of connectedness, local connectedness,
+total path-disconnectedness, total disconnectedness, completeness, and
+compactness; alongside Bernstein's connected set we also construct its
+non-metrizable perfectly normal quotient (the collapsed Bernstein set), and
+we close the chapter with the integer broom, a non-$\Tone$
+polar-coordinate planar space that combines right-order geometry with a
+convergent sequence.
+
+\subsection{Standard Metric Benchmarks}
+
+\begin{example}[Unit interval]\spacelabel{unit-interval}
+The \emph{unit interval} $\I = [0, 1]$ with the Euclidean metric
+$d(s, t) = |s - t|$ (\cite[Example~28]{steen-seebach-2e}) is compact,
+completely metrizable, connected, path-connected, arc-connected, locally
+connected, locally path-connected, and locally arc-connected, with all ten
+separation axioms and all three covering properties. It fails biconnectedness
+(partition $\I$ into $[0, \tfrac{1}{2}]$ and $(\tfrac{1}{2}, 1]$), strong
+connectedness (the identity map $\I \to \R$ is nonconstant), and all six
+disconnectedness properties.
+\end{example}
+
+\begin{example}[Real line]\spacelabel{real-line}
+The \emph{real line} $\R$ with the Euclidean metric $d(x, y) = |x - y|$ shares
+every study property of $\I$ except compactness (the cover
+$\{(-n, n) : n \ge 1\}$ has no finite subcover).
+\end{example}
+
+\begin{example}[Rational numbers]\spacelabel{rationals}
+The \emph{rational numbers} $\Q$ with the Euclidean subspace metric
+(\cite[Example~30]{steen-seebach-2e}) is metrizable (hence $\Tzero$--$\Tsix$,
+paracompact, countably metacompact) and zero-dimensional (the clopen intervals
+$(a, b) \cap \Q$ with irrational endpoints $a < b$ form a base), hence totally
+separated, totally disconnected, and totally path-disconnected. It has no
+isolated points (not scattered, not discrete) and is not compact (not closed in
+$\R$). Crucially, $\Q$ is \emph{not completely metrizable}: each singleton
+$\{q\}$ is closed and nowhere dense in $\Q$, so $\Q = \bigcup_{q \in \Q} \{q\}$
+is meagre in itself, violating the Baire Category Theorem for complete metric
+spaces.
+\end{example}
+
+\begin{example}[Cantor set]\spacelabel{cantor-set}
+The \emph{Cantor set} $\Cset = \{0, 1\}^{\N}$ is the countable product of the
+discrete space $\{0, 1\}$ (homeomorphic to the middle-thirds Cantor subset of
+$\I$ via $(x_n) \mapsto \sum_{n=0}^{\infty} 2 x_n 3^{-(n+1)}$). By Tychonoff's
+theorem $\Cset$ is compact, and the ultrametric
+$d(x, y) = 2^{-\min\{n : x_n \neq y_n\}}$ (for $x \neq y$) is complete and
+induces the product topology, whose cylinder sets
+$N_s = \{x \in \Cset : x_k = s_k \text{ for } k < n\}$ form a base of clopen
+sets. Thus $\Cset$ is compact, completely metrizable, zero-dimensional, totally
+separated, totally disconnected, and totally path-disconnected, with no
+isolated points (hence not scattered or discrete) and no connectedness
+properties.
+\end{example}
+
+\begin{example}[Baire space]\spacelabel{baire-space}
+The \emph{Baire space} $\N^{\N}$ is the countable product of the discrete space
+$\N$ (homeomorphic to the space of irrational numbers;
+see~\cite[Exercise~4.3.G, p.~279]{engelking} and~\cite[24K]{willard}). The
+same ultrametric $d(f, g) = 2^{-\min\{n : f(n) \neq g(n)\}}$ is complete and
+has clopen cylinder balls, so $\N^{\N}$ shares every study property of $\Cset$
+except compactness (the open cover $\{f : f(0) = n\}$, $n \in \N$, has no
+finite subcover).
+\end{example}
+
+\subsection{Connected Metric Counterexamples}
+
+Three planar subspaces---together with a non-metrizable quotient of
+Bernstein's connected set---realise the key combinations of connectedness,
+local connectedness, arc connectedness, total path-disconnectedness,
+paracompactness, compactness, and complete metrizability beyond $\I$ and $\R$.
+
+\begin{example}[Warsaw circle]\spacelabel{warsaw-circle}
+Let $G = \{(x, \sin(1/x)) : 0 < x \le 1\}$ be the graph of $\sin(1/x)$ and let
+$A$ be the polygonal arc formed by the three closed segments
+\[
+  \{0\} \times [-2, 1],\qquad [0, 1] \times \{-2\},\qquad
+  \{1\} \times [-2, \sin 1].
+\]
+The \emph{Warsaw circle} is the planar subspace $W = G \cup A \subseteq \R^2$.
+Because $G \cup (\{0\} \times [-1, 1])$ is the closed topologist's sine curve
+(closed and bounded in $\R^2$, hence compact) and $A$ is a finite union of
+compact segments, $W$ is compact and closed in $\R^2$, hence completely
+metrizable (and $\Tzero$--$\Tsix$, paracompact, countably metacompact).
+
+The space $W$ is \emph{arc-connected} (hence path-connected and connected):
+$G$ is homeomorphic to $(0, 1]$ via first-coordinate projection, $A$ is an arc
+from $(0, 1)$ to $(1, \sin 1)$, and $G \cap A = \{(1, \sin 1)\}$; thus any two
+distinct points of $W$ are joined by an arc inside $G$, inside $A$, or passing
+through $(1, \sin 1)$. However, $W$ is \emph{not locally connected} (hence not
+locally path-connected or locally arc-connected): consider the open
+neighbourhood $U = \{(x, y) \in W : x < \tfrac{1}{2},\ |y| < \tfrac{1}{2}\}$
+of the origin $p = (0, 0)$. Every point of $U$ lies either on the vertical
+segment $L_0 = \{0\} \times (-\tfrac{1}{2}, \tfrac{1}{2})$ or on one of the
+infinitely many pairwise disjoint open arcs $G \cap U$ crossing the strip
+$|y| < \tfrac{1}{2}$ at $x \approx 1/(k\pi)$. Any neighbourhood $N \subseteq U$
+of $p$ contains some Euclidean ball $B(p, \varepsilon) \cap W$ and hence meets
+infinitely many of these disjoint arcs; picking one arc component
+$J \subseteq G \cap U$ meeting $N$ (with endpoints on $|y| = \tfrac{1}{2}$,
+bounded away from $L_0$ in $x$-coordinate) yields a clopen separation of $N$
+into $N \cap J$ and $N \setminus J$. Thus $p$ has no connected neighbourhood
+inside $U$.
+\end{example}
+
+\begin{example}[Bernstein's connected set]\spacelabel{bernstein-connected-set}
+We construct a planar subspace $A \subseteq \R^2$ that is metrizable,
+connected, and \emph{locally connected}, yet \emph{totally path-disconnected}
+and \emph{not completely metrizable} (using Bernstein's transfinite diagonal
+method~\cite{bernstein-1908}). Let $C \subseteq \I$ be the middle-thirds Cantor
+set, and define
+\[
+  M = \bigcup_{\substack{p, q \in \Q \\ p < q}} \bigl(p + (q - p)C\bigr),
+  \qquad D = (M \times \R) \cup (\R \times M).
+\]
+Notice first two properties of $D$:
+\begin{itemize}
+  \item $D$ is \emph{meagre} in $\R^2$: each scaled Cantor copy $p + (q-p)C$ is
+        closed and nowhere dense in $\R$, so each $(p + (q-p)C) \times \R$ and
+        $\R \times (p + (q-p)C)$ is closed and nowhere dense in $\R^2$, and $D$
+        is a countable union of these sets.
+  \item $D$ meets every nondegenerate closed connected subset $K \subseteq \R^2$
+        in $\cont$ points: since $K$ has at least two points, its projection
+        onto either the $x$-axis or the $y$-axis is a nondegenerate interval,
+        hence contains a rational interval $[p, q]$ with $p < q$, and therefore
+        contains the Cantor set $p + (q - p)C$ of cardinality $\cont$; for each
+        point of $p + (q - p)C$, the corresponding vertical or horizontal line
+        meets $K$ in a point of $D$.
+\end{itemize}
+Because $\R^2$ is second countable, it has at most $2^{\aleph_0} = \cont$
+closed subsets, while the vertical lines $\{r\} \times \R$ give $\cont$
+nondegenerate closed connected sets. Enumerate all nondegenerate closed
+connected subsets of $\R^2$ as $(K_\alpha)_{\alpha < \cont}$. By transfinite
+recursion over $\alpha < \cont$, since $\card{K_\alpha \cap D} = \cont$ while
+$\card{\{a_\beta, b_\beta : \beta < \alpha\}} < \cont$, we choose two distinct
+points
+\[
+  a_\alpha, b_\alpha \in (K_\alpha \cap D) \setminus \{a_\beta, b_\beta : \beta < \alpha\}.
+\]
+Set $A = \{a_\alpha : \alpha < \cont\} \subseteq D$, with the Euclidean
+subspace topology. By construction, both $A$ and $\R^2 \setminus A$ (which
+contains all $b_\alpha$) intersect every nondegenerate closed connected subset
+of $\R^2$. We verify the key properties of $A$:
+\begin{enumerate}
+  \item \emph{Dense and totally path-disconnected.} Every nonempty open ball in
+        $\R^2$ contains a closed line segment (a nondegenerate closed connected
+        set) and therefore meets $A$, so $A$ is dense in $\R^2$. If
+        $\gamma \colon \I \to A$ is any continuous path, its image $\gamma(\I)$
+        is compact (hence closed) and connected in $\R^2$. If $\gamma(\I)$ had
+        at least two points, it would intersect $\R^2 \setminus A$,
+        contradicting $\gamma(\I) \subseteq A$. Hence every path in $A$ is
+        constant.
+  \item \emph{Connected and locally connected.} We prove that $A \cap O$ is
+        connected for every nonempty open convex set $O \subseteq \R^2$ (taking
+        $O = \R^2$ gives connectedness, and open Euclidean balls give a base of
+        connected open neighbourhoods). Suppose $A \cap O$ is covered by two
+        open sets $U, V \subseteq O$ whose traces on $A \cap O$ are disjoint
+        and nonempty. Since $A$ is dense in $\R^2$, the open set $U \cap V$ is
+        empty. Pick $x \in A \cap U$ and $y \in A \cap V$. By convexity of $O$
+        and compactness of the segment $[x, y] \subseteq O$, choose a closed
+        rectangle $R \subseteq O$ with $[x, y]$ as its axis and short end edges
+        $E_0 \subseteq U$ and $E_1 \subseteq V$. Consider the compact set
+        $F = R \setminus (U \cup V)$, which separates $E_0$ from $E_1$ in $R$.
+        By Janiszewski's / Zoretti's plane separation theorem (if no connected
+        component of $F$ met both long sides of $R$, then the clopen partition
+        of the compact set $F$ would produce a polygonal path in
+        $R \setminus F = R \cap (U \cup V)$ joining $E_0$ to $E_1$, impossible
+        as $U$ and $V$ are disjoint open sets), some connected component $K$ of
+        $F$ joins the two opposite long sides of $R$. Then $K$ is a
+        nondegenerate closed connected subset of $\R^2$ contained in
+        $O \setminus (U \cup V)$, so $K$ misses $A \cap O$ and hence misses
+        $A$, contradicting our construction.
+  \item \emph{Not completely metrizable.} Because $A$ is dense in $\R^2$, every
+        closed nowhere dense subset of $\R^2$ intersects $A$ in a closed
+        nowhere dense subset of $A$. Since $A \subseteq D$ and $D$ is meagre in
+        $\R^2$, $A$ is meagre in itself, so by the Baire Category Theorem $A$
+        admits no compatible complete metric.
+\end{enumerate}
+Thus $A$ is metrizable ($\Tzero$--$\Tsix$, paracompact, countably metacompact),
+connected, locally connected, and totally path-disconnected, while failing
+path connectedness, arc connectedness, local path connectedness, local arc
+connectedness, biconnectedness (locally connected biconnected spaces are
+strongly connected, whereas $A$ embeds in $\R^2$), total disconnectedness,
+compactness, and complete metrizability.
+\end{example}
+
+\begin{example}[Collapsed Bernstein set]\spacelabel{collapsed-bernstein-set}
+Let $A \subseteq \R^2$ be Bernstein's connected set
+(Example~\ref{sp:bernstein-connected-set}). We first show that $A$ is \emph{not
+$\sigma$-compact}. Every compact subset $K \subseteq A$ is totally
+disconnected: if $C \subseteq K$ were connected with at least two points, then
+its closure $\cl{C}^{\R^2} = \cl{C}^K \subseteq K \subseteq A$ would be a
+nondegenerate closed connected subset of $\R^2$ missing $\R^2 \setminus A$,
+contradicting the Bernstein construction. Suppose $A = \bigcup_{n \in \N} K_n$
+with each $K_n$ compact. In the complete metric space $C_b(A)$ of bounded
+continuous real-valued functions on $A$ with the uniform norm
+$\|f\|_\infty = \sup_{x \in A} |f(x)|$, put
+$G_n = \{f \in C_b(A) : 0 \notin f(K_n)\}$. Each $G_n$ is open in $C_b(A)$
+(since $|f|$ attains a positive minimum on compact $K_n$). Each $G_n$ is also
+dense in $C_b(A)$: given $f \in C_b(A)$ and $\varepsilon > 0$, set
+$d = \varepsilon/2$, $F = \{x \in A : f(x) \le -d/2\}$, and
+$H = \{x \in A : f(x) \ge d/2\}$. Because $K_n$ is compact, Hausdorff, and
+totally disconnected, it is zero-dimensional, so compactness yields a clopen
+subset $C \subseteq K_n$ containing $F \cap K_n$ and missing $H \cap K_n$.
+Then $F \cup C$ and $H \cup (K_n \setminus C)$ are disjoint closed subsets of
+the normal space $A$, so Urysohn's lemma supplies a continuous
+$u \colon A \to \I$ equal to $0$ on $F \cup C$ and $1$ on
+$H \cup (K_n \setminus C)$; setting $g = f + d(2u - 1)$ gives
+$\|g - f\|_\infty \le d < \varepsilon$ with $g < -d/2 < 0$ on $C$ and
+$g > d/2 > 0$ on $K_n \setminus C$, so $g \in G_n$. By the Baire Category
+Theorem, $\bigcap_{n \in \N} G_n$ is dense in $C_b(A)$. Picking distinct
+points $x_0, x_1 \in A$ (say on $\{0\} \times \R$ and $\{1\} \times \R$) and
+$f_0 \in C_b(A)$ with $f_0(x_0) = -\tfrac{1}{2}$ and $f_0(x_1) = \tfrac{1}{2}$,
+any $h \in \bigcap_{n \in \N} G_n$ with $\|h - f_0\|_\infty < \tfrac{1}{4}$
+takes both negative and positive values on $A$ without vanishing anywhere on
+$A$, contradicting connectedness of $A$.
+
+Because $A$ is second countable (hence Lindel\"of) and not $\sigma$-compact
+(in particular not compact), $A$ is not countably compact, and therefore
+contains an infinite closed discrete subset. Fix a countably infinite closed
+discrete subset $D \subseteq A$. The \emph{collapsed Bernstein set} is the
+quotient space $Y = A / D$ obtained by identifying all points of $D$ to a
+single point $p_*$, equipped with the quotient topology and quotient map
+$q \colon A \to Y$. We verify its complete profile:
+\begin{enumerate}
+  \item \emph{$\Tone$ and perfectly normal ($\Tsix$, hence $\Tzero$--$\Tsix$).}
+        Because $D$ is closed in $A$, the saturation $q^{-1}(q(F))$ of any
+        closed subset $F \subseteq A$ is either $F$ or $F \cup D$, hence
+        closed; thus $q$ is a closed continuous surjection. Every fibre of $q$
+        is closed, so $Y$ is $\Tone$. Given disjoint closed sets $K_1, K_2
+        \subseteq Y$, separate their disjoint closed preimages in the normal
+        space $A$ by disjoint open sets $U_1, U_2 \subseteq A$; then
+        $Y \setminus q(A \setminus U_1)$ and $Y \setminus q(A \setminus U_2)$
+        are disjoint open neighbourhoods of $K_1$ and $K_2$ in $Y$, proving
+        normality ($\Tfour$). Moreover, every closed $F \subseteq Y$ is
+        $G_\delta$: in the metrizable space $A$, write $q^{-1}(F) =
+        \bigcap_{n \in \N} U_n$ with each $U_n \subseteq A$ open (replacing
+        $U_n$ by $U_n \setminus D$ when $p_* \notin F$); then the sets
+        $W_n = Y \setminus q(A \setminus U_n)$ are open in $Y$ with
+        $F = \bigcap_{n \in \N} W_n$. Thus $Y$ is perfectly normal ($\Tsix$).
+  \item \emph{Paracompact (hence countably metacompact).} Because $A$ is second
+        countable, it is Lindel\"of, so its continuous image $Y = q(A)$ is
+        Lindel\"of. Since $Y$ is $\Tsix$ and $\Tone$, it is regular, and every
+        regular Lindel\"of space is paracompact.
+  \item \emph{Non-compact.} Suppose $Y$ were compact. Since $A$ is metrizable,
+        the open complement $A \setminus D$ is an $F_\sigma$ set in $A$: write
+        $A \setminus D = \bigcup_{n \in \N} F_n$ with each $F_n$ closed in $A$
+        and disjoint from $D$. Each image $q(F_n)$ has saturated preimage
+        $F_n$, so $q(F_n)$ is closed in $Y$ and therefore compact. Because $q$
+        restricts to an open embedding of $A \setminus D$ onto
+        $Y \setminus \{p_*\}$, each $F_n$ is compact in $A$. Covering $D$ by
+        its countably many singletons then writes
+        $A = D \cup \bigcup_{n \in \N} F_n$ as a $\sigma$-compact space,
+        contradicting that $A$ is not $\sigma$-compact.
+  \item \emph{Connected and locally connected.} Connectedness passes from $A$
+        to its continuous image $Y$. Local connectedness passes to every
+        quotient: for any open $U \subseteq Y$ and any connected component $C$
+        of $U$, each connected component $K$ of the open set $q^{-1}(U)$
+        meeting $q^{-1}(C)$ has connected image $q(K) \subseteq U$ meeting $C$,
+        whence $q(K) \subseteq C$ and $K \subseteq q^{-1}(C)$; thus $q^{-1}(C)$
+        is a union of open components in the locally connected space $A$, so
+        $C$ is open in $Y$.
+  \item \emph{Totally path-disconnected.} Let $\gamma \colon \I \to Y$ be a
+        continuous path. If $\gamma(\I) = \{p_*\}$, then $\gamma$ is constant.
+        Otherwise pick $t_0 \in \I$ with $y_0 = \gamma(t_0) \in
+        Y \setminus \{p_*\}$, and put $E = \gamma^{-1}(\{y_0\})$. Since $Y$ is
+        $\Tone$, $E$ is closed in $\I$. For any $t \in E$, openness of
+        $Y \setminus \{p_*\}$ gives an interval neighbourhood $J$ of $t$ in
+        $\I$ with $\gamma(J) \subseteq Y \setminus \{p_*\}$; composing with the
+        homeomorphism $(q|_{A \setminus D})^{-1}$ produces a continuous path in
+        the totally path-disconnected space $A$, which is constant, so
+        $J \subseteq E$. Hence $E$ is nonempty and clopen in $\I$, forcing
+        $E = \I$ and $\gamma$ constant. Consequently $Y$ is neither
+        path-connected nor locally path-connected.
+  \item \emph{Non-metrizable (not first countable).} Because $A$ is connected,
+        $\Tone$, and nontrivial, it has no isolated points; since $D$ is
+        discrete, $\Int_A(D) = \emptyset$. Enumerate $D = \{d_n : n \in \N\}$
+        and choose pairwise disjoint open balls $B_n$ about $d_n$ in $A$ of
+        radius $< \min((n + 1)^{-1}, \tfrac{1}{2}\dist(d_n, D \setminus
+        \{d_n\}))$. If $\{W_n : n \in \N\}$ were a countable neighbourhood base
+        at $p_*$ in $Y$, choosing $a_n \in (q^{-1}(W_n) \cap B_n) \setminus
+        \{d_n\}$ yields a set $F = \{a_n : n \in \N\}$ disjoint from $D$ with
+        no cluster point in $A$ (any cluster point of $(a_n)$ would also be a
+        cluster point of $(d_n)$, contradicting that $D$ is closed discrete).
+        Hence $F$ is closed in $A$, and $Y \setminus q(F)$ is an open
+        neighbourhood of $p_*$ containing no $W_n$, refuting first countability
+        and therefore metrizability. Finally, being $\Tsix$, Hausdorff, and
+        locally connected, $Y$ is neither strongly connected nor biconnected.
+\end{enumerate}
+This $\ZFC$ space is $\Tsix$, paracompact, non-compact, connected, locally
+connected, totally path-disconnected, and non-metrizable, completely
+eliminating the non-compact Souslin line from the thirty-property
+classification.
+\end{example}
+
+\begin{example}[Pseudo-arc]\spacelabel{pseudo-arc}
+A \emph{continuum} is a nonempty compact connected Hausdorff space; it is
+\emph{nondegenerate} if it has at least two points, \emph{indecomposable} if it
+cannot be written as the union of two proper subcontinua, and
+\emph{hereditarily indecomposable} if every subcontinuum is indecomposable. A
+metric continuum is \emph{chainable} (or \emph{arc-like}) if for every
+$\varepsilon > 0$ it admits a finite open cover $(U_0, \dots, U_m)$ of mesh
+(maximum link diameter) less than $\varepsilon$ such that
+$U_i \cap U_j \neq \emptyset$ if and only if $|i - j| \le 1$. The
+\emph{pseudo-arc} $P$ is a nondegenerate, chainable, hereditarily
+indecomposable metric continuum (unique up to homeomorphism; constructed by
+Knaster, Moise~\cite{moise-1948}, and Bing~\cite{bing-1948-pseudoarc,
+bing-1951-continua}; see also~\cite[1.23 and 12.8--12.11]{nadler-continuum-theory}
+and~\cite[Example~130, pp.~147--148]{steen-seebach-2e}).
+
+Concretely, equipping $\R^2$ with the maximum metric, one constructs
+recursively a sequence of open chains $C_n = (U_{n,0}, \dots, U_{n,m_n})$ from
+$(0, 0) \in U_{n,0}$ to $(1, 0) \in U_{n,m_n}$ such that:
+\begin{itemize}
+  \item $C_{n+1}$ \emph{closure-refines} $C_n$ (every link closure
+        $\cl{U_{n+1, j}}$ lies inside some link of $C_n$), and
+        $\operatorname{mesh}(C_n) < 1/(n+1)$;
+  \item $C_{n+1}$ is \emph{crooked} in $C_n$ to scale $\rho_n = 1/(n+2)$:
+        whenever $i \le j$, there exist indices $i \le k \le l \le j$ such that
+        every point of $U_{n+1, k}$ lies within distance $\rho_n$ of every
+        point of $U_{n+1, j}$, and every point of $U_{n+1, l}$ lies within
+        distance $\rho_n$ of every point of $U_{n+1, i}$.
+\end{itemize}
+One sets $P = \bigcap_{n=0}^{\infty} \bigcup C_n = \bigcap_{n=0}^{\infty}
+\cl{\bigcup C_n}$. As a nested intersection of compact connected sets
+containing both $(0, 0)$ and $(1, 0)$, $P$ is a nondegenerate compact connected
+metric space (hence completely metrizable, $\Tzero$--$\Tsix$, paracompact, and
+countably metacompact). The crookedness condition guarantees that $P$ is
+hereditarily indecomposable~\cite{bing-1951-continua,nadler-continuum-theory},
+which is equivalent to the \emph{nesting property}: whenever two subcontinua
+$A, B \subseteq P$ intersect, either $A \subseteq B$ or $B \subseteq A$ (for
+otherwise $A \cup B$ would be a decomposable subcontinuum).
+
+From the nesting property alone, all remaining study properties of $P$ follow
+by a short, self-contained argument:
+\begin{enumerate}
+  \item \emph{Not locally connected.} More generally, any compact connected
+        Hausdorff space $K$ with the nesting property that is locally connected
+        has at most one point. Indeed, if $x \neq y$ in $K$, regularity and
+        local connectedness provide a connected open neighbourhood $V \ni x$
+        whose closure $C = \cl{V}$ misses $y$. Since $K$ is connected and $C$
+        is proper and nonempty, $\bd C$ contains some point $z \neq x$. Again
+        by regularity and local connectedness, choose a connected open
+        neighbourhood $W \ni z$ whose closure $D = \cl{W}$ misses $x$. Then $C$
+        and $D$ are intersecting subcontinua with $x \in C \setminus D$, while
+        $D \subseteq C$ would put $W \subseteq C$, contradicting $z \in \bd C$.
+        Thus $C$ and $D$ are not nested, a contradiction.
+  \item \emph{Totally path-disconnected.} Let $\gamma \colon \I \to P$ be any
+        continuous path, and set $R = \gamma(\I)$. Because $\I$ is compact and
+        $R$ is Hausdorff, $\gamma \colon \I \to R$ is a closed surjection and
+        hence a quotient map; since $\I$ is locally connected, so is its
+        quotient $R$. As a subcontinuum of $P$, $R$ inherits the nesting
+        property, so by~(1) $R$ has at most one point and $\gamma$ is constant.
+  \item \emph{Not biconnected.} Every nondegenerate compact metric continuum
+        contains two disjoint nondegenerate subcontinua (in fact, pick distinct
+        $x, y \in P$ with disjoint closed neighbourhoods $F_x, F_y$; by the
+        boundary bumping theorem~\cite[Theorem~5.6]{nadler-continuum-theory},
+        the component of $x$ in $F_x$ meets $\bd F_x$, hence is nondegenerate,
+        and similarly for $y$; and more generally no compact Hausdorff space
+        with at least two points is biconnected, as proved in Chapter~4).
+\end{enumerate}
+Thus $P$ is a compact, completely metrizable, connected, totally
+path-disconnected space that is neither locally connected nor biconnected.
+\end{example}
+
+\begin{example}[Integer broom]\spacelabel{integer-broom}
+Let $T = \{0\} \cup \{1/k : k \ge 1\}$ carry its Euclidean subspace topology,
+and let $Y = \Z_{>0} \times T$ carry the product topology where $\Z_{>0}$ has
+the right-order topology (nonempty open sets $\{n : n \ge m\}$). Visualising
+$(n, \theta) \in Y$ in polar coordinates as radius $n$ and angle $\theta$, we
+form the \emph{integer broom} $B = Y \cup \{o\}$ by adjoining an origin $o$
+whose sole open neighbourhood is the entire space $B$ (the open extension
+$\OpExt{Y}$; see~\cite[Example~121]{steen-seebach-2e}).
+
+The space $B$ is $\Tzero$ (each factor of $Y$ is $\Tzero$, and $Y$ is open and
+misses $o$), not $\Tone$ (as $o \in \cl{\{y\}}$ for every $y \in Y$, refuting
+$\Tthree$ and $\Tsix$), and compact (any open cover contains $B$ to cover $o$),
+hence paracompact and countably metacompact. Because every nonempty closed set
+contains $o$, any two disjoint closed sets have an empty member, so $B$ is
+\emph{normal} ($\Tfour$) and ultraconnected (hence connected, path-connected,
+and strongly connected: every $y \in Y$ is joined to $o$ by $\gamma(0) = o$,
+$\gamma((0, 1]) = y$). Countability precludes arc connectedness, and the
+disjoint connected pairs $\{(1, 0), (2, 0)\}$ and $\{(3, 0), (4, 0)\}$ (with
+the remaining points attached via $o$) show that $B$ is not biconnected;
+moreover $\Z_{>0} \times \{0\}$ has no isolated point (not scattered).
+
+Two sharper failures make the integer broom an indispensable $\Tzero$ normal
+building block:
+\begin{itemize}
+  \item \emph{Not completely normal ($\Tfive$).} Set $A = \{(2, 0)\}$ and
+        $C = \{(1, 1/k) : k \ge 1\}$. Each open set $\Z_{>0} \times \{1/k\}$
+        separates $(1, 1/k)$ from $A$, while $\{n \ge 2\} \times T$ separates
+        $(2, 0)$ from $C$; hence $A$ and $C$ are separated. Yet if
+        $U \supseteq A$ and $V \supseteq C$ are open, neither can contain $o$
+        if they are disjoint, so $U$ contains $\{n \ge 2\} \times \{\theta \in
+        T : \theta < \varepsilon\}$ for some $\varepsilon > 0$; choosing $k$
+        with $1/k < \varepsilon$ puts $(2, 1/k) \in U$, while any open set
+        $V \subseteq Y$ containing $(1, 1/k)$ must also contain $(2, 1/k)$ by
+        the right-order topology on $\Z_{>0}$. Thus $U \cap V \neq \emptyset$.
+  \item \emph{Not locally connected.} Suppose $N \subseteq Y$ is a connected
+        neighbourhood of $(1, 0)$ in $B$. The continuous projection
+        $(n, \theta) \mapsto \theta$ maps $N$ onto a connected subset of the
+        countable space $T \subseteq \R$, hence onto $\{0\}$. Yet $N$ must
+        contain $\{n \ge 1\} \times V$ for some open neighbourhood $V \ni 0$ in
+        $T$, which contains $(1, 1/k)$ for large $k$, a contradiction.
+\end{itemize}
+\end{example}
+
+\begin{summarybox}[Chapter~\ref{ch:elementary-metric} Summary]
+The thirty-five spaces of this chapter furnish the baseline of our $\ZFC$
+witness library: the degenerate singletons and discrete spaces; the three
+cardinal regimes of indiscrete spaces; finite and Alexandrov posets separating
+$\Tfour$ from $\Tfive$ and $\Tzero$ from $\Tfour$; cofinite, order-ray
+(including the real line with a lower-ray positive half), and classical
+interval topologies probing $\Tone$ non-Hausdorffness, arc connectedness,
+scatteredness, and countable metacompactness; and the benchmark metric, planar,
+and quotient spaces (including the Warsaw circle, Bernstein's connected set,
+the collapsed Bernstein set, and the pseudo-arc) realising the core
+combinations of connectedness, local connectedness, total path-disconnectedness,
+paracompactness, compactness, and complete metrizability.
+\end{summarybox}

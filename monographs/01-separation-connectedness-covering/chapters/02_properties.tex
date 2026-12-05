@@ -1,0 +1,773 @@
+\chapter{The Thirty Study Properties and Ten Auxiliary Notions}
+\label{ch:properties}
+
+Every global classification stands or falls on the precision of its
+definitions. General topology is notoriously rich in competing conventions:
+one author defines a regular space to be $\Tone$, another leaves $\Tone$
+separate; one requires paracompact spaces to be Hausdorff, another does not;
+one excludes the empty space from being connected, another includes it. In a
+catalogue of isolated counterexamples, minor convention shifts are a nuisance;
+in an exhaustive classification of $2^{30}$ truth assignments, a single
+unannounced convention changes dozens of rows.
+
+This chapter fixes, once and for all, the exact mathematical definitions of all
+thirty study properties and all ten auxiliary notions used throughout this
+monograph, matching our formal Lean~4 definitions one-for-one. For each
+property we record standard equivalent characterisations and explicitly flag
+where conventions differ from Willard~\cite{willard}, Steen and
+Seebach~\cite{steen-seebach-2e}, Engelking~\cite{engelking}, or the
+\emph{Encyclopedia of General Topology}~\cite{encyclopedia-general-topology}.
+
+\section{General Topological Conventions}
+\label{sec:general-conventions}
+
+Throughout this monograph, a \emph{topological space} $(X, \tau)$ is a set $X$
+equipped with a topology $\tau \subseteq \pow{X}$; we usually write $X$ when
+$\tau$ is understood. Unless explicitly stated otherwise, $X$ may be empty or
+a singleton.
+
+\begin{itemize}
+  \item A \emph{neighbourhood} of a point $x \in X$ is any subset
+        $N \subseteq X$ such that there exists an open set $U \in \tau$ with
+        $x \in U \subseteq N$. Neighbourhoods need not be open; when we require
+        $N$ to be open, we write \emph{open neighbourhood}.
+  \item A \emph{neighbourhood base} at $x \in X$ is a family $\mathcal{B}_x$ of
+        neighbourhoods of $x$ such that every neighbourhood of $x$ contains a
+        member of $\mathcal{B}_x$.
+  \item A subset $A \subseteq X$ is \emph{clopen} if it is both open and
+        closed in $X$. We write $\cl{A}$, $\Int(A)$, and
+        $\bd A = \cl{A} \setminus \Int(A)$ for the closure, interior, and
+        boundary of $A$.
+  \item A subset $A \subseteq X$ is a \emph{$G_\delta$ set} if it is a
+        countable intersection of open subsets of $X$ (the empty intersection
+        being $X$ itself).
+  \item The unit interval $\I$ and the real line $\R$ always carry their
+        standard Euclidean topologies.
+\end{itemize}
+
+Two overarching conventions govern the entire monograph and deserve emphasis at
+the outset:
+
+\begin{summarybox}[Two Guiding Conventions]
+\begin{enumerate}
+  \item \textbf{Unbundled axioms.} Regular ($\Tthree$), completely regular
+        ($\Tthreehalf$), normal ($\Tfour$), completely normal ($\Tfive$),
+        perfectly normal ($\Tsix$), compact ($\mathrm{Cmp}$), paracompact
+        ($\mathrm{Par}$), countably compact ($\mathrm{CC}$), countably
+        paracompact ($\mathrm{CP}$), weakly locally compact ($\mathrm{WLC}$),
+        and zero-dimensional ($\mathrm{ZD}$) do \emph{not} assume $\Tzero$,
+        $\Tone$, or $\Ttwo$. In tables and formulas, the asterisk on
+        $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$ serves as a visual
+        reminder that $\Tzero$/$\Tone$ is not bundled.
+  \item \textbf{Uniform inclusion of $\emptyset$ and $\{*\}$.} Every property
+        is evaluated literally on the empty space $\emptyset$ and on a
+        one-point space $\{*\}$, with no artificial nonemptiness or
+        nontriviality guard added. As summarised in
+        Section~\ref{sec:empty-singleton}, $\emptyset$ satisfies $39$ of the
+        $40$ properties (failing only $\mathrm{DP}$), while $\{*\}$ satisfies
+        all $40$.
+\end{enumerate}
+\end{summarybox}
+
+\Cref{tab:property-index} gives a quick master reference to the thirty study
+properties, their canonical block ordering, and the compact symbols used in
+tables and appendices.
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical ordering and table symbols of the thirty study properties.}
+\label{tab:property-index}
+\scriptsize
+\begin{tabular}{@{}rllp{6.6cm}@{}}
+\toprule
+\# & Property & Symbol & Key convention note \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 1: Separation (10)}} \\
+ 1 & $\Tzero$ (Kolmogorov) & $\Tzero$ & Distinct points distinguished by an open set \\
+ 2 & $\Tone$ (Fr\'echet) & $\Tone$ & Singletons are closed \\
+ 3 & Hausdorff & $\Ttwo$ & Distinct points have disjoint open neighbourhoods \\
+ 4 & Urysohn & $\Ttwohalf$ & Distinct points have open nbds with disjoint closures \\
+ 5 & Functionally Hausdorff & $\FH$ & Distinct points separated by continuous $X \to \I$ \\
+ 6 & Regular & $\Tthree$ & Unbundled (does \emph{not} include $\Tzero$/$\Tone$) \\
+ 7 & Completely regular & $\Tthreehalf$ & Unbundled (does \emph{not} include $\Tzero$/$\Tone$) \\
+ 8 & Normal & $\Tfour$ & Unbundled (does \emph{not} include $\Tzero$/$\Tone$) \\
+ 9 & Completely normal & $\Tfive$ & Hereditarily normal; unbundled (no $\Tzero$/$\Tone$) \\
+10 & Perfectly normal & $\Tsix$ & Normal and every closed set is $G_\delta$; unbundled \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 2: Connectedness and Local Connectedness (6)}} \\
+11 & Connected & $\mathrm{C}$ & No clopen bipartition ($\emptyset$ is connected) \\
+12 & Path connected & $\mathrm{P}$ & Any two points joined by a path ($\emptyset$ included) \\
+13 & Arc connected & $\mathrm{A}$ & Distinct points joined by an \emph{injective} path \\
+14 & Locally connected & $\mathrm{LC}$ & Nbd base of open connected sets at every point \\
+15 & Locally path connected & $\mathrm{LP}$ & Nbd base of open path-connected sets at every point \\
+16 & Locally arc connected & $\mathrm{LA}$ & Nbd base of open arc-connected sets at every point \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 3: Extreme and Strong Connectedness (3)}} \\
+17 & Biconnected & $\mathrm{Bic}$ & Connected; no partition into two connected sets of size $\ge 2$ \\
+18 & Has a dispersion point & $\mathrm{DP}$ & Connected; $\exists p \in X$ with $X \setminus \{p\}$ $\mathrm{TD}$ ($\emptyset$ fails) \\
+19 & Strongly connected & $\mathrm{SC}$ & Every continuous $f : X \to \R$ is constant \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 4: Disconnectedness and Scatteredness (6)}} \\
+20 & Totally path disconnected & $\mathrm{TPD}$ & Every path $\I \to X$ is constant \\
+21 & Totally disconnected & $\mathrm{TD}$ & Every connected subset has at most one point \\
+22 & Totally separated & $\mathrm{TS}$ & Distinct points separated by a clopen set \\
+23 & Zero-dimensional & $\mathrm{ZD}$ & Clopen sets form a base (no $\Tone$ or nonemptiness) \\
+24 & Scattered & $\mathrm{Sc}$ & Every nonempty subset has an isolated point in itself \\
+25 & Discrete & $\mathrm{Disc}$ & Every subset is open \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 5: Metrizability (2)}} \\
+26 & Metrizable & $\mathrm{Met}$ & Topology induced by some metric \\
+27 & Completely metrizable & $\mathrm{CMet}$ & Topology induced by some complete metric \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 6: Covering and Compactness (3)}} \\
+28 & Countably metacompact & $\mathrm{CM}$ & Countable open covers have point-finite open refinements \\
+29 & Compact & $\mathrm{Cmp}$ & Open covers have finite subcovers (no $\Ttwo$) \\
+30 & Paracompact & $\mathrm{Par}$ & Open covers have locally finite open refinements (no $\Ttwo$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Separation Properties (10)}
+\label{sec:prop-separation}
+
+The first ten properties measure how sharply open sets, closures, and
+continuous real-valued functions separate points and closed sets. They split
+naturally into two sub-families: five point-separation axioms
+($\Tzero$ through $\FH$), each of which forces distinct points to be
+topologically distinguishable, and five closed-set separation axioms
+($\Tthree$ through $\Tsix$), which are left unbundled and therefore hold
+freely of many non-$\Tzero$ spaces (such as indiscrete spaces).
+
+\begin{definition}[Point-separation axioms: $\Tzero$, $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{$\Tzero$} (also \emph{Kolmogorov}) if for any two
+        distinct points $x, y \in X$, there exists an open set containing one
+        of them and not the other. Equivalently, distinct points have distinct
+        closures: $\cl{\{x\}} \neq \cl{\{y\}}$ whenever $x \neq y$.
+  \item $X$ is \textbf{$\Tone$} (also \emph{Fr\'echet} or \emph{accessible})
+        if every singleton $\{x\} \subseteq X$ is closed. Equivalently, for
+        any two distinct points $x, y \in X$, there exists an open set
+        containing $x$ and not $y$.
+  \item $X$ is \textbf{Hausdorff} (or \textbf{$\Ttwo$}) if any two distinct
+        points $x, y \in X$ have disjoint open neighbourhoods $U \ni x$ and
+        $V \ni y$ with $U \cap V = \emptyset$. Equivalently, $X$ is $\Tzero$
+        and $R_1$ (where $R_1$ means that any two points distinguished by an
+        open set have disjoint open neighbourhoods).
+  \item $X$ is \textbf{Urysohn} (or \textbf{$\Ttwohalf$}) if any two distinct
+        points $x, y \in X$ have open neighbourhoods $U \ni x$ and $V \ni y$
+        whose closures are disjoint: $\cl{U} \cap \cl{V} = \emptyset$.
+        Equivalently, any two distinct points have disjoint closed
+        neighbourhoods (if $F$ and $G$ are disjoint closed neighbourhoods of
+        $x$ and $y$, then $\Int(F)$ and $\Int(G)$ are open neighbourhoods with
+        closures contained in $F$ and $G$).
+  \item $X$ is \textbf{functionally Hausdorff} ($\FH$) if for any two distinct
+        points $x, y \in X$, there exists a continuous function $f : X \to \I$
+        with $f(x) = 0$ and $f(y) = 1$. Equivalently, any two distinct points
+        are separated by a continuous map $g : X \to \R$ with $g(x) \neq g(y)$
+        (post-composing $(g(z)-g(x))/(g(y)-g(x))$ with the clamping retraction
+        $t \mapsto \min(\max(t,0),1)$ produces $f : X \to \I$).
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Terminology alert: Urysohn versus functionally Hausdorff]
+\label{rem:urysohn-terminology}
+Willard~\cite[14F--14G]{willard} and Engelking~\cite[1.7.7]{engelking} follow
+the convention adopted here: \emph{Urysohn} means disjoint closed
+neighbourhoods ($\Ttwohalf$), while separation by continuous maps to $\I$ is
+called \emph{functionally Hausdorff} or \emph{completely Hausdorff}. By
+contrast, Steen and Seebach~\cite[pp.~13, 16]{steen-seebach-2e} swap the names,
+calling $\Ttwohalf$ ``completely Hausdorff'' and calling $\FH$ ``Urysohn''.
+Whenever reading classical sources alongside this book, check which definition
+of ``Urysohn'' is in force. Note that $\FH \Rightarrow \Ttwohalf$: if
+$f : X \to \I$ satisfies $f(x) = 0$ and $f(y) = 1$, then
+$U = f^{-1}([0, 1/3))$ and $V = f^{-1}((2/3, 1])$ are open neighbourhoods with
+disjoint closures contained in $f^{-1}([0, 1/3])$ and $f^{-1}([2/3, 1])$.
+\end{remark}
+
+\begin{definition}[Closed-set separation axioms: $\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$, $\Tsix$]
+Let $X$ be a topological space. None of the five definitions below assumes
+$\Tzero$ or $\Tone$.
+\begin{enumerate}
+  \item $X$ is \textbf{regular} ($\Tthree$) if for every point $x \in X$ and
+        every closed set $F \subseteq X$ with $x \notin F$, there exist
+        disjoint open sets $U \ni x$ and $V \supseteq F$. Equivalently, every
+        neighbourhood $W$ of a point $x$ contains a closed neighbourhood of
+        $x$ (if $U \ni x$ and $V \supseteq X \setminus \Int(W)$ are disjoint
+        open sets, then $\cl{U}$ is a closed neighbourhood of $x$ inside
+        $X \setminus V \subseteq W$).
+  \item $X$ is \textbf{completely regular} ($\Tthreehalf$) if for every closed
+        set $F \subseteq X$ and every point $x \notin F$, there exists a
+        continuous function $f : X \to \I$ with $f(x) = 0$ and $f(y) = 1$ for
+        all $y \in F$.
+  \item $X$ is \textbf{normal} ($\Tfour$) if for any two disjoint closed sets
+        $A, B \subseteq X$, there exist disjoint open sets $U \supseteq A$ and
+        $V \supseteq B$. Equivalently, for every closed set $A$ and every open
+        set $W \supseteq A$, there exists an open set $U$ with
+        $A \subseteq U \subseteq \cl{U} \subseteq W$.
+  \item Two subsets $A, B \subseteq X$ are \emph{separated} if
+        $\cl{A} \cap B = \emptyset$ and $A \cap \cl{B} = \emptyset$. The space
+        $X$ is \textbf{completely normal} ($\Tfive$, also \emph{hereditarily
+        normal}) if any two separated subsets $A, B \subseteq X$ are contained
+        in disjoint open sets $U \supseteq A$ and $V \supseteq B$.
+        Equivalently, every subspace of $X$ is normal (and indeed it suffices
+        that every open subspace of $X$ be normal: given separated sets $A$
+        and $B$, their closures in the open subspace
+        $S = X \setminus (\cl{A} \cap \cl{B})$ are disjoint closed subsets of
+        $S$, so disjoint open separating sets in $S$ remain open in $X$).
+  \item $X$ is \textbf{perfectly normal} ($\Tsix$) if $X$ is normal and every
+        closed subset of $X$ is a $G_\delta$ set. Equivalently, every closed
+        subset $F \subseteq X$ is the zero set $f^{-1}(\{0\})$ of a continuous
+        function $f : X \to \I$ (given $F = \bigcap_{n=0}^{\infty} U_n$ with
+        $U_n$ open, Urysohn's lemma yields continuous $f_n : X \to \I$
+        vanishing on $F$ and equal to $1$ on $X \setminus U_n$, and
+        $f = \sum_{n=0}^{\infty} 2^{-n-1} f_n$ has $f^{-1}(\{0\}) = F$;
+        conversely, if $A = f^{-1}(\{0\})$ and $B = g^{-1}(\{0\})$ are
+        disjoint closed sets, $\{f < g\}$ and $\{g < f\}$ separate them and
+        $f^{-1}(\{0\}) = \bigcap_{n=0}^{\infty} f^{-1}([0, 1/(n+1)))$ is
+        $G_\delta$).
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Bundled versus unbundled separation axioms]
+\label{rem:unbundled-sep}
+Willard~\cite[14.1, 14.8, 15.1, 15B--15C]{willard} leaves \emph{regular},
+\emph{completely regular}, \emph{normal}, and \emph{completely normal}
+unbundled as we do, and reserves $T_3$, \emph{Tychonoff} ($T_{3\frac{1}{2}}$),
+$T_4$, $T_5$, and $T_6$ for their conjunction with $\Tone$. Engelking
+\cite[Section~1.5]{engelking} bundles $\Tone$ into all five names. Steen and
+Seebach~\cite[pp.~11--16]{steen-seebach-2e} reverse Willard's convention:
+they use $T_3, T_{3\frac{1}{2}}, T_4, T_5$, and \emph{perfectly $T_4$} for the
+unbundled axioms, and attach $\Tzero$ or $\Tone$ to the words ``regular'',
+``completely regular'', ``normal'', ``completely normal'', and ``perfectly
+normal''.
+
+Leaving all five properties unbundled is essential for a complete
+classification. A regular space need not be $\Tzero$ (any indiscrete space on
+at least two points satisfies $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$
+while failing $\Tzero$), and a normal or even completely normal space need not
+be regular (the two-point Sierpi\'nski space $\{0,1\}$ with open sets
+$\emptyset, \{1\}, \{0,1\}$ is $\Tzero$ and $\Tfive$, yet neither $\Tone$ nor
+$\Tthree$). Notice, however, that once $\Tzero$ is present, regularity already
+forces $\Tone$ (via the auxiliary property $\Rzero$ of
+Section~\ref{sec:auxiliary-notions}), so regular $\Tzero$ coincides with
+regular $\Tone$, and likewise for $\Tthreehalf$ and $\Tsix$.
+\end{remark}
+
+\section{Connectedness and Local Connectedness (6)}
+\label{sec:prop-connectedness}
+
+The second block captures three global notions of connectedness---ordinary,
+path, and arc connectedness---together with their three local counterparts.
+
+\begin{definition}[Global connectedness: $\mathrm{C}$, $\mathrm{P}$, $\mathrm{A}$]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{connected} ($\mathrm{C}$) if it cannot be written as
+        the union of two disjoint nonempty open subsets. Equivalently, the
+        only clopen subsets of $X$ are $\emptyset$ and $X$; equivalently,
+        every continuous map from $X$ to the two-point discrete space
+        $\{0, 1\}$ is constant. A subset $A \subseteq X$ is \emph{connected}
+        if it is connected in its subspace topology. In particular, the empty
+        space $\emptyset$ is connected.
+  \item A \emph{path} in $X$ from $x$ to $y$ is a continuous map
+        $\gamma : \I \to X$ with $\gamma(0) = x$ and $\gamma(1) = y$. The
+        space $X$ is \textbf{path connected} ($\mathrm{P}$, also
+        \emph{pathwise connected}) if any two points $x, y \in X$ are joined
+        by a path. In particular, $\emptyset$ is vacuously path connected.
+        When $X \neq \emptyset$, this is equivalent to requiring a single
+        basepoint $x_0 \in X$ to be joined by a path to every point of $X$
+        (by path reversal and concatenation).
+  \item $X$ is \textbf{arc connected} ($\mathrm{A}$) if for any two
+        \emph{distinct} points $x, y \in X$, there exists an \emph{injective}
+        continuous map $\gamma : \I \to X$ with $\gamma(0) = x$ and
+        $\gamma(1) = y$. In particular, both $\emptyset$ and every singleton
+        $\{*\}$ are vacuously arc connected.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Injective paths versus embeddings in arc connectedness]
+\label{rem:arc-convention}
+Following Steen and Seebach~\cite[p.~29]{steen-seebach-2e} and
+$\pi$-Base~\cite{pi-base}, an \emph{arc} here is an injective continuous map
+$\gamma : \I \to X$, not necessarily a topological embedding (a homeomorphism
+onto its image). In every Hausdorff space the two definitions coincide: any
+closed subset of the compact interval $\I$ is compact, so its image under a
+continuous injection $\gamma$ is compact and hence closed in the Hausdorff
+subspace $\gamma(\I)$, making $\gamma$ a closed bijection and therefore an
+embedding. In non-Hausdorff spaces, however, the distinction is genuine: the
+indiscrete topology on $\R$ admits continuous bijections from $\I$ onto subsets
+of size $\cont$ and is therefore arc connected in our sense, even though no
+subspace of an indiscrete space is homeomorphic to $\I$.
+
+Note also that path connectedness does not imply arc connectedness even for
+tiny spaces: in the two-point Sierpi\'nski space $\{0,1\}$ with open sets
+$\emptyset, \{1\}, \{0,1\}$, the map $\gamma(t) = 1$ for $t < 1$ and
+$\gamma(1) = 0$ is a continuous path from $1$ to $0$, so the space is path
+connected; yet no injection exists from the uncountable interval $\I$ into a
+two-point set.
+\end{remark}
+
+For any subset $W \subseteq X$ and $x \in W$, the \emph{connected component}
+(respectively \emph{path component}) of $x$ in $W$ is the union of all
+connected (respectively path-connected) subsets of $W$ containing $x$.
+
+\begin{definition}[Local connectedness: $\mathrm{LC}$, $\mathrm{LP}$, $\mathrm{LA}$]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{locally connected} ($\mathrm{LC}$) if every point
+        $x \in X$ has a neighbourhood base of open connected sets: for every
+        neighbourhood $N$ of $x$, there exists an open connected set $U$ with
+        $x \in U \subseteq N$. Equivalently, the connected components of every
+        open subset of $X$ are open; equivalently, every point has a
+        neighbourhood base of (not necessarily open) connected neighbourhoods.
+  \item $X$ is \textbf{locally path connected} ($\mathrm{LP}$, also
+        \emph{locally pathwise connected}) if every point $x \in X$ has a
+        neighbourhood base of open path-connected sets: for every
+        neighbourhood $N$ of $x$, there exists an open path-connected set $U$
+        with $x \in U \subseteq N$. Equivalently, every point has a
+        neighbourhood base of (not necessarily open) path-connected
+        neighbourhoods; equivalently, the path components of every open subset
+        of $X$ are open.
+  \item $X$ is \textbf{locally arc connected} ($\mathrm{LA}$) if every point
+        $x \in X$ has a neighbourhood base of \emph{open} arc-connected sets:
+        for every point $x \in X$ and every open set $U \ni x$, there exists
+        an open set $V$ with $x \in V \subseteq U$ that is arc connected in
+        its subspace topology. Equivalently, the topology of $X$ has a base
+        consisting of open arc-connected sets.
+\end{enumerate}
+\end{definition}
+
+Observe that for $\mathrm{LC}$ and $\mathrm{LP}$, requiring the basic
+connected (or path-connected) neighbourhoods to be open yields the same
+property as allowing arbitrary connected (or path-connected) neighbourhoods,
+because passing to the component (or path component) inside $\Int(N)$ recovers
+an open set. For $\mathrm{LA}$, we state the definition directly in terms of a
+neighbourhood base of open arc-connected sets, matching~\cite[p.~30]{steen-seebach-2e}.
+
+\section{Extreme and Strong Connectedness (3)}
+\label{sec:prop-extreme}
+
+Beyond ordinary and path connectedness lie three extreme phenomena: spaces so
+fragile that they resist decomposition into two nontrivial connected pieces,
+spaces whose connectedness hangs on a single point, and spaces so rigidly
+connected that they admit no non-constant real-valued continuous functions at
+all.
+
+\begin{definition}[Extreme and strong connectedness: $\mathrm{Bic}$, $\mathrm{DP}$, $\mathrm{SC}$]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{biconnected} ($\mathrm{Bic}$) if $X$ is connected and
+        cannot be partitioned into two disjoint connected subsets each
+        containing at least two points~\cite{knaster-kuratowski-1921}. In
+        particular, both $\emptyset$ and every singleton $\{*\}$ are vacuously
+        biconnected.
+  \item $X$ \textbf{has a dispersion point} ($\mathrm{DP}$) if $X$ is
+        connected and contains a point $p \in X$---called a \emph{dispersion
+        point} (or \emph{explosion point}) of $X$---such that the punctured
+        subspace $X \setminus \{p\}$ is totally disconnected (every connected
+        subset of $X \setminus \{p\}$ has at most one
+        point)~\cite{knaster-kuratowski-1921}. In particular, the empty space
+        $\emptyset$ has \emph{no} dispersion point, while every one-point
+        space $\{p\}$ has one (namely $p$, since $\{p\} \setminus \{p\} =
+        \emptyset$ is totally disconnected).
+  \item $X$ is \textbf{strongly connected} ($\mathrm{SC}$, also
+        \emph{ultrapseudocompact}) if every continuous function $f : X \to \R$
+        is constant. In particular, both $\emptyset$ and every singleton
+        $\{*\}$ are vacuously strongly connected.
+\end{enumerate}
+\end{definition}
+
+Two immediate implications follow directly from the definitions. First,
+$\mathrm{DP} \Rightarrow \mathrm{Bic}$: if $p$ is a dispersion point of $X$
+and $X = A \sqcup B$ is a partition into two connected subsets, then $p$
+belongs to at most one of $A$ and $B$, so the other is a connected subset of
+the totally disconnected space $X \setminus \{p\}$ and therefore has at most
+one point. Second, $\mathrm{SC} \Rightarrow \mathrm{C}$: any clopen
+bipartition $X = U \sqcup V$ defines a continuous indicator map
+$X \to \{0,1\} \subseteq \R$, which must be constant if $X$ is strongly
+connected.
+
+\begin{remark}[Conventions on biconnectedness and strong connectedness]
+Some authors require a biconnected space to have at least two points
+(excluding $\emptyset$ and $\{*\}$); our definition follows Steen and
+Seebach~\cite[p.~33]{steen-seebach-2e} and $\pi$-Base~\cite{pi-base} without
+a cardinality guard. Beware also that ``strongly connected'' in general
+topology (meaning constant real-valued continuous maps) has no relation to
+strong connectivity of directed graphs.
+\end{remark}
+
+\section{Disconnectedness and Scatteredness (6)}
+\label{sec:prop-disconnectedness}
+
+The fourth block measures progressively stronger failures of connectedness,
+culminating in discreteness, together with the Cantor--Bendixson notion of
+scatteredness.
+
+\begin{definition}[Disconnectedness and scatteredness: $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{ZD}$, $\mathrm{Sc}$, $\mathrm{Disc}$]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{totally path disconnected} ($\mathrm{TPD}$, also
+        \emph{totally pathwise disconnected}) if any two points of $X$ joined
+        by a path are equal. Equivalently, every continuous path
+        $\gamma : \I \to X$ is constant (for any $t \in \I$, the sub-path
+        $s \mapsto \gamma(st)$ joins $\gamma(0)$ to $\gamma(t)$, forcing
+        $\gamma(t) = \gamma(0)$).
+  \item $X$ is \textbf{totally disconnected} ($\mathrm{TD}$) if every
+        connected subset of $X$ has at most one point. Equivalently, the
+        connected component of every point $x \in X$ is $\{x\}$.
+  \item $X$ is \textbf{totally separated} ($\mathrm{TS}$) if for any two
+        distinct points $x, y \in X$, there exist disjoint open sets $U \ni x$
+        and $V \ni y$ with $U \cup V = X$. Equivalently, any two distinct
+        points are separated by a clopen set (some clopen $U$ satisfies
+        $x \in U$ and $y \notin U$); equivalently, the \emph{quasi-component}
+        of every point $x \in X$---the intersection of all clopen subsets
+        containing $x$---is $\{x\}$.
+  \item $X$ is \textbf{zero-dimensional} ($\mathrm{ZD}$) if the clopen subsets
+        of $X$ form a base for the topology of $X$ (every open set is a union
+        of clopen sets). Equivalently, every point has a neighbourhood base of
+        clopen sets; equivalently, for every closed set $F \subseteq X$ and
+        every $x \notin F$, there exists a clopen set $U$ with
+        $x \in U \subseteq X \setminus F$. Neither nonemptiness nor $\Tone$ is
+        assumed.
+  \item A point $a$ of a subset $A \subseteq X$ is \emph{isolated in $A$} if
+        there exists a neighbourhood $U$ of $a$ in $X$ such that
+        $U \cap A = \{a\}$ (that is, $\{a\}$ is open in the subspace topology
+        on $A$). The space $X$ is \textbf{scattered} ($\mathrm{Sc}$) if every
+        nonempty subset $A \subseteq X$ contains a point isolated in $A$.
+        Equivalently, $\emptyset$ is the only \emph{dense-in-itself} subset of
+        $X$ (a subset $A$ is dense-in-itself if every $a \in A$ is an
+        accumulation point of $A$, meaning every neighbourhood of $a$ meets
+        $A \setminus \{a\}$).
+  \item $X$ is \textbf{discrete} ($\mathrm{Disc}$) if every subset of $X$ is
+        open. Equivalently, every singleton $\{x\} \subseteq X$ is open.
+\end{enumerate}
+\end{definition}
+
+Three quick deductions illuminate how this block interacts with separation:
+\begin{itemize}
+  \item $\mathrm{TPD} \Rightarrow \Tone$: if $\{y\}$ were not closed, picking
+        $x \in \cl{\{y\}} \setminus \{y\}$ would give a non-constant
+        continuous path $\gamma : \I \to X$ defined by $\gamma(t) = y$ for
+        $t < 1$ and $\gamma(1) = x$ (since any open set containing $x$ must
+        also contain $y$, its preimage is $\I$, while any open set containing
+        $y$ and not $x$ has preimage $[0,1)$).
+  \item $\mathrm{TS} \Rightarrow \FH$ and $\mathrm{ZD} \Rightarrow \Tthreehalf$:
+        the characteristic function of a clopen set $U$ (taking $0$ on $U$ and
+        $1$ on $X \setminus U$) is continuous into $\I$.
+  \item $\mathrm{Sc} \Rightarrow \Tzero$: for any two distinct points
+        $x, y \in X$, the nonempty two-point subset $\{x, y\}$ has an isolated
+        point, yielding an open set containing one of $x, y$ and not the other.
+\end{itemize}
+
+\begin{remark}[Terminology alert: totally disconnected, totally separated, and zero-dimensional]
+\label{rem:td-terminology}
+Willard~\cite[29.1, 29.4]{willard} and Steen and
+Seebach~\cite[pp.~31--32]{steen-seebach-2e} match our definitions of
+\emph{totally disconnected}, \emph{totally separated}, and
+\emph{zero-dimensional}. By contrast, Engelking~\cite[Section~6.2]{engelking}
+and the \emph{Encyclopedia of General
+Topology}~\cite[Article~f-6]{encyclopedia-general-topology} call our
+\emph{totally disconnected} spaces ``hereditarily disconnected'', use
+``totally disconnected'' to mean our \emph{totally separated}, and additionally
+require \emph{zero-dimensional} spaces to be nonempty and $\Tone$. Under our
+unbundled convention, $\emptyset$ and every indiscrete space are
+zero-dimensional (their open sets are already clopen), so $\mathrm{ZD}$ does
+not imply $\mathrm{TS}$ without $\Tzero$. Note also the connection to
+dimension theory: a set is clopen precisely when its boundary is empty, so
+having a base of clopen sets is equivalent to having small inductive dimension
+$\mathrm{ind}(X) \le 0$.
+\end{remark}
+
+\section{Metrizability Properties (2)}
+\label{sec:prop-metrizability}
+
+\begin{definition}[Metrizability: $\mathrm{Met}$, $\mathrm{CMet}$]
+Let $(X, \tau)$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{metrizable} ($\mathrm{Met}$) if there exists a metric
+        $d : X \times X \to [0, \infty)$ on $X$ whose open balls
+        $B_d(x, r) = \{y \in X : d(x, y) < r\}$ ($x \in X$, $r > 0$) form a
+        base for $\tau$.
+  \item $X$ is \textbf{completely metrizable} ($\mathrm{CMet}$) if there
+        exists a \emph{complete} metric $d$ on $X$ (one in which every
+        $d$-Cauchy sequence converges in $X$) whose open balls form a base
+        for $\tau$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Topologically complete versus completely metrizable]
+We distinguish metrizable from \emph{pseudometrizable} (where distinct points
+may have distance $0$; a space is metrizable iff it is pseudometrizable and
+$\Tzero$). Steen and Seebach~\cite[p.~37]{steen-seebach-2e} call completely
+metrizable spaces ``topologically complete'', whereas
+Willard~\cite[24.2, 24F]{willard} uses ``completely metrizable'' as we do and
+reserves ``topologically complete'' for \v{C}ech-completeness (being a
+$G_\delta$ subset of the Stone--\v{C}ech compactification). Note that
+$\mathrm{CMet}$ is a topological property: the open interval $(0,1)$ is
+completely metrizable because it is homeomorphic to $\R$, even though the
+standard Euclidean metric on $(0,1)$ is incomplete.
+\end{remark}
+
+\section{Covering and Compactness Properties (3)}
+\label{sec:prop-covering}
+
+To state the final three study properties cleanly, we recall the standard
+vocabulary of open covers. An \emph{open cover} of $X$ is a family
+$\mathcal{U}$ of open subsets of $X$ whose union is $X$. A family $\mathcal{V}$
+of subsets of $X$ \emph{refines} $\mathcal{U}$ if every $V \in \mathcal{V}$ is
+contained in some $U \in \mathcal{U}$. A family $\mathcal{V}$ is:
+\begin{itemize}
+  \item \emph{point finite} if every point $x \in X$ belongs to only finitely
+        many members of $\mathcal{V}$; and
+  \item \emph{locally finite} if every point $x \in X$ has a neighbourhood
+        that meets only finitely many members of $\mathcal{V}$.
+\end{itemize}
+A family of subsets of $X$ has the \emph{finite intersection property} if every
+finite subfamily has nonempty intersection (taking the empty intersection to be
+$X$).
+
+\begin{definition}[Covering and compactness: $\mathrm{CM}$, $\mathrm{Cmp}$, $\mathrm{Par}$]
+Let $X$ be a topological space. None of the three definitions below assumes
+that $X$ is Hausdorff.
+\begin{enumerate}
+  \item $X$ is \textbf{countably metacompact} ($\mathrm{CM}$) if every
+        countable open cover of $X$ is refined by a point-finite open cover of
+        $X$.
+  \item $X$ is \textbf{compact} ($\mathrm{Cmp}$) if every open cover of $X$
+        has a finite subcover. Equivalently, every family of closed subsets of
+        $X$ with the finite intersection property has nonempty intersection.
+  \item $X$ is \textbf{paracompact} ($\mathrm{Par}$) if every open cover of
+        $X$ is refined by a locally finite open cover of $X$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Non-Hausdorff compactness and paracompactness]
+\label{rem:covering-conventions}
+Willard~\cite[20.6]{willard}, Engelking~\cite[Sections~3.1, 5.1]{engelking},
+and the \emph{Encyclopedia of General
+Topology}~\cite[Article~d-12]{encyclopedia-general-topology} all build the
+Hausdorff axiom $\Ttwo$ into \emph{paracompact} (and Engelking also builds
+$\Ttwo$ into \emph{compact}, calling the unbundled notion ``quasi-compact'').
+Following Steen and Seebach~\cite[pp.~18, 23]{steen-seebach-2e},
+$\pi$-Base~\cite{pi-base}, and Mathlib, we leave both $\mathrm{Cmp}$ and
+$\mathrm{Par}$ unbundled. Consequently, every compact space is automatically
+paracompact ($\mathrm{Cmp} \Rightarrow \mathrm{Par}$, taking a finite
+subcover as its own locally finite refinement), even without $\Ttwo$; on the
+other hand, paracompactness implies normality only in the presence of an
+additional separation hypothesis ($\mathrm{Par} \wedge \Ttwo \Rightarrow
+\Tfour$ and $\mathrm{Par} \wedge \Tthree \Rightarrow \Tfour$).
+
+Countable metacompactness enters the study because of Dowker's classical
+characterisation~\cite{dowker-1951}: for normal spaces, $\mathrm{CM}$ is
+equivalent to countable paracompactness (and to normality of $X \times \I$).
+Normal Hausdorff spaces failing $\mathrm{CM}$---the \emph{Dowker spaces},
+first constructed in $\ZFC$ by Rudin~\cite{rudin-1971-dowker}---are a major
+source of subtlety in Parts~IV and~V.
+\end{remark}
+
+\section{The Ten Elementary Auxiliary Notions}
+\label{sec:auxiliary-notions}
+
+Although our classification theorem partitions $\{0,1\}^{30}$, the $104$
+irredundant exclusion theorems of Appendix~\ref{app:theorems} are far cleaner
+and more conceptual when $39$ of them are factored through ten elementary
+auxiliary properties. For example, regularity, $\Tone$, and perfect normality
+all imply the symmetry axiom $\Rzero$, which in turn combines with $\Tzero$ to
+give $\Tone$ and with $\Tfour$ to give $\Tthreehalf$; similarly, both
+paracompactness and perfect normality imply countable paracompactness
+$\mathrm{CP}$, which implies $\mathrm{CM}$ and combines with hyperconnectedness
+to give countable compactness $\mathrm{CC}$. Rather than inflating the
+exclusion core with redundant direct combinations, we introduce these ten
+auxiliary notions explicitly.
+
+\begin{definition}[The ten auxiliary notions]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item \textbf{Subsingleton} ($|X| \le 1$, \emph{at most one point}): any two
+        points $x, y \in X$ are equal; that is, $X$ is either empty or a
+        singleton.
+  \item \textbf{Indiscrete} ($\mathrm{Ind}$, also \emph{trivial topology}):
+        the only open subsets of $X$ are $\emptyset$ and $X$. Equivalently,
+        any two points of $X$ belong to the exact same open sets.
+  \item \textbf{Finite} ($\mathrm{Fin}$): the underlying set of $X$ is finite.
+  \item \textbf{Hyperconnected} ($\mathrm{Hyp}$, also \emph{irreducible} or
+        \emph{anti-Hausdorff}): any two nonempty open subsets of $X$ have
+        nonempty intersection. Equivalently, every nonempty open subset of $X$
+        is dense in $X$; equivalently, $X$ is not the union of two proper
+        closed subsets. In particular, $\emptyset$ is vacuously
+        hyperconnected.
+  \item \textbf{Ultraconnected} ($\mathrm{Ult}$): for any two points
+        $x, y \in X$, the closures $\cl{\{x\}}$ and $\cl{\{y\}}$ intersect.
+        Equivalently, any two nonempty closed subsets of $X$ intersect. In
+        particular, $\emptyset$ is vacuously ultraconnected.
+  \item \textbf{Countably compact} ($\mathrm{CC}$): every countable open cover
+        of $X$ has a finite subcover (Hausdorffness is \emph{not} assumed).
+        Equivalently, every sequence $(x_n)_{n=0}^{\infty}$ in $X$ has a
+        \emph{cluster point} $y \in X$ (a point whose every neighbourhood
+        contains $x_n$ for infinitely many $n$); equivalently, every countable
+        family of closed subsets with the finite intersection property has
+        nonempty intersection.
+  \item \textbf{Countably paracompact} ($\mathrm{CP}$): every countable open
+        cover of $X$ is refined by a locally finite open cover of $X$
+        (Hausdorffness is \emph{not} assumed).
+  \item \textbf{$\Rzero$} ($\Rzero$, also \emph{symmetric}): for all
+        $x, y \in X$, whenever $x \in \cl{\{y\}}$, also $y \in \cl{\{x\}}$.
+        Equivalently, every open set $U$ containing a point $x$ contains
+        $\cl{\{x\}}$.
+  \item \textbf{Weakly locally compact} ($\mathrm{WLC}$): every point
+        $x \in X$ has a compact neighbourhood---that is, a compact subset
+        $K \subseteq X$ containing an open set $U$ with $x \in U \subseteq K$
+        (Hausdorffness is \emph{not} assumed).
+  \item \textbf{Alexandrov} ($\mathrm{Alex}$, also \emph{Alexandrov-discrete}
+        or \emph{finitely generated}~\cite{alexandroff-1937}): the
+        intersection of every family of open subsets of $X$ is open.
+        Equivalently, every point $x \in X$ has a smallest open neighbourhood
+        $U_x$ (the intersection of all open sets containing $x$);
+        equivalently, the union of every family of closed subsets of $X$ is
+        closed. Every finite space and every discrete space is Alexandrov.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Convention notes on $\mathrm{CC}$ and $\mathrm{WLC}$]
+Two small cautions apply to the auxiliary notions. First, countable compactness
+$\mathrm{CC}$ coincides with \emph{limit point compactness} (every infinite
+subset has an accumulation point) in every $\Tone$ space, but is strictly
+stronger in general: the product $\N \times \{0,1\}$ (where $\N$ is discrete
+and $\{0,1\}$ is indiscrete) is limit point compact, since $(n, 1-i)$ is an
+accumulation point of any set containing $(n, i)$, yet the countable open cover
+$\{\{n\} \times \{0,1\} : n \in \N\}$ has no finite subcover. Second, Steen and
+Seebach~\cite[p.~20]{steen-seebach-2e} call $\mathrm{WLC}$ simply ``locally
+compact'', whereas many texts reserve ``locally compact'' for having a
+neighbourhood base of compact sets at every point (the two agree for Hausdorff
+and for regular spaces, and $\mathrm{WLC}$ suffices for all our bridge theorems
+such as $\mathrm{Met} \wedge \mathrm{WLC} \Rightarrow \mathrm{CMet}$ and
+$\Ttwo \wedge \mathrm{TD} \wedge \mathrm{WLC} \Rightarrow \mathrm{ZD}$).
+\end{remark}
+
+\section{Edge Cases: The Empty Space and Singletons}
+\label{sec:empty-singleton}
+
+Because vacuous quantifiers behave differently from existential ones, the empty
+space $\emptyset$ and the one-point space $\{*\}$ are the sharpest stress-test
+of any set of topological conventions. In our framework:
+\begin{itemize}
+  \item Every universal quantification over points, distinct pairs of points,
+        nonempty subsets, or open covers holds vacuously on $\emptyset$. Thus
+        $\emptyset$ is connected, path connected, arc connected, locally
+        connected, locally path connected, locally arc connected, biconnected,
+        strongly connected, totally path disconnected, totally disconnected,
+        totally separated, zero-dimensional, scattered, discrete, completely
+        metrizable, compact, and paracompact, and satisfies all ten separation
+        axioms and all ten auxiliary notions.
+  \item Only one of the forty definitions contains an unguarded existential
+        quantifier over points of $X$: \emph{has a dispersion point}
+        ($\mathrm{DP}$) demands a point $p \in X$ such that $X \setminus \{p\}$
+        is totally disconnected. No such $p$ exists in $\emptyset$, so
+        $\emptyset$ fails $\mathrm{DP}$.
+  \item On a one-point space $\{p\}$, the unique point $p$ witnesses
+        $\mathrm{DP}$ (since $\{p\} \setminus \{p\} = \emptyset$ is totally
+        disconnected), and every other property holds either vacuously or
+        trivially.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact evaluation of all $30$ study properties and $10$ auxiliary notions on the empty space $\emptyset$, the one-point space $\{*\}$, a finite discrete space $D_n$ ($n \ge 2$), and the countably infinite discrete space $\N$.}
+\label{tab:empty-singleton}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Property group & $\emptyset$ & $\{*\}$ & $D_n$ ($n \ge 2$) & $\N$ (discrete) \\
+\midrule
+Separation ($\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Global connectedness ($\mathrm{C}, \mathrm{P}, \mathrm{A}$) & all \textbf{T} & all \textbf{T} & all \textbf{F} & all \textbf{F} \\
+Local connectedness ($\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Biconnected ($\mathrm{Bic}$), Strongly connected ($\mathrm{SC}$) & \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T} & \textbf{F}, \textbf{F} & \textbf{F}, \textbf{F} \\
+Has a dispersion point ($\mathrm{DP}$) & \textbf{F} & \textbf{T} & \textbf{F} & \textbf{F} \\
+Disconnectedness ($\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Metrizability ($\mathrm{Met}, \mathrm{CMet}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Covering ($\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$) & \textbf{T}, \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T}, \textbf{T} & \textbf{T}, \textbf{F}, \textbf{T} \\
+\midrule
+Auxiliary ($|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Hyp}$, $\mathrm{Ult}$) & all \textbf{T} & all \textbf{T} & all \textbf{F} & all \textbf{F} \\
+Auxiliary ($\mathrm{Fin}$, $\mathrm{CC}$) & \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T} & \textbf{F}, \textbf{F} \\
+Auxiliary ($\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, $\mathrm{Alex}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:empty-singleton} also accounts for all four combinations of Regime~R0
+(discrete spaces): because every discrete space is automatically $\Tsix$,
+$\mathrm{LA}$, $\mathrm{Sc}$, $\mathrm{CMet}$, and $\mathrm{Par}$, the only
+remaining degrees of freedom among discrete spaces are cardinality ($0$, $1$,
+finite $\ge 2$, or infinite). Notice in particular why our auxiliary bridge
+theorem relating subsingletons to dispersion points requires nonemptiness:
+every nonempty space with $|X| \le 1$ has a dispersion point, whereas
+$\emptyset$ does not.
+
+\section{Direct Implications: The Hasse Diagram}
+\label{sec:hasse-diagram}
+
+\Cref{fig:hasse-diagram} displays the complete Hasse diagram of the
+single-property positive implications among the thirty study properties. Each
+node is colour-coded by its thematic block, and an arrow $P \to Q$ denotes an
+unconditional $\ZFC$ theorem ``every $P$ space is $Q$'' (with redundant
+transitive arrows omitted). Solid arrows denote direct single-premise theorems
+in our exclusion core; dashed arrows denote the five cover implications that
+factor through our auxiliary notions or multi-premise separation bridges.
+
+\begin{figure}[htbp]
+\centering
+\input{generated/hasse_diagram}
+\caption{Hasse diagram of all $33$ cover implications among the thirty study
+properties ($28$ direct single-premise implications drawn solid; $5$
+auxiliary-factored or derived cover implications drawn dashed), colour-coded by
+thematic block (blue: separation; teal: covering; violet: metrizability; amber:
+disconnectedness and scatteredness; green: connectedness and local
+connectedness; red: extreme connectedness).}
+\label{fig:hasse-diagram}
+\end{figure}
+
+Reading \Cref{fig:hasse-diagram} carefully highlights three structural features
+of our unbundled conventions:
+\begin{enumerate}
+  \item \textbf{Decoupling of the two separation columns.} On the far left,
+        the point-separation ladder $\FH \to \Ttwohalf \to \Ttwo \to \Tone \to
+        \Tzero$ stands alongside the closed-set separation ladder
+        $\Tsix \to \Tfive \to \Tfour$ and $\Tthreehalf \to \Tthree$, with no
+        single-premise arrow linking the two columns in either direction.
+        Bridging between them requires either a second hypothesis (for
+        instance, $\Tzero \wedge \Tthree \Rightarrow \Ttwohalf$ and
+        $\Tzero \wedge \Tthreehalf \Rightarrow \FH$) or passage through the
+        auxiliary property $\Rzero$.
+  \item \textbf{The five dashed cover arrows.} Five cover relations in the
+        $30$-property implication poset hold unconditionally in $\ZFC$ yet are
+        not primitive single-premise axioms in our exclusion core because they
+        factor cleanly through the auxiliary notions of
+        Section~\ref{sec:auxiliary-notions} or multi-premise bridges:
+        \begin{align*}
+          \Tsix \Rightarrow \Rzero \text{ and } \Tfour \wedge \Rzero \Rightarrow \Tthreehalf
+          &\quad (\text{hence } \Tsix \Rightarrow \Tthreehalf),\\
+          \mathrm{Par} \Rightarrow \mathrm{CP} \Rightarrow \mathrm{CM},
+          \qquad
+          \Tsix \Rightarrow \mathrm{CP} \Rightarrow \mathrm{CM},
+          &\qquad
+          \mathrm{Met} \Rightarrow \Tzero \wedge \Tthreehalf \Rightarrow \FH,
+        \end{align*}
+        together with $\mathrm{Disc} \Rightarrow \mathrm{ZD} \wedge \Tzero
+        \Rightarrow \mathrm{TS}$. Drawing these five cover edges dashed displays
+        the exact $30$-property implication poset while keeping the
+        factorisations of Part~II visible.
+  \item \textbf{Why the Hasse diagram is only the beginning.} Single-property
+        arrows alone eliminate millions of truth assignments, yet leave
+        tens of thousands of impossible profiles untouched. The real power of
+        the exclusion core lies in \emph{multi-premise} interactions across
+        blocks---such as $\mathrm{Par} \wedge \Ttwo \Rightarrow \Tfour$,
+        $\mathrm{C} \wedge \mathrm{LP} \Rightarrow \mathrm{P}$,
+        $\Ttwo \wedge \mathrm{P} \Rightarrow \mathrm{A}$,
+        $\mathrm{LC} \wedge \mathrm{ZD} \Rightarrow \mathrm{Par} \wedge \Tsix
+        \wedge \mathrm{LP}$, and
+        $\mathrm{Bic} \wedge \mathrm{LA} \Rightarrow \mathrm{Disc}$.
+        Proving and organising all $104$ irredundant theorems is the task of
+        Part~II.
+\end{enumerate}

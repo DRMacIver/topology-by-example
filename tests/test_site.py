@@ -1887,6 +1887,61 @@ def test_constructed_space_displays_inherited_assumptions(tmp_path):
     assert check_site(res.out) == []
 
 
+def test_site_monographs(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    mono_src = tmp_path / "monographs_src"
+    (mono_src / "01-toy-volume").mkdir(parents=True)
+    (mono_src / "01-toy-volume" / "monograph.yaml").write_text(
+        "id: 01-toy-volume\nseries: Topology by Example\nstatus: series\nvolume: 1\n"
+        "title: Toy Volume\nsubtitle: A toy classification\nversion: '0.1.0'\ndate: '2026-12-05'\n"
+        "slice: s\nsummary: Complete toy classification.\n",
+        encoding="utf-8",
+    )
+    (mono_src / "wip" / "other-properties").mkdir(parents=True)
+    (mono_src / "wip" / "other-properties" / "monograph.yaml").write_text(
+        "id: other-properties\nseries: Topology by Example\nstatus: wip\n"
+        "title: Other Properties\nversion: '0.1.0'\ndate: '2026-12-05'\n"
+        "summary: Work-in-progress collection.\n",
+        encoding="utf-8",
+    )
+    pdfs = tmp_path / "built_pdfs"
+    pdfs.mkdir()
+    (pdfs / "01-toy-volume.pdf").write_bytes(b"%PDF-1.4\n% vol 1\n")
+    (pdfs / "other-properties.pdf").write_bytes(b"%PDF-1.4\n% wip\n")
+
+    # Without monographs_dir: no monograph files or links emitted
+    res_plain = build_site(tmp_path / "site_plain", content, with_sources=False)
+    assert not (res_plain.out / "monographs").exists()
+    assert "monographs/" not in (res_plain.out / "index.html").read_text(encoding="utf-8")
+    assert check_site(res_plain.out) == []
+
+    # With monographs_dir: copies both PDFs, separates series and WIP on index, links from slice
+    res_m = build_site(
+        tmp_path / "site_mono",
+        content,
+        SiteConfig(monographs_dir=pdfs, monographs_source_dir=mono_src),
+        with_sources=False,
+    )
+    assert (res_m.out / "monographs" / "01-toy-volume.pdf").read_bytes() == (pdfs / "01-toy-volume.pdf").read_bytes()
+    assert (res_m.out / "monographs" / "other-properties.pdf").read_bytes() == (pdfs / "other-properties.pdf").read_bytes()
+    idx_html = (res_m.out / "index.html").read_text(encoding="utf-8")
+    assert "Topology by Example 1: Toy Volume (PDF)" in idx_html
+    assert "Work-in-progress monographs" in idx_html
+    assert "Topology by Example WIP: Other Properties (PDF)" in idx_html
+    assert "Version 0.1.0 · 2026-12-05" in idx_html
+    assert check_site(res_m.out) == []
+
+    # Missing compiled PDF fails fast with SiteError
+    (pdfs / "other-properties.pdf").unlink()
+    with pytest.raises(SiteError, match="compiled monograph PDF not found"):
+        build_site(
+            tmp_path / "site_missing",
+            content,
+            SiteConfig(monographs_dir=pdfs, monographs_source_dir=mono_src),
+            with_sources=False,
+        )
+
+
 # ----- parallel builds (site/parallel.py): the output does not depend on the number of processes
 
 

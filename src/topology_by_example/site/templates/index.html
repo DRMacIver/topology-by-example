@@ -52,6 +52,10 @@
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">What is not known</a>
       <p>{% if n.open_problems %}{{ n.open_problems }} open problem{{ "s" if n.open_problems != 1 }} met along the way, with what is known about each.{% else %}Problems met along the way, and how they were solved.{% endif %}</p></li>
     {% endif %}
+    {% if site.monographs %}
+    <li class="card"><a class="card-link" href="#monographs-h">Read the monographs (PDF)</a>
+      <p>Self-contained book-length expositions backed by Lean 4 proofs, published in the <cite>Topology by Example</cite> series.</p></li>
+    {% endif %}
   </ul>
 </section>
 
@@ -64,6 +68,33 @@
       <p>{{ f.blurb }}</p></li>
   {% endfor %}
   </ul>
+</section>
+{% endif %}
+
+{% if site.monographs %}
+<section class="front-monographs" aria-labelledby="monographs-h">
+  <h2 id="monographs-h">Monographs</h2>
+  <p>Self-contained mathematical monographs in the <cite>Topology by Example</cite> series, versioned and backed by Lean 4 formalisations.</p>
+  {% if site.series_monographs %}
+  <ul class="study-cards">
+  {% for mono in site.series_monographs %}
+    <li class="study-card" id="monograph-{{ mono.id }}"><a class="card-link" href="{{ root }}{{ mono.href }}">{{ mono.full_title }} (PDF)</a>
+      <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}</p>
+      {% if mono.summary %}<p class="study-count">{{ mono.summary }}</p>{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+  {% if site.wip_monographs %}
+  <h3 id="wip-monographs-h">Work-in-progress monographs</h3>
+  <p>Unnumbered drafts under active restructuring; these may be split, merged, or retired rather than graduating directly into numbered volumes.</p>
+  <ul class="study-cards">
+  {% for mono in site.wip_monographs %}
+    <li class="study-card" id="monograph-{{ mono.id }}"><a class="card-link" href="{{ root }}{{ mono.href }}">{{ mono.full_title }} (PDF)</a>
+      <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}</p>
+      {% if mono.summary %}<p class="study-count">{{ mono.summary }}</p>{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
 </section>
 {% endif %}
 

@@ -1,0 +1,291 @@
+\chapter{Global Completeness and Macro-Cell Reductions}
+\label{ch:macro-reductions}
+
+\begin{summarybox}[Chapter Roadmap]
+Chapters~3 and~4 established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: out of $2^{30} = 1{,}073{,}741{,}824$ formal truth-value assignments, those $104$ theorems eliminate all but $1{,}467$ candidates, and Parts~III--V realise all $1{,}467$ ($1{,}446$ in $\ZFC$, $21$ under $\CH$ or $\ST$, with zero unresolved rows).
+
+To make a $1{,}467$-row classification genuinely intelligible rather than a mere catalogue, we first partition the realisable universe into eight disjoint macro-regimes $\mathrm{R0}$--$\mathrm{R7}$. We then carry out a complete, self-contained hand classification of the $43$ metrizable combinations ($\mathrm{R0} \cup \mathrm{R1}$) without machine search, followed by five structural reduction principles that collapse the remaining $1{,}424$ non-metrizable combinations to a compact core of base spaces and eleven topological operators. We close with an explicit accounting of the division of labour between human structural proof and the machine-checked Lean~4 exhaustion certificate.
+\end{summarybox}
+
+\section{The Main Classification Theorem}
+\label{sec:main-classification}
+
+Fix the canonical ordering of the thirty binary properties of our study, grouped into six thematic blocks:
+\begin{enumerate}
+  \item \emph{Separation} ($10$): $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$;
+  \item \emph{Global and local connectedness} ($6$): $\mathrm{C}, \mathrm{P}, \mathrm{A}, \mathrm{LC}, \mathrm{LP}, \mathrm{LA}$;
+  \item \emph{Extreme connectedness} ($3$): $\mathrm{Bic}, \mathrm{DP}, \mathrm{SC}$;
+  \item \emph{Disconnectedness and discreteness} ($6$): $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}$;
+  \item \emph{Metrizability} ($2$): $\mathrm{Met}, \mathrm{CMet}$;
+  \item \emph{Covering} ($3$): $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$.
+\end{enumerate}
+Every topological space $X$ determines a $30$-bit \emph{profile} $\chi_{\mathcal{P}}(X) \in \{0,1\}^{30}$, recording which of the thirty properties hold for $X$. The central problem of this monograph is to determine the exact image of $\chi_{\mathcal{P}}$ inside $\{0,1\}^{30}$, separating the profiles that occur in $\ZFC$, those that require set-theoretic hypotheses beyond $\ZFC$, and those that are impossible.
+
+\begin{theorem}[Main Classification Theorem]
+\label{thm:main-classification-full}
+Among the $2^{30} = 1{,}073{,}741{,}824$ binary assignments in $\{0,1\}^{30}$:
+\begin{enumerate}
+  \item \textbf{Exhaustive Obstruction Bound.} Every topological space satisfies one of at most $1{,}467$ profiles. The remaining $1{,}073{,}740{,}357$ profiles are excluded by the $104$ irredundant unconditional theorems proved in Chapters~3 and~4 ($65$ pure $30$-property implications and $39$ auxiliary-bridge implications over the ten auxiliary notions $|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Fin}$, $\mathrm{Hyp}$, $\mathrm{Ult}$, $\mathrm{CC}$, $\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, and $\mathrm{Alex}$; see Appendix~\ref{app:theorems}).
+  \item \textbf{Unconditional $\ZFC$ Realisation.} Exactly $1{,}446$ of the $1{,}467$ candidate profiles ($98.57\%$) are realised unconditionally in $\ZFC$. All $1{,}446$ are generated from $212$ atomic $\ZFC$ base spaces (Part~IV, Chapters~7--13) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
+  \item \textbf{Conditional Realisation.} The remaining $21$ candidate profiles ($1.43\%$) are realised under just two standard set-theoretic axioms consistent with $\ZFC$ (Jensen's diamond principle $\Diam$ is no longer required):
+  \begin{itemize}
+    \item $11$ under the continuum hypothesis $\CH$~\cite{godel-1940}, and
+    \item $10$ under the existence of a normal binary Souslin tree $\ST$~\cite{suslin-1920,jensen-1972-fine-structure},
+  \end{itemize}
+  generated from $8$ conditional seed spaces (Part~V, Chapters~14--15) together with the $\ZFC$ base spaces and the eleven operators ($220$ base and seed spaces in total).
+  \item \textbf{Zero Unresolved Profiles.} Every surviving candidate is accounted for: $1{,}446 + 21 = 1{,}467$, leaving zero unresolved rows.
+\end{enumerate}
+\end{theorem}
+
+The full master index of all $1{,}467$ realisable profiles, with explicit witness recipes, appears in Appendix~\ref{app:combinations}, and the profiles of all $212$ $\ZFC$ base spaces and $8$ conditional seeds appear in Appendix~\ref{app:spaces}.
+
+Notice the sheer compression achieved by the theory: fewer than $1.37$ parts per million of the ambient $30$-cube $\{0,1\}^{30}$ survive the $104$ obstruction theorems. Yet $1{,}467$ is still far too large to absorb as an unstructured list. To expose the geometry of the realisable set, we partition all $1{,}467$ candidates by a priority cascade of seven defining properties into eight pairwise disjoint \emph{macro-regimes}:
+\begin{description}
+  \item[$\mathrm{R0}$] \emph{Discrete spaces}: $\mathrm{Disc} = 1$ (including $\emptyset$ and $\{*\}$).
+  \item[$\mathrm{R1}$] \emph{Non-discrete metrizable spaces}: $\mathrm{Disc} = 0$, $\mathrm{Met} = 1$.
+  \item[$\mathrm{R2}$] \emph{Non-metrizable dispersion-point spaces}: $\mathrm{Disc} = \mathrm{Met} = 0$, $\mathrm{DP} = 1$.
+  \item[$\mathrm{R3}$] \emph{Non-metrizable dispersion-free biconnected spaces}: $\mathrm{Disc} = \mathrm{Met} = \mathrm{DP} = 0$, $\mathrm{Bic} = 1$.
+  \item[$\mathrm{R4}$] \emph{Strongly connected non-biconnected spaces}: $\mathrm{Disc} = \mathrm{Met} = \mathrm{Bic} = 0$, $\mathrm{SC} = 1$.
+  \item[$\mathrm{R5}$] \emph{General connected spaces}: $\mathrm{Disc} = \mathrm{Met} = \mathrm{Bic} = \mathrm{SC} = 0$, $\mathrm{C} = 1$.
+  \item[$\mathrm{R6}$] \emph{Non-metrizable disconnected totally disconnected spaces}: $\mathrm{Disc} = \mathrm{Met} = \mathrm{C} = 0$, $\mathrm{TD} = 1$.
+  \item[$\mathrm{R7}$] \emph{Non-metrizable disconnected non-totally-disconnected spaces}: $\mathrm{Disc} = \mathrm{Met} = \mathrm{C} = \mathrm{TD} = 0$.
+\end{description}
+Because $\mathrm{DP} \Rightarrow \mathrm{Bic} \Rightarrow \mathrm{C}$ and $\mathrm{SC} \Rightarrow \mathrm{C}$, every non-discrete non-metrizable connected space falls uniquely into $\mathrm{R2}$, $\mathrm{R3}$, $\mathrm{R4}$, or $\mathrm{R5}$, while every non-discrete non-metrizable disconnected space falls uniquely into $\mathrm{R6}$ or $\mathrm{R7}$. Table~\ref{tab:macro-regimes} records the exact counts in each regime, split by axiomatic status ($\ZFC$ versus conditional) and by the $\Tzero$ axiom.
+
+\input{generated/macro_regime_table}
+
+Several striking structural features jump out immediately from Table~\ref{tab:macro-regimes}:
+\begin{itemize}
+  \item \emph{Metrizable rigidity.} All metrizable spaces combined ($\mathrm{R0} \cup \mathrm{R1}$) account for only $43$ of the $1{,}467$ profiles, and only $2$ of them require an axiom beyond $\ZFC$ (both are Miller-type dispersion-free biconnected spaces under $\CH$).
+  \item \emph{Pure $\ZFC$ regimes.} Three entire macro-regimes are $100\%$ resolved unconditionally in $\ZFC$: discrete spaces ($\mathrm{R0}$, $4$ profiles), non-metrizable dispersion-point spaces ($\mathrm{R2}$, $63$ profiles), and strongly connected non-biconnected spaces ($\mathrm{R4}$, $309$ profiles---more than a fifth of the entire universe).
+  \item \emph{Concentration of bulk in $\mathrm{R5}$ and $\mathrm{R7}$.} Over $62\%$ of all realisable profiles ($573 + 344 = 917$) lie in the general connected regime $\mathrm{R5}$ and the non-totally-disconnected disconnected regime $\mathrm{R7}$, where operator reductions and mirror symmetries do almost all the work.
+  \item \emph{Extreme concentration of set-theoretic hardness.} Conditional witnesses span only five regimes and total just $21$ profiles ($1.43\%$ of the $1{,}467$), with $\Diam$ eliminated altogether: $2$ metrizable Miller-type dispersion-free biconnected profiles in $\mathrm{R1}$ ($\CH$), just $1$ non-Hausdorff paracompact dispersion-free biconnected profile in $\mathrm{R3}$ ($\CH$, with every Hausdorff profile in $\mathrm{R3}$ now proved in $\ZFC$), $6$ $\Tfive$/$\Tsix$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ profiles in $\mathrm{R6}$ ($\CH$), $2$ Filippov-disk profiles in $\mathrm{R5}$ and $\mathrm{R7}$ ($\CH$), and $10$ strictly compact Souslin-continuum profiles in $\mathrm{R5}$ ($7$) and $\mathrm{R7}$ ($3$) ($\ST$).
+\end{itemize}
+
+\section{Warm-Up Classification: The 43 Metrizable Combinations}
+\label{sec:metrizable-43}
+
+Before examining how the non-metrizable bulk collapses, we demonstrate the power of the obstruction theorems of Chapters~3 and~4 on a self-contained miniature study: the complete classification of all metrizable spaces ($\mathrm{R0} \cup \mathrm{R1}$). Every exclusion below is proved by hand from first principles, without invoking any computer search.
+
+\begin{proposition}[Complete Hand Classification of Metrizable Profiles]
+\label{prop:metrizable-43}
+A metrizable topological space can realise at most $43$ distinct profiles among the $2^{30}$ assignments in $\{0,1\}^{30}$: precisely $4$ discrete profiles ($\mathrm{R0}$) and $39$ non-discrete profiles ($\mathrm{R1}$). All $43$ are realised: $41$ in $\ZFC$ (from $4$ discrete spaces and $14$ atomic non-discrete metric spaces combined by five operators) and $2$ under $\CH$.
+\end{proposition}
+
+\begin{proof}
+Let $X$ be a metrizable space ($\mathrm{Met} = 1$). We first eliminate all forced coordinates and automatic equivalences, and then count every surviving branch case by case.
+
+\medskip
+\noindent\textbf{Step 1: Thirteen forced properties.}
+By the separation and covering theorems of Chapter~3, every metrizable space is Hausdorff ($\mathrm{Met} \Rightarrow \Ttwo \Rightarrow \Tone \Rightarrow \Tzero$), perfectly normal ($\mathrm{Met} \Rightarrow \Tsix \Rightarrow \Tfive \Rightarrow \Tfour$), and paracompact ($\mathrm{Met} \Rightarrow \mathrm{Par} \Rightarrow \mathrm{CP} \Rightarrow \mathrm{CM}$). Moreover $\Tsix \Rightarrow \Rzero$, $\Tfour \wedge \Rzero \Rightarrow \Tthreehalf \Rightarrow \Tthree$, and $\Tzero \wedge \Tthreehalf \Rightarrow \FH \Rightarrow \Ttwohalf$. Hence all ten separation properties together with $\mathrm{CM}$, $\mathrm{Par}$, and $\mathrm{Met}$ hold automatically. Only $17$ properties remain free to vary:
+\[
+  \{\mathrm{C}, \mathrm{P}, \mathrm{A}, \mathrm{LC}, \mathrm{LP}, \mathrm{LA}\},\quad
+  \{\mathrm{Bic}, \mathrm{DP}, \mathrm{SC}\},\quad
+  \{\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}\},\quad
+  \{\mathrm{CMet}, \mathrm{Cmp}\}.
+\]
+
+\medskip
+\noindent\textbf{Step 2: Four global collapses in metrizable spaces.}
+\begin{enumerate}
+  \item \emph{Path and arc equivalence.} Since $X$ is Hausdorff, $\mathrm{P} \iff \mathrm{A}$ and $\mathrm{LP} \iff \mathrm{LA}$ (Chapter~4).
+  \item \emph{Completeness and compactness ladder.} Every compact space is weakly locally compact ($\mathrm{Cmp} \Rightarrow \mathrm{WLC}$), and every weakly locally compact metrizable space is completely metrizable ($\mathrm{Met} \wedge \mathrm{WLC} \Rightarrow \mathrm{CMet}$, Chapter~3). Thus the pair $(\mathrm{CMet}, \mathrm{Cmp})$ takes at most three states: $(0,0)$, $(1,0)$, and $(1,1)$.
+  \item \emph{Local connectedness under completeness.} By the Mazurkiewicz--Moore--Menger theorem ($\mathrm{CMet} \wedge \mathrm{LC} \Rightarrow \mathrm{LP}$, Chapter~4; see~\cite{mazurkiewicz-1920,moore-1920}), any completely metrizable locally connected space is locally path-connected (and hence locally arc-connected). Therefore the state $(\mathrm{LC}, \mathrm{LP}) = (1,0)$ forces $(\mathrm{CMet}, \mathrm{Cmp}) = (0,0)$.
+  \item \emph{Strong connectedness collapses to subsingletons.} Since $X$ is functionally Hausdorff, $\mathrm{SC} \wedge \FH \Rightarrow |X| \le 1$ (Chapter~4). Conversely, every space with $|X| \le 1$ is discrete, compact, completely metrizable, strongly connected, biconnected, arc-connected, locally arc-connected, and scattered. The sole variable among subsingletons is $\mathrm{DP}$: the empty space $\emptyset$ fails $\mathrm{DP}$ (Row~42 of Table~\ref{tab:metrizable-43}), whereas the one-point space $\{*\}$ satisfies $\mathrm{DP}$ (Row~43). This yields \textbf{exactly $2$ subsingleton profiles} (both in $\mathrm{R0}$).
+\end{enumerate}
+
+Assume henceforth that $|X| \ge 2$. Then $\mathrm{SC} = 0$, and every theorem whose conclusion is $|X| \le 1$ forbids its hypotheses from holding simultaneously. We divide into disconnected ($\mathrm{C} = 0$) and connected ($\mathrm{C} = 1$) spaces.
+
+\medskip
+\noindent\textbf{Step 3: Disconnected metrizable spaces ($\mathrm{C} = 0$, $|X| \ge 2$).}
+Since $\mathrm{C} = 0$, all stronger connectedness properties vanish: $\mathrm{P} = \mathrm{A} = \mathrm{Bic} = \mathrm{DP} = \mathrm{SC} = 0$. Among the six disconnectedness properties, every paracompact Hausdorff scattered space is zero-dimensional ($\mathrm{Par} \wedge \Ttwo \wedge \mathrm{Sc} \Rightarrow \mathrm{ZD}$), and every zero-dimensional $\Tzero$ space is totally separated ($\mathrm{ZD} \wedge \Tzero \Rightarrow \mathrm{TS}$). Thus the six properties form a strict linear chain
+\[
+  \mathrm{Disc} \implies \mathrm{Sc} \implies \mathrm{ZD} \implies \mathrm{TS} \implies \mathrm{TD} \implies \mathrm{TPD},
+\]
+giving seven possible disconnectedness levels $L_0$ (none), $L_1$ ($\mathrm{TPD}$), $L_2$ ($\mathrm{TD}$), $L_3$ ($\mathrm{TS}$), $L_4$ ($\mathrm{ZD}$), $L_5$ ($\mathrm{Sc}$), and $L_6$ ($\mathrm{Disc}$). We cross these seven levels with the three states of $(\mathrm{LC}, \mathrm{LP}=\mathrm{LA})$ and the three states of $(\mathrm{CMet}, \mathrm{Cmp})$:
+
+\begin{itemize}
+  \item \emph{Subcase A1: $(\mathrm{LC}, \mathrm{LP}) = (0,0)$.}
+  Level $L_6$ ($\mathrm{Disc}$) is impossible because $\mathrm{Disc} \Rightarrow \mathrm{LA} \Rightarrow \mathrm{LC}$.
+  At level $L_5$ ($\mathrm{Sc}$), every scattered metrizable space is completely metrizable ($\mathrm{Sc} \wedge \mathrm{Met} \Rightarrow \mathrm{CMet}$, Chapter~3), excluding $(0,0)$ and leaving $2$ states: $(1,0)$ and $(1,1)$ (Rows~14--15).
+  At level $L_4$ ($\mathrm{ZD}$), all $3$ states $(0,0), (1,0), (1,1)$ survive (Rows~11--13).
+  At levels $L_2$ ($\mathrm{TD}, \neg\mathrm{TS}$) and $L_3$ ($\mathrm{TS}, \neg\mathrm{ZD}$), compactness is impossible because $\mathrm{Cmp} \Rightarrow \mathrm{WLC}$ and $\Ttwo \wedge \mathrm{TD} \wedge \mathrm{WLC} \Rightarrow \mathrm{ZD}$ (Chapter~4), excluding $(1,1)$ and leaving $2$ states each: $(0,0)$ and $(1,0)$ (Rows~7--8 and~9--10).
+  At levels $L_0$ ($\neg\mathrm{TPD}$) and $L_1$ ($\mathrm{TPD}, \neg\mathrm{TD}$), all $3$ completeness states survive (Rows~1--3 and~4--6).
+  Total for Subcase~A1: $3 + 3 + 2 + 2 + 3 + 2 = 15$ profiles.
+
+  \item \emph{Subcase A2: $(\mathrm{LC}, \mathrm{LP}) = (1,0)$.}
+  By Step~2(3), $(\mathrm{CMet}, \mathrm{Cmp}) = (0,0)$ is forced. Moreover $\mathrm{LC} \wedge \mathrm{TD} \Rightarrow \mathrm{Disc} \Rightarrow \mathrm{LA} \Rightarrow \mathrm{LP}$ (Chapter~4), contradicting $\mathrm{LP} = 0$; hence $\mathrm{TD} = 0$, ruling out levels $L_2$--$L_6$. Only $L_0$ and $L_1$ with $(0,0)$ remain, giving $2$ profiles (Rows~16--17).
+
+  \item \emph{Subcase A3: $(\mathrm{LC}, \mathrm{LP}) = (1,1)$.}
+  Since $\mathrm{TPD} \wedge \mathrm{LP} \Rightarrow \mathrm{Disc}$ (Chapter~4), levels $L_1$--$L_5$ are eliminated; only $L_0$ ($\neg\mathrm{TPD}$) and $L_6$ ($\mathrm{Disc}$) survive. Level $L_0$ allows all $3$ completeness states (Rows~18--20). Level $L_6$ forces $\mathrm{CMet} = 1$ (since $\mathrm{Disc} \Rightarrow \mathrm{CMet}$), leaving $2$ states: $(1,0)$ and $(1,1)$ (Rows~21--22, the infinite and finite discrete spaces of $\mathrm{R0}$).
+  Total for Subcase~A3: $3 + 2 = 5$ profiles.
+\end{itemize}
+Summing the three subcases gives $15 + 2 + 5 = \mathbf{22}$ disconnected metrizable profiles ($2$ in $\mathrm{R0}$ and $20$ in $\mathrm{R1}$).
+
+\medskip
+\noindent\textbf{Step 4: Connected non-subsingleton metrizable spaces ($\mathrm{C} = 1$, $|X| \ge 2$).}
+A connected totally disconnected space is discrete ($\mathrm{C} \wedge \mathrm{TD} \Rightarrow \mathrm{Disc}$), and a connected discrete space has at most one point, contradicting $|X| \ge 2$. Therefore $\mathrm{TD} = \mathrm{TS} = \mathrm{ZD} = \mathrm{Sc} = \mathrm{Disc} = 0$; among disconnectedness properties only $\mathrm{TPD}$ can hold. Next, $\mathrm{P} \wedge \mathrm{TPD} \Rightarrow |X| \le 1$, so $\mathrm{P}$ and $\mathrm{TPD}$ are mutually exclusive; and every $\Tone$ biconnected space is totally path-disconnected ($\Tone \wedge \mathrm{Bic} \Rightarrow \mathrm{TPD}$, Chapter~4). Consequently the tuple $(\mathrm{P}=\mathrm{A}, \mathrm{Bic}, \mathrm{DP}, \mathrm{TPD})$ partitions into five disjoint connected types:
+\begin{itemize}
+  \item \emph{Type B1: Path- and arc-connected ($\mathrm{P}=\mathrm{A}=1$, $\mathrm{Bic}=\mathrm{DP}=\mathrm{TPD}=0$).}
+  Both $(\mathrm{LC},\mathrm{LP}) = (0,0)$ and $(1,1)$ permit all $3$ completeness states (Rows~35--37 and~39--41), while $(1,0)$ forces $(\mathrm{CMet},\mathrm{Cmp})=(0,0)$ by Step~2(3) (Row~38). Total: $3 + 1 + 3 = 7$ profiles.
+
+  \item \emph{Type B2: Connected, non-path-connected, non-$\mathrm{TPD}$ ($\mathrm{P}=\mathrm{Bic}=\mathrm{DP}=\mathrm{TPD}=0$).}
+  Since $\mathrm{C} \wedge \mathrm{LP} \Rightarrow \mathrm{P}$, the state $(\mathrm{LC},\mathrm{LP})=(1,1)$ is excluded. State $(0,0)$ permits all $3$ completeness states (Rows~23--25), and state $(1,0)$ forces $(0,0)$ (Row~33). Total: $3 + 1 = 4$ profiles.
+
+  \item \emph{Type B3: Connected, $\mathrm{TPD}$, non-biconnected ($\mathrm{TPD}=1$, $\mathrm{Bic}=\mathrm{DP}=0$).}
+  Since $\mathrm{TPD} \wedge \mathrm{LP} \Rightarrow \mathrm{Disc}$ (impossible for connected $|X| \ge 2$), state $(1,1)$ is excluded. State $(0,0)$ permits all $3$ completeness states (Rows~26--28), and state $(1,0)$ forces $(0,0)$ (Row~34). Total: $3 + 1 = 4$ profiles.
+
+  \item \emph{Types B4 and B5: Biconnected ($\mathrm{Bic}=1$, $\mathrm{TPD}=1$, with $\mathrm{DP}=0$ or $\mathrm{DP}=1$).}
+  By Chapter~4, every $\Tone$ locally connected biconnected space is hyperconnected ($\Tone \wedge \mathrm{LC} \wedge \mathrm{Bic} \Rightarrow \mathrm{Hyp}$), and every Hausdorff hyperconnected space is a subsingleton ($\mathrm{Hyp} \wedge \Ttwo \Rightarrow |X| \le 1$); hence $\mathrm{LC} = \mathrm{LP} = \mathrm{LA} = 0$. Likewise, every compact normal biconnected space is strongly connected ($\mathrm{Cmp} \wedge \Tfour \wedge \mathrm{Bic} \Rightarrow \mathrm{SC}$), forcing $|X| \le 1$ by Step~2(4); hence $\mathrm{Cmp} = 0$. Only $(\mathrm{CMet},\mathrm{Cmp}) \in \{(0,0), (1,0)\}$ survive for each of $\mathrm{DP}=0$ (Type~B4: $2$ profiles, Rows~29--30) and $\mathrm{DP}=1$ (Type~B5: $2$ profiles, Rows~31--32). Total: $2 + 2 = 4$ profiles.
+\end{itemize}
+Summing across Steps~2--4 yields
+\[
+  2\ (\text{subsingletons}) + 22\ (\text{disconnected}) + (7 + 4 + 4 + 4)\ (\text{connected})
+  \;=\; 43
+\]
+surviving profiles ($4$ in $\mathrm{R0}$ and $39$ in $\mathrm{R1}$).
+
+Finally, Table~\ref{tab:metrizable-43} exhibits an explicit witness for every single one of the $43$ profiles: $4$ discrete spaces, $14$ atomic non-discrete $\ZFC$ metric spaces (the unit interval, real line, rationals, Cantor set, Baire space, Warsaw circle, Bernstein's connected set~\cite{bernstein-1908}, pseudo-arc~\cite{bing-1948-pseudoarc,moise-1948}, eventually-zero real sequences, Knaster--Kuratowski fan and its punctured fan~\cite{knaster-kuratowski-1921}, complete Erd\H{o}s space~\cite{erdos-1940,dijkstra-2005}, Erd\H{o}s norm-graph extension, and complete Erd\H{o}s dispersion space), $23$ compound $\ZFC$ metric spaces ($13$ disjoint sums, $5$ closed-point wedges, $2$ binary products, $2$ uniform-height cones, and $1$ one-point compactification), and $2$ dispersion-free biconnected metric spaces under $\CH$ (Miller's biconnected set~\cite{miller-1932} and a complete metric counterpart, constructed in Chapter~15).
+\end{proof}
+
+\input{generated/metrizable_table}
+
+Proposition~\ref{prop:metrizable-43} serves as a microcosm of the entire monograph. Notice how the $39$ non-discrete metrizable rows already display all three pillars of our methodology: sharp obstruction theorems eliminate all but $43$ rows; a small basis of $14$ atomic spaces captures the genuinely distinct geometric phenomena (total disconnectedness without zero-dimensionality, hereditary indecomposability, local connectedness without paths, dispersion points); and elementary operators ($\oplus, \vee, \times, \UCone{\cdot}, \Opc{\cdot}$) automatically fill out the remaining $23$ $\ZFC$ combinations.
+
+\section{Five Structural Reduction Principles}
+\label{sec:five-reductions}
+
+Once metrizability is dropped, the ten separation properties and three covering properties unlock, and the number of surviving combinations grows from $43$ to $1{,}467$ (an addition of $1{,}424$ non-metrizable profiles). Rather than confronting $1{,}424$ unrelated spaces, five structural reduction principles compress almost the entire non-metrizable universe onto a small core of atomic constructions.
+
+\subsection{Reduction I: The Non-$\Tzero$ Shadow}
+\label{subsec:reduction-non-t0}
+
+Of the $1{,}467$ realisable profiles, exactly $477$ fail $\Tzero$ (nearly one third of the entire study). They split cleanly into two halves:
+\begin{itemize}
+  \item $234$ \emph{regular non-$\Tzero$ profiles} ($162$ regular and normal, $72$ regular and non-normal), and
+  \item $243$ \emph{non-regular non-$\Tzero$ profiles} ($147$ normal non-regular, $96$ non-regular non-normal).
+\end{itemize}
+A fundamental phenomenon of point-set topology is that the higher separation axioms $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$ (stated without $\Tone$) and all covering properties ($\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$) depend only on the lattice of open sets, whereas $\Tzero$ distinguishes points inside the same open-set equivalence class. Three operator families exploit this decoupling to generate almost the entire non-$\Tzero$ shadow directly from $\Tzero$ spaces (proved in Chapter~\ref{ch:operators}):
+\begin{enumerate}
+  \item \emph{Indiscrete products $X \times I_2$ and $X \times I_\R$.} Multiplying a space $X$ by the two-point indiscrete space $I_2$ kills $\Tzero$ (and hence $\Tone$--$\FH$ and $\mathrm{TPD}$--$\mathrm{Sc}$) while preserving and reflecting $\Tthree$ through $\Tsix$, $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}, \mathrm{SC}$, and $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$. Replacing $I_2$ by the continuum-sized indiscrete space $I_\R$ additionally upgrades path connectedness to arc connectedness ($\mathrm{P}(X) \Rightarrow \mathrm{A}(X \times I_\R)$) and local path connectedness to local arc connectedness ($\mathrm{LP}(X) \Rightarrow \mathrm{LA}(X \times I_\R)$).
+  \item \emph{Indiscrete tail and loop blow-ups $\TailB{X}$ and $\LoopB{X}$.} Whenever $X$ has a closed point, both blow-ups kill $\Tzero$ and $\mathrm{LA}$ while preserving and reflecting $\Tthree$--$\Tsix$, $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}$, and $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$. Crucially, $\TailB{X}$ kills arc connectedness while $\LoopB{X}$ preserves and reflects it. Among the $234$ regular non-$\Tzero$ profiles alone, $74$ are realised directly by $\LoopB{\cdot}$, $37$ by $\TailB{\cdot}$, $58$ by disjoint sums, $27$ by wedges, $26$ by products (predominantly with indiscrete factors), $4$ by uniform-height cones, and $1$ by a countable power, leaving only $7$ atomic regular non-$\Tzero$ seeds (chiefly $I_2$, $I_3$, $I_\R$, and the odd--even topology).
+  \item \emph{Biconnected rigidity in the non-$\Tzero$ shadow.} In stark contrast to $\mathrm{R4}$, $\mathrm{R5}$, and $\mathrm{R7}$, the biconnected regimes $\mathrm{R2}$ and $\mathrm{R3}$ are virtually devoid of non-$\Tzero$ spaces. By Chapter~4, every non-$\Tzero$ space with a dispersion point is indiscrete ($\mathrm{DP} \wedge \neg\Tzero \Rightarrow \mathrm{Ind}$), and an indiscrete space with three or more points has no dispersion point; thus $\mathrm{R2}$ contains \emph{exactly one} non-$\Tzero$ profile, witnessed by $I_2$. Similarly, every non-$\Tone$ dispersion-free biconnected space is finite and completely normal (Chapter~4), which leaves \emph{exactly two} non-$\Tzero$ profiles in $\mathrm{R3}$, witnessed by the three-point indiscrete space $I_3$ and the open extension $\OpExt{I_2}$.
+\end{enumerate}
+
+\subsection{Reduction II: Exact Connected $\leftrightarrow$ Disconnected Mirror Bijections}
+\label{subsec:reduction-mirror}
+
+Consider the projection of a $30$-bit profile onto the $16$ \emph{ambient coordinates} outside global connectedness and disconnectedness: the $10$ separation properties, the $3$ local connectedness properties ($\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$), and the $3$ covering properties ($\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$). Comparing the general connected regime $\mathrm{R5}$ ($573$ rows) against the disconnected non-$\mathrm{TD}$ regime $\mathrm{R7}$ ($344$ rows) reveals two exact profile bijections.
+
+Partition $\mathrm{R5}$ into four sub-regimes according to global connectedness and path behaviour:
+\begin{align*}
+  \mathrm{R5a} &: \text{Connected and }\mathrm{TPD} && (54\text{ rows: }52\ \ZFC,\ 2\text{ cond.}), \\
+  \mathrm{R5b} &: \text{Arc-connected} && (241\text{ rows: }238\ \ZFC,\ 3\text{ cond.}), \\
+  \mathrm{R5c} &: \text{Path-connected, non-arc-connected} && (141\text{ rows: }140\ \ZFC,\ 1\text{ cond.}), \\
+  \mathrm{R5d} &: \text{Connected, non-path-connected, non-}\mathrm{TPD} && (137\text{ rows: }135\ \ZFC,\ 2\text{ cond.}),
+\end{align*}
+and partition $\mathrm{R7}$ into two sub-regimes by $\mathrm{TPD}$:
+\begin{align*}
+  \mathrm{R7a} &: \text{Disconnected, }\mathrm{TPD}\text{, non-}\mathrm{TD} && (54\text{ rows: }53\ \ZFC,\ 1\text{ cond.}), \\
+  \mathrm{R7b} &: \text{Disconnected, non-}\mathrm{TPD} && (290\text{ rows: }287\ \ZFC,\ 3\text{ cond.}).
+\end{align*}
+
+\begin{proposition}[Connected--Disconnected Mirror Symmetries]
+\label{prop:mirror-bijections}
+Under projection onto the $16$ ambient coordinates $(\text{separation}, \mathrm{LC}/\mathrm{LP}/\mathrm{LA}, \text{covering})$:
+\begin{enumerate}
+  \item \textbf{The $\mathrm{TPD}$ Mirror.} The $54$ profiles of $\mathrm{R5a}$ and the $54$ profiles of $\mathrm{R7a}$ project bijectively onto the \emph{exact same} set of $54$ ambient profiles.
+  \item \textbf{The Non-$\mathrm{TPD}$ Mirror.} The $241$ profiles of $\mathrm{R5b}$ and the $290$ profiles of $\mathrm{R7b}$ project onto the \emph{exact same} set of $241$ ambient profiles. Every ambient profile occurs once in $\mathrm{R7b}$ with $\mathrm{ZD} = \mathrm{Sc} = 0$; the remaining $290 - 241 = 49$ rows of $\mathrm{R7b}$ consist of precisely $17$ non-$\Tzero$ zero-dimensional profiles and $32$ non-$\Tone$ scattered profiles (disjoint, since $\mathrm{Sc} \wedge \mathrm{ZD} \Rightarrow \mathrm{Sc} \wedge \Tzero \wedge \mathrm{ZD} \Rightarrow \mathrm{TS} \Rightarrow \mathrm{TD}$, which lies in $\mathrm{R6}$).
+\end{enumerate}
+\end{proposition}
+
+The forward direction of both mirrors is completely uniform: taking the disjoint sum $X \oplus X$ of any connected non-singleton space $X$ destroys $\mathrm{C}$ (along with $\mathrm{P}, \mathrm{A}, \mathrm{Bic}, \mathrm{DP}, \mathrm{SC}$) while preserving all $16$ ambient coordinates and preserving $\mathrm{TPD}$ without creating $\mathrm{TD}$ (Chapter~\ref{ch:operators}). Consequently, nearly the entire regime $\mathrm{R7}$ collapses immediately to $\mathrm{R5}$ and $\mathrm{R6}$: of the $340$ $\ZFC$ profiles in $\mathrm{R7}$, $301$ are realised directly by a top-level disjoint sum $\oplus$ (with $16$ loop blow-ups, $13$ wedges, $8$ products, $1$ countable power, and literally a single atomic base space, the odd--even topology $\N \times I_2$). In the opposite direction, passing from disconnected spaces to connected ones while preserving the $16$ ambient coordinates is handled by the uniform-height cone $\UCone{X}$ (landing in $\mathrm{R5b}$), the pathless cone $\PCone{X}$ (landing in $\mathrm{R5a}$), and closed-point wedges $X \vee Y$.
+
+The $49$ extra rows in $\mathrm{R7b}$ have an equally transparent explanation. A connected non-indiscrete space cannot be zero-dimensional ($\mathrm{C} \wedge \mathrm{ZD} \Rightarrow \mathrm{Ind}$), and a disconnected $\Tzero$ zero-dimensional space is totally separated ($\mathrm{ZD} \wedge \Tzero \Rightarrow \mathrm{TS} \Rightarrow \mathrm{TD}$, landing in $\mathrm{R6}$). Hence $\mathrm{ZD} = 1$ can appear in $\mathrm{R7b}$ only in the non-$\Tzero$ shadow, where summing $I_2$ with a zero-dimensional space $Y$ yields $17$ profiles of the form $I_2 \oplus Y$. Likewise, every scattered $\Tone$ space is totally disconnected (landing in $\mathrm{R6}$), so $\mathrm{Sc} = 1$ appears in $\mathrm{R7b}$ solely for non-$\Tone$ spaces, where sums involving closed extensions $\ClExt{Y}$ or Khalimsky-type scattered spaces supply the $32$ profiles.
+
+\subsection{Reduction III: Filling In Non-Arc and Non-Path Connectedness}
+\label{subsec:reduction-r5cd}
+
+Within the general connected regime $\mathrm{R5}$ ($573$ rows), the two mirrors of Reduction~II already isolate $\mathrm{R5a}$ ($54$ rows) and $\mathrm{R5b}$ ($241$ rows). The remaining $278$ rows fill the two intermediate connectedness strata:
+\begin{itemize}
+  \item \emph{Path-connected, non-arc-connected ($\mathrm{R5c}$, $141$ rows: $140$ $\ZFC$, $1$ cond.).} Because $\Ttwo \wedge \mathrm{P} \Rightarrow \mathrm{A}$, every space in $\mathrm{R5c}$ is necessarily non-Hausdorff, and all $141$ rows have distinct ambient $(\text{sep}, \mathrm{LC}, \mathrm{cov})$ profiles. Two operator mechanisms manufacture almost the entire stratum: in the non-$\Tzero$ shadow, the indiscrete tail blow-up $\TailB{X}$ preserves $\mathrm{P}$ and $\Tthree$--$\Tsix$ while killing $\mathrm{A}$ via the Intermediate Value Theorem; in the $\Tzero$ non-$\Ttwo$ regime, closed-point wedges with non-Hausdorff path-connected gadgets (such as the line with two origins or closed extensions) kill $\mathrm{A}$ while keeping $\mathrm{P}$ and all lower separation and covering properties under control.
+  \item \emph{Connected, non-path-connected, non-$\mathrm{TPD}$ ($\mathrm{R5d}$, $137$ rows: $135$ $\ZFC$, $2$ cond.).} These project onto $132$ distinct ambient profiles, with $5$ non-$\Tone$ ambient profiles occurring both in non-scattered and in scattered form (via Khalimsky-type and scattered $\omega_1$-interval constructions). A typical space in $\mathrm{R5d}$ is obtained simply by wedging a connected $\mathrm{TPD}$ space (such as the Knaster--Kuratowski fan, the pseudo-arc, or Bernstein's connected set) with an arc-connected space such as $\I$ or the Warsaw circle: the wedge contains nonconstant paths from the $\I$ summand (destroying $\mathrm{TPD}$) yet cannot join points across the $\mathrm{TPD}$ summand by a path (destroying $\mathrm{P}$).
+\end{itemize}
+The combined leverage of Reductions~I--III on $\mathrm{R5}$ is dramatic: across all $565$ $\ZFC$ profiles of $\mathrm{R5}$, top-level operators account for $529$ rows ($266$ wedges, $94$ loop blow-ups, $64$ uniform-height cones, $51$ tail blow-ups, $41$ products, and $13$ pathless cones), leaving only \textbf{$36$ atomic $\ZFC$ seeds} for the entire general connected regime.
+
+\subsection{Reduction IV: The Purely $\ZFC$ Strongly Connected Regime}
+\label{subsec:reduction-r4}
+
+Regime~$\mathrm{R4}$ (strongly connected, non-biconnected spaces) comprises $309$ profiles ($207$ $\Tzero$ and $102$ non-$\Tzero$), and remarkably \textbf{all $309$ are realised unconditionally in $\ZFC$}. The obstructions of Chapter~4 dictate its separation landscape: since $\mathrm{SC} \wedge \FH \Rightarrow |X| \le 1$ and $\mathrm{SC} \wedge \Tthreehalf \Rightarrow \mathrm{Ind}$, every non-indiscrete space in $\mathrm{R4}$ fails both $\FH$ and $\Tthreehalf$ (though it may be $\Ttwohalf$ or regular $\Tthree$, and even normal $\Tfour$ when non-regular!).
+
+Top-level operators generate $240$ of the $309$ rows ($122$ wedges, $74$ products, $26$ open extensions, $17$ closed extensions, and $1$ countable power), leaving $69$ atomic $\ZFC$ seeds that fall into four transparent families treated in Chapters~7, 10, and~11:
+\begin{enumerate}
+  \item \emph{Elementary extensions and cofinite chains} (Chapter~7): open extensions $\OpExt{X}$ (always compact, normal, ultraconnected, strongly connected), closed extensions $\ClExt{X}$ (always hyperconnected, strongly connected, locally path-connected), cofinite topologies, and nested/overlapping interval topologies.
+  \item \emph{Right-order $\omega_1$-tails} (Chapter~10): attaching a right-order $\omega_1$-tail to a base space $X$ produces strongly connected non-compact spaces with tunable separation, local connectedness, and covering failure (including non-countably-metacompact strongly connected spaces).
+  \item \emph{Open-$\N$ and reverse-$\N$ extensions} (Chapter~10): adjoining a countable open or reverse-ordered tail to control normality, complete normality, paracompactness, and path/arc connectedness in the strongly connected regime.
+  \item \emph{Hewitt-type regular strongly connected spaces} (Chapter~11): variants of Hewitt's construction~\cite{hewitt-1946} (condensed combs, star loops, doubled circles, $K$-modified Bernstein spaces, and their one-point compactifications) supply the regular ($\Tthree$, non-$\Tthreehalf$, non-$\FH$) strongly connected seeds, including locally connected and $\mathrm{TPD}$ variants.
+\end{enumerate}
+
+\subsection{Reduction V: The Four Hard Cores}
+\label{subsec:reduction-cores}
+
+Once Reductions~I--IV have factored out the non-$\Tzero$ shadow, the $\mathrm{R5} \leftrightarrow \mathrm{R7}$ mirrors, the intermediate connected strata, and the purely $\ZFC$ regime $\mathrm{R4}$, the remaining genuinely irreducible mathematical difficulty of the monograph resides in four compact cores:
+
+\begin{enumerate}
+  \item \textbf{Core 1: Non-Metrizable Dispersion-Point Spaces ($\mathrm{R2}$, $63$ rows: $63$ $\ZFC$, $0$ cond.).}
+  Because a closed-point wedge of two $\Tone$ or ultraconnected dispersion-point spaces identifies their dispersion points into a single dispersion point (Chapter~\ref{ch:operators}), $28$ $\ZFC$ rows of $\mathrm{R2}$ arise as wedges, alongside $6$ closed extensions and $4$ open extensions of totally disconnected spaces. The remaining $25$ atomic $\ZFC$ seeds (Chapter~12) are organized into Knaster--Kuratowski bouquets over non-metrizable bases (now including the Knaster--Balogh bouquet built from Balogh's $\ZFC$ hereditarily normal Dowker space~\cite{balogh-1996-dowker}), corkscrew dispersion trees, dispersion tails, refined Erd\H{o}s spaces, $\Opc{\Q}$, Roy's lattice space, Sierpi\'nski space, and $I_2$. All $63$ rows of $\mathrm{R2}$ are resolved unconditionally in $\ZFC$.
+
+  \item \textbf{Core 2: Non-Metrizable Dispersion-Free Biconnected Spaces ($\mathrm{R3}$, $40$ rows: $39$ $\ZFC$, $1$ $\CH$).}
+  Dispersion-free biconnectedness is almost completely opaque to binary operators: a product of two nontrivial spaces is never biconnected, and wedging a dispersion-free connected space with any nontrivial connected space destroys biconnectedness (Chapter~\ref{ch:operators}). Consequently \emph{every single one} of the $39$ $\ZFC$ rows and the lone conditional row in $\mathrm{R3}$ is an atomic construction! The $39$ $\ZFC$ seeds ($34$ in Chapter~13 together with $I_3$, $\OpExt{I_2}$, the right-order three-point chain, the free ultrafilter topology, and the ultrafilter closed extension of Rudin's Dowker space in Chapters~7--9) resolve every Hausdorff tier of $\mathrm{R3}$ unconditionally in $\ZFC$, combining ultrafilter topologies, ultrafilter attachments to the punctured fan, ultrafilter corkscrew trees, six Swingle radial-graph dense-filter expansions~\cite{swingle-1931}, and fourteen ultrafilter punctured-fan bridge trees powered by Michael's paracompactness transfer~\cite{michael-1953}. Only a single non-Hausdorff paracompact profile remains conditional (Miller's two-limit attachment under $\CH$, Chapter~15).
+
+  \item \textbf{Core 3: Non-Metrizable Disconnected Totally Disconnected Spaces ($\mathrm{R6}$, $95$ rows: $89$ $\ZFC$, $6$ $\CH$).}
+  Since $\mathrm{TD} \Rightarrow \mathrm{TPD} \Rightarrow \Tone \Rightarrow \Tzero$, every space in $\mathrm{R6}$ is $\Tone$ (and $\Tzero$). Disjoint sums ($63$ rows), products ($5$ rows), and countable powers ($2$ rows) reduce the $89$ $\ZFC$ rows to just $19$ atomic $\ZFC$ seeds (Chapters~8 and~9): $\omega_1$, the double arrow, Rudin's Dowker space~\cite{rudin-1971-dowker}, Balogh's hereditarily normal Dowker space~\cite{balogh-1996-dowker}, Bing's Example~H, Mysior's space~\cite{mysior-1981}, Thomas's corkscrew~\cite{thomas-1968}, Solomon's scattered space~\cite{solomon-1976-scattered} and its doubled counterpart, Appert's space, Mr\'owka's $\Psi$-space~\cite{mrowka-1954}, Fort's uncountable space, $\N^\cont$, and six further classical spaces (together with the $\ZFC$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ quotients contributing via sums). The remaining $6$ conditional rows all use $\CH$ and realize the $\Tfive$/$\Tsix$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ frontier via two $\CH$ scattered-plane line quotients and their sums with $\omega_1$ and Balogh's Dowker space (Chapter~14).
+
+  \item \textbf{Core 4: The Four Conditional Seed Families ($21$ rows total).}
+  Every one of the $21$ conditional profiles in Theorem~\ref{thm:main-classification-full} arises from just four conceptual seed families using $8$ conditional seeds (Table~\ref{tab:cond-families}), developed in full in Chapters~14 and~15:
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact partition of all $21$ conditional combinations into four seed families.}
+\label{tab:cond-families}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}cr>{\raggedright\arraybackslash}p{4.0cm}l@{}}
+\toprule
+Family & Axiom & Rows & Regimes & Chapter \\
+\midrule
+F1. Compact Souslin interval and Cantor cone & $\ST$ & 10 & $\mathrm{R5}\,(7),\,\mathrm{R7}\,(3)$ & Ch.~14 \\
+F2. $\CH$ scattered-plane line quotients (and sums) & $\CH$ & 6 & $\mathrm{R6}\,(6)$ & Ch.~14 \\
+F3. Miller's $\CH$ biconnected set and attachments~\cite{miller-1932} & $\CH$ & 3 & $\mathrm{R1}\,(2),\,\mathrm{R3}\,(1)$ & Ch.~15 \\
+F4. Filippov's blown-up disk~\cite{filippov-1969} & $\CH$ & 2 & $\mathrm{R5}\,(1),\,\mathrm{R7}\,(1)$ & Ch.~15 \\
+\midrule
+\textbf{Total} & $\CH/\ST$ & \textbf{21} & All $5$ cond.\ regimes & Ch.~14--15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Human Structure and Machine-Checked Exhaustion}
+\label{sec:human-vs-machine}
+
+A monograph claiming a \emph{complete} classification of $2^{30} = 1{,}073{,}741{,}824$ topological combinations owes the reader complete candour about where human mathematical reasoning ends and where machine-checked verification takes over.
+
+Every piece of substantive topology in this monograph is human-readable and proved directly in the text:
+\begin{itemize}
+  \item all $104$ obstruction theorems (Chapters~3 and~4),
+  \item the complete hand classification of the $43$ metrizable profiles (Proposition~\ref{prop:metrizable-43}),
+  \item all transfer laws for the eleven topological operators (Chapter~\ref{ch:operators}),
+  \item the five macro-cell reductions explaining why the $1{,}467$ surviving profiles have the shape they do (Section~\ref{sec:five-reductions}), and
+  \item every $\ZFC$ base space and conditional seed construction (Parts~IV and~V).
+\end{itemize}
+
+What human case analysis alone cannot reliably certify at scale $2^{30}$ is the \emph{negative exhaustion claim}: that no $1{,}468$-th combination slips past the $104$ obstruction theorems anywhere in the billion-point Boolean cube. In a $43$-row study like Proposition~\ref{prop:metrizable-43}, a human reader can check every branch in two pages; across $1{,}467$ non-metrizable profiles interacting with ten auxiliary properties, a hand-checked case tree would be both unreadable and error-prone.
+
+That gap is closed formally by a machine-checked bit-mask exhaustion certificate in Lean~4 in the companion formalisation (cross-referenced in Appendices~\ref{app:spaces} and~\ref{app:theorems}). The formalisation establishes three linked theorems verified against only the standard Lean/$\ZFC$ foundational axioms (checked mechanically via \texttt{assert\_standard\_axioms}):
+\begin{enumerate}
+  \item \texttt{topology\_cover}: for every topological space $X$, the $30$-bit profile $\chi_{\mathcal{P}}(X)$ agrees with one of the $1{,}467$ explicitly tabulated candidate bit-vectors. Internally, the module \texttt{CandidateCoverage} translates the proved topological implications into finite Boolean clauses over the study and auxiliary properties and discharges every assignment outside the $1{,}467$-element table inside Lean's kernel.
+  \item \texttt{bounds}: the cardinality of the set of realised $\ZFC$ profiles lies in the closed interval $[1{,}446,\, 1{,}467]$, combining the formal lower bound from the $1{,}446$ verified $\ZFC$ witnesses with the upper bound $1{,}467$ from \texttt{topology\_cover}.
+  \item \texttt{classify\_correct}: the decision procedure matching any $30$-bit query against the $1{,}446$ $\ZFC$ witness rows and the $1{,}467$ candidate rows is sound and complete. In addition, a separate suite of conditional check modules verifies each of the $21$ conditional witness recipes explicitly under its declared axiom ($\CH$ or $\ST$).
+\end{enumerate}
+
+The two halves are therefore complementary: the Lean~4 certificate guarantees zero missed combinations and zero unverified claims across all $2^{30}$ rows, while the structural reductions of this chapter and the operator calculus of Chapter~\ref{ch:operators} explain \emph{why} the realisable universe takes the exact form that it does.

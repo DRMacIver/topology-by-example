@@ -51,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
                         "number of CPUs, at most 12; 1 renders in this process); the output is the same for any N")
     b.add_argument("--mathjax-cdn", action="store_true",
                    help="load MathJax (and its font) from jsDelivr instead of the copy vendored with the site")
+    b.add_argument("--monographs-dir", type=Path, default=None, metavar="DIR",
+                   help="directory of compiled monograph PDFs (<id>.pdf) to publish under monographs/ and link from the site")
     s = sub.add_parser("serve", help="serve a built site locally (standard library http.server)")
     s.add_argument("--out", type=Path, default=DEFAULT_OUT)
     s.add_argument("--port", type=int, default=8000)
@@ -60,7 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "build" or getattr(args, "build", False):
         config = SiteConfig(source_base_url=getattr(args, "source_base_url", None),
                             featured_slice=getattr(args, "slice", None),
-                            drafts=getattr(args, "drafts", False), strict=getattr(args, "strict", False))
+                            drafts=getattr(args, "drafts", False), strict=getattr(args, "strict", False),
+                            monographs_dir=getattr(args, "monographs_dir", None))
         if getattr(args, "decide_lookup_max", None) is not None:
             config.decide_lookup_max = args.decide_lookup_max
         config.full_lean_pages = getattr(args, "full_lean_pages", False)

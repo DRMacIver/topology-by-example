@@ -1,0 +1,548 @@
+\chapter{Dispersion-Point Spaces}
+\label{ch:dispersion}
+
+A connected space $X$ has a \emph{dispersion point} $p \in X$ if the deleted space $X \setminus \{p\}$ is totally disconnected. Introduced by Knaster and Kuratowski~\cite{knaster-kuratowski-1921} and studied across a rich classical and modern literature---including Wilder~\cite{wilder-1927}, Roberts~\cite{roberts-1956}, Roy~\cite{roy-1966}, Cobb and Voxman~\cite{cobb-voxman-1980}, Abry, Dijkstra, and van Mill~\cite{abry-dijkstra-van-mill-2007}, and Lipham~\cite{lipham-2020}---every space with a dispersion point is \emph{biconnected}: it cannot be partitioned into two disjoint connected subsets each having at least two points, because at most one piece can contain $p$, and the other would be a connected subset of the totally disconnected space $X \setminus \{p\}$. Moreover, any $\Tone$ space with a dispersion point is automatically totally path disconnected (a nonconstant path $\gamma : \I \to X$ would have an open non-empty preimage $\gamma^{-1}(X \setminus \{p\})$ whose components map to singletons in the totally disconnected space $X \setminus \{p\}$, forcing $\gamma$ constant), and any nontrivial Hausdorff space with a dispersion point can be neither compact nor locally connected!
+
+Despite these severe constraints, dispersion-point spaces populate an astonishingly rich region of the thirty-property classification. They span every separation tier from $\Tzero \land \neg\Tone$ through $\Tone \land \neg\Ttwo$, $\Ttwo \land \neg\Ttwohalf$, $\Ttwohalf \land \neg\Tthree$, $\Tthree \land \neg\FH$, $\Tthree \land \FH \land \neg\Tthreehalf$, $\Tthreehalf \land \neg\Tfour$, $\Tfour \land \neg\Tfive$, $\Tfive \land \neg\Tsix$, all the way to perfectly normal non-paracompact ($\Tsix \land \neg\mathrm{Par}$) and metrizable ($\mathrm{Met}$); they occur both strongly connected and not strongly connected; and at the $\Tone$ and $\Tzero$ levels they can even be \emph{compact} or \emph{paracompact and strongly connected}---phenomena strictly forbidden under Hausdorffness.
+
+This chapter constructs all twenty dispersion-point spaces of Part~IV through four unified mechanisms, completing Regime~R2 unconditionally in $\ZFC$---all $63/63$ non-metrizable dispersion-point profiles are now realised without extra set-theoretic axioms:
+\begin{enumerate}
+  \item Section~\ref{sec:kk-bouquets} constructs the classical Knaster--Kuratowski fan~\cite{knaster-kuratowski-1921} and proves the Master Bouquet Theorem (\cref{thm:master-bouquet}), instantiating nine bouquets (including the bouquet over Balogh's $\ZFC$ hereditarily normal Dowker space) that realise the complete $\ZFC$ staircase of separation and covering tiers for non-strongly-connected Hausdorff dispersion-point spaces.
+  \item Section~\ref{sec:corkscrew-trees} builds the Tychonoff corkscrew dispersion tree over an arbitrary totally disconnected Hausdorff base and proves the Master Corkscrew Dispersion Tree Theorem (\cref{thm:master-corkscrew-tree}), yielding five strongly connected Hausdorff dispersion-point spaces across $\Tthree$, $\Ttwohalf \land \neg\Tthree$, $\Ttwo \land \neg\Ttwohalf$, and countable metacompactness.
+  \item Section~\ref{sec:dispersion-tails} develops the scattered dispersion-tail construction (\cref{thm:master-dispersion-tail}), producing three $\Tzero$ non-$\Tone$ scattered strongly connected dispersion-point spaces separating compactness, countable metacompactness, and failure of countable metacompactness.
+  \item Section~\ref{sec:cantor-dispersion} constructs two delicate $\Tone$ non-Hausdorff dispersion-point spaces built directly on the Cantor set $\Cset = \{0, 1\}^\N$: one compact and not strongly connected, and the other non-compact, paracompact, and strongly connected.
+\end{enumerate}
+
+\begin{summarybox}[Overview of the Twenty Spaces in Chapter~\ref{ch:dispersion}]
+Every space in this chapter is nontrivial, connected, biconnected, has a dispersion point, and fails path connectedness and local connectedness. The table below records the distinguishing coordinates: separation tier, strong connectedness ($\mathrm{SC}$), total path disconnectedness ($\mathrm{TPD}$), scatteredness ($\mathrm{Sc}$), metrizability ($\mathrm{Met}$), and the three covering bits $(\mathrm{CM},\mathrm{Cmp},\mathrm{Par})$.
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Space & Separation & $\mathrm{SC}$ & $\mathrm{TPD}$ & $\mathrm{Sc}$ & $\mathrm{Met}$ & Cov.\ (3) \\
+\midrule
+Knaster--Kuratowski fan (\ref{sp:knaster-kuratowski-fan}) & $\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{1} & \texttt{101} \\
+Bouquet over countable non-Urysohn (\ref{sp:knaster-non-urysohn-bouquet}) & $\Ttwo, \neg\Ttwohalf$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+Bouquet over deleted Tychonoff corkscrew (\ref{sp:knaster-deleted-corkscrew-bouquet}) & $\Tthree, \FH, \neg\Tthreehalf$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+Bouquet over deleted Tychonoff plank (\ref{sp:knaster-deleted-plank-bouquet}) & $\Tthreehalf, \neg\Tfour$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+Bouquet over Rudin's Dowker space (\ref{sp:knaster-rudin-bouquet}) & $\Tfour, \neg\Tfive$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
+Bouquet over $\omega_1 \sqcup T$ (\ref{sp:knaster-omega-one-tychonoff-bouquet}) & $\Tfour, \neg\Tfive$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+Bouquet over Tychonoff plank (\ref{sp:knaster-tychonoff-plank-bouquet}) & $\Tfour, \neg\Tfive$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{101} \\
+Bouquet over Balogh's Dowker space (\ref{sp:knaster-balogh-bouquet}) & $\Tfive, \neg\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
+Bouquet over $[0, \omega_1]$ (\ref{sp:knaster-omega-one-plus-one-bouquet}) & $\Tfive, \neg\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{101} \\
+Bouquet over Bing's Example~H (\ref{sp:knaster-bing-h-bouquet}) & $\Tsix$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+\midrule
+Corkscrew dispersion tree (\ref{sp:corkscrew-dispersion-tree}) & $\Tthree, \Ttwo$ & \texttt{1} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+Corkscrew tree over Rudin's Dowker (\ref{sp:corkscrew-dispersion-tree-rudin}) & $\Tthree, \Ttwo$ & \texttt{1} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
+Corkscrew tree over $I \sqcup D$ (\ref{sp:corkscrew-dispersion-tree-irregular-lattice-rudin}) & $\Ttwohalf, \neg\Tthree$ & \texttt{1} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
+Corkscrew tree over non-Urysohn (\ref{sp:corkscrew-dispersion-tree-non-urysohn}) & $\Ttwo, \neg\Ttwohalf$ & \texttt{1} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{100} \\
+Corkscrew tree over non-Urysohn $\sqcup D$ (\ref{sp:corkscrew-dispersion-tree-non-urysohn-rudin}) & $\Ttwo, \neg\Ttwohalf$ & \texttt{1} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{000} \\
+\midrule
+Dispersion tail over $\N \cup \{\infty\}$ (\ref{sp:dispersion-tail-one-point-nat}) & $\Tzero, \neg\Tone$ & \texttt{1} & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{111} \\
+Dispersion tail over $\N$ (\ref{sp:dispersion-tail-nat}) & $\Tzero, \neg\Tone$ & \texttt{1} & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{100} \\
+Dispersion tail over Solomon's scattered (\ref{sp:dispersion-tail-solomon-scattered}) & $\Tzero, \neg\Tone$ & \texttt{1} & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{000} \\
+\midrule
+Compactified Cantor-fibre dispersion (\ref{sp:compact-dispersion-cantor}) & $\Tone, \neg\Ttwo$ & \texttt{0} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{111} \\
+Dispersion Cantor chain (\ref{sp:dispersion-cantor-chain}) & $\Tone, \neg\Ttwo$ & \texttt{1} & \texttt{1} & \texttt{0} & \texttt{0} & \texttt{101} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{summarybox}
+
+% ============================================================================
+\section{The Knaster--Kuratowski Fan and Bouquets over Totally Disconnected Bases}
+\label{sec:kk-bouquets}
+
+\subsection{The Knaster--Kuratowski Fan}
+
+The archetype of all Hausdorff dispersion-point spaces was constructed by Bronis{\l}aw Knaster and Kazimierz Kuratowski in 1921~\cite{knaster-kuratowski-1921} (see also~\cite[Example~128]{steen-seebach-2e}).
+
+\begin{example}[The Knaster--Kuratowski Fan]
+\spacelabel{knaster-kuratowski-fan}
+Let $C = \bigcap_{n=0}^\infty C_n \subseteq \I$ be the middle-thirds Cantor set, where $C_0 = \I$ and $C_{n+1}$ deletes the open middle third from each of the $2^n$ closed intervals of $C_n$ (of length $3^{-n}$). Call $c \in C$ an \emph{endpoint of a deleted interval} if there exists $d \in \I \setminus \{c\}$ such that no point strictly between $c$ and $d$ lies in $C$. Let $E \subseteq C$ be the set of these endpoints and $F = C \setminus E$.
+
+Set $p = (\tfrac12, \tfrac12) \in \R^2$, called the \emph{apex}. For each $c \in C$, let $L(c)$ be the closed line segment joining $(c, 0)$ to $p$, parametrised by height $y \in [0, \tfrac12]$ as
+\[
+  \ell(c, y) = \bigl(c(1 - 2y) + y,\; y\bigr).
+\]
+The \emph{Knaster--Kuratowski fan} is the planar subspace
+\[
+  K = \{p\}
+      \cup \bigl\{\ell(c, y) : c \in E,\; 0 \le y < \tfrac12,\; y \in \Q\bigr\}
+      \cup \bigl\{\ell(c, y) : c \in F,\; 0 \le y < \tfrac12,\; y \notin \Q\bigr\}
+  \subseteq \R^2,
+\]
+equipped with the Euclidean metric $d$. Write $K^* = K \setminus \{p\}$ for the \emph{punctured Knaster--Kuratowski fan}.
+\end{example}
+
+\begin{proposition}[Complete Profile of the Knaster--Kuratowski Fan]
+\label{prop:kk-fan}
+The Knaster--Kuratowski fan $K$ is metrizable (hence perfectly normal, paracompact, and countably metacompact), second countable, connected, and has $p$ as a dispersion point (hence is biconnected and totally path disconnected). It is not completely metrizable, not locally connected, not strongly connected, and not compact.
+\end{proposition}
+
+\begin{proof}
+As a subspace of $\R^2$, $K$ is metrizable and second countable, hence $\Tsix$, paracompact, and countably metacompact, and not strongly connected (the height coordinate is nonconstant and continuous).
+
+\emph{Structure of $E$ and $F$.} The Cantor set $C$ contains no nondegenerate interval (every interval in $C_n$ has length at most $3^{-n}$) and has no isolated points (every $c \in C$ lies in an interval of $C_n$ whose endpoints lie in $C$ within $3^{-n}$ of $c$). The set $E$ is countable: every right-deleted endpoint $c \in E_+$ determines a rational $q_c > c$ with $(c, q_c) \cap C = \emptyset$, and $c \mapsto q_c$ is injective from $E_+$ into $\Q$; symmetrically $E_-$ is countable, and $E = E_+ \cup E_-$. Moreover, both $E$ and $F$ are dense in $C$: near any $c \in C$ (say $c < 1$), taking $u \in (c, \min(c + \varepsilon, 1)) \setminus C$ gives $e = \sup(C \cap [c, u]) \in E \cap [c, c + \varepsilon)$, while if a nonempty open subset $V \subseteq C$ were contained in $E$, then $C$ would be the countable union of the closed set $C \setminus V$ and the nowhere-dense singletons $\{e\}$ ($e \in V$), contradicting the Baire Category Theorem in the compact Hausdorff space $C$.
+
+\emph{Total disconnectedness of $K^* = K \setminus \{p\}$.} The map $\ell$ restricts to a homeomorphism from
+\[
+  P = \bigl((E \times ([0, \tfrac12) \cap \Q)) \cup (F \times ([0, \tfrac12) \setminus \Q))\bigr) \subseteq C \times [0, \tfrac12)
+\]
+onto $K^*$, with continuous inverse $(u, v) \mapsto \bigl(\frac{u - v}{1 - 2v}, v\bigr)$. Let $S \subseteq P$ be connected. Its first projection into $C$ is a connected subset of $\R$ contained in $C$, hence a singleton $\{c\}$. Its second projection is then a connected subset of $\R$ consisting solely of rationals (if $c \in E$) or solely of irrationals (if $c \in F$), hence also a singleton. Thus $S$ has at most one point, so $K^*$ is totally disconnected.
+
+\emph{Quasi-component lemma for $P$ and connectedness of $K$.} We claim that every clopen subset $A \subseteq P$ containing a point $a = (c, y_1) \in P$ contains every point $b = (c, y_2) \in P$ with the same first coordinate $c$. Suppose for contradiction that $a \in A$ and $b \in B := P \setminus A$ with $y_1 \ne y_2$, and set $I_0 = [\min(y_1, y_2), \max(y_1, y_2)] \subseteq [0, \tfrac12)$. Let $U, W \subseteq \R^2$ be open sets with $U \cap P = A$ and $W \cap P = B$, write $\cl{A}, \cl{B}$ for closures in $\R^2$, and set $Z = \cl{A} \cap \cl{B}$ and $T_0 = C \times [0, \tfrac12)$.
+\begin{itemize}
+  \item No point of $P$ lies in $Z$ (points of $A$ have the neighbourhood $U$ missing $B$, and points of $B$ have $W$ missing $A$).
+  \item $P$ is dense in $T_0$ (since $E$ is dense in $C$ and $\Q$ is dense in $[0, \tfrac12)$), so $T_0 \subseteq \cl{A} \cup \cl{B}$, $U \cap T_0 \subseteq \cl{A}$, and $W \cap T_0 \subseteq \cl{B}$.
+  \item Pick $\varepsilon > 0$ so that the $\varepsilon$-discs about $a$ and $b$ lie in $U$ and $W$ respectively. For every $d \in V := \{d \in C : |d - c| < \varepsilon\}$, we have $(d, y_1) \in \cl{A}$ and $(d, y_2) \in \cl{B}$; by connectedness of the vertical segment $\{d\} \times I_0 \subseteq T_0 \subseteq \cl{A} \cup \cl{B}$, there exists $y \in I_0$ with $(d, y) \in Z$. If $d \in F$, then $y$ must be rational (otherwise $(d, y) \in P \cap Z = \emptyset$).
+  \item For each rational $r \in I_0$, $Z_r = \{d \in C : (d, r) \in Z\}$ is closed in $C$. By the preceding step, $C$ is covered by the countably many closed sets $C \setminus V$, $\{e\}$ ($e \in E$), and $Z_r$ ($r \in I_0 \cap \Q$). By the Baire Category Theorem in $C$, the union of their interiors meets the nonempty open set $V$. Neither $C \setminus V$ nor any singleton $\{e\}$ has interior meeting $V$, so some $Z_r$ has nonempty interior meeting $V$. Because $E$ is dense in $C$, that open interior contains some $e \in E$, yielding $(e, r) \in P \cap Z$, a contradiction!
+\end{itemize}
+Now let $A \subseteq K$ be clopen with $p \in A$. Choose $r > 0$ so that every point of $K$ within distance $r$ of $p$ lies in $A$. Since $d(\ell(c, y), p) = (\tfrac12 - y)\sqrt{(2c - 1)^2 + 1} \le \sqrt{2}(\tfrac12 - y)$, for every $x = \ell(c, y) \in K^*$ we may choose $y' \in (\max(0, \tfrac12 - r/2), \tfrac12)$ (rational if $c \in E$, irrational if $c \in F$) so that $x' = \ell(c, y') \in K^*$ satisfies $d(x', p) < r$ and hence $x' \in A$. Because $A \cap K^*$ is clopen in $K^*$ and contains $x'$, the quasi-component lemma puts $x \in A$. Thus $A = K$, proving $K$ is connected, and hence $p$ is a dispersion point of $K$.
+
+\emph{Failure of local connectedness, compactness, and complete metrizability.} Because $K$ is nontrivial, Hausdorff, and has a dispersion point, it is totally path disconnected, not locally connected, and not compact. Finally, fix any $e \in E$. The vertical slice $L_e = K^* \cap L(e) = \{\ell(e, y) : 0 \le y < \tfrac12,\; y \in \Q\}$ is closed in $K^*$ (since the compact segment $L(e)$ meets $K^*$ only in $L_e$), countable, nonempty, and has no isolated points (every rational height is a limit of rational heights in $[0, \tfrac12)$). Hence $L_e$ is a countable union of nowhere-dense singletons and is not a Baire space, so $K^*$ cannot be completely metrizable. Because $K^* = K \setminus \{p\}$ is open (hence $G_\delta$) in the metrizable space $K$, $K$ cannot be completely metrizable either.
+\end{proof}
+
+\subsection{The General Knaster--Kuratowski Bouquet and Master Theorem}
+
+To combine the dispersion point of $K$ with the separation and covering pathology of any totally disconnected Hausdorff space $D$, we form a \emph{uniform-height bouquet} of copies of $K$ indexed by $D$: all apexes are identified to a single global apex $a$ with uniform Euclidean distance balls, while a chosen foot point $b_0 \in K \setminus \{p\}$ of each petal is glued along $D$ using a collar topology.
+
+\begin{construction}[Knaster--Kuratowski Bouquet $B(D)$]
+\label{con:kk-bouquet}
+Let $K$ be the Knaster--Kuratowski fan (\cref{sp:knaster-kuratowski-fan}) with Euclidean metric $d$, apex $p = (\tfrac12, \tfrac12)$, and a fixed foot point $b_0 = (c_0, 0) \in K \setminus \{p\}$ over an endpoint $c_0 \in E$ (for instance $c_0 = 0$), at distance $d_0 = d(b_0, p) > 0$ from $p$. Set $K^{\circ} = K \setminus \{p, b_0\}$.
+
+Given any nonempty topological space $D$, define the underlying set of the \emph{Knaster--Kuratowski bouquet over $D$} to be
+\[
+  B(D) = \{a\} \sqcup \{\beta(x) : x \in D\} \sqcup \{\pi(x, z) : x \in D,\; z \in K^{\circ}\},
+\]
+calling $a$ the \emph{apex}, $\beta(x)$ the \emph{foot} at $x \in D$, and $\pi(x, z)$ a \emph{petal point}. Declare $U \subseteq B(D)$ to be open if and only if:
+\begin{enumerate}
+  \item if $a \in U$, then there exists $r > 0$ such that $\pi(x, z) \in U$ for every $x \in D$ and every $z \in K^{\circ}$ with $d(z, p) < r$;
+  \item for every $x \in D$ with $\beta(x) \in U$, there exist an open neighbourhood $V \subseteq D$ of $x$ and $\varepsilon > 0$ such that $\beta(y) \in U$ for all $y \in V$, and $\pi(y, z) \in U$ for all $y \in V$ and all $z \in K^{\circ}$ with $d(z, b_0) < \varepsilon$; and
+  \item for every $x \in D$, the fibre trace $\{z \in K^{\circ} : \pi(x, z) \in U\}$ is open in $K^{\circ}$.
+\end{enumerate}
+This family contains $\emptyset$ and $B(D)$, is closed under arbitrary unions, and is closed under finite intersections (taking minima of radii and intersecting neighbourhoods in $D$ and $K^{\circ}$), so it defines a topology on $B(D)$.
+
+For $r > 0$, $V \subseteq D$ open, and $\varepsilon > 0$, write
+\begin{align*}
+  A(r) &= \{a\} \cup \{\pi(x, z) : x \in D,\; d(z, p) < r\} && \text{(\emph{apex ball})}, \\
+  N(V, \varepsilon) &= \{\beta(x) : x \in V\} \cup \{\pi(x, z) : x \in V,\; d(z, b_0) < \varepsilon\} && \text{(\emph{collar})}, \\
+  S(V) &= \{\beta(x) : x \in V\} \cup \{\pi(x, z) : x \in V,\; z \in K^{\circ}\} && \text{(\emph{strip})}.
+\end{align*}
+All three are open in $B(D)$. Write $\pi_x : K^{\circ} \to B(D)$ for $z \mapsto \pi(x, z)$.
+\end{construction}
+
+\begin{theorem}[Master Knaster--Kuratowski Bouquet Theorem]
+\label{thm:master-bouquet}
+Let $D$ be a nonempty totally disconnected Hausdorff space, and let $B(D)$ be the Knaster--Kuratowski bouquet over $D$ (\cref{con:kk-bouquet}). Then:
+\begin{enumerate}
+  \item \textbf{Canonical embeddings:} $\beta : D \hookrightarrow B(D)$ is a closed embedding, and each $\pi_x : K^{\circ} \hookrightarrow B(D)$ ($x \in D$) is an open embedding.
+  \item \textbf{Dispersion point and connectedness:} $B(D)$ is connected and has $a$ as a dispersion point (hence is biconnected, totally path disconnected, not locally connected, and not compact). Moreover, $B(D)$ is never strongly connected.
+  \item \textbf{Exact transfer of separation:} For every separation property
+  \[
+    P \in \{\Ttwo,\; \Ttwohalf,\; \FH,\; \Tthree,\; \Tthreehalf,\; \Tfour,\; \Tfive,\; \Tsix\},
+  \]
+  the bouquet $B(D)$ satisfies $P$ if and only if the base $D$ satisfies $P$.
+  \item \textbf{Covering properties:}
+  \begin{itemize}
+    \item $B(D)$ is countably metacompact if and only if $D$ is countably metacompact.
+    \item If $D$ is compact, then $B(D)$ is paracompact. Conversely, if $D$ is not paracompact, then $B(D)$ is not paracompact.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The map $\beta$ is injective, $\beta^{-1}(U)$ is open in $D$ for every open $U \subseteq B(D)$ by condition~(2), $\beta^{-1}(N(V, \varepsilon)) = V$ for every open $V \subseteq D$, and $B(D) \setminus \beta(D)$ is open (satisfying conditions~(1) and~(3)). Hence $\beta$ is a closed embedding. Similarly, for each $x \in D$, $\pi_x(W)$ is open in $B(D)$ for every open $W \subseteq K^{\circ}$ and $\pi_x^{-1}(U)$ is open by condition~(3), so $\pi_x$ is an open embedding.
+
+(2) For each $x \in D$, define $\iota_x : K \to B(D)$ by $\iota_x(p) = a$, $\iota_x(b_0) = \beta(x)$, and $\iota_x(z) = \pi(x, z)$ for $z \in K^{\circ}$. Conditions~(1)--(3) show directly that $\iota_x$ is continuous. Since $K$ is connected (\cref{prop:kk-fan}) and $D \ne \emptyset$, $B(D) = \bigcup_{x \in D} \iota_x(K)$ is a union of connected sets sharing $a$, hence connected.
+
+On $B(D) \setminus \{a\}$, define $\rho_D : B(D) \setminus \{a\} \to D$ by $\rho_D(\beta(x)) = \rho_D(\pi(x, z)) = x$, and $\rho_K : B(D) \setminus \{a\} \to K \setminus \{p\}$ by $\rho_K(\beta(x)) = b_0$ and $\rho_K(\pi(x, z)) = z$. For open $V \subseteq D$, $\rho_D^{-1}(V) = S(V) \setminus \{a\}$ is open; for open $W \subseteq K \setminus \{p\}$, if $b_0 \in W$ then $W$ contains a metric $\varepsilon$-ball around $b_0$, so $\rho_K^{-1}(W)$ satisfies~(2) and~(3) and is open. Hence $(\rho_D, \rho_K) : B(D) \setminus \{a\} \to D \times (K \setminus \{p\})$ is continuous and injective. Because both $D$ and $K \setminus \{p\}$ are totally disconnected, their product is totally disconnected, and therefore so is $B(D) \setminus \{a\}$. Thus $a$ is a dispersion point of $B(D)$.
+
+To see that $B(D)$ is never strongly connected, define $g : B(D) \to \R$ by $g(a) = 0$, $g(\beta(x)) = 1$, and $g(\pi(x, z)) = \min(1, 2d(z, p)/d_0)$. Then $g$ is continuous at $a$, constant equal to $1$ on $N(D, d_0/2)$ (by the triangle inequality $d(z, p) \ge d_0 - d(z, b_0)$), and continuous on each open petal $\pi_x(K^{\circ})$, with $g(a) = 0 \ne 1 = g(\beta(x))$.
+
+(3) Necessity ("only if") holds for every $P$ in the list because $\beta : D \hookrightarrow B(D)$ is a closed embedding and all eight properties are closed-hereditary. We prove sufficiency ("if") for each $P$:
+
+\emph{Hausdorff ($\Ttwo$) and Urysohn ($\Ttwohalf$).} First check $\Ttwo$: $a$ and $\beta(x)$ are separated by $A(d_0/2)$ and $N(D, d_0/2)$ (disjoint by the triangle inequality); $a$ and $\pi(x, z)$ by $A(r)$ and $\pi_x(\{w : d(w, p) > r\})$ with $r = d(z, p)/2$; $\beta(x)$ and $\beta(y)$ ($x \ne y$) by $N(U, d_0/2)$ and $N(V, d_0/2)$ for disjoint open $U \ni x$, $V \ni y$ in $D$; $\beta(x)$ and $\pi(y, z)$ by $N(D, \varepsilon)$ and $\pi_y(\{w : d(w, b_0) > \varepsilon\})$ with $\varepsilon = d(z, b_0)/2$; and two petal points either lie in disjoint open petals $\pi_x(K^{\circ}), \pi_y(K^{\circ})$ ($x \ne y$) or separate inside the metric space $K^{\circ}$ ($x = y$). Notice that for $0 < r < d_0$, $\cl{A}(r) := \{a\} \cup \{\pi(x, z) : d(z, p) \le r\}$ is closed in $B(D)$ (its complement contains $N(D, d_0 - r)$); for closed $F \subseteq D$ and $0 < \varepsilon < d_0$, $\cl{N}(F, \varepsilon) := \{\beta(x) : x \in F\} \cup \{\pi(x, z) : x \in F,\; d(z, b_0) \le \varepsilon\}$ is closed in $B(D)$ (its complement contains $A(d_0 - \varepsilon)$ and $S(D \setminus F)$); and for $0 < \delta < \min(d(z, p), d(z, b_0))$, $\pi_x(\cl{B}(z, \delta))$ is closed. Replacing radii by $d_0/3$ (or $1/3$ of the distances) and using $\cl{U} \cap \cl{V} = \emptyset$ in $D$ therefore proves $\Ttwohalf$ whenever $D$ is $\Ttwohalf$.
+
+\emph{Regular ($\Tthree$).} Given $u \in B(D)$ and an open neighbourhood $U \ni u$: if $u = a$ with $A(r) \subseteq U$, then $\cl{A}(\min(r, d_0)/2) \subseteq U$ is a closed neighbourhood; if $u = \beta(x)$ with $N(V, \varepsilon) \subseteq U$, regularity of $D$ gives a closed neighbourhood $F \subseteq V$ of $x$ in $D$, and $\cl{N}(F, \min(\varepsilon, d_0)/2) \subseteq U$ is a closed neighbourhood; if $u = \pi(x, z)$ with $\pi_x(B(z, \delta)) \subseteq U$, then $\pi_x(\cl{B}(z, \min(\delta, d(z, p), d(z, b_0))/2)) \subseteq U$ is a closed neighbourhood.
+
+\emph{Functionally Hausdorff ($\FH$) and completely regular ($\Tthreehalf$).} To separate a point $u$ from a closed set $F \not\ni u$ (for $\Tthreehalf$) or from a distinct point $v$ (for $\FH$, taking $F = \{v\}$):
+\begin{itemize}
+  \item If $u = a$ and $A(r) \cap F = \emptyset$, put $r' = \min(r, d_0/2)$ and define $g(a) = 0$, $g(\beta(x)) = 1$, $g(\pi(x, z)) = \min(1, d(z, p)/r')$. Then $g$ is continuous (constant $1$ on $N(D, d_0 - r')$) with $g(a) = 0$ and $g|_F \equiv 1$.
+  \item If $u = \beta(x_0)$ and $N(V, \varepsilon) \cap F = \emptyset$ (for $\Tthreehalf$, using a continuous $f : D \to \I$ with $f(x_0) = 0$ and $f|_{D \setminus V} \equiv 1$; or for $\FH$ with $v = \beta(x_1)$, using $f : D \to \I$ with $f(x_0) = 0$, $f(x_1) = 1$ and $V = D$, $\varepsilon = d_0/2$; or for $\FH$ with $v = \pi(x_1, z)$, using $f \equiv 0$ and $\varepsilon = \min(d_0, d(z, b_0))/2$), set $\varepsilon' = \min(\varepsilon, d_0/2)$ and define
+  \[
+    g(a) = 1, \qquad g(\beta(x)) = f(x), \qquad
+    g(\pi(x, z)) = \max\Bigl(f(x),\; \min\bigl(1,\; d(z, b_0)/\varepsilon'\bigr)\Bigr).
+  \]
+  Then $g \equiv 1$ on $A(d_0 - \varepsilon')$, $g$ is continuous on each open petal, and $g$ is continuous at every $\beta(x)$ (given $\eta > 0$, $|f(y) - f(x)| < \eta$ and $d(z, b_0) < \min(\varepsilon', \eta\varepsilon')$ imply $f(x) - \eta < f(y) \le g(\pi(y, z)) < f(x) + \eta$ because $f(x) \ge 0$), with $g(\beta(x_0)) = 0$ and $g|_F \equiv 1$.
+  \item If $u = \pi(x_0, z_0)$ and $\pi_{x_0}(B(z_0, \delta)) \cap F = \emptyset$, put $\delta' = \min(\delta, d(z_0, p)/2, d(z_0, b_0)/2)$ and set $g(\pi(x_0, w)) = \min(1, d(w, z_0)/\delta')$ and $g = 1$ elsewhere. Then $g \equiv 1$ on $A(d(z_0, p) - \delta') \cup N(D, d(z_0, b_0) - \delta')$, $g(u) = 0$, and $g|_F \equiv 1$.
+\end{itemize}
+
+\emph{Normal ($\Tfour$) and completely normal ($\Tfive$).} We prove both at once using a \emph{one-sided half-collar lemma}: suppose $X, Y \subseteq B(D)$ satisfy $X \cap \cl{Y} = \emptyset$ and $U_0 \subseteq D$ is open with $\beta^{-1}(X) \subseteq U_0$. We construct an open set $O \subseteq B(D)$ containing $X \cap (\{a\} \cup \beta(D))$ such that $O \subseteq A(d_0/4) \cup N(U_0, d_0/4)$ (with $a \in O$ only if $a \in X$) and, for every $y \in D$, the closure in $K^{\circ}$ of the fibre trace $O_y = \{w \in K^{\circ} : \pi(y, w) \in O\}$ is disjoint from $Y_y = \{z \in K^{\circ} : \pi(y, z) \in Y\}$. Indeed, if $a \in X$, choose $0 < r < d_0/2$ with $A(r) \cap \cl{Y} = \emptyset$ and put $O_a = A(r/2)$ (else $O_a = \emptyset$); for each $x \in \beta^{-1}(X)$, choose an open neighbourhood $W_x \subseteq U_0$ of $x$ and $0 < \varepsilon_x < d_0/2$ with $N(W_x, \varepsilon_x) \cap \cl{Y} = \emptyset$; and set
+\[
+  O = O_a \cup \bigcup_{x \in \beta^{-1}(X)} N(W_x, \varepsilon_x/2).
+\]
+For any $y \in D$ and $z \in Y_y$: if $a \in X$ then $d(z, p) \ge r$ (so $O_a$ stays at distance $\ge r/2$ from $z$), and for every $x \in \beta^{-1}(X)$ with $y \in W_x$ we have $\varepsilon_x \le d(z, b_0)$ (so $d(w, b_0) < \varepsilon_x/2 \le d(z, b_0)/2$ for every $w$ contributed by $N(W_x, \varepsilon_x/2)$). Thus every $w \in O_y$ stays bounded away from $z$ in $K^{\circ}$, so $z \notin \cl{O_y}^{K^{\circ}}$.
+
+Now let $X, Y \subseteq B(D)$ be disjoint closed sets (when $D$ is $\Tfour$) or separated sets, i.e.\ $\cl{X} \cap Y = X \cap \cl{Y} = \emptyset$ (when $D$ is $\Tfive$). Then $\beta^{-1}(X)$ and $\beta^{-1}(Y)$ are disjoint closed (resp.\ separated) subsets of $D$, so there exist disjoint open sets $U_0, V_0 \subseteq D$ containing $\beta^{-1}(X)$ and $\beta^{-1}(Y)$ respectively. Applying the half-collar lemma to $(X, Y, U_0)$ and $(Y, X, V_0)$ yields open sets $O_X$ and $O_Y$ that are disjoint (since $a$ cannot belong to both $X$ and $Y$, $A(d_0/4) \cap N(D, d_0/4) = \emptyset$, and $N(U_0, d_0/4) \cap N(V_0, d_0/4) = \emptyset$). On each fibre $K^{\circ}$ (which is metrizable, hence $\Tfive$), the traces $X_x$ and $Y_x$ are separated, so choose disjoint open neighbourhoods $P_x, Q_x \subseteq K^{\circ}$ of $X_x$ and $Y_x$, and set $P'_x = P_x \setminus \cl{(O_Y)_x}^{K^{\circ}}$ and $Q'_x = Q_x \setminus \cl{(O_X)_x}^{K^{\circ}}$. Then
+\[
+  G_X = O_X \cup \bigcup_{x \in D} \pi_x(P'_x), \qquad
+  G_Y = O_Y \cup \bigcup_{x \in D} \pi_x(Q'_x)
+\]
+are disjoint open neighbourhoods of $X$ and $Y$ in $B(D)$, proving $\Tfour$ (resp.\ $\Tfive$).
+
+\emph{Perfectly normal ($\Tsix$).} Suppose $D$ is $\Tsix$. By the above, $B(D)$ is normal, so it suffices to show every closed set $F \subseteq B(D)$ is $G_\delta$. Write $\beta^{-1}(F) = \bigcap_{n \in \N} U_n$ with $U_n \subseteq D$ open, and for each $x \in D$ let $F_x = \pi_x^{-1}(F)$ (closed in $K^{\circ}$) and $O_{x,n} = \{z \in K^{\circ} : \dist(z, F_x) < \frac{1}{n+1}\}$. For each $n \in \N$, define the open set
+\[
+  W_n = \bigl(A(\tfrac{1}{n+1}) \text{ if } a \in F \text{ else } \emptyset\bigr)
+        \cup N(U_n, \tfrac{1}{n+1})
+        \cup \bigcup_{x \in D} \pi_x(O_{x,n}).
+\]
+Clearly $F \subseteq \bigcap_{n \in \N} W_n$. Conversely, if $u \in \bigcap_{n \in \N} W_n$: if $u = a$, then $a \in W_0$ forces $a \in F$; if $u = \beta(x)$, then $x \in \bigcap_n U_n = \beta^{-1}(F)$; if $u = \pi(x, z)$, choosing $n_0$ with $\frac{1}{n_0 + 1} < \min(d(z, p), d(z, b_0))$ ensures $\pi(x, z)$ avoids $A(\frac{1}{m+1}) \cup N(U_m, \frac{1}{m+1})$ for all $m \ge n_0$, whence $z \in \bigcap_{k \in \N} O_{x, k} = F_x$ and $u \in F$. Hence $F = \bigcap_{n \in \N} W_n$ is $G_\delta$.
+
+(4) \emph{Countable metacompactness.} Since $\beta : D \hookrightarrow B(D)$ is a closed embedding, countable metacompactness of $B(D)$ implies that of $D$. Conversely, suppose $D$ is countably metacompact and let $\mathcal{U}$ be a countable open cover of $B(D)$. Choose $U_0 \in \mathcal{U}$ with $a \in U_0$. Since $\{\beta^{-1}(U) : U \in \mathcal{U}\}$ is a countable open cover of $D$, choose a point-finite open refinement $\mathcal{W}$ of it; for each $W \in \mathcal{W}$, pick $U_W \in \mathcal{U}$ with $W \subseteq \beta^{-1}(U_W)$ and set $G_W = U_W \cap S(W)$. Then $G_W$ is open, $G_W \subseteq U_W$, $a \notin G_W$, and any $\beta(x)$ or $\pi(x, z)$ in $G_W$ has $x \in W$, so $\{G_W : W \in \mathcal{W}\}$ is point-finite in $B(D)$. On each metrizable (hence paracompact) petal $K^{\circ}$, let $\mathcal{P}_x$ be a point-finite open refinement of $\{\pi_x^{-1}(U) : U \in \mathcal{U}\}$. Then
+\[
+  \mathcal{V} = \{U_0\} \cup \{G_W : W \in \mathcal{W}\} \cup \bigcup_{x \in D} \{\pi_x(P) : P \in \mathcal{P}_x\}
+\]
+is a point-finite open refinement of $\mathcal{U}$.
+
+\emph{Paracompactness.} Because $\beta$ is a closed embedding, if $D$ is not paracompact then neither is $B(D)$. Conversely, suppose $D$ is \emph{compact} and let $\mathcal{U}$ be any open cover of $B(D)$. Choose $U_a \in \mathcal{U}$ with $a \in U_a$ and $0 < r \le d_0/3$ with $A(r) \subseteq U_a$. For each $x \in D$, pick $U_x \in \mathcal{U}$ containing $\beta(x)$ together with an open neighbourhood $V_x \subseteq D$ of $x$ and $\varepsilon_x > 0$ such that $N(V_x, \varepsilon_x) \subseteq U_x$. By compactness of $D$, finitely many sets $V_{x_1}, \dots, V_{x_m}$ cover $D$; put $\varepsilon = \min_{1 \le i \le m} \varepsilon_{x_i} > 0$. Set
+\[
+  F = \{z \in K^{\circ} : d(z, p) \ge r \text{ and } d(z, b_0) \ge \varepsilon\}, \qquad
+  G = \{z \in K^{\circ} : d(z, p) > r/2 \text{ and } d(z, b_0) > \varepsilon/2\}.
+\]
+For each $x \in D$, the open cover $\{K^{\circ} \setminus F\} \cup \{\pi_x^{-1}(U) \cap G : U \in \mathcal{U}\}$ of the metrizable space $K^{\circ}$ admits a locally finite open refinement $\mathcal{R}_x$. Let $\mathcal{W}_x = \{W \in \mathcal{R}_x : W \subseteq G \text{ and } \exists U \in \mathcal{U},\; \pi_x(W) \subseteq U\}$; every $z \in F$ lies in some $W \in \mathcal{W}_x$. Then
+\[
+  \mathcal{V} = \{A(r)\} \cup \{N(V_{x_i}, \varepsilon_{x_i}) : 1 \le i \le m\} \cup \bigcup_{x \in D} \{\pi_x(W) : W \in \mathcal{W}_x\}
+\]
+is an open cover of $B(D)$ refining $\mathcal{U}$. It is locally finite: the first two parts are finite, while for $\mathcal{V}' = \bigcup_{x \in D} \{\pi_x(W) : W \in \mathcal{W}_x\}$, the open sets $A(r/2)$ (around $a$) and $N(D, \varepsilon/2)$ (around every $\beta(x)$) miss $\mathcal{V}'$ entirely, and around $\pi(x, z)$ an open neighbourhood $O \subseteq K^{\circ}$ meeting only finitely many members of $\mathcal{R}_x$ maps to $\pi_x(O)$ meeting only finitely many members of $\mathcal{V}'$. Thus $B(D)$ is paracompact.
+\end{proof}
+
+\subsection{The Nine Bouquet Instantiations}
+
+Instantiating \cref{thm:master-bouquet} across nine totally disconnected Hausdorff base spaces $D$ produces the complete $\ZFC$ staircase of non-strongly-connected Hausdorff dispersion-point spaces across separation ($\Ttwo$ up to $\Tsix$) and covering ($\neg\mathrm{CM}$, $\mathrm{CM} \land \neg\mathrm{Par}$, $\mathrm{Par}$) without metrizability. Note that none of these nine spaces is metrizable: the first eight fail $\Tsix$, while the ninth fails paracompactness.
+
+\begin{example}[Knaster--Kuratowski Bouquet over the Countable Non-Urysohn Space]
+\spacelabel{knaster-non-urysohn-bouquet}
+Take $D$ to be the countable Hausdorff non-Urysohn space (\cite[Example~100]{steen-seebach-2e}): on $(\Z \times \N) \cup \{p^-, p^+\}$, points $(n, k)$ with $k \ge 1$ are isolated, basic neighbourhoods of $(n, 0)$ contain $(n, k)$ for cofinally many $k$ (for $n \ne 0$, also omitting finitely many points), and basic neighbourhoods of $p^+$ (respectively $p^-$) contain $\{(n, k) : n \ge M, k \ge 1\}$ (respectively $\{(n, k) : n \le -M, k \ge 1\}$) together with the half-axis of points $(n, 0)$ of matching sign so that $p^-$ and $p^+$ have disjoint open neighbourhoods whose closures both contain $(0, 0)$. This space is countable, scattered, $\Ttwo$, not $\Ttwohalf$, and countably metacompact (every countable $\Tone$ space is metacompact). By \cref{thm:master-bouquet}, $B(D)$ is \emph{Hausdorff ($\Ttwo$), not Urysohn ($\neg\Ttwohalf$), countably metacompact, not paracompact (as paracompact $\Ttwo$ spaces are normal), not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over the Deleted Tychonoff Corkscrew]
+\spacelabel{knaster-deleted-corkscrew-bouquet}
+Take $D$ to be the deleted Tychonoff corkscrew (obtained by deleting one end from the Tychonoff corkscrew; see~\cite[Example~91]{steen-seebach-2e}), which is regular ($\Tthree$), functionally Hausdorff ($\FH$), totally separated (hence totally disconnected), countably metacompact, and \emph{not completely regular} ($\neg\Tthreehalf$). By \cref{thm:master-bouquet}, $B(D)$ is \emph{regular ($\Tthree$), functionally Hausdorff ($\FH$), not completely regular ($\neg\Tthreehalf$), countably metacompact, not paracompact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over the Deleted Tychonoff Plank]
+\spacelabel{knaster-deleted-plank-bouquet}
+Take $D = ([0, \omega_1] \times [0, \omega]) \setminus \{(\omega_1, \omega)\}$ to be the deleted Tychonoff plank (\cite[Example~87]{steen-seebach-2e}), which is completely regular ($\Tthreehalf$), totally separated, countably metacompact, and \emph{not normal} ($\neg\Tfour$). By \cref{thm:master-bouquet}, $B(D)$ is \emph{completely regular ($\Tthreehalf$), not normal ($\neg\Tfour$), countably metacompact, not paracompact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over Rudin's Dowker Space]
+\spacelabel{knaster-rudin-bouquet}
+Take $D$ to be Rudin's Dowker space~\cite{rudin-1971-dowker}, which is normal Hausdorff ($\Tfour, \Ttwo$), a $P$-space (hence totally separated and totally disconnected), \emph{not completely normal} ($\neg\Tfive$), and \emph{not countably metacompact} (being normal and not countably paracompact). By \cref{thm:master-bouquet}, $B(D)$ is \emph{normal Hausdorff ($\Tfour, \Ttwo$), not completely normal ($\neg\Tfive$), not countably metacompact, not paracompact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over $\omega_1 \sqcup T$]
+\spacelabel{knaster-omega-one-tychonoff-bouquet}
+Take $D = \omega_1 \sqcup T$, the disjoint sum of the first uncountable ordinal $\omega_1$ and the Tychonoff plank $T = [0, \omega_1] \times [0, \omega]$. Both summands are normal Hausdorff, totally disconnected, and countably metacompact, so $D$ has all three properties; $T$ fails complete normality ($\neg\Tfive$), while $\omega_1$ is countably compact and non-compact and therefore \emph{not paracompact}. By \cref{thm:master-bouquet}, $B(D)$ is \emph{normal Hausdorff ($\Tfour, \Ttwo$), not completely normal ($\neg\Tfive$), countably metacompact, not paracompact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over the Tychonoff Plank]
+\spacelabel{knaster-tychonoff-plank-bouquet}
+Take $D = [0, \omega_1] \times [0, \omega]$ to be the Tychonoff plank (\cite[Example~86]{steen-seebach-2e}), which is \emph{compact} Hausdorff (hence normal and countably metacompact), totally disconnected, and \emph{not completely normal} ($\neg\Tfive$). By \cref{thm:master-bouquet}---using part~(4) for compactness of $D$---$B(D)$ is \emph{normal Hausdorff ($\Tfour, \Ttwo$), not completely normal ($\neg\Tfive$), paracompact (hence countably metacompact), not compact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over Balogh's Dowker Space]
+\spacelabel{knaster-balogh-bouquet}
+Take $D = D_{\mathrm{B}}$ to be Balogh's $\ZFC$ Dowker space (\cref{sp:balogh-dowker}, \cite{balogh-1996-dowker,hart-balogh-dowker}), which is Hausdorff ($\Ttwo$), zero-dimensional and scattered (hence totally disconnected), \emph{hereditarily normal} ($\Tfive$), and \emph{not countably metacompact} ($\neg\mathrm{CM}$, hence neither perfectly normal $\neg\Tsix$ nor paracompact). By \cref{thm:master-bouquet}, $B(D_{\mathrm{B}})$ is \emph{completely normal Hausdorff ($\Tfive, \Ttwo$), not perfectly normal ($\neg\Tsix$), not countably metacompact ($\neg\mathrm{CM}$, hence not paracompact and not compact), not strongly connected, and has a dispersion point at $a$} (hence connected, biconnected, totally path disconnected, and not locally connected). Eliminating the former $\Diam$-dependent bouquet over Nyikos's Dowker space, this single $\ZFC$ bouquet completes all $63$ non-metrizable dispersion-point profiles of Regime~R2 unconditionally in $\ZFC$ ($63/63$).
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over {$[0, \omega_1]$}]
+\spacelabel{knaster-omega-one-plus-one-bouquet}
+Take $D = [0, \omega_1]$ to be the closed ordinal space (\cite[Example~43]{steen-seebach-2e}), which is \emph{compact}, linearly orderable (hence Hausdorff and \emph{completely normal}, $\Tfive$), well-ordered (hence totally disconnected), and \emph{not perfectly normal} ($\neg\Tsix$, because the closed singleton $\{\omega_1\}$ is not $G_\delta$, or because $\omega_1 \subseteq [0, \omega_1]$ is not perfectly normal). By \cref{thm:master-bouquet}, $B(D)$ is \emph{completely normal Hausdorff ($\Tfive, \Ttwo$), not perfectly normal ($\neg\Tsix$), paracompact, not compact, not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Knaster--Kuratowski Bouquet over Bing's Example~H]
+\spacelabel{knaster-bing-h-bouquet}
+Take $D$ to be Bing's Example~H~\cite{bing-1951-metrization}, which is Hausdorff, zero-dimensional (hence totally separated and totally disconnected), \emph{perfectly normal} ($\Tsix$, hence countably metacompact), and \emph{not paracompact} (not collectionwise normal / not fully $\Tfour$). By \cref{thm:master-bouquet}, $B(D)$ is \emph{perfectly normal Hausdorff ($\Tsix, \Ttwo$), countably metacompact, not paracompact (hence not metrizable), not strongly connected, and has a dispersion point at $a$}.
+\end{example}
+
+% ============================================================================
+\section{Corkscrew Dispersion Trees}
+\label{sec:corkscrew-trees}
+
+Every bouquet in Section~\ref{sec:kk-bouquets} fails strong connectedness, because Euclidean distance to the apex $a$ gives a nonconstant continuous real-valued function. To construct \emph{strongly connected} Hausdorff dispersion-point spaces, we must replace the metric fan $K$ by a scattered corkscrew bridge whose ends cannot be separated by any continuous real-valued function: the \emph{Tychonoff corkscrew} $T_{\mathrm{Tyc}}$ (\cite[Example~90]{steen-seebach-2e}).
+
+\subsection{The Tychonoff Corkscrew Bridge and Tree Construction}
+
+Recall that the \emph{deleted Tychonoff plank} is $P = ([0, \omega_1] \times [0, \omega]) \setminus \{(\omega_1, \omega)\}$, with closed \emph{top edge} $H = [0, \omega_1) \times \{\omega\}$ and closed \emph{right edge} $K = \{\omega_1\} \times \N$. The \emph{Tychonoff corkscrew} $T_{\mathrm{Tyc}}$ is formed from integer-indexed copies $P_n = \{n\} \times P$ ($n \in \Z$) plus two ideal ends $a^-, a^+$ (with downward and upward tail neighbourhoods) by identifying $(2m, y) \sim (2m+1, y)$ for $y \in H$ and $(2m-1, y) \sim (2m, y)$ for $y \in K$, with quotient map $q : Z \to T_{\mathrm{Tyc}}$ and level charts $j_n : P \to T_{\mathrm{Tyc}}$. Let $T_{\mathrm{Tyc}}^{\circ} = T_{\mathrm{Tyc}} \setminus \{a^-, a^+\}$ denote its ordinary points (with canonical coordinates in $\Z \times P$).
+
+By the same closed-quotient argument as in \cref{prop:corkscrew-bridge}(1), $T_{\mathrm{Tyc}}$ is regular ($\Tthree$), Hausdorff ($\Ttwo$), and each plank chart $j_n : P \to T_{\mathrm{Tyc}}$ is a closed embedding. Because $P$ is scattered and every ordinary point of $T_{\mathrm{Tyc}}$ has an open neighbourhood contained in three consecutive closed scattered quadrants $j_{n-1}(P) \cup j_n(P) \cup j_{n+1}(P)$, $T_{\mathrm{Tyc}}$ is \emph{scattered}. In fact, every ordinary point of $T_{\mathrm{Tyc}}$ even has a \emph{compact Hausdorff scattered} (hence zero-dimensional) neighbourhood avoiding $\{a^-, a^+\}$: inside $P$, every point $(\alpha, k)$ with $\alpha < \omega_1$ and $k \le \omega$ lies in the clopen compact rectangle $[0, \alpha] \times [0, \omega]$, while $(\omega_1, k)$ ($k < \omega$) lies in the clopen compact horizontal strip $[0, \omega_1] \times \{k\}$; gluing along at most one edge yields a clopen compact neighbourhood of every ordinary point in $T_{\mathrm{Tyc}} \setminus \{a^-, a^+\}$! Crucially:
+
+\begin{lemma}[End-Equality on the Tychonoff Corkscrew]
+\label{lem:tyc-end-equality}
+Every continuous function $f : T_{\mathrm{Tyc}} \to \R$ satisfies $f(a^-) = f(a^+)$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \Z$, let $f_n = f \circ j_n : P \to \R$. On the deleted Tychonoff plank $P$, every continuous real-valued function on $[0, \omega_1)$ is eventually constant, so for each $k \in [0, \omega]$ there is a countable ordinal $\alpha_{n, k} < \omega_1$ beyond which $f_n(\cdot, k)$ is constant; taking $b_n = \sup_{k \le \omega} \alpha_{n, k} < \omega_1$, $f_n(\alpha, k) = f_n(b_n, k)$ for all $b_n \le \alpha \le \omega_1$ with $(\alpha, k) \in P$. Put $c_n = f_n(b_n, \omega)$.
+
+If $n$ is even, $P_n$ and $P_{n+1}$ are glued along $H$, so evaluating at $\alpha = \max(b_n, b_{n+1})$ gives $c_n = f_n(\alpha, \omega) = f_{n+1}(\alpha, \omega) = c_{n+1}$. If $n$ is odd, $P_n$ and $P_{n+1}$ are glued along $K$, so for every $k \in \N$, $f_n(b_n, k) = f_n(\omega_1, k) = f_{n+1}(\omega_1, k) = f_{n+1}(b_{n+1}, k)$; letting $k \to \infty$ gives $c_n = \lim_{k \to \infty} f_n(b_n, k) = \lim_{k \to \infty} f_{n+1}(b_{n+1}, k) = c_{n+1}$. Hence $c_n = c_0$ for all $n \in \Z$. Since $j_n(b_n, \omega) \to a^+$ as $n \to +\infty$ and $j_n(b_n, \omega) \to a^-$ as $n \to -\infty$, continuity of $f$ yields $f(a^+) = c_0 = f(a^-)$.
+\end{proof}
+
+Now we iterate the Tychonoff corkscrew in an $\omega$-level tree rooted at an arbitrary base space $B$, gluing \emph{every} upper end $a^+$ to a single global apex $a$ and each lower end $a^-$ to its parent node $w$!
+
+\begin{construction}[Tychonoff Corkscrew Dispersion Tree $\mathcal{T}(B)$]
+\label{con:corkscrew-tree}
+Let $B$ be a nonempty topological space, and let $T = T_{\mathrm{Tyc}}$ be the Tychonoff corkscrew with ends $a^-, a^+$, ordinary points $T^{\circ} \cong \Z \times P$, and plank charts $j_n : P \to T$.
+
+Define the set of \emph{nodes} $N$ recursively in stages: stage $0$ consists of a copy of $B$, and for each node $w \in N$ and each ordinary point $t = (k, y) \in T^{\circ}$, we adjoin a fresh child node $(w, t)$ at the next stage. Every node $w \in N$ has a well-defined finite \emph{depth} $d(w) \in \N$ ($d(b) = 0$ for $b \in B$, $d(w, t) = d(w) + 1$) and a unique stage-$0$ ancestor $\rho(w) \in B$.
+
+The underlying set of the \emph{Tychonoff corkscrew dispersion tree over $B$} is
+\[
+  X = \mathcal{T}(B) = \{a\} \sqcup N,
+\]
+where $a$ is a single adjoined point called the \emph{apex}. Write $\iota : B \to X$ for the inclusion of stage $0$, and for each node $w \in N$ define the \emph{corkscrew map} $c_w : T \to X$ by
+\[
+  c_w(a^-) = w, \qquad c_w(a^+) = a, \qquad c_w(t) = (w, t) \quad (t \in T^{\circ}).
+\]
+Equip $X$ with the final topology induced by $\iota$ and $\{c_w : w \in N\}$: $U \subseteq X$ is open in $X$ iff $\iota^{-1}(U)$ is open in $B$ and $c_w^{-1}(U)$ is open in $T$ for every $w \in N$.
+\end{construction}
+
+\begin{theorem}[Master Corkscrew Dispersion Tree Theorem]
+\label{thm:master-corkscrew-tree}
+Let $B$ be a nonempty totally disconnected Hausdorff space, and let $X = \mathcal{T}(B)$ be the Tychonoff corkscrew dispersion tree over $B$ (\cref{con:corkscrew-tree}). Then:
+\begin{enumerate}
+  \item \textbf{Closed embeddings:} $\iota : B \hookrightarrow X$ and each band map $b_n : \bigsqcup_{w \in N} P \to X$, $(w, y) \mapsto c_w(j_n(y))$ ($n \in \Z$), are closed embeddings.
+  \item \textbf{Strong connectedness and dispersion point:} $X$ is nontrivial, strongly connected (hence connected, not functionally Hausdorff, not completely regular, and not paracompact), and has $a$ as a dispersion point (hence is biconnected, totally path disconnected, and not locally connected).
+  \item \textbf{Exact transfer of $\Ttwo$, $\Ttwohalf$, and $\Tthree$:} $X$ is Hausdorff ($\Ttwo$); $X$ is Urysohn ($\Ttwohalf$) if and only if $B$ is Urysohn; and $X$ is regular ($\Tthree$) if and only if $B$ is regular.
+  \item \textbf{Countable metacompactness:} $X$ is countably metacompact if and only if $B$ is countably metacompact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For closed $F \subseteq B$, $\iota^{-1}(\iota(F)) = F$ is closed in $B$, and for every $w \in N$, $c_w^{-1}(\iota(F)) \subseteq \{a^-\}$ is finite hence closed in the $\Ttwo$ space $T$; thus $\iota$ is a closed embedding. For each $n \in \Z$ and closed $F \subseteq \bigsqcup_{w \in N} P$, $\iota^{-1}(b_n(F)) = \emptyset$ and for each $w \in N$ the preimage $c_w^{-1}(b_n(F))$ equals $j_n(F_w)$ up to at most $\{a^-\}$, hence is closed in $T$; thus $b_n$ is a closed embedding.
+
+(2) \emph{Strong connectedness.} Because $B \ne \emptyset$, picking $b \in B$ gives two distinct points $a$ and $\iota(b)$. For any continuous $f : X \to \R$ and any $w \in N$, $f \circ c_w : T \to \R$ is continuous, so \cref{lem:tyc-end-equality} gives $f(w) = f(c_w(a^-)) = f(c_w(a^+)) = f(a)$. Thus $f$ is constant on $X$, so $X$ is strongly connected (hence connected, not $\FH$, not $\Tthreehalf$, and not paracompact once $\Ttwo$ is established).
+
+\emph{Dispersion point at $a$.} We show that $N = X \setminus \{a\}$ is totally disconnected. First, for any open $A \subseteq B$, the descendant hull $H_0(A) = \{w \in N : \rho(w) \in A\}$ satisfies $\iota^{-1}(H_0(A)) = A$ and $c_w^{-1}(H_0(A)) = T \setminus \{a^+\}$ (if $\rho(w) \in A$) or $\emptyset$ (otherwise), so $H_0(A)$ is open in $X$; hence the root ancestor map $\rho : N \to B$ is continuous. Second, for any node $w_0 \in N$ and any clopen set $W \subseteq T \setminus \{a^-, a^+\}$, let $H(w_0, W) \subseteq N$ be the set of all nodes whose unique ancestor at depth $d(w_0) + 1$ has the form $(w_0, t)$ with $t \in W$. Then $\iota^{-1}(H(w_0, W)) = \emptyset$, and for each $w \in N$:
+\[
+  c_w^{-1}\bigl(H(w_0, W)\bigr) = \begin{cases}
+    W & \text{if } w = w_0, \\
+    T \setminus \{a^+\} & \text{if } w \ne w_0 \text{ and } w \in H(w_0, W), \\
+    \emptyset & \text{if } w \ne w_0 \text{ and } w \notin H(w_0, W).
+  \end{cases}
+\]
+Both $H(w_0, W)$ and $N \setminus H(w_0, W)$ are therefore open in $X$, so $H(w_0, W)$ is clopen in $N$.
+
+Now let $C \subseteq N$ be connected and let $u, v \in C$. Because $\rho(C) \subseteq B$ is connected and $B$ is totally disconnected, $\rho(u) = \rho(v)$. Suppose $u \ne v$, and without loss of generality assume $d(v) \le d(u)$. If $d(u) = 0$ then $d(v) = 0$, giving $u = \rho(u) = \rho(v) = v$, a contradiction. Thus $d(u) \ge 1$, so $u = (w_0, t_0)$ with $t_0 \in T^{\circ}$. Because every ordinary point of $T$ has a compact Hausdorff scattered (hence zero-dimensional) neighbourhood avoiding $\{a^-, a^+\}$, $t_0$ has a clopen neighbourhood $W \subseteq T \setminus \{a^-, a^+\}$ avoiding any prescribed distinct ordinary point $t_1 \in T^{\circ}$. If $v$ is not a strict descendant of $w_0$, pick any clopen neighbourhood $W \subseteq T \setminus \{a^-, a^+\}$ of $t_0$; if $v$ is a strict descendant of $w_0$ with depth-$(d(w_0)+1)$ ancestor $(w_0, t_1)$, then $t_1 \ne t_0$ (otherwise $v$ is a descendant of $u$ with $d(v) \le d(u)$, forcing $v = u$), so choose $W \ni t_0$ avoiding $t_1$. In either case, $H(w_0, W)$ is clopen in $N$ containing $u$ and missing $v$, contradicting connectedness of $C$. Thus $N$ is totally disconnected, and $a$ is a dispersion point.
+
+(3) Necessity for $\Ttwohalf$ and $\Tthree$ follows from the embedding $\iota : B \hookrightarrow X$. For sufficiency, introduce the \emph{tree expansion operator}: given a Boolean flag $\alpha \in \{\text{true}, \text{false}\}$, a stage-$0$ seed $S_0 \subseteq B$, ordinary seeds $S_w \subseteq T^{\circ}$, and end neighbourhoods $A_w^-, A_w^+ \subseteq T$ ($w \in N$) with $a^- \in A_w^- \setminus \{a^+\}$ and $a^+ \in A_w^+ \setminus \{a^-\}$, let $E(\alpha, S_0, S, A^-, A^+) \subseteq X$ be the smallest set containing $a$ if $\alpha$ holds, containing $\iota(S_0)$, and containing every child $(w, t)$ such that $t \in S_w$, or $w \in E$ and $t \in A_w^-$, or $\alpha$ holds and $t \in A_w^+$. Then $\iota^{-1}(E) = S_0$ and
+\[
+  c_w^{-1}(E) = S_w \cup \bigcup_{w \in E} A_w^- \cup \bigcup_{\alpha} A_w^+
+\]
+for every $w \in N$. Hence $E$ is open whenever $S_0$ and all $S_w, A_w^\pm$ are open, and closed whenever all of them are closed! Fix open neighbourhoods $A^-, A^+$ of $a^-, a^+$ in the regular Hausdorff space $T$ with $\cl{A^-} \cap \cl{A^+} = \emptyset$.
+
+\emph{Hausdorff ($\Ttwo$) and Urysohn ($\Ttwohalf$).} Let $x, y \in X$ be distinct.
+\begin{itemize}
+  \item If $x = \iota(b_1)$ and $y = \iota(b_2)$ ($b_1 \ne b_2$): for $\Ttwo$, pick disjoint open $U \ni b_1, V \ni b_2$ in $B$; then $H_0(U)$ and $H_0(V)$ are disjoint open neighbourhoods of $x$ and $y$. For $\Ttwohalf$ (assuming $B$ is $\Ttwohalf$), pick open $U \ni b_1, V \ni b_2$ with $\cl{U} \cap \cl{V} = \emptyset$ in $B$; then $O_1 = E(\text{false}, U, \emptyset, A^-, A^+)$ and $O_2 = E(\text{false}, V, \emptyset, A^-, A^+)$ lie in the closed sets $F_1 = E(\text{false}, \cl{U}, \emptyset, \cl{A^-}, \cl{A^+})$ and $F_2 = E(\text{false}, \cl{V}, \emptyset, \cl{A^-}, \cl{A^+})$, which are disjoint because every $w \in F_1$ has $\rho(w) \in \cl{U}$ and every $w \in F_2$ has $\rho(w) \in \cl{V}$.
+  \item If $x = a$ and $y = \iota(b)$: take $O_1 = E(\text{true}, \emptyset, \emptyset, A^-, A^+)$, $O_2 = E(\text{false}, B, \emptyset, A^-, A^+)$, and their closed supersets $F_1, F_2$ using $\cl{A^\pm}$. By induction on generation, $F_1 \cap F_2 = \emptyset$ because $\cl{A^-} \cap \cl{A^+} = \emptyset$ and stage-$0$ points miss $F_1$.
+  \item If at least one point is a child node, say $x = (w_0, t_0)$: choose a clopen neighbourhood $W_1 \subseteq T^{\circ}$ of $t_0$ (and if $y = (w_1, t_1)$ is also a child node, choose a clopen neighbourhood $W_2 \subseteq T^{\circ}$ of $t_1$ disjoint from $W_1$ when $w_1 = w_0$). Set $S_1(w_0) = W_1$ ($\emptyset$ elsewhere), $S_2(w_1) = W_2$ if $y = (w_1, t_1)$ (else $\emptyset$), $E_w = S_1(w) \cup S_2(w)$ (clopen in $T$), and $T_w^\pm = A^\pm \setminus E_w$. Since $E_w$ is clopen, $\cl{T_w^-}$ and $\cl{T_w^+}$ are both disjoint from $E_w$ and from each other. Taking $O_1 = E(\text{false}, \emptyset, S_1, T^-, T^+)$ and $O_2 = E(\text{true}, \emptyset, \emptyset, T^-, T^+)$ (if $y = a$), $E(\text{false}, B, \emptyset, T^-, T^+)$ (if $y = \iota(b)$), or $E(\text{false}, \emptyset, S_2, T^-, T^+)$ (if $y = (w_1, t_1)$), together with their closed counterparts $F_1, F_2$ using $\cl{T_w^\pm}$, induction on generation yields $F_1 \cap F_2 = \emptyset$!
+\end{itemize}
+This simultaneously proves $X$ is always $\Ttwo$, and is $\Ttwohalf$ whenever $B$ is $\Ttwohalf$.
+
+\emph{Regular ($\Tthree$).} Assume $B$ is regular, and let $U \subseteq X$ be an open neighbourhood of $x \in X$. For each $w \in N$, choose open neighbourhoods $A_w^-, A_w^+$ of $a^-, a^+$ in $T$ with $\cl{A_w^-} \subseteq c_w^{-1}(U) \setminus \{a^+\}$ if $w \in U$ (else $\cl{A_w^-} \subseteq T \setminus \{a^+\}$) and $\cl{A_w^+} \subseteq c_w^{-1}(U) \setminus \{a^-\}$ if $a \in U$ (else $\cl{A_w^+} \subseteq T \setminus \{a^-\}$). Depending on whether $x = a$, $x = \iota(b_0)$ (choosing open $V_0 \ni b_0$ in $B$ with $\cl{V_0} \subseteq \iota^{-1}(U)$), or $x = (w_0, t_0)$ (choosing open $V \ni t_0$ in $T$ with $\cl{V} \subseteq c_{w_0}^{-1}(U) \setminus \{a^-, a^+\}$), the open expansion $G = E(\alpha, S_0, S, A^-, A^+)$ and closed expansion $F = E(\alpha, \cl{S_0}, \cl{S}, \cl{A^-}, \cl{A^+})$ satisfy $x \in G \subseteq F \subseteq U$ (by induction on generation). Hence $X$ is regular.
+
+(4) Necessity follows from the closed embedding $\iota : B \hookrightarrow X$. Conversely, if $B$ is countably metacompact, then $X = \{a\} \cup \iota(B) \cup \bigcup_{n \in \Z} b_n\bigl(\bigsqcup_{w \in N} P\bigr)$ is a countable cover of $X$ by closed countably metacompact subspaces (since $\{a\}$ is compact, $\iota(B) \cong B$, and the deleted Tychonoff plank $P$ is countably metacompact), so $X$ is countably metacompact.
+\end{proof}
+
+\subsection{The Five Corkscrew Dispersion Tree Instantiations}
+
+Instantiating \cref{thm:master-corkscrew-tree} over five totally disconnected Hausdorff bases $B$ gives all five strongly connected Hausdorff dispersion-point spaces needed in the classification (recall that the sixth combination, Urysohn non-regular countably metacompact, is already realised by Roy's lattice space).
+
+\begin{example}[Tychonoff Corkscrew Dispersion Tree]
+\spacelabel{corkscrew-dispersion-tree}
+Take $B = \{r\}$ to be the one-point space in \cref{con:corkscrew-tree}. By \cref{thm:master-corkscrew-tree}, $\mathcal{T}(\{r\})$ is \emph{regular Hausdorff ($\Tthree, \Ttwo$), strongly connected, countably metacompact, not paracompact, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Tychonoff Corkscrew Dispersion Tree over Rudin's Dowker Space]
+\spacelabel{corkscrew-dispersion-tree-rudin}
+Take $B = D$ to be Rudin's Dowker space~\cite{rudin-1971-dowker} (normal Hausdorff, totally separated, not countably metacompact). By \cref{thm:master-corkscrew-tree}, $\mathcal{T}(D)$ is \emph{regular Hausdorff ($\Tthree, \Ttwo$), strongly connected, not countably metacompact, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Tychonoff Corkscrew Dispersion Tree over the Irregular Lattice and Rudin's Dowker Space]
+\spacelabel{corkscrew-dispersion-tree-irregular-lattice-rudin}
+Take $B = I \sqcup D$, the disjoint sum of the irregular lattice topology $I$ (which is totally separated, hence Urysohn, and not semiregular, hence not regular) and Rudin's Dowker space $D$ (which is Urysohn, totally separated, and not countably metacompact). Then $B$ is totally disconnected, Urysohn ($\Ttwohalf$), not regular ($\neg\Tthree$), and not countably metacompact. By \cref{thm:master-corkscrew-tree}, $\mathcal{T}(I \sqcup D)$ is \emph{Urysohn ($\Ttwohalf$), not regular ($\neg\Tthree$), strongly connected, not countably metacompact, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Tychonoff Corkscrew Dispersion Tree over the Countable Non-Urysohn Space]
+\spacelabel{corkscrew-dispersion-tree-non-urysohn}
+Take $B = M$ to be the countable Hausdorff non-Urysohn space (which is scattered, Hausdorff, not Urysohn, and countably metacompact). By \cref{thm:master-corkscrew-tree}, $\mathcal{T}(M)$ is \emph{Hausdorff ($\Ttwo$), not Urysohn ($\neg\Ttwohalf$), strongly connected, countably metacompact, and has a dispersion point at $a$}.
+\end{example}
+
+\begin{example}[Tychonoff Corkscrew Dispersion Tree over the Countable Non-Urysohn Space and Rudin's Dowker Space]
+\spacelabel{corkscrew-dispersion-tree-non-urysohn-rudin}
+Take $B = M \sqcup D$, the disjoint sum of the countable Hausdorff non-Urysohn space $M$ and Rudin's Dowker space $D$. Then $B$ is totally disconnected, Hausdorff, not Urysohn, and not countably metacompact. By \cref{thm:master-corkscrew-tree}, $\mathcal{T}(M \sqcup D)$ is \emph{Hausdorff ($\Ttwo$), not Urysohn ($\neg\Ttwohalf$), strongly connected, not countably metacompact, and has a dispersion point at $a$}.
+\end{example}
+
+% ============================================================================
+\section{Scattered Dispersion Tails}
+\label{sec:dispersion-tails}
+
+Moving below $\Tone$ to the $\Tzero \land \neg\Tone$ tier, a dispersion-point space can be \emph{scattered}---and therefore automatically strongly connected (since every scattered biconnected space is strongly connected)---yet still fail to be path connected (and hence fail to be locally connected or ultraconnected). Remarkably, a single elementary construction over any scattered totally separated base $R$ produces all three covering regimes for such spaces: compact, countably metacompact non-paracompact, and non-countably-metacompact!
+
+\begin{construction}[Dispersion Tail $\mathrm{DT}(R)$]
+\label{con:dispersion-tail}
+Let $R$ be a nonempty topological space, and form the disjoint union
+\[
+  X = \mathrm{DT}(R) = (R \times \N) \sqcup \{\ell(r) : r \in R\} \sqcup \{p\},
+\]
+calling $(r, n) \in R \times \N$ the \emph{tail points}, $\ell(r)$ the \emph{limit points}, and $p$ the \emph{apex}. Declare $U \subseteq X$ open if and only if:
+\begin{enumerate}
+  \item for every $r \in R$ with $\ell(r) \in U$, there exist an open neighbourhood $V \subseteq R$ of $r$ and $m \in \N$ such that $\ell(r') \in U$ for all $r' \in V$ and $(r', k) \in U$ for all $r' \in V$ and all $k \ge m$; and
+  \item if $p \in U$, then $(r, n) \in U$ for all $r \in R$ and $n \in \N$.
+\end{enumerate}
+This family contains $\emptyset$ and $X$, is closed under arbitrary unions, and is closed under finite intersections (intersecting the open neighbourhoods $V \subseteq R$ and taking the maximum of the thresholds $m$), so it defines a topology on $X$. For any open $V \subseteq R$, write $L(V) = \{\ell(r) : r \in V\} \cup (V \times \N)$ for its open \emph{lift}.
+\end{construction}
+
+\begin{theorem}[Master Dispersion Tail Theorem]
+\label{thm:master-dispersion-tail}
+Let $R$ be a nonempty scattered, totally separated space, and let $X = \mathrm{DT}(R)$ be the dispersion tail over $R$ (\cref{con:dispersion-tail}). Then:
+\begin{enumerate}
+  \item \textbf{Closed embedding and open complement:} $\ell : R \hookrightarrow X$ is a closed embedding, $\{p\}$ is closed, and $X \setminus \{p\}$ is open in $X$.
+  \item \textbf{Scattered, $\Tzero$, not $\Tone$, and strongly connected:} $X$ is scattered (hence $\Tzero$), strongly connected, and not $\Tone$ (failing $\Rzero$ and every separation axiom from $\Tone$ upward).
+  \item \textbf{Dispersion point and failure of path connectedness and $\mathrm{TPD}$:} $p$ is a dispersion point of $X$ (hence $X$ is biconnected), $X$ is not path connected (hence not locally connected, not ultraconnected, and not normal), and $X$ is not totally path disconnected.
+  \item \textbf{Covering properties:}
+  \begin{itemize}
+    \item If $R$ is compact, then $X$ is compact (hence paracompact and countably metacompact).
+    \item If $R$ is discrete, then $X$ is countably metacompact; if moreover $R$ is infinite discrete, then $X$ is not paracompact (and not compact).
+    \item If $R$ is not countably metacompact, then $X$ is not countably metacompact.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The set $(R \times \N) \cup \{p\}$ is open in $X$, so $\ell(R)$ is closed in $X$. For every open $V \subseteq R$, $L(V)$ is open with $\ell^{-1}(L(V)) = V$, and for every open $W \subseteq X$, condition~(1) makes $\ell^{-1}(W)$ open in $R$. Hence $\ell : R \hookrightarrow X$ is a closed embedding. Condition~(1) holds for $X \setminus \{p\}$ with $V = R$ and $m = 0$, so $X \setminus \{p\}$ is open and $\{p\}$ is closed.
+
+(2) \emph{Scattered.} Let $S \subseteq X$ be nonempty. If $S$ contains some $(r, n)$, then $\{(r, n)\}$ is open in $X$, so $(r, n)$ is isolated in $S$. Otherwise $S \cap (R \times \N) = \emptyset$. If $p \in S$, then the open set $(R \times \N) \cup \{p\}$ meets $S$ only at $p$, isolating $p$ in $S$. Otherwise $S \subseteq \ell(R)$; since $R$ is scattered, the nonempty set $T = \ell^{-1}(S) \subseteq R$ has an isolated point $r \in T$ witnessed by an open $V \subseteq R$ with $V \cap T = \{r\}$, and then $L(V) \cap S = \{\ell(r)\}$. Thus $X$ is scattered, hence $\Tzero$.
+
+\emph{Strongly connected.} Let $f : X \to \R$ be continuous. For every $(r, n) \in R \times \N$, every open neighbourhood of $p$ contains $(r, n)$, so $p \in \cl{\{(r, n)\}}$; since $\R$ is Hausdorff, $f(r, n) = f(p)$. For every $r \in R$, condition~(1) shows that the sequence $((r, k))_{k \in \N}$ converges to $\ell(r)$, so continuity into $\R$ gives $f(\ell(r)) = \lim_{k \to \infty} f(r, k) = f(p)$. Thus $f$ is constant, so $X$ is strongly connected (hence connected). Because every scattered $\Tone$ space is totally disconnected and $X$ is nontrivial and connected, $X$ is not $\Tone$.
+
+(3) \emph{Dispersion point.} Let $S \subseteq X \setminus \{p\}$ be connected, and suppose $x, y \in S$ are distinct. If $x = (r, n)$ (or symmetrically $y = (r, n)$), then $U = \{(r, n)\}$ and $V = X \setminus \{p, (r, n)\}$ are disjoint open sets covering $X \setminus \{p\}$ ($V$ satisfies~(1) with $V_R = R$ and $m = n + 1$), contradicting connectedness of $S$. Otherwise $x = \ell(r_1)$ and $y = \ell(r_2)$ with $r_1 \ne r_2$. Because $R$ is totally separated, there is a clopen partition $R = A \sqcup B$ with $r_1 \in A$ and $r_2 \in B$; then $L(A)$ and $L(B)$ are disjoint open sets covering $X \setminus \{p\}$ and separating $x$ from $y$, again contradicting connectedness of $S$. Hence $X \setminus \{p\}$ is totally disconnected, so $p$ is a dispersion point.
+
+\emph{Not path connected.} Fix any $r_0 \in R$, and suppose $\gamma : \I \to X$ is a continuous path with $\gamma(0) = \ell(r_0)$ and $\gamma(1) = p$. Set $A = \gamma^{-1}(\{\ell(r_0)\})$. Because $R$ is totally separated (hence $\Tone$) and $\ell$ is a closed embedding, $\{\ell(r_0)\}$ is closed in $X$, so $A$ is closed in $\I$. On the other hand, if $t \in A$, then $\gamma(t) = \ell(r_0)$ lies in the open set $X \setminus \{p\}$, so for small $\varepsilon > 0$ the interval $B = (t - \varepsilon, t + \varepsilon) \cap \I$ maps under $\gamma$ into the totally disconnected space $X \setminus \{p\}$; hence $\gamma$ is constant equal to $\ell(r_0)$ on $B$, giving $B \subseteq A$. Thus $A$ is clopen and nonempty in $\I$, forcing $A = \I$ and contradicting $\gamma(1) = p \ne \ell(r_0)$. Therefore $X$ is not path connected (hence not locally connected, since locally connected dispersion-point spaces are path connected, and not ultraconnected, hence not normal because normal strongly connected spaces are ultraconnected). On the other hand, $X$ is \emph{not totally path disconnected}: since $p \in \cl{\{(r_0, 0)\}}$ and $\{(r_0, 0)\}$ is open, sending $[0, 1) \mapsto (r_0, 0)$ and $1 \mapsto p$ defines a nonconstant continuous path in $X$.
+
+(4) If $R$ is compact and $\mathcal{U}$ is an open cover of $X$, pick $U_0 \in \mathcal{U}$ containing $p$ (so $R \times \N \subseteq U_0$) and finitely many $U_1, \dots, U_k \in \mathcal{U}$ whose $\ell$-preimages cover the compact space $R$; then $\{U_0, U_1, \dots, U_k\}$ covers $X$, so $X$ is compact.
+
+If $R$ is discrete and $\mathcal{U}$ is any open cover of $X$, pick $U_0 \in \mathcal{U}$ with $p \in U_0$ (covering $R \times \N$), and for each $r \in R$ pick $U_r \in \mathcal{U}$ with $\ell(r) \in U_r$ and $m_r \in \N$ such that $W_r = \{\ell(r)\} \cup \{(r, k) : k \ge m_r\} \subseteq U_r$. Then $\{U_0\} \cup \{W_r : r \in R\}$ is an open refinement of $\mathcal{U}$ in which every point lies in at most two sets, so $X$ is (countably) metacompact. If moreover $R$ is infinite discrete, consider the open cover $\mathcal{U} = \{\{p\} \cup (R \times \N)\} \cup \{L(\{r\}) : r \in R\}$. In any open refinement $\mathcal{V}$ of $\mathcal{U}$, each $\ell(r)$ must lie in some $V_r \in \mathcal{V}$ with $V_r \subseteq L(\{r\})$ (the unique member of $\mathcal{U}$ containing $\ell(r)$), so the sets $V_r$ ($r \in R$) are pairwise distinct, and each $V_r$ contains some $(r, k_r)$. Since every open neighbourhood $O$ of $p$ contains all of $R \times \N$, $O$ meets infinitely many $V_r$, so $\mathcal{V}$ is not locally finite at $p$; hence $X$ is not paracompact.
+
+Finally, if $R$ is not countably metacompact, then $X$ is not countably metacompact because $\ell(R) \cong R$ is a closed subspace of $X$.
+\end{proof}
+
+\begin{example}[Dispersion Tail over the One-Point Compactification of the Naturals]
+\spacelabel{dispersion-tail-one-point-nat}
+Take $R = \N \cup \{\infty\}$, the one-point compactification of the discrete naturals, which is compact, scattered, and totally separated. By \cref{thm:master-dispersion-tail}, $\mathrm{DT}(\N \cup \{\infty\})$ is \emph{$\Tzero$, not $\Tone$, scattered, strongly connected, compact (hence paracompact and countably metacompact), not path connected, and has a dispersion point at $p$}.
+\end{example}
+
+\begin{example}[Dispersion Tail over the Discrete Naturals]
+\spacelabel{dispersion-tail-nat}
+Take $R = \N$ with the discrete topology. By \cref{thm:master-dispersion-tail}, $\mathrm{DT}(\N)$ is \emph{$\Tzero$, not $\Tone$, scattered, strongly connected, countably metacompact, not paracompact (hence not compact), not path connected, and has a dispersion point at $p$}.
+\end{example}
+
+\begin{example}[Dispersion Tail over Solomon's Scattered Space]
+\spacelabel{dispersion-tail-solomon-scattered}
+Take $R$ to be Solomon's scattered space~\cite{solomon-1976-scattered}, which is scattered, totally separated, and not countably metacompact. By \cref{thm:master-dispersion-tail}, $\mathrm{DT}(R)$ is \emph{$\Tzero$, not $\Tone$, scattered, strongly connected, not countably metacompact (hence not paracompact and not compact), not path connected, and has a dispersion point at $p$}.
+\end{example}
+
+% ============================================================================
+\section{Compact and Paracompact \texorpdfstring{$\Tone$}{T1} Dispersion-Point Spaces over the Cantor Set}
+\label{sec:cantor-dispersion}
+
+In the Hausdorff world, no nontrivial space with a dispersion point can be compact, and no nontrivial strongly connected Hausdorff space can be paracompact (because paracompact Hausdorff spaces are normal). Dropping from Hausdorff to $\Tone$ unlocks both phenomena! The final two spaces of this chapter are self-contained $\Tone$ non-Hausdorff dispersion-point spaces built directly on the Cantor set $\Cset = \{0, 1\}^\N$: the first is \emph{compact} and \emph{not strongly connected}; the second is \emph{non-compact}, \emph{paracompact}, and \emph{strongly connected}.
+
+\begin{example}[Compactified Cantor-Fibre Dispersion Space]
+\spacelabel{compact-dispersion-cantor}
+Let $\Cset = \{0, 1\}^\N$ be the Cantor space with the product topology, and let $g : \Cset \to \I$ be the continuous surjective binary-expansion map
+\[
+  g(c) = \sum_{n=0}^{\infty} c(n)\,2^{-(n+1)},
+\]
+which satisfies $g(c_{\bot}) = 0$ at $c_{\bot} = (0, 0, \dots)$ and $g^{-1}(\{1\}) = \{c_{\top}\}$ at $c_{\top} = (1, 1, \dots)$.
+
+First equip $Y = \Cset \times \Cset$ with the topology $\tau$ in which $U \subseteq Y$ is open if and only if for every $(x, y) \in U$ there exist open neighbourhoods $A \subseteq \Cset$ of $x$, $B \subseteq \Cset$ of $y$, and $J \subseteq \R$ of $g(y)$ such that
+\[
+  (\{x\} \times B) \cup \bigl((A \setminus \{x\}) \times g^{-1}(J)\bigr) \subseteq U.
+\]
+This family contains $\emptyset$ and $Y$, is closed under arbitrary unions, and is closed under finite intersections (intersecting the respective neighbourhoods $A, B, J$), so $\tau$ is a topology on $Y$.
+
+Now define the \emph{compactified Cantor-fibre dispersion space} $X = Y / {\sim}$ as the quotient space obtained by collapsing the top fibre $T = \Cset \times \{c_{\top}\}$ to a single point $p$: $(x, y) \sim (x', y')$ iff $(x, y) = (x', y')$ or $y = y' = c_{\top}$. Write $q : Y \to X$ for the quotient map, $p = q(c_{\bot}, c_{\top})$ for the collapsed apex, and $h : X \to \R$ for the induced height map $h(q(x, y)) = g(y)$.
+\end{example}
+
+\begin{proposition}[Complete Profile of the Compactified Cantor-Fibre Dispersion Space]
+\label{prop:compact-dispersion-cantor}
+The compactified Cantor-fibre dispersion space $X$ (\cref{sp:compact-dispersion-cantor}) is compact (hence paracompact and countably metacompact), $\Tone$, not strongly connected, and has $p$ as a dispersion point (hence is connected, biconnected, and totally path disconnected). It is not Hausdorff, not normal, not locally connected, and not scattered.
+\end{proposition}
+
+\begin{proof}
+\emph{Compactness.} Every $\tau$-open set $U \subseteq Y$ is open in the standard product topology on $\Cset \times \Cset$: for any $(x, y) \in U$ with witnesses $A \ni x$, $B \ni y$, and $J \ni g(y)$, the product neighbourhood $A \times (B \cap g^{-1}(J))$ of $(x, y)$ lies inside $U$. Thus the identity map from $\Cset \times \Cset$ (with the product topology) to $(Y, \tau)$ is continuous. Since $\Cset \times \Cset$ is compact, $(Y, \tau)$ is compact, and therefore its continuous quotient $X = q(Y)$ is compact (hence paracompact and countably metacompact).
+
+\emph{$\Tone$ separation and non-strong-connectedness.} For any $x \in \Cset$ and open $B \subseteq \Cset$, the set $V_{x, B} = \{(x', y') \in Y : x' = x \implies y' \in B\}$ is $\tau$-open: at $(x, y)$ ($y \in B$) take $(A, B, J) = (\Cset, B, \R)$, and at $(x', y')$ ($x' \ne x$) take $(\Cset \setminus \{x\}, \Cset, \R)$. Setting $B = \Cset \setminus \{y\}$ shows that every singleton $\{(x, y)\}$ is closed in $(Y, \tau)$. Moreover, $(x, y) \mapsto g(y)$ is continuous from $(Y, \tau)$ to $\R$, because for any open $J \subseteq \R$ and $(x, y)$ with $g(y) \in J$, taking $(\Cset, g^{-1}(J), J)$ shows $\Cset \times g^{-1}(J)$ is $\tau$-open. Hence $q^{-1}(\{p\}) = T = \Cset \times g^{-1}(\{1\})$ is closed in $Y$, and for every $z = q(x, y) \ne p$, $q^{-1}(\{z\}) = \{(x, y)\}$ is closed in $Y$. Thus every singleton in $X$ is closed, so $X$ is $\Tone$. Furthermore, $(x, y) \mapsto g(y)$ descends to the continuous height map $h : X \to \R$ with $h(q(c_{\bot}, c_{\bot})) = 0 \ne 1 = h(p)$, so $X$ is \emph{not strongly connected}.
+
+\emph{Connectedness of $X$.} We first prove a key fibre-propagation claim in $(Y, \tau)$: \emph{every clopen subset $W \subseteq Y$ containing $(x, y)$ also contains $(x, c_{\top})$.} Fix $x \in \Cset$. The vertical inclusion $\iota_x : \Cset \to (Y, \tau)$, $z \mapsto (x, z)$, is continuous (as the composition of $\Cset \hookrightarrow \Cset \times \Cset$ with the continuous identity to $(Y, \tau)$). Hence $S_1 = \{z \in \Cset : (x, z) \in W\}$ and $S_2 = \{z \in \Cset : (x, z) \notin W\}$ are closed subsets of the compact space $\Cset$, so $g(S_1)$ and $g(S_2)$ are compact (hence closed) subsets of $\R$ whose union is $g(\Cset) = \I$. Suppose $t \in g(S_1) \cap g(S_2)$, and choose $y_1 \in S_1$, $y_2 \in S_2$ with $g(y_1) = g(y_2) = t$. Openness of $W$ at $(x, y_1)$ and of $Y \setminus W$ at $(x, y_2)$ yields open neighbourhoods $A_1, A_2 \subseteq \Cset$ of $x$ and $J_1, J_2 \subseteq \R$ of $t$ such that $(A_1 \setminus \{x\}) \times g^{-1}(J_1) \subseteq W$ and $(A_2 \setminus \{x\}) \times g^{-1}(J_2) \subseteq Y \setminus W$. Because $\Cset$ has no isolated points, $A_1 \cap A_2$ contains some $x' \ne x$, and then $(x', y_1) \in W \cap (Y \setminus W)$, a contradiction! Thus $g(S_1)$ and $g(S_2)$ are disjoint closed sets covering the connected interval $\I$. Since $g(y) \in g(S_1)$, we obtain $g(S_1) = \I$; in particular $1 \in g(S_1)$, and since $g^{-1}(\{1\}) = \{c_{\top}\}$, this gives $(x, c_{\top}) \in W$.
+
+Now let $U \subseteq X$ be clopen. Then $q^{-1}(U)$ and $q^{-1}(X \setminus U)$ are clopen in $(Y, \tau)$. If $p \notin U$, then $q^{-1}(U)$ misses $T = \Cset \times \{c_{\top}\}$, so the claim forces $q^{-1}(U) = \emptyset$ and hence $U = \emptyset$; if $p \in U$, applying the same to $X \setminus U$ gives $U = X$. Thus $X$ is connected.
+
+\emph{Total disconnectedness of $X \setminus \{p\}$.} First, $(Y, \tau)$ itself is totally disconnected: the first projection $\pi_1 : (Y, \tau) \to \Cset$ is continuous (for open $A \subseteq \Cset$, $A \times \Cset$ is $\tau$-open with $B = \Cset, J = \R$), so any connected subset $S \subseteq Y$ maps to a single $x \in \Cset$. If $(x, y_1), (x, y_2) \in S$ with $y_1 \ne y_2$, pick $k \in \N$ with $y_1(k) \ne y_2(k)$; then the $\tau$-open sets $V_{x, \{z : z(k) = y_1(k)\}}$ and $V_{x, \{z : z(k) \ne y_1(k)\}}$ are disjoint on $S$, cover $S$, and separate $(x, y_1)$ from $(x, y_2)$, contradicting connectedness of $S$.
+
+Because $Y \setminus T = \Cset \times g^{-1}(\R \setminus \{1\})$ is open in $(Y, \tau)$ and $q$ restricts to a bijection from $Y \setminus T$ onto $X \setminus \{p\}$, for every open $V \subseteq Y$ the set $q(V \cap (Y \setminus T))$ has $q$-preimage $V \cap (Y \setminus T)$ and is therefore open in $X$. Thus $q|_{Y \setminus T}$ is a homeomorphism from $Y \setminus T$ onto $X \setminus \{p\}$. Since $Y$ is totally disconnected, so is $X \setminus \{p\}$, proving $p$ is a dispersion point of $X$.
+
+\emph{Derived failures.} Because $X$ is compact, $\Tone$, biconnected, and not strongly connected, $X$ cannot be normal (compact normal biconnected spaces are strongly connected), cannot be Hausdorff (compact Hausdorff biconnected spaces are subsingletons), cannot be locally connected (locally connected biconnected spaces are strongly connected), and cannot be scattered (compact connected scattered spaces are strongly connected).
+\end{proof}
+
+\begin{example}[Dispersion Cantor Chain]
+\spacelabel{dispersion-cantor-chain}
+Let $\Cset = \{0, 1\}^\N$ be the Cantor space with the product topology, and form the disjoint union
+\[
+  X = \{p\} \sqcup (\N \times \Cset),
+\]
+writing $\ell_{m, c}$ for $(m, c) \in \N \times \Cset$. Declare $U \subseteq X$ open if and only if:
+\begin{enumerate}
+  \item for every $m \in \N$, the slice $\{c \in \Cset : \ell_{m, c} \in U\}$ is open in $\Cset$;
+  \item if $p \in U$, then $\{c \in \Cset : \ell_{0, c} \notin U\}$ is finite; and
+  \item for every $n \in \N$ and every $c \in \Cset$ with $\ell_{2n+1, c} \in U$, there exists an open neighbourhood $W \subseteq \Cset$ of $c$ such that $\ell_{2n, c'} \in U$ and $\ell_{2n+2, c'} \in U$ for every $c' \in W \setminus \{c\}$.
+\end{enumerate}
+This family contains $\emptyset$ and $X$ and is closed under arbitrary unions and finite intersections, defining the \emph{dispersion Cantor chain}. For each $n \in \N$, define the \emph{even layer} $E_n = \{\ell_{2n, c} : c \in \Cset\}$, the \emph{odd-layer open star} $S_n = \{\ell_{2n, c}, \ell_{2n+1, c}, \ell_{2n+2, c} : c \in \Cset\}$, and the \emph{apex star} $S_* = \{p\} \cup E_0$. Each of $S_*$, $E_n$, and $S_n$ is open in $X$, and for every $m \in \N$ the layer map $c \mapsto \ell_{m, c}$ from $\Cset$ to $X$ is continuous (by condition~(1)).
+\end{example}
+
+\begin{proposition}[Complete Profile of the Dispersion Cantor Chain]
+\label{prop:dispersion-cantor-chain}
+The dispersion Cantor chain $X$ (\cref{sp:dispersion-cantor-chain}) is $\Tone$, not compact, paracompact (hence countably metacompact), strongly connected, and has $p$ as a dispersion point (hence is connected, biconnected, and totally path disconnected). It is not Hausdorff, not normal, not locally connected, and not scattered.
+\end{proposition}
+
+\begin{proof}
+\emph{$\Tone$ separation.} We check that $X \setminus \{x\}$ is open for every $x \in X$. For $x = p$, every layer slice is $\Cset$, condition~(2) is vacuous, and condition~(3) holds with $W = \Cset$. For $x = \ell_{k, c_0}$, layer $k$ has open slice $\Cset \setminus \{c_0\}$ and all other layers have slice $\Cset$; condition~(2) holds because at most $c_0$ is omitted from layer $0$; and for condition~(3) at $\ell_{2n+1, c} \in X \setminus \{x\}$, take $W = \Cset$ if $c = c_0$ (since $c' \in \Cset \setminus \{c_0\}$ avoids $c_0$) and $W = \Cset \setminus \{c_0\}$ if $c \ne c_0$. Thus $X$ is $\Tone$.
+
+\emph{Non-compactness.} The open sets $S_*$ and $S_n$ ($n \in \N$) cover $X$. Fixing any $c_0 \in \Cset$, for each $n \in \N$ the point $\ell_{2n+1, c_0}$ belongs to $S_n$ and to no other member of $\{S_*\} \cup \{S_k : k \in \N\}$. Hence this cover admits no finite subcover, so $X$ is not compact.
+
+\emph{Paracompactness.} Let $\mathcal{U}$ be any open cover of $X$. Pick $U_p \in \mathcal{U}$ with $p \in U_p$ and put $W_p = U_p \cap S_*$. By condition~(2), the remainder $F_0 = \{c \in \Cset : \ell_{0, c} \notin W_p\}$ is finite; for each $c \in F_0$, pick $U_c \in \mathcal{U}$ with $\ell_{0, c} \in U_c$ and put $W_c = U_c \cap E_0$. Then $\mathcal{V}_* = \{W_p\} \cup \{W_c : c \in F_0\}$ is a finite open family refining $\mathcal{U}$ and covering $S_*$.
+
+For each $n \in \N$, the odd layer $\{\ell_{2n+1, c} : c \in \Cset\}$ is compact (as the continuous image of $\Cset$), so finitely many members of $\mathcal{U}$ cover it; intersecting each with the open star $S_n$ yields a finite open family $\mathcal{V}_{\mathrm{odd}, n}$ refining $\mathcal{U}$ and covering layer $2n+1$. Similarly, each even layer $E_{n+1} = \{\ell_{2n+2, c} : c \in \Cset\}$ ($n \in \N$) is compact, and intersecting a finite subcover from $\mathcal{U}$ with the open set $E_{n+1}$ yields a finite open family $\mathcal{V}_{\mathrm{even}, n}$ refining $\mathcal{U}$ and covering $E_{n+1}$. Set
+\[
+  \mathcal{V} = \mathcal{V}_* \cup \bigcup_{n \in \N} \mathcal{V}_{\mathrm{odd}, n} \cup \bigcup_{n \in \N} \mathcal{V}_{\mathrm{even}, n}.
+\]
+Then $\mathcal{V}$ is an open cover of $X$ refining $\mathcal{U}$. Every member of $\mathcal{V}_{\mathrm{odd}, n}$ lies in $S_n$ (so all its layer indices are $\ge 2n$), and every member of $\mathcal{V}_{\mathrm{even}, n}$ lies in $E_{n+1}$ (layer index $2n + 2$). Every point of $X$ lies in one of the open sets $S_*$, $E_k$, or $S_k$, each of which has bounded layer indices $\le B$ and therefore meets $\mathcal{V}_{\mathrm{odd}, n}$ or $\mathcal{V}_{\mathrm{even}, n}$ only for $2n \le B$, hence meets only finitely many members of $\mathcal{V}$. Thus $\mathcal{V}$ is locally finite, proving that $X$ is paracompact.
+
+\emph{Strong connectedness.} Let $f : X \to \R$ be continuous. We prove by induction on $m \in \N$ that $f(\ell_{m, c}) = f(p)$ for all $c \in \Cset$.
+\begin{itemize}
+  \item \emph{Base step ($m = 0$):} If $f(\ell_{0, c}) \ne f(p)$ for some $c \in \Cset$, pick disjoint open neighbourhoods $U \ni \ell_{0, c}$ and $V \ni p$ in $X$. By condition~(1), $\{c' \in \Cset : \ell_{0, c'} \in U\}$ is a nonempty open subset of $\Cset$, hence infinite (since $\Cset$ is $\Tone$ with no isolated points), whereas $\{c' \in \Cset : \ell_{0, c'} \notin V\}$ is finite by condition~(2). Any $c'$ in the former outside the latter gives $\ell_{0, c'} \in U \cap V$, a contradiction. Thus $f(\ell_{0, c}) = f(p)$ for all $c \in \Cset$.
+  \item \emph{Inductive step ($2n \to 2n+1 \to 2n+2$):} Fix $n \in \N$ and $c \in \Cset$. For any open neighbourhoods $U \ni \ell_{2n+1, c}$ and $V \ni \ell_{2n, c}$, condition~(3) gives an open neighbourhood $W \subseteq \Cset$ of $c$ with $\ell_{2n, c'} \in U$ for all $c' \in W \setminus \{c\}$, while condition~(1) makes $W' = \{c' \in \Cset : \ell_{2n, c'} \in V\}$ an open neighbourhood of $c$ in $\Cset$. Because $\Cset$ has no isolated points, $W \cap W'$ contains some $c' \ne c$, yielding $\ell_{2n, c'} \in U \cap V$. Since $\R$ is Hausdorff, $f(\ell_{2n+1, c}) = f(\ell_{2n, c})$. The identical argument between layers $2n + 1$ and $2n + 2$ yields $f(\ell_{2n+2, c}) = f(\ell_{2n+1, c})$.
+\end{itemize}
+Hence $f$ is constant on $X$, so $X$ is strongly connected (and therefore connected).
+
+\emph{Dispersion point at $p$.} Let $S \subseteq X \setminus \{p\}$ be connected. For every open $W \subseteq \Cset$, the cylinder $\{\ell_{m, c} : m \in \N,\; c \in W\}$ is open in $X$. In particular, for each $k \in \N$, the two disjoint open cylinders $\{ \ell_{m, c} : c(k) = 0 \}$ and $\{ \ell_{m, c} : c(k) = 1 \}$ cover $S$, so connectedness of $S$ forces all points of $S$ to share a single Cantor coordinate $c_0 \in \Cset$, i.e.\ $S \subseteq \{\ell_{m, c_0} : m \in \N\}$. If $S$ is nonempty, pick $\ell_{m_0, c_0} \in S$. Then $\{\ell_{m_0, c_0}\}$ is open in $S$: if $m_0 = 2k$ is even, $E_k \cap S = \{\ell_{2k, c_0}\}$; if $m_0 = 2k + 1$ is odd, the open set
+\[
+  U = \{\ell_{2k+1, c} : c \in \Cset\} \cup \{\ell_{2k, c}, \ell_{2k+2, c} : c \in \Cset \setminus \{c_0\}\}
+\]
+satisfies $U \cap S = \{\ell_{2k+1, c_0}\}$. Because $X$ is $\Tone$, $\{\ell_{m_0, c_0}\}$ is also closed in $S$, so connectedness of $S$ forces $S = \{\ell_{m_0, c_0}\}$. Thus $X \setminus \{p\}$ is totally disconnected, and $p$ is a dispersion point of $X$.
+
+\emph{Derived failures.} Because $X$ is $\Tone$ and has a dispersion point, it is biconnected and totally path disconnected. Because $X$ is paracompact and not compact, it cannot be locally connected (every $\Tone$ locally connected biconnected space is hyperconnected, and every paracompact hyperconnected space is compact), cannot be scattered (every paracompact scattered space with a dispersion point is compact), cannot be normal (every normal strongly connected space is ultraconnected, hence path connected), and cannot be Hausdorff (every paracompact Hausdorff space is normal).
+\end{proof}

@@ -1,0 +1,837 @@
+\chapter{Erd\H{o}s Spaces, Dowker Spaces, Bing's Example~H, and Corkscrews}
+\label{ch:erdos-dowker-bing}
+
+\begin{summarybox}[Chapter Roadmap]
+This chapter develops twenty-two $\ZFC$ counterexamples organised around five deep geometric and set-theoretic engines:
+\begin{enumerate}
+  \item \textbf{Erd\H{o}s-type spaces and the punctured fan} (six spaces): complete Erd\H{o}s space $E_c$ and its dyadic presentation $E_d$, the norm-graph extension, the punctured Knaster--Kuratowski fan, and three dispersion-point spaces obtained from $E_d$ by compactification-at-infinity, dense-open refinement, and closed discrete collapse.
+  \item \textbf{Rudin's Dowker space and its descendants} (four spaces): M.~E.\ Rudin's $\ZFC$ normal non-countably-paracompact box-product space, its connected complete-arc and complete-Bernstein extensions, and its hyperconnected biconnected ultrafilter extension.
+  \item \textbf{Balogh's $\ZFC$ hereditarily normal Dowker space and its connected edge spaces} (three spaces): Z.~Balogh's continuum-sized $\ZFC$ hereditarily normal, zero-dimensional, scattered Dowker space, together with its hereditarily normal connected complete-arc and complete-Bernstein extensions---eliminating Nyikos's $\Diam$ Dowker space completely from the thirty-property classification.
+  \item \textbf{Bing's Example~H and its connected descendants} (three spaces): R.~H.\ Bing's perfectly normal, zero-dimensional, non-collectionwise-normal space, together with its perfectly normal connected complete-arc and complete-Bernstein extensions.
+  \item \textbf{Corkscrews and right-order real extensions} (six spaces): Thomas's regular non-functionally-Hausdorff corkscrew, the connected deleted Bernstein--Niemytzki corkscrew, the complete Bernstein space over the deleted Tychonoff corkscrew, and three right-order real extensions separating normality, complete normality, arc connectedness, and local connectedness in the non-countably-metacompact ultraconnected regime.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Erd\H{o}s-Type Spaces and the Punctured Fan}
+\label{sec:erdos-fan}
+% ============================================================================
+
+Inside the separable Hilbert space $H = \ell^2(\N, \R)$, endowed with the $\ell^2$-norm
+\[
+\|x\|_2 = \left(\sum_{i=0}^{\infty} x_i^2\right)^{1/2}
+\qquad\text{and metric}\qquad
+d(x, y) = \|x - y\|_2,
+\]
+the interaction between coordinatewise separation and global norm control creates a remarkable gap between total disconnectedness, total separatedness, and zero-dimensionality. Following Erd\H{o}s~\cite{erdos-1940} and Dijkstra~\cite{dijkstra-2005}, we begin with the complete Erd\H{o}s space and derive five closely related spaces from its bounded-clopen obstruction and from the planar Cantor fan.
+
+\begin{lemma}[Coordinate-and-norm convergence in $\ell^2$]
+\label{lem:l2-coord-norm}
+Let $(x^{(j)})_{j \in \N}$ be a sequence in $H = \ell^2(\N, \R)$ and let $x \in H$. If $x^{(j)}_i \to x_i$ for every $i \in \N$ and $\|x^{(j)}\|_2 \to \|x\|_2$, then $\|x^{(j)} - x\|_2 \to 0$.
+\end{lemma}
+
+\begin{proof}
+Since $\|x^{(j)}\|_2 \to \|x\|_2$, there is $M > 0$ with $\|x^{(j)}\|_2 \le M$ for all $j \in \N$. For each $N \in \N$, let $v_N \in H$ be the truncation of $x$ matching $x_i$ for $i < N$ and $0$ for $i \ge N$. Then $\|x - v_N\|_2 \to 0$ as $N \to \infty$, while for fixed $N$ coordinatewise convergence yields $\langle x^{(j)} - x, v_N \rangle = \sum_{i=0}^{N-1} (x^{(j)}_i - x_i) x_i \to 0$ as $j \to \infty$. By the triangle and Cauchy--Schwarz inequalities,
+\[
+|\langle x^{(j)}, x \rangle - \|x\|_2^2|
+\le |\langle x^{(j)}, x - v_N \rangle| + |\langle x^{(j)} - x, v_N \rangle| + |\langle x, v_N - x \rangle|
+\le (M + \|x\|_2)\|x - v_N\|_2 + |\langle x^{(j)} - x, v_N \rangle|.
+\]
+Given $\varepsilon > 0$, choose $N$ so that $(M + \|x\|_2)\|x - v_N\|_2 < \varepsilon/2$, and then choose $J$ so that $|\langle x^{(j)} - x, v_N \rangle| < \varepsilon/2$ for all $j \ge J$. Thus $\langle x^{(j)}, x \rangle \to \|x\|_2^2$, whence
+\[
+\|x^{(j)} - x\|_2^2 = \|x^{(j)}\|_2^2 - 2\langle x^{(j)}, x \rangle + \|x\|_2^2 \longrightarrow 0. \qedhere
+\]
+\end{proof}
+
+\subsection{Complete Erd\H{o}s Space}
+
+\begin{construction}[Complete Erd\H{o}s space]
+\spacelabel{complete-erdos-space}
+Let $A = \{0\} \cup \{1/(n+1) : n \in \N\} \subseteq \R$. \emph{Complete Erd\H{o}s space}~\cite{erdos-1940,dijkstra-2005} is the subspace
+\[
+E_c = \{x \in H : x_i \in A \text{ for every } i \in \N\}
+\]
+with the metric inherited from $H = \ell^2(\N, \R)$. Setting $C = \{0\} \cup \{2^{-m} : m \in \N\}$, its \emph{dyadic presentation} is the companion subspace
+\[
+E_d = \{x \in H : x_i \in C \text{ for every } i \in \N\},
+\]
+also with the inherited $\ell^2$-metric. Write $0$ for the zero sequence and $e_n$ for the $n$-th standard unit vector in $H$.
+\end{construction}
+
+\begin{theorem}[Properties of complete Erd\H{o}s space]
+\label{thm:complete-erdos}
+Complete Erd\H{o}s space $E_c$ is completely metrizable, separable (hence second countable), totally separated, homeomorphic to $E_c \times E_c$, of cardinality $\cont$, has no isolated points, and is neither zero-dimensional nor $\sigma$-compact. Its metric spheres are zero-dimensional, so its small inductive dimension is $1$. In the dyadic presentation $E_d$, every nonempty clopen subset is norm-unbounded.
+\end{theorem}
+
+\begin{proof}
+\emph{Complete metrizability, separability, and homeomorphism with the square.}
+The set $A$ is closed in $\R$, and every coordinate projection $x \mapsto x_i$ is continuous on $H$, so $E_c = \bigcap_{i \in \N} \{x \in H : x_i \in A\}$ is closed in the complete metric space $H$, hence completely metrizable (and likewise for $E_d$). The finitely supported points of $E_c$ form a countable union $\bigcup_{n \in \N} \{x \in E_c : x_i = 0 \text{ for all } i \ge n\}$ of countable sets and are dense in $E_c$ by tail truncation $\|x - (x_0, \dots, x_{n-1}, 0, \dots)\|_2^2 = \sum_{i=n}^{\infty} x_i^2 \to 0$. Thus $E_c$ is separable and second countable. Splitting into even and odd coordinates, $x \mapsto ((x_{2i})_{i \in \N}, (x_{2i+1})_{i \in \N})$, gives an isometry-preserving homeomorphism $E_c \cong E_c \times E_c$ because $\|w\|_2^2 = \|u\|_2^2 + \|v\|_2^2$ for the interleaved sequence $w$ of $(u, v)$.
+
+\emph{No isolated points, cardinality $\cont$, and failure of $\sigma$-compactness.}
+The strictly positive reciprocal sequences $P = \{x \in E_c : x_i > 0 \text{ for all } i \in \N\}$ are dense in $E_c$: given $x \in E_c$ and $k \in \N$, replacing each zero coordinate $x_i = 0$ by $1/((k+1)2^i)$ yields $y^{(k)} \in P$ with $\|y^{(k)} - x\|_2 \le \|(2^{-i})\|_2/(k+1) \to 0$. Since $P$ and the dense set of finitely supported sequences are disjoint, $E_c$ has no isolated points. Because $E_c$ is nonempty, completely metrizable, and perfect, it contains a Cantor copy, giving $|E_c| \ge \cont$; second countability and Hausdorffness give $|E_c| \le \cont$, so $|E_c| = \cont$.
+
+Moreover, every compact subset $K \subseteq E_c$ has empty interior: if an open ball $B(x, \varepsilon) \subseteq K$, pick a finitely supported $x' \in B(x, \varepsilon/2)$ with $x'_i = 0$ for $i \ge N$, and choose $a = 1/(m+1) < \varepsilon/2$. Setting coordinate $N + n$ of $x'$ to $a$ gives points $u^{(n)} \in B(x, \varepsilon) \subseteq K$ with $\|u^{(n)} - u^{(k)}\|_2 = \sqrt{2}\,a$ for $n \ne k$, contradicting compactness of $K$. By the Baire category theorem for the completely metrizable space $E_c$, $E_c$ cannot be a countable union of nowhere dense compact sets, so $E_c$ is not $\sigma$-compact. (The same argument applies verbatim to $E_d$.)
+
+\emph{Total separatedness.}
+For distinct $x, y \in E_c$, pick $i \in \N$ with $x_i < y_i$ (exchanging $x$ and $y$ if needed) and choose an irrational $r \in (x_i, y_i)$. Because $A \subseteq \Q$, the sets $\{z \in E_c : z_i < r\}$ and $\{z \in E_c : z_i > r\}$ partition $E_c$ into disjoint clopen sets separating $x$ and $y$. (The identical cut separates points of $E_d$.)
+
+\emph{Failure of zero-dimensionality and bounded-clopen obstruction.}
+We first show that $0 \in E_c$ has no clopen neighbourhood $U \subseteq \{x \in E_c : \|x\|_2 < 1\}$. Suppose such $U$ existed. Set $u^{(0)} = 0$, and recursively construct $u^{(n)} \in U$ supported on $\{0, \dots, n-1\}$: since $u^{(n)} + \frac{1}{d+1} e_n \to u^{(n)}$ as $d \to \infty$ and $U$ is open, let $d_n \in \N$ be least such that $u^{(n+1)} = u^{(n)} + \frac{1}{d_n + 1} e_n \in U$. Since $\|u^{(n)} + e_n\|_2 \ge 1$, we have $d_n \ge 1$, and by minimality $v^{(n)} = u^{(n)} + \frac{1}{d_n} e_n \notin U$. The nonnegative coordinatewise-increasing sequence $(u^{(n)})$ satisfies $\sum_{k=0}^{n-1} (d_k + 1)^{-2} = \|u^{(n)}\|_2^2 < 1$ for all $n$, so $u = \sum_{k=0}^{\infty} \frac{1}{d_k + 1} e_k$ lies in $E_c$ and $u^{(n)} \to u$ in norm. Moreover,
+\[
+\|v^{(n)} - u^{(n+1)}\|_2 = \frac{1}{d_n} - \frac{1}{d_n + 1} = \frac{1}{d_n(d_n + 1)} \le \frac{1}{d_n + 1} = u_n \longrightarrow 0,
+\]
+so $v^{(n)} \to u$ as well. Since $U$ is clopen, $u^{(n)} \in U$ forces $u \in U$ while $v^{(n)} \notin U$ forces $u \notin U$, a contradiction. Thus $E_c$ is not zero-dimensional.
+
+To verify that every metric sphere $S = \{x \in E_c : \|x - c\|_2 = r\}$ is zero-dimensional, note that the coordinate map $\Phi : S \to A^{\N}$ is continuous and injective; by Lemma~\ref{lem:l2-coord-norm}, $\Phi(x^{(n)}) \to \Phi(z)$ in $A^{\N}$ with $\|x^{(n)} - c\|_2 = r = \|z - c\|_2$ implies $x^{(n)} \to z$ in $S$, so $\Phi$ embeds $S$ homeomorphically into $A^{\N}$. Since $A \subseteq \R$ is countable and hence zero-dimensional, $A^{\N}$ and $S$ are zero-dimensional. Every open ball $B(c, r)$ has frontier contained in $\{x \in E_c : \|x - c\|_2 = r\}$, so $\operatorname{ind}(E_c) = 1$.
+
+Finally, we prove that every nonempty clopen set $U \subseteq E_d$ is norm-unbounded. First assume $0 \in U$ and $\|x\|_2 \le R$ on $U$. Recursively build $u_0 = 0$ and $u_{n+1} = u_n + q_n e_n \in U$ where $q_n = 2^{-m_n}$ is the largest dyadic value in $C \setminus \{0\}$ such that $u_n + q_n e_n \in U$. Since $\sum_{k=0}^{n-1} q_k^2 = \|u_n\|_2^2 \le R^2$ for all $n$, the sequence $x = (q_k)_{k \in \N}$ lies in $E_d$, $u_n \to x$ in norm, and $q_n \to 0$. For all large $n$, $q_n < 1$, so $2 q_n \in C$ and maximality gives $v_n = u_n + 2 q_n e_n \notin U$. As $\|v_n - u_{n+1}\|_2 = q_n \to 0$, $v_n \to x$, contradicting clopenness of $U$. For a general nonempty clopen $U \subseteq E_d$, choose any $x_0 \in U$. Since $x_0 \in \ell^2$, pick $N$ large enough that the tail $x_0^{(N)} = (x_0(0), \dots, x_0(N-1), 0, \dots)$ lies in $U$. The shift embedding $\sigma(y) = x_0^{(N)} + (0, \dots, 0, y_0, y_1, \dots)$ maps $E_d$ continuously into $E_d$ with $\sigma(0) = x_0^{(N)} \in U$ and $\|\sigma(y)\|_2 \ge \|y\|_2$, so $\sigma^{-1}(U)$ is a clopen neighbourhood of $0$ in $E_d$, hence unbounded, forcing $U$ to be unbounded.
+\end{proof}
+
+\subsection{The Erd\H{o}s Norm-Graph Extension}
+
+In Engelking's \emph{Dimension Theory}~\cite[Example~1.4.7 and Problem~1.4.B(b)]{engelking-dimension-1978}, attaching a single limit point at norm $1$ to the graph of the $\ell^2$-norm on $E_d$ produces a completely metrizable, second-countable, totally disconnected space that fails to be totally separated.
+
+\begin{construction}[Erd\H{o}s norm-graph extension]
+\spacelabel{erdos-norm-extension}
+Let $E_d$ be the dyadic presentation of complete Erd\H{o}s space. Inside the countable product $\R^{\N} \times \R$ with the product topology, define the \emph{norm-graph map} $g : E_d \to \R^{\N} \times \R$ by
+\[
+g(x) = \bigl((x_n)_{n \in \N},\, \|x\|_2\bigr),
+\]
+and set $p = (0, 1)$, where $0$ is the identically zero sequence. The \emph{Erd\H{o}s norm-graph extension} is the subspace
+\[
+Y = g[E_d] \cup \{p\} \subseteq \R^{\N} \times \R.
+\]
+\end{construction}
+
+\begin{theorem}[Properties of the Erd\H{o}s norm-graph extension]
+\label{thm:erdos-norm-extension}
+The Erd\H{o}s norm-graph extension $Y$ is completely metrizable, second countable, totally disconnected, and of cardinality $\cont$, yet not totally separated.
+\end{theorem}
+
+\begin{proof}
+The ambient space $\R^{\N} \times \R$ is completely metrizable and second countable, so $Y$ is second countable and metrizable, with $|Y| \le |\R^{\N} \times \R| = \cont$. Since $g$ is injective on $E_d$ and $|E_d| = \cont$, we obtain $|Y| = \cont$.
+
+\emph{Embedding and complete metrizability.}
+Each coordinate map and the norm are continuous on $E_d$, so $g$ is continuous and injective. Because both $E_d$ and $g[E_d]$ are metrizable, continuity of $g^{-1}$ reduces to sequential continuity, which holds immediately by Lemma~\ref{lem:l2-coord-norm}. Thus $g$ is a topological embedding, so $g[E_d]$ is completely metrizable and hence a $G_\delta$ subset of $\R^{\N} \times \R$ (Lavrentiev's theorem). The singleton $\{p\}$ is closed, hence also $G_\delta$; therefore $Y = g[E_d] \cup \{p\}$ is $G_\delta$ in the completely metrizable space $\R^{\N} \times \R$, and thus completely metrizable.
+
+\emph{Total disconnectedness.}
+The projection $\pi : Y \to C^{\N}$, $(a, t) \mapsto a$, is continuous. Because $C \subseteq \R$ is countable, $C$ is zero-dimensional, so $C^{\N}$ is totally disconnected. Every connected subset $S \subseteq Y$ therefore maps to a single point of $C^{\N}$, so $S$ lies in a single fibre of $\pi$. Each fibre has at most two points (at most one point of $g[E_d]$ plus possibly $p$ over $0$) and is discrete because $Y$ is Hausdorff; hence $|S| \le 1$.
+
+\emph{Failure of total separatedness.}
+We show that every clopen subset $U \subseteq Y$ containing $p$ also contains $g(0)$. Write $U = O \cap Y$ for an open set $O \subseteq \R^{\N} \times \R$. Because $C^{\N}$ is zero-dimensional and $a \mapsto (a, 1)$ sends $0 \in C^{\N}$ to $p \in O$, there is a clopen neighbourhood $V$ of $0$ in $C^{\N}$ such that $V \times \{1\} \subseteq O$. Define
+\[
+W = \{x \in E_d : (x_n)_{n \in \N} \in V,\; \|x\|_2 < 1,\; g(x) \notin U\}.
+\]
+Clearly $W$ is open in $E_d$. If $x \in E_d$ satisfies $(x_n)_{n \in \N} \in V$ and $\|x\|_2 = 1$, then $g(x) = ((x_n)_{n \in \N}, 1) \in (V \times \{1\}) \cap Y \subseteq U$, so replacing $\|x\|_2 < 1$ by $\|x\|_2 \le 1$ does not change $W$; hence $W$ is also closed in $E_d$. Since $W$ is norm-bounded by $1$, Theorem~\ref{thm:complete-erdos} forces $W = \emptyset$. As $0 \in V$ and $\|0\|_2 = 0 < 1$, this implies $g(0) \in U$. Taking complements, $g(0) = (0, 0)$ and $p = (0, 1)$ cannot be separated by any clopen set, so $Y$ is not totally separated.
+\end{proof}
+
+\subsection{The Punctured Knaster--Kuratowski Fan}
+
+Whereas the Erd\H{o}s norm-graph extension is completely metrizable, removing the apex from the classical Knaster--Kuratowski fan~\cite{knaster-kuratowski-1921,steen-seebach-2e} gives a planar metrizable Baire space that is totally disconnected, not totally separated, and \emph{not} completely metrizable.
+
+\begin{construction}[Punctured Knaster--Kuratowski fan]
+\spacelabel{punctured-knaster-kuratowski-fan}
+Let $\Cset \subseteq \I$ be the middle-thirds Cantor set, let $E \subseteq \Cset$ be the countable set of endpoints of deleted intervals, and set $F = \Cset \setminus E$. Put $p = (\frac{1}{2}, \frac{1}{2}) \in \R^2$. For each $c \in \Cset$, let $L(c)$ be the line segment from $(c, 0)$ to $p$, parametrised at height $y \in [0, \frac{1}{2}]$ by $\ell(c, y) = (c(1 - 2y) + y, y)$. The \emph{punctured Knaster--Kuratowski fan}~\cite[Example~129]{steen-seebach-2e} is the planar subspace
+\[
+K^* = \{\ell(c, y) : c \in E,\; 0 \le y < \tfrac{1}{2},\; y \in \Q\}
+\cup \{\ell(c, y) : c \in F,\; 0 \le y < \tfrac{1}{2},\; y \notin \Q\}.
+\]
+Let $P = \{(c, y) \in \Cset \times [0, \frac{1}{2}) : y \in \Q \iff c \in E\}$. Then $\ell : P \to K^*$ is a homeomorphism with continuous inverse $(u, v) \mapsto ((u - v)/(1 - 2v), v)$ on the half-plane $v < \frac{1}{2}$.
+\end{construction}
+
+\begin{theorem}[Properties of the punctured Knaster--Kuratowski fan]
+\label{thm:punctured-fan}
+The punctured Knaster--Kuratowski fan $K^*$ is metrizable, second countable, Baire, totally disconnected, and of cardinality $\cont$, yet neither totally separated, nor completely metrizable, nor $\sigma$-compact. Specifically, two points of $K^*$ can be separated by a clopen set if and only if they lie on different segments $L(c)$.
+\end{theorem}
+
+\begin{proof}
+As a subspace of $\R^2$, $K^*$ is metrizable, second countable, and has cardinality at most $\cont$; fixing any $c \in F$, the points $\ell(c, y)$ for irrational $y \in (0, \frac{1}{2})$ yield $|K^*| \ge \cont$.
+
+\emph{Total disconnectedness.}
+Working in $P \cong K^*$, let $S \subseteq P$ be connected. Its projection to $\Cset$ is a connected subset of $\Cset$, hence a singleton $\{c\}$. Its second projection is then a connected subset of $\Q$ (if $c \in E$) or $\R \setminus \Q$ (if $c \in F$), hence also a singleton. Thus $|S| \le 1$.
+
+\emph{Baire property and failure of complete metrizability and $\sigma$-compactness.}
+The set $G = \{(c, y) : c \in F,\; 0 < y < \frac{1}{2},\; y \notin \Q\} \subseteq P$ is a $G_\delta$ subset of $\R^2$ (as $F = \Cset \cap \bigcap_{e \in E} (\R \setminus \{e\})$ and $\R \setminus \Q$ are $G_\delta$), hence completely metrizable and Baire. Since $F$ is dense in $\Cset$ and the irrationals are dense in $(0, \frac{1}{2})$, $G$ is dense in $P$, so $P$ and $K^*$ are Baire spaces. On the other hand, fixing $e \in E$, the set $L = K^* \cap L(e)$ is closed in $K^*$ (since the segment $L(e)$ is compact), countable, nonempty, and has no isolated points; it is therefore not Baire, hence not completely metrizable, so $K^*$ cannot be completely metrizable. If $K^*$ were $\sigma$-compact, adjoining $\{p\}$ would make the full fan $K = K^* \cup \{p\}$ $\sigma$-compact, which fails because every compact subset of $K$ missing $p$ can cover only nowhere dense traces on the irrational fibres (equivalently, every compact subset of $K^*$ has empty interior in $K^*$, contradicting the Baire property of $K^*$).
+
+\emph{Quasi-components and failure of total separatedness.}
+We show in $P$ that $a = (c, y_1)$ and $b = (c', y_2)$ are separated by a clopen set if and only if $c \ne c'$. If $c \ne c'$, pick $t \notin \Cset$ strictly between $c$ and $c'$; then $\{(d, y) \in P : d < t\}$ is clopen and separates $a$ and $b$.
+
+Conversely, suppose $c = c'$, $y_1 \ne y_2$, and $P = A \sqcup B$ is a partition into clopen sets with $a \in A$ and $b \in B$. Write $J = [\min(y_1, y_2), \max(y_1, y_2)] \subseteq [0, \frac{1}{2})$, choose open sets $U, W \subseteq \R^2$ with $U \cap P = A$ and $W \cap P = B$, and set $Z = \cl{A} \cap \cl{B}$ (closures in $\R^2$) and $T = \Cset \times [0, \frac{1}{2})$. First, $Z \cap P = \emptyset$, since $A \subseteq U$ avoids $\cl{B}$ and $B \subseteq W$ avoids $\cl{A}$. Second, $P$ is dense in $T$ (as $E \times (\Q \cap [0, \frac{1}{2})) \subseteq P$), so $U \cap T \subseteq \cl{A}$ and $W \cap T \subseteq \cl{B}$. Choose $\varepsilon > 0$ so that the $\varepsilon$-discs around $a$ and $b$ lie in $U$ and $W$, and put $V = \{d \in \Cset : |d - c| < \varepsilon\}$. For every $d \in V$, the connected vertical segment $\{d\} \times J \subseteq T \subseteq \cl{A} \cup \cl{B}$ meets both $\cl{A}$ (at $(d, y_1)$) and $\cl{B}$ (at $(d, y_2)$), hence meets $Z$ at some $(d, y)$. If $d \in F$, then $y$ must be rational, because $Z \cap P = \emptyset$.
+
+For each rational $r \in J$, let $Z_r = \{d \in \Cset : (d, r) \in Z\}$, a closed subset of $\Cset$. Then
+\[
+\Cset = (\Cset \setminus V) \cup \bigcup_{e \in E} \{e\} \cup \bigcup_{r \in J \cap \Q} Z_r
+\]
+is a countable closed cover of the compact Hausdorff (hence Baire) space $\Cset$. Because $\Int(\Cset \setminus V)$ misses $V$ and each singleton $\{e\}$ has empty interior in $\Cset$, some $Z_r$ has interior meeting $V$ in a nonempty open set of $\Cset$. Since $E$ is dense in $\Cset$, this open set contains some $e \in E$. Then $(e, r) \in Z \cap P$, contradicting $Z \cap P = \emptyset$. Taking $e \in E$, the distinct points $\ell(e, 0)$ and $\ell(e, \frac{1}{4})$ cannot be separated by any clopen set, so $K^*$ is not totally separated.
+\end{proof}
+
+\subsection{Three Dispersion Spaces Built from Complete Erd\H{o}s Space}
+
+Adjoining a single point at infinity to $E_d$ transforms the bounded-clopen obstruction into a completely metrizable space with a dispersion point. From this single space we obtain two further dispersion spaces by dense-open refinement and by collapsing an infinite closed discrete set.
+
+\begin{construction}[Complete Erd\H{o}s dispersion space]
+\spacelabel{complete-erdos-dispersion-space}
+Following Roberts's one-point connectification of rational Hilbert space~\cite{roberts-1956} and the modern theory of one-point connectifications of complete Erd\H{o}s space~\cite{abry-dijkstra-van-mill-2007,dijkstra-van-mill-2010} (see also~\cite{lipham-2020} for completely metrizable planar dispersion-point curves), define on $H = \ell^2(\N, \R)$ the maps
+\[
+h(x) = \frac{1}{1 + \|x\|_2}, \qquad F(x) = \bigl(h(x)^2 x,\, h(x)\bigr) \in H \times \R.
+\]
+The \emph{complete Erd\H{o}s dispersion space} is
+\[
+X = F(E_d) \cup \{p\}, \qquad p = (0, 0) \in H \times \R,
+\]
+with the metric induced by the product norm $\|(u, t)\| = \max(\|u\|_2, |t|)$ on $H \times \R$.
+\end{construction}
+
+\begin{theorem}[Properties of the complete Erd\H{o}s dispersion space]
+\label{thm:complete-erdos-dispersion}
+The complete Erd\H{o}s dispersion space $X$ is completely metrizable, second countable, of cardinality $\cont$, and not $\sigma$-compact, and $p = (0, 0)$ is a dispersion point of $X$.
+\end{theorem}
+
+\begin{proof}
+Every $F(x) = (u, t)$ with $x \in E_d$ satisfies $t = h(x) > 0$, $\|u\|_2 = h(x)^2 \|x\|_2 = t - t^2$, and $x = t^{-2} u$; the relation $\|u\|_2 = t - t^2$ also holds at $p = (0, 0)$.
+
+\emph{Complete metrizability, second countability, and cardinality.}
+Let $(u_n, t_n) \in X$ converge to $(u, t) \in H \times \R$. Then $t \ge 0$ and $\|u\|_2 = t - t^2$. If $t = 0$, then $u = 0$ and $(u, t) = p \in X$. If $t > 0$, then $t_n > 0$ eventually, so $x_n = t_n^{-2} u_n \in E_d$ converges in $H$ to $x = t^{-2} u \in E_d$ (as $E_d$ is closed in $H$), and $\|x\|_2 = t^{-1} - 1$ gives $h(x) = t$ and $F(x) = (u, t) \in X$. Thus $X$ is closed in the complete metric space $H \times \R$, hence completely metrizable. Because $E_d$ is separable and $X = F(E_d) \cup \{p\}$ is a continuous image of $E_d \sqcup \{\ast\}$, $X$ is separable and therefore second countable, with $|X| = \cont$ (as $F$ is injective on $E_d$).
+
+\emph{Dispersion point.}
+Let $U \subseteq X$ be clopen with $p \notin U$. Since $X \setminus U$ is an open neighbourhood of $p$, some ball $B(p, r)$ ($r > 0$) misses $U$. For every $x \in E_d$, since $h(x)\|x\|_2 < 1$, we have
+\[
+d(F(x), p) = \max\bigl(h(x)^2 \|x\|_2,\, h(x)\bigr) = h(x) = \frac{1}{1 + \|x\|_2}.
+\]
+Hence every $x \in F^{-1}(U)$ satisfies $\|x\|_2 \le r^{-1}$. Since $F^{-1}(U)$ is clopen in $E_d$ and norm-bounded, Theorem~\ref{thm:complete-erdos} forces $F^{-1}(U) = \emptyset$, so $U = \emptyset$. Thus $X$ is connected (and nontrivial, containing $p$ and $F(0) = (0, 1)$). On $X \setminus \{p\}$, the continuous injection $(u, t) \mapsto t^{-2} u$ maps into the totally separated space $E_d$, so $X \setminus \{p\}$ is totally disconnected. Therefore $p$ is a dispersion point of $X$.
+
+\emph{Failure of $\sigma$-compactness.}
+If $X$ were $\sigma$-compact, each closed set $D_n = \{z \in X : d(z, p) \ge (n+1)^{-1}\}$ would be $\sigma$-compact, making $X \setminus \{p\} = \bigcup_{n \in \N} D_n$ and its continuous image $E_d$ under $(u, t) \mapsto t^{-2} u$ $\sigma$-compact, contradicting Theorem~\ref{thm:complete-erdos}.
+\end{proof}
+
+\begin{construction}[Dense-open refinement of the Erd\H{o}s dispersion space]
+\spacelabel{refined-erdos-infinity}
+Let $X$ be the complete Erd\H{o}s dispersion space with dispersion point $p$. Because $X$ is a nontrivial connected completely metrizable space, it has no isolated points and is first countable. Choose a sequence $(x_n)_{n \in \N}$ of distinct points in $X \setminus \{p\}$ converging to $p$, and put $K = \{x_n : n \in \N\}$ and $D = X \setminus K$. Then $K$ is countable, $p \in \cl{K} \setminus K$, $K \cup \{p\}$ is closed, and $D$ is dense in $X$ (if $K$ contained a nonempty open set $U$, then $U$ would be a countable nonempty Baire space without isolated points, impossible). The \emph{dense-open refinement of the Erd\H{o}s dispersion space} is $X$ equipped with the topology $\tau_D$ generated by the original open sets together with $D$; its basic open sets are $U$ and $U \cap D$ for $U$ open in the original topology.
+\end{construction}
+
+\begin{theorem}[Properties of the refined Erd\H{o}s dispersion space]
+\label{thm:refined-erdos-infinity}
+The refined space $(X, \tau_D)$ is functionally Hausdorff, second countable, metacompact, Baire, and has $p$ as a dispersion point, yet is not semiregular (hence not regular), not pseudocompact, and not $\sigma$-compact.
+\end{theorem}
+
+\begin{proof}
+Let $\tau$ denote the original completely metrizable topology on $X$. Since $\tau_D \supseteq \tau$, the identity $(X, \tau_D) \to (X, \tau)$ is continuous, which immediately transfers functional Hausdorffness and the failures of $\sigma$-compactness and pseudocompactness (if $(X, \tau_D)$ were pseudocompact, then $(X, \tau)$ would be a second-countable normal pseudocompact space, hence countably compact and Lindel\"of, hence compact and $\sigma$-compact, contradiction). If $\mathcal{B}$ is a countable base for $\tau$, then $\mathcal{B} \cup \{B \cap D : B \in \mathcal{B}\}$ is a countable base for $\tau_D$.
+
+\emph{Metacompactness.}
+Let $\mathcal{W}$ be any $\tau_D$-open cover of $X$. Every $W \in \mathcal{W}$ has the form $U_W \cup (V_W \cap D)$ with $U_W, V_W \in \tau$. The family $\{U_W : W \in \mathcal{W}\}$ covers $K = X \setminus D$ inside $(X, \tau)$, while $\{U_W \cup V_W : W \in \mathcal{W}\}$ covers $X$ in $(X, \tau)$. Since $(X, \tau)$ is metrizable, it is paracompact (and its open subspace $G = \bigcup_{W} U_W$ is also metrizable, hence paracompact). Taking a point-finite $\tau$-open refinement $\mathcal{R}_1$ of $\{U_W\}$ covering $G$ and a point-finite $\tau$-open refinement $\mathcal{R}_2$ of $\{U_W \cup V_W\}$ covering $X$, the family $\mathcal{R}_1 \cup \{R \cap D : R \in \mathcal{R}_2\}$ is a point-finite $\tau_D$-open refinement of $\mathcal{W}$.
+
+\emph{Baire property.}
+Because $K$ is countable and $(X, \tau)$ is Hausdorff, $D = \bigcap_{x \in K} (X \setminus \{x\})$ is a dense $G_\delta$ subset of the completely metrizable space $(X, \tau)$, hence Baire in $\tau$ (and $\tau_D|_D = \tau|_D$). Since $D$ is $\tau_D$-open and $\tau_D$-dense (any nonempty $U \cap D$ meets $D$ trivially, and any nonempty $U \in \tau$ meets $D$ because $D$ is $\tau$-dense), $(X, \tau_D)$ contains a dense open Baire subspace and is therefore Baire.
+
+\emph{Dispersion point.}
+Because $D$ is $\tau$-dense, every $\tau_D$-open set $W = U \cup (V \cap D)$ has $\cl{W}^{\tau_D} = \cl{W}^{\tau}$, because $W \cap D$ is dense in $W$ under both topologies and $D$ is $\tau$-dense. Hence if $A \subseteq X$ is $\tau_D$-clopen, then both $A = \cl{A}^{\tau_D} = \cl{A}^{\tau}$ and $X \setminus A = \cl{X \setminus A}^{\tau}$ are $\tau$-closed, so $A$ is $\tau$-clopen. Since $(X, \tau)$ is connected, so is $(X, \tau_D)$. On $X \setminus \{p\}$, the finer topology $\tau_D$ remains totally disconnected, so $p$ is a dispersion point.
+
+\emph{Failure of semiregularity.}
+Because $p \in D \in \tau_D$, if $(X, \tau_D)$ were semiregular there would exist a $\tau_D$-regular-open set $W$ with $p \in W \subseteq D$. As noted above, $\cl{W}^{\tau_D} = \cl{W}^{\tau}$; moreover, $p \in W \subseteq D$ gives $p \in U \cap D \subseteq W$ for some $\tau$-open $U \ni p$. Then $U \subseteq \cl{U \cap D}^{\tau} \subseteq \cl{W}^{\tau} = \cl{W}^{\tau_D}$, so $U \subseteq \Int_{\tau_D}(\cl{W}^{\tau_D}) = W \subseteq D$, contradicting $p \in \cl{K}^{\tau}$ (which forces $U$ to meet $K = X \setminus D$).
+\end{proof}
+
+\begin{construction}[Collapsed Erd\H{o}s dispersion space]
+\spacelabel{collapsed-erdos-dispersion-space}
+Let $X$ be the complete Erd\H{o}s dispersion space with dispersion point $p$. Because $X$ is second countable (hence Lindel\"of) and not compact, it is not countably compact, so it contains an infinite closed discrete subset $D$. Pick a countably infinite $E \subseteq D$ and put $A = E \cup \{p\}$, which is again countably infinite, closed, and discrete in $X$. The \emph{collapsed Erd\H{o}s dispersion space} is the quotient $Y = X / A$ obtained by identifying $A$ to a single point $q$, with quotient map $\pi : X \to Y$.
+\end{construction}
+
+\begin{theorem}[Properties of the collapsed Erd\H{o}s dispersion space]
+\label{thm:collapsed-erdos-dispersion}
+The collapsed Erd\H{o}s dispersion space $Y = X / A$ is $\Tone$, perfectly normal, paracompact, separable, Baire, of cardinality $\cont$, and has $q$ as a dispersion point, yet is neither first countable nor $\sigma$-compact.
+\end{theorem}
+
+\begin{proof}
+Since $X$ is connected and Hausdorff with at least two points, $X$ has no isolated points; since $A$ is discrete, $\Int_X(A) = \emptyset$. Clearly $|Y| = |X \setminus A| + 1 = \cont$, and separability of $X$ passes to its continuous image $Y$.
+
+\emph{$\Tone$, perfect normality, and paracompactness.}
+These hold for the quotient $X / A$ of any metrizable space $X$ by a closed subset $A$. The map $\pi : X \to Y$ is closed (the saturation of a closed $F \subseteq X$ is either $F$ or $F \cup A$, both closed), so $Y$ is $\Tone$, normal, and paracompact (by Michael's theorem, or directly: given an open cover $\mathcal{U}$ of $Y$, pick $U_0 \in \mathcal{U}$ with $q \in U_0$, shrink to an open $V_0 \ni q$ with $\cl{V_0} \subseteq U_0$, take a locally finite open refinement in the metrizable space $X$ of $\{\pi^{-1}(U) \setminus \pi^{-1}(\cl{V_0}) : U \in \mathcal{U}\}$ on $X \setminus \pi^{-1}(\cl{V_0})$, push forward its members---which are disjoint from $A$---and adjoin $U_0$). Every closed $F \subseteq Y$ is $G_\delta$: writing $\pi^{-1}(F) = \bigcap_{n} G_n$ for open $G_n \subseteq X$ with $G_n$ disjoint from $A$ whenever $q \notin F$, the sets $W_n = Y \setminus \pi(X \setminus G_n)$ are open in $Y$ (as $\pi$ is closed) with $\bigcap_n W_n = F$. Thus $Y$ is perfectly normal.
+
+\emph{Baire property, dispersion point, and failure of $\sigma$-compactness.}
+If $(G_n)_{n \in \N}$ are dense open sets in $Y$, then because $\Int_X(A) = \emptyset$, each $\pi^{-1}(G_n) \setminus A$ is dense open in $X$; by the Baire property of $X$, their intersection is dense in $X$, and its image under $\pi$ is dense in $Y$ inside $\bigcap_n G_n$. Hence $Y$ is Baire. Since $Y = \pi(X)$ is connected and $\pi|_{X \setminus A} : X \setminus A \to Y \setminus \{q\}$ is a homeomorphism onto a subspace of the totally disconnected space $X \setminus \{p\}$, the point $q$ is a dispersion point of $Y$. If $Y$ were $\sigma$-compact, then since $\{q\}$ is $G_\delta$, $Y \setminus \{q\} \cong X \setminus A$ would be a countable union of closed (hence $\sigma$-compact) sets, making $X = (X \setminus A) \cup A$ $\sigma$-compact, contradicting Theorem~\ref{thm:complete-erdos-dispersion}.
+
+\emph{Failure of first countability.}
+Enumerate $A = \{a_n : n \in \N\}$. Because $A$ is closed and discrete in the metrizable space $X$, choose pairwise disjoint open balls $B_n$ around $a_n$ with radius $\rho_n < \min((n+1)^{-1}, \frac{1}{2}\dist(a_n, A \setminus \{a_n\}))$. Suppose $\{W_n : n \in \N\}$ were a countable neighbourhood base at $q$ in $Y$. For each $n$, since $a_n \in \pi^{-1}(W_n) \cap B_n$ and $a_n$ is not isolated in $X$, pick $y_n \in (\pi^{-1}(W_n) \cap B_n) \setminus \{a_n\}$. Because $d(y_n, a_n) < (n+1)^{-1}$ and $A$ is closed discrete, the set $F = \{y_n : n \in \N\}$ has no cluster point in $X$ (any cluster point of $(y_n)$ would also be a cluster point of $(a_n)$), so $F$ is closed in $X$ and disjoint from $A$. Thus $W = Y \setminus \pi(F)$ is an open neighbourhood of $q$ containing no $W_n$, a contradiction.
+\end{proof}
+
+% ============================================================================
+\section{Rudin's Dowker Space and Its Connected and Ultrafilter Descendants}
+\label{sec:rudin-dowker}
+% ============================================================================
+
+By Dowker's theorem~\cite{dowker-1951}, a normal space $X$ is countably paracompact (equivalently, countably metacompact) if and only if $X \times \I$ is normal. A normal Hausdorff space that fails countable paracompactness is called a \emph{Dowker space}. In 1971, Mary Ellen Rudin~\cite{rudin-1971-dowker} gave the first $\ZFC$ construction of a Dowker space as a box-product subspace of $\prod_{n \ge 1} [0, \omega_n]$.
+
+\subsection{Rudin's Dowker Space}
+
+\begin{construction}[Rudin's Dowker space]
+\spacelabel{rudin-dowker-space}
+Let $\omega_n$ denote the initial ordinal of cardinality $\aleph_n$ ($\omega_0 = \omega$). \emph{Rudin's Dowker space}~\cite{rudin-1971-dowker} is the set $R$ of all functions $x$ on $\{1, 2, \dots\}$ satisfying
+\[
+x(n) \le \omega_n \quad (n \ge 1), \qquad
+\exists i < \omega\ \forall n \ge 1:\quad \aleph_0 < \cf(x(n)) < \aleph_i,
+\]
+where the finite upper bound $i$ may depend on $x$. In particular, every coordinate $x(n)$ is a limit ordinal with $x(n) \ge \omega_1$. For functions $a, b$ on $\{1, 2, \dots\}$ with $a(n), b(n) \le \omega_n$, define the basic half-open box
+\[
+(a, b] = \{x \in R : a(n) < x(n) \le b(n) \text{ for all } n \ge 1\}.
+\]
+Writing $0$ for the constant zero function, $(0, (\omega_n)_n] = R$ and $(a, b] \cap (a', b'] = (\max(a, a'), \min(b, b')]$, so these boxes form a base for a topology on $R$, and the boxes $(a, x]$ with $a(n) < x(n)$ form a neighbourhood base at each $x \in R$.
+\end{construction}
+
+\begin{lemma}[Cone separation for locally avoidable relations]
+\label{lem:rudin-cone-sep}
+Let $t$ be a function on $\{1, 2, \dots\}$ with $t(n) \le \omega_n$ and $\cf(t(n)) > \aleph_0$ for all $n \ge 1$. Let $P \subseteq R \times R$ be a binary relation such that every point $x \in R$ has an open neighbourhood $U$ containing no pair $(y, z) \in U \times U$ satisfying $P$. Then there exists $a$ with $a(n) < t(n)$ for all $n \ge 1$ such that $(a, t]$ contains no pair satisfying $P$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (bounded cofinality).} Fix $\kappa = \aleph_{m+1}$ ($m \ge 0$). Call a coordinate $k \ge 1$ \emph{low} if $\cf(t(k)) \le \kappa$ and \emph{high} otherwise. We find $f < t$ such that $(f, t]$ contains no $P$-pair whose coordinates all have cofinality at most $\kappa$.
+
+Suppose no such $f$ exists. For each low coordinate $k$ with $\cf(t(k)) = \aleph_j$ ($1 \le j \le m+1$), fix a strictly increasing cofinal sequence $(s_{k, \xi})_{\xi < \omega_j}$ in $t(k)$. Since $|\omega_1 \times \dots \times \omega_{m+1}| = \aleph_{m+1}$, choose $r : \omega_{m+1} \to \omega_1 \times \dots \times \omega_{m+1}$ hitting every tuple cofinally often. Recursively construct pairs $(p_\alpha, q_\alpha)$ in $R$ for $\alpha < \omega_{m+1}$, with all coordinates $\le t(k)$ and of cofinality $\le \kappa$, satisfying $P(p_\alpha, q_\alpha)$: at stage $\alpha$, define $f_\alpha(k) = s_{k, r(\alpha)_j}$ if $k$ is low with $\cf(t(k)) = \aleph_j$, and $f_\alpha(k) = \sup_{\beta < \alpha} \max(p_\beta(k), q_\beta(k))$ if $k$ is high. For high $k$, every $p_\beta(k), q_\beta(k)$ has cofinality $\le \kappa < \cf(t(k))$ and hence lies strictly below $t(k)$, and $|\alpha| < \aleph_{m+1} < \cf(t(k))$, so $f_\alpha(k) < t(k)$. By our assumption, choose a $P$-pair $(p_\alpha, q_\alpha)$ in $(f_\alpha, t]$ with coordinate cofinalities $\le \kappa$.
+
+Define $x$ by $x(k) = t(k)$ for low $k$ and $x(k) = \sup_{\alpha < \omega_{m+1}} p_\alpha(k)$ for high $k$. For high $k$, $(p_\alpha(k))_{\alpha < \omega_{m+1}}$ is strictly increasing of length $\omega_{m+1}$, so $\cf(x(k)) = \kappa$; for low $k$, $\aleph_0 < \cf(x(k)) \le \kappa$. Thus $x \in R$. Choose a basic neighbourhood $(a, x]$ of $x$ avoiding $P$-pairs. For each high $k$, pick $\beta_k < \omega_{m+1}$ with $a(k) < p_{\beta_k}(k)$ and put $\beta = \sup_k \beta_k < \omega_{m+1}$. For each low $k$ with $\cf(t(k)) = \aleph_j$, pick $\eta_k < \omega_j$ with $a(k) < s_{k, \eta_k}$, and let $\xi_j < \omega_j$ be the supremum of $\eta_k$ over all such $k$ (by regularity of $\omega_j > \omega$). Pick $\alpha > \beta$ with $r(\alpha) = (\xi_1, \dots, \xi_{m+1})$. Then $p_\alpha, q_\alpha \in (a, x]$ and $P(p_\alpha, q_\alpha)$, a contradiction.
+
+\emph{Step 2 (combining all bounds).} For each $m \ge 0$, let $f_m < t$ be given by Step~1 for $\kappa = \aleph_{m+1}$, and put $a(k) = \sup_{m \ge 0} f_m(k)$. Since $\cf(t(k)) > \aleph_0$, we have $a(k) < t(k)$ for every $k \ge 1$. Any two points $p, q \in (a, t]$ share a common finite aleph bound $\aleph_{m+1}$ on their coordinate cofinalities and lie in $(f_m, t]$, so $P(p, q)$ fails.
+\end{proof}
+
+\begin{theorem}[Properties of Rudin's Dowker space]
+\label{thm:rudin-dowker}
+Rudin's Dowker space $R$ is Hausdorff, zero-dimensional, a $P$-space, collectionwise normal (hence normal), has an isolated point, and has cardinality $\aleph_\omega^{\aleph_0}$. However, $R$ is not countably paracompact (hence not countably metacompact, and $R \times \I$ is not normal), not completely normal, not scattered, not extremally disconnected, and fails the countable chain condition.
+\end{theorem}
+
+\begin{proof}
+\emph{Hausdorffness, zero-dimensionality, and $P$-space property.}
+For any $a, b$, each coordinate cut $\{z \in R : z(n) \le b(n)\}$ and its complement $\{z \in R : z(n) > b(n)\}$ are open. Given a countable family $(U_k)_{k \in \N}$ of open sets containing $x$, choose $(a_k, x] \subseteq U_k$ and put $a(n) = \sup_k a_k(n) < x(n)$ (as $\cf(x(n)) > \aleph_0$); then $x \in (a, x] \subseteq \bigcap_k U_k$, so $R$ is a $P$-space. Every basic box $(a, b]$ is a countable intersection of clopen coordinate cuts and hence clopen, making $R$ zero-dimensional and Hausdorff (if $x(n) < y(n)$, $(0, x]$ and $(\mathbf{1}_n x(n), y]$ separate $x$ and $y$, where $\mathbf{1}_n x(n)$ has $x(n)$ at $n$ and $0$ elsewhere).
+
+\emph{Collectionwise normality and normality.}
+Let $(H_i)_{i \in J}$ be a discrete family of subsets of $R$, and set $H = \bigcup_{i \in J} H_i$. Call a set \emph{good} if it meets at most one $H_i$. For a nonempty open $W \subseteq R$, set $t_W(n) = \sup\{x(n) : x \in W\}$. We first partition any nonempty open $W$ into pairwise disjoint open pieces such that every non-good piece $V$ satisfies $t_V(n) < t_W(n)$ for some $n \ge 1$. If some $t_W(n)$ has countable cofinality, choose a strictly increasing cofinal sequence $(\alpha_k)_{k \in \N}$ in $t_W(n)$ with $\alpha_0 = 0$; since $\cf(x(n)) > \aleph_0$, no $x \in W$ has $x(n) = t_W(n)$, so the open strips $\{x \in W : \alpha_k < x(n) \le \alpha_{k+1}\}$ partition $W$ and strictly lower $t_W(n)$. Otherwise $\cf(t_W(n)) > \aleph_0$ for all $n$. Applying Lemma~\ref{lem:rudin-cone-sep} to the locally avoidable relation $P(x, y) \iff \exists i \ne j,\; x \in H_i \land y \in H_j$ yields $f < t_W$ such that $(f, t_W]$ is good. For each $S \subseteq \{1, 2, \dots\}$, put
+\[
+W_S = \{x \in W : x(n) \le f(n) \text{ for } n \in S,\; x(n) > f(n) \text{ for } n \notin S\}.
+\]
+Because $R$ is a $P$-space, each $W_S$ is open; they partition $W$, $W_\emptyset \subseteq (f, t_W]$ is good, and for $S \ne \emptyset$ any $n \in S$ gives $t_{W_S}(n) \le f(n) < t_W(n)$.
+
+Now recursively define open partitions $W_\alpha(x)$ ($\alpha < \omega_1$, $x \in H$): given $W_\beta$ for $\beta < \alpha$, set $V_\alpha(x) = \bigcap_{\beta < \alpha} W_\beta(x)$ (open because $R$ is a $P$-space and $\alpha < \omega_1$), and partition each distinct cell $V_\alpha(x)$ as above to obtain $W_\alpha(x) \ni x$. By construction, whenever $\beta \le \alpha$ and $W_\alpha(x)$ meets $W_\beta(y)$, we have $W_\alpha(x) \subseteq W_\beta(y)$. For any fixed $x \in H$ and each $n \ge 1$, the nonincreasing ordinals $t_{W_\alpha(x)}(n)$ stabilize at some $\alpha_n < \omega_1$; choosing $\beta < \omega_1$ above all $\alpha_n$, no coordinate supremum drops at stage $\gamma = \beta + 1$, so $W_\gamma(x)$ is good. Defining $U_i$ as the union of all good cells $W_\alpha(x)$ meeting $H_i$ gives pairwise disjoint open sets with $H_i \subseteq U_i$. Taking a two-element discrete family $\{A, B\}$ of disjoint closed sets proves normality.
+
+\emph{Failure of countable paracompactness (closed-tail obstruction).}
+For each $n \ge 1$, set $D_n = \{x \in R : \exists k \ge n,\; x(k) = \omega_k\}$. Each $D_n$ is closed (if $x \notin D_n$, $(0, x]$ misses $D_n$), $D_{n+1} \subseteq D_n$, and $\bigcap_{n \ge 1} D_n = \emptyset$ (any point in the intersection would have arbitrarily large coordinate cofinalities). We show that if $U_n \supseteq D_n$ are open, then $\bigcap_{n \ge 1} U_n \ne \emptyset$, which violates Dowker's closed-sequence criterion for countable paracompactness (and countable metacompactness, since $R$ is normal).
+
+For $m \ge 1$, let $C_m = \{x \in R : x(k) = \omega_k \text{ for } k \le m \text{ and } x(k) < \omega_k \text{ for } k > m\}$. Call $\{x \in C_m : g(k) < x(k) \text{ for all } k > m\}$ the \emph{strict tail cone} above $g \in C_m$. We claim that if an open $U \subseteq R$ contains the strict tail cone in $C_{m+1}$ above $f \in C_{m+1}$, then $U$ contains some strict tail cone in $C_m$. Otherwise, $S = C_m \setminus U$ meets every strict tail cone in $C_m$. Recursively build a chain $(c_\alpha)_{\alpha < \omega_{m+1}}$ in $S$ with $f(k) < c_\alpha(k)$ ($k > m+1$) and $c_\beta(k) < c_\alpha(k)$ ($\beta < \alpha$, $k > m$): at stage $\alpha$, since $\omega_k \ge \omega_{m+1}$ is regular for $k > m$, the supremum $s_k$ of the preceding ordinals lies below $\omega_k$, so setting $g(k) = \omega_k$ ($k \le m$) and $g(k) = s_k + \omega_1$ ($k > m$) gives $g \in C_m$ and hence $c_\alpha \in S$ above $g$. Putting $x(k) = \omega_k$ ($k \le m$) and $x(k) = \sup_{\alpha < \omega_{m+1}} c_\alpha(k)$ ($k > m$) yields $x(m+1) = \omega_{m+1}$, $f(k) < x(k) < \omega_k$ ($k > m+1$), and $\cf(x(k)) = \aleph_{m+1}$ ($k > m$). Thus $x \in C_{m+1}$ lies in the strict tail cone above $f$, so $x \in U$. Yet for any basic neighbourhood $(a, x]$ of $x$, choosing $\beta_k < \omega_{m+1}$ with $a(k) < c_{\beta_k}(k)$ for $k > m$ and $\beta = \sup_{k > m} \beta_k < \omega_{m+1}$ gives $c_\beta \in (a, x] \cap S$, contradicting $x \in U$.
+
+Since $C_{n+1} \subseteq D_n \subseteq U_n$, descending $n$ times yields $g_n \in C_1$ whose strict tail cone in $C_1$ lies in $U_n$. For $k > 1$, put $s_k = \sup_{n \ge 1} g_n(k) < \omega_k$; then the point $x$ with $x(1) = \omega_1$ and $x(k) = s_k + \omega_1$ ($k > 1$) belongs to $\bigcap_{n \ge 1} U_n$.
+
+\emph{Failure of complete normality.}
+Following~\cite{mathse-5013612} (see also~\cite{simon-1971-rudin}), consider the subspace
+\[
+Y = \{x \in R : x(n) = \omega_1 \text{ for } n \notin \{2, 3\},\; x(2) < \omega_2,\; x(3) \le \omega_2\},
+\]
+identified with pairs $(a, b) = (x(2), x(3))$ where $a < \omega_2$, $b \le \omega_2$, and $\cf(a), \cf(b) > \aleph_0$. In $Y$, the diagonal $D = \{(a, a) \in Y\}$ and the top edge $E = \{(a, \omega_2) \in Y\}$ are disjoint closed sets. Suppose disjoint open sets $U \supseteq D$ and $V \supseteq E$ existed in $Y$. For every $\alpha$ in the stationary subset $S = \{\alpha < \omega_2 : \cf(\alpha) = \aleph_1\}$ of $\omega_2$, choose a basic box around $(\alpha, \alpha)$ inside $U$, and let $f(\alpha) < \alpha$ be the maximum of its second- and third-coordinate lower bounds. By Fodor's pressing-down lemma, some $\gamma < \omega_2$ has $S_\gamma = \{\alpha \in S : f(\alpha) = \gamma\}$ unbounded in $\omega_2$. Put $b = \gamma + \omega_1 < \omega_2$; then $(b, \omega_2) \in E \subseteq V$, so some box around $(b, \omega_2)$ with third-coordinate lower bound $\delta < \omega_2$ lies in $V$. Picking $\alpha \in S_\gamma$ with $\alpha > \max(b, \delta)$ places $(b, \alpha)$ in both $U$ and $V$, a contradiction. Thus $Y$ is not normal and $R$ is not completely normal.
+
+\emph{Remaining properties.}
+The constant point $x(n) = \omega_1$ is isolated (as $(0, x] = \{x\}$). The nonempty subset of points equal to $\omega_1 \cdot \omega_1$ at infinitely many $n \ge 2$ has no isolated points, so $R$ is not scattered. The disjoint open sets $\{x : x(2) < x(3)\}$ and $\{x : x(3) < x(2)\}$ share the limit point $p$ with $p(2) = p(3) = \omega_2$ and $p(n) = \omega_1$ ($n \notin \{2, 3\}$), refuting extremal disconnectedness. The open strips $\{x \in R : \omega_1 \alpha < x(2) \le \omega_1(\alpha + 1)\}$ ($\alpha < \omega_1$) refute the countable chain condition. Finally, $|R| \le \prod_{m \ge 1} |[0, \omega_m]| \le \aleph_\omega^{\aleph_0}$; conversely, choosing an injection $\varphi : \N \times \{1, 2, \dots\} \to \{2, 3, \dots\}$ with $\varphi(k, m) > m$ and mapping $(p_k)_{k \in \N} \in (\prod_{m \ge 1} [0, \omega_m])^{\N}$ to $x \in R$ with $x(\varphi(k, m)) = \omega_1(p_k(m) + 1)$ and $x(n) = \omega_1$ elsewhere injects a set of cardinality $\aleph_\omega^{\aleph_0}$ into $R$.
+\end{proof}
+
+\subsection{The Complete Edge-Attachment Construction}
+
+To lift non-connected pathological spaces (such as Rudin's Dowker space, Bing's Example~H, and the deleted Tychonoff corkscrew) into the connected, locally connected, and locally path-connected regimes without sacrificing separation or covering properties, we introduce a single uniform edge-attachment construction.
+
+\begin{construction}[Complete arc space $A(X)$ and complete Bernstein space $B(X)$]
+\label{con:complete-edge-space}
+Let $X$ be a nontrivial topological space, and write $E(X) = \{(x, y) \in X \times X : x \ne y\}$ for the set of ordered pairs of distinct vertices. Let $(F, d)$ be a connected, locally connected metric space equipped with two distinct basepoints $p_0, p_1 \in F$ at distance $d_0 = d(p_0, p_1) > 0$, such that every open metric ball $B_F(s, r)$ in $F$ is connected; put $F^\circ = F \setminus \{p_0, p_1\}$. We use two choices of fibre:
+\begin{itemize}
+  \item the \emph{arc fibre} $F = \I$ with the Euclidean metric, $p_0 = 0$, $p_1 = 1$, $d_0 = 1$, $F^\circ = (0, 1)$, yielding the \emph{complete arc space} $A(X)$;
+  \item the \emph{Bernstein fibre} $F = A_{\mathrm{B}} \subseteq \R^2$, namely Bernstein's connected set~\cite{bernstein-1908} with the $\ell^\infty$-metric $d((x_1, y_1), (x_2, y_2)) = \max(|x_1 - x_2|, |y_1 - y_2|)$ (whose open balls are intersections of $A_{\mathrm{B}}$ with open squares, hence connected), with $p_0 \in A_{\mathrm{B}} \cap (\{0\} \times \R)$ and $p_1 \in A_{\mathrm{B}} \cap (\{1\} \times \R)$ (which exist because vertical lines are nondegenerate continua in $\R^2$), yielding the \emph{complete Bernstein space} $B(X)$.
+\end{itemize}
+In either case, the underlying set is
+\[
+\mathcal{E}_F(X) = X \sqcup \bigl(E(X) \times F^\circ\bigr),
+\]
+writing $v(x)$ for the vertex $x \in X$ and $e(x, y; s)$ for the interior edge point $((x, y), s)$. A subset $W \subseteq \mathcal{E}_F(X)$ is open if and only if:
+\begin{enumerate}
+  \item $v^{-1}(W)$ is open in $X$;
+  \item for every $(x, y) \in E(X)$, the edge trace $\{s \in F^\circ : e(x, y; s) \in W\}$ is open in $F^\circ$;
+  \item for every $x \in X$ with $v(x) \in W$ and every $y \in X \setminus \{x\}$, there exist $\varepsilon_1, \varepsilon_2 > 0$ such that $e(x, y; s) \in W$ whenever $d(s, p_0) < \varepsilon_1$, and $e(y, x; s) \in W$ whenever $d(s, p_1) < \varepsilon_2$;
+  \item for every $x \in X$ with $v(x) \in W$, there exists an open neighbourhood $U \subseteq v^{-1}(W)$ of $x$ in $X$ such that $e(u, w; s) \in W$ for all distinct $u, w \in U$ and all $s \in F^\circ$.
+\end{enumerate}
+Given an open set $U \subseteq X$, an assignment of open neighbourhoods $x \mapsto N(x) \subseteq U$ ($x \in N(x)$), and positive radii $\varepsilon(u, w) > 0$, the \emph{collar neighbourhood} $H(U, N, \varepsilon)$ consists of all vertices $v(x)$ ($x \in U$) and all edge points $e(u, w; s)$ such that either $u, w \in N(x)$ for some $x \in U$, or $u \in U$ and $d(s, p_0) < \varepsilon(u, w)$, or $w \in U$ and $d(s, p_1) < \varepsilon(w, u)$. When $N(x) \equiv U$ and $\varepsilon \equiv r$ is constant, we write $L(U, r) = H(U, U, r)$.
+\end{construction}
+
+\begin{theorem}[Transfer properties of $A(X)$ and $B(X)$]
+\label{thm:edge-space-transfers}
+Let $X$ be a nontrivial space and let $\mathcal{E}_F(X)$ be $A(X)$ or $B(X)$ as in Construction~\ref{con:complete-edge-space}.
+\begin{enumerate}
+  \item Conditions \textup{(1)--(4)} define a topology in which every collar $H(U, N, \varepsilon)$ is open, $v : X \to \mathcal{E}_F(X)$ is a closed embedding, and each $s \mapsto e(x, y; s)$ is an open embedding of $F^\circ$.
+  \item $\mathcal{E}_F(X)$ is connected and locally connected. Moreover, $A(X)$ is path connected and locally path connected.
+  \item If $X$ is Hausdorff (respectively regular and $\Tone$, functionally Hausdorff, normal, or countably metacompact), then so is $\mathcal{E}_F(X)$.
+  \item If $X$ is $\Tone$ and totally disconnected (in particular, if $X$ is Hausdorff and zero-dimensional or totally separated), then $B(X)$ is totally path disconnected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Axiom verification is routine (for finite intersections, intersect traces and neighbourhoods $U$ and take minima of collar radii). Each $H(U, N, \varepsilon)$ satisfies (1)--(4) with $v^{-1}(H(U, N, \varepsilon)) = U$; since $\mathcal{E}_F(X) \setminus v(X)$ satisfies (1)--(4) vacuously, $v$ is a closed embedding. Every open subset of $F^\circ$ embeds into a single edge as a set satisfying (1)--(4), giving open embeddings of the open edges.
+
+(2) For each $(x, y) \in E(X)$, define $\varphi_{x, y} : F \to \mathcal{E}_F(X)$ by $\varphi_{x, y}(p_0) = v(x)$, $\varphi_{x, y}(p_1) = v(y)$, and $\varphi_{x, y}(s) = e(x, y; s)$ for $s \in F^\circ$. Conditions (2) and (3) ensure continuity of $\varphi_{x, y}$. Because $F$ is connected (path connected when $F = \I$), fixing $x_0 \in X$, every vertex $v(x)$ lies in $\varphi_{x_0, x}(F)$ and every edge point $e(x, y; s)$ lies in $\varphi_{x, y}(F)$ (linked to $v(x_0)$ via $\varphi_{x_0, x}(F)$), so $\mathcal{E}_F(X)$ is connected (and $A(X)$ is path connected). For local connectedness (local path connectedness for $A(X)$): at an edge point $e(x, y; s) \in W$, an open ball $B_F(s, \delta) \subseteq F^\circ$ embeds openly as a connected (path-connected) neighbourhood inside $W$. At a vertex $v(x) \in W$, choose $U \subseteq v^{-1}(W)$ by (4) and radii $\varepsilon(u, w) \in (0, d_0/2]$ by (3); then $C = H(U, U, \varepsilon) \subseteq W$ is open, and every point of $C$ joins to $v(x)$ inside $C$ via $\varphi_{x, u}(F)$ and either $\varphi_{u, w}(F)$, $\varphi_{u, w}(B_F(p_0, \varepsilon(u, w)))$, or $\varphi_{u, w}(B_F(p_1, \varepsilon(w, u)))$, each of which is connected (path connected for $F = \I$).
+
+(3) \emph{Hausdorffness.} Distinct vertices $v(x), v(y)$ are separated by $L(U, d_0/2)$ and $L(V, d_0/2)$ for disjoint open $U \ni x$, $V \ni y$ in $X$ (using $d(s, p_0) + d(s, p_1) \ge d_0$). A vertex $v(x)$ and an edge point $e(u, w; s)$ are separated by $L(U, r)$ and $\{e(u, w; t) : d(t, p_0) > r,\; d(t, p_1) > r\}$ where $r = \min(d(s, p_0), d(s, p_1))/2$ and $U \ni x$ avoids at least one of $u, w$. Distinct edge points are separated by their open edges or disjoint metric balls in $F^\circ$.
+
+\emph{Regularity.} Let $z \in W$ with $W$ open. If $z = v(x)$, pick $U_0 \ni x$ by (4), use regularity of $X$ to find open $U$ and closed $K$ in $X$ with $x \in U \subseteq K \subseteq U_0$, and for $u \in K$, $w \ne u$ pick $\varepsilon(u, w) \in (0, d_0/4]$ avoiding $\mathcal{E}_F(X) \setminus W$ on the closed collars $d(\cdot, p_0) \le \varepsilon(u, w)$ and $d(\cdot, p_1) \le \varepsilon(w, u)$. The closed collar set $C$ over $K$ with radii $\varepsilon$ satisfies $v(x) \in H(U, U, \varepsilon) \subseteq C \subseteq W$, and its complement is open (with collar radius $d_0/2$ at vertices outside $K$). If $z = e(u, w; s)$, pick $r > 0$ small enough that $\cl{B}_{F^\circ}(s, r)$ maps into $W$ and stays at distance at least $r_0 = \min(d(s, p_0), d(s, p_1))/2$ from $\{p_0, p_1\}$; then $e(u, w; \cl{B}_{F^\circ}(s, r))$ is a closed neighbourhood of $z$ in $W$, because its complement satisfies (3) with radius $r_0$ and satisfies (4) since $X$ is $\Tone$ (every vertex has a neighbourhood avoiding at least one of $u, w$).
+
+\emph{Functional Hausdorffness.} Define the continuous weight $\theta : F \to \I$ by setting $\theta(s) = \min(1, \max(0, 4 d(s, p_0)/d_0 - 1))$, so $\theta = 0$ on $B_F(p_0, d_0/4)$ and $\theta = 1$ on $B_F(p_1, d_0/4)$. Any continuous $g : X \to \R$ extends continuously to $\tilde{g} : \mathcal{E}_F(X) \to \R$ via $\tilde{g}(v(x)) = g(x)$ and $\tilde{g}(e(u, w; s)) = (1 - \theta(s))g(u) + \theta(s)g(w)$ (verifying (1)--(4) by convexity of intervals $(g(x) - \delta, g(x) + \delta)$). This separates distinct vertices. Any edge point $e(u, w; s)$ is separated from every other point by the continuous edge bump $b(e(u, w; t)) = \max(0, r - d(t, s))$ (and $0$ elsewhere) for sufficiently small $r > 0$ (using $\Tone$ of $X$ for condition (4)).
+
+\emph{Normality.} Let $K_1, K_2 \subseteq \mathcal{E}_F(X)$ be disjoint closed sets. By normality of $X$, separate $v^{-1}(K_1)$ and $v^{-1}(K_2)$ by disjoint open sets $U_1, U_2 \subseteq X$. Using (4) and (3) on $\mathcal{E}_F(X) \setminus K_2$ (respectively $\mathcal{E}_F(X) \setminus K_1$), pick open $N_1(x) \subseteq U_1$ ($x \in U_1$) whose internal edges miss $K_2$ and radii $\varepsilon_1(u, w) \in (0, d_0/4]$ whose closed collars miss $K_2$, and symmetrically $N_2(y) \subseteq U_2$ and $\varepsilon_2 \in (0, d_0/4]$ missing $K_1$. Then $O_1 = H(U_1, N_1, \varepsilon_1)$ and $O_2 = H(U_2, N_2, \varepsilon_2)$ are disjoint open sets containing $K_1 \cap v(X)$ and $K_2 \cap v(X)$, and on each edge $\alpha \in E(X)$ the trace $\cl{(O_2)_\alpha}$ in $F^\circ$ misses $(K_1)_\alpha$ while $\cl{(O_1)_\alpha}$ misses $(K_2)_\alpha$. Separating $(K_1)_\alpha$ and $(K_2)_\alpha$ in the metrizable space $F^\circ$ by disjoint open sets $P_\alpha^0, Q_\alpha^0$ and setting $P_\alpha = P_\alpha^0 \setminus \cl{(O_2)_\alpha}$, $Q_\alpha = Q_\alpha^0 \setminus \cl{(O_1)_\alpha}$, the open sets $O_1 \cup \bigcup_\alpha e(\alpha; P_\alpha)$ and $O_2 \cup \bigcup_\alpha e(\alpha; Q_\alpha)$ are disjoint and contain $K_1$ and $K_2$.
+
+\emph{Countable metacompactness.} Given a countable open cover $\mathcal{U}$ of $\mathcal{E}_F(X)$, take a point-finite open refinement $\mathcal{W}$ of $\{v^{-1}(U) : U \in \mathcal{U}\}$ in $X$. For each $W \in \mathcal{W}$, pick $U_W \in \mathcal{U}$ with $W \subseteq v^{-1}(U_W)$ and build a collar open set $G_W = H(W, N_W, \varepsilon_W) \subseteq U_W$ with $v^{-1}(G_W) = W$. For each edge $\alpha \in E(X)$, take a point-finite open refinement $\mathcal{V}_\alpha$ of $\{e(\alpha; \cdot)^{-1}(U) : U \in \mathcal{U}\}$ in the paracompact metric space $F^\circ$. Then $\{G_W : W \in \mathcal{W}\} \cup \bigcup_\alpha \{e(\alpha; V) : V \in \mathcal{V}_\alpha\}$ is a point-finite open refinement of $\mathcal{U}$ (every edge point $e(a, b; s)$ meets $G_W$ only when $a \in W$ or $b \in W$).
+
+(4) Suppose $X$ is $\Tone$ and totally disconnected, and let $\gamma : \I \to B(X)$ be continuous. If $\gamma(t_0) = e(x, y; s)$ for some $t_0 \in \I$, set $K = \gamma^{-1}(\{e(x, y; s)\})$, which is closed in $\I$ because $\{e(x, y; s)\}$ is closed in $B(X)$ (its complement satisfies (3) with radius $\min(d(s, p_0), d(s, p_1))/2$ and (4) since $X$ is $\Tone$). For any $t \in K$, $\gamma^{-1}(e(x, y; A_{\mathrm{B}}^\circ))$ contains an interval $J \ni t$ on which $\gamma$ composes with the edge inverse to a path in $A_{\mathrm{B}}$; since Bernstein's set $A_{\mathrm{B}}$ is totally path disconnected, $\gamma$ is constant on $J$, so $J \subseteq K$. Thus $K$ is clopen in $\I$, whence $K = \I$ and $\gamma$ is constant. Otherwise $\gamma(\I) \subseteq v(X)$, so $\gamma$ lifts to a path in the totally disconnected space $X$, which is again constant.
+\end{proof}
+
+\subsection{Connected and Ultrafilter Descendants of Rudin's Dowker Space}
+
+\begin{construction}[Complete arc space over Rudin's Dowker space]
+\spacelabel{rudin-arc-space}
+Apply Construction~\ref{con:complete-edge-space} with the arc fibre $\I$ to Rudin's Dowker space $R$ to form $A(R)$.
+\end{construction}
+
+\begin{proposition}[Properties of $A(R)$]
+\label{prop:rudin-arc}
+The complete arc space $A(R)$ over Rudin's Dowker space is Hausdorff, normal, connected, path connected, arc connected, locally path connected, and locally arc connected, yet neither completely normal nor countably metacompact.
+\end{proposition}
+
+\begin{proof}
+By Theorems~\ref{thm:rudin-dowker} and~\ref{thm:edge-space-transfers}, $A(R)$ is Hausdorff, normal, connected, path connected, and locally path connected. Because every Hausdorff path-connected space is arc connected and every Hausdorff locally path-connected space is locally arc connected, $A(R)$ is arc connected and locally arc connected. Since $R$ embeds as a closed subspace of $A(R)$, and both complete normality (hereditary) and countable metacompactness (closed-hereditary) fail in $R$, both fail in $A(R)$.
+\end{proof}
+
+\begin{construction}[Complete Bernstein space over Rudin's Dowker space]
+\spacelabel{rudin-bernstein-space}
+Apply Construction~\ref{con:complete-edge-space} with the Bernstein fibre $A_{\mathrm{B}}$ to Rudin's Dowker space $R$ to form $B(R)$.
+\end{construction}
+
+\begin{proposition}[Properties of $B(R)$]
+\label{prop:rudin-bernstein}
+The complete Bernstein space $B(R)$ over Rudin's Dowker space is Hausdorff, normal, connected, locally connected, and totally path disconnected, yet neither path connected, nor locally path connected, nor strongly connected, nor biconnected, nor completely normal, nor countably metacompact.
+\end{proposition}
+
+\begin{proof}
+Since $R$ is Hausdorff, normal, and zero-dimensional (hence totally disconnected), Theorem~\ref{thm:edge-space-transfers} shows that $B(R)$ is Hausdorff, normal, connected, locally connected, and totally path disconnected. As $B(R)$ is nontrivial and totally path disconnected, it is neither path connected nor locally path connected; being normal and Hausdorff (hence functionally Hausdorff), it is not strongly connected, and being locally connected and not strongly connected, it is not biconnected. Closed embedding of $R$ refutes complete normality and countable metacompactness.
+\end{proof}
+
+\begin{construction}[Ultrafilter closed extension of Rudin's Dowker space]
+\spacelabel{ultrafilter-rudin-dowker}
+Fix a free ultrafilter $\mathcal{F}$ on $\N$, and let $R$ be Rudin's Dowker space. On the disjoint union $X = R \sqcup \N$ with inclusions $\iota_R : R \to X$ and $\iota_\N : \N \to X$, declare $U \subseteq X$ to be open if and only if either $U = \emptyset$, or $\iota_R^{-1}(U)$ is open in $R$ and $\iota_\N^{-1}(U) \in \mathcal{F}$. This defines the \emph{ultrafilter closed extension of Rudin's Dowker space}.
+\end{construction}
+
+\begin{theorem}[Properties of the ultrafilter closed extension of $R$]
+\label{thm:ultrafilter-rudin}
+For every free ultrafilter $\mathcal{F}$ on $\N$, the space $X = R \sqcup \N$ is $\Tone$, hyperconnected (hence connected, locally connected, strongly connected, and non-Hausdorff), biconnected, and totally path disconnected, yet has no dispersion point and is not countably metacompact.
+\end{theorem}
+
+\begin{proof}
+The axioms of a filter ensure that the declared family is a topology. Every open set $V \subseteq R$ satisfies $V = \iota_R^{-1}(\iota_R(V) \cup \iota_\N(\N))$ and $\iota_\N(\N)$ is open, so $\iota_R : R \to X$ is a closed embedding.
+
+\emph{$\Tone$, hyperconnectedness, and failure of countable metacompactness.}
+If $x = \iota_R(r)$, then $X \setminus \{x\}$ has $\iota_R$-preimage $R \setminus \{r\}$ (open as $R$ is $\Tone$) and $\iota_\N$-preimage $\N \in \mathcal{F}$; if $x = \iota_\N(n)$, its preimages are $R$ and $\N \setminus \{n\} \in \mathcal{F}$ (as $\mathcal{F}$ is free). Thus $X$ is $\Tone$. For any nonempty open $U, V \subseteq X$, $\iota_\N^{-1}(U) \cap \iota_\N^{-1}(V) \in \mathcal{F}$ is nonempty, so $U \cap V \ne \emptyset$; hence $X$ is hyperconnected (and therefore connected, locally connected, strongly connected, and not Hausdorff). Because $R$ embeds as a closed subspace and is not countably metacompact, $X$ is not countably metacompact.
+
+\emph{Biconnectedness and absence of a dispersion point.}
+We show that every connected subset $S \subseteq X$ with $|S| \ge 2$ satisfies $\iota_\N^{-1}(S) \in \mathcal{F}$. Suppose instead $W = \N \setminus \iota_\N^{-1}(S) \in \mathcal{F}$. If $\iota_\N^{-1}(S)$ contains some $n$, then $O = \iota_\N(W \cup \{n\})$ and $O' = X \setminus \{\iota_\N(n)\}$ are open in $X$, cover $S$, and split $S$ into the disjoint nonempty sets $\{\iota_\N(n)\}$ and $S \setminus \{\iota_\N(n)\}$, contradicting connectedness of $S$. If $\iota_\N^{-1}(S) = \emptyset$, then $S \subseteq \iota_R(R)$, contradicting that $R$ is zero-dimensional and hence totally disconnected. Now if $X = A \sqcup B$ with $A, B$ connected and $|A|, |B| \ge 2$, then $\iota_\N^{-1}(A), \iota_\N^{-1}(B) \in \mathcal{F}$ would force $\iota_\N^{-1}(A \cap B) \in \mathcal{F}$, contradicting $A \cap B = \emptyset$. Hence $X$ is biconnected (and therefore totally path disconnected, being $\Tone$ and biconnected).
+
+Finally, for any $p \in X$, the set $S = \iota_\N(\N) \setminus \{p\} \subseteq X \setminus \{p\}$ is infinite, and for any open $U, V \subseteq X$ meeting $S$, the set $\iota_\N^{-1}(U) \cap \iota_\N^{-1}(V) \cap \iota_\N^{-1}(X \setminus \{p\})$ lies in $\mathcal{F}$ and is therefore nonempty, showing $S \cap U \cap V \ne \emptyset$. Thus $S$ is a nondegenerate connected subset of $X \setminus \{p\}$, so $X$ has no dispersion point.
+\end{proof}
+
+% ============================================================================
+\section{Balogh's \texorpdfstring{$\ZFC$}{ZFC} Hereditarily Normal Dowker Space and Its Connected Edge Spaces}
+\label{sec:balogh-dowker}
+% ============================================================================
+
+Rudin's Dowker space $R$ fails complete normality ($\neg\Tfive$), so it cannot witness non-countably-metacompact spaces at the $\Tfive$ tier. In 1996, Zolt\'an Balogh~\cite{balogh-1996-dowker} (see also the exposition by Hart~\cite[Chapter~5, \S 2, pp.~31--34]{hart-balogh-dowker}) constructed in $\ZFC$ a continuum-sized, \emph{hereditarily normal} ($\Tfive$), zero-dimensional, scattered Dowker space. Together with its complete-arc and complete-Bernstein edge spaces below---and its Knaster--Kuratowski bouquet in Chapter~\ref{ch:dispersion}---Balogh's space eliminates Nyikos's $\Diam$ Dowker space completely from the thirty-property classification.
+
+\subsection{Balogh's Combinatorial Map and Dowker Space}
+
+The entire construction rests on a single purely set-theoretic diagonal map $d : \pow{I} \to \pow{I}$ on $I = \pow{\N}$, whose existence requires nothing beyond $\ZFC$.
+
+\begin{lemma}[Balogh's combinatorial map]
+\label{lem:balogh-diagonal}
+Let $I = \pow{\N}$. There exists a map $d : \pow{I} \to \pow{I}$ with the following property: whenever each $a \in I$ is assigned a number $f(a) \in \N$, a finite family $g(a) \subseteq \pow{I}$ of subsets of $I$, and a finite exclusion set $h(a) \subseteq I$, there exist distinct $a, b \in I$ such that $f(a) = f(b)$, $b \notin h(a)$, and
+\[
+b \in d(S) \iff a \in S \qquad \text{for every } S \in g(a).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (Coding countable catalogues).}
+Call a pair $k = (E_k, \Omega_k)$ a \emph{catalogue} if $E_k \subseteq I$ is countable and $\Omega_k \subseteq [I]^{\le \aleph_0} \times I$ is countable (where $[I]^{\le \aleph_0}$ denotes the collection of all countable subsets of $I$). Let $\mathcal{C}$ be the set of all catalogues. Because $|I| = \cont$ and $\cont^{\aleph_0} = \cont$, we have $|[I]^{\le \aleph_0}| = \cont$, hence $|[I]^{\le \aleph_0} \times I| = \cont$, hence $|\mathcal{C}| = \cont$ and $|\mathcal{C} \times I| = \cont = |I|$. Fix an injection $\mathrm{code} : \mathcal{C} \times I \hookrightarrow I$.
+
+For a catalogue $k = (E_k, \Omega_k)$, an index $b \in I$, and a subset $S \subseteq I$, declare the predicate $\Phi(k, b, S)$ to hold if and only if
+\[
+\bigl(\exists a \in I,\; (E_k \cap S, a) \in \Omega_k \land a \in S\bigr)
+\;\lor\;
+\Bigl(\bigl(\neg\,\exists a \in I,\; (E_k \cap S, a) \in \Omega_k\bigr) \land b \in S\Bigr).
+\]
+Define $d : \pow{I} \to \pow{I}$ by
+\[
+d(S) = \bigl\{b \in I : \exists k \in \mathcal{C},\; \exists t \in I,\; b = \mathrm{code}(k, t) \land \Phi(k, b, S)\bigr\}.
+\]
+Because $\mathrm{code}$ is injective, for every $k \in \mathcal{C}$ and $t \in I$, putting $b = \mathrm{code}(k, t)$ yields $b \in d(S) \iff \Phi(k, b, S)$ for every $S \subseteq I$.
+
+\emph{Step 2 (Countable closure and disjoint petals).}
+Now fix arbitrary $f : I \to \N$, $g : I \to [\pow{I}]^{<\omega}$, and $h : I \to [I]^{<\omega}$. Call a triple $\sigma = (R, R^+, m)$ a \emph{key} if $R \subseteq \pow{I}$ is finite, $R^+ \subseteq R$, and $m \in \N$. Say that $a \in I$ \emph{fits} $\sigma$ if $f(a) = m$, $R \subseteq g(a)$, and $a \in S \iff S \in R^+$ for all $S \in R$; call $g(a) \setminus R$ the \emph{petal} of $a$ over $\sigma$. By Zorn's lemma (the union of a chain of sets with pairwise disjoint petals still has pairwise disjoint petals), for each key $\sigma$ fix a maximal subset $K(\sigma) \subseteq I$ of indices fitting $\sigma$ whose petals $g(a) \setminus R$ ($a \in K(\sigma)$) are pairwise disjoint.
+
+Recursively build an increasing sequence $M_0 \subseteq M_1 \subseteq \dots \subseteq \pow{I}$ of countable families by putting $M_0 = \emptyset$ and letting $M_{r+1}$ be the union of $M_r$ with $\bigcup \{g(a) : a \in K(\sigma)\}$ taken over all keys $\sigma = (R, R^+, m)$ with $R \subseteq M_r$ such that $K(\sigma)$ is countable. Because a countable set has only countably many finite subsets, each $M_{r+1}$ is countable. Put $M = \bigcup_{r \in \N} M_r$, which is countable; whenever a key $\sigma = (R, R^+, m)$ has $R \subseteq M$ and $K(\sigma)$ countable, finiteness of $R$ puts $R \subseteq M_r$ for some $r$, whence $g(a) \subseteq M_{r+1} \subseteq M$ for all $a \in K(\sigma)$.
+
+Let $\mathcal{G}$ be the set of all keys $\sigma = (R, R^+, m)$ with $R \subseteq M$ such that $K(\sigma)$ is \emph{uncountable}. Clearly $\mathcal{G}$ is countable. Note that for any $\sigma = (R, R^+, m) \in \mathcal{G}$ and any countable family $N \subseteq \pow{I}$, there exists $a \in K(\sigma)$ whose petal $g(a) \setminus R$ is disjoint from $N$ (otherwise each $a \in K(\sigma)$ would pick a member of $N$ inside its petal, injecting the uncountable set $K(\sigma)$ into the countable set $N$ by pairwise disjointness of petals). Enumerating $\mathcal{G}$ in order type at most $\omega$ and choosing recursively, select for each $\sigma = (R, R^+, m) \in \mathcal{G}$ a representative $a_\sigma \in K(\sigma)$ whose petal $g(a_\sigma) \setminus R$ is disjoint from $M$ and from $g(a_{\sigma'})$ for every previously chosen $\sigma' \in \mathcal{G}$. Put $A = \{a_\sigma : \sigma \in \mathcal{G}\}$. Then $A$ is countable, the sets $g(a) \setminus M$ ($a \in A$) are pairwise disjoint, and the set
+\[
+X = A \cup \bigcup_{a \in A} h(a) \cup \bigcup \bigl\{K(\sigma) : \sigma = (R, R^+, m),\; R \subseteq M,\; K(\sigma) \text{ countable}\bigr\}
+\]
+is a countable subset of $I$.
+
+We claim that for every $b \in I \setminus X$, there exists $a \in A$ with $f(a) = f(b)$ such that $b \in S \iff a \in S$ for all $S \in g(a) \cap M$. Given $b \notin X$, form the key $\sigma = (E, E^+, f(b))$ where $E = g(b) \cap M$ and $E^+ = \{S \in E : b \in S\}$. Clearly $b$ fits $\sigma$ and $E \subseteq M$. If $K(\sigma)$ were countable, then every $a \in K(\sigma)$ would satisfy $g(a) \subseteq M$, so the petal $g(b) \setminus E = g(b) \setminus M$ would be disjoint from $g(a) \setminus E$ for all $a \in K(\sigma)$; maximality of $K(\sigma)$ would then force $b \in K(\sigma) \subseteq X$, contradiction. Thus $\sigma \in \mathcal{G}$, and $a = a_\sigma \in A$ satisfies $f(a) = f(b)$ and $(g(a) \setminus E) \cap M = \emptyset$. For every $S \in g(a) \cap M$, the latter disjointness forces $S \in E$, and since both $a$ and $b$ fit $\sigma$, we obtain $b \in S \iff S \in E^+ \iff a \in S$.
+
+\emph{Step 3 (Evaluating $d$ via a local catalogue).}
+Let $\mathcal{F} = M \cup \bigcup_{a \in A} g(a)$, a countable subset of $\pow{I}$. For each ordered pair of distinct sets $S, T \in \mathcal{F}$, pick one point in their symmetric difference $(S \setminus T) \cup (T \setminus S)$, and let $E_k \subseteq I$ be the countable set of all chosen points; then the trace map $S \mapsto E_k \cap S$ is injective on $\mathcal{F}$. Set
+\[
+\Omega_k = \bigl\{(E_k \cap S, a) : a \in A,\; S \in g(a) \setminus M\bigr\},
+\]
+which is countable, and form the catalogue $k = (E_k, \Omega_k) \in \mathcal{C}$. Because $X$ is countable while $|I| = \cont$ and $t \mapsto \mathrm{code}(k, t)$ is injective, choose $t \in I$ such that $b = \mathrm{code}(k, t) \notin X$. By Step~2, pick $a \in A$ with $f(a) = f(b)$ and $b \in S \iff a \in S$ for all $S \in g(a) \cap M$. Since $A \subseteq X$, $h(a) \subseteq X$, and $b \notin X$, we have $a \ne b$ and $b \notin h(a)$. Finally, let $S \in g(a) \subseteq \mathcal{F}$:
+\begin{itemize}
+  \item If $S \in M$, then by injectivity of $T \mapsto E_k \cap T$ on $\mathcal{F}$, no pair $(E_k \cap S, z)$ belongs to $\Omega_k$, so $b \in d(S) \iff \Phi(k, b, S) \iff b \in S \iff a \in S$.
+  \item If $S \notin M$, then $(E_k \cap S, a) \in \Omega_k$. Moreover, if $(E_k \cap S, z) \in \Omega_k$, then injectivity on $\mathcal{F}$ yields $S \in g(z) \setminus M$, and pairwise disjointness of $g(z) \setminus M$ over $z \in A$ forces $z = a$. Thus $a$ is the unique witness for $(E_k \cap S, \cdot) \in \Omega_k$, giving $b \in d(S) \iff \Phi(k, b, S) \iff a \in S$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{construction}[Balogh's Dowker space]
+\spacelabel{balogh-dowker}
+Fix $I = \pow{\N}$ and a combinatorial map $d : \pow{I} \to \pow{I}$ supplied by Lemma~\ref{lem:balogh-diagonal}. For each $a \in I$ and $S \subseteq I$, set
+\[
+C_a(S) = \{b \in I : b \in d(S) \iff a \in S\},
+\]
+and let $\mathcal{F}_a$ be the filter on $I$ (possibly the improper filter $\pow{I}$) generated by all cofinite subsets of $I$ together with $\{C_a(S) : S \subseteq I\}$. Thus $B \in \mathcal{F}_a$ if and only if there exist a finite family $g \subseteq \pow{I}$ and a finite set $h \subseteq I$ such that $(I \setminus h) \cap \bigcap_{S \in g} C_a(S) \subseteq B$.
+
+\emph{Balogh's Dowker space}~\cite{balogh-1996-dowker,hart-balogh-dowker} is the set $D_{\mathrm{B}} = I \times \N$, in which a subset $U \subseteq I \times \N$ is declared open if and only if for every $a \in I$ and $n \in \N$,
+\[
+(a, n + 1) \in U \implies \{b \in I : (b, n) \in U\} \in \mathcal{F}_a.
+\]
+Because each $\mathcal{F}_a$ is a filter on $I$, this family contains $\emptyset$ and $D_{\mathrm{B}}$ and is closed under arbitrary unions and finite intersections, defining a topology on $D_{\mathrm{B}}$.
+\end{construction}
+
+\begin{theorem}[Properties of Balogh's Dowker space]
+\label{thm:balogh-dowker}
+Balogh's Dowker space $D_{\mathrm{B}}$ is Hausdorff ($\Ttwo$), zero-dimensional, scattered, and hereditarily normal ($\Tfive$, hence $\Tzero$--$\Tfive$), yet not countably metacompact ($\neg\mathrm{CM}$, and hence neither perfectly normal $\Tsix$, nor paracompact, nor compact, nor metrizable).
+\end{theorem}
+
+\begin{proof}
+\emph{Scatteredness.}
+Given a nonempty subset $Y \subseteq D_{\mathrm{B}}$, choose $(a, n) \in Y$ with least second coordinate $n$. The set $\{(a, n)\} \cup (I \times \{0, \dots, n - 1\})$ is open in $D_{\mathrm{B}}$ (whenever $k \le n$ and $(b, k)$ lies in this set, its lower slice at level $k - 1$ is all of $I \in \mathcal{F}_b$) and intersects $Y$ solely in $\{(a, n)\}$. Hence $D_{\mathrm{B}}$ is scattered.
+
+\emph{Zero-dimensionality and Hausdorffness.}
+Fix an open set $U \subseteq D_{\mathrm{B}}$ and a point $(a, n) \in U$. For $0 \le j \le n$, put $U_j = \{b \in I : (b, j) \in U\}$. Recursively define $S_n = \{a\}$ and $S_j = d(S_{j+1}) \cap U_j$ for $0 \le j < n$, and set $V = \bigcup_{j=0}^n (S_j \times \{j\})$. Clearly $(a, n) \in V \subseteq U$. If $j < n$ and $b \in S_{j+1}$, then $d(S_{j+1}) = C_b(S_{j+1}) \in \mathcal{F}_b$ and $U_j \in \mathcal{F}_b$ (since $(b, j + 1) \in U$), so $S_j = d(S_{j+1}) \cap U_j \in \mathcal{F}_b$; hence $V$ is open. For the complement $D_{\mathrm{B}} \setminus V$: at height $n + 1$, every $b \in I$ has lower slice $I \setminus S_n = I \setminus \{a\} \in \mathcal{F}_b$ (cofinite); at height $j + 1 \le n$, every $b \notin S_{j+1}$ has $I \setminus d(S_{j+1}) = C_b(S_{j+1}) \in \mathcal{F}_b$ and $I \setminus d(S_{j+1}) \subseteq I \setminus S_j$, so $I \setminus S_j \in \mathcal{F}_b$; above height $n + 1$, every lower slice is all of $I$. Thus $V$ is clopen, proving zero-dimensionality. Because every singleton $\{(a, n)\}$ is closed (at $(b, n + 1)$ the lower slice $I \setminus \{a\}$ is cofinite, hence in $\mathcal{F}_b$), given distinct $x, y \in D_{\mathrm{B}}$, a clopen neighbourhood of $x$ inside $D_{\mathrm{B}} \setminus \{y\}$ and its complement separate $x$ from $y$, proving $\Ttwo$.
+
+\emph{Hereditary normality ($\Tfive$).}
+For any $S \subseteq I$ and $n \in \N$, define
+\[
+V_n(S) = \bigcup_{k=0}^n \bigl(d^{n-k}(S) \times \{k\}\bigr),
+\]
+where $d^0(S) = S$ and $d^{r+1}(S) = d(d^r(S))$. Then $V_n(S)$ is open: for $0 \le k < n$ and $b \in d^{n-(k+1)}(S)$, the slice at level $k$ is $d(d^{n-(k+1)}(S)) = C_b(d^{n-(k+1)}(S)) \in \mathcal{F}_b$. Next define $W_n(S) \subseteq D_{\mathrm{B}}$ to agree with $(I \times \{0, \dots, n\}) \setminus V_n(S)$ on levels $k \le n$, and with $D_{\mathrm{B}} \setminus \cl{S \times \{n\}}$ on levels $k > n$. We check that $W_n(S)$ is also open:
+\begin{itemize}
+  \item at $(b, k) \in W_n(S)$ with $0 < k \le n$, we have $b \notin d^{n-k}(S)$, so the $(k - 1)$-slice of $W_n(S)$ is $I \setminus d(d^{n-k}(S)) = C_b(d^{n-k}(S)) \in \mathcal{F}_b$;
+  \item at $(b, n + 1) \in W_n(S)$, we have $(b, n + 1) \notin \cl{S \times \{n\}}$, so some open neighbourhood of $(b, n + 1)$ misses $S \times \{n\}$, forcing its $n$-slice---and hence the $n$-slice $I \setminus S$ of $W_n(S)$---to belong to $\mathcal{F}_b$;
+  \item at $(b, k) \in W_n(S)$ with $k \ge n + 2$, openness of $D_{\mathrm{B}} \setminus \cl{S \times \{n\}}$ puts its $(k - 1)$-slice (which agrees with the $(k - 1)$-slice of $W_n(S)$) in $\mathcal{F}_b$.
+\end{itemize}
+Observe that $V_n(S) \cap W_n(S) = \emptyset$ (since $V_n(S)$ lies in levels $\le n$, where $W_n(S)$ is its complement).
+
+Now let $H, K \subseteq D_{\mathrm{B}}$ be separated ($\cl{H} \cap K = H \cap \cl{K} = \emptyset$), and write $H_n = \{a \in I : (a, n) \in H\}$ and $K_n = \{a \in I : (a, n) \in K\}$ for their horizontal traces. Define the open sets
+\[
+U_H = \bigcup_{n \in \N} \Bigl(V_n(H_n) \cap \bigcap_{k \le n} W_k(K_k)\Bigr), \qquad
+U_K = \bigcup_{m \in \N} \Bigl(V_m(K_m) \cap \bigcap_{j \le m} W_j(H_j)\Bigr).
+\]
+If $(a, n) \in H$, then $(a, n) \in H_n \times \{n\} \subseteq V_n(H_n)$, and for every $k \le n$, since $(a, n) \notin \cl{K} \supseteq \cl{K_k \times \{k\}}$, we have $(a, n) \in W_k(K_k)$ (directly for $k < n$, and for $k = n$ because $V_n(K_n) \cap (I \times \{n\}) = K_n \times \{n\}$ misses $(a, n)$). Thus $H \subseteq U_H$, and symmetrically $K \subseteq U_K$. Finally, $U_H \cap U_K = \emptyset$: if a point $z$ belonged to the $n$-th term of $U_H$ and the $m$-th term of $U_K$, then either $m \le n$, putting $z \in W_m(K_m) \cap V_m(K_m) = \emptyset$, or $n \le m$, putting $z \in V_n(H_n) \cap W_n(H_n) = \emptyset$. Therefore $D_{\mathrm{B}}$ is hereditarily normal ($\Tfive$).
+
+\emph{Failure of countable metacompactness ($\neg\mathrm{CM}$).}
+Suppose the countable open cover $\{I \times \{0, \dots, n\} : n \in \N\}$ of $D_{\mathrm{B}}$ admitted a point-finite open refinement $\mathcal{V}$. For each $n \in \N$, put $F_n = I \times \{k \in \N : k \ge n\}$ and $G_n = \bigcup \{V \in \mathcal{V} : V \cap F_n \ne \emptyset\}$. Each $G_n$ is open with $F_n \subseteq G_n$, and $\bigcap_{n \in \N} G_n = \emptyset$: every $V \in \mathcal{V}$ lies inside some $I \times \{0, \dots, m\}$ and therefore misses $F_{m+1}$, so any point in $\bigcap_n G_n$ would belong to infinitely many distinct members of $\mathcal{V}$, contradicting point-finiteness.
+
+For each $a \in I$, since $(a, 0) \notin \bigcap_n G_n$, choose $n(a) \in \N$ with $(a, 0) \notin G_{n(a)}$. Because $(a, n(a)) \in F_{n(a)} \subseteq G_{n(a)}$, there is a height $k(a) < n(a)$ such that $(a, k(a)) \notin G_{n(a)}$ and $(a, k(a) + 1) \in G_{n(a)}$. By openness of $G_{n(a)}$, the slice $\{b \in I : (b, k(a)) \in G_{n(a)}\}$ belongs to $\mathcal{F}_a$, yielding a finite family $g(a) \subseteq \pow{I}$ and a finite set $h(a) \subseteq I$ such that every $b \in I \setminus h(a)$ satisfying $(b \in d(S) \iff a \in S)$ for all $S \in g(a)$ must satisfy $(b, k(a)) \in G_{n(a)}$. Fix any bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ and put $f(a) = \langle n(a), k(a) \rangle$. Applying Lemma~\ref{lem:balogh-diagonal} to $(f, g, h)$ gives distinct $a, b \in I$ with $n(a) = n(b)$, $k(a) = k(b)$, $b \notin h(a)$, and $(b \in d(S) \iff a \in S)$ for all $S \in g(a)$. Then on the one hand $(b, k(a)) \in G_{n(a)}$, while on the other $(b, k(a)) = (b, k(b)) \notin G_{n(b)} = G_{n(a)}$, a contradiction. Because every perfectly normal space and every paracompact space is countably metacompact, $D_{\mathrm{B}}$ fails $\Tsix$, paracompactness, compactness, and metrizability.
+\end{proof}
+
+\subsection{Connected Edge Spaces over Balogh's Dowker Space}
+
+To transfer Balogh's hereditary normality to the connected, locally (path-)connected regimes via Construction~\ref{con:complete-edge-space}, we first supplement Theorem~\ref{thm:edge-space-transfers} with complete normality.
+
+\begin{lemma}[Transfer of complete normality to edge spaces]
+\label{lem:edge-space-t5}
+Let $X$ be a nontrivial completely normal ($\Tfive$) space, and let $\mathcal{E}_F(X)$ be either $A(X)$ or $B(X)$ (Construction~\ref{con:complete-edge-space}). Then $\mathcal{E}_F(X)$ is completely normal ($\Tfive$).
+\end{lemma}
+
+\begin{proof}
+Let $A, B \subseteq \mathcal{E}_F(X)$ be separated, i.e., $\cl{A} \cap B = A \cap \cl{B} = \emptyset$. By continuity of $v : X \to \mathcal{E}_F(X)$, $v^{-1}(A)$ and $v^{-1}(B)$ are separated in $X$, so complete normality of $X$ gives disjoint open sets $U_0, V_0 \subseteq X$ with $v^{-1}(A) \subseteq U_0$ and $v^{-1}(B) \subseteq V_0$. Shrink them to the disjoint open sets
+\[
+U_A = U_0 \setminus v^{-1}(\cl{B}), \qquad U_B = V_0 \setminus v^{-1}(\cl{A}),
+\]
+which still contain $v^{-1}(A)$ and $v^{-1}(B)$ respectively, and satisfy $v(U_A) \cap \cl{B} = \emptyset$ and $v(U_B) \cap \cl{A} = \emptyset$.
+
+Because $\mathcal{E}_F(X) \setminus \cl{B}$ is open, condition~(4) of Construction~\ref{con:complete-edge-space} yields for each $x \in U_A$ an open neighbourhood $N_A(x) \subseteq U_A$ of $x$ whose internal edges all miss $\cl{B}$, and condition~(3) yields for each $u \in U_A$ and $w \in X \setminus \{u\}$ a radius $\varepsilon_A(u, w) \in (0, d_0/4]$ such that $e(u, w; s) \notin \cl{B}$ whenever $d(s, p_0) \le \varepsilon_A(u, w)$ and $e(w, u; s) \notin \cl{B}$ whenever $d(s, p_1) \le \varepsilon_A(u, w)$. Symmetrically, working with $\mathcal{E}_F(X) \setminus \cl{A}$ yields open neighbourhoods $N_B(y) \subseteq U_B$ ($y \in U_B$) and radii $\varepsilon_B(w, u) \in (0, d_0/4]$ avoiding $\cl{A}$. The open collar sets $O_A = H(U_A, N_A, \varepsilon_A)$ and $O_B = H(U_B, N_B, \varepsilon_B)$ are disjoint because $U_A \cap U_B = \emptyset$ and whenever $u \in U_A$ and $w \in U_B$, the inequalities $d(s, p_0) < d_0/4$ and $d(s, p_1) < d_0/4$ contradict $d(s, p_0) + d(s, p_1) \ge d_0$.
+
+For each edge $\alpha = (u, w) \in E(X)$, let $A_\alpha, B_\alpha, (O_A)_\alpha, (O_B)_\alpha \subseteq F^\circ$ be the traces of $A, B, O_A, O_B$ in $F^\circ$. If $u, w \in N_B(y)$ for some $y \in U_B$, then $A_\alpha = \emptyset$ (every point of $\alpha$ avoids $\cl{A} \supseteq A$). Otherwise, $(O_B)_\alpha$ lies inside the closed subset of $F^\circ$ consisting of those $s \in F^\circ$ with either $u \in U_B$ and $d(s, p_0) \le \varepsilon_B(u, w)$ or $w \in U_B$ and $d(s, p_1) \le \varepsilon_B(w, u)$; by choice of $\varepsilon_B$, this closed set misses $A_\alpha$, so $\cl{(O_B)_\alpha}^{F^\circ} \cap A_\alpha = \emptyset$. Symmetrically, $\cl{(O_A)_\alpha}^{F^\circ} \cap B_\alpha = \emptyset$.
+
+Because $F^\circ$ is metrizable (hence completely normal), the separated sets $A_\alpha, B_\alpha \subseteq F^\circ$ admit disjoint open neighbourhoods $P_\alpha^0, Q_\alpha^0 \subseteq F^\circ$. Put $P_\alpha = P_\alpha^0 \setminus \cl{(O_B)_\alpha}^{F^\circ}$ and $Q_\alpha = Q_\alpha^0 \setminus \cl{(O_A)_\alpha}^{F^\circ}$. Then
+\[
+G_A = O_A \cup \bigcup_{\alpha \in E(X)} e(\alpha; P_\alpha), \qquad
+G_B = O_B \cup \bigcup_{\alpha \in E(X)} e(\alpha; Q_\alpha)
+\]
+are disjoint open neighbourhoods of $A$ and $B$ in $\mathcal{E}_F(X)$.
+\end{proof}
+
+\begin{construction}[Complete arc space over Balogh's Dowker space]
+\spacelabel{balogh-arc-space}
+Apply Construction~\ref{con:complete-edge-space} with the arc fibre $\I$ to Balogh's Dowker space $D_{\mathrm{B}}$ (Construction~\ref{sp:balogh-dowker}) to form $A(D_{\mathrm{B}})$.
+\end{construction}
+
+\begin{proposition}[Properties of $A(D_{\mathrm{B}})$]
+\label{prop:balogh-arc}
+The complete arc space $A(D_{\mathrm{B}})$ over Balogh's Dowker space is Hausdorff ($\Ttwo$), hereditarily normal ($\Tfive$, hence $\Tzero$--$\Tfive$), connected, path connected, arc connected, locally connected, locally path connected, and locally arc connected, yet not countably metacompact ($\neg\mathrm{CM}$, and hence neither perfectly normal $\Tsix$, nor paracompact, nor compact, nor metrizable).
+\end{proposition}
+
+\begin{proof}
+By Theorems~\ref{thm:balogh-dowker} and~\ref{thm:edge-space-transfers} together with Lemma~\ref{lem:edge-space-t5}, $A(D_{\mathrm{B}})$ is Hausdorff, completely normal, connected, path connected, and locally path connected (and hence arc connected and locally arc connected, being Hausdorff). Since $D_{\mathrm{B}}$ embeds as a closed subspace of $A(D_{\mathrm{B}})$ and countable metacompactness is closed-hereditary, $A(D_{\mathrm{B}})$ fails countable metacompactness (and therefore $\Tsix$, paracompactness, compactness, and metrizability).
+\end{proof}
+
+\begin{construction}[Complete Bernstein space over Balogh's Dowker space]
+\spacelabel{balogh-bernstein-space}
+Apply Construction~\ref{con:complete-edge-space} with the Bernstein fibre $A_{\mathrm{B}}$ to Balogh's Dowker space $D_{\mathrm{B}}$ (Construction~\ref{sp:balogh-dowker}) to form $B(D_{\mathrm{B}})$.
+\end{construction}
+
+\begin{proposition}[Properties of $B(D_{\mathrm{B}})$]
+\label{prop:balogh-bernstein}
+The complete Bernstein space $B(D_{\mathrm{B}})$ over Balogh's Dowker space is Hausdorff ($\Ttwo$), hereditarily normal ($\Tfive$, hence $\Tzero$--$\Tfive$), connected, locally connected, and totally path disconnected ($\mathrm{TPD}$), yet neither path connected, nor locally path connected, nor strongly connected, nor biconnected, nor countably metacompact ($\neg\mathrm{CM}$, hence neither perfectly normal $\Tsix$, nor paracompact, nor compact, nor metrizable).
+\end{proposition}
+
+\begin{proof}
+Since $D_{\mathrm{B}}$ is Hausdorff, completely normal, and scattered (hence totally disconnected), Theorems~\ref{thm:balogh-dowker} and~\ref{thm:edge-space-transfers} together with Lemma~\ref{lem:edge-space-t5} show that $B(D_{\mathrm{B}})$ is Hausdorff, completely normal, connected, locally connected, and totally path disconnected. As $B(D_{\mathrm{B}})$ is nontrivial and totally path disconnected, it is neither path connected nor locally path connected; being normal and Hausdorff, it is not strongly connected; and being locally connected and not strongly connected, it is not biconnected. Closed embedding of $D_{\mathrm{B}}$ refutes countable metacompactness (and hence $\Tsix$, paracompactness, compactness, and metrizability).
+\end{proof}
+
+\begin{remark}[Elimination of Nyikos's $\Diam$ Dowker space]
+Every $\Tfive \land \neg\mathrm{CM}$ truth assignment in the thirty-property classification formerly witnessed by Nyikos's $\Diam$-dependent hereditarily normal Dowker space and its connected edge and bouquet extensions is now realised unconditionally in $\ZFC$ by $D_{\mathrm{B}}$, $A(D_{\mathrm{B}})$, $B(D_{\mathrm{B}})$, and the Knaster--Kuratowski bouquet over $D_{\mathrm{B}}$ (Example~\ref{sp:knaster-balogh-bouquet}).
+\end{remark}
+
+% ============================================================================
+\section{Bing's Example~H and Its Connected Descendants}
+\label{sec:bing-h}
+% ============================================================================
+
+In his 1951 metrization paper~\cite{bing-1951-metrization}, R.~H.\ Bing introduced Example~H: a perfectly normal (hence countably paracompact), zero-dimensional space that fails to be collectionwise normal and therefore fails to be paracompact or metacompact.
+
+\subsection{Bing's Example~H}
+
+\begin{construction}[Bing's Example~H]
+\spacelabel{bing-example-h}
+Put $Q = \pow{\R}$ and $X = \N^Q$. For each $p \in \R$, define the \emph{distinguished point} $x_p \in X$ by $x_p(q) = 1$ if $p \in q$ and $x_p(q) = 0$ otherwise; set $M = \{x_p : p \in \R\}$. Every point of $X \setminus M$ is declared isolated. At each $x_p \in M$, a basic neighbourhood is a \emph{spike of height $n$}, given for a finite set $F \subseteq Q$ and $n \in \N$ by
+\[
+N(p, F, n) = \{x_p\} \cup \bigl\{y \in X : (\forall q \in Q)\; y(q) > n + 1 \text{ and } (\forall q \in F)\; y(q) \equiv x_p(q) \pmod{2}\bigr\}.
+\]
+Every $y \in N(p, F, n) \setminus \{x_p\}$ has $y(\emptyset) > n + 1 \ge 1$ while $x_r(\emptyset) = 0$ for all $r \in \R$, so $N(p, F, n) \cap M = \{x_p\}$ and $N(p, F_1, n_1) \cap N(p, F_2, n_2) \supseteq N(p, F_1 \cup F_2, \max(n_1, n_2))$. These spikes and the singletons outside $M$ form a base for \emph{Bing's Example~H}~\cite[Example~H, pp.~185--186]{bing-1951-metrization}.
+\end{construction}
+
+\begin{lemma}[Bounded finite binary specifications]
+\label{lem:bing-binary-specs}
+Let $Q$ be a set, $k \in \N$, $J$ an infinite set, and for each $p \in J$ let $F_p \subseteq Q$ be a finite set of size $|F_p| \le k$ and $\sigma_p : F_p \to \{0, 1\}$. Then there exists a function $g : Q \to \{0, 1\}$ that agrees with $\sigma_p$ on $F_p$ for infinitely many $p \in J$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $k$. For $k = 0$, every $F_p = \emptyset$, and any $g : Q \to \{0, 1\}$ works. Suppose the lemma holds for $k - 1$ ($k \ge 1$). First consider the case where some $q_0 \in Q$ belongs to $F_p$ for infinitely many $p \in J$. By the pigeonhole principle, there is a bit $b \in \{0, 1\}$ and an infinite $J' \subseteq J$ such that $q_0 \in F_p$ and $\sigma_p(q_0) = b$ for all $p \in J'$. Applying the inductive hypothesis to $(F_p \setminus \{q_0\}, \sigma_p|_{F_p \setminus \{q_0\}})$ ($p \in J'$) gives $g' : Q \to \{0, 1\}$ agreeing on $F_p \setminus \{q_0\}$ for infinitely many $p \in J'$; modifying $g'$ so that $g(q_0) = b$ yields the desired $g$.
+
+Otherwise, every $q \in Q$ belongs to $F_p$ for only finitely many $p \in J$. Recursively select an infinite sequence $p_0, p_1, \dots \in J$ whose sets $F_{p_m}$ are pairwise disjoint: having chosen $p_0, \dots, p_{m-1}$, only finitely many $p \in J$ have $F_p$ meeting the finite set $\bigcup_{j < m} F_{p_j}$, so an element $p_m \in J$ with $F_{p_m}$ disjoint from all previous $F_{p_j}$ exists. Define $g : Q \to \{0, 1\}$ to agree with $\sigma_{p_m}$ on each $F_{p_m}$ and take $0$ elsewhere; then $g$ agrees with $\sigma_{p_m}$ on $F_{p_m}$ for all $m \in \N$.
+\end{proof}
+
+\begin{theorem}[Properties of Bing's Example~H]
+\label{thm:bing-h}
+Bing's Example~H is Hausdorff, zero-dimensional, scattered, and perfectly normal (hence countably paracompact and countably metacompact), with cardinality $2^{2^{\cont}}$. However, it is neither collectionwise normal, nor metacompact (hence not paracompact), nor first countable, nor extremally disconnected, and it fails the countable chain condition.
+\end{theorem}
+
+\begin{proof}
+\emph{Zero-dimensionality, Hausdorffness, and scatteredness.}
+For any $q \in Q$ and $b \in \{0, 1\}$, the parity set $P(q, b) = \{y \in X : y(q) \equiv b \pmod{2}\}$ is clopen (at $x_p \in M$, $N(p, \{q\}, 0)$ lies wholly inside $P(q, x_p(q))$). Each basic spike $N(p, F, n)$ contains the clopen spike $S = N(p, F \cup \{\{p\}\}, n)$: $S$ is open, and for $r \ne p$ we have $x_r(\{p\}) = 0$, so $P(\{p\}, 0)$ separates $x_r$ from $S$, while points outside $M$ are isolated. Each isolated singleton $\{y\}$ ($y \notin M$) is also closed, as $N(p, \emptyset, y(\emptyset))$ misses $y$. Hence $X$ is zero-dimensional and Hausdorff. Every nonempty $A \subseteq X$ either contains an isolated point of $X \setminus M$ or lies in $M$, where $N(p, \emptyset, 0) \cap M = \{x_p\}$ isolates $x_p \in A$; thus $X$ is scattered.
+
+\emph{Perfect normality.}
+Let $A, B \subseteq X$ be disjoint closed sets. Set $S = \{p \in \R : x_p \in A\} \in Q$ and $H_S = P(S, 1)$, which is clopen. Define
+\[
+U = (H_S \setminus B) \cup (A \setminus M), \qquad V = ((X \setminus H_S) \setminus A) \cup (B \setminus M).
+\]
+Both $U$ and $V$ are open (as $A, B$ are closed and $X \setminus M$ is discrete), disjoint, and satisfy $A \subseteq U$ and $B \subseteq V$ (for $x_p \in A$, $p \in S$ gives $x_p(S) = 1$ and $x_p \in H_S \setminus B$; for $x_p \in B$, $p \notin S$ gives $x_p(S) = 0$ and $x_p \in (X \setminus H_S) \setminus A$). Thus $X$ is normal.
+
+Moreover, $M$ together with the sets $L_n = \{x \in X \setminus M : x(\emptyset) \le n\}$ ($n \in \N$) forms a countable cover of $X$ by closed discrete subspaces ($N(p, \emptyset, n)$ misses $L_n$). Every subset of a closed discrete subspace is closed in $X$, so every subset $E \subseteq X$ is an $F_\sigma$ set; taking complements, every subset of $X$---in particular every closed subset---is a $G_\delta$ set. Hence $X$ is perfectly normal.
+
+\emph{Failure of collectionwise normality and metacompactness.}
+We first show that for any assignment of spikes $N(p, F_p, n_p)$ ($p \in \R$), some $y \in X$ lies in infinitely many spikes. Since $\R$ is uncountable and $\N \times \N$ is countable, there exist $n, k \in \N$ and an infinite $J \subseteq \R$ with $n_p = n$ and $|F_p| = k$ for all $p \in J$. By Lemma~\ref{lem:bing-binary-specs}, some $g : Q \to \{0, 1\}$ agrees with $x_p$ on $F_p$ for infinitely many $p \in J$. Setting $y(q) = 2(n + 2) + g(q)$ gives $y(q) > n + 1$ and $y(q) \equiv g(q) \pmod{2}$, so $y \in N(p, F_p, n_p)$ for infinitely many $p \in J$.
+
+Now $\{\{x_p\} : p \in \R\}$ is a discrete family of closed singletons in $X$, yet any open neighbourhoods $U_p \ni x_p$ contain spikes $N(p, F_p, n_p)$ that have an infinite common intersection; hence $X$ is not collectionwise normal (and therefore not paracompact). Likewise, the open cover $\mathcal{U}$ of all open sets meeting $M$ in at most one point has no point-finite open refinement $\mathcal{V}$: picking $V_p \in \mathcal{V}$ containing $x_p$ yields pairwise distinct sets $V_p \supseteq N(p, F_p, n_p)$ sharing a common point across infinitely many $p$. Thus $X$ is not metacompact.
+
+\emph{Additional properties.}
+With $\kappa = |Q| = 2^{\cont}$, we have $2^{\kappa} \le \aleph_0^{\kappa} \le (2^{\aleph_0})^{\kappa} = 2^{\kappa}$, so $|X| = 2^{2^{\cont}}$. The isolated points $y_p$ ($p \in \R$) with $y_p(\{p\}) = 5$ and $y_p(q) = 4$ ($q \ne \{p\}$) refute CCC. If $x_0$ had a countable neighbourhood base $\{U_k\}$, choosing $q \subseteq \R$ with $0 \in q$ outside the countable union $\bigcup_k F_k$ of spike supports produces points in $U_k$ outside $P(q, 1)$, refuting first countability. Finally, the disjoint open sets $A_b = \{y \in X \setminus M : y(\emptyset) \equiv 2b \pmod{4}\}$ ($b \in \{0, 1\}$) both accumulate at every $x_p$ via $y(q) = 4(n+2) + 2b + x_p(q)$, refuting extremal disconnectedness.
+\end{proof}
+
+\subsection{Connected Descendants of Bing's Example~H}
+
+Applying Construction~\ref{con:complete-edge-space} to Bing's Example~H yields connected and locally (path-)connected spaces that retain perfect normality while failing paracompactness.
+
+\begin{construction}[Complete arc and Bernstein spaces over Bing's Example~H]
+\spacelabel{bing-h-arc-space}\spacelabel{bing-h-bernstein-space}
+Let $H_{\mathrm{B}}$ be Bing's Example~H. Applying Construction~\ref{con:complete-edge-space} to $H_{\mathrm{B}}$ with the arc fibre $\I$ produces the \emph{complete arc space over Bing's Example~H}, denoted $A(H_{\mathrm{B}})$, and applying it with the Bernstein fibre $A_{\mathrm{B}}$ produces the \emph{complete Bernstein space over Bing's Example~H}, denoted $B(H_{\mathrm{B}})$.
+\end{construction}
+
+\begin{theorem}[Properties of $A(H_{\mathrm{B}})$ and $B(H_{\mathrm{B}})$]
+\label{thm:bing-h-connected}
+Both $A(H_{\mathrm{B}})$ and $B(H_{\mathrm{B}})$ are Hausdorff, perfectly normal (hence countably paracompact and countably metacompact), connected, and locally connected, yet not paracompact. Furthermore:
+\begin{enumerate}
+  \item $A(H_{\mathrm{B}})$ is path connected, arc connected, locally path connected, and locally arc connected.
+  \item $B(H_{\mathrm{B}})$ is totally path disconnected, hence neither path connected, nor locally path connected, nor strongly connected, nor biconnected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{E}_F(H_{\mathrm{B}})$ denote either $A(H_{\mathrm{B}})$ ($F = \I$) or $B(H_{\mathrm{B}})$ ($F = A_{\mathrm{B}}$). By Theorems~\ref{thm:bing-h} and~\ref{thm:edge-space-transfers}, $\mathcal{E}_F(H_{\mathrm{B}})$ is Hausdorff, normal, connected, and locally connected, with the additional connectedness assertions of (1) and (2) following identically to Propositions~\ref{prop:rudin-arc} and~\ref{prop:rudin-bernstein} (since $H_{\mathrm{B}}$ is zero-dimensional and hence totally disconnected). If $\mathcal{E}_F(H_{\mathrm{B}})$ were paracompact, then its closed subspace $H_{\mathrm{B}}$ would be normal and paracompact, hence collectionwise normal, contradicting Theorem~\ref{thm:bing-h}.
+
+It remains to prove that every closed subset $K \subseteq \mathcal{E}_F(H_{\mathrm{B}})$ is a $G_\delta$ set, which together with normality yields perfect normality. For each $n \in \N$ and $x \in H_{\mathrm{B}}$, define the open neighbourhood $N_n(x) \subseteq H_{\mathrm{B}}$ to be the basic spike $N(p, \emptyset, n)$ if $x = x_p \in M$, and $\{x\}$ if $x \notin M$. Observe that $n \mapsto N_n(x)$ is decreasing, and for any two distinct points $u, w \in H_{\mathrm{B}}$ there exists $n \in \N$ such that no $x \in H_{\mathrm{B}}$ satisfies $u, w \in N_n(x)$: if both $u, w \in M$, then $n = 0$ works because each spike contains only its centre in $M$; if $u \notin M$, then $n = u(\emptyset)$ works because every non-distinguished point in a spike of height $n$ has value $> n + 1$ at $\emptyset$; symmetrically if $w \notin M$.
+
+Since $v^{-1}(K)$ is closed in the perfectly normal space $H_{\mathrm{B}}$, write $v^{-1}(K) = \bigcap_{n \in \N} U_n$ with $U_n \subseteq H_{\mathrm{B}}$ open. For each edge $\alpha = (u, w) \in E(H_{\mathrm{B}})$, the closed trace $K_\alpha = \{s \in F^\circ : e(u, w; s) \in K\}$ in the metric space $F^\circ$ is the intersection of the decreasing open thickenings $O_{\alpha, n} = \{s \in F^\circ : \dist(s, K_\alpha) < (n+1)^{-1}\}$. For each $n \in \N$, define the open set
+\[
+W_n = H\bigl(U_n,\, x \mapsto U_n \cap N_n(x),\, (n+1)^{-1}\bigr)
+\cup \bigcup_{\alpha \in E(H_{\mathrm{B}})} e(\alpha; O_{\alpha, n}).
+\]
+Clearly $K \subseteq \bigcap_{n \in \N} W_n$. Conversely, suppose $z \in \bigcap_{n \in \N} W_n$. If $z = v(x)$, then $x \in \bigcap_n U_n = v^{-1}(K)$, so $z \in K$. If $z = e(u, w; s)$ with $u \ne w$ and $s \in F^\circ$, pick $n_1$ with $(n_1 + 1)^{-1} < \min(d(s, p_0), d(s, p_1))$ and $n_2$ such that no $x \in H_{\mathrm{B}}$ has $u, w \in N_{n_2}(x)$. Then for every $k \in \N$ and $m = \max(k, n_1, n_2)$, the point $e(u, w; s)$ cannot lie in the collar part of $W_m$, so $s \in O_{(u, w), m} \subseteq O_{(u, w), k}$. Hence $s \in \bigcap_k O_{(u, w), k} = K_{(u, w)}$ and $z \in K$. Thus $K = \bigcap_{n \in \N} W_n$ is $G_\delta$.
+\end{proof}
+
+% ============================================================================
+\section{Corkscrews and Right-Order Real Extensions}
+\label{sec:corkscrews-rays}
+% ============================================================================
+
+Gluing a bi-infinite chain of copies of a non-normal space alternately along two disjoint closed edges, capped by ideal ends $a^-$ and $a^+$, creates regular Hausdorff spaces on which every continuous real-valued function must agree at the two ends. Deleting $a^-$ then yields a regular, functionally Hausdorff space that is not completely regular. We close the chapter with three right-order real extensions that prepare the transition to the order-tail constructions of Chapter~\ref{ch:tails-extensions}.
+
+\subsection{Thomas's Corkscrew}
+
+\begin{construction}[Thomas's corkscrew]
+\spacelabel{thomas-corkscrew}
+Let $\R \cup \{\infty\}$ be the uncountable Fort space (every $r \in \R$ isolated; neighbourhoods of $\infty$ cofinite), and let $[0, \omega] = \N \cup \{\omega\}$ be the convergent sequence. The \emph{Thomas plank} is $P = ((\R \cup \{\infty\}) \times [0, \omega]) \setminus \{(\infty, \omega)\}$, with disjoint closed edges $H = \R \times \{\omega\}$ (the \emph{top edge}) and $K = \{\infty\} \times \N$ (the \emph{right edge}).
+
+Form the unglued space $Z = (\Z \times P) \sqcup \{a^-, a^+\}$, writing $P_n = \{n\} \times P$. A subset $U \subseteq Z$ is open if $U \cap P_n$ is open in $P_n$ for all $n \in \Z$, $a^+ \in U$ implies $\bigcup_{n \ge N} P_n \subseteq U$ for some $N \in \Z$, and $a^- \in U$ implies $\bigcup_{n \le N} P_n \subseteq U$ for some $N \in \Z$. Now glue adjacent planks alternately along $H$ and $K$: for each $n \in \Z$, identify $(2n, y) \sim (2n+1, y)$ for $y \in H$ and $(2n-1, y) \sim (2n, y)$ for $y \in K$. Each equivalence class has size $1$ or $2$, and $a^-, a^+$ are fixed. The resulting quotient space $X$, with quotient map $q : Z \to X$ and charts $q_n(y) = q(n, y)$, is \emph{Thomas's corkscrew}~\cite{thomas-1968}, \cite[Example~94]{steen-seebach-2e}.
+\end{construction}
+
+\begin{theorem}[Properties of Thomas's corkscrew]
+\label{thm:thomas-corkscrew}
+Thomas's corkscrew $X$ is regular, Hausdorff, Urysohn, scattered (hence totally disconnected), metacompact (hence countably metacompact), and of cardinality $\cont$, yet not functionally Hausdorff (hence not completely regular and not totally separated), not countably paracompact, not pseudocompact, not first countable, and fails the countable chain condition.
+\end{theorem}
+
+\begin{proof}
+\emph{Closed quotient map, regularity, and scatteredness.}
+Each $P_n$ is clopen in $Z$ and regular (open in the compact Hausdorff product $(\R \cup \{\infty\}) \times [0, \omega]$), and the ends $a^\pm$ have clopen tail bases, so $Z$ is regular. For any closed $C \subseteq Z$, its saturation $q^{-1}(q(C))$ agrees with $C$ at $a^\pm$ and meets $P_n$ in the union of $C \cap P_n$ with the traces of $C$ on the shared closed edges $H$ and $K$ from $P_{n\pm 1}$, while shifting any avoided tail by at most $1$; hence $q^{-1}(q(C))$ is closed in $Z$, so $q$ is closed. Because $q$ is closed with fibres of size at most $2$ from a regular space, $X$ is regular (and Hausdorff, hence Urysohn, as singletons are closed). The same saturation check shows that each $q_n : P \to X$ is a closed embedding. Because $P$ is scattered, every point of $q_n(P)$ has an open neighbourhood inside the union of three closed scattered quadrants $q_{n-1}(P) \cup q_n(P) \cup q_{n+1}(P)$, while $\{a^-, a^+\}$ is a finite discrete subspace; hence $X$ is scattered.
+
+\emph{Failure of functional Hausdorffness.}
+Let $f : X \to M$ be continuous into a metric space $(M, d)$, and put $f_n = f \circ q_n : P \to M$. For each triple $(n, j, k) \in \Z \times \N \times \Z_{>0}$, continuity of $f_n$ at $(\infty, j)$ yields a cofinite set of $r \in \R$ with $d(f_n(r, j), f_n(\infty, j)) < 1/k$. Since $\R$ is uncountable, choose $r \in \R$ outside all countably many finite exceptional sets; then $f_n(r, j) = f_n(\infty, j)$ for all $n \in \Z$ and $j \in \N$. Putting $c_n = f_n(r, \omega) = \lim_{j \to \infty} f_n(r, j) = \lim_{j \to \infty} f_n(\infty, j)$, gluing along $H$ for even $n$ gives $c_n = c_{n+1}$, while gluing along $K$ for odd $n$ gives $f_n(\infty, j) = f_{n+1}(\infty, j)$ for all $j$ and hence $c_n = c_{n+1}$ by uniqueness of limits in $M$. Thus $c_n = c_0$ for all $n \in \Z$. Since $q_n(r, \omega) \to a^\pm$ as $n \to \pm\infty$, continuity yields $f(a^-) = c_0 = f(a^+)$. Therefore $X$ is not functionally Hausdorff.
+
+\emph{Metacompactness.}
+On $P$, assign to each $y = (s, t) \in P$ the open neighbourhood $A_y$ equal to $\{(s, t)\}$ if $s \in \R, t \in \N$; $(\R \cup \{\infty\}) \times \{t\}$ if $s = \infty, t \in \N$; and $\{s\} \times [0, \omega]$ if $s \in \R, t = \omega$. Every $w \in P$ lies in at most three sets $A_y$. On $Z$, assign $\{n\} \times A_y$ to $(n, y) \in P_n$ and $Z$ to $a^-$ and $a^+$; every point of $Z$ belongs to at most five assigned neighbourhoods. For any open cover $\mathcal{U}$ of $X$, shrinking each assigned neighbourhood $N_z$ inside $q^{-1}(U_z)$ for some $U_z \in \mathcal{U}$ containing $q(z)$ and pushing forward via the closed finite-to-one map $q$ (explicitly: for each $x \in X$, take $V_x = X \setminus q(Z \setminus \bigcup_{z \in q^{-1}(x)} N_z)$, which lies in $U$ when $U_z$ is chosen uniformly for $z \in q^{-1}(x)$ and is point-finite because $x' \in V_x$ implies $q^{-1}(x') \subseteq \bigcup_{z \in q^{-1}(x)} N_z$) produces a point-finite open refinement of $\mathcal{U}$. Hence $X$ is metacompact.
+
+\emph{Remaining properties.}
+Clearly $|X| = \cont$ (as $|P| = \cont$). The isolated points $q_0(r, 0)$ ($r \in \R$) refute CCC, and for distinct $r_m \in \R$ the infinite closed discrete set of isolated points $\{q_0(r_m, m) : m \in \N\}$ refutes pseudocompactness. Because $q_0(P)$ is a closed embedded copy of the Thomas plank $P$---which is neither first countable (at $(\infty, 0)$) nor countably paracompact (the decreasing closed sets $F_m = \{(\infty, j) : j \ge m\} \subseteq K$ have empty intersection, yet any open sets $U_m \supseteq F_m$ leave some $r \in \R$ with $(r, j) \in U_m$ for all $j \ge m$, forcing $(r, \omega) \in \bigcap_{m \in \N} \cl{U_m}$)---$X$ is neither first countable nor countably paracompact.
+\end{proof}
+
+\subsection{The Deleted Bernstein--Niemytzki Corkscrew and the Deleted Corkscrew Bernstein Space}
+
+To obtain a \emph{connected}, locally path-connected, regular, functionally Hausdorff space that is not completely regular, we replace the Thomas plank by the Niemytzki plane $N = \{(x, y) \in \R^2 : y \ge 0\}$ (Euclidean open balls in $y > 0$, open tangent discs $D(x, r) = \{(u, v) \in N : (u - x)^2 + v^2 < 2rv\} \cup \{(x, 0)\}$ along the $x$-axis $L = \R \times \{0\}$) and split $L$ using a Bernstein-type partition.
+
+\begin{construction}[Deleted Bernstein--Niemytzki corkscrew]
+\spacelabel{deleted-bernstein-niemytzki-corkscrew}
+Let $\mathcal{T}$ be the collection of all sets of the form $(\bigcap_{k=0}^{\infty} U_k) \cap (p, q)$, where each $U_k \subseteq \R$ is Euclidean open and dense and $p < q$ are rationals. Then $|\mathcal{T}| = \cont$, and every $T \in \mathcal{T}$ has cardinality $\cont$ (a Cantor scheme of nested closed subintervals inside $(p, q)$ meeting each $U_k$). Enumerating $\mathcal{T} = \{T_\alpha : \alpha < \cont\}$, recursively choose distinct points $b_\alpha, c_\alpha \in T_\alpha \setminus \{b_\beta, c_\beta : \beta < \alpha\}$ and set $B = \{b_\alpha : \alpha < \cont\}$. Then $B$ and $\R \setminus B$ are disjoint, nonempty, and every countable intersection of Euclidean dense open subsets of $\R$ meets both $B$ and $\R \setminus B$ in a Euclidean-dense subset of $\R$.
+
+In the Niemytzki plane $N$, put $H = B \times \{0\}$ and $K = (\R \setminus B) \times \{0\}$ (disjoint closed subsets of $N$, since $L$ is closed discrete in $N$). Form the unglued space $Z = (\Z \times N) \sqcup \{a^-, a^+\}$ with tail neighbourhoods at $a^\pm$, and glue adjacent copies $N_n = \{n\} \times N$ alternately along $H$ (between $2n$ and $2n+1$) and $K$ (between $2n-1$ and $2n$) to obtain the \emph{Bernstein--Niemytzki corkscrew} $X$ with quotient map $q : Z \to X$ and charts $q_n : N \to X$. The \emph{deleted Bernstein--Niemytzki corkscrew} is the open subspace $Y = X \setminus \{a^-\}$.
+\end{construction}
+
+\begin{theorem}[Properties of the deleted Bernstein--Niemytzki corkscrew]
+\label{thm:deleted-bn-corkscrew}
+The deleted Bernstein--Niemytzki corkscrew $Y = X \setminus \{a^-\}$ is regular, Hausdorff, functionally Hausdorff, connected, path connected, arc connected, locally path connected, locally arc connected, and countably metacompact, yet not completely regular (and neither strongly connected nor biconnected).
+\end{theorem}
+
+\begin{proof}
+As in Theorem~\ref{thm:thomas-corkscrew}, $Z$ is regular and $q : Z \to X$ is closed with fibres of size at most $2$, so $X$ (and its subspace $Y$) is regular and Hausdorff, and each $q_n(N)$ is closed in $X$ and homeomorphic to $N$.
+
+\emph{Baire propagation on $X$ and failure of complete regularity of $Y$.}
+We first show that every continuous $f : X \to \R$ satisfies $f(a^-) = f(a^+)$. Let $g : N \to \R$ be continuous, $a \in \R$, and $S \subseteq \R$ Euclidean-dense with $g(x, 0) \le a$ on $S$. We claim that $\{x \in \R : g(x, 0) \le a\}$ contains a countable intersection of Euclidean dense open sets. For $m, k \in \N$, put
+\[
+E_{m, k} = \Bigl\{x \in \R : g(p) > a + \frac{1}{m + 1} \text{ for all } p \in D\Bigl(x, \frac{1}{k + 1}\Bigr)\Bigr\}.
+\]
+Then $\{x \in \R : g(x, 0) > a\} \subseteq \bigcup_{m, k} E_{m, k}$. Each Euclidean closure $\cl{E_{m, k}}$ has empty Euclidean interior: if $(u, v) \subseteq \cl{E_{m, k}}$, set $u' = (2u+v)/3$, $v' = (u+2v)/3$, $r = (k+1)^{-1}$. Every $p = (p_x, p_y) \in N$ with $p_x \in (u', v')$ and $0 < p_y < r$ lies in $D(x, r)$ for some $x \in E_{m, k}$ within $\min(p_x - u, v - p_x, 1, r p_y/2)$ of $p_x$, giving $g(p) > a + (m+1)^{-1}$. Yet $S$ meets $(u', v')$ at some $s$ with $g(s, 0) \le a$, so $g < a + (m+1)^{-1}$ on some $D(s, \rho)$, contradicting $g(s, \min(r/2, \rho)) > a + (m+1)^{-1}$. Thus $\bigcap_{m, k} (\R \setminus \cl{E_{m, k}})$ is a dense $G_\delta$ subset of $\{x : g(x, 0) \le a\}$.
+
+Now suppose $f(a^-) < f(a^+)$ and set $c = (f(a^-) + f(a^+))/2$. Pick $N_1 < N_2$ with $f \circ q_n < c$ for $n \le N_1$ and $f \circ q_n > c$ for $n \ge N_2$. By induction on $k \in \N$, $\{x \in \R : f(q_{N_1 + k}(x, 0)) \le c\}$ contains a dense $G_\delta$ set $C_k$: for $k = 0$ take $C_0 = \R$; passing from $k$ to $k + 1$, the construction of $B$ ensures that $C_k \cap B$ (when $N_1 + k$ is even) or $C_k \cap (\R \setminus B)$ (when $N_1 + k$ is odd) is Euclidean-dense, and gluing transfers the bound $\le c$ to $q_{N_1 + k + 1}$, where the claim produces $C_{k+1}$. Taking $k$ with $N_1 + k \ge N_2$, any $x \in C_k \cap B$ satisfies $f(q_{N_1 + k}(x, 0)) \le c$ and $> c$, a contradiction. Applying the same to $-f$ gives $f(a^-) = f(a^+)$.
+
+Now pick disjoint open neighbourhoods $U \ni a^-$ and $V \ni a^+$ in $X$. If $Y$ were completely regular, a continuous $f : Y \to \I$ with $f(a^+) = 0$ and $f|_{Y \setminus V} \equiv 1$ would extend continuously to $F : X \to \I$ by setting $F(a^-) = 1$ (constant on $U$), contradicting $F(a^-) = F(a^+)$. Hence $Y$ is not completely regular.
+
+\emph{Functional Hausdorffness.}
+Let $x, z \in Y$ be distinct. At least one is an ordinary point $q_n(y)$ ($y \in N$); without loss of generality $x = q_n(y)$. Since $N$ is completely regular and $\{z\}$ is closed in $Y$:
+\begin{itemize}
+  \item If $y \in H$, let $m$ be even with $q_n(y) = q_m(y) = q_{m+1}(y)$, choose continuous $g : N \to \I$ with $g(y) = 0$ and $g = 1$ on $K \cup q_m^{-1}(\{z\}) \cup q_{m+1}^{-1}(\{z\})$, and define $f : Y \to \I$ to equal $1 - g$ on $q_m(N) \cup q_{m+1}(N)$ and $0$ elsewhere.
+  \item If $y \in K$, do the same with odd $m$ and $H$ in place of $K$.
+  \item If $y \notin H \cup K$, choose $g : N \to \I$ with $g(y) = 0$ and $g = 1$ on $H \cup K \cup q_n^{-1}(\{z\})$, and set $f = 1 - g$ on $q_n(N)$ and $0$ elsewhere.
+\end{itemize}
+In all cases $f$ is continuous on $Y$ with $f(x) = 1 \ne 0 = f(z)$.
+
+\emph{Connectedness and countable metacompactness.}
+Each $q_n(N)$ is path connected (as $N$ is path connected) and adjacent levels meet, so $C = \bigcup_{n \in \Z} q_n(N)$ is connected and dense in $Y$ (every neighbourhood of $a^+$ contains $q_n(N)$ for large $n$), making $Y$ connected. Moreover, $X$ is locally path connected: every point of $N$ has a base of path-connected neighbourhoods (and gluing two tangent discs along $H$ or $K$ preserves path connectedness), while each tail neighbourhood $\{a^+\} \cup \bigcup_{n \ge M} q_n(N)$ is path connected because any $q_M(w)$ joins to $a^+$ by traversing $q_n(N)$ ($n \ge M$) across the intervals $[1 - 2^{-(n-M)}, 1 - 2^{-(n-M+1)}]$ and mapping $1 \mapsto a^+$. Hence the open subspace $Y = X \setminus \{a^-\}$ is locally path connected, and since $Y$ is Hausdorff and connected, $Y$ is path connected, arc connected, and locally arc connected. Finally, $Y = \{a^+\} \cup \bigcup_{n \in \Z} q_n(N)$ is a countable closed cover by countably metacompact subspaces (the Niemytzki plane $N$ is countably metacompact, as established in Example~\ref{sp:niemytzki-plane}, since $N$ is the countable union of the closed discrete axis $L$ and the closed metrizable half-planes $\R \times [1/(k+1), \infty)$), so $Y$ is countably metacompact.
+\end{proof}
+
+To obtain the totally path-disconnected counterpart of Theorem~\ref{thm:deleted-bn-corkscrew}, we apply Construction~\ref{con:complete-edge-space} to the classical \emph{deleted Tychonoff corkscrew}~\cite[Example~91]{steen-seebach-2e}, which is formed by gluing $\Z$-many copies of the deleted Tychonoff plank $([0, \omega_1] \times [0, \omega]) \setminus \{(\omega_1, \omega)\}$ alternately along $H = [0, \omega_1) \times \{\omega\}$ and $K = \{\omega_1\} \times \N$ with ends $a^-, a^+$, and then deleting $a^-$. The deleted Tychonoff corkscrew $X_{\mathrm{TC}}$ is regular, totally separated (hence functionally Hausdorff and totally disconnected), and countably metacompact, yet not completely regular.
+
+\begin{construction}[Complete Bernstein space over the deleted Tychonoff corkscrew]
+\spacelabel{deleted-corkscrew-bernstein-space}
+Apply Construction~\ref{con:complete-edge-space} with the Bernstein fibre $A_{\mathrm{B}}$ to the deleted Tychonoff corkscrew $X_{\mathrm{TC}}$ to form $B(X_{\mathrm{TC}})$.
+\end{construction}
+
+\begin{proposition}[Properties of $B(X_{\mathrm{TC}})$]
+\label{prop:deleted-corkscrew-bernstein}
+The complete Bernstein space $B(X_{\mathrm{TC}})$ over the deleted Tychonoff corkscrew is regular, functionally Hausdorff (hence Hausdorff and Urysohn), countably metacompact, connected, locally connected, and totally path disconnected, yet not completely regular (and neither path connected, nor locally path connected, nor strongly connected, nor biconnected).
+\end{proposition}
+
+\begin{proof}
+Since $X_{\mathrm{TC}}$ is regular, functionally Hausdorff, totally separated, and countably metacompact, Theorem~\ref{thm:edge-space-transfers} directly yields that $B(X_{\mathrm{TC}})$ is regular, functionally Hausdorff, countably metacompact, connected, locally connected, and totally path disconnected. Because $X_{\mathrm{TC}}$ embeds as a subspace and complete regularity is hereditary, $B(X_{\mathrm{TC}})$ is not completely regular. Total path disconnectedness and functional Hausdorffness rule out path connectedness, local path connectedness, strong connectedness, and biconnectedness.
+\end{proof}
+
+\subsection{Right-Order Real Extensions}
+
+We conclude this chapter with three ultraconnected, non-countably-metacompact spaces built by attaching a right-order real line on top of an arc-connected base space.
+
+\begin{construction}[Right-order real extension $R_\R(X)$]
+\label{con:ray-extension}
+Let $X$ be a topological space, and let $\R$ carry the right-order topology (open sets $\emptyset$, $\R$, and $(a, \infty)$ for $a \in \R$). On the disjoint union $Y = X \sqcup \R$ with inclusions $\iota_1 : X \to Y$ and $\iota_2 : \R \to Y$, set $R_a = \iota_1(X) \cup \iota_2((a, \infty))$ for $a \in \R$. Declare $W \subseteq Y$ to be open if and only if $\iota_1^{-1}(W)$ is open in $X$, $\iota_2^{-1}(W)$ is right-order open in $\R$, and $\iota_2^{-1}(W) \ne \emptyset \implies \iota_1(X) \subseteq W$. Equivalently, the open sets of $R_\R(X)$ are $\iota_1(U)$ ($U \subseteq X$ open), $R_a$ ($a \in \R$), and $Y$.
+\end{construction}
+
+\begin{theorem}[Transfer properties of $R_\R(X)$]
+\label{thm:ray-extension}
+For every topological space $X$, the space $Y = R_\R(X)$ is ultraconnected (hence normal, strongly connected, and path connected), not biconnected, not scattered, and not countably metacompact, and $\iota_1 : X \to Y$ is an open embedding. Moreover:
+\begin{enumerate}
+  \item $Y$ is $\Tzero$ (respectively completely normal, locally connected, locally path connected) if and only if $X$ is; when $X$ is $\Tzero$, $Y$ is not $\Rzero$ (hence not $\Tone$).
+  \item If $X$ is nontrivial and arc connected, then $Y$ is arc connected.
+  \item If $X$ is nontrivial, arc connected, and locally arc connected, then $Y$ is locally arc connected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every open neighbourhood of $\iota_2(r)$ contains $\iota_1(X)$ and $\iota_2([r, \infty))$, so $\iota_2(r) \in \cl{\{\iota_1(x)\}}$ for all $x \in X$ and $\iota_2(r) \in \cl{\{\iota_2(s)\}}$ whenever $r \le s$. Hence any two point closures meet (at $\iota_2(0)$, $\iota_2(s)$, or $\iota_2(\min(r, s))$), so $Y$ is ultraconnected.
+
+\emph{Failure of biconnectedness, scatteredness, and countable metacompactness.}
+The partition $Y = (\iota_1(X) \cup \iota_2((-\infty, 0))) \sqcup \iota_2([0, \infty))$ splits $Y$ into two disjoint nondegenerate connected subsets (in each piece any two point closures meet), so $Y$ is not biconnected. Every open neighbourhood of $\iota_2(r)$ in $\iota_2(\R)$ contains $\iota_2(r + 1)$, so $\iota_2(\R)$ has no isolated points and $Y$ is not scattered. For countable metacompactness, consider the countable open cover $\{R_{-n} : n \in \N\}$ of $Y$. If $\mathcal{V}$ were a point-finite open refinement, pick $V_k \in \mathcal{V}$ containing $\iota_2(-k)$ for each $k \in \N$. Each $V_k$ lies in some $R_{-n}$ and hence misses $\iota_2(-n)$, so $\{V_k : k \in \N\}$ is infinite; yet every $V_k$ is upward closed on $\iota_2(\R)$ and therefore contains $\iota_2(0)$, contradicting point-finiteness.
+
+\emph{Proof of (1).}
+$\Tzero$: points of $\iota_1(X)$ are separated inside $\iota_1(X)$, $\iota_1(X)$ separates $\iota_1(X)$ from $\iota_2(\R)$, and $R_r$ separates $\iota_2(s)$ from $\iota_2(r)$ when $r < s$. Complete normality: any two nonempty separated sets $C, D \subseteq Y$ must lie inside $\iota_1(X)$ (otherwise some $\iota_2(r) \in C$ would either lie in $\cl{D}$ or contain a point of $D$ in its closure), so they are separated in $Y$ via $\iota_1$ precisely when they are separated in $X$. Local (path) connectedness: reflects to the open subspace $X$, and conversely every $R_a$ is ultraconnected (hence path connected and connected). Since a nontrivial ultraconnected $\Rzero$ space is indiscrete, $\Tzero$ implies $\neg\Rzero$.
+
+\emph{Proof of (2) and (3).}
+Assume $X$ is nontrivial and arc connected. Distinct points in $\iota_1(X)$ are joined via $\iota_1$, and distinct $\iota_2(r), \iota_2(s)$ are joined by the linear injection $t \mapsto \iota_2((1 - t)r + ts)$. For $\iota_1(x)$ and $\iota_2(r)$, pick $x' \in X \setminus \{x\}$ and an arc $\alpha : \I \to X$ from $x$ to $x'$; then $\gamma(t) = \iota_1(\alpha(t))$ ($t < 1$) and $\gamma(1) = \iota_2(r)$ is injective and continuous (preimages of $\iota_1(U)$ are $\alpha^{-1}(U) \cap [0, 1)$, and preimages of $R_a$ or $Y$ are $\I$ or $[0, 1)$). Reversing the parameter handles $\iota_2(r)$ to $\iota_1(x)$. Thus $Y$ is arc connected. The exact same arc constructions stay inside $R_a$ for points of $R_a$, so every $R_a$ is arc connected; hence if $X$ is also locally arc connected, $Y$ is locally arc connected.
+\end{proof}
+
+Instantiating Construction~\ref{con:ray-extension} on three base spaces gives our final three spaces of the chapter:
+
+\begin{example}[Right-order real extension of the comb space]
+\spacelabel{ray-extension-comb}
+Let $X_{\mathrm{comb}} = (\I \times \{0\}) \cup ((\{0\} \cup \{1/n : n \ge 1\}) \times \I) \subseteq \R^2$ be the comb space~\cite[27.8(b)]{willard}, which is compact metrizable (hence $\Tzero$ and completely normal) and arc connected, yet not locally connected. By Theorem~\ref{thm:ray-extension}, $R_\R(X_{\mathrm{comb}})$ is $\Tzero$, ultraconnected (hence normal, strongly connected, path connected), completely normal, and arc connected, yet not locally connected, not biconnected, not scattered, and not countably metacompact.
+\end{example}
+
+\begin{example}[Right-order real extension of the uniform-height cone over Bernstein's connected set]
+\spacelabel{ray-extension-bernstein-cone}
+Let $X = \UCone{A_{\mathrm{B}}}$ be the uniform-height cone over Bernstein's connected set $A_{\mathrm{B}}$. Since $A_{\mathrm{B}}$ is second-countable metrizable, connected, locally connected, and totally path disconnected, $\UCone{A_{\mathrm{B}}}$ is second-countable metrizable (hence $\Tzero$ and completely normal), arc connected, and locally connected, yet not locally path connected (local path connectedness of a uniform-height cone reflects to its base, and a locally path-connected totally path-disconnected space is discrete, impossible for $A_{\mathrm{B}}$). By Theorem~\ref{thm:ray-extension}, $R_\R(\UCone{A_{\mathrm{B}}})$ is $\Tzero$, ultraconnected, completely normal, arc connected, and locally connected, yet not locally path connected, not biconnected, not scattered, and not countably metacompact.
+\end{example}
+
+\begin{example}[Right-order real extension of the complete arc space over Rudin's Dowker space]
+\spacelabel{ray-extension-rudin-arc}
+Let $X = A(R)$ be the complete arc space over Rudin's Dowker space (Proposition~\ref{prop:rudin-arc}), which is Hausdorff, arc connected, and locally arc connected, yet not completely normal. By Theorem~\ref{thm:ray-extension}, $R_\R(A(R))$ is $\Tzero$, ultraconnected, arc connected, and locally arc connected, yet not completely normal, not biconnected, not scattered, and not countably metacompact.
+\end{example}

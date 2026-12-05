@@ -1,0 +1,370 @@
+\chapter{The Classification Problem and Global Overview}
+\label{ch:introduction}
+
+\section{From Counterexample Catalogues to Complete Theories}
+\label{sec:complete-theory}
+
+Every student of general topology learns early that the subject's architecture
+is governed as much by its counterexamples as by its theorems. Compactness
+implies paracompactness, metrizability implies normality, and path
+connectedness implies connectedness; yet the Sorgenfrey
+line~\cite{sorgenfrey-1947} shows that a paracompact Hausdorff space need not
+have a paracompact square, the Knaster--Kuratowski
+fan~\cite{knaster-kuratowski-1921} exhibits a connected metric space that
+shatters into a totally disconnected dust upon removing a single point, and
+Rudin's Dowker space~\cite{rudin-1971-dowker} reveals a normal Hausdorff space
+that fails to be countably metacompact.
+
+Historically, counterexample collections have been curated rather than
+exhaustive. Steen and Seebach's \emph{Counterexamples in
+Topology}~\cite{steen-seebach-2e} documented $143$ landmark spaces alongside
+comparative property charts, and the community-maintained $\pi$-Base
+database~\cite{pi-base} has expanded that catalogue with automated implication
+checking across hundreds of spaces and properties. Yet a curated catalogue
+leaves a natural foundational question unanswered: given a fixed list of
+properties $P_1, \dots, P_n$, have we found \emph{every} logical combination
+of truth values that a topological space can actually realise?
+
+\begin{definition}[Complete theory over a property set]
+Let $\mathcal{P} = (P_1, \dots, P_n)$ be an ordered list of
+homeomorphism-invariant binary properties of topological spaces. Each
+topological space $X$ determines a \emph{profile} (or \emph{truth assignment})
+$\chi_{\mathcal{P}}(X) \in \{0,1\}^n$, where the $i$-th bit is $1$ if $X$
+satisfies $P_i$ and $0$ otherwise. A \emph{complete theory} over $\mathcal{P}$
+partitions $\{0,1\}^n$ into two exhaustive parts:
+\begin{enumerate}
+  \item the \emph{excluded} profiles, for each of which a theorem of general
+        topology proves that no topological space $X$ has
+        $\chi_{\mathcal{P}}(X) = v$; and
+  \item the \emph{realisable} profiles, for each of which an explicit
+        topological space $X$ is constructed (either unconditionally in $\ZFC$
+        or under a stated consistent set-theoretic assumption) satisfying
+        $\chi_{\mathcal{P}}(X) = v$.
+\end{enumerate}
+\end{definition}
+
+For small property sets ($n \le 6$), a complete theory can be worked out by
+hand on a single page. At $n = 30$, the ambient Boolean cube has size
+\[
+  2^{30} = 1{,}073{,}741{,}824.
+\]
+No human could inspect a billion rows one by one. Even so, topological
+implications interact so tightly that more than $99.9998\%$ of the Boolean
+cube collapses under a modest family of general theorems, while the surviving
+profiles exhibit deep algebraic structure under standard topological
+operations. The purpose of this monograph is to carry out a complete,
+self-contained, and formally verified classification of $n = 30$ central
+properties spanning separation, connectedness, extreme connectedness,
+disconnectedness, metrizability, and covering.
+
+\section{The Main Classification Theorem}
+\label{sec:main-theorem}
+
+Before stating the main result, we recall in one line each the handful of
+set-theoretic notions that recur in parts of the classification (all standard
+in~\cite{handbook-set-theoretic-topology}, and explained in full where used in
+Parts~IV and~V):
+\begin{itemize}
+  \item $\omega$ denotes the first infinite ordinal, identified with the
+        natural numbers $\N = \{0, 1, 2, \dots\}$, and $\omega_1$ denotes the
+        first uncountable ordinal (whose elements are precisely the countable
+        ordinals).
+  \item $\cont = 2^{\aleph_0}$ denotes the cardinality of the continuum $\R$.
+  \item The \emph{cofinality} $\cf(\kappa)$ of a limit ordinal $\kappa$ is the
+        smallest cardinality of a subset of $\kappa$ with no upper bound
+        below $\kappa$ (for example, $\cf(\omega) = \omega$ and
+        $\cf(\omega_1) = \omega_1$).
+  \item An \emph{ultrafilter} on a set $S$ is a maximal family of nonempty
+        subsets of $S$ closed under finite intersections and supersets; it is
+        \emph{free} (or \emph{non-principal}) if it contains no finite set.
+  \item Beyond the standard Zermelo--Fraenkel axioms with Choice ($\ZFC$),
+        only two classical consistent principles appear in our conditional
+        constructions (stronger combinatorial principles such as Jensen's
+        diamond $\Diam$ are not required anywhere in the classification):
+        \begin{itemize}
+          \item $\CH$, the \emph{Continuum Hypothesis} ($\cont = \aleph_1$,
+                proved consistent by G\"odel~\cite{godel-1940} and independent
+                by Cohen~\cite{cohen-1963}); and
+          \item $\ST$, the existence of a \emph{normal binary Souslin tree}
+                (a binary tree of height $\omega_1$ with no uncountable chains
+                and no uncountable antichains~\cite{suslin-1920}, implied by
+                Jensen's diamond principle
+                $\Diam$~\cite{jensen-1972-fine-structure} and independent of
+                $\ZFC + \CH$).
+        \end{itemize}
+\end{itemize}
+
+With the thirty study properties and ten elementary auxiliary notions defined
+precisely in Chapter~\ref{ch:properties}, our main result is the following
+exhaustive classification.
+
+\begin{theorem}[Complete $30$-Property Classification]
+\thmlabel{main-classification}
+Let $\mathcal{P}_{30}$ be the ordered list of thirty binary topological
+properties defined in Chapter~\ref{ch:properties} (ten separation, six
+connectedness and local connectedness, three extreme connectedness, six
+disconnectedness and scatteredness, two metrizability, and three covering
+properties). Among all $2^{30} = 1{,}073{,}741{,}824$ possible truth
+assignments in $\{0,1\}^{30}$:
+\begin{enumerate}
+  \item \textbf{Exclusion.} Exactly $1{,}073{,}740{,}357$ assignments are
+        impossible in $\ZFC$. Every one of them is refuted by the irredundant
+        core of $104$ unconditional theorems ($65$ stated purely in terms of
+        $\mathcal{P}_{30}$ and $39$ bridging through the $10$ auxiliary
+        notions of Section~\ref{sec:auxiliary-notions}) proved in Part~II and
+        tabulated in Appendix~\ref{app:theorems}.
+  \item \textbf{Unconditional $\ZFC$ realisation.} Of the remaining $1{,}467$
+        consistent candidates, exactly $1{,}446$ ($98.57\%$) are realised
+        unconditionally in $\ZFC$. Every one of these $1{,}446$ profiles is
+        witnessed by an explicit expression built from a simplified basis of
+        $212$ $\ZFC$ base spaces (Part~IV) using the $11$ topological operators
+        of Part~III.
+  \item \textbf{Conditional realisation.} The remaining $21$ candidates
+        ($1.43\%$) are realised under just two explicit set-theoretic
+        assumptions beyond $\ZFC$ (with Jensen's diamond principle $\Diam$
+        completely eliminated):
+        \begin{itemize}
+          \item $11$ under the continuum hypothesis $\CH$, and
+          \item $10$ under the existence of a normal binary Souslin tree $\ST$,
+        \end{itemize}
+        all built from $8$ conditional seed spaces (Part~V, giving $220$ base
+        and seed spaces in total) together with the same eleven operators.
+  \item \textbf{Global exhaustion.} Exactly $0$ truth assignments remain
+        unresolved.
+\end{enumerate}
+\end{theorem}
+
+\begin{summarybox}[The Classification in Numbers]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+  \toprule
+  Quantity & Value \\
+  \midrule
+  Study properties ($+$ auxiliary notions) & $30$ ($+10$) \\
+  Ambient Boolean cube $2^{30}$ & $1{,}073{,}741{,}824$ \\
+  Excluded combinations (by $104$ irredundant theorems) & $1{,}073{,}740{,}357$ \\
+  Surviving realisable candidates ($990$ $\Tzero$, $477$ $\neg\Tzero$) & $1{,}467$ \\
+  \quad Realised unconditionally in $\ZFC$ ($212$ base spaces $+$ $11$ operators) & $1{,}446$ \\
+  \quad Realised conditionally ($8$ seed spaces: $11$ $\CH$, $10$ $\ST$) & $21$ \\
+  Unresolved combinations & $0$ \\
+  \bottomrule
+\end{tabular}
+\end{summarybox}
+
+Every single component of \Cref{thm:main-classification}---the $104$ exclusion
+theorems, the property profiles of all $212$ $\ZFC$ base spaces and $8$
+conditional seed spaces, the transfer laws of the $11$ operators, and the
+logical completeness check partitioning $\{0,1\}^{30}$---is backed by a
+machine-checked proof in Lean~4.
+
+\section{Anatomy of the 1,467 Combinations}
+\label{sec:anatomy}
+
+To make $1{,}467$ profiles readable at a glance, we order the thirty properties
+canonically into six thematic blocks of lengths $(10, 6, 3, 6, 2, 3)$:
+\begin{enumerate}
+  \item \textbf{Separation ($10$):}
+        $\Tzero$, $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$,
+        $\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$, $\Tsix$.
+  \item \textbf{Connectedness and Local Connectedness ($6$):}
+        $\mathrm{C}$, $\mathrm{P}$, $\mathrm{A}$,
+        $\mathrm{LC}$, $\mathrm{LP}$, $\mathrm{LA}$.
+  \item \textbf{Extreme and Strong Connectedness ($3$):}
+        $\mathrm{Bic}$, $\mathrm{DP}$, $\mathrm{SC}$.
+  \item \textbf{Disconnectedness and Scatteredness ($6$):}
+        $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$,
+        $\mathrm{ZD}$, $\mathrm{Sc}$, $\mathrm{Disc}$.
+  \item \textbf{Metrizability ($2$):}
+        $\mathrm{Met}$, $\mathrm{CMet}$.
+  \item \textbf{Covering and Compactness ($3$):}
+        $\mathrm{CM}$, $\mathrm{Cmp}$, $\mathrm{Par}$.
+\end{enumerate}
+
+In the reference tables of Appendices~\ref{app:combinations}
+and~\ref{app:spaces}, each profile is written as a grouped $30$-bit string
+matching these six blocks. Four concrete examples illustrate how to read a
+bit-code immediately:
+\begin{itemize}
+  \item The \textbf{real line $\R$} has profile
+        \texttt{1111111111\,111111\,000\,000000\,11\,101}:
+        all ten separation axioms hold; all six connectedness and local
+        connectedness properties hold; none of the three extreme
+        connectedness or six disconnectedness properties hold; it is
+        completely metrizable; and it is countably metacompact and paracompact
+        but not compact.
+  \item The \textbf{Knaster--Kuratowski fan}~\cite{knaster-kuratowski-1921}
+        has profile
+        \texttt{1111111111\,100000\,110\,100000\,10\,101}:
+        it is a metrizable (hence $\Tsix$, countably metacompact, and
+        paracompact) space that is connected, biconnected, has a dispersion
+        point, and is totally path disconnected, yet is neither completely
+        metrizable nor locally connected nor totally disconnected.
+  \item The \textbf{empty space $\emptyset$} has profile
+        \texttt{1111111111\,111111\,101\,111111\,11\,111}:
+        every one of the thirty properties holds vacuously \emph{except}
+        having a dispersion point ($\mathrm{DP} = 0$), because no point exists
+        in $\emptyset$ to serve as a dispersion point.
+  \item The \textbf{two-point indiscrete space} has profile
+        \texttt{0000011111\,110110\,111\,000100\,00\,111}:
+        it fails $\Tzero$ through $\FH$, yet satisfies all five unbundled
+        separation axioms $\Tthree$ through $\Tsix$; it is path connected and
+        locally path connected but neither arc connected nor locally arc
+        connected (no injective map exists from $\I$ into a two-point set); it
+        is biconnected with a dispersion point and strongly connected; it is
+        zero-dimensional (its open sets $\emptyset$ and $X$ are both clopen);
+        and it is compact and paracompact.
+\end{itemize}
+
+That fourth example previews a striking quantitative fact about the full
+classification: because we keep separation axioms unbundled, $990$ of the
+$1{,}467$ realisable profiles are $\Tzero$ and $477$ are non-$\Tzero$. Rather
+than being an unruly tangle of ad hoc cases, the $1{,}467$ profiles partition
+cleanly into eight disjoint \emph{macro-regimes}, developed in detail in
+Chapter~5:
+\begin{itemize}
+  \item \textbf{R0. Discrete spaces} ($4$ combinations; $4$ $\ZFC$, $0$ conditional):
+        $\emptyset$, $\{*\}$, finite discrete spaces with at least two points,
+        and infinite discrete spaces.
+  \item \textbf{R1. Non-discrete metrizable spaces} ($39$ combinations; $37$ $\ZFC$, $2$ $\CH$):
+        all automatically $\Tsix$, countably metacompact, and paracompact,
+        making the combined $43$-row metrizable slice an illuminating miniature
+        of the entire monograph (Chapter~7).
+  \item \textbf{R2. Non-metrizable dispersion-point spaces} ($63$ combinations; $63$ $\ZFC$, $0$ conditional---$100\%$ in $\ZFC$):
+        the Knaster--Kuratowski bouquets (including the Knaster--Balogh
+        bouquet), Tychonoff corkscrew dispersion trees, and non-Hausdorff
+        dispersion tails (Chapter~12).
+  \item \textbf{R3. Non-metrizable dispersion-free biconnected spaces} ($40$ combinations; $39$ $\ZFC$, $1$ $\CH$):
+        every Hausdorff combination is proved unconditionally in $\ZFC$ via
+        ultrafilter spaces, Swingle radial-graph dense-filter expansions, and
+        ultrafilter punctured-fan bridge trees, leaving only one non-Hausdorff
+        paracompact combination under $\CH$ (Chapters~13 and~15).
+  \item \textbf{R4. Strongly connected non-biconnected spaces} ($309$ combinations; $309$ $\ZFC$, $0$ conditional):
+        dominated by Hewitt condensations, cofinite and ultraconnected spaces,
+        and indiscrete blow-ups (Chapters~10 and~11).
+  \item \textbf{R5. General connected spaces} ($573$ combinations; $565$ $\ZFC$, $8$ conditional: $7$ $\ST$, $1$ $\CH$):
+        the largest regime, spanning non-metrizable connected spaces that are
+        neither biconnected nor strongly connected, heavily populated by wedges,
+        cones, and extensions.
+  \item \textbf{R6. Non-metrizable disconnected totally disconnected spaces} ($95$ combinations; $89$ $\ZFC$, $6$ $\CH$):
+        all automatically $\Tone$ (hence $\Tzero$), including ordinals,
+        Sorgenfrey and Michael spaces, Bing's Example~H, Rudin's and Balogh's
+        $\ZFC$ Dowker spaces, Solomon's scattered space and its $\ZFC$
+        quotients, and six $\Tfive$/$\Tsix$ scattered-plane quotients under
+        $\CH$ (Chapters~8, 9, and~14).
+  \item \textbf{R7. Non-metrizable disconnected non-totally-disconnected spaces} ($344$ combinations; $340$ $\ZFC$, $4$ conditional: $3$ $\ST$, $1$ $\CH$):
+        largely generated by disjoint unions $\oplus$ combining connected
+        components with disconnected or non-$\Tzero$ components.
+\end{itemize}
+
+Two structural lessons emerge immediately from this partition. First,
+$212$ $\ZFC$ base spaces suffice to generate $1{,}446$ distinct $\ZFC$
+profiles---$98.57\%$ of the entire realisable universe, an amplification factor
+of nearly seven---because eleven elementary topological operators ($\oplus$,
+$\times$, $\vee$, $\OpExt{\cdot}$, $\ClExt{\cdot}$, $\Opc{\cdot}$,
+$\UCone{\cdot}$, $\PCone{\cdot}$, $\TailB{\cdot}$, $\LoopB{\cdot}$, and
+$(-)^\omega$) systematically toggle global connectedness, compactness,
+$\Tzero$-ness, and local structure while preserving controlled subsets of the
+remaining properties. Second, set-theoretic sensitivity is extraordinarily
+concentrated: regimes R0, R2, and R4 are $100\%$ resolved in $\ZFC$, every
+Hausdorff profile in R3 is proved in $\ZFC$, and $\Diam$ has been eliminated
+altogether. The remaining $21$ conditional profiles ($1.43\%$) cluster into
+four small pockets: three Miller-type dispersion-free biconnected spaces under
+$\CH$ ($2$ metrizable in R1 and $1$ non-Hausdorff paracompact in R3), six
+$\Tfive$/$\Tsix$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ spaces in R6
+under $\CH$, two Filippov-disk profiles in R5 and R7 under $\CH$, and ten
+strictly compact Souslin-continuum profiles in R5 ($7$) and R7 ($3$) under
+$\ST$.
+
+\section{Formal Verification and the Lean~4 Certificate}
+\label{sec:lean-verification}
+
+A global classification over $2^{30}$ truth assignments faces two chronic
+hazards: hidden mismatches between definitions in different theorems, and
+missed cases in the combinatorial bookkeeping. In this project, both hazards
+are eliminated by formalising the entire pipeline in Lean~4 on top of a pinned
+snapshot of Mathlib.
+
+Concretely, the formal certificate rests on five machine-checked layers:
+\begin{enumerate}
+  \item \textbf{Canonical definitions.} Each of the $30$ study properties and
+        $10$ auxiliary notions is bound to a single Lean predicate on a
+        topological space $X$, together with a formal proof that it is
+        preserved by homeomorphisms.
+  \item \textbf{Exclusion theorems.} Each of the $104$ theorems in
+        Appendix~\ref{app:theorems} is proved in Lean~4 against those exact
+        predicates (either directly from Mathlib instances or in the
+        \texttt{TopologyByExample} library).
+  \item \textbf{Base and seed spaces.} Each of the $212$ $\ZFC$ base spaces
+        and $8$ conditional seed spaces is constructed as a Lean type endowed
+        with a topology, and its required property values are proved without
+        axioms beyond Lean's standard classical foundations (plus an explicit
+        hypothesis parameter for $\CH$ or $\ST$ in the conditional cases).
+  \item \textbf{Operator transfer theorems.} Every entry of the
+        $30 \times 11$ operator transfer calculus (Chapter~6) is backed by a
+        formal Lean theorem proving preservation, reflection, forcing, or
+        conditional transfer under the stated auxiliary hypotheses.
+  \item \textbf{Exhaustion certificate.} A generated Lean module verifies that
+        the $104$ theorems and the $1{,}467$ witness expressions cover the
+        entire Boolean cube $\{0,1\}^{30}$ with no overlap (contradiction) and
+        no gap ($0$ unresolved rows).
+\end{enumerate}
+
+The prose of this monograph is intentionally written as self-contained
+mathematics: you never need to read Lean code to follow an argument, a
+construction, or a proof. At the same time, Appendices~\ref{app:spaces}
+and~\ref{app:theorems} index every base space and every exclusion theorem to
+its exact Lean module or declaration, allowing any sceptical reader to inspect
+the machine-checked proof directly.
+
+\section{Structure of the Monograph}
+\label{sec:monograph-structure}
+
+The remainder of this monograph unfolds in five parts plus four reference
+appendices:
+\begin{itemize}
+  \item \textbf{Chapter~\ref{ch:properties}} establishes the exact
+        mathematical definitions, equivalent characterisations, and textbook
+        convention contrasts for all $30$ study properties and $10$ auxiliary
+        notions, documents $\emptyset$ and $\{*\}$, and presents the Hasse
+        diagram of direct single-premise implications.
+  \item \textbf{Part~II (Chapters~3--5)} proves the $104$ exclusion theorems,
+        grouped first by separation and covering (Chapter~3) and then by
+        connectedness, biconnectedness, dispersion points, and scatteredness
+        (Chapter~4), before assembling the global completeness proof and the
+        eight macro-regimes in Chapter~5.
+  \item \textbf{Part~III (Chapter~6)} develops the calculus of the eleven
+        topological operators, explaining both their algebraic transfer laws
+        and how they collapse $1{,}467$ combinations down to a compact basis
+        of base spaces.
+  \item \textbf{Part~IV (Chapters~7--13)} constructs the $212$ $\ZFC$ base
+        spaces in thematic families: elementary and metrizable spaces
+        including the $43$-row metrizable study ($35$ spaces, Chapter~7);
+        ordinal spaces and classical counterexamples including five $\ZFC$
+        scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ spaces ($53$ spaces,
+        Chapter~8); Erd\H{o}s spaces, Rudin's and Balogh's $\ZFC$ Dowker
+        spaces, and Bing's Example~H ($22$ spaces, Chapter~9); tails, loops,
+        and extensions ($29$ spaces, Chapter~10); Hewitt condensations ($17$
+        spaces, Chapter~11); dispersion-point constructions including the
+        Knaster--Balogh bouquet, resolving $\mathrm{R2}$ $100\%$ in $\ZFC$
+        ($20$ spaces, Chapter~12); and $\ZFC$ dispersion-free biconnected
+        spaces, adding six Swingle radial-graph dense-filter expansions and
+        fourteen ultrafilter punctured-fan bridge trees to resolve $39$ of $40$
+        profiles in $\mathrm{R3}$, including every Hausdorff tier ($36$ spaces,
+        Chapter~13).
+  \item \textbf{Part~V (Chapters~14--15)} presents the $8$ conditional seed
+        spaces---compact Souslin continua under $\ST$ and $\CH$
+        scattered-plane line quotients ($4$ seeds generating $16$ combinations
+        in Chapter~14, \emph{Souslin Trees and the $\CH$ Scattered Plane}, with
+        $\Diam$ no longer needed), followed by Miller's $\CH$ biconnected
+        spaces, Filippov's blown-up disk, and a sharp four-question survey of
+        the $21$-row $\ZFC$ frontier ($4$ seeds generating the last $5$
+        combinations in Chapter~15, \emph{Miller's Biconnected Set, Continuum
+        Hypothesis Constructions, and Open Questions}).
+  \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} house
+        the complete master index of all $1{,}467$ combinations, the
+        base-space property profiles with Lean cross-references, the exact
+        $104$-theorem exclusion core, and a provenance and literature map
+        (Appendix~\ref{app:provenance}) distinguishing published theorems and
+        spaces from project-specific constructions.
+\end{itemize}

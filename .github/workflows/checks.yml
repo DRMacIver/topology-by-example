@@ -217,3 +217,38 @@ jobs:
             uv.lock
       - name: Mathlib Counterexamples declarations
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+
+  monograph:
+    name: Monographs (LaTeX PDF builds)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Install TeX Live packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-pictures \
+            texlive-science \
+            texlive-bibtex-extra \
+            texlive-plain-generic \
+            tex-gyre \
+            lmodern
+
+      - name: Check monograph generated files are up to date
+        run: uv run python monographs/build.py --all --check
+
+      - name: Build all monograph PDFs and verify logs
+        run: uv run python monographs/build.py --all --no-generate --out-dir work/monographs

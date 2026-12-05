@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCardinality
@@ -682,6 +683,7 @@ public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedBridgeCover
+public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfers
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfersAux
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfersSeparation
@@ -2780,6 +2782,8 @@ noncomputable example : TopologicalSpace TopologyByExample.BingHArcSpace := infe
 noncomputable example : TopologicalSpace TopologyByExample.BingHBernsteinSpace := inferInstance
 -- bridge-tree-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BaloghOnly := inferInstance
+-- bridge-tree-bing-h
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
 -- bridge-tree-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Corkscrew := inferInstance
 -- bridge-tree-corkscrew-balogh
@@ -2792,12 +2796,16 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Delete
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
 -- bridge-tree-deleted-plank-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh := inferInstance
+-- bridge-tree-omega-one-plus-one
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.ClosedOrdinal := inferInstance
 -- bridge-tree-ordinal
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := inferInstance
 -- bridge-tree-plank
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Plank := inferInstance
 -- bridge-tree-plank-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.PlankBalogh := inferInstance
+-- bridge-tree-plank-ordinal
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.PlankOrdinal := inferInstance
 -- bridge-tree-point
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Point := inferInstance
 -- bucket-handle
@@ -14352,6 +14360,27 @@ example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfil
 -- bridge-tree-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.t2Space
+-- bridge-tree-bing-h: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
+-- bridge-tree-bing-h: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
+-- bridge-tree-bing-h: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
+-- bridge-tree-bing-h: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_metrizableSpace
+-- bridge-tree-bing-h: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_paracompactSpace
+-- bridge-tree-bing-h: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BridgeProfiles.BingH.perfectlyNormalSpace
+-- bridge-tree-bing-h: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BridgeProfiles.BingH.t2Space
 -- bridge-tree-corkscrew: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
@@ -14472,6 +14501,27 @@ example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
 -- bridge-tree-deleted-plank-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.t2Space
+-- bridge-tree-omega-one-plus-one: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.biconnectedSpace
+-- bridge-tree-omega-one-plus-one: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.completelyNormalSpace
+-- bridge-tree-omega-one-plus-one: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.countablyMetacompactSpace
+-- bridge-tree-omega-one-plus-one: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.not_hasDispersionPoint
+-- bridge-tree-omega-one-plus-one: paracompact = true
+example : ParacompactSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.paracompactSpace
+-- bridge-tree-omega-one-plus-one: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.not_perfectlyNormalSpace
+-- bridge-tree-omega-one-plus-one: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.t2Space
 -- bridge-tree-ordinal: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
@@ -14508,6 +14558,9 @@ example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfil
 -- bridge-tree-plank: normal = true
 example : NormalSpace TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.normalSpace
+-- bridge-tree-plank: paracompact = true
+example : ParacompactSpace TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BridgeProfiles.Plank.paracompactSpace
 -- bridge-tree-plank: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.t2Space
@@ -14529,6 +14582,27 @@ example : NormalSpace TopologyByExample.BridgeProfiles.PlankBalogh :=
 -- bridge-tree-plank-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.PlankBalogh :=
     TopologyByExample.BridgeProfiles.PlankBalogh.t2Space
+-- bridge-tree-plank-ordinal: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.biconnectedSpace
+-- bridge-tree-plank-ordinal: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.PlankOrdinal) :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.not_completelyNormalSpace
+-- bridge-tree-plank-ordinal: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.countablyMetacompactSpace
+-- bridge-tree-plank-ordinal: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.PlankOrdinal) :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.not_hasDispersionPoint
+-- bridge-tree-plank-ordinal: normal = true
+example : NormalSpace TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.normalSpace
+-- bridge-tree-plank-ordinal: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.PlankOrdinal) :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.not_paracompactSpace
+-- bridge-tree-plank-ordinal: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.t2Space
 -- bridge-tree-point: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point :=
     TopologyByExample.BridgeProfiles.Point.biconnectedSpace
@@ -14538,6 +14612,9 @@ example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfil
 -- bridge-tree-point: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) :=
     TopologyByExample.BridgeProfiles.Point.not_metrizableSpace
+-- bridge-tree-point: paracompact = true
+example : ParacompactSpace TopologyByExample.BridgeProfiles.Point :=
+    TopologyByExample.BridgeProfiles.Point.paracompactSpace
 -- bridge-tree-point: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point :=
     TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
@@ -25208,6 +25285,12 @@ example : Nonempty TopologyByExample.BridgeProfiles.BaloghOnly :=
 -- Condition nontrivial of bridge-tree-balogh
 example : Nontrivial TopologyByExample.BridgeProfiles.BaloghOnly :=
     inferInstance
+-- Condition nonempty of bridge-tree-bing-h
+example : Nonempty TopologyByExample.BridgeProfiles.BingH :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-bing-h
+example : Nontrivial TopologyByExample.BridgeProfiles.BingH :=
+    inferInstance
 -- Condition nonempty of bridge-tree-corkscrew
 example : Nonempty TopologyByExample.BridgeProfiles.Corkscrew :=
     inferInstance
@@ -25244,6 +25327,12 @@ example : Nonempty TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
 -- Condition nontrivial of bridge-tree-deleted-plank-balogh
 example : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
     inferInstance
+-- Condition nonempty of bridge-tree-omega-one-plus-one
+example : Nonempty TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-omega-one-plus-one
+example : Nontrivial TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    inferInstance
 -- Condition nonempty of bridge-tree-ordinal
 example : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed :=
     inferInstance
@@ -25261,6 +25350,12 @@ example : Nonempty TopologyByExample.BridgeProfiles.PlankBalogh :=
     inferInstance
 -- Condition nontrivial of bridge-tree-plank-balogh
 example : Nontrivial TopologyByExample.BridgeProfiles.PlankBalogh :=
+    inferInstance
+-- Condition nonempty of bridge-tree-plank-ordinal
+example : Nonempty TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-plank-ordinal
+example : Nontrivial TopologyByExample.BridgeProfiles.PlankOrdinal :=
     inferInstance
 -- Condition nonempty of bridge-tree-point
 example : Nonempty TopologyByExample.BridgeProfiles.Point :=

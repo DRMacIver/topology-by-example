@@ -234,6 +234,35 @@ class SiteConfig:
     #: studies with at most this many properties embed every answer of the decide control; larger
     #: ones compute it in the browser (set to -1 to compute it everywhere, e.g. to test that mode)
     decide_lookup_max: int = DECIDE_LOOKUP_MAX
+    #: optional directory of compiled monograph PDFs (<id>.pdf) to publish under ``monographs/``
+    monographs_dir: Path | str | None = None
+    #: directory holding monograph source metadata (``monographs/*/monograph.yaml`` and ``wip/*/``);
+    #: ``"auto"`` uses ``repo_root / "monographs"`` when ``monographs_dir`` is set
+    monographs_source_dir: Path | str | None = "auto"
+
+
+@dataclass(frozen=True)
+class MonographEntry:
+    """Metadata and output path for a published or work-in-progress monograph PDF."""
+
+    id: str
+    series: str
+    status: str  # "series" or "wip"
+    volume: int | None
+    title: str
+    subtitle: str
+    version: str
+    date: str
+    slice: str | None
+    summary: str
+    pdf_src: Path
+    href: str
+
+    @property
+    def full_title(self) -> str:
+        if self.status == "series" and self.volume is not None:
+            return f"{self.series} {self.volume}: {self.title}"
+        return f"{self.series} WIP: {self.title}"
 
 
 @dataclass
@@ -437,6 +466,50 @@ class Site:
         self.full = c if config.drafts else publishable(c)
         self.out = out_dir.resolve()
         self.config = config
+        self.monographs: list[MonographEntry] = []
+        self.series_monographs: list[MonographEntry] = []
+        self.wip_monographs: list[MonographEntry] = []
+        self.monograph_by_slice: dict[str, MonographEntry] = {}
+        if config.monographs_dir is not None:
+            pdf_dir = Path(config.monographs_dir).resolve()
+            if not pdf_dir.is_dir():
+                raise SiteError(f"monographs PDF directory not found: {config.monographs_dir}")
+            src_dir_cfg = config.monographs_source_dir
+            if src_dir_cfg == "auto":
+                src_dir = repo_root.resolve() / "monographs"
+            else:
+                src_dir = Path(src_dir_cfg).resolve() if src_dir_cfg is not None else None
+            if src_dir is None or not src_dir.is_dir():
+                raise SiteError(f"monographs source directory not found: {src_dir_cfg}")
+            manifests = sorted(src_dir.glob("*/monograph.yaml")) + sorted((src_dir / "wip").glob("*/monograph.yaml"))
+            entries: list[MonographEntry] = []
+            for yml in manifests:
+                meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
+                mid = str(meta["id"])
+                pdf_src = pdf_dir / f"{mid}.pdf"
+                if not pdf_src.is_file():
+                    raise SiteError(f"compiled monograph PDF not found for {mid}: {pdf_src}")
+                entries.append(MonographEntry(
+                    id=mid,
+                    series=str(meta.get("series", "Topology by Example")),
+                    status=str(meta.get("status", "series")),
+                    volume=int(meta["volume"]) if meta.get("volume") is not None else None,
+                    title=str(meta["title"]),
+                    subtitle=str(meta.get("subtitle", "")),
+                    version=str(meta["version"]),
+                    date=str(meta["date"]),
+                    slice=str(meta["slice"]) if meta.get("slice") else None,
+                    summary=str(meta.get("summary", "")).strip(),
+                    pdf_src=pdf_src,
+                    href=f"monographs/{mid}.pdf",
+                ))
+            entries.sort(key=lambda e: (0 if e.status == "series" else 1, e.volume or 9999, e.id))
+            self.monographs = entries
+            self.series_monographs = [e for e in entries if e.status == "series"]
+            self.wip_monographs = [e for e in entries if e.status != "series"]
+            for e in entries:
+                if e.slice:
+                    self.monograph_by_slice[e.slice] = e
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -3784,6 +3857,11 @@ class Site:
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
         write_certificate_sources(self.lean_modules, out)
+        if self.monographs:
+            mono_out = out / "monographs"
+            mono_out.mkdir(parents=True, exist_ok=True)
+            for m in self.monographs:
+                shutil.copy2(m.pdf_src, out / m.href)
         return written
 
 
