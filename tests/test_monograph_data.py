@@ -21,6 +21,7 @@ from pathlib import Path
 import pytest
 
 from topology_by_example import REPO_ROOT
+from topology_by_example.monograph_bib import bib_keys as bib_keys_of, cited_keys
 from topology_by_example.yaml_load import safe_load_yaml
 
 MONOGRAPHS_DIR = REPO_ROOT / "monographs"
@@ -135,12 +136,12 @@ def test_monograph_labels_and_citations_complete():
         for bp in (gen_dir / "references.bib", mdir / "extra_refs.bib"):
             if bp.is_file():
                 bib_parts.append(bp.read_text(encoding="utf-8"))
-        bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", "\n".join(bib_parts)))
-        cited_keys: set[str] = set()
-        for match in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", all_text):
-            for key in match.split(","):
-                cited_keys.add(key.strip())
-        missing_cites = sorted(cited_keys - bib_keys)
+        bib_keys = bib_keys_of("\n".join(bib_parts))
+        cited = cited_keys([all_text])
+        missing_cites = sorted(cited - bib_keys)
+        # the generated bibliography holds exactly the cited entries of data/sources/index.yaml
+        gen_bib_keys = bib_keys_of((gen_dir / "references.bib").read_text(encoding="utf-8"))
+        assert gen_bib_keys <= cited, f"{meta['id']}: uncited entries in references.bib: {sorted(gen_bib_keys - cited)}"
         assert not missing_cites, f"{meta['id']}: undefined citation key(s): {missing_cites}"
 
 

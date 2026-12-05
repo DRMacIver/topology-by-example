@@ -19,6 +19,7 @@ ROOT = MONOGRAPH_DIR.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import evaluate, load_content, parse_expr
+from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 from topology_by_example.yaml_load import safe_load_yaml
 
@@ -323,8 +324,12 @@ def generate_meta() -> str:
     return "\n".join(lines) + "\n"
 
 
-def generate_bibtex() -> str:
-    data = safe_load_yaml((ROOT / "data/sources/index.yaml").read_text(encoding="utf-8"))
+def load_source_index() -> list[dict]:
+    return safe_load_yaml((ROOT / "data/sources/index.yaml").read_text(encoding="utf-8")) or []
+
+
+def generate_bibtex(data: list[dict]) -> str:
+    """BibTeX for the given entries of data/sources/index.yaml (those the monograph cites)."""
     lines = ["% Auto-generated from data/sources/index.yaml by monograph/generate.py\n"]
     for entry in data:
         eid = entry["id"]
@@ -951,9 +956,8 @@ def build_all() -> dict[str, str]:
     pure_thms, aux_thms = compute_irredundant_theorems(c, props, set(all_pats))
     known_labels = set(zfc_bases) | set(cond_bases)
 
-    return {
+    outputs = {
         "meta.tex": generate_meta(),
-        "references.bib": generate_bibtex(),
         "hasse_diagram.tex": generate_hasse_diagram(c, props, all_pats),
         "macro_regime_table.tex": generate_macro_regime_table(props, all_pats, zfc, cond_only),
         "metrizable_table.tex": generate_metrizable_table(props, all_pats, zfc, cond_only, cond_axioms, space_names, known_labels),
@@ -962,6 +966,9 @@ def build_all() -> dict[str, str]:
         "appendix_spaces.tex": generate_appendix_spaces(c, props, zfc_bases, cond_bases),
         "appendix_theorems.tex": generate_appendix_theorems(c, pure_thms, aux_thms),
     }
+    outputs["references.bib"] = generate_bibtex(cited_entries(
+        MONOGRAPH_DIR.name, MONOGRAPH_DIR, ROOT / "monographs" / "preamble.tex", outputs, load_source_index()))
+    return outputs
 
 
 def main():
@@ -969,7 +976,11 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify generated files are up to date")
     args = parser.parse_args()
 
-    outputs = build_all()
+    try:
+        outputs = build_all()
+    except BibliographyError as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
     if args.check:
         stale = []
         for name, expected in outputs.items():

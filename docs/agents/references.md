@@ -16,7 +16,8 @@ entries are unverified machine-extracted leads, so read the passage itself befor
 
 Files in `references/` (never modify, except the map below). Tracked files name each copy only by its source id,
 which is the project's bibliography (BibTeX) key: an id of `data/sources/index.yaml` or a key of a monograph's
-`extra_refs.bib`. The map from source id to local file is `references/SOURCES.json` (untracked, like all of
+`extra_refs.bib`. (A monograph's generated `references.bib` holds only the entries it cites, so adding a source to the
+index changes no monograph until one cites it.) The map from source id to local file is `references/SOURCES.json` (untracked, like all of
 `references/`; never copy its file names into tracked files); `uv run tools/reference_index.py path ID` prints the
 path of a source's copy. It was seeded from the earlier map `work/refs/FILES.md`, which is kept for history. "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
 `pdftotext -layout -f N -l N` if absent); where a cache has a `README.md`, it has the full page map, contents map and a
