@@ -59,6 +59,7 @@ public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
+public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -109,6 +110,8 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
+public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferAttachment
 public import TopologyByExample.Theorems.RayExtensions
@@ -130,6 +133,9 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteNormal
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.StationaryGraphTail
+public import TopologyByExample.Theorems.StationaryGraphTopology
+public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode

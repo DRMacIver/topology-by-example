@@ -34,10 +34,13 @@ public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaloghLayers
+public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCardinality
 public import TopologyByExample.Spaces.BingCoverObstructions
@@ -70,6 +73,8 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.ButterflySpace
+public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -90,6 +95,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
@@ -335,6 +341,7 @@ public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
+public import TopologyByExample.Spaces.MillerPowerBlowUps
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.MisraAllPairs
 public import TopologyByExample.Spaces.MisraAttachment
@@ -369,6 +376,7 @@ public import TopologyByExample.Spaces.MisraSparseStageMaps
 public import TopologyByExample.Spaces.MisraSparseTopology
 public import TopologyByExample.Spaces.MisraSparseUnbounded
 public import TopologyByExample.Spaces.MisraSubspace
+public import TopologyByExample.Spaces.MixedRay
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
@@ -541,6 +549,7 @@ public import TopologyByExample.Spaces.RudinStrata
 public import TopologyByExample.Spaces.RudinTopology
 public import TopologyByExample.Spaces.RudinTwoCoordinates
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
+public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
@@ -557,6 +566,8 @@ public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
 public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonTopology
+public import TopologyByExample.Spaces.SolomonVariant
+public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SolomonZeroDimension
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -564,6 +575,7 @@ public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
+public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
@@ -571,6 +583,8 @@ public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SuslinProperties
+public import TopologyByExample.Spaces.Swingle
+public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
@@ -643,8 +657,19 @@ public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BaireRealEmbedding
+public import TopologyByExample.Theorems.BaloghCatalogue
+public import TopologyByExample.Theorems.BaloghDiagonal
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BiconnectedBridge
+public import TopologyByExample.Theorems.BiconnectedBridgeCover
+public import TopologyByExample.Theorems.BiconnectedBridgeTransfers
+public import TopologyByExample.Theorems.BiconnectedBridgeTransfersAux
+public import TopologyByExample.Theorems.BiconnectedBridgeTransfersSeparation
+public import TopologyByExample.Theorems.BiconnectedBridgeTree
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeNonmetric
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeRegularity
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
@@ -664,7 +689,9 @@ public import TopologyByExample.Theorems.BrownMonotoneRadial
 public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
+public import TopologyByExample.Theorems.CHCommonPorts
 public import TopologyByExample.Theorems.CHPunctureNonnormal
+public import TopologyByExample.Theorems.CHScatteredPlane
 public import TopologyByExample.Theorems.CantorAvoidance
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorSupport
@@ -829,6 +856,7 @@ public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
+public import TopologyByExample.Theorems.CountableFrontierPlane
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableShrinkingRefinement
@@ -865,6 +893,8 @@ public import TopologyByExample.Theorems.DendriteTreeRepresentation
 public import TopologyByExample.Theorems.DendriteUniversality
 public import TopologyByExample.Theorems.Dendrites
 public import TopologyByExample.Theorems.DenseCompleteGDelta
+public import TopologyByExample.Theorems.DenseFilterData
+public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.DenseIntervalHomeomorphisms
 public import TopologyByExample.Theorems.DenseOpenRefinement
@@ -890,6 +920,7 @@ public import TopologyByExample.Theorems.DiscreteFiniteGroups
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DiscreteOpenPartition
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
+public import TopologyByExample.Theorems.DiscreteTraceExtensions
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
@@ -1163,6 +1194,9 @@ public import TopologyByExample.Theorems.PointedClopenBackAndForth
 public import TopologyByExample.Theorems.PointedClopenCorrespondence
 public import TopologyByExample.Theorems.PointedClopenExtension
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
+public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PortAdjunctionSeparation
+public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
@@ -1193,6 +1227,7 @@ public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.PunctureComponents
 public import TopologyByExample.Theorems.PunctureTransfers
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
+public import TopologyByExample.Theorems.RadialGraph
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
@@ -1226,7 +1261,9 @@ public import TopologyByExample.Theorems.ScaleImageControl
 public import TopologyByExample.Theorems.ScaleNonSigmaCompact
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScaleTails
+public import TopologyByExample.Theorems.ScatteredDoubleGraph
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredMetricRefinement
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
@@ -1275,6 +1312,7 @@ public import TopologyByExample.Theorems.SlitCompletionContinuity
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SmallSelection
+public import TopologyByExample.Theorems.SolomonVariantLevels
 public import TopologyByExample.Theorems.SorgenfreyBoxes
 public import TopologyByExample.Theorems.SorgenfreyMixedInterior
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
@@ -1287,6 +1325,10 @@ public import TopologyByExample.Theorems.SplitInverseSequenceDensity
 public import TopologyByExample.Theorems.SplitInverseSequences
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StationaryGraphFrame
+public import TopologyByExample.Theorems.StationaryGraphTail
+public import TopologyByExample.Theorems.StationaryGraphTopology
+public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechButterflyRecursion
 public import TopologyByExample.Theorems.StoneCechButterflyStep
@@ -1313,6 +1355,7 @@ public import TopologyByExample.Theorems.SupportEnumeration
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.SuslinTreeOrder
+public import TopologyByExample.Theorems.SwingleComposants
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TaggedCantor
@@ -2658,6 +2701,12 @@ noncomputable example : TopologicalSpace TopologyByExample.AttachedDispersionFan
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
+-- balogh-arc-space
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Arcs := inferInstance
+-- balogh-bernstein-space
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Bernstein := inferInstance
+-- balogh-dowker
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Space := inferInstance
 -- bernstein-connected-set
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinPlane.carrier := inferInstance
 -- bernstein-niemytzki-corkscrew
@@ -2666,6 +2715,28 @@ noncomputable example : TopologicalSpace TopologyByExample.BernsteinNiemytzkiCor
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
 -- bing-example-h
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleH.Space := inferInstance
+-- bridge-tree-balogh
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BaloghOnly := inferInstance
+-- bridge-tree-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Corkscrew := inferInstance
+-- bridge-tree-corkscrew-balogh
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.CorkscrewBalogh := inferInstance
+-- bridge-tree-deleted-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew := inferInstance
+-- bridge-tree-deleted-corkscrew-balogh
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh := inferInstance
+-- bridge-tree-deleted-plank
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
+-- bridge-tree-deleted-plank-balogh
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh := inferInstance
+-- bridge-tree-ordinal
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := inferInstance
+-- bridge-tree-plank
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Plank := inferInstance
+-- bridge-tree-plank-balogh
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.PlankBalogh := inferInstance
+-- bridge-tree-point
+noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Point := inferInstance
 -- bucket-handle
 noncomputable example : TopologicalSpace TopologyByExample.BucketHandle.Space := inferInstance
 -- butterfly-space
@@ -2708,6 +2779,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmega
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteWithDiscreteTail := inferInstance
 -- cohen-modified-plank
 noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
+-- collapsed-bernstein-set
+noncomputable example : TopologicalSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
 -- collapsed-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- comb-space
@@ -2808,6 +2881,10 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := 
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := inferInstance
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
+-- double-solomon
+noncomputable example : TopologicalSpace TopologyByExample.ScatteredDoubleSolomon.Space := inferInstance
+-- double-solomon-repeated-isolated-levels
+noncomputable example : TopologicalSpace TopologyByExample.SolomonVariantDouble.Space := inferInstance
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
@@ -2970,6 +3047,8 @@ noncomputable example : TopologicalSpace TopologyByExample.KhalimskyLine := infe
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOne := inferInstance
 -- kirch-space
 noncomputable example : TopologicalSpace TopologyByExample.KirchSpace := inferInstance
+-- knaster-balogh-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.Balogh.Bouquet := inferInstance
 -- knaster-deleted-corkscrew-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterDeletedCorkscrewBouquet := inferInstance
 -- knaster-deleted-plank-bouquet
@@ -3022,6 +3101,12 @@ noncomputable example : TopologicalSpace (TopologyByExample.LongRay × TopologyB
 noncomputable example : TopologicalSpace TopologyByExample.MADPsiSpace := inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance
+-- metric-port-bouquet-balogh
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) := inferInstance
+-- metric-port-bouquet-balogh-cube
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) := inferInstance
+-- metric-port-bouquet-ordinal
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) := inferInstance
 -- michael-bing-subspace
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael := inferInstance
 -- michael-line
@@ -3060,6 +3145,12 @@ noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinato
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.T1NonLocallyConnectedBiconnected.MillerNyikosTwoLimitBlowUp required_pos_diamond) := inferInstance
 -- miller-nyikos-urysohn-blowup
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.MillerNyikosUrysohnBlowUp required_pos_diamond) := inferInstance
+-- miller-power-corkscrew-blowup
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) := inferInstance
+-- miller-power-deleted-corkscrew-blowup
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) := inferInstance
+-- miller-power-sorgenfrey-blowup
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) := inferInstance
 -- miller-rational-niemytzki-corkscrew-attachment
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerRatNiemytzki required_pos_ch) := inferInstance
 -- miller-scott-arens-attachment
@@ -3074,6 +3165,8 @@ noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInsta
 noncomputable example : TopologicalSpace TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
 -- misra-subspace
 noncomputable example : TopologicalSpace TopologyByExample.MisraSubspace := inferInstance
+-- mixed-ray
+noncomputable example : TopologicalSpace TopologyByExample.MixedRay := inferInstance
 -- modified-fort
 noncomputable example : TopologicalSpace (TopologyByExample.ModifiedFort ℝ) := inferInstance
 -- modified-telophase
@@ -3278,6 +3371,10 @@ noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneDoub
 noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneInterval := inferInstance
 -- scattered-omega-one-nat-tail
 noncomputable example : TopologicalSpace TopologyByExample.ScatteredOmegaOneNatTail := inferInstance
+-- scattered-plane-line-quotient
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Single required_pos_ch) := inferInstance
+-- scattered-plane-two-line-quotient
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Double required_pos_ch) := inferInstance
 -- scott-arens-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.ScottArensBernsteinSpace := inferInstance
 -- scott-arens-square
@@ -3294,6 +3391,8 @@ noncomputable example : TopologicalSpace (Prop × Prop) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.SimplifiedArensSquare := inferInstance
 -- single-ultrafilter
 noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
+-- solomon-repeated-isolated-levels
+noncomputable example : TopologicalSpace TopologyByExample.SolomonVariant.Space := inferInstance
 -- solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
 -- sorgenfrey-line
@@ -3308,6 +3407,10 @@ noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ 
 noncomputable example : TopologicalSpace TopologyByExample.SplitOriginHewittBernsteinTPD.Space := inferInstance
 -- split-origin-hewitt-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.SplitOriginHewittCorkscrew.Space := inferInstance
+-- stationary-graph-double-quotient
+noncomputable example : TopologicalSpace TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+-- stationary-graph-single-quotient
+noncomputable example : TopologicalSpace TopologyByExample.StationaryGraph.SpaceTS := inferInstance
 -- stone-cech-naturals
 noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 -- stone-cech-remainder
@@ -3320,6 +3423,18 @@ noncomputable example : TopologicalSpace TopologyByExample.StrongUltrafilter := 
 noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) := inferInstance
 -- suslin-line
 noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) := inferInstance
+-- swingle-arens-global
+noncomputable example : TopologicalSpace TopologyByExample.SwingleArensGlobal := inferInstance
+-- swingle-arens-local
+noncomputable example : TopologicalSpace TopologyByExample.SwingleArensLocal := inferInstance
+-- swingle-power-global
+noncomputable example : TopologicalSpace TopologyByExample.SwinglePowerGlobal := inferInstance
+-- swingle-power-local
+noncomputable example : TopologicalSpace TopologyByExample.SwinglePowerLocal := inferInstance
+-- swingle-scott-global
+noncomputable example : TopologicalSpace TopologyByExample.SwingleScottGlobal := inferInstance
+-- swingle-scott-local
+noncomputable example : TopologicalSpace TopologyByExample.SwingleScottLocal := inferInstance
 -- tangora-connected-space
 noncomputable example : TopologicalSpace TopologyByExample.Tangora := inferInstance
 -- telophase
@@ -13570,6 +13685,54 @@ example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → 
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
+-- balogh-arc-space: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-arc-space: connected = true
+example : PreconnectedSpace TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-arc-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Arcs) :=
+    TopologyByExample.Balogh.not_countablyMetacompactArcs
+-- balogh-arc-space: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-arc-space: t2 = true
+example : T2Space TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- balogh-bernstein-space: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: connected = true
+example : PreconnectedSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Bernstein) :=
+    TopologyByExample.Balogh.not_countablyMetacompactBernstein
+-- balogh-bernstein-space: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: t2 = true
+example : T2Space TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-bernstein-space: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- balogh-dowker: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Space :=
+    inferInstance
+-- balogh-dowker: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) :=
+    TopologyByExample.Balogh.not_countablyMetacompactSpace
+-- balogh-dowker: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.Balogh.Space :=
+    inferInstance
+-- balogh-dowker: t2 = true
+example : T2Space TopologyByExample.Balogh.Space :=
+    inferInstance
+-- balogh-dowker: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.Balogh.Space :=
+    inferInstance
 -- bernstein-connected-set: cardinality-c = true
 example : Cardinal.mk TopologyByExample.BernsteinPlane.carrier = Cardinal.continuum :=
     TopologyByExample.BernsteinPlane.cardinal_carrier
@@ -13681,6 +13844,210 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleH.Space 
 -- bing-example-h: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.BingExampleH.Space :=
     inferInstance
+-- bridge-tree-balogh: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.biconnectedSpace
+-- bridge-tree-balogh: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.completelyNormalSpace
+-- bridge-tree-balogh: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.not_countablyMetacompactSpace
+-- bridge-tree-balogh: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BaloghOnly) :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.not_hasDispersionPoint
+-- bridge-tree-balogh: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.t2Space
+-- bridge-tree-corkscrew: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
+-- bridge-tree-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BridgeProfiles.Corkscrew.countablyMetacompactSpace
+-- bridge-tree-corkscrew: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
+-- bridge-tree-corkscrew: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_hasDispersionPoint
+-- bridge-tree-corkscrew: regular = true
+example : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BridgeProfiles.Corkscrew.regularSpace
+-- bridge-tree-corkscrew: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_stronglyConnectedSpace
+-- bridge-tree-corkscrew: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BridgeProfiles.Corkscrew.t2Space
+-- bridge-tree-corkscrew-balogh: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.biconnectedSpace
+-- bridge-tree-corkscrew-balogh: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.CorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.not_countablyMetacompactSpace
+-- bridge-tree-corkscrew-balogh: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.CorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.not_functionallyHausdorffSpace
+-- bridge-tree-corkscrew-balogh: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.CorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.not_hasDispersionPoint
+-- bridge-tree-corkscrew-balogh: regular = true
+example : RegularSpace TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.regularSpace
+-- bridge-tree-corkscrew-balogh: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.CorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.not_stronglyConnectedSpace
+-- bridge-tree-corkscrew-balogh: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.CorkscrewBalogh.t2Space
+-- bridge-tree-deleted-corkscrew: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.biconnectedSpace
+-- bridge-tree-deleted-corkscrew: completely-regular = false
+example : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.not_completelyRegularSpace
+-- bridge-tree-deleted-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.countablyMetacompactSpace
+-- bridge-tree-deleted-corkscrew: functionally-hausdorff = true
+example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.functionallyHausdorffSpace
+-- bridge-tree-deleted-corkscrew: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.not_hasDispersionPoint
+-- bridge-tree-deleted-corkscrew: regular = true
+example : RegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.regularSpace
+-- bridge-tree-deleted-corkscrew: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.t2Space
+-- bridge-tree-deleted-corkscrew-balogh: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.biconnectedSpace
+-- bridge-tree-deleted-corkscrew-balogh: completely-regular = false
+example : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.not_completelyRegularSpace
+-- bridge-tree-deleted-corkscrew-balogh: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.not_countablyMetacompactSpace
+-- bridge-tree-deleted-corkscrew-balogh: functionally-hausdorff = true
+example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.functionallyHausdorffSpace
+-- bridge-tree-deleted-corkscrew-balogh: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.not_hasDispersionPoint
+-- bridge-tree-deleted-corkscrew-balogh: regular = true
+example : RegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.regularSpace
+-- bridge-tree-deleted-corkscrew-balogh: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.t2Space
+-- bridge-tree-deleted-plank: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.biconnectedSpace
+-- bridge-tree-deleted-plank: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.completelyRegularSpace
+-- bridge-tree-deleted-plank: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.countablyMetacompactSpace
+-- bridge-tree-deleted-plank: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.not_hasDispersionPoint
+-- bridge-tree-deleted-plank: normal = false
+example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.not_normalSpace
+-- bridge-tree-deleted-plank: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.DeletedPlank :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.t2Space
+-- bridge-tree-deleted-plank-balogh: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.biconnectedSpace
+-- bridge-tree-deleted-plank-balogh: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.completelyRegularSpace
+-- bridge-tree-deleted-plank-balogh: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_countablyMetacompactSpace
+-- bridge-tree-deleted-plank-balogh: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_hasDispersionPoint
+-- bridge-tree-deleted-plank-balogh: normal = false
+example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_normalSpace
+-- bridge-tree-deleted-plank-balogh: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.t2Space
+-- bridge-tree-ordinal: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
+-- bridge-tree-ordinal: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.completelyNormalSpace
+-- bridge-tree-ordinal: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
+-- bridge-tree-ordinal: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_hasDispersionPoint
+-- bridge-tree-ordinal: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_perfectlyNormalSpace
+-- bridge-tree-ordinal: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.t2Space
+-- bridge-tree-plank: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BridgeProfiles.Plank.biconnectedSpace
+-- bridge-tree-plank: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_completelyNormalSpace
+-- bridge-tree-plank: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BridgeProfiles.Plank.countablyMetacompactSpace
+-- bridge-tree-plank: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_hasDispersionPoint
+-- bridge-tree-plank: normal = true
+example : NormalSpace TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BridgeProfiles.Plank.normalSpace
+-- bridge-tree-plank: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BridgeProfiles.Plank.t2Space
+-- bridge-tree-plank-balogh: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.PlankBalogh :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.biconnectedSpace
+-- bridge-tree-plank-balogh: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.PlankBalogh) :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.not_completelyNormalSpace
+-- bridge-tree-plank-balogh: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.PlankBalogh) :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.not_countablyMetacompactSpace
+-- bridge-tree-plank-balogh: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.PlankBalogh) :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.not_hasDispersionPoint
+-- bridge-tree-plank-balogh: normal = true
+example : NormalSpace TopologyByExample.BridgeProfiles.PlankBalogh :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.normalSpace
+-- bridge-tree-plank-balogh: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.PlankBalogh :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.t2Space
+-- bridge-tree-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point :=
+    TopologyByExample.BridgeProfiles.Point.biconnectedSpace
+-- bridge-tree-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_hasDispersionPoint
+-- bridge-tree-point: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_metrizableSpace
+-- bridge-tree-point: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point :=
+    TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
+-- bridge-tree-point: t2 = true
+example : T2Space TopologyByExample.BridgeProfiles.Point :=
+    TopologyByExample.BridgeProfiles.Point.t2Space
 -- bucket-handle: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.BucketHandle.Space) :=
     TopologyByExample.BucketHandle.not_biconnected
@@ -14019,6 +14386,24 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
     TopologyByExample.CohenModifiedPlank.not_weaklyLocallyCompactSpace
 -- cohen-modified-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.CohenModifiedPlank :=
+    inferInstance
+-- collapsed-bernstein-set: connected = true
+example : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CollapsedBernstein.Space) :=
+    TopologyByExample.CollapsedBernstein.not_metrizableSpace
+-- collapsed-bernstein-set: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: t1 = true
+example : T1Space TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
+-- collapsed-bernstein-set: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
 -- collapsed-erdos-dispersion-space: baire = true
 example : BaireSpace TopologyByExample.CollapsedErdosInfinity :=
@@ -14959,6 +15344,39 @@ example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
 -- double-pointed-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+-- double-solomon: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- double-solomon: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ScatteredDoubleSolomon.Space) :=
+    TopologyByExample.ScatteredDoubleSolomon.not_countablyMetacompactSpace
+-- double-solomon: normal = false
+example : ¬(NormalSpace TopologyByExample.ScatteredDoubleSolomon.Space) :=
+    TopologyByExample.ScatteredDoubleSolomon.not_normalSpace
+-- double-solomon: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- double-solomon: t2 = true
+example : T2Space TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- double-solomon: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.ScatteredDoubleSolomon.Space) :=
+    TopologyByExample.ScatteredDoubleSolomon.not_totallySeparatedSpace
+-- double-solomon-repeated-isolated-levels: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space :=
+    inferInstance
+-- double-solomon-repeated-isolated-levels: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space :=
+    TopologyByExample.SolomonVariantDouble.countablyMetacompactSpace
+-- double-solomon-repeated-isolated-levels: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space :=
+    TopologyByExample.SolomonVariantDouble.scatteredSpace
+-- double-solomon-repeated-isolated-levels: t2 = true
+example : T2Space TopologyByExample.SolomonVariantDouble.Space :=
+    inferInstance
+-- double-solomon-repeated-isolated-levels: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.SolomonVariantDouble.Space) :=
+    TopologyByExample.SolomonVariantDouble.not_totallySeparatedSpace
 -- doubled-discrete-reals: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
     TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
@@ -16504,6 +16922,18 @@ example : T2Space TopologyByExample.KirchSpace :=
 -- kirch-space: urysohn = false
 example : ¬(T25Space TopologyByExample.KirchSpace) :=
     TopologyByExample.KirchSpace.not_t25Space
+-- knaster-balogh-bouquet: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.Balogh.Bouquet :=
+    inferInstance
+-- knaster-balogh-bouquet: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Bouquet) :=
+    TopologyByExample.Balogh.not_countablyMetacompactBouquet
+-- knaster-balogh-bouquet: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.Balogh.Bouquet :=
+    inferInstance
+-- knaster-balogh-bouquet: t2 = true
+example : T2Space TopologyByExample.Balogh.Bouquet :=
+    inferInstance
 -- knaster-deleted-corkscrew-bouquet: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.not_completelyRegularSpace
@@ -16957,6 +17387,57 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.MetricFan :=
 -- metric-fan: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MetricFan) :=
     TopologyByExample.MetricFan.not_weaklyLocallyCompactSpace
+-- metric-port-bouquet-balogh: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.biconnectedSpace required_pos_ch
+-- metric-port-bouquet-balogh: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.completelyNormalSpace required_pos_ch
+-- metric-port-bouquet-balogh: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghOnly.not_countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-balogh: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghOnly.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-balogh: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.t2Space required_pos_ch
+-- metric-port-bouquet-balogh-cube: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.biconnectedSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghCube.not_completelyNormalSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghCube.not_countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.BaloghCube required_pos_ch)) :=
+    TopologyByExample.CHBouquet.BaloghCube.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-balogh-cube: normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : NormalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.normalSpace required_pos_ch
+-- metric-port-bouquet-balogh-cube: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.t2Space required_pos_ch
+-- metric-port-bouquet-ordinal: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.biconnectedSpace required_pos_ch
+-- metric-port-bouquet-ordinal: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.completelyNormalSpace required_pos_ch
+-- metric-port-bouquet-ordinal: countably-metacompact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-ordinal: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-ordinal: perfectly-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_perfectlyNormalSpace required_pos_ch
+-- metric-port-bouquet-ordinal: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.t2Space required_pos_ch
 -- michael-bing-subspace: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.BingExampleG.Michael ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.BingExampleG.michael_cardinality_atMost
@@ -17329,6 +17810,66 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- miller-nyikos-urysohn-blowup: urysohn = true
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T25Space (TopologyByExample.MillerNyikosUrysohnBlowUp required_pos_diamond) :=
     TopologyByExample.MillerNyikosUrysohnBlowUp.t25Space required_pos_diamond
+-- miller-power-corkscrew-blowup: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.biconnectedSpace required_pos_ch
+-- miller-power-corkscrew-blowup: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.not_countablyMetacompactSpace required_pos_ch
+-- miller-power-corkscrew-blowup: functionally-hausdorff = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.not_functionallyHausdorffSpace required_pos_ch
+-- miller-power-corkscrew-blowup: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.not_hasDispersionPoint required_pos_ch
+-- miller-power-corkscrew-blowup: regular = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.regularSpace required_pos_ch
+-- miller-power-corkscrew-blowup: strongly-connected = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.not_stronglyConnectedSpace required_pos_ch
+-- miller-power-corkscrew-blowup: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.t2Space required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.biconnectedSpace required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: completely-regular = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.not_completelyRegularSpace required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.not_countablyMetacompactSpace required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: functionally-hausdorff = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.functionallyHausdorffSpace required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.not_hasDispersionPoint required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: regular = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.regularSpace required_pos_ch
+-- miller-power-deleted-corkscrew-blowup: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.t2Space required_pos_ch
+-- miller-power-sorgenfrey-blowup: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.biconnectedSpace required_pos_ch
+-- miller-power-sorgenfrey-blowup: completely-regular = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyRegularSpace (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.completelyRegularSpace required_pos_ch
+-- miller-power-sorgenfrey-blowup: countably-metacompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.not_countablyMetacompactSpace required_pos_ch
+-- miller-power-sorgenfrey-blowup: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.not_hasDispersionPoint required_pos_ch
+-- miller-power-sorgenfrey-blowup: normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(NormalSpace (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch)) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.not_normalSpace required_pos_ch
+-- miller-power-sorgenfrey-blowup: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.t2Space required_pos_ch
 -- miller-rational-niemytzki-corkscrew-attachment: biconnected = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.MillerRatNiemytzki required_pos_ch) :=
     TopologyByExample.S2MillerRefinements.MillerRatNiemytzki.biconnectedSpace required_pos_ch
@@ -17521,6 +18062,27 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.MisraSubspace)
 -- misra-subspace: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.MisraSubspace :=
     inferInstance
+-- mixed-ray: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.MixedRay) :=
+    TopologyByExample.MixedRay.not_countablyMetacompactSpace
+-- mixed-ray: has-closed-point = true
+example : TopologyByExample.HasClosedPoint TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: t0 = true
+example : T0Space TopologyByExample.MixedRay :=
+    inferInstance
+-- mixed-ray: t1 = false
+example : ¬(T1Space TopologyByExample.MixedRay) :=
+    TopologyByExample.MixedRay.not_t1Space
 -- modified-fort: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.ModifiedFort ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.sum_bool Cardinal.mk_real
@@ -19296,6 +19858,33 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneNa
 -- scattered-omega-one-nat-tail: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
     TopologyByExample.ScatteredOmegaOneNatTail.not_stronglyConnectedSpace
+-- scattered-plane-line-quotient: perfectly-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: totally-separated = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TotallySeparatedSpace (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- scattered-plane-line-quotient: zero-dimensional = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace (TopologyByExample.CHScattered.Single required_pos_ch)) :=
+    TopologyByExample.CHScattered.Single.not_zeroDimensionalSpace required_pos_ch
+-- scattered-plane-two-line-quotient: perfectly-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scattered-plane-two-line-quotient: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scattered-plane-two-line-quotient: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scattered-plane-two-line-quotient: totally-separated = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (TopologyByExample.CHScattered.Double required_pos_ch)) :=
+    TopologyByExample.CHScattered.Double.not_totallySeparatedSpace required_pos_ch
 -- scott-arens-bernstein-space: connected = true
 example : PreconnectedSpace TopologyByExample.ScottArensBernsteinSpace :=
     inferInstance
@@ -19458,6 +20047,24 @@ example : TotallySeparatedSpace (TopologyByExample.SingleUltrafilter (Filter.hyp
 -- single-ultrafilter: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
     TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter
+-- solomon-repeated-isolated-levels: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.completelyRegularSpace
+-- solomon-repeated-isolated-levels: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.countablyMetacompactSpace
+-- solomon-repeated-isolated-levels: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.scatteredSpace
+-- solomon-repeated-isolated-levels: t2 = true
+example : T2Space TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.t2Space
+-- solomon-repeated-isolated-levels: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.SolomonVariant.Space :=
+    TopologyByExample.SolomonVariant.totallySeparatedSpace
+-- solomon-repeated-isolated-levels: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.SolomonVariant.Space) :=
+    TopologyByExample.SolomonVariant.not_zeroDimensionalSpace
 -- solomon-scattered: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.SolomonScattered :=
     TopologyByExample.SolomonScattered.completelyRegularSpace
@@ -19590,6 +20197,39 @@ example : T2Space TopologyByExample.SplitOriginHewittCorkscrew.Space :=
 -- split-origin-hewitt-corkscrew: urysohn = false
 example : ¬(T25Space TopologyByExample.SplitOriginHewittCorkscrew.Space) :=
     TopologyByExample.SplitOriginHewittCorkscrew.not_urysohnSpace
+-- stationary-graph-double-quotient: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- stationary-graph-double-quotient: normal = true
+example : NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- stationary-graph-double-quotient: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- stationary-graph-double-quotient: t2 = true
+example : T2Space TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- stationary-graph-double-quotient: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceNotTS) :=
+    TopologyByExample.StationaryGraph.SpaceNotTS.not_totallySeparatedSpace
+-- stationary-graph-single-quotient: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
+-- stationary-graph-single-quotient: normal = true
+example : NormalSpace TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
+-- stationary-graph-single-quotient: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
+-- stationary-graph-single-quotient: t2 = true
+example : T2Space TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
+-- stationary-graph-single-quotient: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
+-- stationary-graph-single-quotient: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.StationaryGraph.SpaceTS) :=
+    TopologyByExample.StationaryGraph.SpaceTS.not_zeroDimensionalSpace
 -- stone-cech-naturals: cardinality-c = false
 example : ¬(Cardinal.mk (Ultrafilter ℕ) = Cardinal.continuum) :=
     TopologyByExample.UltrafilterCardinalities.stoneCech_not_continuum
@@ -19767,6 +20407,114 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- suslin-line: weakly-locally-compact = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
+-- swingle-arens-global: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensGlobal :=
+    TopologyByExample.SwingleArensGlobal.biconnectedSpace
+-- swingle-arens-global: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensGlobal :=
+    TopologyByExample.SwingleArensGlobal.countablyMetacompactSpace
+-- swingle-arens-global: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensGlobal) :=
+    TopologyByExample.SwingleArensGlobal.not_hasDispersionPoint
+-- swingle-arens-global: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensGlobal) :=
+    TopologyByExample.SwingleArensGlobal.not_stronglyConnectedSpace
+-- swingle-arens-global: t2 = true
+example : T2Space TopologyByExample.SwingleArensGlobal :=
+    TopologyByExample.SwingleArensGlobal.t2Space
+-- swingle-arens-global: urysohn = false
+example : ¬(T25Space TopologyByExample.SwingleArensGlobal) :=
+    TopologyByExample.SwingleArensGlobal.not_t25Space
+-- swingle-arens-local: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleArensLocal :=
+    TopologyByExample.SwingleArensLocal.biconnectedSpace
+-- swingle-arens-local: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleArensLocal) :=
+    TopologyByExample.SwingleArensLocal.not_countablyMetacompactSpace
+-- swingle-arens-local: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleArensLocal) :=
+    TopologyByExample.SwingleArensLocal.not_hasDispersionPoint
+-- swingle-arens-local: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleArensLocal) :=
+    TopologyByExample.SwingleArensLocal.not_stronglyConnectedSpace
+-- swingle-arens-local: t2 = true
+example : T2Space TopologyByExample.SwingleArensLocal :=
+    TopologyByExample.SwingleArensLocal.t2Space
+-- swingle-arens-local: urysohn = false
+example : ¬(T25Space TopologyByExample.SwingleArensLocal) :=
+    TopologyByExample.SwingleArensLocal.not_t25Space
+-- swingle-power-global: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SwinglePowerGlobal :=
+    TopologyByExample.SwinglePowerGlobal.biconnectedSpace
+-- swingle-power-global: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwinglePowerGlobal :=
+    TopologyByExample.SwinglePowerGlobal.countablyMetacompactSpace
+-- swingle-power-global: functionally-hausdorff = true
+example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwinglePowerGlobal :=
+    TopologyByExample.SwinglePowerGlobal.functionallyHausdorffSpace
+-- swingle-power-global: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwinglePowerGlobal) :=
+    TopologyByExample.SwinglePowerGlobal.not_hasDispersionPoint
+-- swingle-power-global: regular = false
+example : ¬(RegularSpace TopologyByExample.SwinglePowerGlobal) :=
+    TopologyByExample.SwinglePowerGlobal.not_regularSpace
+-- swingle-power-local: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SwinglePowerLocal :=
+    TopologyByExample.SwinglePowerLocal.biconnectedSpace
+-- swingle-power-local: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwinglePowerLocal) :=
+    TopologyByExample.SwinglePowerLocal.not_countablyMetacompactSpace
+-- swingle-power-local: functionally-hausdorff = true
+example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwinglePowerLocal :=
+    TopologyByExample.SwinglePowerLocal.functionallyHausdorffSpace
+-- swingle-power-local: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwinglePowerLocal) :=
+    TopologyByExample.SwinglePowerLocal.not_hasDispersionPoint
+-- swingle-power-local: regular = false
+example : ¬(RegularSpace TopologyByExample.SwinglePowerLocal) :=
+    TopologyByExample.SwinglePowerLocal.not_regularSpace
+-- swingle-scott-global: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottGlobal :=
+    TopologyByExample.SwingleScottGlobal.biconnectedSpace
+-- swingle-scott-global: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleScottGlobal :=
+    TopologyByExample.SwingleScottGlobal.countablyMetacompactSpace
+-- swingle-scott-global: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottGlobal) :=
+    TopologyByExample.SwingleScottGlobal.not_functionallyHausdorffSpace
+-- swingle-scott-global: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottGlobal) :=
+    TopologyByExample.SwingleScottGlobal.not_hasDispersionPoint
+-- swingle-scott-global: regular = false
+example : ¬(RegularSpace TopologyByExample.SwingleScottGlobal) :=
+    TopologyByExample.SwingleScottGlobal.not_regularSpace
+-- swingle-scott-global: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottGlobal) :=
+    TopologyByExample.SwingleScottGlobal.not_stronglyConnectedSpace
+-- swingle-scott-global: urysohn = true
+example : T25Space TopologyByExample.SwingleScottGlobal :=
+    TopologyByExample.SwingleScottGlobal.t25Space
+-- swingle-scott-local: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SwingleScottLocal :=
+    TopologyByExample.SwingleScottLocal.biconnectedSpace
+-- swingle-scott-local: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SwingleScottLocal) :=
+    TopologyByExample.SwingleScottLocal.not_countablyMetacompactSpace
+-- swingle-scott-local: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SwingleScottLocal) :=
+    TopologyByExample.SwingleScottLocal.not_functionallyHausdorffSpace
+-- swingle-scott-local: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SwingleScottLocal) :=
+    TopologyByExample.SwingleScottLocal.not_hasDispersionPoint
+-- swingle-scott-local: regular = false
+example : ¬(RegularSpace TopologyByExample.SwingleScottLocal) :=
+    TopologyByExample.SwingleScottLocal.not_regularSpace
+-- swingle-scott-local: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SwingleScottLocal) :=
+    TopologyByExample.SwingleScottLocal.not_stronglyConnectedSpace
+-- swingle-scott-local: urysohn = true
+example : T25Space TopologyByExample.SwingleScottLocal :=
+    TopologyByExample.SwingleScottLocal.t25Space
 -- tangora-connected-space: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Tangora) :=
     TopologyByExample.Tangora.not_biconnectedSpace
@@ -22731,6 +23479,24 @@ example : Nonempty (ℕ → WithDiscreteTopology ℝ) :=
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
     inferInstance
+-- Condition nonempty of balogh-arc-space
+example : Nonempty TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- Condition nontrivial of balogh-arc-space
+example : Nontrivial TopologyByExample.Balogh.Arcs :=
+    inferInstance
+-- Condition nonempty of balogh-bernstein-space
+example : Nonempty TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- Condition nontrivial of balogh-bernstein-space
+example : Nontrivial TopologyByExample.Balogh.Bernstein :=
+    inferInstance
+-- Condition nonempty of balogh-dowker
+example : Nonempty TopologyByExample.Balogh.Space :=
+    inferInstance
+-- Condition nontrivial of balogh-dowker
+example : Nontrivial TopologyByExample.Balogh.Space :=
+    inferInstance
 -- Condition nonempty of bernstein-connected-set
 example : Nonempty TopologyByExample.BernsteinPlane.carrier :=
     inferInstance
@@ -22751,6 +23517,72 @@ example : Nonempty TopologyByExample.BingExampleH.Space :=
     inferInstance
 -- Condition nontrivial of bing-example-h
 example : Nontrivial TopologyByExample.BingExampleH.Space :=
+    inferInstance
+-- Condition nonempty of bridge-tree-balogh
+example : Nonempty TopologyByExample.BridgeProfiles.BaloghOnly :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-balogh
+example : Nontrivial TopologyByExample.BridgeProfiles.BaloghOnly :=
+    inferInstance
+-- Condition nonempty of bridge-tree-corkscrew
+example : Nonempty TopologyByExample.BridgeProfiles.Corkscrew :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-corkscrew
+example : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew :=
+    inferInstance
+-- Condition nonempty of bridge-tree-corkscrew-balogh
+example : Nonempty TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-corkscrew-balogh
+example : Nontrivial TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
+    inferInstance
+-- Condition nonempty of bridge-tree-deleted-corkscrew
+example : Nonempty TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-deleted-corkscrew
+example : Nontrivial TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    inferInstance
+-- Condition nonempty of bridge-tree-deleted-corkscrew-balogh
+example : Nonempty TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-deleted-corkscrew-balogh
+example : Nontrivial TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    inferInstance
+-- Condition nonempty of bridge-tree-deleted-plank
+example : Nonempty TopologyByExample.BridgeProfiles.DeletedPlank :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-deleted-plank
+example : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank :=
+    inferInstance
+-- Condition nonempty of bridge-tree-deleted-plank-balogh
+example : Nonempty TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-deleted-plank-balogh
+example : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    inferInstance
+-- Condition nonempty of bridge-tree-ordinal
+example : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-ordinal
+example : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    inferInstance
+-- Condition nonempty of bridge-tree-plank
+example : Nonempty TopologyByExample.BridgeProfiles.Plank :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-plank
+example : Nontrivial TopologyByExample.BridgeProfiles.Plank :=
+    inferInstance
+-- Condition nonempty of bridge-tree-plank-balogh
+example : Nonempty TopologyByExample.BridgeProfiles.PlankBalogh :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-plank-balogh
+example : Nontrivial TopologyByExample.BridgeProfiles.PlankBalogh :=
+    inferInstance
+-- Condition nonempty of bridge-tree-point
+example : Nonempty TopologyByExample.BridgeProfiles.Point :=
+    inferInstance
+-- Condition nontrivial of bridge-tree-point
+example : Nontrivial TopologyByExample.BridgeProfiles.Point :=
     inferInstance
 -- Condition nonempty of bucket-handle
 example : Nonempty TopologyByExample.BucketHandle.Space :=
@@ -22812,9 +23644,15 @@ example : Nonempty TopologyByExample.CohenModifiedPlank :=
 -- Condition nontrivial of cohen-modified-plank
 example : Nontrivial TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- Condition nonempty of collapsed-bernstein-set
+example : Nonempty TopologyByExample.CollapsedBernstein.Space :=
+    inferInstance
 -- Condition nonempty of collapsed-erdos-dispersion-space
 example : Nonempty TopologyByExample.CollapsedErdosInfinity :=
     inferInstance
+-- Condition nontrivial of collapsed-erdos-dispersion-space
+example : Nontrivial TopologyByExample.CollapsedErdosInfinity :=
+    TopologyByExample.CollapsedErdosInfinity.nontrivial
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
@@ -22979,6 +23817,18 @@ example : Nonempty TopologyByExample.DivisorTopology :=
     inferInstance
 -- Condition nonempty of double-origin-plane
 example : Nonempty TopologyByExample.DoubleOriginPlane :=
+    inferInstance
+-- Condition nonempty of double-solomon
+example : Nonempty TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- Condition nontrivial of double-solomon
+example : Nontrivial TopologyByExample.ScatteredDoubleSolomon.Space :=
+    inferInstance
+-- Condition nonempty of double-solomon-repeated-isolated-levels
+example : Nonempty TopologyByExample.SolomonVariantDouble.Space :=
+    inferInstance
+-- Condition nontrivial of double-solomon-repeated-isolated-levels
+example : Nontrivial TopologyByExample.SolomonVariantDouble.Space :=
     inferInstance
 -- Condition nonempty of duncan-space
 example : Nonempty TopologyByExample.DuncanSpace :=
@@ -23241,6 +24091,12 @@ example : Nontrivial TopologyByExample.KhalimskyOmegaOne :=
 -- Condition nonempty of kirch-space
 example : Nonempty TopologyByExample.KirchSpace :=
     inferInstance
+-- Condition nonempty of knaster-balogh-bouquet
+example : Nonempty TopologyByExample.Balogh.Bouquet :=
+    inferInstance
+-- Condition nontrivial of knaster-balogh-bouquet
+example : Nontrivial TopologyByExample.Balogh.Bouquet :=
+    inferInstance
 -- Condition nonempty of knaster-deleted-corkscrew-bouquet
 example : Nonempty TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     inferInstance
@@ -23349,6 +24205,24 @@ example : Nonempty TopologyByExample.MADPsiSpace :=
 -- Condition nonempty of metric-fan
 example : Nonempty TopologyByExample.MetricFan :=
     inferInstance
+-- Condition nonempty of metric-port-bouquet-balogh
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.nonempty required_pos_ch
+-- Condition nontrivial of metric-port-bouquet-balogh
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghOnly.nontrivial required_pos_ch
+-- Condition nonempty of metric-port-bouquet-balogh-cube
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.nonempty required_pos_ch
+-- Condition nontrivial of metric-port-bouquet-balogh-cube
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) :=
+    TopologyByExample.CHBouquet.BaloghCube.nontrivial required_pos_ch
+-- Condition nonempty of metric-port-bouquet-ordinal
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.nonempty required_pos_ch
+-- Condition nontrivial of metric-port-bouquet-ordinal
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.nontrivial required_pos_ch
 -- Condition nonempty of michael-bing-subspace
 example : Nonempty TopologyByExample.BingExampleG.Michael :=
     inferInstance
@@ -23454,6 +24328,24 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of miller-nyikos-urysohn-blowup
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.MillerNyikosUrysohnBlowUp required_pos_diamond) :=
     TopologyByExample.MillerNyikosUrysohnBlowUp.nontrivial required_pos_diamond
+-- Condition nonempty of miller-power-corkscrew-blowup
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.nonempty required_pos_ch
+-- Condition nontrivial of miller-power-corkscrew-blowup
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerCorkscrewBlowUp.nontrivial required_pos_ch
+-- Condition nonempty of miller-power-deleted-corkscrew-blowup
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.nonempty required_pos_ch
+-- Condition nontrivial of miller-power-deleted-corkscrew-blowup
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.nontrivial required_pos_ch
+-- Condition nonempty of miller-power-sorgenfrey-blowup
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.nonempty required_pos_ch
+-- Condition nontrivial of miller-power-sorgenfrey-blowup
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
+    TopologyByExample.MillerPowerSorgenfreyBlowUp.nontrivial required_pos_ch
 -- Condition nonempty of miller-rational-niemytzki-corkscrew-attachment
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.S2MillerRefinements.MillerRatNiemytzki required_pos_ch) :=
     TopologyByExample.S2MillerRefinements.MillerRatNiemytzki.nonempty required_pos_ch
@@ -23483,6 +24375,12 @@ example : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit :=
     inferInstance
 -- Condition nonempty of misra-subspace
 example : Nonempty TopologyByExample.MisraSubspace :=
+    inferInstance
+-- Condition nonempty of mixed-ray
+example : Nonempty TopologyByExample.MixedRay :=
+    inferInstance
+-- Condition nontrivial of mixed-ray
+example : Nontrivial TopologyByExample.MixedRay :=
     inferInstance
 -- Condition nonempty of modified-fort
 example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=
@@ -23811,6 +24709,18 @@ example : Nonempty TopologyByExample.ScatteredOmegaOneNatTail :=
 -- Condition nontrivial of scattered-omega-one-nat-tail
 example : Nontrivial TopologyByExample.ScatteredOmegaOneNatTail :=
     inferInstance
+-- Condition nonempty of scattered-plane-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- Condition nontrivial of scattered-plane-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHScattered.Single required_pos_ch) :=
+    inferInstance
+-- Condition nonempty of scattered-plane-two-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- Condition nontrivial of scattered-plane-two-line-quotient
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
 -- Condition nonempty of scott-arens-bernstein-space
 example : Nonempty TopologyByExample.ScottArensBernsteinSpace :=
     TopologyByExample.ScottArensBernsteinSpace.nonempty
@@ -23835,6 +24745,9 @@ example : Nonempty Prop :=
 -- Condition nonempty of simplified-arens-square
 example : Nonempty TopologyByExample.SimplifiedArensSquare :=
     ⟨TopologyByExample.SimplifiedArensSquare.left⟩
+-- Condition nonempty of solomon-repeated-isolated-levels
+example : Nonempty TopologyByExample.SolomonVariant.Space :=
+    inferInstance
 -- Condition nonempty of solomon-scattered
 example : Nonempty TopologyByExample.SolomonScattered :=
     inferInstance
@@ -23868,6 +24781,18 @@ example : Nonempty TopologyByExample.SplitOriginHewittCorkscrew.Space :=
 -- Condition nontrivial of split-origin-hewitt-corkscrew
 example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
     inferInstance
+-- Condition nonempty of stationary-graph-double-quotient
+example : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- Condition nontrivial of stationary-graph-double-quotient
+example : Nontrivial TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- Condition nonempty of stationary-graph-single-quotient
+example : Nonempty TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
+-- Condition nontrivial of stationary-graph-single-quotient
+example : Nontrivial TopologyByExample.StationaryGraph.SpaceTS :=
+    inferInstance
 -- Condition nonempty of stone-cech-remainder
 example : Nonempty TopologyByExample.StoneCechRemainder :=
     inferInstance
@@ -23889,6 +24814,42 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- Condition nontrivial of suslin-line
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
+-- Condition nonempty of swingle-arens-global
+example : Nonempty TopologyByExample.SwingleArensGlobal :=
+    TopologyByExample.SwingleArensGlobal.nonempty
+-- Condition nontrivial of swingle-arens-global
+example : Nontrivial TopologyByExample.SwingleArensGlobal :=
+    TopologyByExample.SwingleArensGlobal.nontrivial
+-- Condition nonempty of swingle-arens-local
+example : Nonempty TopologyByExample.SwingleArensLocal :=
+    TopologyByExample.SwingleArensLocal.nonempty
+-- Condition nontrivial of swingle-arens-local
+example : Nontrivial TopologyByExample.SwingleArensLocal :=
+    TopologyByExample.SwingleArensLocal.nontrivial
+-- Condition nonempty of swingle-power-global
+example : Nonempty TopologyByExample.SwinglePowerGlobal :=
+    TopologyByExample.SwinglePowerGlobal.nonempty
+-- Condition nontrivial of swingle-power-global
+example : Nontrivial TopologyByExample.SwinglePowerGlobal :=
+    TopologyByExample.SwinglePowerGlobal.nontrivial
+-- Condition nonempty of swingle-power-local
+example : Nonempty TopologyByExample.SwinglePowerLocal :=
+    TopologyByExample.SwinglePowerLocal.nonempty
+-- Condition nontrivial of swingle-power-local
+example : Nontrivial TopologyByExample.SwinglePowerLocal :=
+    TopologyByExample.SwinglePowerLocal.nontrivial
+-- Condition nonempty of swingle-scott-global
+example : Nonempty TopologyByExample.SwingleScottGlobal :=
+    TopologyByExample.SwingleScottGlobal.nonempty
+-- Condition nontrivial of swingle-scott-global
+example : Nontrivial TopologyByExample.SwingleScottGlobal :=
+    TopologyByExample.SwingleScottGlobal.nontrivial
+-- Condition nonempty of swingle-scott-local
+example : Nonempty TopologyByExample.SwingleScottLocal :=
+    TopologyByExample.SwingleScottLocal.nonempty
+-- Condition nontrivial of swingle-scott-local
+example : Nontrivial TopologyByExample.SwingleScottLocal :=
+    TopologyByExample.SwingleScottLocal.nontrivial
 -- Condition nonempty of tangora-connected-space
 example : Nonempty TopologyByExample.Tangora :=
     inferInstance
