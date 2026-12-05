@@ -320,8 +320,7 @@ and Balogh~\cite{balogh-1996-dowker}). Six spaces are Tier~V: the \emph{Cantor
 cone with Suslin height}, the \emph{complete arc}, \emph{complete Bernstein},
 and \emph{Knaster--Kuratowski bouquet} constructions over Nyikos's Dowker space,
 and the two \emph{$\Diam$ scattered-interval quotients}
-(\ref{sp:diamond-scattered-interval-quotient},
-\ref{sp:diamond-scattered-interval-double-quotient}), which directly adapt
+(Section~\ref{sec:diamond-scattered-quotients-inst}), which directly adapt
 Ostaszewski's $\Diam$ scattered construction~\cite{ostaszewski-1976,ostaszewski-1976-scattered}
 (and relate closely to Fedorchuk's fully closed $\Diam$ quotient
 machinery~\cite{fedorchuk-1976} and Semadeni's question~\cite{semadeni-1959}).
@@ -347,29 +346,149 @@ $\Ttwohalf$ countably metacompact profiles currently witnessed here by Miller
 attachments under $\CH$.) Finally, the non-separable \emph{completely metrizable
 dispersion-free biconnected space} under $\CH$
 (\ref{sp:complete-metric-biconnected-space}) is a Tier~P construction built
-specifically to settle the remaining metrizable cell in Regime~R1.
+specifically to settle the remaining metrizable cell in Regime~R1 (adapting the
+Polish strip mechanism of Dijkstra and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}
+in response to the unrestricted non-separable form of Lipham's Polish
+biconnectedness question~\cite[\S7, Question~1]{lipham-2018}).
 
 % ============================================================================
-\section{What Is Specific to This Monograph}
+\section{Notable Constructions and Theorems Emerging from This Study}
 \label{sec:prov-synthesis}
 % ============================================================================
 
-In sum, the mathematical core of this monograph stands firmly on classical
-general topology and set-theoretic topology: almost all of the deep exclusion
-theorems and benchmark counterexamples come from the published literature cited
-throughout Parts~II, IV, and~V. What is specific to the \emph{Topology by
-Example} project is the \emph{synthesis and completion}:
+While the mathematical backbone of this monograph rests on classical general
+topology and set-theoretic topology, attempting to close \emph{every single
+cell} of a $2^{30}$ classification under uniform unbundled conventions forced
+a number of genuinely substantive constructions and sharp obstruction theorems
+out of the boundary cases. Below we highlight the most mathematically notable
+results that emerged in the course of this programme (using the same honest
+provenance standard as above: designed and proved for this study, with closest
+related prior work cited explicitly).
+
 \begin{enumerate}
-  \item fixing a single uniform, unbundled formal semantics for thirty core
-        topological properties and ten auxiliary notions in Lean~4;
-  \item proving and formally verifying an exact irredundant $104$-theorem
-        exhaustion bound across all $2^{30} = 1{,}073{,}741{,}824$ truth
-        assignments;
-  \item constructing the Tier~V and Tier~P bridging spaces and non-$\Tzero$
-        operators needed to realise every single one of the $1{,}467$ surviving
-        combinations ($1{,}362$ in $\ZFC$ and $105$ under $\ST$, $\Diam$, or
-        $\CH$, leaving zero unresolved rows); and
-  \item compressing the full $\ZFC$ witness set to a simplified, human-navigable
-        basis of $181$ base spaces and $11$ operators organised into eight
-        macro-regimes.
+  \item \textbf{A completely metrizable dispersion-free biconnected space under
+        $\CH$ (Section~\ref{sec:complete-metric-biconnected},
+        Construction~\ref{con:complete-metric-biconnected}).}
+        Lipham~\cite[\S7, Question~1]{lipham-2018} asked whether every
+        \emph{separable} completely metrizable (Polish) biconnected space must
+        have a dispersion point. Because separability is not among our thirty
+        study properties, the final unresolved metrizable row of Regime~R1
+        posed the unrestricted question for arbitrary completely metrizable
+        spaces (our local ``Conjecture~5''). Construction~\ref{con:complete-metric-biconnected}
+        refutes that unrestricted conjecture under $\CH$: it builds a
+        \emph{non-separable} completely metrizable biconnected space that
+        remains connected after deleting any finite subset, by combining an
+        enhanced Miller-type planar carrier $M$ (carrying compact Cantor
+        witnesses for every non-constant two-colouring of its countable dense
+        core) with an uncountable complete metric amalgam of totally
+        disconnected Polish strip pieces adapted from Dijkstra and
+        Lipham~\cite[\S5.1]{dijkstra-lipham-2021}. While Lipham's original
+        separable Polish question remains open, this construction shows that
+        complete metrizability alone does \emph{not} force a dispersion point
+        in a biconnected space (at least under $\CH$).
+
+  \item \textbf{The exact three-point collapse for non-$\Tone$ dispersion-free
+        biconnected spaces
+        (Theorem~\ref{thm:not-t1-biconnected-not-dispersion-implies-finite}--\ref{thm:not-t1-biconnected-not-dispersion-implies-completely-normal}).}
+        Clontz~\cite{clontz-biconnected-t0} observed that every biconnected
+        space with at least four points is $\Tzero$. Pushing the cut-point
+        splitting and continuous-transport analysis further yields a far
+        sharper rigidity theorem: \emph{every non-$\Tone$ biconnected space
+        without a dispersion point has cardinality exactly~$3$} (and is
+        consequently finite, compact, Alexandrov, and vacuously completely
+        normal $\Tfive$). Across the entire $30$-property universe, this
+        collapses the non-$\Tone$ dispersion-free biconnected regime to just
+        three three-point spaces.
+
+  \item \textbf{Pure-$\ZFC$ ultrafilter dispersion-free biconnected
+        constructions (Chapter~\ref{ch:dispersion-free-biconnected}).}
+        Replacing a single dispersion point by a copy of $\N$ governed by a
+        free ultrafilter $\mathcal{U}$ yields three distinct $\ZFC$ families:
+        \begin{itemize}
+          \item \emph{Ultrafilter corkscrew trees}
+                (Section~\ref{sec:ultrafilter-corkscrew-trees}): iterating an
+                ultrafilter variant of the Tychonoff half-corkscrew in an
+                $\omega$-tree produces strongly connected \emph{regular
+                Hausdorff} ($\Tthree$), Urysohn, and Hausdorff dispersion-free
+                biconnected spaces in $\ZFC$ (both countably metacompact and
+                not countably metacompact);
+          \item \emph{Ultrafilter punctured-fan attachments}
+                (Section~\ref{sec:ultrafilter-caps}): attaching a free
+                ultrafilter cap to the upper half of the punctured
+                Knaster--Kuratowski fan realises the $\Tone$ non-Hausdorff,
+                non-paracompact, \emph{non-strongly-connected} dispersion-free
+                biconnected profiles unconditionally in $\ZFC$, removing $\CH$
+                and $\Diam$ from two rows originally witnessed by Miller
+                attachments;
+          \item \emph{Compact and paracompact non-compact $\Tone$ biconnected
+                spaces} (Section~\ref{sec:ultrafilter-doubled-compact-chain}):
+                compactified ultrafilter spaces (both strongly connected and
+                non-strongly-connected) together with the paracompact
+                non-compact \emph{ultrafilter Cantor chain} (and its locally
+                connected companion, the \emph{cofinite $\Z$-chains}).
+        \end{itemize}
+
+  \item \textbf{Sharp unbundled obstructions in covering, scatteredness, and
+        biconnectedness (Part~II).}
+        Working without bundled $\Tzero$/$\Tone$ hypotheses surfaced several
+        surprisingly tight structural obstructions:
+        \begin{itemize}
+          \item \emph{Covering collapses at dispersion points:}
+                $\mathrm{Par} \wedge \mathrm{Sc} \wedge \mathrm{DP} \Rightarrow
+                \mathrm{Cmp}$
+                (Theorem~\ref{thm:paracompact-scattered-dispersion-point-implies-compact})
+                and $\mathrm{Ult} \wedge \mathrm{DP} \Rightarrow \mathrm{Cmp}$
+                (Theorem~\ref{thm:ultraconnected-dispersion-implies-compact});
+          \item \emph{Six unbundled scattered-connected strong-connectedness
+                collapses} (Section~\ref{sec:scattered-connected}), highlighted
+                by $\Tfour \wedge \mathrm{Par} \wedge \mathrm{C} \wedge
+                \mathrm{Sc} \Rightarrow \mathrm{SC}$
+                (Theorem~\ref{thm:normal-paracompact-connected-scattered-implies-strongly-connected}),
+                proved via a locally finite closed sum theorem for
+                ultranormality extending Telg\'arsky~\cite{telgarsky-1968}
+                without Hausdorffness;
+          \item \emph{Unbundled biconnectedness obstructions:}
+                $\Tone \wedge \mathrm{Bic} \Rightarrow \mathrm{TPD}$ via a
+                Baire-category argument requiring only $\Tone$
+                (Theorem~\ref{thm:t1-biconnected-implies-totally-path-disconnected}),
+                $\mathrm{Cmp} \wedge \Tfour \wedge \mathrm{Bic} \Rightarrow
+                \mathrm{SC}$ via a Zorn-minimal separator argument requiring
+                no Hausdorffness
+                (Theorem~\ref{thm:compact-normal-biconnected-implies-strongly-connected}),
+                and the local-connectedness collapses
+                $\mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{LP}$,
+                $\Tzero \wedge \Tfour \wedge \mathrm{DP} \wedge \mathrm{LC}
+                \Rightarrow \mathrm{Sc} \wedge \Tfive$,
+                $\Tfive \wedge \mathrm{LC} \wedge \mathrm{Sc} \Rightarrow
+                \mathrm{LP}$, and
+                $\mathrm{LA} \wedge \mathrm{Sc} \Rightarrow \mathrm{Disc}$.
+        \end{itemize}
+
+  \item \textbf{Unified operator, condensation, and quotient engines
+        (Chapters~\ref{ch:operators}, \ref{ch:tails-extensions},
+        \ref{ch:hewitt}, \ref{ch:suslin-diamond}, and~\ref{ch:miller-ch-open}).}
+        Rather than solving hundreds of non-metrizable profiles by isolated
+        constructions, this programme developed several reusable engines: the
+        \emph{indiscrete tail and loop blow-ups} ($\TailB{\cdot}, \LoopB{\cdot}$)
+        separating $\mathrm{A}$ from $\neg\mathrm{A}$ across the regular
+        non-$\Tzero$ shadow; the \emph{pathless cone} $\PCone{\cdot}$ lifting
+        $\mathrm{TPD}$ spaces into connected $\mathrm{TPD}$ spaces while
+        triggering Dowker's normal-product obstruction; the two-bridge
+        \emph{Hewitt condensation and compactification machinery} unifying all
+        $17$ strongly connected spaces of Chapter~\ref{ch:hewitt}; the
+        \emph{Ostaszewski-style $\Diam$ scattered-interval quotients} realising
+        all $15$ non-paracompact $\Tfour/\Tfive/\Tsix$ scattered
+        non-zero-dimensional profiles in Regime~R6; and the
+        \emph{Miller--Nyikos cone blow-ups} coupling Miller's set with Nyikos's
+        $\Diam$ Dowker space across $9$ separation and covering profiles.
+
+  \item \textbf{Machine-verified global exhaustion and simplified witness
+        basis (Chapters~\ref{ch:introduction} and~\ref{ch:macro-reductions}).}
+        Finally, binding all $30$ study properties and $10$ auxiliary notions
+        to a single uniform Lean~4 semantics produces an exact $104$-theorem
+        exhaustion certificate covering all $2^{30} = 1{,}073{,}741{,}824$
+        truth assignments, an $8$-regime / $5$-reduction structural
+        decomposition of the $1{,}467$ surviving profiles, and a simplified
+        basis compressing all $1{,}362$ $\ZFC$ combinations onto $181$ base
+        spaces and $11$ operators.
 \end{enumerate}
