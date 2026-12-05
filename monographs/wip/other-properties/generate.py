@@ -21,6 +21,7 @@ ROOT = MONOGRAPH_DIR.parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import load_content, parse_expr, space_requirements
+from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.slices import row_str
 from topology_by_example.sparse_studies import recipe_pattern
 from topology_by_example.yaml_load import safe_load_yaml
@@ -643,8 +644,12 @@ def bib_ascii(text: str) -> str:
     return text
 
 
-def generate_bib() -> str:
-    bib_entries = safe_load_yaml((ROOT / "data" / "sources" / "index.yaml").read_text(encoding="utf-8")) or []
+def load_source_index() -> list[dict]:
+    return safe_load_yaml((ROOT / "data" / "sources" / "index.yaml").read_text(encoding="utf-8")) or []
+
+
+def generate_bib(bib_entries: list[dict]) -> str:
+    """BibTeX for the given entries of data/sources/index.yaml (those the monograph cites)."""
     out = ["% Auto-generated from data/sources/index.yaml"]
     for e in bib_entries:
         eid = e["id"]
@@ -692,7 +697,7 @@ def build_all() -> dict[str, str]:
         pat = row_str(word, len(props))
         cond_by_pat[pat] = (cr.recipe, cr.axioms)
 
-    return {
+    outputs = {
         "meta.tex": generate_meta(),
         "summary_tables.tex": generate_summary_tables(c, m, cond_by_pat),
         "operator_table.tex": generate_operator_table(c, m),
@@ -700,8 +705,10 @@ def build_all() -> dict[str, str]:
         "appendix_conditional.tex": generate_conditional_appendix(c, cond_by_pat, space_names),
         "appendix_spaces.tex": generate_spaces_appendix(c, m, cond_by_pat, space_names),
         "appendix_theorems.tex": generate_theorems_appendix(c, m),
-        "references.bib": generate_bib(),
     }
+    outputs["references.bib"] = generate_bib(cited_entries(
+        MONOGRAPH_DIR.name, MONOGRAPH_DIR, ROOT / "monographs" / "preamble.tex", outputs, load_source_index()))
+    return outputs
 
 
 def main() -> None:
@@ -709,7 +716,11 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Verify generated files are up to date")
     args = parser.parse_args()
 
-    outputs = build_all()
+    try:
+        outputs = build_all()
+    except BibliographyError as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
 
     if args.check:
         stale = []

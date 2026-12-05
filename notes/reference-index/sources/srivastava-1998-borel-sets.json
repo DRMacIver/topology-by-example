@@ -1,0 +1,846 @@
+{
+ "source_id": "srivastava-1998-borel-sets",
+ "existing_id": false,
+ "title": "A Course on Borel Sets",
+ "authors": [
+  "S.M. Srivastava"
+ ],
+ "year": 1998,
+ "kind": "book",
+ "edition_note": "Springer hardcover, Graduate Texts in Mathematics 180, copyright 1998; no edition number is printed in the pages given.",
+ "subject": "A graduate-level development of Borel sets and their descriptive set theory, covering cardinals and ordinals, Polish spaces, standard Borel spaces, analytic and coanalytic sets, selection and uniformization theorems.",
+ "file_key": "fb17a0cab",
+ "pages": 271,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 1, partial 19",
+ "toc_pages": [
+  5,
+  6
+ ],
+ "page_offset_note": "The contents (PDF pages 5-6) list chapter 1 at printed page 1 and the Introduction at printed page xi, which is PDF page 7; the printed page numbers of the front matter are not otherwise visible.",
+ "page_offsets": [
+  {
+   "first_pdf": 14,
+   "last_pdf": 50,
+   "offset": -12,
+   "votes": 204
+  },
+  {
+   "first_pdf": 51,
+   "last_pdf": 91,
+   "offset": -11,
+   "votes": 246
+  },
+  {
+   "first_pdf": 92,
+   "last_pdf": 136,
+   "offset": -10,
+   "votes": 205
+  },
+  {
+   "first_pdf": 137,
+   "last_pdf": 271,
+   "offset": -9,
+   "votes": 418
+  }
+ ],
+ "overview": "A graduate textbook (Springer GTM 180, 1998) developing the theory of Borel sets and descriptive set theory, from cardinal and ordinal preliminaries through Polish spaces, standard Borel spaces, analytic and coanalytic sets, and selection and uniformization theorems. It is written for a reader with naive set theory, general topology and some analysis and algebra, with the Axiom of Choice assumed and advanced tools such as forcing and games avoided. It is most useful as a reference for classical results on Borel hierarchies, separation and reduction theorems, Borel isomorphism, and selection and uniformization, with Chapter 5 giving the most advanced material.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title, copyright, acknowledgments and contents",
+   "first_pdf_page": 1,
+   "last_pdf_page": 6,
+   "summary": "Title and copyright pages, the dedication and acknowledgments, and the table of contents listing the five chapters, references, glossary and index."
+  },
+  {
+   "number": "",
+   "title": "Introduction",
+   "first_pdf_page": 7,
+   "last_pdf_page": 10,
+   "summary": "A historical sketch of Borel sets from Baire and Lebesgue through Souslin, Lusin and the projective sets, leading to Lusin's uniformization question."
+  },
+  {
+   "number": "",
+   "title": "About This Book",
+   "first_pdf_page": 11,
+   "last_pdf_page": 12,
+   "summary": "The preface stating the book's prerequisites, its general Polish-space setting and its conventions on the axioms used."
+  },
+  {
+   "number": "1",
+   "title": "Cardinal and Ordinal Numbers",
+   "first_pdf_page": 13,
+   "last_pdf_page": 49,
+   "summary": "Countable and uncountable sets, the Axiom of Choice and Zorn's lemma, cardinal and ordinal arithmetic, transfinite induction, trees, and the Souslin operation with its idempotence."
+  },
+  {
+   "number": "2",
+   "title": "Topological Preliminaries",
+   "first_pdf_page": 50,
+   "last_pdf_page": 90,
+   "summary": "Metric spaces, Polish spaces, compact metric spaces, further examples such as function spaces and hyperspaces, the Baire category theorem, and transfer theorems for Souslin and Cantor schemes."
+  },
+  {
+   "number": "3",
+   "title": "Standard Borel Spaces",
+   "first_pdf_page": 91,
+   "last_pdf_page": 135,
+   "summary": "Measurable and Borel functions, Borel-generated topologies, the Borel isomorphism theorem, measures and category on standard Borel spaces, and the Borel pointclass hierarchy."
+  },
+  {
+   "number": "4",
+   "title": "Analytic and Coanalytic Sets",
+   "first_pdf_page": 136,
+   "last_pdf_page": 191,
+   "summary": "Projective, analytic and coanalytic sets, Sigma-1-1 and Pi-1-1 complete sets, regularity properties, the separation theorems, Solovay coding, Polish groups, reduction theorems, Choquet capacitability and countable-to-one Borel functions."
+  },
+  {
+   "number": "5",
+   "title": "Selection and Uniformization Theorems",
+   "first_pdf_page": 192,
+   "last_pdf_page": 249,
+   "summary": "Selection theorems for multifunctions, Borel and Dubins-Savage selection, partitions into closed and G-delta sets, von Neumann and Borel uniformization, reflection and complementation, the topological Vaught conjecture, and uniformizing coanalytic sets."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 250,
+   "last_pdf_page": 258,
+   "summary": "The bibliography of the book, numbered entries from [1] onward, as indicated by the chunk summaries (not checked against the printed list)."
+  },
+  {
+   "number": "",
+   "title": "Glossary",
+   "first_pdf_page": 259,
+   "last_pdf_page": 260,
+   "summary": "A glossary of symbols with page references to where they are introduced."
+  },
+  {
+   "number": "",
+   "title": "Index and back matter",
+   "first_pdf_page": 261,
+   "last_pdf_page": 271,
+   "summary": "The subject and name index, followed by the printed list of Graduate Texts in Mathematics series titles."
+  }
+ ],
+ "conventions": [
+  "Only naive set theory, general topology, some analysis and some algebra are used; games, recursion theory and forcing are avoided (About This Book).",
+  "The theory is developed in the general setting of Polish spaces (About This Book, and the opening of Chapter 2).",
+  "The Axiom of Choice (AC) is assumed from Section 1.3 onward, and the Well-Ordering Principle is assumed in Sections 1.7 and 1.9 (Chapter 1).",
+  "Cardinal arithmetic is developed using Zorn's lemma (Chapter 1).",
+  "Cardinals are identified with initial ordinals, and the type of omega_alpha is taken to be omega_alpha itself (Section 1.9, Chapter 1).",
+  "An ordinal is often identified with the set of all smaller ordinals (Section 1.8, Chapter 1).",
+  "The supremum of the empty set is taken to be 0, both for ordinals (Section 1.8) and for the rank function in Section 4.4 (Chapter 4).",
+  "The space N^N carries the product of discrete topologies on N, and it is singled out as the main example of a Polish space (Chapter 2).",
+  "In this book a metric space (X,d) is simply called X when the metric is understood (Section 2.1).",
+  "A neighbourhood of x is any set containing x in its interior, so neighbourhoods need not be open (Section 2.1).",
+  "The space K(X) of compact subsets is given the Vietoris topology unless stated otherwise (Section 2.4).",
+  "In Section 2.6, X is a Polish space with a compatible complete metric of diameter less than 1 (Chapter 2).",
+  "A subset of a measurable space carries the trace sigma-algebra, a metrizable space carries its Borel sigma-algebra, and a product of measurable spaces carries the product sigma-algebra unless stated otherwise (Chapter 3).",
+  "The Borel classes Sigma^0_alpha, Pi^0_alpha and Delta^0_alpha are written without their ambient space argument (Section 3.6).",
+  "From Chapter 4 onward, a Borel subset of a Polish space is called a standard Borel set. This is a different usage from the standard Borel spaces of Chapter 3, so check which is meant (Section 4.1).",
+  "Trees and binary relations on N are identified with points of 2^(N<N) and 2^(NxN) respectively, with the product of discrete topologies on 2 (Chapter 4).",
+  "The measurability prefix A is dropped when there is no ambiguity, and partitions and equivalence relations are identified without explicit mention (Chapter 5).",
+  "Section 5.14 considers only coded relations that are linear orders on their fields (Chapter 5)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 11,
+   "text": "Only naive set theory, general topology, some analysis and some algebra are used; advanced techniques such as games, recursive functions and forcing are avoided."
+  },
+  {
+   "pdf_page": 11,
+   "text": "The theory of Borel sets is developed in the general context of Polish spaces."
+  },
+  {
+   "pdf_page": 13,
+   "text": "Cardinal arithmetic is developed using Zorn's lemma."
+  },
+  {
+   "pdf_page": 19,
+   "text": "From now on, the axiom of choice (AC) is assumed."
+  },
+  {
+   "pdf_page": 25,
+   "text": "Cardinal numbers are denoted by Greek letters κ, λ, μ, with or without suffixes; some specific cardinals have special symbols, such as ℵ0 for the cardinal of N and c for that of R."
+  },
+  {
+   "pdf_page": 30,
+   "text": "The Well-Ordering Principle is assumed to hold in this section, so that every set can be well-ordered (where the text recalls AC)."
+  },
+  {
+   "pdf_page": 34,
+   "text": "For a finite well-ordered set W with n elements the type t(W) is taken to be n = {0, 1, ..., n-1}, and the type of omega_0 is taken to be omega_0 itself."
+  },
+  {
+   "pdf_page": 34,
+   "text": "When defining the sum and product of two ordinals, the representing well-ordered sets are assumed to be disjoint."
+  },
+  {
+   "pdf_page": 35,
+   "text": "An ordinal is often identified with the set of all smaller ordinals, under the ordering of ordinal numbers."
+  },
+  {
+   "pdf_page": 36,
+   "text": "In Section 1.9, AC is assumed when giving a more specific definition of cardinal numbers."
+  },
+  {
+   "pdf_page": 36,
+   "text": "The type of omega_1 is taken to be omega_1 itself, and similarly the type of each omega_alpha is taken to be omega_alpha itself."
+  },
+  {
+   "pdf_page": 37,
+   "text": "The Well-Ordering Principle is assumed throughout Section 1.9, so that infinite sets can be well-ordered."
+  },
+  {
+   "pdf_page": 37,
+   "text": "Cardinals are identified with initial ordinals."
+  },
+  {
+   "pdf_page": 42,
+   "text": "The supremum of the empty set is taken to be 0."
+  },
+  {
+   "pdf_page": 43,
+   "text": "A node of a tree on a product B x C is identified with a pair (u,v) of sequences, and (u,v) precedes (u',v') when u precedes u' and v precedes v' (componentwise)."
+  },
+  {
+   "pdf_page": 44,
+   "text": "For brevity the system {A_s : s in A^<N} is written {A_s} when there is no scope for confusion."
+  },
+  {
+   "pdf_page": 45,
+   "text": "In all the interesting cases A is finite or A = N; for A = N the Souslin operation is written without a subscript, and A_2 denotes the case A = {0,1}."
+  },
+  {
+   "pdf_page": 50,
+   "text": "The theory of Borel sets is presented in the general context of Polish spaces, with the space N^N (product of discrete topologies on N) of particular importance."
+  },
+  {
+   "pdf_page": 50,
+   "text": "When the underlying metric is understood, a metric space (X,d) is simply called X."
+  },
+  {
+   "pdf_page": 53,
+   "text": "A neighborhood of x is any set A such that x lies in the interior of A; neighborhoods need not be open."
+  },
+  {
+   "pdf_page": 77,
+   "text": "Unless otherwise stated, throughout the section on spaces of compact sets, K(X) is equipped with the Vietoris topology."
+  },
+  {
+   "pdf_page": 85,
+   "text": "In Section 2.6, X is a Polish space with a compatible complete metric d of diameter less than 1."
+  },
+  {
+   "pdf_page": 86,
+   "text": "In the discussion of Souslin schemes, A^N is equipped with the product of discrete topologies on A."
+  },
+  {
+   "pdf_page": 93,
+   "text": "Unless otherwise stated, a subset of a measurable space is equipped with the trace sigma-algebra."
+  },
+  {
+   "pdf_page": 93,
+   "text": "Unless otherwise stated, a metrizable space is equipped with its Borel sigma-algebra."
+  },
+  {
+   "pdf_page": 97,
+   "text": "Unless otherwise stated, a product of measurable spaces is equipped with the product sigma-algebra."
+  },
+  {
+   "pdf_page": 111,
+   "text": "When A is understood from the context, we shall simply say that µ is a measure on X."
+  },
+  {
+   "pdf_page": 126,
+   "text": "Where there is no ambiguity, or a statement holds for all metrizable X, the Borel classes Sigma^0_alpha, Pi^0_alpha and Delta^0_alpha are written without their argument X."
+  },
+  {
+   "pdf_page": 134,
+   "text": "In what follows, X and Y are metrizable and d is a compatible metric on Y (for the approximation lemmas)."
+  },
+  {
+   "pdf_page": 137,
+   "text": "From now on, a Borel subset of a Polish space is called a standard Borel set."
+  },
+  {
+   "pdf_page": 145,
+   "text": "A tree T on N is identified with its characteristic function in 2 to the power N<N, which carries the product of discrete topologies on 2; the set Tr of trees is a Gδ subset, hence Polish."
+  },
+  {
+   "pdf_page": 146,
+   "text": "Binary relations on N are identified with points of 2 to the power N×N, equipped with the product of discrete topologies on 2."
+  },
+  {
+   "pdf_page": 155,
+   "text": "The supremum of the empty set is taken to be 0 in the rank function."
+  },
+  {
+   "pdf_page": 166,
+   "text": "In Section 4.7, X and Y are fixed Polish spaces and (V_n) is a countable base for Y."
+  },
+  {
+   "pdf_page": 193,
+   "text": "Only the cases where A is a sigma-algebra, or X is Polish and A is one of the additive classes of Borel sets of a given index, are considered for measurability notions."
+  },
+  {
+   "pdf_page": 193,
+   "text": "The prefix A is dropped from measurability notions when there is no scope for confusion."
+  },
+  {
+   "pdf_page": 195,
+   "text": "Partitions of a set and equivalence relations on it are identified without explicit mention."
+  },
+  {
+   "pdf_page": 198,
+   "text": "In 5.2.1 – 5.2.3, Y is a Polish space, d is a compatible complete metric on Y, X is a nonempty set, and L is an algebra of subsets of X."
+  },
+  {
+   "pdf_page": 223,
+   "text": "We consider only separable C*-algebras A here."
+  },
+  {
+   "pdf_page": 239,
+   "text": "In the rest of Section 5.13 only the Topological Vaught Conjecture is considered (the weak variant is set aside)."
+  },
+  {
+   "pdf_page": 247,
+   "text": "In Section 5.14 only those coded relations for which the coded relation is a linear order on its field are considered."
+  }
+ ],
+ "topics": [
+  "borel sets",
+  "descriptive set theory",
+  "polish spaces",
+  "standard borel spaces",
+  "cardinal and ordinal numbers",
+  "souslin operation",
+  "analytic sets",
+  "coanalytic sets",
+  "projective sets",
+  "separation and reduction theorems",
+  "borel isomorphism theorem",
+  "baire category and measures",
+  "borel hierarchy",
+  "selection and uniformization",
+  "vaught conjecture"
+ ],
+ "caveats": [
+  "The front-matter note says the bibliography, glossary and index are not among the pages supplied, but chunks 018 to 020 do describe them. The reference list, glossary and index were therefore not checked against the printed pages.",
+  "The index pointers disagree: chunk 019 places the index at PDF 261, while chunk 020 places it at PDF 267. The page ranges given here follow the section headings in the outline, and the glossary and index boundaries should be checked against the pages.",
+  "The outline marks every chunk after chunk 001 as partial, so no chunk is recorded as complete. Chunk 019 and chunk 020 contain no statements, only bibliography, glossary and index entries.",
+  "Chunk 007 notes that some symbols are garbled in the text extraction, so symbols in Sections 2.6 and 3.1 should be checked against the page image.",
+  "The printed page numbers differ from the PDF page numbers by a fixed offset (printed page 1 is PDF page 13). The section page numbers in the outline are PDF numbers, and printed page numbers in the chunk summaries have been left unconverted."
+ ],
+ "notes": "Front matter present (title, copyright and CIP pages, contents, introduction). The bibliography, glossary and index are not among the pages supplied, so the references list is not checked. Mathematics Subject Classification (1991) printed as 04-01, 04A15, 28A05, 54H05. No existing known-sources.txt entry matches (same authors and title).",
+ "item_counts": {
+  "axiom": 8,
+  "construction": 3,
+  "corollary": 46,
+  "definition": 267,
+  "example": 84,
+  "exercise": 172,
+  "lemma": 37,
+  "notation": 26,
+  "other": 61,
+  "problem": 22,
+  "proposition": 118,
+  "remark": 67,
+  "theorem": 141
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Acknowledgments",
+   "pdf_page": 4,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 7,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "About This Book",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Cardinal and Ordinal Numbers",
+   "pdf_page": 13,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1.1",
+   "title": "Countable Sets",
+   "pdf_page": 13,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1.2",
+   "title": "Order of Infinity",
+   "pdf_page": 16,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "1.3",
+   "title": "The Axiom of Choice",
+   "pdf_page": 19,
+   "printed_page": "7"
+  },
+  {
+   "level": 2,
+   "number": "1.4",
+   "title": "More on Equinumerosity",
+   "pdf_page": 23,
+   "printed_page": "11"
+  },
+  {
+   "level": 2,
+   "number": "1.5",
+   "title": "Arithmetic of Cardinal Numbers",
+   "pdf_page": 25,
+   "printed_page": "13"
+  },
+  {
+   "level": 2,
+   "number": "1.6",
+   "title": "Well-Ordered Sets",
+   "pdf_page": 27,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "1.7",
+   "title": "Transfinite Induction",
+   "pdf_page": 30,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "1.8",
+   "title": "Ordinal Numbers",
+   "pdf_page": 33,
+   "printed_page": "21"
+  },
+  {
+   "level": 2,
+   "number": "1.9",
+   "title": "Alephs",
+   "pdf_page": 36,
+   "printed_page": "24"
+  },
+  {
+   "level": 2,
+   "number": "1.10",
+   "title": "Trees",
+   "pdf_page": 38,
+   "printed_page": "26"
+  },
+  {
+   "level": 2,
+   "number": "1.11",
+   "title": "Induction on Trees",
+   "pdf_page": 41,
+   "printed_page": "29"
+  },
+  {
+   "level": 2,
+   "number": "1.12",
+   "title": "The Souslin Operation",
+   "pdf_page": 43,
+   "printed_page": "31"
+  },
+  {
+   "level": 2,
+   "number": "1.13",
+   "title": "Idempotence of the Souslin Operation",
+   "pdf_page": 46,
+   "printed_page": "34"
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "Topological Preliminaries",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2.1",
+   "title": "Metric Spaces",
+   "pdf_page": 50,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2.2",
+   "title": "Polish Spaces",
+   "pdf_page": 63,
+   "printed_page": "52"
+  },
+  {
+   "level": 2,
+   "number": "2.3",
+   "title": "Compact Metric Spaces",
+   "pdf_page": 68,
+   "printed_page": "57"
+  },
+  {
+   "level": 2,
+   "number": "2.4",
+   "title": "More Examples",
+   "pdf_page": 74,
+   "printed_page": "63"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of Continuous Functions",
+   "pdf_page": 74,
+   "printed_page": "63"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Space of Irreducible Matrices",
+   "pdf_page": 75,
+   "printed_page": "64"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Polish Groups",
+   "pdf_page": 76,
+   "printed_page": "65"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Some examples of Polish groups",
+   "pdf_page": 76,
+   "printed_page": "65"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of Compact Sets",
+   "pdf_page": 77,
+   "printed_page": "66"
+  },
+  {
+   "level": 2,
+   "number": "2.5",
+   "title": "The Baire Category Theorem",
+   "pdf_page": 80,
+   "printed_page": "69"
+  },
+  {
+   "level": 2,
+   "number": "2.6",
+   "title": "Transfer Theorems",
+   "pdf_page": 85,
+   "printed_page": "74"
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Standard Borel Spaces",
+   "pdf_page": 91,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3.1",
+   "title": "Measurable Sets and Functions",
+   "pdf_page": 91,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3.2",
+   "title": "Borel-Generated Topologies",
+   "pdf_page": 101,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "3.3",
+   "title": "The Borel Isomorphism Theorem",
+   "pdf_page": 104,
+   "printed_page": "94"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Effros Borel Space",
+   "pdf_page": 107,
+   "printed_page": "97"
+  },
+  {
+   "level": 2,
+   "number": "3.4",
+   "title": "Measures",
+   "pdf_page": 110,
+   "printed_page": "100"
+  },
+  {
+   "level": 2,
+   "number": "3.5",
+   "title": "Category",
+   "pdf_page": 117,
+   "printed_page": "107"
+  },
+  {
+   "level": 2,
+   "number": "3.6",
+   "title": "Borel Pointclasses",
+   "pdf_page": 125,
+   "printed_page": "115"
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Analytic and Coanalytic Sets",
+   "pdf_page": 136,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4.1",
+   "title": "Projective Sets",
+   "pdf_page": 136,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4.2",
+   "title": "Σ11 and Π11 Complete Sets",
+   "pdf_page": 144,
+   "printed_page": "135"
+  },
+  {
+   "level": 2,
+   "number": "4.3",
+   "title": "Regularity Properties",
+   "pdf_page": 150,
+   "printed_page": "141"
+  },
+  {
+   "level": 2,
+   "number": "4.4",
+   "title": "The First Separation Theorem",
+   "pdf_page": 156,
+   "printed_page": "147"
+  },
+  {
+   "level": 2,
+   "number": "4.5",
+   "title": "One-to-One Borel Functions",
+   "pdf_page": 159,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Solovay's Coding of Borel Sets",
+   "pdf_page": 160,
+   "printed_page": "151"
+  },
+  {
+   "level": 2,
+   "number": "4.6",
+   "title": "The Generalized First Separation Theorem",
+   "pdf_page": 164,
+   "printed_page": "155"
+  },
+  {
+   "level": 2,
+   "number": "4.7",
+   "title": "Borel Sets with Compact Sections",
+   "pdf_page": 166,
+   "printed_page": "157"
+  },
+  {
+   "level": 2,
+   "number": "4.8",
+   "title": "Polish Groups",
+   "pdf_page": 169,
+   "printed_page": "160"
+  },
+  {
+   "level": 2,
+   "number": "4.9",
+   "title": "Reduction Theorems",
+   "pdf_page": 173,
+   "printed_page": "164"
+  },
+  {
+   "level": 2,
+   "number": "4.10",
+   "title": "Choquet Capacitability Theorem",
+   "pdf_page": 181,
+   "printed_page": "172"
+  },
+  {
+   "level": 2,
+   "number": "4.11",
+   "title": "The Second Separation Theorem",
+   "pdf_page": 184,
+   "printed_page": "175"
+  },
+  {
+   "level": 2,
+   "number": "4.12",
+   "title": "Countable-to-One Borel Functions",
+   "pdf_page": 187,
+   "printed_page": "178"
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Selection and Uniformization Theorems",
+   "pdf_page": 192,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "5.1",
+   "title": "Preliminaries",
+   "pdf_page": 193,
+   "printed_page": "184"
+  },
+  {
+   "level": 2,
+   "number": "5.2",
+   "title": "Kuratowski and Ryll-Nardzewski’s Theorem",
+   "pdf_page": 198,
+   "printed_page": "189"
+  },
+  {
+   "level": 2,
+   "number": "5.3",
+   "title": "Dubins – Savage Selection Theorems",
+   "pdf_page": 203,
+   "printed_page": "194"
+  },
+  {
+   "level": 2,
+   "number": "5.4",
+   "title": "Partitions into Closed Sets",
+   "pdf_page": 204,
+   "printed_page": "195"
+  },
+  {
+   "level": 2,
+   "number": "5.5",
+   "title": "Von Neumann’s Theorem",
+   "pdf_page": 207,
+   "printed_page": "198"
+  },
+  {
+   "level": 2,
+   "number": "5.6",
+   "title": "A Selection Theorem for Group Actions",
+   "pdf_page": 209,
+   "printed_page": "200"
+  },
+  {
+   "level": 2,
+   "number": "5.7",
+   "title": "Borel Sets with Small Sections",
+   "pdf_page": 213,
+   "printed_page": "204"
+  },
+  {
+   "level": 2,
+   "number": "5.8",
+   "title": "Borel Sets with Large Sections",
+   "pdf_page": 215,
+   "printed_page": "206"
+  },
+  {
+   "level": 2,
+   "number": "5.9",
+   "title": "Partitions into Gδ Sets",
+   "pdf_page": 221,
+   "printed_page": "212"
+  },
+  {
+   "level": 2,
+   "number": "5.10",
+   "title": "Reflection Phenomenon",
+   "pdf_page": 225,
+   "printed_page": "216"
+  },
+  {
+   "level": 2,
+   "number": "5.11",
+   "title": "Complementation in Borel Structures",
+   "pdf_page": 227,
+   "printed_page": "218"
+  },
+  {
+   "level": 2,
+   "number": "5.12",
+   "title": "Borel Sets with σ-Compact Sections",
+   "pdf_page": 228,
+   "printed_page": "219"
+  },
+  {
+   "level": 2,
+   "number": "5.13",
+   "title": "Topological Vaught Conjecture",
+   "pdf_page": 236,
+   "printed_page": "227"
+  },
+  {
+   "level": 2,
+   "number": "5.14",
+   "title": "Uniformizing Coanalytic Sets",
+   "pdf_page": 245,
+   "printed_page": "236"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 250,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Glossary",
+   "pdf_page": 259,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 261,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 267,
+   "printed_page": "259"
+  }
+ ]
+}

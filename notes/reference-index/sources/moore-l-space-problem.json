@@ -1,0 +1,259 @@
+{
+ "source_id": "moore-l-space-problem",
+ "existing_id": false,
+ "title": "A solution to the L space problem",
+ "authors": [
+  "Justin Tatch Moore"
+ ],
+ "year": null,
+ "kind": "paper",
+ "edition_note": "Typeset manuscript copy of a Journal of the American Mathematical Society paper with placeholder issue data in the header; the copy shows no publication year (the 1997 in the copyright line is the journal template default).",
+ "subject": "A construction showing that a non-separable hereditarily Lindelof subspace of the uncountable topological spaces exists, together with combinatorial partition results that refute several conjectures of Todorcevic, Hajnal and Juhasz, and Gruenhage about basis problems.",
+ "file_key": "fe2c26dcf",
+ "pages": 20,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 2",
+ "toc_pages": [],
+ "page_offset_note": "printed page 1 is PDF page 1, printed page 2 is PDF page 2, printed page 3 is PDF page 3 (pages 1 to 3 checked)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 20,
+   "offset": 0,
+   "votes": 102
+  }
+ ],
+ "overview": "Moore's paper constructs a non-separable, hereditarily Lindelöf subspace of the power T^ω1 of the unit circle (an L space) and proves combinatorial partition and oscillation results that refute several basis-problem conjectures of Todorcevic, Hajnal and Juhász, and Gruenhage. It is a research paper written for readers fluent in set theory, and its topological content is concentrated in section 7. It is useful as the primary source for the existence of an L space, for the statement that every basis of the uncountable regular Hausdorff spaces has cardinality above ℵ1, and for the set-theoretic tools it uses (minimal walks, trace functions, elementary submodels).",
+ "structure": [
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "States the three conjectures being refuted and the main theorems (a colouring refuting the square-bracket partition relation, a family of binary relations refuting a Tukey-order conjecture, the L space, and the basis-cardinality bound), with the title page and author data on page 1."
+  },
+  {
+   "number": "2",
+   "title": "The trace functions",
+   "first_pdf_page": 3,
+   "last_pdf_page": 5,
+   "summary": "Defines C-sequences, the upper and lower trace functions of minimal walks, the coherent sequence of finite-to-one functions, and proves the facts about the lower trace used later."
+  },
+  {
+   "number": "3",
+   "title": "Basic facts about elementary submodels",
+   "first_pdf_page": 6,
+   "last_pdf_page": 6,
+   "summary": "Collects the standard facts about countable elementary submodels of H(ℵ1^+) that the proofs use, such as closure and club-many submodels."
+  },
+  {
+   "number": "4",
+   "title": "Oscillations on the lower trace",
+   "first_pdf_page": 6,
+   "last_pdf_page": 8,
+   "summary": "Defines the oscillation function and proves the main combinatorial theorem counting oscillations on lower traces."
+  },
+  {
+   "number": "5",
+   "title": "A negative partition relation and the coloring o",
+   "first_pdf_page": 9,
+   "last_pdf_page": 10,
+   "summary": "Deduces Theorem 1.1, the negative partition relation for ω1, from the oscillation theorem via a two-place colouring o."
+  },
+  {
+   "number": "6",
+   "title": "A family of binary relations on ω1",
+   "first_pdf_page": 11,
+   "last_pdf_page": 13,
+   "summary": "Motivates and proves Theorem 1.2, a downwards directed family of binary relations with an antichain of size 2^ℵ1 refuting the Tukey-order conjecture; the section ends the paper's combinatorial part."
+  },
+  {
+   "number": "7",
+   "title": "An L space and the non-existence of a small basis for the regular Hausdorff spaces",
+   "first_pdf_page": 14,
+   "last_pdf_page": 18,
+   "summary": "Constructs the non-separable hereditarily Lindelöf subspace of T^ω1, analyses its closure and embedding properties, and proves that no basis for the uncountable topological spaces has cardinality ℵ1."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 19,
+   "last_pdf_page": 19,
+   "summary": "Bibliography of works cited, including Todorcevic's survey and papers on minimal walks and the Hajnal-Juhász and Gruenhage problems."
+  },
+  {
+   "number": "",
+   "title": "Abstract",
+   "first_pdf_page": 20,
+   "last_pdf_page": 20,
+   "summary": "The paper's abstract, placed on the last page of the copy in the digest."
+  }
+ ],
+ "conventions": [
+  "All ordinals are von Neumann ordinals, so n = {0, 1, ..., n-1}; counting starts at 0 (Section 1 onward, stated at PDF 3).",
+  "T denotes the unit circle {z in C : |z| = 1} with its usual multiplication (stated at PDF 3).",
+  "For a finite set with a canonical linear order, a k-element subset is identified with its increasing enumeration; for finite a, b in ω1, a < b means α < β whenever α is in a and β is in b (PDF 3).",
+  "Section 2 onward: the lower trace L and the functions e_β are assumed to satisfy Facts 1-3 (PDF 5); a coherent sequence of finite-to-one functions has each e_β a function from β to ω.",
+  "H(ℵ1) is the collection of sets of hereditary cardinality at most ℵ1, and H(ℵ1^+) is the corresponding structure for ℵ1^+ (PDF 6); the facts about elementary submodels hold for any uncountable regular cardinal (Remark 3.1).",
+  "A subset of ω1 is club if it is closed and unbounded (footnote 4, PDF 6).",
+  "Section 7 refers to a uniformity assumption on the relations < and = stated earlier in the paper; it is not in the digested pages, and is used to choose the maps φ and χ (PDF 14).",
+  "The +1 in the exponent of the oscillation function o(ξ, β) is built in so that w_β(ξ) = 1 if and only if ξ >= β (PDF 15).",
+  "The oscillation Osc counts oscillations between the relations = and ≠ rather than the conventional < and > (footnote 5, PDF 6)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 3,
+   "text": "All ordinals are von Neumann ordinals, and n = {0, 1, ..., n-1}; all counting starts at 0."
+  },
+  {
+   "pdf_page": 3,
+   "text": "T denotes the unit circle {z in C : |z| = 1} with its usual multiplication."
+  },
+  {
+   "pdf_page": 3,
+   "text": "For a finite set X with a canonical linear order, a set a in [X]^k is identified with its increasing enumeration; for finite a, b subsets of ω1, a < b means alpha < beta whenever alpha is in a and beta is in b."
+  },
+  {
+   "pdf_page": 5,
+   "text": "Throughout the paper L and the sequence of functions e_beta are assumed to satisfy Facts 1-3."
+  },
+  {
+   "pdf_page": 5,
+   "text": "A coherent sequence of finite-to-one functions is one in which each e_beta is a function from beta to omega."
+  },
+  {
+   "pdf_page": 6,
+   "text": "H(ℵ1) denotes the collection of all sets of hereditary cardinality at most ℵ1, and H(ℵ1^+) is the corresponding structure for ℵ1^+."
+  },
+  {
+   "pdf_page": 6,
+   "text": "A subset of omega1 is club if it is closed and unbounded (footnote 4)."
+  },
+  {
+   "pdf_page": 7,
+   "text": "For a collection A of finite subsets of ω1 and delta < ω1, A \\ delta denotes the set of all a in A with delta ≤ a (footnote 6)."
+  },
+  {
+   "pdf_page": 14,
+   "text": "Refers to a uniformity assumption on the relations < and = stated earlier in the paper (not in these pages), used to choose the maps phi and chi."
+  },
+  {
+   "pdf_page": 15,
+   "text": "The '+1' in the exponent of the oscillation function o(xi, beta) is built in so that w_beta(xi) = 1 if and only if xi >= beta."
+  },
+  {
+   "pdf_page": 15,
+   "text": "For X a subset of omega1, w_beta is written for the restriction w_beta restricted to X when referring to elements of L_X."
+  }
+ ],
+ "topics": [
+  "l space",
+  "hereditarily lindelof spaces",
+  "non-separable spaces",
+  "powers of the unit circle",
+  "uncountable topological spaces",
+  "basis problems for regular hausdorff spaces",
+  "negative partition relations",
+  "oscillation functions",
+  "minimal walks",
+  "trace functions",
+  "elementary submodels",
+  "tukey order",
+  "hajnal-juhasz conjecture",
+  "gruenhage conjecture",
+  "todorcevic conjectures"
+ ],
+ "caveats": [
+  "The outline marks chunk fe2c26dcf-c001 (PDF 1-13) and chunk fe2c26dcf-c002 (PDF 14-20) as partial, so the digest of the later sections, especially section 7, is less reliable than the sections on pages 1-6.",
+  "The outline records that the page offset was checked only for PDF pages 1 to 3, so the printed-to-PDF page mapping is unverified beyond page 3.",
+  "The Abstract appears at PDF 20 in the outline, after the references, which is unusual; its position should be checked against the page image.",
+  "The header shows placeholder issue data (Volume 00, Number 0, Pages 000-000), and the printed copyright year is 1997; the journal version is usually cited as 2006, so the year and the proposed key need checking against the bibliography.",
+  "OCR garbles many formulas: the oscillation definitions, the symbols ℵ1^+ and subscripts, and the displayed statements of Facts 1 and 2 are not reliable as text, and symbolic statements should be checked against the page images before quoting."
+ ],
+ "notes": "No table of contents in the pages given; the outline in the introduction is prose. Not in known-sources.txt, so the key is proposed. Year left null: the copy prints none; id has no year for that reason.",
+ "item_counts": {
+  "construction": 1,
+  "corollary": 2,
+  "definition": 19,
+  "example": 2,
+  "lemma": 1,
+  "other": 19,
+  "problem": 9,
+  "proposition": 1,
+  "remark": 10,
+  "theorem": 28
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A solution to the L space problem",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The trace functions",
+   "pdf_page": 3,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Basic facts about elementary submodels",
+   "pdf_page": 6,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Oscillations on the lower trace",
+   "pdf_page": 6,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "A negative partition relation and the coloring o",
+   "pdf_page": 9,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "A family of binary relations on ω1",
+   "pdf_page": 11,
+   "printed_page": "11"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "An L space and the non-existence of a small basis for the regular Hausdorff spaces",
+   "pdf_page": 14,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 19,
+   "printed_page": "19"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Abstract",
+   "pdf_page": 20,
+   "printed_page": "20"
+  }
+ ]
+}

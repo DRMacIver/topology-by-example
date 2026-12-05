@@ -1,0 +1,1228 @@
+{
+ "source_id": "gao-2009-invariant-descriptive-set-theory",
+ "existing_id": false,
+ "title": "Invariant Descriptive Set Theory",
+ "authors": [
+  "Su Gao"
+ ],
+ "year": 2009,
+ "kind": "book",
+ "edition_note": "Hardcover printing of the Pure and Applied Mathematics series volume; no edition statement is printed in the pages seen.",
+ "subject": "A monograph on descriptive set theory of Polish group actions, equivalence relations, countable model theory and classification problems, organised around invariant Borel classes and Borel reducibility.",
+ "file_key": "f24778ad8",
+ "pages": 370,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 7, partial 20",
+ "toc_pages": [
+  8,
+  9,
+  10
+ ],
+ "page_offset_note": "Front matter uses roman numerals: the contents pages printed ix, x and xi are PDF pages 8, 9 and 10. The Preface (printed xiii) and chapter pages are not in the pages given, so no further offset can be stated.",
+ "page_offsets": [
+  {
+   "first_pdf": 14,
+   "last_pdf": 80,
+   "offset": -11,
+   "votes": 316
+  },
+  {
+   "first_pdf": 81,
+   "last_pdf": 105,
+   "offset": -10,
+   "votes": 87
+  },
+  {
+   "first_pdf": 106,
+   "last_pdf": 123,
+   "offset": -9,
+   "votes": 51
+  },
+  {
+   "first_pdf": 124,
+   "last_pdf": 162,
+   "offset": -7,
+   "votes": 139
+  },
+  {
+   "first_pdf": 163,
+   "last_pdf": 183,
+   "offset": -6,
+   "votes": 78
+  },
+  {
+   "first_pdf": 184,
+   "last_pdf": 249,
+   "offset": -5,
+   "votes": 242
+  },
+  {
+   "first_pdf": 250,
+   "last_pdf": 275,
+   "offset": -3,
+   "votes": 75
+  },
+  {
+   "first_pdf": 276,
+   "last_pdf": 323,
+   "offset": -2,
+   "votes": 151
+  },
+  {
+   "first_pdf": 324,
+   "last_pdf": 344,
+   "offset": -1,
+   "votes": 64
+  },
+  {
+   "first_pdf": 345,
+   "last_pdf": 353,
+   "offset": 0,
+   "votes": 52
+  },
+  {
+   "first_pdf": 354,
+   "last_pdf": 358,
+   "offset": 1,
+   "votes": 16
+  },
+  {
+   "first_pdf": 359,
+   "last_pdf": 370,
+   "offset": 2,
+   "votes": 2
+  }
+ ],
+ "overview": "A research-level monograph on descriptive set theory, organised around Polish group actions, Borel and analytic equivalence relations, countable model theory and classification problems. It develops the Borel and effective hierarchies and the theory of Borel reducibility, and treats the Glimm–Effros dichotomy, countable Borel equivalence relations, Hjorth's turbulence theory, the Scott analysis and the classification of metric spaces. It is useful as a reference for the structure of Polish spaces, group actions and benchmark equivalence relations, and many results come with exercises.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (title, copyright, series and contents pages)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 10,
+   "summary": "Title, series list, copyright and cataloguing pages, a dedication, and the table of contents."
+  },
+  {
+   "number": "",
+   "title": "Preface",
+   "first_pdf_page": 11,
+   "last_pdf_page": 12,
+   "summary": "The author's preface (printed page xiii), which sets out the aims and organisation of the book."
+  },
+  {
+   "number": "1",
+   "title": "Preliminaries",
+   "first_pdf_page": 14,
+   "last_pdf_page": 49,
+   "summary": "Polish and universal Urysohn spaces, Borel sets and standard Borel spaces, the effective hierarchy, analytic and coanalytic sets, and the Gandy–Harrington topology; opens Part I, Polish Group Actions."
+  },
+  {
+   "number": "2",
+   "title": "Polish Groups",
+   "first_pdf_page": 50,
+   "last_pdf_page": 80,
+   "summary": "Metrics on topological groups, Polish groups, continuity of homomorphisms, the permutation group S-infinity, universal Polish groups and Graev metric groups."
+  },
+  {
+   "number": "3",
+   "title": "Polish Group Actions",
+   "first_pdf_page": 81,
+   "last_pdf_page": 105,
+   "summary": "Polish G-spaces, Vaught transforms, Borel G-spaces, orbit equivalence relations, extensions of group actions and logic actions."
+  },
+  {
+   "number": "4",
+   "title": "Finer Polish Topologies",
+   "first_pdf_page": 106,
+   "last_pdf_page": 123,
+   "summary": "Strong Choquet spaces, change of topology, finer Polish topologies on Polish G-spaces and topological realization of Borel G-spaces; the page range includes the header of Part II."
+  },
+  {
+   "number": "5",
+   "title": "Borel Reducibility",
+   "first_pdf_page": 124,
+   "last_pdf_page": 139,
+   "summary": "Borel reductions and embeddings, faithful reductions, perfect set theorems for equivalence relations and smooth equivalence relations."
+  },
+  {
+   "number": "6",
+   "title": "The Glimm–Effros Dichotomy",
+   "first_pdf_page": 140,
+   "last_pdf_page": 162,
+   "summary": "The relation E0, orbit equivalence relations embedding E0, the Harrington–Kechris–Louveau theorem, consequences of the dichotomy, and actions of cli Polish groups."
+  },
+  {
+   "number": "7",
+   "title": "Countable Borel Equivalence Relations",
+   "first_pdf_page": 163,
+   "last_pdf_page": 183,
+   "summary": "Hyperfinite, universal and amenable countable Borel equivalence relations, and actions of locally compact Polish groups."
+  },
+  {
+   "number": "8",
+   "title": "Borel Equivalence Relations",
+   "first_pdf_page": 184,
+   "last_pdf_page": 205,
+   "summary": "Hypersmooth relations, Borel orbit equivalence relations, a jump operator for Borel equivalence relations, and examples of F-sigma and Pi-0-3 equivalence relations."
+  },
+  {
+   "number": "9",
+   "title": "Analytic Equivalence Relations",
+   "first_pdf_page": 206,
+   "last_pdf_page": 227,
+   "summary": "The Burgess trichotomy, definable reductions among analytic equivalence relations, standard Borel group actions, wild Polish groups and the topological Vaught conjecture."
+  },
+  {
+   "number": "10",
+   "title": "Turbulent Actions of Polish Groups",
+   "first_pdf_page": 228,
+   "last_pdf_page": 249,
+   "summary": "Generic ergodicity, local orbits, turbulent actions, the Hjorth turbulence theorem and its examples, and orbit equivalence relations and E1."
+  },
+  {
+   "number": "11",
+   "title": "Polish Topologies of Infinitary Logic",
+   "first_pdf_page": 250,
+   "last_pdf_page": 274,
+   "summary": "First-order and infinitary logic, invariant Borel classes of countable models, the canonical topology on model classes, and atomic models with Gδ orbits."
+  },
+  {
+   "number": "12",
+   "title": "The Scott Analysis",
+   "first_pdf_page": 275,
+   "last_pdf_page": 300,
+   "summary": "Scott sentences and rank, Borel approximations of isomorphism relations, the Scott rank and computable ordinals, and sharp analysis of S-infinity orbits."
+  },
+  {
+   "number": "13",
+   "title": "Natural Classes of Countable Models",
+   "first_pdf_page": 301,
+   "last_pdf_page": 323,
+   "summary": "The isomorphism problems for countable graphs, trees, linear orderings and groups, with the page range including the header of Part IV."
+  },
+  {
+   "number": "14",
+   "title": "Classification by Example: Polish Metric Spaces",
+   "first_pdf_page": 324,
+   "last_pdf_page": 344,
+   "summary": "Borel structures on hyperspaces of Polish metric spaces, classification versus nonclassification up to isometry, measurement of complexity and classification notions."
+  },
+  {
+   "number": "15",
+   "title": "Summary of Benchmark Equivalence Relations",
+   "first_pdf_page": 345,
+   "last_pdf_page": 353,
+   "summary": "Classification up to essential countability, a roadmap of Borel equivalence relations, orbit and general Σ11 equivalence relations, and the limits of analytic classification."
+  },
+  {
+   "number": "A",
+   "title": "Proofs about the Gandy–Harrington Topology",
+   "first_pdf_page": 354,
+   "last_pdf_page": 358,
+   "summary": "The Gandy basis theorem and the Gandy–Harrington topology on the low reals, shown to be Polish."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 359,
+   "last_pdf_page": 370,
+   "summary": "The bibliography of books and papers on model theory, descriptive set theory, Borel equivalence relations and Polish groups."
+  }
+ ],
+ "conventions": [
+  "N and omega are used interchangeably for the natural numbers throughout (Chapter 1).",
+  "F_sigma is used for Sigma^0_2 and G_delta for Pi^0_2 for low-level Borel sets (Chapter 1); Baire space notation Sigma^0_alpha, Pi^0_alpha, Delta^0_alpha applies equally to Cantor space (Chapter 1).",
+  "Intersections do not appear in Borel codes and are treated as complements and unions (Chapter 1).",
+  "A partial function from omega^n to omega has its domain contained in omega^n (Chapter 1); relativization to an oracle is used freely (Chapter 1).",
+  "Notions in Section 1.8 (Gandy–Harrington topology) are worked in a product space, and each statement has a relativized version for any real oracle (Chapter 1).",
+  "The universe of a structure carries the discrete topology and the set of maps on it the product topology (Chapter 2).",
+  "In Chapter 3 a subset A is identified with the property x in A, and the quantifier forall-star means comeager and exists-star means nonmeager.",
+  "The strong Choquet game is considered for nonempty spaces; if X is empty, Player I has no legitimate move and loses (Chapter 4).",
+  "Borel reducibility and Borel embeddability are also defined for standard Borel spaces, not only Polish spaces (Chapter 5).",
+  "In Section 6.5 G is a cli Polish group with a compatible complete left-invariant metric; the exercises after it allow an arbitrary Polish group (Chapter 6).",
+  "A countable subgroup of a Polish group carries the discrete topology when forming the coset relation H/G (Chapter 8).",
+  "Coset terminology is used for nonempty subsets of a group without assuming commutativity; left and right cosets are both called cosets (Chapter 9).",
+  "Results involving Delta^1_2 reductions are stated without proof; some use Sigma^1_1 determinacy or other axioms beyond ZFC (Chapter 9).",
+  "The symbol omega_1 denotes the least uncountable ordinal, the set of countable ordinals, and the least uncountable cardinal (Chapter 9).",
+  "Orbit equivalence relations considered in Chapter 10 are assumed properly generically ergodic (Chapter 10).",
+  "A model of a theory is a nonempty structure; equality is added to every language and interpreted as true equality; L_omega1omega is the infinitary logic used (Chapters 11 and 12).",
+  "Mod(L) denotes the space of countable L-models with universe omega, with its canonical topology (Chapters 11 and 12).",
+  "Section 12.3 works with computably presented languages, whose arity function is computable (Chapter 12).",
+  "A tree on omega is a subset of omega^<omega closed under initial segments and always contains the empty sequence (Chapter 13).",
+  "A countable graph is an element of Mod(gamma), and dense linear orders are taken without endpoints (Chapter 13).",
+  "Countable groups are coded in a language with one ternary relation P(x, y, z) meaning x times y equals z (Chapter 13).",
+  "A Polish metric space means a separable complete metric space (Chapter 14)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 16,
+   "text": "Throughout this book N and omega are used interchangeably for the natural numbers."
+  },
+  {
+   "pdf_page": 19,
+   "text": "For notational simplicity X is identified with its image in E(X) under the canonical isometric embedding."
+  },
+  {
+   "pdf_page": 24,
+   "text": "For low-level Borel sets the terminology F_sigma for Sigma^0_2 and G_delta for Pi^0_2 is used."
+  },
+  {
+   "pdf_page": 25,
+   "text": "The same notation and terminology used for Baire space apply to the Cantor space 2^omega."
+  },
+  {
+   "pdf_page": 26,
+   "text": "The Borel hierarchy on Baire space or on the Cantor space is written simply as Sigma^0_alpha, Pi^0_alpha and Delta^0_alpha."
+  },
+  {
+   "pdf_page": 30,
+   "text": "A bijection between the countable set of finite sequences of naturals and the naturals is fixed once and for all and used to code finite sequences."
+  },
+  {
+   "pdf_page": 31,
+   "text": "Intersections do not appear in Borel codes; they are treated as combinations of complements and unions following de Morgan's laws."
+  },
+  {
+   "pdf_page": 34,
+   "text": "By convention, a partial function f from omega^n to omega has its domain contained in omega^n."
+  },
+  {
+   "pdf_page": 35,
+   "text": "Various coding functions between sets of finite tuples and omega are fixed and denoted by the same bracket notation."
+  },
+  {
+   "pdf_page": 35,
+   "text": "Relativization of notions to an oracle is used freely throughout the book without further elaboration."
+  },
+  {
+   "pdf_page": 48,
+   "text": "In Section 1.8 the work takes place in the product space X; every statement about the Gandy–Harrington topology has a relativized version for an arbitrary real oracle."
+  },
+  {
+   "pdf_page": 68,
+   "text": "The universe of a structure is given the discrete topology, and the set of maps from the universe to itself the product topology."
+  },
+  {
+   "pdf_page": 71,
+   "text": "For notational simplicity the metrics are suppressed when writing isometry groups such as Iso(X)."
+  },
+  {
+   "pdf_page": 73,
+   "text": "Notational convention: (x^{-1})^{-1} = x for x in X, and e^{-1} = e; lowercase letters x, y, x0, x1 denote elements of X unless otherwise specified."
+  },
+  {
+   "pdf_page": 74,
+   "text": "In the free group F(X) the identity element is e, not the empty word."
+  },
+  {
+   "pdf_page": 74,
+   "text": "In the Graev metric construction the metric d on X is assumed to satisfy conditions (i) invariance under simultaneous inversion, (ii) d(x,e) = d(x^{-1},e), and (iii) d(x,y^{-1}) = d(x^{-1},y)."
+  },
+  {
+   "pdf_page": 85,
+   "text": "A subset A of a space X is identified with the property x in A, written A(x); the quantifier forall-star x A(x) means A is comeager and exists-star x A(x) means A is nonmeager."
+  },
+  {
+   "pdf_page": 102,
+   "text": "Mod(L) denotes the space of countable L-models with underlying universe omega."
+  },
+  {
+   "pdf_page": 106,
+   "text": "The strong Choquet game G_X is considered for a nonempty space X; if X is empty, Player I has no legitimate move and loses."
+  },
+  {
+   "pdf_page": 118,
+   "text": "Throughout Section 4.4 the group G is Polish, U is a base for G, X is a Borel G-space and A is a collection of analytic subsets of X, unless otherwise specified."
+  },
+  {
+   "pdf_page": 125,
+   "text": "Borel reducibility and Borel embeddability also make sense for standard Borel spaces, not only Polish spaces."
+  },
+  {
+   "pdf_page": 158,
+   "text": "Section 6.5 fixes a cli Polish group G with a compatible complete left-invariant metric, a countable dense subgroup G0, and a countable base U closed under left translation by G0; G and the empty set are assumed to lie in U without loss of generality."
+  },
+  {
+   "pdf_page": 162,
+   "text": "The exercises following Section 6.5 use the same notation, where G is an arbitrary Polish group."
+  },
+  {
+   "pdf_page": 171,
+   "text": "In the discussion of shift actions on 2^(G×ω), the countable group G is given the discrete topology, so every subset of G is closed."
+  },
+  {
+   "pdf_page": 191,
+   "text": "A countable subgroup G of a Polish group H is regarded as carrying the discrete topology when forming the coset equivalence relation H/G, although the Borel structure is the same as the inherited one."
+  },
+  {
+   "pdf_page": 199,
+   "text": "For notational simplicity the coset equivalence relation of ℓ^p on R^ω is also denoted by ℓ^p."
+  },
+  {
+   "pdf_page": 207,
+   "text": "The symbol ω1 denotes the least uncountable ordinal, the set of all countable ordinals, and the least uncountable cardinal."
+  },
+  {
+   "pdf_page": 213,
+   "text": "The book does not prove results involving Δ^1_2 reductions; they are stated without proof, some using Σ^1_1 determinacy or other axioms beyond ZFC."
+  },
+  {
+   "pdf_page": 219,
+   "text": "Coset terminology is used for nonempty subsets of a group without assuming commutativity; left and right cosets are both called cosets."
+  },
+  {
+   "pdf_page": 219,
+   "text": "Throughout Section 9.4 the orbit equivalence relation of the Z^ω action on trees is denoted E(Z^ω), or E for short."
+  },
+  {
+   "pdf_page": 230,
+   "text": "In later sections of this chapter the orbit equivalence relations considered are all assumed to be properly generically ergodic."
+  },
+  {
+   "pdf_page": 232,
+   "text": "Throughout Section 10.2, G is a Polish group, X a Polish G-space, {U_n} a countable base for X, {V_n} a countable open neighbourhood base for the identity 1_G, and G_0 a countable dense subgroup of G enumerated as {gamma_n}."
+  },
+  {
+   "pdf_page": 239,
+   "text": "In the exercises of Section 10.3, G is a Polish group and X a Polish G-space."
+  },
+  {
+   "pdf_page": 250,
+   "text": "In Section 11.1, L is a countable relational language, with relation symbols R_i of arity n_i."
+  },
+  {
+   "pdf_page": 252,
+   "text": "The equality symbol is added to every language as a default symbol beyond L, always interpreted as true equality; formulas over L together with = are called L_omega-omega formulas."
+  },
+  {
+   "pdf_page": 253,
+   "text": "A model of a theory is a nonempty L-structure."
+  },
+  {
+   "pdf_page": 255,
+   "text": "The language L is a countable relational language throughout the section on infinitary logic."
+  },
+  {
+   "pdf_page": 259,
+   "text": "Language L = {R_i} is a countable relational language, each R_i an n_i-ary relation symbol, and Mod(L) carries the canonical topology."
+  },
+  {
+   "pdf_page": 264,
+   "text": "In the statements of the Vaught conjectures, perfectly many refers to a perfect subset of Mod(phi)."
+  },
+  {
+   "pdf_page": 269,
+   "text": "In the following exercises L is a countable relational language and F a countable fragment of L_{ω1ω}."
+  },
+  {
+   "pdf_page": 275,
+   "text": "In the Scott analysis setup, L is a countable relational language and M a countable L-structure."
+  },
+  {
+   "pdf_page": 281,
+   "text": "Throughout the section the language L is a countable relational language, and Mod(L) carries the canonical topology."
+  },
+  {
+   "pdf_page": 285,
+   "text": "Section 12.3 fixes a countable relational language whose arity function is computable; such a language is called computably presented."
+  },
+  {
+   "pdf_page": 289,
+   "text": "Throughout this section and most of the next, X is a Polish S∞-space with a fixed countable base {U_n}, and V_n is the clopen subgroup of S∞ fixing 0, ..., n-1."
+  },
+  {
+   "pdf_page": 301,
+   "text": "Throughout Section 13.1 the language is fixed to be a single binary relation symbol R."
+  },
+  {
+   "pdf_page": 302,
+   "text": "A countable graph is an element of Mod(gamma), and graph isomorphism means isomorphism of such structures; the usual graph-theoretic terminology is used."
+  },
+  {
+   "pdf_page": 302,
+   "text": "For vertices a and b, the edge {a, b} is written ab or ba."
+  },
+  {
+   "pdf_page": 306,
+   "text": "A tree on omega is a subset of omega^<omega closed under initial segments; by definition every tree on omega contains the empty sequence."
+  },
+  {
+   "pdf_page": 311,
+   "text": "The trees considered in this part are trees on omega; WF is the class of all well-founded trees on omega and WF_alpha those of rank at most alpha."
+  },
+  {
+   "pdf_page": 313,
+   "text": "Dense linear orders are taken without endpoints; (Q, <) is the rationals with their usual order."
+  },
+  {
+   "pdf_page": 317,
+   "text": "Countable groups are coded in a language with one ternary relation P(x, y, z) meaning x times y equals z; conventional group notation is used freely."
+  },
+  {
+   "pdf_page": 317,
+   "text": "In the discussion of countable abelian groups the group operation is written additively, following group-theory convention."
+  },
+  {
+   "pdf_page": 325,
+   "text": "A Polish metric space is a separable complete metric space (the text says Polish metric spaces, that is, separable complete metric spaces)."
+  }
+ ],
+ "topics": [
+  "descriptive set theory",
+  "polish spaces and polish groups",
+  "polish group actions",
+  "borel reducibility",
+  "borel equivalence relations",
+  "countable borel equivalence relations",
+  "analytic equivalence relations",
+  "glimm-effros dichotomy",
+  "hjorth turbulence",
+  "gandy-harrington topology",
+  "countable model theory and infinitary logic",
+  "scott analysis",
+  "classification of countable structures",
+  "classification of polish metric spaces",
+  "benchmark equivalence relations"
+ ],
+ "caveats": [
+  "The page numbers in the chunk digest's printed-page labels do not follow one consistent offset from the PDF pages (for example chapter 1 is printed page 3 at PDF 14, while chapter 15 is printed page 345 at PDF 345). The structure uses the PDF page numbers from the outline headings.",
+  "The Part headers (Parts I to IV) fall inside chapter page ranges (PDF 123, 249, 323) and are not separate entries; Part II is at PDF 123 and Part III at PDF 249 and Part IV at PDF 323.",
+  "Chunks 4 and 15 are noted in the digest as having extraction losses: the text drops many negations and some symbols (sub- and superscripts, some inequality and union signs), so several formulas are described rather than quoted. Chunk 4 covers the end of chapter 1 and the start of chapter 2; chunk 15 covers part of chapter 9.",
+  "Chunks 3, 4, 6, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25 and 26 are marked partial in the digest, so their summaries may omit material and their item counts may be incomplete.",
+  "The chunk digest does not mention the book's own index, although the cataloguing data says it includes one; no index pages appear in the outline, so the index (if present) is not covered by any chunk.",
+  "The bibliography chunk covers only entries [84] to [167] from PDF 365 onward as summarised in the digest; the earlier bibliography pages (PDF 359 to 364) are described only by their range."
+ ],
+ "notes": "Title, author and copyright read from the title, series and copyright pages (PDF pages 1-6). The Library of Congress data gives QA248.G36 2009 and 'Gao, Su, 1968-'. Not in known-sources.txt, so the id is proposed. The contents list chapters 1-13 and 15, appendix A, and references at printed page 361.",
+ "item_counts": {
+  "axiom": 1,
+  "construction": 29,
+  "corollary": 35,
+  "definition": 284,
+  "example": 28,
+  "exercise": 300,
+  "lemma": 87,
+  "notation": 40,
+  "other": 96,
+  "problem": 22,
+  "proposition": 46,
+  "remark": 38,
+  "theorem": 175
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface",
+   "pdf_page": 11,
+   "printed_page": "xiii"
+  },
+  {
+   "level": 1,
+   "number": "I",
+   "title": "Polish Group Actions",
+   "pdf_page": 13,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Preliminaries",
+   "pdf_page": 14,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "1.1",
+   "title": "Polish spaces",
+   "pdf_page": 15,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "1.2",
+   "title": "The universal Urysohn space",
+   "pdf_page": 19,
+   "printed_page": "8"
+  },
+  {
+   "level": 2,
+   "number": "1.3",
+   "title": "Borel sets and Borel functions",
+   "pdf_page": 24,
+   "printed_page": "13"
+  },
+  {
+   "level": 2,
+   "number": "1.4",
+   "title": "Standard Borel spaces",
+   "pdf_page": 29,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "1.5",
+   "title": "The effective hierarchy",
+   "pdf_page": 34,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "1.6",
+   "title": "Analytic sets and Σ11 sets",
+   "pdf_page": 40,
+   "printed_page": "29"
+  },
+  {
+   "level": 2,
+   "number": "1.7",
+   "title": "Coanalytic sets and Π11 sets",
+   "pdf_page": 44,
+   "printed_page": "33"
+  },
+  {
+   "level": 2,
+   "number": "1.8",
+   "title": "The Gandy–Harrington topology",
+   "pdf_page": 47,
+   "printed_page": "36"
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "Polish Groups",
+   "pdf_page": 50,
+   "printed_page": "39"
+  },
+  {
+   "level": 2,
+   "number": "2.1",
+   "title": "Metrics on topological groups",
+   "pdf_page": 51,
+   "printed_page": "40"
+  },
+  {
+   "level": 2,
+   "number": "2.2",
+   "title": "Polish groups",
+   "pdf_page": 55,
+   "printed_page": "44"
+  },
+  {
+   "level": 2,
+   "number": "2.3",
+   "title": "Continuity of homomorphisms",
+   "pdf_page": 62,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "2.4",
+   "title": "The permutation group S∞",
+   "pdf_page": 65,
+   "printed_page": "54"
+  },
+  {
+   "level": 2,
+   "number": "2.5",
+   "title": "Universal Polish groups",
+   "pdf_page": 70,
+   "printed_page": "59"
+  },
+  {
+   "level": 2,
+   "number": "2.6",
+   "title": "The Graev metric groups",
+   "pdf_page": 73,
+   "printed_page": "62"
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Polish Group Actions",
+   "pdf_page": 81,
+   "printed_page": "71"
+  },
+  {
+   "level": 2,
+   "number": "3.1",
+   "title": "Polish G-spaces",
+   "pdf_page": 81,
+   "printed_page": "71"
+  },
+  {
+   "level": 2,
+   "number": "3.2",
+   "title": "The Vaught transforms",
+   "pdf_page": 85,
+   "printed_page": "75"
+  },
+  {
+   "level": 2,
+   "number": "3.3",
+   "title": "Borel G-spaces",
+   "pdf_page": 91,
+   "printed_page": "81"
+  },
+  {
+   "level": 2,
+   "number": "3.4",
+   "title": "Orbit equivalence relations",
+   "pdf_page": 95,
+   "printed_page": "85"
+  },
+  {
+   "level": 2,
+   "number": "3.5",
+   "title": "Extensions of Polish group actions",
+   "pdf_page": 99,
+   "printed_page": "89"
+  },
+  {
+   "level": 2,
+   "number": "3.6",
+   "title": "The logic actions",
+   "pdf_page": 102,
+   "printed_page": "92"
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Finer Polish Topologies",
+   "pdf_page": 106,
+   "printed_page": "97"
+  },
+  {
+   "level": 2,
+   "number": "4.1",
+   "title": "Strong Choquet spaces",
+   "pdf_page": 106,
+   "printed_page": "97"
+  },
+  {
+   "level": 2,
+   "number": "4.2",
+   "title": "Change of topology",
+   "pdf_page": 111,
+   "printed_page": "102"
+  },
+  {
+   "level": 2,
+   "number": "4.3",
+   "title": "Finer topologies on Polish G-spaces",
+   "pdf_page": 114,
+   "printed_page": "105"
+  },
+  {
+   "level": 2,
+   "number": "4.4",
+   "title": "Topological realization of Borel G-spaces",
+   "pdf_page": 118,
+   "printed_page": "109"
+  },
+  {
+   "level": 1,
+   "number": "II",
+   "title": "Theory of Equivalence Relations",
+   "pdf_page": 123,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Borel Reducibility",
+   "pdf_page": 124,
+   "printed_page": "117"
+  },
+  {
+   "level": 2,
+   "number": "5.1",
+   "title": "Borel reductions",
+   "pdf_page": 124,
+   "printed_page": "117"
+  },
+  {
+   "level": 2,
+   "number": "5.2",
+   "title": "Faithful Borel reductions",
+   "pdf_page": 128,
+   "printed_page": "121"
+  },
+  {
+   "level": 2,
+   "number": "5.3",
+   "title": "Perfect set theorems for equivalence relations",
+   "pdf_page": 131,
+   "printed_page": "124"
+  },
+  {
+   "level": 2,
+   "number": "5.4",
+   "title": "Smooth equivalence relations",
+   "pdf_page": 135,
+   "printed_page": "128"
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "The Glimm–Eﬀros Dichotomy",
+   "pdf_page": 140,
+   "printed_page": "133"
+  },
+  {
+   "level": 2,
+   "number": "6.1",
+   "title": "The equivalence relation E0",
+   "pdf_page": 140,
+   "printed_page": "133"
+  },
+  {
+   "level": 2,
+   "number": "6.2",
+   "title": "Orbit equivalence relations embedding E0",
+   "pdf_page": 144,
+   "printed_page": "137"
+  },
+  {
+   "level": 2,
+   "number": "6.3",
+   "title": "The Harrington–Kechris–Louveau theorem",
+   "pdf_page": 148,
+   "printed_page": "141"
+  },
+  {
+   "level": 2,
+   "number": "6.4",
+   "title": "Consequences of the Glimm–Effros dichotomy",
+   "pdf_page": 154,
+   "printed_page": "147"
+  },
+  {
+   "level": 2,
+   "number": "6.5",
+   "title": "Actions of cli Polish groups",
+   "pdf_page": 158,
+   "printed_page": "151"
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "Countable Borel Equivalence Relations",
+   "pdf_page": 163,
+   "printed_page": "157"
+  },
+  {
+   "level": 2,
+   "number": "7.1",
+   "title": "Generalities of countable Borel equivalence relations",
+   "pdf_page": 163,
+   "printed_page": "157"
+  },
+  {
+   "level": 2,
+   "number": "7.2",
+   "title": "Hyperfinite equivalence relations",
+   "pdf_page": 166,
+   "printed_page": "160"
+  },
+  {
+   "level": 2,
+   "number": "7.3",
+   "title": "Universal countable Borel equivalence relations",
+   "pdf_page": 171,
+   "printed_page": "165"
+  },
+  {
+   "level": 2,
+   "number": "7.4",
+   "title": "Amenable groups and amenable equivalence relations",
+   "pdf_page": 174,
+   "printed_page": "168"
+  },
+  {
+   "level": 2,
+   "number": "7.5",
+   "title": "Actions of locally compact Polish groups",
+   "pdf_page": 180,
+   "printed_page": "174"
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "Borel Equivalence Relations",
+   "pdf_page": 184,
+   "printed_page": "179"
+  },
+  {
+   "level": 2,
+   "number": "8.1",
+   "title": "Hypersmooth equivalence relations",
+   "pdf_page": 184,
+   "printed_page": "179"
+  },
+  {
+   "level": 2,
+   "number": "8.2",
+   "title": "Borel orbit equivalence relations",
+   "pdf_page": 189,
+   "printed_page": "184"
+  },
+  {
+   "level": 2,
+   "number": "8.3",
+   "title": "A jump operator for Borel equivalence relations",
+   "pdf_page": 192,
+   "printed_page": "187"
+  },
+  {
+   "level": 2,
+   "number": "8.4",
+   "title": "Examples of Fσ equivalence relations",
+   "pdf_page": 198,
+   "printed_page": "193"
+  },
+  {
+   "level": 2,
+   "number": "8.5",
+   "title": "Examples of Π03 equivalence relations",
+   "pdf_page": 201,
+   "printed_page": "196"
+  },
+  {
+   "level": 1,
+   "number": "9",
+   "title": "Analytic Equivalence Relations",
+   "pdf_page": 206,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "9.1",
+   "title": "The Burgess trichotomy theorem",
+   "pdf_page": 206,
+   "printed_page": "201"
+  },
+  {
+   "level": 2,
+   "number": "9.2",
+   "title": "Definable reductions among analytic equivalence relations",
+   "pdf_page": 211,
+   "printed_page": "206"
+  },
+  {
+   "level": 2,
+   "number": "9.3",
+   "title": "Actions of standard Borel groups",
+   "pdf_page": 215,
+   "printed_page": "210"
+  },
+  {
+   "level": 2,
+   "number": "9.4",
+   "title": "Wild Polish groups",
+   "pdf_page": 218,
+   "printed_page": "213"
+  },
+  {
+   "level": 2,
+   "number": "9.5",
+   "title": "The topological Vaught conjecture",
+   "pdf_page": 224,
+   "printed_page": "219"
+  },
+  {
+   "level": 1,
+   "number": "10",
+   "title": "Turbulent Actions of Polish Groups",
+   "pdf_page": 228,
+   "printed_page": "223"
+  },
+  {
+   "level": 2,
+   "number": "10.1",
+   "title": "Homomorphisms and generic ergodicity",
+   "pdf_page": 228,
+   "printed_page": "223"
+  },
+  {
+   "level": 2,
+   "number": "10.2",
+   "title": "Local orbits of Polish group actions",
+   "pdf_page": 232,
+   "printed_page": "227"
+  },
+  {
+   "level": 2,
+   "number": "10.3",
+   "title": "Turbulent and generically turbulent actions",
+   "pdf_page": 235,
+   "printed_page": "230"
+  },
+  {
+   "level": 2,
+   "number": "10.4",
+   "title": "The Hjorth turbulence theorem",
+   "pdf_page": 240,
+   "printed_page": "235"
+  },
+  {
+   "level": 2,
+   "number": "10.5",
+   "title": "Examples of turbulence",
+   "pdf_page": 244,
+   "printed_page": "239"
+  },
+  {
+   "level": 2,
+   "number": "10.6",
+   "title": "Orbit equivalence relations and E1",
+   "pdf_page": 246,
+   "printed_page": "241"
+  },
+  {
+   "level": 1,
+   "number": "III",
+   "title": "Countable Model Theory",
+   "pdf_page": 249,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "11",
+   "title": "Polish Topologies of Infinitary Logic",
+   "pdf_page": 250,
+   "printed_page": "247"
+  },
+  {
+   "level": 2,
+   "number": "11.1",
+   "title": "A review of first-order logic",
+   "pdf_page": 250,
+   "printed_page": "247"
+  },
+  {
+   "level": 2,
+   "number": "11.2",
+   "title": "Model theory of infinitary logic",
+   "pdf_page": 255,
+   "printed_page": "252"
+  },
+  {
+   "level": 2,
+   "number": "11.3",
+   "title": "Invariant Borel classes of countable models",
+   "pdf_page": 259,
+   "printed_page": "256"
+  },
+  {
+   "level": 2,
+   "number": "11.4",
+   "title": "Polish topologies generated by countable fragments",
+   "pdf_page": 265,
+   "printed_page": "262"
+  },
+  {
+   "level": 2,
+   "number": "11.5",
+   "title": "Atomic models and Gδ orbits",
+   "pdf_page": 269,
+   "printed_page": "266"
+  },
+  {
+   "level": 1,
+   "number": "12",
+   "title": "The Scott Analysis",
+   "pdf_page": 275,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "12.1",
+   "title": "Elements of the Scott analysis",
+   "pdf_page": 275,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "12.2",
+   "title": "Borel approximations of isomorphism relations",
+   "pdf_page": 281,
+   "printed_page": "279"
+  },
+  {
+   "level": 2,
+   "number": "12.3",
+   "title": "The Scott rank and computable ordinals",
+   "pdf_page": 285,
+   "printed_page": "283"
+  },
+  {
+   "level": 2,
+   "number": "12.4",
+   "title": "A topological variation of the Scott analysis",
+   "pdf_page": 288,
+   "printed_page": "286"
+  },
+  {
+   "level": 2,
+   "number": "12.5",
+   "title": "Sharp analysis of S∞-orbits",
+   "pdf_page": 294,
+   "printed_page": "292"
+  },
+  {
+   "level": 1,
+   "number": "13",
+   "title": "Natural Classes of Countable Models",
+   "pdf_page": 301,
+   "printed_page": "299"
+  },
+  {
+   "level": 2,
+   "number": "13.1",
+   "title": "Countable graphs",
+   "pdf_page": 301,
+   "printed_page": "299"
+  },
+  {
+   "level": 2,
+   "number": "13.2",
+   "title": "Countable trees",
+   "pdf_page": 306,
+   "printed_page": "304"
+  },
+  {
+   "level": 2,
+   "number": "13.3",
+   "title": "Countable linear orderings",
+   "pdf_page": 312,
+   "printed_page": "310"
+  },
+  {
+   "level": 2,
+   "number": "13.4",
+   "title": "Countable groups",
+   "pdf_page": 316,
+   "printed_page": "314"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Part IV: Applications to Classification Problems",
+   "pdf_page": 323,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "14",
+   "title": "Classification by Example: Polish Metric Spaces",
+   "pdf_page": 324,
+   "printed_page": "323"
+  },
+  {
+   "level": 2,
+   "number": "14.1",
+   "title": "Standard Borel structures on hyperspaces",
+   "pdf_page": 324,
+   "printed_page": "323"
+  },
+  {
+   "level": 2,
+   "number": "14.2",
+   "title": "Classification versus nonclassification",
+   "pdf_page": 330,
+   "printed_page": "329"
+  },
+  {
+   "level": 2,
+   "number": "14.3",
+   "title": "Measurement of complexity",
+   "pdf_page": 335,
+   "printed_page": "334"
+  },
+  {
+   "level": 2,
+   "number": "14.4",
+   "title": "Classification notions",
+   "pdf_page": 340,
+   "printed_page": "339"
+  },
+  {
+   "level": 1,
+   "number": "15",
+   "title": "Summary of Benchmark Equivalence Relations",
+   "pdf_page": 345,
+   "printed_page": "345"
+  },
+  {
+   "level": 2,
+   "number": "15.1",
+   "title": "Classification problems up to essential countability",
+   "pdf_page": 345,
+   "printed_page": "345"
+  },
+  {
+   "level": 2,
+   "number": "15.2",
+   "title": "A roadmap of Borel equivalence relations",
+   "pdf_page": 348,
+   "printed_page": "348"
+  },
+  {
+   "level": 2,
+   "number": "15.3",
+   "title": "Orbit equivalence relations",
+   "pdf_page": 350,
+   "printed_page": "350"
+  },
+  {
+   "level": 2,
+   "number": "15.4",
+   "title": "General Σ11 equivalence relations",
+   "pdf_page": 352,
+   "printed_page": "352"
+  },
+  {
+   "level": 2,
+   "number": "15.5",
+   "title": "Beyond analyticity",
+   "pdf_page": 353,
+   "printed_page": "353"
+  },
+  {
+   "level": 1,
+   "number": "Appendix A",
+   "title": "Proofs about the Gandy–Harrington Topology",
+   "pdf_page": 354,
+   "printed_page": "355"
+  },
+  {
+   "level": 2,
+   "number": "A.1",
+   "title": "The Gandy basis theorem",
+   "pdf_page": 354,
+   "printed_page": "355"
+  },
+  {
+   "level": 2,
+   "number": "A.2",
+   "title": "The Gandy–Harrington topology on Xlow",
+   "pdf_page": 357,
+   "printed_page": "358"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "References",
+   "pdf_page": 359,
+   "printed_page": "361"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "References",
+   "pdf_page": 365,
+   "printed_page": "367"
+  }
+ ]
+}

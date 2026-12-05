@@ -1,0 +1,150 @@
+{
+ "source_id": "nyikos-complete-normality-manifolds",
+ "existing_id": false,
+ "title": "Complete normality and metrization theory of manifolds",
+ "authors": [
+  "Peter J. Nyikos"
+ ],
+ "year": null,
+ "kind": "paper",
+ "edition_note": "Version not stated in the pages given; the document is a standalone paper (PDF, 11 pages) with a 1991 Mathematics Subject Classification and an NSF grant acknowledgement (DMS-9322613).",
+ "subject": "Whether hereditarily normal, hereditarily collectionwise Hausdorff manifolds of dimension greater than one must be metrizable, with a main theorem under large-cardinal and forcing axioms.",
+ "file_key": "fd4a89a16",
+ "pages": 11,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 1",
+ "toc_pages": [],
+ "page_offset_note": "",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 11,
+   "offset": 0,
+   "votes": 41
+  }
+ ],
+ "overview": "A short research paper (11 PDF pages) by Peter J. Nyikos on hereditarily normal (completely normal) and hereditarily collectionwise Hausdorff manifolds. It states and proves a consistency result: relative to a supercompact cardinal, every hereditarily normal, hereditarily cwH manifold of dimension greater than 1 is metrizable, using the forcing axioms MA(omega_1), PFA+ and a supersaturation axiom of Shelah. The paper is useful for its set-theoretic hypotheses, its statement that the long line and long ray are the only nonmetrizable 1-manifolds that are hereditarily normal and hereditarily cwH, and its list of open problems. Readers should expect a research-level text with dense set-theoretic arguments and a truncated final section.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Title, abstract and introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 3,
+   "summary": "Title, abstract, MSC classification and keywords, then the introduction with Problems 1 and 2, the main theorem statement, and the topological lemma about domains in spheres (Theorem 0.1 on connectedness of frontiers of complementary components)."
+  },
+  {
+   "number": "1",
+   "title": "The axioms and the forcing model",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Introduces the axioms used: PFA, PFA+, the countable-covering ideal axiom CC22 (with Lemma 1.6 deriving it from PFA+), Shelah's supersaturation axiom SSA, and the logicians' wedge topology on posets."
+  },
+  {
+   "number": "2",
+   "title": "The main theorem and its proof",
+   "first_pdf_page": 5,
+   "last_pdf_page": 10,
+   "summary": "Defines cwH and Type I spaces, proves under MA(omega_1) that hereditarily cwH manifolds are of Type I, shows that manifolds of dimension above 1 contain compact connected pieces at the boundaries of their Type I filtrations, and proves the main theorem from the axiom hypotheses, with a closing discussion of possible strategies for eliminating the large cardinal and the hereditary cwH hypothesis."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 11,
+   "last_pdf_page": 11,
+   "summary": "Bibliography of twelve items, including Kunen, the Handbook of Set-Theoretic Topology articles by Baumgartner, Nyikos and Roitman, Rudin's papers, Spanier, Switzer, Todorcevic and Wilder."
+  }
+ ],
+ "conventions": [
+  "A manifold is a connected Hausdorff space in which every point has a neighbourhood homeomorphic to Euclidean n-space, with n unique (stated in the abstract and used throughout).",
+  "Hereditarily normal means completely normal, and such spaces are called T5; perfectly normal spaces are called T6 (the old custom, stated in the introduction and in Section 2).",
+  "cwH is the abbreviation for collectionwise Hausdorff: every closed discrete subspace expands to a disjoint family of open sets, each containing one point of it. Hereditarily cwH is equivalent to every discrete subspace expanding (Lemma 2.2).",
+  "A domain is an open connected set, here in the n-sphere S^n (Theorem 0.1 and its proof).",
+  "Problem 2 and the main theorem concern normal and hereditarily normal spaces; the paper's claim that 'normal' spaces are cwH is an open problem, not a convention."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "A manifold is a connected Hausdorff space in which every point has a neighborhood homeomorphic to Euclidean n-space (n is unique)."
+  },
+  {
+   "pdf_page": 1,
+   "text": "Hereditarily normal is taken to mean completely normal, and such spaces are called T5; perfectly normal spaces are called T6."
+  },
+  {
+   "pdf_page": 2,
+   "text": "cwH is the abbreviation for collectionwise Hausdorff."
+  },
+  {
+   "pdf_page": 3,
+   "text": "A domain is an open connected set (here in the sphere S^n)."
+  },
+  {
+   "pdf_page": 5,
+   "text": "Following the old custom, hereditarily normal spaces are referred to as T5 spaces."
+  }
+ ],
+ "topics": [
+  "manifolds",
+  "hereditarily normal spaces",
+  "complete normality",
+  "T5 and T6 separation",
+  "collectionwise Hausdorff spaces",
+  "metrization of manifolds",
+  "long line and long ray",
+  "Type I spaces",
+  "countable spread and Lindelof property",
+  "proper forcing axioms",
+  "countable-covering ideals",
+  "Shelah supersaturation axiom",
+  "connectedness of frontiers of domains in spheres",
+  "consistency results"
+ ],
+ "caveats": [
+  "The paper refers to a final section (Section 3) on reducing the large cardinal hypothesis, and to Theorem A and a forthcoming paper, but the 11 pages end with Section 2 and the references; the discussion of strategies ends the text. The section is absent from this source, not merely unindexed.",
+  "The extracted text contains OCR artifacts: some set-theoretic symbols and arrows are garbled (for example the restriction and preimage symbols and the sphere notation S^n), and some displayed formulas, particularly the Mayer-Vietoris diagram and the exact sequence in Theorem 0.1, are reproduced imperfectly.",
+  "Section 2 spans PDF pages 5 to 10 with only the heading and inline statements in the outline; subsection numbering and the proof of the main theorem are rendered with some broken line breaks, so quoted statements should be checked against the page images.",
+  "No year of publication is printed in the pages given, so the source has no year in the index; the key was assigned without one."
+ ],
+ "notes": "Front matter present (title, abstract, first pages). No year is printed in the pages given, so year is null. No existing known-sources entry matches (nyikos-2007 and nyikos-antidiamond-draft are different works). The proposed key omits a year because none is printed; the validator may require one.",
+ "item_counts": {
+  "axiom": 5,
+  "construction": 1,
+  "definition": 7,
+  "example": 4,
+  "lemma": 5,
+  "problem": 3,
+  "proposition": 1,
+  "theorem": 16
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Complete normality and metrization theory of manifolds",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "The axioms and the forcing model.",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The main theorem and its proof.",
+   "pdf_page": 5,
+   "printed_page": "5"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 11,
+   "printed_page": "11"
+  }
+ ]
+}

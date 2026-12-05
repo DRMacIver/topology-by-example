@@ -1,0 +1,465 @@
+{
+ "source_id": "malliaris-shelah-2015-cofinality",
+ "existing_id": false,
+ "title": "Cofinality spectrum theorems in model theory, set theory and general topology",
+ "authors": [
+  "M. Malliaris",
+  "S. Shelah"
+ ],
+ "year": 2015,
+ "kind": "paper",
+ "edition_note": "arXiv preprint arXiv:1208.5424v2 (version dated 28 Mar 2015); the title page prints the author line as 'M. MALLIARIS AND S. SHELAH AND S. SHELAH'",
+ "subject": "Introduces cofinality spectrum problems to solve two open questions at once: whether SOP2 is maximal in Keisler's order, and whether the cardinal invariants p and t are equal.",
+ "file_key": "fd572c962",
+ "pages": 60,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 1, partial 4",
+ "toc_pages": [
+  1
+ ],
+ "page_offset_note": "printed page N is PDF page N (for example, printed page 2 is PDF page 2 and printed page 3 is PDF page 3)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 60,
+   "offset": 0,
+   "votes": 222
+  }
+ ],
+ "overview": "A research paper by Malliaris and Shelah (arXiv:1208.5424v2, 2015) that introduces an abstract framework of cofinality spectrum problems and uses it to settle two long-standing questions at once: the equality of the cardinal invariants p and t, and whether SOP2 implies maximality in Keisler's order. The level is research-grade model theory and set theory, with the topological content entering through the cardinal invariants p and t of the continuum. It is useful for anyone who needs the statement that p = t, the characterisation of good regular ultrafilters via cuts and treetops, or the cut-based machinery for regular ultrapowers of linear orders.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (title page, abstract, contents)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Title page, a short abstract announcing the solution of p = t and the SOP2 maximality problem, the subject classification, and the table of contents."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 2,
+   "last_pdf_page": 6,
+   "summary": "States the cardinal invariants p and t and Keisler's order, explains the two open problems and their link via cuts in regular ultrapowers, and outlines the paper's strategy."
+  },
+  {
+   "number": "1.1",
+   "title": "List of main theorems",
+   "first_pdf_page": 6,
+   "last_pdf_page": 6,
+   "summary": "Collects the main results: the Main Theorem C(s, t_s) = empty, SOP2 implies maximality, the characterisation of good regular ultrafilters, the minimum non-simple class, and p = t."
+  },
+  {
+   "number": "2",
+   "title": "Cofinality spectrum problems",
+   "first_pdf_page": 7,
+   "last_pdf_page": 13,
+   "summary": "Motivating example in Section 2.1 and the main definitions in Section 2.2 of cofinality spectrum problems built from elementary pairs with distinguished pseudofinite linear orders and trees."
+  },
+  {
+   "number": "2.3",
+   "title": "Key examples",
+   "first_pdf_page": 13,
+   "last_pdf_page": 13,
+   "summary": "Examples of cofinality spectrum problems, including those coming from regular ultrapowers."
+  },
+  {
+   "number": "2.4",
+   "title": "Basic tools",
+   "first_pdf_page": 14,
+   "last_pdf_page": 14,
+   "summary": "Auxiliary tools for working with cuts, treetops and definable trees in the framework."
+  },
+  {
+   "number": "3",
+   "title": "The function lcf is well defined strictly below min{p_s+, t_s}",
+   "first_pdf_page": 14,
+   "last_pdf_page": 17,
+   "summary": "Shows that below the threshold at most one cardinal kappa has (kappa, kappa') as a cut-cofinality pair, so the lower cofinality function is well defined."
+  },
+  {
+   "number": "4",
+   "title": "Cofinality spectrum problems are locally saturated",
+   "first_pdf_page": 18,
+   "last_pdf_page": 18,
+   "summary": "Proves a local saturation property for the distinguished linear orders of a cofinality spectrum problem."
+  },
+  {
+   "number": "5",
+   "title": "Cofinality spectrum problems have sufficient Peano arithmetic",
+   "first_pdf_page": 19,
+   "last_pdf_page": 23,
+   "summary": "Shows that the problem contains enough Peano arithmetic to carry out Goedel coding inside the structure."
+  },
+  {
+   "number": "6",
+   "title": "There are no symmetric cuts strictly below min{p_s+, t_s}",
+   "first_pdf_page": 24,
+   "last_pdf_page": 25,
+   "summary": "Rules out symmetric cuts below the threshold, using a definable-tree and partial-injection argument."
+  },
+  {
+   "number": "7",
+   "title": "If lcf(aleph_0, s) > aleph_1 then lcf(aleph_0, s) >= min{p_s+, t_s}",
+   "first_pdf_page": 26,
+   "last_pdf_page": 28,
+   "summary": "A warm-up for Section 8, showing the lower cofinality of aleph_0 is either aleph_1 or at least the threshold."
+  },
+  {
+   "number": "8",
+   "title": "There are no asymmetric cuts strictly below min{p_s+, t_s}",
+   "first_pdf_page": 29,
+   "last_pdf_page": 35,
+   "summary": "The key section ruling out all asymmetric cuts below the threshold, using upgraded trees from Section 5."
+  },
+  {
+   "number": "9",
+   "title": "C(s, t_s) = empty",
+   "first_pdf_page": 36,
+   "last_pdf_page": 36,
+   "summary": "The central theorem that no cofinality spectrum problem has a cut with cofinalities summing below t_s, so C(s, t_s) is empty; the section is short and its page overlaps Section 10."
+  },
+  {
+   "number": "10",
+   "title": "A new characterization of good regular ultrafilters",
+   "first_pdf_page": 36,
+   "last_pdf_page": 41,
+   "summary": "Characterises good regular ultrafilters by the absence of cuts and by the existence of lambda+-treetops, and carries out the definitions of goodness and treetops in Keisler's setting."
+  },
+  {
+   "number": "11",
+   "title": "SOP2 implies maximality in Keisler's order",
+   "first_pdf_page": 42,
+   "last_pdf_page": 45,
+   "summary": "Proves that any theory with SOP2 is maximal in Keisler's order, using the treetops consequence and Section 9."
+  },
+  {
+   "number": "12",
+   "title": "If D is good for some non-simple theory then D is flexible",
+   "first_pdf_page": 46,
+   "last_pdf_page": 48,
+   "summary": "Shows that a regular ultrafilter good for some non-simple theory is flexible, drawing on earlier work of Malliaris."
+  },
+  {
+   "number": "13",
+   "title": "There is a minimum non-simple class in Keisler's order",
+   "first_pdf_page": 49,
+   "last_pdf_page": 53,
+   "summary": "Proves that the non-simple theories have a minimum class in Keisler's order, containing the theory of a parametrised family of independent equivalence relations, with the tree property of the second kind taken as a black box."
+  },
+  {
+   "number": "14",
+   "title": "p = t",
+   "first_pdf_page": 54,
+   "last_pdf_page": 58,
+   "summary": "Answers the oldest cardinal-invariant question by building a cofinality spectrum problem from a generic ultrapower of H(aleph_1) and invoking Shelah's peculiar cut theorem."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 59,
+   "last_pdf_page": 60,
+   "summary": "Bibliography of the cited literature, including Keisler, Shelah, Malliaris, van Douwen and Vaughan."
+  }
+ ],
+ "conventions": [
+  "All theories are complete and countable throughout (Introduction and Section 2).",
+  "A cut means an unfilled pre-cut; in set-theoretic literature cuts in reduced powers are called gaps (Section 2).",
+  "A tree is a set of sequences ordered by initial segment in which the predecessors of every element are well-ordered (Section 2).",
+  "Definable means definable with parameters unless otherwise stated; in Section 2 onward it means definable in the expanded model M1+ with parameters.",
+  "A linear order is pseudofinite if it is discrete and every nonempty bounded definable subset has a first and last element (Section 2).",
+  "All cofinality spectrum problems and their orders are assumed nontrivial unless stated otherwise (Section 2 onward; Or(s) assumed nontrivial in Claim 5.5 of Section 5).",
+  "Section 10 onward: all languages are countable, D is a regular ultrafilter on an index set I with lambda = |I|, and small means of cardinality at most |I|.",
+  "Good ultrafilters are assumed aleph_1-incomplete and hence regular; a filter is called good when it is |I|+-good (Section 10).",
+  "Section 14 fixes M = H(aleph_1) with membership, Q the forcing ([N]^aleph_0, superset mod finite), and G a generic subset of Q over a transitive ZFC model V.",
+  "Section 13 takes the tree property of the second kind, TP2, as a black box.",
+  "Printed notation: Section 1 uses p and t as the set-theoretic cardinal invariants (Definition 1.1), while p_s and t_s in Sections 2 onward denote the analogous invariants of a cofinality spectrum problem s."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 3,
+   "text": "In this discussion all theories are complete and countable."
+  },
+  {
+   "pdf_page": 4,
+   "text": "By a cut is meant an unfilled pre-cut; in the set-theoretic literature such cuts in reduced powers are called gaps."
+  },
+  {
+   "pdf_page": 4,
+   "text": "A tree (T, E) is a set T of sequences partially ordered by initial segment such that the predecessors of any element are well-ordered."
+  },
+  {
+   "pdf_page": 7,
+   "text": "Definable means definable with parameters, unless otherwise stated."
+  },
+  {
+   "pdf_page": 7,
+   "text": "A linear order is pseudofinite if it is discrete and every nonempty bounded definable subset has a first and last element."
+  },
+  {
+   "pdf_page": 7,
+   "text": "The length of a tuple of variables is a standard ordinal, usually finite; for an ultrapower a fixed lifting to the ambient product is chosen, and a[t] denotes the t-th coordinate."
+  },
+  {
+   "pdf_page": 10,
+   "text": "Overlines on tuples are omitted when elements of trees or orders are discussed, since their provenance is clear."
+  },
+  {
+   "pdf_page": 11,
+   "text": "All cofinality spectrum problems and their orders are assumed nontrivial, unless stated otherwise; definable means definable in the expanded model M1+ with parameters."
+  },
+  {
+   "pdf_page": 11,
+   "text": "Cartesian products are used without naming the pairing functions, and c(n, i) denotes the i-th coordinate of c(n)."
+  },
+  {
+   "pdf_page": 12,
+   "text": "When there is no danger of confusion, cuts or pre-cuts may be informally identified with one of their representations."
+  },
+  {
+   "pdf_page": 14,
+   "text": "Definable means definable with parameters in M1+."
+  },
+  {
+   "pdf_page": 14,
+   "text": "The components of a cofinality spectrum problem are understood to depend on a background problem s fixed at the beginning of a proof; M1+ is written for M1+,s."
+  },
+  {
+   "pdf_page": 18,
+   "text": "Or(s) is assumed to be closed under small Cartesian products, without loss of generality."
+  },
+  {
+   "pdf_page": 18,
+   "text": "For definiteness, the bound of a definable subset b is set to min{da, max{x : psi(x)}}."
+  },
+  {
+   "pdf_page": 21,
+   "text": "Or(s) is assumed to be nontrivial in the proof of Claim 5.5."
+  },
+  {
+   "pdf_page": 24,
+   "text": "Convention 5.16: whenever the background X_a is clear, the partial functions +, x and exponentiation from Lemma 5.11 (or 5.3), internal cardinality, and successor operations are used freely."
+  },
+  {
+   "pdf_page": 26,
+   "text": "Convention 7.2: a cut is represented by (d, e) with d = <d_xi : xi < ...>, e = <e_alpha : alpha < ...>, together with an auxiliary sequence a = <a_i : i < ...>."
+  },
+  {
+   "pdf_page": 29,
+   "text": "Section 8 assumes p_s < t_s (stated where used), and uses upgraded trees following Section 5."
+  },
+  {
+   "pdf_page": 36,
+   "text": "Convention 10.1: all languages are countable; all theories T are complete; D is a regular ultrafilter on an index set I with lambda = |I|; small means of cardinality at most |I|."
+  },
+  {
+   "pdf_page": 37,
+   "text": "All good ultrafilters are assumed aleph_1-incomplete and hence regular; a filter is called good when it is |I|^+-good."
+  },
+  {
+   "pdf_page": 39,
+   "text": "In this section what bounds results is the size of the regularizing family rather than the size of the index set; as D is regular, the saturation of M does not matter."
+  },
+  {
+   "pdf_page": 43,
+   "text": "Definition 11.2: all SOP2 types considered are SOP2-mu-types with mu at most |I|, and the theory is assumed to have enough set theory for trees (ultrapowers commute with reducts)."
+  },
+  {
+   "pdf_page": 48,
+   "text": "Throughout the definition of near-kappa-indexed sets, M is an infinite model, D a regular ultrafilter on lambda, N = M^lambda/D, and kappa a regular cardinal."
+  },
+  {
+   "pdf_page": 49,
+   "text": "The reader may take the tree property of the second kind, TP2, as a black box in the results of Section 13."
+  },
+  {
+   "pdf_page": 54,
+   "text": "For the remainder of Section 14, M is H(aleph_1) with membership, Q is the forcing ([N]^aleph_0, superset-mod-finite), V is a transitive model of ZFC, and G is a fixed generic subset of Q over V."
+  }
+ ],
+ "topics": [
+  "cardinal invariants p and t of the continuum",
+  "cofinality spectrum problems",
+  "cuts and gaps in regular ultrapowers of linear orders",
+  "Keisler's order on theories",
+  "SOP2 and maximality in Keisler's order",
+  "good regular ultrafilters",
+  "treetops of ultrafilters",
+  "pseudofinite linear orders",
+  "lower cofinality function",
+  "Peano arithmetic and Goedel coding in ultrapowers",
+  "flexible ultrafilters",
+  "non-simple theories and TP2",
+  "generic ultrapowers and peculiar cuts"
+ ],
+ "caveats": [
+  "The printed author line reads 'M. MALLIARIS AND S. SHELAH AND S. SHELAH' (the second name is repeated); recorded as printed, the authors are Maryanthe Malliaris and Saharon Shelah.",
+  "The extracted text for PDF pages 12 to 60 is partly garbled: many mathematical symbols, subscripts and superscripts are lost or corrupted, so statements in Sections 2 to 14 are described qualitatively in this index and must be checked against the PDF before quoting.",
+  "Section 9 and Section 10 both begin on PDF page 36 in the contents, so the page ranges for Section 9 and the start of Section 10 overlap; page ranges are taken from section headings.",
+  "No journal, volume or page numbers are printed in the pages given; the source is an arXiv preprint (v2, dated 28 Mar 2015).",
+  "The bibliography key is proposed, since no existing known-sources entry matches this work."
+ ],
+ "notes": "Front matter present (title page, abstract, contents on PDF page 1). The printed author line repeats 'S. SHELAH', which is recorded here as printed; the authors are Maryanthe Malliaris and Saharon Shelah. No journal, volume or pages are printed in the pages given. The bibliography key is proposed, since no existing known-sources entry matches this work.",
+ "item_counts": {
+  "corollary": 15,
+  "definition": 53,
+  "example": 4,
+  "lemma": 15,
+  "notation": 7,
+  "other": 32,
+  "problem": 14,
+  "proposition": 4,
+  "remark": 21,
+  "theorem": 36
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Cofinality spectrum theorems in model theory, set theory and general topology",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 2,
+   "printed_page": "2"
+  },
+  {
+   "level": 3,
+   "number": "1.1",
+   "title": "List of main theorems",
+   "pdf_page": 6,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Cofinality spectrum problems",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 3,
+   "number": "2.1",
+   "title": "A motivating example",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 3,
+   "number": "2.2",
+   "title": "Main definitions",
+   "pdf_page": 9,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "2.3",
+   "title": "Key examples",
+   "pdf_page": 13,
+   "printed_page": "13"
+  },
+  {
+   "level": 2,
+   "number": "2.4",
+   "title": "Basic tools",
+   "pdf_page": 14,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "The function lcf is well defined strictly below min{p+s, ts}",
+   "pdf_page": 14,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Cofinality spectrum problems are locally saturated",
+   "pdf_page": 18,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Cofinality spectrum problems have sufficient Peano arithmetic",
+   "pdf_page": 19,
+   "printed_page": "19"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "There are no symmetric cuts strictly below min{p_s+, t_s}",
+   "pdf_page": 24,
+   "printed_page": "24"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "If lcf(aleph_0, s) > aleph_1 then lcf(aleph_0, s) >= min{p_s+, t_s}",
+   "pdf_page": 26,
+   "printed_page": "26"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "There are no asymmetric cuts strictly below min{p_s+, t_s}",
+   "pdf_page": 29,
+   "printed_page": "29"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "C(s, ts) = ∅",
+   "pdf_page": 36,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "A new characterization of good regular ultrafilters",
+   "pdf_page": 36,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "SOP2 implies maximality in Keisler's order",
+   "pdf_page": 42,
+   "printed_page": "42"
+  },
+  {
+   "level": 2,
+   "number": "12",
+   "title": "If D is good for some non-simple theory then D is flexible",
+   "pdf_page": 46,
+   "printed_page": "46"
+  },
+  {
+   "level": 2,
+   "number": "13",
+   "title": "There is a minimum non-simple class in Keisler's order",
+   "pdf_page": 49,
+   "printed_page": "49"
+  },
+  {
+   "level": 2,
+   "number": "14",
+   "title": "p = t",
+   "pdf_page": 54,
+   "printed_page": "54"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 59,
+   "printed_page": "59"
+  }
+ ]
+}

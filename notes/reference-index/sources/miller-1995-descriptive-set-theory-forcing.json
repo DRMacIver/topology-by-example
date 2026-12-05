@@ -1,0 +1,736 @@
+{
+ "source_id": "miller-1995-descriptive-set-theory-forcing",
+ "existing_id": false,
+ "title": "Descriptive Set Theory and Forcing: How to Prove Theorems about Borel Sets the Hard Way",
+ "authors": [
+  "Arnold W. Miller"
+ ],
+ "year": 1995,
+ "kind": "lecture-notes",
+ "edition_note": "First edition, Lecture Notes in Logic 4 (Springer, 1995)",
+ "subject": "Lecture notes on the Borel hierarchy, Martin's axiom, Cohen and random real forcing, and Louveau's theorem on Borel sets, taught through set-theoretic forcing and descriptive set theory.",
+ "file_key": "fe9e74519",
+ "pages": 140,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 10",
+ "toc_pages": [
+  9,
+  10
+ ],
+ "page_offset_note": "The contents list section 1 on printed page 5, which appears as PDF page 11; the offset of 6 is inferred from that one entry, not checked against running heads.",
+ "page_offsets": [
+  {
+   "first_pdf": 16,
+   "last_pdf": 140,
+   "offset": -6,
+   "votes": 328
+  }
+ ],
+ "overview": "Arnold Miller's lecture notes (Lecture Notes in Logic 4, 1995) from a 1993 Wisconsin course, taught through forcing. They cover the Borel hierarchy and its length, Martin's Axiom and Cohen, random and Sacks forcing, Borel orders of Boolean algebras and separable metric spaces, analytic and projective sets with absoluteness, the classical separation theorems, and Gandy forcing as a route to Louveau's theorem on Borel sets. The level is graduate, aimed at readers who know forcing and basic logic, and the notes are useful as a source for results and proof techniques in Borel and projective set theory, especially those whose proofs are forcing arguments.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: series policy, title and imprint, note to readers, contents",
+   "first_pdf_page": 1,
+   "last_pdf_page": 10,
+   "summary": "Series and publisher pages, the title and copyright page with ISBN, the author's note on prerequisites and the contents list."
+  },
+  {
+   "number": "1",
+   "title": "What are the reals, anyway?",
+   "first_pdf_page": 11,
+   "last_pdf_page": 12,
+   "summary": "Introduces Baire space, Cantor space and the basic open sets, and proves Baire's theorem that Baire space is homeomorphic to the irrationals."
+  },
+  {
+   "number": "2",
+   "title": "Borel Hierarchy",
+   "first_pdf_page": 13,
+   "last_pdf_page": 16,
+   "summary": "Opens Part I with the Borel hierarchy, its closure properties and subspaces, and examples showing where the G_delta hypothesis is needed."
+  },
+  {
+   "number": "3",
+   "title": "Abstract Borel hierarchies",
+   "first_pdf_page": 17,
+   "last_pdf_page": 18,
+   "summary": "Builds Borel-type hierarchies on abstract fields of sets, including Lebesgue's universal-set theorem."
+  },
+  {
+   "number": "4",
+   "title": "Characteristic function of a sequence",
+   "first_pdf_page": 19,
+   "last_pdf_page": 21,
+   "summary": "Uses Szpilrajn's characteristic-function construction to study the Borel classes of sequences of sets."
+  },
+  {
+   "number": "5",
+   "title": "Martin's Axiom",
+   "first_pdf_page": 22,
+   "last_pdf_page": 23,
+   "summary": "States Martin's Axiom and gives its basic consequences for Borel sets and Q-sets."
+  },
+  {
+   "number": "6",
+   "title": "Generic G_delta",
+   "first_pdf_page": 24,
+   "last_pdf_page": 26,
+   "summary": "Develops forcing with generic G_delta sets and the associated genericity arguments."
+  },
+  {
+   "number": "7",
+   "title": "alpha-forcing",
+   "first_pdf_page": 27,
+   "last_pdf_page": 31,
+   "summary": "Introduces alpha-forcing built on well-founded trees, the forcing used to control Borel order."
+  },
+  {
+   "number": "8",
+   "title": "Boolean algebras",
+   "first_pdf_page": 32,
+   "last_pdf_page": 35,
+   "summary": "Treats Boolean algebras and their Borel-type orders, including the rank lemma and rank-and-forcing lemma."
+  },
+  {
+   "number": "9",
+   "title": "Borel order of a field of sets",
+   "first_pdf_page": 36,
+   "last_pdf_page": 37,
+   "summary": "Defines the Borel order of a field of sets and compares it across fields."
+  },
+  {
+   "number": "10",
+   "title": "CH and orders of separable metric spaces",
+   "first_pdf_page": 38,
+   "last_pdf_page": 39,
+   "summary": "Shows how the Continuum Hypothesis fixes the possible Borel orders of separable metric spaces."
+  },
+  {
+   "number": "11",
+   "title": "Martin-Solovay Theorem",
+   "first_pdf_page": 40,
+   "last_pdf_page": 43,
+   "summary": "Proves the Martin-Solovay theorem on Borel orders, using two-step iterations."
+  },
+  {
+   "number": "12",
+   "title": "Boolean algebra of order omega_1",
+   "first_pdf_page": 44,
+   "last_pdf_page": 47,
+   "summary": "Builds a countably generated ccc Boolean algebra of Borel order omega_1 by countable alpha-forcing."
+  },
+  {
+   "number": "13",
+   "title": "Luzin sets",
+   "first_pdf_page": 48,
+   "last_pdf_page": 51,
+   "summary": "Covers Baire category arguments, Luzin sets and spaces of prescribed Borel order."
+  },
+  {
+   "number": "14",
+   "title": "Cohen real model",
+   "first_pdf_page": 52,
+   "last_pdf_page": 62,
+   "summary": "Computes the Borel orders of separable metric spaces in the Cohen real model, with order-2 examples from perfect-set Aronszajn trees."
+  },
+  {
+   "number": "15",
+   "title": "The random real model",
+   "first_pdf_page": 63,
+   "last_pdf_page": 69,
+   "summary": "Works in the random real model, using Sierpinski sets, measure-algebra Boolean values and Sacks perfect set forcing."
+  },
+  {
+   "number": "16",
+   "title": "Covering number of an ideal",
+   "first_pdf_page": 70,
+   "last_pdf_page": 73,
+   "summary": "Proves consistency results on covering numbers of ideals, including the meager ideal, by a generic construction."
+  },
+  {
+   "number": "II",
+   "title": "Analytic sets (Part II, sections 17 to 25)",
+   "first_pdf_page": 74,
+   "last_pdf_page": 74,
+   "summary": "Part heading; the low projective hierarchy, with the chapters below."
+  },
+  {
+   "number": "17",
+   "title": "Analytic sets",
+   "first_pdf_page": 74,
+   "last_pdf_page": 76,
+   "summary": "Introduces analytic sets and the Sigma^1_1 normal form."
+  },
+  {
+   "number": "18",
+   "title": "Constructible well-orderings",
+   "first_pdf_page": 77,
+   "last_pdf_page": 77,
+   "summary": "Recalls the constructible well-ordering of the reals in L."
+  },
+  {
+   "number": "19",
+   "title": "Hereditarily countable sets",
+   "first_pdf_page": 78,
+   "last_pdf_page": 79,
+   "summary": "Introduces hereditarily countable sets as the setting for absoluteness arguments."
+  },
+  {
+   "number": "20",
+   "title": "Shoenfield Absoluteness",
+   "first_pdf_page": 80,
+   "last_pdf_page": 81,
+   "summary": "Proves Shoenfield absoluteness for Sigma^1_2 statements."
+  },
+  {
+   "number": "21",
+   "title": "Mansfield-Solovay Theorem",
+   "first_pdf_page": 82,
+   "last_pdf_page": 83,
+   "summary": "Proves the Mansfield-Solovay theorem on perfect set properties of analytic sets."
+  },
+  {
+   "number": "22",
+   "title": "Uniformity and Scales",
+   "first_pdf_page": 84,
+   "last_pdf_page": 87,
+   "summary": "Develops uniformization and the scale property through tree-rank lemmas."
+  },
+  {
+   "number": "23",
+   "title": "Martin's axiom and Constructibility",
+   "first_pdf_page": 88,
+   "last_pdf_page": 89,
+   "summary": "Compares Martin's Axiom with constructibility for the projective sets."
+  },
+  {
+   "number": "24",
+   "title": "Sigma^1_2 well-orderings",
+   "first_pdf_page": 90,
+   "last_pdf_page": 90,
+   "summary": "Constructs Sigma^1_2 well-orderings of the reals."
+  },
+  {
+   "number": "25",
+   "title": "Large Pi^1_2 sets",
+   "first_pdf_page": 91,
+   "last_pdf_page": 93,
+   "summary": "Builds large Pi^1_2 sets via Harrington's forcing, ending Part II."
+  },
+  {
+   "number": "III",
+   "title": "Classical Separation Theorems (Part III, sections 26 to 29)",
+   "first_pdf_page": 94,
+   "last_pdf_page": 94,
+   "summary": "Part heading; separation theorems for the projective classes, with the chapters below."
+  },
+  {
+   "number": "26",
+   "title": "Souslin-Luzin Separation Theorem",
+   "first_pdf_page": 94,
+   "last_pdf_page": 95,
+   "summary": "States and proves the Souslin-Luzin separation theorem for kappa-Souslin sets."
+  },
+  {
+   "number": "27",
+   "title": "Kleene Separation Theorem",
+   "first_pdf_page": 96,
+   "last_pdf_page": 98,
+   "summary": "Proves Kleene's separation theorem for Sigma^1_1 sets."
+  },
+  {
+   "number": "28",
+   "title": "Pi^1_1-Reduction",
+   "first_pdf_page": 99,
+   "last_pdf_page": 100,
+   "summary": "Proves Pi^1_1-reduction and its consequence, Sigma^1_1-separation."
+  },
+  {
+   "number": "29",
+   "title": "Delta^1_1-codes",
+   "first_pdf_page": 101,
+   "last_pdf_page": 103,
+   "summary": "Studies Delta^1_1 codes and derives the Spector-Gandy consequences."
+  },
+  {
+   "number": "IV",
+   "title": "Gandy Forcing (Part IV, sections 30 to 34)",
+   "first_pdf_page": 104,
+   "last_pdf_page": 104,
+   "summary": "Part heading; Gandy forcing and its applications to equivalence relations and Louveau's theorem, with the chapters below."
+  },
+  {
+   "number": "30",
+   "title": "Pi^1_1 equivalence relations",
+   "first_pdf_page": 104,
+   "last_pdf_page": 108,
+   "summary": "Uses Gandy forcing to treat Pi^1_1 equivalence relations and perfect sets, following Harrington."
+  },
+  {
+   "number": "31",
+   "title": "Borel metric spaces and lines in the plane",
+   "first_pdf_page": 109,
+   "last_pdf_page": 112,
+   "summary": "Applies Gandy forcing to Borel metric spaces and to lines in the plane."
+  },
+  {
+   "number": "32",
+   "title": "Sigma^1_1 equivalence relations",
+   "first_pdf_page": 113,
+   "last_pdf_page": 116,
+   "summary": "Proves Burgess's theorem on Sigma^1_1 equivalence relations using a boundedness theorem for well-founded trees."
+  },
+  {
+   "number": "33",
+   "title": "Louveau's Theorem",
+   "first_pdf_page": 117,
+   "last_pdf_page": 122,
+   "summary": "States Louveau's separation theorem for Borel sets, with its corollaries and the section problem."
+  },
+  {
+   "number": "34",
+   "title": "Proof of Louveau's Theorem",
+   "first_pdf_page": 123,
+   "last_pdf_page": 126,
+   "summary": "Gives a forcing-based proof of Louveau's theorem using Gandy forcing."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 127,
+   "last_pdf_page": 133,
+   "summary": "The bibliography of about 110 numbered references, in garbled extraction."
+  },
+  {
+   "number": "",
+   "title": "Index",
+   "first_pdf_page": 134,
+   "last_pdf_page": 135,
+   "summary": "Index of terms and names, in garbled extraction."
+  },
+  {
+   "number": "",
+   "title": "Back matter (Elephant Sandwiches and colophon)",
+   "first_pdf_page": 136,
+   "last_pdf_page": 140,
+   "summary": "Final printed pages and the publisher's colophon, with no mathematical content."
+  }
+ ],
+ "conventions": [
+  "Borel classes Sigma^0 and Pi^0 are written in blackboard boldface rather than boldface/lightface notation (Chapter 2 region, around PDF 16, which is partly garbled).",
+  "Chapters 3 and 4: a family of sets is treated as a field of sets, closed under complements (in the underlying set) and finite intersections; Chapter 9 uses the same field convention for Borel order.",
+  "Chapter 6 onward (forcing): the canonical name of a ground-model element is written as the element itself, and for a generic extension V[G] the space X denotes the space in V[G] whose topology is generated by the open sets of X lying in V.",
+  "Chapter 8: cBa abbreviates complete Boolean algebra and IB+ denotes the nonzero elements of IB; Chapter 9: [A] or [A]/I is the class of A modulo a sigma-ideal I.",
+  "Chapter 10 region: models of the infinitary propositional language are subsets y of kappa, with P_alpha true in y iff alpha is in y.",
+  "Chapter 12: T denotes a nice tree of rank alpha with 2 < alpha < omega_1. Chapter 15 (random real model): Boolean values are computed in the measure algebra on 2^omega, mu is the usual product measure, and p and q stand for nonempty basic clopen sets.",
+  "Part II (Chapter 17 onward): lightface projective classes use a recursive matrix R, relativised classes take R recursive in a parameter x, and boldface classes take an arbitrary R.",
+  "ZFC* denotes a sufficiently large finite fragment of ZFC used for absoluteness arguments (Chapter 20 region, PDF 76), and a sufficiently large fragment in which arguments may be run in countable transitive models (Chapter 32 region, PDF 107).",
+  "Part IV (Chapters 30-34): arguments are relativised to an arbitrary parameter, so X may be assumed Delta^1_1 and E Pi^1_1, and X may also be taken to be omega^omega; Chapter 29 uses X = omega or omega^omega.",
+  "Chapter 33 (Louveau's theorem): Borel sets are coded in the usual way, as trees with basic clopen sets attached to the terminal nodes."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 16,
+   "text": "The Borel classes Σ° and Π° are written in blackboard boldface rather than the boldface/lightface notation (remark partly garbled in extraction)."
+  },
+  {
+   "pdf_page": 17,
+   "text": "In Section 3 a family F is thought of as a countable field of sets, i.e. closed under complements and finite intersections."
+  },
+  {
+   "pdf_page": 19,
+   "text": "A field of sets is a family closed under complements in the underlying set and under finite intersections."
+  },
+  {
+   "pdf_page": 22,
+   "text": "In forcing arguments the canonical name of a ground-model element is written as the element itself."
+  },
+  {
+   "pdf_page": 25,
+   "text": "If V[G] is a generic extension of V containing a space X, then X also denotes the space in V[G] whose topology is generated by the open sets of X lying in V."
+  },
+  {
+   "pdf_page": 30,
+   "text": "Models of the infinitary propositional language are regarded as subsets y of kappa, with the atomic sentence P_alpha true in y iff alpha is in y."
+  },
+  {
+   "pdf_page": 32,
+   "text": "cBa is an abbreviation for complete boolean algebra."
+  },
+  {
+   "pdf_page": 34,
+   "text": "IB+ denotes the nonzero elements of the boolean algebra IB."
+  },
+  {
+   "pdf_page": 36,
+   "text": "For A in a sigma-field F, [A] or [A]/I denotes the equivalence class of A modulo the sigma-ideal I."
+  },
+  {
+   "pdf_page": 44,
+   "text": "In Section 12, T denotes a nice tree of rank alpha with 2 < alpha < omega_1."
+  },
+  {
+   "pdf_page": 61,
+   "text": "Let p and q stand for nonempty basic clopen sets."
+  },
+  {
+   "pdf_page": 63,
+   "text": "In the following lemmas boolean values are computed in the measure algebra on 2^omega, and mu is the usual product measure on 2^omega."
+  },
+  {
+   "pdf_page": 74,
+   "text": "Lightface projective classes use a recursive matrix R; relativized classes take R recursive in a parameter x; boldface classes take arbitrary R."
+  },
+  {
+   "pdf_page": 76,
+   "text": "ZFC* denotes a sufficiently large finite fragment of ZFC, used for absoluteness arguments."
+  },
+  {
+   "pdf_page": 99,
+   "text": "In the reduction definitions the sets considered are subsets of ω or of ω^ω (X = ω or X = ω^ω)."
+  },
+  {
+   "pdf_page": 101,
+   "text": "In the discussion of codes, X denotes ω or ω^ω."
+  },
+  {
+   "pdf_page": 104,
+   "text": "Arguments are relativised to an arbitrary parameter, so X may be assumed Δ^1_1 and E Π^1_1; X may also be taken to be ω^ω."
+  },
+  {
+   "pdf_page": 107,
+   "text": "ZFC* denotes a sufficiently large fragment of ZFC, and arguments may be run in countable transitive models of it."
+  },
+  {
+   "pdf_page": 109,
+   "text": "Proofs in Section 31 relativise to an arbitrary parameter, so B and the sets of pairs at distance less than ε may be assumed Δ^1_1."
+  },
+  {
+   "pdf_page": 117,
+   "text": "Borel sets are coded in the usual way, as trees with basic clopen sets attached to the terminal nodes."
+  }
+ ],
+ "topics": [
+  "Baire space and Cantor space",
+  "Borel hierarchy and its length",
+  "Borel order of Boolean algebras and fields of sets",
+  "Martin's Axiom and Q-sets",
+  "Cohen real model and Luzin sets",
+  "random real model and Sierpinski sets",
+  "Sacks perfect set forcing",
+  "covering numbers of ideals",
+  "analytic and projective sets",
+  "Shoenfield absoluteness and constructibility",
+  "scales and uniformisation",
+  "Souslin-Luzin and Kleene separation",
+  "Gandy forcing and Pi^1_1 equivalence relations",
+  "Burgess's theorem on Sigma^1_1 equivalence relations",
+  "Louveau's separation theorem for Borel sets"
+ ],
+ "caveats": [
+  "The extracted text garbles much of the mathematics, especially symbols, Greek letters and formulae; chunks 003, 004, 008 and 009 are the worst affected, so statements there should be checked against the book before quoting.",
+  "Page numbers come from a page offset of 6 (printed page n is PDF page n+6), inferred from a single contents entry and not checked against running heads.",
+  "Several chapter headings have no printed page in the outline (marked p. ? in the chunk digest, e.g. Chapters 1, 2, 17, 26, 30); their PDF page numbers are reliable, the printed numbers are not.",
+  "Part headings (II, III, IV) and the odd contents entry 'On the length of Borel hierarchies' (PDF 13) are read from the contents list and the outline; the part boundaries are taken from the contents list.",
+  "The bibliography and index (PDF 127-135) are in garbled extraction, so references and index entries cannot be checked from the text layer.",
+  "Chunks 003, 004, 005, 006, 007 and 009 are marked partial in the digest; some sections may have incomplete chunk output."
+ ],
+ "notes": "Front matter present (series page, title page, copyright page with ISBN, author's note). Identified from the title and CIP data. Not in known-sources.txt; proposed a new key.",
+ "item_counts": {
+  "axiom": 2,
+  "construction": 7,
+  "corollary": 14,
+  "definition": 86,
+  "example": 8,
+  "lemma": 61,
+  "notation": 11,
+  "other": 48,
+  "problem": 11,
+  "proposition": 1,
+  "remark": 10,
+  "theorem": 77
+ },
+ "headings": [
+  {
+   "level": 2,
+   "number": "1",
+   "title": "What are the reals, anyway?",
+   "pdf_page": 11,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "I",
+   "title": "On the length of Borel hierarchies",
+   "pdf_page": 13,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Borel Hierarchy",
+   "pdf_page": 13,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Abstract Borel hierarchies",
+   "pdf_page": 17,
+   "printed_page": "11"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Characteristic function of a sequence",
+   "pdf_page": 19,
+   "printed_page": "13"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Martin's Axiom",
+   "pdf_page": 22,
+   "printed_page": "16"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Generic G_δ",
+   "pdf_page": 24,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "α-forcing",
+   "pdf_page": 27,
+   "printed_page": "21"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Boolean algebras",
+   "pdf_page": 32,
+   "printed_page": "26"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Borel order of a field of sets",
+   "pdf_page": 36,
+   "printed_page": "30"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "CH and orders of separable metric spaces",
+   "pdf_page": 38,
+   "printed_page": "32"
+  },
+  {
+   "level": 2,
+   "number": "11",
+   "title": "Martin-Solovay Theorem",
+   "pdf_page": 40,
+   "printed_page": "34"
+  },
+  {
+   "level": 1,
+   "number": "12",
+   "title": "Boolean algebra of order omega_1",
+   "pdf_page": 44,
+   "printed_page": "38"
+  },
+  {
+   "level": 1,
+   "number": "13",
+   "title": "Luzin sets",
+   "pdf_page": 48,
+   "printed_page": "42"
+  },
+  {
+   "level": 1,
+   "number": "14",
+   "title": "Cohen real model",
+   "pdf_page": 52,
+   "printed_page": "46"
+  },
+  {
+   "level": 1,
+   "number": "15",
+   "title": "The random real model",
+   "pdf_page": 63,
+   "printed_page": "57"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Perfect Set Forcing",
+   "pdf_page": 69,
+   "printed_page": "63"
+  },
+  {
+   "level": 1,
+   "number": "16",
+   "title": "Covering number of an ideal",
+   "pdf_page": 70,
+   "printed_page": "64"
+  },
+  {
+   "level": 1,
+   "number": "17",
+   "title": "Analytic sets",
+   "pdf_page": 74,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "18",
+   "title": "Constructible well-orderings",
+   "pdf_page": 77,
+   "printed_page": "71"
+  },
+  {
+   "level": 1,
+   "number": "19",
+   "title": "Hereditarily countable sets",
+   "pdf_page": 78,
+   "printed_page": "72"
+  },
+  {
+   "level": 1,
+   "number": "20",
+   "title": "Shoenfield Absoluteness",
+   "pdf_page": 80,
+   "printed_page": "74"
+  },
+  {
+   "level": 1,
+   "number": "21",
+   "title": "Mansfield-Solovay Theorem",
+   "pdf_page": 82,
+   "printed_page": "76"
+  },
+  {
+   "level": 1,
+   "number": "22",
+   "title": "Uniformity and Scales",
+   "pdf_page": 84,
+   "printed_page": "78"
+  },
+  {
+   "level": 2,
+   "number": "23",
+   "title": "Martin's axiom and Constructibility",
+   "pdf_page": 88,
+   "printed_page": "82"
+  },
+  {
+   "level": 2,
+   "number": "24",
+   "title": "Σ^1_2 well-orderings",
+   "pdf_page": 90,
+   "printed_page": "84"
+  },
+  {
+   "level": 2,
+   "number": "25",
+   "title": "Large Π^1_2 sets",
+   "pdf_page": 91,
+   "printed_page": "85"
+  },
+  {
+   "level": 1,
+   "number": "III",
+   "title": "Classical Separation Theorems",
+   "pdf_page": 94,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "26",
+   "title": "Souslin-Luzin Separation Theorem",
+   "pdf_page": 94,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "27",
+   "title": "Kleene Separation Theorem",
+   "pdf_page": 96,
+   "printed_page": "90"
+  },
+  {
+   "level": 2,
+   "number": "28",
+   "title": "Π^1_1-reduction",
+   "pdf_page": 99,
+   "printed_page": "93"
+  },
+  {
+   "level": 2,
+   "number": "29",
+   "title": "Δ^1_1-codes",
+   "pdf_page": 101,
+   "printed_page": "95"
+  },
+  {
+   "level": 1,
+   "number": "IV",
+   "title": "Gandy forcing",
+   "pdf_page": 104,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "30",
+   "title": "Π^1_1 equivalence relations",
+   "pdf_page": 104,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "31",
+   "title": "Borel metric spaces and lines in the plane",
+   "pdf_page": 109,
+   "printed_page": "103"
+  },
+  {
+   "level": 2,
+   "number": "32",
+   "title": "Σ^1_1 equivalence relations",
+   "pdf_page": 113,
+   "printed_page": "107"
+  },
+  {
+   "level": 2,
+   "number": "33",
+   "title": "Louveau's Theorem",
+   "pdf_page": 117,
+   "printed_page": "111"
+  },
+  {
+   "level": 2,
+   "number": "34",
+   "title": "Proof of Louveau's Theorem",
+   "pdf_page": 123,
+   "printed_page": "117"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "References",
+   "pdf_page": 127,
+   "printed_page": "121"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 134,
+   "printed_page": "128"
+  }
+ ]
+}

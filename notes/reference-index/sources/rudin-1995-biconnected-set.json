@@ -1,0 +1,160 @@
+{
+ "source_id": "rudin-1995-biconnected-set",
+ "existing_id": false,
+ "title": "A biconnected set in the plane",
+ "authors": [
+  "Mary Ellen Rudin"
+ ],
+ "year": 1995,
+ "kind": "paper",
+ "edition_note": "Journal article, Topology and its Applications 66 (1995), received 26 January 1994, revised 12 September 1994",
+ "subject": "Constructs, under Martin's Axiom, a biconnected set in the plane with no dispersion point and no widely connected subset, answering a question of Knaster and Kuratowski.",
+ "file_key": "f31dd4eee",
+ "pages": 8,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 42 is PDF page 2 and printed page 43 is PDF page 3, so printed page = PDF page + 40",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 8,
+   "offset": 40,
+   "votes": 24
+  }
+ ],
+ "overview": "A short research paper by Mary Ellen Rudin (Topology and its Applications, 1995) that revisits the Knaster-Kuratowski question of whether a biconnected set in the plane can lack a dispersion point. Assuming Martin's Axiom, it constructs a planar biconnected set with no dispersion point for any connected subset and no widely connected subset, using an indecomposable continuum and an inductive choice of points. It is useful as a reference for the definitions of biconnected, widely connected and dispersion point, and for the set-theoretic hypotheses on which these planar constructions depend. The paper is a specialist source and carries no general theory beyond this result and its history.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Title, abstract and introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "States the Knaster-Kuratowski basic question, gives the definitions of connected, biconnected, widely connected and dispersion point, reviews the earlier partial answers of Miller and Rudin, and states the main theorem under Martin's Axiom."
+  },
+  {
+   "number": "",
+   "title": "Proof of Theorem",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "Sets up an indecomposable continuum in a rectangle, the countable family of horizontal and vertical lines and the components of the canal, and proves the two properties of the constructed set that rule out dispersion points and widely connected subsets."
+  },
+  {
+   "number": "",
+   "title": "The construction of X",
+   "first_pdf_page": 4,
+   "last_pdf_page": 7,
+   "summary": "Carries out the inductive construction of the points that make the set connected and free of disjoint connected pairs, using chains of rectangles for the construction of the family of graphs and a lemma on covering by open intervals."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 8,
+   "last_pdf_page": 8,
+   "summary": "Bibliography of the paper, including the 1921 Knaster-Kuratowski paper, Miller's 1937 paper, the author's 1953 and 1958 announcements, and the Knaster-Kuratowski example in Kuratowski's Topology."
+  }
+ ],
+ "conventions": [
+  "Connected includes the requirement that the space have more than one point (the paper's convention, stated on PDF page 1).",
+  "A space is biconnected if it is connected but is not the union of two disjoint connected subspaces.",
+  "A space is widely connected if it is connected and all of its connected subspaces are dense in it.",
+  "A point x of a space X is a dispersion point if X is connected but X minus {x} is totally disconnected.",
+  "The symbol c denotes the cardinality of the continuum throughout the paper (PDF page 3)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "Connected includes the requirement that the space have more than one point."
+  },
+  {
+   "pdf_page": 3,
+   "text": "c denotes the cardinality of the continuum."
+  }
+ ],
+ "topics": [
+  "biconnected sets",
+  "dispersion points",
+  "widely connected spaces",
+  "connected subsets of the plane",
+  "indecomposable continua",
+  "composants",
+  "Knaster-Kuratowski question",
+  "Martin's Axiom",
+  "Continuum Hypothesis",
+  "set-theoretic constructions in planar topology"
+ ],
+ "caveats": [
+  "The outline marks the indexed chunk as partial. The digest was read for the full page range, but the text of the later pages (PDF 6 to 8) was not checked beyond the headings.",
+  "OCR is poor in the mathematical symbols on PDF pages 3 to 6: set symbols, Greek letters and some subscripts appear as question marks or wrong characters, so the displayed formulas in the proof must be checked against the page image before quotation.",
+  "The journal page range is read from the running heads, where the OCR shows 4148; it is taken as pages 41 to 48."
+ ],
+ "notes": "Identified from the first page and running heads. No known-sources entry matches (rudin-1958-biconnected and rudin-1971-dowker are different works). Journal page range read from the running heads (OCR shows 4148, read as 41-48).",
+ "item_counts": {
+  "axiom": 2,
+  "construction": 3,
+  "definition": 8,
+  "lemma": 3,
+  "other": 6,
+  "problem": 3,
+  "theorem": 1
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A biconnected set in the plane",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Abstract",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Proof of Theorem",
+   "pdf_page": 2,
+   "printed_page": "42"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The construction of X",
+   "pdf_page": 4,
+   "printed_page": "44"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Construction of g",
+   "pdf_page": 5,
+   "printed_page": "45"
+  },
+  {
+   "level": 3,
+   "number": "I.",
+   "title": "We choose G_α",
+   "pdf_page": 5,
+   "printed_page": "45"
+  },
+  {
+   "level": 3,
+   "number": "II.",
+   "title": "We choose x_α",
+   "pdf_page": 6,
+   "printed_page": "46"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 8,
+   "printed_page": "48"
+  }
+ ]
+}

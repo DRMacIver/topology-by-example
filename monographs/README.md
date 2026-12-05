@@ -40,6 +40,17 @@ MacIver, backed by machine-checked Lean 4 proofs in `lean/`.
 - Prose (`chapters/`, `main.tex`, `preamble.tex`): CC BY 4.0, Copyright © 2026 David R. MacIver.
 - Build and table-generation scripts (`build.py`, `generate.py`): Apache 2.0.
 
+## Bibliography
+
+Each monograph's `generated/references.bib` holds only the entries of
+`data/sources/index.yaml` that the monograph cites (every key of a `\cite`-style
+command or `\nocite` in its hand-written and generated TeX, via
+`src/topology_by_example/monograph_bib.py`); `extra_refs.bib` supplies further
+entries by hand. Adding an uncited source to `data/sources/index.yaml` therefore
+changes no monograph. A cited key found in neither place is an error from
+`generate.py` (and so from `build.py --all --check`), and `\nocite{*}` is
+rejected. Citing a source adds its entry on the next `generate.py` run.
+
 ## Building Locally
 
 Requires TeX Live (`pdflatex`, `bibtex`, `memoir`, `newpx`, `aliascnt`, `tikz`,

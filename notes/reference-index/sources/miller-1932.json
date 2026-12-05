@@ -1,0 +1,154 @@
+{
+ "source_id": "miller-1932",
+ "existing_id": true,
+ "title": "Concerning biconnected sets",
+ "authors": [
+  "Edwin W. Miller"
+ ],
+ "year": null,
+ "kind": "paper",
+ "edition_note": "Journal paper as printed in Fundamenta Mathematicae, T. XXIX; the PDF also includes the last page of the preceding paper by Hilenberg (printed page 122).",
+ "subject": "Shows that the biconnected sets of the plane need not contain a dispersion point under the continuum hypothesis, using widely connected sets and indecomposable continua, and studies families of boundaries of connected sets with the Bernstein property.",
+ "file_key": "f2e27e004",
+ "pages": 6,
+ "page_unit": "pdf-page",
+ "text_source": "OCR",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 122 is PDF page 1; printed pages 123 and 124 are on PDF pages 1 and 2; printed page 133 is PDF page 6 (PDF page = floor((printed - 122) / 2) + 1).",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 1,
+   "offset": 121,
+   "votes": 10
+  },
+  {
+   "first_pdf": 2,
+   "last_pdf": 2,
+   "offset": 122,
+   "votes": 8
+  },
+  {
+   "first_pdf": 3,
+   "last_pdf": 3,
+   "offset": 123,
+   "votes": 6
+  },
+  {
+   "first_pdf": 4,
+   "last_pdf": 6,
+   "offset": 124,
+   "votes": 2
+  }
+ ],
+ "overview": "A short research paper by Edwin W. Miller, printed in Fundamenta Mathematicae vol. XXIX, on biconnected sets in the Euclidean plane. Its main result is that, assuming the continuum hypothesis, there is a biconnected plane set containing no dispersion point, answering a question of Kuratowski. Along the way it proves theorems about families of boundaries of connected sets that fail a Bernstein-type splitting property, and it uses indecomposable continua and their composants. The level is research-paper level for a reader of point-set topology; it is useful for the definitions of biconnected and dispersion point, and for the standard constructions of widely connected sets and of biconnected sets without dispersion points.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "States the question of Knaster and Kuratowski on whether every biconnected set has a dispersion point, and announces the main result under the continuum hypothesis, with the conventions for connected and biconnected sets in a footnote."
+  },
+  {
+   "number": "1",
+   "title": "Preliminary theorems",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Defines property B for families of sets and M-boundaries, and proves that the family of M-boundaries of a biconnected set lacks property B, with the consequences for connected sets whose boundaries have the power of the continuum."
+  },
+  {
+   "number": "2",
+   "title": "On the existence of a biconnected set which contains no dispersion point",
+   "first_pdf_page": 3,
+   "last_pdf_page": 6,
+   "summary": "Introduces widely connected sets, relates them to biconnectedness via indecomposable continua and composants, and builds under the continuum hypothesis an explicit plane set with no dispersion point by a transfinite construction using a lemma on simple closed curves."
+  }
+ ],
+ "conventions": [
+  "Connected means having more than one point and not being the sum of two non-vacuous mutually separated sets (Introduction, footnote 1).",
+  "Biconnected means connected and not the sum of two mutually exclusive connected sets; equivalently, connected and containing no two mutually exclusive connected sets (Introduction, footnote 1).",
+  "A dispersion point of a connected set M is a point p such that M minus p contains no connected set (Introduction, footnote 2).",
+  "A continuum is used for a compact connected set, and a continuum separating M means a continuum C with M minus C disconnected; an M-boundary is the non-vacuous set M minus C for such a C (section 1, Definition 2).",
+  "Property B for a family of sets means there is a set meeting every member of the family but containing no member of the family (section 1, Definition 1).",
+  "Widely connected means connected with every connected subset dense in it (section 2, Definition); Theorem 7 of section 2 concerns composants of indecomposable continua.",
+  "The paper is stated for the Euclidean plane, though most results hold in more general spaces (footnote 5).",
+  "The paper assumes the axiom of choice, and the main construction also assumes the continuum hypothesis (Introduction, Theorem 8)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "A set of points is connected if it contains more than one point and is not the sum of two non-vacuous mutually separated sets."
+  },
+  {
+   "pdf_page": 1,
+   "text": "A set of points is biconnected if it is connected and is not the sum of two mutually exclusive connected sets."
+  },
+  {
+   "pdf_page": 2,
+   "text": "The theorems of the paper may be thought of as stated for the Euclidean plane; most hold in much more general spaces."
+  }
+ ],
+ "topics": [
+  "biconnected sets",
+  "connected sets",
+  "dispersion points",
+  "cut points",
+  "M-boundaries",
+  "property B (Bernstein property) of families of sets",
+  "widely connected sets",
+  "indecomposable continua",
+  "composants",
+  "continuum hypothesis and the axiom of choice",
+  "transfinite constructions in the plane",
+  "simple closed curves and plane constructions"
+ ],
+ "caveats": [
+  "PDF page 1 also carries the last page of an unrelated paper by Hilenberg (printed page 122); it is not indexed here.",
+  "The pages contain no title page, bibliography or index; the paper's identity is taken from the running heads and the opening block on PDF page 1, and the year is not printed in the pages given.",
+  "OCR is poor throughout. The proofs of Theorems 1, 2 and 8 and the transfinite notation (ordinals, subscripts and the Q-indexed families in the proof of Theorem 8, and the sets and curves of the lemma) are garbled in places, so exact formulas and symbols should be checked against the scan before quoting.",
+  "The lemma on simple closed curves (section 2) and the proof of Theorem 8 are long and partly illegible in the OCR; the logical structure is recoverable but the individual conditions are not reliable without the scan."
+ ],
+ "notes": "No front matter or title page is in the pages given; the paper's identity comes from the running heads and the opening title and author block on PDF page 1. The year is not printed in the pages given (the 1937 date appears only in a reference to another paper), so year is null; known-sources.txt gives 1937 for this work (key miller-1932, kept because it is an existing key). The volume is given as T. XXIX from the running footer on PDF page 4.",
+ "item_counts": {
+  "axiom": 2,
+  "construction": 1,
+  "definition": 7,
+  "lemma": 1,
+  "other": 7,
+  "problem": 1,
+  "remark": 3,
+  "theorem": 9
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Concerning biconnected sets",
+   "pdf_page": 1,
+   "printed_page": "122"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "122"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Preliminary theorems",
+   "pdf_page": 2,
+   "printed_page": "124"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "On the existence of a biconnected set which contains no dispersion point",
+   "pdf_page": 3,
+   "printed_page": "126"
+  }
+ ]
+}

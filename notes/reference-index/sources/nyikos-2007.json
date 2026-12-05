@@ -1,0 +1,155 @@
+{
+ "source_id": "nyikos-2007",
+ "existing_id": true,
+ "title": "First countable, countably compact, noncompact spaces",
+ "authors": [
+  "Peter Nyikos"
+ ],
+ "year": null,
+ "kind": "paper",
+ "edition_note": "Journal or preprint version not identified from the pages given (the running heads show printed pages 1 to 9).",
+ "subject": "A survey of open problems and consistency results about separable, first countable, countably compact, noncompact Hausdorff spaces, with constructions of good spaces and related cardinal-size questions.",
+ "file_key": "f84e2d916",
+ "pages": 9,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page N is PDF page N (running heads on PDF pages 2 and 3 show 2 and 3)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 9,
+   "offset": 0,
+   "votes": 68
+  }
+ ],
+ "overview": "A short expository paper by Peter Nyikos built around one open problem: whether ZFC proves the existence of a separable, first countable, countably compact, noncompact Hausdorff space. It surveys the consistent examples known so far (good, splendid, Ostaszewski-van Douwen and Franklin-Rajagopalan spaces), the constructions that are not good, and the open questions on cardinality bounds and large cardinals. It is useful as a guide to the open problems and to the literature behind them, written at the level of a general topology graduate student.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Opening and Problem 1 (unnumbered introduction)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "States the central open problem (Problem 1) and its negative form, introduces omega-bounded spaces, and notes the standing convention that space means T2."
+  },
+  {
+   "number": "1",
+   "title": "Consistent good examples for Problem 1",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "Defines good and splendid spaces, the Ostaszewski construction and wD spaces, and the Franklin-Rajagopalan spaces under t = omega_1, and poses Problems 3 and 4."
+  },
+  {
+   "number": "2",
+   "title": "Other consistent constructions for Problem 1",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Summarises separable countably compact first countable noncompact constructions that are not good, including Cantor-set and manifold-based examples."
+  },
+  {
+   "number": "3",
+   "title": "Arbitrarily large first countable, locally compact, countably compact spaces",
+   "first_pdf_page": 5,
+   "last_pdf_page": 7,
+   "summary": "Discusses Problems 5 and 6 on cardinality bounds, the Chang Conjecture variant, amenable and fine spaces, and the role of large cardinals."
+  },
+  {
+   "number": "4",
+   "title": "Towards negative answers",
+   "first_pdf_page": 7,
+   "last_pdf_page": 7,
+   "summary": "Discusses what a negative answer to Problem 1 would entail, including the bound (2^omega)=c >= aleph_3 and the Kurepa-family connection."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 8,
+   "last_pdf_page": 9,
+   "summary": "Bibliography of fifteen numbered entries, including Juhasz, Vaughan, Nyikos and Juhasz-Shelah-Soukup, followed by the author's address."
+  }
+ ],
+ "conventions": [
+  "From the paragraph introducing omega-bounded spaces onward (PDF page 2), 'space' means T2 (Hausdorff) space; the paper notes it could almost as easily mean T3, since T2 implies T3 for first countable countably compact spaces.",
+  "Good space: countably compact, locally countable and T3. Splendid space: good and omega-bounded. These definitions carry their separation axioms built in, so 'good' is stronger than 'countably compact and locally countable' alone."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 2,
+   "text": "After the paragraph introducing omega-boundedness, 'space' means T2 (Hausdorff) space."
+  }
+ ],
+ "topics": [
+  "countably compact spaces",
+  "first countable spaces",
+  "separable spaces",
+  "omega-bounded spaces",
+  "good and splendid spaces",
+  "Ostaszewski construction",
+  "Franklin-Rajagopalan spaces",
+  "wD spaces",
+  "cardinality bounds for locally compact spaces",
+  "Chang Conjecture variant",
+  "Kurepa families",
+  "t = omega_1 and p = omega_1"
+ ],
+ "caveats": [
+  "Only one chunk (f84e2d916-c001) covers the paper, and its text quality is marked partial; the page 1 to 6 front text was checked directly, so the detail for pages 7 to 9 rests on the chunk output alone.",
+  "The journal or preprint version is not identified in the pages given, and the year is not printed in the text, so the year is null.",
+  "Printed page numbers equal PDF page numbers (checked against running heads on PDF pages 2 and 3)."
+ ],
+ "notes": "Front pages only (PDF pages 1 to 6 read). The year 2007 appears in known-sources.txt but is not printed in the pages given, so year is null. The title and author match the known source nyikos-2007.",
+ "item_counts": {
+  "construction": 4,
+  "corollary": 1,
+  "definition": 11,
+  "example": 8,
+  "problem": 12,
+  "remark": 19,
+  "theorem": 7
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "First countable, countably compact, noncompact spaces",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Consistent good examples for Problem 1",
+   "pdf_page": 2,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Other consistent constructions for Problem 1",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Arbitrarily large first countable, locally compact, countably compact spaces",
+   "pdf_page": 5,
+   "printed_page": "5"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Towards negative answers",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 8,
+   "printed_page": "8"
+  }
+ ]
+}

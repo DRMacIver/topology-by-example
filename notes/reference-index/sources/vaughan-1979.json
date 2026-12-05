@@ -1,0 +1,133 @@
+{
+ "source_id": "vaughan-1979",
+ "existing_id": true,
+ "title": "A COUNTABLY COMPACT, FIRST COUNTABLE, NONNORMAL T2-SPACE",
+ "authors": [
+  "J. E. Vaughan"
+ ],
+ "year": 1979,
+ "kind": "paper",
+ "edition_note": "Journal article, Proceedings of the American Mathematical Society, Volume 75, Number 2, July 1979",
+ "subject": "Construction, within ZFC, of a countably compact, first countable, nonnormal T2-space that is locally compact, locally countable, zero-dimensional, omega-bounded and of cardinality aleph_1.",
+ "file_key": "f498dc028",
+ "pages": 4,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 339 is PDF page 1; printed page 340 is PDF page 2; printed page 341 is PDF page 3; printed page 342 is PDF page 4 (printed page = PDF page + 338)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 4,
+   "offset": 338,
+   "votes": 21
+  }
+ ],
+ "overview": "A four-page research paper giving a ZFC construction of a countably compact, first countable, nonnormal T2-space that is also locally compact, locally countable, zero-dimensional, omega-bounded and of cardinality aleph_1. It answers a question of Stephenson and Rudin, previously settled only under extra set-theoretic hypotheses such as CH or Martin's Axiom. The paper is written for working topologists, and its main use is as a reference for the existence of such a space and for the transfinite two-point compactification method behind it.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Journal header, title and abstract",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Journal header (Proceedings of the AMS, vol. 75, no. 2, July 1979), the title, the author's name and the abstract listing the space's properties."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Motivates the question of whether countably compact, first countable T2-spaces are normal, reviews earlier nonnormal examples under extra hypotheses, and states the ZFC result."
+  },
+  {
+   "number": "2",
+   "title": "The example",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "Sets up the notation, proves the two-point compactification lemma, carries out the transfinite construction of the topology, verifies the properties of the space and proves it is not normal, followed by a remark on Jones's construction."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 4,
+   "last_pdf_page": 4,
+   "summary": "Five numbered references: Hurewicz and Wallman on dimension theory, Jones, Ostaszewski, Rudin, and Wage."
+  }
+ ],
+ "conventions": [
+  "T2 is used for the Hausdorff separation axiom. The introduction notes, as well known, that every countably compact, first countable T2-space is regular, so the open question is normality.",
+  "omega is the set of finite ordinals and omega_1 the set of countable ordinals; a limit ordinal is a nonzero ordinal that is not a successor.",
+  "omega-bounded means every countable subset has compact closure (the paper's 'co-bounded' in the introduction is the same property).",
+  "Zero-dimensional is used via small inductive dimension Ind = 0, cited from Hurewicz and Wallman, for spaces with a countable base.",
+  "A compact-open set is a set that is both compact and open; a countable base of compact-open sets is part of the Lemma's hypotheses."
+ ],
+ "local_conventions": [],
+ "topics": [
+  "countably compact spaces",
+  "first countable spaces",
+  "nonnormal spaces",
+  "T2 (Hausdorff) spaces",
+  "zero-dimensional spaces",
+  "omega-bounded spaces",
+  "locally compact and locally countable spaces",
+  "two-point compactification",
+  "transfinite construction of topologies",
+  "separable spaces",
+  "ZFC versus CH and Martin's Axiom",
+  "Jones's non-completely-regular example"
+ ],
+ "caveats": [
+  "The outline marks the only chunk (f498dc028-c001, PDF pages 1-4) as partial, so the coverage of the whole paper may be incomplete in the index.",
+  "The OCR of the mathematical notation is poor throughout: symbols in the Lemma's statement and proof, the definitions of the sets V(p,n) and V(q,n), the neighbourhood definitions in Cases 2 to 4 and the normality proof are garbled. Check any formula against the scan before quoting it.",
+  "The running headers and page numbers were recovered from OCR, and the printed page numbers (339 to 342) follow the rule printed page = PDF page + 338."
+ ],
+ "notes": "Front matter (journal header and title) is on PDF page 1; identified from the journal header and the references list. The paper has no table of contents. The journal name, volume and page range are printed on the first page and the running heads. The publisher is not printed in the pages supplied.",
+ "item_counts": {
+  "construction": 1,
+  "definition": 1,
+  "example": 5,
+  "lemma": 1,
+  "notation": 2,
+  "problem": 2,
+  "remark": 1,
+  "theorem": 3
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A countably compact, first countable, nonnormal T2-space",
+   "pdf_page": 1,
+   "printed_page": "339"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "339"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "The example",
+   "pdf_page": 1,
+   "printed_page": "339"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Construction of the example",
+   "pdf_page": 2,
+   "printed_page": "340"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 4,
+   "printed_page": "342"
+  }
+ ]
+}

@@ -1,0 +1,480 @@
+{
+ "source_id": "blass-2003-combinatorial-cardinal",
+ "existing_id": false,
+ "title": "Combinatorial Cardinal Characteristics of the Continuum",
+ "authors": [
+  "Andreas Blass"
+ ],
+ "year": 2003,
+ "kind": "survey",
+ "edition_note": "Author's manuscript dated November 24, 2003 (later published as a chapter in the Handbook of Set Theory); no publisher shown on the pages seen",
+ "subject": "A survey of the cardinal characteristics of the continuum, such as the dominating and unbounding numbers and the additivity and covering numbers of ideals, and of the ZFC relations and independence results among them.",
+ "file_key": "f1e9d4e76",
+ "pages": 104,
+ "page_unit": "pdf-page",
+ "text_source": "OCR",
+ "text_quality": "partial 8",
+ "toc_pages": [],
+ "page_offset_note": "Printed page numbers match PDF page numbers (printed page 3 is PDF page 3; printed page 5 is PDF page 5).",
+ "page_offsets": [
+  {
+   "first_pdf": 3,
+   "last_pdf": 104,
+   "offset": 0,
+   "votes": 366
+  }
+ ],
+ "overview": "A survey of the cardinal characteristics of the continuum: the dominating and bounding numbers, the additivity, covering, uniformity and cofinality numbers of ideals, splitting and unsplitting numbers, towers and distributivity, ultrafilter numbers, evasion and prediction, and the forcing models that separate them. It is written for set theorists and topologists who need the ZFC relationships among these invariants and the standard consistency results, and it is useful as a map of the field and as a reference for which inequalities and independence results hold. The treatment is combinatorial and assumes familiarity with forcing and ideals on omega. The text is an author's manuscript, and its formulas are often garbled, so statements should be checked against the published version before they are quoted.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Title page",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Title, author affiliation and date of the manuscript (November 24, 2003), with an NSF grant acknowledgement."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 2,
+   "last_pdf_page": 3,
+   "summary": "Motivates the subject through countable-versus-continuum results in analysis and explains how cardinal characteristics measure where such results fail."
+  },
+  {
+   "number": "2",
+   "title": "Growth of Functions",
+   "first_pdf_page": 4,
+   "last_pdf_page": 7,
+   "summary": "Introduces the dominating and bounding numbers, their ZFC constraints and consistency results, the ideal characteristics of the compact-generated sigma-ideal, and the interval-partition view."
+  },
+  {
+   "number": "3",
+   "title": "Splitting and Homogeneity",
+   "first_pdf_page": 8,
+   "last_pdf_page": 14,
+   "summary": "Develops the splitting, unsplitting and homogeneity-type characteristics and their relations to the growth numbers."
+  },
+  {
+   "number": "4",
+   "title": "Galois-Tukey Connections and Duality",
+   "first_pdf_page": 15,
+   "last_pdf_page": 23,
+   "summary": "Sets up relations with norms, duality, morphisms and operations on relations, and the Borel-morphism obstructions to Tukey connections."
+  },
+  {
+   "number": "5",
+   "title": "Category and Measure",
+   "first_pdf_page": 24,
+   "last_pdf_page": 31,
+   "summary": "Covers the meagre and null ideals, covering of the reals by chopped reals, and the Miller-Truss relations linking category and measure characteristics."
+  },
+  {
+   "number": "6",
+   "title": "Sparse Sets of Integers",
+   "first_pdf_page": 32,
+   "last_pdf_page": 41,
+   "summary": "Treats towers, the distributivity number h, the pseudointersection number p, the groupwise density number g, and the combinatorial characterisations of the meagre-ideal covering and uniformity numbers."
+  },
+  {
+   "number": "7",
+   "title": "Forcing Axioms",
+   "first_pdf_page": 42,
+   "last_pdf_page": 50,
+   "summary": "Discusses Martin's axiom and related forcing axioms, which make the characteristics equal to the continuum, and begins the study of characteristics on the space of infinite subsets of omega."
+  },
+  {
+   "number": "8",
+   "title": "Almost Disjoint and Independent Families",
+   "first_pdf_page": 51,
+   "last_pdf_page": 55,
+   "summary": "Introduces almost disjoint and independent families and the cardinals a and i attached to them."
+  },
+  {
+   "number": "9",
+   "title": "Filters and Ultrafilters",
+   "first_pdf_page": 56,
+   "last_pdf_page": 67,
+   "summary": "Covers feeble filters, the ultrafilter number u and its relations to t, b, d, g and c, and existence results for P-, Q- and selective ultrafilters."
+  },
+  {
+   "number": "10",
+   "title": "Evasion and Prediction",
+   "first_pdf_page": 68,
+   "last_pdf_page": 78,
+   "summary": "Develops the evasion and prediction numbers and their variants, with Theorem 10.4 and tables of evasion numbers."
+  },
+  {
+   "number": "11",
+   "title": "Forcing",
+   "first_pdf_page": 79,
+   "last_pdf_page": 96,
+   "summary": "Covers finite- and countable-support iterations, Martin's axiom, covering solutions of Borel relations, and the values of the characteristics in models produced by Cohen, random, Sacks, Hechler, Laver, Mathias and Miller reals, with a summary table and a note on adding one real."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 97,
+   "last_pdf_page": 104,
+   "summary": "References [1] to [114], from Balcar to Zapletal, with no statements or definitions."
+  }
+ ],
+ "conventions": [
+  "'Almost' means modulo finite throughout (Chapter 1 and later): 'for all but finitely many' and 'for infinitely many' are written with starred quantifiers, X subset* Y means X is included in Y modulo finite sets, and f <* g means f(x) <= g(x) for all but finitely many x.",
+  "Only results about aleph_0 that fail for the continuum are considered (Chapter 1), so the characteristics studied lie between aleph_1 and c inclusive.",
+  "Characteristics defined for the real line are applied without further comment to 2^omega, omega^omega and [omega]^omega, with the corresponding measures (Chapter 1).",
+  "In Chapter 2 and the ideal characteristics, the ideal is a sigma-ideal containing all singletons, so its additivity and the other ideal characteristics are uncountable and at most c (Chapter 2).",
+  "Chapter 4 names the relation of a characteristic by capitalising the characteristic's name, except where a name is already in use, such as the dual of a previously defined relation; sets of challenges and responses are assumed non-empty.",
+  "Chapter 4 uses boldface for the relation whose components are the lightface letters.",
+  "Chapter 5 does not distinguish the meagre ideals, or the null ideals, on the different versions of the continuum; the meagre ideal B is treated as the meagre F_sigma sets and the null ideal L as the G_delta null sets.",
+  "Chapter 6 defines a tower as having no pseudointersection; sequences without that clause are called inextendible towers by other authors. MAD families are required to be infinite.",
+  "Chapter 7 writes MA_kappa(K) with the subscript omitted when it is below c and the class omitted for ccc posets, so MA means MA for ccc posets and fewer than c dense sets.",
+  "Chapter 9: all filters contain the cofinite sets, so every ultrafilter considered is non-trivial; 'base' is loosened to mean a family whose members lie in the filter modulo finite sets.",
+  "Chapter 10: guesses of predictors are required to be small in some sense; for finite-valued predictors guesses are natural numbers and a guess is correct if it exceeds the actual value.",
+  "Chapter 11: a Boolean algebra used as a forcing notion means the algebra minus zero; V is the ground model and V_alpha the model after alpha stages; the ground model for the iterations has GCH; 'Axiom A' is Baumgartner's stronger form of properness.",
+  "Chapter 11 countable-support models (Sacks, Laver, Mathias, Miller) have c equal to aleph_2 in the summarised results, and the single-real discussion does not assume CH in the ground model."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 3,
+   "text": "Only results about aleph_0 that fail for the continuum are considered, so the characteristics studied lie in the interval from aleph_1 to c, inclusive."
+  },
+  {
+   "pdf_page": 3,
+   "text": "Characteristics defined for the real line are applied without further comment to the spaces 2^omega, omega^omega and [omega]^omega, with the corresponding measures."
+  },
+  {
+   "pdf_page": 4,
+   "text": "'Almost' means modulo finite: 'for all but finitely many' and 'for infinitely many' are written with starred quantifiers, X included in Y almost is written X subset* Y, and f <* g means f(x) <= g(x) for all but finitely many x."
+  },
+  {
+   "pdf_page": 4,
+   "text": "ZFC, CH and GCH are used as abbreviations for Zermelo-Fraenkel set theory with choice, the continuum hypothesis, and the generalized continuum hypothesis."
+  },
+  {
+   "pdf_page": 7,
+   "text": "In this chapter the ideal Z is always a sigma-ideal, so its additivity and the other three ideal characteristics are uncountable, and Z has a basis of Borel sets, so they are at most c."
+  },
+  {
+   "pdf_page": 8,
+   "text": "The intervals of an interval partition are always numbered in their natural order."
+  },
+  {
+   "pdf_page": 16,
+   "text": "The relation corresponding to a characteristic is named by capitalising the name of the characteristic, except where another name is readily available, e.g. as the dual of a previously defined relation."
+  },
+  {
+   "pdf_page": 19,
+   "text": "To avoid trivial exceptions, the sets of challenges and of responses of the relations under consideration are assumed not to be empty."
+  },
+  {
+   "pdf_page": 19,
+   "text": "A boldface letter denotes the relation whose components are denoted by the corresponding lightface letter."
+  },
+  {
+   "pdf_page": 24,
+   "text": "Ideals are proper and contain all singletons."
+  },
+  {
+   "pdf_page": 25,
+   "text": "The meagre ideals on the various versions of the continuum (R, 2^omega, omega^omega, etc.), and similarly the null ideals, are not notationally distinguished; the versions of each characteristic are equal and the versions of each relation admit morphisms in both directions."
+  },
+  {
+   "pdf_page": 25,
+   "text": "An ideal is not distinguished from a basis for it: the meagre ideal B is treated as consisting of meagre F_sigma sets and the null ideal L as consisting of G_delta null sets."
+  },
+  {
+   "pdf_page": 33,
+   "text": "A tower must have no pseudointersection; sequences that omit that clause are what some authors call inextendible towers."
+  },
+  {
+   "pdf_page": 33,
+   "text": "Sequences and the sets of their terms are not always distinguished carefully in the discussion of towers."
+  },
+  {
+   "pdf_page": 35,
+   "text": "In Lemma 6.11, dense has its usual topological meaning for subsets of the rationals."
+  },
+  {
+   "pdf_page": 37,
+   "text": "MAD (maximal almost disjoint) families are required to be infinite."
+  },
+  {
+   "pdf_page": 43,
+   "text": "In MA_κ(K) the subscript is omitted when it is < c, and the class K is omitted when it is the class of ccc posets; MA means MA for ccc posets and fewer than c dense sets."
+  },
+  {
+   "pdf_page": 46,
+   "text": "For a class K of posets, m(K) is written simply m when K is the class of ccc posets."
+  },
+  {
+   "pdf_page": 56,
+   "text": "All filters are required to contain the cofinite sets, so all ultrafilters considered are non-trivial."
+  },
+  {
+   "pdf_page": 56,
+   "text": "The word base is stretched to cover a family B such that every member F of the filter contains some B in B almost (B is a subset of F modulo finite sets), not literally."
+  },
+  {
+   "pdf_page": 71,
+   "text": "To avoid trivialities, the sets that occur as values of a predictor's guesses must be small in some sense."
+  },
+  {
+   "pdf_page": 74,
+   "text": "For finite-valued predictors, guesses are taken to be natural numbers, a guess being correct if it exceeds the actual value."
+  },
+  {
+   "pdf_page": 75,
+   "text": "Predictors may be assumed to give natural numbers as upper bounds for the values to be guessed."
+  },
+  {
+   "pdf_page": 79,
+   "text": "The tilde notation for a relation in a forcing extension is omitted when no confusion results."
+  },
+  {
+   "pdf_page": 80,
+   "text": "V denotes the ground model and V_alpha the model after alpha stages of an iteration."
+  },
+  {
+   "pdf_page": 80,
+   "text": "All proper forcing notions considered satisfy Baumgartner's Axiom A, which is stronger than properness."
+  },
+  {
+   "pdf_page": 82,
+   "text": "In the rest of the section countable-support iterations have GCH in the ground model, proper steps of size at most c, and length omega_2."
+  },
+  {
+   "pdf_page": 84,
+   "text": "When a Boolean algebra is used as a notion of forcing, the algebra minus its zero element is meant."
+  },
+  {
+   "pdf_page": 91,
+   "text": "In the countable-support models (Sacks, Laver, Mathias, Miller), c takes the value aleph_2, the successor of aleph_1 (read from garbled text)."
+  },
+  {
+   "pdf_page": 94,
+   "text": "All the preceding forcing iterations in this section begin with a ground model satisfying GCH."
+  },
+  {
+   "pdf_page": 95,
+   "text": "In the single-real discussion the ground model does not satisfy CH, since the single-real forcings considered would preserve CH."
+  }
+ ],
+ "topics": [
+  "cardinal characteristics of the continuum",
+  "dominating and bounding numbers",
+  "ideal characteristics add, cov, non, cof",
+  "Galois-Tukey connections",
+  "meagre and null ideals",
+  "splitting and unsplitting numbers",
+  "towers and distributivity",
+  "pseudointersection number",
+  "ultrafilter number",
+  "almost disjoint and independent families",
+  "Martin's axiom and forcing axioms",
+  "evasion and prediction",
+  "Cohen, random, Sacks, Hechler, Laver, Mathias and Miller forcing",
+  "Cichon diagram",
+  "consistency results in ZFC"
+ ],
+ "caveats": [
+  "This is an author's manuscript dated November 24, 2003, not the published text; the outline records that it was later published in the Handbook of Set Theory, so page and numbering may differ from that edition.",
+  "Formulas are often garbled in the extraction, especially in the Galois-Tukey, forcing and evasion chapters (pages 15 to 27 and 68 to 96); statements taken from those pages need checking against a clean copy.",
+  "Chapter 11 value of c in the countable-support models is read from garbled text and marked as such in the outline.",
+  "Pages 97 to 104 are the bibliography only, with no statements, so no results can be indexed from them.",
+  "Chapter 6 and chapter 7 overlap on page 42: the closing remarks on characteristics of [omega]^omega sit on the page on which Section 7 begins; the boundary is taken from the outline headings.",
+  "Every chunk is marked partial in the outline, so the chapter summaries cover the chunk-level digest rather than a complete reading of each page."
+ ],
+ "notes": "Front matter contains the title page and section 1 and 2 onward; no table of contents seen in the pages given. The known-sources entry blass-rupprecht-ultrafilters has a different title and is a different work, so a new key was proposed. The title page gives the date but no publisher or journal.",
+ "item_counts": {
+  "axiom": 3,
+  "construction": 13,
+  "corollary": 10,
+  "definition": 75,
+  "example": 5,
+  "lemma": 2,
+  "notation": 5,
+  "other": 102,
+  "problem": 13,
+  "proposition": 19,
+  "remark": 62,
+  "table": 4,
+  "theorem": 52
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Combinatorial Cardinal Characteristics of the Continuum",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 2,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Growth of Functions",
+   "pdf_page": 4,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Splitting and Homogeneity",
+   "pdf_page": 8,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Galois-Tukey Connections and Duality",
+   "pdf_page": 15,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Category and Measure",
+   "pdf_page": 24,
+   "printed_page": "24"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Sparse Sets of Integers",
+   "pdf_page": 32,
+   "printed_page": "32"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Forcing Axioms",
+   "pdf_page": 42,
+   "printed_page": "42"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Almost Disjoint and Independent Families",
+   "pdf_page": 51,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Filters and Ultrafilters",
+   "pdf_page": 56,
+   "printed_page": "56"
+  },
+  {
+   "level": 2,
+   "number": "10",
+   "title": "Evasion and Prediction",
+   "pdf_page": 68,
+   "printed_page": "68"
+  },
+  {
+   "level": 1,
+   "number": "11",
+   "title": "Forcing",
+   "pdf_page": 79,
+   "printed_page": "79"
+  },
+  {
+   "level": 2,
+   "number": "11.1",
+   "title": "Finite-Support Iteration and Martin's Axiom",
+   "pdf_page": 80,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "11.2",
+   "title": "Countable-Support Proper Iteration",
+   "pdf_page": 81,
+   "printed_page": "81"
+  },
+  {
+   "level": 2,
+   "number": "11.3",
+   "title": "Cohen Reals",
+   "pdf_page": 83,
+   "printed_page": "83"
+  },
+  {
+   "level": 2,
+   "number": "11.4",
+   "title": "Random Reals",
+   "pdf_page": 84,
+   "printed_page": "84"
+  },
+  {
+   "level": 2,
+   "number": "11.5",
+   "title": "Sacks Reals",
+   "pdf_page": 86,
+   "printed_page": "86"
+  },
+  {
+   "level": 2,
+   "number": "11.6",
+   "title": "Hechler Reals",
+   "pdf_page": 88,
+   "printed_page": "88"
+  },
+  {
+   "level": 2,
+   "number": "11.7",
+   "title": "Laver Reals",
+   "pdf_page": 89,
+   "printed_page": "89"
+  },
+  {
+   "level": 2,
+   "number": "11.8",
+   "title": "Mathias Reals",
+   "pdf_page": 89,
+   "printed_page": "89"
+  },
+  {
+   "level": 2,
+   "number": "11.9",
+   "title": "Miller Reals",
+   "pdf_page": 90,
+   "printed_page": "90"
+  },
+  {
+   "level": 2,
+   "number": "11.10",
+   "title": "Summary of Iterated Forcing Results",
+   "pdf_page": 91,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "11.11",
+   "title": "Other Forcing Iterations",
+   "pdf_page": 91,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "11.12",
+   "title": "Adding One Real",
+   "pdf_page": 95,
+   "printed_page": "95"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 97,
+   "printed_page": "97"
+  }
+ ]
+}
