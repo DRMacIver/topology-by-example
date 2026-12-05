@@ -1,0 +1,34 @@
+\chapter{Current ZFC Coverage and Sub-Study Projections}
+\label{ch:zfc-coverage}
+
+With the thirty-four new operator transfer theorems of \cref{ch:operators} in place, our Lean-verified sparse certificate (\texttt{TopologyByExample.\allowbreak{}Slices.\allowbreak{}OtherProperties.\allowbreak{}StudyClassification}) establishes:
+\[
+  3{,}073 \;\le\; \card{\text{realisable 26-property profiles in }\ZFC} \;\le\; 5{,}233,
+\]
+using $184$ $\ZFC$ base spaces combined through eight active operators (\texttt{product}, \texttt{sum}, \texttt{indiscrete-loop-blowup}, \texttt{wedge}, \texttt{uniform-cone}, \texttt{open-extension}, \texttt{closed-extension}, and \texttt{countable-power}).
+
+\section{Regime-by-Regime Breakdown}
+
+\input{generated/summary_tables}
+
+\cref{tab:wip-regimes} partitions the $5{,}233$ candidate combinations in three orthogonal ways---by metrizability and compactness, by connectedness, and by separation level---revealing where current $\ZFC$ coverage is already nearly complete and where the bulk of the $2{,}109$ unresolved candidates reside:
+
+\begin{itemize}
+  \item \textbf{Metrizable spaces ($47 / 53$, $88.7\%$ $\ZFC$):} Nearly all metrizable combinations are already realised in $\ZFC$. As noted in \cref{rem:pibase-diff}, three of the six unresolved metrizable candidates are actually \emph{impossible} (connected, weakly locally compact, non-$\sigma$-compact metrizable spaces do not exist); the remaining three are separable, second countable, $\sigma$-compact, non-$\mathrm{WLC}$ metrizable connectedness combinations ($\mathrm{C} \land \mathrm{LC} \land \neg\mathrm{P}$, $\neg\mathrm{C} \land \mathrm{LC} \land \neg\mathrm{P}$, and $\mathrm{P} \land \mathrm{LC} \land \neg\mathrm{LP}$).
+  \item \textbf{Compact non-metrizable spaces ($444 / 664$, $66.9\%$ $\ZFC$):} Two-thirds of compact non-metrizable profiles are realised in $\ZFC$, with $12$ further profiles all realised conditionally under $\ST$ from the compact Suslin interval and the Cantor cone with Suslin height.
+  \item \textbf{Non-countably-compact non-metrizable spaces ($1{,}931 / 2{,}888$, $66.9\%$ $\ZFC$):} This is the largest single regime; two-thirds of its candidates are already witnessed in $\ZFC$ via disjoint sums, products, wedges, blow-ups, and cones.
+  \item \textbf{Countably compact non-compact spaces ($651 / 1{,}628$, $40.0\%$ $\ZFC$):} This regime has the lowest $\ZFC$ coverage ($970$ unresolved candidates), reflecting both genuine set-theoretic obstructions (Nyikos's Problem~1 and Vaughan's question in the separable first-countable sub-regime) and the fact that many connected or locally connected countably compact non-compact combinations have not yet been systematically targeted.
+  \item \textbf{By separation level:} Coverage is highest in the $T_1 \setminus T_2$ ($81.2\%$) and $T_0 \setminus T_1$ ($74.9\%$) strata, where cofinite, cocountable, right-order, and extension constructions interact cleanly with wedges and blow-ups, and lowest in regular non-normal $T_2$ ($38.7\%$) and normal $T_2$ ($40.8\%$), where normality and regularity interact tightly with separability, Lindel\"ofness, and countable compactness.
+\end{itemize}
+
+\section{Preservation of the Six Earlier Collections}
+
+A key sanity requirement when retiring the six older smaller collections from the published site is that nothing already established in them is lost. \cref{tab:wip-projections} projects the $3{,}073$ $\ZFC$ witnesses and $51$ conditional witnesses of our 26-property study onto each of the six earlier property sets:
+
+\begin{itemize}
+  \item All four complete earlier collections---\textbf{S1} ($20/20$), \textbf{compactness} ($22/22$), \textbf{separation} ($19/19$), and \textbf{connectedness} ($41/41$)---project with $100\%$ $\ZFC$ coverage.
+  \item \textbf{Countability, metrizability, and compactness (S3)} projects to all $86$ of its $\ZFC$ profiles plus $1$ of its $2$ conditional Nyikos Problem~1 profiles (the countable power of the Franklin--Rajagopalan space under $\mathfrak{t}=\aleph_1$, which fails $\mathrm{WLC}$; the Franklin--Rajagopalan space itself is omitted from the 26-property conditional list because its complete normality $T_5^*$ is an open question).
+  \item \textbf{Metrizability, normality, and compactness (S5)} projects to all $118$ of its $\ZFC$ profiles and both of its $\mathfrak{t}=\aleph_1$ conditional profiles (the countable power of the Franklin--Rajagopalan space and its disjoint sum with the two-point indiscrete space), leaving only the two open profiles of Vaughan's question.
+\end{itemize}
+
+In short, the merged 26-property framework strictly subsumes the entire $\ZFC$ catalogue of all six earlier studies while adding over two thousand joint separation--connectedness--countability--compactness witnesses.

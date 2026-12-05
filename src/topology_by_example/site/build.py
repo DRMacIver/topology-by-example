@@ -136,15 +136,15 @@ KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems",
              "family": "families"}
 #: where each kind's pages are in the built site (named as the reader meets them: a slice is a
-#: "study", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
-OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "studies"}
+#: "monograph", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
+OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
     ("Explore", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
                  ("grid.html", "The grid", None), ("constructions/index.html", "Constructions", "operator"))),
-    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("studies/index.html", "Studies", "slice"))),
+    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("monographs/index.html", "Monographs", "slice"))),
     ("Frontier", (("problems/index.html", "Open problems", "problem"), ("axioms/index.html", "Axioms beyond ZFC", "axiom"))),
     ("About", (("about.html", "About this site", None), ("errata.html", "Errata", None),
                ("lean/index.html", "The Lean library", None))),
@@ -244,7 +244,7 @@ class SiteConfig:
 
 @dataclass(frozen=True)
 class MonographEntry:
-    """Metadata and output path for a published or work-in-progress monograph PDF."""
+    """Metadata and output paths for a published or work-in-progress monograph."""
 
     id: str
     series: str
@@ -256,8 +256,19 @@ class MonographEntry:
     date: str
     slice: str | None
     summary: str
-    pdf_src: Path
-    href: str
+    pdf_src: Path | None
+    pdf_href: str | None
+    page_href: str | None
+
+    @property
+    def href(self) -> str | None:
+        return self.pdf_href or self.page_href
+
+    @property
+    def short_title(self) -> str:
+        if self.status == "series" and self.volume is not None:
+            return f"Volume {self.volume}: {self.title}"
+        return f"WIP: {self.title}"
 
     @property
     def full_title(self) -> str:
@@ -471,25 +482,37 @@ class Site:
         self.series_monographs: list[MonographEntry] = []
         self.wip_monographs: list[MonographEntry] = []
         self.monograph_by_slice: dict[str, MonographEntry] = {}
+        pdf_dir: Path | None = None
         if config.monographs_dir is not None:
             pdf_dir = Path(config.monographs_dir).resolve()
             if not pdf_dir.is_dir():
                 raise SiteError(f"monographs PDF directory not found: {config.monographs_dir}")
-            src_dir_cfg = config.monographs_source_dir
-            if src_dir_cfg == "auto":
-                src_dir = repo_root.resolve() / "monographs"
-            else:
-                src_dir = Path(src_dir_cfg).resolve() if src_dir_cfg is not None else None
-            if src_dir is None or not src_dir.is_dir():
+        src_dir_cfg = config.monographs_source_dir
+        if src_dir_cfg == "auto":
+            candidate_src = repo_root.resolve() / "monographs"
+            use_auto = (pdf_dir is not None) or (c.root.resolve() == CONTENT_DIR.resolve())
+            src_dir = candidate_src if (use_auto and candidate_src.is_dir()) else None
+        else:
+            src_dir = Path(src_dir_cfg).resolve() if src_dir_cfg is not None else None
+            if src_dir is not None and not src_dir.is_dir():
                 raise SiteError(f"monographs source directory not found: {src_dir_cfg}")
+        if pdf_dir is not None and src_dir is None:
+            raise SiteError(f"monographs source directory not found: {src_dir_cfg}")
+        if src_dir is not None:
             manifests = sorted(src_dir.glob("*/monograph.yaml")) + sorted((src_dir / "wip").glob("*/monograph.yaml"))
             entries: list[MonographEntry] = []
             for yml in manifests:
                 meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
                 mid = str(meta["id"])
-                pdf_src = pdf_dir / f"{mid}.pdf"
-                if not pdf_src.is_file():
-                    raise SiteError(f"compiled monograph PDF not found for {mid}: {pdf_src}")
+                pdf_src: Path | None = None
+                pdf_href: str | None = None
+                if pdf_dir is not None:
+                    pdf_src = pdf_dir / f"{mid}.pdf"
+                    if not pdf_src.is_file():
+                        raise SiteError(f"compiled monograph PDF not found for {mid}: {pdf_src}")
+                    pdf_href = f"monographs/{mid}.pdf"
+                sl_id = str(meta["slice"]) if meta.get("slice") else None
+                page_href = f"monographs/{mid}.html" if sl_id and sl_id in self.full.slices else None
                 entries.append(MonographEntry(
                     id=mid,
                     series=str(meta.get("series", "Topology by Example")),
@@ -499,18 +522,26 @@ class Site:
                     subtitle=str(meta.get("subtitle", "")),
                     version=str(meta["version"]),
                     date=str(meta["date"]),
-                    slice=str(meta["slice"]) if meta.get("slice") else None,
+                    slice=sl_id,
                     summary=str(meta.get("summary", "")).strip(),
                     pdf_src=pdf_src,
-                    href=f"monographs/{mid}.pdf",
+                    pdf_href=pdf_href,
+                    page_href=page_href,
                 ))
             entries.sort(key=lambda e: (0 if e.status == "series" else 1, e.volume or 9999, e.id))
             self.monographs = entries
             self.series_monographs = [e for e in entries if e.status == "series"]
             self.wip_monographs = [e for e in entries if e.status != "series"]
             for e in entries:
-                if e.slice:
+                if e.slice and e.slice in self.full.slices:
                     self.monograph_by_slice[e.slice] = e
+            if self.monograph_by_slice:
+                # Archived non-monograph slices stay in content/slices/ and Lean, but only
+                # monograph-backed slices are published on the site.
+                self.full = dataclasses.replace(
+                    self.full,
+                    slices={sid: sl for sid, sl in self.full.slices.items() if sid in self.monograph_by_slice},
+                )
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -657,16 +688,19 @@ class Site:
         self.featured = featured
 
     def study_order(self, sids) -> list[str]:
-        """Studies in their ``order`` (the field of the study record); those without one after, in
-        the order they were set up: by their Lean module name (``S1``, ``S2``, ...; the id's by
-        default), then id."""
+        """Monographs/studies in display order: series monographs by volume, WIP monographs by id,
+        then any unattached slices by their ``order`` / Lean name / id."""
+        monographs = getattr(self, "monograph_by_slice", {})
         def key(sid: str):
+            mono = monographs.get(sid)
+            if mono is not None:
+                return (0, 0 if mono.status == "series" else 1, mono.volume or 9999, mono.id, sid)
             sl = self.all.slices[sid]
             if sl.order is not None:
-                return (0, sl.order, sid)
+                return (1, 0, sl.order, "", sid)
             name = sl.lean_name or sid.upper()
             m = re.fullmatch(r"([A-Za-z]*)(\d+)", name)
-            return (1, m.group(1), int(m.group(2)), sid) if m else (2, "", 0, name, sid)
+            return (2, 0, int(m.group(2)), m.group(1), sid) if m else (3, 0, 0, name, sid)
         return sorted(sids, key=key)
 
     @staticmethod
@@ -906,7 +940,7 @@ class Site:
                        v.body, v.path, None)
         for t in self.sorted_theorems():
             yield Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id)), t.body, t.path, ("theorem", t.id)
-        others = ([("slice", "Study", s, c.slices[s]) for s in self.study_order(c.slices)]
+        others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
                   + [("problem", "Open problem", p.id, p) for p in self.problems_sorted()]
                   + [("operator", "Construction", o, c.operators[o]) for o in sorted(c.operators)]
                   + [("axiom", "Axiom", a, c.axioms[a]) for a in sorted(c.axioms)]
@@ -1195,10 +1229,13 @@ class Site:
 
     # ----- addressing
 
-    @staticmethod
-    def page_path(kind: str, rid: str | None = None) -> str:
+    def page_path(self, kind: str, rid: str | None = None) -> str:
         d = OUT_DIRS[kind]
-        return f"{d}/index.html" if rid is None else f"{d}/{rid}.html"
+        if rid is None:
+            return f"{d}/index.html"
+        if kind == "slice" and rid in self.monograph_by_slice:
+            return f"{d}/{self.monograph_by_slice[rid].id}.html"
+        return f"{d}/{rid}.html"
 
     def record(self, kind: str, rid: str):
         table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
@@ -1477,6 +1514,8 @@ class Site:
     # ----- names and links (used by templates)
 
     def name(self, kind: str, rid: str) -> Markup:
+        if kind == "slice" and rid in self.monograph_by_slice:
+            return Markup(escape(self.monograph_by_slice[rid].short_title))
         rec = self.record(kind, rid)
         return self.renderer.inline(rec.name, f"{kind} {rid}")
 
@@ -1487,6 +1526,8 @@ class Site:
     def plain(self, kind: str, rid: str) -> str:
         """A name as plain text, for places that cannot hold markup (the ``<title>`` element,
         ``title=`` attributes): its TeX rendered as Unicode text ($G_\\delta$ as "Gδ")."""
+        if kind == "slice" and rid in self.monograph_by_slice:
+            return self.monograph_by_slice[rid].short_title
         return plain_text(self.record(kind, rid).name, f"{kind} {rid}")
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
@@ -2879,8 +2920,10 @@ class Site:
                     continue
                 children = ([(self.href("slice", s), self.name("slice", s)) for s in self.study_order(self.c.slices)]
                             if kind == "slice" else [])
+                count = ((len(self.monographs) if self.monographs else len(self.c.slices))
+                         if kind == "slice" else (len(self._table(kind)) if kind else None))
                 xs.append({"path": path, "label": label, "section": path.split("/")[0],
-                           "count": len(self._table(kind)) if kind else None, "children": children})
+                           "count": count, "children": children})
             out.append((heading, xs))
         return out
 
@@ -2896,7 +2939,9 @@ class Site:
                 "main_properties": len(self.c.main_properties),
                 "supporting_properties": len(self.c.properties) - len(self.c.main_properties),
                 "theorems": len(self.c.theorems),
-                "studies": len(self.c.slices), "constructions": len(self.c.operators),
+                "studies": len(self.c.slices),
+                "monographs": len(self.monographs) if self.monographs else len(self.c.slices),
+                "constructions": len(self.c.operators),
                 "open_problems": sum(1 for p in self.c.open_problems.values() if p.status == "open"),
                 "problems": len(self.c.open_problems)}
 
@@ -3006,7 +3051,7 @@ class Site:
         the site root)."""
         out = []
         for kind, label in (("space", "Space"), ("family", "Family of spaces"), ("property", "Property"),
-                            ("slice", "Study"), ("theorem", "Theorem"), ("operator", "Construction"),
+                            ("slice", "Monograph"), ("theorem", "Theorem"), ("operator", "Construction"),
                             ("problem", "Open problem"), ("axiom", "Axiom")):
             ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
                    else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
@@ -3870,11 +3915,12 @@ class Site:
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
         write_certificate_sources(self.lean_modules, out)
-        if self.monographs:
+        if any(m.pdf_src is not None for m in self.monographs):
             mono_out = out / "monographs"
             mono_out.mkdir(parents=True, exist_ok=True)
             for m in self.monographs:
-                shutil.copy2(m.pdf_src, out / m.href)
+                if m.pdf_src is not None and m.pdf_href is not None:
+                    shutil.copy2(m.pdf_src, out / m.pdf_href)
         return written
 
 

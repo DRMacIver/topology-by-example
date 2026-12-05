@@ -22,6 +22,8 @@ from topology_by_example.slices import (Witness, base_rows, check_slice, decide,
                                         pretty, row_str)
 
 SPARSE_STUDY = "connectedness-separation-covering"
+WIP_STUDY = "other-properties"
+PUBLISHED_MONOS = [SPARSE_STUDY, WIP_STUDY]
 
 
 @pytest.fixture(scope="module")
@@ -74,56 +76,58 @@ def test_self_contained(built):
 
 @pytest.mark.integration
 def test_every_record_has_a_page(built, content):
-    """Every listed record has a page; properties, constructions, axioms and problems are always
-    listed; a study in progress and anything not Lean-verified is left out of a publishing build."""
+    """Every listed record has a page; archived non-monograph slices stay in content/slices/
+    but are hidden from the published site, which exposes monographs/ instead of studies/."""
     c = built.site.c
+    assert not (built.out / "studies").exists()
     spaces = {sid: sp for sid, sp in c.spaces.items() if sp.family is None}
     for d, table in (("properties", content.properties), ("spaces", spaces),
                      ("theorems", c.theorems), ("constructions", content.operators),
-                     ("axioms", content.axioms), ("studies", c.slices), ("problems", content.open_problems),
+                     ("axioms", content.axioms), ("problems", content.open_problems),
                      ("families", c.families)):
         for rid in table:
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
+    assert (built.out / "monographs" / "index.html").is_file()
+    for sid in PUBLISHED_MONOS:
+        assert sid in c.slices
+        assert (built.out / built.site.page_path("slice", sid)).is_file(), sid
+    # archived smaller slices stay in content/slices/ but are hidden from the published site
+    assert set(c.slices) == set(PUBLISHED_MONOS)
+    for archived in ("s1", "compactness", "countability-and-compactness",
+                     "metrizability-normality-compactness", "separation", "connectedness"):
+        assert archived in content.slices
+        assert not (built.out / "monographs" / f"{archived}.html").exists()
     # a member of a family has no page of its own: a section of its family's page
     for sid, sp in c.spaces.items():
         if sp.family is not None:
             assert not (built.out / "spaces" / f"{sid}.html").exists(), sid
             assert f'id="m-{sid}"' in (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
-    for sid, s in content.slices.items():
-        assert (built.out / "studies" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    # every study is published, and so every space and every main property is on the site
     assert not any(s.in_progress for s in content.slices.values())
-    assert len(c.slices) == len(content.slices) and len(c.spaces) == len(content.spaces)
+    assert len(c.spaces) == len(content.spaces)
     assert set(c.main_properties) == set(content.main_properties)
     assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
 
 
-#: each published study's diagram: (boxes, arrows, dashed arrows, properties in no implication,
+#: each published monograph's diagram: (boxes, arrows, dashed arrows, properties in no implication,
 #: implications also proved directly)
 STUDY_DIAGRAMS = {
-    "s1": (6, 5, 0, 0, 0),
-    "compactness": (7, 5, 0, 1, 0),
-    "countability-and-compactness": (11, 10, 0, 0, 0),
-    "separation": (9, 7, 1, 0, 0),
-    "metrizability-normality-compactness": (11, 10, 2, 0, 0),
-    "connectedness": (10, 7, 0, 1, 0),
     SPARSE_STUDY: (30, 30, 0, 1, 5),
 }
 
 
 @pytest.mark.integration
 def test_study_diagrams(built, content):
-    """Each published study draws its implications between single properties: one box per
+    """Each published monograph draws its implications between single properties: one box per
     property, one arrow per implication of its transitive reduction (dashed for a chain), each
     linking to a page or to its entry in the list beneath, which names every implication with its
     "See it in Lean" link."""
-    published = [sid for sid, s in content.slices.items() if not s.in_progress]
+    published = list(built.site.c.slices)
     assert set(STUDY_DIAGRAMS) <= set(published)
     for sid in published:
         s = content.slices[sid]
-        page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
+        page = (built.out / built.site.page_path("slice", sid)).read_text(encoding="utf-8")
         hier = re.search(r'<section class="hierarchy".*?</section>', page, re.S).group(0)
         svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
@@ -151,8 +155,7 @@ def test_properties_index_diagram(built, content):
     lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == ["countability-and-compactness",
-                    SPARSE_STUDY, "further-separation", "extreme-connectedness", "cardinality"]
+    assert svgs == [SPARSE_STUDY, WIP_STUDY, "further-separation", "extreme-connectedness", "cardinality"]
     ov = built.site.property_overview("../")
     main = [p for _, ps in built.site.property_groups for p in ps]
     assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
@@ -187,62 +190,31 @@ def test_front_page_lists(built, content):
     that occur and its minimal impossible combinations, each example linking the spaces of the
     package's answer (a basic example: the space itself)."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
-    published = [sid for sid, s in content.slices.items() if not s.in_progress]
-    assert built.site.front_studies == built.site.study_order(published)
-    assert re.findall(r'<li class="study-card" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
-    assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness", "separation",
-                                        "metrizability-normality-compactness", "connectedness",
-                                        SPARSE_STUDY]  # by their order field
+    assert built.site.front_studies == PUBLISHED_MONOS
+    assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
+        "01-separation-connectedness-covering", "other-properties"
+    ]
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
-        n = len(s.properties)
-        block = re.search(rf'<li class="study-card" id="study-{sid}">.*?</li>', html, re.S).group(0)
-        ss = built.site.study_summary(sid)
-        assert f'href="studies/{sid}.html"' in block
-        page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
+        mono = built.site.monograph_by_slice[sid]
+        block = re.search(rf'<li class="study-card" id="monograph-{mono.id}">.*?</li>', html, re.S).group(0)
+        assert f'href="{mono.page_href}"' in block
+        page = (built.out / mono.page_href).read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
-        if s.sparse is not None:
+        if sid == SPARSE_STUDY:
             assert "1446 combinations have examples in ZFC" in block
             assert "21 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
-            assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
-            assert 'class="decide' in page and "decide-data" in page
-            assert built.site.decide_mode(sid) == "sparse"
-            continue  # sparse candidate coverage is not a dense implication/meet table
-        assert f"{ss['occurring']} of the {ss['total']} combinations occur" in block
-        report = check_slice(content, s)
-        witnesses = {row_str(r, n) for r, res in report.results.items() if isinstance(res, Witness)}
-        assert sorted(occ) == sorted(witnesses), sid
-        # the implications between single properties are listed beneath the diagram, the other
-        # minimal impossible combinations in the impossible section, each in decide's order
-        imp = re.search(r'<section class="impossible".*?</section>', page, re.S).group(0)
-        hier = re.search(r'<section class="hierarchy".*?</section>', page, re.S).group(0)
-        keys = [e.key for e in impossible_combinations(content, s)]
-        single = [e.key for e in impossible_combinations(content, s) if implication_of(e.literals)]
-        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', hier) == single
-        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', imp) == [k for k in keys if k not in single]
-        basic = {row_str(r, n): b for b, r in base_rows(content, s).items()}
-        sec = re.search(r'<section class="occurring".*?</section>', page, re.S).group(0)
-        for code in occ:
-            item = re.search(rf'<li id="c-{sid}-{code}".*?</li>', sec, re.S).group(0)
-            linked = [a or b for a, b in re.findall(
-                r'href="\.\./(?:spaces/([a-z0-9-]+)\.html|families/[a-z0-9-]+\.html#m-([a-z0-9-]+))"', item)]
-            want = [basic[code]] if code in basic else re.split(r" [+×] ", pretty(report.results[parse_row(s, code)].expression))
-            assert linked == want, (sid, code)
-        assert "<table" not in sec  # no wall of cells
+        else:
+            assert "3073 combinations have examples in ZFC" in block
+            assert "51 further combinations have conditional examples" in block
+            assert "2109 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+        assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
-        if sid == "s1":
-            assert len(occ) == 20 and len(re.findall(r'<li id="x-', imp + hier)) == 7
-        if sid == "countability-and-compactness":
-            assert len(occ) == 86 and len(re.findall(r'<li id="x-', imp + hier)) == 17
-            assert built.site.decide_mode(sid) == "computed"
-            assert re.findall(r'<li class="open-row" data-combo="([01]+)"', page) == ["10100100111", "10100100110"]
-        if sid == "separation":
-            assert len(occ) == 19 and len(re.findall(r'<li id="x-', imp + hier)) == 10
-            assert built.site.decide_mode(sid) == "computed"
-            assert len(re.findall(r'<ol class="chain">', imp + hier)) == 3  # three refutations are chains
+        assert built.site.decide_mode(sid) == "sparse"
 
 
 def _check_browser_decisions(site):
@@ -260,16 +232,16 @@ def _check_browser_decisions(site):
             outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
                        if r not in candidates][:3]
             codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
-            assert len(codes) == 1470 and outside
+            assert len(codes) == len(candidates) + len(outside) and outside
             got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
             assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
-            assert len(lookup['answers']) == 1467 and lookup['mode'] == 'sparse'
+            assert len(lookup['answers']) == len(candidates) and lookup['mode'] == 'sparse'
             for r, outcome in site._results[sid].items():
                 actual = got[candidates[r]]['kind']
-                if outcome.kind == 'unresolved':
+                if outcome.kind in ('unresolved', 'open'):
                     conditional = any(cd.witness_kind == 'witness' for cd in
                                       site.studies[sid].sparse_conditionals.get(candidates[r], []))
-                    assert actual == ('conditional' if conditional else 'unresolved')
+                    assert actual == ('conditional' if conditional else outcome.kind)
                 else:
                     assert actual == outcome.kind
             assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
@@ -321,7 +293,7 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
             for x in summary['conditional_contexts']} == {
         ('diamond',): (67, 0), ('binary-souslin-tree',): (13, 10), ('ch',): (28, 11),
     }
-    page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
+    page = (built.out / site.page_path('slice', SPARSE_STUDY)).read_text(encoding='utf-8')
     conditional = set(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"', page))
     unresolved = set(re.findall(rf'<li id="o-{SPARSE_STUDY}-([01]+)"', page))
     unconditional = {w['pattern'] for w in site.c.slices[SPARSE_STUDY].sparse.manifest['witnesses']}
@@ -333,6 +305,15 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
     assert 'occurring in ZFC lies between 1446 and 1467' in page
     assert 'do not establish existence in ZFC or independence from ZFC' in page
     assert 'Incomplete classification' not in page
+
+    wip_summary = site.study_summary(WIP_STUDY)
+    assert {key: wip_summary[key] for key in (
+        'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
+        'coverage_verified', 'incomplete',
+    )} == {
+        'n': 26, 'candidates': 5233, 'occurring': 3073, 'conditional_only': 51,
+        'without_checked_resolution': 2109, 'coverage_verified': True, 'incomplete': True,
+    }
 
 
 @pytest.mark.integration
@@ -370,7 +351,14 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     for extra in manifest['source_sha256']:
         mod_name = prefix + '.' + Path(extra).stem
         expected.setdefault(mod_name, set())
-    assert {m.name for m in site.lean_modules if m.certificate_mode and not m.compact} == set(expected)
+    all_certificate_mods = set()
+    for s in site.c.slices.values():
+        if s.sparse is not None:
+            m = s.sparse.manifest
+            p = m['module_prefix']
+            for extra in m['source_sha256']:
+                all_certificate_mods.add(p + '.' + Path(extra).stem)
+    assert {m.name for m in site.lean_modules if m.certificate_mode and not m.compact} == all_certificate_mods
     sections = {}
     for name, endpoints in expected.items():
         mod = site.lean_module[name]
@@ -396,7 +384,7 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
         assert len(links) == 1
         assert ((built.out / mod.page).parent / links[0]).resolve() == (built.out / mod.raw_page).resolve()
 
-    study_page = (built.out / 'studies' / f'{SPARSE_STUDY}.html').read_text(encoding='utf-8')
+    study_page = (built.out / site.page_path('slice', SPARSE_STUDY)).read_text(encoding='utf-8')
     occurrence_items = dict(re.findall(rf'<li id="c-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
     for witness in manifest['witnesses']:
         key = ('slice-witness', f"{SPARSE_STUDY}/{witness['pattern']}")
@@ -535,7 +523,8 @@ def test_see_it_in_lean_links_resolve(built):
     assert n > 80
     for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-sigma-compact.html",
                 "theorems/tychonoff.html", "axioms/ch.html",
-                "studies/s1.html", "properties/lindelof.html"):
+                "monographs/01-separation-connectedness-covering.html",
+                "monographs/other-properties.html", "properties/lindelof.html"):
         assert 'class="see-lean"' in (built.out / rel).read_text(encoding="utf-8"), rel
 
 
@@ -575,6 +564,8 @@ def test_references_sections_match_record_references(built, content):
             continue  # shown with the proof or the result (below)
         if kind == "Space":
             html = space_html(built, rec.id)
+        elif kind == "Slice":
+            html = (built.out / built.site.page_path("slice", rec.id)).read_text(encoding="utf-8")
         else:
             html = (built.out / kinds[kind] / f"{rec.id}.html").read_text(encoding="utf-8")
         items = _ref_items(html)
@@ -794,11 +785,12 @@ def test_drafts_build(drafts_built, content):
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
     res = drafts_built
     assert res.checked_pages == sum(1 for _ in res.out.rglob("*.html")) > 1000
-    for sid in content.slices:
-        assert (res.out / "studies" / f"{sid}.html").is_file()
+    assert not (res.out / "studies").exists()
+    for sid in res.site.studies:
+        assert (res.out / res.site.page_path("slice", sid)).is_file()
     assert (res.out / "spaces" / "omega-one.html").is_file()
     assert all("drafts-banner" in html for html in res.site.pages.values())
-    assert res.site.front_studies[0] == "s1"
+    assert res.site.front_studies == [SPARSE_STUDY, WIP_STUDY]
 
 
 @pytest.mark.integration
@@ -835,22 +827,9 @@ def test_general_theorem_lists_where_it_is_cited(built):
 
 @pytest.mark.integration
 def test_merged_study_beyond_zfc(built, content):
-    """The merged study's page states its results under 𝔱 = ℵ₁ and under CH, each linked to its Lean
-    theorems; the problem page lists the Lean results it relies on; a negated axiom reads in its
-    recorded wording."""
+    """The open problem page lists the Lean results it relies on; a negated axiom reads in its
+    recorded wording; the axiom page lists the WIP monograph that uses it."""
     site = built.site
-    sid = "countability-and-compactness"
-    page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
-    sec = re.search(rf'<section class="conditional" id="conditional-{sid}".*?</section>', page, re.S).group(0)
-    text = re.sub(r"\s+([,.])", r"\1", " ".join(_reader_text(f'<main id="main" tabindex="-1">{sec}</main>').split()))
-    assert "Assuming \\(\\mathfrak{t} = \\aleph_1\\), both open combinations occur, so exactly the 88 combinations that contain none of the " \
-           "impossible combinations occur." in text
-    assert "Assuming CH, both open combinations occur" in text
-    for k, cr in enumerate(content.slices[sid].conditional, start=1):
-        for role, name in (("completeness", cr.completeness), ("count", cr.count)):
-            assert site.lean_links[(f"slice-conditional-{role}", f"{sid}/{k}")][1] == name
-    assert site.lean_links[("slice-count", sid)][1] == content.slices[sid].lean["count"]
-    assert "So between 86 and 88 combinations occur." in " ".join(_reader_text(page).split())
     # the problem page
     nyikos = content.open_problems["nyikos-problem-1"]
     html = (built.out / "problems" / "nyikos-problem-1.html").read_text(encoding="utf-8")
@@ -865,9 +844,10 @@ def test_merged_study_beyond_zfc(built, content):
     for p in built.out.rglob("*.html"):
         if p.relative_to(built.out).parts[0] != "lean":
             assert "¬𝔱" not in p.read_text(encoding="utf-8") and "¬<span" not in p.read_text(encoding="utf-8"), p
-    # the axiom page lists the study that uses it
+    # the axiom page lists the WIP monograph that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
-    assert f'href="../studies/{sid}.html#conditional-{sid}"' in ax and "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
+    assert "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
+    assert 'href="../monographs/other-properties.html' in ax
 
 
 @pytest.mark.integration
@@ -919,23 +899,18 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
 
 @pytest.mark.integration
 def test_grid_columns_are_grouped_by_study(built):
-    """The grid's columns come in groups, each property in the first study (in the front page's
-    order) that lists it, among the studies not contained in another. The 30-property study
-    contains the earlier separation and connectedness studies, leaving regularity and normality
-    to the earlier metrizability study. Properties no study lists follow in the named groups."""
+    """The grid's columns come in groups: Volume 1 (30 properties), the 8 additional properties of
+    WIP Other Properties, then the named groups of content/property-groups.yaml."""
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
-        "countability-and-compactness", "metrizability-normality-compactness", SPARSE_STUDY, "further-separation",
+        SPARSE_STUDY, WIP_STUDY, "further-separation",
         "further-countability", "further-compactness", "category-and-completeness",
         "extreme-connectedness", "cardinality"]
-    assert groups[1][1] == ["regular", "normal"]
-    assert groups[2][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
-    expected = [p for p in built.site.c.slices[SPARSE_STUDY].properties
-                if p not in groups[0][1] + groups[1][1]]
-    assert groups[2][1] == expected
+    assert len(groups[0][1]) == 30
+    assert len(groups[1][1]) == 8
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "2", "25", "3", "3", "6", "1", "4", "3"]
+        "30", "8", "3", "3", "6", "1", "4", "3"]
 
 
 @pytest.mark.integration
@@ -968,7 +943,7 @@ def test_front_page_and_navigation(built, content):
     assert f"<strong>{len(built.site.c.theorems):,}</strong> theorems" in html
     nav = re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0)
     for sid in built.site.front_studies:
-        assert f'href="studies/{sid}.html"' in nav
+        assert f'href="{built.site.page_path("slice", sid)}"' in nav
     assert 'href="lean/index.html"' in nav
     # the search index names every listed space
     text = (built.out / "static" / "search-index.js").read_text(encoding="utf-8")
@@ -989,25 +964,25 @@ def test_spaces_most_like_this_one(built):
 
 @pytest.mark.integration
 def test_study_page_order(built, content):
-    """On every study page the results combining several properties come right after the diagram
+    """On every monograph page the results combining several properties come right after the diagram
     (and its collapsed list), before the decide control and the combinations that occur."""
-    for sid in content.slices:
-        page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
+    for sid in built.site.c.slices:
+        page = (built.out / built.site.page_path("slice", sid)).read_text(encoding="utf-8")
         positions = [page.index(m) for m in ('id="props-h"', f'id="implications-{sid}"', f'id="imp-{sid}"',
                                               f'id="decide-{sid}"', f'id="occ-{sid}"')]
         assert positions == sorted(positions), sid
 
 
 @pytest.mark.integration
-def test_product_study_copy(built):
-    """Copy about how examples are combined follows each study's ``combine``: the connectedness
-    study speaks of products, the About page of sums and, for that study, of products."""
-    page = (built.out / "studies" / "connectedness.html").read_text(encoding="utf-8")
-    assert "binary products of them give the other" in page and "Products of 2 basic examples" in page
-    assert "Sums of" not in page and "disjoint sums of them" not in page
-    about = html_lib.unescape(re.sub(r"<[^>]+>", "", (built.out / "about.html").read_text(encoding="utf-8")))
-    assert ("built from a few basic examples as their disjoint sum (as their binary product in Connectedness and "
-            "disconnectedness)") in " ".join(about.split())
+def test_monograph_series_and_wip_pages(built):
+    """Monographs index separates numbered series volumes from work-in-progress monographs."""
+    idx = (built.out / "monographs" / "index.html").read_text(encoding="utf-8")
+    assert "Series volumes" in idx and "Work-in-progress monographs" in idx
+    assert "Topology by Example 1: Separation, Connectedness, and Covering" in idx
+    assert "Topology by Example WIP: Other Properties" in idx
+    wip = (built.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
+    assert "work in progress" in wip
+    assert "Incomplete classification" in wip
 
 
 @pytest.mark.integration

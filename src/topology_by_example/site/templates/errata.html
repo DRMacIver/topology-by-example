@@ -35,7 +35,7 @@ disagreements.</p>
   {% endfor %}
   {% set other = site.other_differences() %}
   {% if other %}
-  <h3>Differences in the theory of a study</h3>
+  <h3>Differences in the theory of a monograph</h3>
   <ul>{% for d in other %}<li>{{ d.slice }} — {{ d.source }}, {{ d.kind }} {{ d.subject }}: ours {{ d.ours }}{% if d.theirs is not none %}; theirs {{ d.theirs }}{% endif %}{% if d.note %}. {{ d.note }}{% endif %}</li>{% endfor %}</ul>
   {% endif %}
 </section>

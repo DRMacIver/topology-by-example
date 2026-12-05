@@ -231,6 +231,14 @@ jobs:
       - name: Install Python dependencies
         run: uv sync --locked
 
+      - name: Check monograph version bumps
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          uv run python monographs/build.py --check-versions-against "$BASE_SHA"
+
       - name: Install TeX Live packages
         run: |
           sudo apt-get update

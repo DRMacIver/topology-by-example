@@ -33,7 +33,7 @@ Each cell links to its proof, derivation or current status on the space’s page
 </div>
 <div class="table-scroll matrix-scroll" role="region" aria-labelledby="grid-cap" tabindex="0">
 <table class="matrix grid" id="grid-table">
-  <caption id="grid-cap">Every space × every property{% if site.space_groups %}, the spaces grouped by kind{% endif %}, the properties grouped by the study that settles them{% if site.groups_beyond_studies %}, then by subject{% endif %}{% if groups and not groups[-1][0] %}, then the others{% endif %}</caption>
+  <caption id="grid-cap">Every space × every property{% if site.space_groups %}, the spaces grouped by kind{% endif %}, the properties grouped by the monograph that covers them{% if site.groups_beyond_studies %}, then by subject{% endif %}{% if groups and not groups[-1][0] %}, then the others{% endif %}</caption>
   <colgroup><col></colgroup>{% for g, ps in groups %}<colgroup span="{{ ps|length }}" class="col-group"></colgroup>{% endfor %}
   <thead><tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% set ns = namespace(start=0) %}{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group" data-start="{{ ns.start }}" data-span="{{ ps|length }}"><span class="group-name">{{ site.group_label(g, root) }}</span><button type="button" class="group-toggle js-only" aria-expanded="true"><span aria-hidden="true">−</span><span class="sr-only">Hide the columns of {{ site.group_plain(g) }}</span></button></th>{% set ns.start = ns.start + ps|length %}{% endfor %}</tr>
     <tr>{% for p in site.property_order %}{{ m.vhead("property", p) }}{% endfor %}</tr></thead>

@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
 {% set s = rec %}
-{% block title %}{{ site.plain("slice", rid) }}{% endblock %}
+{% set mono = site.monograph_by_slice.get(rid) %}
+{% block title %}{{ mono.full_title if mono else site.plain("slice", rid) }}{% endblock %}
 {% block main %}
-{{ m.crumb("studies/index.html", "Studies") }}
-<h1>{{ site.name("slice", rid) }}</h1>
+{{ m.crumb("monographs/index.html", "Monographs") }}
+<h1>{{ mono.full_title if mono else site.name("slice", rid) }}{% if mono and mono.status != "series" %} <span class="draft-label">work in progress</span>{% endif %}</h1>
+{% if mono %}
+<p class="monograph-meta">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}"><strong>Download PDF</strong></a>{% endif %}</p>
+{% if mono.status != "series" %}<p class="study-status">This is an unnumbered work-in-progress monograph. Its scope and structure are expected to change, and it may be split, merged, or retired rather than graduating directly into a numbered volume.</p>{% endif %}
+{% endif %}
 
 <section aria-labelledby="intro-h">
   <h2 id="intro-h" class="sr-only">Introduction</h2>
@@ -12,9 +17,6 @@
 </section>
 
 {{ m.study_summary(rid) }}
-{% if rid in site.monograph_by_slice %}{% set mono = site.monograph_by_slice[rid] %}
-<p class="monograph-link">This classification is presented in <a href="{{ root }}{{ mono.href }}"><cite>{{ mono.full_title }}</cite> (PDF, v{{ mono.version }}, {{ mono.date }})</a>.</p>
-{% endif %}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
 {{ m.hierarchy(rid) }}
@@ -38,5 +40,5 @@
 </section>
 
 {{ m.references(s) }}
-{{ m.prev_next(site.study_neighbours(rid), "slice", "study") }}
+{{ m.prev_next(site.study_neighbours(rid), "slice", "monograph") }}
 {% endblock %}

@@ -441,8 +441,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
   <div><dt>Additional combinations with conditional examples</dt><dd><strong>{{ ss.conditional_only }}</strong></dd></div>
   {% if ss.conditional_refuted_only %}<div><dt>Additional combinations conditionally impossible</dt><dd><strong>{{ ss.conditional_refuted_only }}</strong></dd></div>{% endif %}
   <div><dt>Without an example or refutation here</dt><dd><strong>{{ ss.without_checked_resolution }}</strong></dd></div>
-  <div><dt>Candidate combinations</dt><dd><strong>{{ ss.candidates }}</strong> <span class="of">of {{ ss.total }}</span></dd></div>
-  <div><dt>Outside the candidate cover</dt><dd><strong>{{ ss.outside }}</strong>{% if not ss.coverage_verified %} (coverage not yet verified){% endif %}</dd></div>
+  <div><dt>Candidate combinations</dt><dd><strong>{{ ss.candidates }}</strong>{% if not ss.coverage_verified %} (coverage not yet verified){% endif %}</dd></div>
   {% if ss.researched_open %}<div><dt>Researched open combinations</dt><dd>{{ ss.researched_open }}</dd></div>{% endif %}
   {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd>{{ ss.independent }}</dd></div>{% endif %}
 </dl>
@@ -455,7 +454,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 <div class="study sparse-study" data-study="{{ sid }}">
   <section aria-labelledby="imp-{{ sid }}">
     <{{ hx }} id="imp-{{ sid }}">The candidate cover</{{ hx }}>
-    {% if ss.coverage_verified %}<p>Every space has one of {{ ss.candidates }} combinations. This rules out the other {{ ss.outside }} assignments of the {{ ss.n }} properties. Membership in the candidate cover alone does not show that a combination occurs.</p>{% else %}<p>The proposed cover has {{ ss.candidates }} combinations; it has not yet been verified.</p>{% endif %}
+    {% if ss.coverage_verified %}<p>Every space has one of {{ ss.candidates }} combinations of these {{ ss.n }} properties. Membership in the candidate cover alone does not show that a combination occurs.</p>{% else %}<p>The proposed cover has {{ ss.candidates }} combinations; it has not yet been verified.</p>{% endif %}
     {% if hy.results %}
     <p>Each of the following results rules out a combination of several properties.</p>
     <ul class="imp-list results">

@@ -1,0 +1,90 @@
+\chapter{Extending Volume~1's Operator Calculus}
+\label{ch:operators}
+
+A central lesson of Volume~1 is that a small toolkit of topological operators---disjoint sums, finite products, closed-point wedges, indiscrete loop and tail blow-ups, uniform-height cones, open and closed extensions, one-point compactifications, and countable powers---accounts for the overwhelming majority of realisable profiles once exact transfer theorems are established.
+
+When we merged the six smaller collections into the 26-property framework, the baseline witness search using only previously formalised transfer theorems produced $1{,}312$ $\ZFC$ profiles. The primary bottleneck was that Volume~1's flagship operators for separation and connectedness (\texttt{wedge}, \texttt{indiscrete-tail-blowup}, \texttt{indiscrete-loop-blowup}, and \texttt{uniform-cone}) had no transfer theorems for the eight countability and compactness properties outside Volume~1, and \texttt{product} lacked continuous-projection reflection for countable compactness.
+
+Closing those $34$ operator transfers in Lean~4 immediately lifted $\ZFC$ coverage from $1{,}312$ to $3{,}073$ profiles ($+1{,}761$ profiles) without constructing any new base spaces. \cref{tab:wip-operators} summarises operator usage across the $3{,}073$ witnesses.
+
+\input{generated/operator_table}
+
+\section{Surjective Inducing Maps and Point Blow-Ups}
+
+Recall from Volume~1 that $\TailB{X}$ and $\LoopB{X}$ are both built by wedging $X$ at its canonical closed point $x_0$ with a compact metrizable arc $[0,1]$ or circle $S^1$, and then applying a single-point blow-up $\operatorname{PointBlowUp}(Y, y_0)$ that replaces a point $y_0$ by an indiscrete pair $\{a, b\}$ carrying the topology induced by the canonical surjection $r : \operatorname{PointBlowUp}(Y, y_0) \to Y$.
+
+\begin{proposition}[Transfer along surjective inducing maps]
+\label{prop:inducing-surj}
+Let $r : A \to B$ be a surjective inducing map between topological spaces (meaning $U \subseteq A$ is open if and only if $U = r^{-1}(V)$ for some open $V \subseteq B$). Then each of the eight properties
+\[
+  \mathrm{C}_1,\quad \mathrm{C}_2,\quad \mathrm{Sep},\quad \mathrm{Lin},\quad \sigma\text{-}\mathrm{Cmp},\quad \mathrm{CC},\quad \mathrm{SeqC},\quad \mathrm{WLC}
+\]
+holds for $A$ if and only if it holds for $B$.
+\end{proposition}
+
+\begin{proof}
+Because $r$ is inducing and surjective, $V \mapsto r^{-1}(V)$ is a complete lattice isomorphism between the open sets of $B$ and the open sets of $A$, with inverse $U \mapsto r(U)$.
+\begin{itemize}
+  \item \emph{Countability ($\mathrm{C}_1, \mathrm{C}_2, \mathrm{Sep}$):} Pullbacks of countable neighbourhood bases (or a countable topology base) in $B$ form countable bases in $A$, and conversely images of bases in $A$ give bases in $B$. For separability, $D \subseteq A$ is dense if and only if $r(D) \subseteq B$ is dense; choosing one preimage in $A$ for each point of a countable dense subset of $B$ gives the converse.
+  \item \emph{Covering ($\mathrm{Lin}, \mathrm{CC}$):} Open covers of $A$ correspond bijectively to open covers of $B$ via $r^{-1}$, preserving countable and finite subcovers.
+  \item \emph{Compactness-based ($\sigma\text{-}\mathrm{Cmp}, \mathrm{WLC}$):} A subset $K \subseteq A$ is compact if and only if $r(K) \subseteq B$ is compact, and $r^{-1}(L)$ is compact whenever $L \subseteq B$ is compact (any open cover of $r^{-1}(L)$ is of the form $\{r^{-1}(V_i)\}$ with $\{V_i\}$ covering $L$). Since $r$ is also continuous and open (by the open-set lattice isomorphism), compact neighbourhoods pull back along $r^{-1}$ and push forward along $r$ verbatim.
+  \item \emph{Sequential compactness ($\mathrm{SeqC}$):} Since $r$ is inducing, a sequence $(a_n)$ in $A$ converges to $a \in A$ if and only if $(r(a_n))$ converges to $r(a)$ in $B$. Continuous images preserve $\mathrm{SeqC}$; conversely, given $(a_n)$ in $A$, extract a subsequence $(r(a_{n_k}))$ converging to some $b \in B$ and choose any $a \in r^{-1}(\{b\})$, so $a_{n_k} \to a$ in $A$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Closed-Point Wedge Sums}
+
+\begin{theorem}[Covering and countability transfers for closed-point wedges]
+\label{thm:wedge-covering}
+Let $X$ and $Y$ be topological spaces with closed basepoints $x_0 \in X$ and $y_0 \in Y$, and let $W = X \vee Y$ be their closed-point wedge sum identifying $x_0$ with $y_0$. Then each of the eight properties
+\[
+  \mathrm{C}_1,\quad \mathrm{C}_2,\quad \mathrm{Sep},\quad \mathrm{Lin},\quad \sigma\text{-}\mathrm{Cmp},\quad \mathrm{CC},\quad \mathrm{SeqC},\quad \mathrm{WLC}
+\]
+holds for $W$ if and only if it holds for both $X$ and $Y$.
+\end{theorem}
+
+\begin{proof}
+The canonical inclusions $\iota_X : X \to W$ and $\iota_Y : Y \to W$ are closed embeddings whose images cover $W$, and the canonical retractions $r_X : W \to X$ (collapsing $Y$ to $x_0$) and $r_Y : W \to Y$ are continuous surjections.
+\begin{itemize}
+  \item \emph{Reflection ($\Rightarrow$):} Continuous surjections preserve $\mathrm{Sep}$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, $\mathrm{CC}$, and $\mathrm{SeqC}$, so $r_X$ and $r_Y$ immediately reflect these five properties. Embeddings reflect $\mathrm{C}_1$ and $\mathrm{C}_2$. Finally, $\mathrm{WLC}$ is hereditary to closed subspaces: if $K \subseteq W$ is a compact neighbourhood of $\iota_X(x)$, then $K \cap \iota_X(X)$ is closed in $K$, hence compact, and $\iota_X^{-1}(K)$ is a compact neighbourhood of $x$ in $X$.
+  \item \emph{Preservation ($\Leftarrow$):} Because $W = \iota_X(X) \cup \iota_Y(Y)$ is the union of two continuous images of $X$ and $Y$, $\mathrm{Sep}$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, $\mathrm{CC}$, and $\mathrm{SeqC}$ pass immediately from $X$ and $Y$ to $W$ (for $\mathrm{SeqC}$, every sequence in $W$ meets $\iota_X(X)$ or $\iota_Y(Y)$ infinitely often).
+  \item For $\mathrm{C}_1$: points in $X \setminus \{x_0\}$ lie in the open subspace $\iota_X(X \setminus \{x_0\}) \cong X \setminus \{x_0\}$ (since $\{x_0\}$ is closed), inheriting a countable neighbourhood base from $X$, and similarly for $Y \setminus \{y_0\}$. At the glued point $w_0$, if $\{U_n\}$ and $\{V_m\}$ are countable open neighbourhood bases of $x_0$ in $X$ and $y_0$ in $Y$, then $\{\iota_X(U_n) \cup \iota_Y(V_m)\}_{n,m \in \N}$ is a countable open neighbourhood base of $w_0$ in $W$. Taking countable open bases for $X \setminus \{x_0\}$ and $Y \setminus \{y_0\}$ together with this countable open neighbourhood base at $w_0$ yields a countable base for $W$, giving $\mathrm{C}_2$.
+  \item For $\mathrm{WLC}$ (requiring \emph{no} separation assumption beyond closedness of $\{x_0\}$ and $\{y_0\}$): let $K_Y$ be a compact neighbourhood of $y_0$ in $Y$, with open $V \subseteq K_Y$ containing $y_0$. Given $x \in X$, choose a compact neighbourhood $K_X$ of $x$ in $X$ and an open set $U$ with $x \in U \subseteq K_X$. If $x_0 \notin U$, then $\iota_X(U)$ is open in $W$ and $\iota_X(x) \in \iota_X(U) \subseteq \iota_X(K_X)$, which is compact. If $x_0 \in U$, then $\iota_X(U) \cup \iota_Y(V)$ is open in $W$ and contained in the compact set $\iota_X(K_X) \cup \iota_Y(K_Y)$. Symmetrically every point of $\iota_Y(Y)$ has a compact neighbourhood in $W$. \qedhere
+\end{itemize}
+\end{proof}
+
+Combining \cref{prop:inducing-surj} and \cref{thm:wedge-covering} with the fact that $[0,1]$ and $S^1$ satisfy all eight properties yields an immediate corollary:
+
+\begin{corollary}[Blow-up transfers]
+\label{cor:blowup-covering}
+For every space $X$ with a closed point, both $\TailB{X}$ and $\LoopB{X}$ satisfy each of $\mathrm{C}_1$, $\mathrm{C}_2$, $\mathrm{Sep}$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, $\mathrm{CC}$, $\mathrm{SeqC}$, and $\mathrm{WLC}$ if and only if $X$ does.
+\end{corollary}
+
+\section{Uniform-Height Cones and Product Reflections}
+
+Recall that the uniform-height cone over $X$ is $\UCone{X} = \{v\} \cup (X \times (0,1])$, where the cylinder $X \times (0,1]$ is open with the product topology and the sets $S_\varepsilon = \{v\} \cup (X \times (0,\varepsilon))$ for $\varepsilon \in (0,1]$ form a neighbourhood base at the apex $v$.
+
+\begin{theorem}[Covering and countability transfers for uniform-height cones]
+\label{thm:ucone-covering}
+For every topological space $X$:
+\begin{enumerate}
+  \item $\UCone{X}$ satisfies each of $\mathrm{C}_1$, $\mathrm{C}_2$, $\mathrm{Sep}$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, $\mathrm{CC}$, and $\mathrm{SeqC}$ if and only if $X$ does.
+  \item $\UCone{X}$ is weakly locally compact ($\mathrm{WLC}$) if and only if $X$ is \emph{compact} ($\mathrm{Cmp}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$, then $\UCone{X} = \{v\}$ is a singleton and both sides hold for all eight properties; assume $X \neq \emptyset$. The slice $X \times \{1\}$ is a closed embedded copy of $X$ inside $\UCone{X}$, which immediately reflects $\mathrm{C}_1$, $\mathrm{C}_2$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, $\mathrm{CC}$, and $\mathrm{SeqC}$; for $\mathrm{Sep}$, the open cylinder $X \times (0,1]$ meets any dense subset of $\UCone{X}$ in a dense subset whose projection onto $X$ is dense.
+
+Conversely:
+\begin{itemize}
+  \item $\mathrm{C}_1$ and $\mathrm{C}_2$ follow because $\{S_{1/n}\}_{n \ge 1}$ is a countable neighbourhood base at $v$, while $X \times (0,1]$ inherits $\mathrm{C}_1$ or $\mathrm{C}_2$ from $X$ and $(0,1]$.
+  \item $\mathrm{Sep}$: if $D \subseteq X$ is countable dense, then $\{v\} \cup (D \times (\Q \cap (0,1]))$ is countable dense in $\UCone{X}$.
+  \item $\mathrm{Lin}$ and $\mathrm{CC}$: given any open cover $\mathcal{U}$ of $\UCone{X}$, pick $U_0 \in \mathcal{U}$ containing $v$; then $S_\varepsilon \subseteq U_0$ for some $\varepsilon \in (0, 1]$, leaving the closed slice $X \times [\varepsilon, 1]$. Since $[\varepsilon, 1]$ is compact, $X \times [\varepsilon, 1]$ is Lindel\"of (resp.\ countably compact) whenever $X$ is, yielding a countable (resp.\ finite) subcover.
+  \item $\sigma\text{-}\mathrm{Cmp}$: if $X = \bigcup_n K_n$ with each $K_n$ compact, then $\UCone{X} = \{v\} \cup \bigcup_{n,m \ge 1} (K_n \times [1/m, 1])$.
+  \item $\mathrm{SeqC}$: given a sequence $(z_n)$ in $\UCone{X}$, if infinitely many terms equal $v$ or a subsequence has heights $t_{n_k} \to 0$, that subsequence converges to $v$; otherwise the heights are eventually bounded below by some $\varepsilon \in (0, 1]$, so a subsequence converges in $X \times [\varepsilon, 1]$ since both $X$ and $[\varepsilon, 1]$ are sequentially compact.
+  \item $\mathrm{WLC} \iff \mathrm{Cmp}(X)$: if $X$ is compact then $\UCone{X}$ is compact (hence $\mathrm{WLC}$). Conversely, if $\UCone{X}$ is $\mathrm{WLC}$, choose a compact neighbourhood $K$ of $v$. Then $S_\varepsilon \subseteq K$ for some $\varepsilon \in (0, 1]$, so the slice $X \times \{\varepsilon/2\}$ is a closed subset of $K$ (being closed in $\UCone{X}$ and contained in $S_\varepsilon \subseteq K$), hence compact, forcing $X \cong X \times \{\varepsilon/2\}$ to be compact. \qedhere
+\end{itemize}
+\end{proof}
+
+Finally, for finite Cartesian products $X \times Y$ with nonempty factors, the continuous surjective projections $\pi_1 : X \times Y \to X$ and $\pi_2 : X \times Y \to Y$ reflect countable compactness ($\mathrm{CC}(X \times Y) \Rightarrow \mathrm{CC}(X) \land \mathrm{CC}(Y)$), complementing the previously formalised compact-factor preservation theorem ($\mathrm{CC}(X) \land \mathrm{Cmp}(Y) \Rightarrow \mathrm{CC}(X \times Y)$).

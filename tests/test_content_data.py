@@ -514,10 +514,10 @@ def test_open_problems(content):
     assert p.status == "open" and p.origin == "literature" and "ch" in p.axioms
     assert "tower-number-aleph-one" in p.axioms
     assert set(p.studies) == {"s1", "compactness", "countability-and-compactness",
-                              "metrizability-normality-compactness"}
+                              "metrizability-normality-compactness", "other-properties"}
     q = content.open_problems["separable-countably-compact-non-normal"]
     assert q.status == "open" and q.origin == "literature"
-    assert set(q.studies) == {"metrizability-normality-compactness"}
+    assert set(q.studies) == {"metrizability-normality-compactness", "other-properties"}
 
 
 def test_prose_lint_clean(content):
