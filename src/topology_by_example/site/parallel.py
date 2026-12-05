@@ -24,7 +24,7 @@ import threading
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 
 from .check import PageScan, scan_text
 from .render import SiteError
@@ -127,12 +127,10 @@ def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
     return [indices[i:i + size] for i in range(0, len(indices), size)]
 
 
-def render_pages(site: Site, jobs: int, resources: bool = False, method: str | None = None,
-                 select: Callable[[str], bool] | None = None) -> dict[str, PageScan]:
+def render_pages(site: Site, jobs: int, resources: bool = False, method: str | None = None) -> dict[str, PageScan]:
     """Render every page of ``site`` into ``site.pages`` (as :meth:`.Site.build_pages` does) with
     ``jobs`` worker processes, and return each page's scan for the site check, by path. Raises
-    what the serial build would raise first. ``method`` overrides :func:`start_method`;
-    ``select`` (a test of the page's path) renders only some pages."""
+    what the serial build would raise first. ``method`` overrides :func:`start_method`."""
     specs = site.page_specs()
     seen: set[str] = set()
     stop = len(specs)  # the serial build stops at a second page with the same path
@@ -151,8 +149,7 @@ def render_pages(site: Site, jobs: int, resources: bool = False, method: str | N
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state, resources))
     try:
-        indices = [i for i in range(stop) if select is None or select(specs[i][0])]
-        for chunk in pool.map(_render_chunk, _chunks(indices, jobs)):
+        for chunk in pool.map(_render_chunk, _chunks(list(range(stop)), jobs)):
             for page in chunk:
                 site.pages[page.path] = page.html
                 scans[page.path] = page.scan

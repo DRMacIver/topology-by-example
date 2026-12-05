@@ -39,9 +39,10 @@ The endpoint statements are shown below; the complete definitions and proofs are
   <h3 id="{{ d.anchor }}-h" class="decl-head">{{ site.decl_heading(mod, d, root) }}</h3>
   {% if d.name and d.namespace %}<p class="decl-fullname">{{ d.name }}</p>{% endif %}
   {% if d.doc %}<div class="prose decl-doc">{{ site.lean_doc(d.doc, root, d.namespace, d.opens) }}</div>{% endif %}
-  {% set inline = not mod.certificate_mode and d.proof and site.show_body_inline(d) %}
+  {% set full = not mod.certificate_mode or mod.compact %}
+  {% set inline = full and d.proof and site.show_body_inline(d) %}
   <pre class="lean lean-statement"><code>{{ site.lean_code(d.statement ~ (d.proof if inline else ""), root, d.namespace, d.opens, self_href) }}</code></pre>
-  {% if mod.certificate_mode %}
+  {% if not full %}
   <p class="decl-uses">Source line {{ d.line }} · <a href="{{ root }}{{ mod.raw_page }}">Full definition and proof</a></p>
   {% elif d.proof and not inline %}
   <details class="lean-proof"><summary>{{ "Definition" if d.kind in ("def", "abbrev", "opaque") else "Proof" }}</summary>

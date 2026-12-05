@@ -158,18 +158,35 @@ def check_pages(out: Path, scans: dict[str, PageScan], resources: bool = False) 
     """``check_site(out)`` and, if ``resources``, ``external_resources(out)``, taking each page's
     scan from ``scans`` (by its path relative to ``out``, as :func:`scan_text` of the HTML written
     there) where it has one and parsing the others."""
+    result = check_output(out, scans, resources)
+    return result.problems, result.resources
+
+
+@dataclass
+class CheckResult:
+    """What :func:`check_output` found, and how many pages it checked (scanned, and every link
+    of each resolved)."""
+
+    problems: list[str]
+    resources: list[str] | None
+    pages: int
+
+
+def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False) -> CheckResult:
+    """:func:`check_pages`, with the number of pages checked."""
     out = out.resolve()
     parsed = []
     for p in sorted(out.rglob("*.html")):
         scan = scans.get(p.relative_to(out).as_posix())
         parsed.append((p, scan if scan is not None else scan_page(p, resources)))
-    problems = _check_site(out, {p.resolve(): page for p, page in parsed})
+    pages = {p.resolve(): page for p, page in parsed}
+    problems = _check_site(out, pages)
     if not resources:
-        return problems, None
+        return CheckResult(problems, None, len(pages))
     found: list[str] = []
     for path, page in parsed:
         found += _resource_problems(out, path, page)
-    return problems, found + _css_problems(out)
+    return CheckResult(problems, found + _css_problems(out), len(pages))
 
 
 def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:

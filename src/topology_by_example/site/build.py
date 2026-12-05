@@ -54,11 +54,11 @@ from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresol
                       clause_theorems, conditional_results, except_rows, impossible_combinations, row_str,
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
-from .check import check_pages, check_site, check_site_and_resources
+from .check import check_output
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
-from .lean_pages import (COMPACT_MODULE_BYTES, CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, compact_module,
+from .lean_pages import (COMPACT_PREFIX, CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
@@ -2077,18 +2077,56 @@ class Site:
                     self.check_anchor[d.subject] = d.anchor
 
     def _compact_lean_modules(self) -> None:
-        """Present each large generated module (:data:`.lean_pages.COMPACT_MODULE_BYTES`) compactly
-        (:func:`.lean_pages.compact_module`), showing the statements this site links to."""
-        linked: dict[str, set[str]] = {}
-        for page, anchor in [*self.lean_links.values(), *self.decl_uses]:
-            linked.setdefault(page, set()).add(anchor)
+        """Present each generated check module (:data:`.lean_pages.COMPACT_PREFIX`) compactly
+        (:func:`.lean_pages.compact_module`), showing in full every declaration the site links to:
+        from content pages, and from the code and docstrings shown on any Lean page, including
+        the compact pages themselves (until nothing more is shown)."""
+        compact = {m.name: m for m in self.lean_modules
+                   if m.name.startswith(COMPACT_PREFIX) and not m.certificate_mode}
+        if not compact:
+            return
+        shown: dict[str, set[str]] = {m.page: set() for m in compact.values()}
+        todo: list[tuple[str, str, tuple[str, ...]]] = []  # (text, namespace, opens) still to scan
+
+        def show(page: str, anchor: str) -> None:
+            if page in shown and anchor not in shown[page]:
+                shown[page].add(anchor)
+                d = anchors[page].get(anchor)
+                if d is not None:
+                    todo.extend((x, d.namespace, d.opens) for x in (d.statement, d.proof, d.doc) if x)
+
+        anchors = {m.page: {d.anchor: d for d in m.decls} for m in compact.values()}
         for m in self.lean_modules:
-            if m.certificate_mode:
-                continue
-            path = self.repo_root / m.path
-            if not path.is_file() or path.stat().st_size < COMPACT_MODULE_BYTES:
-                continue
-            compact_module(m, linked.get(m.page, set()), path.read_bytes())
+            for item in m.items:
+                if item.kind == "doc":
+                    todo.append((item.text, item.namespace, item.opens))
+                elif m.name in compact:
+                    continue  # its declarations are scanned when shown
+                elif item.kind == "context" and not m.certificate_mode:
+                    todo.append((item.text, item.namespace, item.opens))
+                elif item.decl is not None and (not m.certificate_mode or m.is_endpoint(item.decl)):
+                    d = item.decl
+                    todo.extend((x, d.namespace, d.opens) for x in (d.statement, d.proof, d.doc) if x)
+        for page, anchor in [*self.lean_links.values(), *self.decl_uses]:
+            show(page, anchor)
+        # Identifiers that may name a declaration of a compact module: those with a part that is
+        # the last part of such a name (the highlighter links a name or its longest prefix that
+        # resolves, :func:`.lean_pages.highlight`; a docstring links a code span that resolves).
+        last = {d.name.rsplit(".", 1)[-1] for m in compact.values() for d in m.decls if d.name}
+        while todo:
+            text, namespace, opens = todo.pop()
+            for ident in _LEAN_IDENT.findall(text):
+                parts = ident.split(".")
+                if not any(p in last for p in parts):
+                    continue
+                for k in range(len(parts), 0, -1):
+                    target = self._lean_lookup(".".join(parts[:k]), namespace, opens)
+                    if target is not None:
+                        if isinstance(target, tuple):
+                            show(target[0].page, target[1].anchor)
+                        break
+        for name, m in compact.items():
+            compact_module(m, shown[m.page], (self.repo_root / m.path).read_bytes())
 
     def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
         """(module page, anchor) for a content item proved by ``name`` (a declaration, or
@@ -2298,27 +2336,34 @@ class Site:
 
     def lean_resolver(self, root: str):
         """Identifier -> URL, for highlighting code on a page at depth ``root``."""
-        decls, mathlib = self.lean_decl, self.mathlib_decls
-
         def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-            if ident.startswith("_root_."):
-                cands = [ident[len("_root_."):]]
-            else:
-                ns = namespace.split(".") if namespace else []
-                cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
-                cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
-            for x in cands:
-                if x in decls:
-                    m, d = decls[x]
-                    return root + m.page + "#" + fragment(d.anchor)
-            for x in cands:
-                if x in mathlib:
-                    url = self.mathlib_module_url(mathlib[x].module)
-                    if url:
-                        return url
-            return None
+            target = self._lean_lookup(ident, namespace, opens)
+            if isinstance(target, tuple):
+                m, d = target
+                return root + m.page + "#" + fragment(d.anchor)
+            return target
 
         return resolve
+
+    def _lean_lookup(self, ident: str, namespace: str, opens: tuple[str, ...]) -> tuple[Module, Decl] | str | None:
+        """What an identifier in code at ``namespace`` with ``opens`` names: our declaration
+        (module, declaration), else the URL of a Mathlib declaration's module, else None."""
+        decls, mathlib = self.lean_decl, self.mathlib_decls
+        if ident.startswith("_root_."):
+            cands = [ident[len("_root_."):]]
+        else:
+            ns = namespace.split(".") if namespace else []
+            cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
+            cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
+        for x in cands:
+            if x in decls:
+                return decls[x]
+        for x in cands:
+            if x in mathlib:
+                url = self.mathlib_module_url(mathlib[x].module)
+                if url:
+                    return url
+        return None
 
     def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
@@ -3744,6 +3789,10 @@ class Site:
 
 SEARCH_INDEX = "static/search-index.js"
 
+#: identifiers (with their dotted parts) in Lean code, generously: those of compact modules'
+#: declarations that shown code may name (:meth:`Site._compact_lean_modules`)
+_LEAN_IDENT = re.compile(r"[^\W\d][\w'!?\u2080-\u209c]*(?:\.[^\W\d][\w'!?\u2080-\u209c]*)*")
+
 _NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
 _KIND_WORD = {"theorem": "theorem", "lemma": "lemma", "def": "definition", "abbrev": "definition",
@@ -3835,7 +3884,7 @@ class BuildResult:
     out: Path
     pages: list[Path]
     site: Site
-    #: the HTML pages the built site's check parsed (``check.check_site``: it found no problem)
+    #: the HTML pages the check of the output scanned and whose links it resolved (``check.check_output``)
     checked_pages: int = 0
     #: with ``scan_resources``: what the output would load from another host
     #: (``check.external_resources``, from the same parse of each page as the check)
@@ -3880,22 +3929,18 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                         + "\n  ".join(site.exclusions.lines()))
     if jobs is None:
         jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
-    resources: list[str] | None = None
     if jobs == 1:
         site.build_pages()
         pages = site.write()
-        if scan_resources:
-            problems, resources = check_site_and_resources(site.out)
-        else:
-            problems = check_site(site.out)
+        check = check_output(site.out, {}, scan_resources)  # check_site, counting the pages
     else:
         scans = parallel.render_pages(site, jobs, scan_resources)
         pages = site.write()
-        problems, resources = check_pages(site.out, scans, scan_resources)
-    if problems:
-        raise SiteError(f"{len(problems)} problem(s) in the built site:\n  " + "\n  ".join(problems[:50]))
-    checked = sum(1 for _ in site.out.rglob("*.html"))
-    return BuildResult(site.out, pages, site, checked, None if resources is None else tuple(resources))
+        check = check_output(site.out, scans, scan_resources)
+    if check.problems:
+        raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
+    return BuildResult(site.out, pages, site, check.pages,
+                       None if check.resources is None else tuple(check.resources))
 
 
 __all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "load_sources", "grid_totals"]

@@ -39,18 +39,9 @@ def built(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def drafts_built(tmp_path_factory):
-    """The drafts build's site, with every page rendered but the Lean library's (which are the same
-    as in the publishing build, where they are rendered and their links checked), each page's HTML
-    checked on its own (well-formed, landmarks, no template syntax). The drafts build is for local
-    review: the publishing build's test checks link integrity across the site.
-    (``(site, {path: scan})``.)"""
-    from topology_by_example.site import parallel
-
-    site = site_build.Site(load_content(CONTENT_DIR), tmp_path_factory.mktemp("drafts") / "site",
-                           SiteConfig(drafts=True), site_build.load_sources())
-    scans = parallel.render_pages(site, parallel.default_jobs(),
-                                  select=lambda path: not path.startswith("lean/") or path == "lean/index.html")
-    return site, scans
+    """A complete drafts build of the real content: every page rendered and written, and every link
+    and anchor checked (the builder fails on any problem)."""
+    return build_site(tmp_path_factory.mktemp("drafts") / "site", config=SiteConfig(drafts=True))
 
 
 def space_html(built, sid: str) -> str:
@@ -308,7 +299,7 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
 def test_browser_decision_procedure_matches_decide_on_every_real_study_drafts(drafts_built):
     """The in-browser decide procedure agrees with the package in the drafts build. (Separate from
     the publishing-build test so that the two builds can be made by different test workers.)"""
-    _check_browser_decisions(drafts_built[0])
+    _check_browser_decisions(drafts_built.site)
 
 
 @pytest.mark.integration
@@ -787,13 +778,13 @@ def test_general_theorems_and_conditions_on_pages(built):
 def test_drafts_build(drafts_built, content):
     """A drafts build of the real content has every study and its banner. (Studies in progress are
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
-    site, scans = drafts_built
-    assert {path: scan.problems for path, scan in scans.items() if scan.problems} == {}
+    res = drafts_built
+    assert res.checked_pages == sum(1 for _ in res.out.rglob("*.html")) > 1000
     for sid in content.slices:
-        assert f"studies/{sid}.html" in site.pages
-    assert "spaces/omega-one.html" in site.pages
-    assert all("drafts-banner" in html for html in site.pages.values())
-    assert site.front_studies[0] == "s1"
+        assert (res.out / "studies" / f"{sid}.html").is_file()
+    assert (res.out / "spaces" / "omega-one.html").is_file()
+    assert all("drafts-banner" in html for html in res.site.pages.values())
+    assert res.site.front_studies[0] == "s1"
 
 
 @pytest.mark.integration
@@ -1006,19 +997,45 @@ def test_product_study_copy(built):
 
 
 @pytest.mark.integration
-def test_large_generated_lean_modules_are_compact(built):
-    """The generated content and study checks get compact pages: the statements the site links to,
-    an index of every declaration (each keeping its anchor) and the exact source as a download."""
+def test_generated_lean_modules_are_compact(built):
+    """The generated check modules get compact pages: every declaration the site links to, from a
+    content page or from code or a docstring shown on any Lean page, shown as on a full page
+    (statement, proof collapsed, its links), an index of every declaration (each keeping its anchor)
+    and the exact source as a download. Every link to a declaration of a compact page lands on a
+    shown declaration."""
+    import os
+
     site = built.site
+    compact = {m.page: m for m in site.lean_modules if m.compact}
+    assert {m.name for m in compact.values()} == {
+        m.name for m in site.lean_modules if m.name.startswith(site_build.COMPACT_PREFIX)}
     check = site.lean_module["TopologyByExample.Generated.ContentCheck"]
     assert check.compact and check.endpoints
     html = (built.out / check.page).read_text(encoding="utf-8")
     assert "Statements referred to on this site" in html and 'id="declaration-index"' in html
     assert (built.out / check.raw_page).read_bytes() == (site.repo_root / check.path).read_bytes()
-    # every anchor of the module is still on the page, so links to any declaration resolve
     assert all(f'id="{d.anchor}"' in html for d in check.decls)
-    # "See it in Lean" from a content page leads to a shown statement
-    page, anchor = next(t for t in site.lean_links.values() if t[0] == check.page)
-    assert any(d.anchor == anchor for d in check.endpoints)
-    assert all(not m.compact for m in site.lean_modules
-               if (site.repo_root / m.path).stat().st_size < site_build.COMPACT_MODULE_BYTES)
+    shown = {}
+    for page in compact:
+        text = (built.out / page).read_text(encoding="utf-8")
+        shown[page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', text, re.S))
+    # a shown statement keeps its proof, collapsed as on a full page, with its links
+    slice_check = site.lean_module["TopologyByExample.Generated.SliceCheck"]
+    with_proof = [d for d in slice_check.endpoints if d.proof and not site.show_body_inline(d)]
+    assert with_proof
+    for d in with_proof:
+        sec = shown[slice_check.page][d.anchor]
+        assert '<details class="lean-proof">' in sec and re.search(r'<details class="lean-proof">.*<a href=', sec, re.S)
+    # every link to a declaration of a compact page, from any page, lands on a shown declaration
+    anchors = {page: {d.anchor for d in m.decls} for page, m in compact.items()}
+    missed, followed = [], 0
+    for p in built.out.rglob("*.html"):
+        rel = p.relative_to(built.out).as_posix()
+        for href in re.findall(r'href="([^"#:]*)#([^"]+)"', p.read_text(encoding="utf-8")):
+            target = os.path.normpath(os.path.join(os.path.dirname(rel), href[0])) if href[0] else rel
+            frag = unquote(href[1])
+            if target in compact and frag in anchors[target]:
+                followed += 1
+                if frag not in shown[target]:
+                    missed.append((rel, target, frag))
+    assert followed > 1000 and missed == []

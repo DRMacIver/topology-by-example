@@ -610,25 +610,22 @@ def load_library(lean_dir: Path, repo_root: Path, *,
     return sorted(out, key=lambda m: m.name)
 
 
-#: a module whose source is at least this large (only generated modules are) is presented compactly
-#: unless the build asks for full pages (``SiteConfig.full_lean_pages``)
-COMPACT_MODULE_BYTES = 500_000
+#: the generated check modules (``lean/TopologyByExample/Generated/``: the content check, the study
+#: checks and their conditional shards), which get compact pages unless the build asks for full
+#: pages (``SiteConfig.full_lean_pages``)
+COMPACT_PREFIX = f"{LIBRARY}.Generated."
 
 
 def compact_module(module: Module, anchors: Collection[str], raw: bytes) -> None:
-    """Present a large generated module like a registered certificate: its docstrings, an index of
-    every declaration (each keeps its anchor), the statements of the declarations at ``anchors``
-    (those the site links to), and the exact source as a download, instead of every declaration
-    highlighted with its proof."""
+    """Present a generated check module compactly: its docstrings, the declarations at ``anchors``
+    (those the site links to) as on a full page (statement, and proof or definition collapsed), an
+    index of every declaration (each keeps its anchor), and the exact source as a download."""
     items = []
     for item in module.items:
         if item.kind == "context":
             continue
-        if item.decl is not None:
-            d = item.decl
-            keep = d.anchor in anchors
-            item.decl = dataclasses.replace(d, statement=d.statement if keep else "", proof=None,
-                                            doc=d.doc if keep else None)
+        if item.decl is not None and item.decl.anchor not in anchors:
+            item.decl = dataclasses.replace(item.decl, statement="", proof=None, doc=None)
         items.append(item)
     module.items = items
     module.certificate_mode = True

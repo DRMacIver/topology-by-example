@@ -1934,7 +1934,8 @@ def test_parallel_build_matches_serial(tmp_path, monkeypatch, drafts):
 
 def test_parallel_build_with_fork_matches_serial(tmp_path):
     """Workers started with ``fork``, as from the command line: in a fresh single-threaded process
-    (a pytest-xdist worker has another thread, so it would not fork)."""
+    (a pytest-xdist worker has another thread, so it would not fork). The output, and the first
+    error of a failing build, are those of the serial build."""
     import subprocess
     import sys
 
@@ -1948,14 +1949,26 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
         f"    d = Path({str(tmp_path)!r}) / str(drafts)\n"
         "    d.mkdir()\n"
         "    test_site._check_parallel_matches_serial(d, drafts)\n"
+        f"d = Path({str(tmp_path)!r}) / 'error'\n"
+        "d.mkdir()\n"
+        "test_site._check_first_error(d)\n"
     )
     if "fork" not in __import__("multiprocessing").get_all_start_methods():
         pytest.skip("no fork on this platform")
     subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
 
 
-def test_parallel_build_reports_the_first_error(tmp_path):
-    """A page that fails to render fails a parallel build with the serial build's error."""
+def test_parallel_build_reports_the_first_error(tmp_path, monkeypatch):
+    """A page that fails to render fails a parallel build (workers started with ``spawn``; for
+    ``fork`` see :func:`test_parallel_build_with_fork_matches_serial`) with the serial build's
+    error."""
+    from topology_by_example.site import parallel
+
+    monkeypatch.setattr(parallel, "start_method", lambda: "spawn")
+    _check_first_error(tmp_path)
+
+
+def _check_first_error(tmp_path):
     content = _copy_fixture(tmp_path)
     for rel in ("properties/alpha.md", "properties/beta.md"):
         p = content / rel

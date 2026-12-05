@@ -286,12 +286,13 @@ slow tests get groups of their own; the heavy groups start first. (`xdist_group`
 effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
 
 The full suite includes real-data frontier enumeration, one strict published site build and
-the drafts site. The published build checks every page and link (the builder fails on any
-problem) and, with `scan_resources=True`, makes the external-resource scan from the same parse.
-Since 2026-12-05 the drafts fixture is not a full build: it computes the drafts `Site`, renders
-every page except the Lean module pages (identical to the published build's, whose links that
-build checks) and checks each page's HTML on its own; the browser-parity check uses its `Site`.
-Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
+one complete drafts build; keep both modes. Each build checks every page and link (the builder
+fails on any problem; `BuildResult.checked_pages` is the number of pages its check resolved);
+the published build, with `scan_resources=True`, makes the external-resource scan from the same
+parse. (A partial drafts fixture, without the Lean pages, was tried on 2026-12-05 and reverted:
+the drafts Lean pages differ from the published ones, and with the parallel build the complete
+drafts build cost no suite wall time: 90.4 s vs 89.3 s with `-n auto`, 96.2 s vs 97.4 s with
+`-n 4`.) Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
 `tests/conftest.py` sets it, unless set, to a third of the CPUs (at least 2). The suite
 also covers canonical validation, prose lint, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
