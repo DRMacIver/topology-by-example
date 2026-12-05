@@ -40,14 +40,25 @@ inputs.
 CI (`.github/workflows/checks.yml`) therefore caches `lean/.lake/build` (without the per-module
 `*.setup.json` files, which Lake writes as compiler input and does not need again: 0.87 GB, about
 180 MB compressed), keyed on the toolchain, manifest and lakefile, and restores the newest entry for
-the branch, else main's. A run builds only what changed, re-elaborating and kernel-checking every
-changed module and its dependents. Before building, `lake build --no-build Mathlib` confirms that
-every dependency comes prebuilt, so CI never builds Mathlib. A scheduled run every Monday builds
-the library from scratch, as does any run after a toolchain, manifest or lakefile change; to force
-one, run the Checks workflow by hand (Actions > Checks > Run workflow, or
-`gh workflow run checks.yml -f clean=true`). GitHub notifies a failed scheduled run to the user who last
-changed its `cron` line (or created the workflow); GitHub also disables schedules in a public
+the branch, else main's. A run re-elaborates and kernel-checks every changed module, and a dependent
+only when the hash of an imported artefact (its public interface) changed; everything else is
+replayed. Before building, `lake build --no-build Mathlib` confirms that every dependency comes
+prebuilt, so CI never builds Mathlib. A scheduled run every Monday builds the library from scratch,
+as does the first run in each cache scope (main, or one pull request) after a toolchain, manifest or
+lakefile change; to force one, run the Checks workflow by hand (Actions > Checks > Run workflow, or
+`gh workflow run checks.yml -f clean=true`). GitHub notifies a failed scheduled run to the user who
+last changed its `cron` line (or created the workflow); GitHub also disables schedules in a public
 repository after 60 days without activity.
+
+What this does not guarantee: a replayed module is not re-checked by the kernel. For unchanged
+modules the guarantee rests on Lake's trace hashes (64-bit, not cryptographic) and on the cache
+holding only what Lake wrote. A pull request's cache scope can be written by that pull request's own
+runs; main's is written only by runs on main, and each main run re-checks everything changed since
+main's own last cached state. The weekly clean build is the backstop; an independent kernel replay
+of the oleans (`lake env leanchecker`) is not run, because on this library it took over 50 CPU
+minutes without finishing (2026-12-05) and needs more memory than a CI runner has. To recover from
+a bad cache entry, delete it (`gh cache list`, `gh cache delete <key>`) or, for main, run the
+workflow on main with `clean=true` (its result becomes main's newest entry).
 
 Keep the own-library cache during ordinary development and build changed module endpoints.
 A full `lake build --wfail` and lint belong to a completed integration batch with changed Lean

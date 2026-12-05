@@ -80,7 +80,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
-      # keyed on the toolchain and the manifest. Saved at the end of the job on a miss.
+      # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
       - name: Restore the toolchain and dependencies
         id: deps
         uses: actions/cache/restore@v6
@@ -121,10 +121,27 @@ jobs:
             lake build --no-build Mathlib
           fi
 
+      # On a miss, save the verified dependencies at once, so that a later failure in this run does
+      # not make the next run fetch them again. Batteries' lint driver (`lake lint`) is built
+      # first so that the entry includes it: this compiles its C only, about 15 s, once per entry.
+      - name: Build the lint driver
+        if: steps.deps.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: lake build batteries/runLinter
+      - name: Save the toolchain and dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/packages
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+
       # Our own build output (lean/.lake/build) is cached under a prefix naming everything that
       # must discard it wholesale: toolchain, manifest, lakefile (bump v1 to discard it by hand).
-      # Each run saves under prefix + commit (+ "-clean" for a clean run) and restores the newest
-      # entry under the prefix: this branch's own, else main's. Lake's traces, by content hash,
+      # Each run saves under prefix + commit + run attempt (+ "-clean" for a clean run), so a
+      # re-run saves its own entry too, and restores the newest entry under the prefix: this
+      # branch's own, else main's. Lake's traces, by content hash,
       # decide what to rebuild. Skipped on a clean run; after a toolchain, manifest or lakefile
       # change it finds nothing, so those runs build from scratch too.
       - name: Build cache key
@@ -133,7 +150,7 @@ jobs:
           prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-'
           suffix=; if [ "$CLEAN" = true ]; then suffix=-clean; fi
           echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
-          echo "key=$prefix$GITHUB_SHA$suffix" >> "$GITHUB_OUTPUT"
+          echo "key=$prefix$GITHUB_SHA-$GITHUB_RUN_ATTEMPT$suffix" >> "$GITHUB_OUTPUT"
       - name: Restore our build
         id: build-cache
         if: env.CLEAN != 'true'
@@ -147,8 +164,9 @@ jobs:
       # the cache does not keep them. Lake never uses them (an import of a missing module fails).
       - name: Prune outputs of deleted modules
         if: steps.build-cache.outputs.cache-matched-key != ''
-        working-directory: lean/.lake/build/lib/lean
         run: |
+          [ -d lean/.lake/build/lib/lean ] || exit 0
+          cd lean/.lake/build/lib/lean
           find . -name '*.trace' | while read -r trace; do
             module=${trace#./}; module=${module%.trace}
             if [ ! -f "../../../../$module.lean" ]; then
@@ -167,12 +185,17 @@ jobs:
       # Saved even when the build failed: a module that failed has no outputs, so it is rebuilt
       # (and fails again) next time, and a module with warnings replays them. The per-module
       # *.setup.json files (2.3 GB) are inputs Lake writes for each compilation and does not
-      # need afterwards.
+      # need afterwards. Nothing is saved if no module has outputs (no trace file).
       - name: Drop build-setup files before saving
+        id: outputs
         if: ${{ !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
-        run: find lean/.lake/build -name '*.setup.json' -delete
+        run: |
+          find lean/.lake/build -name '*.setup.json' -delete
+          if [ -n "$(find lean/.lake/build -name '*.trace' -print -quit)" ]; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Save our build
-        if: ${{ !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') && steps.build-cache.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.outputs.outputs.built == 'true' && steps.build-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v6
         with:
           path: lean/.lake/build
@@ -182,16 +205,6 @@ jobs:
       - name: lake lint
         working-directory: lean
         run: lake lint
-
-      # Saved only once lint has passed, so that the entry includes Batteries' lint driver.
-      - name: Save the toolchain and dependencies
-        if: steps.deps.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            ~/.elan
-            lean/.lake/packages
-          key: ${{ steps.deps.outputs.cache-primary-key }}
 
       # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the
       # declarations the crosswalk takes from Mathlib's Counterexamples (which has no prebuilt
