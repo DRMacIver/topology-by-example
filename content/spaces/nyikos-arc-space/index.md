@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.NyikosArcSpace required_pos_diamond
-  module: TopologyByExample.Spaces.NyikosArcSpace
+  module: TopologyByExample.Spaces.NyikosPart03
 forms:
   subject: the complete arc space over Nyikos’s diamond Dowker space
 references:

@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BingExampleH.Space
-  module: TopologyByExample.Spaces.BingExampleH
+  module: TopologyByExample.Spaces.BingPart01
 references:
   - {source: bing-1951-metrization, locator: "Example H, pp. 185–186"}
 ---

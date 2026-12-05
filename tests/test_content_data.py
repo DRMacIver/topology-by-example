@@ -24,6 +24,7 @@ from topology_by_example.content_lean import (
     SLICE_GENERATED,
     SLICE_GENERATED_MODULE,
     render,
+    render_content_files,
     render_slice_files,
     slice_module_path,
 )
@@ -157,9 +158,8 @@ def test_families_and_their_members(content):
         "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
                                            "cardinality-less-than-c"],
      'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',
-                                'has-dispersion-point', 'kc-space', 'sequentially-discrete',
-                                't1', 'totally-disconnected', 'totally-path-disconnected',
-                                'unique-sequential-limits'],
+                                'has-dispersion-point', 'sequentially-discrete',
+                                't1', 'totally-disconnected', 'totally-path-disconnected'],
      'closed-ray-omega-one': [
          'realcompact',
          'arc-connected',
@@ -197,11 +197,12 @@ def test_families_and_their_members(content):
      'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'countable', 'countable-chain-condition', 'separable'],
      'particular-point-countable': ['has-closed-point'],
      'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'has-closed-point'],
-     'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c'],
+     'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c', 'realcompact'],
      'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
                                   'cardinality-c',
-                                  'cardinality-less-than-c'],
-     'discrete-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+                                  'cardinality-less-than-c',
+                                  'realcompact'],
+     'discrete-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'pseudocompact', 'realcompact'],
      'indiscrete-naturals': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
@@ -214,7 +215,7 @@ def test_families_and_their_members(content):
                              'sequentially-compact'],
      'indiscrete-pair': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
-        'alexandrov', 'finite', 'arc-connected', 'locally-arc-connected',
+        'finite', 'arc-connected', 'locally-arc-connected',
                          'biconnected',
                          'cardinality-at-most-2-to-c',
                          'cardinality-c',
@@ -224,7 +225,7 @@ def test_families_and_their_members(content):
                          'sequentially-compact'],
      # Arc connectedness and nontriviality now refute scatteredness, and hence
      # almost discreteness, for this witness (not for every family parameter).
-     'indiscrete-reals': ['locally-connected', 'locally-path-connected',
+     'indiscrete-reals': ['alexandrov', 'locally-connected', 'locally-path-connected',
                           'totally-path-disconnected', 'almost-discrete', 'scattered',
                           'arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
                           'biconnected',
@@ -239,7 +240,7 @@ def test_families_and_their_members(content):
      'indiscrete-three': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'functionally-hausdorff', 'linearly-orderable', 'metrizable', 'submetrizable', 't2',
         'totally-separated', 'urysohn',
-        'alexandrov', 'finite', 'arc-connected', 'locally-arc-connected',
+        'finite', 'arc-connected', 'locally-arc-connected',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
                           'cardinality-c',
@@ -247,8 +248,10 @@ def test_families_and_their_members(content):
                           'connected',
                           'countable',
                           'has-dispersion-point',
+                          'kc-space',
                           'sequentially-compact',
-                          'totally-disconnected'],
+                          'totally-disconnected',
+                          'unique-sequential-limits'],
      'right-order-bounded-real': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
@@ -300,6 +303,7 @@ def test_families_and_their_members(content):
          'discrete',
          'finite-cantor-bendixson-rank',
          'functionally-hausdorff',
+         'kc-space',
          'linearly-orderable',
          'locally-arc-connected',
          'metrizable',
@@ -311,6 +315,7 @@ def test_families_and_their_members(content):
          'totally-disconnected',
          'totally-path-disconnected',
          'totally-separated',
+         'unique-sequential-limits',
          'urysohn',
      ],
      'right-order-reals': ['cardinality-at-most-2-to-c', 'locally-connected', 'locally-path-connected',
@@ -422,10 +427,23 @@ def test_s1_basis_equivalent_not_equal_to_pibase_projection(content, refs):
 
 
 def test_generated_lean_up_to_date(content, refs):
-    expected = render(content, refs.mathlib_crosswalk)
+    expected, content_shards = render_content_files(content, refs.mathlib_crosswalk)
     assert GENERATED.is_file(), f"{GENERATED} is missing; run `uv run {GENERATOR}`"
     assert GENERATED.read_text(encoding="utf-8") == expected, (
         f"{GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+    )
+    shard_dir = GENERATED.with_suffix("")
+    expected_shard_paths = set()
+    for mod, text in sorted(content_shards.items()):
+        path = shard_dir / (mod.rsplit(".", 1)[-1] + ".lean")
+        expected_shard_paths.add(path)
+        assert path.is_file(), f"{path} is missing; run `uv run {GENERATOR}`"
+        assert path.read_text(encoding="utf-8") == text, (
+            f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+        )
+    actual_shard_paths = set(shard_dir.glob("*.lean")) if shard_dir.is_dir() else set()
+    assert actual_shard_paths == expected_shard_paths, (
+        f"stale content check shard files; run `uv run {GENERATOR}`"
     )
 
 

@@ -8,8 +8,7 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Linarith
 /-!
 # Small connected chains in locally connected metric spaces
 

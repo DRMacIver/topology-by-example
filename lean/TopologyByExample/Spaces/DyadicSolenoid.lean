@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 /-!
 # The dyadic solenoid
 

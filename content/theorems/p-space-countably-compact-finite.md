@@ -1,18 +1,17 @@
 ---
 name: Countably compact T1 P-spaces are finite
-kind: general
+kind: implication
+hypotheses: [p-space, t1, countably-compact]
+conclusion: finite
 status: lean
 lean: TopologyByExample.PSpace.finite_of_countablyCompactSpace
 references:
 - source: misra-1972
   locator: Proposition 4.1
-concerns:
-  properties:
-  - p-space
 ---
 ## Statement
 
-Every [countably compact](../properties/countably-compact.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is finite.
+Every [countably compact](../properties/countably-compact.md) [T₁](../properties/t1.md) [P-space](../properties/p-space.md) is [finite](../properties/finite.md).
 
 ## Proof
 

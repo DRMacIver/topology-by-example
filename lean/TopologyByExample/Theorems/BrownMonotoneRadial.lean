@@ -9,8 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Algebra.Order.GroupWithZero.OrderIso
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 /-!
 # Radial homeomorphisms
 

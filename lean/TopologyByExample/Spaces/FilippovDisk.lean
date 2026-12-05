@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.LuzinCH
+public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.Separation

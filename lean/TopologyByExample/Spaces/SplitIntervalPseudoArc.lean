@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.PseudoArcProperties
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.CompactPathlessCone
 
 /-!

@@ -345,9 +345,13 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     sparse = site.c.slices[SPARSE_STUDY].sparse
     manifest = sparse.manifest
     prefix, declarations = manifest['module_prefix'], manifest['declarations']
+    import hashlib
+    shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
     expected = {
         prefix + '.CandidateCoverage': {declarations['candidates']},
         prefix + '.AllWitnessRows': {
+            declarations['row'], declarations['realised'], declarations['witness_rows'],
+        } if shard_files else {
             declarations['row'], declarations['realised'], declarations['witness_rows'],
             *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in manifest['witnesses']),
         },
@@ -355,6 +359,14 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
             declarations['classify'], *(manifest['lean'][k] for k in ('correctness', 'coverage', 'bounds')),
         },
     }
+    if shard_files:
+        for sf in shard_files:
+            expected[prefix + '.' + Path(sf).stem] = set()
+        for w in manifest['witnesses']:
+            shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % len(shard_files)
+            expected[f"{prefix}.WitnessShard{shard_idx:02d}"].add(
+                f"{prefix}.Witnesses.realises{w['proof_index']}"
+            )
     for extra in manifest['source_sha256']:
         mod_name = prefix + '.' + Path(extra).stem
         expected.setdefault(mod_name, set())
@@ -494,13 +506,15 @@ def test_every_lean_field_resolves(built, content):
     t = content.theorems["complete-linearly-orderable-implies-compact"]
     assert site.lean_links[("theorem", t.id)][1] == t.lean
     # results proved by instance search land on their statement in the generated check
-    assert site.lean_links[("theorem", "compact-implies-sigma-compact")] == (
-        "lean/Generated/ContentCheck.html", "check-compact-implies-sigma-compact")
+    page, anchor = site.lean_links[("theorem", "compact-implies-sigma-compact")]
+    assert page.startswith("lean/Generated/ContentCheck") and anchor == "check-compact-implies-sigma-compact"
     # a general theorem proved by a Mathlib declaration lands on its check, ours on the declaration
-    assert site.lean_links[("theorem", "tychonoff")] == ("lean/Generated/ContentCheck.html", "check-tychonoff")
+    page, anchor = site.lean_links[("theorem", "tychonoff")]
+    assert page.startswith("lean/Generated/ContentCheck") and anchor == "check-tychonoff"
     assert site.lean_links[("theorem", "first-countable-linear-order-criterion")][1] == \
         "TopologyByExample.firstCountableTopology_of_countable_cofinal"
-    assert site.lean_links[("axiom", "ch")] == ("lean/Generated/ContentCheck.html", "check-ch")
+    page, anchor = site.lean_links[("axiom", "ch")]
+    assert page.startswith("lean/Generated/ContentCheck") and anchor == "check-ch"
     assert site.lean_links[("space", "k-topology")][1] == "TopologyByExample.KTopology"
 
 
@@ -1009,7 +1023,7 @@ def test_generated_lean_modules_are_compact(built):
     compact = {m.page: m for m in site.lean_modules if m.compact}
     assert {m.name for m in compact.values()} == {
         m.name for m in site.lean_modules if m.name.startswith(site_build.COMPACT_PREFIX)}
-    check = site.lean_module["TopologyByExample.Generated.ContentCheck"]
+    check = site.lean_module["TopologyByExample.Generated.ContentCheck.Core"]
     assert check.compact and check.endpoints
     html = (built.out / check.page).read_text(encoding="utf-8")
     assert "Statements referred to on this site" in html and 'id="declaration-index"' in html
