@@ -52,6 +52,7 @@ public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -288,6 +289,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 -- arc-like-condition-nondegenerate-continuum: Fine onto interval maps produce a nondegenerate continuum
 noncomputable example := @TopologyByExample.ArcLike.HasIntervalMaps.continuum
 assert_standard_axioms TopologyByExample.ArcLike.HasIntervalMaps.continuum
+-- arhangelskii-first-countable-compact-t2-cardinality: First-countable compact Hausdorff spaces have cardinality at most continuum
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FirstCountableTopology X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.arhangelskii_firstCountable_compact_t2
 -- baire-dense-subspace: A space with a dense Baire subspace is a Baire space
 noncomputable example := @TopologyByExample.baireSpace_of_dense
 assert_standard_axioms TopologyByExample.baireSpace_of_dense
@@ -1381,6 +1386,10 @@ assert_standard_axioms TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
 -- retained-stage-union-dense: Retained stages are dense in a split inverse limit
 noncomputable example := @TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
+-- scattered-ccc-implies-separable: Scattered spaces with the countable chain condition are separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CompactHausdorff.scattered_ccc_separable h2
 -- scattered-implies-baire: Scattered spaces are Baire
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     BaireSpace X :=

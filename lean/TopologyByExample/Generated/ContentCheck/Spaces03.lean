@@ -20,6 +20,8 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
@@ -73,6 +75,8 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -276,6 +280,35 @@ example : Nonempty TopologyByExample.Balogh.Space :=
 -- Condition nontrivial of balogh-dowker
 example : Nontrivial TopologyByExample.Balogh.Space :=
     inferInstance
+-- beta-nat-identified-pair
+noncomputable example : TopologicalSpace TopologyByExample.BetaNatIdentifiedPair.Space := inferInstance
+-- beta-nat-identified-pair: compact = true
+example : CompactSpace TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.compactSpace
+-- beta-nat-identified-pair: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.containsBetaNat
+-- beta-nat-identified-pair: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.BetaNatIdentifiedPair.Space) :=
+    TopologyByExample.BetaNatIdentifiedPair.not_fSpace
+-- beta-nat-identified-pair: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BetaNatIdentifiedPair.Space) :=
+    TopologyByExample.BetaNatIdentifiedPair.not_hasNontrivialConvergentSequence
+-- beta-nat-identified-pair: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.separableSpace
+-- beta-nat-identified-pair: t2 = true
+example : T2Space TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.t2Space
+-- beta-nat-identified-pair: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.zeroDimensionalSpace
+-- Condition nonempty of beta-nat-identified-pair
+example : Nonempty TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.nonempty_space
+-- Condition nontrivial of beta-nat-identified-pair
+example : Nontrivial TopologyByExample.BetaNatIdentifiedPair.Space :=
+    TopologyByExample.BetaNatIdentifiedPair.nontrivial
 -- circle-doubled-sequence
 noncomputable example : TopologicalSpace TopologyByExample.CircleDoubledSequence := inferInstance
 -- circle-doubled-sequence: arc-connected = true
@@ -362,6 +395,9 @@ example : CompactSpace TopologyByExample.ConeLexicographicSquare :=
 -- cone-lexicographic-square: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.ConeLexicographicSquare) :=
     TopologyByExample.ConeLexicographicSquare.not_completelyNormalSpace
+-- cone-lexicographic-square: corson-compact = false
+example : ¬(TopologyByExample.CorsonCompactSpace TopologyByExample.ConeLexicographicSquare) :=
+    TopologyByExample.CompactHausdorff.coneLexicographicSquare_not_corsonCompact
 -- cone-lexicographic-square: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ConeLexicographicSquare), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ConeLexicographicSquare.not_countableChainCondition
@@ -1182,6 +1218,35 @@ example : Nonempty TopologyByExample.ThomasCorkscrew.Space :=
 -- Condition nontrivial of thomas-corkscrew
 example : Nontrivial TopologyByExample.ThomasCorkscrew.Space :=
     inferInstance
+-- todorcevic-corson-compact
+noncomputable example : TopologicalSpace TopologyByExample.TodorcevicCorsonCompact.Space := inferInstance
+-- todorcevic-corson-compact: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.TodorcevicCorsonCompact.Space ≤ Cardinal.continuum :=
+    TopologyByExample.TodorcevicCorsonCompact.cardinalityAtMostContinuum
+-- todorcevic-corson-compact: corson-compact = true
+example : TopologyByExample.CorsonCompactSpace TopologyByExample.TodorcevicCorsonCompact.Space :=
+    TopologyByExample.TodorcevicCorsonCompact.corsonCompactSpace
+-- todorcevic-corson-compact: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.TodorcevicCorsonCompact.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.TodorcevicCorsonCompact.not_ccc
+-- todorcevic-corson-compact: eberlein-compact = false
+example : ¬(TopologyByExample.EberleinCompactSpace TopologyByExample.TodorcevicCorsonCompact.Space) :=
+    TopologyByExample.TodorcevicCorsonCompact.not_eberleinCompactSpace
+-- todorcevic-corson-compact: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.TodorcevicCorsonCompact.Space) :=
+    TopologyByExample.TodorcevicCorsonCompact.not_firstCountableTopology
+-- todorcevic-corson-compact: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.TodorcevicCorsonCompact.Space) :=
+    TopologyByExample.TodorcevicCorsonCompact.not_scatteredSpace
+-- todorcevic-corson-compact: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.TodorcevicCorsonCompact.Space :=
+    TopologyByExample.TodorcevicCorsonCompact.zeroDimensionalSpace
+-- Condition nonempty of todorcevic-corson-compact
+example : Nonempty TopologyByExample.TodorcevicCorsonCompact.Space :=
+    TopologyByExample.TodorcevicCorsonCompact.nonempty
+-- Condition nontrivial of todorcevic-corson-compact
+example : Nontrivial TopologyByExample.TodorcevicCorsonCompact.Space :=
+    TopologyByExample.TodorcevicCorsonCompact.nontrivial
 -- tychonoff-corkscrew-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace := inferInstance
 -- tychonoff-corkscrew-bernstein-space: connected = true

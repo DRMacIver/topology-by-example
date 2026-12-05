@@ -184,7 +184,8 @@ def _select_witnesses(content, inventory, *, ambient=()):
         def proof_cost(recipe):
             expression = parse_expr(recipe)
             validate_unconditional_recipe(scratch, expression)
-            return len(recipe_type(scratch, expression)), len(recipe), recipe
+            typ = recipe_type(scratch, expression)
+            return (1 if "Ordinal.{" in typ else 0), len(typ), len(recipe), recipe
 
         recipes = sorted(row["verified_witnesses"], key=proof_cost)
         if not recipes:

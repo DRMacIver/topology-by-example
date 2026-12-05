@@ -36,6 +36,19 @@ order: 9
 sparse:
   certificate: certificates/compact-hausdorff/manifest.json
   allow_unresolved: true
+  conditional_recipes:
+  - recipe: compact-suslin-interval
+    axioms:
+    - binary-souslin-tree
+  - recipe: product(compact-suslin-interval, comb-space)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(compact-suslin-interval, continuum-cube)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(compact-suslin-interval, helly-space)
+    axioms:
+    - binary-souslin-tree
 lean:
   module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
   correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
@@ -76,16 +89,24 @@ groups:
 Every compact Hausdorff space is normal, paracompact, locally compact and Tychonoff; restricting
 to this ambient class focuses attention on the finer cardinal, convergence, hereditary and
 functional-analytic distinctions among compacta. Implications among these twenty-eight properties
-restrict every compact Hausdorff space to a cover of 1,687 candidate combinations.
+restrict every compact Hausdorff space to a cover of 1,433 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 37 of the 1,687 candidate combinations are currently realised by the examples listed below,
+In ZFC, 82 of the 1,433 candidate combinations are currently realised by the examples listed below,
 built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md) and
 [products](../operators/product.md).
 
+## Conditional examples
+
+Assuming [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md), four
+further candidate combinations are realised using the
+[compact Suslin interval](../spaces/compact-suslin-interval/index.md) and its sums and products
+with ZFC compacta.
+
 ## Status of the classification
 
-This is a work-in-progress partial classification: 37 of the 1,687 candidate combinations are
-realised in ZFC, and 1,650 candidate combinations remain unresolved. An unresolved candidate records
-only the absence of an example or refutation here, not an open problem in the literature.
+This is a work-in-progress partial classification: 82 of the 1,433 candidate combinations are
+realised in ZFC, 4 are realised conditionally under the existence of a normal binary Souslin tree,
+and 1,347 candidate combinations remain unresolved. An unresolved candidate records only the absence
+of an example or refutation here, not an open problem in the literature.

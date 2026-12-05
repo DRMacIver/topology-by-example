@@ -88,6 +88,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -494,6 +495,9 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- compact-suslin-interval: connected = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
+-- compact-suslin-interval: linearly-orderable = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree), @OrderTopology (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) _ o.toPreorder :=
+    by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable required_pos_binary_2d_souslin_2d_tree
 -- compact-suslin-interval: locally-connected = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance

@@ -1,0 +1,8 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.TodorcevicCorsonCompact.not_eberleinCompactSpace
+---
+Suppose $X$ were Eberlein compact, admitting a topological embedding $e : X \to c_0(\Gamma)$. For each $\gamma \in \Gamma$ and $k \in \mathbb{N}$, the sets $W_{\gamma, k} = \{x \in X : |e(x)(\gamma)| > 1/(k + 1)\}$ form a $\sigma$-point-finite family of open sets separating points (and, by shrinking to basic clopen cylinders around each pair of principal and strict-principal chains of nodes $t \in T$, yield a countable sequence of point-finite families $\mathcal{U}_n$ of clopen sets in $X$ that together separate the principal chain $\chi_{\{s \le t\}}$ from the strict principal chain $\chi_{\{s < t\}}$ for every $t \in T$).
+
+Since each clopen set in $X$ depends on only finitely many nodes of $T$, build by recursion an increasing sequence $t_0 < t_1 < \cdots$ in $T$ together with shrinking real intervals $(a_n, b_n)$ above $\pi_1(t_n)$ such that at stage $n$, if any extension of $t_n$ into $(a_n, b_n)$ can avoid all members of $\mathcal{U}_n$ containing the strict chain, we steer into such an interval, and otherwise we record a member of $\mathcal{U}_n$ capturing an uncountable bundle of extensions. Passing to the countable limit $t_\omega = \bigcup_{n=0}^\infty t_n \in T$ (which has bounded well-ordered first projection in $\mathbb{R}$), its extensions $t_\omega \cup \{(r, y)\}$ for uncountably many $y \in \mathbb{R}$ force some $n$ to have infinitely many distinct members of $\mathcal{U}_n$ containing the same limit point $\chi_{\{s \le t_\omega\}}$, contradicting that $\mathcal{U}_n$ is point-finite. Hence $X$ is not Eberlein compact. $\blacksquare$

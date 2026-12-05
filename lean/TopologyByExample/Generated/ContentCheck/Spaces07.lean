@@ -24,6 +24,7 @@ public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DiscreteNat
@@ -88,6 +89,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -220,6 +222,26 @@ assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_i
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
     inferInstance
+-- cantor-cube-two-to-c
+noncomputable example : TopologicalSpace TopologyByExample.CantorCubeTwoToC.Space := inferInstance
+-- cantor-cube-two-to-c: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeTwoToC.Space :=
+    TopologyByExample.CantorCubeTwoToC.containsBetaNat
+-- cantor-cube-two-to-c: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeTwoToC.Space :=
+    TopologyByExample.CantorCubeTwoToC.dyadicSpace
+-- cantor-cube-two-to-c: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.CantorCubeTwoToC.Space) :=
+    TopologyByExample.CantorCubeTwoToC.not_weightAtMostContinuum
+-- cantor-cube-two-to-c: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CantorCubeTwoToC.Space :=
+    TopologyByExample.CantorCubeTwoToC.zeroDimensionalSpace
+-- Condition nonempty of cantor-cube-two-to-c
+example : Nonempty TopologyByExample.CantorCubeTwoToC.Space :=
+    TopologyByExample.CantorCubeTwoToC.nonempty
+-- Condition nontrivial of cantor-cube-two-to-c
+example : Nontrivial TopologyByExample.CantorCubeTwoToC.Space :=
+    TopologyByExample.CantorCubeTwoToC.nontrivial
 -- clopen-dispersion-tree
 noncomputable example : TopologicalSpace TopologyByExample.ClopenDispersionTree.Space := inferInstance
 -- clopen-dispersion-tree: completely-metrizable = true

@@ -208,9 +208,9 @@ def test_front_page_lists(built, content):
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
         else:
-            assert "3073 combinations have examples in ZFC" in block
+            assert "3074 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2109 candidates remain unresolved" in block
+            assert "2108 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -311,8 +311,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5233, 'occurring': 3073, 'conditional_only': 51,
-        'without_checked_resolution': 2109, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5233, 'occurring': 3074, 'conditional_only': 51,
+        'without_checked_resolution': 2108, 'coverage_verified': True, 'incomplete': True,
     }
 
 

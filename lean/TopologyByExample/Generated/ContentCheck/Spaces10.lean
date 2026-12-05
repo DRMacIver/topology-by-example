@@ -72,6 +72,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -679,6 +680,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.Helly.Space) :=
 -- helly-space: first-countable = true
 example : FirstCountableTopology TopologyByExample.Helly.Space :=
     inferInstance
+-- helly-space: hereditarily-separable = false
+example : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.Helly.Space) :=
+    TopologyByExample.CompactHausdorff.helly_not_hereditarilySeparable
 -- helly-space: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Helly.Space :=
     TopologyByExample.Helly.locallyArcConnectedSpace
