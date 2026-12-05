@@ -7,13 +7,15 @@ content/certificates/connectedness-separation-covering/manifest.json.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+MONOGRAPH_DIR = Path(__file__).resolve().parent
+ROOT = MONOGRAPH_DIR.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import evaluate, load_content, parse_expr
@@ -21,7 +23,6 @@ from topology_by_example.recipe_validation import ConditionalRecipe, validate_un
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "connectedness-separation-covering"
-MONOGRAPH_DIR = ROOT / "monograph"
 GEN_DIR = MONOGRAPH_DIR / "generated"
 
 # 10 elementary auxiliary properties sufficient with the 30 study properties
@@ -282,6 +283,42 @@ def macro_regime_key(pat: str, idx: dict[str, int]) -> tuple[int, str]:
     if pat[idx["totally-disconnected"]] == "1":
         return (6, "Non-Metrizable Disconnected Totally Disconnected Spaces")
     return (7, "Non-Metrizable Disconnected Non-Totally-Disconnected Spaces")
+
+
+def generate_meta() -> str:
+    """Emit generated/meta.tex from monograph.yaml so title, volume, version, and date stay in sync."""
+    meta = safe_load_yaml((MONOGRAPH_DIR / "monograph.yaml").read_text(encoding="utf-8"))
+    series = str(meta.get("series", "Topology by Example"))
+    status = str(meta.get("status", "series"))
+    volume = meta.get("volume")
+    title = str(meta["title"])
+    subtitle = str(meta.get("subtitle", ""))
+    version = str(meta["version"])
+    iso_date = str(meta["date"])
+    parsed_date = dt.date.fromisoformat(iso_date)
+    human_date = f"{parsed_date.day} {parsed_date.strftime('%B %Y')}"
+    year = str(parsed_date.year)
+
+    if status == "series" and volume is not None:
+        header = f"{series.upper()} \\textbullet\\ VOLUME~{volume}"
+        full_title = f"{series} {volume}: {title}"
+    else:
+        header = f"{series.upper()} \\textbullet\\ WORK IN PROGRESS"
+        full_title = f"{series} WIP: {title}"
+
+    lines = [
+        "% Auto-generated from monograph.yaml by generate.py",
+        f"\\newcommand{{\\MonographSeries}}{{{tex_escape(series)}}}",
+        f"\\newcommand{{\\MonographSeriesHeader}}{{{header}}}",
+        f"\\newcommand{{\\MonographTitle}}{{{tex_escape(title)}}}",
+        f"\\newcommand{{\\MonographSubtitle}}{{{tex_escape(subtitle)}}}",
+        f"\\newcommand{{\\MonographFullTitle}}{{{tex_escape(full_title)}}}",
+        f"\\newcommand{{\\MonographVersion}}{{{tex_escape(version)}}}",
+        f"\\newcommand{{\\MonographDate}}{{{tex_escape(human_date)}}}",
+        f"\\newcommand{{\\MonographISODate}}{{{tex_escape(iso_date)}}}",
+        f"\\newcommand{{\\MonographYear}}{{{year}}}",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def generate_bibtex() -> str:
@@ -913,6 +950,7 @@ def build_all() -> dict[str, str]:
     known_labels = set(zfc_bases) | set(cond_bases)
 
     return {
+        "meta.tex": generate_meta(),
         "references.bib": generate_bibtex(),
         "hasse_diagram.tex": generate_hasse_diagram(c, props, all_pats),
         "macro_regime_table.tex": generate_macro_regime_table(props, all_pats, zfc, cond_only),

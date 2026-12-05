@@ -45,8 +45,8 @@ def main(argv: list[str] | None = None) -> int:
                         f"compute it in the browser (default {DECIDE_LOOKUP_MAX}; -1 computes it everywhere, for testing)")
     b.add_argument("--mathjax-cdn", action="store_true",
                    help="load MathJax (and its font) from jsDelivr instead of the copy vendored with the site")
-    b.add_argument("--monograph-pdf", type=Path, default=None, metavar="PDF",
-                   help="copy a compiled monograph PDF to monograph.pdf and link to it from the site")
+    b.add_argument("--monographs-dir", type=Path, default=None, metavar="DIR",
+                   help="directory of compiled monograph PDFs (<id>.pdf) to publish under monographs/ and link from the site")
     s = sub.add_parser("serve", help="serve a built site locally (standard library http.server)")
     s.add_argument("--out", type=Path, default=DEFAULT_OUT)
     s.add_argument("--port", type=int, default=8000)
@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         config = SiteConfig(source_base_url=getattr(args, "source_base_url", None),
                             featured_slice=getattr(args, "slice", None),
                             drafts=getattr(args, "drafts", False), strict=getattr(args, "strict", False),
-                            monograph_pdf=getattr(args, "monograph_pdf", None))
+                            monographs_dir=getattr(args, "monographs_dir", None))
         if getattr(args, "decide_lookup_max", None) is not None:
             config.decide_lookup_max = args.decide_lookup_max
         if getattr(args, "mathjax_cdn", False):

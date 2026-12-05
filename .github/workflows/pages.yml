@@ -57,15 +57,15 @@ jobs:
             texlive-science \
             texlive-bibtex-extra
 
-      - name: Build monograph PDF
-        run: uv run python monograph/build.py --no-generate --out work/monograph.pdf
+      - name: Build monograph PDFs
+        run: uv run python monographs/build.py --all --no-generate --out-dir work/monographs
 
       # "Source" links point at the repository's files on main; the slug comes from the workflow
       # context, so renaming the repository needs no change here.
       - name: Build the site
         env:
           SOURCE_BASE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main
-        run: uv run python -m topology_by_example.site build --strict --out _site --source-base-url "$SOURCE_BASE_URL" --monograph-pdf work/monograph.pdf
+        run: uv run python -m topology_by_example.site build --strict --out _site --source-base-url "$SOURCE_BASE_URL" --monographs-dir work/monographs
 
       - uses: actions/upload-pages-artifact@v5
         with:

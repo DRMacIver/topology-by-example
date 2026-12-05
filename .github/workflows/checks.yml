@@ -92,7 +92,7 @@ jobs:
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
 
   monograph:
-    name: Monograph (LaTeX PDF build)
+    name: Monographs (LaTeX PDF builds)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -117,20 +117,7 @@ jobs:
             texlive-bibtex-extra
 
       - name: Check monograph generated files are up to date
-        run: uv run python monograph/generate.py --check
+        run: uv run python monographs/build.py --all --check
 
-      - name: Build monograph PDF
-        run: uv run python monograph/build.py --no-generate --out work/monograph.pdf
-
-      - name: Verify clean LaTeX log (no undefined references or multiply-defined labels)
-        run: |
-          uv run python -c '
-          import re, sys
-          from pathlib import Path
-          log = Path("work/monograph-build/main.log").read_text(errors="replace")
-          bad = re.findall(r"LaTeX Warning: .*(?:undefined|multiply defined).*", log)
-          if bad:
-              print("\n".join(bad), file=sys.stderr)
-              sys.exit(1)
-          print("Monograph LaTeX log clean.")
-          '
+      - name: Build all monograph PDFs and verify logs
+        run: uv run python monographs/build.py --all --no-generate --out-dir work/monographs
