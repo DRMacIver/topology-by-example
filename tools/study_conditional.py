@@ -19,8 +19,6 @@ import sys
 import tempfile
 import time
 
-import yaml
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -40,6 +38,7 @@ from topology_by_example.content import (
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_recipe
 from topology_by_example.sparse_studies import input_digest, json_digest
+from topology_by_example.yaml_load import safe_load_yaml
 
 FORMAT = 'topology-by-example.study-conditional.v1'
 CONTEXT_FORMAT = FORMAT + '.context'
@@ -746,7 +745,7 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
             or not math.isfinite(seconds) or seconds < 0):
         raise ValueError('invalid explicit search budgets')
     spec_path, lean_dir = Path(spec_path).resolve(), Path(lean_dir).resolve()
-    spec = yaml.safe_load(spec_path.read_text(encoding='utf-8'))
+    spec = safe_load_yaml(spec_path.read_text(encoding='utf-8'))
     _validate_spec(spec)
     content_dir = Path(content.root if content is not None else content_dir).resolve()
     original = content if content is not None else load_content(content_dir)

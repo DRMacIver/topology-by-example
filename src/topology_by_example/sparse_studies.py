@@ -548,7 +548,6 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
     """
     if len(s.sparse.conditional_recipes) < CONDITIONAL_SHARD_THRESHOLD:
         return {}, {}
-    from copy import deepcopy
     from .content import expr_spaces
     from .content_lean import (
         _lit, axiom_statement, needed_hand_written_modules, slice_lean_name,
@@ -572,7 +571,7 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
         lines = []
         extra_space_mods: set[str] = set()
         for i, entry in buckets[shard_idx]:
-            scratch = deepcopy(c)
+            scratch = c.scratch_copy()
             row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
             for sp_id in expr_spaces(expr):
                 sp = c.spaces[sp_id]
@@ -678,7 +677,6 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
     These kernel-checked equalities, not the manifest's status or claimed digests,
     establish that the compiled cover and witnesses describe this exact study.
     """
-    from copy import deepcopy
     from .content import parse_expr
     from .content_lean import _expr, _lit, axiom_statement
     from .conditional_lean import render_logic_pool, render_rules
@@ -734,7 +732,7 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
         return lines + [f'end «sparse.{s.id}»', '']
     conditional, rules, logic_pool = [], set(), {}
     for i, entry in enumerate(s.sparse.conditional_recipes):
-        scratch = deepcopy(c)
+        scratch = c.scratch_copy()
         row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
         sid = register_recipe(scratch, expr)
         conditional += _required_context(scratch, [sid], entry.axioms,

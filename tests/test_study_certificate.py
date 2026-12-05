@@ -111,8 +111,8 @@ def test_structured_candidate_render_keeps_expected_default_bytes(monkeypatch):
     data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
     # Exact output after documenting definitions and matching package lint policy.
     # The structured and convenience interfaces must still emit identical bytes.
-    expected = {False: "5c1bfb6ac5e3cef81c4054c0bbb585777667eb89f62bb354e7cdfa62aff7f9fe",
-                True: "076f4333725b562921ffea2d987f5471ec9161b2dc78ecdbe91dd8f52086b115"}
+    expected = {False: "651ba8b3cff8c354c9cf7cf097fec23804fd521664685df4c29eb371dce05e18",
+                True: "5476953ef46af269b303c939b2d4193a520be4ffc28730fc60f0d3b2d564db48"}
     for topology, digest in expected.items():
         parts = module.render_complete_parts(None, data, topology=topology)
         rendered = module.render_complete(None, data, topology=topology)

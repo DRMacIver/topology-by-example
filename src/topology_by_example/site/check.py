@@ -82,8 +82,8 @@ class _Page(HTMLParser):
             self.text.append(data)
 
 
-def parse_page(path: Path) -> _Page:
-    p = _Page()
+def parse_page(path: Path, parser: type[_Page] | None = None) -> _Page:
+    p = (parser or _Page)()
     p.feed(path.read_text(encoding="utf-8"))
     p.close()
     for tag, line in p.stack:
@@ -108,8 +108,21 @@ def landmark_problems(page: _Page) -> list[str]:
 
 
 def check_site(out: Path) -> list[str]:
+    return _check_site(out.resolve(), {p.resolve(): parse_page(p) for p in sorted(out.resolve().rglob("*.html"))})
+
+
+def check_site_and_resources(out: Path) -> tuple[list[str], list[str]]:
+    """``(check_site(out), external_resources(out))``, parsing each page once for both."""
     out = out.resolve()
-    pages = {p.resolve(): parse_page(p) for p in sorted(out.rglob("*.html"))}
+    parsed = [(p, parse_page(p, _PageAndResources)) for p in sorted(out.rglob("*.html"))]
+    problems = _check_site(out, {p.resolve(): page for p, page in parsed})
+    resources: list[str] = []
+    for path, page in parsed:
+        resources += _resource_problems(out, path, page)
+    return problems, resources + _css_problems(out)
+
+
+def _check_site(out: Path, pages: dict[Path, _Page]) -> list[str]:
     problems: list[str] = []
     # Each link target is normalised lexically (the output has no symbolic links of its own) and
     # looked up on disk once: a 230-space site has some 100,000 links to a few thousand files.
@@ -168,6 +181,9 @@ def _is_external(url: str) -> bool:
 class _Resources(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
+        self._init_resources()
+
+    def _init_resources(self) -> None:
         self.found: list[tuple[int, str]] = []  # (line, what) for every external load
         self.local: list[str] = []  # scheme-less resource URLs
         self._style = False
@@ -216,18 +232,55 @@ def external_resources(out: Path) -> list[str]:
         p = _Resources()
         p.feed(path.read_text(encoding="utf-8"))
         p.close()
-        rel = path.relative_to(out)
-        problems += [f"{rel}:{line}: external {what}" for line, what in p.found]
-        for u in p.local:
-            target = (path.parent / unquote(urlsplit(u).path)).resolve()
-            if not target.is_file():
-                problems.append(f"{rel}: missing resource {u!r}")
+        problems += _resource_problems(out, path, p)
+    return problems + _css_problems(out)
+
+
+def _resource_problems(out: Path, path: Path, p: _Resources | _PageAndResources) -> list[str]:
+    rel = path.relative_to(out)
+    problems = [f"{rel}:{line}: external {what}" for line, what in p.found]
+    for u in p.local:
+        target = (path.parent / unquote(urlsplit(u).path)).resolve()
+        if not target.is_file():
+            problems.append(f"{rel}: missing resource {u!r}")
+    return problems
+
+
+def _css_problems(out: Path) -> list[str]:
+    problems = []
     for path in sorted(out.rglob("*.css")):
         for m in _CSS_URL.finditer(path.read_text(encoding="utf-8")):
             u = m.group(1) or m.group(2)
             if _is_external(u):
                 problems.append(f"{path.relative_to(out)}: external url {u!r}")
     return problems
+
+
+class _PageAndResources(_Page):
+    """One parse of a page that collects what both :class:`_Page` and :class:`_Resources` do.
+    Their handlers keep separate state, so each sees exactly the events it would see alone."""
+
+    _url = _Resources._url
+
+    def __init__(self) -> None:
+        super().__init__()
+        _Resources._init_resources(self)
+
+    def handle_starttag(self, tag, attrs):
+        _Page.handle_starttag(self, tag, attrs)
+        _Resources.handle_starttag(self, tag, attrs)
+
+    def handle_startendtag(self, tag, attrs):
+        _Page.handle_startendtag(self, tag, attrs)
+        _Resources.handle_startendtag(self, tag, attrs)
+
+    def handle_endtag(self, tag):
+        _Page.handle_endtag(self, tag)
+        _Resources.handle_endtag(self, tag)
+
+    def handle_data(self, data):
+        _Page.handle_data(self, data)
+        _Resources.handle_data(self, data)
 
 
 def internal_links(out: Path) -> dict[Path, list[str]]:

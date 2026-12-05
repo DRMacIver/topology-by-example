@@ -24,10 +24,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-import yaml
-
 from . import SOURCES_DIR
 from .content import Content, Property, Reference, Space, Theorem
+from .yaml_load import safe_load_yaml
 
 BOOK_2E = "steen-seebach-2e"
 PIBASE = "pi-base"
@@ -46,7 +45,7 @@ class ReferenceContext:
 
 
 def load_bibliography(path: Path = SOURCES_DIR / "index.yaml") -> dict[str, dict]:
-    entries = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    entries = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     return {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
 
 

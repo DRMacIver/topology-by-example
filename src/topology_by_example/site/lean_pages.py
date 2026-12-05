@@ -40,6 +40,7 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from typing import Callable, Collection, Iterator, Mapping
 from urllib.parse import quote
@@ -165,41 +166,60 @@ def module_role(name: str) -> str:
 # Lexical scanning: which characters are inside comments or strings
 
 
+_MASK_START = re.compile(r'--|/-|"')
+_BLOCK_EVENT = re.compile(r"/-|-/")
+_STRING_EVENT = re.compile(r'["\\]')
+
+
 def _code_mask(text: str) -> bytearray:
-    """For each character: is it code (not inside a comment, docstring or string literal)?"""
+    """For each character: is it code (not inside a comment, docstring or string literal)?
+
+    A line comment runs to the end of its line, block comments nest, and a backslash in a string
+    escapes the next character; an unterminated comment or string runs to the end of the text.
+    The scan jumps between these lexical events with regular expressions.
+    """
     # A byte per character avoids a full pointer-sized Python list for the
     # large generated certificates. All consumers need only truth values.
-    mask = bytearray(b"\x01") * len(text)
-    i, n = 0, len(text)
-    while i < n:
-        if text.startswith("--", i):
+    n = len(text)
+    mask = bytearray(b"\x01") * n
+    i = 0
+    while True:
+        m = _MASK_START.search(text, i)
+        if m is None:
+            return mask
+        i, kind = m.start(), m.group(0)
+        if kind == "--":
             j = text.find("\n", i)
             j = n if j < 0 else j
-            for k in range(i, j):
-                mask[k] = False
+            mask[i:j] = bytes(j - i)
             i = j
-        elif text.startswith("/-", i):
+        elif kind == "/-":
             depth, j = 1, i + 2
-            while j < n and depth:
-                if text.startswith("/-", j):
-                    depth, j = depth + 1, j + 2
-                elif text.startswith("-/", j):
-                    depth, j = depth - 1, j + 2
-                else:
-                    j += 1
-            for k in range(i, j):
-                mask[k] = False
+            while depth:
+                e = _BLOCK_EVENT.search(text, j)
+                if e is None:
+                    j = n
+                    break
+                depth += 1 if e.group(0) == "/-" else -1
+                j = e.end()
+            mask[i:j] = bytes(j - i)
             i = j
-        elif text[i] == '"':
-            j = i + 1
-            while j < n and text[j] != '"':
-                j += 2 if text[j] == "\\" else 1
-            for k in range(i, min(j + 1, n)):
-                mask[k] = False
-            i = j + 1
         else:
-            i += 1
-    return mask
+            j = i + 1
+            while True:
+                e = _STRING_EVENT.search(text, j)
+                if e is None:
+                    j = n
+                    break
+                if e.group(0) == '"':
+                    j = e.start()
+                    break
+                j = e.start() + 2
+                if j >= n:
+                    break
+            end = min(j + 1, n)
+            mask[i:end] = bytes(end - i)
+            i = j + 1
 
 
 def _chunks(text: str, *, indented_preamble: bool = False) -> Iterator[tuple[int, str]]:
@@ -261,6 +281,9 @@ def _strip_prefix(text: str) -> tuple[str, str]:
         return head, rest
 
 
+_PROOF_WORD = re.compile(r"[A-Za-z_][\w']*")
+
+
 def _split_proof(text: str, start: int) -> int | None:
     """The offset where a declaration's proof (or body) begins: its first top-level ``:=`` (not
     one of a ``let``/``have``), ``where``, or a pattern-matching ``|`` at the start of a line."""
@@ -285,7 +308,7 @@ def _split_proof(text: str, start: int) -> int | None:
                     i += 2
                     continue
                 return i
-            word = re.match(r"[A-Za-z_][\w']*", text[i:])
+            word = _PROOF_WORD.match(text, i)
             if word and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] in "_.'")):
                 w = word.group(0)
                 if w in ("let", "letI", "have", "haveI", "set"):
@@ -611,6 +634,34 @@ _LEXER = get_lexer_by_name("lean4")
 
 
 def _token_class(t) -> str | None:
+    """The CSS class of a token type (memoised: token types are interned and few)."""
+    try:
+        return _TOKEN_CLASS[t]
+    except KeyError:
+        cls = _TOKEN_CLASS[t] = _classify_token(t)
+        return cls
+
+
+def _is_name(t) -> bool:
+    """Is a token type part of an identifier (a name, but not a pseudo-builtin)? Memoised."""
+    try:
+        return _IS_NAME[t]
+    except KeyError:
+        r = _IS_NAME[t] = t in Name and t not in Name.Builtin.Pseudo
+        return r
+
+
+_TOKEN_CLASS: dict = {}
+_IS_NAME: dict = {}
+
+
+@lru_cache(maxsize=1 << 16)
+def _escape_token(value: str) -> str:
+    """A token's text, HTML-escaped (memoised: most tokens are short and recur)."""
+    return str(escape_markup(value))
+
+
+def _classify_token(t) -> str | None:
     if t in String.Doc or t in Comment:
         return "lc"  # comment or docstring
     if t in Keyword:
@@ -636,10 +687,9 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     i = 0
     while i < len(toks):
         t, v = toks[i]
-        if t in Name and t not in Name.Builtin.Pseudo:
+        if _is_name(t):
             parts = [v]
-            while (i + 2 < len(toks) and toks[i + 1][1] == "." and toks[i + 2][0] in Name
-                   and toks[i + 2][0] not in Name.Builtin.Pseudo):
+            while i + 2 < len(toks) and toks[i + 1][1] == "." and _is_name(toks[i + 2][0]):
                 parts.append(toks[i + 2][1])
                 i += 2
             merged.append(("ident", ".".join(parts)))
@@ -661,10 +711,10 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                 rest = v[len(head):]
                 out.append(f'<a href="{escape_markup(href)}">{escape_markup(head)}</a>{escape_markup(rest)}')
             else:
-                out.append(str(escape_markup(v)))
+                out.append(_escape_token(v))
             continue
         cls = _token_class(t)
-        value = str(escape_markup(v))
+        value = _escape_token(v)
         out.append(f'<span class="{cls}">{value}</span>' if cls else value)
     # Pygments ends with a newline it added; keep the code's own
     # Every token and URL above is escaped; avoid a Markup formatter and an additional

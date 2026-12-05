@@ -23,8 +23,6 @@ import sys
 import tempfile
 import time
 
-import yaml
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
@@ -38,6 +36,7 @@ from topology_by_example.content import CONTENT_DIR, evaluate, expr_str, load_co
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import validate_recipe
 from topology_by_example.sparse_studies import SOURCE_NAMES, bundle_source_names, input_digest, json_digest
+from topology_by_example.yaml_load import safe_load_yaml
 
 FORMAT = "topology-by-example.study-update.v1"
 FILES = ("run.json", "candidates.json", "inventory.json", "recipes.json", "search.json", "summary.txt")
@@ -222,7 +221,7 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
     lean_dir = Path(lean_dir).resolve()
     inventory_path = Path(inventory_path).resolve() if inventory_path is not None else None
     recipes_file = Path(recipes_file).resolve() if recipes_file is not None else None
-    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
+    spec = safe_load_yaml(spec_path.read_text(encoding="utf-8"))
     _validate_spec(spec)
     properties = spec["properties"]
     recipe_paths = [p for p in (spec_path.parent / spec["witness_file"] if spec.get("witness_file") else None,

@@ -1404,6 +1404,17 @@ set_option linter.style.longLine false
 set_option linter.unusedVariables false
 -- This validation-only module intentionally exports no named declarations.
 set_option linter.privateModule false
+-- Per-command style linters for hand-written source are a large share of this module's cost.
+set_option linter.dupNamespace false
+set_option linter.unnecessarySeqFocus false
+set_option linter.style.docString false
+set_option linter.style.nameCheck false
+set_option linter.internalConstructors false
+set_option linter.tacticAnalysis false
+set_option linter.overlappingInstances false
+set_option linter.concreteInstances false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 universe u v
 
