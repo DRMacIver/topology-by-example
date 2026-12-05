@@ -46,13 +46,40 @@ is transfinite, that is, Dedekind-infinite sets are the transfinite sets. varian
 is local to this file; `IsTransfiniteSet` is the glossary's notion. -/
 theorem dedekind_infinite_iff_transfinite {α : Type u} (A : Set α) :
     IsDedekindInfiniteSet A ↔ IsTransfiniteSet A := by
-  sorry
+  classical
+  rw [isTransfiniteSet_iff_not_finite]
+  constructor
+  · -- A proper subset of a finite set has strictly fewer elements, so it cannot be similar to it.
+    rintro ⟨B, hBA, ⟨e⟩⟩ hfin
+    have hcard := Set.ncard_lt_ncard hBA hfin
+    rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq, Nat.card_congr e] at hcard
+    exact lt_irrefl _ hcard
+  · -- An infinite set loses one point to become a proper subset of the same cardinality.
+    intro hinf
+    have hinf' : A.Infinite := hinf
+    obtain ⟨a, ha⟩ : A.Nonempty := hinf'.nonempty
+    have hBinf : (A \ {a}).Infinite := hinf'.sdiff (Set.finite_singleton a)
+    refine ⟨A \ {a}, ⟨Set.sdiff_subset, fun h => (h ha).2 rfl⟩, ?_⟩
+    have hIns : insert a (A \ {a}) = A := by
+      rw [Set.insert_sdiff_singleton, Set.insert_eq_of_mem ha]
+    have hna : a ∉ A \ {a} := fun h => h.2 rfl
+    have hinfB : Infinite (↥(A \ {a} : Set α)) := Set.infinite_coe_iff.2 hBinf
+    have hmk : Cardinal.mk A = Cardinal.mk (↥(A \ {a} : Set α)) := by
+      have h1 : Cardinal.mk A = Cardinal.mk (↥(insert a (A \ {a}) : Set α)) := by rw [hIns]
+      rw [h1]
+      have h2 : Cardinal.mk (↥(insert a (A \ {a}) : Set α)) =
+          Cardinal.mk (Option (↥(A \ {a} : Set α))) :=
+        Cardinal.mk_congr ((Equiv.Set.insert hna).trans (Equiv.optionEquivSumPUnit _).symm)
+      rw [h2, Cardinal.mk_option]
+      exact Cardinal.add_one_eq (Cardinal.aleph0_le_mk _)
+    exact Cardinal.eq.1 hmk
 
 /-- Halbeisen 5.S.dedekind_finite_note. A set is not similar to a proper subset of itself exactly when
 it is D-finite, so Dedekind's finite sets are the D-finite sets. variant: `IsDedekindInfiniteSet` is
 local to this file; `IsDFiniteSet` is the glossary's notion. -/
 theorem dedekind_finite_iff_isDFiniteSet {α : Type u} (A : Set α) :
     ¬ IsDedekindInfiniteSet A ↔ IsDFiniteSet A := by
-  sorry
+  rw [dedekind_infinite_iff_transfinite]
+  exact Iff.rfl
 
 end Halbeisen

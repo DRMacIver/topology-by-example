@@ -18,7 +18,8 @@ The statements are universe-polymorphic, since they concern arbitrary cardinals.
 needed, and no hypothesis is added. The item's remarks that `≤*` is not in general antisymmetric and that the
 converse of the inclusion fails in ZF are not stated here, since the item does not claim them.
 
-Nothing from the item is deferred. The proofs are a later stage.
+Nothing from the item is deferred. Reflexivity and transitivity are Mathlib's order facts for cardinals, and the
+inclusion is the glossary bridge, so each proof is a single term.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -29,15 +30,15 @@ namespace Halbeisen
 universe u
 
 /-- Halbeisen 5.S.star_leq_basic. The cardinal relation `≤` is reflexive. -/
-theorem cardinal_le_refl (m : Cardinal.{u}) : m ≤ m := by
-  sorry
+theorem cardinal_le_refl (m : Cardinal.{u}) : m ≤ m :=
+  le_rfl
 
 /-- Halbeisen 5.S.star_leq_basic. The cardinal relation `≤` is transitive. -/
-theorem cardinal_le_trans {m n k : Cardinal.{u}} (h₁ : m ≤ n) (h₂ : n ≤ k) : m ≤ k := by
-  sorry
+theorem cardinal_le_trans {m n k : Cardinal.{u}} (h₁ : m ≤ n) (h₂ : n ≤ k) : m ≤ k :=
+  le_trans h₁ h₂
 
 /-- Halbeisen 5.S.star_leq_basic. If `𝔪 ≤ 𝔫` for cardinals `𝔪` and `𝔫`, then `𝔪 ≤* 𝔫`. -/
-theorem cardStarLE_of_cardinal_le {m n : Cardinal.{u}} (h : m ≤ n) : CardStarLE m n := by
-  sorry
+theorem cardStarLE_of_cardinal_le {m n : Cardinal.{u}} (h : m ≤ n) : CardStarLE m n :=
+  cardStarLE_of_le h
 
 end Halbeisen

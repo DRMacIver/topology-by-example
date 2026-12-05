@@ -15,9 +15,9 @@ glossary. The prime numbers are the set `primeNumbers` of natural numbers, defin
 integers, the pairs of integers and the rationals are Lean's types `ℤ`, `ℤ × ℤ` and `ℚ`. The book's chain of
 equalities is the conjunction of the four theorems.
 
-No degenerate-case hypothesis is needed, and no notion of the item is dropped. The proof given in the book is
-not formalized here; it is an argument from the Cantor–Bernstein theorem and an explicit injection, and the
-statements below carry no hypothesis from it.
+No degenerate-case hypothesis is needed, and no notion of the item is dropped. Each equality is proved by
+showing that the set is countable and infinite, and then applying Mathlib's theorem that a countable infinite type
+has cardinality `ℵ₀`. The statements below carry no hypothesis beyond the sets themselves.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -36,21 +36,22 @@ def primeNumbers : Set ℕ :=
 /-- Halbeisen 5.0. The cardinality of the prime numbers is `ℵ₀`. -/
 theorem aleph0_eq_mk_primeNumbers :
     Cardinal.aleph0 = Cardinal.mk primeNumbers := by
-  sorry
+  have : Infinite primeNumbers := Set.infinite_coe_iff.2 Nat.infinite_setOfPred_prime
+  exact (Cardinal.mk_eq_aleph0 primeNumbers).symm
 
 /-- Halbeisen 5.0. The cardinality of the integers is `ℵ₀`. -/
 theorem aleph0_eq_mk_int :
     Cardinal.aleph0 = Cardinal.mk ℤ := by
-  sorry
+  exact (Cardinal.mk_eq_aleph0 ℤ).symm
 
 /-- Halbeisen 5.0. The cardinality of the set of pairs of integers is `ℵ₀`. -/
 theorem aleph0_eq_mk_int_square :
     Cardinal.aleph0 = Cardinal.mk (ℤ × ℤ) := by
-  sorry
+  exact (Cardinal.mk_eq_aleph0 (ℤ × ℤ)).symm
 
 /-- Halbeisen 5.0. The cardinality of the rational numbers is `ℵ₀`. -/
 theorem aleph0_eq_mk_rat :
     Cardinal.aleph0 = Cardinal.mk ℚ := by
-  sorry
+  exact (Cardinal.mk_eq_aleph0 ℚ).symm
 
 end Halbeisen

@@ -24,7 +24,7 @@ universe u
 /-- Halbeisen 5.S.transfinite_cardinal_infinite. Every transfinite cardinal is infinite: if `ℵ₀ ≤ 𝔪`,
 then `𝔪` is not finite. -/
 theorem transfinite_cardinal_infinite (κ : Cardinal.{u}) (h : IsTransfiniteCardinal κ) :
-    IsInfiniteCardinal κ := by
-  sorry
+    IsInfiniteCardinal κ :=
+  (isTransfiniteCardinal_iff_isInfiniteCardinal κ).1 h
 
 end Halbeisen

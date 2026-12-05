@@ -10,7 +10,8 @@ import Halbeisen.Glossary.Ch05
 
 The item leaves to the reader the claim that, for a cardinal `m`, if `ℵ₀ ≤ m²` then `ℵ₀ ≤ m`, where `m²` is the
 product `m · m` of cardinals (Basic and Chapter 5, the cardinal double and square). This is the one claim stated
-here, as a theorem about arbitrary cardinals, with the proof left to a later stage.
+here, as a theorem about arbitrary cardinals. The proof is by contradiction: a cardinal below `ℵ₀` has a product with
+itself below `ℵ₀`, since a product of two finite cardinals is finite.
 
 The item's second sentence says that the analogous implication for `[m]²`, the cardinality of the two-element
 subsets, is not provable in ZF, citing Theorem 8.7.(b). That sentence is a statement about provability in ZF, a
@@ -32,6 +33,8 @@ universe u
 (at least `ℵ₀`), then `m` is infinite. -/
 theorem aleph0_le_of_aleph0_le_mul_self (m : Cardinal.{u}) (h : Cardinal.aleph0 ≤ m * m) :
     Cardinal.aleph0 ≤ m := by
-  sorry
+  by_contra hlt
+  have hm : m < Cardinal.aleph0 := not_le.1 hlt
+  exact absurd h (not_le.2 (Cardinal.mul_lt_aleph0 hm hm))
 
 end Halbeisen

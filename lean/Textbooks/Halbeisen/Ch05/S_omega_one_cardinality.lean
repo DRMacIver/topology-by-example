@@ -28,12 +28,16 @@ namespace Halbeisen
 
 /-- Halbeisen 5.S.omega_one_cardinality. The set of ordinals below `ω₁` has cardinality `ℵ₁`. -/
 theorem mk_Iio_omegaOne_eq_aleph_one : Cardinal.mk (Set.Iio omegaOne) = Cardinal.aleph 1 := by
-  sorry
+  rw [Ordinal.cardinalMk_Iio, card_omegaOne, Cardinal.lift_aleph, Ordinal.lift_one]
 
 /-- Halbeisen 5.S.omega_one_cardinality (repaired, see the module docstring). Every member `β` of
 `ω₁`, read as the set of ordinals below `β`, has cardinality at most `ℵ₀`. -/
 theorem mk_Iio_le_aleph0_of_mem_Iio_omegaOne :
     ∀ β ∈ Set.Iio omegaOne, Cardinal.mk (Set.Iio β) ≤ Cardinal.aleph0 := by
-  sorry
+  intro β hβ
+  have hβ' : β < omegaOne := hβ
+  unfold omegaOne at hβ'
+  rw [Cardinal.ord_aleph] at hβ'
+  exact Cardinal.le_aleph0_iff_set_countable.2 (Cardinal.countable_Iio_of_lt_omega_one hβ')
 
 end Halbeisen

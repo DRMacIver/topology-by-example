@@ -30,6 +30,25 @@ universe u
 the power set of `A` exactly when `A` is finite. -/
 theorem fin_image_eq_powerset_iff_finite {α : Type u} (A : Set α) :
     (fun x : Finset α => (x : Set α)) '' finSets A = Set.powerset A ↔ A.Finite := by
-  sorry
+  constructor
+  · intro h
+    -- The whole set `A` is a subset of itself, so it lies in the power set and hence in the image.
+    have hA : A ∈ Set.powerset A := Set.mem_powerset subset_rfl
+    rw [← h] at hA
+    obtain ⟨x, hx, hxA⟩ := hA
+    rw [← hxA]
+    exact x.finite_toSet
+  · intro hA
+    ext B
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact Set.mem_powerset hx
+    · intro hB
+      have hBA : B ⊆ A := (Set.mem_powerset_iff _ _).mp hB
+      have hBfin : B.Finite := hA.subset hBA
+      refine ⟨hBfin.toFinset, ?_, by simp⟩
+      show ((hBfin.toFinset : Finset α) : Set α) ⊆ A
+      rw [Set.Finite.coe_toFinset]
+      exact hBA
 
 end Halbeisen

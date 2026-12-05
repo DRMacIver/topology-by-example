@@ -33,6 +33,17 @@ most `m ^ 2` in the star order. The book omits the lower bound `2 ≤ m`, withou
 `m = 0` and `m = 1`; see the module docstring. -/
 theorem cardStarLE_two_pow_le_sq_of_le_four {m : Cardinal.{u}} (hm₂ : 2 ≤ m) (hm : m ≤ 4) :
     CardStarLE ((2 : Cardinal.{u}) ^ m) (m ^ (2 : Cardinal.{u})) := by
-  sorry
+  rw [cardStarLE_iff_le]
+  have h4lt : (4 : Cardinal.{u}) < Cardinal.aleph0 := Cardinal.lt_aleph0.2 ⟨4, by norm_num⟩
+  obtain ⟨n, rfl⟩ := Cardinal.lt_aleph0.1 (lt_of_le_of_lt hm h4lt)
+  have h2 : 2 ≤ n := by exact_mod_cast hm₂
+  have h4 : n ≤ 4 := by exact_mod_cast hm
+  have e : ((n : ℕ) : Cardinal.{u}) ^ (2 : Cardinal.{u}) = ((n : ℕ) : Cardinal.{u}) ^ (2 : ℕ) := by
+    rw [← Cardinal.power_natCast]
+    norm_num
+  rw [e, Cardinal.power_natCast]
+  have key : 2 ^ n ≤ n ^ 2 := by
+    interval_cases n <;> norm_num
+  exact_mod_cast key
 
 end Halbeisen

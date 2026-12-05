@@ -29,7 +29,7 @@ namespace Halbeisen
 universe u
 
 /-- Halbeisen 5.S.finite_is_d_finite. Every finite set is D-finite. -/
-theorem isDFiniteSet_of_finite {α : Type u} (A : Set α) (hA : A.Finite) : IsDFiniteSet A := by
-  sorry
+theorem isDFiniteSet_of_finite {α : Type u} (A : Set α) (hA : A.Finite) : IsDFiniteSet A :=
+  (isDFiniteSet_iff A).2 hA
 
 end Halbeisen
