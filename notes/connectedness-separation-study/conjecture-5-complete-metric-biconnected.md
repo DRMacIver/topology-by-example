@@ -6,18 +6,21 @@ false under CH. The complete construction and proofs are in
 The example is nonseparable, completely metrizable and biconnected, and remains
 connected after every finite deletion, so it has no dispersion point. The
 construction is formalized in
-[`Conj5Complete.lean`](../../lean/TopologyByExample/Wip/Conj5Complete.lean),
+[`Conj5Complete.lean`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnected.lean),
 with `TopologyByExample.Conj5Complete.exists_counterexample` as its final theorem.
 CH is its sole hypothesis; the theorem uses only the standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`. The
 [formalization record](conjecture-5-formalization.md) describes the checked
-construction. No canonical study resolution has been registered. It does not
-settle the separable question.
+construction. The CH example is now in the canonical library and on the site.
+It does not settle the separable question. The
+[working research account](working-notes/research-account.md) and
+[formal proof index](working-notes/formal-proof-index.md) describe the later
+publication and formalization pass.
 
 **Separable continuation, 4 December 2026:** the owner has now requested a
 resolution of the separable question itself. It remains unresolved. A further
 verified theorem in
-[`Conj5CompleteNonseparablyConnected.lean`](../../lean/TopologyByExample/Wip/Conj5CompleteNonseparablyConnected.lean)
+[`Conj5CompleteNonseparablyConnected.lean`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnectedSeparable.lean)
 shows that every separable subspace of the existing CH example is totally
 disconnected. Thus this example contains no nontrivial separable connected
 subspace, even without requiring the subspace to be closed or complete.

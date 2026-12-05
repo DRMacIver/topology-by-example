@@ -58,7 +58,7 @@ dispersion points. The separator S need only be relatively closed in
 C_(A*); its countability is what permits the enlargement of A*.
 
 The theorem is formalized in
-[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Wip/Conj5CountableDispersion.lean)
+[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Theorems/PolishBiconnectedDispersion.lean)
 as `exists_countable_dispersion_set_of_polishSpace_biconnected`. Its hypotheses
 are precisely `PolishSpace X` and `BiconnectedSpace X`. Its targeted build,
 endpoint lint and independent signature check pass, and its axioms are only
@@ -432,6 +432,12 @@ eventually lie in every neighborhood of p, contradicting a totally
 disconnected neighborhood there. Thus shrinking diameters cannot supply a
 connected limit in this problem.
 
+The uniform-scale argument is formalized as
+[`exists_uniform_connected_scale`](../../lean/TopologyByExample/Wip/Conj5UniformConnectedScale.lean).
+It uses pairwise distances below a positive threshold, together with the
+previously formalized at-most-one-puncture local normalization. The controlled
+descent below remains a separate informal argument.
+
 There is nevertheless a useful basis-guided closed descent. Enumerate a
 countable base B_n, start with C_0=X, and at stage n choose a closed
 nondegenerate connected subspace of C_n without a dispersion point which
@@ -492,9 +498,13 @@ connected subset meets D. Thus D is a dispersion set. Compactness of L
 does not imply compactness of its preimage D. If there are no nondegenerate
 connected subsets, the empty dispersion set suffices instead.
 
-This proof has received two independent mathematical checks. It remains
-informal. The general countable-to-one-map question and the existence of
-such a map on an arbitrary Polish candidate remain unresolved.
+This proof has received two independent mathematical checks and is now
+formalized in
+[`Conj5ClosedCoreMap`](../../lean/TopologyByExample/Wip/Conj5ClosedCoreMap.lean).
+The endpoint is `exists_closed_countable_dispersion_of_metrizable_countable_to_one_real_map`;
+the formal proof also establishes the implication for completely regular
+$T_1$ spaces. The general countable-to-one-map question and the existence
+of such a map on an arbitrary Polish candidate remain unresolved.
 
 ## 14. A universal closed perfect dispersion set
 
@@ -556,16 +566,23 @@ countably many countable intersections covering all non-condensation points.
 It has no isolated points, since an isolated point of P would have a
 neighborhood meeting K' only in that point and the countable remainder.
 Thus P is perfect and totally disconnected. Removing the countable remainder
-from K' leaves every connected trace uncountable, so P is still a dispersion
-set. Disjointness from the dense set D' makes P nowhere dense.
+from K' leaves the trace of every nondegenerate connected subset uncountable,
+so P is still a dispersion set. Disjointness from the dense set D' makes P
+nowhere dense.
 
 In particular, X'∖P is an open dense totally disconnected Polish subspace
 containing the countable dense dispersion set D'. Passing from K' to P
 changes only the chosen dispersion set; it requires no further ambient
 puncture. This does not make D' closed or P countable, compact or
 zero-dimensional. Those distinctions remain obstacles to an impossibility
-proof. The argument is informal and has received two independent
-mathematical checks.
+proof. The argument has received two independent mathematical checks and is
+now formalized in
+[`Conj5PerfectCore`](../../lean/TopologyByExample/Wip/Conj5PerfectCore.lean),
+with endpoint `exists_perfect_core_after_two_punctures`. Its five modules
+construct the separating bounded continuous function, normalize the finite
+traces, choose the real compact blocks, and extract the perfect kernel.
+The endpoint includes the bound of two deletions, the residual candidate
+hypotheses, and the uncountable-trace conclusion.
 
 ## 15. Localizing the countable core: a precise alternative
 
@@ -808,7 +825,12 @@ can be totally disconnected, leaving no nondegenerate connected subspaces
 to which §16 could be applied before the limit. Nor has the ultrafilter
 been shown to have the Baire property. The argument is a universal
 restriction on a hypothetical counterexample, not an impossibility proof.
-It remains informal.
+The complete alternative and the consequences above are formalized in
+[`Conj5Restoration`](../../lean/TopologyByExample/Wip/Conj5Restoration.lean),
+with endpoint `two_cores_or_free_ultrafilter`. The definitions and normalization
+are split into the accompanying `Basic`, `Filter`, `Normalization`, and
+`Splitting` modules. The proof uses only the standard logical axioms;
+neither branch of the alternative has been ruled out.
 
 ## 18. Countable transfinite certificates for component separation
 

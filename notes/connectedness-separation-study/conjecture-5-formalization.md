@@ -1,7 +1,7 @@
 # Conjecture 5: Lean formalization
 
 Completed 4 December 2026 at the owner's request. The final theorem is
-[`TopologyByExample.Conj5Complete.exists_counterexample`](../../lean/TopologyByExample/Wip/Conj5Complete.lean).
+[`TopologyByExample.Conj5Complete.exists_counterexample`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnected.lean).
 Its sole hypothesis is `Cardinal.continuum.{0} = Cardinal.aleph 1`.
 It constructs a type with a complete metric and proves nontriviality,
 biconnectedness, absence of a dispersion point, nonseparability, and
@@ -15,23 +15,28 @@ packages these without requiring any construction data as hypotheses.
 The [mathematical construction note](conjecture-5-ch-counterexample.md)
 explains the proof. Its final section describes the explicit analytic strip
 and metric normalization used in Lean. The separable question is not settled.
-All implementation remains under `Wip/`; canonical content, the published
-study, and its recorded resolution counts are unchanged.
+This records the original formalization checkpoint. The CH construction has
+since been integrated into the canonical library and published on the main
+site; the links below now point to those canonical modules. The subsequent
+separable investigation is organized in the
+[working research account](working-notes/research-account.md), and the
+[publication plan](publication/plan.md) records the examples and further
+formalizations requested on 5 December.
 
 ## Construction and dependencies
 
-| Component | Main modules under `lean/TopologyByExample/Wip/` |
+| Component | Canonical modules (labels retain the original working names) |
 | --- | --- |
-| Relative Cantor extension and meager composant saturation | [`Conj5CantorExtension`](../../lean/TopologyByExample/Wip/Conj5CantorExtension.lean), [`Conj5CantorRelations`](../../lean/TopologyByExample/Wip/Conj5CantorRelations.lean) |
-| Compact graph avoidance and fusion | [`Conj5CompactGraphCurves`](../../lean/TopologyByExample/Wip/Conj5CompactGraphCurves.lean) |
-| Actual transfinite CH carrier and its core intersection property | [`Conj5CHCarrier`](../../lean/TopologyByExample/Wip/Conj5CHCarrier.lean) |
-| Explicit strip with dense completed jumps | [`Conj5ThinSeedFormula`](../../lean/TopologyByExample/Wip/Conj5ThinSeedFormula.lean) |
-| Polish, totally disconnected seed | [`Conj5ThinSeedPolish`](../../lean/TopologyByExample/Wip/Conj5ThinSeedPolish.lean), [`Conj5ThinSeedDisconnected`](../../lean/TopologyByExample/Wip/Conj5ThinSeedDisconnected.lean) |
-| Finite-deletion crossing and port detection | [`Conj5ThinSeedCrossingRays`](../../lean/TopologyByExample/Wip/Conj5ThinSeedCrossingRays.lean), [`Conj5ThinSeedParametrizationTrace`](../../lean/TopologyByExample/Wip/Conj5ThinSeedParametrizationTrace.lean) |
-| Cantor parametrizations obstructing every required coloring | [`Conj5CantorHomeomorph`](../../lean/TopologyByExample/Wip/Conj5CantorHomeomorph.lean), [`Conj5ThinSeedParametrization`](../../lean/TopologyByExample/Wip/Conj5ThinSeedParametrization.lean) |
-| Complete metric normalization and padding | [`Conj5CompletePieces`](../../lean/TopologyByExample/Wip/Conj5CompletePieces.lean) |
-| Complete common-core amalgam and connected finite punctures | [`Conj5MetricAmalgam`](../../lean/TopologyByExample/Wip/Conj5MetricAmalgam.lean), [`Conj5MetricAmalgamConnected`](../../lean/TopologyByExample/Wip/Conj5MetricAmalgamConnected.lean) |
-| Actual obstruction family and final assembly | [`Conj5CompleteObstructions`](../../lean/TopologyByExample/Wip/Conj5CompleteObstructions.lean), [`Conj5Complete`](../../lean/TopologyByExample/Wip/Conj5Complete.lean) |
+| Relative Cantor extension and meager composant saturation | [`Conj5CantorExtension`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCantorExtension.lean), [`Conj5CantorRelations`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCantorRelations.lean) |
+| Compact graph avoidance and fusion | [`Conj5CompactGraphCurves`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCompactGraphCurves.lean) |
+| Actual transfinite CH carrier and its core intersection property | [`Conj5CHCarrier`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCHCarrier.lean) |
+| Explicit strip with dense completed jumps | [`Conj5ThinSeedFormula`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedThinSeedFormula.lean) |
+| Polish, totally disconnected seed | [`Conj5ThinSeedPolish`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedThinSeedPolish.lean), [`Conj5ThinSeedDisconnected`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedThinSeedDisconnected.lean) |
+| Finite-deletion crossing and port detection | [`Conj5ThinSeedCrossingRays`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedThinSeedCrossingRays.lean), [`Conj5ThinSeedParametrizationTrace`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedThinSeedParametrizationTrace.lean) |
+| Cantor parametrizations obstructing every required coloring | [`Conj5CantorHomeomorph`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCantorHomeomorph.lean), [`Conj5ThinSeedParametrization`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedThinSeedParametrization.lean) |
+| Complete metric normalization and padding | [`Conj5CompletePieces`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCompletePieces.lean) |
+| Complete common-core amalgam and connected finite punctures | [`Conj5MetricAmalgam`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedMetricAmalgam.lean), [`Conj5MetricAmalgamConnected`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedMetricAmalgamConnected.lean) |
+| Actual obstruction family and final assembly | [`Conj5CompleteObstructions`](../../lean/TopologyByExample/Theorems/CompleteBiconnectedCompleteObstructions.lean), [`Conj5Complete`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnected.lean) |
 
 The construction extends the existing Miller continuum and separator modules.
 The two research-stage modules `Conj5P1Boundary` and
@@ -86,7 +91,7 @@ biconnected space without a dispersion point exists. This objective is still
 unresolved.
 
 The additional module
-[`Conj5CompleteNonseparablyConnected`](../../lean/TopologyByExample/Wip/Conj5CompleteNonseparablyConnected.lean)
+[`Conj5CompleteNonseparablyConnected`](../../lean/TopologyByExample/Spaces/CompleteMetricBiconnectedSeparable.lean)
 proves `Conj5Complete.isNonseparablyConnected hCH` and the direct corollary
 `Conj5Complete.isTotallyDisconnected_of_isSeparable hCH`: every separable
 subspace of the existing complete example is totally disconnected. A separable
@@ -365,7 +370,7 @@ The separable question remains unresolved.
 
 ### Verification of the universal countable dispersion theorem
 
-[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Wip/Conj5CountableDispersion.lean)
+[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Theorems/PolishBiconnectedDispersion.lean)
 proves `TopologyByExample.exists_countable_dispersion_set_of_polishSpace_biconnected`:
 for every Polish biconnected X there exists a countable D with totally
 disconnected complement. It assumes neither a dispersion point nor a closed

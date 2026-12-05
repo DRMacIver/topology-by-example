@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "6c898c647fd626c43980b8202d3f2aaa2bc205eeb031748fe16c7b4b44ccfe98",
+  "input_sha256": "3bd86808e32c6c3b6fbf4f26f4aef554bf534c5ed647de99c50986948626fda7",
   "properties": [
     "t0",
     "t1",
@@ -5208,7 +5208,7 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "cb4637d1d35d253de7458793249f3f462360be057c54e11a3ca619665fbef6e4",
+    "CandidateCoverage.lean": "8c85c269c067abeeb0d2692aadece3aa4808a2732ee0bae2d566533329b317a3",
     "WitnessCore.lean": "c55a859085b3bbb0bf5356c5ba7f1dc61ee55dca4462f9997367b99e6aa4c484",
     "WitnessShard00.lean": "ce9bef974edfe6aec52152f2ea9a4b5e45e7c9e425291a311059a1d9373aaa3c",
     "WitnessShard01.lean": "604d1706a303cc5df869c0250f700072a67058e0aeb1ac29ac8918ec669be03a",
@@ -5235,7 +5235,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6a25233a8e059602287846f8a200e596a8fa4b2e5486e7dae4edeb23497434d0",
+        "body_sha256": "85d80ac2f02218f997dc75edcff25d12bbd8c5a1da8ff168e4e93058c26b9a00",
         "imports": [
           {
             "kind": "public import",
@@ -5367,6 +5367,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -5440,6 +5444,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CountableChainCondition"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
           },
           {
             "kind": "public import",
@@ -5656,6 +5664,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PerfectlyNormalSigmaBasis"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
           },
           {
             "kind": "public import",

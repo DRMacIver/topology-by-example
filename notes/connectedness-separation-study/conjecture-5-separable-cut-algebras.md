@@ -412,10 +412,11 @@ pairs is a continuous homomorphism from a Polish group and cannot have
 image between H and K. This argument needs neither distinct endpoints,
 zero-dimensionality, density, nor a constant zero-cut kernel.
 
-The result does not settle whether every Polishable subgroup of 2^I
-without nonzero finite supports has splittable supports. Nor does it apply
-automatically to the compact-open function group of an arbitrary Polish
-endpoint space.
+The result does not extend to all Polishable subgroups without nonzero
+finite supports. The subsequent [moment construction](conjecture-5-polishable-moment-hull.md)
+gives an explicit Polishable nonsplittable enlargement of K. Nor does the
+argument apply automatically to the compact-open function group of an
+arbitrary Polish endpoint space.
 
 ## 10. Locally compact matching diagrams realize every cut
 
@@ -527,11 +528,13 @@ since each H_n meets W_n. This defeats every countable proposed clopen
 π-base. The same argument applies to Y, using the surviving reflection
 after deletion of the boundary ports.
 
-Finally collapse S_T to one point a. The usual shortcut metric gives a
-Polish quotient X, whose complement of a is homeomorphic to Y. The set
+Finally identify S_T with one point a and equip the resulting set X with
+the usual shortcut metric. This is a Polish metric space, and its complement
+of a is homeomorphic to Y. The identification map is continuous; its metric
+topology need not be the quotient topology. The set
 S_T meets every nonempty clopen of T: a nonempty piece restriction has a
 nonempty clopen image in C, which meets the dense boundary coordinates.
-Thus the quotient is connected. Since Y is totally disconnected, a is
+Thus X is connected. Since Y is totally disconnected, a is
 a dispersion point, and X is biconnected. Its puncture has no countable
 clopen π-base by the preceding argument. After this collapse the metric
 has new shortcuts; the depth argument is used on T and Y, and the result
@@ -552,6 +555,18 @@ clopen π-base either.
 Both the tree construction and its dispersion-point extension received
 independent mathematical review. They are not a counterexample to the main
 conjecture: the final connected space explicitly has a dispersion point.
+
+The final formalized version makes two implementation choices explicit.
+Boundary midpoints serve as child ports, and a separate escaping family of
+upper ports is identified with the apex. Deleting these upper ports retains
+the compact section, generic fibres and crossing midpoints. The metric on
+the uncollapsed tree also allows unit shortcuts between gluing nodes.
+Its seed cover is still locally finite and closed; that local finiteness,
+rather than escape from bounded balls, proves the depth diagonal. The
+[published construction](../../content/spaces/clopen-dispersion-tree/index.md)
+defines this version precisely. Its Polish dispersion-point property, the
+clopen $\pi$-base obstruction, and the Polish compact-open binary function
+groups of both the uncollapsed and punctured trees are all formalized.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
