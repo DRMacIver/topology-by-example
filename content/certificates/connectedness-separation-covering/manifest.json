@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "587e9582b8c160b535965eab10d1f119c45be3cffe282d6f1baa18e0475f6e69",
+  "input_sha256": "9d4cfb12c5888f701ed211b38fbda2ad6ca8ed97f13b64cf0ffeda921994eacc",
   "properties": [
     "t0",
     "t1",
@@ -1591,6 +1591,16 @@
       "proof_index": 699
     },
     {
+      "pattern": "000001111000000000000000000000",
+      "recipe": "sum(double-pointed-reals, balogh-dowker)",
+      "proof_index": 1371
+    },
+    {
+      "pattern": "111111111000000000000000000000",
+      "recipe": "sum(balogh-dowker, plane)",
+      "proof_index": 1402
+    },
+    {
       "pattern": "000000000010000000000000000000",
       "recipe": "product(nested-interval, altered-long-ray)",
       "proof_index": 16
@@ -1666,6 +1676,26 @@
       "proof_index": 1206
     },
     {
+      "pattern": "000000011010000000000000000000",
+      "recipe": "indiscrete-tail-blowup(wedge(mixed-ray, wedge(attached-dispersion-fan, arcless-hereditarily-decomposable-continuum)))",
+      "proof_index": 1362
+    },
+    {
+      "pattern": "100000011010000000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(attached-dispersion-fan, arcless-hereditarily-decomposable-continuum))",
+      "proof_index": 1385
+    },
+    {
+      "pattern": "000001111010000000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(indiscrete-loop-blowup(closed-long-ray), arcless-hereditarily-decomposable-continuum))",
+      "proof_index": 1376
+    },
+    {
+      "pattern": "111111111010000000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(closed-long-ray, arcless-hereditarily-decomposable-continuum))",
+      "proof_index": 1411
+    },
+    {
       "pattern": "000000000011000000000000000000",
       "recipe": "indiscrete-tail-blowup(uniform-cone(cocountable-fibre-attachment))",
       "proof_index": 32
@@ -1704,6 +1734,21 @@
       "pattern": "000001110011000000000000000000",
       "recipe": "wedge(rudin-arc-space, indiscrete-tail-blowup(alexandroff-square))",
       "proof_index": 334
+    },
+    {
+      "pattern": "000000011011000000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(rationals-open-extension))",
+      "proof_index": 1364
+    },
+    {
+      "pattern": "100000011011000000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(rationals-open-extension), long-circle))",
+      "proof_index": 1388
+    },
+    {
+      "pattern": "000001111011000000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(indiscrete-tail-blowup(long-circle), indiscrete-tail-blowup(closed-infinite-broom)))",
+      "proof_index": 1378
     },
     {
       "pattern": "000000000011100000000000000000",
@@ -1779,6 +1824,26 @@
       "pattern": "111111110011100000000000000000",
       "recipe": "wedge(rudin-arc-space, alexandroff-square)",
       "proof_index": 1225
+    },
+    {
+      "pattern": "000000011011100000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(open-extension(product(closed-infinite-broom, indiscrete-reals))))",
+      "proof_index": 1367
+    },
+    {
+      "pattern": "100000011011100000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(closed-infinite-broom), long-circle))",
+      "proof_index": 1391
+    },
+    {
+      "pattern": "000001111011100000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(indiscrete-loop-blowup(long-circle), uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum))))",
+      "proof_index": 1381
+    },
+    {
+      "pattern": "111111111011100000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(long-circle, uniform-cone(sum(double-arrow, arcless-hereditarily-decomposable-continuum))))",
+      "proof_index": 1416
     },
     {
       "pattern": "000000000000010000000000000000",
@@ -1866,6 +1931,16 @@
       "proof_index": 707
     },
     {
+      "pattern": "000001111000010000000000000000",
+      "recipe": "sum(balogh-arc-space, sum(closed-long-ray, indiscrete-naturals))",
+      "proof_index": 1373
+    },
+    {
+      "pattern": "111111111000010000000000000000",
+      "recipe": "sum(balogh-arc-space, product(closed-long-ray, discrete-naturals))",
+      "proof_index": 1408
+    },
+    {
       "pattern": "000000000010010000000000000000",
       "recipe": "indiscrete-loop-blowup(cocountable-reals)",
       "proof_index": 24
@@ -1941,6 +2016,26 @@
       "proof_index": 1217
     },
     {
+      "pattern": "000000011010010000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(indiscrete-pair-open-extension, bernstein-connected-set))",
+      "proof_index": 1363
+    },
+    {
+      "pattern": "100000011010010000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(closed-ray-bounded-rationals, bernstein-connected-set))",
+      "proof_index": 1387
+    },
+    {
+      "pattern": "000001111010010000000000000000",
+      "recipe": "indiscrete-tail-blowup(wedge(balogh-arc-space, closed-long-ray))",
+      "proof_index": 1377
+    },
+    {
+      "pattern": "111111111010010000000000000000",
+      "recipe": "wedge(balogh-arc-space, closed-long-ray)",
+      "proof_index": 1414
+    },
+    {
       "pattern": "000000000011010000000000000000",
       "recipe": "indiscrete-tail-blowup(uniform-cone(cocountable-reals))",
       "proof_index": 40
@@ -1979,6 +2074,21 @@
       "pattern": "000001110011010000000000000000",
       "recipe": "wedge(rudin-arc-space, indiscrete-tail-blowup(cone-lexicographic-square))",
       "proof_index": 338
+    },
+    {
+      "pattern": "000000011011010000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-tail-blowup(open-extension(product(long-circle, indiscrete-naturals))))",
+      "proof_index": 1365
+    },
+    {
+      "pattern": "100000011011010000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(closed-extension(closed-ray-bounded-rationals), long-circle))",
+      "proof_index": 1389
+    },
+    {
+      "pattern": "000001111011010000000000000000",
+      "recipe": "wedge(balogh-arc-space, indiscrete-tail-blowup(long-circle))",
+      "proof_index": 1379
     },
     {
       "pattern": "000000000011110000000000000000",
@@ -2056,6 +2166,26 @@
       "proof_index": 1229
     },
     {
+      "pattern": "000000011011110000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(open-extension(product(long-circle, indiscrete-naturals))))",
+      "proof_index": 1368
+    },
+    {
+      "pattern": "100000011011110000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(long-circle), long-circle))",
+      "proof_index": 1392
+    },
+    {
+      "pattern": "000001111011110000000000000000",
+      "recipe": "wedge(balogh-arc-space, uniform-cone(product(bernstein-connected-set, indiscrete-naturals)))",
+      "proof_index": 1382
+    },
+    {
+      "pattern": "111111111011110000000000000000",
+      "recipe": "wedge(balogh-arc-space, long-circle)",
+      "proof_index": 1417
+    },
+    {
       "pattern": "000000000000011000000000000000",
       "recipe": "sum(nested-interval, cofinite-reals)",
       "proof_index": 8
@@ -2106,6 +2236,11 @@
       "proof_index": 711
     },
     {
+      "pattern": "000001111000011000000000000000",
+      "recipe": "sum(balogh-arc-space, sum(indiscrete-naturals, long-line))",
+      "proof_index": 1374
+    },
+    {
       "pattern": "000000000011011000000000000000",
       "recipe": "indiscrete-loop-blowup(everywhere-doubled-line)",
       "proof_index": 48
@@ -2146,6 +2281,21 @@
       "proof_index": 342
     },
     {
+      "pattern": "000000011011011000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(closed-ray-bounded-rationals))",
+      "proof_index": 1366
+    },
+    {
+      "pattern": "100000011011011000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(closed-extension(closed-ray-bounded-rationals), long-line))",
+      "proof_index": 1390
+    },
+    {
+      "pattern": "000001111011011000000000000000",
+      "recipe": "indiscrete-tail-blowup(balogh-arc-space)",
+      "proof_index": 1380
+    },
+    {
       "pattern": "000000000011111000000000000000",
       "recipe": "indiscrete-loop-blowup(radial-plane)",
       "proof_index": 80
@@ -2184,6 +2334,21 @@
       "pattern": "000001110011111000000000000000",
       "recipe": "indiscrete-loop-blowup(rudin-arc-space)",
       "proof_index": 354
+    },
+    {
+      "pattern": "000000011011111000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(right-order-unit-interval))",
+      "proof_index": 1369
+    },
+    {
+      "pattern": "100000011011111000000000000000",
+      "recipe": "wedge(sierpinski-circle, mixed-ray)",
+      "proof_index": 1393
+    },
+    {
+      "pattern": "000001111011111000000000000000",
+      "recipe": "indiscrete-loop-blowup(balogh-arc-space)",
+      "proof_index": 1383
     },
     {
       "pattern": "000000000000011100000000000000",
@@ -2269,6 +2434,16 @@
       "pattern": "100000011000011100000000000000",
       "recipe": "sum(right-order-reals, circle)",
       "proof_index": 719
+    },
+    {
+      "pattern": "000001111000011100000000000000",
+      "recipe": "sum(balogh-arc-space, sum(indiscrete-reals, long-line))",
+      "proof_index": 1375
+    },
+    {
+      "pattern": "111111111000011100000000000000",
+      "recipe": "product(balogh-arc-space, discrete-naturals)",
+      "proof_index": 1410
     },
     {
       "pattern": "000000000011011100000000000000",
@@ -2361,6 +2536,26 @@
       "proof_index": 1233
     },
     {
+      "pattern": "000000011011111100000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(countable-power(double-pointed-reals)), long-line))",
+      "proof_index": 1370
+    },
+    {
+      "pattern": "100000011011111100000000000000",
+      "recipe": "mixed-ray",
+      "proof_index": 1394
+    },
+    {
+      "pattern": "000001111011111100000000000000",
+      "recipe": "product(balogh-arc-space, indiscrete-pair)",
+      "proof_index": 1384
+    },
+    {
+      "pattern": "111111111011111100000000000000",
+      "recipe": "balogh-arc-space",
+      "proof_index": 1418
+    },
+    {
       "pattern": "100000000010000011000000000000",
       "recipe": "wedge(wedge(knaster-non-urysohn-bouquet, knaster-rudin-bouquet), open-extension(ellentuck-topology))",
       "proof_index": 493
@@ -2369,6 +2564,11 @@
       "pattern": "100000010010000011000000000000",
       "recipe": "wedge(knaster-rudin-bouquet, open-extension(ellentuck-topology))",
       "proof_index": 632
+    },
+    {
+      "pattern": "100000011010000011000000000000",
+      "recipe": "wedge(knaster-balogh-bouquet, rationals-open-extension)",
+      "proof_index": 1386
     },
     {
       "pattern": "000000000010000000100000000000",
@@ -2831,6 +3031,11 @@
       "proof_index": 1177
     },
     {
+      "pattern": "111111111000000000010000000000",
+      "recipe": "sum(balogh-dowker, pseudo-arc)",
+      "proof_index": 1403
+    },
+    {
       "pattern": "110000000010000000010000000000",
       "recipe": "product(opc-rationals, pointed-irrational-extension)",
       "proof_index": 819
@@ -2869,6 +3074,11 @@
       "pattern": "111111110010000000010000000000",
       "recipe": "wedge(knaster-tychonoff-plank-bouquet, rudin-bernstein-space)",
       "proof_index": 1210
+    },
+    {
+      "pattern": "111111111010000000010000000000",
+      "recipe": "wedge(balogh-bernstein-space, wedge(lexicographic-hilbert-cube, arcless-hereditarily-decomposable-continuum))",
+      "proof_index": 1412
     },
     {
       "pattern": "110000000000010000010000000000",
@@ -2911,6 +3121,11 @@
       "proof_index": 1198
     },
     {
+      "pattern": "111111111000010000010000000000",
+      "recipe": "product(balogh-bernstein-space, discrete-naturals)",
+      "proof_index": 1409
+    },
+    {
       "pattern": "110000000010010000010000000000",
       "recipe": "product(bernstein-connected-set, cocountable-reals)",
       "proof_index": 850
@@ -2951,9 +3166,54 @@
       "proof_index": 1221
     },
     {
+      "pattern": "111111111010010000010000000000",
+      "recipe": "balogh-bernstein-space",
+      "proof_index": 1415
+    },
+    {
       "pattern": "110000000010000010010000000000",
       "recipe": "ultrafilter-attachment-punctured-fan-naturals-power",
       "proof_index": 831
+    },
+    {
+      "pattern": "111000000010000010010000000000",
+      "recipe": "swingle-arens-local",
+      "proof_index": 1420
+    },
+    {
+      "pattern": "111100000010000010010000000000",
+      "recipe": "swingle-scott-local",
+      "proof_index": 1422
+    },
+    {
+      "pattern": "111110000010000010010000000000",
+      "recipe": "swingle-power-local",
+      "proof_index": 1424
+    },
+    {
+      "pattern": "111101000010000010010000000000",
+      "recipe": "bridge-tree-corkscrew-balogh",
+      "proof_index": 1430
+    },
+    {
+      "pattern": "111111000010000010010000000000",
+      "recipe": "bridge-tree-deleted-corkscrew-balogh",
+      "proof_index": 1432
+    },
+    {
+      "pattern": "111111100010000010010000000000",
+      "recipe": "bridge-tree-deleted-plank-balogh",
+      "proof_index": 1434
+    },
+    {
+      "pattern": "111111110010000010010000000000",
+      "recipe": "bridge-tree-plank-balogh",
+      "proof_index": 1436
+    },
+    {
+      "pattern": "111111111010000010010000000000",
+      "recipe": "bridge-tree-balogh",
+      "proof_index": 1437
     },
     {
       "pattern": "110000000010000011010000000000",
@@ -2994,6 +3254,11 @@
       "pattern": "111111110010000011010000000000",
       "recipe": "knaster-rudin-bouquet",
       "proof_index": 1214
+    },
+    {
+      "pattern": "111111111010000011010000000000",
+      "recipe": "knaster-balogh-bouquet",
+      "proof_index": 1413
     },
     {
       "pattern": "110000000010000000110000000000",
@@ -3121,6 +3386,11 @@
       "proof_index": 1181
     },
     {
+      "pattern": "111111111000000000011000000000",
+      "recipe": "sum(erdos-norm-extension, balogh-dowker)",
+      "proof_index": 1404
+    },
+    {
       "pattern": "111110000000000000011100000000",
       "recipe": "sum(misra-subspace, rudin-dowker-space)",
       "proof_index": 1081
@@ -3141,6 +3411,11 @@
       "proof_index": 1184
     },
     {
+      "pattern": "111111111000000000011100000000",
+      "recipe": "sum(erdos-space, balogh-dowker)",
+      "proof_index": 1405
+    },
+    {
       "pattern": "000001100000000000000010000000",
       "recipe": "product(naturals-continuum-power, indiscrete-naturals)",
       "proof_index": 280
@@ -3151,6 +3426,11 @@
       "proof_index": 310
     },
     {
+      "pattern": "000001111000000000000010000000",
+      "recipe": "sum(balogh-dowker, odd-even)",
+      "proof_index": 1372
+    },
+    {
       "pattern": "111111100000000000011110000000",
       "recipe": "naturals-continuum-power",
       "proof_index": 1148
@@ -3159,6 +3439,11 @@
       "pattern": "111111110000000000011110000000",
       "recipe": "rudin-dowker-space",
       "proof_index": 1187
+    },
+    {
+      "pattern": "111111111000000000011110000000",
+      "recipe": "sum(balogh-dowker, rationals)",
+      "proof_index": 1406
     },
     {
       "pattern": "100000000000000000000001000000",
@@ -3296,6 +3581,21 @@
       "proof_index": 1031
     },
     {
+      "pattern": "111111000000000000011001000000",
+      "recipe": "sum(mysior-space, double-solomon)",
+      "proof_index": 1395
+    },
+    {
+      "pattern": "111111100000000000011001000000",
+      "recipe": "double-solomon",
+      "proof_index": 1397
+    },
+    {
+      "pattern": "111111110000000000011001000000",
+      "recipe": "sum(stationary-graph-double-quotient, sum(one-point-compactification(thomas-plank), balogh-dowker))",
+      "proof_index": 1426
+    },
+    {
       "pattern": "111110000000000000011101000000",
       "recipe": "sum(franklin-rajagopalan-point, solomon-scattered)",
       "proof_index": 1083
@@ -3309,6 +3609,26 @@
       "pattern": "111111100000000000011101000000",
       "recipe": "solomon-scattered",
       "proof_index": 1147
+    },
+    {
+      "pattern": "111111110000000000011101000000",
+      "recipe": "sum(stationary-graph-single-quotient, sum(one-point-compactification(thomas-plank), balogh-dowker))",
+      "proof_index": 1428
+    },
+    {
+      "pattern": "111111100000000000011111000000",
+      "recipe": "sum(mysior-plane, balogh-dowker)",
+      "proof_index": 1400
+    },
+    {
+      "pattern": "111111110000000000011111000000",
+      "recipe": "sum(one-point-compactification(thomas-plank), balogh-dowker)",
+      "proof_index": 1401
+    },
+    {
+      "pattern": "111111111000000000011111000000",
+      "recipe": "balogh-dowker",
+      "proof_index": 1407
     },
     {
       "pattern": "000000000000000000000000000100",
@@ -5106,6 +5426,36 @@
       "proof_index": 832
     },
     {
+      "pattern": "111000000010000010010000000100",
+      "recipe": "swingle-arens-global",
+      "proof_index": 1421
+    },
+    {
+      "pattern": "111100000010000010010000000100",
+      "recipe": "swingle-scott-global",
+      "proof_index": 1423
+    },
+    {
+      "pattern": "111110000010000010010000000100",
+      "recipe": "swingle-power-global",
+      "proof_index": 1425
+    },
+    {
+      "pattern": "111101000010000010010000000100",
+      "recipe": "bridge-tree-corkscrew",
+      "proof_index": 1431
+    },
+    {
+      "pattern": "111111000010000010010000000100",
+      "recipe": "bridge-tree-deleted-corkscrew",
+      "proof_index": 1433
+    },
+    {
+      "pattern": "111111100010000010010000000100",
+      "recipe": "bridge-tree-deleted-plank",
+      "proof_index": 1435
+    },
+    {
       "pattern": "110000000010000011010000000100",
       "recipe": "wedge(opc-rationals, refined-erdos-infinity)",
       "proof_index": 839
@@ -5496,6 +5846,21 @@
       "proof_index": 1032
     },
     {
+      "pattern": "111111000000000000011001000100",
+      "recipe": "sum(mysior-space, double-solomon-repeated-isolated-levels)",
+      "proof_index": 1396
+    },
+    {
+      "pattern": "111111100000000000011001000100",
+      "recipe": "sum(deleted-tychonoff-plank, double-solomon-repeated-isolated-levels)",
+      "proof_index": 1398
+    },
+    {
+      "pattern": "111111110000000000011001000100",
+      "recipe": "sum(stationary-graph-double-quotient, one-point-compactification(thomas-plank))",
+      "proof_index": 1427
+    },
+    {
       "pattern": "111110000000000000011101000100",
       "recipe": "misra-subspace",
       "proof_index": 1084
@@ -5504,6 +5869,16 @@
       "pattern": "111111000000000000011101000100",
       "recipe": "mysior-space",
       "proof_index": 1116
+    },
+    {
+      "pattern": "111111100000000000011101000100",
+      "recipe": "sum(deleted-tychonoff-plank, solomon-repeated-isolated-levels)",
+      "proof_index": 1399
+    },
+    {
+      "pattern": "111111110000000000011101000100",
+      "recipe": "sum(stationary-graph-single-quotient, one-point-compactification(thomas-plank))",
+      "proof_index": 1429
     },
     {
       "pattern": "111111100000000000011111000100",
@@ -6514,6 +6889,11 @@
       "pattern": "111111111010000000010000000101",
       "recipe": "wedge(wedge(lexicographic-hilbert-cube, bernstein-connected-set), arcless-hereditarily-decomposable-continuum)",
       "proof_index": 1266
+    },
+    {
+      "pattern": "111111111110000000010000000101",
+      "recipe": "wedge(collapsed-erdos-dispersion-space, pseudo-arc)",
+      "proof_index": 1419
     },
     {
       "pattern": "110000000000010000010000000101",
@@ -8317,8 +8697,8 @@
     }
   ],
   "candidate_count": 1467,
-  "witness_count": 1362,
-  "unresolved_candidate_count": 105,
+  "witness_count": 1438,
+  "unresolved_candidate_count": 29,
   "lean": {
     "module": "TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification",
     "correctness": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct",
@@ -8334,25 +8714,25 @@
   },
   "source_sha256": {
     "CandidateCoverage.lean": "b5e5c92c3e6a9243e577d5946453fc124b1ffe6b4caf85f80fd598c03423b780",
-    "WitnessCore.lean": "ff6f104a86b358f5392591b869857b8eb1ca80a3dd01d48c0b249d14baca8921",
-    "WitnessShard00.lean": "22912c70577f26490c4c738dadc25afbdbc11408ae38b1b68b1f00cfd563d406",
-    "WitnessShard01.lean": "90f8e5beeb3d318d39ac74d71e6300ee68fffd733af9c73cb947ff2fb2cdaa4e",
-    "WitnessShard02.lean": "fdb3ef025966ba5d72f4f98ab6aa1af68c3d1c6acb493d6ae4dc13eec2dc0db3",
-    "WitnessShard03.lean": "ab0bd5e041a3b765507b81a0ad0db6a0a166802fbb8abd807f50c86f7b3e283c",
-    "WitnessShard04.lean": "c419e45b699ab2bec0703ebbe80c1fc0c6372e9c9ce951fbb9dc73d3613acef9",
-    "WitnessShard05.lean": "4ee9a894bb16bb35b629b79f999c8ad0a6188f7b663da515cc63dde6c2f6e9fa",
-    "WitnessShard06.lean": "65cc915c1609929deaa8f82f07d4ffb7c5200b40d659400c1c7801ed49864bc0",
-    "WitnessShard07.lean": "23459166c3096b329aa7ef9feef7487f916b12bd786aa73ceb5409331bc73f9e",
-    "WitnessShard08.lean": "bfe216c6d396315ef79589056768c2318d767c676c338a9099c2ee1822c3d356",
-    "WitnessShard09.lean": "475e6e4ac855a7d0a721a55d04327c141d92bd816c4f63ed3afc1c8919513bf3",
-    "WitnessShard10.lean": "d01da65e9a37264222d2823d926b752541120abb84d0bc2a8929f2d8fb25b022",
-    "WitnessShard11.lean": "3ed09d411e5c9c4b2aeef7aefbf560f320f9469759b6138c8863d36405594ca4",
-    "WitnessShard12.lean": "1a98db209e2cb1b8b28eef09031628f41557f40bb89df97edb5ab7d5b07af3e3",
-    "WitnessShard13.lean": "678b7976db1368584950edb6862cb0b5ccc635ba73544c8f5de1530660d47b9f",
-    "WitnessShard14.lean": "e55a06d9c5c78e58c5c9ef0c6b93e2543d0db549669f0018b8f18507ac92d1bd",
-    "WitnessShard15.lean": "8080e8278de578978de166458e9e3117202a3d705c59ce1d8f217e4c42755589",
-    "AllWitnessRows.lean": "33f65effebbc71247ff04244b32ae15e2ae62b90cd3bd0ce42a81d4fe1cceeef",
-    "StudyClassification.lean": "607ae51435056012676ef1cb24f208205bc91b90544b6d9d6f36c1de1e18a3ad"
+    "WitnessCore.lean": "163ff8df8a9a63923e90cd1b1e8ca65f4d6a48880a5662cd67508ff5949f5218",
+    "WitnessShard00.lean": "0c5bbb57dd83e3cde14e7fed903d321a82cbb7510731d2a7aa3756de1d4dae1e",
+    "WitnessShard01.lean": "334ad21f9f022aefbbc7fd6f51d4c5656406de18d895963faebb0a71087cacf1",
+    "WitnessShard02.lean": "62fdcd45c875ba068116d238872a953ffad2b699a2f4eb6ec02d58602dd23c66",
+    "WitnessShard03.lean": "ed1bd1d0b27895a12c96ca27548cbd9765120c7d8df9842346ccdf0bb2419569",
+    "WitnessShard04.lean": "5fb939e47cf356d9ac47200f7a7df242f40fb5440e43be882d4857b61ae8d283",
+    "WitnessShard05.lean": "408db5f66e931893ba1886f9c0098c3c13b051f72689f2ba3b5a314bad3142e7",
+    "WitnessShard06.lean": "a3b604742f46a517c39bf8d95cb9aa4e998d230e91ada528abd1f30fddd7248e",
+    "WitnessShard07.lean": "f6387a60927cc8848237a4f7d34c863c0ec8c5c190e3f9a8b0b6706787d2f3cd",
+    "WitnessShard08.lean": "cd89171c84ffc9a041ca65ba99ee9ce79198128b7c2ce308840776bafd89e616",
+    "WitnessShard09.lean": "c823daa055ba444b19d2d168c60d8c3865a130002c19da7abce0404ca23c8d7b",
+    "WitnessShard10.lean": "9f4e28d7189989602a536b46d58e3c132f5942914104d0d9ec2fb5e27dce01b6",
+    "WitnessShard11.lean": "3ddd0da02e38be541bc3f4b98d6d162a72b7db9cc93d6e8507c1ffc0b59ed3e5",
+    "WitnessShard12.lean": "7912f8663b1fba069c4969c4d05367acbe2dcd2f47cc961aee0d1bf5a79ebce0",
+    "WitnessShard13.lean": "fe4acf9272903463d299f8293d8385b965197c0442a8edd48548294d44c3a2ad",
+    "WitnessShard14.lean": "67f52900c665fa3f4e8e2044dbbb32ad2c9701a3f7b9f7ce2271ce9138929d8e",
+    "WitnessShard15.lean": "1a8aba6e80e17f397e08472586f30ec19a7561294ad569429b46ebafca4a8457",
+    "AllWitnessRows.lean": "f13578c6d8505a09253f79aa28d3a3c8cd4e70c01b5cf42755e910ca7bcfefe7",
+    "StudyClassification.lean": "12a0a15425c3d2ef232a5ccafeb7a305da646cd0e1c965938707acc6258102af"
   },
   "import_plan": {
     "format": 1,
@@ -8959,7 +9339,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "65cbdff32c51f90fa536772805e69129feca8a52af7bc9df97e65f533cfc4290",
+        "body_sha256": "e7a820322a245de6de82e12446ed65b7f2b973ed23165bc9ffa2f90243db7634",
         "imports": [
           {
             "kind": "public import",
@@ -9204,6 +9584,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CountablyMetacompactProducts"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -9475,6 +9859,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -9571,6 +9963,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -9658,7 +10062,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "15c6575da6b4493f357bdac53191aa7b6efa1f2bfefd3f08028985c44508a11d",
+        "body_sha256": "23ee94307440971284a6ba7250ac57532998390f24985674c1edccfb07fa0267",
         "imports": [
           {
             "kind": "public import",
@@ -9731,6 +10135,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireSpace"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -10082,6 +10490,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.ScatteredDoubleSolomon"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.SierpinskiCircle"
           },
           {
@@ -10111,6 +10523,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -10215,6 +10631,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -10398,6 +10818,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -10482,6 +10910,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -10533,7 +10973,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1e8a4d391e674223fd86f48e429180d95132a162e27fc79cff6e564c02d882f9",
+        "body_sha256": "fdaa34e2cdb117995ab0841588dd16d088566e21c72acadeaa906855406f73da",
         "imports": [
           {
             "kind": "public import",
@@ -10602,6 +11042,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireMetricC"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -11029,6 +11473,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected"
           },
           {
@@ -11162,6 +11610,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -11329,6 +11781,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -11405,6 +11865,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -11460,7 +11932,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6f01c7120d4e86dd1f9398a5ff422e0b4ee528b26c23b71021a43e571f98217b",
+        "body_sha256": "d6697922f9616276d29cb96d9c37a50756b96e4b7802b9e7a0b67b4f355859a5",
         "imports": [
           {
             "kind": "public import",
@@ -11544,11 +12016,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
           },
           {
             "kind": "public import",
@@ -11793,6 +12273,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.MisraProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
           },
           {
             "kind": "public import",
@@ -12076,6 +12560,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.DensePointMetacompact"
           },
           {
@@ -12256,6 +12744,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.PrimeIdealBiconnected"
           },
           {
@@ -12336,6 +12832,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -12399,7 +12907,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "7063f57b9071f3bb8cdf3b17358b5c51876532f13fde1e77eba4bec495d6027b",
+        "body_sha256": "000dadd27b3efd292459221f5b3c021b4ecbcca2ae78742179fe1b004d2de78e",
         "imports": [
           {
             "kind": "public import",
@@ -12476,6 +12984,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.AttachedDispersionFan"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -12695,6 +13207,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.NestedInterval"
           },
           {
@@ -12807,11 +13323,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.StoneCechNaturals"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -12936,6 +13460,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -13103,6 +13631,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -13183,6 +13719,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -13238,7 +13786,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "c4d9de57c8764c08d5a74bb09632ee6ed4dd57d826c06d685d2cf3e0640fe604",
+        "body_sha256": "9ef97d99e58dec3e860beb7e378a445bf0d780c0ca4918eba372e249ad19c9b1",
         "imports": [
           {
             "kind": "public import",
@@ -13315,6 +13863,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireSpace"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -13522,6 +14074,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.NaturalsContinuumPower"
           },
           {
@@ -13647,6 +14203,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.SolomonScattered"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
           },
           {
             "kind": "public import",
@@ -13779,6 +14339,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -13958,6 +14522,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -14038,6 +14610,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -14097,7 +14681,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "a0634e0d0dd9be4d3ecf1eb6e50ed173ba5b6607b5f304e2a2e337ab74d85fcd",
+        "body_sha256": "77828e47175eab49ebe6c3d79b6dcbe9b47bff3c3075b44020f149b8e841597f",
         "imports": [
           {
             "kind": "public import",
@@ -14178,6 +14762,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
           },
           {
             "kind": "public import",
@@ -14437,6 +15025,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.Mysior"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.MysiorPlane"
           },
           {
@@ -14557,6 +15149,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.SolomonVariantDouble"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.StoneCechNaturals"
           },
           {
@@ -14674,6 +15270,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -14801,6 +15401,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.MysiorMetacompact"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OnePointWithTop"
           },
           {
@@ -14822,6 +15426,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.Paracompactness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
           },
           {
             "kind": "public import",
@@ -14909,6 +15521,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -14968,7 +15592,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "2065884991f5e1cae359abf310286bf7db9e35350ffef1861e8cf3f5a4937378",
+        "body_sha256": "043b285aeb36a3d53630af7a33ae2278b4f7d660d51a10c0bf237dd00406f899",
         "imports": [
           {
             "kind": "public import",
@@ -15056,6 +15680,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
           },
           {
@@ -15133,6 +15761,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DeletedIntegerContinuum"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedTychonoffPlank"
           },
           {
             "kind": "public import",
@@ -15312,6 +15944,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ModifiedFort"
           },
           {
@@ -15321,6 +15957,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.Mysior"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.MysiorPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.MysiorPlaneCovering"
           },
           {
             "kind": "public import",
@@ -15433,6 +16077,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.SimpleProducts"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SolomonVariantDouble"
           },
           {
             "kind": "public import",
@@ -15565,6 +16213,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -15736,6 +16392,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -15824,6 +16488,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -15883,7 +16559,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "adca9b90ee32d81521996641bf8f6ced03dd2dcad3ecc20af43225fae758b129",
+        "body_sha256": "a5d55de46e6f4c7a0b3c4f4a5aa7762e63cd41b9605ce1811298025fa438c9ca",
         "imports": [
           {
             "kind": "public import",
@@ -15959,6 +16635,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
           },
           {
@@ -15968,6 +16648,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
           },
           {
             "kind": "public import",
@@ -16032,6 +16716,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DeletedTychonoffCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DeletedTychonoffPlank"
           },
           {
             "kind": "public import",
@@ -16147,6 +16835,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ModifiedFort"
           },
           {
@@ -16180,6 +16872,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.PosetTwoZeros"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PseudoArc"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PseudoArcEndpoints"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PseudoArcProperties"
           },
           {
             "kind": "public import",
@@ -16259,7 +16963,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.SolomonVariant"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Telophase"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -16380,6 +17096,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -16551,6 +17275,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -16623,6 +17355,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -16678,7 +17422,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "4eee3191102dbd923e105708e17ecb1770db70035c264fe148e249e9cd184c18",
+        "body_sha256": "7682a5b9f9103e19bdc2e9c1d4ad2db2e44b77e0dcdfa8049e4c4e1da9351720",
         "imports": [
           {
             "kind": "public import",
@@ -16747,6 +17491,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireMetricC"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -17230,6 +17978,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.DensePointMetacompact"
           },
           {
@@ -17402,6 +18154,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -17482,6 +18242,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -17533,7 +18305,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "17174cf0eb1ea6cd28d9736ca40728bf66e9cd325bbb7a422dab2f088a0d3148",
+        "body_sha256": "d51946ce58c96d33aac287af28157e733e6ebad6b4a73c3b3872f10ff860b769",
         "imports": [
           {
             "kind": "public import",
@@ -17613,6 +18385,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew"
           },
           {
@@ -17666,6 +18442,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.CofiniteReal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CollapsedErdosInfinity"
           },
           {
             "kind": "public import",
@@ -17861,6 +18641,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Mysior"
           },
           {
@@ -17905,6 +18689,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.PseudoArc"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PseudoArcEndpoints"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PseudoArcProperties"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Pseudocircle"
           },
           {
@@ -17922,6 +18718,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RationalSequenceCompactification"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.Rationals"
           },
           {
             "kind": "public import",
@@ -17978,6 +18778,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.StoneCechRemainder"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
           },
           {
             "kind": "public import",
@@ -18106,6 +18910,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -18309,6 +19117,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -18385,6 +19201,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -18444,7 +19272,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "7b0f2643e7ebf45c77c89872ea1392ecf96977ffbe6a9f9d8ad168ce52bb0d9c",
+        "body_sha256": "81d8a8c7b01fabea089b097b485386a1c59ad5e054e9f746e16348dcf8cf4aaa",
         "imports": [
           {
             "kind": "public import",
@@ -18516,7 +19344,15 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.AttachedDispersionFan"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireSpace"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -18756,6 +19592,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ModifiedTelophase"
           },
           {
@@ -18849,6 +19689,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.SierpinskiCircle"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
             "kind": "public import",
@@ -18969,6 +19821,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -19128,6 +19984,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -19204,6 +20068,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -19259,7 +20135,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1e65756ca516c08384d2f1e61139582c497cd85a77d0db2c3fe633123d17689b",
+        "body_sha256": "e4a2d7fcedef7f4bb69c48e5fe358bcdc195f3123f130c49bf39e80c9c76c092",
         "imports": [
           {
             "kind": "public import",
@@ -19335,6 +20211,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
           },
           {
@@ -19344,6 +20224,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
           },
           {
             "kind": "public import",
@@ -19567,6 +20451,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.LongCircle"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.LongLine"
           },
           {
@@ -19576,6 +20464,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.MetricFan"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
           },
           {
             "kind": "public import",
@@ -19696,6 +20588,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.SplitOriginHewittCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
           },
           {
             "kind": "public import",
@@ -19835,6 +20731,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
           },
           {
@@ -19904,6 +20804,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.FullNormality"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.FullNormalityTransfers"
           },
           {
             "kind": "public import",
@@ -20011,6 +20915,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -20079,6 +20991,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -20142,7 +21066,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "12f93f5d3045d91db037207fc0296ad7868f2f0012fdf1b404fba6472852e9db",
+        "body_sha256": "cc0003f4a7321be4ff0830946122d07b19920d2422aca010b9704725003302f2",
         "imports": [
           {
             "kind": "public import",
@@ -20218,11 +21142,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
           },
           {
             "kind": "public import",
@@ -20406,6 +21338,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.NestedInterval"
           },
           {
@@ -20511,6 +21447,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.SimpleProducts"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SwingleProfiles"
           },
           {
             "kind": "public import",
@@ -20639,6 +21579,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DeletedRadiusMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -20826,6 +21770,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -20910,6 +21862,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -20961,7 +21925,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "0a05c03c2f5f98fc9f7a159276ab39e865639dfe14bff9ec134f232ba0d75630",
+        "body_sha256": "90a20c8877f96cbfe49a2825b7fcf9a90ea5550b297548e6e27cbb70bdd8d5b7",
         "imports": [
           {
             "kind": "public import",
@@ -21029,6 +21993,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinConnectedSet"
           },
           {
@@ -21038,6 +22006,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BernsteinPlane"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
           },
           {
             "kind": "public import",
@@ -21289,6 +22261,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ModifiedFort"
           },
           {
@@ -21525,6 +22501,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
           },
           {
@@ -21689,6 +22669,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -21773,6 +22761,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -21836,7 +22836,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "911b2373b06805352400ff72039983aad61b6a79942fb9fd818b092d17238251",
+        "body_sha256": "1e4f2e2316f0f71050c006eb1de3da5c83467810401b3340e1494e99af5eaafb",
         "imports": [
           {
             "kind": "public import",
@@ -21901,6 +22901,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireSpace"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -22040,6 +23044,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.ErdosClopen"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.ErdosNonSigmaCompact"
           },
           {
@@ -22049,6 +23057,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ErdosProfile"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ErdosSpace"
           },
           {
             "kind": "public import",
@@ -22232,6 +23244,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.RationalErdosDimension"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Rationals"
           },
           {
@@ -22285,6 +23301,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinStatements"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ScatteredDoubleSolomon"
           },
           {
             "kind": "public import",
@@ -22409,6 +23429,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
           },
           {
             "kind": "public import",
@@ -22596,6 +23620,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -22680,6 +23712,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -22739,7 +23783,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "09ed83ed564722d6c78eb2d74ddf7c41fac54d5ee3c318db6b00cf3bb0a7d0a4",
+        "body_sha256": "66e2899616f7a015ae6232b3f09aea56ddc10608b2c4c8a0ebaf4451c7486583",
         "imports": [
           {
             "kind": "public import",
@@ -22816,6 +23860,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BaireMetricC"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.BaloghSpaces"
           },
           {
             "kind": "public import",
@@ -23171,6 +24219,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.MixedRay"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.NiemytzkiPlane"
           },
           {
@@ -23395,6 +24447,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
           },
           {
@@ -23559,6 +24615,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PortBouquet"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ProdLex"
           },
           {
@@ -23635,6 +24699,18 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.StoneCechConstruction"
           },
           {
@@ -23690,7 +24766,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "018bc54597be29d93437a062a07897b391589242cc2d545ba736066ba132b981",
+        "body_sha256": "86458f45ec148ad49627faaa7738e7bc242fc798a30c16e0de5746704ef52cdf",
         "imports": [
           {
             "kind": "public import",
@@ -23777,7 +24853,7 @@
       "StudyClassification.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "b9a2a00a01db587a0597cd7b8bd20f8660b404bb51d886f75ca5c9790d3081c2",
+        "body_sha256": "6cef7c5fb06cbb151c2fe638e1e5ed218cea343b5e5873e9deb0f571797df27d",
         "imports": [
           {
             "kind": "public import",

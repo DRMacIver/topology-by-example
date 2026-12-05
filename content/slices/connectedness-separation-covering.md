@@ -42,12 +42,12 @@ sparse:
   - recipe: complete-metric-biconnected-space
     axioms:
     - ch
-  - recipe: diamond-scattered-interval-double-quotient
+  - recipe: scattered-plane-two-line-quotient
     axioms:
-    - diamond
-  - recipe: diamond-scattered-interval-quotient
+    - ch
+  - recipe: scattered-plane-line-quotient
     axioms:
-    - diamond
+    - ch
   - recipe: filippov-disk
     axioms:
     - ch
@@ -106,27 +106,27 @@ sparse:
   - recipe: miller-mad-psi-attachment
     axioms:
     - ch
-  - recipe: miller-nyikos-blowup
+  - recipe: metric-port-bouquet-balogh
     axioms:
-    - diamond
-  - recipe: miller-nyikos-cantor-blowup
+    - ch
+  - recipe: metric-port-bouquet-balogh-cube
     axioms:
-    - diamond
-  - recipe: miller-nyikos-corkscrew-blowup
+    - ch
+  - recipe: miller-power-corkscrew-blowup
     axioms:
-    - diamond
-  - recipe: miller-nyikos-deleted-corkscrew-blowup
+    - ch
+  - recipe: miller-power-deleted-corkscrew-blowup
     axioms:
-    - diamond
+    - ch
   - recipe: miller-nyikos-non-urysohn-blowup
     axioms:
     - diamond
   - recipe: miller-nyikos-rational-k-blowup
     axioms:
     - diamond
-  - recipe: miller-nyikos-sorgenfrey-blowup
+  - recipe: miller-power-sorgenfrey-blowup
     axioms:
-    - diamond
+    - ch
   - recipe: miller-nyikos-two-limit-blowup
     axioms:
     - diamond
@@ -184,12 +184,12 @@ sparse:
   - recipe: sum(diamond-scattered-interval-double-quotient, mysior-space)
     axioms:
     - diamond
-  - recipe: sum(diamond-scattered-interval-double-quotient, nyikos-diamond-dowker)
+  - recipe: sum(scattered-plane-two-line-quotient, balogh-dowker)
     axioms:
-    - diamond
-  - recipe: sum(diamond-scattered-interval-double-quotient, omega-one)
+    - ch
+  - recipe: sum(scattered-plane-two-line-quotient, omega-one)
     axioms:
-    - diamond
+    - ch
   - recipe: sum(diamond-scattered-interval-double-quotient, sum(deleted-tychonoff-plank,
       nyikos-diamond-dowker))
     axioms:
@@ -206,12 +206,12 @@ sparse:
   - recipe: sum(diamond-scattered-interval-quotient, deleted-tychonoff-plank)
     axioms:
     - diamond
-  - recipe: sum(diamond-scattered-interval-quotient, nyikos-diamond-dowker)
+  - recipe: sum(scattered-plane-line-quotient, balogh-dowker)
     axioms:
-    - diamond
-  - recipe: sum(diamond-scattered-interval-quotient, omega-one)
+    - ch
+  - recipe: sum(scattered-plane-line-quotient, omega-one)
     axioms:
-    - diamond
+    - ch
   - recipe: sum(diamond-scattered-interval-quotient, sum(tychonoff-plank, nyikos-diamond-dowker))
     axioms:
     - diamond
@@ -469,8 +469,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 1,362 of the 1,467 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 1,362 and 1,467.
+In ZFC, 1,438 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,438 and 1,467.
 
 Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
 metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
@@ -479,40 +479,74 @@ metacompact, whereas the attachment
 [with a power of the natural numbers](../spaces/ultrafilter-attachment-punctured-fan-naturals-power/index.md)
 fails countable metacompactness.
 
-One hundred and five further candidate combinations are realised under additional set-theoretic
+Balogh’s [hereditarily normal Dowker space](../spaces/balogh-dowker/index.md) supplies a
+zero-dimensional scattered example that fails countable metacompactness. Its complete
+[arc space](../spaces/balogh-arc-space/index.md), complete
+[Bernstein space](../spaces/balogh-bernstein-space/index.md), and
+[Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) preserve that failure
+while giving different connectedness properties. The [real line with a lower-ray positive
+half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same covering
+obstruction.
+In the [Solomon space with repeated isolated levels](../spaces/solomon-repeated-isolated-levels/index.md),
+countable metacompactness holds despite the failure of a clopen base. Its
+[double](../spaces/double-solomon-repeated-isolated-levels/index.md) has two points that no
+clopen set separates.
+
+The [local](../spaces/swingle-power-local/index.md) and
+[global](../spaces/swingle-power-global/index.md) refinements of the Swingle graph with a power fibre
+are both biconnected and have no dispersion point. The global refinement is countably metacompact,
+and the local refinement contains a closed copy of the continuum power of the discrete naturals.
+For scattered examples, collapsing [one endpoint fibre](../spaces/stationary-graph-single-quotient/index.md)
+of a stationary graph preserves total separation, while collapsing
+[both fibres to distinct points](../spaces/stationary-graph-double-quotient/index.md)
+produces two points that no clopen set separates. The disjoint sum of either quotient with the
+one-point compactification of the [Thomas plank](../spaces/thomas-plank/index.md) is normal,
+scattered and countably metacompact, and fails hereditary normality. Adding
+[Balogh’s Dowker space](../spaces/balogh-dowker/index.md) to each sum gives the corresponding
+examples that fail countable metacompactness.
+
+Eight biconnected examples without a dispersion point come from attaching a space built from
+countably many punctured Knaster–Kuratowski fans at every vertex of a tree. Each example has a countable set
+of distinguished points carrying a free ultrafilter. Every connected subset with more than
+one point contains an ultrafilter-large subset of those points, so any two such connected
+subsets intersect. The [tree over Balogh’s Dowker space](../spaces/bridge-tree-balogh/index.md)
+is hereditarily normal and fails countable metacompactness.
+
+Twenty-nine further candidate combinations are realised under additional set-theoretic
 assumptions:
 
-- seventy-seven under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from
-  [Nyikos's diamond Dowker space](../spaces/nyikos-diamond-dowker/index.md),
-  [Nyikos's arc space](../spaces/nyikos-arc-space/index.md),
-  [Nyikos's Bernstein space](../spaces/nyikos-bernstein-space/index.md),
-  [the Knaster–Nyikos bouquet](../spaces/knaster-nyikos-bouquet/index.md), the
-  [diamond scattered interval single-fibre](../spaces/diamond-scattered-interval-quotient/index.md)
-  and [double-fibre](../spaces/diamond-scattered-interval-double-quotient/index.md) quotients, and
-  separable-fibre attachments and cone blow-ups of
-  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), together with disjoint
-  sums, binary products, closed-point wedge sums and indiscrete blow-ups formed with ZFC spaces;
+- two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, built from the
+  [Miller attachment of the diamond scattered compactification](../spaces/miller-diamond-compact-attachment/index.md)
+  and the [Miller attachment of the diamond scattered sum](../spaces/miller-diamond-sum-attachment/index.md),
+  separable-fibre attachments of [Miller's biconnected set](../spaces/miller-biconnected-set/index.md);
 - fifteen under [the continuum hypothesis](../axioms/ch.md), built from
-  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), its
-  [K-modification](../spaces/k-modified-miller-biconnected-set/index.md), separable-fibre point
+  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), separable-fibre point
   attachments of Miller's set (including
   [the Miller attachment of the Stone–Čech compactification of the natural numbers](../spaces/miller-stone-cech-naturals-attachment/index.md)
   and [the Miller attachment of Todorčević's strong S-space](../spaces/miller-todorcevic-strong-s-attachment/index.md)),
   [the complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
-  and [Filippov's disk](../spaces/filippov-disk/index.md);
-- thirteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  [Filippov's disk](../spaces/filippov-disk/index.md), and the refined plane with
+  [one line](../spaces/scattered-plane-line-quotient/index.md) or
+  [two lines](../spaces/scattered-plane-two-line-quotient/index.md) collapsed, together with
+  disjoint sums formed with ZFC spaces, among them the
+  [countable ordinals](../spaces/omega-one/index.md) and
+  [Balogh’s Dowker space](../spaces/balogh-dowker/index.md);
+- twelve under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md),
   [the compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
   [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md), together with
-  disjoint sums, binary products, closed-point wedge sums, uniform-height cones and indiscrete
-  blow-ups formed with ZFC spaces.
+  disjoint sums, binary products, uniform-height cones and indiscrete blow-ups formed with ZFC
+  spaces.
+
+Some combinations realised by these conditional constructions also have examples in ZFC.
+A combination with both kinds of example is counted once, among the 1,438 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 1,467 candidate combinations is realised either in ZFC (1,362 combinations) or
-under an explicit set-theoretic assumption beyond ZFC (105 combinations). No candidate combination
-remains unresolved, though removing the additional set-theoretic assumptions for the 105
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,438 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (29 combinations). No candidate combination
+remains unresolved, though removing the additional set-theoretic assumptions for the 29
 conditional combinations — or establishing their independence from ZFC — remains open.
