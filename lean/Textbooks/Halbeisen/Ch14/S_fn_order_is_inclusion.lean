@@ -38,6 +38,22 @@ of ordered pairs, `p ≤ q` in the forcing order holds exactly when the graph of
 graph of `q`. -/
 theorem fnPoset_le_iff_fnGraph_subset {I : Type u} {J : Type v} (p q : FnPoset I J) :
     p ≤ q ↔ fnGraph p ⊆ fnGraph q := by
-  sorry
+  constructor
+  · intro h x hx
+    -- A pair in the graph of `p` is a point where `p` is defined, so `q` agrees with `p` there.
+    have hne : p.1 x.1 ≠ none := by
+      rw [show p.1 x.1 = some x.2 from hx]
+      exact Option.some_ne_none _
+    show q.1 x.1 = some x.2
+    rw [← hx]
+    exact h x.1 hne
+  · intro h i hi
+    -- Choose the value `p` takes at `i`; the corresponding pair lies in the graph of `p`.
+    obtain ⟨j, hj⟩ := Option.ne_none_iff_exists'.mp hi
+    have hmem : (i, j) ∈ fnGraph p := hj
+    have hq : (i, j) ∈ fnGraph q := h hmem
+    show q.1 i = p.1 i
+    rw [hj]
+    exact hq
 
 end Halbeisen

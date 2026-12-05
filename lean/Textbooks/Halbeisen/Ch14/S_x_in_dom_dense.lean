@@ -31,6 +31,35 @@ universe u v
 functions from `I` to `J` whose domain contains `x` are dense in the forcing poset `Fn(I, J)`. -/
 theorem fnPoset_mem_dom_isCofinal {I : Type u} {J : Type v} (hJ : Nonempty J) (x : I) :
     IsCofinal {p : FnPoset I J | x ∈ p.dom} := by
-  sorry
+  classical
+  intro p
+  by_cases hx : x ∈ p.dom
+  · exact ⟨p, hx, le_rfl⟩
+  · obtain ⟨j⟩ := hJ
+    -- Extend `p` at `x` by the value `j`. The new function has the finite domain `insert x (dom p)`.
+    have hfin : {i | (Function.update p.1 x (some j) i).isSome}.Finite := by
+      refine (p.2.insert x).subset ?_
+      intro i hi
+      have hi' : (Function.update p.1 x (some j) i).isSome = true := hi
+      by_cases h : i = x
+      · subst h
+        exact Or.inl rfl
+      · right
+        rw [Function.update_of_ne h] at hi'
+        exact hi'
+    let q : FnPoset I J := ⟨Function.update p.1 x (some j), hfin⟩
+    -- On the domain of `p`, which avoids `x`, `q` agrees with `p`.
+    have hval : ∀ i ∈ p.dom, q.1 i = p.1 i := by
+      intro i hi
+      have hne : i ≠ x := fun h => hx (h ▸ hi)
+      exact Function.update_of_ne hne _ _
+    refine ⟨q, ?_, ?_⟩
+    · show (Function.update p.1 x (some j) x).isSome = true
+      simp
+    · rw [FnPoset.le_iff_dom_subset_and_restrict]
+      refine ⟨fun i hi => ?_, hval⟩
+      show (q.1 i).isSome = true
+      rw [hval i hi]
+      exact hi
 
 end Halbeisen

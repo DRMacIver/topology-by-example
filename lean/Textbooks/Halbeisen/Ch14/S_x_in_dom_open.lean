@@ -27,6 +27,7 @@ universe u v
 whose domain contains `x` form an open subset of the forcing poset `Fn(I, J)`. -/
 theorem fnPoset_mem_dom_isUpperSet {I : Type u} {J : Type v} (x : I) :
     IsUpperSet {p : FnPoset I J | x ∈ p.dom} := by
-  sorry
+  intro p q hpq hp
+  exact ((FnPoset.le_iff_dom_subset_and_restrict p q).1 hpq).1 hp
 
 end Halbeisen

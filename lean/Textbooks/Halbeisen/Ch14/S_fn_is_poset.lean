@@ -12,8 +12,9 @@ This file states the exercise that the poset of finite partial functions `Fn(I, 
 inclusion, is a partially ordered set. The Lean order is the glossary's `FnPoset` order, which the
 book identifies with inclusion of graphs. The glossary's `Preorder` instance supplies reflexivity and
 transitivity, so the claim is stated as the conjunction of those two facts with antisymmetry, and the
-antisymmetry clause carries the content. The book leaves the verification to the reader, so the proof
-is pending (`left_to_reader`). No deferred part of the item is omitted, and no hypothesis is added: the
+antisymmetry clause carries the content. The book leaves the verification to the reader; the proof given here checks
+reflexivity and transitivity from the preorder and proves antisymmetry directly, coordinate by
+coordinate. No deferred part of the item is omitted, and no hypothesis is added: the
 statement holds for arbitrary sets `I` and `J`, including empty ones.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
@@ -30,6 +31,13 @@ theorem fnPoset_partialOrder (I : Type u) (J : Type v) :
     (∀ p : FnPoset I J, p ≤ p) ∧
       (∀ p q r : FnPoset I J, p ≤ q → q ≤ r → p ≤ r) ∧
       (∀ p q : FnPoset I J, p ≤ q → q ≤ p → p = q) := by
-  sorry
+  refine ⟨fun p => le_refl p, fun p q r hpq hqr => le_trans hpq hqr, fun p q hpq hqp => ?_⟩
+  apply Subtype.ext
+  funext i
+  by_cases hq : q.1 i = none
+  · by_cases hi : p.1 i = none
+    · rw [hi, hq]
+    · exact (hpq i hi).symm
+  · exact hqp i hq
 
 end Halbeisen
