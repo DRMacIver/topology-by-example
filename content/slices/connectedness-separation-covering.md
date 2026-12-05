@@ -29,6 +29,8 @@ properties:
 - metrizable
 - completely-metrizable
 - countably-metacompact
+- compact
+- paracompact
 order: 7
 sparse:
   certificate: certificates/connectedness-separation-covering/manifest.json
@@ -46,12 +48,27 @@ sparse:
   - recipe: scattered-plane-line-quotient
     axioms:
     - ch
+  - recipe: filippov-disk
+    axioms:
+    - ch
+  - recipe: indiscrete-loop-blowup(compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
   - recipe: indiscrete-loop-blowup(nyikos-arc-space)
     axioms:
     - diamond
+  - recipe: indiscrete-loop-blowup(sum(compact-suslin-interval, unit-interval))
+    axioms:
+    - binary-souslin-tree
+  - recipe: indiscrete-loop-blowup(uniform-cone(compact-suslin-interval))
+    axioms:
+    - binary-souslin-tree
   - recipe: indiscrete-tail-blowup(nyikos-arc-space)
     axioms:
     - diamond
+  - recipe: indiscrete-tail-blowup(uniform-cone(compact-suslin-interval))
+    axioms:
+    - binary-souslin-tree
   - recipe: indiscrete-tail-blowup(wedge(nyikos-arc-space, closed-long-ray))
     axioms:
     - diamond
@@ -77,9 +94,12 @@ sparse:
   - recipe: miller-deleted-rational-niemytzki-corkscrew-attachment
     axioms:
     - ch
-  - recipe: metric-port-bouquet-ordinal
+  - recipe: miller-diamond-compact-attachment
     axioms:
-    - ch
+    - diamond
+  - recipe: miller-diamond-sum-attachment
+    axioms:
+    - diamond
   - recipe: miller-franklin-power-attachment
     axioms:
     - ch
@@ -119,7 +139,16 @@ sparse:
   - recipe: miller-scott-arens-attachment
     axioms:
     - ch
+  - recipe: miller-stone-cech-naturals-attachment
+    axioms:
+    - ch
+  - recipe: miller-todorcevic-strong-s-attachment
+    axioms:
+    - ch
   - recipe: miller-two-limit-attachment
+    axioms:
+    - ch
+  - recipe: miller-two-limit-mad-psi
     axioms:
     - ch
   - recipe: nyikos-arc-space
@@ -131,6 +160,9 @@ sparse:
   - recipe: nyikos-diamond-dowker
     axioms:
     - diamond
+  - recipe: product(compact-suslin-interval, unit-interval)
+    axioms:
+    - binary-souslin-tree
   - recipe: product(nyikos-arc-space, discrete-naturals)
     axioms:
     - diamond
@@ -140,6 +172,12 @@ sparse:
   - recipe: product(nyikos-bernstein-space, discrete-naturals)
     axioms:
     - diamond
+  - recipe: sum(compact-suslin-interval, compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(compact-suslin-interval, unit-interval)
+    axioms:
+    - binary-souslin-tree
   - recipe: sum(diamond-scattered-interval-double-quotient, deleted-tychonoff-plank)
     axioms:
     - diamond
@@ -192,6 +230,9 @@ sparse:
   - recipe: sum(erdos-space, nyikos-diamond-dowker)
     axioms:
     - diamond
+  - recipe: sum(filippov-disk, unit-interval)
+    axioms:
+    - ch
   - recipe: sum(mysior-plane, nyikos-diamond-dowker)
     axioms:
     - diamond
@@ -223,6 +264,9 @@ sparse:
     axioms:
     - binary-souslin-tree
   - recipe: suslin-cantor-cone
+    axioms:
+    - binary-souslin-tree
+  - recipe: suslin-line
     axioms:
     - binary-souslin-tree
   - recipe: uniform-cone(compact-suslin-interval)
@@ -323,13 +367,16 @@ sparse:
   - recipe: wedge(sierpinski-circle, nyikos-arc-space)
     axioms:
     - diamond
+  - recipe: wedge(suslin-line, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - binary-souslin-tree
 lean:
   module: TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
   correctness: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
   coverage: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.topology_cover
   bounds: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
 ---
-This study considers twenty-eight properties together, organised into five groups:
+This study considers thirty properties together, organised into five groups:
 
 - ten separation properties: [T₀](../properties/t0.md), [T₁](../properties/t1.md),
   [Hausdorff](../properties/t2.md), [Urysohn](../properties/urysohn.md),
@@ -351,13 +398,14 @@ This study considers twenty-eight properties together, organised into five group
   [totally separated](../properties/totally-separated.md),
   [zero-dimensional](../properties/zero-dimensional.md), [scattered](../properties/scattered.md)
   and [discrete](../properties/discrete.md);
-- three metrizability and covering properties: [metrizable](../properties/metrizable.md),
-  [completely metrizable](../properties/completely-metrizable.md) and
-  [countably metacompact](../properties/countably-metacompact.md).
+- five metrizability, compactness and covering properties: [metrizable](../properties/metrizable.md),
+  [completely metrizable](../properties/completely-metrizable.md),
+  [countably metacompact](../properties/countably-metacompact.md),
+  [compact](../properties/compact.md) and [paracompact](../properties/paracompact.md).
 
-Connectedness and disconnectedness can behave very differently even under strong separation or
-covering hypotheses. The study investigates which of the $2^{28} = 268\,435\,456$ combinations
-of these twenty-eight properties occur in a topological space.
+Connectedness and disconnectedness can behave very differently even under strong separation,
+compactness or covering hypotheses. The study investigates which of the
+$2^{30} = 1\,073\,741\,824$ combinations of these thirty properties occur in a topological space.
 
 ## Implications and the candidate cover
 
@@ -371,15 +419,23 @@ and
 [T₁ spaces with a dispersion point are totally path disconnected](../theorems/t1-dispersion-point-implies-totally-path-disconnected.md).
 Local structure also interacts strongly with biconnectedness and disconnectedness:
 [locally connected biconnected spaces are strongly connected](../theorems/biconnected-locally-connected-implies-strongly-connected.md),
-[path connected biconnected spaces are strongly connected](../theorems/biconnected-path-connected-implies-strongly-connected.md)
+[path connected biconnected spaces are strongly connected](../theorems/biconnected-path-connected-implies-strongly-connected.md),
+[locally arc connected biconnected spaces are discrete](../theorems/biconnected-locally-arc-connected-implies-discrete.md)
 and
-[locally arc connected biconnected spaces are discrete](../theorems/biconnected-locally-arc-connected-implies-discrete.md);
+[T₁ locally connected biconnected spaces are hyperconnected](../theorems/t1-locally-connected-biconnected-implies-hyperconnected.md);
 likewise,
 [connected, totally disconnected spaces are discrete](../theorems/connected-totally-disconnected-implies-discrete.md),
 [locally connected, totally disconnected spaces are discrete](../theorems/locally-connected-totally-disconnected-implies-discrete.md)
 and
 [totally path disconnected, locally path connected spaces are discrete](../theorems/totally-path-disconnected-locally-path-connected-implies-discrete.md).
-Metrizability and covering conditions impose further constraints:
+Metrizability, compactness and covering conditions impose further constraints:
+[compact spaces are paracompact](../theorems/compact-implies-paracompact.md),
+[paracompact Hausdorff spaces are normal](../theorems/paracompact-t2-implies-normal.md),
+[paracompact Hausdorff scattered spaces are zero-dimensional](../theorems/paracompact-t2-scattered-implies-zero-dimensional.md),
+[normal paracompact connected scattered spaces are strongly connected](../theorems/normal-paracompact-connected-scattered-implies-strongly-connected.md),
+[compact connected scattered spaces are strongly connected](../theorems/compact-connected-scattered-implies-strongly-connected.md),
+[compact normal biconnected spaces are strongly connected](../theorems/compact-normal-biconnected-implies-strongly-connected.md),
+[paracompact scattered spaces with a dispersion point are compact](../theorems/paracompact-scattered-dispersion-point-implies-compact.md),
 [completely metrizable locally connected spaces are locally path connected](../theorems/completely-metrizable-locally-connected-implies-locally-path-connected.md),
 [scattered metrizable spaces are completely metrizable](../theorems/scattered-metrizable-implies-completely-metrizable.md)
 and [zero-dimensional](../theorems/scattered-metrizable-implies-zero-dimensional.md),
@@ -388,17 +444,17 @@ and every perfectly normal space is countably metacompact, since
 and
 [countably paracompact spaces are countably metacompact](../theorems/countably-paracompact-implies-countably-metacompact.md).
 Since [metrizable spaces are perfectly normal](../theorems/metrizable-implies-perfectly-normal.md),
-every metrizable space is countably metacompact as well.
+every metrizable space is countably metacompact; [metrizable spaces are also paracompact](../theorems/metrizable-implies-paracompact.md).
 
-Together, the implications among these properties rule out 268,434,522 of the 268,435,456
-combinations, leaving a cover of 934 candidate combinations. Every topological space has one of
-these 934 combinations. Belonging to this candidate cover is necessary for a combination to occur,
+Together, the implications among these properties rule out 1,073,740,357 of the 1,073,741,824
+combinations, leaving a cover of 1,467 candidate combinations. Every topological space has one of
+these 1,467 combinations. Belonging to this candidate cover is necessary for a combination to occur,
 but not by itself sufficient: a candidate combination may still be impossible, or may require
 axioms beyond ZFC.
 
 ## Examples and conditional results
 
-Unlike the smaller studies, no single binary operation preserves all twenty-eight properties:
+Unlike the smaller studies, no single binary operation preserves all thirty properties:
 for example, a [disjoint sum](../operators/sum.md) of two nonempty spaces is
 [never connected](../theorems/sum-not-connected.md). The examples below are therefore built from
 individual spaces by several constructions, including [disjoint sums](../operators/sum.md),
@@ -413,26 +469,27 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 926 of the 934 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 926 and 934.
+In ZFC, 1,438 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,438 and 1,467.
 
-Two of these combinations differ only in countable metacompactness. The ultrafilter
-attachment of the punctured Knaster–Kuratowski fan
+Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
+metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
 [with a point](../spaces/ultrafilter-attachment-punctured-fan-point/index.md) is countably
-metacompact. The attachment [with a power of the natural numbers](../spaces/ultrafilter-attachment-punctured-fan-naturals-power/index.md)
+metacompact, whereas the attachment
+[with a power of the natural numbers](../spaces/ultrafilter-attachment-punctured-fan-naturals-power/index.md)
 fails countable metacompactness.
 
 Balogh’s [hereditarily normal Dowker space](../spaces/balogh-dowker/index.md) supplies a
 zero-dimensional scattered example that fails countable metacompactness. Its complete
 [arc space](../spaces/balogh-arc-space/index.md), complete
-[Bernstein space](../spaces/balogh-bernstein-space/index.md), and
-[Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) preserve that failure
-while giving different connectedness properties. The [real line with a lower-ray positive
-half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same covering
-obstruction. The [collapsed Bernstein set](../spaces/collapsed-bernstein-set/index.md) is
-perfectly normal, locally connected and nonmetrizable, with every path constant.
-In the [Solomon space with repeated isolated levels](../spaces/solomon-repeated-isolated-levels/index.md),
-countable metacompactness holds despite the failure of a clopen base. Its
+[Bernstein space](../spaces/balogh-bernstein-space/index.md) and
+[Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) keep that failure
+while being, respectively, arc connected and locally arc connected; connected and locally
+connected with every path constant; and biconnected with a dispersion point. The [real line with a lower-ray positive
+half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same failure.
+
+The [Solomon space with repeated isolated levels](../spaces/solomon-repeated-isolated-levels/index.md)
+is totally separated and countably metacompact but has no base of clopen sets. Its
 [double](../spaces/double-solomon-repeated-isolated-levels/index.md) has two points that no
 clopen set separates.
 
@@ -440,8 +497,8 @@ The [local](../spaces/swingle-power-local/index.md) and
 [global](../spaces/swingle-power-global/index.md) refinements of the Swingle graph with a power fibre
 are both biconnected and have no dispersion point. The global refinement is countably metacompact,
 and the local refinement contains a closed copy of the continuum power of the discrete naturals.
-For scattered examples, collapsing [one endpoint fibre](../spaces/stationary-graph-single-quotient/index.md)
-of a stationary graph preserves total separation, while collapsing
+Among scattered examples, collapsing [one endpoint fibre](../spaces/stationary-graph-single-quotient/index.md)
+of a stationary graph gives a totally separated space, while collapsing
 [both fibres to distinct points](../spaces/stationary-graph-double-quotient/index.md)
 produces two points that no clopen set separates. The disjoint sum of either quotient with the
 one-point compactification of the [Thomas plank](../spaces/thomas-plank/index.md) is normal,
@@ -449,31 +506,50 @@ scattered and countably metacompact, and fails hereditary normality. Adding
 [Balogh’s Dowker space](../spaces/balogh-dowker/index.md) to each sum gives the corresponding
 examples that fail countable metacompactness.
 
-Eleven biconnected examples without a dispersion point come from attaching a space built from
+Eight biconnected examples without a dispersion point come from attaching a space built from
 countably many punctured Knaster–Kuratowski fans at every vertex of a tree. Each example has a countable set
 of distinguished points carrying a free ultrafilter. Every connected subset with more than
 one point contains an ultrafilter-large subset of those points, so any two such connected
-subsets intersect. The [tree over a point](../spaces/bridge-tree-point/index.md) is perfectly
-normal and nonmetrizable. The [tree over Balogh’s Dowker space](../spaces/bridge-tree-balogh/index.md)
+subsets intersect. The [tree over Balogh’s Dowker space](../spaces/bridge-tree-balogh/index.md)
 is hereditarily normal and fails countable metacompactness.
 
-All eight remaining candidate combinations have examples under the [continuum hypothesis](../axioms/ch.md).
-Six are scattered. Collapsing [one line](../spaces/scattered-plane-line-quotient/index.md) or
-[two lines](../spaces/scattered-plane-two-line-quotient/index.md) in a refined plane gives the two
-perfectly normal examples. Adjoining the countable ordinals or Balogh’s Dowker space gives the
-other four. The two metrizable biconnected examples both lack a dispersion point.
-[Miller’s set](../spaces/miller-biconnected-set/index.md) admits no compatible complete metric.
-The [other example](../spaces/complete-metric-biconnected-space/index.md) is completely metrizable.
+Twenty-nine further candidate combinations are realised under additional set-theoretic
+assumptions:
 
-The four combinations realised by the [normal binary Souslin tree](../axioms/binary-souslin-tree.md)
-constructions also have examples in ZFC. A combination with both kinds of example
-is counted once, among the 926 realised in ZFC.
+- two under [the diamond principle](../axioms/diamond.md) $\diamondsuit$, realised by the
+  [Miller attachment of the diamond scattered compactification](../spaces/miller-diamond-compact-attachment/index.md)
+  and the [Miller attachment of the diamond scattered sum](../spaces/miller-diamond-sum-attachment/index.md),
+  both separable-fibre attachments of [Miller's biconnected set](../spaces/miller-biconnected-set/index.md);
+- fifteen under [the continuum hypothesis](../axioms/ch.md), built from
+  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), separable-fibre point
+  attachments of Miller's set (including
+  [the Miller attachment of the Stone–Čech compactification of the natural numbers](../spaces/miller-stone-cech-naturals-attachment/index.md)
+  and [the Miller attachment of Todorčević's strong S-space](../spaces/miller-todorcevic-strong-s-attachment/index.md)),
+  [the complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
+  [Filippov's disk](../spaces/filippov-disk/index.md), and the refined plane with
+  [one line](../spaces/scattered-plane-line-quotient/index.md) or
+  [two lines](../spaces/scattered-plane-two-line-quotient/index.md) collapsed, together with
+  disjoint sums formed with ZFC spaces, among them the
+  [countable ordinals](../spaces/omega-one/index.md) and
+  [Balogh’s Dowker space](../spaces/balogh-dowker/index.md);
+- twelve under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  built from [a nowhere-separable Suslin line](../spaces/suslin-line/index.md),
+  [the compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
+  [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md), together with
+  disjoint sums of these spaces with themselves or with the unit interval, the product of the
+  compact Suslin interval with the unit interval, and uniform-height cones and indiscrete
+  blow-ups.
+
+Some combinations realised by these constructions also have examples in ZFC; each such
+combination is counted once, among the 1,438 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Of the 934 candidate combinations, 926 have examples in ZFC. The other eight have conditional
-examples. For these eight, the classification leaves open whether ZFC settles the existence of
-a witness.
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,438 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (29 combinations). No candidate combination
+is left without an example, but for the 29
+conditional combinations this page gives no example in ZFC and does not establish independence
+from ZFC.
