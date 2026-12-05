@@ -1885,3 +1885,116 @@ def test_constructed_space_displays_inherited_assumptions(tmp_path):
     assert '<dt>Assumes</dt>' in html
     assert 'href="../axioms/ch.html"' in html
     assert check_site(res.out) == []
+
+
+# ----- parallel builds (site/parallel.py): the output does not depend on the number of processes
+
+
+def _output(out: Path) -> dict[str, bytes]:
+    return {p.relative_to(out).as_posix(): p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+
+
+def _excluding_content(tmp_path):
+    """The fixture with body links to excluded items on several pages (some to the same item),
+    and its featured items, some excluded: what rendering records in the exclusions."""
+    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s110/results/toy-lemma.md",))
+    for rel, extra in (("properties/alpha.md", "See [the lemma](../spaces/s110/results/toy-lemma.md)."),
+                       ("properties/beta.md", "See [the lemma](../spaces/s110/results/toy-lemma.md) "
+                                              "and [alpha](alpha.md)."),
+                       ("spaces/s110/alpha.md", "Again [the lemma](results/toy-lemma.md).")):
+        p = content / rel
+        p.write_text(p.read_text() + "\n" + extra + "\n")
+    return content
+
+
+def _check_parallel_matches_serial(tmp_path, drafts, method_check=None):
+    content = _excluding_content(tmp_path)
+    config = SiteConfig(drafts=drafts)
+    serial = build_site(tmp_path / "serial", content, config, with_sources=False, jobs=1, scan_resources=True)
+    assert bool(serial.exclusions.links) != drafts  # the comparison covers what rendering records
+    for jobs in (2, 3):
+        res = build_site(tmp_path / f"jobs{jobs}", content, config, with_sources=False, jobs=jobs,
+                         scan_resources=True)
+        assert _output(res.out) == _output(serial.out)
+        assert list(res.site.pages.items()) == list(serial.site.pages.items())
+        assert dataclasses.asdict(res.exclusions) == dataclasses.asdict(serial.exclusions)
+        assert res.site._current_body == serial.site._current_body
+        assert (res.checked_pages, res.external_resources) == (serial.checked_pages, serial.external_resources)
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_parallel_build_matches_serial(tmp_path, monkeypatch, drafts):
+    """Workers started with ``spawn`` (as in a process with other threads, such as a pytest-xdist
+    worker), which receive the site pickled."""
+    from topology_by_example.site import parallel
+
+    monkeypatch.setattr(parallel, "start_method", lambda: "spawn")
+    _check_parallel_matches_serial(tmp_path, drafts)
+
+
+def test_parallel_build_with_fork_matches_serial(tmp_path):
+    """Workers started with ``fork``, as from the command line: in a fresh single-threaded process
+    (a pytest-xdist worker has another thread, so it would not fork)."""
+    import subprocess
+    import sys
+
+    script = (
+        "import sys; from pathlib import Path\n"
+        f"sys.path.insert(0, {str(Path(__file__).parent)!r})\n"
+        "from topology_by_example.site import parallel\n"
+        "assert parallel.start_method() == 'fork', parallel.start_method()\n"
+        "import test_site\n"
+        "for drafts in (False, True):\n"
+        f"    d = Path({str(tmp_path)!r}) / str(drafts)\n"
+        "    d.mkdir()\n"
+        "    test_site._check_parallel_matches_serial(d, drafts)\n"
+    )
+    if "fork" not in __import__("multiprocessing").get_all_start_methods():
+        pytest.skip("no fork on this platform")
+    subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
+
+
+def test_parallel_build_reports_the_first_error(tmp_path):
+    """A page that fails to render fails a parallel build with the serial build's error."""
+    content = _copy_fixture(tmp_path)
+    for rel in ("properties/alpha.md", "properties/beta.md"):
+        p = content / rel
+        p.write_text(p.read_text() + f"\nSee [nowhere]({rel[11:-3]}-missing.md).\n")
+    errors = []
+    for jobs in (1, 2):
+        with pytest.raises(SiteError) as exc:
+            build_site(tmp_path / f"site{jobs}", content, with_sources=False, jobs=jobs)
+        errors.append(str(exc.value))
+    assert "alpha-missing" in errors[0] and errors[0] == errors[1]
+
+
+def test_parallel_check_matches_serial_check(tmp_path, built):
+    """The check made from the workers' scans (``check_pages``) reports what ``check_site`` does on
+    a broken site, in the same order, with the external-resource scan."""
+    from topology_by_example.site.check import check_pages, scan_text
+
+    out = tmp_path / "site"
+    shutil.copytree(built.out, out)
+    page = out / "properties" / "alpha.html"
+    html = page.read_text(encoding="utf-8").replace(
+        "<main", '<a href="nope.html">x</a><a href="beta.html#no-such-id">y</a><a href="#nowhere">z</a>'
+                 '<img src="https://example.org/x.png"><span id="dup"></span><span id="dup"></span><main', 1)
+    page.write_text(html.replace("\n", "\r\n", 5), encoding="utf-8")
+    scans = {p.relative_to(out).as_posix(): scan_text(p.read_bytes().decode("utf-8"), True)
+             for p in out.rglob("*.html")}
+    problems, resources = check_pages(out, scans, resources=True)
+    assert len(problems) >= 4 and resources
+    assert (problems, resources) == check_site_and_resources(out)
+    assert problems == check_site(out)
+
+
+def test_jobs_default(monkeypatch):
+    from topology_by_example.site import parallel
+
+    monkeypatch.setenv(parallel.JOBS_ENV, "3")
+    assert parallel.default_jobs() == 3
+    monkeypatch.setenv(parallel.JOBS_ENV, "x")
+    with pytest.raises(SiteError):
+        parallel.default_jobs()
+    monkeypatch.delenv(parallel.JOBS_ENV)
+    assert 1 <= parallel.default_jobs() <= parallel.MAX_DEFAULT_JOBS

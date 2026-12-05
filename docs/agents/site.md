@@ -36,7 +36,24 @@ The current seventh study has 454 / 30 / 593 in these categories and ZFC bounds
 Registered sparse certificate modules use bounded Lean presentation: public
 endpoint statements, an anchor/line index for every declaration, and an exact raw
 source download. Internal certificate proofs are not syntax-highlighted into
-HTML. Ordinary modules keep the complete reading view. Browser tests query only
+HTML. Ordinary modules keep the complete reading view, except that (since 2026-12-05,
+superseding "every other module in full") any module whose source is at least
+`lean_pages.COMPACT_MODULE_BYTES` (500 KB: only generated modules, today `ContentCheck`,
+`SliceCheck` and the `SliceCheckConditional*` shards) gets the same bounded page: its
+docstrings, the statements the site links to (`Site._compact_lean_modules`), an index of
+every declaration with its anchor, and the exact source as a download. This took the published
+output from 321 MB to 256 MB and the pages' render-and-parse work by about a sixth;
+`build --full-lean-pages` (`SiteConfig.full_lean_pages`) restores the full pages.
+
+**Parallel build.** `build_site(..., jobs=N)` / `site build --jobs N` renders the pages and
+parses each one for the check in N processes (`site/parallel.py`); the parent merges the pages,
+replays in page order what rendering records in the exclusions, and resolves links across pages
+(`check.check_pages`). Output files, exclusions and check results are the same for every N
+(tested on the fixture; `jobs=1` is the old in-process path). The default is `$TBX_SITE_JOBS`
+if set, else the CPUs, at most 12, for a site of at least 200 pages. Workers are forked when no
+other thread runs (the CLI; the Pages workflow), sharing the computed `Site`; otherwise (a
+pytest-xdist worker has execnet's reader thread) they are spawned and receive the `Site`
+pickled without its renderer and template environment (`Site.__getstate__`). Browser tests query only
 the sparse candidates plus selected outside assignments, never their Boolean cube.
 
 

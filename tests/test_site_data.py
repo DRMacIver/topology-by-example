@@ -16,7 +16,6 @@ from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
-from topology_by_example.site.check import check_site_and_resources
 from topology_by_example.site.hierarchy import implication_of
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
@@ -31,33 +30,27 @@ def content():
 
 
 @pytest.fixture(scope="module")
-def checked_build(tmp_path_factory):
-    """Keep the builder's real link-check result instead of scanning the same output twice, and
-    the external-resource scan of that output, made from the same parse of each page."""
-    checks = []
-    resources = []
-
-    def record_check(out):
-        problems, external = check_site_and_resources(out)
-        checks.append((out, tuple(problems)))
-        resources.append((out, tuple(external)))
-        return problems
-
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(site_build, "check_site", record_check)
-        result = build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True))
-    return result, checks, resources
-
-
-@pytest.fixture(scope="module")
-def built(checked_build):
-    return checked_build[0]
+def built(tmp_path_factory):
+    """The publishing build. The builder checks its links (failing on any problem) and, asked to,
+    scans what its pages load from the same parse of each page."""
+    return build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True),
+                      scan_resources=True)
 
 
 @pytest.fixture(scope="module")
 def drafts_built(tmp_path_factory):
-    """One complete drafts build shared by the rendering and browser-parity checks."""
-    return build_site(tmp_path_factory.mktemp("drafts") / "site", config=SiteConfig(drafts=True))
+    """The drafts build's site, with every page rendered but the Lean library's (which are the same
+    as in the publishing build, where they are rendered and their links checked), each page's HTML
+    checked on its own (well-formed, landmarks, no template syntax). The drafts build is for local
+    review: the publishing build's test checks link integrity across the site.
+    (``(site, {path: scan})``.)"""
+    from topology_by_example.site import parallel
+
+    site = site_build.Site(load_content(CONTENT_DIR), tmp_path_factory.mktemp("drafts") / "site",
+                           SiteConfig(drafts=True), site_build.load_sources())
+    scans = parallel.render_pages(site, parallel.default_jobs(),
+                                  select=lambda path: not path.startswith("lean/") or path == "lean/index.html")
+    return site, scans
 
 
 def space_html(built, sid: str) -> str:
@@ -76,16 +69,16 @@ def space_html(built, sid: str) -> str:
 
 
 @pytest.mark.integration
-def test_links_resolve(built, checked_build):
-    # The builder must actually check this output exactly once, with no problems.
-    assert checked_build[1] == [(built.out, ())]
+def test_links_resolve(built):
+    # The builder checked every page of this output (it fails on any problem).
+    assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
 
 
 @pytest.mark.integration
-def test_self_contained(built, checked_build):
+def test_self_contained(built):
     """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
     (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
-    assert checked_build[2] == [(built.out, ())]
+    assert built.external_resources == ()
 
 
 @pytest.mark.integration
@@ -315,7 +308,7 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
 def test_browser_decision_procedure_matches_decide_on_every_real_study_drafts(drafts_built):
     """The in-browser decide procedure agrees with the package in the drafts build. (Separate from
     the publishing-build test so that the two builds can be made by different test workers.)"""
-    _check_browser_decisions(drafts_built.site)
+    _check_browser_decisions(drafts_built[0])
 
 
 @pytest.mark.integration
@@ -374,7 +367,7 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     for extra in manifest['source_sha256']:
         mod_name = prefix + '.' + Path(extra).stem
         expected.setdefault(mod_name, set())
-    assert {m.name for m in site.lean_modules if m.certificate_mode} == set(expected)
+    assert {m.name for m in site.lean_modules if m.certificate_mode and not m.compact} == set(expected)
     sections = {}
     for name, endpoints in expected.items():
         mod = site.lean_module[name]
@@ -794,12 +787,13 @@ def test_general_theorems_and_conditions_on_pages(built):
 def test_drafts_build(drafts_built, content):
     """A drafts build of the real content has every study and its banner. (Studies in progress are
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
-    res = drafts_built
+    site, scans = drafts_built
+    assert {path: scan.problems for path, scan in scans.items() if scan.problems} == {}
     for sid in content.slices:
-        assert (res.out / "studies" / f"{sid}.html").is_file()
-    assert (res.out / "spaces" / "omega-one.html").is_file()
-    assert "drafts-banner" in (res.out / "index.html").read_text(encoding="utf-8")
-    assert res.site.front_studies[0] == "s1"
+        assert f"studies/{sid}.html" in site.pages
+    assert "spaces/omega-one.html" in site.pages
+    assert all("drafts-banner" in html for html in site.pages.values())
+    assert site.front_studies[0] == "s1"
 
 
 @pytest.mark.integration
@@ -1009,3 +1003,22 @@ def test_product_study_copy(built):
     about = html_lib.unescape(re.sub(r"<[^>]+>", "", (built.out / "about.html").read_text(encoding="utf-8")))
     assert ("built from a few basic examples as their disjoint sum (as their binary product in Connectedness and "
             "disconnectedness)") in " ".join(about.split())
+
+
+@pytest.mark.integration
+def test_large_generated_lean_modules_are_compact(built):
+    """The generated content and study checks get compact pages: the statements the site links to,
+    an index of every declaration (each keeping its anchor) and the exact source as a download."""
+    site = built.site
+    check = site.lean_module["TopologyByExample.Generated.ContentCheck"]
+    assert check.compact and check.endpoints
+    html = (built.out / check.page).read_text(encoding="utf-8")
+    assert "Statements referred to on this site" in html and 'id="declaration-index"' in html
+    assert (built.out / check.raw_page).read_bytes() == (site.repo_root / check.path).read_bytes()
+    # every anchor of the module is still on the page, so links to any declaration resolve
+    assert all(f'id="{d.anchor}"' in html for d in check.decls)
+    # "See it in Lean" from a content page leads to a shown statement
+    page, anchor = next(t for t in site.lean_links.values() if t[0] == check.page)
+    assert any(d.anchor == anchor for d in check.endpoints)
+    assert all(not m.compact for m in site.lean_modules
+               if (site.repo_root / m.path).stat().st_size < site_build.COMPACT_MODULE_BYTES)

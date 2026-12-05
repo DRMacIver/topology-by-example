@@ -35,8 +35,9 @@ derived from them (`docs/agents/design.md`).
   (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`).
 - **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
-  pass with no errors and no warnings (check from a clean build of our library: `rm -rf lean/.lake/build`), and
-  `lake lint` must pass. Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
+  pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
+  the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and `lake lint` must pass.
+  Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
 - **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
@@ -164,7 +165,7 @@ uv run tools/new_space.py <id> --check | --promote             # check a staged 
 uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ --example "the natural numbers"   # a member
 uv run tools/new_space.py <id> --new-family --name "…"         # scaffold a new family in staging/families/<id>/
 uv run python tests/big_fixture.py OUT_DIR                     # synthetic 230 x 44 x 600 tree (with families), for timings
-uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
+uv run python -m topology_by_example.site build [--out DIR] [--strict] [--jobs N]   # the static site (default _site/); Lean-verified results only
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
 (cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
