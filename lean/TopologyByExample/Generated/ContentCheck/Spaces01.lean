@@ -20,12 +20,8 @@ public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Spaces.BingBasicProperties
-public import TopologyByExample.Spaces.BingCardinality
-public import TopologyByExample.Spaces.BingCoverObstructions
-public import TopologyByExample.Spaces.BingExampleG
-public import TopologyByExample.Spaces.BingExtremal
-public import TopologyByExample.Spaces.BingHConnectedSpaces
+public import TopologyByExample.Spaces.BingPart01
+public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
@@ -83,11 +79,6 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -125,9 +116,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealIntervalOperations
 public import TopologyByExample.Theorems.RealLineIllustrations

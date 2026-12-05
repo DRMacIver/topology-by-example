@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.GDelta.MetrizableSpace
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedCrossing
+public import TopologyByExample.Theorems.CompleteBiconnectedPart05
 
 /-!
 # Connected graphs with countably many discontinuities

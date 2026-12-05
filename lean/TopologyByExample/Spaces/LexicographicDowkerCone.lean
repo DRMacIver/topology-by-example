@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Theorems.PathlessConeRegular
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeDowker
-public import TopologyByExample.Spaces.RudinStatements
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.PathlessConeLocal
-public import TopologyByExample.Spaces.RudinCardinalCases
+public import TopologyByExample.Spaces.RudinPart01
 
 /-!
 # The lexicographic cone over Rudin's Dowker space

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.CompleteBiconnectedCarrierTransfer
+public import TopologyByExample.Theorems.CompleteBiconnectedPart02
 public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Topology.Constructions.SumProd
 
