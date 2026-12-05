@@ -215,8 +215,8 @@ This work-in-progress collection considers twenty-six properties together, organ
   [sequentially compact](../properties/sequentially-compact.md) and
   [weakly locally compact](../properties/weakly-locally-compact.md).
 
-Out of the $2^{26} = 67,108,864$ true/false assignments to these twenty-six properties,
-implications between them rule out all but 5,245 candidate combinations.
+Implications among these twenty-six properties restrict every topological space to a cover of
+5,245 candidate combinations.
 
 ## Examples in ZFC and conditional examples
 
