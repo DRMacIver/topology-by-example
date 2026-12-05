@@ -17,6 +17,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
+public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Horn
@@ -1238,6 +1239,7 @@ public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact
+public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths

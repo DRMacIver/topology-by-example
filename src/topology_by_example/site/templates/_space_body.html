@@ -128,7 +128,7 @@
 {% if uses.slices or uses.built or uses.examples %}
 <section aria-labelledby="{{ A('uses-h') }}">
   <{{ h2 }} id="{{ A('uses-h') }}">Where it is used</{{ h2 }}>
-  {% if uses.slices %}<p>One of the basic examples {% for s in uses.slices %}{% if not loop.first %}{{ ", and " if loop.last else ", " }}{% endif %}of the study of {{ site.study_link_lower(s, root) }}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
+  {% if uses.slices %}<p>One of the basic examples in {% for s in uses.slices %}{% if not loop.first %}{{ ", and " if loop.last else ", " }}{% endif %}{{ site.link("slice", s, root) }}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
   {% if uses.built %}<p>Spaces built from it: {% for b in uses.built %}{{ site.link("space", b, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   {% for sid, os in uses.examples %}
   <p>A {{ site.combine_words(sid).part }} of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>

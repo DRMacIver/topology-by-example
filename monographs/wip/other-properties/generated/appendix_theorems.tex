@@ -1,0 +1,62 @@
+% Auto-generated exclusion theorem list
+The 26-property candidate cover uses the full canonical Lean~4 implication library to reduce $2^{26} = 67,108,864$ assignments to 5,245 candidates. The table below lists all 45 unconditional Lean-verified implication theorems stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\'echet--Urysohn, sequential, completely metrizable, and paracompact, and are checked automatically in \texttt{TopologyByExample.Slices.OtherProperties.CandidateCoverage}).
+
+\begingroup\scriptsize
+\begin{longtable}{@{}r p{5.0cm} p{5.8cm} p{2.8cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Implication} & \textbf{Theorem name} & \textbf{ID} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Implication} & \textbf{Theorem name} & \textbf{ID} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $\mathrm{Cmp}$ $\Rightarrow$ $\mathrm{CC}$ & Compact spaces are countably compact & \texttt{compact-implies-countably-compact} \\
+2 & $\mathrm{Cmp}$ $\Rightarrow$ $\sigma\text{-}\mathrm{Cmp}$ & Compact spaces are $\sigma$-compact & \texttt{compact-implies-sigma-compact} \\
+3 & $\mathrm{Cmp}$ $\Rightarrow$ $\mathrm{WLC}$ & Compact spaces are weakly locally compact & \texttt{compact-implies-weakly-locally-compact} \\
+4 & $\mathrm{Cmp}$ $\land$ $T_2$ $\Rightarrow$ $T_4^*$ & Compact Hausdorff spaces are normal & \texttt{compact-t2-implies-normal} \\
+5 & $T_5^*$ $\Rightarrow$ $T_4^*$ & Completely normal spaces are normal & \texttt{completely-normal-implies-normal} \\
+6 & $T_{3\frac{1}{2}}^*$ $\Rightarrow$ $T_3^*$ & Completely regular spaces are regular & \texttt{completely-regular-implies-regular} \\
+7 & $\mathrm{C}$ $\land$ $\mathrm{LP}$ $\Rightarrow$ $\mathrm{P}$ & Connected, locally path connected spaces are path connected & \texttt{connected-locally-path-connected-implies-path-connected} \\
+8 & $\mathrm{CC}$ $\land$ $T_6^*$ $\Rightarrow$ $\mathrm{C}_1$ & Countably compact perfectly normal spaces are first countable & \texttt{countably-compact-perfectly-normal-implies-first-countable} \\
+9 & $\mathrm{C}_1$ $\land$ $T_2$ $\land$ $\mathrm{CC}$ $\Rightarrow$ $T_3^*$ & First countable, countably compact Hausdorff spaces are regular & \texttt{first-countable-t2-countably-compact-implies-regular} \\
+10 & $\mathrm{Lin}$ $\land$ $\mathrm{CC}$ $\Rightarrow$ $\mathrm{Cmp}$ & Countably compact Lindel\"of spaces are compact & \texttt{lindelof-countably-compact-implies-compact} \\
+11 & $\mathrm{Met}$ $\land$ $\mathrm{Lin}$ $\Rightarrow$ $\mathrm{Sep}$ & Lindel\"of metrizable spaces are separable & \texttt{lindelof-metrizable-implies-separable} \\
+12 & $\mathrm{Lin}$ $\land$ $\mathrm{WLC}$ $\Rightarrow$ $\sigma\text{-}\mathrm{Cmp}$ & Weakly locally compact Lindel\"of spaces are $\sigma$-compact & \texttt{lindelof-weakly-locally-compact-implies-sigma-compact} \\
+13 & $\mathrm{LC}$ $\land$ $\mathrm{ZD}$ $\Rightarrow$ $\mathrm{LP}$ & Locally connected, zero-dimensional spaces are locally path connected & \texttt{locally-connected-zero-dimensional-implies-locally-path-connected} \\
+14 & $\mathrm{LC}$ $\land$ $\mathrm{ZD}$ $\Rightarrow$ $T_6^*$ & Locally connected zero-dimensional spaces are perfectly normal & \texttt{locally-connected-zero-dimensional-implies-perfectly-normal} \\
+15 & $\mathrm{LP}$ $\Rightarrow$ $\mathrm{LC}$ & Locally path connected spaces are locally connected & \texttt{locally-path-connected-implies-locally-connected} \\
+16 & $\mathrm{Met}$ $\Rightarrow$ $\mathrm{C}_1$ & Metrizable spaces are first countable & \texttt{metrizable-implies-first-countable} \\
+17 & $\mathrm{Met}$ $\Rightarrow$ $T_6^*$ & Metrizable spaces are perfectly normal & \texttt{metrizable-implies-perfectly-normal} \\
+18 & $\mathrm{Met}$ $\Rightarrow$ $T_3^*$ & Metrizable spaces are regular & \texttt{metrizable-implies-regular} \\
+19 & $\mathrm{Met}$ $\Rightarrow$ $T_2$ & Metrizable spaces are Hausdorff & \texttt{metrizable-implies-t2} \\
+20 & $\mathrm{Met}$ $\land$ $\mathrm{SeqC}$ $\Rightarrow$ $\mathrm{Cmp}$ & Sequentially compact metrizable spaces are compact & \texttt{metrizable-sequentially-compact-implies-compact} \\
+21 & $T_4^*$ $\land$ $T_2$ $\land$ $\sigma\text{-}\mathrm{Cmp}$ $\land$ $\mathrm{TD}$ $\Rightarrow$ $\mathrm{ZD}$ & Normal Hausdorff sigma-compact totally disconnected spaces are zero-dimensional & \texttt{normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional} \\
+22 & $\mathrm{P}$ $\Rightarrow$ $\mathrm{C}$ & Path connected spaces are connected & \texttt{path-connected-implies-connected} \\
+23 & $T_6^*$ $\Rightarrow$ $T_5^*$ & Perfectly normal spaces are completely normal & \texttt{perfectly-normal-implies-completely-normal} \\
+24 & $T_3^*$ $\land$ $\mathrm{Lin}$ $\Rightarrow$ $T_4^*$ & Regular Lindel\"of spaces are normal & \texttt{regular-lindelof-implies-normal} \\
+25 & $T_3^*$ $\land$ $T_2$ $\land$ $\mathrm{C}_2$ $\Rightarrow$ $\mathrm{Met}$ & Regular Hausdorff second countable spaces are metrizable & \texttt{regular-t2-second-countable-implies-metrizable} \\
+26 & $T_3^*$ $\land$ $\mathrm{WLC}$ $\Rightarrow$ $T_{3\frac{1}{2}}^*$ & Regular weakly locally compact spaces are completely regular & \texttt{regular-weakly-locally-compact-implies-completely-regular} \\
+27 & $\mathrm{C}_2$ $\Rightarrow$ $\mathrm{C}_1$ & Second countable spaces are first countable & \texttt{second-countable-implies-first-countable} \\
+28 & $\mathrm{C}_2$ $\Rightarrow$ $\mathrm{Lin}$ & Second countable spaces are Lindel\"of & \texttt{second-countable-implies-lindelof} \\
+29 & $\mathrm{C}_2$ $\Rightarrow$ $\mathrm{Sep}$ & Second countable spaces are separable & \texttt{second-countable-implies-separable} \\
+30 & $\mathrm{Met}$ $\land$ $\mathrm{Sep}$ $\Rightarrow$ $\mathrm{C}_2$ & Separable metrizable spaces are second countable & \texttt{separable-metrizable-implies-second-countable} \\
+31 & $\mathrm{SeqC}$ $\Rightarrow$ $\mathrm{CC}$ & Sequentially compact spaces are countably compact & \texttt{sequentially-compact-implies-countably-compact} \\
+32 & $\sigma\text{-}\mathrm{Cmp}$ $\Rightarrow$ $\mathrm{Lin}$ & $\sigma$-compact spaces are Lindel\"of & \texttt{sigma-compact-implies-lindelof} \\
+33 & $T_0$ $\land$ $T_3^*$ $\Rightarrow$ $T_{2\frac{1}{2}}$ & Regular T$_0$ spaces are Urysohn & \texttt{t0-regular-implies-urysohn} \\
+34 & $T_1$ $\Rightarrow$ $T_0$ & T$_1$ spaces are T$_0$ & \texttt{t1-implies-t0} \\
+35 & $T_2$ $\Rightarrow$ $T_1$ & Hausdorff spaces are T$_1$ & \texttt{t2-implies-t1} \\
+36 & $T_2$ $\land$ $\mathrm{TD}$ $\land$ $\mathrm{WLC}$ $\Rightarrow$ $\mathrm{ZD}$ & Weakly locally compact, totally disconnected Hausdorff spaces are zero-dimensional & \texttt{t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional} \\
+37 & $T_2$ $\land$ $\mathrm{WLC}$ $\Rightarrow$ $T_3^*$ & Weakly locally compact Hausdorff spaces are regular & \texttt{t2-weakly-locally-compact-implies-regular} \\
+38 & $\mathrm{TD}$ $\Rightarrow$ $T_1$ & Totally disconnected spaces are T$_1$ & \texttt{totally-disconnected-implies-t1} \\
+39 & $\mathrm{TS}$ $\Rightarrow$ $T_2$ & Totally separated spaces are Hausdorff & \texttt{totally-separated-implies-t2} \\
+40 & $\mathrm{TS}$ $\Rightarrow$ $\mathrm{TD}$ & Totally separated spaces are totally disconnected & \texttt{totally-separated-implies-totally-disconnected} \\
+41 & $\mathrm{TS}$ $\Rightarrow$ $T_{2\frac{1}{2}}$ & Totally separated spaces are Urysohn & \texttt{totally-separated-implies-urysohn} \\
+42 & $T_{2\frac{1}{2}}$ $\Rightarrow$ $T_2$ & Urysohn spaces are Hausdorff & \texttt{urysohn-implies-t2} \\
+43 & $\mathrm{WLC}$ $\land$ $T_6^*$ $\Rightarrow$ $\mathrm{C}_1$ & Weakly locally compact perfectly normal spaces are first countable & \texttt{weakly-locally-compact-perfectly-normal-implies-first-countable} \\
+44 & $\mathrm{ZD}$ $\Rightarrow$ $T_{3\frac{1}{2}}^*$ & Zero-dimensional spaces are completely regular & \texttt{zero-dimensional-implies-completely-regular} \\
+45 & $\mathrm{ZD}$ $\land$ $T_0$ $\Rightarrow$ $\mathrm{TS}$ & Zero-dimensional T$_0$ spaces are totally separated & \texttt{zero-dimensional-t0-implies-totally-separated} \\
+\end{longtable}
+\endgroup

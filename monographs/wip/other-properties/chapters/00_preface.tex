@@ -1,0 +1,30 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This document is an unnumbered \emph{work-in-progress monograph} in the \emph{Topology by Example} series. It merges the six smaller property collections developed during the early phases of the project---countability and metrizability~(S1), compactness and its variants~(S2), countability with compactness~(S3), connectedness and disconnectedness~(S4), metrizability with normality and compactness~(S5), and separation axioms~(S6)---into a single unified twenty-six-property framework backed by Lean~4 formalisations.
+
+\begin{summarybox}[Scope and Work-in-Progress Status]
+Unlike numbered volumes in the series (such as Volume~1, \emph{Separation, Connectedness, and Covering}), this WIP monograph makes \textbf{no attempt at classification completeness}. Its purpose is threefold:
+\begin{enumerate}
+  \item to consolidate all twenty-six properties of the six earlier smaller collections under one Lean-verified sparse certificate, ensuring that every positive and negative result established in those collections remains live, checked, and searchable;
+  \item to harvest the high-leverage gains obtained by extending Volume~1's operator calculus (closed-point wedges, indiscrete loop and tail blow-ups, uniform-height cones, and product reflections) to the eight countability and compactness properties outside Volume~1;
+  \item to provide an honest map of what is currently verified in $\ZFC$ ($3{,}073$ of $5{,}245$ candidates, $58.6\%$), what is realised under explicit set-theoretic assumptions ($51$ further profiles), and what remains uninvestigated ($2{,}121$ unresolved candidates) as a staging ground for future numbered volumes.
+\end{enumerate}
+\end{summarybox}
+
+\section*{Relationship to Volume~1}
+
+Eighteen of the twenty-six properties treated here already belong to Volume~1's thirty-property classification: all nine separation axioms ($T_0$ through $T_6^*$), all seven connectedness and disconnectedness properties ($\mathrm{C}$, $\mathrm{P}$, $\mathrm{LC}$, $\mathrm{LP}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{ZD}$), together with metrizability ($\mathrm{Met}$) and compactness ($\mathrm{Cmp}$). In particular, the old separation~(S6) and connectedness~(S4) collections are strict subsets of Volume~1.
+
+The remaining eight properties are the classical countability and compactness variants that Volume~1 omits:
+\begin{itemize}
+  \item \textbf{Countability:} first countable ($\mathrm{C}_1$), second countable ($\mathrm{C}_2$), separable ($\mathrm{Sep}$), and Lindel\"of ($\mathrm{Lin}$);
+  \item \textbf{Compactness variants:} $\sigma$-compact ($\sigma\text{-}\mathrm{Cmp}$), countably compact ($\mathrm{CC}$), sequentially compact ($\mathrm{SeqC}$), and weakly locally compact ($\mathrm{WLC}$).
+\end{itemize}
+Combining these eight properties with the eighteen shared properties creates a rich interaction space of $2^{26} = 67{,}108{,}864$ truth assignments, of which our unconditional Lean~4 implication library leaves exactly $5{,}245$ candidate combinations.
+
+\section*{How This Draft Was Built}
+
+Before extending Volume~1's operator machinery to the eight countability and compactness properties, a baseline search over the existing repository spaces and operators realised $1{,}312$ of the $5{,}245$ candidate profiles in $\ZFC$. Proving $34$ exact Lean~4 transfer theorems for closed-point wedges, indiscrete loop and tail blow-ups, uniform-height cones, and finite products (documented in \cref{ch:operators}) raised $\ZFC$ coverage to $3{,}073$ profiles ($+1{,}761$ profiles without introducing a single new base space). Alongside $51$ conditional-only witnesses drawn from existing conditional constructions under $\ST$, $\Diam$, $\mathfrak{b}=\aleph_1$, and $\mathfrak{t}=\aleph_1$, the merged classification recovers $100\%$ of the $\ZFC$ combinations of all six earlier collections under coordinate projection (\cref{tab:wip-projections}).
+
+This WIP monograph is expected to be split apart or restructured into dedicated numbered volumes (for example, a dedicated volume on countability, metrizability, and compactness) rather than graduating mechanically as a single 26-property volume.

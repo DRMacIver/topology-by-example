@@ -1,0 +1,81 @@
+\chapter{The Twenty-Six Properties and Obstruction Theory}
+\label{ch:properties}
+
+This chapter specifies the twenty-six topological properties covered by this WIP monograph, summarises the eight properties not already defined in Volume~1, and outlines the unconditional implication theory that reduces $2^{26} = 67{,}108{,}864$ assignments to $5{,}245$ candidates. Definitions follow our repository's Mathlib-aligned conventions (see Engelking~\cite{engelking}, Willard~\cite{willard}, Steen and Seebach~\cite{steen-seebach-2e}, and $\pi$-Base~\cite{pi-base} for classical background), with separation axioms kept decoupled from regularity, normality, and compactness (so $T_3^*$, $T_{3\frac{1}{2}}^*$, $T_4^*$, $T_5^*$, $T_6^*$ carry no implicit $T_0$ or $T_1$ requirement, and weak local compactness requires a compact neighbourhood at each point without assuming Hausdorffness).
+
+\section{The Four Property Groups}
+
+The twenty-six properties are organised into four groups:
+\begin{enumerate}
+  \item \textbf{Separation (9):} $T_0$, $T_1$, Hausdorff ($T_2$), Urysohn ($T_{2\frac{1}{2}}$), regular ($T_3^*$), completely regular ($T_{3\frac{1}{2}}^*$), normal ($T_4^*$), completely normal ($T_5^*$), and perfectly normal ($T_6^*$).
+  \item \textbf{Connectedness and disconnectedness (7):} connected ($\mathrm{C}$), path connected ($\mathrm{P}$), locally connected ($\mathrm{LC}$), locally path connected ($\mathrm{LP}$), totally disconnected ($\mathrm{TD}$), totally separated ($\mathrm{TS}$), and zero-dimensional ($\mathrm{ZD}$).
+  \item \textbf{Countability and metrizability (5):} first countable ($\mathrm{C}_1$), second countable ($\mathrm{C}_2$), separable ($\mathrm{Sep}$), Lindel\"of ($\mathrm{Lin}$), and metrizable ($\mathrm{Met}$).
+  \item \textbf{Compactness variants (5):} compact ($\mathrm{Cmp}$), $\sigma$-compact ($\sigma\text{-}\mathrm{Cmp}$), countably compact ($\mathrm{CC}$), sequentially compact ($\mathrm{SeqC}$), and weakly locally compact ($\mathrm{WLC}$).
+\end{enumerate}
+
+The eighteen properties in groups~1 and~2 together with $\mathrm{Met}$ and $\mathrm{Cmp}$ are defined in detail in Volume~1 (Chapter~2). For self-containment, we record the exact definitions of the eight remaining properties:
+
+\begin{definition}[Countability properties]
+\label{def:countability}
+A topological space $X$ is:
+\begin{itemize}
+  \item \emph{first countable} ($\mathrm{C}_1$) if every point $x \in X$ has a countable neighbourhood base;
+  \item \emph{second countable} ($\mathrm{C}_2$) if the topology of $X$ admits a countable base;
+  \item \emph{separable} ($\mathrm{Sep}$) if $X$ contains a countable dense subset;
+  \item \emph{Lindel\"of} ($\mathrm{Lin}$) if every open cover of $X$ admits a countable subcover.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Compactness variants]
+\label{def:compactness-variants}
+A topological space $X$ is:
+\begin{itemize}
+  \item \emph{$\sigma$-compact} ($\sigma\text{-}\mathrm{Cmp}$) if $X$ is a countable union of compact subsets;
+  \item \emph{countably compact} ($\mathrm{CC}$) if every countable open cover of $X$ admits a finite subcover;
+  \item \emph{sequentially compact} ($\mathrm{SeqC}$) if every sequence in $X$ has a convergent subsequence;
+  \item \emph{weakly locally compact} ($\mathrm{WLC}$) if every point $x \in X$ has a compact neighbourhood (a compact set $K$ with $x \in \Int(K)$).
+\end{itemize}
+\end{definition}
+
+\section{Single-Property Implications}
+
+\input{generated/hasse_diagram}
+
+\cref{fig:wip-hasse} displays the transitive reduction of the single-property implications among the twenty-six properties (including the cross-group arrows $T_6^* \Rightarrow T_{3\frac{1}{2}}^*$, $\mathrm{ZD} \Rightarrow T_{3\frac{1}{2}}^*$, $\mathrm{TS} \Rightarrow T_{2\frac{1}{2}}$, and $\mathrm{TD} \Rightarrow T_1$). Among the countability and compactness groups, the principal chains are
+\begin{align*}
+  \mathrm{C}_2 &\Longrightarrow \mathrm{C}_1, \mathrm{Sep}, \mathrm{Lin}, &
+  \mathrm{Cmp} &\Longrightarrow \sigma\text{-}\mathrm{Cmp} \Longrightarrow \mathrm{Lin}, \\
+  \mathrm{Cmp} &\Longrightarrow \mathrm{WLC}, &
+  \mathrm{Cmp} &\Longrightarrow \mathrm{CC}, &
+  \mathrm{SeqC} &\Longrightarrow \mathrm{CC},
+\end{align*}
+together with $\mathrm{Met} \Rightarrow \mathrm{C}_1, T_6^*, T_{2\frac{1}{2}}$ (with $\mathrm{Met} \Rightarrow T_{3\frac{1}{2}}^*$ following via $T_6^* \Rightarrow T_{3\frac{1}{2}}^*$). Notice that $\mathrm{Cmp}$ does \emph{not} imply $\mathrm{SeqC}$ (witnessed by $\beta\N$), and $\mathrm{SeqC}$ does \emph{not} imply $\mathrm{Cmp}$ (witnessed by $\omega_1$).
+
+\section{Classical Multi-Hypothesis Obstructions}
+
+Beyond the single-property arrows of \cref{fig:wip-hasse}, the reduction from $67{,}108{,}864$ assignments to $5{,}245$ candidates rests on classical multi-hypothesis theorems of general topology (all proved in Lean~4; see Appendix~\ref{app:theorems} for the complete list of direct 26-property implications). The most influential multi-hypothesis obstructions linking countability, compactness, metrizability, and separation are:
+
+\begin{theorem}[Classical countability--compactness--metrizability obstructions]
+\label{thm:classical-obstructions}
+For every topological space $X$:
+\begin{enumerate}
+  \item \textbf{Urysohn metrization:} $\mathrm{C}_2 \land T_3^* \land T_2 \Rightarrow \mathrm{Met}$ (and since $T_2 \land \mathrm{WLC} \Rightarrow T_3^*$, also $\mathrm{C}_2 \land T_2 \land \mathrm{WLC} \Rightarrow \mathrm{Met}$).
+  \item \textbf{Metric countability equivalence:} $\mathrm{Met} \land \mathrm{Sep} \Rightarrow \mathrm{C}_2$ and $\mathrm{Met} \land \mathrm{Lin} \Rightarrow \mathrm{Sep}$.
+  \item \textbf{Metric compactness equivalence:} $\mathrm{Met} \land \mathrm{SeqC} \Rightarrow \mathrm{Cmp}$ (and combined with item~5 below, $\mathrm{Met} \land \mathrm{CC} \Rightarrow \mathrm{Cmp}$).
+  \item \textbf{Lindel\"of compactness criteria:} $\mathrm{Lin} \land \mathrm{CC} \Rightarrow \mathrm{Cmp}$ and $\mathrm{Lin} \land \mathrm{WLC} \Rightarrow \sigma\text{-}\mathrm{Cmp}$.
+  \item \textbf{Sequential compactness via first countability:} $\mathrm{C}_1 \land \mathrm{CC} \Rightarrow \mathrm{SeqC}$ (proved via the chain $\mathrm{C}_1 \Rightarrow \text{Fr\'echet--Urysohn} \Rightarrow \text{sequential}$ and $\text{sequential} \land \mathrm{CC} \Rightarrow \mathrm{SeqC}$).
+  \item \textbf{Normality from covering or compactness:} $T_3^* \land \mathrm{Lin} \Rightarrow T_4^*$ and $T_2 \land \mathrm{Cmp} \Rightarrow T_4^*$ (and $T_2 \land T_4^* \Rightarrow T_3^*$, via $T_2 \Rightarrow T_1 \Rightarrow R_0$, $T_4^* \land R_0 \Rightarrow T_{3\frac{1}{2}}^*$, and $T_{3\frac{1}{2}}^* \Rightarrow T_3^*$).
+  \item \textbf{Regularity from first countability and countable compactness:} $\mathrm{C}_1 \land \mathrm{CC} \land T_2 \Rightarrow T_3^*$.
+\end{enumerate}
+\end{theorem}
+
+In addition, all separation--connectedness obstructions from Volume~1 apply verbatim to the eighteen shared properties, including $\mathrm{ZD} \land T_0 \Rightarrow \mathrm{TS}$, $\mathrm{ZD} \land \mathrm{C} \Rightarrow \mathrm{Ind}$ (forcing non-$T_0$ whenever $\card{X} \ge 2$), $\mathrm{Cmp} \land \mathrm{Met} \land \mathrm{LC} \Rightarrow \mathrm{LP}$ (since compact metrizable spaces are completely metrizable and Mazurkiewicz--Moore gives local path connectedness), and $\mathrm{Cmp} \land T_2 \land \mathrm{TD} \Rightarrow \mathrm{ZD}$.
+
+\begin{remark}[Comparison with $\pi$-Base]
+\label{rem:pibase-diff}
+Comparing our Lean-verified candidate cover ($5{,}245$ candidates) against the $\pi$-Base theorem database~\cite{pi-base} reveals an asymmetric difference:
+\begin{itemize}
+  \item Our Lean-verified implication theory rules out $671$ combinations that $\pi$-Base's theorem database leaves open: $370$ non-$T_0$ $\mathrm{ZD} \land \mathrm{C}$ combinations (ruled out by $\mathrm{ZD} \land \mathrm{C} \Rightarrow \mathrm{Ind}$), $237$ non-$T_0$ $\mathrm{ZD} \land \neg\mathrm{C} \land \mathrm{LC}$ combinations (ruled out by $\mathrm{LC} \land \mathrm{ZD} \Rightarrow T_6^*$), $32$ non-$T_0$ $\mathrm{CC} \land T_6^* \land \neg\mathrm{C}_1$ combinations, $26$ $T_0 \land \mathrm{TD} \land \sigma\text{-}\mathrm{Cmp} \land T_4^* \land \neg\mathrm{ZD}$ combinations, and $6$ $\mathrm{Met} \land \mathrm{WLC} \land \mathrm{LC} \land \neg\mathrm{LP}$ combinations (two of which are compact).
+  \item Conversely, $\pi$-Base rules out $3$ connected, weakly locally compact, non-$\sigma$-compact metrizable combinations via the classical theorem that every connected locally compact metrizable space is $\sigma$-compact (hence Lindel\"of and second countable). That implication has not yet been formalised in our Lean library, so those $3$ combinations remain among the $6$ unresolved metrizable candidates in this WIP draft.
+\end{itemize}
+\end{remark}

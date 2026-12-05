@@ -503,7 +503,7 @@ def test_sparse_site_and_browser(tmp_path, monkeypatch):
     browser = decide_in_node({'toy': model})['toy']
     for code, answer in browser.items():
         assert answer['kind'] == decide(c, c.slices['toy'], sparse.word(code)).kind
-    html = (result.out / 'studies/toy.html').read_text()
+    html = (result.out / 'monographs/toy.html').read_text()
     assert 'Membership in the candidate cover alone does not show' in html
     assert 'every other combination is realised by' not in html
     huge = dict(model, n=28, answers={'1' * 28: model['answers']['111']})
@@ -515,7 +515,7 @@ def test_unexplained_unknowns_fail_strict_publication(tmp_path, monkeypatch):
     with pytest.raises(SiteError, match='--strict'):
         build_site(tmp_path / 'strict', root, SiteConfig(strict=True), with_sources=False)
     result = build_site(tmp_path / 'draft', root, SiteConfig(drafts=True), with_sources=False)
-    html = (result.out / 'studies/toy.html').read_text()
+    html = (result.out / 'monographs/toy.html').read_text()
     assert 'Its status in the literature has not been established' in html
     assert result.site.decide_model('toy', '../')['answers']['000']['kind'] == 'unresolved'
 
