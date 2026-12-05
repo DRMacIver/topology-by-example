@@ -58,8 +58,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   module of the library, but not under `lake env lean File.lean`, which ignores the lakefile's
   options. The environment linters (`docBlame` for missing docstrings, `simpNF`, ...) are not run
   by `lake build`; run them with `lake lint` (Batteries' `runLinter`, set as the lint driver).
-  Before calling the library warning-free, rebuild it from scratch (`rm -rf .lake/build`, which
-  leaves Mathlib's cache in `.lake/packages/` alone) and run `lake lint`.
+  Check with `lake build --wfail` (an incremental build replays stored warnings, so it fails on
+  old warnings too) and `lake lint`. Rebuild from scratch (`rm -rf .lake/build`, which leaves
+  Mathlib's cache in `.lake/packages/` alone) after changing the toolchain, manifest or lakefile;
+  see `docs/agents/lean.md`.
 
 ## The main result
 

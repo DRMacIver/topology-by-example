@@ -13,11 +13,41 @@ files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/Content
 (every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each formalised slice's
 data against `content/`, the Lean algorithm against Python's `decide` on every row, and the
 correctness and completeness theorems the slice's `lean` field names). It must pass with no errors
-and no warnings. `lake build` applies the syntax linters (line length, headers, style); `lake env
-lean File.lean` does not. Before calling a build warning-free, rebuild our library from scratch
-(`rm -rf lean/.lake/build`; Mathlib's cache is elsewhere and untouched): an incremental build once
-hid header warnings that a clean one showed. `lake lint` runs the environment linters
-(`docBlame`, `simpNF`, ...), which `lake build` does not, and must pass too.
+and no warnings: check with `lake build --wfail`. `lake build` applies the syntax linters (line
+length, headers, style); `lake env lean File.lean` does not. An incremental `lake build --wfail` is
+the normal check: Lake replays the stored messages of every up-to-date module, so an old warning
+fails it as a new one does (verified 2026-12-05, below). Rebuild our library from scratch
+(`rm -rf lean/.lake/build`; Mathlib's cache is elsewhere and untouched) only after changing the
+toolchain, the manifest or the lakefile, or when a build behaves unexpectedly. `lake lint` runs the
+environment linters (`docBlame`, `simpNF`, ...), which `lake build` does not, and must pass too.
+
+**Incremental builds and CI.** Until 2026-12-05 CI rebuilt the library from scratch on every run
+(about 17–20 minutes), because on 2026-11-29 an incremental build hid header warnings that a clean
+one showed. On 2026-12-05 the owner chose a fast feedback loop instead, after these checks on the
+pinned toolchain (Lean v4.37.0-rc1): in a test project using the module system, `lake build --wfail`
+fails on a replayed warning (unused variable, `sorry`, and a header warning from importing a
+deprecated module), whether or not the previous build used `--wfail`, after `touch`ing every source
+and after copying the project to another path; a module that fails to compile keeps no outputs, so
+it is rebuilt (and fails again) next time; a change to a lakefile option invalidates every module.
+On a copy of the real library at another path, with every source touched and the `*.setup.json`
+files deleted, `lake build --no-build --wfail` reports everything up to date. Lake decides by content
+hashes, not times: a comment or proof change rebuilds only its module (dependents read only the
+public `.olean`, which is unchanged); a new public declaration rebuilds every module that imports
+the file, directly or not (691 modules for `Theorems/CountableChainCondition.lean`). The 2026-11-29
+incident was not reproduced. No module reads files at elaboration time, so Lake's traces cover all
+inputs.
+
+CI (`.github/workflows/checks.yml`) therefore caches `lean/.lake/build` (without the per-module
+`*.setup.json` files, which Lake writes as compiler input and does not need again: 0.87 GB, about
+180 MB compressed), keyed on the toolchain, manifest and lakefile, and restores the newest entry for
+the branch, else main's. A run builds only what changed, re-elaborating and kernel-checking every
+changed module and its dependents. Before building, `lake build --no-build Mathlib` confirms that
+every dependency comes prebuilt, so CI never builds Mathlib. A scheduled run every Monday builds
+the library from scratch, as does any run after a toolchain, manifest or lakefile change; to force
+one, run the Checks workflow by hand (Actions > Checks > Run workflow, or
+`gh workflow run checks.yml -f clean=true`). GitHub notifies a failed scheduled run to the user who last
+changed its `cron` line (or created the workflow); GitHub also disables schedules in a public
+repository after 60 days without activity.
 
 Keep the own-library cache during ordinary development and build changed module endpoints.
 A clean build and full lint belong to a completed integration batch with changed Lean
