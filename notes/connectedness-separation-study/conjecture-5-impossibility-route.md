@@ -892,6 +892,94 @@ The certificate argument and the bound have received independent
 mathematical checks. They are informal; neither component incidence nor
 the assignment of a maximal component has been shown Borel.
 
+## 19. A pseudointersection controls one component limit
+
+There is a conditional way to make the closed-hull argument survive a
+countable limit in the ultrafilter alternative of §17. Recall that a free
+ultrafilter U on a countable set is a **P-point** if every sequence
+A_n∈U has a pseudointersection B∈U: the difference B∖A_n is finite for
+every n. This property has not been established for the ultrafilter arising
+from a hypothetical counterexample.
+
+> If the normalized ultrafilter in §17 is a P-point, some nondegenerate
+> connected Polish subspace without a dispersion point, followed by at
+> most one puncture, has a closed discrete countable dispersion set.
+
+The reduction also gives an exact restoration property. In the resulting
+space Z with closed discrete core E and the restricted ultrafilter V,
+
+    (Z∖E) ∪ A is connected without a dispersion point if A∈V,
+    (Z∖E) ∪ A is totally disconnected if A∉V.
+
+The positive restorations here are the whole indicated subspaces, rather
+than merely subspaces with a nondegenerate component. The closed-discrete
+case itself remains unresolved.
+
+Start with the normalized X,D,U of §17. For A∈U let C_A be the unique
+nondegenerate component of (X∖D)∪A, and put F_A=closure_X(C_A). If
+A∖B is finite, then C_A∖(A∖B) is connected, nondegenerate and dense in
+C_A. It lies in the restoration supported on B, so lies in C_B. Therefore
+
+    A ⊂* B  ⇒  F_A ⊂ F_B,       for A,B∈U.
+
+Second countability supplies A_n∈U such that
+
+    ⋂_{A∈U} F_A = ⋂_n F_(A_n).
+
+Choose a U-large pseudointersection B of the A_n. The displayed monotonicity
+makes F_B the least member of the family. In particular, F_A=F_B whenever
+A∈U and A⊂B. The component is closed in its restoration, so
+
+    C_A = F_A ∖ (D∖A).
+
+Set Z=C_B and D'=D∩Z. Section 17 gives D'∈U. For every U-large A⊂D',
+the two preceding identities now give the exact equality
+
+    C_A = (Z∖D') ∪ A.
+
+This proves the positive restoration assertion in Z. Small restorations
+are totally disconnected because they lie in the corresponding small
+restorations of X. Thus the restriction of U to D' has the asserted exact
+property, before any closedness of the core is obtained.
+
+Every countable dispersion set in a nontrivial connected Polish space
+contains a countable closed separator. Indeed, its complement is a dense,
+nontrivial totally disconnected subspace. Choose a nontrivial clopen
+partition of that complement. The intersection of the two ambient
+closures is a closed separator contained in the dispersion set.
+
+Apply this to D' in Z, obtaining S⊂D' closed and countable. Since Z∖S is
+disconnected, exact restoration implies D'∖S∉U, hence S∈U. It follows
+that S disperses Z. Restricting the ultrafilter to S retains exact
+restoration: for A⊂S the corresponding support on D' is
+(D'∖S)∪A, and D'∖S is U-small. Restriction to a large subset also
+preserves the P-point property.
+
+It remains to make this closed countable core discrete. The ultrafilter
+on S has at most one limit in the Hausdorff space Z, and any limit belongs
+to S because S is closed. If it has a limit p, delete p. This preserves
+Polishness, biconnectedness and absence of dispersion points. It also
+preserves exact restoration: positive restorations remain connected
+without dispersion points after the puncture, and negative ones remain
+totally disconnected. The residual ultrafilter has no limit in the
+punctured space. If there was no limit, no puncture is needed.
+
+Use Z,S,U for the resulting objects. For every s∈S choose a relative
+neighborhood N_s in S which is U-small; such a neighborhood exists since
+U does not converge to s. Apply the P-point property to the countable
+family S∖N_s. It gives E∈U with E∩N_s finite for every s. Consequently E
+is locally finite in S and hence closed discrete there. Since S is closed
+in Z, E is closed discrete in Z as well. Being U-large, it is a dispersion
+set. Restriction once more gives the exact restoration property stated
+above.
+
+This argument has received an independent mathematical check and remains
+informal. It does not prove that the ultrafilter is a P-point, rule out
+the resulting closed discrete core, or settle the alternative of two
+disjoint countable cores. Its use of a pseudointersection is what justifies
+the least-hull step; mere pointwise countability of component-separation
+ranks supplies no replacement for that hypothesis.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
