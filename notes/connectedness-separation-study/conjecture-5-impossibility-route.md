@@ -495,6 +495,77 @@ This proof has received two independent mathematical checks. It remains
 informal. The general countable-to-one-map question and the existence of
 such a map on an arbitrary Polish candidate remain unresolved.
 
+## 14. A universal closed perfect dispersion set
+
+The extra real-map hypothesis can be removed if the closed dispersion set
+is allowed to be uncountable. More precisely, after deleting at most two
+points, every hypothetical Polish counterexample has a dense countable
+dispersion set D and a disjoint closed, nowhere dense, perfect, totally
+disconnected dispersion set P. Every nondegenerate connected subset meets
+P uncountably. The resulting space remains Polish, biconnected and without
+a dispersion point.
+
+Start with the countable dispersion set from §2 and enlarge it by a
+countable dense subset. Apply §3, deleting at most one point, so that every
+nondegenerate connected subset meets the residual D infinitely. The residual
+D is still dense and countable.
+
+There is a bounded continuous real function f injective on D. Indeed,
+C_b(X,ℝ), with the supremum norm, is a Banach space. For each distinct pair
+d,e in D, the condition f(d)≠f(e) defines an open dense subset: bounded
+continuous functions separate metric points, and an arbitrarily small
+multiple of a separating function breaks equality. There are only countably
+many pairs, so the Baire theorem supplies f. Compose with a bounded strictly
+increasing function to arrange f(X)⊂(-1,1).
+
+Every fiber of f is totally disconnected. A nondegenerate connected subset
+of a fiber would meet D infinitely, whereas injectivity on D allows at most
+one such point. Thus every nondegenerate connected subset C has a
+nondegenerate interval image f(C). As in §13, biconnectedness and compactness
+give c∈[-1,1] lying in the closure of every one of these intervals.
+
+Choose pairwise disjoint small intervals on each side of c, approaching c,
+and place a nonempty Cantor set in each interval, avoiding the countable
+set f(D). Such Cantor sets can be chosen by the usual nested-interval
+construction avoiding an enumeration of f(D). Let L be their union together
+with c. Arrange that c is the only possible accumulation point of the
+collection of intervals. Then L is compact, perfect and totally disconnected,
+and L∩f(D)⊂{c}. For example, total disconnectedness follows because the
+countably many nowhere dense Cantor blocks and the singleton c contain no
+interval. Blocks outside (-1,1) cause no problem when c is an endpoint.
+
+Every nondegenerate interval whose closure contains c contains an entire
+Cantor block on at least one side. Therefore K=f⁻¹(L) is closed, and every
+nondegenerate connected C meets K uncountably: f(C∩K) contains such a block.
+Also K is totally disconnected, since any connected subset of K has constant
+image in L and then lies in a totally disconnected fiber. Finally K∩D has
+at most one point.
+
+Delete that possible common point from the ambient space, and write X'
+for the result and K',D' for the residual sets. This is the second possible
+puncture. The finite-removal theorem preserves all the candidate hypotheses.
+The set K' is closed and totally disconnected, D' is dense and countable,
+and they are disjoint dispersion sets. Every nondegenerate connected subset
+of X' still meets K' uncountably.
+
+Let P be the set of condensation points of K': those points of K' whose
+every neighborhood meets K' uncountably. This set is closed in X', because
+K' is closed. Its complement in K' is countable: a countable base supplies
+countably many countable intersections covering all non-condensation points.
+It has no isolated points, since an isolated point of P would have a
+neighborhood meeting K' only in that point and the countable remainder.
+Thus P is perfect and totally disconnected. Removing the countable remainder
+from K' leaves every connected trace uncountable, so P is still a dispersion
+set. Disjointness from the dense set D' makes P nowhere dense.
+
+In particular, X'∖P is an open dense totally disconnected Polish subspace
+containing the countable dense dispersion set D'. Passing from K' to P
+changes only the chosen dispersion set; it requires no further ambient
+puncture. This does not make D' closed or P countable, compact or
+zero-dimensional. Those distinctions remain obstacles to an impossibility
+proof. The argument is informal and has received two independent
+mathematical checks.
+
 The universal countable-core extraction, finite-trace and Cantor–Bendixson
 proofs received independent mathematical review. The height argument and
 separator-transversal reduction have also
