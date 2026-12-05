@@ -1458,6 +1458,7 @@ set_option linter.overlappingInstances false
 set_option linter.concreteInstances false
 set_option linter.unusedDecidableInType false
 set_option linter.unusedFintypeInType false
+set_option linter.style.whitespace false
 
 universe u v
 

@@ -35,8 +35,8 @@ coordinator, who either exposes the existing interface or assigns it to one owne
 Workers build their changed module endpoints and run only relevant focused checks. One
 scratch-generated content check covers the complete parcel. The coordinator owns the
 global gates and applies the [change matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget):
-one full pytest for a completed executable/content batch; one clean own-library build
-and lint when Lean inputs changed; inventory/certificate checks only for relevant
+one full pytest for a completed executable/content batch; one incremental own-library `lake build --wfail`
+and lint when Lean inputs changed (a clean build only as `lean.md` says); inventory/certificate checks only for relevant
 mathematical changes. Default pytest already covers content validation, generated-file
 freshness and strict/draft site builds, so do not repeat those standalone checks on the
 same inputs. Preserve Lean caches during development and reuse successful clean evidence
@@ -91,7 +91,7 @@ already integrated space must not remain an apparent unfinished work item.
    declaration, and every sentence of every description backed by a value of the page, a result on the page or a
    linked page, or a classical theorem stated as such with a verified reference.
 8. **Finishing pass:** apply the change matrix above to the frozen integrated inputs.
-   For a mathematical content batch this normally means one clean Lean build and lint,
+   For a mathematical content batch this normally means one `lake build --wfail` and lint (see `lean.md` for when a clean build is still needed),
    plus one default full pytest (including content, generators and strict/draft site).
    Reuse unaffected evidence and fix and rerun affected failures; do not repeat the same checks through other commands.
 9. **Land and continue:** after local verification, push the branch, open a pull request
@@ -156,4 +156,4 @@ contents and proceeds, and the owner gives feedback from the published site.
   `content/property-order.yaml`, `differences.yaml`, `conditions.yaml`) and new general theorems are where
   parallel work collides.
 - **Build contention.** `lake build` in one checkout by several agents is the practical bottleneck; workers build
-  only their own modules, and the integrator does the clean full build.
+  only their own modules, and the integrator does the full build.

@@ -331,6 +331,7 @@ theorem valid : data.Valid prop.{u} := by
 /-- Exactly 122 of the 2048 rows of S5 are consistent. -/
 theorem card_consistent :
     ((Row.all 11).filter fun r ↦ decide (data.Consistent r)).length = 122 := by
+  rw [data.length_filter_consistent]
   decide +kernel
 
 /-! ### The open rows -/
@@ -370,7 +371,9 @@ theorem mem_openRows_iff {r : Row 11} :
   simp [Row.Extends, nyikosCells]
 
 /-- The four open rows are consistent. -/
-theorem openRows_consistent : ∀ r ∈ openRows, data.Consistent r := by decide +kernel
+theorem openRows_consistent : ∀ r ∈ openRows, data.Consistent r := fun r hr ↦
+  of_decide_eq_true <| List.all_eq_true.1
+    (by decide +kernel : openRows.all fun r ↦ decide (data.Consistent r)) r hr
 
 /-- Every consistent row of S5 other than the four open ones is the row of its witness
 expression: the meet of the base rows above it. Checked by kernel evaluation over all 2048
@@ -381,6 +384,7 @@ theorem coversExcept : data.CoversExcept openRows := by decide +kernel
 theorem card_consistent_not_mem :
     ((Row.all 11).filter fun r ↦ decide (data.Consistent r) && !Row.memB openRows r).length =
       118 := by
+  rw [data.length_filter_consistent_not_memB]
   decide +kernel
 
 /-- **The open rows are Nyikos's problem.** Some space realises one of the four open rows if and

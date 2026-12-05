@@ -1,3 +1,4 @@
+import os
 import shutil
 import warnings
 from pathlib import Path
@@ -5,6 +6,12 @@ from pathlib import Path
 import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). In a parallel
+# run the two real builds share the CPUs with the other test workers, and most of those finish
+# early: give each build a third of the CPUs (at least two processes) unless told otherwise.
+if os.environ.get("PYTEST_XDIST_WORKER") and "TBX_SITE_JOBS" not in os.environ:
+    os.environ["TBX_SITE_JOBS"] = str(max(2, (os.cpu_count() or 1) // 3))
 
 
 @pytest.fixture

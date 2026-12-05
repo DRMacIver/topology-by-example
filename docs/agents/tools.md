@@ -185,10 +185,17 @@ script has the engine's usual shape is rewritten as an equivalent term (other fa
 the tactic proof), and the per-command style linters for hand-written source are off;
 the facade proves `witnessRows_realised` by a balanced split on the index instead of
 `fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
-time; the statements are unchanged. The list of style linters switched off is
-`GENERATED_STYLE_LINTERS` in `content_lean.py`; `CandidateCoverage` and
-`Generated/ContentCheck.lean` switch them off too, which saves 13–18% of their CPU time.
-In the other generated files they cost under 10% and stay on.
+time; the statements are unchanged. The rewriting into terms is part of the proof engine
+(`term_mode_declaration` and `SharedProof(term_mode=True)` in `construction_lean.py`), and
+the conditional witness shards `Generated/SliceCheckConditional*` use it too. The list of
+style linters switched off is `GENERATED_STYLE_LINTERS` in `content_lean.py`; every large
+purely generated module switches them off (`CandidateCoverage`, `WitnessCore`, the witness
+shards, `AllWitnessRows`, `Generated/ContentCheck.lean`, `Generated/SliceCheck.lean` and the
+`Generated/SliceCheckConditional*` modules). The list includes Mathlib's whitespace linter
+(`linter.style.whitespace`), the largest single per-command cost in these modules: the owner
+approved switching it off in generated files on 2026-12-05, superseding on that point the
+batch-7 generated-style preflight policy. Linters that catch real defects (`unusedVariables`,
+`deprecated`, ...) are not on the list.
 
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving
@@ -278,10 +285,15 @@ of `test_site_data.py` form two groups (so the two builds run in parallel) and a
 slow tests get groups of their own; the heavy groups start first. (`xdist_group` marks have no
 effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
 
-The full suite includes real-data frontier enumeration and one strict published and
-one draft site build; keep both modes. The real published-site fixture records the
-builder's actual HTML/link check, with the external-resource scan made from the same
-parse, instead of scanning the same output again. The suite
+The full suite includes real-data frontier enumeration, one strict published site build and
+one complete drafts build; keep both modes. Each build checks every page and link (the builder
+fails on any problem; `BuildResult.checked_pages` is the number of pages its check resolved);
+the published build, with `scan_resources=True`, makes the external-resource scan from the same
+parse. (A partial drafts fixture, without the Lean pages, was tried on 2026-12-05 and reverted:
+the drafts Lean pages differ from the published ones, and with the parallel build the complete
+drafts build cost no suite wall time: 90.4 s vs 89.3 s with `-n auto`, 96.2 s vs 97.4 s with
+`-n 4`.) Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
+`tests/conftest.py` sets it, unless set, to a third of the CPUs (at least 2). The suite
 also covers canonical validation, prose lint, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on
