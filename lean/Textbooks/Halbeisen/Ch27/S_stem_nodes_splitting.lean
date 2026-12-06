@@ -27,6 +27,17 @@ extending `s` is a splitting node of `T`. -/
 theorem splitNodes_of_isLaverStem_initSeg {T : Set (List ℕ)} {s : List ℕ} (hT : IsLaverTree T)
     (hs : IsLaverStem T s) {t : List ℕ} (ht : t ∈ T) (hst : InitSeg s t) :
     t ∈ splitNodes hT.1.toTree := by
-  sorry
+  have hinf : (nextSet T t).Infinite := hs.2.2 t ht hst
+  have hnext : treeNext hT.1.toTree t = nextSet T t := by
+    ext n
+    rw [mem_treeNext_iff]
+    rfl
+  have hinj : InjOn (fun n : ℕ => t ++ [n]) (treeNext hT.1.toTree t) := by
+    intro a _ b _ h
+    simpa using h
+  rw [mem_splitNodes_iff_infinite]
+  refine ⟨(hT.1.mem_toTree_iff t).2 ht, ?_⟩
+  rw [treeSucc_eq_image, hnext]
+  exact Set.Infinite.image hinj (hnext ▸ hinf)
 
 end Halbeisen
