@@ -39,6 +39,8 @@ variable {X : Type*}
 /-- The common endpoint of the cone's spines. -/
 def apex : UniformCone X := none
 
+instance : Nonempty (UniformCone X) := ⟨apex⟩
+
 /-- An ordinary point of positive height. -/
 def of (p : X × ConeHeight) : UniformCone X := some p
 

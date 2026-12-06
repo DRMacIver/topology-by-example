@@ -139,7 +139,9 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     data = canonical_certificate(content, properties, ambient=ambient)
     nonempty_rows = sum(1 for row in inventory["rows"] if row.get("verified_witnesses"))
     sharded = nonempty_rows >= WITNESS_SHARD_THRESHOLD
-    candidate_parts = render_complete_parts(content, data, topology=True, minimal_imports=sharded)
+    candidate_parts = render_complete_parts(
+        content, data, topology=True, minimal_imports=sharded, module_visibility=sharded,
+    )
     # The witness renderer adds recipe nodes only after canonical theory extraction.
     if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
@@ -182,7 +184,9 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         for old, new in names.items():
             body = re.sub(r"\b" + old + r"\b", new, body)
         body = re.sub(r"^(\s*)namespace ", r"\1@[expose] public section\n\1namespace ", body, count=1, flags=re.M)
-        imports = tuple(ImportSpec("public " + imp.kind, module_prefix + "." + imp.module
+        explicit_visibility = any(imp.kind.startswith("public ") for imp in section.imports)
+        imports = tuple(ImportSpec(imp.kind if explicit_visibility else "public " + imp.kind,
+                                   module_prefix + "." + imp.module
                                    if imp.module in local_stems else imp.module)
                         for imp in section.imports)
         relocated = SourceParts(section.preamble + "module\n", imports, body)

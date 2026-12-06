@@ -275,21 +275,34 @@ class Theory:
 
 
 
-@dataclass
 class Node:
     """A known space: a content space or an expression built from them by the operators."""
 
-    expr: Expr
-    row: Row
-    depth: int
-    size: int
-    #: the definite values (every property) and established conditions, as one bitmask: what the
-    #: node's constructions depend on
-    bits: int
+    __slots__ = ("expr", "_row", "depth", "size", "bits", "_text", "_row_loader", "_bits_prop")
+
+    def __init__(self, expr: Expr, row: Row | None, depth: int, size: int, bits: int, *,
+                 _row_loader=None, _bits_prop: dict[str, int] | None = None):
+        self.expr = expr
+        self._row = row
+        self.depth = depth
+        self.size = size
+        self.bits = bits
+        self._text: str | None = None
+        self._row_loader = _row_loader
+        self._bits_prop = _bits_prop
+
+    @property
+    def row(self) -> Row | None:
+        if self._row is None and self._row_loader is not None:
+            self._row = self._row_loader()
+            self._row_loader = None
+        return self._row
 
     @property
     def text(self) -> str:
-        return expr_str(self.expr)
+        if self._text is None:
+            self._text = expr_str(self.expr)
+        return self._text
 
 
 def _expr_size(e: Expr) -> int:
@@ -328,6 +341,10 @@ def _apply(c: Content, op: str, args: Sequence[Node], axioms: tuple[str, ...]) -
     return _combine(expr_str(e), {}, renamed, op, c, axioms)
 
 
+_MISSING = object()
+_EMPTY_FS: frozenset[str] = frozenset()
+
+
 class _CandidateEvaluator:
     """Cheap exact candidate states before building their display derivations.
 
@@ -343,20 +360,46 @@ class _CandidateEvaluator:
         self.mask = (1 << self.width) - 1
         self.implications = c.implications(axioms) + induced_implications(c, axioms)
         self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
-        self.programs: dict[tuple, tuple[list[int], list[list[int]], list[int]] | None] = {}
+        self.programs: dict[tuple, tuple | None] = {}
+        self._cond_snap: dict | None = None
+        self._op_conds: dict[str, tuple[tuple[str, str], ...] | None] = {}
+
+    def _cond_rules(self, op: str) -> tuple[tuple[str, str], ...] | None:
+        if self._cond_snap != CONDITION_TRANSFERS:
+            self._cond_snap = dict(CONDITION_TRANSFERS)
+            self._op_conds.clear()
+        if op not in self._op_conds:
+            rules = []
+            for (cid, operator), rule in CONDITION_TRANSFERS.items():
+                if operator != op:
+                    continue
+                if rule not in {"all", "any", "always"}:
+                    self._op_conds[op] = None
+                    return None
+                rules.append((cid, rule))
+            self._op_conds[op] = tuple(rules)
+        return self._op_conds[op]
 
     def _input(self, node: Node) -> tuple[int, frozenset[str]] | None:
-        if node.expr not in self.inputs:
-            conditions = established_conditions(self.c, node.row.subject)
-            supported = all(_good(d.status, self.min_status) for d in node.row.derivations.values())
+        hit = self.inputs.get(node.expr, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        if node._row is None and node._bits_prop is self.bits.prop:
+            state = node.bits & self.mask
+            conds = frozenset(cid for cid, pos in self.bits.cond.items() if node.bits >> pos & 1)
+            res: tuple[int, frozenset[str]] | None = (state, conds)
+        else:
+            row = node.row
+            conditions = established_conditions(self.c, row.subject)
+            supported = all(_good(d.status, self.min_status) for d in row.derivations.values())
             supported &= all(_good(st, self.min_status) for st in conditions.values())
             state = sum(1 << (2 * self.bits.prop[p] + (not d.value))
-                        for p, d in node.row.derivations.items() if p in self.bits.prop)
-            self.inputs[node.expr] = (state, frozenset(conditions)) if supported else None
-        return self.inputs[node.expr]
+                        for p, d in row.derivations.items() if p in self.bits.prop)
+            res = (state, frozenset(conditions)) if supported else None
+        self.inputs[node.expr] = res
+        return res
 
-    def _program(self, op: str, conditions: tuple[frozenset[str], ...]) -> (
-            tuple[list[int], list[list[int]], list[int]] | None):
+    def _program(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
         """The clauses (bitsets), the clauses each literal occurs in, and the clauses that can act
         before the constructed space has any value: those about an argument, and unit clauses.
         (A clause only about the constructed space with two literals or more acts only after one
@@ -388,57 +431,227 @@ class _CandidateEvaluator:
                     self.programs[key] = None
                     return None
                 clauses.append(sum(1 << i for i in indices))
-        watchers: list[list[int]] = [[] for _ in range(len(conditions) * self.width)]
-        for j, clause in enumerate(clauses):
+        unit_known = 0
+        bin_adj: list[int] = [0] * (len(conditions) * self.width)
+        long_clauses_list: list[int] = []
+        seen_long: set[int] = set()
+        for clause in clauses:
+            if not clause:
+                self.programs[key] = None
+                return None
+            rem = clause & (clause - 1)
+            if not rem:
+                unit_known |= clause
+            elif not (rem & (rem - 1)):
+                a = (clause & -clause).bit_length() - 1
+                b = rem.bit_length() - 1
+                bin_adj[a ^ 1] |= 1 << b
+                bin_adj[b ^ 1] |= 1 << a
+            elif clause not in seen_long:
+                seen_long.add(clause)
+                long_clauses_list.append(clause)
+        n_lits = len(conditions) * self.width
+        bin_closure = [1 << lit for lit in range(n_lits)]
+        for lit in range(n_lits):
+            adj = bin_adj[lit]
+            if not adj:
+                continue
+            closed = (1 << lit) | adj
+            todo = adj
+            while todo:
+                low = todo & -todo
+                todo ^= low
+                nxt = bin_adj[low.bit_length() - 1] & ~closed
+                if nxt:
+                    closed |= nxt
+                    todo |= nxt
+            bin_closure[lit] = closed
+        long_clauses = tuple(long_clauses_list)
+        # Bitmask of long clauses containing each literal: knowing `lit` satisfies them,
+        # falsifying `lit` (i.e. knowing `lit ^ 1`) wakes them.
+        lit_clauses = [0] * n_lits
+        for j, clause in enumerate(long_clauses):
+            cbit = 1 << j
             todo = clause
             while todo:
                 bit = todo & -todo
-                watchers[bit.bit_length() - 1].append(j)
+                lit_clauses[bit.bit_length() - 1] |= cbit
                 todo ^= bit
-        initial = [j for j, clause in enumerate(clauses) if clause >> self.width or clause & (clause - 1) == 0]
-        self.programs[key] = clauses, watchers, initial
-        return clauses, watchers, initial
+        sat_closure = [0] * n_lits
+        wake_closure = [0] * n_lits
+        for lit in range(n_lits):
+            s_mask = 0
+            w_mask = 0
+            todo = bin_closure[lit]
+            while todo:
+                low = todo & -todo
+                idx = low.bit_length() - 1
+                s_mask |= lit_clauses[idx]
+                w_mask |= lit_clauses[idx ^ 1]
+                todo ^= low
+            sat_closure[lit] = s_mask
+            wake_closure[lit] = w_mask
+        unit_closed = unit_known
+        unit_sat = 0
+        unit_wake = 0
+        todo = unit_known
+        while todo:
+            low = todo & -todo
+            idx = low.bit_length() - 1
+            unit_closed |= bin_closure[idx]
+            unit_sat |= sat_closure[idx]
+            unit_wake |= wake_closure[idx]
+            todo ^= low
+        positives = ((1 << n_lits) - 1) // 3
+        pos_shifted = positives << 1
+        cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+        prog = (
+            unit_closed, unit_sat, unit_wake,
+            tuple(bin_closure), tuple(sat_closure), tuple(wake_closure),
+            long_clauses, positives, pos_shifted, cond_mask,
+            {},  # (role_idx, arg_bits) -> (closed_known, sat_mask, wake_mask)
+        )
+        self.programs[key] = prog
+        return prog
 
     def apply(self, op: str, args: Sequence[Node]) -> int | None:
-        inputs = [self._input(a) for a in args]
-        if any(x is None for x in inputs):
+        if len(args) == 2:
+            in0 = self._input(args[0])
+            if in0 is None:
+                return None
+            in1 = self._input(args[1])
+            if in1 is None:
+                return None
+            arg_conditions = (in0[1], in1[1])
+        elif len(args) == 1:
+            in0 = self._input(args[0])
+            if in0 is None:
+                return None
+            in1 = None
+            arg_conditions = (in0[1],)
+        else:
+            inputs = [self._input(a) for a in args]
+            if any(x is None for x in inputs):
+                return None
+            arg_conditions = tuple(x[1] for x in inputs)
+        rules = self._cond_rules(op)
+        if rules is None:
             return None
-        arg_conditions = tuple(x[1] for x in inputs)
-        if any(operator == op and rule not in {"all", "any", "always"}
-               for (_cid, operator), rule in CONDITION_TRANSFERS.items()):
-            return None
-        conditions = frozenset(cid for (cid, operator), rule in CONDITION_TRANSFERS.items()
-                               if operator == op and
-                               (rule == "always" or
-                                (all(cid in cs for cs in arg_conditions) if rule == "all"
-                                 else any(cid in cs for cs in arg_conditions))))
+        if not rules:
+            conditions: frozenset[str] = _EMPTY_FS
+        else:
+            conditions = frozenset(
+                cid for cid, rule in rules
+                if rule == "always" or (
+                    all(cid in cs for cs in arg_conditions) if rule == "all"
+                    else any(cid in cs for cs in arg_conditions)
+                )
+            )
         program = self._program(op, (conditions,) + arg_conditions)
         if program is None:
             return None
-        clauses, watchers, initial = program
-        known = sum(x[0] << (i * self.width) for i, x in enumerate(inputs, start=1))
+        (
+            unit_closed, unit_sat, unit_wake,
+            bin_closure, sat_closure, wake_closure,
+            long_clauses, positives, pos_shifted, cond_mask,
+            arg_cache,
+        ) = program
+        w = self.width
+        known = unit_closed
+        satisfied = unit_sat
+        pending = unit_wake
+        if len(args) == 2:
+            k0 = (1, in0[0])
+            c0 = arg_cache.get(k0)
+            if c0 is None:
+                ck = 0
+                cs = 0
+                cw = 0
+                todo = in0[0] << w
+                while todo:
+                    low = todo & -todo
+                    idx = low.bit_length() - 1
+                    ck |= bin_closure[idx]
+                    cs |= sat_closure[idx]
+                    cw |= wake_closure[idx]
+                    todo ^= low
+                c0 = (ck, cs, cw)
+                arg_cache[k0] = c0
+            k1 = (2, in1[0])
+            c1 = arg_cache.get(k1)
+            if c1 is None:
+                ck = 0
+                cs = 0
+                cw = 0
+                todo = in1[0] << (w + w)
+                while todo:
+                    low = todo & -todo
+                    idx = low.bit_length() - 1
+                    ck |= bin_closure[idx]
+                    cs |= sat_closure[idx]
+                    cw |= wake_closure[idx]
+                    todo ^= low
+                c1 = (ck, cs, cw)
+                arg_cache[k1] = c1
+            known |= c0[0] | c1[0]
+            satisfied |= c0[1] | c1[1]
+            pending |= c0[2] | c1[2]
+        elif len(args) == 1:
+            k0 = (1, in0[0])
+            c0 = arg_cache.get(k0)
+            if c0 is None:
+                ck = 0
+                cs = 0
+                cw = 0
+                todo = in0[0] << w
+                while todo:
+                    low = todo & -todo
+                    idx = low.bit_length() - 1
+                    ck |= bin_closure[idx]
+                    cs |= sat_closure[idx]
+                    cw |= wake_closure[idx]
+                    todo ^= low
+                c0 = (ck, cs, cw)
+                arg_cache[k0] = c0
+            known |= c0[0]
+            satisfied |= c0[1]
+            pending |= c0[2]
+        else:
+            for i, x in enumerate(inputs, start=1):
+                todo = x[0] << (i * w)
+                while todo:
+                    low = todo & -todo
+                    idx = low.bit_length() - 1
+                    known |= bin_closure[idx]
+                    satisfied |= sat_closure[idx]
+                    pending |= wake_closure[idx]
+                    todo ^= low
         # Each even bit is a positive literal, and the adjacent odd bit its negation.
-        positives = ((1 << ((len(args) + 1) * self.width)) - 1) // 3
-        falsified = ((known & positives) << 1) | ((known & (positives << 1)) >> 1)
-        pending = list(initial)
+        falsified = ((known & positives) << 1) | ((known & pos_shifted) >> 1)
+        if known & falsified:
+            return None  # preserve the reference evaluator's contradiction diagnostics
+        pending &= ~satisfied
         while pending:
-            clause = clauses[pending.pop()]
-            if clause & known:
-                continue
+            low = pending & -pending
+            pending ^= low
+            clause = long_clauses[low.bit_length() - 1]
             missing = clause & ~falsified
             if not missing:
-                return None  # preserve the reference evaluator's contradiction diagnostics
+                return None
             if missing & (missing - 1):
                 continue
-            known |= missing
-            opposite = (missing.bit_length() - 1) ^ 1
-            falsified |= 1 << opposite
-            pending.extend(watchers[opposite])
-        out = known & self.mask
-        for cid in conditions:
-            if cid in self.bits.cond:
-                out |= 1 << self.bits.cond[cid]
-        return out
+            idx = missing.bit_length() - 1
+            added = bin_closure[idx]
+            new_bits = added & ~known
+            if not new_bits:
+                continue
+            known |= new_bits
+            falsified |= ((new_bits & positives) << 1) | ((new_bits & pos_shifted) >> 1)
+            if known & falsified:
+                return None
+            satisfied |= sat_closure[idx]
+            pending = (pending | wake_closure[idx]) & ~satisfied
+        return (known & self.mask) | cond_mask
 
 
 def symmetric_operator(c: Content, op: str, axioms: Iterable[str] = ()) -> bool:
@@ -536,6 +749,42 @@ def _ordered_candidates(ops, sym, frontier: Sequence[Node], older: Sequence[Node
     by expression size then rendered text. Each binary stream fixes one argument;
     its other argument is sorted with the delimiter that follows it in the text.
     """
+    # Fast exact path for uniform size-1 frontiers whose identifiers contain no delimiter
+    # characters (e.g. canonical space ids at depth 1): every unary expression has size 2 and
+    # every binary expression has size 3, and ASCII '(' < ')' < ',' < '-' < '0' < 'a', so nested
+    # loops over pre-sorted operators and operands yield the exact order without heapq.merge.
+    if (not older and frontier
+            and all(n.size == 1 and all(ch > "," for ch in n.text) for n in frontier)
+            and all(all(ch > "," for ch in o.id) for o in ops)):
+        unary_ops = sorted((o for o in ops if o.arity == 1), key=lambda o: o.id + "(")
+        binary_ops = sorted((o for o in ops if o.arity == 2), key=lambda o: o.id + "(")
+        right_order = sorted(enumerate(frontier), key=lambda x: x[1].text + ")")
+        left_order = sorted(enumerate(frontier), key=lambda x: x[1].text + ", ")
+        n_f = len(frontier)
+        count = (
+            len(unary_ops) * n_f
+            + sum(n_f * (n_f + 1) // 2 if sym[o.id] else n_f * n_f for o in binary_ops)
+        )
+
+        def fast_stream():
+            for o in unary_ops:
+                oid = o.id
+                for _, a in right_order:
+                    yield oid, (a,)
+            for o in binary_ops:
+                oid = o.id
+                if sym[oid]:
+                    for i, a in left_order:
+                        for j, b in right_order:
+                            if j >= i:
+                                yield oid, (a, b)
+                else:
+                    for _, a in left_order:
+                        for _, b in right_order:
+                            yield oid, (a, b)
+
+        return fast_stream(), count
+
     def key(candidate):
         op, args = candidate
         return (1 + sum(a.size for a in args), expr_str((op, tuple(a.expr for a in args))))
@@ -591,20 +840,17 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     bits = _Bits(c)
     candidates = _CandidateEvaluator(c, axioms, min_status, bits)
     kept: dict[int, Node] = {}  # bits -> node (undominated)
-    #: for each bit position, the kept nodes with that bit: their bits -> ~bits (a node refining b
-    #: has every bit of b, so it is among those of any one bit of b)
-    with_bit: dict[int, dict[int, int]] = {}
+    #: Transposed bitmask index over kept nodes: slot `i` has bit `1 << i` in `alive` and in
+    #: `has_bit[j]` for every bit `j` present in `kept_bits_by_slot[i]`. Both refinement checks
+    #: (`admissible`) and subsumption scans (`add`) reduce to C-speed bitwise ops on Python ints.
+    total_bits = 2 * len(bits.prop) + len(bits.cond)
+    kept_bits_by_slot: list[int] = []
+    has_bit: list[int] = [0] * total_bits
+    alive = 0
+    all_seen_bits = 0
     retired: list[Node] = []  # kept for a while, then dominated by a later (larger) construction
     contradictions: list[str] = []
     dominated = 0
-
-    def bit_positions(b: int) -> list[int]:
-        out = []
-        while b:
-            low = b & -b
-            out.append(low.bit_length() - 1)
-            b ^= low
-        return out
 
     def admissible(b: int) -> bool:
         nonlocal dominated
@@ -612,32 +858,55 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
             return False
         # b & ~k == 0 for some known k: refined by a known space
         if b:
-            fewest = None
-            for i in bit_positions(b):
-                nodes = with_bit.get(i)
-                if not nodes:
-                    return True  # no known space has this bit of b
-                if fewest is None or len(nodes) < len(fewest):
-                    fewest = nodes
-            refined = not all(map(b.__and__, fewest.values()))
+            if b & ~all_seen_bits:
+                return True
+            cand = alive
+            rem = b
+            while rem and cand:
+                low = rem & -rem
+                cand &= has_bit[low.bit_length() - 1]
+                rem ^= low
+            refined = bool(cand)
         else:
-            refined = bool(kept)
+            refined = bool(alive)
         if refined:
             dominated += 1
             return False
         return True
 
     def add(n: Node) -> None:
-        nonlocal dominated
-        complement = ~n.bits
-        for k in list(compress(kept, map(operator.not_, map(complement.__and__, kept)))):
-            retired.append(kept.pop(k))
-            for i in bit_positions(k):
-                del with_bit[i][k]
-            dominated += 1
-        kept[n.bits] = n
-        for i in bit_positions(n.bits):
-            with_bit.setdefault(i, {})[n.bits] = ~n.bits
+        nonlocal dominated, all_seen_bits, alive
+        nb = n.bits
+        sub = alive
+        rem = all_seen_bits & ~nb
+        while rem and sub:
+            low = rem & -rem
+            sub -= sub & has_bit[low.bit_length() - 1]
+            rem ^= low
+        if sub:
+            alive ^= sub
+            while sub:
+                sbit = sub & -sub
+                k = kept_bits_by_slot[sbit.bit_length() - 1]
+                retired.append(kept.pop(k))
+                rem = k
+                while rem:
+                    low = rem & -rem
+                    has_bit[low.bit_length() - 1] ^= sbit
+                    rem ^= low
+                dominated += 1
+                sub ^= sbit
+        slot = len(kept_bits_by_slot)
+        kept_bits_by_slot.append(nb)
+        sbit = 1 << slot
+        kept[nb] = n
+        alive |= sbit
+        all_seen_bits |= nb
+        rem = nb
+        while rem:
+            low = rem & -rem
+            has_bit[low.bit_length() - 1] |= sbit
+            rem ^= low
 
     level0 = []
     for sid, sp in c.spaces.items():
@@ -698,19 +967,26 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
                     candidate_bits = pre[i] if pre is not None else candidates.apply(op, args)
                     if candidate_bits is not None and not admissible(candidate_bits):
                         continue
-                    row = _apply(c, op, args, axioms)
-                    if row.contradictions:
-                        contradictions += [f"{row.subject}: {m}" for m in row.contradictions]
-                        continue
-                    n = Node(e, row, depth, 1 + sum(a.size for a in args), bits.of(c, row.subject, row, min_status))
-                    if pre is not None:
-                        if n.bits != pre[i]:
-                            raise RuntimeError(f"worker and main process disagree on {row.subject}")
-                    elif candidate_bits is not None:
-                        if n.bits != candidate_bits:
-                            raise RuntimeError(f"candidate and full evaluation disagree on {row.subject}")
-                    elif not admissible(n.bits):
-                        continue
+                    if pre is None and candidate_bits is not None:
+                        # Exact bitset evaluation succeeded without fallback: defer full derivation
+                        # construction until `.row` is actually requested.
+                        n = Node(
+                            e, None, depth, 1 + sum(a.size for a in args), candidate_bits,
+                            _row_loader=lambda _op=op, _args=args: _apply(c, _op, _args, axioms),
+                            _bits_prop=bits.prop,
+                        )
+                    else:
+                        row = _apply(c, op, args, axioms)
+                        if row.contradictions:
+                            contradictions += [f"{row.subject}: {m}" for m in row.contradictions]
+                            continue
+                        n = Node(e, row, depth, 1 + sum(a.size for a in args),
+                                 bits.of(c, row.subject, row, min_status), _bits_prop=bits.prop)
+                        if pre is not None:
+                            if n.bits != pre[i]:
+                                raise RuntimeError(f"worker and main process disagree on {row.subject}")
+                        elif not admissible(n.bits):
+                            continue
                     add(n)
                     added += 1
                     if len(kept) >= max_nodes:
@@ -757,15 +1033,33 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
     """The distinct rows of the nodes over ``props``, each with a smallest node having it, smallest
     first (so that the first row witnessing a combination has a smallest known expression)."""
     best: dict[tuple[int, int], Node] = {}
+    prop_shifts: list[tuple[int, int, int]] | None = None
+    cached_map: dict[str, int] | None = None
     for n in nodes:
-        pos = neg = 0
-        for i, p in enumerate(props):
-            d = n.row.derivations.get(p)
-            if d is not None and _good(d.status, min_status):
-                if d.value:
-                    pos |= 1 << i
-                else:
-                    neg |= 1 << i
+        if n._row is None and n._bits_prop is not None:
+            if n._bits_prop is not cached_map:
+                cached_map = n._bits_prop
+                prop_shifts = [(i, 2 * cached_map[p], 1 << i) for i, p in enumerate(props) if p in cached_map]
+            b = n.bits
+            pos = neg = 0
+            for _, bit_i, out_bit in prop_shifts:
+                v = (b >> bit_i) & 3
+                if v == 1:
+                    pos |= out_bit
+                elif v == 2:
+                    neg |= out_bit
+                elif v == 3:
+                    pos |= out_bit
+                    neg |= out_bit
+        else:
+            pos = neg = 0
+            for i, p in enumerate(props):
+                d = n.row.derivations.get(p)
+                if d is not None and _good(d.status, min_status):
+                    if d.value:
+                        pos |= 1 << i
+                    else:
+                        neg |= 1 << i
         k = (pos, neg)
         if k not in best or (n.size, n.text) < (best[k].size, best[k].text):
             best[k] = n

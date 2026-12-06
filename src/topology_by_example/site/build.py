@@ -582,7 +582,9 @@ class Site:
         """For a page-rendering worker started without ``fork``: everything but the renderer and the
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
-        del state["renderer"], state["env"]
+        for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache"):
+            state.pop(k, None)
         return state
 
     def __setstate__(self, state: dict) -> None:
@@ -612,6 +614,12 @@ class Site:
                        if r.status != "lean"]
         ex.spaces = excluded
         ex.in_progress = sorted(sid for sid, sl in self.all.slices.items() if sl.in_progress and not self.drafts)
+        pub_matches_full = (
+            not ex.theorems and not ex.values and not ex.results
+            and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
+        )
+        if pub_matches_full:
+            pub.__dict__["_rows"] = full._rows
         if self.drafts:
             self.c = full
         else:
@@ -619,7 +627,10 @@ class Site:
             self.c = dataclasses.replace(pub, spaces={sid: pub.spaces[sid] for sid in listed},
                                          families={fid: f for fid, f in pub.families.items()
                                                    if any(pub.spaces[s].family == fid for s in listed)})
-            self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
+            if not ex.spaces:
+                self.c.__dict__["_rows"] = pub._rows
+            else:
+                self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
         c = self.c
         self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
         self.cell = {(x.space, x.property): x for x in self.cells}
@@ -632,7 +643,8 @@ class Site:
                           for sid in self._slice_closure(full, sl) for p in sl.properties}
         ex.cells_unknown = [(x.space, x.property) for x in self.cells
                             if x.value == "unknown" and not x.explained]
-        for x in grid(full):
+        full_cells = self.cells if (self.drafts or (pub_matches_full and not ex.spaces)) else grid(full)
+        for x in full_cells:
             if x.explained:
                 ex.cells_explained.append((x.space, x.property, x.problem))
             elif (x.space, x.property) in required_cells and x.status != "lean":
@@ -649,23 +661,27 @@ class Site:
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
         for sid, s in sorted(full.slices.items()):
-            report = check_slice(full, s)
+            sparse_refutations = None
             if s.sparse is not None:
-                from ..sparse_studies import proof_problems, sparse_status
+                from ..sparse_studies import check_sparse, conditional_refutations, proof_problems, sparse_status
                 bad = proof_problems(self.all, s, self.lean_dir)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
+                report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
                 if s.lean is None:
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
                 for problem in report.problems:
                     ex.rows_expected.append((sid, "certificate", "verification", problem))
-                self._sparse_status[sid] = sparse_status(full, s, report)
+                sparse_refutations = conditional_refutations(full, s)
+                self._sparse_status[sid] = sparse_status(full, s, report, refutations=sparse_refutations)
+            else:
+                report = check_slice(full, s)
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
             views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
-            self.studies[sid] = self._study_view(s, views, imp)
+            self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
             for v in views:
                 if v.kind == "expected":
                     ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
@@ -1101,7 +1117,8 @@ class Site:
                 rv.used_theorems = self._used_theorems(witness.expression)
         return rv
 
-    def _study_view(self, s, views: list[RowView], imp: list[ImpossibleView]) -> StudyView:
+    def _study_view(self, s, views: list[RowView], imp: list[ImpossibleView], *,
+                    sparse_refutations: dict[int, list] | None = None) -> StudyView:
         full = self.full
         n = len(s.properties)
         by_row = {v.row: v for v in views}
@@ -1138,9 +1155,22 @@ class Site:
             for key, pid, lits in hits:
                 groups.setdefault(key, OpenView(key, lits, pid)).rows.append(v)
         conditionals = {}
+        sparse_cond_w = None
+        sparse_cond_clauses = None
+        if s.sparse is not None and open_rows:
+            from ..slices import study_clauses, violates
+            from ..sparse_studies import conditional_witnesses
+            sparse_cond_w = conditional_witnesses(full, s)
+            sparse_cond_clauses = [x for x in study_clauses(full, s, zfc=False) if x.status == "lean"]
         for v in open_rows:
             r = sum(1 << i for i, b in enumerate(v.values) if b)
-            w, t = conditional_results(full, s, r)
+            if s.sparse is not None:
+                ws = sparse_cond_w.get(r, [])
+                w = ws[0] if ws else None
+                cl = next((x for x in sparse_cond_clauses if violates(x, s, r)), None)
+                t = Refuted(cl.id, cl.axioms) if cl is not None else None
+            else:
+                w, t = conditional_results(full, s, r)
             cd = Conditional()
             if w is not None:
                 cls = classify_row(full, self.pub, self.lean_listed, s.properties, v.row, w)
@@ -1170,7 +1200,9 @@ class Site:
                 if cls.kind != "witness":
                     self.exclusions.rows_expected.append((s.id, code, "conditional witness",
                                                          ", ".join(f"{k} {v}" for k, v in cls.awaiting)))
-            for word, refutations in conditional_refutations(full, s).items():
+            if sparse_refutations is None:
+                sparse_refutations = conditional_refutations(full, s)
+            for word, refutations in sparse_refutations.items():
                 for refutation in refutations:
                     sparse_conditionals.setdefault(row_str(word, n), []).append(Conditional(
                         refutation=refutation.theorem, refutation_axioms=refutation.axioms,
@@ -1536,7 +1568,7 @@ class Site:
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
         label = self.name(kind, rid) if text is None else text
-        return Markup('<a href="{}">{}</a>').format(root + self.href(kind, rid, fragment), label)
+        return Markup(f'<a href="{escape(root + self.href(kind, rid, fragment))}">{escape(label)}</a>')
 
     def study_link_lower(self, sid: str, root: str, fragment: str | None = None) -> Markup:
         """A link to a study named inside a sentence, after "the study of": its name with a
@@ -1613,31 +1645,32 @@ class Site:
         template = rec.phrase_template()
         if op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]:
             template = SQUARE_OPERATORS[op]  # "the square of X", not "the product of X and X"
-        parts = re.split(r"(\{arg\d+\})", template)
-        out: list[Markup] = []
+        parts = _ARG_SPLIT.split(template)
+        out: list[str] = []
 
-        def inline(text: str) -> Markup:  # the renderer trims; the spaces between the parts are kept
-            lead, core, trail = re.fullmatch(r"(\s*)(.*?)(\s*)", text, re.S).groups()
-            return Markup("{}{}{}").format(lead, self.renderer.inline(core, f"operator {op}") if core else "", trail)
+        def inline(text: str) -> str:  # the renderer trims; the spaces between the parts are kept
+            lead, core, trail = _STRIP_WS.fullmatch(text).groups()
+            inner = self.renderer.inline(core, f"operator {op}") if core else ""
+            return f"{escape(lead)}{inner}{escape(trail)}"
 
         for chunk in parts:
-            m = re.fullmatch(r"\{arg(\d+)\}", chunk)
+            m = _ARG_NUM.fullmatch(chunk)
             if m:
                 a = args[int(m.group(1)) - 1]
                 first = initial and not out
-                out.append(self.arg_subject_link(a, root, first) if isinstance(a, str)
-                           else self.expr_html(a, root, top=False, arg=True))
+                out.append(str(self.arg_subject_link(a, root, first) if isinstance(a, str)
+                               else self.expr_html(a, root, top=False, arg=True)))
                 continue
             if not chunk:
                 continue
             text = _cap(chunk) if initial and not out else chunk
-            lm = re.fullmatch(r"((?:[Tt]he|[Aa]n?) )?(.+?)( of .*)", text, re.S) if not out else None
+            lm = _OP_NOUN.fullmatch(text) if not out else None
             if lm and op in self.c.operators:
-                out.append(Markup("{}{}{}").format(
-                    lm.group(1) or "", self.link("operator", op, root, text=inline(lm.group(2))), inline(lm.group(3))))
+                art = escape(lm.group(1)) if lm.group(1) else ""
+                out.append(f"{art}{self.link('operator', op, root, text=Markup(inline(lm.group(2))))}{inline(lm.group(3))}")
             else:
                 out.append(inline(text))
-        return Markup("").join(out)
+        return Markup("".join(out))
 
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
         """A literal for :meth:`predicates`: a property or side condition, with its value."""
@@ -1648,7 +1681,7 @@ class Site:
         _, _, kind, rid = item
         out = self.renderer.inline(text, f"{kind} {rid}")
         if root is not None and kind == "property":
-            out = Markup('<a href="{}">{}</a>').format(root + self.href("property", rid), out)
+            out = Markup(f'<a href="{escape(root + self.href("property", rid))}">{out}</a>')
         return out
 
     def predicates(self, items, plural: bool = False, root: str | None = None) -> Markup:
@@ -1670,12 +1703,12 @@ class Site:
         pos_parts, neg_parts = [], []
         cp = [x for x in pos if x[0].copular_for(True)]
         if cp:
-            pos_parts.append(Markup("{} {}").format(cop, _and_list(adjs(cp))))
+            pos_parts.append(Markup(f"{cop} {_and_list(adjs(cp))}"))
         pos_parts += full([x for x in pos if not x[0].copular_for(True)], True)
         cn = [x for x in neg if x[0].copular_for(False)]
         if cn:
             shared = bool(cp) and len(cp) == len(pos)  # "is A but not B": the positives share the verb
-            neg_parts.append(_not_list(adjs(cn)) if shared else Markup("{} {}").format(cop, _not_list(adjs(cn))))
+            neg_parts.append(_not_list(adjs(cn)) if shared else Markup(f"{cop} {_not_list(adjs(cn))}"))
         neg_parts += full([x for x in neg if not x[0].copular_for(False)], False)
         if pos_parts and neg_parts:
             # "but" contrasts properties that hold with properties that fail; side conditions join
@@ -1684,7 +1717,7 @@ class Site:
             reads_negative = bool(cn) or any(
                 " not " in f" {x[0].verb(False, plural)} " for x in neg if not x[0].copular_for(False))
             joiner = "but" if reads_negative and any(x[2] != "condition" for x in pos) else "and"
-            return Markup("{} {} {}").format(_and_list(pos_parts), joiner, _and_list(neg_parts))
+            return Markup(f"{_and_list(pos_parts)} {joiner} {_and_list(neg_parts)}")
         return _and_list(pos_parts or neg_parts)
 
     def clauses_html(self, groups, root: str | None = None, subject_html=None) -> Markup:
@@ -2086,17 +2119,40 @@ class Site:
             parts = []
             for a in args:
                 if not isinstance(a, str) and a[0] == op and op in ASSOCIATIVE:
-                    parts.append(self.expr_html(a, root, top=True, arg=True))  # sums and products are associative
+                    parts.append(str(self.expr_html(a, root, top=True, arg=True)))  # sums and products are associative
                 else:
-                    parts.append(self.expr_html(a, root, top=False, arg=True))
-            inner = Markup(f" {INFIX[op]} ").join(parts)
-            return inner if top else Markup("({})").format(inner)
+                    parts.append(str(self.expr_html(a, root, top=False, arg=True)))
+            inner = f" {INFIX[op]} ".join(parts)
+            return Markup(inner if top else f"({inner})")
         words = self.construction_html(op, args, root, initial=top)
-        return words if top else Markup("({})").format(words)
+        return words if top else Markup(f"({words})")
 
     def expr_text(self, e: Expr) -> Markup:
         """An expression without its links (for use as the text of one link), mathematics kept."""
-        return Markup(re.sub(r"</?a\b[^>]*>", "", str(self.expr_html(e, ""))))
+        cache = self.__dict__.setdefault("_expr_text_cache", {})
+        hit = cache.get(e)
+        if hit is not None:
+            return hit
+        out = cache[e] = Markup(_STRIP_ANCHOR_RE.sub("", str(self.expr_html(e, ""))))
+        return out
+
+    def witnessed_items_html(self, sid: str, occurring: list[OccurringView], root: str) -> Markup:
+        """The ``<li>`` items for a theorem page's witnessed examples list, cached per (study, row)."""
+        base = f"{escape(root + self.href('slice', sid))}#c-{escape(sid)}-"
+        cache = self.__dict__.setdefault("_witnessed_li_cache", {})
+        items = cache.get((sid, base))
+        if items is None:
+            items = cache[(sid, base)] = {}
+        out: list[str] = []
+        append = out.append
+        expr_text = self.expr_text
+        for o in occurring:
+            row = o.rv.row
+            li = items.get(row)
+            if li is None:
+                li = items[row] = f'<li><a href="{base}{row}">{expr_text(o.expression)}</a></li>'
+            append(li)
+        return Markup("".join(out))
 
     # ----- status and values
 
@@ -2458,43 +2514,65 @@ class Site:
             text = f.verb(value, plural=form == "plural")
         phrase = self.renderer.inline(text, f"property {pid}")
         if root is not None:
-            phrase = Markup('<a href="{}">{}</a>').format(root + self.href("property", pid), phrase)
+            phrase = Markup(f'<a href="{escape(root + self.href("property", pid))}">{phrase}</a>')
         if subject is not None and subject != "":
-            return Markup("{} {}").format(subject, phrase)
+            return Markup(f"{escape(subject)} {phrase}")
         return _cap_html(phrase) if initial else phrase
 
     # Lean pages
 
     def lean_resolver(self, root: str):
         """Identifier -> URL, for highlighting code on a page at depth ``root``."""
+        resolvers = self.__dict__.setdefault("_lean_resolvers", {})
+        res = resolvers.get(root)
+        if res is not None:
+            return res
+        lookup = self._lean_lookup
+        frag_cache: dict[str, str] = {}
+
         def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-            target = self._lean_lookup(ident, namespace, opens)
+            target = lookup(ident, namespace, opens)
             if isinstance(target, tuple):
                 m, d = target
-                return root + m.page + "#" + fragment(d.anchor)
+                f = frag_cache.get(d.anchor)
+                if f is None:
+                    f = frag_cache[d.anchor] = fragment(d.anchor)
+                return root + m.page + "#" + f
             return target
 
+        resolvers[root] = resolve
         return resolve
 
     def _lean_lookup(self, ident: str, namespace: str, opens: tuple[str, ...]) -> tuple[Module, Decl] | str | None:
         """What an identifier in code at ``namespace`` with ``opens`` names: our declaration
         (module, declaration), else the URL of a Mathlib declaration's module, else None."""
+        cache = self.__dict__.setdefault("_lean_lookup_cache", {})
+        key = (ident, namespace, opens)
+        if key in cache:
+            return cache[key]
         decls, mathlib = self.lean_decl, self.mathlib_decls
         if ident.startswith("_root_."):
-            cands = [ident[len("_root_."):]]
+            cands = (ident[len("_root_."):],)
         else:
             ns = namespace.split(".") if namespace else []
             cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
             cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
+        res: tuple[Module, Decl] | str | None = None
         for x in cands:
-            if x in decls:
-                return decls[x]
-        for x in cands:
-            if x in mathlib:
-                url = self.mathlib_module_url(mathlib[x].module)
-                if url:
-                    return url
-        return None
+            hit = decls.get(x)
+            if hit is not None:
+                res = hit
+                break
+        if res is None:
+            for x in cands:
+                hit = mathlib.get(x)
+                if hit is not None:
+                    url = self.mathlib_module_url(hit.module)
+                    if url:
+                        res = url
+                        break
+        cache[key] = res
+        return res
 
     def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
@@ -2863,23 +2941,46 @@ class Site:
 
     # ----- uses
 
+    @functools.cached_property
+    def _theorem_uses_index(self) -> tuple[dict[str, list], dict[str, list], dict[str, list]]:
+        imp_by_tid: dict[str, list[tuple[str, list[ImpossibleView]]]] = {}
+        wit_by_tid: dict[str, list[tuple[str, list[OccurringView]]]] = {}
+        for sid, st in self.studies.items():
+            study_imp: dict[str, list[ImpossibleView]] = {}
+            for x in st.impossible + st.conditional:
+                if x.verified or self.drafts:
+                    for tid in dict.fromkeys(x.theorems):
+                        study_imp.setdefault(tid, []).append(x)
+            for tid, hits in study_imp.items():
+                imp_by_tid.setdefault(tid, []).append((sid, hits))
+            study_wit: dict[str, list[OccurringView]] = {}
+            for o in st.occurring:
+                for tid in o.used_theorems:
+                    study_wit.setdefault(tid, []).append(o)
+            for tid, used in study_wit.items():
+                wit_by_tid.setdefault(tid, []).append((sid, used))
+        der_by_tid: dict[str, list[Cell]] = {}
+        for x in self.cells:
+            if x.derivation is not None and x.derivation.theorem is not None:
+                der_by_tid.setdefault(x.derivation.theorem, []).append(x)
+        for xs in self.shown_facts.values():
+            for x in xs:
+                if x.derivation is not None and x.derivation.theorem is not None:
+                    der_by_tid.setdefault(x.derivation.theorem, []).append(x)
+        space_rank = {s: i for i, s in enumerate(self.space_order)}
+        prop_rank = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+        for xs in der_by_tid.values():
+            xs.sort(key=lambda x: (space_rank[x.space], prop_rank[x.property]))
+        return imp_by_tid, wit_by_tid, der_by_tid
+
     def theorem_uses(self, tid: str) -> dict:
         """Where a theorem is used: the minimal impossible combinations it rules out (alone or as a
         step of a chain), the examples of combinations that occur whose properties it works out,
         and the values of spaces it gives."""
-        impossible = []
-        witnessed = []
-        for sid, st in self.studies.items():
-            hits = [x for x in st.impossible + st.conditional if tid in x.theorems and (x.verified or self.drafts)]
-            if hits:
-                impossible.append((sid, hits))
-            used = [o for o in st.occurring if tid in o.used_theorems]
-            if used:
-                witnessed.append((sid, used))
-        cells = self.cells + [x for xs in self.shown_facts.values() for x in xs]
-        derived = [x for x in cells if x.derivation is not None and x.derivation.theorem == tid]
-        order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
-        derived.sort(key=lambda x: (self.space_order.index(x.space), order[x.property]))
+        imp_by_tid, wit_by_tid, der_by_tid = self._theorem_uses_index
+        impossible = imp_by_tid.get(tid, [])
+        witnessed = wit_by_tid.get(tid, [])
+        derived = der_by_tid.get(tid, [])
         derived_hrefs = [self.href("space", x.space, f"p-{x.property}") for x in derived]
         return {"impossible": impossible, "witnessed": witnessed, "derived": derived, "derived_hrefs": derived_hrefs}
 
@@ -2893,15 +2994,25 @@ class Site:
     def spaces_built_with(self, oid: str) -> list[str]:
         return [s for s in self.space_order if self.c.spaces[s].operator == oid]
 
+    @functools.cached_property
+    def _space_examples_index(self) -> dict[str, list[tuple[str, list[OccurringView]]]]:
+        by_space: dict[str, list[tuple[str, list[OccurringView]]]] = {}
+        for x, st in self.studies.items():
+            study_hits: dict[str, list[OccurringView]] = {}
+            for o in st.occurring:
+                if not (o.kind == "witness" or self.drafts):
+                    continue
+                for leaf in dict.fromkeys(_expr_leaves_list(o.expression)):
+                    if not (o.basic and o.expression == leaf):
+                        study_hits.setdefault(leaf, []).append(o)
+            for sid, used in study_hits.items():
+                by_space.setdefault(sid, []).append((x, used))
+        return by_space
+
     def space_uses(self, sid: str) -> dict:
         slices = [x for x in sorted(self.c.slices) if sid in self.c.slices[x].base_spaces]
         built = [s for s in self.space_order if sid in self.c.spaces[s].args]
-        examples = []
-        for x, st in self.studies.items():
-            used = [o for o in st.occurring if not (o.basic and o.expression == sid)
-                    and sid in _expr_leaves_list(o.expression) and (o.kind == "witness" or self.drafts)]
-            if used:
-                examples.append((x, used))
+        examples = self._space_examples_index.get(sid, [])
         return {"slices": slices, "built": built, "examples": examples}
 
     # ----- navigation, the front page, and leading on from a page
@@ -3067,6 +3178,19 @@ class Site:
                             "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
         return out
 
+    @functools.cached_property
+    def _axiom_derived_values(self) -> dict[str, list[tuple[str, str]]]:
+        from ..content import derived_cases
+        by_axiom: dict[str, list[tuple[str, str]]] = {}
+        for sid in self.space_order:
+            for pid in self.c.properties:
+                cases = derived_cases(self.c, sid, pid)
+                if not cases:
+                    continue
+                for aid in {a.lstrip("~") for cs in cases for a in cs.axioms}:
+                    by_axiom.setdefault(aid, []).append((sid, pid))
+        return by_axiom
+
     def axiom_uses(self, aid: str) -> dict:
         def mentions(lits) -> bool:
             return any(a.lstrip("~") == aid for a in lits)
@@ -3086,9 +3210,7 @@ class Site:
             "consistency": [r for r in self.c.consistency if mentions(r.axioms)],
         }
         # the places listed above, so that the prose citations of the axiom do not repeat them
-        from ..content import derived_cases
-        out["values"] += [(sid, pid) for sid in self.space_order for pid in self.c.properties
-                          if any(mentions(cs.axioms) for cs in derived_cases(self.c, sid, pid))]
+        out["values"] += self._axiom_derived_values.get(aid, [])
         listed = ([self.href("problem", p) for p in out["problems"]] + [self.href("theorem", t) for t in out["theorems"]]
                   + [self.href("slice", x) for x in out["slices"]]
                   + [self.href("theorem", t) for t in out["relations"]]
@@ -3476,13 +3598,13 @@ class Site:
         if not neg:
             neg_text = Markup("")
         elif len(neg) == 1:
-            neg_text = Markup("not {}").format(neg[0])
+            neg_text = Markup(f"not {neg[0]}")
         elif len(neg) == 2:
-            neg_text = Markup("neither {} nor {}").format(*neg)
+            neg_text = Markup(f"neither {neg[0]} nor {neg[1]}")
         else:
-            neg_text = Markup("none of {}").format(_and_list(neg))
+            neg_text = Markup(f"none of {_and_list(neg)}")
         if pos and neg:
-            out = Markup("{} but {}").format(_and_list(pos), neg_text)
+            out = Markup(f"{_and_list(pos)} but {neg_text}")
         elif pos:
             out = _and_list(pos)
         elif neg:
@@ -3953,40 +4075,55 @@ def json_script(data: Any) -> Markup:
     return Markup(text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
 
 
+_ARG_SPLIT = re.compile(r"(\{arg\d+\})")
+_ARG_NUM = re.compile(r"\{arg(\d+)\}")
+_STRIP_WS = re.compile(r"(\s*)(.*?)(\s*)", re.S)
+_OP_NOUN = re.compile(r"((?:[Tt]he|[Aa]n?) )?(.+?)( of .*)", re.S)
+_STRIP_ANCHOR_RE = re.compile(r"</?a\b[^>]*>")
+_CAP_HTML_RE = re.compile(r"^((?:<[^>]+>)*)([a-z])")
+
+
 def _and_list(items: list[Markup]) -> Markup:
-    if len(items) <= 1:
-        return Markup("").join(items)
-    if len(items) == 2:
-        return Markup("{} and {}").format(*items)
-    return Markup(", ").join(items[:-1]) + Markup(" and {}").format(items[-1])
+    n = len(items)
+    if n == 0:
+        return Markup("")
+    if n == 1:
+        return items[0]
+    if n == 2:
+        return Markup(f"{escape(items[0])} and {escape(items[1])}")
+    return Markup(", ".join(str(escape(x)) for x in items[:-1]) + f" and {escape(items[-1])}")
 
 
 def _or_to_list(items: list[Markup]) -> Markup:
     """Spaces a space is homeomorphic to: "A", "A or to B", "A, to B or to C"."""
-    if len(items) <= 1:
-        return Markup("").join(items)
-    rest = [Markup("to {}").format(x) for x in items[1:]]
-    return Markup(", ").join([items[0]] + rest[:-1]) + Markup(" or {}").format(rest[-1])
+    n = len(items)
+    if n == 0:
+        return Markup("")
+    if n == 1:
+        return items[0]
+    rest = [f"to {escape(x)}" for x in items[1:]]
+    return Markup(", ".join([str(escape(items[0])), *rest[:-1]]) + f" or {rest[-1]}")
 
 
 def _not_list(items: list[Markup]) -> Markup:
     """Adjectives a subject lacks: "not A", "neither A nor B", "not A, B or C"."""
-    if len(items) == 1:
-        return Markup("not {}").format(items[0])
-    if len(items) == 2:
-        return Markup("neither {} nor {}").format(*items)
-    return Markup("not {} or {}").format(Markup(", ").join(items[:-1]), items[-1])
+    n = len(items)
+    if n == 1:
+        return Markup(f"not {escape(items[0])}")
+    if n == 2:
+        return Markup(f"neither {escape(items[0])} nor {escape(items[1])}")
+    return Markup("not " + ", ".join(str(escape(x)) for x in items[:-1]) + f" or {escape(items[-1])}")
 
 
 def _cap(text: str) -> str:
     """Capitalise a leading Latin letter (so "σ-compact" keeps its σ)."""
-    return re.sub(r"^([a-z])", lambda m: m.group(1).upper(), text)
+    return text[0].upper() + text[1:] if text and "a" <= text[0] <= "z" else text
 
 
 def _cap_html(text: Markup) -> Markup:
     """Capitalise the first Latin letter of HTML text, after any leading tags."""
     s = str(text)
-    m = re.match(r"^((?:<[^>]+>)*)([a-z])", s)
+    m = _CAP_HTML_RE.match(s)
     return Markup(s[:m.start(2)] + m.group(2).upper() + s[m.end(2):]) if m else Markup(s)
 
 

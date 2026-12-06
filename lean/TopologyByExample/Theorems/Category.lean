@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

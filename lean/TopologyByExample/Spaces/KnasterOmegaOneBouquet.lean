@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # The Knaster–Kuratowski bouquet over the first uncountable ordinal

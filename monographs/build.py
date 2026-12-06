@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,9 @@ def check_monograph_versions(base_ref: str, *, root: Path = ROOT) -> list[str]:
         mdir = yml.parent
         rel_dir = mdir.relative_to(root).as_posix()
         prefix = rel_dir + "/"
-        touched = [f for f in changed_files if f.startswith(prefix)]
+        # Pure generator-script refactors that leave all generated .tex/.bib outputs unchanged
+        # do not alter the published monograph and need no version bump.
+        touched = [f for f in changed_files if f.startswith(prefix) and f != prefix + "generate.py"]
         if not touched:
             continue
 
@@ -141,17 +144,18 @@ def build_one(meta: dict, mdir: Path, *, no_generate: bool, out_pdf: Path | None
     bib_env = os.environ.copy()
     bib_env["BIBINPUTS"] = f"{mdir}:{mdir / 'generated'}:{bib_env.get('BIBINPUTS', '')}"
 
-    pdflatex = [
+    pdflatex_base = [
         "pdflatex",
         "-interaction=nonstopmode",
         "-halt-on-error",
         f"-output-directory={build_dir}",
-        "main.tex",
     ]
-    run(pdflatex, cwd=mdir, env=tex_env)
+    pdflatex_draft = [*pdflatex_base, "-draftmode", "main.tex"]
+    pdflatex_final = [*pdflatex_base, "main.tex"]
+    run(pdflatex_draft, cwd=mdir, env=tex_env)
     run(["bibtex", "main"], cwd=build_dir, env=bib_env)
-    run(pdflatex, cwd=mdir, env=tex_env)
-    run(pdflatex, cwd=mdir, env=tex_env)
+    run(pdflatex_draft, cwd=mdir, env=tex_env)
+    run(pdflatex_final, cwd=mdir, env=tex_env)
 
     if check_log:
         verify_log_and_aux(build_dir, mid)
@@ -179,6 +183,8 @@ def main() -> None:
                         help="Output PDF path (only valid when building a single monograph)")
     parser.add_argument("--out-dir", type=Path, default=None,
                         help="Output directory receiving <id>.pdf for each built monograph")
+    parser.add_argument("--jobs", type=int, default=None,
+                        help="Maximum number of monographs to compile in parallel")
     args = parser.parse_args()
 
     if args.check_versions_against is not None:
@@ -216,14 +222,27 @@ def main() -> None:
                 print(f"{meta['id']}: generated files up to date.")
         return
 
-    for meta, mdir in selected:
+    def dest_for(meta: dict) -> Path | None:
         if args.out is not None:
-            dest = args.out
-        elif args.out_dir is not None:
-            dest = args.out_dir / f"{meta['id']}.pdf"
-        else:
-            dest = None
-        build_one(meta, mdir, no_generate=args.no_generate, out_pdf=dest, check_log=not args.no_check_log)
+            return args.out
+        if args.out_dir is not None:
+            return args.out_dir / f"{meta['id']}.pdf"
+        return None
+
+    jobs = args.jobs if args.jobs is not None else min(len(selected), os.cpu_count() or 1)
+    if jobs <= 1 or len(selected) <= 1:
+        for meta, mdir in selected:
+            build_one(meta, mdir, no_generate=args.no_generate, out_pdf=dest_for(meta),
+                      check_log=not args.no_check_log)
+    else:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futs = [
+                pool.submit(build_one, meta, mdir, no_generate=args.no_generate,
+                            out_pdf=dest_for(meta), check_log=not args.no_check_log)
+                for meta, mdir in selected
+            ]
+            for fut in futs:
+                fut.result()
 
 
 if __name__ == "__main__":

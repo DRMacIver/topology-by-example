@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LongRay
+import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.LexicographicSum
 
 /-!

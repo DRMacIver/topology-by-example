@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Instances.Nat
 public import Mathlib.Topology.MetricSpace.Polish

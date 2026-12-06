@@ -266,7 +266,9 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
     return result
 
 
-def needed_hand_written_modules(text: str, lean_dir: Path = LEAN_DIR, *, extra_modules=()) -> list[str]:
+def needed_hand_written_modules(
+    text: str, lean_dir: Path = LEAN_DIR, *, extra_modules=(), include_core_instances: bool = True,
+) -> list[str]:
     """Return a minimal deterministic subset of hand-written modules needed by ``text``.
 
     Resolves every ``TopologyByExample.*`` and dotted project identifier referenced in ``text``
@@ -277,7 +279,7 @@ def needed_hand_written_modules(text: str, lean_dir: Path = LEAN_DIR, *, extra_m
     if not modules:
         return []
     decl_to_mods, core_instance_mods, _, space_ext_instances = _hand_written_index(lean_dir)
-    selected: set[str] = set(core_instance_mods) | set(extra_modules)
+    selected: set[str] = (set(core_instance_mods) if include_core_instances else set()) | set(extra_modules)
     for ref in _TBE_REF_RE.findall(text):
         parts = ref.split(".")
         for k in range(len(parts), 1, -1):
@@ -1534,17 +1536,25 @@ def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False,
 
 
 def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict[str, str]]:
-    """The Lean check of the slices plus any sharded sparse conditional modules. Deterministic."""
+    """The Lean check of the slices plus any sharded sparse modules. Deterministic."""
     formalised = [s for s in c.slices.values() if
                   (s.lean is not None if s.sparse is not None else slice_module_path(s, lean_dir).is_file())]
     imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in formalised if s.sparse is None]
     conditional_sources: dict[str, str] = {}
     conditional_maps: dict[str, dict[int, tuple[str, str]]] = {}
+    sharded_sparse: set[str] = set()
     for s in formalised:
-        if s.lean is not None and f"public import {s.lean['module']}" not in imports:
-            imports.append(f"public import {s.lean['module']}")
         if s.sparse is not None:
-            from .sparse_studies import render_conditional_shards
+            from .sparse_studies import render_conditional_shards, render_sparse_check_modules
+            if s.sparse.manifest['candidate_count'] >= 32:
+                sparse_mods = render_sparse_check_modules(c, s, lean_dir)
+                conditional_sources.update(sparse_mods)
+                sharded_sparse.add(s.id)
+                for sparse_mod in sorted(sparse_mods):
+                    if f"import {sparse_mod}" not in imports:
+                        imports.append(f"import {sparse_mod}")
+            elif s.lean is not None and f"public import {s.lean['module']}" not in imports:
+                imports.append(f"public import {s.lean['module']}")
             shard_sources, shard_map = render_conditional_shards(c, s)
             if shard_sources:
                 conditional_sources.update(shard_sources)
@@ -1553,6 +1563,8 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                     if not mod.endswith("Core") and f"public import {mod}" not in imports:
                         imports.append(f"public import {mod}")
             continue
+        if s.lean is not None and f"public import {s.lean['module']}" not in imports:
+            imports.append(f"public import {s.lean['module']}")
         sub = slice_module_path(s, lean_dir).with_suffix("")
         if sub.is_dir():
             for f in sorted(sub.rglob("*.lean")):
@@ -1566,8 +1578,14 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
             body_lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s)}", ""]
             continue
         if s.sparse is not None:
-            from .sparse_studies import render_check
-            body_lines += render_check(c, s, conditional_shard_map=conditional_maps.get(s.id))
+            from .sparse_studies import render_check, render_conditional_check
+            if s.id in sharded_sparse:
+                if s.id in conditional_maps:
+                    body_lines += render_conditional_check(c, s, conditional_maps[s.id])
+                elif s.sparse.conditional_recipes:
+                    body_lines += render_check(c, s)
+            else:
+                body_lines += render_check(c, s, conditional_shard_map=conditional_maps.get(s.id))
         else:
             body_lines += _render_slice(c, s)
     if problem_decls:
@@ -1579,9 +1597,11 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
             body_lines += _guard_axioms(x.declaration)
         body_lines.append("")
     body_lines += ["end TopologyByExample.Generated.SliceCheck", ""]
-    if problem_decls:
+    if problem_decls or conditional_maps:
         # Import only the hand-written modules needed by the open problems and slice checks.
         body_text = "\n".join(body_lines)
+        if "assert_standard_axioms" in body_text and "public meta import TopologyByExample.Crosswalk.AssertDecl" not in imports:
+            imports.append("public meta import TopologyByExample.Crosswalk.AssertDecl")
         for m in needed_hand_written_modules(body_text, lean_dir):
             if f"public import {m}" not in imports:
                 imports.append(f"public import {m}")
@@ -1657,7 +1677,11 @@ def main(argv: list[str] | None = None) -> int:
                     stale.unlink()
                     print(f"removed stale {rel}")
     if args.slice_output is not None and args.slice_output.parent.is_dir():
-        for stale in sorted(args.slice_output.parent.glob("SliceCheckConditional*.lean")):
+        stale_candidates = sorted(
+            [*args.slice_output.parent.glob("SliceCheckConditional*.lean"),
+             *args.slice_output.parent.glob("SliceCheckSparse*.lean")]
+        )
+        for stale in stale_candidates:
             if stale not in expected_cond_paths:
                 rel = stale.relative_to(REPO_ROOT) if stale.is_relative_to(REPO_ROOT) else stale
                 if args.check:

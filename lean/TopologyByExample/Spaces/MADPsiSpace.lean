@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
+import TopologyByExample.Theorems.Compactness
 
 /-!
 # The maximal almost-disjoint Ψ-space

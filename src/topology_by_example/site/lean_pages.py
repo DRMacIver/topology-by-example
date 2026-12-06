@@ -60,19 +60,35 @@ def is_content_check_module(name: str) -> bool:
 
 DECL_KINDS = ("theorem", "lemma", "def", "abbrev", "instance", "structure", "class", "inductive",
               "opaque", "axiom", "example")
+_DECL_KIND_SET = frozenset(DECL_KINDS)
 WHOLE_KINDS = ("structure", "class", "inductive")
+_WHOLE_KIND_SET = frozenset(WHOLE_KINDS)
 MODIFIERS = ("private", "protected", "noncomputable", "public", "scoped", "local", "partial", "unsafe",
              "nonrec", "meta")
+_PREAMBLE_KW_SET = _DECL_KIND_SET | {"open", "set_option", "namespace", "section", "end", "universe", "variable"}
+_CONTEXT_KW_SET = frozenset(("variable", "notation", "infix", "infixl", "infixr", "prefix", "postfix",
+                             "macro", "syntax", "elab", "macro_rules", "attribute"))
+_SKIP_KW_SET = frozenset(("universe", "set_option"))
 #: continuation lines that may start in column 0
 _CONTINUATION = re.compile(r"^(?:\||deriving\b|where\b|termination_by\b|decreasing_by\b|\)|\]|\})")
 _ATTR = re.compile(r"@\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*")
+_ATTR_LINE = re.compile(r"(?:@\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)+")
 _SCOPED_ATTR = re.compile(r"(?:scoped|local)\[[^\]]*\]\s*")
+_MODIFIER = re.compile(r"(?:%s)\b\s*" % "|".join(MODIFIERS))
+_SCOPED_LOCAL_BRACKET = re.compile(r"(?:scoped|local)\[")
+_KW_WORD = re.compile(r"[A-Za-z_]+")
+_IMPORT_LINE = re.compile(r"(?:public\s+|meta\s+)*import\b")
+_IMPORT_NAME = re.compile(r"import\s+(\S+)")
+_OPEN_IN = re.compile(r"\bin\b.*", re.S)
+_PRIORITY = re.compile(r"\s*(?:\(priority\s*:=[^)]*\)\s*)?")
+_DECL_NAME = re.compile(r"([^\s:({\[⦃]+)")
 _IDENT_START = re.compile(r"[^\s:({\[⦃]")
 _LABEL = re.compile(r"^-- ([a-z0-9]+(?:-[a-z0-9]+)*)(?:: (.*))?$")
 _VALUE_LABEL = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*) = ")
 _CASE_LABEL = re.compile(r"^-- Case ([0-9]+) of ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 _FAMILY_VALUE_LABEL = re.compile(r"^-- Family value ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 _RESULT_LABEL = re.compile(r"^-- Result ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
+_DERIVED_LABEL = re.compile(r"^-- Derived case of ([a-z0-9-]+/[a-z0-9-]+) under (~?[a-z0-9-]+):")
 
 
 @dataclass
@@ -127,7 +143,13 @@ class Module:
 
     @property
     def decls(self) -> list[Decl]:
-        return [i.decl for i in self.items if i.decl is not None]
+        key = (id(self.items), len(self.items))
+        cached = self.__dict__.get("_decls_cache")
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        res = [i.decl for i in self.items if i.decl is not None]
+        self.__dict__["_decls_cache"] = (key, res)
+        return res
 
     @property
     def page(self) -> str:
@@ -253,11 +275,10 @@ def _chunks(text: str, *, indented_preamble: bool = False) -> Iterator[tuple[int
             code_pos = pos + len(line) - len(stripped)
             if mask[code_pos]:
                 _, rest = _strip_prefix(stripped)
-                match = re.match(r"[A-Za-z_]+", rest)
+                match = _KW_WORD.match(rest)
                 keyword = match.group(0) if match else ""
-                preamble_start = keyword in (*DECL_KINDS, "open", "set_option", "namespace",
-                                               "section", "end", "universe", "variable")
-                if keyword in DECL_KINDS:
+                preamble_start = keyword in _PREAMBLE_KW_SET
+                if keyword in _DECL_KIND_SET:
                     declarations_started = True
         if pos and line.strip() and (preamble_start or
                 (not line[0].isspace() and not _CONTINUATION.match(line))):
@@ -287,8 +308,8 @@ def _strip_prefix(text: str) -> tuple[str, str]:
             head += m.group(0)
             rest = rest[m.end():]
             continue
-        m = re.match(r"(?:%s)\b\s*" % "|".join(MODIFIERS), rest)
-        if m and not re.match(r"(?:scoped|local)\[", rest):
+        m = _MODIFIER.match(rest)
+        if m and not _SCOPED_LOCAL_BRACKET.match(rest):
             head += m.group(0)
             rest = rest[m.end():]
             continue
@@ -296,44 +317,47 @@ def _strip_prefix(text: str) -> tuple[str, str]:
 
 
 _PROOF_WORD = re.compile(r"[A-Za-z_][\w']*")
+_SPLIT_SCAN = re.compile(r":=|[(\[{⟨⦃)\]}⟩⦄|]|\b(?:let|letI|have|haveI|set|where)\b")
 
 
 def _split_proof(text: str, start: int) -> int | None:
     """The offset where a declaration's proof (or body) begins: its first top-level ``:=`` (not
     one of a ``let``/``have``), ``where``, or a pattern-matching ``|`` at the start of a line."""
-    mask = _code_mask(text)
+    has_noncode = "--" in text or "/-" in text or '"' in text
+    mask = _code_mask(text) if has_noncode else None
     depth = 0
     pending_let = False
-    i, n = start, len(text)
     opens, closes = "([{⟨⦃", ")]}⟩⦄"
-    while i < n:
-        ch = text[i]
-        if not mask[i]:
-            i += 1
+    for m in _SPLIT_SCAN.finditer(text, start):
+        i = m.start()
+        if mask is not None and not mask[i]:
             continue
-        if ch in opens:
-            depth += 1
-        elif ch in closes:
-            depth = max(0, depth - 1)
+        tok = m.group(0)
+        if len(tok) == 1:
+            if tok in opens:
+                depth += 1
+            elif tok in closes:
+                depth = max(0, depth - 1)
+            elif depth == 0 and tok == "|":
+                line_start = text.rfind("\n", 0, i) + 1
+                if text[line_start:i].strip() == "":
+                    return line_start
         elif depth == 0:
-            if text.startswith(":=", i):
+            if tok == ":=":
                 if pending_let:
                     pending_let = False
-                    i += 2
-                    continue
-                return i
-            word = _PROOF_WORD.match(text, i)
-            if word and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] in "_.'")):
-                w = word.group(0)
-                if w in ("let", "letI", "have", "haveI", "set"):
-                    pending_let = True
-                elif w == "where":
+                else:
                     return i
-                i += len(w)
-                continue
-            if ch == "|" and text[text.rfind("\n", 0, i) + 1:i].strip() == "":
-                return text.rfind("\n", 0, i) + 1
-        i += 1
+            elif tok == "where":
+                if i == 0 or not (text[i - 1].isalnum() or text[i - 1] in "_.'"):
+                    end = m.end()
+                    if end == len(text) or not (text[end].isalnum() or text[end] in "_'"):
+                        return i
+            else:
+                if i == 0 or not (text[i - 1].isalnum() or text[i - 1] in "_.'"):
+                    end = m.end()
+                    if end == len(text) or not (text[end].isalnum() or text[end] in "_'"):
+                        pending_let = True
     return None
 
 
@@ -373,6 +397,207 @@ class _Scope:
         return tuple(o for frame in self.opens for o in frame)
 
 
+_FAST_CERT_THRESHOLD = 200_000
+_FAST_PRIVATE_DECL = re.compile(r"^private (?:noncomputable )?(theorem|abbrev) ([A-Za-z_][A-Za-z0-9_']*)\b")
+
+
+def _parse_large_certificate(text: str, name: str, path: str, endpoint_names: frozenset[str]) -> Module | None:
+    """Streaming scanner for large generated certificate modules (e.g. multi-MB witness shards).
+
+    Avoids building a full-file character code mask and splitting hundreds of thousands of
+    `set_option` / comment / private-fact chunks when the file follows the standard generated
+    column-zero layout. Returns ``None`` to fall back to the general chunk parser if any
+    unexpected syntax (such as an indented preamble or a block comment inside a declaration)
+    is encountered.
+    """
+    items: list[Item] = []
+    imports: list[str] = []
+    scope = _Scope()
+    cur_ns = ""
+    cur_opens: tuple[str, ...] = ()
+    used_anchors: set[str] = set()
+    pending_doc: str | None = None
+    pending_attrs = ""
+    pending_endpoint: tuple[str, str | None, str, int, str, tuple[str, ...], str | None, list[str]] | None = None
+    lines = text.splitlines(keepends=True)
+    n = len(lines)
+    i = 0
+    line_no = 1
+    append_item = items.append
+
+    def anchor_for(base: str, ln: int) -> str:
+        a = base if base not in used_anchors else f"{base}-l{ln}"
+        used_anchors.add(a)
+        return a
+
+    def flush_endpoint() -> None:
+        nonlocal pending_endpoint
+        if pending_endpoint is None:
+            return
+        kw, full, anchor, start_ln, ns, opens, doc, buf = pending_endpoint
+        pending_endpoint = None
+        chunk = "".join(buf).rstrip() + "\n"
+        head, _ = _strip_prefix(chunk.strip())
+        body_start = len(chunk) - len(chunk.lstrip()) + len(head) + len(kw)
+        split = None if kw in _WHOLE_KIND_SET else _split_proof(chunk, body_start)
+        statement = chunk if split is None else chunk[:split]
+        append_item(Item("decl", decl=Decl(
+            kw, full, anchor, start_ln, ns, opens, doc,
+            statement.rstrip() + "\n" if statement else "", None, None, None),
+            line=start_ln, namespace=ns, opens=opens))
+
+    while i < n:
+        line = lines[i]
+        ln = line_no
+        line_no += line.count("\n")
+        i += 1
+        ch = line[0]
+        if ch in (" ", "\t", "\n", "\r"):
+            if pending_endpoint is not None:
+                pending_endpoint[7].append(line)
+            elif not items and not imports and line.strip():
+                # Indented preamble (e.g. legacy non-column-zero layout): use general parser.
+                return None
+            continue
+        if ch == "s" and line.startswith("set_option "):
+            if pending_endpoint is not None:
+                flush_endpoint()
+            pending_doc = None
+            pending_attrs = ""
+            continue
+        if ch == "-" and line.startswith("--"):
+            if pending_endpoint is not None:
+                flush_endpoint()
+            continue
+        if ch == "p" and not pending_attrs:
+            pm = _FAST_PRIVATE_DECL.match(line)
+            if pm is not None:
+                if pending_endpoint is not None:
+                    flush_endpoint()
+                kw, dname = pm.group(1), pm.group(2)
+                full = f"{cur_ns}.{dname}" if cur_ns else dname
+                anchor = anchor_for(full, ln)
+                if full in endpoint_names:
+                    pending_endpoint = (kw, full, anchor, ln, cur_ns, cur_opens, pending_doc, [line])
+                else:
+                    append_item(Item("decl", decl=Decl(
+                        kw, full, anchor, ln, cur_ns, cur_opens, None, "", None, None, None),
+                        line=ln, namespace=cur_ns, opens=cur_opens))
+                pending_doc = None
+                continue
+        if ch == "/" and line.startswith("/-"):
+            if pending_endpoint is not None:
+                flush_endpoint()
+            buf = [line]
+            depth = line.count("/-") - line.count("-/")
+            while depth > 0 and i < n:
+                nxt = lines[i]
+                line_no += nxt.count("\n")
+                i += 1
+                buf.append(nxt)
+                depth += nxt.count("/-") - nxt.count("-/")
+            block = "".join(buf).strip()
+            if block.startswith("/-!"):
+                append_item(Item("doc", _doc_text(block, "/-!"), line=ln))
+            elif block.startswith("/--"):
+                end = _comment_end(block)
+                pending_doc = _doc_text(block[:end], "/--")
+                if block[end:].strip():
+                    return None
+            continue
+        if ch == "@" and line.startswith("@["):
+            s_attr = line.strip()
+            if _ATTR.fullmatch(s_attr + " ") or _ATTR_LINE.fullmatch(s_attr):
+                if pending_endpoint is not None:
+                    flush_endpoint()
+                pending_attrs += line
+                continue
+        if _CONTINUATION.match(line):
+            if pending_endpoint is not None:
+                pending_endpoint[7].append(line)
+            continue
+        if pending_endpoint is not None:
+            flush_endpoint()
+        s = line.strip()
+        if pending_attrs:
+            full_s = (pending_attrs + line).strip()
+            attrs_prefix = pending_attrs
+            pending_attrs = ""
+        else:
+            full_s = s
+            attrs_prefix = ""
+        if s.startswith(("public import ", "import ", "meta import ", "public meta import ")):
+            imports += _IMPORT_NAME.findall(s)
+            pending_doc = None
+            continue
+        if s == "module":
+            pending_doc = None
+            continue
+        head, rest = _strip_prefix(full_s)
+        kw_m = _KW_WORD.match(rest)
+        kw = kw_m.group(0) if kw_m else ""
+        if kw == "namespace":
+            scope.push("namespace", rest.split()[1])
+            cur_ns = scope.namespace
+            cur_opens = scope.all_opens
+            pending_doc = None
+            continue
+        if kw == "section":
+            parts = rest.split()
+            scope.push("section", parts[1] if len(parts) > 1 else "")
+            cur_ns = scope.namespace
+            cur_opens = scope.all_opens
+            pending_doc = None
+            continue
+        if kw == "end":
+            parts = rest.split()
+            scope.end(parts[1] if len(parts) > 1 else "")
+            cur_ns = scope.namespace
+            cur_opens = scope.all_opens
+            pending_doc = None
+            continue
+        if kw == "open" and not head.strip():
+            names = [w for w in _OPEN_IN.sub("", rest[4:]).split()
+                     if w not in ("scoped", "hiding", "renaming") and not w.startswith("(")]
+            scope.opens[-1].extend(names)
+            cur_opens = scope.all_opens
+            pending_doc = None
+            continue
+        if kw in _DECL_KIND_SET:
+            after = rest[len(kw):]
+            dname: str | None = None
+            m = _PRIORITY.match(after)
+            tail = after[m.end():]
+            if kw != "example":
+                nm = _DECL_NAME.match(tail)
+                if nm and _IDENT_START.match(tail) and not (kw == "instance" and tail.startswith(("[", "(", "{"))):
+                    dname = nm.group(1)
+            full = None
+            if dname:
+                if dname.startswith("_root_."):
+                    full = dname[len("_root_."):]
+                else:
+                    full = f"{cur_ns}.{dname}" if cur_ns else dname
+            anchor = anchor_for(full if full else f"l{ln}", ln)
+            if full in endpoint_names:
+                pending_endpoint = (
+                    kw, full, anchor, ln, cur_ns, cur_opens,
+                    pending_doc, [attrs_prefix + line] if attrs_prefix else [line],
+                )
+            else:
+                append_item(Item("decl", decl=Decl(
+                    kw, full, anchor, ln, cur_ns, cur_opens,
+                    None, "", None, None, None),
+                    line=ln, namespace=cur_ns, opens=cur_opens))
+        pending_doc = None
+    flush_endpoint()
+    missing = endpoint_names - {item.decl.name for item in items if item.decl is not None}
+    if missing:
+        raise ValueError(f"{name}: registered certificate endpoints not found: {', '.join(sorted(missing))}")
+    return Module(name, path, imports, items, module_role(name), True, endpoint_names,
+                  text.encode("utf-8"))
+
+
 def parse_module(text: str, name: str, path: str, *,
                  certificate_endpoints: Collection[str] | None = None) -> Module:
     """Parse a module, optionally retaining only explicit certificate endpoints.
@@ -388,6 +613,10 @@ def parse_module(text: str, name: str, path: str, *,
     endpoint_names = frozenset(certificate_endpoints or ())
     if any(not isinstance(endpoint, str) or not endpoint for endpoint in endpoint_names):
         raise ValueError("certificate endpoint names must be nonempty strings")
+    if certificate_mode and len(text) >= _FAST_CERT_THRESHOLD:
+        fast = _parse_large_certificate(text, name, path, endpoint_names)
+        if fast is not None:
+            return fast
     items: list[Item] = []
     imports: list[str] = []
     scope = _Scope()
@@ -423,19 +652,19 @@ def parse_module(text: str, name: str, path: str, *,
             lines = s.splitlines()
             pending_label = lines[-1] if len(lines) == 1 else None
             continue
-        if _ATTR.fullmatch(s + " ") or re.fullmatch(r"(?:@\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)+", s):
+        if s.startswith("@[") and (_ATTR.fullmatch(s + " ") or _ATTR_LINE.fullmatch(s)):
             pending_attrs += chunk
             continue
         if pending_attrs:
             chunk, s = pending_attrs + chunk, (pending_attrs + chunk).strip()
             pending_attrs = ""
         head, rest = _strip_prefix(s)
-        kw = re.match(r"[A-Za-z_]+", rest)
-        kw = kw.group(0) if kw else ""
+        kw_m = _KW_WORD.match(rest)
+        kw = kw_m.group(0) if kw_m else ""
         if kw == "module" and not head:
             continue
-        if kw == "import" or re.match(r"(?:public\s+|meta\s+)*import\b", s):
-            imports += re.findall(r"import\s+(\S+)", s)
+        if kw == "import" or (s.startswith(("public", "meta", "import")) and _IMPORT_LINE.match(s)):
+            imports += _IMPORT_NAME.findall(s)
             continue
         if kw == "namespace":
             scope.push("namespace", rest.split()[1])
@@ -449,17 +678,17 @@ def parse_module(text: str, name: str, path: str, *,
             scope.end(parts[1] if len(parts) > 1 else "")
             continue
         if kw == "open" and not head.strip():
-            names = [w for w in re.sub(r"\bin\b.*", "", rest[4:], flags=re.S).split()
+            names = [w for w in _OPEN_IN.sub("", rest[4:]).split()
                      if w not in ("scoped", "hiding", "renaming") and not w.startswith("(")]
             scope.opens[-1].extend(names)
             continue
-        if kw in DECL_KINDS:
+        if kw in _DECL_KIND_SET:
             after = rest[len(kw):]
             dname: str | None = None
-            m = re.match(r"\s*(?:\(priority\s*:=[^)]*\)\s*)?", after)
+            m = _PRIORITY.match(after)
             tail = after[m.end():]
             if kw != "example":
-                nm = re.match(r"([^\s:({\[⦃]+)", tail)
+                nm = _DECL_NAME.match(tail)
                 if nm and _IDENT_START.match(tail) and not (kw == "instance" and tail.startswith(("[", "(", "{"))):
                     dname = nm.group(1)
             full = None
@@ -482,7 +711,7 @@ def parse_module(text: str, name: str, path: str, *,
             show_statement = not certificate_mode or full in endpoint_names
             if show_statement:
                 body_start = len(chunk) - len(chunk.lstrip()) + len(head) + len(kw)
-                split = None if kw in WHOLE_KINDS else _split_proof(chunk, body_start)
+                split = None if kw in _WHOLE_KIND_SET else _split_proof(chunk, body_start)
                 statement = chunk if split is None else chunk[:split]
                 if not certificate_mode:
                     proof = None if split is None else chunk[split:]
@@ -492,12 +721,11 @@ def parse_module(text: str, name: str, path: str, *,
                 statement.rstrip() + "\n" if statement else "",
                 proof.rstrip() + "\n" if proof else None, label, subject),
                 line=line, namespace=scope.namespace, opens=scope.all_opens))
-        elif kw in ("variable", "notation", "infix", "infixl", "infixr", "prefix", "postfix", "macro",
-                    "syntax", "elab", "macro_rules", "attribute", "universe", "set_option"):
-            if kw in ("variable", "notation", "infix", "infixl", "infixr", "prefix", "postfix", "macro",
-                      "syntax", "elab", "macro_rules", "attribute"):
-                if not certificate_mode:
-                    items.append(Item("context", chunk, line=line, namespace=scope.namespace, opens=scope.all_opens))
+        elif kw in _CONTEXT_KW_SET:
+            if not certificate_mode:
+                items.append(Item("context", chunk, line=line, namespace=scope.namespace, opens=scope.all_opens))
+        elif kw in _SKIP_KW_SET:
+            pass
         elif not certificate_mode:
             items.append(Item("context", chunk, line=line, namespace=scope.namespace, opens=scope.all_opens))
         if len(items) >= 2 and items[-1].kind == items[-2].kind == "context":
@@ -519,7 +747,7 @@ def _subject(label: str) -> tuple[str, str] | None:
     fv = _FAMILY_VALUE_LABEL.match(label)
     if fv:
         return ("family-value", fv.group(1))
-    derived = re.match(r"^-- Derived case of ([a-z0-9-]+/[a-z0-9-]+) under (~?[a-z0-9-]+):", label)
+    derived = _DERIVED_LABEL.match(label)
     if derived:
         return ("derived-case", derived.group(1) + "/" + derived.group(2))
     k = _CASE_LABEL.match(label)
@@ -720,40 +948,43 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     """Code as highlighted HTML (the inside of a ``<pre>``): identifiers that ``resolve`` maps to a
     URL become links; ``self_href`` (the declaration's own anchor) is not linked."""
     toks = list(_LEXER.get_tokens(code))
-    # merge qualified names: Name ("." Name)*
-    merged: list[tuple[object, str]] = []
+    out: list[str] = []
+    append = out.append
+    n = len(toks)
     i = 0
-    while i < len(toks):
+    while i < n:
         t, v = toks[i]
         if _is_name(t):
-            parts = [v]
-            while i + 2 < len(toks) and toks[i + 1][1] == "." and _is_name(toks[i + 2][0]):
-                parts.append(toks[i + 2][1])
-                i += 2
-            merged.append(("ident", ".".join(parts)))
-        else:
-            merged.append((t, v))
-        i += 1
-    out = []
-    for t, v in merged:
-        if t == "ident":
-            # the whole name, or else its longest resolvable prefix (generalised field notation:
-            # in `isClosed_kSet.closure_eq` the declaration is `isClosed_kSet`)
-            parts = v.split(".")
-            for k in range(len(parts), 0, -1):
-                head = ".".join(parts[:k])
-                href = resolve(head, namespace, opens)
-                if href:
-                    break
-            if href and href != self_href:
-                rest = v[len(head):]
-                out.append(f'<a href="{escape_markup(href)}">{escape_markup(head)}</a>{escape_markup(rest)}')
+            if (i + 2 < n and toks[i + 1][1] == "." and _is_name(toks[i + 2][0])) or "." in v:
+                parts = [v]
+                while i + 2 < n and toks[i + 1][1] == "." and _is_name(toks[i + 2][0]):
+                    parts.append(toks[i + 2][1])
+                    i += 2
+                v = ".".join(parts)
+                segs = v.split(".")
+                href = None
+                head = v
+                for k in range(len(segs), 0, -1):
+                    head = ".".join(segs[:k])
+                    href = resolve(head, namespace, opens)
+                    if href:
+                        break
+                if href and href != self_href:
+                    rest = v[len(head):]
+                    append(f'<a href="{_escape_token(href)}">{_escape_token(head)}</a>{_escape_token(rest)}')
+                else:
+                    append(_escape_token(v))
             else:
-                out.append(_escape_token(v))
-            continue
-        cls = _token_class(t)
-        value = _escape_token(v)
-        out.append(f'<span class="{cls}">{value}</span>' if cls else value)
+                href = resolve(v, namespace, opens)
+                if href and href != self_href:
+                    append(f'<a href="{_escape_token(href)}">{_escape_token(v)}</a>')
+                else:
+                    append(_escape_token(v))
+        else:
+            cls = _token_class(t)
+            value = _escape_token(v)
+            append(f'<span class="{cls}">{value}</span>' if cls else value)
+        i += 1
     # Pygments ends with a newline it added; keep the code's own
     # Every token and URL above is escaped; avoid a Markup formatter and an additional
     # escaping join for each of the library's hundreds of thousands of tokens.

@@ -14,11 +14,11 @@ public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Theorems.OrdConnectedCofinal
-public import TopologyByExample.Theorems.OrderEndpoints
-public import TopologyByExample.Theorems.OrderJumps
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.OrdConnectedCofinal
+import TopologyByExample.Theorems.OrderEndpoints
+import TopologyByExample.Theorems.OrderJumps
+import TopologyByExample.Theorems.ProdLex
+import TopologyByExample.Theorems.Separation
 
 /-!
 # Alexandroff's double arrow space
