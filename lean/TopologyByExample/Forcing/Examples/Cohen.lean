@@ -686,7 +686,7 @@ private theorem exists_nat_notMem_pair_dom {d : ZFSet.{u}} (hfin : IsFiniteIn M 
 
 /-- For distinct `α ≠ β ∈ κ`, the set of Cohen conditions distinguishing the `α`-th and `β`-th
 Cohen reals is in `M` and dense in `cohenPoset M κ hκM`. -/
-private theorem cohenPoset_dense_diff {κ α β : ZFSet.{u}} (hκM : κ ∈ M)
+theorem cohenPoset_dense_diff {κ α β : ZFSet.{u}} (hκM : κ ∈ M)
     (hα : α ∈ κ) (hβ : β ∈ κ) (hne : α ≠ β) :
     let D := ZFSet.sep (fun p => ∃ n ∈ ZFSet.omega,
       ZFSet.pair (ZFSet.pair α n) (zfNat.{u} 1) ∈ p ∧

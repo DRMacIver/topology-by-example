@@ -140,7 +140,7 @@ theorem wfRecGraph_mem {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
 /-- Convenience helper: if a `PureDelta0` predicate `P(p, n, r, l...)` defines a subset
 `G n r = sep (fun p => P(p, n, r, l...)) domSet` with `domSet ∈ M` and `l ⊆ M`, then `G` maps
 `M` into `M` and `y = G n r` is `Definable3 M`. -/
-private theorem sep_wfRec_mem_and_def {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P)
+theorem sep_wfRec_mem_and_def {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P)
     {domSet : ZFSet.{u}} (hDomM : domSet ∈ M) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M) :
     let G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun n r =>
       ZFSet.sep (fun p => P (envCons p (envCons n (envCons r (envOfList l))))) domSet
