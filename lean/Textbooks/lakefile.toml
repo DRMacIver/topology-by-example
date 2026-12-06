@@ -9,7 +9,8 @@ version = "0.1.0"
 # package itself, built into `lean/.lake/build`. `lake-manifest.json` is hand-written:
 # the parent's pinned entries, marked inherited, plus the path entry for `..`. Keep it in
 # step with `lean/lake-manifest.json` when the pin is bumped; never run `lake update` here.
-# Build in place: `cd lean/Textbooks && lake build --wfail` (CI does not build this package).
+# Build in place: `cd lean/Textbooks && lake build --wfail` (CI builds it in the separate,
+# path-filtered workflow `.github/workflows/textbooks.yml`, which is not a required check).
 packagesDir = "../.lake/packages"
 defaultTargets = ["Engelking", "Halbeisen"]
 

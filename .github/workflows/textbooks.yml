@@ -1,0 +1,128 @@
+# Builds the textbook Lake package (lean/Textbooks: the Engelking and Halbeisen libraries) with
+# `lake build --wfail`; docs/textbook-imports.md describes the package.
+#
+# This is its own workflow, not a job of checks.yml, because it is path-filtered: it runs only when
+# the package, the pin it follows or this file changes. The two jobs of checks.yml are required status
+# checks on `main`, and a required check that is skipped by a path filter blocks merging; so this check
+# is NOT required (a pull request that touches the package should still be left unmerged while it fails).
+#
+# It never builds Mathlib: it restores the dependency cache that the Lean job of checks.yml saves (same
+# key, restore only, so this workflow never writes that entry), and fetches Mathlib's prebuilt cache if
+# the entry is missing. The default targets do not import the main library `TopologyByExample`, so none
+# of it is built (`Engelking/Bridge.lean` does import it, and is deliberately not a default target).
+#
+# The textbooks' own build output (lean/Textbooks/.lake/build, about 1.6 GB) is not cached: the build
+# takes about four minutes on a 12-core machine, the job is rare, and an entry that size would crowd
+# the main build's cache out of the repository's quota.
+
+name: Textbooks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/Textbooks/**'
+      - 'lean/lean-toolchain'
+      - 'lean/lake-manifest.json'
+      - 'lean/lakefile.toml'
+      - '.github/workflows/textbooks.yml'
+  pull_request:
+    paths:
+      - 'lean/Textbooks/**'
+      - 'lean/lean-toolchain'
+      - 'lean/lake-manifest.json'
+      - 'lean/lakefile.toml'
+      - '.github/workflows/textbooks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: textbooks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  textbooks:
+    name: Textbooks (lake build --wfail)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      # The same entry as the Lean job of checks.yml (same key expression); restored only, never saved
+      # here, because that job owns it. On a miss the step below fetches Mathlib's cache.
+      - name: Restore the toolchain and dependencies
+        id: deps
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/packages
+          key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}
+
+      # Used only to install elan (the toolchain comes from lean/lean-toolchain); the steps below
+      # run Lake themselves, so that Mathlib is never built.
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+
+      # As in checks.yml: never build Mathlib from source. Fetch its prebuilt cache on a miss,
+      # confirm with `lake build --no-build Mathlib` that every dependency is prebuilt, and repair a
+      # restored cache that fails the check once.
+      - name: Mathlib's prebuilt cache
+        working-directory: lean
+        env:
+          DEPS_HIT: ${{ steps.deps.outputs.cache-hit }}
+        run: |
+          if [ "$DEPS_HIT" != true ]; then lake exe cache get; fi
+          if ! lake build --no-build Mathlib; then
+            echo "::warning::dependencies not all prebuilt; fetching Mathlib's cache again"
+            lake exe cache get
+            lake build --no-build Mathlib
+          fi
+
+      # lean/Textbooks/lake-manifest.json is written by hand (never by `lake update`), and Lake does
+      # not notice if it drifts from the main manifest, so check it here: the same packages, with the
+      # same `rev` and `inputRev`, plus the path entry for TopologyByExample.
+      - name: Textbook manifest is in step with the main manifest
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          main = json.load(open("lean/lake-manifest.json"))["packages"]
+          text = json.load(open("lean/Textbooks/lake-manifest.json"))["packages"]
+          keys = ("name", "rev", "inputRev")
+          want = {p["name"]: tuple(p.get(k) for k in keys) for p in main}
+          path = [p for p in text if p.get("type") == "path"]
+          have = {p["name"]: tuple(p.get(k) for k in keys) for p in text if p.get("type") != "path"}
+          errors = []
+          if [(p["name"], p.get("dir")) for p in path] != [("TopologyByExample", "..")]:
+              errors.append("expected exactly one path entry, TopologyByExample with dir '..', found "
+                            + repr([(p["name"], p.get("dir")) for p in path]))
+          for name in sorted(want.keys() - have.keys()):
+              errors.append(f"package {name} is missing from lean/Textbooks/lake-manifest.json")
+          for name in sorted(have.keys() - want.keys()):
+              errors.append(f"package {name} is not in lean/lake-manifest.json")
+          for name in sorted(want.keys() & have.keys()):
+              if want[name] != have[name]:
+                  errors.append(f"package {name}: main manifest has (name, rev, inputRev) = {want[name]}, "
+                                f"textbook manifest has {have[name]}")
+          if errors:
+              for e in errors:
+                  print("::error::" + e)
+              print("::error::lean/Textbooks/lake-manifest.json is out of step with lean/lake-manifest.json. "
+                    "Copy the entries across by hand as described in docs/textbook-imports.md "
+                    "(Building the textbook package); never run `lake update` there.")
+              sys.exit(1)
+          print(f"ok: {len(want)} packages agree, plus the TopologyByExample path entry")
+          PY
+
+      - name: lake build --wfail
+        working-directory: lean/Textbooks
+        run: lake build --wfail
