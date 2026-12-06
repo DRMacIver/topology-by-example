@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SeparationVariants
 
 /-!

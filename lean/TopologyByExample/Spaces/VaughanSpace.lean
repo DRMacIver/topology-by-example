@@ -16,6 +16,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
 

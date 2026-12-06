@@ -95,9 +95,40 @@ def counting_declarations(witnesses, n, *, ambient=()):
         "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
         "theorem witnessRows_injective : Function.Injective witnessRows :=",
         "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
-        "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",
-        "  " + realised(0, m, None, None, 0),
     ]
+    chunk_size = 128
+    if m <= chunk_size:
+        lines += [
+            "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",
+            "  " + realised(0, m, None, None, 0),
+        ]
+    else:
+        chunks = [(lo, min(lo + chunk_size, m)) for lo in range(0, m, chunk_size)]
+        for idx, (clo, chi) in enumerate(chunks):
+            lines += [
+                f"private theorem witnessRows_realised_chunk{idx} (i : Fin {m}) "
+                f"(hlo : {clo} ≤ i.val) (hhi : i.val < {chi}) : witnessRows i ∈ realisedRows :=",
+                "  " + realised(clo, chi, "hlo", "hhi", 0),
+            ]
+
+        def dispatch(lo, hi, lower, upper, depth):
+            if hi - lo == 1:
+                return (
+                    f"witnessRows_realised_chunk{lo} i "
+                    f"{lower or '(Nat.zero_le _)'} {upper or 'i.isLt'}"
+                )
+            mid = lo + (hi - lo) // 2
+            split = chunks[mid][0]
+            h = f"h{depth}"
+            return (
+                f"if {h} : i.val < {split} then {dispatch(lo, mid, lower, h, depth + 1)} "
+                f"else {dispatch(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
+            )
+
+        lines += [
+            "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",
+            "  " + dispatch(0, len(chunks), None, None, 0),
+        ]
     lines += [
         f"theorem lower_bound : {m} ≤ realisedRows.ncard :=",
         "  TopologyByExample.Slices.Sparse.le_ncard_of_witnesses realisedRows witnessRows witnessRows_injective witnessRows_realised",
@@ -432,12 +463,26 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
             "WitnessCore",
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
         ]
+        shard_public_mods = {
+            "TopologyByExample.Prelude",
+            "WitnessCore",
+            *needed_hand_written_modules(
+                "\n".join(shard_bodies), extra_modules=extra_space_mods, include_core_instances=False,
+            ),
+        }
         shard_parts[f"Witness{shard_ns}.lean"] = SourceParts(
             _PREAMBLE,
-            tuple(ImportSpec("import", m) for m in dict.fromkeys(shard_mods)),
+            tuple(
+                ImportSpec("public import" if m in shard_public_mods else "import", m)
+                for m in dict.fromkeys(shard_mods)
+            ),
             scoped_heartbeats(shard_body),
         )
 
+    core_defs = _study_row_defs(scratch, properties, ambient=ambient)
+    core_helpers = _mk_realises_helpers(scratch, properties, private=False)
+    core_logic = render_logic_pool(shared_logic_pool, private=False)
+    core_rules = render_rules(scratch, shared_rules, private=False)
     core_body = (
         "/-!\nGenerated shared definitions, propositional schemas and deduction templates for study witnesses.\n\n"
         "The generator was written by Codex (OpenAI's AI model) and Gemini (Google's AI model)\n"
@@ -448,18 +493,25 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         + "open Set Filter Topology Cardinal\n"
         + "set_option maxRecDepth 20000\n"
         + "namespace StudyWitnessCertificate.Core\n"
-        + "\n".join(
-            _study_row_defs(scratch, properties, ambient=ambient)
-            + _mk_realises_helpers(scratch, properties, private=False)
-            + render_logic_pool(shared_logic_pool, private=False)
-            + render_rules(scratch, shared_rules, private=False)
-        )
+        + "\n".join(core_defs + core_helpers + core_logic + core_rules)
         + "\nend StudyWitnessCertificate.Core\n"
     )
+    core_sig_text = "\n".join(
+        core_defs
+        + core_helpers
+        + [line for line in core_rules if not (line.startswith("  ") and not line.startswith("    "))]
+    )
     core_mods = ["TopologyByExample.Prelude", *needed_hand_written_modules(core_body)]
+    core_public_mods = {
+        "TopologyByExample.Prelude",
+        *needed_hand_written_modules(core_sig_text, include_core_instances=False),
+    }
     core_part = SourceParts(
         _PREAMBLE,
-        tuple(ImportSpec("import", m) for m in dict.fromkeys(core_mods)),
+        tuple(
+            ImportSpec("public import" if m in core_public_mods else "import", m)
+            for m in dict.fromkeys(core_mods)
+        ),
         scoped_heartbeats(core_body),
     )
 

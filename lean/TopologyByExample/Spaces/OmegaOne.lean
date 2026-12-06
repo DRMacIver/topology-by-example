@@ -9,20 +9,21 @@ public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.MonotoneConvergence
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
+public import Mathlib.Topology.Order.WithTop
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.OmegaBounded
-public import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PlankNotNormal
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.WellOrder
+import TopologyByExample.Theorems.OmegaBounded
+import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PlankNotNormal
+import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.WellOrder
 
 /-!
 # The first uncountable ordinal `ω₁`

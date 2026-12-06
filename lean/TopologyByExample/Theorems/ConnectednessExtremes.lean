@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 

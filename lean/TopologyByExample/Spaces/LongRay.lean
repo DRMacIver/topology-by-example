@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.HomeomorphInvariance
+import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OrderIntervals
-public import TopologyByExample.Theorems.ProdLex
+import TopologyByExample.Theorems.ProdLex
+import TopologyByExample.Theorems.WellOrder
 
 /-!
 # The long ray, the open long ray and the closed long ray

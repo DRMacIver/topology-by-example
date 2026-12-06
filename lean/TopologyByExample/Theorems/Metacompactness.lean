@@ -5,7 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Paracompactness
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Compactness.CountablyCompact
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Defs.Basic
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.Homeomorph.Defs
+public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Metacompactness

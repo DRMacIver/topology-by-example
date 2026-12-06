@@ -801,54 +801,19 @@ def compute_irredundant_theorems(content, props: list[str], cand_set: set[str]) 
         thms.append((tid, cl))
         thm_vars[tid] = used
 
-    def exact_models(cl_list) -> set[str]:
-        found = set()
-        def prop(a):
-            ch = True
-            while ch:
-                ch = False
-                for cl in cl_list:
-                    u = None; sat = False; cnt = 0
-                    for var, val in cl:
-                        av = a[var]
-                        if av is None:
-                            u = (var, val); cnt += 1
-                        elif av == val:
-                            sat = True; break
-                    if sat:
-                        continue
-                    if cnt == 0:
-                        return False
-                    if cnt == 1:
-                        a[u[0]] = u[1]; ch = True
-            return True
-        def sat_rest(a):
-            a = list(a)
-            if not prop(a):
-                return False
-            for v in range(30, len(plist)):
-                if a[v] is None:
-                    a0 = list(a); a0[v] = False
-                    if sat_rest(a0):
-                        return True
-                    a1 = list(a); a1[v] = True
-                    return sat_rest(a1)
-            return True
-        def dfs(a):
-            a = list(a)
-            if not prop(a):
-                return
-            for v in range(30):
-                if a[v] is None:
-                    a0 = list(a); a0[v] = False; dfs(a0)
-                    a1 = list(a); a1[v] = True; dfs(a1)
-                    return
-            if sat_rest(a):
-                found.add("".join("1" if a[i] else "0" for i in range(30)))
-        dfs([None] * len(plist))
-        return found
+    from pysat.solvers import Solver
 
-    full_models = exact_models([cl for _, cl in thms])
+    n_props = len(props)
+    sat_clauses = [[(var + 1) if val else -(var + 1) for var, val in cl] for _, cl in thms]
+
+    # Verify the full clause set projects onto exactly cand_set.
+    full_models: set[str] = set()
+    with Solver(name="g4", bootstrap_with=sat_clauses) as solver:
+        while solver.solve():
+            model = solver.get_model()
+            bits = [model[v] > 0 for v in range(n_props)]
+            full_models.add("".join("1" if b else "0" for b in bits))
+            solver.add_clause([-(v + 1) if b else (v + 1) for v, b in enumerate(bits)])
     if full_models != cand_set:
         raise RuntimeError(
             f"Exclusion core mismatch: missing={len(cand_set - full_models)}, extra={len(full_models - cand_set)}"
@@ -864,11 +829,20 @@ def compute_irredundant_theorems(content, props: list[str], cand_set: set[str]) 
         ),
         reverse=True,
     )
+    # Dropping a clause can only add projected models; a clause is redundant iff the remaining
+    # active clauses together with blocking clauses for every pattern in cand_set are UNSAT.
+    blocking = [
+        [-(v + 1) if ch == "1" else (v + 1) for v, ch in enumerate(pat)]
+        for pat in sorted(cand_set)
+    ]
+    act_base = len(plist) + 1
+    gated = [[-((act_base + j))] + sat_clauses[j] for j in range(len(thms))]
     active = set(range(len(thms)))
-    for i in order:
-        trial = [thms[j][1] for j in active if j != i]
-        if exact_models(trial) == cand_set:
-            active.remove(i)
+    with Solver(name="g4", bootstrap_with=blocking + gated) as solver:
+        for i in order:
+            assumptions = [act_base + j for j in active if j != i]
+            if not solver.solve(assumptions=assumptions):
+                active.remove(i)
     kept = [thms[i][0] for i in sorted(active)]
     pure = [tid for tid in kept if thm_vars[tid] <= p30]
     aux = [tid for tid in kept if tid not in pure]

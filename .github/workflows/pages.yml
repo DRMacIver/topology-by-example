@@ -42,23 +42,29 @@ jobs:
       - uses: actions/configure-pages@v6
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
-      - name: Install TeX Live packages for monograph PDF
+      - name: Cache TinyTeX
+        uses: actions/cache@v6
+        with:
+          path: ~/.TinyTeX
+          key: tinytex-v1-${{ runner.os }}-${{ runner.arch }}-35pkgs
+
+      - name: Install TinyTeX and required LaTeX packages
+        env:
+          TINYTEX_PACKAGES: >-
+            aliascnt amscls amsfonts amsmath bibtex booktabs carlisle cleveref ec enumitem environ
+            etoolbox figureversions fontaxes geometry hyperref lm mathtools memoir microtype newpx
+            newtx oberdiek pdfcol pgf pxfonts tcolorbox tex-gyre tikzfill trimspaces txfonts xcolor
+            xkeyval xpatch xstring
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            texlive-latex-base \
-            texlive-latex-recommended \
-            texlive-latex-extra \
-            texlive-fonts-recommended \
-            texlive-fonts-extra \
-            texlive-pictures \
-            texlive-science \
-            texlive-bibtex-extra \
-            texlive-plain-generic \
-            tex-gyre \
-            lmodern
+          if [ ! -x "$HOME/.TinyTeX/bin/x86_64-linux/pdflatex" ]; then
+            curl -fsSL https://github.com/rstudio/tinytex-releases/releases/latest/download/TinyTeX-1.tar.gz -o /tmp/TinyTeX-1.tar.gz
+            tar -xzf /tmp/TinyTeX-1.tar.gz -C "$HOME"
+            rm -f /tmp/TinyTeX-1.tar.gz
+            "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" install $TINYTEX_PACKAGES
+          fi
+          echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
 
       - name: Build monograph PDFs
         run: uv run python monographs/build.py --all --no-generate --out-dir work/monographs

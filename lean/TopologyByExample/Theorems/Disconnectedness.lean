@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SierpinskiContinuum
+import TopologyByExample.Theorems.SierpinskiContinuum
 
 /-!
 # Discrete, scattered, extremally disconnected and totally path disconnected spaces

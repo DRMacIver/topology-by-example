@@ -6,11 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.AlexandrovDiscrete
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.HomeomorphInvariance
+public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Alexandrov, almost discrete, hereditarily connected and anticompact spaces

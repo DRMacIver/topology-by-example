@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
