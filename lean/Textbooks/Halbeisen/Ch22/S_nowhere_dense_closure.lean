@@ -15,8 +15,8 @@ bridged to Mathlib's `IsClosed`), with Mathlib's `closure` for the topological c
 The first statement is the closure claim, and the second is the existence claim, stated for the closure as its
 witness. Mathlib's `IsNowhereDense.closure` is the counterpart of the closure claim.
 
-The item gives no argument, so both statements are proved here directly from Mathlib's fact that the closure of a
-nowhere dense set is nowhere dense, transported along the glossary's bridge `isNowhereDenseSet_iff`. The closure is
+The item gives no argument, so both statements are proved here directly from Mathlib's `IsNowhereDense.closure`, which says
+that closing off a nowhere dense set leaves it nowhere dense, transported along the glossary's bridge `isNowhereDenseSet_iff`. The closure is
 closed, and it contains the original set, which gives the second statement.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who

@@ -11,8 +11,8 @@ import Halbeisen.Ch22.S_eventually_constant_c0
 
 The item makes three claims about meagre subsets of the Baire space `ℕ → ℕ`: the set `C₀` of eventually
 constant functions is meagre; every meagre set lies in a meagre `F_σ` set; and the complement of a meagre set
-contains a `G_δ` set whose own complement is meagre. The last two rest on one observation: the closure of a
-nowhere dense set is nowhere dense, so a meagre set is covered by a countable family of closed nowhere dense
+contains a `G_δ` set whose own complement is meagre. The last two rest on one observation: passing to
+closures preserves nowhere density, so every meagre set is covered by countably many closed nowhere dense
 sets. That observation is proved here from Mathlib's `IsNowhereDense.closure`, so the proof does not depend on
 any other item. The set `C₀` is the named object of item 22.S.eventually_constant_c0
 (`eventuallyConstantFunctions`), imported for its definition only. The notions used are the glossary's
