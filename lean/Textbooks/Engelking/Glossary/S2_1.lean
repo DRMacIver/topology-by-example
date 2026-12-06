@@ -211,7 +211,7 @@ def IsContinuouslyExtendable {Y : Type*} [TopologicalSpace Y] (M : Set X) (f : M
 theorem IsContinuouslyExtendable.continuous {Y : Type*} [TopologicalSpace Y] {M : Set X}
     {f : M → Y} (h : IsContinuouslyExtendable M f) : Continuous f := by
   obtain ⟨F, hF, rfl⟩ := h
-  exact hF.comp continuous_subtype_val
+  exact hF.comp continuous_subtypeVal
 
 end Extension
 

@@ -95,7 +95,7 @@ def Xtilde.fold (X : Type u) [TopologicalSpace X] : Xtilde X → X :=
 /-- Engelking 3.3.D.Z-X-notation (bridge): the fold mapping `▽ i_Z` is continuous. -/
 theorem Xtilde.continuous_fold (X : Type u) [TopologicalSpace X] :
     Continuous (Xtilde.fold X) :=
-  continuous_sigma fun _ => continuous_subtype_val
+  continuous_sigma fun _ => continuous_subtypeVal
 
 /-! ## The space kX (3.3.D.kX) -/
 
@@ -164,7 +164,7 @@ theorem isClosed_iff {A : Set (KX X)} :
 belongs to 𝒞. -/
 theorem continuous_toX : Continuous (KX.toX : KX X → X) := by
   refine continuous_iff_isClosed.2 fun s hs => isClosed_iff.2 fun Z _ => ?_
-  exact hs.preimage continuous_subtype_val
+  exact hs.preimage continuous_subtypeVal
 
 end KX
 

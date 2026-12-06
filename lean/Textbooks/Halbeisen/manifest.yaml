@@ -20,8 +20,12 @@ provenance:
     propositions) are stated without proof as `Halbeisen.RelatedResult.*`. Checks: the whole library
     builds against the pinned Mathlib with no errors or warnings, and each of its 3,318
     declarations depends only on `propext`, `Classical.choice` and `Quot.sound`.
-    Not yet integrated: the library is not declared in `lean/Textbooks/lakefile.toml`
-    and is not built by CI, and there are no bridges to the canonical content yet.
+    Not yet integrated: the library is declared in `lean/Textbooks/lakefile.toml` and
+    builds there with `--wfail` on the pinned Mathlib, but it is not built by CI, and
+    there are no bridges to the canonical content yet.
+    The tree was consolidated from one file per book item into per-chapter modules by
+    `tools/consolidate_textbook.py`; each module's docstring lists the items it contains,
+    and the public declarations are unchanged (verified declaration by declaration).
     Conventions: omega is `ℕ`; set-level statements of the axioms chapter are about
     Mathlib's `ZFSet` and `ZFClass`, type-level ones about `Ordinal` and `Cardinal`;
     cardinal characteristics are infima in `Cardinal`; Martin's Axiom is a proposition

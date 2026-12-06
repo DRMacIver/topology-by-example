@@ -240,7 +240,7 @@ theorem isFunctionallyClosed_iff_exists_real {A : Set X} :
     IsFunctionallyClosed A ↔ ∃ g : X → ℝ, Continuous g ∧ A = g ⁻¹' {0} := by
   constructor
   · rintro ⟨f, hf, rfl⟩
-    refine ⟨fun x => (f x : ℝ), continuous_subtype_val.comp hf, ?_⟩
+    refine ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp hf, ?_⟩
     ext x
     simp only [mem_preimage, mem_singleton_iff]
     exact ⟨fun h => by rw [h]; rfl, fun h => Subtype.ext h⟩

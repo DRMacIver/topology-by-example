@@ -3,7 +3,16 @@ version = "0.1.0"
 
 # Separate Lake package for Tier-2 bulk textbook formalizations so registering new
 # textbooks never modifies `lean/lakefile.toml` or invalidates the canonical CI cache.
-# Inherits `lean/lean-toolchain` from the parent directory and reuses its Mathlib checkout.
+# Inherits `lean/lean-toolchain` from the parent directory. `packagesDir` points at the
+# parent's `.lake/packages`, so Mathlib and the other pinned dependencies are the parent's
+# checkouts and build outputs (no second copy), and `TopologyByExample` is the parent
+# package itself, built into `lean/.lake/build`. `lake-manifest.json` is hand-written:
+# the parent's pinned entries, marked inherited, plus the path entry for `..`. Keep it in
+# step with `lean/lake-manifest.json` when the pin is bumped; never run `lake update` here.
+# Build in place: `cd lean/Textbooks && lake build --wfail` (CI does not build this package).
+packagesDir = "../.lake/packages"
+defaultTargets = ["Engelking", "Halbeisen"]
+
 [leanOptions]
 pp.unicode.fun = true
 autoImplicit = false
@@ -17,3 +26,9 @@ path = ".."
 
 [[lean_lib]]
 name = "Engelking"
+
+[[lean_lib]]
+name = "Halbeisen"
+# Mathlib at this pin is designed for the module system; without this option Lake warns on
+# every non-`module` file that imports it, and 33 of Halbeisen's files `import Mathlib`.
+allowNonModules = true

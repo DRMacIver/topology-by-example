@@ -64,6 +64,45 @@ the import takes minutes instead of days:
    - Lean docstrings cite items by number and short paraphrase only—never copy book
      statements or proofs verbatim.
 
+7. **Make consolidation the last stage of the pipeline.**
+   One Lean file per book item suits a pipeline (many agents in parallel, cheap per-file
+   checks) but builds slowly: every file pays a fixed cost to load its imports (an empty
+   file that imports all of Mathlib costs about 1.5 s of CPU and several seconds of
+   wall-clock), and hundreds of items are under 60 lines. Merge the finished library into
+   per-chapter modules with `tools/consolidate_textbook.py` (its docstring and `--help`
+   describe each option). Measured from scratch on a 12-core machine: Halbeisen went from
+   634 files to 68 and a strict build from about 15 minutes to 103 seconds; Engelking from
+   1,340 files to 88 and from 21 minutes to about 2.5 minutes.
+   - **Order.** Consolidate while the per-item build output still exists (the tool reads its
+     `.ilean` files, via `--ilean-dir`, to see which identifiers a merged item would newly
+     capture), and take the "before" declaration dump first.
+   - **Accept only if all three checks pass:** `lake build <Lib> --wfail` is clean; a dump of
+     every non-private declaration (name, kind, flags, universe parameters, hashes of type,
+     value and docstring) is byte-identical before and after, with two documented
+     normalisations (private names; auxiliary proof constants); and an axiom audit shows
+     every declaration depending only on `propext`, `Classical.choice`, `Quot.sound`. The
+     scripts are in `tools/textbook_pipeline/checks/`.
+   - **Keep glossaries unmerged** (`--no-merge <Lib>.Glossary`): merging two glossary
+     chapters once made an identifier resolve to a different definition.
+   - **Start from a 6,000-line budget** (`--max-lines 6000`). Smaller budgets were slower,
+     not faster: Lean elaborates the proofs inside one file in parallel (a 12,000-line
+     module built in under 30 seconds), while more files only add import overhead.
+   - An item that must stay in its own module (for example one declaring a theorem whose
+     name another item declares with a different statement) is kept with `--standalone` or
+     an `--exceptions` file.
+
+Lessons from the Halbeisen run:
+
+- Check every definition that theorems assume for being false or trivial in a degenerate
+  case.
+- Freeze statements before proving, and log every later change to one.
+- Statements that are never proved (cited results, related results) need an independent
+  review, because no prover will catch a slip in them.
+- A prover's Lean-checked counterexample is an erratum to triage against the page, not a
+  failed proof.
+- One hung agent can stall a workflow silently; watch for workflows that outlive their
+  siblings.
+
 ---
 
 ## 3. Step-by-step: importing a formalized book into Tier 2
@@ -120,17 +159,62 @@ Validate the manifest:
 uv run tools/textbook_import.py check lean/Textbooks/<Book>/manifest.yaml
 ```
 
+### Step 3b — Consolidate
+
+A raw import has one file per book item and builds slowly. Before the final build, merge it
+into per-chapter modules, with the per-item build output still in place and the "before"
+declaration dump taken first (`tools/textbook_pipeline/checks/`):
+
+```sh
+uv run tools/consolidate_textbook.py --lib <Book> --src lean/Textbooks --in-place \
+  --no-merge <Book>.Glossary --max-lines 6000 [--group-depth 1] \
+  [--ilean-dir <per-item build output>] [--standalone <Item> | --exceptions FILE]
+```
+
+Then rebuild with `--wfail`, take the "after" dump and the axiom audit, and accept only if the
+dump is identical and the audit is clean (guideline 7 above). Write the manifest's
+`provenance.notes` to say the tree was consolidated.
+
 ### Step 4 — Register the isolated Lake library
 
-Add the printed stanza to `lean/Textbooks/lakefile.toml` (never `lean/lakefile.toml`, so adding a book never invalidates the canonical CI build cache):
+Declare the library in `lean/Textbooks/lakefile.toml` (never `lean/lakefile.toml`, so adding a book never invalidates the canonical CI build cache), add it to that file's `defaultTargets`, and build it with `--wfail`:
 
 ```toml
 [[lean_lib]]
 name = "<Book>"
+# only if its files `import Mathlib` (the whole library) without a `module` header:
+allowNonModules = true
 ```
 
+Mathlib at the current pin is designed for Lean's module system, so without
+`allowNonModules = true` Lake warns on every non-`module` file that imports it, and
+`--wfail` turns each warning into a failure. Then
+`(cd lean/Textbooks && lake build <Book> --wfail)` must end with no errors and no warnings.
 This keeps `lake build` and `lake lint` on canonical `TopologyByExample` completely
-unaffected; build the textbook on demand via `(cd lean/Textbooks && lake build <Book>)`.
+unaffected.
+
+### Building the textbook package
+
+The package in `lean/Textbooks/` is built in place, never by CI:
+
+```sh
+(cd lean && lake exe cache get)                 # once: Mathlib's cached build, as for the main library
+(cd lean/Textbooks && lake build --wfail)       # every textbook library (the default targets)
+(cd lean/Textbooks && lake build Engelking --wfail)   # or one library
+(cd lean/Textbooks && lake build Engelking.Bridge --wfail)   # bridge files are not imported by the roots
+```
+
+Its `lakefile.toml` sets `packagesDir = "../.lake/packages"`, so it uses the main
+library's checkouts and builds of Mathlib and the other pinned dependencies, with no
+second copy, and `TopologyByExample` (required by path) is built into `lean/.lake/build`,
+shared with the main build. Its `lake-manifest.json` is written by hand, because
+`lake update` must never be run: it holds every entry of `lean/lake-manifest.json` with
+`"inherited": true`, plus a `path` entry for `TopologyByExample` with `"dir": ".."`. When
+the main pin is bumped, copy the updated entries (`rev`, `inputRev`, and any added or removed
+package) and the top-level `version` from `lean/lake-manifest.json` into it, keeping the path
+entry, `"packagesDir": "../.lake/packages"` and the package `name`, then rebuild every
+library with `--wfail` and repair what the new Mathlib breaks. The package has no lint driver
+of its own: `lake lint` applies to the main library only.
 
 ### Step 5 — Index, search, harvest, and mine
 
@@ -162,8 +246,19 @@ plus `lake build`).
 
 ## 4. Currently imported Tier-2 textbooks
 
-Run `uv run tools/textbook_import.py list` for live counts.
+Run `uv run tools/textbook_import.py list` for live counts. Both are declared in
+`lean/Textbooks/lakefile.toml`, build there with `--wfail` on the current pin, and are not built by CI.
+Both were consolidated from one file per book item into per-chapter modules, with the public
+declarations unchanged.
 
 - **Engelking (`lean/Textbooks/Engelking/`)**: *General Topology* (revised ed., 1989),
-  Chapters 1–8 (1,338 raw `.lean` files, 8,636 declarations, 0 `sorry`/axioms, 29 curated
-  glossary bridges in `manifest.yaml`; originally compiled on Lean `v4.36.0`).
+  Chapters 1–8 (88 `.lean` files after consolidation, from 1,340; 8,636 declarations, 0
+  `sorry`/axioms; originally compiled on Lean `v4.36.0`; strict build about 2.5 minutes, from
+  21). It has 29 curated glossary bridges in `manifest.yaml`, none of them proved yet (0/29).
+  Twenty theorem names are each declared by more than one item, with differing statements for
+  three of them; see the manifest.
+- **Halbeisen (`lean/Textbooks/Halbeisen/`)**: *Combinatorial Set Theory* (3rd ed.), all 29
+  chapters (68 `.lean` files after consolidation, from 634; 3,318 declarations, 0
+  `sorry`/axioms; 1,113 of the book's 1,898 items in scope; originally compiled on Lean
+  `v4.37.0-rc1`; strict build 103 seconds, from about 15 minutes). It has no bridges. The
+  pipeline that produced it is archived under `tools/textbook_pipeline/`.

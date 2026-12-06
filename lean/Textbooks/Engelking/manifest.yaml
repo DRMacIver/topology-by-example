@@ -13,6 +13,16 @@ provenance:
     are explicit `Cited` hypotheses, never axioms. Six errors in the book (1.5.9, remark
     after 1.5.9, 3.11.7, 5.1.14 remark, 6.1.6, and §8.1 two-sided uniformity of
     topological groups) were fixed in the formalization as documented in the source repo.
+    Re-checked in December 2026 on the repository's pin (Lean v4.37.0-rc1 with the Mathlib
+    commit of `lean/lake-manifest.json`), where it builds with `--wfail` after deprecated
+    Mathlib names were updated and one renamed argument (`WithTop.recTopCoe`'s motive) was
+    fixed; `source_toolchain` and `source_mathlib` record where it was first compiled.
+    The tree was consolidated from one file per book item into per-chapter modules by
+    `tools/consolidate_textbook.py`; each module's docstring lists the items it contains,
+    and the public declarations are unchanged (verified declaration by declaration).
+    Known issue of the raw import: 20 theorem names are each declared by more than one item
+    (41 declarations in all); for three of the names
+    (`isTychonoff_pi`, `isOpen_of_isFunctionallyOpen`, `ordinalW0_continuous_extendable`) the statements differ, and for the rest they agree.
 dialect_notes:
   - "Engelking bundles T1 into regular, Tychonoff (completely regular), normal, hereditarily normal (T5), perfectly normal (T6), and zero-dimensional."
   - "Engelking bundles T2 into compact, locally compact, sigma-compact, countably compact, sequentially compact, paracompact, countably paracompact, weakly paracompact (metacompact), and extremally disconnected."
