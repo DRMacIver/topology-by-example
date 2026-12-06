@@ -160,6 +160,7 @@ public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter

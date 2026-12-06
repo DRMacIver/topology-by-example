@@ -471,8 +471,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 1,446 of the 1,467 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 1,446 and 1,467.
+In ZFC, 1,448 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,448 and 1,467.
 
 Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
 metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
@@ -521,12 +521,18 @@ dispersion-free biconnected combination in ZFC. In addition, the
 [collapsed Bernstein set](../spaces/collapsed-bernstein-set/index.md) is noncompact, paracompact,
 perfectly normal, connected, locally connected, and totally path-disconnected in ZFC.
 
-Twenty-one further candidate combinations are realised under additional set-theoretic
+[Doubling a point of a bridge tree](../spaces/doubled-bridge-point/index.md) gives a
+paracompact $T_1$ biconnected space with no dispersion point. The two copies of the
+point have no disjoint neighbourhoods.
+[Collapsing a level in the product of the split interval and the pseudo-arc](../spaces/split-interval-pseudo-arc/index.md)
+gives a compact, perfectly normal, nonmetrizable connected space in which every path
+is constant. Each other level contains a copy of the split interval.
+
+Nineteen further candidate combinations are realised under additional set-theoretic
 assumptions (none requires $\diamondsuit$):
 
-- eleven under [the continuum hypothesis](../axioms/ch.md), built from
+- ten under [the continuum hypothesis](../axioms/ch.md), built from
   [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), the
-  [Miller attachment of the convergent sequence with two limits](../spaces/miller-two-limit-attachment/index.md),
   [the complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
   [Filippov's disk](../spaces/filippov-disk/index.md), and the refined plane with
   [one line](../spaces/scattered-plane-line-quotient/index.md) or
@@ -534,22 +540,21 @@ assumptions (none requires $\diamondsuit$):
   disjoint sums formed with ZFC spaces, among them the
   [countable ordinals](../spaces/omega-one/index.md) and
   [Balogh’s Dowker space](../spaces/balogh-dowker/index.md);
-- ten under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
-  built from [the compact Suslin interval](../spaces/compact-suslin-interval/index.md) and
-  [the Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md), together with
+- nine under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  built from [the compact Suslin interval](../spaces/compact-suslin-interval/index.md), together with
   disjoint sums with the unit interval or themselves, the product of the compact Suslin interval
   with the unit interval, and uniform-height cones and indiscrete blow-ups.
 
 Some combinations realised by these constructions also have examples in ZFC; each such
-combination is counted once, among the 1,446 realised in ZFC.
+combination is counted once, among the 1,448 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 1,467 candidate combinations is realised either in ZFC (1,446 combinations) or
-under an explicit set-theoretic assumption beyond ZFC (21 combinations). No candidate combination
-is left without an example, but for the 21
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,448 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (19 combinations). No candidate combination
+is left without an example, but for the 19
 conditional combinations this page gives no example in ZFC and does not establish independence
 from ZFC.

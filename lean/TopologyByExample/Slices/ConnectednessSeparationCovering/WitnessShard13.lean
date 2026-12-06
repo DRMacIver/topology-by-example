@@ -92,6 +92,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonScattered
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.Telophase
@@ -21120,6 +21121,152 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4557 : ParacompactSpace (ℕ → Bool) :=
   propLogic4 (TopologicalSpace.MetrizableSpace (ℕ → Bool)) (ParacompactSpace (ℕ → Bool)) (fun _ ↦ («conditional_rule.metrizable-implies-paracompact» (X := (ℕ → Bool)) : ParacompactSpace (ℕ → Bool))) fact4535
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4558 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4559 : T1Space TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic0 (T1Space TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : T1Space TopologyByExample.SplitIntervalPseudoArc.Space)) fact4558
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4560 : T0Space TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic0 (T0Space TopologyByExample.SplitIntervalPseudoArc.Space) (T1Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.t1-implies-t0» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : T0Space TopologyByExample.SplitIntervalPseudoArc.Space)) fact4559
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4561 : PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4562 : CompletelyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic0 (CompletelyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : CompletelyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4561
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4563 : NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (CompletelyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4562
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4564 : R0Space TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (R0Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.perfectly-normal-implies-r0» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : R0Space TopologyByExample.SplitIntervalPseudoArc.Space)) fact4561
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4565 : CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic40 (CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) (NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (R0Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4563 fact4564
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4566 : CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4567 : SigmaCompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (SigmaCompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : SigmaCompactSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4566
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4568 : LindelofSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic0 (LindelofSpace TopologyByExample.SplitIntervalPseudoArc.Space) (SigmaCompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : LindelofSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4567
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4569 : TopologyByExample.RealcompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic146 (CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) (LindelofSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.RealcompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (T0Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ _ ↦ («conditional_rule.completely-regular-t0-lindelof-implies-realcompact» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.RealcompactSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4565 fact4560 fact4568
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4570 : T2Space TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (TopologyByExample.RealcompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (T2Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.realcompact-implies-hausdorff» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : T2Space TopologyByExample.SplitIntervalPseudoArc.Space)) fact4569
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4571 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic16 (CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SplitIntervalPseudoArc.Space) (T0Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4565 fact4560
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4572 : T25Space TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SplitIntervalPseudoArc.Space) (T25Space TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : T25Space TopologyByExample.SplitIntervalPseudoArc.Space)) fact4571
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4573 : RegularSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) (RegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : RegularSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4565
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4574 : PreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4575 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) := TopologyByExample.SplitIntervalPseudoArc.not_metrizableSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4576 : ¬(DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic3 (DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4575
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4577 : ¬(Subsingleton TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic2 (DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) (Subsingleton TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space)) fact4576
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4578 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic38 (TopologyByExample.PathPreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (Subsingleton TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : Subsingleton TopologyByExample.SplitIntervalPseudoArc.Space)) fact4558 fact4577
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4579 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic3 (TopologyByExample.ArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.PathPreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4578
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4580 : ¬(LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) := TopologyByExample.SplitIntervalPseudoArc.not_locallyConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4581 : ¬(LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic2 (LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4580
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4582 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic3 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4581
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4583 : ¬(IndiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic3 (IndiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) (LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.indiscrete-implies-locally-path-connected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4581
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4584 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic42 (IndiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) (R0Space TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.UltraconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.ultraconnected-r0-implies-indiscrete» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : IndiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space)) fact4564 fact4583
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4585 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic39 (NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.UltraconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.UltraconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4563 fact4584
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4586 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic200 (TopologyByExample.BiconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4566 fact4563 fact4585
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4587 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic2 (TopologyByExample.BiconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.HasDispersionPoint TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.BiconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4586
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4588 : ¬(TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic24 (PreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) (TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space)) fact4574 fact4576
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4589 : ¬(TotallySeparatedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic2 (TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TotallySeparatedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4588
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4590 : ¬(ZeroDimensionalSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic24 (PreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (IndiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) (ZeroDimensionalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : IndiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space)) fact4574 fact4583
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4591 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic43 (TopologyByExample.ScatteredSpace TopologyByExample.SplitIntervalPseudoArc.Space) (T1Space TopologyByExample.SplitIntervalPseudoArc.Space) (TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ _ ↦ («conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4559 fact4588
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4592 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
+  propLogic3 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4575
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4593 : TopologyByExample.CountablyParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic0 (TopologyByExample.CountablyParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.CountablyParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4561
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4594 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic0 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4593
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact4595 : ParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space :=
+  propLogic4 (CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (ParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) (fun _ ↦ («conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) : ParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space)) fact4566
 -- 000000011000000000000000000000: sum(nested-interval, omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -22068,4 +22215,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1441 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (1048052735 : Nat).testBit i.val) :=
   ⟨(ℕ → Bool), inferInstance, realises1441⟩
+-- 111111111110000000010000000111: split-interval-pseudo-arc
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness1447 : (T0Space TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (T1Space TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (T2Space TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (T25Space TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (RegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (CompletelyRegularSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (NormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (CompletelyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (PerfectlyNormalSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (PreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TotallySeparatedSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (CompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) ∧ (ParacompactSpace TopologyByExample.SplitIntervalPseudoArc.Space) := ⟨fact4560, fact4559, fact4570, fact4572, fact4571, fact4573, fact4565, fact4563, fact4562, fact4561, fact4574, fact4578, fact4579, fact4580, fact4581, fact4582, fact4586, fact4587, fact4585, fact4558, fact4588, fact4589, fact4590, fact4591, fact4576, fact4575, fact4592, fact4594, fact4566, fact4595⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises1447 : Core.studyRow (TopologyByExample.SplitIntervalPseudoArc.Space) = (fun i ↦ (940050431 : Nat).testBit i.val) :=
+  Core.mk_realises 940050431 (dec_true fact4560) (dec_true fact4559) (dec_true fact4570) (dec_true fact4572) (dec_true fact4571) (dec_true fact4573) (dec_true fact4565) (dec_true fact4563) (dec_true fact4562) (dec_true fact4561) (dec_true fact4574) (dec_false fact4578) (dec_false fact4579) (dec_false fact4580) (dec_false fact4581) (dec_false fact4582) (dec_false fact4586) (dec_false fact4587) (dec_false fact4585) (dec_true fact4558) (dec_false fact4588) (dec_false fact4589) (dec_false fact4590) (dec_false fact4591) (dec_false fact4576) (dec_false fact4575) (dec_false fact4592) (dec_true fact4594) (dec_true fact4566) (dec_true fact4595)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow1447 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (940050431 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.SplitIntervalPseudoArc.Space), inferInstance, realises1447⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses

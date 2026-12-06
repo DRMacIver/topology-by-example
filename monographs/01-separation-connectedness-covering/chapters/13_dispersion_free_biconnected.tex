@@ -4,7 +4,7 @@
 \begin{summarybox}[Chapter Roadmap]
 A biconnected space is a connected space that cannot be partitioned into two disjoint connected subsets each containing at least two points~\cite{knaster-kuratowski-1921}. When a space possesses a dispersion point---a single point whose removal renders the remainder totally disconnected---biconnectedness follows automatically, as illustrated by the fans, bouquets, and corkscrew dispersion trees of Chapter~12. Removing the dispersion point while keeping biconnectedness is far harder: Knaster and Kuratowski asked in 1921 whether any dispersion-free biconnected space exists at all; Swingle~\cite{swingle-1931} studied widely connected sets; Miller's celebrated planar example~\cite{miller-1932} and Rudin's strengthening~\cite{rudin-1958-biconnected} required the continuum hypothesis~$\CH$; Guthrie, Stone, and Wage~\cite{guthrie-stone-wage-1978} constructed maximal connected expansions of the reals; and Tzannes~\cite{tzannes-1999-biconnected} constructed countable $\ZFC$ Hausdorff and Urysohn dispersion-free biconnected spaces that are not strongly connected via a condensation method distinct from the constructions below.
 
-This chapter develops six pure-$\ZFC$ families of constructions---powered by free ultrafilters on~$\N$, maximal filters of dense sets on radial graphs over Swingle's widely connected planar space, and locally finite chains---that settle thirty-six base spaces of our classification without any axiom beyond~$\ZFC$. Together they resolve $39$ of the $40$ non-metrizable dispersion-free biconnected profiles in~$\ZFC$, including \emph{every single} Hausdorff non-metrizable profile from $\Ttwo$ all the way through $\Tsix$ (both $\mathrm{CM}$ and $\neg\mathrm{CM}$, both $\mathrm{Par}$ and $\neg\mathrm{Par}$), eliminating~$\Diam$ completely from the monograph:
+This chapter develops six pure-$\ZFC$ families of constructions---powered by free ultrafilters on~$\N$, maximal filters of dense sets on radial graphs over Swingle's widely connected planar space, and locally finite chains---that give thirty-seven base spaces of our classification without any axiom beyond~$\ZFC$. Together they resolve all $40$ non-metrizable dispersion-free biconnected profiles in~$\ZFC$, including \emph{every single} Hausdorff non-metrizable profile from $\Ttwo$ all the way through $\Tsix$ (both $\mathrm{CM}$ and $\neg\mathrm{CM}$, both $\mathrm{Par}$ and $\neg\mathrm{Par}$), eliminating~$\Diam$ completely from the monograph:
 \begin{enumerate}
   \item \textbf{Free Ultrafilter Caps and Punctured-Fan Attachments} (Section~\ref{sec:ultrafilter-caps}): attaching a free ultrafilter on~$\N$ to the upper half of the punctured Knaster--Kuratowski fan yields $\Tone$, non-$\Ttwo$, non-strongly-connected, non-paracompact dispersion-free biconnected spaces, both countably metacompact and not countably metacompact, completely removing $\CH$ and $\Diam$ from this regime.
   \item \textbf{Ultrafilter Corkscrew Trees} (Section~\ref{sec:ultrafilter-corkscrew-trees}): iterating an ultrafilter variant of the Tychonoff half-corkscrew in an $\omega$-tree over a totally disconnected base resolves all six strongly connected dispersion-free biconnected profiles across the Hausdorff, Urysohn, and regular-non-$\FH$ tiers in~$\ZFC$.
@@ -1168,6 +1168,31 @@ Take $S = \{*\}$ and $X = \operatorname{BT}_{\mathcal{U}}(\{*\})$. Because $\{*\
 Take $S = B_H$, Bing's Example~H~\cite{bing-1951-metrization} (Chapter~9), and $X = \operatorname{BT}_{\mathcal{U}}(B_H)$. Because $B_H$ is perfectly normal ($\Tsix$, hence $\mathrm{CM}$), zero-dimensional Hausdorff (hence totally disconnected), and not metacompact (hence not paracompact), Theorems~\ref{thm:bridge-tree-master} and~\ref{thm:bridge-paracompact} yield a perfectly normal, non-metrizable, countably metacompact, non-paracompact, dispersion-free biconnected space in~$\ZFC$. Profile: \texttt{1111111111\,100000\,100\,100000\,00\,100}.
 \end{example}
 
+\begin{example}[Ultrafilter bridge tree with a doubled point]\spacelabel{doubled-bridge-point}
+In the disjoint union of two copies of the bridge tree $B$ of Example~\ref{ex:bt-point},
+identify corresponding points except for the original singleton vertex $p$.
+In the quotient $X$ the two sheets are open copies of $B$ with nonempty intersection.
+The two lifts of $p$ have no disjoint neighbourhoods, since $p$ is not isolated.
+The projection $\pi:X\to B$ has singleton fibres except for the discrete pair
+over $p$. Thus every nondegenerate connected subset projects to a nondegenerate
+connected subset of $B$ and contains the unique lifts of an ultrafilter-large
+set of marked vertices. Any two such subsets intersect, giving biconnectedness.
+After any point $x$ is deleted, one sheet still contains a copy of
+$B\setminus\{\pi(x)\}$, which contains a nondegenerate connected subset.
+Noncompactness and a nonconstant real function both follow by projection onto $B$.
+
+For any open cover of $X$, every $b\in B$ has an open neighbourhood whose full
+preimage lies in the union of at most two cover members. At $p$, use the
+intersection of the projected sheet neighbourhoods of its two lifts. Away from
+$p$, work in the common open part of the sheets. Use paracompactness of $B$ to
+refine these neighbourhoods locally finitely, then pull each refinement member
+back and intersect it with its assigned cover members. This gives a locally
+finite open refinement on $X$. Its profile is
+\texttt{1100000000\,100000\,100\,100000\,00\,101}.
+\end{example}
+
 \begin{remark}[Status of Dispersion-Free Biconnectedness in $\ZFC$]
-Across Sections~\ref{sec:ultrafilter-caps}--\ref{sec:bridge-trees}, pure-$\ZFC$ constructions now realise $39$ of the $40$ non-metrizable dispersion-free biconnected profiles of our thirty-property classification---including \emph{all twenty-six} Hausdorff non-metrizable profiles from $\Ttwo$ through $\Tsix$ (both $\mathrm{SC}$ and $\neg\mathrm{SC}$, both $\mathrm{CM}$ and $\neg\mathrm{CM}$, both $\mathrm{Par}$ and $\neg\mathrm{Par}$). Jensen's diamond principle $\Diam$ is completely eliminated from the dispersion-free biconnected theory, leaving only the single non-Hausdorff $\Tone$ paracompact non-compact non-strongly-connected profile and the two metrizable $\Tsix$ profiles (Miller's biconnected set and its completely metrizable counterpart) conditional on~$\CH$ (Chapter~15).
+Across Sections~\ref{sec:ultrafilter-caps}--\ref{sec:bridge-trees}, the constructions realise all $40$ non-metrizable dispersion-free biconnected
+profiles in $\ZFC$. The two metrizable profiles still have witnesses under $\CH$
+(Chapter~15).
 \end{remark}
