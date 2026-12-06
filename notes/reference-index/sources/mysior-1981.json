@@ -1,0 +1,95 @@
+{
+ "source_id": "mysior-1981",
+ "existing_id": true,
+ "title": "A REGULAR SPACE WHICH IS NOT COMPLETELY REGULAR",
+ "authors": [
+  "A. Mysior"
+ ],
+ "year": 1981,
+ "kind": "paper",
+ "edition_note": "Shorter Notes department, Proceedings of the American Mathematical Society, Volume 81, Number 4, April 1981",
+ "subject": "Gives an elementary construction of a regular topological space that is not completely regular, and remarks on a variant of it that yields a regular space on which every continuous real-valued function is constant.",
+ "file_key": "fec31e724",
+ "pages": 2,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 652 is PDF page 1; printed page 653 is PDF page 2",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 2,
+   "offset": 651,
+   "votes": 7
+  }
+ ],
+ "overview": "A two-page Shorter Note in the Proceedings of the AMS (1981) giving an elementary example of a regular space that is not completely regular, using a half-plane with isolated interior points and a point a whose neighbourhoods are determined by the x-coordinate. It proves non-complete-regularity by an induction showing that a closed set A cannot be separated from a by a continuous real function. A closing remark adjoins a second point to obtain a regular space on which every continuous real-valued function is constant, and cites van Douwen and Herrlich for that direction. It is useful as a compact reference for a standard separation counterexample and for the regular/completely regular boundary.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter and the note",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Journal header, abstract and the construction of the regular non-completely-regular space, with its proof that a closed set A cannot be separated from the point a by a continuous function."
+  },
+  {
+   "number": "",
+   "title": "Remark",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Adjoins a second point b to obtain a regular space in which every continuous real-valued function is constant on the two added points, and points to literature for a regular space where all such functions are constant."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Four numbered references: van Douwen (1972), Engelking (1977), Herrlich (1965) and Thomas (1969)."
+  }
+ ],
+ "conventions": [
+  "Regular is used in the sense that points are closed in the space and points can be separated from closed sets by disjoint open sets, as the note's own construction of a regular space requires; the note does not state a separation axiom explicitly, so readers should check it against the T1 and T3 conventions they use.",
+  "Completely regular is used in the standard sense that continuous real-valued functions separate points from closed sets; the note's argument is that a continuous real-valued function constant on a closed set must vanish at a."
+ ],
+ "local_conventions": [],
+ "topics": [
+  "regular spaces",
+  "completely regular spaces",
+  "Tychonoff separation",
+  "counterexamples in general topology",
+  "continuous real-valued functions",
+  "half-plane constructions",
+  "spaces with constant continuous functions",
+  "separation axioms"
+ ],
+ "caveats": [
+  "The OCR of the regularity verification in the abstract's construction (PDF page 1, around the sentence beginning 'It is easy to check that X is a regular space') is badly garbled: neighbourhood symbols and some words are corrupted, so the regularity argument should be read from the original rather than from this text.",
+  "Several symbols are garbled in the OCR on both pages: the space letter X appears as 'A'' or 'X', the point a appears as 'a' or 'à', and subscripts such as those in U_n(a), c_n and K_n are often mis-rendered; the induction in the non-complete-regularity proof is therefore only partly legible.",
+  "The Remark on PDF page 2 uses a garbled letter for the space Y and the point b; its claim that all continuous real-valued functions on Y are constant on {a, b} depends on symbols that the OCR renders imperfectly.",
+  "Page 1 begins with a journal header and abstract, and page 2 begins with a running head; the printed page numbers 652 and 653 are offset from the PDF page numbers 1 and 2."
+ ],
+ "notes": "Journal volume and page range taken from the running heads and footer of the two pages. Front matter is present, so no fields are inferred from the running heads alone.",
+ "item_counts": {
+  "construction": 1,
+  "proposition": 1,
+  "remark": 2,
+  "theorem": 1
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A regular space which is not completely regular",
+   "pdf_page": 1,
+   "printed_page": "652"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 2,
+   "printed_page": "653"
+  }
+ ]
+}

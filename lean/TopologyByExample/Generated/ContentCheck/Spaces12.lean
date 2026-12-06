@@ -19,7 +19,7 @@ public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Spaces.BingHConnectedSpaces
+public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
@@ -44,21 +44,10 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Spaces.RudinCardinalCases
-public import TopologyByExample.Spaces.RudinCardinality
-public import TopologyByExample.Spaces.RudinCollectionwiseExample
-public import TopologyByExample.Spaces.RudinCollectionwiseNormal
-public import TopologyByExample.Spaces.RudinDowker
-public import TopologyByExample.Spaces.RudinNonExtremal
-public import TopologyByExample.Spaces.RudinNonHereditaryNormal
-public import TopologyByExample.Spaces.RudinNonScattered
-public import TopologyByExample.Spaces.RudinNotCountablyParacompact
-public import TopologyByExample.Spaces.RudinProfileBasic
-public import TopologyByExample.Spaces.RudinRealcompactCardinality
-public import TopologyByExample.Spaces.RudinRealcompactProfile
-public import TopologyByExample.Spaces.RudinSeparationCone
-public import TopologyByExample.Spaces.RudinStatements
-public import TopologyByExample.Spaces.RudinTopology
+public import TopologyByExample.Spaces.RudinPart01
+public import TopologyByExample.Spaces.RudinPart02
+public import TopologyByExample.Spaces.RudinPart03
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
@@ -80,13 +69,10 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
@@ -126,9 +112,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
@@ -339,9 +324,18 @@ example : ¬(PreconnectedSpace TopologyByExample.ConcentricCircles) :=
 -- concentric-circles: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ConcentricCircles), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ConcentricCircles.not_countableChainCondition
+-- concentric-circles: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.ConcentricCircles :=
+    TopologyByExample.CompactHausdorff.concentricCircles_eberleinCompact
 -- concentric-circles: first-countable = true
 example : FirstCountableTopology TopologyByExample.ConcentricCircles :=
     TopologyByExample.ConcentricCircles.firstCountableTopology
+-- concentric-circles: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ConcentricCircles :=
+    TopologyByExample.CompactHausdorff.concentricCircles_hereditarilyParacompact
+-- concentric-circles: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.ConcentricCircles, @OrderTopology TopologyByExample.ConcentricCircles _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.concentricCircles_not_linearlyOrderable
 -- concentric-circles: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ConcentricCircles) :=
     TopologyByExample.ConcentricCircles.not_locallyConnectedSpace
@@ -1021,6 +1015,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.StoneCechRemainder), (∀ s ∈ 
 -- stone-cech-remainder: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.StoneCechRemainder) :=
     TopologyByExample.StoneCechRemainder.not_extremallyDisconnected
+-- stone-cech-remainder: f-space = true
+example : TopologyByExample.FSpace TopologyByExample.StoneCechRemainder :=
+    TopologyByExample.CompactHausdorff.stoneCechRemainder_fSpace
 -- stone-cech-remainder: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.StoneCechRemainder) :=
     TopologyByExample.StoneCechRemainder.not_scatteredSpace
@@ -1033,6 +1030,9 @@ example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.StoneCec
 -- stone-cech-remainder: t2 = true
 example : T2Space TopologyByExample.StoneCechRemainder :=
     inferInstance
+-- stone-cech-remainder: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.StoneCechRemainder :=
+    TopologyByExample.CompactHausdorff.stoneCechRemainder_weightAtMostContinuum
 -- stone-cech-remainder: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.StoneCechRemainder :=
     inferInstance

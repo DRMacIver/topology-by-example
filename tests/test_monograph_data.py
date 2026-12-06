@@ -21,6 +21,7 @@ from pathlib import Path
 import pytest
 
 from topology_by_example import REPO_ROOT
+from topology_by_example.monograph_bib import bib_keys as bib_keys_of, cited_keys
 from topology_by_example.yaml_load import safe_load_yaml
 
 MONOGRAPHS_DIR = REPO_ROOT / "monographs"
@@ -135,10 +136,74 @@ def test_monograph_labels_and_citations_complete():
         for bp in (gen_dir / "references.bib", mdir / "extra_refs.bib"):
             if bp.is_file():
                 bib_parts.append(bp.read_text(encoding="utf-8"))
-        bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", "\n".join(bib_parts)))
-        cited_keys: set[str] = set()
-        for match in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", all_text):
-            for key in match.split(","):
-                cited_keys.add(key.strip())
-        missing_cites = sorted(cited_keys - bib_keys)
+        bib_keys = bib_keys_of("\n".join(bib_parts))
+        cited = cited_keys([all_text])
+        missing_cites = sorted(cited - bib_keys)
+        # the generated bibliography holds exactly the cited entries of data/sources/index.yaml
+        gen_bib_keys = bib_keys_of((gen_dir / "references.bib").read_text(encoding="utf-8"))
+        assert gen_bib_keys <= cited, f"{meta['id']}: uncited entries in references.bib: {sorted(gen_bib_keys - cited)}"
         assert not missing_cites, f"{meta['id']}: undefined citation key(s): {missing_cites}"
+
+
+def test_check_monograph_versions(tmp_path):
+    """Any change to an existing monograph requires a strictly greater SemVer version."""
+    import os
+    import subprocess
+
+    build_mod = _load_generator(MONOGRAPHS_DIR / "build.py")
+
+    def git(*args: str) -> str:
+        res = subprocess.run(
+            ["git", *args], cwd=tmp_path, capture_output=True, text=True, check=True,
+            env={
+                "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "t@example.com",
+                "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "t@example.com",
+                "PATH": os.environ.get("PATH", ""),
+            },
+        )
+        return res.stdout.strip()
+
+    git("init")
+    vol1 = tmp_path / "monographs" / "01-toy"
+    (vol1 / "chapters").mkdir(parents=True)
+    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.1.0'\ndate: '2026-12-05'\n")
+    (vol1 / "chapters" / "01.tex").write_text("Initial text.\n")
+    (tmp_path / "monographs" / "build.py").write_text("# helper\n")
+    git("add", ".")
+    git("commit", "-m", "base")
+    base = git("rev-parse", "HEAD")
+
+    # 1. Unchanged monograph passes; touching monographs/build.py alone also passes.
+    (tmp_path / "monographs" / "build.py").write_text("# helper updated\n")
+    git("add", ".")
+    git("commit", "-m", "tool only")
+    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+
+    # 2. Brand-new WIP monograph passes at initial version 0.1.0 without bumping.
+    wip = tmp_path / "monographs" / "wip" / "new-wip"
+    (wip / "chapters").mkdir(parents=True)
+    (wip / "monograph.yaml").write_text("id: new-wip\nstatus: wip\nversion: '0.1.0'\ndate: '2026-12-05'\n")
+    (wip / "chapters" / "01.tex").write_text("New WIP.\n")
+    git("add", ".")
+    git("commit", "-m", "add new wip")
+    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+
+    # 3. Editing existing monograph without version bump fails.
+    (vol1 / "chapters" / "01.tex").write_text("Edited text.\n")
+    git("add", ".")
+    git("commit", "-m", "edit without bump")
+    errs = build_mod.check_monograph_versions(base, root=tmp_path)
+    assert len(errs) == 1 and "01-toy" in errs[0] and "0.1.0" in errs[0]
+
+    # 4. Downgrading version still fails.
+    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.0.9'\ndate: '2026-12-05'\n")
+    git("add", ".")
+    git("commit", "-m", "downgrade")
+    errs = build_mod.check_monograph_versions(base, root=tmp_path)
+    assert len(errs) == 1 and "01-toy" in errs[0]
+
+    # 5. Patch bump passes.
+    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.1.1'\ndate: '2026-12-05'\n")
+    git("add", ".")
+    git("commit", "-m", "patch bump")
+    assert build_mod.check_monograph_versions(base, root=tmp_path) == []

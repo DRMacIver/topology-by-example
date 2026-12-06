@@ -4,7 +4,7 @@ origin: here
 literature_search: "By a theorem of Zenor and Nagami the question is equivalent to the normality of every finite power of the Franklin–Rajagopalan space; we have not found the question for these finite powers in the literature."
 status: solved-here
 settled_by: The countable power of the Franklin–Rajagopalan space is normal in ZFC, since two disjoint closed subsets of it have disjoint closures in the countable power of its one-point compactification.
-studies: [separation]
+studies: [separation, connectedness-separation-covering, other-properties]
 properties: [normal]
 cells:
   - {space: franklin-rajagopalan-power, property: normal}
@@ -58,8 +58,9 @@ settles [that space's normality](../spaces/franklin-rajagopalan-power-plus-compa
 
 ## Why it matters here
 
-The answer decides no combination of properties in the
-[separation axioms](../slices/separation.md) study: the countable power is
+The answer decides no combination of separation properties in
+[connectedness under separation and covering conditions](../slices/connectedness-separation-covering.md):
+the countable power is
 completely regular and not completely normal, and both combinations with normality
 or its failure are already realised by other examples. It settles whether
 [the countable power of the Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-power/index.md)

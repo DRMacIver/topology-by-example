@@ -14,25 +14,23 @@ and theorems.
 This monograph pursues a more rigid goal over a sharply defined domain: a
 \emph{complete classification} of thirty central binary properties of general
 topology spanning separation, connectedness, local connectedness, extreme
-connectedness, disconnectedness, metrizability, and covering. Together, these
-thirty properties define $2^{30} = 1{,}073{,}741{,}824$ logically possible
-truth assignments. Our aim is to settle every single one of those billion
-assignments without exception---either ruling it out by a theorem of general
-topology or exhibiting an explicit topological space that realises it.
+connectedness, disconnectedness, metrizability, and covering. Our aim is to
+settle every logically possible combination of these thirty properties without
+exception---either ruling it out by a theorem of general topology or exhibiting
+an explicit topological space that realises it.
 
-The answer is remarkably compact. Exactly $1{,}073{,}740{,}357$ assignments are
-impossible in $\ZFC$, excluded by an irredundant core of $104$ theorems stated
-over the thirty study properties and ten elementary auxiliary notions. That
-leaves precisely $1{,}467$ consistent candidate combinations. Of these, $1{,}446$
-($98.57\%$) are realised unconditionally in $\ZFC$, generated from a simplified
-witness basis of $212$ $\ZFC$ base spaces combined via $11$ topological
-operators. The remaining $21$ candidates ($1.43\%$) are realised under just two
-explicit, standard set-theoretic assumptions beyond $\ZFC$---specifically, $11$
-under the continuum hypothesis $\CH$ and $10$ under the existence of a normal
-binary Souslin tree $\ST$ (Jensen's diamond principle $\Diam$ is no longer
-required anywhere in the classification)---constructed from $8$ conditional
-seed spaces together with the same eleven operators ($220$ base and seed spaces
-in total). Zero combinations remain unresolved.
+The answer is remarkably compact. An irredundant core of $104$ theorems stated
+over the thirty study properties and ten elementary auxiliary notions restricts
+every topological space to precisely $1{,}467$ consistent candidate combinations.
+Of these, $1{,}446$ ($98.57\%$) are realised unconditionally in $\ZFC$, generated
+from a simplified witness basis of $212$ $\ZFC$ base spaces combined via $11$
+topological operators. The remaining $21$ candidates ($1.43\%$) are realised
+under just two explicit, standard set-theoretic assumptions beyond
+$\ZFC$---specifically, $11$ under the continuum hypothesis $\CH$ and $10$ under
+the existence of a normal binary Souslin tree $\ST$ (Jensen's diamond principle
+$\Diam$ is no longer required anywhere in the classification)---constructed from
+$8$ conditional seed spaces together with the same eleven operators ($220$ base
+and seed spaces in total). Zero combinations remain unresolved.
 
 \section*{Authorship, Provenance, and Formal Verification}
 
@@ -45,21 +43,22 @@ transfer lemmas, exclusion theorems, and global exhaustion certificates in the
 systems working under the direction and review of David R.~MacIver, together
 with external community contributions.
 
-Why should a mathematician trust an AI-generated classification of a billion
-truth assignments? Not on the strength of its prose alone, but because every
-mathematical claim entering the classification is machine-checked in Lean~4
-against a pinned snapshot of Mathlib. Hand-compiled counterexample tables are
-notoriously vulnerable to subtle convention drift: a textbook silently bundles
-Hausdorffness into paracompactness, another excludes the empty space from
-connectedness, and a transcription error propagates undetected for decades.
-Formal verification eliminates that failure mode. Every property is defined
-once as a homeomorphism-invariant Lean predicate; every one of the $104$
-exclusion theorems, every property evaluation on the $212$ $\ZFC$ base spaces
-and $8$ conditional seed spaces, every transfer rule for the $11$ operators,
-and the global exhaustion proof accounting for all $2^{30}$ truth assignments
-is checked mechanically by the Lean kernel. Any remaining error in the prose
-exposition of this book is therefore auditable directly against the Lean
-modules indexed in Appendices~\ref{app:spaces} and~\ref{app:theorems}.
+Why should a mathematician trust an AI-generated exhaustive classification of
+thirty topological properties? Not on the strength of its prose alone, but
+because every mathematical claim entering the classification is machine-checked
+in Lean~4 against a pinned snapshot of Mathlib. Hand-compiled counterexample
+tables are notoriously vulnerable to subtle convention drift: a textbook
+silently bundles Hausdorffness into paracompactness, another excludes the empty
+space from connectedness, and a transcription error propagates undetected for
+decades. Formal verification eliminates that failure mode. Every property is
+defined once as a homeomorphism-invariant Lean predicate; every one of the
+$104$ exclusion theorems, every property evaluation on the $212$ $\ZFC$ base
+spaces and $8$ conditional seed spaces, every transfer rule for the $11$
+operators, and the global exhaustion proof certifying that every topological
+space matches one of the $1{,}467$ tabulated profiles are checked mechanically
+by the Lean kernel. Any remaining error in the prose exposition of this book is
+therefore auditable directly against the Lean modules indexed in
+Appendices~\ref{app:spaces} and~\ref{app:theorems}.
 
 \section*{Audience and Prerequisites}
 
@@ -101,9 +100,9 @@ structured course in counterexample design or selectively as a reference manual:
         interpreting the tables, especially regarding unbundled separation
         axioms ($\Tthree$--$\Tsix$) and non-Hausdorff paracompactness.
   \item \textbf{Part~II (Chapters~3--5)} develops the obstruction theory: the
-        $104$ irredundant theorems that eliminate $1{,}073{,}740{,}357$
-        assignments, followed by the decomposition of the surviving $1{,}467$
-        combinations into eight disjoint macro-regimes.
+        $104$ irredundant theorems that restrict every topological space to the
+        $1{,}467$ candidate combinations, followed by the decomposition of
+        those $1{,}467$ combinations into eight disjoint macro-regimes.
   \item \textbf{Part~III (Chapter~6)} presents the calculus of the eleven
         topological operators that amplify a modest basis of base spaces into
         over a thousand distinct profiles.

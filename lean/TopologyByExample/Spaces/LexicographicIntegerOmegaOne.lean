@@ -35,7 +35,7 @@ instance : Nontrivial LexicographicIntegerOmegaOne :=
 
 /-- The specified topology is a linear order topology. -/
 theorem linearlyOrderable : ∃ o : LinearOrder LexicographicIntegerOmegaOne,
-    letI := o; OrderTopology LexicographicIntegerOmegaOne := ⟨inferInstance, inferInstance⟩
+    @OrderTopology LexicographicIntegerOmegaOne _ o.toPreorder := ⟨inferInstance, inferInstance⟩
 
 /-- Change one coordinate of a sequence. -/
 noncomputable def change (x : LexicographicIntegerOmegaOne) (a : OmegaOne) (v : ℤ) :

@@ -17,11 +17,12 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.FourteenRealSubsets
-public import TopologyByExample.Spaces.GoodDowkerOrdinal
+public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Spaces.LambdaPseudocompact
 public import TopologyByExample.Spaces.StoneCechNaturals
@@ -60,6 +61,10 @@ public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
@@ -67,11 +72,6 @@ public import TopologyByExample.Theorems.CompactSupportBounds
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementEscape
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgam
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamNormalize
-public import TopologyByExample.Theorems.CompleteBiconnectedMetricAmalgamPadding
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedDisconnected
-public import TopologyByExample.Theorems.CompleteBiconnectedThinSeedPolish
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.Connectedness
@@ -163,10 +163,9 @@ public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.PortBouquet
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
-public import TopologyByExample.Theorems.PrueferAttachment
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
@@ -211,6 +210,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
@@ -318,6 +318,10 @@ assert_standard_axioms TopologyByExample.ScaleSets.concentrated_withFiniteSuppor
 -- branching-dendrite-universality: A universality criterion for dendrites
 noncomputable example := @TopologyByExample.DendriteSpace.exists_embedding_into_branching
 assert_standard_axioms TopologyByExample.DendriteSpace.exists_embedding_into_branching
+-- cardinality-at-most-c-not-less-implies-cardinality-c: Every space of cardinality at most $\mathfrak{c}$ and not smaller than $\mathfrak{c}$ has cardinality $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+    Cardinal.mk X = Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.cardinalityContinuum_of_le_of_not_lt h1 h2
 -- cardinality-c-implies-not-cardinality-less-than-c: A space of cardinality $\mathfrak{c}$ does not have cardinality less than $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
@@ -393,6 +397,10 @@ assert_standard_axioms TopologyByExample.Collapse.metrizable_collapse
 -- compact-metric-no-separated-sequence: Compact metric sets contain no infinite uniformly separated sequence
 noncomputable example := @TopologyByExample.CompleteErdos.no_compact_separated_sequence
 assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequence
+-- compact-metrizable-implies-dyadic: Compact metrizable spaces are dyadic
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologyByExample.DyadicSpace X :=
+    TopologyByExample.CompactHausdorff.compact_metrizable_dyadic
 -- compact-monotone-images-indecomposable: Compact monotone images of indecomposable spaces
 noncomputable example := @TopologyByExample.IndecomposableSpace.of_surjective_monotone
 assert_standard_axioms TopologyByExample.IndecomposableSpace.of_surjective_monotone
@@ -429,6 +437,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyPathConn
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_preconnectedSpace
+-- contains-beta-nat-t2-implies-not-sequentially-compact: Hausdorff spaces containing a copy of $\beta\mathbb{N}$ are not sequentially compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] [T2Space X] :
+    ¬(SeqCompactSpace X) :=
+    TopologyByExample.CompactHausdorff.containsBetaNat_t2_not_seqCompact
 -- continuous-image-separable: Continuous images of separable spaces are separable
 noncomputable example := @DenseRange.separableSpace
 assert_standard_axioms DenseRange.separableSpace
@@ -467,6 +479,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     HereditarilyLindelofSpace X :=
     TopologyByExample.hereditarilyLindelofSpace_of_countable
+-- countable-implies-hereditarily-separable: Countable spaces are hereditarily separable
+example (X : Type u) [TopologicalSpace X] [Countable X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.CompactHausdorff.countable_hereditarilySeparable
 -- countable-power-arc-connected-locally-arc-connected: Countable powers of arc-connected locally arc-connected spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → X))) :=
@@ -614,6 +630,18 @@ assert_standard_axioms TopologyByExample.disjoint_stoneCech_hulls
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_hasDispersionPoint_locallyConnected
+-- dyadic-implies-t2: Dyadic spaces are Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
+    T2Space X :=
+    TopologyByExample.CompactHausdorff.dyadic_t2
+-- dyadic-weight-at-most-c-implies-separable: Dyadic spaces of weight at most $\mathfrak{c}$ are separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CompactHausdorff.dyadic_weightAtMostContinuum_separable
+-- eberlein-compact-implies-corson-compact: Eberlein compact spaces are Corson compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] :
+    TopologyByExample.CorsonCompactSpace X :=
+    TopologyByExample.CompactHausdorff.eberleinCompact_corsonCompact
 -- extremally-disconnected-connected-implies-hyperconnected: Connected extremally disconnected spaces are hyperconnected
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [PreconnectedSpace X] :
     PreirreducibleSpace X :=
@@ -629,6 +657,10 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
     Finite.compactSpace
+-- finite-t1-implies-linearly-orderable: Every finite T₁ space is linearly orderable
+example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.CompactHausdorff.finite_t1_linearlyOrderable
 -- first-countable-linear-order-criterion: A criterion for first countability of linearly ordered spaces
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_cofinal
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cofinal
@@ -669,6 +701,18 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
     LindelofSpace X :=
     inferInstance
+-- hereditarily-paracompact-implies-paracompact: Hereditarily paracompact spaces are paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] :
+    ParacompactSpace X :=
+    TopologyByExample.CompactHausdorff.hereditarilyParacompact_paracompact
+-- hereditarily-paracompact-t2-implies-completely-normal: Hereditarily paracompact Hausdorff spaces are completely normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [T2Space X] :
+    CompletelyNormalSpace X :=
+    TopologyByExample.CompactHausdorff.hereditarilyParacompact_t2_completelyNormal
+-- hereditarily-separable-implies-separable: Hereditarily separable spaces are separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CompactHausdorff.hereditarilySeparable_separable
 -- hereditarily-unicoherent-subcontinua-locally-connected: Local connectedness of hereditarily unicoherent subcontinua
 noncomputable example := @TopologyByExample.HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype
 assert_standard_axioms TopologyByExample.HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype
@@ -705,6 +749,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp X))) :=
     TopologyByExample.IndiscreteLoopBlowUp.hasClosedPoint
+-- indiscrete-loop-blowup-lindelof: Indiscrete loop blow-ups and the Lindelöf property
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasClosedPoint X) → (LindelofSpace X) → (LindelofSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (LindelofSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (LindelofSpace X)) :=
+    ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.lindelofSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.lindelofSpace_iff.mp h⟩
 -- indiscrete-loop-blowup-locally-path-connected: Indiscrete loop blow-ups and locally path connected
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (LocallyPathConnectedSpace X) → (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (LocallyPathConnectedSpace X)) :=
@@ -713,6 +761,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → False) :=
     fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.not_biconnectedSpace h
+-- indiscrete-loop-blowup-second-countable: Indiscrete loop blow-ups and second countability
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasClosedPoint X) → (SecondCountableTopology X) → (SecondCountableTopology (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (SecondCountableTopology (TopologyByExample.IndiscreteLoopBlowUp X)) → (SecondCountableTopology X)) :=
+    ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.secondCountableTopology_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.secondCountableTopology_iff.mp h⟩
+-- indiscrete-loop-blowup-weakly-locally-compact: Indiscrete loop blow-ups and weak local compactness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (WeaklyLocallyCompactSpace X)) :=
+    ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mp h⟩
 -- indiscrete-tail-blowup-completely-normal: Indiscrete tail blow-ups and completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X)) → (CompletelyNormalSpace X)) :=
@@ -783,15 +839,15 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [WeaklyLocallyCompac
     SigmaCompactSpace X :=
     TopologyByExample.sigmaCompactSpace_of_lindelofSpace_of_weaklyLocallyCompactSpace
 -- linearly-orderable-countably-compact-implies-sequentially-compact: Countably compact linearly orderable spaces are sequentially compact
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [CountablyCompactSpace X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [CountablyCompactSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_exists_linearOrder h1
 -- linearly-orderable-implies-completely-normal: Linearly orderable spaces are completely normal
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     CompletelyNormalSpace X :=
     by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace
 -- linearly-orderable-implies-t2: Linearly orderable spaces are Hausdorff
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     T2Space X :=
     TopologyByExample.t2Space_of_exists_linearOrder h1
 -- locally-connected-nested-subcontinua-degenerate: Local connectedness and nested subcontinua
@@ -1074,6 +1130,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [CompactSpace Y] :
     CompactSpace (X × Y) :=
     inferInstance
+-- product-corson-compact: A product of two nonempty spaces is Corson compact iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.CorsonCompactSpace (X × Y)) ↔ (TopologyByExample.CorsonCompactSpace X) ∧ (TopologyByExample.CorsonCompactSpace Y) :=
+    TopologyByExample.CompactHausdorff.corsonCompactSpace_prod_iff
+
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.CorsonCompactSpace X] [TopologyByExample.CorsonCompactSpace Y] :
+    TopologyByExample.CorsonCompactSpace (X × Y) :=
+    TopologyByExample.CompactHausdorff.corsonCompactSpace_prod
 -- product-countably-metacompact-first-factor: A countably metacompact product has a countably metacompact first factor if the second is nonempty
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((TopologyByExample.CountablyMetacompactSpace (X × Y)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
@@ -1086,6 +1150,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [DiscreteTopology X] [DiscreteTopology Y] :
     DiscreteTopology (X × Y) :=
     inferInstance
+-- product-eberlein-compact: A product of two nonempty spaces is Eberlein compact iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.EberleinCompactSpace (X × Y)) ↔ (TopologyByExample.EberleinCompactSpace X) ∧ (TopologyByExample.EberleinCompactSpace Y) :=
+    TopologyByExample.CompactHausdorff.eberleinCompactSpace_prod_iff
+
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.EberleinCompactSpace X] [TopologyByExample.EberleinCompactSpace Y] :
+    TopologyByExample.EberleinCompactSpace (X × Y) :=
+    TopologyByExample.CompactHausdorff.eberleinCompactSpace_prod
 -- product-extremally-disconnected-second-factor: If a product is extremally disconnected and its first factor is nonempty, its second factor is extremally disconnected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((ExtremallyDisconnected (X × Y)) → (ExtremallyDisconnected Y)) :=
@@ -1106,6 +1178,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.FunctionallyHausdorffSpace Y] :
     TopologyByExample.FunctionallyHausdorffSpace (X × Y) :=
     inferInstance
+-- product-has-nontrivial-convergent-sequence: A product of nonempty spaces has a nontrivial convergent sequence iff at least one factor does
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((TopologyByExample.HasNontrivialConvergentSequence X) → (TopologyByExample.HasNontrivialConvergentSequence (X × Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence Y) → (TopologyByExample.HasNontrivialConvergentSequence (X × Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (X × Y)) → (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (TopologyByExample.HasNontrivialConvergentSequence Y)) :=
+    ⟨fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.2 (Or.inl h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.2 (Or.inr h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.1 h⟩
 -- product-indiscrete-left-normal: A product with a nonempty indiscrete first factor is normal iff the second factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((IndiscreteTopology X) → (NormalSpace Y) → (NormalSpace (X × Y))) ∧ ((IndiscreteTopology X) → (NormalSpace (X × Y)) → (NormalSpace Y)) :=
@@ -1246,6 +1322,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [Topo
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
+-- second-countable-implies-hereditarily-separable: Second countable spaces are hereditarily separable
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.CompactHausdorff.secondCountable_hereditarilySeparable
 -- second-countable-implies-lindelof: Second countable spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     LindelofSpace X :=
@@ -1269,6 +1349,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
     LindelofSpace X :=
     TopologyByExample.lindelofSpace_of_separableSpace_of_metacompactSpace
+-- sequential-implies-countable-tightness: Sequential spaces have countable tightness
+example (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
+    TopologyByExample.CountablyTightSpace X :=
+    TopologyByExample.CompactHausdorff.sequential_countablyTight
 -- sequential-inverse-limit-nonempty: Nonemptiness of sequential inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.nonempty_carrier
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.nonempty_carrier
@@ -1356,6 +1440,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint (X ⊕ Y))) ∧ ((TopologyByExample.HasClosedPoint Y) → (TopologyByExample.HasClosedPoint (X ⊕ Y))) :=
     ⟨fun h ↦ by let := h; exact TopologyByExample.hasClosedPoint_sum_left, fun h ↦ by let := h; exact TopologyByExample.hasClosedPoint_sum_right⟩
+-- sum-has-nontrivial-convergent-sequence: A disjoint sum has a nontrivial convergent sequence iff at least one summand does
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasNontrivialConvergentSequence X) → (TopologyByExample.HasNontrivialConvergentSequence (X ⊕ Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence Y) → (TopologyByExample.HasNontrivialConvergentSequence (X ⊕ Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (X ⊕ Y)) → (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (TopologyByExample.HasNontrivialConvergentSequence Y)) :=
+    ⟨fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_sum_iff.2 (Or.inl h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_sum_iff.2 (Or.inr h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_sum_iff.1 h⟩
 -- sum-hereditarily-lindelof: A disjoint sum is hereditarily Lindelöf iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (HereditarilyLindelofSpace (X ⊕ Y)) ↔ (HereditarilyLindelofSpace X) ∧ (HereditarilyLindelofSpace Y) :=
@@ -1412,6 +1500,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TotallySeparatedSpace (X ⊕ Y)) ↔ (TotallySeparatedSpace X) ∧ (TotallySeparatedSpace Y) :=
     TopologyByExample.totallySeparatedSpace_sum_iff
+-- sum-weight-at-most-c: A disjoint sum has weight at most the continuum iff both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.WeightAtMostContinuum (X ⊕ Y)) ↔ (TopologyByExample.WeightAtMostContinuum X) ∧ (TopologyByExample.WeightAtMostContinuum Y) :=
+    TopologyByExample.CompactHausdorff.weightAtMostContinuum_sum_iff
 -- t0-normal-dispersion-point-locally-connected-implies-completely-normal: T₀ normal locally connected spaces with a dispersion point are completely normal
 example (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
     CompletelyNormalSpace X :=
@@ -1484,6 +1576,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyRegularSpace X) → (CompletelyRegularSpace (TopologyByExample.UniformCone X))) ∧ ((CompletelyRegularSpace (TopologyByExample.UniformCone X)) → (CompletelyRegularSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.UniformCone.completelyRegularSpace, fun _ ↦ TopologyByExample.UniformCone.completelyRegularSpace_of⟩
+-- uniform-cone-countably-compact: Uniform-height cones and countable compactness
+example (X : Type u) [TopologicalSpace X] :
+    (CountablyCompactSpace (TopologyByExample.UniformCone X)) ↔ (CountablyCompactSpace X) :=
+    TopologyByExample.UniformCone.countablyCompactSpace_iff
 -- uniform-cone-locally-arc-connected: Uniform-height cones preserve local arc connectedness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.UniformCone X))) :=
@@ -1504,10 +1600,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.BiconnectedSpace (TopologyByExample.UniformCone X)) → False) :=
     TopologyByExample.UniformCone.not_biconnectedSpace
+-- uniform-cone-second-countable-reflection: Second countability of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((SecondCountableTopology (TopologyByExample.UniformCone X)) → (SecondCountableTopology X)) :=
+    fun _ ↦ TopologyByExample.UniformCone.secondCountableTopology_of_uniformCone
 -- uniform-cone-t2-reflection: Hausdorff uniform-height cones have Hausdorff bases
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space (TopologyByExample.UniformCone X)) → (T2Space X)) :=
     fun _ ↦ TopologyByExample.UniformCone.t2Space_of
+-- uniform-cone-weakly-locally-compact: Uniform-height cones are weakly locally compact if and only if the original space is compact
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.UniformCone X))) ∧ ((WeaklyLocallyCompactSpace (TopologyByExample.UniformCone X)) → (CompactSpace X)) :=
+    ⟨TopologyByExample.UniformCone.weaklyLocallyCompactSpace_iff.mpr, TopologyByExample.UniformCone.weaklyLocallyCompactSpace_iff.mp⟩
 -- weakly-locally-compact-perfectly-normal-implies-first-countable: Weakly locally compact perfectly normal spaces are first countable
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
@@ -1516,6 +1620,10 @@ example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Perfect
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_weaklyLocallyCompactSpace_of_t2Space_of_biconnectedSpace
+-- wedge-countably-compact: Closed-point wedges and countable compactness
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (CountablyCompactSpace X) → (CountablyCompactSpace Y) → (CountablyCompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (CountablyCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (CountablyCompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (CountablyCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (CountablyCompactSpace Y)) :=
+    ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.countablyCompactSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.countablyCompactSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.countablyCompactSpace_iff.mp h).2⟩
 -- wedge-countably-metacompact: Closed-point wedges and countably metacompact
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CountablyMetacompactSpace X) → (TopologyByExample.CountablyMetacompactSpace Y) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CountablyMetacompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CountablyMetacompactSpace Y)) :=
@@ -1524,6 +1632,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (DiscreteTopology X) → (DiscreteTopology Y) → (DiscreteTopology (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (DiscreteTopology (TopologyByExample.ClosedPointWedge X Y)) → (DiscreteTopology X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (DiscreteTopology (TopologyByExample.ClosedPointWedge X Y)) → (DiscreteTopology Y)) :=
     ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.discreteTopology_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.discreteTopology_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.discreteTopology_iff.mp h).2⟩
+-- wedge-lindelof: Closed-point wedges and the Lindelöf property
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (LindelofSpace X) → (LindelofSpace Y) → (LindelofSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (LindelofSpace (TopologyByExample.ClosedPointWedge X Y)) → (LindelofSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (LindelofSpace (TopologyByExample.ClosedPointWedge X Y)) → (LindelofSpace Y)) :=
+    ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.lindelofSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.lindelofSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.lindelofSpace_iff.mp h).2⟩
 -- wedge-locally-arc-connected: Closed-point wedges and locally arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace Y) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.LocallyArcConnectedSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.LocallyArcConnectedSpace Y)) :=
@@ -1536,6 +1648,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] 
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nontrivial Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (PreirreducibleSpace (TopologyByExample.ClosedPointWedge X Y)) → False) :=
     fun hX hY h ↦ by let := hX; let := hY; exact TopologyByExample.ClosedPointWedge.not_preirreducibleSpace h
+-- wedge-sequentially-compact: Closed-point wedges and sequential compactness
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (SeqCompactSpace X) → (SeqCompactSpace Y) → (SeqCompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (SeqCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (SeqCompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (SeqCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (SeqCompactSpace Y)) :=
+    ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.seqCompactSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.seqCompactSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.seqCompactSpace_iff.mp h).2⟩
 -- wedge-t1: Closed-point wedges and T₁
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (T1Space X) → (T1Space Y) → (T1Space (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (T1Space (TopologyByExample.ClosedPointWedge X Y)) → (T1Space X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (T1Space (TopologyByExample.ClosedPointWedge X Y)) → (T1Space Y)) :=

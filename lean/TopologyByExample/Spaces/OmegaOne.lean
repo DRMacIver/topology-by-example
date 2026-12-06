@@ -238,7 +238,7 @@ instance instNoMaxOrder : NoMaxOrder OmegaOne :=
 /-- The space `OmegaOne` is linearly orderable: its topology is the order topology of a linear
 order. -/
 theorem exists_linearOrder_orderTopology :
-    ∃ o : LinearOrder OmegaOne, letI := o; OrderTopology OmegaOne :=
+    ∃ o : LinearOrder OmegaOne, @OrderTopology OmegaOne _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- `OmegaOne` is first countable, since its initial segments are countable. -/

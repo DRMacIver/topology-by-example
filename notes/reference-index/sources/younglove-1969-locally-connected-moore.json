@@ -1,0 +1,91 @@
+{
+ "source_id": "younglove-1969-locally-connected-moore",
+ "existing_id": false,
+ "title": "A locally connected, complete Moore space on which every real-valued continuous function is constant",
+ "authors": [
+  "J. N. Younglove"
+ ],
+ "year": 1969,
+ "kind": "paper",
+ "edition_note": "",
+ "subject": "Constructs a connected, locally connected, complete, separable Moore space on which every real-valued continuous function is constant, answering questions of F. B. Jones by a geometric realisation of Armentrout's space.",
+ "file_key": "f2d54c940",
+ "pages": 4,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 527 is PDF page 1; printed page 528 is PDF page 2; printed page 529 is PDF page 3; printed page 530 is PDF page 4 (offset 526)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 4,
+   "offset": 526,
+   "votes": 19
+  }
+ ],
+ "overview": "A four-page research paper constructing a connected, locally connected, complete, separable Moore space on which every real-valued continuous function is constant. It answers questions of F. B. Jones by building the space geometrically from a disc and sewing together infinitely many copies, extending Armentrout's earlier example. The level is research-journal, aimed at specialists in Moore spaces and point-set topology. It is useful as a primary reference for the existence of such a space and for the construction technique behind it.",
+ "structure": [
+  {
+   "number": "",
+   "title": "A locally connected, complete Moore space on which every real-valued continuous function is constant",
+   "first_pdf_page": 1,
+   "last_pdf_page": 4,
+   "summary": "The whole paper: the introduction, the construction of the space from sewn discs and its completeness argument."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 4,
+   "last_pdf_page": 4,
+   "summary": "Five cited works, including Armentrout's 1961 paper, Jones's 1958 paper and Moore's Foundations of point set theory."
+  }
+ ],
+ "conventions": [
+  "A Moore space is a space satisfying Axiom 0 and the first three parts of Axiom 1 of Moore's Foundations of point set theory; a complete Moore space satisfies all of Axiom 1. In a Moore space, domains are open sets and the regions given by Axiom 1 form a base for the topology."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "A Moore space is a topological space satisfying Axiom 0 and the first three parts of Axiom 1 of Moore's Foundations of point set theory; in a Moore space domains are open sets and the regions given by Axiom 1 form a base for the topology."
+  }
+ ],
+ "topics": [
+  "moore spaces",
+  "real-valued continuous functions",
+  "local connectedness",
+  "completeness in moore spaces",
+  "armentrout's example",
+  "separable spaces",
+  "sewn disc constructions",
+  "point-set topology"
+ ],
+ "caveats": [
+  "The journal name and volume are not printed in the four pages given; they are left null in the index because they are not visible in the text."
+ ],
+ "notes": "Journal name and volume are not printed in the four pages given (the running heads show only February and 1969, and the AMS copyright line); the paper is in the Proceedings of the American Mathematical Society, but journal and volume are left null because they are not visible here. Received December 13, 1966. No known-sources entry matches this paper.",
+ "item_counts": {
+  "construction": 5,
+  "definition": 3,
+  "other": 5,
+  "problem": 1,
+  "proposition": 2,
+  "theorem": 1
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A locally connected, complete Moore space on which every real-valued continuous function is constant",
+   "pdf_page": 1,
+   "printed_page": "527"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 4,
+   "printed_page": "530"
+  }
+ ]
+}

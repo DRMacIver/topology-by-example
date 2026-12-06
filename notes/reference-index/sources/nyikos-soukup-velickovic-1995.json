@@ -1,0 +1,161 @@
+{
+ "source_id": "nyikos-soukup-velickovic-1995",
+ "existing_id": true,
+ "title": "Hereditary normality of γN-spaces",
+ "authors": [
+  "P. Nyikos",
+  "L. Soukup",
+  "B. Veličković"
+ ],
+ "year": 1995,
+ "kind": "paper",
+ "edition_note": "Journal article as printed in Topology and its Applications 65 (1995) 9-19; received 23 November 1992, revised 14 October 1993.",
+ "subject": "Shows that under the Open Coloring Axiom no γN-space (a locally compact Hausdorff space with a countable dense set of isolated points whose remainder is homeomorphic to ω1) is hereditarily normal, and applies this to consistency results about countably compact and sequentially compact spaces under PFA and related axioms.",
+ "file_key": "f26a81974",
+ "pages": 11,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 9 is PDF page 1; printed page n is PDF page n-8 for the pages supplied",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 11,
+   "offset": 8,
+   "votes": 52
+  }
+ ],
+ "overview": "A short research paper (Topology and its Applications 65, 1995) on hereditarily normal spaces, which it calls T5 spaces, and on the locally compact spaces γN, built from a countable dense set of isolated points and a remainder homeomorphic to ω1. Its main result is that under the Open Coloring Axiom no γN-space is hereditarily normal. It then derives consequences of PFA for countably compact T5 spaces and gives a forcing construction under MA of a hereditarily normal γN-space. The level is that of a specialist in set-theoretic topology, and the paper is useful as a source for the consistency results about countable compactness and sequential compactness and for the γN and ω1-tower machinery.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title block, abstract, keywords and classification",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Authors, affiliations, received and revised dates, the abstract summarising the OCA result and its consequences, keywords and AMS subject classes."
+  },
+  {
+   "number": "0",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 4,
+   "summary": "Motivates the study of countably compact T5 spaces, states the PFA theorems and corollaries, introduces γN-spaces and ω1-towers, and states Theorems 0.6 and 0.10 with the definitions of countable tightness, free sequences and separability."
+  },
+  {
+   "number": "1",
+   "title": "Consequences of PFA",
+   "first_pdf_page": 4,
+   "last_pdf_page": 6,
+   "summary": "Proves under OCA that no γN-space is hereditarily normal (Theorem 1.1), then derives that every countably compact T5 space is sequentially compact (Theorem 0.1) and that countable subsets have compact Fréchet-Urysohn closure (Corollary 1.4)."
+  },
+  {
+   "number": "2",
+   "title": "MA and a hereditarily normal γN space",
+   "first_pdf_page": 7,
+   "last_pdf_page": 9,
+   "summary": "Gives the forcing construction of a model of MA plus 2^ω = κ (for κ with κ^{<κ} = κ) in which there is a hereditarily normal γ(A) space, showing that some PFA-type conclusions do not follow from MA plus 2^ω = ℵ1."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 10,
+   "last_pdf_page": 11,
+   "summary": "Bibliography of the paper's cited works on OCA, PFA, forcing, countable compactness and sequential spaces."
+  }
+ ],
+ "conventions": [
+  "T5 is used in the paper to mean hereditarily normal Hausdorff space; the introduction notes that complete normality is equivalent to hereditary normality, and such spaces are commonly designated T5.",
+  "A γN-space is a locally compact Hausdorff space with a countable dense set of isolated points identified with N (the positive integers), whose remainder is homeomorphic to ω1; the paper identifies the remainder with ω1 using a copy of N disjoint from ω1.",
+  "Notation a ⊂* b (almost inclusion) means that a \\ b is finite and b \\ a is infinite, as used for ω1-towers in the introduction."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 2,
+   "text": "Hausdorff spaces that are hereditarily normal are commonly designated T5 spaces; the paper uses T5 in this sense."
+  },
+  {
+   "pdf_page": 3,
+   "text": "In a γN-space the isolated points form the set N of positive integers, and the remainder X\\N is identified with ω1 using a copy of N disjoint from ω1."
+  }
+ ],
+ "topics": [
+  "hereditary normality",
+  "T5 spaces",
+  "gamma-N spaces",
+  "omega-1 towers",
+  "open coloring axiom",
+  "proper forcing axiom",
+  "countable compactness",
+  "sequential compactness",
+  "Frechet-Urysohn spaces",
+  "countable tightness",
+  "free sequences",
+  "Scarborough-Stone problem",
+  "ccc forcing and MA",
+  "products of countably compact spaces"
+ ],
+ "caveats": [
+  "The chunk index covers PDF pages 1 to 10 only; PDF page 11 (the end of the reference list) is not in the chunk digest, so the last references may be missing from the index.",
+  "The text layer loses or garbles Greek and mathematical symbols: the letter gamma in γN is lost in the OCR and was restored from the known-sources entry, ω is often printed as 'wi' or 'w', and ∈, ⊂, ⊆ and subscripts are frequently corrupted (for example 'Frtchet', 'yN', 'K-,'). Formulae and definitions must be checked against the page image before quotation.",
+  "The outline's page-offset note says printed page n is PDF page n-8, so printed page numbers in the reference list do not match PDF page numbers and must not be mixed up when citing."
+ ],
+ "notes": "Identified from the first page (journal masthead and title block). The Greek letter gamma is lost in the text layer and is restored from the known-sources entry. The file contains only pages 1 to 5 of the 11-page PDF as supplied in front.txt, so the ISBN and any later printed details are not visible; the ISSN-like string 0166.8641 is not recorded as an ISBN.",
+ "item_counts": {
+  "axiom": 2,
+  "construction": 1,
+  "corollary": 4,
+  "definition": 11,
+  "example": 1,
+  "lemma": 2,
+  "notation": 2,
+  "other": 10,
+  "problem": 2,
+  "remark": 4,
+  "theorem": 10
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Hereditary normality of γN-spaces",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Abstract",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Consequences of PFA",
+   "pdf_page": 4,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "MA and a hereditarily normal γN space",
+   "pdf_page": 7,
+   "printed_page": "15"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 10,
+   "printed_page": "18"
+  }
+ ]
+}

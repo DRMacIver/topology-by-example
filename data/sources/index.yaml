@@ -974,3 +974,207 @@
     union theorem for closed cells. The historical notes on p. 292 attribute
     the open-cell theorem to Morton Brown (1961) and the relative version to
     Stallings (1963).
+
+- id: blass-2003-combinatorial-cardinal
+  kind: reference
+  authors:
+    - Andreas Blass
+  title: Combinatorial Cardinal Characteristics of the Continuum
+  year: 2003
+  notes: Author's manuscript dated November 24, 2003 (later published as a chapter in the Handbook of
+    Set Theory); no publisher shown on the pages seen.
+
+- id: ellentuck-1974-analytic-ramsey
+  kind: reference
+  authors:
+    - Erik Ellentuck
+  title: A New Proof that Analytic Sets are Ramsey
+  year: 1974
+  journal: The Journal of Symbolic Logic
+  volume: '39'
+  pages: 163–165
+  publisher: Association for Symbolic Logic
+  notes: JSTOR scan of the journal article (Vol. 39, No. 1, March 1974).
+
+- id: gao-2009-invariant-descriptive-set-theory
+  kind: reference
+  authors:
+    - Su Gao
+  title: Invariant Descriptive Set Theory
+  year: 2009
+  publisher: Chapman & Hall/CRC (an imprint of Taylor & Francis Group), Boca Raton, FL
+  isbn: 978-1-58488-793-5
+  notes: Hardcover printing of the Pure and Applied Mathematics series volume; no edition statement is
+    printed in the pages seen.
+
+- id: halbeisen-2025-combinatorial-set-theory
+  kind: reference
+  authors:
+    - Lorenz J. Halbeisen
+  title: 'Combinatorial Set Theory: With a Gentle Introduction to Forcing'
+  edition: Third Edition
+  year: 2025
+  publisher: Springer (Springer Nature Switzerland AG)
+  isbn: 978-3-031-91751-6
+  notes: Third edition (2025) in the Springer Monographs in Mathematics series; previous edition Springer-Verlag
+    London, 2012.
+
+- id: jones-1958-moore-uniform
+  kind: reference
+  authors:
+    - F. Burton Jones
+  title: Moore Spaces and Uniform Spaces
+  year: 1958
+  pages: 483–486
+  notes: Journal article offprint PDF (AMS journal, running heads dated June 1958); journal name not printed
+    in the pages seen.
+
+- id: kunen-1980-independence-proofs
+  kind: reference
+  authors:
+    - Kenneth Kunen
+  title: 'Set Theory: An Introduction to Independence Proofs'
+  edition: First edition
+  year: 1980
+  publisher: North-Holland (Elsevier Science Publishers B.V.), Amsterdam
+  isbn: 0 444 86839 9
+  notes: First edition 1980 (Studies in Logic and the Foundations of Mathematics, vol. 102); the front
+    matter lists later impressions 1983 to 1992, and the impression of this copy is not identified.
+
+- id: kunen-2009-foundations-of-mathematics
+  kind: reference
+  authors:
+    - Kenneth Kunen
+  title: The Foundations of Mathematics
+  year: 2009
+  publisher: College Publications
+  isbn: 978-1-904987-14-7
+  notes: College Publications 2009 edition, Studies in Logic vol. 19 (Mathematical Logic and Foundations
+    series); copyright line reads 'Individual author and College Publications 2009'.
+
+- id: malliaris-shelah-2015-cofinality
+  kind: reference
+  authors:
+    - M. Malliaris
+    - S. Shelah
+  title: Cofinality spectrum theorems in model theory, set theory and general topology
+  year: 2015
+  notes: arXiv preprint arXiv:1208.5424v2 (version dated 28 Mar 2015); the title page prints the author
+    line as 'M. MALLIARIS AND S. SHELAH AND S. SHELAH'.
+
+- id: miller-1995-descriptive-set-theory-forcing
+  kind: reference
+  authors:
+    - Arnold W. Miller
+  title: 'Descriptive Set Theory and Forcing: How to Prove Theorems about Borel Sets the Hard Way'
+  year: 1995
+  publisher: Springer-Verlag, Berlin Heidelberg New York
+  isbn: 3-540-60059-0
+  notes: First edition, Lecture Notes in Logic 4 (Springer, 1995).
+
+- id: moore-l-space-problem
+  kind: reference
+  authors:
+    - Justin Tatch Moore
+  title: A solution to the L space problem
+  journal: Journal of the American Mathematical Society
+  notes: Typeset manuscript copy of a Journal of the American Mathematical Society paper with placeholder
+    issue data in the header; the copy shows no publication year (the 1997 in the copyright line is the
+    journal template default).
+
+- id: nyikos-complete-normality-manifolds
+  kind: reference
+  authors:
+    - Peter J. Nyikos
+  title: Complete normality and metrization theory of manifolds
+  notes: Version not stated in the pages given; the document is a standalone paper (PDF, 11 pages) with
+    a 1991 Mathematics Subject Classification and an NSF grant acknowledgement (DMS-9322613).
+
+- id: pearl-2007-open-problems-ii
+  kind: reference
+  authors:
+    - Elliott Pearl
+  title: Open Problems in Topology II
+  year: 2007
+  publisher: Elsevier B.V.
+  notes: 'Edited volume; the front matter shows no edition statement. Printed copyright line: ''Elsevier
+    B.V. 2007''. The preface is dated September 2006.'
+
+- id: peng-wu-2018-lindelof-group
+  kind: reference
+  authors:
+    - Yinhe Peng
+    - Liuzhen Wu
+  title: A Lindelöf group with non-Lindelöf square
+  year: 2018
+  journal: Advances in Mathematics
+  volume: '325'
+  pages: 215–242
+  publisher: Elsevier Inc.
+  notes: Journal article, Advances in Mathematics 325 (2018) 215-242, as printed in the publisher's PDF.
+
+- id: rudin-1971-dowker-announcement
+  kind: reference
+  authors:
+    - Mary Ellen Rudin
+  title: A normal space X for which X × I is not normal
+  year: 1971
+  journal: Bulletin of the American Mathematical Society
+  volume: '77'
+  pages: '246'
+  publisher: American Mathematical Society
+  notes: Journal article, Bulletin of the AMS, Volume 77, Number 2, March 1971; one-page excerpt as printed.
+
+- id: rudin-1995-biconnected-set
+  kind: reference
+  authors:
+    - Mary Ellen Rudin
+  title: A biconnected set in the plane
+  year: 1995
+  journal: Topology and its Applications
+  volume: '66'
+  pages: 41–48
+  publisher: Elsevier Science B.V.
+  notes: Journal article, Topology and its Applications 66 (1995), received 26 January 1994, revised 12
+    September 1994.
+
+- id: srivastava-1998-borel-sets
+  kind: reference
+  authors:
+    - S.M. Srivastava
+  title: A Course on Borel Sets
+  year: 1998
+  publisher: Springer-Verlag New York, Inc.
+  isbn: 0-387-98412-7
+  notes: Springer hardcover, Graduate Texts in Mathematics 180, copyright 1998; no edition number is printed
+    in the pages given.
+
+- id: van-mill-reed-1990-open-problems
+  kind: reference
+  authors:
+    - Jan van Mill
+    - George M. Reed
+  title: Open Problems in Topology
+  year: 1990
+  publisher: North-Holland
+  notes: Single 1990 edition by North-Holland (Elsevier Science Publishers B.V.); no edition statement
+    seen in the pages supplied.
+
+- id: younglove-1969-locally-connected-moore
+  kind: reference
+  authors:
+    - J. N. Younglove
+  title: A locally connected, complete Moore space on which every real-valued continuous function is constant
+  year: 1969
+  pages: 527–530
+
+- id: zapletal-2008-forcing-idealized
+  kind: reference
+  authors:
+    - Jindřich Zapletal
+  title: Forcing Idealized
+  year: 2008
+  publisher: Cambridge University Press
+  isbn: 978-0-521-87426-7
+  notes: Hardback, Cambridge Tracts in Mathematics 174; the front matter gives the first print publication
+    as 2008 and an electronic ISBN 978-0-511-54273-2 (OCeISBN).

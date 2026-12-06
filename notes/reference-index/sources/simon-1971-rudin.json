@@ -1,0 +1,152 @@
+{
+ "source_id": "simon-1971-rudin",
+ "existing_id": true,
+ "title": "A note on Rudin's example of Dowker space",
+ "authors": [
+  "Petr Simon"
+ ],
+ "year": 1971,
+ "kind": "paper",
+ "edition_note": "Digitized reprint from the Czech Digital Mathematics Library (DML-CZ); journal issue 4 of volume 12",
+ "subject": "A study of Mary Ellen Rudin's normal Hausdorff Dowker space, showing that it is closed-complete but neither realcompact, almost realcompact nor Baire-Borel complete.",
+ "file_key": "f66d5b282",
+ "pages": 11,
+ "page_unit": "pdf-page",
+ "text_source": "OCR",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 825 is PDF page 2; printed page 826 is PDF page 3; printed page 827 is PDF page 4; printed page 828 is PDF page 5; printed page 829 is PDF page 6 (printed page n is PDF page n-823)",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 11,
+   "offset": 823,
+   "votes": 33
+  }
+ ],
+ "overview": "A short 1971 research note by Petr Simon that studies Mary Ellen Rudin's normal Hausdorff Dowker space Y, which is not countably paracompact. The paper builds Y as a subspace of an auxiliary space X of ordinal-indexed sequences and shows that Y is closed-complete but neither realcompact, almost realcompact nor Baire-Borel complete. It is written for specialists in general topology and is useful as a worked example separating these completeness-type properties, with its proofs resting on maximal centered families and the countable intersection property.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Cover page (DML-CZ digitisation)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Journal and digitisation cover page with the bibliographic details and DML-CZ terms of use."
+  },
+  {
+   "number": "",
+   "title": "Introduction, Frolik's characterisation and Rudin's construction",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "States the motivation from countable paracompactness, Frolik's theorem on realcompactness via maximal centered systems of closed sets, and Rudin's ordinal-based definition of the space X and its subspace Y."
+  },
+  {
+   "number": "",
+   "title": "Basic properties of Y and the countable intersection lemma",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Shows that the system of sets A_f is a clopen countable-intersection-property system and proves Lemma 1 and Corollary 1 on filters and ultrafilters in Y."
+  },
+  {
+   "number": "",
+   "title": "Definitions of almost realcompact, closed-complete and Baire-Borel complete",
+   "first_pdf_page": 5,
+   "last_pdf_page": 6,
+   "summary": "Recalls the three completeness-type definitions used in the paper and derives Corollaries 1 and 2 that Y is neither almost realcompact nor realcompact."
+  },
+  {
+   "number": "",
+   "title": "Baire-Borel completeness and the non-extendable zero-set collection",
+   "first_pdf_page": 6,
+   "last_pdf_page": 6,
+   "summary": "Proves Corollary 3 that Y is not Baire-Borel complete and gives Theorem 1, a maximal centered collection of zero-sets that does not extend to closed sets, with a footnote on Mrowka's example."
+  },
+  {
+   "number": "",
+   "title": "Realcompactness of the auxiliary space X",
+   "first_pdf_page": 7,
+   "last_pdf_page": 8,
+   "summary": "Proves Theorem 2 that X is realcompact, with a remark on the method, and Theorem 3 on a further closed subset of X."
+  },
+  {
+   "number": "",
+   "title": "Closed-completeness of Y",
+   "first_pdf_page": 8,
+   "last_pdf_page": 10,
+   "summary": "Proves Theorem 4 that Y is closed-complete, using the earlier lemma and corollaries on maximal centered families."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 10,
+   "last_pdf_page": 10,
+   "summary": "Five references: Frolik's two papers on almost realcompact and complete measurable spaces, a 1957 paper on Baire and Borel measures, and two Rudin preprints or papers on Dowker and normal spaces."
+  },
+  {
+   "number": "",
+   "title": "Editorial address and receipt note",
+   "first_pdf_page": 11,
+   "last_pdf_page": 11,
+   "summary": "The author's institutional address and the date the paper was received by the journal."
+  }
+ ],
+ "conventions": [
+  "CIP abbreviates the countable intersection property: every countable subfamily has nonempty intersection. 'Centered' means every finite subfamily has nonempty intersection, and 'countably centered' is used as a synonym for CIP in the proofs.",
+  "The symbol N denotes the set of positive integers (starting at 1), not the non-negative integers.",
+  "Ordinal notation: L(alpha) is the set of ordinals less than alpha and K(alpha) is the cofinality of alpha.",
+  "The definitions of almost realcompact, closed-complete and Baire-Borel complete are those given in the paper (attributed to Frolik and others in its definitions section); they are stated in terms of maximal centered families, and may differ in form from textbook presentations.",
+  "The paper states 'normal Hausdorff' for Y explicitly, and does not state that 'normal' includes a separation axiom; a reader should not assume it from the term alone.",
+  "Realcompactness is used without definition in the paper."
+ ],
+ "local_conventions": [],
+ "topics": [
+  "Dowker space",
+  "normal spaces",
+  "countable paracompactness",
+  "realcompactness",
+  "almost realcompactness",
+  "closed-complete spaces",
+  "Baire-Borel completeness",
+  "maximal centered systems",
+  "countable intersection property",
+  "zero-sets",
+  "ordinal-indexed constructions",
+  "Frolik's theorem",
+  "Mrowka's example"
+ ],
+ "caveats": [
+  "OCR is poor throughout the body text: Greek letters, subscripts and set-theoretic symbols are often garbled (for example in the construction of X and Y on PDF pages 3 to 4, and in the proof of Lemma 1 on PDF pages 4 to 5). Definitions should be checked against the scan before being quoted.",
+  "The outline's notes say that printed pages 830 to 834 are not visible, but the chunk text does contain PDF pages 7 to 11 (printed 830 to 834). The outline note is out of date; the later pages are readable as OCR text.",
+  "The reference list on PDF page 10 has OCR errors in author names and in the labels of entries [2] and [5]; the surnames given here follow the readable forms.",
+  "PDF page 11 contains only the editorial address and the receipt date, with no mathematical content.",
+  "No figures or diagrams are present in the text layer, and the paper has no numbered sections, so the structure above is based on theorem and heading positions."
+ ],
+ "notes": "Only the first 11 PDF pages were given, so printed pages 830-834 are not visible. The known-sources entry simon-1971-rudin matches on author, year and title. Front matter is the DML-CZ cover page (PDF page 1).",
+ "item_counts": {
+  "construction": 7,
+  "corollary": 3,
+  "definition": 5,
+  "example": 2,
+  "lemma": 1,
+  "notation": 2,
+  "proposition": 1,
+  "remark": 1,
+  "theorem": 9
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A note on Rudin's example of Dowker space",
+   "pdf_page": 2,
+   "printed_page": "825"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 10,
+   "printed_page": "833"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "source_id": "bardyla-nyikos-zdomskyy-2025",
+ "existing_id": true,
+ "title": "Countably compact extensions and cardinal characteristics of the continuum",
+ "authors": [
+  "Serhii Bardyla",
+  "Peter Nyikos",
+  "Lyubomyr Zdomskyy"
+ ],
+ "year": 2024,
+ "kind": "paper",
+ "edition_note": "arXiv preprint, version 2 (arXiv:2404.09004v2 [math.LO], dated 11 Nov 2024)",
+ "subject": "Shows that equalities among cardinal characteristics of the continuum (b, s, c, and related ones) are equivalent to embedding theorems placing first-countable spaces densely inside first-countable countably compact or pseudocompact spaces, with applications to Nyikos spaces and R-rigidity.",
+ "file_key": "f46178764",
+ "pages": 22,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 2",
+ "toc_pages": [],
+ "page_offset_note": "printed page N is PDF page N (pages 1 to 4 checked)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 22,
+   "offset": 0,
+   "votes": 115
+  }
+ ],
+ "overview": "A research paper (22 PDF pages, arXiv preprint version 2) that shows equalities among cardinal characteristics of the continuum (b, s, t, c) are equivalent to embedding theorems placing first-countable spaces densely inside first-countable countably compact, pseudocompact or compact-like spaces. It works at the level of a research specialist in set-theoretic and general topology, and assumes familiarity with cardinal invariants and standard topological notions. It is useful for its main equivalences, its embedding and non-embedding constructions, and its applications to Nyikos spaces and R-rigid spaces, including Theorems 3.1 to 3.11 and the results cited from earlier work.",
+ "structure": [
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Motivates the study with Nyikos's problem and Tzannes's problem, recalls earlier consistent results, and poses the general embedding question."
+  },
+  {
+   "number": "2",
+   "title": "Preliminaries",
+   "first_pdf_page": 2,
+   "last_pdf_page": 3,
+   "summary": "Fixes notation and the cardinal characteristics s, t and b, and defines the compactness-type notions and Pixley-Roy hyperspaces used later."
+  },
+  {
+   "number": "3",
+   "title": "Main results",
+   "first_pdf_page": 3,
+   "last_pdf_page": 4,
+   "summary": "States the main equivalences between cardinal equalities and dense embedding theorems, together with the corollaries for Nyikos and R-rigid spaces."
+  },
+  {
+   "number": "4",
+   "title": "Embedding theorems",
+   "first_pdf_page": 4,
+   "last_pdf_page": 9,
+   "summary": "Proves the embedding theorems, showing that the cardinal assumptions yield dense embeddings into first-countable countably compact or pseudocompact spaces."
+  },
+  {
+   "number": "5",
+   "title": "Non-embedding theorems",
+   "first_pdf_page": 10,
+   "last_pdf_page": 13,
+   "summary": "Constructs counterexamples, including a normal Lindelof space and a Pixley-Roy hyperspace, showing the converse direction fails without the cardinal assumptions."
+  },
+  {
+   "number": "6",
+   "title": "Proofs of the main results",
+   "first_pdf_page": 14,
+   "last_pdf_page": 19,
+   "summary": "Proves Theorems 3.1 to 3.11 and Corollary 3.7 from the embedding and non-embedding results, with auxiliary lemmas."
+  },
+  {
+   "number": "",
+   "title": "Acknowledgements",
+   "first_pdf_page": 20,
+   "last_pdf_page": 20,
+   "summary": "Acknowledges funding by the Austrian Science Fund and records the authors' tribute to Peter Nyikos."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 21,
+   "last_pdf_page": 22,
+   "summary": "Bibliography of cited works on set theory, topology and cardinal characteristics."
+  }
+ ],
+ "conventions": [
+  "The paper's pseudocompact definition requires the space to be Tychonoff, and a Tychonoff space is pseudocompact exactly when it is feebly compact.",
+  "Countable compactness here means every closed discrete subset is finite; countable compactness implies feeble compactness.",
+  "N denotes the positive integers (omega minus {0}) throughout, and c denotes the cardinality of the continuum.",
+  "Regularity, Hausdorff and zero-dimensionality are stated explicitly in each theorem; the paper does not state a global separation convention, so each theorem's hypotheses must be read on its own.",
+  "Notions not defined in the paper are taken as standard, with references to the general topology and set theory texts cited in Section 2."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 2,
+   "text": "N denotes the set of positive integers, N = omega minus {0}, and c denotes the cardinality of the continuum."
+  },
+  {
+   "pdf_page": 2,
+   "text": "In the definition of pseudocompact, the space is required to be Tychonoff."
+  },
+  {
+   "pdf_page": 3,
+   "text": "Notions used but not defined in the paper are standard."
+  },
+  {
+   "pdf_page": 11,
+   "text": "Throughout the proof of Proposition 5.2, N denotes the set of positive integers, that is, omega minus {0}."
+  }
+ ],
+ "topics": [
+  "countably compact extensions",
+  "nyikos spaces",
+  "r-rigid spaces",
+  "cardinal characteristics of the continuum",
+  "cardinal invariants b, s, t",
+  "dense embeddings",
+  "first-countable spaces",
+  "pseudocompact spaces",
+  "feebly compact spaces",
+  "pixley-roy hyperspace",
+  "lambda-sets",
+  "pfa and martin's axiom",
+  "normal spaces",
+  "zero-dimensional spaces"
+ ],
+ "caveats": [
+  "Chunks c001 (PDF 1-10) and c002 (PDF 11-22) are both marked partial in the outline, so the index may be incomplete for some pages; check the chunk output before quoting a specific result from these pages.",
+  "The OCR of the Section 4 proofs (around PDF 4-6) loses many subscripts and superscripts, so the notation in Proposition 4.1, Proposition 4.3 and Claim 4.2 is partly garbled and must be checked against the page image.",
+  "The arXiv stamp reads 2024, while the known-sources entry gives 2025 for the published version; the publisher, journal and page numbers are not printed in the pages checked.",
+  "The front matter has no table of contents, so the section boundaries come from the outline headings and are not checked against a printed table."
+ ],
+ "notes": "No table of contents. The pages show arXiv stamp 2024 (the known-sources entry lists 2025, presumably the published version); the publisher, journal and pages are not printed in the pages given. Authors are as printed in the header.",
+ "item_counts": {
+  "axiom": 3,
+  "construction": 5,
+  "corollary": 4,
+  "definition": 28,
+  "example": 1,
+  "lemma": 3,
+  "notation": 8,
+  "other": 7,
+  "problem": 5,
+  "proposition": 10,
+  "remark": 1,
+  "theorem": 31
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Countably compact extensions and cardinal characteristics of the continuum",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Preliminaries",
+   "pdf_page": 2,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Main results",
+   "pdf_page": 3,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Embedding theorems",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Non-embedding theorems",
+   "pdf_page": 10,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Proofs of the main results",
+   "pdf_page": 14,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Acknowledgements",
+   "pdf_page": 20,
+   "printed_page": "20"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 21,
+   "printed_page": "21"
+  }
+ ]
+}

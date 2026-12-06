@@ -141,7 +141,7 @@ theorem bddAbove_bddBelow_of_countable {s : Set LongLine} (hs : s.Countable) :
 
 /-- The long line is linearly orderable: its topology is the order topology of a linear order. -/
 theorem exists_linearOrder_orderTopology :
-    ∃ o : LinearOrder LongLine, letI := o; OrderTopology LongLine :=
+    ∃ o : LinearOrder LongLine, @OrderTopology LongLine _ o.toPreorder :=
   ⟨inferInstance, inferInstance⟩
 
 /-- The long line is first countable. -/

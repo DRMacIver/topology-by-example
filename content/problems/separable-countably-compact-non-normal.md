@@ -3,7 +3,7 @@ name: "Vaughan's question: a separable, first countable, countably compact, regu
 origin: literature
 status: open
 axioms: [ch]
-studies: [metrizability-normality-compactness]
+studies: [metrizability-normality-compactness, other-properties]
 properties: [first-countable, separable, countably-compact, regular, normal, compact]
 combinations:
   - [first-countable, separable, countably-compact, regular, ~normal, ~compact]
@@ -90,10 +90,10 @@ satisfies $\mathfrak{t} = \aleph_1$, is
 
 ## Why it matters here
 
-The question decides one combination of properties in the study of
-[metrizability, normality and compactness](../slices/metrizability-normality-compactness.md):
+The question decides combinations of properties in
+[other properties](../slices/other-properties.md):
 first countable, separable, countably compact and regular but neither normal nor compact.
-Among the eleven properties of that study this is two combinations, with and without the
+Among the countability, normality, and compactness properties this splits into two combinations, with and without the
 Hausdorff property; both are then sequentially compact, and neither second countable,
 Lindelöf nor metrizable. A space with either combination is an example for the question,
 and every example has one of them. By the results above, an example with one of them gives

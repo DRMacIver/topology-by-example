@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.MetricSpace.Isometry
-public import Mathlib.Tactic
-
 /-!
 # A Banach-space embedding of an arbitrary metric space
 
