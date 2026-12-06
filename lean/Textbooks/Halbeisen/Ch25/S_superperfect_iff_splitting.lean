@@ -27,6 +27,14 @@ namespace Halbeisen
 is an initial segment of a splitting node of the tree. -/
 theorem superperfect_iff_forall_exists_splitting_extension (T : Descriptive.tree ℕ) :
     IsSuperperfect T ↔ ∀ s ∈ T, ∃ t ∈ splitNodes T, List.IsPrefix s t := by
-  sorry
+  unfold IsSuperperfect
+  constructor
+  · intro h s hs
+    obtain ⟨t, ht, hst, hcard⟩ := h s hs
+    exact ⟨t, (mem_splitNodes_iff T t).mpr ⟨ht, hcard⟩, hst⟩
+  · intro h s hs
+    obtain ⟨t, hts, hst⟩ := h s hs
+    obtain ⟨ht, hcard⟩ := (mem_splitNodes_iff T t).mp hts
+    exact ⟨t, ht, hst, hcard⟩
 
 end Halbeisen

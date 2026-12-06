@@ -22,9 +22,9 @@ namespace Halbeisen
 /-- Halbeisen 23.S.product_coordinates. Take a tuple `s` in the level `𝒯(l)` of the product `𝒯 = T_0 × … × T_{d-1}`
 of finitely many trees; every coordinate `s_i` then belongs to the `i`-th tree's level `T_i(l)`. -/
 theorem product_level_coordinate_mem_treeLevel {d : ℕ} (T : Fin d → Set (List (Fin 2)))
-    (hT : ∀ i, IsTree (T i)) {l : ℕ} {s : Fin d → List (Fin 2)}
+    (_hT : ∀ i, IsTree (T i)) {l : ℕ} {s : Fin d → List (Fin 2)}
     (hs : s ∈ productTreeLevel T l) (i : Fin d) :
-    s i ∈ treeLevel (T i) l := by
-  sorry
+    s i ∈ treeLevel (T i) l :=
+  coordinate_mem_treeLevel hs i
 
 end Halbeisen

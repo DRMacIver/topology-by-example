@@ -26,6 +26,11 @@ namespace Halbeisen
 theorem productTreeLevel_subset_pi_length {d : ℕ} (T : Fin d → Set (List (Fin 2)))
     (hT : ∀ i, IsTree (T i)) (l : ℕ) :
     productTreeLevel T l ⊆ Set.pi Set.univ (fun _ : Fin d => {t : List (Fin 2) | t.length = l}) := by
-  sorry
+  -- The inclusion holds for arbitrary factors, so the tree hypotheses are not used.
+  have _unused := hT
+  intro s hs
+  rw [mem_productTreeLevel_iff] at hs
+  intro i _
+  exact hs.2 i
 
 end Halbeisen
