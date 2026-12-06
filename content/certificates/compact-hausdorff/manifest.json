@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "ab80aae0c5606064f38765f3d17df378da1297ed20c51055a68f6307fc6245fa",
+  "input_sha256": "9b5e859d877c1bbef303303438020a1b06842b0f6674514f2f5a758ebdce115e",
   "properties": [
     "finite",
     "countable",
@@ -132,22 +132,10 @@
     "0000000011111100110010000010",
     "0000000011111100110010000110",
     "0000000011111100110110000110",
-    "0000001000000000000000000000",
-    "0000001000000000000000000001",
-    "0000001000000000000010000000",
-    "0000001000000000010000000000",
-    "0000001000000000010000000001",
-    "0000001000000000010010000000",
     "0000001000000010000000000000",
     "0000001000000010000000000001",
     "0000001000000010000010000000",
     "0000001000000010000011100000",
-    "0000001000000100000000000000",
-    "0000001000000100000000000001",
-    "0000001000000100000010000000",
-    "0000001000000100010000000000",
-    "0000001000000100010000000001",
-    "0000001000000100010010000000",
     "0000001000000110000000000000",
     "0000001000000110000000000001",
     "0000001000000110000000001000",
@@ -942,6 +930,11 @@
       "proof_index": 77
     },
     {
+      "pattern": "0011011111111101111010000000",
+      "recipe": "product(double-arrow, one-point-compactification(discrete-naturals))",
+      "proof_index": 177
+    },
+    {
       "pattern": "0000000000001100000110000000",
       "recipe": "product(fort-two-to-c, omega-one-plus-one)",
       "proof_index": 65
@@ -1382,6 +1375,11 @@
       "proof_index": 20
     },
     {
+      "pattern": "0000001000000110000000000001",
+      "recipe": "uniform-cone(measure-algebra-two-to-c)",
+      "proof_index": 176
+    },
+    {
       "pattern": "0001001000000110000000000001",
       "recipe": "uniform-cone(measure-algebra-stone-space)",
       "proof_index": 160
@@ -1527,9 +1525,9 @@
       "proof_index": 36
     }
   ],
-  "candidate_count": 610,
-  "witness_count": 176,
-  "unresolved_candidate_count": 434,
+  "candidate_count": 598,
+  "witness_count": 178,
+  "unresolved_candidate_count": 420,
   "lean": {
     "module": "TopologyByExample.Slices.CompactHausdorff.StudyClassification",
     "correctness": "TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct",
@@ -1544,26 +1542,26 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "58d123b6114c082b1ee549a4c5affe5cbaa740a428e8a3bfb1d24c74e93342dd",
-    "WitnessCore.lean": "0063b349e1717857a92efcdc78c5b64a03bb3914bee5aa16d9be25599e378753",
-    "WitnessShard00.lean": "c062fe1bf505ad8826fbdbcc2fedccaf18e1cf46e6157cbf6c020f5f3f4abd2a",
-    "WitnessShard01.lean": "f29ee6c322515f98cab197c6bb8a6349044c38ae75d39d5cadca345fe7dfe07f",
-    "WitnessShard02.lean": "9ebe2dd7c3c34c3f19c1279e1408d09ef838a8d68f205ac79c24f41f40f64bee",
-    "WitnessShard03.lean": "4de9a452c33a56b363d5fa27f61161544c59a660821364342fa78b5d77fdd5dd",
-    "WitnessShard04.lean": "e937aa193bdefca39a6aa0540d29f0d3cacb332789c0f739e1b02e5e435c7844",
-    "WitnessShard05.lean": "fa07ad6774b5a00dad9741b16d8cf98f97fb313da5f68e0dca07f12c1e798c73",
-    "WitnessShard06.lean": "79022da9b27853c7a02947b959201ca3369e92f39be39bf7ba71b4f5f627a999",
-    "WitnessShard07.lean": "eaa94f9140d5f3b4525a60a3528373e1737ec79920316b5860e7a3840bc21ea3",
-    "WitnessShard08.lean": "c94ab8801abdb407d020bda8f2d7c6bf57844c5af702eadeaa5248eadf15f9a2",
-    "WitnessShard09.lean": "223fb3ef7a6d9b12d09b074a3543c6fbae58463b944a46b798ad7c9f34d0d801",
-    "WitnessShard10.lean": "9943c8eec26120f8e8e4554b07413008f4c172ed2e93fd112637e61caa9c9b6e",
-    "WitnessShard11.lean": "cbc2fd1cb1358b2106f45430b51f9b5eef77d70f5dc4998549be9f111750ab2b",
-    "WitnessShard12.lean": "6a8fa7e6e5e878a330f96edaee581138ba3ceb1f836235e9fd20e504c0527c2b",
-    "WitnessShard13.lean": "1e24c8045269e43eb8a5e9884d27bd8eaeb17695ba9994715b3650794d8405cb",
-    "WitnessShard14.lean": "d0703a9fabfd4f54c86a07cab70177de648a2a9ab31e553f82fa78e275b9f855",
-    "WitnessShard15.lean": "d104ab9a9a6912950c981c75a8513f1f3b27138f05ccb5f59af70d2dd69dd6b0",
-    "AllWitnessRows.lean": "1036cbb8a4a7ad014ff10463740448ee0c7f60828a6b6632f3b91854a1e0190a",
-    "StudyClassification.lean": "6c13864dabe7994e136fd0c8ff264afe6d55aa89820a2b487f59f44c1fb92d69"
+    "CandidateCoverage.lean": "81bcb7e29e1c504910b17439c15daea45ef6a7c17521f6243b598596eb1badaa",
+    "WitnessCore.lean": "af92f79b7b42a46ad72ae05adf22de03e70344d9e4327ddc119edc48695843c2",
+    "WitnessShard00.lean": "f280d826fb893fb2be336eb434e4490e863745a1e3156a180899d91c6bb93721",
+    "WitnessShard01.lean": "5b012c4cd07933d10877ea46157035f36f1b3d3d9aa0508b0f276b6180f1d4e7",
+    "WitnessShard02.lean": "bae9b57305b9193179896dbba999aea71e817dc9d80fe0c64ead913d01b01600",
+    "WitnessShard03.lean": "20d250ab73bfdb53a3171f1601a5f0dc8244bc0d1f615b256ba3696280461a98",
+    "WitnessShard04.lean": "0f104e647d33cbdb7ead27b33bb9080a2538ba7dd7ce6f2bdf9e7a6fadfa57a9",
+    "WitnessShard05.lean": "e31fbb75357e404e161def16d4aa749db03c13d7ab9f75119e1940026a78ebae",
+    "WitnessShard06.lean": "1fa6371c287d2170460056620960e2b08da9a2c6a4b923d08dd499cb720a893b",
+    "WitnessShard07.lean": "6fa0554fa1f973ef1534635748b6820797a706bedbe283ae423f1ff819eee9b5",
+    "WitnessShard08.lean": "412a9bc268cda6003b1b62c04ecfdd0d1251045d767f413641f8e041b4919c18",
+    "WitnessShard09.lean": "da2507742bb880b65bd6ef157385d8bcb194ad551e5759c9be2ddfb5b41d0f40",
+    "WitnessShard10.lean": "9f88d8243d5e1af37d820e7d58ad3d1711c442697750a4734e46cc442c0f443f",
+    "WitnessShard11.lean": "1884dab26f9776ade431e8995a0a225177d74b201a21400b1d5799832885ce43",
+    "WitnessShard12.lean": "75c79346941a3e82d0491a459fc74e7a8cbfda9c470191c70f186d0429cfe4b1",
+    "WitnessShard13.lean": "d3576e94a0c761ec0694ccc5320882f8b67feff7d69eca65f6f91171ddc2e4d0",
+    "WitnessShard14.lean": "96628d9728e71e2314b9748eb8c374d116ee862b6cad58ad74dab91a8051594d",
+    "WitnessShard15.lean": "5db5b21c2c84186e1ed871a9a93a5ac873e6baa8d6274dc6d85af944dbc25e8f",
+    "AllWitnessRows.lean": "489c714a09b1d4f10921b355a937f207bcc4a9b589039ede2027c6d4197727dc",
+    "StudyClassification.lean": "88ecf7a574018191125141cba9ea3b2cfcc27ab2ee7899206a7ff67f58fb0204"
   },
   "ambient": [
     "compact",

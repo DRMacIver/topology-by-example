@@ -19,6 +19,9 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.PowerCardinalities
@@ -67,6 +70,7 @@ public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfer
 public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
@@ -353,6 +357,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMo
 -- ch-compact-t2-extremally-disconnected-weight-at-most-c-implies-ccc: Under CH, compact extremally disconnected spaces of weight at most continuum satisfy ccc
 noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_extremallyDisconnected_weightAtMostContinuum_ccc
 assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_extremallyDisconnected_weightAtMostContinuum_ccc
+-- ch-compact-t2-separable-completely-normal-implies-countably-tight: Under CH, separable completely normal compact Hausdorff spaces are countably tight
+noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_separable_completelyNormal_countablyTight
+assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_separable_completelyNormal_countablyTight
 -- ch-p-set-collapse: Collapsing a nowhere dense P-set of the remainder
 noncomputable example := @TopologyByExample.ClosedSetCollapse.exists_homeomorph_remainder
 assert_standard_axioms TopologyByExample.ClosedSetCollapse.exists_homeomorph_remainder
@@ -447,6 +454,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T0Space X] [Nonempty
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
     TopologyByExample.WeightAtMostContinuum X :=
     TopologyByExample.CompactHausdorff.compact_t2_cardinalityAtMostContinuum_weight h3
+-- compact-t2-ccc-not-contains-beta-nat-implies-weight-at-most-c: Compact Hausdorff ccc spaces without a copy of beta-N have weight at most continuum
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (h4 : ¬(TopologyByExample.ContainsBetaNat X)) :
+    TopologyByExample.WeightAtMostContinuum X :=
+    TopologyByExample.CompactHausdorff.compact_t2_ccc_not_containsBetaNat_weightAtMostContinuum h3 h4
 -- compact-t2-countable-implies-scattered: Countable compact Hausdorff spaces are scattered
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countable X] :
     TopologyByExample.ScatteredSpace X :=
@@ -982,6 +993,9 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ¬(TopologyByExample
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
     CompletelyNormalSpace X :=
     TopologyByExample.completelyNormalSpace_of_not_t1_biconnected_not_dispersion h1 h3
+-- not-two-pow-aleph-one-eq-c-separable-scattered-completely-normal-implies-hereditarily-separable: Under $2^{\aleph_1} > \mathfrak{c}$, separable scattered completely normal spaces are hereditarily separable
+noncomputable example := @TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
+assert_standard_axioms TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
 -- omega-selection-finite-powers: Omega selection and Rothberger finite powers
 noncomputable example := @TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
 assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
@@ -1443,6 +1457,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteB
 -- small-fiber-embedding-criterion: Embeddings from small-fibre approximations
 noncomputable example := @TopologyByExample.SmallFiberEmbeddings.exists_embedding
 assert_standard_axioms TopologyByExample.SmallFiberEmbeddings.exists_embedding
+-- sneider-compact-t2-gdelta-diagonal-metrizable: Compact Hausdorff spaces with a G-delta diagonal are metrizable (Šneider’s theorem)
+noncomputable example := @TopologyByExample.CompactHausdorff.compact_t2_gDelta_diagonal_metrizable
+assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_gDelta_diagonal_metrizable
 -- stone-cech-infinite-closed-copy: Infinite closed subsets of βℕ contain βℕ
 noncomputable example := @TopologyByExample.StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed
 assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed
@@ -1616,6 +1633,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (TopologyByExample.UniformCone X)) → (CompactSpace X)) :=
     fun h ↦ TopologyByExample.UniformCone.compactSpace_iff.mp h
+-- uniform-cone-dyadic-reflection: Dyadicity of a uniform-height cone passes to its underlying space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.DyadicSpace (TopologyByExample.UniformCone X)) → (TopologyByExample.DyadicSpace X)) :=
+    fun _ ↦ TopologyByExample.CompactHausdorff.dyadic_of_uniformCone_dyadic
 -- uniform-cone-eberlein-compact: Uniform-height cones and Eberlein compactness
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone X)) ↔ (TopologyByExample.EberleinCompactSpace X) :=

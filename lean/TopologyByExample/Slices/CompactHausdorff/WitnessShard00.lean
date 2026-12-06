@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
@@ -167,7 +168,10 @@ set_option maxHeartbeats 0 in
 private noncomputable abbrev sp4 := (OnePoint (WithDiscreteTopology ℝ)) ⊕ (OnePoint TopologyByExample.RationalSequence)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private noncomputable abbrev sp5 := (Circle) × (OnePoint TopologyByExample.LongRay)
+private noncomputable abbrev sp5 := TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private noncomputable abbrev sp6 := (Circle) × (OnePoint TopologyByExample.LongRay)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact0 : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.BetaHalfLineHighWeightRemainder.Space) := TopologyByExample.BetaHalfLineHighWeightRemainder.not_weightAtMostContinuum
@@ -529,13 +533,13 @@ private theorem fact79 : ¬(SecondCountableTopology (OnePoint TopologyByExample.
   propLogic1 _ _ ((«conditional_rule.one-point-compactification-second-countable» (X := (TopologyByExample.LongRay)) : ((SecondCountableTopology (OnePoint TopologyByExample.LongRay)) → (SecondCountableTopology TopologyByExample.LongRay)))) fact78
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact80 : ¬(SecondCountableTopology (sp5)) :=
+private theorem fact80 : ¬(SecondCountableTopology (sp6)) :=
   have _h182 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  propLogic1 _ _ ((«conditional_rule.product-second-countable-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((SecondCountableTopology (sp5)) → (SecondCountableTopology (OnePoint TopologyByExample.LongRay))))) fact79
+  propLogic1 _ _ ((«conditional_rule.product-second-countable-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((SecondCountableTopology (sp6)) → (SecondCountableTopology (OnePoint TopologyByExample.LongRay))))) fact79
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact81 : ¬(Finite (sp5)) :=
-  propLogic0 (Finite (sp5)) (SecondCountableTopology (sp5)) (fun _ ↦ («conditional_rule.finite-implies-second-countable» (X := (sp5)) : SecondCountableTopology (sp5))) fact80
+private theorem fact81 : ¬(Finite (sp6)) :=
+  propLogic0 (Finite (sp6)) (SecondCountableTopology (sp6)) (fun _ ↦ («conditional_rule.finite-implies-second-countable» (X := (sp6)) : SecondCountableTopology (sp6))) fact80
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact82 : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
@@ -552,10 +556,10 @@ private theorem fact85 : ¬(Countable Circle) :=
   propLogic12 (TopologyByExample.ArcConnectedSpace Circle) (Countable Circle) (Subsingleton Circle) (fun _ _ ↦ («conditional_rule.countable-arc-connected-implies-subsingleton» (X := (Circle)) : Subsingleton Circle)) fact82 fact84
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact86 : ¬(Countable (sp5)) :=
+private theorem fact86 : ¬(Countable (sp6)) :=
   have _h190 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h191 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic3 _ _ _ ((«conditional_rule.product-countable» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (Countable (sp5)) ↔ (Countable Circle) ∧ (Countable (OnePoint TopologyByExample.LongRay)))) fact85
+  propLogic3 _ _ _ ((«conditional_rule.product-countable» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (Countable (sp6)) ↔ (Countable Circle) ∧ (Countable (OnePoint TopologyByExample.LongRay)))) fact85
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact87 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
@@ -587,8 +591,8 @@ private theorem fact94 : Cardinal.mk (OnePoint TopologyByExample.LongRay) ≤ Ca
   propLogic28 _ _ ((«conditional_rule.one-point-compactification-cardinality-at-most-c» (X := (TopologyByExample.LongRay)) : (Cardinal.mk (OnePoint TopologyByExample.LongRay) ≤ Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.LongRay ≤ Cardinal.continuum))) fact93
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact95 : Cardinal.mk (sp5) ≤ Cardinal.continuum :=
-  propLogic15 (Cardinal.mk (sp5) ≤ Cardinal.continuum) (Cardinal.mk Circle ≤ Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.LongRay) ≤ Cardinal.continuum) (fun h1 h2 ↦ («conditional_rule.product-cardinality-at-most-c.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) (h1 := h1) (h2 := h2) : Cardinal.mk (sp5) ≤ Cardinal.continuum)) fact91 fact94
+private theorem fact95 : Cardinal.mk (sp6) ≤ Cardinal.continuum :=
+  propLogic15 (Cardinal.mk (sp6) ≤ Cardinal.continuum) (Cardinal.mk Circle ≤ Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.LongRay) ≤ Cardinal.continuum) (fun h1 h2 ↦ («conditional_rule.product-cardinality-at-most-c.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) (h1 := h1) (h2 := h2) : Cardinal.mk (sp6) ≤ Cardinal.continuum)) fact91 fact94
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact96 : CountablyCompactSpace Circle :=
@@ -640,8 +644,8 @@ private theorem fact105 : TopologyByExample.WeightAtMostContinuum (OnePoint Topo
   propLogic31 (Cardinal.mk (OnePoint TopologyByExample.LongRay) ≤ Cardinal.continuum) (CompactSpace (OnePoint TopologyByExample.LongRay)) (T2Space (OnePoint TopologyByExample.LongRay)) (TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.LongRay)) (fun _ _ h3 ↦ («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := (OnePoint TopologyByExample.LongRay)) (h3 := h3) : TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.LongRay))) fact100 fact104 fact94
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact106 : TopologyByExample.WeightAtMostContinuum (sp5) :=
-  propLogic15 (TopologyByExample.WeightAtMostContinuum (sp5)) (TopologyByExample.WeightAtMostContinuum Circle) (TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-weight-at-most-c.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : TopologyByExample.WeightAtMostContinuum (sp5))) fact99 fact105
+private theorem fact106 : TopologyByExample.WeightAtMostContinuum (sp6) :=
+  propLogic15 (TopologyByExample.WeightAtMostContinuum (sp6)) (TopologyByExample.WeightAtMostContinuum Circle) (TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-weight-at-most-c.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : TopologyByExample.WeightAtMostContinuum (sp6))) fact99 fact105
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact107 : ¬(PerfectlyNormalSpace TopologyByExample.LongRay) := TopologyByExample.LongRay.not_perfectlyNormalSpace
@@ -655,28 +659,28 @@ private theorem fact109 : ¬(TopologicalSpace.MetrizableSpace (OnePoint Topology
   propLogic0 (TopologicalSpace.MetrizableSpace (OnePoint TopologyByExample.LongRay)) (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay)) (fun _ ↦ («conditional_rule.metrizable-implies-perfectly-normal» (X := (OnePoint TopologyByExample.LongRay)) : PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay))) fact108
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact110 : ¬(TopologicalSpace.MetrizableSpace (sp5)) :=
+private theorem fact110 : ¬(TopologicalSpace.MetrizableSpace (sp6)) :=
   have _h228 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h229 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic32 _ _ _ ((«conditional_rule.product-metrizable» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologicalSpace.MetrizableSpace (sp5)) ↔ (TopologicalSpace.MetrizableSpace Circle) ∧ (TopologicalSpace.MetrizableSpace (OnePoint TopologyByExample.LongRay)))) fact109
+  propLogic32 _ _ _ ((«conditional_rule.product-metrizable» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologicalSpace.MetrizableSpace (sp6)) ↔ (TopologicalSpace.MetrizableSpace Circle) ∧ (TopologicalSpace.MetrizableSpace (OnePoint TopologyByExample.LongRay)))) fact109
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact111 : ¬(TopologicalSpace.SeparableSpace (OnePoint TopologyByExample.LongRay)) :=
   propLogic33 _ _ ((«conditional_rule.one-point-compactification-separable» (X := (TopologyByExample.LongRay)) : (TopologicalSpace.SeparableSpace (OnePoint TopologyByExample.LongRay)) ↔ (TopologicalSpace.SeparableSpace TopologyByExample.LongRay))) fact77
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact112 : ¬(TopologicalSpace.SeparableSpace (sp5)) :=
+private theorem fact112 : ¬(TopologicalSpace.SeparableSpace (sp6)) :=
   have _h234 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  propLogic1 _ _ ((«conditional_rule.product-separable-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologicalSpace.SeparableSpace (sp5)) → (TopologicalSpace.SeparableSpace (OnePoint TopologyByExample.LongRay))))) fact111
+  propLogic1 _ _ ((«conditional_rule.product-separable-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologicalSpace.SeparableSpace (sp6)) → (TopologicalSpace.SeparableSpace (OnePoint TopologyByExample.LongRay))))) fact111
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact113 : ¬(∀ S : Set (Set (OnePoint TopologyByExample.LongRay)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   propLogic33 _ _ ((«conditional_rule.one-point-compactification-countable-chain-condition» (X := (TopologyByExample.LongRay)) : (∀ S : Set (Set (OnePoint TopologyByExample.LongRay)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set TopologyByExample.LongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))) fact76
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact114 : ¬(∀ S : Set (Set (sp5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+private theorem fact114 : ¬(∀ S : Set (Set (sp6)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   have _h239 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  propLogic1 _ _ ((«conditional_rule.product-countable-chain-condition-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((∀ S : Set (Set (sp5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set (OnePoint TopologyByExample.LongRay)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)))) fact113
+  propLogic1 _ _ ((«conditional_rule.product-countable-chain-condition-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((∀ S : Set (Set (sp6)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set (OnePoint TopologyByExample.LongRay)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)))) fact113
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact115 : T1Space TopologyByExample.LongRay :=
@@ -701,9 +705,9 @@ private theorem fact120 : ¬(FirstCountableTopology (OnePoint TopologyByExample.
   propLogic35 _ _ _ ((«conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.LongRay)) : ((T1Space TopologyByExample.LongRay) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay)) → (LindelofSpace TopologyByExample.LongRay)))) fact115 fact119
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact121 : ¬(FirstCountableTopology (sp5)) :=
+private theorem fact121 : ¬(FirstCountableTopology (sp6)) :=
   have _h250 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  propLogic1 _ _ ((«conditional_rule.product-first-countable-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((FirstCountableTopology (sp5)) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay))))) fact120
+  propLogic1 _ _ ((«conditional_rule.product-first-countable-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((FirstCountableTopology (sp6)) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay))))) fact120
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact122 : T1Space Circle :=
@@ -734,27 +738,27 @@ private theorem fact126 : TopologyByExample.HasNontrivialConvergentSequence Circ
   propLogic37 (TopologyByExample.DyadicSpace Circle) (Finite Circle) (TopologyByExample.HasNontrivialConvergentSequence Circle) (fun _ h2 ↦ («conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (Circle)) (h2 := h2) : TopologyByExample.HasNontrivialConvergentSequence Circle)) fact125 fact83
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact127 : ¬(TopologyByExample.RadialSpace (sp5)) :=
-  propLogic38 _ _ _ _ _ _ _ ((«conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((T1Space (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.RadialSpace (sp5)) → (TopologyByExample.CountablyTightSpace Circle)) ∧ ((T1Space Circle) → (TopologyByExample.HasNontrivialConvergentSequence Circle) → (TopologyByExample.RadialSpace (sp5)) → (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.LongRay))))) fact122 fact124 fact126
+private theorem fact127 : ¬(TopologyByExample.RadialSpace (sp6)) :=
+  propLogic38 _ _ _ _ _ _ _ ((«conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((T1Space (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.RadialSpace (sp6)) → (TopologyByExample.CountablyTightSpace Circle)) ∧ ((T1Space Circle) → (TopologyByExample.HasNontrivialConvergentSequence Circle) → (TopologyByExample.RadialSpace (sp6)) → (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.LongRay))))) fact122 fact124 fact126
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact128 : ¬(FrechetUrysohnSpace (sp5)) :=
-  propLogic0 (FrechetUrysohnSpace (sp5)) (TopologyByExample.RadialSpace (sp5)) (fun _ ↦ («conditional_rule.frechet-urysohn-implies-radial» (X := (sp5)) : TopologyByExample.RadialSpace (sp5))) fact127
+private theorem fact128 : ¬(FrechetUrysohnSpace (sp6)) :=
+  propLogic0 (FrechetUrysohnSpace (sp6)) (TopologyByExample.RadialSpace (sp6)) (fun _ ↦ («conditional_rule.frechet-urysohn-implies-radial» (X := (sp6)) : TopologyByExample.RadialSpace (sp6))) fact127
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact129 : ¬(SequentialSpace (OnePoint TopologyByExample.LongRay)) := TopologyByExample.ClosedLongRay.not_sequentialSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact130 : ¬(SequentialSpace (sp5)) :=
+private theorem fact130 : ¬(SequentialSpace (sp6)) :=
   have _h265 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h266 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic23 _ _ _ ((«conditional_rule.product-sequential-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((SequentialSpace (sp5)) → (SequentialSpace Circle)) ∧ ((SequentialSpace (sp5)) → (SequentialSpace (OnePoint TopologyByExample.LongRay))))) fact129
+  propLogic23 _ _ _ ((«conditional_rule.product-sequential-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((SequentialSpace (sp6)) → (SequentialSpace Circle)) ∧ ((SequentialSpace (sp6)) → (SequentialSpace (OnePoint TopologyByExample.LongRay))))) fact129
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact131 : ¬(TopologyByExample.CountablyTightSpace (sp5)) :=
+private theorem fact131 : ¬(TopologyByExample.CountablyTightSpace (sp6)) :=
   have _h269 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h270 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic23 _ _ _ ((«conditional_rule.product-countable-tightness-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.CountablyTightSpace (sp5)) → (TopologyByExample.CountablyTightSpace Circle)) ∧ ((TopologyByExample.CountablyTightSpace (sp5)) → (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.LongRay))))) fact124
+  propLogic23 _ _ _ ((«conditional_rule.product-countable-tightness-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.CountablyTightSpace (sp6)) → (TopologyByExample.CountablyTightSpace Circle)) ∧ ((TopologyByExample.CountablyTightSpace (sp6)) → (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.LongRay))))) fact124
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact132 : FrechetUrysohnSpace Circle :=
@@ -776,27 +780,27 @@ private theorem fact136 : SeqCompactSpace (OnePoint TopologyByExample.LongRay) :
   propLogic40 _ _ ((«conditional_rule.one-point-compactification-first-countable-sequentially-compact» (X := (TopologyByExample.LongRay)) : ((FirstCountableTopology TopologyByExample.LongRay) → (SeqCompactSpace (OnePoint TopologyByExample.LongRay))))) fact135
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact137 : SeqCompactSpace (sp5) :=
-  propLogic15 (SeqCompactSpace (sp5)) (SeqCompactSpace Circle) (SeqCompactSpace (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-sequentially-compact» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : SeqCompactSpace (sp5))) fact134 fact136
+private theorem fact137 : SeqCompactSpace (sp6) :=
+  propLogic15 (SeqCompactSpace (sp6)) (SeqCompactSpace Circle) (SeqCompactSpace (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-sequentially-compact» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : SeqCompactSpace (sp6))) fact134 fact136
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact138 : TopologyByExample.HasNontrivialConvergentSequence (sp5) :=
+private theorem fact138 : TopologyByExample.HasNontrivialConvergentSequence (sp6) :=
   have _h283 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h284 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic41 _ _ _ ((«conditional_rule.product-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.HasNontrivialConvergentSequence Circle) → (TopologyByExample.HasNontrivialConvergentSequence (sp5))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasNontrivialConvergentSequence (sp5))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (sp5)) → (TopologyByExample.HasNontrivialConvergentSequence Circle) ∨ (TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.LongRay))))) fact126
+  propLogic41 _ _ _ ((«conditional_rule.product-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.HasNontrivialConvergentSequence Circle) → (TopologyByExample.HasNontrivialConvergentSequence (sp6))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.LongRay)) → (TopologyByExample.HasNontrivialConvergentSequence (sp6))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (sp6)) → (TopologyByExample.HasNontrivialConvergentSequence Circle) ∨ (TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.LongRay))))) fact126
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact139 : T2Space (sp5) :=
-  propLogic15 (T2Space (sp5)) (T2Space Circle) (T2Space (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-t2.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : T2Space (sp5))) fact89 fact104
+private theorem fact139 : T2Space (sp6) :=
+  propLogic15 (T2Space (sp6)) (T2Space Circle) (T2Space (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-t2.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : T2Space (sp6))) fact89 fact104
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact140 : ¬(TopologyByExample.ContainsBetaNat (sp5)) :=
-  propLogic42 (TopologyByExample.ContainsBetaNat (sp5)) (SeqCompactSpace (sp5)) (T2Space (sp5)) (fun _ _ ↦ («conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (sp5)) : ¬(SeqCompactSpace (sp5)))) fact139 fact137
+private theorem fact140 : ¬(TopologyByExample.ContainsBetaNat (sp6)) :=
+  propLogic42 (TopologyByExample.ContainsBetaNat (sp6)) (SeqCompactSpace (sp6)) (T2Space (sp6)) (fun _ _ ↦ («conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (sp6)) : ¬(SeqCompactSpace (sp6)))) fact139 fact137
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact141 : ¬(PerfectlyNormalSpace (sp5)) :=
+private theorem fact141 : ¬(PerfectlyNormalSpace (sp6)) :=
   have _h291 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  propLogic1 _ _ ((«conditional_rule.product-perfectly-normal-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((PerfectlyNormalSpace (sp5)) → (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay))))) fact108
+  propLogic1 _ _ ((«conditional_rule.product-perfectly-normal-second-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((PerfectlyNormalSpace (sp6)) → (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay))))) fact108
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact142 : ¬(ParacompactSpace TopologyByExample.LongRay) :=
@@ -807,18 +811,18 @@ private theorem fact143 : ¬(TopologyByExample.HereditarilyParacompactSpace (One
   propLogic1 _ _ ((«conditional_rule.one-point-compactification-not-hereditarily-paracompact» (X := (TopologyByExample.LongRay)) : ((TopologyByExample.HereditarilyParacompactSpace (OnePoint TopologyByExample.LongRay)) → (ParacompactSpace TopologyByExample.LongRay)))) fact142
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact144 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp5)) :=
+private theorem fact144 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp6)) :=
   have _h298 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h299 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic23 _ _ _ ((«conditional_rule.product-hereditarily-paracompact-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.HereditarilyParacompactSpace (sp5)) → (TopologyByExample.HereditarilyParacompactSpace Circle)) ∧ ((TopologyByExample.HereditarilyParacompactSpace (sp5)) → (TopologyByExample.HereditarilyParacompactSpace (OnePoint TopologyByExample.LongRay))))) fact143
+  propLogic23 _ _ _ ((«conditional_rule.product-hereditarily-paracompact-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.HereditarilyParacompactSpace (sp6)) → (TopologyByExample.HereditarilyParacompactSpace Circle)) ∧ ((TopologyByExample.HereditarilyParacompactSpace (sp6)) → (TopologyByExample.HereditarilyParacompactSpace (OnePoint TopologyByExample.LongRay))))) fact143
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact145 : ¬(DiscreteTopology Circle) :=
   propLogic12 (CompactSpace Circle) (DiscreteTopology Circle) (Finite Circle) (fun _ _ ↦ («conditional_rule.discrete-compact-implies-finite» (X := (Circle)) : Finite Circle)) fact87 fact83
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact146 : ¬(CompletelyNormalSpace (sp5)) :=
-  propLogic43 _ _ _ _ _ _ _ _ _ ((«conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((T1Space (OnePoint TopologyByExample.LongRay)) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay)) → (CompletelyNormalSpace (sp5)) → (PerfectlyNormalSpace Circle) ∨ (DiscreteTopology (OnePoint TopologyByExample.LongRay))) ∧ ((T1Space Circle) → (FirstCountableTopology Circle) → (CompletelyNormalSpace (sp5)) → (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay)) ∨ (DiscreteTopology Circle)))) fact108 fact122 fact90 fact145
+private theorem fact146 : ¬(CompletelyNormalSpace (sp6)) :=
+  propLogic43 _ _ _ _ _ _ _ _ _ ((«conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((T1Space (OnePoint TopologyByExample.LongRay)) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay)) → (CompletelyNormalSpace (sp6)) → (PerfectlyNormalSpace Circle) ∨ (DiscreteTopology (OnePoint TopologyByExample.LongRay))) ∧ ((T1Space Circle) → (FirstCountableTopology Circle) → (CompletelyNormalSpace (sp6)) → (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay)) ∨ (DiscreteTopology Circle)))) fact108 fact122 fact90 fact145
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact147 : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.LongRay) :=
@@ -829,10 +833,10 @@ private theorem fact148 : ¬(TopologyByExample.HereditarilySeparableSpace (OnePo
   propLogic33 _ _ ((«conditional_rule.one-point-compactification-hereditarily-separable» (X := (TopologyByExample.LongRay)) : (TopologyByExample.HereditarilySeparableSpace (OnePoint TopologyByExample.LongRay)) ↔ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.LongRay))) fact147
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact149 : ¬(TopologyByExample.HereditarilySeparableSpace (sp5)) :=
+private theorem fact149 : ¬(TopologyByExample.HereditarilySeparableSpace (sp6)) :=
   have _h310 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h311 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic23 _ _ _ ((«conditional_rule.product-hereditarily-separable-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.HereditarilySeparableSpace (sp5)) → (TopologyByExample.HereditarilySeparableSpace Circle)) ∧ ((TopologyByExample.HereditarilySeparableSpace (sp5)) → (TopologyByExample.HereditarilySeparableSpace (OnePoint TopologyByExample.LongRay))))) fact148
+  propLogic23 _ _ _ ((«conditional_rule.product-hereditarily-separable-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.HereditarilySeparableSpace (sp6)) → (TopologyByExample.HereditarilySeparableSpace Circle)) ∧ ((TopologyByExample.HereditarilySeparableSpace (sp6)) → (TopologyByExample.HereditarilySeparableSpace (OnePoint TopologyByExample.LongRay))))) fact148
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact150 : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
@@ -842,10 +846,10 @@ private theorem fact151 : ¬(TopologyByExample.ScatteredSpace Circle) :=
   propLogic44 (DiscreteTopology Circle) (TopologyByExample.LocallyArcConnectedSpace Circle) (TopologyByExample.ScatteredSpace Circle) (fun _ _ ↦ («conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (Circle)) : DiscreteTopology Circle)) fact150 fact145
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact152 : ¬(TopologyByExample.ScatteredSpace (sp5)) :=
+private theorem fact152 : ¬(TopologyByExample.ScatteredSpace (sp6)) :=
   have _h316 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h317 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic3 _ _ _ ((«conditional_rule.product-scattered» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.ScatteredSpace (sp5)) ↔ (TopologyByExample.ScatteredSpace Circle) ∧ (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)))) fact151
+  propLogic3 _ _ _ ((«conditional_rule.product-scattered» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.ScatteredSpace (sp6)) ↔ (TopologyByExample.ScatteredSpace Circle) ∧ (TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.LongRay)))) fact151
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact153 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
@@ -855,10 +859,10 @@ private theorem fact154 : ¬(ZeroDimensionalSpace Circle) :=
   propLogic45 (CompactSpace Circle) (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) (TopologicalSpace.MetrizableSpace Circle) (T2Space Circle) (ZeroDimensionalSpace Circle) (fun _ _ _ _ ↦ («conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)) : ∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) fact87 fact89 fact88 fact153
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact155 : ¬(ZeroDimensionalSpace (sp5)) :=
+private theorem fact155 : ¬(ZeroDimensionalSpace (sp6)) :=
   have _h322 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h323 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic3 _ _ _ ((«conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (ZeroDimensionalSpace (sp5)) ↔ (ZeroDimensionalSpace Circle) ∧ (ZeroDimensionalSpace (OnePoint TopologyByExample.LongRay)))) fact154
+  propLogic3 _ _ _ ((«conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (ZeroDimensionalSpace (sp6)) ↔ (ZeroDimensionalSpace Circle) ∧ (ZeroDimensionalSpace (OnePoint TopologyByExample.LongRay)))) fact154
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact156 : TopologyByExample.PathPreconnectedSpace Circle :=
@@ -877,9 +881,9 @@ private theorem fact159 : ¬(ExtremallyDisconnected Circle) :=
   propLogic12 (PreconnectedSpace Circle) (ExtremallyDisconnected Circle) (PreirreducibleSpace Circle) (fun _ _ ↦ («conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (Circle)) : PreirreducibleSpace Circle)) fact157 fact158
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact160 : ¬(ExtremallyDisconnected (sp5)) :=
+private theorem fact160 : ¬(ExtremallyDisconnected (sp6)) :=
   have _h334 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic1 _ _ ((«conditional_rule.product-extremally-disconnected-first-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((ExtremallyDisconnected (sp5)) → (ExtremallyDisconnected Circle)))) fact159
+  propLogic1 _ _ ((«conditional_rule.product-extremally-disconnected-first-factor» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((ExtremallyDisconnected (sp6)) → (ExtremallyDisconnected Circle)))) fact159
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact161 : RegularSpace Circle :=
@@ -898,26 +902,26 @@ private theorem fact164 : ¬(TopologyByExample.FSpace Circle) :=
   propLogic47 (CompletelyRegularSpace Circle) (TopologyByExample.FSpace Circle) (TopologyByExample.HasNontrivialConvergentSequence Circle) (T2Space Circle) (fun _ _ _ ↦ («conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (Circle)) : ¬(TopologyByExample.HasNontrivialConvergentSequence Circle))) fact163 fact89 fact126
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact165 : ¬(TopologyByExample.FSpace (sp5)) :=
+private theorem fact165 : ¬(TopologyByExample.FSpace (sp6)) :=
   have _h345 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h346 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic10 _ _ _ ((«conditional_rule.product-f-space-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.FSpace (sp5)) → (TopologyByExample.FSpace Circle)) ∧ ((TopologyByExample.FSpace (sp5)) → (TopologyByExample.FSpace (OnePoint TopologyByExample.LongRay))))) fact164
+  propLogic10 _ _ _ ((«conditional_rule.product-f-space-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((TopologyByExample.FSpace (sp6)) → (TopologyByExample.FSpace Circle)) ∧ ((TopologyByExample.FSpace (sp6)) → (TopologyByExample.FSpace (OnePoint TopologyByExample.LongRay))))) fact164
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact166 : ¬(∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) :=
+private theorem fact166 : ¬(∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) :=
   have _h349 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h350 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic24 _ _ _ _ _ ((«conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((CompactSpace Circle) → (∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) → (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) ∧ ((CompactSpace (OnePoint TopologyByExample.LongRay)) → (∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) → (∃ o : LinearOrder (OnePoint TopologyByExample.LongRay), @OrderTopology (OnePoint TopologyByExample.LongRay) _ o.toPreorder)))) fact87 fact153
+  propLogic24 _ _ _ _ _ ((«conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : ((CompactSpace Circle) → (∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) → (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) ∧ ((CompactSpace (OnePoint TopologyByExample.LongRay)) → (∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) → (∃ o : LinearOrder (OnePoint TopologyByExample.LongRay), @OrderTopology (OnePoint TopologyByExample.LongRay) _ o.toPreorder)))) fact87 fact153
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact167 : ¬(TopologyByExample.DyadicSpace (OnePoint TopologyByExample.LongRay)) :=
   propLogic2 (∀ S : Set (Set (OnePoint TopologyByExample.LongRay)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologyByExample.DyadicSpace (OnePoint TopologyByExample.LongRay)) (fun _ ↦ («conditional_rule.dyadic-implies-ccc» (X := (OnePoint TopologyByExample.LongRay)) : ∀ S : Set (Set (OnePoint TopologyByExample.LongRay)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) fact113
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact168 : ¬(TopologyByExample.DyadicSpace (sp5)) :=
+private theorem fact168 : ¬(TopologyByExample.DyadicSpace (sp6)) :=
   have _h355 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h356 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic32 _ _ _ ((«conditional_rule.product-dyadic» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.DyadicSpace (sp5)) ↔ (TopologyByExample.DyadicSpace Circle) ∧ (TopologyByExample.DyadicSpace (OnePoint TopologyByExample.LongRay)))) fact167
+  propLogic32 _ _ _ ((«conditional_rule.product-dyadic» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.DyadicSpace (sp6)) ↔ (TopologyByExample.DyadicSpace Circle) ∧ (TopologyByExample.DyadicSpace (OnePoint TopologyByExample.LongRay)))) fact167
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact169 : ¬(FrechetUrysohnSpace (OnePoint TopologyByExample.LongRay)) :=
@@ -932,16 +936,16 @@ private theorem fact171 : ¬(TopologyByExample.EberleinCompactSpace (OnePoint To
   propLogic2 (TopologyByExample.CorsonCompactSpace (OnePoint TopologyByExample.LongRay)) (TopologyByExample.EberleinCompactSpace (OnePoint TopologyByExample.LongRay)) (fun _ ↦ («conditional_rule.eberlein-compact-implies-corson-compact» (X := (OnePoint TopologyByExample.LongRay)) : TopologyByExample.CorsonCompactSpace (OnePoint TopologyByExample.LongRay))) fact170
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact172 : ¬(TopologyByExample.EberleinCompactSpace (sp5)) :=
+private theorem fact172 : ¬(TopologyByExample.EberleinCompactSpace (sp6)) :=
   have _h365 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h366 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic32 _ _ _ ((«conditional_rule.product-eberlein-compact» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.EberleinCompactSpace (sp5)) ↔ (TopologyByExample.EberleinCompactSpace Circle) ∧ (TopologyByExample.EberleinCompactSpace (OnePoint TopologyByExample.LongRay)))) fact171
+  propLogic32 _ _ _ ((«conditional_rule.product-eberlein-compact» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.EberleinCompactSpace (sp6)) ↔ (TopologyByExample.EberleinCompactSpace Circle) ∧ (TopologyByExample.EberleinCompactSpace (OnePoint TopologyByExample.LongRay)))) fact171
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact173 : ¬(TopologyByExample.CorsonCompactSpace (sp5)) :=
+private theorem fact173 : ¬(TopologyByExample.CorsonCompactSpace (sp6)) :=
   have _h369 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h370 : Nonempty (OnePoint TopologyByExample.LongRay) := inferInstance
-  propLogic32 _ _ _ ((«conditional_rule.product-corson-compact» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.CorsonCompactSpace (sp5)) ↔ (TopologyByExample.CorsonCompactSpace Circle) ∧ (TopologyByExample.CorsonCompactSpace (OnePoint TopologyByExample.LongRay)))) fact170
+  propLogic32 _ _ _ ((«conditional_rule.product-corson-compact» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : (TopologyByExample.CorsonCompactSpace (sp6)) ↔ (TopologyByExample.CorsonCompactSpace Circle) ∧ (TopologyByExample.CorsonCompactSpace (OnePoint TopologyByExample.LongRay)))) fact170
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact174 : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongRay := TopologyByExample.LongRay.instPathPreconnectedSpace
@@ -955,12 +959,12 @@ private theorem fact176 : PreconnectedSpace (OnePoint TopologyByExample.LongRay)
   propLogic48 _ _ _ ((«conditional_rule.one-point-compactification-connected» (X := (TopologyByExample.LongRay)) : ((PreconnectedSpace TopologyByExample.LongRay) → (CompactSpace TopologyByExample.LongRay) ∨ (PreconnectedSpace (OnePoint TopologyByExample.LongRay))))) fact118 fact175
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact177 : PreconnectedSpace (sp5) :=
-  propLogic15 (PreconnectedSpace (sp5)) (PreconnectedSpace Circle) (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-connected.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : PreconnectedSpace (sp5))) fact157 fact176
+private theorem fact177 : PreconnectedSpace (sp6) :=
+  propLogic15 (PreconnectedSpace (sp6)) (PreconnectedSpace Circle) (PreconnectedSpace (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-connected.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : PreconnectedSpace (sp6))) fact157 fact176
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact178 : CompactSpace (sp5) :=
-  propLogic15 (CompactSpace (sp5)) (CompactSpace Circle) (CompactSpace (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-compact.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : CompactSpace (sp5))) fact87 fact100
+private theorem fact178 : CompactSpace (sp6) :=
+  propLogic15 (CompactSpace (sp6)) (CompactSpace Circle) (CompactSpace (OnePoint TopologyByExample.LongRay)) (fun _ _ ↦ («conditional_rule.product-compact.forward» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)) : CompactSpace (sp6))) fact87 fact100
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact179 : ¬(Cardinal.mk (Ultrafilter ℕ) < Cardinal.continuum) := TopologyByExample.UltrafilterCardinalities.stoneCech_not_less
@@ -2886,6 +2890,236 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact628 : CompactSpace (sp0) :=
   propLogic83 _ _ _ _ _ ((«conditional_rule.wedge-compact» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.AlexandroffSquare)) : ((TopologyByExample.HasClosedPoint TopologyByExample.ConnectedLexicographicCubeKappa.Space) → (TopologyByExample.HasClosedPoint TopologyByExample.AlexandroffSquare) → (CompactSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) → (CompactSpace TopologyByExample.AlexandroffSquare) → (CompactSpace (sp0))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.ConnectedLexicographicCubeKappa.Space) → (TopologyByExample.HasClosedPoint TopologyByExample.AlexandroffSquare) → (CompactSpace (sp0)) → (CompactSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space)) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.ConnectedLexicographicCubeKappa.Space) → (TopologyByExample.HasClosedPoint TopologyByExample.AlexandroffSquare) → (CompactSpace (sp0)) → (CompactSpace TopologyByExample.AlexandroffSquare)))) fact544 fact547 fact573 fact559
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact629 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) := TopologyByExample.MeasureAlgebraTwoToC.not_separableSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact630 : ¬(SecondCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic0 (SecondCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact629
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact631 : ¬(SecondCountableTopology (sp5)) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-second-countable-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((SecondCountableTopology (sp5)) → (SecondCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact630
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact632 : ¬(Finite (sp5)) :=
+  propLogic0 (Finite (sp5)) (SecondCountableTopology (sp5)) (fun _ ↦ («conditional_rule.finite-implies-second-countable» (X := (sp5)) : SecondCountableTopology (sp5))) fact631
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact633 : ¬(TopologicalSpace.SeparableSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (TopologicalSpace.SeparableSpace (sp5)) ↔ (TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact629
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact634 : ¬(Countable (sp5)) :=
+  propLogic0 (Countable (sp5)) (TopologicalSpace.SeparableSpace (sp5)) (fun _ ↦ («conditional_rule.countable-implies-separable» (X := (sp5)) : TopologicalSpace.SeparableSpace (sp5))) fact633
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact635 : CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.compactSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact636 : T2Space TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.t2Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact637 : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space) := TopologyByExample.MeasureAlgebraTwoToC.not_weightAtMostContinuum
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact638 : ¬(Cardinal.mk TopologyByExample.MeasureAlgebraTwoToC.Space ≤ Cardinal.continuum) :=
+  propLogic4 (Cardinal.mk TopologyByExample.MeasureAlgebraTwoToC.Space ≤ Cardinal.continuum) (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ h3 ↦ («conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) (h3 := h3) : TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space)) fact635 fact636 fact637
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact639 : ¬(Cardinal.mk (sp5) ≤ Cardinal.continuum) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (Cardinal.mk (sp5) ≤ Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.MeasureAlgebraTwoToC.Space ≤ Cardinal.continuum))) fact638
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact640 : ¬(TopologyByExample.WeightAtMostContinuum (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (TopologyByExample.WeightAtMostContinuum (sp5)) ↔ (TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space))) fact637
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact641 : ¬(FirstCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic6 (Cardinal.mk TopologyByExample.MeasureAlgebraTwoToC.Space ≤ Cardinal.continuum) (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (FirstCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space) (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ _ ↦ («conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : Cardinal.mk TopologyByExample.MeasureAlgebraTwoToC.Space ≤ Cardinal.continuum)) fact635 fact636 fact638
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact642 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic2 (FirstCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : FirstCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space)) fact641
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact643 : ¬(TopologicalSpace.MetrizableSpace (sp5)) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-metrizable-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologicalSpace.MetrizableSpace (sp5)) → (TopologicalSpace.MetrizableSpace TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact642
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact644 : ∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := TopologyByExample.MeasureAlgebraTwoToC.countableChainCondition
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact645 : ∀ S : Set (Set (sp5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic86 _ _ ((«conditional_rule.uniform-cone-countable-chain-condition» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (∀ S : Set (Set (sp5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))) fact644
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact646 : ¬(FirstCountableTopology (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-first-countable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (FirstCountableTopology (sp5)) ↔ (FirstCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space))) fact641
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact647 : ExtremallyDisconnected TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.extremallyDisconnected
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact648 : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.MeasureAlgebraTwoToC.Space :=
+  propLogic16 (ExtremallyDisconnected TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ ↦ («conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact647 fact636
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact649 : ¬(Finite TopologyByExample.MeasureAlgebraTwoToC.Space) := TopologyByExample.MeasureAlgebraTwoToC.not_finite
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact650 : ¬(DiscreteTopology TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic12 (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (DiscreteTopology TopologyByExample.MeasureAlgebraTwoToC.Space) (Finite TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ ↦ («conditional_rule.discrete-compact-implies-finite» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : Finite TopologyByExample.MeasureAlgebraTwoToC.Space)) fact635 fact649
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact651 : ¬(FrechetUrysohnSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic26 (DiscreteTopology TopologyByExample.MeasureAlgebraTwoToC.Space) (FrechetUrysohnSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ ↦ («conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : DiscreteTopology TopologyByExample.MeasureAlgebraTwoToC.Space)) fact648 fact650
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact652 : ¬(FrechetUrysohnSpace (sp5)) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-frechet-urysohn-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((FrechetUrysohnSpace (sp5)) → (FrechetUrysohnSpace TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact651
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact653 : CountablyCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space :=
+  propLogic11 (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (CountablyCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : CountablyCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact635
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact654 : ¬(SeqCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic87 (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (SeqCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ _ h4 ↦ («conditional_rule.compact-t2-sequentially-compact-ccc-implies-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) (h4 := h4) : TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space)) fact635 fact636 fact644 fact637
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact655 : ¬(SequentialSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic12 (CountablyCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (SequentialSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (SeqCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ ↦ («conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : SeqCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact653 fact654
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact656 : ¬(SequentialSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-sequential» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (SequentialSpace (sp5)) ↔ (SequentialSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact655
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact657 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic87 (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologyByExample.CountablyTightSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ _ h4 ↦ («conditional_rule.compact-t2-countably-tight-ccc-implies-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) (h4 := h4) : TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space)) fact635 fact636 fact644 fact637
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact658 : ¬(TopologyByExample.CountablyTightSpace (sp5)) :=
+  propLogic88 _ _ _ _ ((«conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) → (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) → (TopologyByExample.CountablyTightSpace TopologyByExample.MeasureAlgebraTwoToC.Space) → (TopologyByExample.CountablyTightSpace (sp5))) ∧ ((CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) → (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) → (TopologyByExample.CountablyTightSpace (sp5)) → (TopologyByExample.CountablyTightSpace TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact635 fact636 fact657
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact659 : ¬(TopologyByExample.RadialSpace (sp5)) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologyByExample.RadialSpace (sp5)) → (TopologyByExample.CountablyTightSpace TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact657
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact660 : ¬(SeqCompactSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-sequentially-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (SeqCompactSpace (sp5)) ↔ (SeqCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact654
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact661 : TopologyByExample.HasNontrivialConvergentSequence (sp5) :=
+  have _h1191 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
+  propLogic29 _ ((«conditional_rule.uniform-cone-has-nontrivial-convergent-sequence» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologyByExample.HasNontrivialConvergentSequence (sp5)))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact662 : TopologyByExample.ContainsBetaNat TopologyByExample.MeasureAlgebraTwoToC.Space :=
+  propLogic89 (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.ContainsBetaNat TopologyByExample.MeasureAlgebraTwoToC.Space) (∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ _ h3 h4 ↦ («conditional_rule.compact-t2-ccc-not-contains-beta-nat-implies-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) (h3 := h3) (h4 := h4) : TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space)) fact635 fact636 fact644 fact637
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact663 : TopologyByExample.ContainsBetaNat (sp5) :=
+  propLogic86 _ _ ((«conditional_rule.uniform-cone-contains-beta-nat» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (TopologyByExample.ContainsBetaNat (sp5)) ↔ (TopologyByExample.ContainsBetaNat TopologyByExample.MeasureAlgebraTwoToC.Space))) fact662
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact664 : ¬(CompletelyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic20 (CompletelyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.ContainsBetaNat TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ¬(CompletelyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact662
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact665 : ¬(PerfectlyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic2 (CompletelyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (PerfectlyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : CompletelyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact664
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact666 : ¬(PerfectlyNormalSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-perfectly-normal» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (PerfectlyNormalSpace (sp5)) ↔ (PerfectlyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact665
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact667 : T2Space (sp5) :=
+  propLogic11 (T2Space TopologyByExample.MeasureAlgebraTwoToC.Space) (T2Space (sp5)) (fun _ ↦ («conditional_rule.uniform-cone-t2» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : T2Space (sp5))) fact636
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact668 : ¬(CompletelyNormalSpace (sp5)) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-completely-normal-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((CompletelyNormalSpace (sp5)) → (CompletelyNormalSpace TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact664
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact669 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp5)) :=
+  propLogic21 (CompletelyNormalSpace (sp5)) (TopologyByExample.HereditarilyParacompactSpace (sp5)) (T2Space (sp5)) (fun _ _ ↦ («conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (sp5)) : CompletelyNormalSpace (sp5))) fact667 fact668
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact670 : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic0 (TopologyByExample.HereditarilySeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact629
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact671 : ¬(TopologyByExample.HereditarilySeparableSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-hereditarily-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (TopologyByExample.HereditarilySeparableSpace (sp5)) ↔ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact670
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact672 : ¬(TopologyByExample.ScatteredSpace (sp5)) :=
+  have _h1214 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
+  propLogic65 _ ((«conditional_rule.uniform-cone-not-scattered» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologyByExample.ScatteredSpace (sp5)) → False)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact673 : ¬(ZeroDimensionalSpace (sp5)) :=
+  have _h1217 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
+  propLogic65 _ ((«conditional_rule.uniform-cone-not-zero-dimensional» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((ZeroDimensionalSpace (sp5)) → False)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact674 : ¬(TopologyByExample.FSpace (sp5)) :=
+  have _h1221 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
+  propLogic65 _ ((«conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologyByExample.FSpace (sp5)) → False)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact675 : ¬(ExtremallyDisconnected (sp5)) :=
+  propLogic0 (ExtremallyDisconnected (sp5)) (TopologyByExample.FSpace (sp5)) (fun _ ↦ («conditional_rule.extremally-disconnected-implies-f-space» (X := (sp5)) : TopologyByExample.FSpace (sp5))) fact674
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact676 : ¬(∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-not-linearly-orderable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) → (Finite TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact649
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact677 : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic20 (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.sequentially-discrete-implies-not-has-nontrivial-convergent-sequence» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.MeasureAlgebraTwoToC.Space))) fact648
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact678 : ¬(TopologyByExample.DyadicSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic52 (TopologyByExample.DyadicSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (Finite TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ h2 ↦ («conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) (h2 := h2) : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.MeasureAlgebraTwoToC.Space)) fact649 fact677
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact679 : ¬(TopologyByExample.DyadicSpace (sp5)) :=
+  propLogic84 _ _ ((«conditional_rule.uniform-cone-dyadic-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologyByExample.DyadicSpace (sp5)) → (TopologyByExample.DyadicSpace TopologyByExample.MeasureAlgebraTwoToC.Space)))) fact678
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact680 : ¬(TopologyByExample.EberleinCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic12 (∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologyByExample.EberleinCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ h2 ↦ («conditional_rule.eberlein-compact-ccc-implies-metrizable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) (h2 := h2) : TopologicalSpace.MetrizableSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact644 fact642
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact681 : ¬(TopologyByExample.EberleinCompactSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-eberlein-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (TopologyByExample.EberleinCompactSpace (sp5)) ↔ (TopologyByExample.EberleinCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact680
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact682 : ¬(TopologyByExample.CorsonCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+  propLogic0 (TopologyByExample.CorsonCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (FrechetUrysohnSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (fun _ ↦ («conditional_rule.corson-compact-implies-frechet-urysohn» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : FrechetUrysohnSpace TopologyByExample.MeasureAlgebraTwoToC.Space)) fact651
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact683 : ¬(TopologyByExample.CorsonCompactSpace (sp5)) :=
+  propLogic85 _ _ ((«conditional_rule.uniform-cone-corson-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : (TopologyByExample.CorsonCompactSpace (sp5)) ↔ (TopologyByExample.CorsonCompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space))) fact682
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact684 : TopologyByExample.PathPreconnectedSpace (sp5) :=
+  propLogic29 _ ((«conditional_rule.uniform-cone-path-connected» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : ((TopologyByExample.PathPreconnectedSpace (sp5)))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact685 : PreconnectedSpace (sp5) :=
+  propLogic17 (PreconnectedSpace (sp5)) (TopologyByExample.PathPreconnectedSpace (sp5)) (fun _ ↦ («conditional_rule.path-connected-implies-connected» (X := (sp5)) : PreconnectedSpace (sp5))) fact684
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact686 : CompactSpace (sp5) :=
+  have _h1245 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
+  propLogic11 (CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space) (CompactSpace (sp5)) (fun _ ↦ («conditional_rule.uniform-cone-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)) : CompactSpace (sp5))) fact635
 -- 0000000000000010000000000001: product(beta-half-line-high-weight-remainder, beta-half-line-identified-pair)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -2982,4 +3216,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow171 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (134232072 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedLexicographicCubeKappa.Space) (TopologyByExample.AlexandroffSquare)), inferInstance, ⟨fact628, fact613⟩, realises171⟩
+-- 0000001000000110000000000001: uniform-cone(measure-algebra-two-to-c)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness176 : (¬(Finite (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(Countable (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (∀ S : Set (Set (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(SequentialSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(SeqCompactSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space))) ∧ (TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)), @OrderTopology (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space))) := ⟨fact632, fact634, fact639, fact640, fact643, fact633, fact645, fact646, fact652, fact656, fact658, fact659, fact660, fact661, fact663, fact666, fact669, fact668, fact671, fact672, fact673, fact675, fact674, fact676, fact679, fact681, fact683, fact685⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises176 : Core.studyRow (TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)) = (fun i ↦ (134242368 : Nat).testBit i.val) :=
+  Core.mk_realises 134242368 (dec_false fact632) (dec_false fact634) (dec_false fact639) (dec_false fact640) (dec_false fact643) (dec_false fact633) (dec_true fact645) (dec_false fact646) (dec_false fact652) (dec_false fact656) (dec_false fact658) (dec_false fact659) (dec_false fact660) (dec_true fact661) (dec_true fact663) (dec_false fact666) (dec_false fact669) (dec_false fact668) (dec_false fact671) (dec_false fact672) (dec_false fact673) (dec_false fact675) (dec_false fact674) (dec_false fact676) (dec_false fact679) (dec_false fact681) (dec_false fact683) (dec_true fact685)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow176 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (134242368 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.UniformCone (TopologyByExample.MeasureAlgebraTwoToC.Space)), inferInstance, ⟨fact686, fact667⟩, realises176⟩
 end TopologyByExample.Slices.CompactHausdorff.Witnesses

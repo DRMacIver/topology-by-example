@@ -9,16 +9,22 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
-**Compact Hausdorff study & WIP Monograph (`v0.3.0`, paused 6 December 2026):**
+**Compact Hausdorff study & WIP Monograph (`v0.5.0`, updated 6 December 2026):**
 The ambient Compact Hausdorff study (`content/slices/compact-hausdorff.md`,
-WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **340 / 610
-resolved candidates (55.7%)** — 176 ZFC + 164 conditional, 0 / 1,568 size-$\le 2$
-frontier, 49 minimal size-3 triples, and 7 complete layers (`Fin`, `Cnt`, `Met`,
-`LO`, `Dy`, `ED`, `F`) — plus the formalized set-theoretic implication graph in
-`SetTheoryFoundation.lean`. Work on this segment is paused at the owner's request;
-see [the v0.3.0 pause & handoff note](compact-hausdorff-study/handoff-v0.3.0.md)
-for the reusable Lean inventory, dead ends/caveats, exact remaining frontier,
-and prioritized next directions.
+WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **363 / 598
+resolved candidates (60.7%)** — 178 ZFC + 185 conditional, 0 / 1,568 size-$\le 2$
+frontier, 36 minimal size-3 triples, and **10 complete layers** (`Fin`, `Cnt`,
+`Met`, `βℕ`, `T₆*`, `hPar`, `LO`, `Dy`, `ED`, `F`) — together with all
+established compacta literature theorems formalized in Lean 4 (Šapirovskiĭ's
+`ccc ∧ ¬βℕ ⇒ w ≤ 𝔠`, Šneider's $G_\delta$-diagonal theorem, Yakovlev's Corson
+hereditarily meta-Lindelöf theorem, sharp $2^{\mathfrak{t}} \le |X|$ non-`SeqC`
+bound, Arhangel'skiĭ–Jones `2^{ℵ₁} > 𝔠` tightness and scattered-`hSep`
+exclusions, Šapirovskiĭ's `MA(ℵ₁)` `ccc ∧ t ≤ ω ⇒ Sep`, and Szentmiklóssy's
+`MA(ℵ₁)` `hSep ⇔ T₆*` duality) and the Gruenhage–Nyikos squares $D(Q)^2$ under
+`MA(σ-centred) + ¬CH`, Nyikos–Bella's $\CH$ radial compactum, Kunen's $\CH$
+Corson cube and diagonal quotient, and three pointed Fedorchuk cones. See
+[the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for earlier
+historical context.
 
 **Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
 eight additional patterns under a normal binary Souslin-tree hypothesis, and

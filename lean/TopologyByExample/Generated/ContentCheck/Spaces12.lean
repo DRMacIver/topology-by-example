@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -23,6 +24,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -673,6 +675,44 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of
 -- Result franklin-rajagopalan-space/coordinates-avoiding-compact-set: Coordinates outside a compact set lie in one basic set
 noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
+-- gruenhage-nyikos-non-zd
+noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
+-- gruenhage-nyikos-non-zd: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.GruenhageNyikosNonZd.cardinalityAtMostContinuum
+-- gruenhage-nyikos-non-zd: compact = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompactSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.instCompactSpace
+-- gruenhage-nyikos-non-zd: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompletelyNormalSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.instCompletelyNormalSpace
+-- gruenhage-nyikos-non-zd: connected = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(PreconnectedSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosNonZd.not_preconnectedSpace
+-- gruenhage-nyikos-non-zd: first-countable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : FirstCountableTopology (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.instFirstCountableTopology
+-- gruenhage-nyikos-non-zd: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosNonZd.not_hereditarilyParacompactSpace
+-- gruenhage-nyikos-non-zd: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosNonZd.not_hereditarilySeparableSpace
+-- gruenhage-nyikos-non-zd: separable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace.SeparableSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.instSeparableSpace
+-- gruenhage-nyikos-non-zd: t2 = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : T2Space (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.instT2Space
+-- gruenhage-nyikos-non-zd: zero-dimensional = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(ZeroDimensionalSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosNonZd.not_zeroDimensionalSpace
+-- Condition nonempty of gruenhage-nyikos-non-zd
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nonempty (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.nonempty
+-- Condition nontrivial of gruenhage-nyikos-non-zd
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosNonZd.nontrivial
 -- irrational-coordinate-plane
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
 -- irrational-coordinate-plane: arc-connected = true

@@ -21,6 +21,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -914,6 +915,41 @@ example : Nonempty TopologyByExample.HewittCondensedComb :=
 -- Condition nontrivial of hewitt-condensed-comb
 example : Nontrivial TopologyByExample.HewittCondensedComb :=
     inferInstance
+-- kunen-ch-corson-cube
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) := inferInstance
+-- kunen-ch-corson-cube: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.compactSpace
+-- kunen-ch-corson-cube: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonCube.not_completelyNormalSpace
+-- kunen-ch-corson-cube: corson-compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.corsonCompactSpace
+-- kunen-ch-corson-cube: countable-chain-condition = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ∀ S : Set (Set (TopologyByExample.KunenChCorsonCube.Space required_pos_ch)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.KunenChCorsonCube.ccc
+-- kunen-ch-corson-cube: first-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.firstCountableTopology
+-- kunen-ch-corson-cube: separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonCube.not_separableSpace
+-- kunen-ch-corson-cube: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.t2Space
+-- kunen-ch-corson-cube: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.weightAtMostContinuum
+-- kunen-ch-corson-cube: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.zeroDimensionalSpace
+-- Condition nonempty of kunen-ch-corson-cube
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.nonempty
+-- Condition nontrivial of kunen-ch-corson-cube
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonCube.nontrivial
 -- long-circle
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay) := inferInstance
 -- long-circle: arc-connected = true

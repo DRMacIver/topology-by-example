@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.OtherProperties",
-  "input_sha256": "ab80aae0c5606064f38765f3d17df378da1297ed20c51055a68f6307fc6245fa",
+  "input_sha256": "9b5e859d877c1bbef303303438020a1b06842b0f6674514f2f5a758ebdce115e",
   "properties": [
     "t0",
     "t1",
@@ -20650,7 +20650,7 @@
     "classify": "TopologyByExample.Slices.OtherProperties.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "f482b109c335494e3b82f7a9a190f234d0cfcebf3aeb94d7a84a3abcd099cd11",
+    "CandidateCoverage.lean": "2723e637e24c716b83d08aee269c9d5fabf99d856c285245be868f5dd6dd994d",
     "WitnessCore.lean": "2dcc2bad149648a61ac768eeebed99d3e6e31a2886d506460fc0a5745f187e26",
     "WitnessShard00.lean": "5a7a0242035d233bf7a70a9283dc5608f399ab23901a1b3f83ca5f9e12419d12",
     "WitnessShard01.lean": "fe1188b182bd2b90cb73d6b23be761bd6106930feb649aac984c9fa22c289f15",

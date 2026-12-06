@@ -60,3 +60,10 @@
   - source: blass-2003-combinatorial-cardinal
     locator: §11
   note: Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1}>\aleph_2$ yields $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ with $2^{\aleph_1}>\mathfrak c$.
+- axioms:
+  - martins-axiom-sigma-centred
+  - ~ch
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter II, §2 and Chapter VIII, §6
+  note: Martin's axiom together with the negation of CH implies $\mathsf{MA}(\sigma\text{-centred})$ and $\neg\mathrm{CH}$ simultaneously.

@@ -121,10 +121,22 @@ sparse:
   - recipe: sum(sum(one-point-todorcevic-strong-s, cantor-set), fort-two-to-c)
     axioms:
     - bounding-number-aleph-one
+  - recipe: todorcevic-strong-s-prod-seq
+    axioms:
+    - bounding-number-aleph-one
   - recipe: ch-compact-s-space
     axioms:
     - ch
   - recipe: kunen-ch-corson-compactum
+    axioms:
+    - ch
+  - recipe: kunen-ch-corson-cube
+    axioms:
+    - ch
+  - recipe: kunen-ch-corson-diag-quot-prod-seq
+    axioms:
+    - ch
+  - recipe: nyikos-bella-ch-radial
     axioms:
     - ch
   - recipe: sum(ch-compact-s-space, circle)
@@ -136,10 +148,25 @@ sparse:
   - recipe: sum(kunen-ch-corson-compactum, circle)
     axioms:
     - ch
+  - recipe: sum(kunen-ch-corson-cube, nyikos-bella-ch-radial)
+    axioms:
+    - ch
+  - recipe: sum(nyikos-bella-ch-radial, cantor-set)
+    axioms:
+    - ch
+  - recipe: sum(nyikos-bella-ch-radial, circle)
+    axioms:
+    - ch
   - recipe: uniform-cone(ch-compact-s-space)
     axioms:
     - ch
   - recipe: uniform-cone(kunen-ch-corson-compactum)
+    axioms:
+    - ch
+  - recipe: uniform-cone(kunen-ch-corson-cube)
+    axioms:
+    - ch
+  - recipe: uniform-cone(kunen-ch-corson-diag-quot-prod-seq)
     axioms:
     - ch
   - recipe: wedge(uniform-cone(kunen-ch-corson-compactum), compact-supercontinuum-star)
@@ -149,6 +176,15 @@ sparse:
     axioms:
     - ch
   - recipe: wedge(uniform-cone(kunen-ch-corson-compactum), connected-eberlein-comb)
+    axioms:
+    - ch
+  - recipe: wedge(uniform-cone(kunen-ch-corson-cube), cantor-set)
+    axioms:
+    - ch
+  - recipe: wedge(uniform-cone(kunen-ch-corson-diag-quot-prod-seq), cantor-set)
+    axioms:
+    - ch
+  - recipe: wedge(uniform-cone(kunen-ch-corson-diag-quot-prod-seq), helly-space)
     axioms:
     - ch
   - recipe: stone-cech-omega-one
@@ -164,6 +200,15 @@ sparse:
     axioms:
     - diamond
   - recipe: fedorchuk-compactum
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-beta-nat
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-measure-algebra
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-measure-algebra-two-to-c
     axioms:
     - diamond
   - recipe: fedorchuk-duplicate
@@ -286,6 +331,9 @@ sparse:
   - recipe: sum(kunen-ch-corson-compactum, one-point-todorcevic-strong-s)
     axioms:
     - diamond
+  - recipe: sum(nyikos-bella-ch-radial, compact-suslin-interval)
+    axioms:
+    - diamond
   - recipe: sum(ostaszewski-compactification, alexandroff-square)
     axioms:
     - diamond
@@ -400,6 +448,9 @@ sparse:
   - recipe: uniform-cone(ostaszewski-compactification)
     axioms:
     - diamond
+  - recipe: uniform-cone(sum(fedorchuk-compactum, compact-franklin-rajagopalan))
+    axioms:
+    - diamond
   - recipe: uniform-cone(sum(ostaszewski-compactification, fort-two-to-c))
     axioms:
     - diamond
@@ -445,6 +496,22 @@ sparse:
   - recipe: wedge(uniform-cone(suslin-parovicenko-zero-dim), connected-fedorchuk-compactum)
     axioms:
     - diamond
+  - recipe: gruenhage-nyikos-non-zd
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: gruenhage-nyikos-zd
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: sum(gruenhage-nyikos-zd, connected-eberlein-comb)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: sum(gruenhage-nyikos-zd, first-countable-corson-non-eberlein)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
   - recipe: cantor-cube-omega-one
     axioms:
     - splitting-number-aleph-one
@@ -608,11 +675,11 @@ groups:
 Every compact Hausdorff space is normal, paracompact, locally compact and Tychonoff; restricting
 to this ambient class focuses attention on the finer cardinal, convergence, hereditary and
 functional-analytic distinctions among compacta. Implications among these twenty-eight properties
-restrict every compact Hausdorff space to a cover of 610 candidate combinations.
+restrict every compact Hausdorff space to a cover of 598 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 176 of the 610 candidate combinations are currently realised by the examples listed below,
+In ZFC, 178 of the 598 candidate combinations are currently realised by the examples listed below,
 built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md), [countable powers](../operators/countable-power.md),
@@ -620,7 +687,7 @@ and [one-point compactifications](../operators/one-point-compactification.md).
 
 ## Conditional examples
 
-One hundred and sixty-four further candidate combinations are realised under additional
+One hundred and eighty-five further candidate combinations are realised under additional
 set-theoretic assumptions:
 
 - nineteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
@@ -629,24 +696,35 @@ set-theoretic assumptions:
   Parovičenko compactifications
   [$\mathbb{N} \cup K_T$](../spaces/suslin-parovicenko-zero-dim/index.md) and
   [$\mathbb{N} \cup S$](../spaces/suslin-parovicenko-interval/index.md);
-- nine under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md), built from
-  the [one-point compactification of Todorčević’s strong S-space](../spaces/one-point-todorcevic-strong-s/index.md);
-- ten under [the continuum hypothesis](../axioms/ch.md), built from the
-  [ccc Corson compactum under CH](../spaces/kunen-ch-corson-compactum/index.md) and the
-  [first-countable compact S-space under CH](../spaces/ch-compact-s-space/index.md);
+- ten under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md), built from
+  the [one-point compactification of Todorčević’s strong S-space](../spaces/one-point-todorcevic-strong-s/index.md)
+  and its [product with $\omega + 1$](../spaces/todorcevic-strong-s-prod-seq/index.md);
+- four under [Martin’s axiom for $\sigma$-centred posets](../axioms/martins-axiom-sigma-centred.md)
+  and the negation of [the continuum hypothesis](../axioms/ch.md), built from the
+  [zero-dimensional](../spaces/gruenhage-nyikos-zd/index.md) and
+  [non-zero-dimensional](../spaces/gruenhage-nyikos-non-zd/index.md) Gruenhage–Nyikos squares $D(Q)^2$;
+- twenty-one under [the continuum hypothesis](../axioms/ch.md), built from the
+  [ccc Corson compactum under CH](../spaces/kunen-ch-corson-compactum/index.md),
+  its [cube](../spaces/kunen-ch-corson-cube/index.md) and
+  [diagonal quotient product](../spaces/kunen-ch-corson-diag-quot-prod-seq/index.md), the
+  [first-countable compact S-space under CH](../spaces/ch-compact-s-space/index.md), and the
+  [Nyikos–Bella radial scattered compactum](../spaces/nyikos-bella-ch-radial/index.md);
 - twenty-nine under [$\mathfrak{s} = \aleph_1$](../axioms/splitting-number-aleph-one.md) and
   [$2^{\aleph_1} = \mathfrak{c}$](../axioms/continuum-power-aleph-one.md), arising from the
   splitting-number and weight dichotomies on cubes of weight $\aleph_1$ and Stone–Čech
   compactifications of discrete spaces;
-- ninety-seven under [the diamond principle](../axioms/diamond.md), built from the
+- one hundred and two under [the diamond principle](../axioms/diamond.md), built from the
   [one-point compactification of Ostaszewski’s space](../spaces/ostaszewski-compactification/index.md),
   [Fedorchuk’s compactum](../spaces/fedorchuk-compactum/index.md), the
-  [connected Fedorchuk compactum](../spaces/connected-fedorchuk-compactum/index.md), and their
-  full and partial Alexandroff duplicates.
+  [connected Fedorchuk compactum](../spaces/connected-fedorchuk-compactum/index.md), their
+  full and partial Alexandroff duplicates, and the three Fedorchuk cones over
+  [$\beta\mathbb{N}$](../spaces/fedorchuk-cone-beta-nat/index.md),
+  [the Lebesgue measure algebra Stone space](../spaces/fedorchuk-cone-measure-algebra/index.md), and
+  [the measure algebra on $2^{\mathfrak{c}}$](../spaces/fedorchuk-cone-measure-algebra-two-to-c/index.md).
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 176 of the 610 candidate combinations are
-realised in ZFC, 164 are realised conditionally under explicit additional set-theoretic assumptions,
-and 270 candidate combinations remain unresolved. An unresolved candidate records only the absence
+This is a work-in-progress partial classification: 178 of the 598 candidate combinations are
+realised in ZFC, 185 are realised conditionally under explicit additional set-theoretic assumptions,
+and 235 candidate combinations remain unresolved. An unresolved candidate records only the absence
 of an example or refutation here, not an open problem in the literature.

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
+public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -24,6 +25,7 @@ public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
@@ -662,6 +664,76 @@ example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
 -- empty-space: subsingleton = true
 example : Subsingleton Empty :=
     inferInstance
+-- fedorchuk-cone-beta-nat
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) := inferInstance
+-- fedorchuk-cone-beta-nat: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.compactSpace
+-- fedorchuk-cone-beta-nat: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.preconnectedSpace
+-- fedorchuk-cone-beta-nat: contains-beta-nat = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ContainsBetaNat (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.containsBetaNat
+-- fedorchuk-cone-beta-nat: countable-chain-condition = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.FedorchukConeBetaNat.ccc
+-- fedorchuk-cone-beta-nat: f-space = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FSpace (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeBetaNat.not_fSpace
+-- fedorchuk-cone-beta-nat: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeBetaNat.not_hasNontrivialConvergentSequence
+-- fedorchuk-cone-beta-nat: separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.separableSpace
+-- fedorchuk-cone-beta-nat: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.t2Space
+-- fedorchuk-cone-beta-nat: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.weightAtMostContinuum
+-- Condition nonempty of fedorchuk-cone-beta-nat
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.nonempty
+-- Condition nontrivial of fedorchuk-cone-beta-nat
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeBetaNat.nontrivial
+-- fedorchuk-cone-measure-algebra-two-to-c
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) := inferInstance
+-- fedorchuk-cone-measure-algebra-two-to-c: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.compactSpace
+-- fedorchuk-cone-measure-algebra-two-to-c: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.preconnectedSpace
+-- fedorchuk-cone-measure-algebra-two-to-c: contains-beta-nat = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ContainsBetaNat (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.containsBetaNat
+-- fedorchuk-cone-measure-algebra-two-to-c: countable-chain-condition = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.ccc
+-- fedorchuk-cone-measure-algebra-two-to-c: f-space = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FSpace (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.not_fSpace
+-- fedorchuk-cone-measure-algebra-two-to-c: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.not_hasNontrivialConvergentSequence
+-- fedorchuk-cone-measure-algebra-two-to-c: separable = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.not_separableSpace
+-- fedorchuk-cone-measure-algebra-two-to-c: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.t2Space
+-- fedorchuk-cone-measure-algebra-two-to-c: weight-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.not_weightAtMostContinuum
+-- Condition nonempty of fedorchuk-cone-measure-algebra-two-to-c
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.nonempty
+-- Condition nontrivial of fedorchuk-cone-measure-algebra-two-to-c
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.nontrivial
 -- gustin-sequence-space
 noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance
 -- gustin-sequence-space: biconnected = false
