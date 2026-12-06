@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.Category

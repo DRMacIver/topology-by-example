@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.Circle
+import TopologyByExample.Theorems.ArcPathTools
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 

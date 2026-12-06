@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Separation.GDelta
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!

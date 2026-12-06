@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # The separation quotient

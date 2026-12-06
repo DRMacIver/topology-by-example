@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Pigeonhole
+import Mathlib.SetTheory.Cardinal.Cofinality.Club
+import Mathlib.SetTheory.Cardinal.Pigeonhole
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.StationaryGraphFrame
 

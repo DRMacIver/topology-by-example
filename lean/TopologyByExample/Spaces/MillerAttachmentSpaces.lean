@@ -14,6 +14,7 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # The Miller separable-remainder attachment functor

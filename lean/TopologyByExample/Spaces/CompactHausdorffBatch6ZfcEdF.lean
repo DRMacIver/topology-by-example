@@ -11,8 +11,10 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Zorn
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.InductiveDimension.Functions
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 import TopologyByExample.Theorems.CompactHausdorffCore

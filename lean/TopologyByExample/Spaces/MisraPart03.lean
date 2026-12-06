@@ -9,6 +9,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # Misra's spaces and related constructions (part 3)

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # Countable powers of examples for Nyikos's problem

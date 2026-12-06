@@ -19,6 +19,7 @@ import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.WellOrder
 

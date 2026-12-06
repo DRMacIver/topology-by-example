@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Separation.Connected
-public import TopologyByExample.Theorems.Category
+import Mathlib.Topology.Separation.Connected
+import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Spaces with several origins, and the lines with several origins

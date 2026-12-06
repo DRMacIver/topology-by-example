@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.UrysohnsLemma
 import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

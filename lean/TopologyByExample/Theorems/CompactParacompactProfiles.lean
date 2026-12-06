@@ -21,6 +21,7 @@ import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.NormalCountablyMetacompact
 import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # Compactness and paracompactness profiles for Phase 1C (30-property extension)

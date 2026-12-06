@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.SumCountablyMetacompact
+import Mathlib.Topology.EMetricSpace.Paracompact
 
 /-!
 # Attaching the legs of the punctured Knaster–Kuratowski fan

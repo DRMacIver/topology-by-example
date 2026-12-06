@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.RationalSequenceCompactification
+import TopologyByExample.Theorems.Compactness
 
 /-!
 # Sums of Franklin–Rajagopalan spaces: separation

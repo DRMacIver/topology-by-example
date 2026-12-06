@@ -16,6 +16,7 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers
+import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechRemainderInterface

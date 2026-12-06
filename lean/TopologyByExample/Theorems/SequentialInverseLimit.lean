@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactLimits
+import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Operators.CountablePower
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.Bases
+import Mathlib.Topology.ContinuousMap.Basic
+import Mathlib.Topology.Bases
 
 /-!
 # Sequential inverse limits

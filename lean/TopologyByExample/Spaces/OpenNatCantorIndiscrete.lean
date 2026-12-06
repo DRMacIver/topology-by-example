@@ -10,6 +10,7 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # The open-natural extension of the Cantor set times the two-point indiscrete space

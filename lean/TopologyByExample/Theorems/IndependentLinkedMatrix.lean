@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # A continuum by continuum independent linked matrix

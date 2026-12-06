@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.PointBlowUp
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Operators.WedgeAt
+import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.Wedge
+import TopologyByExample.Operators.WedgeAt
+import TopologyByExample.Theorems.Compactness
 
 /-!
 # Countability and compactness transfers for wedges and indiscrete blow-ups

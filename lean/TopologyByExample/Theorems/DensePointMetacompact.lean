@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 
