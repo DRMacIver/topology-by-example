@@ -8,11 +8,11 @@ import Halbeisen.Glossary.Ch12
 /-!
 # Halbeisen 12.3 and 12.4: auxiliary theory for Carlson's Lemma
 
-The auxiliary theory shared by the proofs of the partition form of Ramsey's theorem (Theorem 12.3) and of
-Carlson's Lemma (Lemma 12.4): partitions handled through their equivalence relations, refinements and meets of
-partitions, the passage from a Maiden strategy in the game of a Ramsey partition-family to a common refinement in
-the family of the moves of one run, and Claims 1 to 4 of the proof of Carlson's Lemma together with the game
-argument that combines them (`core`).
+This file collects the background used by both the proof of Theorem 12.3 and the proof of Lemma 12.4
+(Carlson's Lemma). It treats partitions via their equivalence relations, develops refinements and meets,
+shows how a winning strategy for Maiden in the partition game produces a common refinement of all the moves
+made during a single play, and proves Claims 1 to 4 of Carlson's Lemma together with the game argument that
+assembles them (`core`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
