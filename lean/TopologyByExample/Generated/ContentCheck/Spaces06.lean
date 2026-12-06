@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactComplement
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -301,6 +302,32 @@ assert_standard_axioms TopologyByExample.CofiniteTopology.pathComponent_eq_singl
 -- Result cofinite-topology/open-sets-path-connected: Nonempty open sets are path connected
 noncomputable example := @TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen
 assert_standard_axioms TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen
+-- alexandroff-duplicate-cantor
+noncomputable example : TopologicalSpace TopologyByExample.AlexandroffDuplicateCantor.Space := inferInstance
+-- alexandroff-duplicate-cantor: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.AlexandroffDuplicateCantor.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.AlexandroffDuplicateCantor.not_countableChainCondition
+-- alexandroff-duplicate-cantor: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.eberleinCompactSpace
+-- alexandroff-duplicate-cantor: first-countable = true
+example : FirstCountableTopology TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.firstCountableTopology
+-- alexandroff-duplicate-cantor: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.hereditarilyParacompactSpace
+-- alexandroff-duplicate-cantor: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.AlexandroffDuplicateCantor.Space, @OrderTopology TopologyByExample.AlexandroffDuplicateCantor.Space _ o.toPreorder) :=
+    TopologyByExample.AlexandroffDuplicateCantor.not_linearlyOrderable
+-- alexandroff-duplicate-cantor: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.zeroDimensionalSpace
+-- Condition nonempty of alexandroff-duplicate-cantor
+example : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.nonempty
+-- Condition nontrivial of alexandroff-duplicate-cantor
+example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 -- bridge-tree-bing-h
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
 -- bridge-tree-bing-h: biconnected = true
@@ -557,6 +584,26 @@ assert_standard_axioms TopologyByExample.CompactComplement.isPathConnected_of_is
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
     inferInstance
+-- compact-supercontinuum-star
+noncomputable example : TopologicalSpace TopologyByExample.CompactSupercontinuumStar.Space := inferInstance
+-- compact-supercontinuum-star: connected = true
+example : PreconnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.preconnectedSpace
+-- compact-supercontinuum-star: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.eberleinCompactSpace
+-- compact-supercontinuum-star: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.hereditarilyParacompactSpace
+-- compact-supercontinuum-star: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.CompactSupercontinuumStar.Space) :=
+    TopologyByExample.CompactSupercontinuumStar.not_weightAtMostContinuum
+-- Condition nonempty of compact-supercontinuum-star
+example : Nonempty TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.nonempty
+-- Condition nontrivial of compact-supercontinuum-star
+example : Nontrivial TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.nontrivial
 -- deleted-corkscrew-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.DeletedCorkscrewBernsteinSpace := inferInstance
 -- deleted-corkscrew-bernstein-space: completely-regular = false

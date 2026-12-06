@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
@@ -232,6 +233,38 @@ example (α : Ordinal.{0}) :
 example (α : Ordinal.{0}) :
     WeaklyLocallyCompactSpace (Set.Iio α) :=
     TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- beta-half-line-identified-pair
+noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space := inferInstance
+-- beta-half-line-identified-pair: compact = true
+example : CompactSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.compactSpace
+-- beta-half-line-identified-pair: connected = true
+example : PreconnectedSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.preconnectedSpace
+-- beta-half-line-identified-pair: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.containsBetaNat
+-- beta-half-line-identified-pair: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BetaHalfLineIdentifiedPair.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.not_countableChainCondition
+-- beta-half-line-identified-pair: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space) :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.not_fSpace
+-- beta-half-line-identified-pair: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BetaHalfLineIdentifiedPair.Space) :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.not_hasNontrivialConvergentSequence
+-- beta-half-line-identified-pair: t2 = true
+example : T2Space TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.t2Space
+-- beta-half-line-identified-pair: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.weightAtMostContinuum
+-- Condition nonempty of beta-half-line-identified-pair
+example : Nonempty TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.nonempty
+-- Condition nontrivial of beta-half-line-identified-pair
+example : Nontrivial TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.nontrivial
 -- bridge-tree-deleted-plank
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
 -- bridge-tree-deleted-plank: biconnected = true

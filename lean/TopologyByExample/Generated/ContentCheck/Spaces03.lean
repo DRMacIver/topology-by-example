@@ -75,6 +75,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -496,6 +497,12 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactS
 -- filippov-disk: connected = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.FilippovDisk required_pos_ch) :=
     TopologyByExample.FilippovDisk.preconnectedSpace required_pos_ch
+-- filippov-disk: hereditarily-separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.FilippovDisk required_pos_ch) :=
+    TopologyByExample.CompactHausdorff.filippovDisk_hereditarilySeparable required_pos_ch
+-- filippov-disk: linearly-orderable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∃ o : LinearOrder (TopologyByExample.FilippovDisk required_pos_ch), @OrderTopology (TopologyByExample.FilippovDisk required_pos_ch) _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.filippovDisk_not_linearlyOrderable required_pos_ch
 -- filippov-disk: locally-path-connected = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : LocallyPathConnectedSpace (TopologyByExample.FilippovDisk required_pos_ch) :=
     TopologyByExample.FilippovDisk.locallyPathConnectedSpace required_pos_ch

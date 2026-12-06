@@ -40,15 +40,30 @@ sparse:
   - recipe: compact-suslin-interval
     axioms:
     - binary-souslin-tree
-  - recipe: product(compact-suslin-interval, comb-space)
+  - recipe: sum(compact-suslin-interval, cantor-set)
     axioms:
     - binary-souslin-tree
-  - recipe: sum(compact-suslin-interval, continuum-cube)
+  - recipe: sum(suslin-cantor-cone, continuum-cube)
     axioms:
     - binary-souslin-tree
-  - recipe: sum(compact-suslin-interval, helly-space)
+  - recipe: sum(suslin-cantor-cone, helly-space)
     axioms:
     - binary-souslin-tree
+  - recipe: sum(suslin-cantor-cone, torus)
+    axioms:
+    - binary-souslin-tree
+  - recipe: suslin-cantor-cone
+    axioms:
+    - binary-souslin-tree
+  - recipe: wedge(suslin-cantor-cone, continuum-cube)
+    axioms:
+    - binary-souslin-tree
+  - recipe: wedge(suslin-cantor-cone, helly-space)
+    axioms:
+    - binary-souslin-tree
+  - recipe: filippov-disk
+    axioms:
+    - ch
 lean:
   module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
   correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
@@ -89,24 +104,29 @@ groups:
 Every compact Hausdorff space is normal, paracompact, locally compact and Tychonoff; restricting
 to this ambient class focuses attention on the finer cardinal, convergence, hereditary and
 functional-analytic distinctions among compacta. Implications among these twenty-eight properties
-restrict every compact Hausdorff space to a cover of 1,433 candidate combinations.
+restrict every compact Hausdorff space to a cover of 912 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 82 of the 1,433 candidate combinations are currently realised by the examples listed below,
-built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md) and
-[products](../operators/product.md).
+In ZFC, 123 of the 912 candidate combinations are currently realised by the examples listed below,
+built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md),
+[products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
+[uniform-height cones](../operators/uniform-cone.md), and
+[countable powers](../operators/countable-power.md).
 
 ## Conditional examples
 
-Assuming [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md), four
-further candidate combinations are realised using the
-[compact Suslin interval](../spaces/compact-suslin-interval/index.md) and its sums and products
-with ZFC compacta.
+Nine further candidate combinations are realised under additional set-theoretic assumptions:
+
+- eight under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  built from the [compact Suslin interval](../spaces/compact-suslin-interval/index.md) and the
+  [Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md);
+- one under [the continuum hypothesis](../axioms/ch.md), realised by
+  [Filippov’s blown-up disk](../spaces/filippov-disk/index.md).
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 82 of the 1,433 candidate combinations are
-realised in ZFC, 4 are realised conditionally under the existence of a normal binary Souslin tree,
-and 1,347 candidate combinations remain unresolved. An unresolved candidate records only the absence
+This is a work-in-progress partial classification: 123 of the 912 candidate combinations are
+realised in ZFC, 9 are realised conditionally under explicit additional set-theoretic assumptions,
+and 780 candidate combinations remain unresolved. An unresolved candidate records only the absence
 of an example or refutation here, not an open problem in the literature.

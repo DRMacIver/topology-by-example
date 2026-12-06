@@ -197,7 +197,7 @@ def test_families_and_their_members(content):
      'cocountable-reals': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat'],
      'cofinite-reals': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat'],
      'excluded-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c'],
-     'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'complete-linearly-orderable', 'corson-compact', 'countable', 'countable-chain-condition', 'countable-tightness', 'dyadic', 'eberlein-compact', 'frechet-urysohn', 'hereditarily-lindelof', 'hereditarily-paracompact', 'hereditarily-separable', 'linearly-orderable', 'radial', 'separable', 'sequential', 'weight-at-most-c'],
+     'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'complete-linearly-orderable', 'corson-compact', 'countable', 'countable-chain-condition', 'countable-tightness', 'eberlein-compact', 'frechet-urysohn', 'hereditarily-lindelof', 'hereditarily-paracompact', 'hereditarily-separable', 'linearly-orderable', 'radial', 'separable', 'sequential', 'weight-at-most-c'],
      'particular-point-countable': ['has-closed-point'],
      'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat', 'has-closed-point'],
      'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c', 'realcompact'],

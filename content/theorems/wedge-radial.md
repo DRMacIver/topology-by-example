@@ -1,0 +1,19 @@
+---
+name: Closed-point wedges and radiality
+kind: transfer
+operator: wedge
+clauses:
+  - [~arg1.has-closed-point, ~arg2.has-closed-point, ~arg1.radial, ~arg2.radial, result.radial]
+  - [~arg1.has-closed-point, ~arg2.has-closed-point, ~result.radial, arg1.radial]
+  - [~arg1.has-closed-point, ~arg2.has-closed-point, ~result.radial, arg2.radial]
+status: lean
+lean: TopologyByExample.CompactHausdorff.wedge_radial_iff
+lean_proof: "⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; exact (TopologyByExample.CompactHausdorff.wedge_radial_iff).mpr ⟨h1, h2⟩, fun hX hY h ↦ by let := hX; let := hY; exact ((TopologyByExample.CompactHausdorff.wedge_radial_iff).mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact ((TopologyByExample.CompactHausdorff.wedge_radial_iff).mp h).2⟩"
+---
+## Statement
+
+For spaces $X$ and $Y$ that each [have a closed point](../properties/has-closed-point.md), the [closed-point wedge sum](../operators/wedge.md) $X \vee Y$ satisfies [radiality](../properties/radial.md) if and only if both $X$ and $Y$ do.
+
+## Proof
+
+Because both canonical inclusions $X \hookrightarrow X \vee Y$ and $Y \hookrightarrow X \vee Y$ are closed embeddings covering $X \vee Y$ and meeting only at the closed glued point, the property passes both to the closed union $X \vee Y$ and back to each summand. $\blacksquare$

@@ -24,6 +24,7 @@ public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -1231,6 +1232,26 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Sp
 -- Result two-closed-rays-and-two-intervals/real-subset: Identification of the complementary real subset
 noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph
 assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph
+-- tychonoff-cube-two-to-c
+noncomputable example : TopologicalSpace TopologyByExample.TychonoffCubeTwoToC.Space := inferInstance
+-- tychonoff-cube-two-to-c: connected = true
+example : PreconnectedSpace TopologyByExample.TychonoffCubeTwoToC.Space :=
+    TopologyByExample.TychonoffCubeTwoToC.preconnectedSpace
+-- tychonoff-cube-two-to-c: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeTwoToC.Space :=
+    TopologyByExample.TychonoffCubeTwoToC.containsBetaNat
+-- tychonoff-cube-two-to-c: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeTwoToC.Space :=
+    TopologyByExample.TychonoffCubeTwoToC.dyadicSpace
+-- tychonoff-cube-two-to-c: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.TychonoffCubeTwoToC.Space) :=
+    TopologyByExample.TychonoffCubeTwoToC.not_weightAtMostContinuum
+-- Condition nonempty of tychonoff-cube-two-to-c
+example : Nonempty TopologyByExample.TychonoffCubeTwoToC.Space :=
+    TopologyByExample.TychonoffCubeTwoToC.nonempty
+-- Condition nontrivial of tychonoff-cube-two-to-c
+example : Nontrivial TopologyByExample.TychonoffCubeTwoToC.Space :=
+    TopologyByExample.TychonoffCubeTwoToC.nontrivial
 -- uniform-corkscrew-cone
 noncomputable example : TopologicalSpace TopologyByExample.UniformConeCorkscrew.Space := inferInstance
 -- uniform-corkscrew-cone: arc-connected = true
