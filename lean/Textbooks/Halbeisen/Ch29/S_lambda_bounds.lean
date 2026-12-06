@@ -16,7 +16,10 @@ most `λ(F)`; the Lean states this with the hypothesis `Cardinal.mk ↥F = Cardi
 that every subfamily of `F` lying pointwise below a fixed function has size less than `κ`.
 
 The book's proof of the second claim and its remarks on the first are not stated separately; only the
-claims themselves are formalized. Nothing in the item is deferred.
+claims themselves are formalized. Nothing in the item is deferred. Both claims are proved from the
+bridge lemmas of the Chapter 29 glossary, which carry the book's argument: the upper bound is immediate
+from the definition, and the lower bound goes through the uncountable case, since a family of size `𝔠`
+is not countable.
 
 No degenerate-case hypothesis, reading choice or erratum is needed: the first claim holds for every
 family, and the second is stated for the families of size `𝔠` that the book names.
@@ -32,14 +35,14 @@ open scoped Cardinal
 
 /-- Halbeisen 29.S.lambda_bounds. For every family `F` of functions in `ω^ω`, `λ(F)` is at most `𝔠⁺`. -/
 theorem lambda_bound_upper_succ_continuum (F : Set (ℕ → ℕ)) :
-    lambdaF F ≤ Order.succ Cardinal.continuum := by
-  sorry
+    lambdaF F ≤ Order.succ Cardinal.continuum :=
+  lambdaF_le_succ_continuum F
 
 /-- Halbeisen 29.S.lambda_bounds. For every family `F` of functions in `ω^ω` of size `𝔠`, `ℵ₁` is at most
 `λ(F)`. -/
 theorem aleph_one_le_lambda_of_size_continuum {F : Set (ℕ → ℕ)}
     (hF : Cardinal.mk ↥F = Cardinal.continuum) :
-    Cardinal.aleph 1 ≤ lambdaF F := by
-  sorry
+    Cardinal.aleph 1 ≤ lambdaF F :=
+  aleph_one_le_lambdaF_of_card hF
 
 end Halbeisen

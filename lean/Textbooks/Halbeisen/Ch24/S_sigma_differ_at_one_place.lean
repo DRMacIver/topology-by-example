@@ -32,13 +32,27 @@ naturals below `k₀`. -/
 theorem sigmaSet_inter_subset_Iio_of_differ_at_one_place
     (f f' : ℕ → Fin 2) (k0 : ℕ) (hdiff : f k0 ≠ f' k0) (hagree : ∀ n, n ≠ k0 → f n = f' n) :
     sigmaSet f ∩ sigmaSet f' ⊆ Set.Iio k0 := by
-  sorry
+  intro n hn
+  by_contra hlt
+  simp only [Set.mem_Iio, not_lt] at hlt
+  have hmem : k0 ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
+  have herase : ∑ j ∈ (Finset.range (n + 1)).erase k0, ((f j : Fin 2) : ℕ)
+      = ∑ j ∈ (Finset.range (n + 1)).erase k0, ((f' j : Fin 2) : ℕ) :=
+    Finset.sum_congr rfl (fun j hj => by rw [hagree j (Finset.ne_of_mem_erase hj)])
+  have hne : ((f k0 : Fin 2) : ℕ) ≠ ((f' k0 : Fin 2) : ℕ) := fun h => hdiff (Fin.ext h)
+  have hb1 := (f k0).isLt
+  have hb2 := (f' k0).isLt
+  have h1 : (∑ j ∈ Finset.range (n + 1), ((f j : Fin 2) : ℕ)) % 2 = 1 := hn.1
+  have h2 : (∑ j ∈ Finset.range (n + 1), ((f' j : Fin 2) : ℕ)) % 2 = 1 := hn.2
+  rw [← Finset.add_sum_erase _ _ hmem, herase] at h1
+  rw [← Finset.add_sum_erase _ _ hmem] at h2
+  omega
 
 /-- Halbeisen 24.S.sigma_differ_at_one_place. Under the same hypotheses, the intersection of the parity sets
 of two functions that differ at exactly one place is a finite set. -/
 theorem sigmaSet_inter_finite_of_differ_at_one_place
     (f f' : ℕ → Fin 2) (k0 : ℕ) (hdiff : f k0 ≠ f' k0) (hagree : ∀ n, n ≠ k0 → f n = f' n) :
-    (sigmaSet f ∩ sigmaSet f').Finite := by
-  sorry
+    (sigmaSet f ∩ sigmaSet f').Finite :=
+  (Set.finite_Iio k0).subset (sigmaSet_inter_subset_Iio_of_differ_at_one_place f f' k0 hdiff hagree)
 
 end Halbeisen
