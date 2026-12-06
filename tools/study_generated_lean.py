@@ -28,10 +28,14 @@ _PRIVATE_TERM = re.compile(
 _TERM_THEOREM = re.compile(
     r'^(?:private\s+)?theorem\b'
 )
+_CERT_DEF = re.compile(
+    r'^noncomputable\s+def\s+cert\d+\b'
+)
 
 
 def scoped_heartbeats(source: str, *, skip_private_terms: bool = False,
-                      skip_term_theorems: bool = False) -> str:
+                      skip_term_theorems: bool = False,
+                      skip_cert_defs: bool = False) -> str:
     """Give each generated declaration/assertion its own explained resource scope.
 
     Documentation and attributes stay attached to the declaration inside the
@@ -42,6 +46,8 @@ def scoped_heartbeats(source: str, *, skip_private_terms: bool = False,
     default heartbeat budget instead of wrapping each one in ``set_option``.
     When ``skip_term_theorems`` is set, non-tactic theorems (e.g. shared
     base-space term proofs) also omit the per-declaration override.
+    When ``skip_cert_defs`` is set, pure-constructor ``noncomputable def certN``
+    tree definitions also omit the per-declaration override.
     """
     output, prefix = [], []
     in_doc = False
@@ -59,6 +65,7 @@ def scoped_heartbeats(source: str, *, skip_private_terms: bool = False,
             skip = (
                 (skip_private_terms and _PRIVATE_TERM.match(line) and not stripped.endswith(':= by'))
                 or (skip_term_theorems and _TERM_THEOREM.match(line) and not stripped.endswith(':= by'))
+                or (skip_cert_defs and _CERT_DEF.match(line))
             )
             if skip:
                 output.extend([*prefix, line])

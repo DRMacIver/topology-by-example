@@ -229,7 +229,7 @@ example : TopologyByExample.Slices.S3.openRows.map Row.toList = [
 
 /-- The result of the Python `decide` on every row of `countability-and-compactness`, in the order of `Row.all`: the
 index of the refuting clause, the base spaces of the witness from left to right, or `open`. -/
-def s3Table : List OutcomeCode := [
+noncomputable def s3Table : List OutcomeCode := [
     .witness [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], -- 00000000000: witness
     .witness [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15], -- 10000000000: witness
     .refuted 5, -- 01000000000: refuted by second-countable-implies-first-countable

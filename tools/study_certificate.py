@@ -89,12 +89,37 @@ namespace SparseStudyCertificate
 """
     if expose_interface:
         s += "@[expose] section\n"
-    s += (
-        "/-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/\n"
-        f"def rowValue ({'i' if m > 1 else '_i'} : Fin {m}) : Nat := "
-        + balanced(list(map(str, rows)), "i.val")
-        + "\n"
-    )
+    row_strs = list(map(str, rows))
+    row_chunk_size = 128
+    if m <= 256:
+        s += (
+            "/-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/\n"
+            f"def rowValue ({'i' if m > 1 else '_i'} : Fin {m}) : Nat := "
+            + balanced(row_strs, "i.val")
+            + "\n"
+        )
+    else:
+        rchunks = [(lo, min(lo + row_chunk_size, m)) for lo in range(0, m, row_chunk_size)]
+        for ridx, (rlo, rhi) in enumerate(rchunks):
+            r_idx_name = "_i" if rhi - rlo == 1 else "i"
+            s += (
+                f"/-- Chunk {ridx} of `rowValue` covering candidate indices `{rlo}` to `{rhi - 1}`. -/\n"
+                f"def rowValueChunk{ridx} ({r_idx_name} : Fin {m}) : Nat := "
+                + balanced(row_strs[rlo:rhi], "i.val", rlo)
+                + "\n"
+            )
+
+        def _dispatch_row(lo, hi):
+            if hi - lo == 1:
+                return f"rowValueChunk{lo} i"
+            mid = lo + (hi - lo) // 2
+            split = rchunks[mid][0]
+            return f"(if i.val < {split} then {_dispatch_row(lo, mid)} else {_dispatch_row(mid, hi)})"
+
+        s += (
+            "/-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/\n"
+            f"def rowValue (i : Fin {m}) : Nat := {_dispatch_row(0, len(rchunks))}\n"
+        )
     s += "/-- The finite table of candidate assignments to the projected study coordinates. -/\n"
     s += f"def candidates (i : Fin {m}) (j : Fin {q}) : Bool := (rowValue i).testBit j.val\n"
     s += (
@@ -131,7 +156,7 @@ namespace SparseStudyCertificate
         nonlocal serial, chunks
         serial += 1
         j = serial
-        small = size(t) <= 64
+        small = size(t) <= 192
         if not small:
             _, v, a, b = t
             x = emit(a, pos, neg | (1 << v))
@@ -148,7 +173,7 @@ namespace SparseStudyCertificate
                         "the coordinates fixed true and of those fixed false. -/\n"
                         f"noncomputable def cert{j} : Certificate {n} {m} {k} := {body}\n")
         commands.append(
-            f"theorem checked{j} : Certificate.checkMask projection candidates clauses {pos} {neg} cert{j} = true := by\n  {proof}\n"
+            f"private theorem checked{j} : Certificate.checkMask projection candidates clauses {pos} {neg} cert{j} = true := by\n  {proof}\n"
         )
 
         return j
@@ -159,7 +184,7 @@ namespace SparseStudyCertificate
     if topology_body is not None:
         s += topology_body + "assert_standard_axioms topology_coverage\n"
     s += "end SparseStudyCertificate\n"
-    return scoped_heartbeats(s, skip_private_terms=True)
+    return scoped_heartbeats(s, skip_private_terms=True, skip_cert_defs=True)
 
 
 def render(d, *, imports=None):

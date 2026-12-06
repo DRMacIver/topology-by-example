@@ -201,7 +201,7 @@ example : TopologyByExample.Slices.S6.data.top = 0 := rfl
 /-! ### The Python algorithm's result on every row -/
 
 /-- The result of the Python `decide` on every row of `connectedness`, in Python's row order. -/
-def s6Table : List (Row 10 × Outcome 10 13) := [
+noncomputable def s6Table : List (Row 10 × Outcome 10 13) := [
     (![false, false, false, false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8)) (.base 9)) (.base 10)) (.base 11)) (.base 12))), -- 0000000000: witness
     (![true, false, false, false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.base 6) (.base 7)) (.base 8)) (.base 9)) (.base 10)) (.base 11)) (.base 12))), -- 1000000000: witness
     (![false, true, false, false, false, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 0100000000: refuted by path-connected-implies-connected

@@ -179,7 +179,7 @@ example : TopologyByExample.Slices.S2.data.top = 0 := rfl
 /-! ### The Python algorithm's result on every row -/
 
 /-- The result of the Python `decide` on every row of `compactness`, in Python's row order. -/
-def s2Table : List (Row 7 × Outcome 7 8) := [
+noncomputable def s2Table : List (Row 7 × Outcome 7 8) := [
     (![false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000000: witness
     (![true, false, false, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1000000: refuted by compact-implies-countably-compact
     (![false, true, false, false, false, false, false], .refuted ⟨[1], some 2⟩), -- 0100000: refuted by sigma-compact-implies-lindelof

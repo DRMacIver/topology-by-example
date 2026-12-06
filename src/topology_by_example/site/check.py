@@ -19,6 +19,11 @@ from urllib.parse import unquote, urlsplit
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 #: elements whose end tag HTML lets you omit; we always close them, so treat them like the rest
 _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
+# Balanced single-line syntax-highlighting spans emitted by lean_pages.highlight carry only
+# a CSS class and no ids, links, landmarks, resources, or newlines; unwrapping them before
+# HTMLParser preserves exact text, line numbers, tag-stack checks, and error diagnostics while
+# skipping ~99% of tags on Lean module pages.
+_TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
 
 
 class _Page(HTMLParser):
@@ -113,6 +118,8 @@ def parse_page(path: Path, parser: type[_Page] | None = None) -> _Page:
 
 def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
+    if '<span class="l' in text:
+        text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
     p.close()
     for tag, line in p.stack:

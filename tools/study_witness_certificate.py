@@ -89,18 +89,48 @@ def counting_declarations(witnesses, n, *, ambient=()):
                 f"else {realised(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}")
 
     index_name = "_i" if m == 1 else "i"
-    lines += [
-        "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
-        f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup([w for w, _ in words])}",
-        "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
-        f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
-        f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
-        "theorem witnessWord_strictMono : StrictMono witnessWord :=",
-        "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
-        "theorem witnessRows_injective : Function.Injective witnessRows :=",
-        "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
-    ]
     chunk_size = 128
+    word_values = [w for w, _ in words]
+    if m <= chunk_size:
+        lines += [
+            "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
+            f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup(word_values)}",
+            "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
+            f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
+            f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
+            "theorem witnessWord_strictMono : StrictMono witnessWord :=",
+            "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
+            "theorem witnessRows_injective : Function.Injective witnessRows :=",
+            "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
+        ]
+    else:
+        word_chunks = [(lo, min(lo + chunk_size, m)) for lo in range(0, m, chunk_size)]
+        for idx, (clo, chi) in enumerate(word_chunks):
+            c_idx_name = "_i" if chi - clo == 1 else "i"
+            lines += [
+                f"/-- Chunk {idx} of `witnessWord` covering witness indices `{clo}` to `{chi - 1}`. -/",
+                f"def witnessWordChunk{idx} ({c_idx_name} : Fin {m}) : Nat := {lookup(word_values[clo:chi], clo)}",
+            ]
+
+        def dispatch_word(lo, hi):
+            if hi - lo == 1:
+                return f"witnessWordChunk{lo} i"
+            mid = lo + (hi - lo) // 2
+            split = word_chunks[mid][0]
+            return f"(if i.val < {split} then {dispatch_word(lo, mid)} else {dispatch_word(mid, hi)})"
+
+        lines += [
+            "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
+            f"def witnessWord (i : Fin {m}) : Nat := {dispatch_word(0, len(word_chunks))}",
+            "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
+            f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
+            "theorem witnessWord_strictMono : StrictMono witnessWord :=",
+            "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
+            f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := fun i ↦",
+            f"  Nat.lt_of_le_of_lt (witnessWord_strictMono.monotone (show i ≤ ⟨{m - 1}, of_decide_eq_true rfl⟩ from Nat.le_of_lt_succ i.isLt)) (by decide +kernel)",
+            "theorem witnessRows_injective : Function.Injective witnessRows :=",
+            "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
+        ]
     if m <= chunk_size:
         lines += [
             "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",

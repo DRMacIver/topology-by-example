@@ -20650,7 +20650,7 @@
     "classify": "TopologyByExample.Slices.OtherProperties.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "4848164aa77e1ce4b09c08f405df476ebb9fca1ddd4e376e9409390ccf054009",
+    "CandidateCoverage.lean": "dec05b000101f543478eab0b260e1121051eeff34a669b80ef8ca3ce5e8b91c8",
     "WitnessCore.lean": "5c49ddaeb76ca82092d696452dff629eb931d39c4ff105af9baa6d739505e16d",
     "WitnessShared00.lean": "6fc2c564551ba21e687e7c4f8b1708d6d02d6f72815ee09b0f6ce31afe4d341e",
     "WitnessShared01.lean": "5bdaeb96a9ec84c62b37026b50028ce4549b4e7b43b72f7aa8c3fc1db1eea647",
@@ -20672,7 +20672,7 @@
     "WitnessShard13.lean": "dcdf479f4ddad813d5500f9c5855f83a954ea6d510bb0e27f69790201e4a1f68",
     "WitnessShard14.lean": "7e4ce4d2649f86bbf629b661ca3e131fe42eb1a54dc76343156c249112bca10a",
     "WitnessShard15.lean": "bf847c2e2b5ed8e621e8458fdc3ec258f9270183e5df4433fe9bd7cb996868a8",
-    "AllWitnessRows.lean": "c5939970c7724ba9e4b383150510cc4fa2ecf885399a242aa78de3517404d38f",
+    "AllWitnessRows.lean": "63b321ac538a61512a5347692c7b321a472d1afd0e54f0ff1cee9af841cc7910",
     "StudyClassification.lean": "c59249670f5abafffbabca22a63b4a761a88dccfed206e6b645c7113f4bcae24"
   },
   "import_plan": {
@@ -20681,7 +20681,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "e8be189b984f0b380c0a41ee7eda514886563ad7947a05130ac86b0e05956b98",
+        "body_sha256": "29baa9348f50ea0049a0611088073fe636a52efdc6962db3783206b35a475cf7",
         "imports": [
           {
             "kind": "public import",
@@ -34979,7 +34979,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "2c4209f8c5a371f0a2ca2ea9a8fad4d168c2bd16825fe135d3175e6add20611e",
+        "body_sha256": "42d75b42786d6782b6c3e96bffae79c20453fbae52669e34a5cc553d576b5198",
         "imports": [
           {
             "kind": "public import",

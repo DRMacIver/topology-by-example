@@ -177,7 +177,7 @@ example : TopologyByExample.Slices.S1.data.top = 0 := rfl
 /-! ### The Python algorithm's result on every row -/
 
 /-- The result of the Python `decide` on every row of `s1`, in Python's row order. -/
-def s1Table : List (Row 6 × Outcome 6 8) := [
+noncomputable def s1Table : List (Row 6 × Outcome 6 8) := [
     (![false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 000000: witness
     (![true, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 100000: witness
     (![false, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010000: refuted by second-countable-implies-first-countable

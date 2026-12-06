@@ -1544,7 +1544,7 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "f011b2067fda31d58f0baaac5313b5679a7374b57cecdc2e9af63ae6470d0ea5",
+    "CandidateCoverage.lean": "80cfffea9c5ad2a4c7dfd86212921965b9d3691d0dcda095d1bcc262d805758a",
     "WitnessCore.lean": "4bbd3db56c92ac875bd4e80d55c4dc3907059d09928758c478063a3c9de0ee5f",
     "WitnessShared00.lean": "685aab5d56c0b1f9fc23efe3e73ce120fb8682ba981d0f83b58e0e6eddfa7e73",
     "WitnessShared01.lean": "8c4cd14102b807ad1ef1822b0ca05bcb22bb7d6a6f02ab4c52616ef2146bde51",
@@ -1566,7 +1566,7 @@
     "WitnessShard13.lean": "c93da02b6fbd0cb35278fe7f39dfdd7417993b04b2799c233be75c21f914c54f",
     "WitnessShard14.lean": "67317110d19007b4c2218ad1e37faa30aea2bc8c4efec3d39b553fa57642aa00",
     "WitnessShard15.lean": "22cde9bb1b8758f27d88e558fa4a8b0ba43244d039390425d7faeb9a3a289e2e",
-    "AllWitnessRows.lean": "9a507b706c3765ddcb4ec31bc0b8068df8d4d0b99e5c1c38308d7eb651d42b53",
+    "AllWitnessRows.lean": "2e9950ffef3f917feee4d2f67b497c713882ecbd6ebf0d0b20544fdcaed7c32c",
     "StudyClassification.lean": "6c13864dabe7994e136fd0c8ff264afe6d55aa89820a2b487f59f44c1fb92d69"
   },
   "ambient": [
@@ -1579,7 +1579,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "393a24e4305bb230890ee770a6fa7f990409610ad6319b6de8596bd4cd894e85",
+        "body_sha256": "de1be128bb3f3a4a6e55c56f8b870e4d093b86cf00dec0253c463efa743c0705",
         "imports": [
           {
             "kind": "public import",
@@ -10953,7 +10953,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "d8effa21d5ed8a04e472a1cb8cac776403209f30e3272552604a3bc03a148e2c",
+        "body_sha256": "5c0ab16f51858ec9cf23ad85aebc6e7c72135db9066e348d85d856f49846bc1c",
         "imports": [
           {
             "kind": "public import",

@@ -8763,7 +8763,7 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "40f43f0f01fdca132f05e772e28d92c0b2e4201e457d0761874b860702b84fa4",
+    "CandidateCoverage.lean": "3ee7930c154c5df640980bd3a70885029a1dc60ddb4e38ef2f203afe493f1a69",
     "WitnessCore.lean": "5cdab161e1264eaafc0a01f45317e90e65f659007390ec65b8d1b7d97e23c211",
     "WitnessShared00.lean": "64ff0ebfca0c3411c11452211607f8032afda4f05d5e6a6aad4c460b57802dd7",
     "WitnessShared01.lean": "9d642e6303ed900b4327fd97fea26474d29ec97d5fcf3679513f8717c13aeeab",
@@ -8785,7 +8785,7 @@
     "WitnessShard13.lean": "25617743dfdfda8e64dc790982b1d063db8cabe1f84d0f808f1c41744894e46b",
     "WitnessShard14.lean": "6e8e04474e1596b8be2287609e121b2ca28883257fb65f3a07f87eeaf72bd521",
     "WitnessShard15.lean": "de4a7db6b6b4bb0651fa611ae332c810eeee8246ba1a0452772690cf6fbae3d6",
-    "AllWitnessRows.lean": "3ad2a2d1e9587efdae0b5523eaf6b6126c98c7020f7dc4bc2203cc420d06ec6c",
+    "AllWitnessRows.lean": "fc9d3348d86e8534c61c8a8e04a8c88c1937bdbe3601bf02fe60d959465fd995",
     "StudyClassification.lean": "34028a2840b248ce67590337cafd9b83dbb72df30ebe6cf6a82b6c98df1ccb61"
   },
   "import_plan": {
@@ -8794,7 +8794,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "4aa5bb9926f022c682f9b8536925f0534330f3084f296998e00e3292eef921fd",
+        "body_sha256": "2adcb62ce8dba4cd95b53e2612123ba9801eae45f7629142655d06ad93686a03",
         "imports": [
           {
             "kind": "public import",
@@ -21156,7 +21156,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "06258476a0f2e0eed3ecbb7445ccfeb824f047da4a5f5017b674e62a6162b167",
+        "body_sha256": "b33ae4c05b77828e815da1a269ec6925eb5fecc0bc0c84127f7bdecc8b3227e7",
         "imports": [
           {
             "kind": "public import",

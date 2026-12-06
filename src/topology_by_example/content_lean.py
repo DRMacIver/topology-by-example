@@ -140,13 +140,42 @@ namespace TopologyByExample.Generated.ContentCheck
 ARG_VARS = ("X", "Y", "Z", "W")
 
 
+_HW_MODULES_CACHE: dict[Path, tuple[tuple[tuple[str, int], ...], tuple[str, ...]]] = {}
+
+
 def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
-    out = []
+    import os
+
+    root = lean_dir.resolve()
+    tbe = root / "TopologyByExample"
+    dir_mtimes: list[tuple[str, int]] = []
+    scan_dirs: list[tuple[str, Path]] = []
     for d in HAND_WRITTEN_DIRS:
-        base = lean_dir / "TopologyByExample" / d
+        base = tbe / d
         if base.is_dir():
-            for f in sorted(base.rglob("*.lean")):
-                out.append(".".join(f.relative_to(lean_dir).with_suffix("").parts))
+            # Track directory mtimes (including nested subdirectories) so added/removed files invalidate immediately.
+            for dirpath, dirnames, _ in os.walk(base):
+                dirnames.sort()
+                st = os.stat(dirpath)
+                dir_mtimes.append((dirpath, st.st_mtime_ns))
+            scan_dirs.append((d, base))
+    sig = tuple(dir_mtimes)
+    cached = _HW_MODULES_CACHE.get(root)
+    if cached is not None and cached[0] == sig:
+        return list(cached[1])
+    out = []
+    for d, base in scan_dirs:
+        files: list[str] = []
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames.sort()
+            rel_dir = os.path.relpath(dirpath, root)
+            prefix = rel_dir.replace(os.sep, ".")
+            for fn in filenames:
+                if fn.endswith(".lean"):
+                    files.append(f"{prefix}.{fn[:-5]}")
+        files.sort()
+        out.extend(files)
+    _HW_MODULES_CACHE[root] = (sig, tuple(out))
     return out
 
 
@@ -1362,7 +1391,7 @@ def _render_conditional(c: Content, s, ns: str, n: int, total: int, opened=None)
 
 
 def _render_slice(c: Content, s) -> list[str]:
-    from .slices import Open, Refuted, Witness, base_rows, decide, row_str
+    from .slices import Open, Refuted, Witness, base_rows, decide_all, row_str
 
     ns = f"TopologyByExample.Slices.{slice_lean_name(s)}"
     n, m = len(s.properties), len(s.base_spaces)
@@ -1394,7 +1423,7 @@ def _render_slice(c: Content, s) -> list[str]:
         lines.append(f"example : ({ns}.data.baseRow {k}).toList = {_lean_bools(r >> i & 1 for i in range(n))} := by decide")
     lines.append(f"-- top space: {s.top_space}")
     lines.append(f"example : {ns}.data.top = {index[s.top_space]} := rfl")
-    results = [decide(c, s, r) for r in range(1 << n)]
+    results = decide_all(c, s)
     for r, res in enumerate(results):
         if not isinstance(res, (Refuted, Witness, Open)):
             raise ValueError(f"slice {s.id}: row {row_str(r, n)} is {res.kind}; not supported in Lean")
@@ -1426,7 +1455,7 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index,
     table = f"{slice_lean_name(s).lower()}Table"
     lines = ["", "/-! ### The Python algorithm's result on every row -/", ""]
     lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in Python's row order. -/")
-    lines.append(f"def {table} : List (Row {n} × Outcome {n} {m}) := [")
+    lines.append(f"noncomputable def {table} : List (Row {n} × Outcome {n} {m}) := [")
     for r, res in enumerate(results):
         if isinstance(res, Refuted):
             out = f".refuted {_lean_clause(*clause_index[res.theorem][1:])}"
@@ -1468,7 +1497,7 @@ def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index,
     lines += ["", "/-! ### The Python algorithm's result on every row -/", ""]
     lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in the order of `Row.all`: the")
     lines.append("index of the refuting clause, the base spaces of the witness from left to right, or `open`. -/")
-    lines.append(f"def {table} : List OutcomeCode := [")
+    lines.append(f"noncomputable def {table} : List OutcomeCode := [")
     for r, res in enumerate(results):
         if isinstance(res, Refuted):
             out, note = f".refuted {clause_index[res.theorem][0]}", f"refuted by {res.theorem}"
@@ -1624,6 +1653,35 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                 mod = f"public import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
                 if mod not in imports:
                     imports.append(mod)
+    shard_cond_reexports = bool(sharded_sparse and conditional_maps)
+    if shard_cond_reexports:
+        reexport_lines: list[str] = [""]
+        reexport_imports: list[str] = []
+        for s in c.slices.values():
+            if s.sparse is not None and s.id in sharded_sparse and s.id in conditional_maps:
+                from .sparse_studies import render_conditional_check
+                reexport_lines += render_conditional_check(c, s, conditional_maps[s.id])
+                for shard_mod, _ in sorted(set(conditional_maps[s.id].values())):
+                    imp = f"public import {shard_mod}"
+                    if imp not in reexport_imports:
+                        reexport_imports.append(imp)
+        reexport_lines += ["end TopologyByExample.Generated.SliceCheck", ""]
+        reexport_body_text = "\n".join(reexport_lines)
+        if "assert_standard_axioms" in reexport_body_text:
+            reexport_imports.append("public meta import TopologyByExample.Crosswalk.AssertDecl")
+        for m in needed_hand_written_modules(reexport_body_text, lean_dir):
+            if f"public import {m}" not in reexport_imports:
+                reexport_imports.append(f"public import {m}")
+        reexport_mod = "TopologyByExample.Generated.SliceCheckConditionalReexports"
+        reexport_header = _SLICE_HEADER.replace("open TopologyByExample.Slices\n\n", "")
+        conditional_sources[reexport_mod] = "\n".join(
+            reexport_header.format(imports="\n".join(reexport_imports), generator=GENERATOR).splitlines()
+            + reexport_lines
+        )
+        # Drop direct conditional shard imports from root SliceCheck; import the re-export module instead.
+        imports = [imp for imp in imports if ".SliceCheckConditional" not in imp]
+        imports.append(f"public import {reexport_mod}")
+
     problem_decls = [(pid, x) for pid, pr in c.open_problems.items() for x in pr.lean]
     body_lines: list[str] = [""]
     for s in c.slices.values():
@@ -1634,7 +1692,8 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
             from .sparse_studies import render_check, render_conditional_check
             if s.id in sharded_sparse:
                 if s.id in conditional_maps:
-                    body_lines += render_conditional_check(c, s, conditional_maps[s.id])
+                    if not shard_cond_reexports:
+                        body_lines += render_conditional_check(c, s, conditional_maps[s.id])
                 elif s.sparse.conditional_recipes:
                     body_lines += render_check(c, s)
             else:

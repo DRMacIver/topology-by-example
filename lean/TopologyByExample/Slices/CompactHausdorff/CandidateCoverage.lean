@@ -201,8 +201,28 @@ namespace TopologyByExample.Slices.CompactHausdorff.Candidates
 @[expose] section
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Chunk 0 of `rowValue` covering candidate indices `0` to `127`. -/
+def rowValueChunk0 (i : Fin 610) : Nat := (if i.val < 64 then (if i.val < 32 then (if i.val < 16 then (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then 0 else 134217728) else (if i.val < 3 then 1048576 else 131072)) else (if i.val < 6 then (if i.val < 5 then 134348800 else 1179648) else (if i.val < 7 then 16384 else 134234112))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then 4210688 else 138428416) else (if i.val < 11 then 1064960 else 5259264)) else (if i.val < 14 then (if i.val < 13 then 7356416 else 8192) else (if i.val < 15 then 134225920 else 1056768)))) else (if i.val < 24 then (if i.val < 20 then (if i.val < 18 then (if i.val < 17 then 139264 else 134356992) else (if i.val < 19 then 1187840 else 24576)) else (if i.val < 22 then (if i.val < 21 then 134242304 else 1073152) else (if i.val < 23 then 12288 else 134230016))) else (if i.val < 28 then (if i.val < 26 then (if i.val < 25 then 1060864 else 1585152) else (if i.val < 27 then 143360 else 134361088)) else (if i.val < 30 then (if i.val < 29 then 1191936 else 1716224) else (if i.val < 31 then 14336 else 134232064))))) else (if i.val < 48 then (if i.val < 40 then (if i.val < 36 then (if i.val < 34 then (if i.val < 33 then 1062912 else 1587200) else (if i.val < 35 then 145408 else 134363136)) else (if i.val < 38 then (if i.val < 37 then 8534016 else 142751744) else (if i.val < 39 then 1193984 else 9582592))) else (if i.val < 44 then (if i.val < 42 then (if i.val < 41 then 1718272 else 10106880) else (if i.val < 43 then 1024 else 134218752)) else (if i.val < 46 then (if i.val < 45 then 1049600 else 132096) else (if i.val < 47 then 134349824 else 1180672)))) else (if i.val < 56 then (if i.val < 52 then (if i.val < 50 then (if i.val < 49 then 9216 else 134226944) else (if i.val < 51 then 1057792 else 140288)) else (if i.val < 54 then (if i.val < 53 then 134358016 else 1188864) else (if i.val < 55 then 13312 else 134231040))) else (if i.val < 60 then (if i.val < 58 then (if i.val < 57 then 1061888 else 1586176) else (if i.val < 59 then 144384 else 134362112)) else (if i.val < 62 then (if i.val < 61 then 1192960 else 1717248) else (if i.val < 63 then 13824 else 134231552)))))) else (if i.val < 96 then (if i.val < 80 then (if i.val < 72 then (if i.val < 68 then (if i.val < 66 then (if i.val < 65 then 1062400 else 1586688) else (if i.val < 67 then 16128 else 134233856)) else (if i.val < 70 then (if i.val < 69 then 67124992 else 201342720) else (if i.val < 71 then 100679424 else 234897152))) else (if i.val < 76 then (if i.val < 74 then (if i.val < 73 then 1064704 else 68173568) else (if i.val < 75 then 101728000 else 1588992)) else (if i.val < 78 then (if i.val < 77 then 102252288 else 147200) else (if i.val < 79 then 134364928 else 67256064)))) else (if i.val < 88 then (if i.val < 84 then (if i.val < 82 then (if i.val < 81 then 201473792 else 100810496) else (if i.val < 83 then 235028224 else 1195776)) else (if i.val < 86 then (if i.val < 85 then 68304640 else 101859072) else (if i.val < 87 then 1720064 else 102383360))) else (if i.val < 92 then (if i.val < 90 then (if i.val < 89 then 212736 else 134430464) else (if i.val < 91 then 67321600 else 201539328)) else (if i.val < 94 then (if i.val < 93 then 100876032 else 235093760) else (if i.val < 95 then 1261312 else 68370176))))) else (if i.val < 112 then (if i.val < 104 then (if i.val < 100 then (if i.val < 98 then (if i.val < 97 then 101924608 else 102448896) else (if i.val < 99 then 64 else 134217792)) else (if i.val < 102 then (if i.val < 101 then 1048640 else 131136) else (if i.val < 103 then 134348864 else 1179712))) else (if i.val < 108 then (if i.val < 106 then (if i.val < 105 then 16448 else 134234176) else (if i.val < 107 then 1065024 else 7356480)) else (if i.val < 110 then (if i.val < 109 then 8256 else 134225984) else (if i.val < 111 then 1056832 else 139328)))) else (if i.val < 120 then (if i.val < 116 then (if i.val < 114 then (if i.val < 113 then 134357056 else 1187904) else (if i.val < 115 then 24640 else 134242368)) else (if i.val < 118 then (if i.val < 117 then 16801856 else 151019584) else (if i.val < 119 then 1073216 else 17850432))) else (if i.val < 124 then (if i.val < 122 then (if i.val < 121 then 8 else 134217736) else (if i.val < 123 then 1048584 else 131080)) else (if i.val < 126 then (if i.val < 125 then 134348808 else 1179656) else (if i.val < 127 then 16392 else 134234120)))))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Chunk 1 of `rowValue` covering candidate indices `128` to `255`. -/
+def rowValueChunk1 (i : Fin 610) : Nat := (if i.val < 192 then (if i.val < 160 then (if i.val < 144 then (if i.val < 136 then (if i.val < 132 then (if i.val < 130 then (if i.val < 129 then 4210696 else 138428424) else (if i.val < 131 then 1064968 else 5259272)) else (if i.val < 134 then (if i.val < 133 then 7356424 else 8200) else (if i.val < 135 then 134225928 else 1056776))) else (if i.val < 140 then (if i.val < 138 then (if i.val < 137 then 139272 else 134357000) else (if i.val < 139 then 1187848 else 24584)) else (if i.val < 142 then (if i.val < 141 then 134242312 else 1073160) else (if i.val < 143 then 12296 else 134230024)))) else (if i.val < 152 then (if i.val < 148 then (if i.val < 146 then (if i.val < 145 then 1060872 else 143368) else (if i.val < 147 then 134361096 else 1191944)) else (if i.val < 150 then (if i.val < 149 then 14344 else 134232072) else (if i.val < 151 then 1062920 else 145416))) else (if i.val < 156 then (if i.val < 154 then (if i.val < 153 then 134363144 else 8534024) else (if i.val < 155 then 142751752 else 1193992)) else (if i.val < 158 then (if i.val < 157 then 9582600 else 1032) else (if i.val < 159 then 134218760 else 1049608))))) else (if i.val < 176 then (if i.val < 168 then (if i.val < 164 then (if i.val < 162 then (if i.val < 161 then 132104 else 134349832) else (if i.val < 163 then 1180680 else 9224)) else (if i.val < 166 then (if i.val < 165 then 134226952 else 1057800) else (if i.val < 167 then 140296 else 134358024))) else (if i.val < 172 then (if i.val < 170 then (if i.val < 169 then 1188872 else 13320) else (if i.val < 171 then 134231048 else 1061896)) else (if i.val < 174 then (if i.val < 173 then 144392 else 134362120) else (if i.val < 175 then 1192968 else 72)))) else (if i.val < 184 then (if i.val < 180 then (if i.val < 178 then (if i.val < 177 then 134217800 else 1048648) else (if i.val < 179 then 131144 else 134348872)) else (if i.val < 182 then (if i.val < 181 then 1179720 else 16456) else (if i.val < 183 then 134234184 else 1065032))) else (if i.val < 188 then (if i.val < 186 then (if i.val < 185 then 7356488 else 8264) else (if i.val < 187 then 134225992 else 1056840)) else (if i.val < 190 then (if i.val < 189 then 139336 else 134357064) else (if i.val < 191 then 1187912 else 24648)))))) else (if i.val < 224 then (if i.val < 208 then (if i.val < 200 then (if i.val < 196 then (if i.val < 194 then (if i.val < 193 then 134242376 else 1073224) else (if i.val < 195 then 12360 else 134230088)) else (if i.val < 198 then (if i.val < 197 then 1060936 else 143432) else (if i.val < 199 then 134361160 else 1192008))) else (if i.val < 204 then (if i.val < 202 then (if i.val < 201 then 1096 else 134218824) else (if i.val < 203 then 1049672 else 132168)) else (if i.val < 206 then (if i.val < 205 then 134349896 else 1180744) else (if i.val < 207 then 9288 else 134227016)))) else (if i.val < 216 then (if i.val < 212 then (if i.val < 210 then (if i.val < 209 then 1057864 else 140360) else (if i.val < 211 then 134358088 else 1188936)) else (if i.val < 214 then (if i.val < 213 then 13384 else 134231112) else (if i.val < 215 then 1061960 else 144456))) else (if i.val < 220 then (if i.val < 218 then (if i.val < 217 then 134362184 else 1193032) else (if i.val < 219 then 104 else 134217832)) else (if i.val < 222 then (if i.val < 221 then 1048680 else 131176) else (if i.val < 223 then 134348904 else 1179752))))) else (if i.val < 240 then (if i.val < 232 then (if i.val < 228 then (if i.val < 226 then (if i.val < 225 then 16488 else 134234216) else (if i.val < 227 then 1065064 else 7356520)) else (if i.val < 230 then (if i.val < 229 then 8296 else 134226024) else (if i.val < 231 then 16785512 else 151003240))) else (if i.val < 236 then (if i.val < 234 then (if i.val < 233 then 1056872 else 17834088) else (if i.val < 235 then 139368 else 134357096)) else (if i.val < 238 then (if i.val < 237 then 1187944 else 24680) else (if i.val < 239 then 134242408 else 16801896)))) else (if i.val < 248 then (if i.val < 244 then (if i.val < 242 then (if i.val < 241 then 151019624 else 1073256) else (if i.val < 243 then 17850472 else 12392)) else (if i.val < 246 then (if i.val < 245 then 134230120 else 16789608) else (if i.val < 247 then 151007336 else 1060968))) else (if i.val < 252 then (if i.val < 250 then (if i.val < 249 then 17838184 else 143464) else (if i.val < 251 then 134361192 else 1192040)) else (if i.val < 254 then (if i.val < 253 then 1128 else 134218856) else (if i.val < 255 then 1049704 else 263272)))))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Chunk 2 of `rowValue` covering candidate indices `256` to `383`. -/
+def rowValueChunk2 (i : Fin 610) : Nat := (if i.val < 320 then (if i.val < 288 then (if i.val < 272 then (if i.val < 264 then (if i.val < 260 then (if i.val < 258 then (if i.val < 257 then 134481000 else 1311848) else (if i.val < 259 then 132200 else 134349928)) else (if i.val < 262 then (if i.val < 261 then 1180776 else 394344) else (if i.val < 263 then 134612072 else 1442920))) else (if i.val < 268 then (if i.val < 266 then (if i.val < 265 then 9320 else 134227048) else (if i.val < 267 then 1057896 else 271464)) else (if i.val < 270 then (if i.val < 269 then 134489192 else 1320040) else (if i.val < 271 then 140392 else 134358120)))) else (if i.val < 280 then (if i.val < 276 then (if i.val < 274 then (if i.val < 273 then 1188968 else 402536) else (if i.val < 275 then 134620264 else 1451112)) else (if i.val < 278 then (if i.val < 277 then 13416 else 134231144) else (if i.val < 279 then 1061992 else 275560))) else (if i.val < 284 then (if i.val < 282 then (if i.val < 281 then 134493288 else 1324136) else (if i.val < 283 then 144488 else 134362216)) else (if i.val < 286 then (if i.val < 285 then 1193064 else 406632) else (if i.val < 287 then 134624360 else 1455208))))) else (if i.val < 304 then (if i.val < 296 then (if i.val < 292 then (if i.val < 290 then (if i.val < 289 then 12 else 134217740) else (if i.val < 291 then 1048588 else 131084)) else (if i.val < 294 then (if i.val < 293 then 134348812 else 1179660) else (if i.val < 295 then 8204 else 134225932))) else (if i.val < 300 then (if i.val < 298 then (if i.val < 297 then 1056780 else 139276) else (if i.val < 299 then 134357004 else 1187852)) else (if i.val < 302 then (if i.val < 301 then 12300 else 134230028) else (if i.val < 303 then 1060876 else 1585164)))) else (if i.val < 312 then (if i.val < 308 then (if i.val < 306 then (if i.val < 305 then 143372 else 134361100) else (if i.val < 307 then 1191948 else 1716236)) else (if i.val < 310 then (if i.val < 309 then 14348 else 134232076) else (if i.val < 311 then 1062924 else 1587212))) else (if i.val < 316 then (if i.val < 314 then (if i.val < 313 then 145420 else 134363148) else (if i.val < 315 then 8534028 else 142751756)) else (if i.val < 318 then (if i.val < 317 then 1193996 else 9582604) else (if i.val < 319 then 1718284 else 10106892)))))) else (if i.val < 352 then (if i.val < 336 then (if i.val < 328 then (if i.val < 324 then (if i.val < 322 then (if i.val < 321 then 1036 else 134218764) else (if i.val < 323 then 1049612 else 132108)) else (if i.val < 326 then (if i.val < 325 then 134349836 else 1180684) else (if i.val < 327 then 9228 else 134226956))) else (if i.val < 332 then (if i.val < 330 then (if i.val < 329 then 1057804 else 140300) else (if i.val < 331 then 134358028 else 1188876)) else (if i.val < 334 then (if i.val < 333 then 13324 else 134231052) else (if i.val < 335 then 1061900 else 1586188)))) else (if i.val < 344 then (if i.val < 340 then (if i.val < 338 then (if i.val < 337 then 144396 else 134362124) else (if i.val < 339 then 1192972 else 1717260)) else (if i.val < 342 then (if i.val < 341 then 13836 else 134231564) else (if i.val < 343 then 1062412 else 1586700))) else (if i.val < 348 then (if i.val < 346 then (if i.val < 345 then 16140 else 134233868) else (if i.val < 347 then 67125004 else 201342732)) else (if i.val < 350 then (if i.val < 349 then 100679436 else 234897164) else (if i.val < 351 then 1064716 else 68173580))))) else (if i.val < 368 then (if i.val < 360 then (if i.val < 356 then (if i.val < 354 then (if i.val < 353 then 101728012 else 1589004) else (if i.val < 355 then 102252300 else 147212)) else (if i.val < 358 then (if i.val < 357 then 134364940 else 67256076) else (if i.val < 359 then 201473804 else 100810508))) else (if i.val < 364 then (if i.val < 362 then (if i.val < 361 then 235028236 else 1195788) else (if i.val < 363 then 68304652 else 101859084)) else (if i.val < 366 then (if i.val < 365 then 1720076 else 102383372) else (if i.val < 367 then 212748 else 134430476)))) else (if i.val < 376 then (if i.val < 372 then (if i.val < 370 then (if i.val < 369 then 67321612 else 201539340) else (if i.val < 371 then 100876044 else 235093772)) else (if i.val < 374 then (if i.val < 373 then 1261324 else 68370188) else (if i.val < 375 then 101924620 else 102448908))) else (if i.val < 380 then (if i.val < 378 then (if i.val < 377 then 16268 else 134233996) else (if i.val < 379 then 67125132 else 201342860)) else (if i.val < 382 then (if i.val < 381 then 100679564 else 234897292) else (if i.val < 383 then 1064844 else 68173708)))))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Chunk 3 of `rowValue` covering candidate indices `384` to `511`. -/
+def rowValueChunk3 (i : Fin 610) : Nat := (if i.val < 448 then (if i.val < 416 then (if i.val < 400 then (if i.val < 392 then (if i.val < 388 then (if i.val < 386 then (if i.val < 385 then 101728140 else 147340) else (if i.val < 387 then 134365068 else 67256204)) else (if i.val < 390 then (if i.val < 389 then 201473932 else 100810636) else (if i.val < 391 then 235028364 else 1195916))) else (if i.val < 396 then (if i.val < 394 then (if i.val < 393 then 68304780 else 101859212) else (if i.val < 395 then 212876 else 134430604)) else (if i.val < 398 then (if i.val < 397 then 67321740 else 201539468) else (if i.val < 399 then 100876172 else 235093900)))) else (if i.val < 408 then (if i.val < 404 then (if i.val < 402 then (if i.val < 401 then 8601484 else 142819212) else (if i.val < 403 then 1261452 else 68370316)) else (if i.val < 406 then (if i.val < 405 then 101924748 else 9650060) else (if i.val < 407 then 76 else 134217804))) else (if i.val < 412 then (if i.val < 410 then (if i.val < 409 then 1048652 else 131148) else (if i.val < 411 then 134348876 else 1179724)) else (if i.val < 414 then (if i.val < 413 then 8268 else 134225996) else (if i.val < 415 then 1056844 else 139340))))) else (if i.val < 432 then (if i.val < 424 then (if i.val < 420 then (if i.val < 418 then (if i.val < 417 then 134357068 else 1187916) else (if i.val < 419 then 12364 else 134230092)) else (if i.val < 422 then (if i.val < 421 then 1060940 else 143436) else (if i.val < 423 then 134361164 else 1192012))) else (if i.val < 428 then (if i.val < 426 then (if i.val < 425 then 14412 else 134232140) else (if i.val < 427 then 1062988 else 145484)) else (if i.val < 430 then (if i.val < 429 then 134363212 else 1194060) else (if i.val < 431 then 1100 else 134218828)))) else (if i.val < 440 then (if i.val < 436 then (if i.val < 434 then (if i.val < 433 then 1049676 else 132172) else (if i.val < 435 then 134349900 else 1180748)) else (if i.val < 438 then (if i.val < 437 then 9292 else 134227020) else (if i.val < 439 then 1057868 else 140364))) else (if i.val < 444 then (if i.val < 442 then (if i.val < 441 then 134358092 else 1188940) else (if i.val < 443 then 13388 else 134231116)) else (if i.val < 446 then (if i.val < 445 then 1061964 else 144460) else (if i.val < 447 then 134362188 else 1193036)))))) else (if i.val < 480 then (if i.val < 464 then (if i.val < 456 then (if i.val < 452 then (if i.val < 450 then (if i.val < 449 then 13900 else 134231628) else (if i.val < 451 then 1062476 else 16204)) else (if i.val < 454 then (if i.val < 453 then 134233932 else 67125068) else (if i.val < 455 then 201342796 else 1064780))) else (if i.val < 460 then (if i.val < 458 then (if i.val < 457 then 68173644 else 147276) else (if i.val < 459 then 134365004 else 67256140)) else (if i.val < 462 then (if i.val < 461 then 201473868 else 1195852) else (if i.val < 463 then 68304716 else 16332)))) else (if i.val < 472 then (if i.val < 468 then (if i.val < 466 then (if i.val < 465 then 134234060 else 67125196) else (if i.val < 467 then 201342924 else 1064908)) else (if i.val < 470 then (if i.val < 469 then 68173772 else 147404) else (if i.val < 471 then 134365132 else 67256268))) else (if i.val < 476 then (if i.val < 474 then (if i.val < 473 then 201473996 else 1195980) else (if i.val < 475 then 68304844 else 245708)) else (if i.val < 478 then (if i.val < 477 then 134463436 else 67354572) else (if i.val < 479 then 201572300 else 8634316))))) else (if i.val < 496 then (if i.val < 488 then (if i.val < 484 then (if i.val < 482 then (if i.val < 481 then 142852044 else 1294284) else (if i.val < 483 then 68403148 else 9682892)) else (if i.val < 486 then (if i.val < 485 then 108 else 134217836) else (if i.val < 487 then 1048684 else 131180))) else (if i.val < 492 then (if i.val < 490 then (if i.val < 489 then 134348908 else 1179756) else (if i.val < 491 then 8300 else 134226028)) else (if i.val < 494 then (if i.val < 493 then 16785516 else 151003244) else (if i.val < 495 then 1056876 else 17834092)))) else (if i.val < 504 then (if i.val < 500 then (if i.val < 498 then (if i.val < 497 then 139372 else 134357100) else (if i.val < 499 then 1187948 else 12396)) else (if i.val < 502 then (if i.val < 501 then 134230124 else 16789612) else (if i.val < 503 then 151007340 else 1060972))) else (if i.val < 508 then (if i.val < 506 then (if i.val < 505 then 17838188 else 1585260) else (if i.val < 507 then 143468 else 134361196)) else (if i.val < 510 then (if i.val < 509 then 1192044 else 1716332) else (if i.val < 511 then 14444 else 134232172)))))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Chunk 4 of `rowValue` covering candidate indices `512` to `609`. -/
+def rowValueChunk4 (i : Fin 610) : Nat := (if i.val < 561 then (if i.val < 536 then (if i.val < 524 then (if i.val < 518 then (if i.val < 515 then (if i.val < 513 then 1063020 else (if i.val < 514 then 1587308 else 145516)) else (if i.val < 516 then 134363244 else (if i.val < 517 then 1194092 else 1718380))) else (if i.val < 521 then (if i.val < 519 then 1132 else (if i.val < 520 then 134218860 else 1049708)) else (if i.val < 522 then 263276 else (if i.val < 523 then 134481004 else 1311852)))) else (if i.val < 530 then (if i.val < 527 then (if i.val < 525 then 132204 else (if i.val < 526 then 134349932 else 1180780)) else (if i.val < 528 then 394348 else (if i.val < 529 then 134612076 else 1442924))) else (if i.val < 533 then (if i.val < 531 then 9324 else (if i.val < 532 then 134227052 else 1057900)) else (if i.val < 534 then 271468 else (if i.val < 535 then 134489196 else 1320044))))) else (if i.val < 548 then (if i.val < 542 then (if i.val < 539 then (if i.val < 537 then 140396 else (if i.val < 538 then 134358124 else 1188972)) else (if i.val < 540 then 402540 else (if i.val < 541 then 134620268 else 1451116))) else (if i.val < 545 then (if i.val < 543 then 13420 else (if i.val < 544 then 134231148 else 1061996)) else (if i.val < 546 then 1586284 else (if i.val < 547 then 275564 else 134493292)))) else (if i.val < 554 then (if i.val < 551 then (if i.val < 549 then 1324140 else (if i.val < 550 then 1848428 else 144492)) else (if i.val < 552 then 134362220 else (if i.val < 553 then 1193068 else 1717356))) else (if i.val < 557 then (if i.val < 555 then 406636 else (if i.val < 556 then 134624364 else 1455212)) else (if i.val < 559 then (if i.val < 558 then 1979500 else 13932) else (if i.val < 560 then 134231660 else 1062508)))))) else (if i.val < 585 then (if i.val < 573 then (if i.val < 567 then (if i.val < 564 then (if i.val < 562 then 1586796 else (if i.val < 563 then 276076 else 134493804)) else (if i.val < 565 then 1324652 else (if i.val < 566 then 1848940 else 16236))) else (if i.val < 570 then (if i.val < 568 then 134233964 else (if i.val < 569 then 1064812 else 1589100)) else (if i.val < 571 then 278380 else (if i.val < 572 then 134496108 else 1326956)))) else (if i.val < 579 then (if i.val < 576 then (if i.val < 574 then 1851244 else (if i.val < 575 then 147308 else 134365036)) else (if i.val < 577 then 1195884 else (if i.val < 578 then 1720172 else 409452))) else (if i.val < 582 then (if i.val < 580 then 134627180 else (if i.val < 581 then 1458028 else 1982316)) else (if i.val < 583 then 16364 else (if i.val < 584 then 134234092 else 1064940))))) else (if i.val < 597 then (if i.val < 591 then (if i.val < 588 then (if i.val < 586 then 278508 else (if i.val < 587 then 134496236 else 1327084)) else (if i.val < 589 then 147436 else (if i.val < 590 then 134365164 else 1196012))) else (if i.val < 594 then (if i.val < 592 then 409580 else (if i.val < 593 then 134627308 else 1458156)) else (if i.val < 595 then 245740 else (if i.val < 596 then 134463468 else 1294316)))) else (if i.val < 603 then (if i.val < 600 then (if i.val < 598 then 507884 else (if i.val < 599 then 134725612 else 8896492)) else (if i.val < 601 then 1556460 else (if i.val < 602 then 9945068 else 117948412))) else (if i.val < 606 then (if i.val < 604 then 252166140 else (if i.val < 605 then 126337020 else 260554748)) else (if i.val < 608 then (if i.val < 607 then 127385596 else 127909886) else (if i.val < 609 then 134193151 else 268410879)))))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/
-def rowValue (i : Fin 610) : Nat := (if i.val < 305 then (if i.val < 152 then (if i.val < 76 then (if i.val < 38 then (if i.val < 19 then (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then 0 else 134217728) else (if i.val < 3 then 1048576 else 131072)) else (if i.val < 6 then (if i.val < 5 then 134348800 else 1179648) else (if i.val < 7 then 16384 else (if i.val < 8 then 134234112 else 4210688)))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then 138428416 else 1064960) else (if i.val < 12 then 5259264 else (if i.val < 13 then 7356416 else 8192))) else (if i.val < 16 then (if i.val < 15 then 134225920 else 1056768) else (if i.val < 17 then 139264 else (if i.val < 18 then 134356992 else 1187840))))) else (if i.val < 28 then (if i.val < 23 then (if i.val < 21 then (if i.val < 20 then 24576 else 134242304) else (if i.val < 22 then 1073152 else 12288)) else (if i.val < 25 then (if i.val < 24 then 134230016 else 1060864) else (if i.val < 26 then 1585152 else (if i.val < 27 then 143360 else 134361088)))) else (if i.val < 33 then (if i.val < 30 then (if i.val < 29 then 1191936 else 1716224) else (if i.val < 31 then 14336 else (if i.val < 32 then 134232064 else 1062912))) else (if i.val < 35 then (if i.val < 34 then 1587200 else 145408) else (if i.val < 36 then 134363136 else (if i.val < 37 then 8534016 else 142751744)))))) else (if i.val < 57 then (if i.val < 47 then (if i.val < 42 then (if i.val < 40 then (if i.val < 39 then 1193984 else 9582592) else (if i.val < 41 then 1718272 else 10106880)) else (if i.val < 44 then (if i.val < 43 then 1024 else 134218752) else (if i.val < 45 then 1049600 else (if i.val < 46 then 132096 else 134349824)))) else (if i.val < 52 then (if i.val < 49 then (if i.val < 48 then 1180672 else 9216) else (if i.val < 50 then 134226944 else (if i.val < 51 then 1057792 else 140288))) else (if i.val < 54 then (if i.val < 53 then 134358016 else 1188864) else (if i.val < 55 then 13312 else (if i.val < 56 then 134231040 else 1061888))))) else (if i.val < 66 then (if i.val < 61 then (if i.val < 59 then (if i.val < 58 then 1586176 else 144384) else (if i.val < 60 then 134362112 else 1192960)) else (if i.val < 63 then (if i.val < 62 then 1717248 else 13824) else (if i.val < 64 then 134231552 else (if i.val < 65 then 1062400 else 1586688)))) else (if i.val < 71 then (if i.val < 68 then (if i.val < 67 then 16128 else 134233856) else (if i.val < 69 then 67124992 else (if i.val < 70 then 201342720 else 100679424))) else (if i.val < 73 then (if i.val < 72 then 234897152 else 1064704) else (if i.val < 74 then 68173568 else (if i.val < 75 then 101728000 else 1588992))))))) else (if i.val < 114 then (if i.val < 95 then (if i.val < 85 then (if i.val < 80 then (if i.val < 78 then (if i.val < 77 then 102252288 else 147200) else (if i.val < 79 then 134364928 else 67256064)) else (if i.val < 82 then (if i.val < 81 then 201473792 else 100810496) else (if i.val < 83 then 235028224 else (if i.val < 84 then 1195776 else 68304640)))) else (if i.val < 90 then (if i.val < 87 then (if i.val < 86 then 101859072 else 1720064) else (if i.val < 88 then 102383360 else (if i.val < 89 then 212736 else 134430464))) else (if i.val < 92 then (if i.val < 91 then 67321600 else 201539328) else (if i.val < 93 then 100876032 else (if i.val < 94 then 235093760 else 1261312))))) else (if i.val < 104 then (if i.val < 99 then (if i.val < 97 then (if i.val < 96 then 68370176 else 101924608) else (if i.val < 98 then 102448896 else 64)) else (if i.val < 101 then (if i.val < 100 then 134217792 else 1048640) else (if i.val < 102 then 131136 else (if i.val < 103 then 134348864 else 1179712)))) else (if i.val < 109 then (if i.val < 106 then (if i.val < 105 then 16448 else 134234176) else (if i.val < 107 then 1065024 else (if i.val < 108 then 7356480 else 8256))) else (if i.val < 111 then (if i.val < 110 then 134225984 else 1056832) else (if i.val < 112 then 139328 else (if i.val < 113 then 134357056 else 1187904)))))) else (if i.val < 133 then (if i.val < 123 then (if i.val < 118 then (if i.val < 116 then (if i.val < 115 then 24640 else 134242368) else (if i.val < 117 then 16801856 else 151019584)) else (if i.val < 120 then (if i.val < 119 then 1073216 else 17850432) else (if i.val < 121 then 8 else (if i.val < 122 then 134217736 else 1048584)))) else (if i.val < 128 then (if i.val < 125 then (if i.val < 124 then 131080 else 134348808) else (if i.val < 126 then 1179656 else (if i.val < 127 then 16392 else 134234120))) else (if i.val < 130 then (if i.val < 129 then 4210696 else 138428424) else (if i.val < 131 then 1064968 else (if i.val < 132 then 5259272 else 7356424))))) else (if i.val < 142 then (if i.val < 137 then (if i.val < 135 then (if i.val < 134 then 8200 else 134225928) else (if i.val < 136 then 1056776 else 139272)) else (if i.val < 139 then (if i.val < 138 then 134357000 else 1187848) else (if i.val < 140 then 24584 else (if i.val < 141 then 134242312 else 1073160)))) else (if i.val < 147 then (if i.val < 144 then (if i.val < 143 then 12296 else 134230024) else (if i.val < 145 then 1060872 else (if i.val < 146 then 143368 else 134361096))) else (if i.val < 149 then (if i.val < 148 then 1191944 else 14344) else (if i.val < 150 then 134232072 else (if i.val < 151 then 1062920 else 145416)))))))) else (if i.val < 228 then (if i.val < 190 then (if i.val < 171 then (if i.val < 161 then (if i.val < 156 then (if i.val < 154 then (if i.val < 153 then 134363144 else 8534024) else (if i.val < 155 then 142751752 else 1193992)) else (if i.val < 158 then (if i.val < 157 then 9582600 else 1032) else (if i.val < 159 then 134218760 else (if i.val < 160 then 1049608 else 132104)))) else (if i.val < 166 then (if i.val < 163 then (if i.val < 162 then 134349832 else 1180680) else (if i.val < 164 then 9224 else (if i.val < 165 then 134226952 else 1057800))) else (if i.val < 168 then (if i.val < 167 then 140296 else 134358024) else (if i.val < 169 then 1188872 else (if i.val < 170 then 13320 else 134231048))))) else (if i.val < 180 then (if i.val < 175 then (if i.val < 173 then (if i.val < 172 then 1061896 else 144392) else (if i.val < 174 then 134362120 else 1192968)) else (if i.val < 177 then (if i.val < 176 then 72 else 134217800) else (if i.val < 178 then 1048648 else (if i.val < 179 then 131144 else 134348872)))) else (if i.val < 185 then (if i.val < 182 then (if i.val < 181 then 1179720 else 16456) else (if i.val < 183 then 134234184 else (if i.val < 184 then 1065032 else 7356488))) else (if i.val < 187 then (if i.val < 186 then 8264 else 134225992) else (if i.val < 188 then 1056840 else (if i.val < 189 then 139336 else 134357064)))))) else (if i.val < 209 then (if i.val < 199 then (if i.val < 194 then (if i.val < 192 then (if i.val < 191 then 1187912 else 24648) else (if i.val < 193 then 134242376 else 1073224)) else (if i.val < 196 then (if i.val < 195 then 12360 else 134230088) else (if i.val < 197 then 1060936 else (if i.val < 198 then 143432 else 134361160)))) else (if i.val < 204 then (if i.val < 201 then (if i.val < 200 then 1192008 else 1096) else (if i.val < 202 then 134218824 else (if i.val < 203 then 1049672 else 132168))) else (if i.val < 206 then (if i.val < 205 then 134349896 else 1180744) else (if i.val < 207 then 9288 else (if i.val < 208 then 134227016 else 1057864))))) else (if i.val < 218 then (if i.val < 213 then (if i.val < 211 then (if i.val < 210 then 140360 else 134358088) else (if i.val < 212 then 1188936 else 13384)) else (if i.val < 215 then (if i.val < 214 then 134231112 else 1061960) else (if i.val < 216 then 144456 else (if i.val < 217 then 134362184 else 1193032)))) else (if i.val < 223 then (if i.val < 220 then (if i.val < 219 then 104 else 134217832) else (if i.val < 221 then 1048680 else (if i.val < 222 then 131176 else 134348904))) else (if i.val < 225 then (if i.val < 224 then 1179752 else 16488) else (if i.val < 226 then 134234216 else (if i.val < 227 then 1065064 else 7356520))))))) else (if i.val < 266 then (if i.val < 247 then (if i.val < 237 then (if i.val < 232 then (if i.val < 230 then (if i.val < 229 then 8296 else 134226024) else (if i.val < 231 then 16785512 else 151003240)) else (if i.val < 234 then (if i.val < 233 then 1056872 else 17834088) else (if i.val < 235 then 139368 else (if i.val < 236 then 134357096 else 1187944)))) else (if i.val < 242 then (if i.val < 239 then (if i.val < 238 then 24680 else 134242408) else (if i.val < 240 then 16801896 else (if i.val < 241 then 151019624 else 1073256))) else (if i.val < 244 then (if i.val < 243 then 17850472 else 12392) else (if i.val < 245 then 134230120 else (if i.val < 246 then 16789608 else 151007336))))) else (if i.val < 256 then (if i.val < 251 then (if i.val < 249 then (if i.val < 248 then 1060968 else 17838184) else (if i.val < 250 then 143464 else 134361192)) else (if i.val < 253 then (if i.val < 252 then 1192040 else 1128) else (if i.val < 254 then 134218856 else (if i.val < 255 then 1049704 else 263272)))) else (if i.val < 261 then (if i.val < 258 then (if i.val < 257 then 134481000 else 1311848) else (if i.val < 259 then 132200 else (if i.val < 260 then 134349928 else 1180776))) else (if i.val < 263 then (if i.val < 262 then 394344 else 134612072) else (if i.val < 264 then 1442920 else (if i.val < 265 then 9320 else 134227048)))))) else (if i.val < 285 then (if i.val < 275 then (if i.val < 270 then (if i.val < 268 then (if i.val < 267 then 1057896 else 271464) else (if i.val < 269 then 134489192 else 1320040)) else (if i.val < 272 then (if i.val < 271 then 140392 else 134358120) else (if i.val < 273 then 1188968 else (if i.val < 274 then 402536 else 134620264)))) else (if i.val < 280 then (if i.val < 277 then (if i.val < 276 then 1451112 else 13416) else (if i.val < 278 then 134231144 else (if i.val < 279 then 1061992 else 275560))) else (if i.val < 282 then (if i.val < 281 then 134493288 else 1324136) else (if i.val < 283 then 144488 else (if i.val < 284 then 134362216 else 1193064))))) else (if i.val < 295 then (if i.val < 290 then (if i.val < 287 then (if i.val < 286 then 406632 else 134624360) else (if i.val < 288 then 1455208 else (if i.val < 289 then 12 else 134217740))) else (if i.val < 292 then (if i.val < 291 then 1048588 else 131084) else (if i.val < 293 then 134348812 else (if i.val < 294 then 1179660 else 8204)))) else (if i.val < 300 then (if i.val < 297 then (if i.val < 296 then 134225932 else 1056780) else (if i.val < 298 then 139276 else (if i.val < 299 then 134357004 else 1187852))) else (if i.val < 302 then (if i.val < 301 then 12300 else 134230028) else (if i.val < 303 then 1060876 else (if i.val < 304 then 1585164 else 143372))))))))) else (if i.val < 457 then (if i.val < 381 then (if i.val < 343 then (if i.val < 324 then (if i.val < 314 then (if i.val < 309 then (if i.val < 307 then (if i.val < 306 then 134361100 else 1191948) else (if i.val < 308 then 1716236 else 14348)) else (if i.val < 311 then (if i.val < 310 then 134232076 else 1062924) else (if i.val < 312 then 1587212 else (if i.val < 313 then 145420 else 134363148)))) else (if i.val < 319 then (if i.val < 316 then (if i.val < 315 then 8534028 else 142751756) else (if i.val < 317 then 1193996 else (if i.val < 318 then 9582604 else 1718284))) else (if i.val < 321 then (if i.val < 320 then 10106892 else 1036) else (if i.val < 322 then 134218764 else (if i.val < 323 then 1049612 else 132108))))) else (if i.val < 333 then (if i.val < 328 then (if i.val < 326 then (if i.val < 325 then 134349836 else 1180684) else (if i.val < 327 then 9228 else 134226956)) else (if i.val < 330 then (if i.val < 329 then 1057804 else 140300) else (if i.val < 331 then 134358028 else (if i.val < 332 then 1188876 else 13324)))) else (if i.val < 338 then (if i.val < 335 then (if i.val < 334 then 134231052 else 1061900) else (if i.val < 336 then 1586188 else (if i.val < 337 then 144396 else 134362124))) else (if i.val < 340 then (if i.val < 339 then 1192972 else 1717260) else (if i.val < 341 then 13836 else (if i.val < 342 then 134231564 else 1062412)))))) else (if i.val < 362 then (if i.val < 352 then (if i.val < 347 then (if i.val < 345 then (if i.val < 344 then 1586700 else 16140) else (if i.val < 346 then 134233868 else 67125004)) else (if i.val < 349 then (if i.val < 348 then 201342732 else 100679436) else (if i.val < 350 then 234897164 else (if i.val < 351 then 1064716 else 68173580)))) else (if i.val < 357 then (if i.val < 354 then (if i.val < 353 then 101728012 else 1589004) else (if i.val < 355 then 102252300 else (if i.val < 356 then 147212 else 134364940))) else (if i.val < 359 then (if i.val < 358 then 67256076 else 201473804) else (if i.val < 360 then 100810508 else (if i.val < 361 then 235028236 else 1195788))))) else (if i.val < 371 then (if i.val < 366 then (if i.val < 364 then (if i.val < 363 then 68304652 else 101859084) else (if i.val < 365 then 1720076 else 102383372)) else (if i.val < 368 then (if i.val < 367 then 212748 else 134430476) else (if i.val < 369 then 67321612 else (if i.val < 370 then 201539340 else 100876044)))) else (if i.val < 376 then (if i.val < 373 then (if i.val < 372 then 235093772 else 1261324) else (if i.val < 374 then 68370188 else (if i.val < 375 then 101924620 else 102448908))) else (if i.val < 378 then (if i.val < 377 then 16268 else 134233996) else (if i.val < 379 then 67125132 else (if i.val < 380 then 201342860 else 100679564))))))) else (if i.val < 419 then (if i.val < 400 then (if i.val < 390 then (if i.val < 385 then (if i.val < 383 then (if i.val < 382 then 234897292 else 1064844) else (if i.val < 384 then 68173708 else 101728140)) else (if i.val < 387 then (if i.val < 386 then 147340 else 134365068) else (if i.val < 388 then 67256204 else (if i.val < 389 then 201473932 else 100810636)))) else (if i.val < 395 then (if i.val < 392 then (if i.val < 391 then 235028364 else 1195916) else (if i.val < 393 then 68304780 else (if i.val < 394 then 101859212 else 212876))) else (if i.val < 397 then (if i.val < 396 then 134430604 else 67321740) else (if i.val < 398 then 201539468 else (if i.val < 399 then 100876172 else 235093900))))) else (if i.val < 409 then (if i.val < 404 then (if i.val < 402 then (if i.val < 401 then 8601484 else 142819212) else (if i.val < 403 then 1261452 else 68370316)) else (if i.val < 406 then (if i.val < 405 then 101924748 else 9650060) else (if i.val < 407 then 76 else (if i.val < 408 then 134217804 else 1048652)))) else (if i.val < 414 then (if i.val < 411 then (if i.val < 410 then 131148 else 134348876) else (if i.val < 412 then 1179724 else (if i.val < 413 then 8268 else 134225996))) else (if i.val < 416 then (if i.val < 415 then 1056844 else 139340) else (if i.val < 417 then 134357068 else (if i.val < 418 then 1187916 else 12364)))))) else (if i.val < 438 then (if i.val < 428 then (if i.val < 423 then (if i.val < 421 then (if i.val < 420 then 134230092 else 1060940) else (if i.val < 422 then 143436 else 134361164)) else (if i.val < 425 then (if i.val < 424 then 1192012 else 14412) else (if i.val < 426 then 134232140 else (if i.val < 427 then 1062988 else 145484)))) else (if i.val < 433 then (if i.val < 430 then (if i.val < 429 then 134363212 else 1194060) else (if i.val < 431 then 1100 else (if i.val < 432 then 134218828 else 1049676))) else (if i.val < 435 then (if i.val < 434 then 132172 else 134349900) else (if i.val < 436 then 1180748 else (if i.val < 437 then 9292 else 134227020))))) else (if i.val < 447 then (if i.val < 442 then (if i.val < 440 then (if i.val < 439 then 1057868 else 140364) else (if i.val < 441 then 134358092 else 1188940)) else (if i.val < 444 then (if i.val < 443 then 13388 else 134231116) else (if i.val < 445 then 1061964 else (if i.val < 446 then 144460 else 134362188)))) else (if i.val < 452 then (if i.val < 449 then (if i.val < 448 then 1193036 else 13900) else (if i.val < 450 then 134231628 else (if i.val < 451 then 1062476 else 16204))) else (if i.val < 454 then (if i.val < 453 then 134233932 else 67125068) else (if i.val < 455 then 201342796 else (if i.val < 456 then 1064780 else 68173644)))))))) else (if i.val < 533 then (if i.val < 495 then (if i.val < 476 then (if i.val < 466 then (if i.val < 461 then (if i.val < 459 then (if i.val < 458 then 147276 else 134365004) else (if i.val < 460 then 67256140 else 201473868)) else (if i.val < 463 then (if i.val < 462 then 1195852 else 68304716) else (if i.val < 464 then 16332 else (if i.val < 465 then 134234060 else 67125196)))) else (if i.val < 471 then (if i.val < 468 then (if i.val < 467 then 201342924 else 1064908) else (if i.val < 469 then 68173772 else (if i.val < 470 then 147404 else 134365132))) else (if i.val < 473 then (if i.val < 472 then 67256268 else 201473996) else (if i.val < 474 then 1195980 else (if i.val < 475 then 68304844 else 245708))))) else (if i.val < 485 then (if i.val < 480 then (if i.val < 478 then (if i.val < 477 then 134463436 else 67354572) else (if i.val < 479 then 201572300 else 8634316)) else (if i.val < 482 then (if i.val < 481 then 142852044 else 1294284) else (if i.val < 483 then 68403148 else (if i.val < 484 then 9682892 else 108)))) else (if i.val < 490 then (if i.val < 487 then (if i.val < 486 then 134217836 else 1048684) else (if i.val < 488 then 131180 else (if i.val < 489 then 134348908 else 1179756))) else (if i.val < 492 then (if i.val < 491 then 8300 else 134226028) else (if i.val < 493 then 16785516 else (if i.val < 494 then 151003244 else 1056876)))))) else (if i.val < 514 then (if i.val < 504 then (if i.val < 499 then (if i.val < 497 then (if i.val < 496 then 17834092 else 139372) else (if i.val < 498 then 134357100 else 1187948)) else (if i.val < 501 then (if i.val < 500 then 12396 else 134230124) else (if i.val < 502 then 16789612 else (if i.val < 503 then 151007340 else 1060972)))) else (if i.val < 509 then (if i.val < 506 then (if i.val < 505 then 17838188 else 1585260) else (if i.val < 507 then 143468 else (if i.val < 508 then 134361196 else 1192044))) else (if i.val < 511 then (if i.val < 510 then 1716332 else 14444) else (if i.val < 512 then 134232172 else (if i.val < 513 then 1063020 else 1587308))))) else (if i.val < 523 then (if i.val < 518 then (if i.val < 516 then (if i.val < 515 then 145516 else 134363244) else (if i.val < 517 then 1194092 else 1718380)) else (if i.val < 520 then (if i.val < 519 then 1132 else 134218860) else (if i.val < 521 then 1049708 else (if i.val < 522 then 263276 else 134481004)))) else (if i.val < 528 then (if i.val < 525 then (if i.val < 524 then 1311852 else 132204) else (if i.val < 526 then 134349932 else (if i.val < 527 then 1180780 else 394348))) else (if i.val < 530 then (if i.val < 529 then 134612076 else 1442924) else (if i.val < 531 then 9324 else (if i.val < 532 then 134227052 else 1057900))))))) else (if i.val < 571 then (if i.val < 552 then (if i.val < 542 then (if i.val < 537 then (if i.val < 535 then (if i.val < 534 then 271468 else 134489196) else (if i.val < 536 then 1320044 else 140396)) else (if i.val < 539 then (if i.val < 538 then 134358124 else 1188972) else (if i.val < 540 then 402540 else (if i.val < 541 then 134620268 else 1451116)))) else (if i.val < 547 then (if i.val < 544 then (if i.val < 543 then 13420 else 134231148) else (if i.val < 545 then 1061996 else (if i.val < 546 then 1586284 else 275564))) else (if i.val < 549 then (if i.val < 548 then 134493292 else 1324140) else (if i.val < 550 then 1848428 else (if i.val < 551 then 144492 else 134362220))))) else (if i.val < 561 then (if i.val < 556 then (if i.val < 554 then (if i.val < 553 then 1193068 else 1717356) else (if i.val < 555 then 406636 else 134624364)) else (if i.val < 558 then (if i.val < 557 then 1455212 else 1979500) else (if i.val < 559 then 13932 else (if i.val < 560 then 134231660 else 1062508)))) else (if i.val < 566 then (if i.val < 563 then (if i.val < 562 then 1586796 else 276076) else (if i.val < 564 then 134493804 else (if i.val < 565 then 1324652 else 1848940))) else (if i.val < 568 then (if i.val < 567 then 16236 else 134233964) else (if i.val < 569 then 1064812 else (if i.val < 570 then 1589100 else 278380)))))) else (if i.val < 590 then (if i.val < 580 then (if i.val < 575 then (if i.val < 573 then (if i.val < 572 then 134496108 else 1326956) else (if i.val < 574 then 1851244 else 147308)) else (if i.val < 577 then (if i.val < 576 then 134365036 else 1195884) else (if i.val < 578 then 1720172 else (if i.val < 579 then 409452 else 134627180)))) else (if i.val < 585 then (if i.val < 582 then (if i.val < 581 then 1458028 else 1982316) else (if i.val < 583 then 16364 else (if i.val < 584 then 134234092 else 1064940))) else (if i.val < 587 then (if i.val < 586 then 278508 else 134496236) else (if i.val < 588 then 1327084 else (if i.val < 589 then 147436 else 134365164))))) else (if i.val < 600 then (if i.val < 595 then (if i.val < 592 then (if i.val < 591 then 1196012 else 409580) else (if i.val < 593 then 134627308 else (if i.val < 594 then 1458156 else 245740))) else (if i.val < 597 then (if i.val < 596 then 134463468 else 1294316) else (if i.val < 598 then 507884 else (if i.val < 599 then 134725612 else 8896492)))) else (if i.val < 605 then (if i.val < 602 then (if i.val < 601 then 1556460 else 9945068) else (if i.val < 603 then 117948412 else (if i.val < 604 then 252166140 else 126337020))) else (if i.val < 607 then (if i.val < 606 then 260554748 else 127385596) else (if i.val < 608 then 127909886 else (if i.val < 609 then 134193151 else 268410879))))))))))
+def rowValue (i : Fin 610) : Nat := (if i.val < 256 then (if i.val < 128 then rowValueChunk0 i else rowValueChunk1 i) else (if i.val < 384 then rowValueChunk2 i else (if i.val < 512 then rowValueChunk3 i else rowValueChunk4 i)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The finite table of candidate assignments to the projected study coordinates. -/
@@ -216,326 +236,259 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The clauses of the encoded Boolean theory, indexed in certificate order. -/
 noncomputable def clauses (i : Fin 640) : List (Literal 99) := (if i.val < 320 then (if i.val < 160 then (if i.val < 80 then (if i.val < 40 then (if i.val < 20 then (if i.val < 10 then (if i.val < 5 then (if i.val < 2 then (if i.val < 1 then [(⟨0, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨0, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)]) else (if i.val < 3 then [(⟨0, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else (if i.val < 4 then [(⟨0, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨1, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 7 then (if i.val < 6 then [(⟨1, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨1, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false)]) else (if i.val < 8 then [(⟨1, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)] else (if i.val < 9 then [(⟨1, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 15 then (if i.val < 12 then (if i.val < 11 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, true)]) else (if i.val < 13 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else (if i.val < 14 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨3, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 17 then (if i.val < 16 then [(⟨3, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨3, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 18 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else (if i.val < 19 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, false)] else [(⟨4, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true), (⟨84, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 30 then (if i.val < 25 then (if i.val < 22 then (if i.val < 21 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, true)]) else (if i.val < 23 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else (if i.val < 24 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 27 then (if i.val < 26 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true), (⟨14, of_decide_eq_true rfl⟩, true)]) else (if i.val < 28 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true), (⟨32, of_decide_eq_true rfl⟩, true)] else (if i.val < 29 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 35 then (if i.val < 32 then (if i.val < 31 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 33 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else (if i.val < 34 then [(⟨7, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨7, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true), (⟨8, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 37 then (if i.val < 36 then [(⟨8, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨8, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 38 then [(⟨8, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, false)] else (if i.val < 39 then [(⟨9, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨9, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 60 then (if i.val < 50 then (if i.val < 45 then (if i.val < 42 then (if i.val < 41 then [(⟨10, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, false)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)]) else (if i.val < 43 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else (if i.val < 44 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 47 then (if i.val < 46 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)]) else (if i.val < 48 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else (if i.val < 49 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 55 then (if i.val < 52 then (if i.val < 51 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, false)]) else (if i.val < 53 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else (if i.val < 54 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 57 then (if i.val < 56 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, false)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 58 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] else (if i.val < 59 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 70 then (if i.val < 65 then (if i.val < 62 then (if i.val < 61 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 63 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else (if i.val < 64 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 67 then (if i.val < 66 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 68 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else (if i.val < 69 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 75 then (if i.val < 72 then (if i.val < 71 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨12, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]) else (if i.val < 73 then [(⟨12, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else (if i.val < 74 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨13, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 77 then (if i.val < 76 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨14, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)]) else (if i.val < 78 then [(⟨14, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else (if i.val < 79 then [(⟨14, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨15, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 120 then (if i.val < 100 then (if i.val < 90 then (if i.val < 85 then (if i.val < 82 then (if i.val < 81 then [(⟨15, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)] else [(⟨15, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)]) else (if i.val < 83 then [(⟨15, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)] else (if i.val < 84 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 87 then (if i.val < 86 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)]) else (if i.val < 88 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else (if i.val < 89 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 95 then (if i.val < 92 then (if i.val < 91 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else [(⟨17, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false)]) else (if i.val < 93 then [(⟨17, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false)] else (if i.val < 94 then [(⟨17, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, false)] else [(⟨17, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 97 then (if i.val < 96 then [(⟨18, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨18, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]) else (if i.val < 98 then [(⟨18, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else (if i.val < 99 then [(⟨18, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨18, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 110 then (if i.val < 105 then (if i.val < 102 then (if i.val < 101 then [(⟨18, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨18, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]) else (if i.val < 103 then [(⟨18, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else (if i.val < 104 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨19, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 107 then (if i.val < 106 then [(⟨19, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]) else (if i.val < 108 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else (if i.val < 109 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 115 then (if i.val < 112 then (if i.val < 111 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)]) else (if i.val < 113 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else (if i.val < 114 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 117 then (if i.val < 116 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)]) else (if i.val < 118 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else (if i.val < 119 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 140 then (if i.val < 130 then (if i.val < 125 then (if i.val < 122 then (if i.val < 121 then [(⟨23, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 123 then [(⟨23, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] else (if i.val < 124 then [(⟨23, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 127 then (if i.val < 126 then [(⟨23, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 128 then [(⟨25, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)] else (if i.val < 129 then [(⟨25, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 135 then (if i.val < 132 then (if i.val < 131 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 133 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else (if i.val < 134 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 137 then (if i.val < 136 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)]) else (if i.val < 138 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else (if i.val < 139 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 150 then (if i.val < 145 then (if i.val < 142 then (if i.val < 141 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)]) else (if i.val < 143 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else (if i.val < 144 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 147 then (if i.val < 146 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨40, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, true)]) else (if i.val < 148 then [(⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else (if i.val < 149 then [(⟨40, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨40, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 155 then (if i.val < 152 then (if i.val < 151 then [(⟨40, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨40, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true), (⟨48, of_decide_eq_true rfl⟩, true)]) else (if i.val < 153 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else (if i.val < 154 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 157 then (if i.val < 156 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]) else (if i.val < 158 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else (if i.val < 159 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true), (⟨42, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true), (⟨17, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val < 240 then (if i.val < 200 then (if i.val < 180 then (if i.val < 170 then (if i.val < 165 then (if i.val < 162 then (if i.val < 161 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 163 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else (if i.val < 164 then [(⟨28, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨28, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 167 then (if i.val < 166 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)]) else (if i.val < 168 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else (if i.val < 169 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 175 then (if i.val < 172 then (if i.val < 171 then [(⟨30, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true), (⟨17, of_decide_eq_true rfl⟩, true)] else [(⟨30, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, false)]) else (if i.val < 173 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)] else (if i.val < 174 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 177 then (if i.val < 176 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, false)]) else (if i.val < 178 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else (if i.val < 179 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 190 then (if i.val < 185 then (if i.val < 182 then (if i.val < 181 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)]) else (if i.val < 183 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else (if i.val < 184 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨33, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 187 then (if i.val < 186 then [(⟨33, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)] else [(⟨33, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 188 then [(⟨34, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else (if i.val < 189 then [(⟨34, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)] else [(⟨35, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 195 then (if i.val < 192 then (if i.val < 191 then [(⟨35, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨36, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 193 then [(⟨36, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else (if i.val < 194 then [(⟨36, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] else [(⟨37, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 197 then (if i.val < 196 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)]) else (if i.val < 198 then [(⟨43, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else (if i.val < 199 then [(⟨43, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨43, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 220 then (if i.val < 210 then (if i.val < 205 then (if i.val < 202 then (if i.val < 201 then [(⟨43, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] else [(⟨43, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 203 then [(⟨43, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else (if i.val < 204 then [(⟨44, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] else [(⟨44, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 207 then (if i.val < 206 then [(⟨44, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨44, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 208 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else (if i.val < 209 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 215 then (if i.val < 212 then (if i.val < 211 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)]) else (if i.val < 213 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] else (if i.val < 214 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 217 then (if i.val < 216 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 218 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else (if i.val < 219 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 230 then (if i.val < 225 then (if i.val < 222 then (if i.val < 221 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)]) else (if i.val < 223 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else (if i.val < 224 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 227 then (if i.val < 226 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]) else (if i.val < 228 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else (if i.val < 229 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 235 then (if i.val < 232 then (if i.val < 231 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 233 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else (if i.val < 234 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 237 then (if i.val < 236 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)]) else (if i.val < 238 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false)] else (if i.val < 239 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false)] else [(⟨49, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 280 then (if i.val < 260 then (if i.val < 250 then (if i.val < 245 then (if i.val < 242 then (if i.val < 241 then [(⟨50, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]) else (if i.val < 243 then [(⟨51, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else (if i.val < 244 then [(⟨51, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 247 then (if i.val < 246 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)]) else (if i.val < 248 then [(⟨51, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else (if i.val < 249 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨52, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 255 then (if i.val < 252 then (if i.val < 251 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 253 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else (if i.val < 254 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨52, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 257 then (if i.val < 256 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨52, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 258 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else (if i.val < 259 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else [(⟨53, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 270 then (if i.val < 265 then (if i.val < 262 then (if i.val < 261 then [(⟨53, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨53, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)]) else (if i.val < 263 then [(⟨54, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true)] else (if i.val < 264 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 267 then (if i.val < 266 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)]) else (if i.val < 268 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else (if i.val < 269 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨57, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 275 then (if i.val < 272 then (if i.val < 271 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨58, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]) else (if i.val < 273 then [(⟨58, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else (if i.val < 274 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨59, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 277 then (if i.val < 276 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] else [(⟨59, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]) else (if i.val < 278 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)] else (if i.val < 279 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨59, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 300 then (if i.val < 290 then (if i.val < 285 then (if i.val < 282 then (if i.val < 281 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨59, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]) else (if i.val < 283 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else (if i.val < 284 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, false)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 287 then (if i.val < 286 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 288 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else (if i.val < 289 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 295 then (if i.val < 292 then (if i.val < 291 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 293 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else (if i.val < 294 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, true), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, true), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨14, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 297 then (if i.val < 296 then [(⟨86, of_decide_eq_true rfl⟩, true), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, true), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨55, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)]) else (if i.val < 298 then [(⟨86, of_decide_eq_true rfl⟩, true), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨55, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else (if i.val < 299 then [(⟨86, of_decide_eq_true rfl⟩, true), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨64, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, true), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨64, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 310 then (if i.val < 305 then (if i.val < 302 then (if i.val < 301 then [(⟨61, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)]) else (if i.val < 303 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else (if i.val < 304 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨62, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 307 then (if i.val < 306 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨62, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)]) else (if i.val < 308 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else (if i.val < 309 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)] else [(⟨62, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 315 then (if i.val < 312 then (if i.val < 311 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨62, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)]) else (if i.val < 313 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else (if i.val < 314 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨63, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 317 then (if i.val < 316 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨63, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)]) else (if i.val < 318 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else (if i.val < 319 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨63, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]))))))))) else (if i.val < 480 then (if i.val < 400 then (if i.val < 360 then (if i.val < 340 then (if i.val < 330 then (if i.val < 325 then (if i.val < 322 then (if i.val < 321 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else [(⟨64, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, true)]) else (if i.val < 323 then [(⟨64, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else (if i.val < 324 then [(⟨64, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨64, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨91, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 327 then (if i.val < 326 then [(⟨65, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 328 then [(⟨65, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true)] else (if i.val < 329 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨15, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 335 then (if i.val < 332 then (if i.val < 331 then [(⟨67, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨68, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]) else (if i.val < 333 then [(⟨68, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else (if i.val < 334 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 337 then (if i.val < 336 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]) else (if i.val < 338 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true)] else (if i.val < 339 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 350 then (if i.val < 345 then (if i.val < 342 then (if i.val < 341 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]) else (if i.val < 343 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else (if i.val < 344 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 347 then (if i.val < 346 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]) else (if i.val < 348 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else (if i.val < 349 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 355 then (if i.val < 352 then (if i.val < 351 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)]) else (if i.val < 353 then [(⟨71, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else (if i.val < 354 then [(⟨71, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨71, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 357 then (if i.val < 356 then [(⟨71, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else [(⟨71, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]) else (if i.val < 358 then [(⟨71, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true), (⟨84, of_decide_eq_true rfl⟩, true)] else (if i.val < 359 then [(⟨71, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨71, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 380 then (if i.val < 370 then (if i.val < 365 then (if i.val < 362 then (if i.val < 361 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)]) else (if i.val < 363 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else (if i.val < 364 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 367 then (if i.val < 366 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)]) else (if i.val < 368 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else (if i.val < 369 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true), (⟨8, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 375 then (if i.val < 372 then (if i.val < 371 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨75, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)]) else (if i.val < 373 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else (if i.val < 374 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else [(⟨75, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 377 then (if i.val < 376 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] else [(⟨75, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)]) else (if i.val < 378 then [(⟨76, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else (if i.val < 379 then [(⟨76, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨76, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 390 then (if i.val < 385 then (if i.val < 382 then (if i.val < 381 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true), (⟨42, of_decide_eq_true rfl⟩, true)]) else (if i.val < 383 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else (if i.val < 384 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, false)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 387 then (if i.val < 386 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)]) else (if i.val < 388 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else (if i.val < 389 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 395 then (if i.val < 392 then (if i.val < 391 then [(⟨80, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨80, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true)]) else (if i.val < 393 then [(⟨81, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else (if i.val < 394 then [(⟨82, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else [(⟨82, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 397 then (if i.val < 396 then [(⟨82, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, true)] else [(⟨82, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)]) else (if i.val < 398 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)] else (if i.val < 399 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 440 then (if i.val < 420 then (if i.val < 410 then (if i.val < 405 then (if i.val < 402 then (if i.val < 401 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, true)]) else (if i.val < 403 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else (if i.val < 404 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 407 then (if i.val < 406 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨85, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)]) else (if i.val < 408 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else (if i.val < 409 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)] else [(⟨85, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 415 then (if i.val < 412 then (if i.val < 411 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)]) else (if i.val < 413 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else (if i.val < 414 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 417 then (if i.val < 416 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]) else (if i.val < 418 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, false)] else (if i.val < 419 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 430 then (if i.val < 425 then (if i.val < 422 then (if i.val < 421 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 423 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else (if i.val < 424 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)] else [(⟨88, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 427 then (if i.val < 426 then [(⟨88, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨88, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)]) else (if i.val < 428 then [(⟨89, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else (if i.val < 429 then [(⟨89, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨89, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 435 then (if i.val < 432 then (if i.val < 431 then [(⟨90, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] else [(⟨90, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 433 then [(⟨90, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else (if i.val < 434 then [(⟨90, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨14, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 437 then (if i.val < 436 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)]) else (if i.val < 438 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else (if i.val < 439 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 460 then (if i.val < 450 then (if i.val < 445 then (if i.val < 442 then (if i.val < 441 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)]) else (if i.val < 443 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else (if i.val < 444 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 447 then (if i.val < 446 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 448 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else (if i.val < 449 then [(⟨94, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨94, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 455 then (if i.val < 452 then (if i.val < 451 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨96, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 453 then [(⟨96, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] else (if i.val < 454 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 457 then (if i.val < 456 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)]) else (if i.val < 458 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else (if i.val < 459 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 470 then (if i.val < 465 then (if i.val < 462 then (if i.val < 461 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, false)]) else (if i.val < 463 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else (if i.val < 464 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 467 then (if i.val < 466 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)]) else (if i.val < 468 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else (if i.val < 469 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false)])))) else (if i.val < 475 then (if i.val < 472 then (if i.val < 471 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)]) else (if i.val < 473 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else (if i.val < 474 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 477 then (if i.val < 476 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)]) else (if i.val < 478 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else (if i.val < 479 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val < 560 then (if i.val < 520 then (if i.val < 500 then (if i.val < 490 then (if i.val < 485 then (if i.val < 482 then (if i.val < 481 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]) else (if i.val < 483 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)] else (if i.val < 484 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 487 then (if i.val < 486 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)]) else (if i.val < 488 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] else (if i.val < 489 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 495 then (if i.val < 492 then (if i.val < 491 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, false)]) else (if i.val < 493 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] else (if i.val < 494 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 497 then (if i.val < 496 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]) else (if i.val < 498 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else (if i.val < 499 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 510 then (if i.val < 505 then (if i.val < 502 then (if i.val < 501 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)]) else (if i.val < 503 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else (if i.val < 504 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 507 then (if i.val < 506 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)]) else (if i.val < 508 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else (if i.val < 509 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 515 then (if i.val < 512 then (if i.val < 511 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)]) else (if i.val < 513 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else (if i.val < 514 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 517 then (if i.val < 516 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]) else (if i.val < 518 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)] else (if i.val < 519 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 540 then (if i.val < 530 then (if i.val < 525 then (if i.val < 522 then (if i.val < 521 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)]) else (if i.val < 523 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else (if i.val < 524 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 527 then (if i.val < 526 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)]) else (if i.val < 528 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] else (if i.val < 529 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 535 then (if i.val < 532 then (if i.val < 531 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]) else (if i.val < 533 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else (if i.val < 534 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 537 then (if i.val < 536 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)]) else (if i.val < 538 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else (if i.val < 539 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 550 then (if i.val < 545 then (if i.val < 542 then (if i.val < 541 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)]) else (if i.val < 543 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else (if i.val < 544 then [(⟨33, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 547 then (if i.val < 546 then [(⟨75, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 548 then [(⟨59, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 549 then [(⟨87, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 555 then (if i.val < 552 then (if i.val < 551 then [(⟨79, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 553 then [(⟨77, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 554 then [(⟨94, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨85, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 557 then (if i.val < 556 then [(⟨86, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 558 then [(⟨70, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 559 then [(⟨15, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 600 then (if i.val < 580 then (if i.val < 570 then (if i.val < 565 then (if i.val < 562 then (if i.val < 561 then [(⟨14, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 563 then [(⟨16, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 564 then [(⟨64, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 567 then (if i.val < 566 then [(⟨56, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨88, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 568 then [(⟨90, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 569 then [(⟨96, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨50, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 575 then (if i.val < 572 then (if i.val < 571 then [(⟨19, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 573 then [(⟨37, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 574 then [(⟨74, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨66, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 577 then (if i.val < 576 then [(⟨57, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨80, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 578 then [(⟨63, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 579 then [(⟨25, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 590 then (if i.val < 585 then (if i.val < 582 then (if i.val < 581 then [(⟨91, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨82, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 583 then [(⟨89, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 584 then [(⟨29, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨71, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 587 then (if i.val < 586 then [(⟨13, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)]) else (if i.val < 588 then [(⟨0, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else (if i.val < 589 then [(⟨43, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, true), (⟨97, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 595 then (if i.val < 592 then (if i.val < 591 then [(⟨1, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨33, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 593 then [(⟨73, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 594 then [(⟨75, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 597 then (if i.val < 596 then [(⟨59, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 598 then [(⟨11, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 599 then [(⟨79, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 620 then (if i.val < 610 then (if i.val < 605 then (if i.val < 602 then (if i.val < 601 then [(⟨77, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨94, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 603 then [(⟨85, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 604 then [(⟨86, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 607 then (if i.val < 606 then [(⟨70, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨15, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 608 then [(⟨60, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 609 then [(⟨14, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 615 then (if i.val < 612 then (if i.val < 611 then [(⟨16, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨64, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 613 then [(⟨55, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 614 then [(⟨56, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨88, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 617 then (if i.val < 616 then [(⟨90, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨96, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 618 then [(⟨50, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 619 then [(⟨19, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 630 then (if i.val < 625 then (if i.val < 622 then (if i.val < 621 then [(⟨37, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨74, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 623 then [(⟨66, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 624 then [(⟨57, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨80, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 627 then (if i.val < 626 then [(⟨63, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨25, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 628 then [(⟨47, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 629 then [(⟨91, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨82, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 635 then (if i.val < 632 then (if i.val < 631 then [(⟨89, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 633 then [(⟨71, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 634 then [(⟨13, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨0, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 637 then (if i.val < 636 then [(⟨43, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 638 then [(⟨1, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else (if i.val < 639 then [(⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, true)]))))))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 2; `checked2` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert2 : Certificate 99 610 640 := (.reject ⟨638, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked2 : Certificate.checkMask projection candidates clauses 0 2048 cert2 = true := by
+private theorem checked2 : Certificate.checkMask projection candidates clauses 0 2048 cert2 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 4; `checked4` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert4 : Certificate 99 610 640 := (.reject ⟨44, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked4 : Certificate.checkMask projection candidates clauses 2048 8388608 cert4 = true := by
+private theorem checked4 : Certificate.checkMask projection candidates clauses 2048 8388608 cert4 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 6; `checked6` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert6 : Certificate 99 610 640 := (.reject ⟨45, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked6 : Certificate.checkMask projection candidates clauses 8390656 144115188075855872 cert6 = true := by
+private theorem checked6 : Certificate.checkMask projection candidates clauses 8390656 144115188075855872 cert6 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 8; `checked8` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert8 : Certificate 99 610 640 := (.reject ⟨46, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked8 : Certificate.checkMask projection candidates clauses 144115188084246528 9223372036854775808 cert8 = true := by
+private theorem checked8 : Certificate.checkMask projection candidates clauses 144115188084246528 9223372036854775808 cert8 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 10; `checked10` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert10 : Certificate 99 610 640 := (.reject ⟨47, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked10 : Certificate.checkMask projection candidates clauses 9367487224939022336 604462909807314587353088 cert10 = true := by
+private theorem checked10 : Certificate.checkMask projection candidates clauses 9367487224939022336 604462909807314587353088 cert10 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 12; `checked12` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert12 : Certificate 99 610 640 := (.reject ⟨48, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked12 : Certificate.checkMask projection candidates clauses 604472277294539526375424 19807040628566084398385987584 cert12 = true := by
+private theorem checked12 : Certificate.checkMask projection candidates clauses 604472277294539526375424 19807040628566084398385987584 cert12 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 14; `checked14` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert14 : Certificate 99 610 640 := (.reject ⟨121, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked14 : Certificate.checkMask projection candidates clauses 19807645100843378937912363008 33554432 cert14 = true := by
+private theorem checked14 : Certificate.checkMask projection candidates clauses 19807645100843378937912363008 33554432 cert14 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 16; `checked16` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert16 : Certificate 99 610 640 := (.reject ⟨122, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked16 : Certificate.checkMask projection candidates clauses 19807645100843378937945917440 1125899906842624 cert16 = true := by
+private theorem checked16 : Certificate.checkMask projection candidates clauses 19807645100843378937945917440 1125899906842624 cert16 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 18; `checked18` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert18 : Certificate 99 610 640 := (.reject ⟨123, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked18 : Certificate.checkMask projection candidates clauses 19807645100844504837852760064 73786976294838206464 cert18 = true := by
+private theorem checked18 : Certificate.checkMask projection candidates clauses 19807645100844504837852760064 73786976294838206464 cert18 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 20; `checked20` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert20 : Certificate 99 610 640 := (.reject ⟨128, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked20 : Certificate.checkMask projection candidates clauses 19807645174631481132690966528 16777216 cert20 = true := by
+private theorem checked20 : Certificate.checkMask projection candidates clauses 19807645174631481132690966528 16777216 cert20 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 22; `checked22` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert22 : Certificate 99 610 640 := (.reject ⟨240, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked22 : Certificate.checkMask projection candidates clauses 19807645174631481132707743744 1048576 cert22 = true := by
+private theorem checked22 : Certificate.checkMask projection candidates clauses 19807645174631481132707743744 1048576 cert22 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 25; `checked25` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert25 : Certificate 99 610 640 := (.reject ⟨316, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked25 : Certificate.checkMask projection candidates clauses 19807645174631481132708792320 288230376151712768 cert25 = true := by
+private theorem checked25 : Certificate.checkMask projection candidates clauses 19807645174631481132708792320 288230376151712768 cert25 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 27; `checked27` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert27 : Certificate 99 610 640 := (.reject ⟨386, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked27 : Certificate.checkMask projection candidates clauses 19807645174919711508860504064 2251799813686272 cert27 = true := by
+private theorem checked27 : Certificate.checkMask projection candidates clauses 19807645174919711508860504064 2251799813686272 cert27 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 29; `checked29` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert29 : Certificate 99 610 640 := (.reject ⟨389, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked29 : Certificate.checkMask projection candidates clauses 19807645174921963308674189312 1208925819614629174707200 cert29 = true := by
+private theorem checked29 : Certificate.checkMask projection candidates clauses 19807645174921963308674189312 1208925819614629174707200 cert29 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 31; `checked31` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert31 : Certificate 99 610 640 := (.reject ⟨639, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked31 : Certificate.checkMask projection candidates clauses 19808854100741577937848895488 154742504910672534362391552 cert31 = true := by
+private theorem checked31 : Certificate.checkMask projection candidates clauses 19808854100741577937848895488 154742504910672534362391552 cert31 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 33; `checked33` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert33 : Certificate 99 610 640 := (.reject ⟨43, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked33 : Certificate.checkMask projection candidates clauses 19963596605652250472211286016 590295810358705652736 cert33 = true := by
+private theorem checked33 : Certificate.checkMask projection candidates clauses 19963596605652250472211286016 590295810358705652736 cert33 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 35; `checked35` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert35 : Certificate 99 610 640 := (.reject ⟨64, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked35 : Certificate.checkMask projection candidates clauses 19963597195948060830916937728 1152921504606848000 cert35 = true := by
+private theorem checked35 : Certificate.checkMask projection candidates clauses 19963597195948060830916937728 1152921504606848000 cert35 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 37; `checked37` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert37 : Certificate 99 610 640 := (.reject ⟨289, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked37 : Certificate.checkMask projection candidates clauses 19963597197100982335523784704 68719477760 cert37 = true := by
+private theorem checked37 : Certificate.checkMask projection candidates clauses 19963597197100982335523784704 68719477760 cert37 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 39; `checked39` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert39 : Certificate 99 610 640 := (.reject ⟨333, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked39 : Certificate.checkMask projection candidates clauses 19963597197100982404243261440 33792 cert39 = true := by
+private theorem checked39 : Certificate.checkMask projection candidates clauses 19963597197100982404243261440 33792 cert39 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 41; `checked41` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert41 : Certificate 99 610 640 := (.reject ⟨80, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked41 : Certificate.checkMask projection candidates clauses 19963597197100982404243294208 1180591620717411304448 cert41 = true := by
+private theorem checked41 : Certificate.checkMask projection candidates clauses 19963597197100982404243294208 1180591620717411304448 cert41 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 43; `checked43` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert43 : Certificate 99 610 640 := (.reject ⟨125, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked43 : Certificate.checkMask projection candidates clauses 19963598377692603121654597632 1040 cert43 = true := by
+private theorem checked43 : Certificate.checkMask projection candidates clauses 19963598377692603121654597632 1040 cert43 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 45; `checked45` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert45 : Certificate 99 610 640 := (.reject ⟨337, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked45 : Certificate.checkMask projection candidates clauses 19963598377692603121654597648 147573952589676413952 cert45 = true := by
+private theorem checked45 : Certificate.checkMask projection candidates clauses 19963598377692603121654597648 147573952589676413952 cert45 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 47; `checked47` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert47 : Certificate 99 610 640 := (.reject ⟨338, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked47 : Certificate.checkMask projection candidates clauses 19963598525266555711331010576 18889465931478580855808 cert47 = true := by
+private theorem checked47 : Certificate.checkMask projection candidates clauses 19963598525266555711331010576 18889465931478580855808 cert47 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 49; `checked49` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert49 : Certificate 99 610 640 := (.reject ⟨350, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked49 : Certificate.checkMask projection candidates clauses 19963617414732487189911865360 18014398509483008 cert49 = true := by
+private theorem checked49 : Certificate.checkMask projection candidates clauses 19963617414732487189911865360 18014398509483008 cert49 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 51; `checked51` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert51 : Certificate 99 610 640 := (.reject ⟨418, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked51 : Certificate.checkMask projection candidates clauses 19963617414750501588421347344 562949953422336 cert51 = true := by
+private theorem checked51 : Certificate.checkMask projection candidates clauses 19963617414750501588421347344 562949953422336 cert51 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 53; `checked53` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert53 : Certificate 99 610 640 := (.reject ⟨239, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked53 : Certificate.checkMask projection candidates clauses 19963617414751064538374768656 4951760157141521099596497920 cert53 = true := by
+private theorem checked53 : Certificate.checkMask projection candidates clauses 19963617414751064538374768656 4951760157141521099596497920 cert53 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 55; `checked55` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert55 : Certificate 99 610 640 := (.reject ⟨419, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked55 : Certificate.checkMask projection candidates clauses 24915377571892585637971265552 77371252455336267181196288 cert55 = true := by
+private theorem checked55 : Certificate.checkMask projection candidates clauses 24915377571892585637971265552 77371252455336267181196288 cert55 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 57; `checked57` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert57 : Certificate 99 610 640 := (.reject ⟨193, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked57 : Certificate.checkMask projection candidates clauses 24992748824347921905152460816 34359739392 cert57 = true := by
+private theorem checked57 : Certificate.checkMask projection candidates clauses 24992748824347921905152460816 34359739392 cert57 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 59; `checked59` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert59 : Certificate 99 610 640 := (.reject ⟨414, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked59 : Certificate.checkMask projection candidates clauses 24992748824347921939512199184 38685626227668133590598656 cert59 = true := by
+private theorem checked59 : Certificate.checkMask projection candidates clauses 24992748824347921939512199184 38685626227668133590598656 cert59 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 61; `checked61` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert61 : Certificate 99 610 640 := (.reject ⟨81, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked61 : Certificate.checkMask projection candidates clauses 25031434450575590073102796816 137438954496 cert61 = true := by
+private theorem checked61 : Certificate.checkMask projection candidates clauses 25031434450575590073102796816 137438954496 cert61 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 63; `checked63` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert63 : Certificate 99 610 640 := (.reject ⟨194, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked63 : Certificate.checkMask projection candidates clauses 25031434450575590210541750288 9903520314283042199192994816 cert63 = true := by
+private theorem checked63 : Certificate.checkMask projection candidates clauses 25031434450575590210541750288 9903520314283042199192994816 cert63 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 75; `checked75` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert75 : Certificate 99 610 640 := (.reject ⟨19, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked75 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 19349901275244396204262407 cert75 = true := by
+private theorem checked75 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 19349901275244396204262407 cert75 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 84; `checked84` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert84 : Certificate 99 610 640 := (.reject ⟨571, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked84 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 160956385989287087888213738535 cert84 = true := by
+private theorem checked84 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 160956385989287087888213738535 cert84 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 86; `checked86` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert86 : Certificate 99 610 640 := (.reject ⟨55, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked86 : Certificate.checkMask projection candidates clauses 193391284515753790466467858448 2500060960758412976003744807 cert86 = true := by
+private theorem checked86 : Certificate.checkMask projection candidates clauses 193391284515753790466467858448 2500060960758412976003744807 cert86 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 88; `checked88` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert88 : Certificate 99 610 640 := (.reject ⟨619, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked88 : Certificate.checkMask projection candidates clauses 193391284515753790741345765392 319412711017815763075301639207 cert88 = true := by
+private theorem checked88 : Certificate.checkMask projection candidates clauses 193391284515753790741345765392 319412711017815763075301639207 cert88 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 121; `checked121` gives its partial assignment as masks of
+/-- The coverage subtree at node 116; `checked116` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert121 : Certificate 99 610 640 := (.split ⟨78, of_decide_eq_true rfl⟩
+noncomputable def cert116 : Certificate 99 610 640 := (.split ⟨68, of_decide_eq_true rfl⟩
+(.split ⟨16, of_decide_eq_true rfl⟩
+(.split ⟨64, of_decide_eq_true rfl⟩
+(.split ⟨3, of_decide_eq_true rfl⟩
+(.split ⟨42, of_decide_eq_true rfl⟩
+(.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
 (.split ⟨89, of_decide_eq_true rfl⟩
 (.reject ⟨384, of_decide_eq_true rfl⟩)
@@ -576,15 +529,7 @@ noncomputable def cert121 : Certificate 99 610 640 := (.split ⟨78, of_decide_e
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨259, of_decide_eq_true rfl⟩))
 (.reject ⟨428, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked121 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288012030650857691934439343 cert121 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 122; `checked122` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert122 : Certificate 99 610 640 := (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
@@ -612,61 +557,11 @@ noncomputable def cert122 : Certificate 99 610 640 := (.split ⟨30, of_decide_e
 (.reject ⟨93, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨383, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked122 : Certificate.checkMask projection candidates clauses 510303934572811145513568077840 83288012030650853293887928239 cert122 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 120; `checked120` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert120 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert121 cert122
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked120 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288012030650853293887928239 cert120 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83288012030650853293887928239 510303934572811145513568077840 83288012030650857691934439343 ⟨42, of_decide_eq_true rfl⟩ cert121 cert122 (by decide +kernel) checked121 checked122
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 123; `checked123` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert123 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked123 : Certificate.checkMask projection candidates clauses 510303934572811141115521566744 83288012030650853293887928231 cert123 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 119; `checked119` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert119 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert120 cert123
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked119 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288012030650853293887928231 cert119 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83288012030650853293887928231 510303934572811141115521566744 83288012030650853293887928239 ⟨3, of_decide_eq_true rfl⟩ cert120 cert123 (by decide +kernel) checked120 checked123
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 124; `checked124` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert124 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked124 : Certificate.checkMask projection candidates clauses 510303934591257885189231118352 83288012012204109220178376615 cert124 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 118; `checked118` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert118 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert119 cert124
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked118 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288012012204109220178376615 cert118 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83288012012204109220178376615 510303934591257885189231118352 83288012030650853293887928231 ⟨64, of_decide_eq_true rfl⟩ cert119 cert124 (by decide +kernel) checked119 checked124
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 126; `checked126` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert126 : Certificate 99 610 640 := (.split ⟨78, of_decide_eq_true rfl⟩
+(.reject ⟨171, of_decide_eq_true rfl⟩)))
+(.reject ⟨14, of_decide_eq_true rfl⟩))
+(.reject ⟨321, of_decide_eq_true rfl⟩))
+(.split ⟨42, of_decide_eq_true rfl⟩
+(.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
 (.split ⟨89, of_decide_eq_true rfl⟩
 (.reject ⟨384, of_decide_eq_true rfl⟩)
@@ -711,15 +606,7 @@ noncomputable def cert126 : Certificate 99 610 640 := (.split ⟨78, of_decide_e
 (.reject ⟨429, of_decide_eq_true rfl⟩))
 (.reject ⟨259, of_decide_eq_true rfl⟩))
 (.reject ⟨428, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked126 : Certificate.checkMask projection candidates clauses 510303934572811141115521632272 83288012012204113618224822183 cert126 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 127; `checked127` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert127 : Certificate 99 610 640 := (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
@@ -747,61 +634,20 @@ noncomputable def cert127 : Certificate 99 610 640 := (.split ⟨30, of_decide_e
 (.reject ⟨93, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨383, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
+(.reject ⟨171, of_decide_eq_true rfl⟩))))
+(.reject ⟨331, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked127 : Certificate.checkMask projection candidates clauses 510303934572811145513568143376 83288012012204109220178311079 cert127 = true := by
+private theorem checked116 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288011717056204040825485223 cert116 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 125; `checked125` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert125 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert126 cert127
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked125 : Certificate.checkMask projection candidates clauses 510303934572811141115521632272 83288012012204109220178311079 cert125 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521632272 83288012012204109220178311079 510303934572811145513568143376 83288012012204113618224822183 ⟨42, of_decide_eq_true rfl⟩ cert126 cert127 (by decide +kernel) checked126 checked127
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 117; `checked117` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert117 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert118 cert125
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked117 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288012012204109220178311079 cert117 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83288012012204109220178311079 510303934572811141115521632272 83288012012204109220178376615 ⟨16, of_decide_eq_true rfl⟩ cert118 cert125 (by decide +kernel) checked118 checked125
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 128; `checked128` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert128 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked128 : Certificate.checkMask projection candidates clauses 510303934867959046294874392592 83288011717056204040825485223 cert128 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 116; `checked116` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert116 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert117 cert128
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked116 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83288011717056204040825485223 cert116 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83288011717056204040825485223 510303934867959046294874392592 83288012012204109220178311079 ⟨68, of_decide_eq_true rfl⟩ cert117 cert128 (by decide +kernel) checked117 checked128
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 132; `checked132` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert132 : Certificate 99 610 640 := (.reject ⟨381, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked132 : Certificate.checkMask projection candidates clauses 510304085688538592944168405008 83287860601328756611299030951 cert132 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 134; `checked134` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert134 : Certificate 99 610 640 := (.split ⟨16, of_decide_eq_true rfl⟩
+noncomputable def cert117 : Certificate 99 610 640 := (.split ⟨17, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨42, of_decide_eq_true rfl⟩
+(.reject ⟨381, of_decide_eq_true rfl⟩)
+(.split ⟨78, of_decide_eq_true rfl⟩
+(.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨64, of_decide_eq_true rfl⟩
 (.split ⟨3, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
@@ -864,87 +710,23 @@ noncomputable def cert134 : Certificate 99 610 640 := (.split ⟨16, of_decide_e
 (.accept ⟨170, of_decide_eq_true rfl⟩)
 (.accept ⟨173, of_decide_eq_true rfl⟩))
 (.reject ⟨332, of_decide_eq_true rfl⟩))))))
+(.reject ⟨383, of_decide_eq_true rfl⟩)))
+(.reject ⟨170, of_decide_eq_true rfl⟩))
+(.reject ⟨94, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked134 : Certificate.checkMask projection candidates clauses 510304085688538597342214916112 83288162832783655870546196391 cert134 = true := by
+private theorem checked117 : Certificate.checkMask projection candidates clauses 510304085688538592944168405008 83287860601328752212178646951 cert117 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 135; `checked135` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert135 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked135 : Certificate.checkMask projection candidates clauses 510304387919993500999508592656 83287860601328752213252519847 cert135 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 133; `checked133` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert133 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert134 cert135
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked133 : Certificate.checkMask projection candidates clauses 510304085688538597342214916112 83287860601328752213252519847 cert133 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688538597342214916112 83287860601328752213252519847 510304387919993500999508592656 83288162832783655870546196391 ⟨78, of_decide_eq_true rfl⟩ cert134 cert135 (by decide +kernel) checked134 checked135
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 131; `checked131` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert131 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert132 cert133
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked131 : Certificate.checkMask projection candidates clauses 510304085688538592944168405008 83287860601328752213252519847 cert131 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688538592944168405008 83287860601328752213252519847 510304085688538597342214916112 83287860601328756611299030951 ⟨42, of_decide_eq_true rfl⟩ cert132 cert133 (by decide +kernel) checked132 checked133
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 136; `checked136` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert136 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked136 : Certificate.checkMask projection candidates clauses 510304085688538592945242146832 83287860601328752212178778023 cert136 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 130; `checked130` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert130 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert131 cert136
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked130 : Certificate.checkMask projection candidates clauses 510304085688538592944168405008 83287860601328752212178778023 cert130 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688538592944168405008 83287860601328752212178778023 510304085688538592945242146832 83287860601328752213252519847 ⟨30, of_decide_eq_true rfl⟩ cert131 cert136 (by decide +kernel) checked131 checked136
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 137; `checked137` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert137 : Certificate 99 610 640 := (.reject ⟨94, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked137 : Certificate.checkMask projection candidates clauses 510304085688538592944168536080 83287860601328752212178646951 cert137 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 129; `checked129` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert129 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert130 cert137
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked129 : Certificate.checkMask projection candidates clauses 510304085688538592944168405008 83287860601328752212178646951 cert129 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688538592944168405008 83287860601328752212178646951 510304085688538592944168536080 83287860601328752212178778023 ⟨17, of_decide_eq_true rfl⟩ cert130 cert137 (by decide +kernel) checked130 checked137
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 115; `checked115` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert115 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert116 cert129
+noncomputable def cert115 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert116 cert117
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked115 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287860601328752212178646951 cert115 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287860601328752212178646951 510304085688538592944168405008 83288011717056204040825485223 ⟨77, of_decide_eq_true rfl⟩ cert116 cert129 (by decide +kernel) checked116 checked129
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 138; `checked138` gives its partial assignment as masks of
+private theorem checked115 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287860601328752212178646951 cert115 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287860601328752212178646951 510304085688538592944168405008 83288011717056204040825485223 ⟨77, of_decide_eq_true rfl⟩ cert116 cert117 (by decide +kernel) checked116 checked117
+/-- The coverage subtree at node 118; `checked118` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert138 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+noncomputable def cert118 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨17, of_decide_eq_true rfl⟩
@@ -967,103 +749,66 @@ noncomputable def cert138 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.reject ⟨58, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked138 : Certificate.checkMask projection candidates clauses 510304010130674867029844985872 83287785043465026297855227815 cert138 = true := by
+private theorem checked118 : Certificate.checkMask projection candidates clauses 510304010130674867029844985872 83287785043465026297855227815 cert118 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 114; `checked114` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert114 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert115 cert138
+noncomputable def cert114 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert115 cert118
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked114 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043465026297855227815 cert114 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043465026297855227815 510304010130674867029844985872 83287860601328752212178646951 ⟨76, of_decide_eq_true rfl⟩ cert115 cert138 (by decide +kernel) checked115 checked138
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 139; `checked139` gives its partial assignment as masks of
+private theorem checked114 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043465026297855227815 cert114 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043465026297855227815 510304010130674867029844985872 83287860601328752212178646951 ⟨76, of_decide_eq_true rfl⟩ cert115 cert118 (by decide +kernel) checked115 checked118
+/-- The coverage subtree at node 119; `checked119` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert139 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
+noncomputable def cert119 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked139 : Certificate.checkMask projection candidates clauses 510303934572811141115790002192 83287785043465026297586792359 cert139 = true := by
+private theorem checked119 : Certificate.checkMask projection candidates clauses 510303934572811141115790002192 83287785043465026297586792359 cert119 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 113; `checked113` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert113 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert114 cert139
+noncomputable def cert113 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert114 cert119
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked113 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043465026297586792359 cert113 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043465026297586792359 510303934572811141115790002192 83287785043465026297855227815 ⟨28, of_decide_eq_true rfl⟩ cert114 cert139 (by decide +kernel) checked114 checked139
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 140; `checked140` gives its partial assignment as masks of
+private theorem checked113 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043465026297586792359 cert113 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043465026297586792359 510303934572811141115790002192 83287785043465026297855227815 ⟨28, of_decide_eq_true rfl⟩ cert114 cert119 (by decide +kernel) checked114 checked119
+/-- The coverage subtree at node 120; `checked120` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert140 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
+noncomputable def cert120 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked140 : Certificate.checkMask projection candidates clauses 510303934572811141115521828880 83287785043465026297586530215 cert140 = true := by
+private theorem checked120 : Certificate.checkMask projection candidates clauses 510303934572811141115521828880 83287785043465026297586530215 cert120 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 112; `checked112` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert112 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert113 cert140
+noncomputable def cert112 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert113 cert120
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked112 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043465026297586530215 cert112 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043465026297586530215 510303934572811141115521828880 83287785043465026297586792359 ⟨18, of_decide_eq_true rfl⟩ cert113 cert140 (by decide +kernel) checked113 checked140
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 141; `checked141` gives its partial assignment as masks of
+private theorem checked112 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043465026297586530215 cert112 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043465026297586530215 510303934572811141115521828880 83287785043465026297586792359 ⟨18, of_decide_eq_true rfl⟩ cert113 cert120 (by decide +kernel) checked113 checked120
+/-- The coverage subtree at node 121; `checked121` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert141 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
+noncomputable def cert121 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked141 : Certificate.checkMask projection candidates clauses 510303934572811176299893655568 83287785043464991113214441383 cert141 = true := by
+private theorem checked121 : Certificate.checkMask projection candidates clauses 510303934572811176299893655568 83287785043464991113214441383 cert121 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 111; `checked111` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert111 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert112 cert141
+noncomputable def cert111 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert112 cert121
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked111 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043464991113214441383 cert111 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043464991113214441383 510303934572811176299893655568 83287785043465026297586530215 ⟨45, of_decide_eq_true rfl⟩ cert112 cert141 (by decide +kernel) checked112 checked141
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 143; `checked143` gives its partial assignment as masks of
+private theorem checked111 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043464991113214441383 cert111 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043464991113214441383 510303934572811176299893655568 83287785043465026297586530215 ⟨45, of_decide_eq_true rfl⟩ cert112 cert121 (by decide +kernel) checked112 checked121
+/-- The coverage subtree at node 122; `checked122` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert143 : Certificate 99 610 640 := (.reject ⟨187, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked143 : Certificate.checkMask projection candidates clauses 510303934572811141132701435920 83287785338612896275387398055 cert143 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 145; `checked145` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert145 : Certificate 99 610 640 := (.reject ⟨188, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked145 : Certificate.checkMask projection candidates clauses 510303934867959046312054261776 83287860601328717010357991335 cert145 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 147; `checked147` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert147 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked147 : Certificate.checkMask projection candidates clauses 510304010425822772226377680912 83287936159192442924681410471 cert147 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 148; `checked148` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert148 : Certificate 99 610 640 := (.split ⟨17, of_decide_eq_true rfl⟩
+noncomputable def cert122 : Certificate 99 610 640 := (.split ⟨68, of_decide_eq_true rfl⟩
+(.reject ⟨187, of_decide_eq_true rfl⟩)
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.reject ⟨188, of_decide_eq_true rfl⟩)
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.reject ⟨331, of_decide_eq_true rfl⟩)
+(.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨21, of_decide_eq_true rfl⟩
 (.reject ⟨378, of_decide_eq_true rfl⟩)
@@ -1125,142 +870,99 @@ noncomputable def cert148 : Certificate 99 610 640 := (.split ⟨17, of_decide_e
 (.reject ⟨421, of_decide_eq_true rfl⟩)))
 (.reject ⟨379, of_decide_eq_true rfl⟩)))
 (.reject ⟨170, of_decide_eq_true rfl⟩))
-(.reject ⟨94, of_decide_eq_true rfl⟩))
+(.reject ⟨94, of_decide_eq_true rfl⟩)))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked148 : Certificate.checkMask projection candidates clauses 510304161541550224055024519184 83287785043464991096034572199 cert148 = true := by
+private theorem checked122 : Certificate.checkMask projection candidates clauses 510303934572811141132701435920 83287785043464991096034572199 cert122 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 146; `checked146` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert146 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert147 cert148
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked146 : Certificate.checkMask projection candidates clauses 510304010425822772226377680912 83287785043464991096034572199 cert146 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304010425822772226377680912 83287785043464991096034572199 510304161541550224055024519184 83287936159192442924681410471 ⟨77, of_decide_eq_true rfl⟩ cert147 cert148 (by decide +kernel) checked147 checked148
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 144; `checked144` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert144 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert145 cert146
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked144 : Certificate.checkMask projection candidates clauses 510303934867959046312054261776 83287785043464991096034572199 cert144 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934867959046312054261776 83287785043464991096034572199 510304010425822772226377680912 83287860601328717010357991335 ⟨76, of_decide_eq_true rfl⟩ cert145 cert146 (by decide +kernel) checked145 checked146
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 142; `checked142` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert142 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert143 cert144
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked142 : Certificate.checkMask projection candidates clauses 510303934572811141132701435920 83287785043464991096034572199 cert142 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141132701435920 83287785043464991096034572199 510303934867959046312054261776 83287785338612896275387398055 ⟨68, of_decide_eq_true rfl⟩ cert143 cert144 (by decide +kernel) checked143 checked144
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 110; `checked110` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert110 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert111 cert142
+noncomputable def cert110 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert111 cert122
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked110 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043464991096034572199 cert110 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043464991096034572199 510303934572811141132701435920 83287785043464991113214441383 ⟨34, of_decide_eq_true rfl⟩ cert111 cert142 (by decide +kernel) checked111 checked142
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 149; `checked149` gives its partial assignment as masks of
+private theorem checked110 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 83287785043464991096034572199 cert110 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 83287785043464991096034572199 510303934572811141132701435920 83287785043464991113214441383 ⟨34, of_decide_eq_true rfl⟩ cert111 cert122 (by decide +kernel) checked111 checked122
+/-- The coverage subtree at node 123; `checked123` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert149 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
+noncomputable def cert123 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked149 : Certificate.checkMask projection candidates clauses 511541874612096521390420690960 82049845004179610821135447975 cert149 = true := by
+private theorem checked123 : Certificate.checkMask projection candidates clauses 511541874612096521390420690960 82049845004179610821135447975 cert123 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 109; `checked109` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert109 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert110 cert149
+noncomputable def cert109 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert110 cert123
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked109 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 82049845004179610821135447975 cert109 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 82049845004179610821135447975 511541874612096521390420690960 83287785043464991096034572199 ⟨90, of_decide_eq_true rfl⟩ cert110 cert149 (by decide +kernel) checked110 checked149
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 150; `checked150` gives its partial assignment as masks of
+private theorem checked109 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 82049845004179610821135447975 cert109 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 82049845004179610821135447975 511541874612096521390420690960 83287785043464991096034572199 ⟨90, of_decide_eq_true rfl⟩ cert110 cert123 (by decide +kernel) checked110 checked123
+/-- The coverage subtree at node 124; `checked124` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert150 : Certificate 99 610 640 := (.reject ⟨287, of_decide_eq_true rfl⟩)
+noncomputable def cert124 : Certificate 99 610 640 := (.reject ⟨287, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked150 : Certificate.checkMask projection candidates clauses 510613419582632486184246347792 81740359994358265752410666919 cert150 = true := by
+private theorem checked124 : Certificate.checkMask projection candidates clauses 510613419582632486184246347792 81740359994358265752410666919 cert124 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 108; `checked108` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert108 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert109 cert150
+noncomputable def cert108 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert109 cert124
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked108 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 81740359994358265752410666919 cert108 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 81740359994358265752410666919 510613419582632486184246347792 82049845004179610821135447975 ⟨88, of_decide_eq_true rfl⟩ cert109 cert150 (by decide +kernel) checked109 checked150
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 151; `checked151` gives its partial assignment as masks of
+private theorem checked108 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 81740359994358265752410666919 cert108 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 81740359994358265752410666919 510613419582632486184246347792 82049845004179610821135447975 ⟨88, of_decide_eq_true rfl⟩ cert109 cert124 (by decide +kernel) checked109 checked124
+/-- The coverage subtree at node 125; `checked125` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert151 : Certificate 99 610 640 := (.reject ⟨167, of_decide_eq_true rfl⟩)
+noncomputable def cert125 : Certificate 99 610 640 := (.reject ⟨167, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked151 : Certificate.checkMask projection candidates clauses 510303934572811141116058437648 81740359994358265751873796007 cert151 = true := by
+private theorem checked125 : Certificate.checkMask projection candidates clauses 510303934572811141116058437648 81740359994358265751873796007 cert125 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 107; `checked107` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert107 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert108 cert151
+noncomputable def cert107 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert108 cert125
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked107 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 81740359994358265751873796007 cert107 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 81740359994358265751873796007 510303934572811141116058437648 81740359994358265752410666919 ⟨29, of_decide_eq_true rfl⟩ cert108 cert151 (by decide +kernel) checked108 checked151
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 159; `checked159` gives its partial assignment as masks of
+private theorem checked107 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 81740359994358265751873796007 cert107 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 81740359994358265751873796007 510303934572811141116058437648 81740359994358265752410666919 ⟨29, of_decide_eq_true rfl⟩ cert108 cert125 (by decide +kernel) checked108 checked125
+/-- The coverage subtree at node 133; `checked133` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert159 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
+noncomputable def cert133 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked159 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 3750137537943146097250219951 cert159 = true := by
+private theorem checked133 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 3750137537943146097250219951 cert133 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 161; `checked161` gives its partial assignment as masks of
+/-- The coverage subtree at node 135; `checked135` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert161 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
+noncomputable def cert135 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked161 : Certificate.checkMask projection candidates clauses 590770037126360858983964641296 2821682508479110891075876783 cert161 = true := by
+private theorem checked135 : Certificate.checkMask projection candidates clauses 590770037126360858983964641296 2821682508479110891075876783 cert135 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 163; `checked163` gives its partial assignment as masks of
+/-- The coverage subtree at node 137; `checked137` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert163 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
+noncomputable def cert137 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked163 : Certificate.checkMask projection candidates clauses 591079522136182204052689422352 2512197498657766372106909615 cert163 = true := by
+private theorem checked137 : Certificate.checkMask projection candidates clauses 591079522136182204052689422352 2512197498657766372106909615 cert137 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 165; `checked165` gives its partial assignment as masks of
+/-- The coverage subtree at node 139; `checked139` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert165 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
+noncomputable def cert139 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked165 : Certificate.checkMask projection candidates clauses 591079522136182204602445236240 3131167518300455959800657839 cert165 = true := by
+private theorem checked139 : Certificate.checkMask projection candidates clauses 591079522136182204602445236240 3131167518300455959800657839 cert139 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 174; `checked174` gives its partial assignment as masks of
+/-- The coverage subtree at node 140; `checked140` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert174 : Certificate 99 610 640 := (.split ⟨78, of_decide_eq_true rfl⟩
+noncomputable def cert140 : Certificate 99 610 640 := (.split ⟨34, of_decide_eq_true rfl⟩
+(.split ⟨45, of_decide_eq_true rfl⟩
+(.split ⟨18, of_decide_eq_true rfl⟩
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.split ⟨68, of_decide_eq_true rfl⟩
+(.split ⟨42, of_decide_eq_true rfl⟩
+(.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
 (.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -1305,15 +1007,7 @@ noncomputable def cert174 : Certificate 99 610 640 := (.split ⟨78, of_decide_e
 (.accept ⟨132, of_decide_eq_true rfl⟩)))))
 (.reject ⟨93, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked174 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512424467396888344541345711 cert174 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 175; `checked175` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert175 : Certificate 99 610 640 := (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨29, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
@@ -1343,43 +1037,9 @@ noncomputable def cert175 : Certificate 99 610 640 := (.split ⟨30, of_decide_e
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨383, of_decide_eq_true rfl⟩))
 (.reject ⟨166, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked175 : Certificate.checkMask projection candidates clauses 591698492155824899137941309456 2512424467396883946494834607 cert175 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 173; `checked173` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert173 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert174 cert175
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked173 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512424467396883946494834607 cert173 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512424467396883946494834607 591698492155824899137941309456 2512424467396888344541345711 ⟨42, of_decide_eq_true rfl⟩ cert174 cert175 (by decide +kernel) checked174 checked175
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 176; `checked176` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert176 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked176 : Certificate.checkMask projection candidates clauses 591698492450972799919247624208 2512424172248978767142008751 cert176 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 172; `checked172` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert172 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert173 cert176
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked172 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512424172248978767142008751 cert172 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512424172248978767142008751 591698492450972799919247624208 2512424467396883946494834607 ⟨68, of_decide_eq_true rfl⟩ cert173 cert176 (by decide +kernel) checked173 checked176
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 177; `checked177` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert177 : Certificate 99 610 640 := (.split ⟨17, of_decide_eq_true rfl⟩
+(.reject ⟨171, of_decide_eq_true rfl⟩)))
+(.reject ⟨331, of_decide_eq_true rfl⟩))
+(.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨29, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
@@ -1417,25 +1077,8 @@ noncomputable def cert177 : Certificate 99 610 640 := (.split ⟨17, of_decide_e
 (.reject ⟨383, of_decide_eq_true rfl⟩)))
 (.reject ⟨166, of_decide_eq_true rfl⟩))
 (.reject ⟨170, of_decide_eq_true rfl⟩))
-(.reject ⟨94, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked177 : Certificate.checkMask projection candidates clauses 591698643271552346568541636624 2512273056521526938495170479 cert177 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 171; `checked171` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert171 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert172 cert177
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked171 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512273056521526938495170479 cert171 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512273056521526938495170479 591698643271552346568541636624 2512424172248978767142008751 ⟨77, of_decide_eq_true rfl⟩ cert172 cert177 (by decide +kernel) checked172 checked177
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 178; `checked178` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert178 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨94, of_decide_eq_true rfl⟩)))
+(.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨17, of_decide_eq_true rfl⟩
@@ -1455,79 +1098,11 @@ noncomputable def cert178 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.reject ⟨166, of_decide_eq_true rfl⟩))
 (.reject ⟨170, of_decide_eq_true rfl⟩))
 (.reject ⟨94, of_decide_eq_true rfl⟩)))
-(.reject ⟨58, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked178 : Certificate.checkMask projection candidates clauses 591698567713688620654218217488 2512197498657801024171751343 cert178 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 170; `checked170` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert170 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert171 cert178
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked170 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512197498657801024171751343 cert170 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512197498657801024171751343 591698567713688620654218217488 2512273056521526938495170479 ⟨76, of_decide_eq_true rfl⟩ cert171 cert178 (by decide +kernel) checked171 checked178
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 179; `checked179` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert179 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked179 : Certificate.checkMask projection candidates clauses 591698492155824894740163233808 2512197498657801023903315887 cert179 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 169; `checked169` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert169 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert170 cert179
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked169 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512197498657801023903315887 cert169 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512197498657801023903315887 591698492155824894740163233808 2512197498657801024171751343 ⟨28, of_decide_eq_true rfl⟩ cert170 cert179 (by decide +kernel) checked170 checked179
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 180; `checked180` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert180 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked180 : Certificate.checkMask projection candidates clauses 591698492155824894739895060496 2512197498657801023903053743 cert180 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 168; `checked168` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert168 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert169 cert180
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked168 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512197498657801023903053743 cert168 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512197498657801023903053743 591698492155824894739895060496 2512197498657801023903315887 ⟨18, of_decide_eq_true rfl⟩ cert169 cert180 (by decide +kernel) checked169 checked180
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 181; `checked181` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert181 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked181 : Certificate.checkMask projection candidates clauses 591698492155824929924266887184 2512197498657765839530964911 cert181 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 167; `checked167` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert167 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert168 cert181
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked167 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512197498657765839530964911 cert167 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512197498657765839530964911 591698492155824929924266887184 2512197498657801023903053743 ⟨45, of_decide_eq_true rfl⟩ cert168 cert181 (by decide +kernel) checked168 checked181
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 182; `checked182` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert182 : Certificate 99 610 640 := (.split ⟨68, of_decide_eq_true rfl⟩
+(.reject ⟨58, of_decide_eq_true rfl⟩)))
+(.reject ⟨164, of_decide_eq_true rfl⟩))
+(.reject ⟨97, of_decide_eq_true rfl⟩))
+(.reject ⟨62, of_decide_eq_true rfl⟩))
+(.split ⟨68, of_decide_eq_true rfl⟩
 (.reject ⟨187, of_decide_eq_true rfl⟩)
 (.split ⟨76, of_decide_eq_true rfl⟩
 (.reject ⟨188, of_decide_eq_true rfl⟩)
@@ -1569,232 +1144,181 @@ noncomputable def cert182 : Certificate 99 610 640 := (.split ⟨68, of_decide_e
 (.reject ⟨379, of_decide_eq_true rfl⟩)))
 (.reject ⟨166, of_decide_eq_true rfl⟩))
 (.reject ⟨170, of_decide_eq_true rfl⟩))
-(.reject ⟨94, of_decide_eq_true rfl⟩)))))
+(.reject ⟨94, of_decide_eq_true rfl⟩))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked182 : Certificate.checkMask projection candidates clauses 591698492155824894757074667536 2512197498657765822351095727 cert182 = true := by
+private theorem checked140 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512197498657765822351095727 cert140 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 166; `checked166` gives its partial assignment as masks of
+/-- The coverage subtree at node 138; `checked138` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert166 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert167 cert182
+noncomputable def cert138 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert139 cert140
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked166 : Certificate.checkMask projection candidates clauses 591698492155824894739894798352 2512197498657765822351095727 cert166 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739894798352 2512197498657765822351095727 591698492155824894757074667536 2512197498657765839530964911 ⟨34, of_decide_eq_true rfl⟩ cert167 cert182 (by decide +kernel) checked167 checked182
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 164; `checked164` gives its partial assignment as masks of
+private theorem checked138 : Certificate.checkMask projection candidates clauses 591079522136182204602445236240 2512197498657765822351095727 cert138 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 591079522136182204602445236240 2512197498657765822351095727 591698492155824894739894798352 3131167518300455959800657839 ⟨89, of_decide_eq_true rfl⟩ cert139 cert140 (by decide +kernel) checked139 checked140
+/-- The coverage subtree at node 136; `checked136` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert164 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert165 cert166
+noncomputable def cert136 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert137 cert138
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked164 : Certificate.checkMask projection candidates clauses 591079522136182204602445236240 2512197498657765822351095727 cert164 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591079522136182204602445236240 2512197498657765822351095727 591698492155824894739894798352 3131167518300455959800657839 ⟨89, of_decide_eq_true rfl⟩ cert165 cert166 (by decide +kernel) checked165 checked166
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 162; `checked162` gives its partial assignment as masks of
+private theorem checked136 : Certificate.checkMask projection candidates clauses 591079522136182204052689422352 2512197498657765822351095727 cert136 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 591079522136182204052689422352 2512197498657765822351095727 591079522136182204602445236240 2512197498657766372106909615 ⟨39, of_decide_eq_true rfl⟩ cert137 cert138 (by decide +kernel) checked137 checked138
+/-- The coverage subtree at node 134; `checked134` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert162 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert163 cert164
+noncomputable def cert134 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert135 cert136
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked162 : Certificate.checkMask projection candidates clauses 591079522136182204052689422352 2512197498657765822351095727 cert162 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591079522136182204052689422352 2512197498657765822351095727 591079522136182204602445236240 2512197498657766372106909615 ⟨39, of_decide_eq_true rfl⟩ cert163 cert164 (by decide +kernel) checked163 checked164
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 160; `checked160` gives its partial assignment as masks of
+private theorem checked134 : Certificate.checkMask projection candidates clauses 590770037126360858983964641296 2512197498657765822351095727 cert134 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 590770037126360858983964641296 2512197498657765822351095727 591079522136182204052689422352 2821682508479110891075876783 ⟨88, of_decide_eq_true rfl⟩ cert135 cert136 (by decide +kernel) checked135 checked136
+/-- The coverage subtree at node 132; `checked132` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert160 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert161 cert162
+noncomputable def cert132 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert133 cert134
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked160 : Certificate.checkMask projection candidates clauses 590770037126360858983964641296 2512197498657765822351095727 cert160 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 590770037126360858983964641296 2512197498657765822351095727 591079522136182204052689422352 2821682508479110891075876783 ⟨88, of_decide_eq_true rfl⟩ cert161 cert162 (by decide +kernel) checked161 checked162
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 158; `checked158` gives its partial assignment as masks of
+private theorem checked132 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197498657765822351095727 cert132 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197498657765822351095727 590770037126360858983964641296 3750137537943146097250219951 ⟨90, of_decide_eq_true rfl⟩ cert133 cert134 (by decide +kernel) checked133 checked134
+/-- The coverage subtree at node 141; `checked141` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert158 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert159 cert160
+noncomputable def cert141 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked158 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197498657765822351095727 cert158 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197498657765822351095727 590770037126360858983964641296 3750137537943146097250219951 ⟨90, of_decide_eq_true rfl⟩ cert159 cert160 (by decide +kernel) checked159 checked160
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 183; `checked183` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert183 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked183 : Certificate.checkMask projection candidates clauses 589532097087075478709065517080 2512197498657765822351095719 cert183 = true := by
+private theorem checked141 : Certificate.checkMask projection candidates clauses 589532097087075478709065517080 2512197498657765822351095719 cert141 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 157; `checked157` gives its partial assignment as masks of
+/-- The coverage subtree at node 131; `checked131` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert157 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert158 cert183
+noncomputable def cert131 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert132 cert141
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked157 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197498657765822351095719 cert157 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197498657765822351095719 589532097087075478709065517080 2512197498657765822351095727 ⟨3, of_decide_eq_true rfl⟩ cert158 cert183 (by decide +kernel) checked158 checked183
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 184; `checked184` gives its partial assignment as masks of
+private theorem checked131 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197498657765822351095719 cert131 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197498657765822351095719 589532097087075478709065517080 2512197498657765822351095727 ⟨3, of_decide_eq_true rfl⟩ cert132 cert141 (by decide +kernel) checked132 checked141
+/-- The coverage subtree at node 142; `checked142` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert184 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
+noncomputable def cert142 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked184 : Certificate.checkMask projection candidates clauses 589532097105522222782775068688 2512197480211021748641544103 cert184 = true := by
+private theorem checked142 : Certificate.checkMask projection candidates clauses 589532097105522222782775068688 2512197480211021748641544103 cert142 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 156; `checked156` gives its partial assignment as masks of
+/-- The coverage subtree at node 130; `checked130` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert156 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert157 cert184
+noncomputable def cert130 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert131 cert142
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked156 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480211021748641544103 cert156 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480211021748641544103 589532097105522222782775068688 2512197498657765822351095719 ⟨64, of_decide_eq_true rfl⟩ cert157 cert184 (by decide +kernel) checked157 checked184
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 185; `checked185` gives its partial assignment as masks of
+private theorem checked130 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480211021748641544103 cert130 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480211021748641544103 589532097105522222782775068688 2512197498657765822351095719 ⟨64, of_decide_eq_true rfl⟩ cert131 cert142 (by decide +kernel) checked131 checked142
+/-- The coverage subtree at node 143; `checked143` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert185 : Certificate 99 610 640 := (.reject ⟨259, of_decide_eq_true rfl⟩)
+noncomputable def cert143 : Certificate 99 610 640 := (.reject ⟨259, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked185 : Certificate.checkMask projection candidates clauses 589532097087084485908320258064 2512197480202014549386803111 cert185 = true := by
+private theorem checked143 : Certificate.checkMask projection candidates clauses 589532097087084485908320258064 2512197480202014549386803111 cert143 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 155; `checked155` gives its partial assignment as masks of
+/-- The coverage subtree at node 129; `checked129` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert155 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert156 cert185
+noncomputable def cert129 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert130 cert143
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked155 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480202014549386803111 cert155 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480202014549386803111 589532097087084485908320258064 2512197480211021748641544103 ⟨53, of_decide_eq_true rfl⟩ cert156 cert185 (by decide +kernel) checked156 checked185
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 186; `checked186` gives its partial assignment as masks of
+private theorem checked129 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480202014549386803111 cert129 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480202014549386803111 589532097087084485908320258064 2512197480211021748641544103 ⟨53, of_decide_eq_true rfl⟩ cert130 cert143 (by decide +kernel) checked130 checked143
+/-- The coverage subtree at node 144; `checked144` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert186 : Certificate 99 610 640 := (.reject ⟨268, of_decide_eq_true rfl⟩)
+noncomputable def cert144 : Certificate 99 610 640 := (.reject ⟨268, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked186 : Certificate.checkMask projection candidates clauses 589532097087147536303103445008 2512197480129956955348875175 cert186 = true := by
+private theorem checked144 : Certificate.checkMask projection candidates clauses 589532097087147536303103445008 2512197480129956955348875175 cert144 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 154; `checked154` gives its partial assignment as masks of
+/-- The coverage subtree at node 128; `checked128` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert154 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert155 cert186
+noncomputable def cert128 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert129 cert144
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked154 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480129956955348875175 cert154 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480129956955348875175 589532097087147536303103445008 2512197480202014549386803111 ⟨56, of_decide_eq_true rfl⟩ cert155 cert186 (by decide +kernel) checked155 checked186
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 187; `checked187` gives its partial assignment as masks of
+private theorem checked128 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480129956955348875175 cert128 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480129956955348875175 589532097087147536303103445008 2512197480202014549386803111 ⟨56, of_decide_eq_true rfl⟩ cert129 cert144 (by decide +kernel) checked129 checked144
+/-- The coverage subtree at node 145; `checked145` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert187 : Certificate 99 610 640 := (.reject ⟨264, of_decide_eq_true rfl⟩)
+noncomputable def cert145 : Certificate 99 610 640 := (.reject ⟨264, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked187 : Certificate.checkMask projection candidates clauses 589532097087111507506084481040 2512197480093928158329911207 cert187 = true := by
+private theorem checked145 : Certificate.checkMask projection candidates clauses 589532097087111507506084481040 2512197480093928158329911207 cert145 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 153; `checked153` gives its partial assignment as masks of
+/-- The coverage subtree at node 127; `checked127` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert153 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert154 cert187
+noncomputable def cert127 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert128 cert145
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked153 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480093928158329911207 cert153 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480093928158329911207 589532097087111507506084481040 2512197480129956955348875175 ⟨55, of_decide_eq_true rfl⟩ cert154 cert187 (by decide +kernel) checked154 checked187
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 188; `checked188` gives its partial assignment as masks of
+private theorem checked127 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480093928158329911207 cert127 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480093928158329911207 589532097087111507506084481040 2512197480129956955348875175 ⟨55, of_decide_eq_true rfl⟩ cert128 cert145 (by decide +kernel) checked128 checked145
+/-- The coverage subtree at node 146; `checked146` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert188 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
+noncomputable def cert146 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked188 : Certificate.checkMask projection candidates clauses 589532097087075478709065582608 2512197480093928158329845671 cert188 = true := by
+private theorem checked146 : Certificate.checkMask projection candidates clauses 589532097087075478709065582608 2512197480093928158329845671 cert146 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 152; `checked152` gives its partial assignment as masks of
+/-- The coverage subtree at node 126; `checked126` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert152 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert153 cert188
+noncomputable def cert126 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert127 cert146
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked152 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480093928158329845671 cert152 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480093928158329845671 589532097087075478709065582608 2512197480093928158329911207 ⟨16, of_decide_eq_true rfl⟩ cert153 cert188 (by decide +kernel) checked153 checked188
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked126 : Certificate.checkMask projection candidates clauses 589532097087075478709065517072 2512197480093928158329845671 cert126 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709065517072 2512197480093928158329845671 589532097087075478709065582608 2512197480093928158329911207 ⟨16, of_decide_eq_true rfl⟩ cert127 cert146 (by decide +kernel) checked127 checked146
 /-- The coverage subtree at node 106; `checked106` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert106 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert107 cert152
+noncomputable def cert106 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert107 cert126
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked106 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512197480093928158329845671 cert106 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512197480093928158329845671 589532097087075478709065517072 81740359994358265751873796007 ⟨96, of_decide_eq_true rfl⟩ cert107 cert152 (by decide +kernel) checked107 checked152
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 189; `checked189` gives its partial assignment as masks of
+private theorem checked106 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512197480093928158329845671 cert106 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512197480093928158329845671 589532097087075478709065517072 81740359994358265751873796007 ⟨96, of_decide_eq_true rfl⟩ cert107 cert126 (by decide +kernel) checked107 checked126
+/-- The coverage subtree at node 147; `checked147` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert189 : Certificate 99 610 640 := (.reject ⟨211, of_decide_eq_true rfl⟩)
+noncomputable def cert147 : Certificate 99 610 640 := (.reject ⟨211, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked189 : Certificate.checkMask projection candidates clauses 510303934572811211484265744400 2512197480093857789585668007 cert189 = true := by
+private theorem checked147 : Certificate.checkMask projection candidates clauses 510303934572811211484265744400 2512197480093857789585668007 cert147 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 105; `checked105` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert105 : Certificate 99 610 640 := .split ⟨46, of_decide_eq_true rfl⟩ cert106 cert189
+noncomputable def cert105 : Certificate 99 610 640 := .split ⟨46, of_decide_eq_true rfl⟩ cert106 cert147
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked105 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512197480093857789585668007 cert105 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512197480093857789585668007 510303934572811211484265744400 2512197480093928158329845671 ⟨46, of_decide_eq_true rfl⟩ cert106 cert189 (by decide +kernel) checked106 checked189
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 190; `checked190` gives its partial assignment as masks of
+private theorem checked105 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512197480093857789585668007 cert105 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512197480093857789585668007 510303934572811211484265744400 2512197480093928158329845671 ⟨46, of_decide_eq_true rfl⟩ cert106 cert147 (by decide +kernel) checked106 checked147
+/-- The coverage subtree at node 148; `checked148` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert190 : Certificate 99 610 640 := (.reject ⟨371, of_decide_eq_true rfl⟩)
+noncomputable def cert148 : Certificate 99 610 640 := (.reject ⟨371, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked190 : Certificate.checkMask projection candidates clauses 510303972351743004072683276304 2512159701161994832423958439 cert190 = true := by
+private theorem checked148 : Certificate.checkMask projection candidates clauses 510303972351743004072683276304 2512159701161994832423958439 cert148 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 104; `checked104` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert104 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert105 cert190
+noncomputable def cert104 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert105 cert148
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked104 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161994832423958439 cert104 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161994832423958439 510303972351743004072683276304 2512197480093857789585668007 ⟨75, of_decide_eq_true rfl⟩ cert105 cert190 (by decide +kernel) checked105 checked190
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 191; `checked191` gives its partial assignment as masks of
+private theorem checked104 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161994832423958439 cert104 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161994832423958439 510303972351743004072683276304 2512197480093857789585668007 ⟨75, of_decide_eq_true rfl⟩ cert105 cert148 (by decide +kernel) checked105 checked148
+/-- The coverage subtree at node 149; `checked149` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert191 : Certificate 99 610 640 := (.reject ⟨155, of_decide_eq_true rfl⟩)
+noncomputable def cert149 : Certificate 99 610 640 := (.reject ⟨155, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked191 : Certificate.checkMask projection candidates clauses 510303934572811141115655784464 2512159701161994832289740711 cert191 = true := by
+private theorem checked149 : Certificate.checkMask projection candidates clauses 510303934572811141115655784464 2512159701161994832289740711 cert149 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 103; `checked103` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert103 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert104 cert191
+noncomputable def cert103 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert104 cert149
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked103 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161994832289740711 cert103 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161994832289740711 510303934572811141115655784464 2512159701161994832423958439 ⟨27, of_decide_eq_true rfl⟩ cert104 cert191 (by decide +kernel) checked104 checked191
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 209; `checked209` gives its partial assignment as masks of
+private theorem checked103 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161994832289740711 cert103 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161994832289740711 510303934572811141115655784464 2512159701161994832423958439 ⟨27, of_decide_eq_true rfl⟩ cert104 cert149 (by decide +kernel) checked104 checked149
+/-- The coverage subtree at node 161; `checked161` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert209 : Certificate 99 610 640 := (.split ⟨64, of_decide_eq_true rfl⟩
+noncomputable def cert161 : Certificate 99 610 640 := (.split ⟨21, of_decide_eq_true rfl⟩
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.split ⟨16, of_decide_eq_true rfl⟩
+(.split ⟨64, of_decide_eq_true rfl⟩
 (.split ⟨3, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
@@ -1829,15 +1353,7 @@ noncomputable def cert209 : Certificate 99 610 640 := (.split ⟨64, of_decide_e
 (.reject ⟨383, of_decide_eq_true rfl⟩)))
 (.reject ⟨14, of_decide_eq_true rfl⟩))
 (.reject ⟨321, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked209 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122902093269336278017891448743 cert209 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 210; `checked210` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert210 : Certificate 99 610 640 := (.split ⟨42, of_decide_eq_true rfl⟩
+(.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
@@ -1871,142 +1387,32 @@ noncomputable def cert210 : Certificate 99 610 640 := (.split ⟨42, of_decide_e
 (.accept ⟨115, of_decide_eq_true rfl⟩)
 (.accept ⟨117, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
-(.reject ⟨383, of_decide_eq_true rfl⟩)))
+(.reject ⟨383, of_decide_eq_true rfl⟩))))
+(.reject ⟨377, of_decide_eq_true rfl⟩))
+(.reject ⟨375, of_decide_eq_true rfl⟩))
+(.reject ⟨210, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked210 : Certificate.checkMask projection candidates clauses 510303934572811141115522156560 122902093269336278017891383207 cert210 = true := by
+private theorem checked161 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122901828816813166949013141415 cert161 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 208; `checked208` gives its partial assignment as masks of
+/-- The coverage subtree at node 164; `checked164` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert208 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert209 cert210
+noncomputable def cert164 : Certificate 99 610 640 := (.reject ⟨450, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked208 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122902093269336278017891383207 cert208 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 122902093269336278017891383207 510303934572811141115522156560 122902093269336278017891448743 ⟨16, of_decide_eq_true rfl⟩ cert209 cert210 (by decide +kernel) checked209 checked210
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 211; `checked211` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert211 : Certificate 99 610 640 := (.reject ⟨377, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked211 : Certificate.checkMask projection candidates clauses 510304010130674867029845510160 122902017711472552103567964071 cert211 = true := by
+private theorem checked164 : Certificate.checkMask projection candidates clauses 549918015829943309912294066192 83287823117544724066564585447 cert164 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 207; `checked207` gives its partial assignment as masks of
+/-- The coverage subtree at node 166; `checked166` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert207 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert208 cert211
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked207 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122902017711472552103567964071 cert207 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 122902017711472552103567964071 510304010130674867029845510160 122902093269336278017891383207 ⟨76, of_decide_eq_true rfl⟩ cert208 cert211 (by decide +kernel) checked208 checked211
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 212; `checked212` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert212 : Certificate 99 610 640 := (.reject ⟨375, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked212 : Certificate.checkMask projection candidates clauses 510303972351743004072683800592 122901979932540689146406254503 cert212 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 206; `checked206` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert206 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert207 cert212
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked206 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122901979932540689146406254503 cert206 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 122901979932540689146406254503 510303972351743004072683800592 122902017711472552103567964071 ⟨75, of_decide_eq_true rfl⟩ cert207 cert212 (by decide +kernel) checked207 checked212
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 213; `checked213` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert213 : Certificate 99 610 640 := (.reject ⟨210, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked213 : Certificate.checkMask projection candidates clauses 510303934572811211484266268688 122901979932540618777662076839 cert213 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 205; `checked205` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert205 : Certificate 99 610 640 := .split ⟨46, of_decide_eq_true rfl⟩ cert206 cert213
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked205 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122901979932540618777662076839 cert205 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 122901979932540618777662076839 510303934572811211484266268688 122901979932540689146406254503 ⟨46, of_decide_eq_true rfl⟩ cert206 cert213 (by decide +kernel) checked206 checked213
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 214; `checked214` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert214 : Certificate 99 610 640 := (.reject ⟨69, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked214 : Certificate.checkMask projection candidates clauses 510304085688538592944168929296 122901828816813166949015238567 cert214 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 204; `checked204` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert204 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert205 cert214
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked204 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122901828816813166949015238567 cert204 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 122901828816813166949015238567 510304085688538592944168929296 122901979932540618777662076839 ⟨77, of_decide_eq_true rfl⟩ cert205 cert214 (by decide +kernel) checked205 checked214
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 215; `checked215` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert215 : Certificate 99 610 640 := (.reject ⟨60, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked215 : Certificate.checkMask projection candidates clauses 510303934572811141115524188176 122901828816813166949013141415 cert215 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 203; `checked203` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert203 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert204 cert215
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked203 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 122901828816813166949013141415 cert203 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 122901828816813166949013141415 510303934572811141115524188176 122901828816813166949015238567 ⟨21, of_decide_eq_true rfl⟩ cert204 cert215 (by decide +kernel) checked204 checked215
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 218; `checked218` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert218 : Certificate 99 610 640 := (.reject ⟨450, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked218 : Certificate.checkMask projection candidates clauses 549918015829943309912294066192 83287823117544724066564585447 cert218 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 222; `checked222` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert222 : Certificate 99 610 640 := (.reject ⟨293, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked222 : Certificate.checkMask projection candidates clauses 549918015829943309912294066256 83288125348999632122038990759 cert222 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 225; `checked225` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert225 : Certificate 99 610 640 := (.reject ⟨384, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked225 : Certificate.checkMask projection candidates clauses 549918318061398213569587742800 83906944252914870430841714599 cert225 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 226; `checked226` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert226 : Certificate 99 610 640 := (.split ⟨56, of_decide_eq_true rfl⟩
+noncomputable def cert166 : Certificate 99 610 640 := (.split ⟨27, of_decide_eq_true rfl⟩
+(.split ⟨78, of_decide_eq_true rfl⟩
+(.reject ⟨293, of_decide_eq_true rfl⟩)
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.split ⟨89, of_decide_eq_true rfl⟩
+(.reject ⟨384, of_decide_eq_true rfl⟩)
+(.split ⟨56, of_decide_eq_true rfl⟩
 (.split ⟨53, of_decide_eq_true rfl⟩
 (.split ⟨64, of_decide_eq_true rfl⟩
 (.split ⟨3, of_decide_eq_true rfl⟩
@@ -2068,70 +1474,21 @@ noncomputable def cert226 : Certificate 99 610 640 := (.split ⟨56, of_decide_e
 (.reject ⟨14, of_decide_eq_true rfl⟩))
 (.reject ⟨429, of_decide_eq_true rfl⟩))
 (.reject ⟨259, of_decide_eq_true rfl⟩))
-(.reject ⟨428, of_decide_eq_true rfl⟩))
+(.reject ⟨428, of_decide_eq_true rfl⟩)))
+(.reject ⟨381, of_decide_eq_true rfl⟩)))
+(.reject ⟨158, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked226 : Certificate.checkMask projection candidates clauses 550537288081040903707037304912 83287974233272180293392152487 cert226 = true := by
+private theorem checked166 : Certificate.checkMask projection candidates clauses 549918015829943309912294066256 83287823117544728464611096487 cert166 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 224; `checked224` gives its partial assignment as masks of
+/-- The coverage subtree at node 167; `checked167` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert224 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert225 cert226
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked224 : Certificate.checkMask projection candidates clauses 549918318061398213569587742800 83287974233272180293392152487 cert224 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918318061398213569587742800 83287974233272180293392152487 550537288081040903707037304912 83906944252914870430841714599 ⟨89, of_decide_eq_true rfl⟩ cert225 cert226 (by decide +kernel) checked225 checked226
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 227; `checked227` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert227 : Certificate 99 610 640 := (.reject ⟨381, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked227 : Certificate.checkMask projection candidates clauses 549918469177125665398234581072 83287823117544728464745314215 cert227 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 223; `checked223` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert223 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert224 cert227
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked223 : Certificate.checkMask projection candidates clauses 549918318061398213569587742800 83287823117544728464745314215 cert223 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918318061398213569587742800 83287823117544728464745314215 549918469177125665398234581072 83287974233272180293392152487 ⟨77, of_decide_eq_true rfl⟩ cert224 cert227 (by decide +kernel) checked224 checked227
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 221; `checked221` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert221 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert222 cert223
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked221 : Certificate.checkMask projection candidates clauses 549918015829943309912294066256 83287823117544728464745314215 cert221 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066256 83287823117544728464745314215 549918318061398213569587742800 83288125348999632122038990759 ⟨78, of_decide_eq_true rfl⟩ cert222 cert223 (by decide +kernel) checked222 checked223
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 228; `checked228` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert228 : Certificate 99 610 640 := (.reject ⟨158, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked228 : Certificate.checkMask projection candidates clauses 549918015829943309912428283984 83287823117544728464611096487 cert228 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 220; `checked220` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert220 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert221 cert228
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked220 : Certificate.checkMask projection candidates clauses 549918015829943309912294066256 83287823117544728464611096487 cert220 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066256 83287823117544728464611096487 549918015829943309912428283984 83287823117544728464745314215 ⟨27, of_decide_eq_true rfl⟩ cert221 cert228 (by decide +kernel) checked221 checked228
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 234; `checked234` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert234 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert167 : Certificate 99 610 640 := (.split ⟨78, of_decide_eq_true rfl⟩
+(.split ⟨16, of_decide_eq_true rfl⟩
+(.split ⟨64, of_decide_eq_true rfl⟩
+(.split ⟨3, of_decide_eq_true rfl⟩
+(.split ⟨21, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -2168,15 +1525,7 @@ noncomputable def cert234 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.reject ⟨94, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨210, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked234 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83288125367446371797569976239 cert234 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 235; `checked235` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert235 : Certificate 99 610 640 := (.split ⟨17, of_decide_eq_true rfl⟩
+(.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
 (.split ⟨46, of_decide_eq_true rfl⟩
@@ -2204,61 +1553,11 @@ noncomputable def cert235 : Certificate 99 610 640 := (.split ⟨17, of_decide_e
 (.accept ⟨282, of_decide_eq_true rfl⟩)
 (.accept ⟨285, of_decide_eq_true rfl⟩)))))
 (.reject ⟨153, of_decide_eq_true rfl⟩))
-(.reject ⟨93, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked235 : Certificate.checkMask projection candidates clauses 549918015829943314310342674512 83288125367446371797567879087 cert235 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 233; `checked233` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert233 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert234 cert235
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked233 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83288125367446371797567879087 cert233 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943314310340577360 83288125367446371797567879087 549918015829943314310342674512 83288125367446371797569976239 ⟨21, of_decide_eq_true rfl⟩ cert234 cert235 (by decide +kernel) checked234 checked235
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 236; `checked236` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert236 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked236 : Certificate.checkMask projection candidates clauses 549918015829943314310340577368 83288125367446371797567879079 cert236 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 232; `checked232` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert232 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert233 cert236
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked232 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83288125367446371797567879079 cert232 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943314310340577360 83288125367446371797567879079 549918015829943314310340577368 83288125367446371797567879087 ⟨3, of_decide_eq_true rfl⟩ cert233 cert236 (by decide +kernel) checked233 checked236
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 237; `checked237` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert237 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked237 : Certificate.checkMask projection candidates clauses 549918015848390058384050128976 83288125348999627723858327463 cert237 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 231; `checked231` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert231 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert232 cert237
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked231 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83288125348999627723858327463 cert231 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943314310340577360 83288125348999627723858327463 549918015848390058384050128976 83288125367446371797567879079 ⟨64, of_decide_eq_true rfl⟩ cert232 cert237 (by decide +kernel) checked232 checked237
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 239; `checked239` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert239 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+(.reject ⟨93, of_decide_eq_true rfl⟩)))
+(.reject ⟨14, of_decide_eq_true rfl⟩))
+(.reject ⟨321, of_decide_eq_true rfl⟩))
+(.split ⟨21, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -2295,15 +1594,7 @@ noncomputable def cert239 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.reject ⟨94, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨210, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked239 : Certificate.checkMask projection candidates clauses 549918015829943314310340642896 83288125348999627723860359079 cert239 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 240; `checked240` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert240 : Certificate 99 610 640 := (.split ⟨17, of_decide_eq_true rfl⟩
+(.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
 (.split ⟨46, of_decide_eq_true rfl⟩
@@ -2331,205 +1622,117 @@ noncomputable def cert240 : Certificate 99 610 640 := (.split ⟨17, of_decide_e
 (.accept ⟨283, of_decide_eq_true rfl⟩)
 (.accept ⟨286, of_decide_eq_true rfl⟩)))))
 (.reject ⟨153, of_decide_eq_true rfl⟩))
-(.reject ⟨93, of_decide_eq_true rfl⟩))
+(.reject ⟨93, of_decide_eq_true rfl⟩))))
+(.reject ⟨383, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked240 : Certificate.checkMask projection candidates clauses 549918015829943314310342740048 83288125348999627723858261927 cert240 = true := by
+private theorem checked167 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83287823117544724066564585383 cert167 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 238; `checked238` gives its partial assignment as masks of
+/-- The coverage subtree at node 165; `checked165` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert238 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert239 cert240
+noncomputable def cert165 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert166 cert167
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked238 : Certificate.checkMask projection candidates clauses 549918015829943314310340642896 83288125348999627723858261927 cert238 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943314310340642896 83288125348999627723858261927 549918015829943314310342740048 83288125348999627723860359079 ⟨21, of_decide_eq_true rfl⟩ cert239 cert240 (by decide +kernel) checked239 checked240
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 230; `checked230` gives its partial assignment as masks of
+private theorem checked165 : Certificate.checkMask projection candidates clauses 549918015829943309912294066256 83287823117544724066564585383 cert165 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066256 83287823117544724066564585383 549918015829943314310340577360 83287823117544728464611096487 ⟨42, of_decide_eq_true rfl⟩ cert166 cert167 (by decide +kernel) checked166 checked167
+/-- The coverage subtree at node 163; `checked163` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert230 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert231 cert238
+noncomputable def cert163 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert164 cert165
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked230 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83288125348999627723858261927 cert230 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943314310340577360 83288125348999627723858261927 549918015829943314310340642896 83288125348999627723858327463 ⟨16, of_decide_eq_true rfl⟩ cert231 cert238 (by decide +kernel) checked231 checked238
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 241; `checked241` gives its partial assignment as masks of
+private theorem checked163 : Certificate.checkMask projection candidates clauses 549918015829943309912294066192 83287823117544724066564585383 cert163 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066192 83287823117544724066564585383 549918015829943309912294066256 83287823117544724066564585447 ⟨6, of_decide_eq_true rfl⟩ cert164 cert165 (by decide +kernel) checked164 checked165
+/-- The coverage subtree at node 168; `checked168` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert241 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
+noncomputable def cert168 : Certificate 99 610 640 := (.reject ⟨421, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked241 : Certificate.checkMask projection candidates clauses 549918318061398217967634253904 83287823117544724066564585383 cert241 = true := by
+private theorem checked168 : Certificate.checkMask projection candidates clauses 549918091387807035826617485328 83287747559680998152241166247 cert168 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 229; `checked229` gives its partial assignment as masks of
+/-- The coverage subtree at node 162; `checked162` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert229 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert230 cert241
+noncomputable def cert162 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert163 cert168
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked229 : Certificate.checkMask projection candidates clauses 549918015829943314310340577360 83287823117544724066564585383 cert229 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943314310340577360 83287823117544724066564585383 549918318061398217967634253904 83288125348999627723858261927 ⟨78, of_decide_eq_true rfl⟩ cert230 cert241 (by decide +kernel) checked230 checked241
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 219; `checked219` gives its partial assignment as masks of
+private theorem checked162 : Certificate.checkMask projection candidates clauses 549918015829943309912294066192 83287747559680998152241166247 cert162 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066192 83287747559680998152241166247 549918091387807035826617485328 83287823117544724066564585383 ⟨76, of_decide_eq_true rfl⟩ cert163 cert168 (by decide +kernel) checked163 checked168
+/-- The coverage subtree at node 160; `checked160` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert219 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert220 cert229
+noncomputable def cert160 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert161 cert162
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked219 : Certificate.checkMask projection candidates clauses 549918015829943309912294066256 83287823117544724066564585383 cert219 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066256 83287823117544724066564585383 549918015829943314310340577360 83287823117544728464611096487 ⟨42, of_decide_eq_true rfl⟩ cert220 cert229 (by decide +kernel) checked220 checked229
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 217; `checked217` gives its partial assignment as masks of
+private theorem checked160 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 83287747559680998152241166247 cert160 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 83287747559680998152241166247 549918015829943309912294066192 122901828816813166949013141415 ⟨95, of_decide_eq_true rfl⟩ cert161 cert162 (by decide +kernel) checked161 checked162
+/-- The coverage subtree at node 169; `checked169` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert217 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert218 cert219
+noncomputable def cert169 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked217 : Certificate.checkMask projection candidates clauses 549918015829943309912294066192 83287823117544724066564585383 cert217 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066192 83287823117544724066564585383 549918015829943309912294066256 83287823117544724066564585447 ⟨6, of_decide_eq_true rfl⟩ cert218 cert219 (by decide +kernel) checked218 checked219
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 242; `checked242` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert242 : Certificate 99 610 640 := (.reject ⟨421, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked242 : Certificate.checkMask projection candidates clauses 549918091387807035826617485328 83287747559680998152241166247 cert242 = true := by
+private theorem checked169 : Certificate.checkMask projection candidates clauses 511541874612096521390421215248 82049807520395617877342042023 cert169 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 216; `checked216` gives its partial assignment as masks of
+/-- The coverage subtree at node 159; `checked159` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert216 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert217 cert242
+noncomputable def cert159 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert160 cert169
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked216 : Certificate.checkMask projection candidates clauses 549918015829943309912294066192 83287747559680998152241166247 cert216 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912294066192 83287747559680998152241166247 549918091387807035826617485328 83287823117544724066564585383 ⟨76, of_decide_eq_true rfl⟩ cert217 cert242 (by decide +kernel) checked217 checked242
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 202; `checked202` gives its partial assignment as masks of
+private theorem checked159 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 82049807520395617877342042023 cert159 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 82049807520395617877342042023 511541874612096521390421215248 83287747559680998152241166247 ⟨90, of_decide_eq_true rfl⟩ cert160 cert169 (by decide +kernel) checked160 checked169
+/-- The coverage subtree at node 170; `checked170` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert202 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert203 cert216
+noncomputable def cert170 : Certificate 99 610 640 := (.reject ⟨287, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked202 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 83287747559680998152241166247 cert202 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 83287747559680998152241166247 549918015829943309912294066192 122901828816813166949013141415 ⟨95, of_decide_eq_true rfl⟩ cert203 cert216 (by decide +kernel) checked203 checked216
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 243; `checked243` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert243 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked243 : Certificate.checkMask projection candidates clauses 511541874612096521390421215248 82049807520395617877342042023 cert243 = true := by
+private theorem checked170 : Certificate.checkMask projection candidates clauses 510613419582632486184246872080 81740322510574272808617260967 cert170 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 201; `checked201` gives its partial assignment as masks of
+/-- The coverage subtree at node 158; `checked158` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert201 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert202 cert243
+noncomputable def cert158 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert159 cert170
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked201 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 82049807520395617877342042023 cert201 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 82049807520395617877342042023 511541874612096521390421215248 83287747559680998152241166247 ⟨90, of_decide_eq_true rfl⟩ cert202 cert243 (by decide +kernel) checked202 checked243
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 244; `checked244` gives its partial assignment as masks of
+private theorem checked158 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 81740322510574272808617260967 cert158 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 81740322510574272808617260967 510613419582632486184246872080 82049807520395617877342042023 ⟨88, of_decide_eq_true rfl⟩ cert159 cert170 (by decide +kernel) checked159 checked170
+/-- The coverage subtree at node 171; `checked171` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert244 : Certificate 99 610 640 := (.reject ⟨287, of_decide_eq_true rfl⟩)
+noncomputable def cert171 : Certificate 99 610 640 := (.reject ⟨79, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked244 : Certificate.checkMask projection candidates clauses 510613419582632486184246872080 81740322510574272808617260967 cert244 = true := by
+private theorem checked171 : Certificate.checkMask projection candidates clauses 510303934572811141116595832848 81740322510574272807543519143 cert171 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 200; `checked200` gives its partial assignment as masks of
+/-- The coverage subtree at node 157; `checked157` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert200 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert201 cert244
+noncomputable def cert157 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert158 cert171
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked200 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 81740322510574272808617260967 cert200 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 81740322510574272808617260967 510613419582632486184246872080 82049807520395617877342042023 ⟨88, of_decide_eq_true rfl⟩ cert201 cert244 (by decide +kernel) checked201 checked244
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 245; `checked245` gives its partial assignment as masks of
+private theorem checked157 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 81740322510574272807543519143 cert157 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 81740322510574272807543519143 510303934572811141116595832848 81740322510574272808617260967 ⟨30, of_decide_eq_true rfl⟩ cert158 cert171 (by decide +kernel) checked158 checked171
+/-- The coverage subtree at node 172; `checked172` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert245 : Certificate 99 610 640 := (.reject ⟨79, of_decide_eq_true rfl⟩)
+noncomputable def cert172 : Certificate 99 610 640 := (.reject ⟨167, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked245 : Certificate.checkMask projection candidates clauses 510303934572811141116595832848 81740322510574272807543519143 cert245 = true := by
+private theorem checked172 : Certificate.checkMask projection candidates clauses 510303934572811141116058961936 81740322510574272807006648231 cert172 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 199; `checked199` gives its partial assignment as masks of
+/-- The coverage subtree at node 156; `checked156` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert199 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert200 cert245
+noncomputable def cert156 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert157 cert172
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked199 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 81740322510574272807543519143 cert199 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 81740322510574272807543519143 510303934572811141116595832848 81740322510574272808617260967 ⟨30, of_decide_eq_true rfl⟩ cert200 cert245 (by decide +kernel) checked200 checked245
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 246; `checked246` gives its partial assignment as masks of
+private theorem checked156 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 81740322510574272807006648231 cert156 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 81740322510574272807006648231 510303934572811141116058961936 81740322510574272807543519143 ⟨29, of_decide_eq_true rfl⟩ cert157 cert172 (by decide +kernel) checked157 checked172
+/-- The coverage subtree at node 177; `checked177` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert246 : Certificate 99 610 640 := (.reject ⟨167, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked246 : Certificate.checkMask projection candidates clauses 510303934572811141116058961936 81740322510574272807006648231 cert246 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 198; `checked198` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert198 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert199 cert246
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked198 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 81740322510574272807006648231 cert198 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 81740322510574272807006648231 510303934572811141116058961936 81740322510574272807543519143 ⟨29, of_decide_eq_true rfl⟩ cert199 cert246 (by decide +kernel) checked199 checked246
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 254; `checked254` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert254 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked254 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 3750100054159153152383072175 cert254 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 256; `checked256` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert256 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked256 : Certificate.checkMask projection candidates clauses 590770037126360858983965165584 2821645024695117946208729007 cert256 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 258; `checked258` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert258 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked258 : Certificate.checkMask projection candidates clauses 591079522136182204052689946640 2512160014873773427239761839 cert258 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 260; `checked260` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert260 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked260 : Certificate.checkMask projection candidates clauses 591079522136182204602445760528 3131130034516463014933510063 cert260 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 262; `checked262` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert262 : Certificate 99 610 640 := (.split ⟨21, of_decide_eq_true rfl⟩
+noncomputable def cert177 : Certificate 99 610 640 := (.split ⟨64, of_decide_eq_true rfl⟩
+(.split ⟨3, of_decide_eq_true rfl⟩
+(.split ⟨90, of_decide_eq_true rfl⟩
+(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨88, of_decide_eq_true rfl⟩
+(.reject ⟨432, of_decide_eq_true rfl⟩)
+(.split ⟨39, of_decide_eq_true rfl⟩
+(.reject ⟨424, of_decide_eq_true rfl⟩)
+(.split ⟨89, of_decide_eq_true rfl⟩
+(.reject ⟨426, of_decide_eq_true rfl⟩)
+(.split ⟨95, of_decide_eq_true rfl⟩
+(.split ⟨21, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -2578,24 +1781,11 @@ noncomputable def cert262 : Certificate 99 610 640 := (.split ⟨21, of_decide_e
 (.reject ⟨210, of_decide_eq_true rfl⟩))
 (.reject ⟨69, of_decide_eq_true rfl⟩))
 (.reject ⟨60, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked262 : Certificate.checkMask projection candidates clauses 591698492155824894739895322640 42126241272005941674255923119 cert262 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 265; `checked265` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert265 : Certificate 99 610 640 := (.reject ⟨450, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked265 : Certificate.checkMask projection candidates clauses 631312573412957063536667297808 2512235572737498791807367151 cert265 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 267; `checked267` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert267 : Certificate 99 610 640 := (.split ⟨27, of_decide_eq_true rfl⟩
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.reject ⟨450, of_decide_eq_true rfl⟩)
+(.split ⟨42, of_decide_eq_true rfl⟩
+(.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
 (.split ⟨77, of_decide_eq_true rfl⟩
@@ -2646,15 +1836,11 @@ noncomputable def cert267 : Certificate 99 610 640 := (.split ⟨27, of_decide_e
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨381, of_decide_eq_true rfl⟩)))
 (.reject ⟨158, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked267 : Certificate.checkMask projection candidates clauses 631312573412957063536667297872 2512235572737503189853878191 cert267 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 272; `checked272` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert272 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨29, of_decide_eq_true rfl⟩
+(.split ⟨78, of_decide_eq_true rfl⟩
+(.split ⟨21, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -2691,15 +1877,7 @@ noncomputable def cert272 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.reject ⟨94, of_decide_eq_true rfl⟩))
 (.reject ⟨92, of_decide_eq_true rfl⟩)))
 (.reject ⟨210, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked272 : Certificate.checkMask projection candidates clauses 631312573412957067934713808976 2512537804192402450713753519 cert272 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 273; `checked273` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert273 : Certificate 99 610 640 := (.split ⟨17, of_decide_eq_true rfl⟩
+(.split ⟨17, of_decide_eq_true rfl⟩
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
 (.split ⟨46, of_decide_eq_true rfl⟩
@@ -2727,484 +1905,251 @@ noncomputable def cert273 : Certificate 99 610 640 := (.split ⟨17, of_decide_e
 (.accept ⟨284, of_decide_eq_true rfl⟩)
 (.accept ⟨287, of_decide_eq_true rfl⟩)))))
 (.reject ⟨153, of_decide_eq_true rfl⟩))
-(.reject ⟨93, of_decide_eq_true rfl⟩))
+(.reject ⟨93, of_decide_eq_true rfl⟩)))
+(.reject ⟨383, of_decide_eq_true rfl⟩))
+(.reject ⟨166, of_decide_eq_true rfl⟩))
+(.reject ⟨171, of_decide_eq_true rfl⟩))))
+(.reject ⟨421, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨14, of_decide_eq_true rfl⟩))
+(.reject ⟨321, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked273 : Certificate.checkMask projection candidates clauses 631312573412957067934715906128 2512537804192402450711656367 cert273 = true := by
+private theorem checked177 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996427028803774396327 cert177 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 271; `checked271` gives its partial assignment as masks of
+/-- The coverage subtree at node 178; `checked178` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert271 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert272 cert273
+noncomputable def cert178 : Certificate 99 610 640 := (.reject ⟨259, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked271 : Certificate.checkMask projection candidates clauses 631312573412957067934713808976 2512537804192402450711656367 cert271 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957067934713808976 2512537804192402450711656367 631312573412957067934715906128 2512537804192402450713753519 ⟨21, of_decide_eq_true rfl⟩ cert272 cert273 (by decide +kernel) checked272 checked273
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 274; `checked274` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert274 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked274 : Certificate.checkMask projection candidates clauses 631312875644411971592007485520 2512235572737498793417979823 cert274 = true := by
+private theorem checked178 : Certificate.checkMask projection candidates clauses 589532097087084485908320782352 2512159996418021604519655335 cert178 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 270; `checked270` gives its partial assignment as masks of
+/-- The coverage subtree at node 176; `checked176` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert270 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert271 cert274
+noncomputable def cert176 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert177 cert178
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked270 : Certificate.checkMask projection candidates clauses 631312573412957067934713808976 2512235572737498793417979823 cert270 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957067934713808976 2512235572737498793417979823 631312875644411971592007485520 2512537804192402450711656367 ⟨78, of_decide_eq_true rfl⟩ cert271 cert274 (by decide +kernel) checked271 checked274
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 275; `checked275` gives its partial assignment as masks of
+private theorem checked176 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996418021604519655335 cert176 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996418021604519655335 589532097087084485908320782352 2512159996427028803774396327 ⟨53, of_decide_eq_true rfl⟩ cert177 cert178 (by decide +kernel) checked177 checked178
+/-- The coverage subtree at node 179; `checked179` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert275 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
+noncomputable def cert179 : Certificate 99 610 640 := (.reject ⟨268, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked275 : Certificate.checkMask projection candidates clauses 631312573412957067935250679888 2512235572737498792881108911 cert275 = true := by
+private theorem checked179 : Certificate.checkMask projection candidates clauses 589532097087147536303103969296 2512159996345964010481727399 cert179 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 269; `checked269` gives its partial assignment as masks of
+/-- The coverage subtree at node 175; `checked175` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert269 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert270 cert275
+noncomputable def cert175 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert176 cert179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked269 : Certificate.checkMask projection candidates clauses 631312573412957067934713808976 2512235572737498792881108911 cert269 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957067934713808976 2512235572737498792881108911 631312573412957067935250679888 2512235572737498793417979823 ⟨29, of_decide_eq_true rfl⟩ cert270 cert275 (by decide +kernel) checked270 checked275
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 276; `checked276` gives its partial assignment as masks of
+private theorem checked175 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996345964010481727399 cert175 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996345964010481727399 589532097087147536303103969296 2512159996418021604519655335 ⟨56, of_decide_eq_true rfl⟩ cert176 cert179 (by decide +kernel) checked176 checked179
+/-- The coverage subtree at node 180; `checked180` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert276 : Certificate 99 610 640 := (.reject ⟨171, of_decide_eq_true rfl⟩)
+noncomputable def cert180 : Certificate 99 610 640 := (.reject ⟨264, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked276 : Certificate.checkMask projection candidates clauses 631312573412957067935787550800 2512235572737498791807367087 cert276 = true := by
+private theorem checked180 : Certificate.checkMask projection candidates clauses 589532097087111507506085005328 2512159996309935213462763431 cert180 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 268; `checked268` gives its partial assignment as masks of
+/-- The coverage subtree at node 174; `checked174` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert268 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert269 cert276
+noncomputable def cert174 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert175 cert180
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked268 : Certificate.checkMask projection candidates clauses 631312573412957067934713808976 2512235572737498791807367087 cert268 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957067934713808976 2512235572737498791807367087 631312573412957067935787550800 2512235572737498792881108911 ⟨30, of_decide_eq_true rfl⟩ cert269 cert276 (by decide +kernel) checked269 checked276
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 266; `checked266` gives its partial assignment as masks of
+private theorem checked174 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996309935213462763431 cert174 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996309935213462763431 589532097087111507506085005328 2512159996345964010481727399 ⟨55, of_decide_eq_true rfl⟩ cert175 cert180 (by decide +kernel) checked175 checked180
+/-- The coverage subtree at node 181; `checked181` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert266 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert267 cert268
+noncomputable def cert181 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked266 : Certificate.checkMask projection candidates clauses 631312573412957063536667297872 2512235572737498791807367087 cert266 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536667297872 2512235572737498791807367087 631312573412957067934713808976 2512235572737503189853878191 ⟨42, of_decide_eq_true rfl⟩ cert267 cert268 (by decide +kernel) checked267 checked268
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 264; `checked264` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert264 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert265 cert266
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked264 : Certificate.checkMask projection candidates clauses 631312573412957063536667297808 2512235572737498791807367087 cert264 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536667297808 2512235572737498791807367087 631312573412957063536667297872 2512235572737498791807367151 ⟨6, of_decide_eq_true rfl⟩ cert265 cert266 (by decide +kernel) checked265 checked266
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 277; `checked277` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert277 : Certificate 99 610 640 := (.reject ⟨421, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked277 : Certificate.checkMask projection candidates clauses 631312648970820789450990716944 2512160014873772877483947951 cert277 = true := by
+private theorem checked181 : Certificate.checkMask projection candidates clauses 589532097087075478709066106896 2512159996309935213462697895 cert181 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 263; `checked263` gives its partial assignment as masks of
+/-- The coverage subtree at node 173; `checked173` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert263 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert264 cert277
+noncomputable def cert173 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert174 cert181
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked263 : Certificate.checkMask projection candidates clauses 631312573412957063536667297808 2512160014873772877483947951 cert263 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536667297808 2512160014873772877483947951 631312648970820789450990716944 2512235572737498791807367087 ⟨76, of_decide_eq_true rfl⟩ cert264 cert277 (by decide +kernel) checked264 checked277
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 261; `checked261` gives its partial assignment as masks of
+private theorem checked173 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996309935213462697895 cert173 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996309935213462697895 589532097087075478709066106896 2512159996309935213462763431 ⟨16, of_decide_eq_true rfl⟩ cert174 cert181 (by decide +kernel) checked174 checked181
+/-- The coverage subtree at node 155; `checked155` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert261 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert262 cert263
+noncomputable def cert155 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert156 cert173
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked261 : Certificate.checkMask projection candidates clauses 591698492155824894739895322640 2512160014873772877483947951 cert261 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698492155824894739895322640 2512160014873772877483947951 631312573412957063536667297808 42126241272005941674255923119 ⟨95, of_decide_eq_true rfl⟩ cert262 cert263 (by decide +kernel) checked262 checked263
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 259; `checked259` gives its partial assignment as masks of
+private theorem checked155 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159996309935213462697895 cert155 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159996309935213462697895 589532097087075478709066041360 81740322510574272807006648231 ⟨96, of_decide_eq_true rfl⟩ cert156 cert173 (by decide +kernel) checked156 checked173
+/-- The coverage subtree at node 182; `checked182` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert259 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert260 cert261
+noncomputable def cert182 : Certificate 99 610 640 := (.reject ⟨163, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked259 : Certificate.checkMask projection candidates clauses 591079522136182204602445760528 2512160014873772877483947951 cert259 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591079522136182204602445760528 2512160014873772877483947951 591698492155824894739895322640 3131130034516463014933510063 ⟨89, of_decide_eq_true rfl⟩ cert260 cert261 (by decide +kernel) checked260 checked261
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 257; `checked257` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert257 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert258 cert259
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked257 : Certificate.checkMask projection candidates clauses 591079522136182204052689946640 2512160014873772877483947951 cert257 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591079522136182204052689946640 2512160014873772877483947951 591079522136182204602445760528 2512160014873773427239761839 ⟨39, of_decide_eq_true rfl⟩ cert258 cert259 (by decide +kernel) checked258 checked259
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 255; `checked255` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert255 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert256 cert257
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked255 : Certificate.checkMask projection candidates clauses 590770037126360858983965165584 2512160014873772877483947951 cert255 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 590770037126360858983965165584 2512160014873772877483947951 591079522136182204052689946640 2821645024695117946208729007 ⟨88, of_decide_eq_true rfl⟩ cert256 cert257 (by decide +kernel) checked256 checked257
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 253; `checked253` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert253 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert254 cert255
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked253 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512160014873772877483947951 cert253 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512160014873772877483947951 590770037126360858983965165584 3750100054159153152383072175 ⟨90, of_decide_eq_true rfl⟩ cert254 cert255 (by decide +kernel) checked254 checked255
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 278; `checked278` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert278 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked278 : Certificate.checkMask projection candidates clauses 589532097087075478709066041368 2512160014873772877483947943 cert278 = true := by
+private theorem checked182 : Certificate.checkMask projection candidates clauses 510303934572811141115790526480 2512159996309935213194262439 cert182 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 252; `checked252` gives its partial assignment as masks of
+/-- The coverage subtree at node 154; `checked154` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert252 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert253 cert278
+noncomputable def cert154 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert155 cert182
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked252 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512160014873772877483947943 cert252 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512160014873772877483947943 589532097087075478709066041368 2512160014873772877483947951 ⟨3, of_decide_eq_true rfl⟩ cert253 cert278 (by decide +kernel) checked253 checked278
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 279; `checked279` gives its partial assignment as masks of
+private theorem checked154 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159996309935213194262439 cert154 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159996309935213194262439 510303934572811141115790526480 2512159996309935213462697895 ⟨28, of_decide_eq_true rfl⟩ cert155 cert182 (by decide +kernel) checked155 checked182
+/-- The coverage subtree at node 183; `checked183` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert279 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
+noncomputable def cert183 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked279 : Certificate.checkMask projection candidates clauses 589532097105522222782775592976 2512159996427028803774396327 cert279 = true := by
+private theorem checked183 : Certificate.checkMask projection candidates clauses 510303934572811141115522353168 2512159996309935213194000295 cert183 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 251; `checked251` gives its partial assignment as masks of
+/-- The coverage subtree at node 153; `checked153` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert251 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert252 cert279
+noncomputable def cert153 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert154 cert183
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked251 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996427028803774396327 cert251 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996427028803774396327 589532097105522222782775592976 2512160014873772877483947943 ⟨64, of_decide_eq_true rfl⟩ cert252 cert279 (by decide +kernel) checked252 checked279
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 280; `checked280` gives its partial assignment as masks of
+private theorem checked153 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159996309935213194000295 cert153 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159996309935213194000295 510303934572811141115522353168 2512159996309935213194262439 ⟨18, of_decide_eq_true rfl⟩ cert154 cert183 (by decide +kernel) checked154 checked183
+/-- The coverage subtree at node 184; `checked184` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert280 : Certificate 99 610 640 := (.reject ⟨259, of_decide_eq_true rfl⟩)
+noncomputable def cert184 : Certificate 99 610 640 := (.reject ⟨66, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked280 : Certificate.checkMask projection candidates clauses 589532097087084485908320782352 2512159996418021604519655335 cert280 = true := by
+private theorem checked184 : Certificate.checkMask projection candidates clauses 510303934867959046294874916880 2512159701162030033841174439 cert184 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 250; `checked250` gives its partial assignment as masks of
+/-- The coverage subtree at node 152; `checked152` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert250 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert251 cert280
+noncomputable def cert152 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert153 cert184
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked250 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996418021604519655335 cert250 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996418021604519655335 589532097087084485908320782352 2512159996427028803774396327 ⟨53, of_decide_eq_true rfl⟩ cert251 cert280 (by decide +kernel) checked251 checked280
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 281; `checked281` gives its partial assignment as masks of
+private theorem checked152 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159701162030033841174439 cert152 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159701162030033841174439 510303934867959046294874916880 2512159996309935213194000295 ⟨68, of_decide_eq_true rfl⟩ cert153 cert184 (by decide +kernel) checked153 checked184
+/-- The coverage subtree at node 185; `checked185` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert281 : Certificate 99 610 640 := (.reject ⟨268, of_decide_eq_true rfl⟩)
+noncomputable def cert185 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked281 : Certificate.checkMask projection candidates clauses 589532097087147536303103969296 2512159996345964010481727399 cert281 = true := by
+private theorem checked185 : Certificate.checkMask projection candidates clauses 510303934572811176299894179856 2512159701161994849469085607 cert185 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 249; `checked249` gives its partial assignment as masks of
+/-- The coverage subtree at node 151; `checked151` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert249 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert250 cert281
+noncomputable def cert151 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert152 cert185
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked249 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996345964010481727399 cert249 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996345964010481727399 589532097087147536303103969296 2512159996418021604519655335 ⟨56, of_decide_eq_true rfl⟩ cert250 cert281 (by decide +kernel) checked250 checked281
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 282; `checked282` gives its partial assignment as masks of
+private theorem checked151 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159701161994849469085607 cert151 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159701161994849469085607 510303934572811176299894179856 2512159701162030033841174439 ⟨45, of_decide_eq_true rfl⟩ cert152 cert185 (by decide +kernel) checked152 checked185
+/-- The coverage subtree at node 186; `checked186` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert282 : Certificate 99 610 640 := (.reject ⟨264, of_decide_eq_true rfl⟩)
+noncomputable def cert186 : Certificate 99 610 640 := (.reject ⟨61, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked282 : Certificate.checkMask projection candidates clauses 589532097087111507506085005328 2512159996309935213462763431 cert282 = true := by
+private theorem checked186 : Certificate.checkMask projection candidates clauses 510303934572811141132701960208 2512159701161994832289216423 cert186 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 248; `checked248` gives its partial assignment as masks of
+/-- The coverage subtree at node 150; `checked150` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert248 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert249 cert282
+noncomputable def cert150 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert151 cert186
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked248 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996309935213462763431 cert248 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996309935213462763431 589532097087111507506085005328 2512159996345964010481727399 ⟨55, of_decide_eq_true rfl⟩ cert249 cert282 (by decide +kernel) checked249 checked282
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 283; `checked283` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert283 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked283 : Certificate.checkMask projection candidates clauses 589532097087075478709066106896 2512159996309935213462697895 cert283 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 247; `checked247` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert247 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert248 cert283
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked247 : Certificate.checkMask projection candidates clauses 589532097087075478709066041360 2512159996309935213462697895 cert247 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 589532097087075478709066041360 2512159996309935213462697895 589532097087075478709066106896 2512159996309935213462763431 ⟨16, of_decide_eq_true rfl⟩ cert248 cert283 (by decide +kernel) checked248 checked283
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 197; `checked197` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert197 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert198 cert247
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked197 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159996309935213462697895 cert197 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159996309935213462697895 589532097087075478709066041360 81740322510574272807006648231 ⟨96, of_decide_eq_true rfl⟩ cert198 cert247 (by decide +kernel) checked198 checked247
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 284; `checked284` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert284 : Certificate 99 610 640 := (.reject ⟨163, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked284 : Certificate.checkMask projection candidates clauses 510303934572811141115790526480 2512159996309935213194262439 cert284 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 196; `checked196` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert196 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert197 cert284
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked196 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159996309935213194262439 cert196 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159996309935213194262439 510303934572811141115790526480 2512159996309935213462697895 ⟨28, of_decide_eq_true rfl⟩ cert197 cert284 (by decide +kernel) checked197 checked284
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 285; `checked285` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert285 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked285 : Certificate.checkMask projection candidates clauses 510303934572811141115522353168 2512159996309935213194000295 cert285 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 195; `checked195` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert195 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert196 cert285
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked195 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159996309935213194000295 cert195 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159996309935213194000295 510303934572811141115522353168 2512159996309935213194262439 ⟨18, of_decide_eq_true rfl⟩ cert196 cert285 (by decide +kernel) checked196 checked285
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 286; `checked286` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert286 : Certificate 99 610 640 := (.reject ⟨66, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked286 : Certificate.checkMask projection candidates clauses 510303934867959046294874916880 2512159701162030033841174439 cert286 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 194; `checked194` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert194 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert195 cert286
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked194 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159701162030033841174439 cert194 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159701162030033841174439 510303934867959046294874916880 2512159996309935213194000295 ⟨68, of_decide_eq_true rfl⟩ cert195 cert286 (by decide +kernel) checked195 checked286
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 287; `checked287` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert287 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked287 : Certificate.checkMask projection candidates clauses 510303934572811176299894179856 2512159701161994849469085607 cert287 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 193; `checked193` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert193 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert194 cert287
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked193 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159701161994849469085607 cert193 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159701161994849469085607 510303934572811176299894179856 2512159701162030033841174439 ⟨45, of_decide_eq_true rfl⟩ cert194 cert287 (by decide +kernel) checked194 checked287
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 288; `checked288` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert288 : Certificate 99 610 640 := (.reject ⟨61, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked288 : Certificate.checkMask projection candidates clauses 510303934572811141132701960208 2512159701161994832289216423 cert288 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 192; `checked192` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert192 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert193 cert288
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked192 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159701161994832289216423 cert192 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159701161994832289216423 510303934572811141132701960208 2512159701161994849469085607 ⟨34, of_decide_eq_true rfl⟩ cert193 cert288 (by decide +kernel) checked193 checked288
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked150 : Certificate.checkMask projection candidates clauses 510303934572811141115522091024 2512159701161994832289216423 cert150 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115522091024 2512159701161994832289216423 510303934572811141132701960208 2512159701161994849469085607 ⟨34, of_decide_eq_true rfl⟩ cert151 cert186 (by decide +kernel) checked151 checked186
 /-- The coverage subtree at node 102; `checked102` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert102 : Certificate 99 610 640 := .split ⟨19, of_decide_eq_true rfl⟩ cert103 cert192
+noncomputable def cert102 : Certificate 99 610 640 := .split ⟨19, of_decide_eq_true rfl⟩ cert103 cert150
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked102 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161994832289216423 cert102 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161994832289216423 510303934572811141115522091024 2512159701161994832289740711 ⟨19, of_decide_eq_true rfl⟩ cert103 cert192 (by decide +kernel) checked103 checked192
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 289; `checked289` gives its partial assignment as masks of
+private theorem checked102 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161994832289216423 cert102 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161994832289216423 510303934572811141115522091024 2512159701161994832289740711 ⟨19, of_decide_eq_true rfl⟩ cert103 cert150 (by decide +kernel) checked103 checked150
+/-- The coverage subtree at node 187; `checked187` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert289 : Certificate 99 610 640 := (.reject ⟨336, of_decide_eq_true rfl⟩)
+noncomputable def cert187 : Certificate 99 610 640 := (.reject ⟨336, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked289 : Certificate.checkMask projection candidates clauses 510303934572811158707707611152 2512159701161977240103172007 cert289 = true := by
+private theorem checked187 : Certificate.checkMask projection candidates clauses 510303934572811158707707611152 2512159701161977240103172007 cert187 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 101; `checked101` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert101 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert102 cert289
+noncomputable def cert101 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert102 cert187
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked101 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161977240103172007 cert101 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161977240103172007 510303934572811158707707611152 2512159701161994832289216423 ⟨44, of_decide_eq_true rfl⟩ cert102 cert289 (by decide +kernel) checked102 checked289
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 290; `checked290` gives its partial assignment as masks of
+private theorem checked101 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159701161977240103172007 cert101 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159701161977240103172007 510303934572811158707707611152 2512159701161994832289216423 ⟨44, of_decide_eq_true rfl⟩ cert102 cert187 (by decide +kernel) checked102 checked187
+/-- The coverage subtree at node 188; `checked188` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert290 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
+noncomputable def cert188 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked290 : Certificate.checkMask projection candidates clauses 510303934609704629262940669968 2512159664268489092684068775 cert290 = true := by
+private theorem checked188 : Certificate.checkMask projection candidates clauses 510303934609704629262940669968 2512159664268489092684068775 cert188 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 100; `checked100` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert100 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert101 cert290
+noncomputable def cert100 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert101 cert188
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked100 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489092684068775 cert100 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489092684068775 510303934609704629262940669968 2512159701161977240103172007 ⟨65, of_decide_eq_true rfl⟩ cert101 cert290 (by decide +kernel) checked101 checked290
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 291; `checked291` gives its partial assignment as masks of
+private theorem checked100 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489092684068775 cert100 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489092684068775 510303934609704629262940669968 2512159701161977240103172007 ⟨65, of_decide_eq_true rfl⟩ cert101 cert188 (by decide +kernel) checked101 checked188
+/-- The coverage subtree at node 189; `checked189` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert291 : Certificate 99 610 640 := (.reject ⟨39, of_decide_eq_true rfl⟩)
+noncomputable def cert189 : Certificate 99 610 640 := (.reject ⟨39, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked291 : Certificate.checkMask projection candidates clauses 510303934572811141115521567248 2512159664268489092684068263 cert291 = true := by
+private theorem checked189 : Certificate.checkMask projection candidates clauses 510303934572811141115521567248 2512159664268489092684068263 cert189 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 99; `checked99` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert99 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert100 cert291
+noncomputable def cert99 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert100 cert189
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked99 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489092684068263 cert99 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489092684068263 510303934572811141115521567248 2512159664268489092684068775 ⟨9, of_decide_eq_true rfl⟩ cert100 cert291 (by decide +kernel) checked100 checked291
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 292; `checked292` gives its partial assignment as masks of
+private theorem checked99 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489092684068263 cert99 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489092684068263 510303934572811141115521567248 2512159664268489092684068775 ⟨9, of_decide_eq_true rfl⟩ cert100 cert189 (by decide +kernel) checked100 checked189
+/-- The coverage subtree at node 190; `checked190` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert292 : Certificate 99 610 640 := (.reject ⟨36, of_decide_eq_true rfl⟩)
+noncomputable def cert190 : Certificate 99 610 640 := (.reject ⟨36, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked292 : Certificate.checkMask projection candidates clauses 510303934572811141115521566992 2512159664268489092684068007 cert292 = true := by
+private theorem checked190 : Certificate.checkMask projection candidates clauses 510303934572811141115521566992 2512159664268489092684068007 cert190 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 98; `checked98` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert98 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert99 cert292
+noncomputable def cert98 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert99 cert190
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked98 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489092684068007 cert98 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489092684068007 510303934572811141115521566992 2512159664268489092684068263 ⟨8, of_decide_eq_true rfl⟩ cert99 cert292 (by decide +kernel) checked99 checked292
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 293; `checked293` gives its partial assignment as masks of
+private theorem checked98 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489092684068007 cert98 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489092684068007 510303934572811141115521566992 2512159664268489092684068263 ⟨8, of_decide_eq_true rfl⟩ cert99 cert190 (by decide +kernel) checked99 checked190
+/-- The coverage subtree at node 191; `checked191` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert293 : Certificate 99 610 640 := (.reject ⟨17, of_decide_eq_true rfl⟩)
+noncomputable def cert191 : Certificate 99 610 640 := (.reject ⟨17, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked293 : Certificate.checkMask projection candidates clauses 510303934572811141124111501328 2512159664268489084094133415 cert293 = true := by
+private theorem checked191 : Certificate.checkMask projection candidates clauses 510303934572811141124111501328 2512159664268489084094133415 cert191 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 97; `checked97` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert97 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert98 cert293
+noncomputable def cert97 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert98 cert191
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked97 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489084094133415 cert97 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489084094133415 510303934572811141124111501328 2512159664268489092684068007 ⟨33, of_decide_eq_true rfl⟩ cert98 cert293 (by decide +kernel) checked98 checked293
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 295; `checked295` gives its partial assignment as masks of
+private theorem checked97 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489084094133415 cert97 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489084094133415 510303934572811141124111501328 2512159664268489092684068007 ⟨33, of_decide_eq_true rfl⟩ cert98 cert191 (by decide +kernel) checked98 checked191
+/-- The coverage subtree at node 193; `checked193` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert295 : Certificate 99 610 640 := (.reject ⟨33, of_decide_eq_true rfl⟩)
+noncomputable def cert193 : Certificate 99 610 640 := (.reject ⟨33, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked295 : Certificate.checkMask projection candidates clauses 510303934572811141115521566864 2512159664268489084094133351 cert295 = true := by
+private theorem checked193 : Certificate.checkMask projection candidates clauses 510303934572811141115521566864 2512159664268489084094133351 cert193 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 297; `checked297` gives its partial assignment as masks of
+/-- The coverage subtree at node 195; `checked195` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert297 : Certificate 99 610 640 := (.reject ⟨57, of_decide_eq_true rfl⟩)
+noncomputable def cert195 : Certificate 99 610 640 := (.reject ⟨57, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked297 : Certificate.checkMask projection candidates clauses 510303934572811141115521566928 42126240921400657880866108455 cert297 = true := by
+private theorem checked195 : Certificate.checkMask projection candidates clauses 510303934572811141115521566928 42126240921400657880866108455 cert195 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 319; `checked319` gives its partial assignment as masks of
+/-- The coverage subtree at node 210; `checked210` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert319 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert210 : Certificate 99 610 640 := (.split ⟨88, of_decide_eq_true rfl⟩
+(.split ⟨90, of_decide_eq_true rfl⟩
+(.split ⟨27, of_decide_eq_true rfl⟩
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.split ⟨68, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
@@ -3247,15 +2192,7 @@ noncomputable def cert319 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.accept ⟨439, of_decide_eq_true rfl⟩))))
 (.reject ⟨383, of_decide_eq_true rfl⟩)))
 (.reject ⟨211, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked319 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 83288012030650782926217098287 cert319 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 320; `checked320` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert320 : Certificate 99 610 640 := (.split ⟨19, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
@@ -3293,43 +2230,9 @@ noncomputable def cert320 : Certificate 99 610 640 := (.split ⟨19, of_decide_e
 (.split ⟨46, of_decide_eq_true rfl⟩
 (.accept ⟨536, of_decide_eq_true rfl⟩)
 (.accept ⟨539, of_decide_eq_true rfl⟩))))
-(.reject ⟨383, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked320 : Certificate.checkMask projection candidates clauses 549918053608875172869455251664 83287974251718919969055388719 cert320 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 318; `checked318` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert318 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert319 cert320
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked318 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 83287974251718919969055388719 cert318 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 83287974251718919969055388719 549918053608875172869455251664 83288012030650782926217098287 ⟨75, of_decide_eq_true rfl⟩ cert319 cert320 (by decide +kernel) checked319 checked320
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 321; `checked321` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert321 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked321 : Certificate.checkMask projection candidates clauses 549918016125091215091646367952 83287973956571014789702562863 cert321 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 317; `checked317` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert317 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert318 cert321
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked317 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 83287973956571014789702562863 cert317 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 83287973956571014789702562863 549918016125091215091646367952 83287974251718919969055388719 ⟨68, of_decide_eq_true rfl⟩ cert318 cert321 (by decide +kernel) checked318 checked321
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 322; `checked322` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert322 : Certificate 99 610 640 := (.split ⟨42, of_decide_eq_true rfl⟩
+(.reject ⟨383, of_decide_eq_true rfl⟩)))))
+(.reject ⟨331, of_decide_eq_true rfl⟩))
+(.split ⟨42, of_decide_eq_true rfl⟩
 (.reject ⟨381, of_decide_eq_true rfl⟩)
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -3381,25 +2284,8 @@ noncomputable def cert322 : Certificate 99 610 640 := (.split ⟨42, of_decide_e
 (.accept ⟨550, of_decide_eq_true rfl⟩)
 (.accept ⟨554, of_decide_eq_true rfl⟩)))
 (.reject ⟨332, of_decide_eq_true rfl⟩)))))
-(.reject ⟨383, of_decide_eq_true rfl⟩)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked322 : Certificate.checkMask projection candidates clauses 549918166945670761740940380368 83287822840843562961055724591 cert322 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 316; `checked316` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert316 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert317 cert322
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked316 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 83287822840843562961055724591 cert316 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 83287822840843562961055724591 549918166945670761740940380368 83287973956571014789702562863 ⟨77, of_decide_eq_true rfl⟩ cert317 cert322 (by decide +kernel) checked317 checked322
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 323; `checked323` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert323 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨383, of_decide_eq_true rfl⟩))))
+(.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨21, of_decide_eq_true rfl⟩
@@ -3421,25 +2307,8 @@ noncomputable def cert323 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.accept ⟨562, of_decide_eq_true rfl⟩)))))
 (.reject ⟨379, of_decide_eq_true rfl⟩))
 (.reject ⟨332, of_decide_eq_true rfl⟩))))
-(.reject ⟨58, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked323 : Certificate.checkMask projection candidates clauses 549918091387807035826616961232 83287747282979837046732305455 cert323 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 315; `checked315` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert315 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert316 cert323
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked315 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 83287747282979837046732305455 cert315 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 83287747282979837046732305455 549918091387807035826616961232 83287822840843562961055724591 ⟨76, of_decide_eq_true rfl⟩ cert316 cert323 (by decide +kernel) checked316 checked323
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 324; `checked324` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert324 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨58, of_decide_eq_true rfl⟩)))
+(.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨21, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨155, of_decide_eq_true rfl⟩)
@@ -3459,97 +2328,32 @@ noncomputable def cert324 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.reject ⟨210, of_decide_eq_true rfl⟩)))
 (.reject ⟨160, of_decide_eq_true rfl⟩))))
 (.reject ⟨153, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩)))
+(.reject ⟨432, of_decide_eq_true rfl⟩))
+(.reject ⟨287, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked324 : Certificate.checkMask projection candidates clauses 549918015829943309912427759824 83287747282979837046598087727 cert324 = true := by
+private theorem checked210 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 81740322233873111702974182447 cert210 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 314; `checked314` gives its partial assignment as masks of
+/-- The coverage subtree at node 211; `checked211` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert314 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert315 cert324
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked314 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 83287747282979837046598087727 cert314 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 83287747282979837046598087727 549918015829943309912427759824 83287747282979837046732305455 ⟨27, of_decide_eq_true rfl⟩ cert315 cert324 (by decide +kernel) checked315 checked324
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 325; `checked325` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert325 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked325 : Certificate.checkMask projection candidates clauses 551155955869228690187192666320 82049807243694456771698963503 cert325 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 313; `checked313` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert313 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert314 cert325
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked313 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 82049807243694456771698963503 cert313 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 82049807243694456771698963503 551155955869228690187192666320 83287747282979837046598087727 ⟨90, of_decide_eq_true rfl⟩ cert314 cert325 (by decide +kernel) checked314 checked325
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 326; `checked326` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert326 : Certificate 99 610 640 := (.reject ⟨287, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked326 : Certificate.checkMask projection candidates clauses 550227500839764654981018323152 81740322233873111702974182447 cert326 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 312; `checked312` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert312 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert313 cert326
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked312 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 81740322233873111702974182447 cert312 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 81740322233873111702974182447 550227500839764654981018323152 82049807243694456771698963503 ⟨88, of_decide_eq_true rfl⟩ cert313 cert326 (by decide +kernel) checked313 checked326
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 331; `checked331` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert331 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked331 : Certificate.checkMask projection candidates clauses 629146178344207647505837492432 3750099759011247974640989231 cert331 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 333; `checked333` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert333 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked333 : Certificate.checkMask projection candidates clauses 630384118383493027780736616656 2821644729547212768466646063 cert333 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 335; `checked335` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert335 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked335 : Certificate.checkMask projection candidates clauses 630693603393314372849461397712 2512159719725868249497678895 cert335 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 337; `checked337` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert337 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked337 : Certificate.checkMask projection candidates clauses 630693603393314373399217211600 3131129739368557837191427119 cert337 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 343; `checked343` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert343 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert211 : Certificate 99 610 640 := (.split ⟨55, of_decide_eq_true rfl⟩
+(.split ⟨56, of_decide_eq_true rfl⟩
+(.split ⟨53, of_decide_eq_true rfl⟩
+(.split ⟨90, of_decide_eq_true rfl⟩
+(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨88, of_decide_eq_true rfl⟩
+(.reject ⟨432, of_decide_eq_true rfl⟩)
+(.split ⟨39, of_decide_eq_true rfl⟩
+(.reject ⟨424, of_decide_eq_true rfl⟩)
+(.split ⟨89, of_decide_eq_true rfl⟩
+(.reject ⟨426, of_decide_eq_true rfl⟩)
+(.split ⟨27, of_decide_eq_true rfl⟩
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.split ⟨68, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
@@ -3586,15 +2390,7 @@ noncomputable def cert343 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.accept ⟨441, of_decide_eq_true rfl⟩))))
 (.reject ⟨383, of_decide_eq_true rfl⟩)))
 (.reject ⟨211, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked343 : Certificate.checkMask projection candidates clauses 631312573412957063536666773712 2512424467396813579360875567 cert343 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 344; `checked344` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert344 : Certificate 99 610 640 := (.split ⟨19, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
@@ -3626,43 +2422,9 @@ noncomputable def cert344 : Certificate 99 610 640 := (.split ⟨19, of_decide_e
 (.split ⟨46, of_decide_eq_true rfl⟩
 (.accept ⟨538, of_decide_eq_true rfl⟩)
 (.accept ⟨541, of_decide_eq_true rfl⟩))))
-(.reject ⟨383, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked344 : Certificate.checkMask projection candidates clauses 631312611191888926493828483280 2512386688464950622199165999 cert344 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 342; `checked342` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert342 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert343 cert344
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked342 : Certificate.checkMask projection candidates clauses 631312573412957063536666773712 2512386688464950622199165999 cert342 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536666773712 2512386688464950622199165999 631312611191888926493828483280 2512424467396813579360875567 ⟨75, of_decide_eq_true rfl⟩ cert343 cert344 (by decide +kernel) checked343 checked344
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 345; `checked345` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert345 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked345 : Certificate.checkMask projection candidates clauses 631312573708104968716019599568 2512386393317045442846340143 cert345 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 341; `checked341` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert341 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert342 cert345
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked341 : Certificate.checkMask projection candidates clauses 631312573412957063536666773712 2512386393317045442846340143 cert341 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536666773712 2512386393317045442846340143 631312573708104968716019599568 2512386688464950622199165999 ⟨68, of_decide_eq_true rfl⟩ cert342 cert345 (by decide +kernel) checked342 checked345
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 346; `checked346` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert346 : Certificate 99 610 640 := (.split ⟨42, of_decide_eq_true rfl⟩
+(.reject ⟨383, of_decide_eq_true rfl⟩)))))
+(.reject ⟨331, of_decide_eq_true rfl⟩))
+(.split ⟨42, of_decide_eq_true rfl⟩
 (.reject ⟨381, of_decide_eq_true rfl⟩)
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -3714,25 +2476,8 @@ noncomputable def cert346 : Certificate 99 610 640 := (.split ⟨42, of_decide_e
 (.accept ⟨552, of_decide_eq_true rfl⟩)
 (.accept ⟨556, of_decide_eq_true rfl⟩)))
 (.reject ⟨332, of_decide_eq_true rfl⟩)))))
-(.reject ⟨383, of_decide_eq_true rfl⟩)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked346 : Certificate.checkMask projection candidates clauses 631312724528684515365313611984 2512235277589593614199501871 cert346 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 340; `checked340` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert340 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert341 cert346
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked340 : Certificate.checkMask projection candidates clauses 631312573412957063536666773712 2512235277589593614199501871 cert340 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536666773712 2512235277589593614199501871 631312724528684515365313611984 2512386393317045442846340143 ⟨77, of_decide_eq_true rfl⟩ cert341 cert346 (by decide +kernel) checked341 checked346
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 347; `checked347` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert347 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨383, of_decide_eq_true rfl⟩))))
+(.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨21, of_decide_eq_true rfl⟩
@@ -3754,25 +2499,8 @@ noncomputable def cert347 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.accept ⟨564, of_decide_eq_true rfl⟩)))))
 (.reject ⟨379, of_decide_eq_true rfl⟩))
 (.reject ⟨332, of_decide_eq_true rfl⟩))))
-(.reject ⟨58, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked347 : Certificate.checkMask projection candidates clauses 631312648970820789450990192848 2512159719725867699876082735 cert347 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 339; `checked339` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert339 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert340 cert347
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked339 : Certificate.checkMask projection candidates clauses 631312573412957063536666773712 2512159719725867699876082735 cert339 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536666773712 2512159719725867699876082735 631312648970820789450990192848 2512235277589593614199501871 ⟨76, of_decide_eq_true rfl⟩ cert340 cert347 (by decide +kernel) checked340 checked347
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 348; `checked348` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert348 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨58, of_decide_eq_true rfl⟩)))
+(.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨21, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨155, of_decide_eq_true rfl⟩)
@@ -3792,169 +2520,63 @@ noncomputable def cert348 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.reject ⟨210, of_decide_eq_true rfl⟩)))
 (.reject ⟨160, of_decide_eq_true rfl⟩))))
 (.reject ⟨153, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨268, of_decide_eq_true rfl⟩))
+(.reject ⟨264, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked348 : Certificate.checkMask projection candidates clauses 631312573412957063536800991440 2512159719725867699741865007 cert348 = true := by
+private theorem checked211 : Certificate.checkMask projection candidates clauses 629146178344207647505837492432 2512159719608774109430232111 cert211 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 338; `checked338` gives its partial assignment as masks of
+/-- The coverage subtree at node 209; `checked209` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert338 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert339 cert348
+noncomputable def cert209 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert210 cert211
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked338 : Certificate.checkMask projection candidates clauses 631312573412957063536666773712 2512159719725867699741865007 cert338 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312573412957063536666773712 2512159719725867699741865007 631312573412957063536800991440 2512159719725867699876082735 ⟨27, of_decide_eq_true rfl⟩ cert339 cert348 (by decide +kernel) checked339 checked348
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 336; `checked336` gives its partial assignment as masks of
+private theorem checked209 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159719608774109430232111 cert209 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159719608774109430232111 629146178344207647505837492432 81740322233873111702974182447 ⟨96, of_decide_eq_true rfl⟩ cert210 cert211 (by decide +kernel) checked210 checked211
+/-- The coverage subtree at node 212; `checked212` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert336 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert337 cert338
+noncomputable def cert212 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked336 : Certificate.checkMask projection candidates clauses 630693603393314373399217211600 2512159719725867699741865007 cert336 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 630693603393314373399217211600 2512159719725867699741865007 631312573412957063536666773712 3131129739368557837191427119 ⟨89, of_decide_eq_true rfl⟩ cert337 cert338 (by decide +kernel) checked337 checked338
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 334; `checked334` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert334 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert335 cert336
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked334 : Certificate.checkMask projection candidates clauses 630693603393314372849461397712 2512159719725867699741865007 cert334 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 630693603393314372849461397712 2512159719725867699741865007 630693603393314373399217211600 2512159719725868249497678895 ⟨39, of_decide_eq_true rfl⟩ cert335 cert336 (by decide +kernel) checked335 checked336
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 332; `checked332` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert332 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert333 cert334
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked332 : Certificate.checkMask projection candidates clauses 630384118383493027780736616656 2512159719725867699741865007 cert332 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 630384118383493027780736616656 2512159719725867699741865007 630693603393314372849461397712 2821644729547212768466646063 ⟨88, of_decide_eq_true rfl⟩ cert333 cert334 (by decide +kernel) checked333 checked334
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 330; `checked330` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert330 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert331 cert332
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked330 : Certificate.checkMask projection candidates clauses 629146178344207647505837492432 2512159719725867699741865007 cert330 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146178344207647505837492432 2512159719725867699741865007 630384118383493027780736616656 3750099759011247974640989231 ⟨90, of_decide_eq_true rfl⟩ cert331 cert332 (by decide +kernel) checked331 checked332
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 349; `checked349` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert349 : Certificate 99 610 640 := (.reject ⟨259, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked349 : Certificate.checkMask projection candidates clauses 629146178344216654705092233424 2512159719716860500487124015 cert349 = true := by
+private theorem checked212 : Certificate.checkMask projection candidates clauses 549918015829943309912293542104 2512159719608774109430232103 cert212 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 329; `checked329` gives its partial assignment as masks of
+/-- The coverage subtree at node 208; `checked208` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert329 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert330 cert349
+noncomputable def cert208 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert209 cert212
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked329 : Certificate.checkMask projection candidates clauses 629146178344207647505837492432 2512159719716860500487124015 cert329 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146178344207647505837492432 2512159719716860500487124015 629146178344216654705092233424 2512159719725867699741865007 ⟨53, of_decide_eq_true rfl⟩ cert330 cert349 (by decide +kernel) checked330 checked349
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 350; `checked350` gives its partial assignment as masks of
+private theorem checked208 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159719608774109430232103 cert208 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159719608774109430232103 549918015829943309912293542104 2512159719608774109430232111 ⟨3, of_decide_eq_true rfl⟩ cert209 cert212 (by decide +kernel) checked209 checked212
+/-- The coverage subtree at node 213; `checked213` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert350 : Certificate 99 610 640 := (.reject ⟨268, of_decide_eq_true rfl⟩)
+noncomputable def cert213 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked350 : Certificate.checkMask projection candidates clauses 629146178344279705099875420368 2512159719644802906449196079 cert350 = true := by
+private theorem checked213 : Certificate.checkMask projection candidates clauses 549918015848390053986003093712 2512159701162030035720680487 cert213 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 328; `checked328` gives its partial assignment as masks of
+/-- The coverage subtree at node 207; `checked207` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert328 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert329 cert350
+noncomputable def cert207 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert208 cert213
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked328 : Certificate.checkMask projection candidates clauses 629146178344207647505837492432 2512159719644802906449196079 cert328 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146178344207647505837492432 2512159719644802906449196079 629146178344279705099875420368 2512159719716860500487124015 ⟨56, of_decide_eq_true rfl⟩ cert329 cert350 (by decide +kernel) checked329 checked350
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 351; `checked351` gives its partial assignment as masks of
+private theorem checked207 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159701162030035720680487 cert207 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159701162030035720680487 549918015848390053986003093712 2512159719608774109430232103 ⟨64, of_decide_eq_true rfl⟩ cert208 cert213 (by decide +kernel) checked208 checked213
+/-- The coverage subtree at node 216; `checked216` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert351 : Certificate 99 610 640 := (.reject ⟨264, of_decide_eq_true rfl⟩)
+noncomputable def cert216 : Certificate 99 610 640 := (.reject ⟨34, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked351 : Certificate.checkMask projection candidates clauses 629146178344243676302856456400 2512159719608774109430232111 cert351 = true := by
+private theorem checked216 : Certificate.checkMask projection candidates clauses 549918015829943309912293607632 2512159701162030035720615719 cert216 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 327; `checked327` gives its partial assignment as masks of
+/-- The coverage subtree at node 221; `checked221` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert327 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert328 cert351
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked327 : Certificate.checkMask projection candidates clauses 629146178344207647505837492432 2512159719608774109430232111 cert327 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146178344207647505837492432 2512159719608774109430232111 629146178344243676302856456400 2512159719644802906449196079 ⟨55, of_decide_eq_true rfl⟩ cert328 cert351 (by decide +kernel) checked328 checked351
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 311; `checked311` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert311 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert312 cert327
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked311 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159719608774109430232111 cert311 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159719608774109430232111 629146178344207647505837492432 81740322233873111702974182447 ⟨96, of_decide_eq_true rfl⟩ cert312 cert327 (by decide +kernel) checked312 checked327
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 352; `checked352` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert352 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked352 : Certificate.checkMask projection candidates clauses 549918015829943309912293542104 2512159719608774109430232103 cert352 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 310; `checked310` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert310 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert311 cert352
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked310 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159719608774109430232103 cert310 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159719608774109430232103 549918015829943309912293542104 2512159719608774109430232111 ⟨3, of_decide_eq_true rfl⟩ cert311 cert352 (by decide +kernel) checked311 checked352
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 353; `checked353` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert353 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked353 : Certificate.checkMask projection candidates clauses 549918015848390053986003093712 2512159701162030035720680487 cert353 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 309; `checked309` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert309 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert310 cert353
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked309 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159701162030035720680487 cert309 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159701162030035720680487 549918015848390053986003093712 2512159719608774109430232103 ⟨64, of_decide_eq_true rfl⟩ cert310 cert353 (by decide +kernel) checked310 checked353
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 356; `checked356` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert356 : Certificate 99 610 640 := (.reject ⟨34, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked356 : Certificate.checkMask projection candidates clauses 549918015829943309912293607632 2512159701162030035720615719 cert356 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 365; `checked365` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert365 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert221 : Certificate 99 610 640 := (.split ⟨76, of_decide_eq_true rfl⟩
+(.split ⟨77, of_decide_eq_true rfl⟩
+(.split ⟨68, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.reject ⟨293, of_decide_eq_true rfl⟩)
@@ -4001,15 +2623,7 @@ noncomputable def cert365 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.accept ⟨440, of_decide_eq_true rfl⟩))))
 (.reject ⟨383, of_decide_eq_true rfl⟩)))
 (.reject ⟨211, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked365 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83288012012204038852507481639 cert365 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 366; `checked366` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert366 : Certificate 99 610 640 := (.split ⟨19, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨78, of_decide_eq_true rfl⟩
@@ -4051,43 +2665,9 @@ noncomputable def cert366 : Certificate 99 610 640 := (.split ⟨19, of_decide_e
 (.split ⟨46, of_decide_eq_true rfl⟩
 (.accept ⟨537, of_decide_eq_true rfl⟩)
 (.accept ⟨540, of_decide_eq_true rfl⟩))))
-(.reject ⟨383, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked366 : Certificate.checkMask projection candidates clauses 549918053608875172869455317456 83287974233272175895345772071 cert366 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 364; `checked364` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert364 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert365 cert366
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked364 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287974233272175895345772071 cert364 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 83287974233272175895345772071 549918053608875172869455317456 83288012012204038852507481639 ⟨75, of_decide_eq_true rfl⟩ cert365 cert366 (by decide +kernel) checked365 checked366
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 367; `checked367` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert367 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked367 : Certificate.checkMask projection candidates clauses 549918016125091215091646433744 83287973938124270715992946215 cert367 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 363; `checked363` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert363 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert364 cert367
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked363 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287973938124270715992946215 cert363 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 83287973938124270715992946215 549918016125091215091646433744 83287974233272175895345772071 ⟨68, of_decide_eq_true rfl⟩ cert364 cert367 (by decide +kernel) checked364 checked367
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 368; `checked368` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert368 : Certificate 99 610 640 := (.split ⟨42, of_decide_eq_true rfl⟩
+(.reject ⟨383, of_decide_eq_true rfl⟩)))))
+(.reject ⟨331, of_decide_eq_true rfl⟩))
+(.split ⟨42, of_decide_eq_true rfl⟩
 (.reject ⟨381, of_decide_eq_true rfl⟩)
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
@@ -4139,25 +2719,8 @@ noncomputable def cert368 : Certificate 99 610 640 := (.split ⟨42, of_decide_e
 (.accept ⟨551, of_decide_eq_true rfl⟩)
 (.accept ⟨555, of_decide_eq_true rfl⟩)))
 (.reject ⟨332, of_decide_eq_true rfl⟩)))))
-(.reject ⟨383, of_decide_eq_true rfl⟩)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked368 : Certificate.checkMask projection candidates clauses 549918166945670761740940446160 83287822822396818887346107943 cert368 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 362; `checked362` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert362 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert363 cert368
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked362 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287822822396818887346107943 cert362 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 83287822822396818887346107943 549918166945670761740940446160 83287973938124270715992946215 ⟨77, of_decide_eq_true rfl⟩ cert363 cert368 (by decide +kernel) checked363 checked368
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 369; `checked369` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert369 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨383, of_decide_eq_true rfl⟩))))
+(.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨21, of_decide_eq_true rfl⟩
@@ -4179,25 +2742,14 @@ noncomputable def cert369 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.accept ⟨563, of_decide_eq_true rfl⟩)))))
 (.reject ⟨379, of_decide_eq_true rfl⟩))
 (.reject ⟨332, of_decide_eq_true rfl⟩))))
-(.reject ⟨58, of_decide_eq_true rfl⟩))
+(.reject ⟨58, of_decide_eq_true rfl⟩)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked369 : Certificate.checkMask projection candidates clauses 549918091387807035826617027024 83287747264533092973022688807 cert369 = true := by
+private theorem checked221 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287747264533092973022688807 cert221 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 361; `checked361` gives its partial assignment as masks of
+/-- The coverage subtree at node 222; `checked222` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert361 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert362 cert369
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked361 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287747264533092973022688807 cert361 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 83287747264533092973022688807 549918091387807035826617027024 83287822822396818887346107943 ⟨76, of_decide_eq_true rfl⟩ cert362 cert369 (by decide +kernel) checked362 checked369
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 370; `checked370` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert370 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
+noncomputable def cert222 : Certificate 99 610 640 := (.split ⟨14, of_decide_eq_true rfl⟩
 (.split ⟨21, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨155, of_decide_eq_true rfl⟩)
@@ -4220,265 +2772,210 @@ noncomputable def cert370 : Certificate 99 610 640 := (.split ⟨14, of_decide_e
 (.reject ⟨152, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked370 : Certificate.checkMask projection candidates clauses 549918015829943309912427825616 83287747264533092972888471079 cert370 = true := by
+private theorem checked222 : Certificate.checkMask projection candidates clauses 549918015829943309912427825616 83287747264533092972888471079 cert222 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 360; `checked360` gives its partial assignment as masks of
+/-- The coverage subtree at node 220; `checked220` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert360 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert361 cert370
+noncomputable def cert220 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert221 cert222
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked360 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287747264533092972888471079 cert360 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 83287747264533092972888471079 549918015829943309912427825616 83287747264533092973022688807 ⟨27, of_decide_eq_true rfl⟩ cert361 cert370 (by decide +kernel) checked361 checked370
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 371; `checked371` gives its partial assignment as masks of
+private theorem checked220 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 83287747264533092972888471079 cert220 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 83287747264533092972888471079 549918015829943309912427825616 83287747264533092973022688807 ⟨27, of_decide_eq_true rfl⟩ cert221 cert222 (by decide +kernel) checked221 checked222
+/-- The coverage subtree at node 223; `checked223` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert371 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
+noncomputable def cert223 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked371 : Certificate.checkMask projection candidates clauses 551155955869228690187192732112 82049807225247712697989346855 cert371 = true := by
+private theorem checked223 : Certificate.checkMask projection candidates clauses 551155955869228690187192732112 82049807225247712697989346855 cert223 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 359; `checked359` gives its partial assignment as masks of
+/-- The coverage subtree at node 219; `checked219` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert359 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert360 cert371
+noncomputable def cert219 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert220 cert223
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked359 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 82049807225247712697989346855 cert359 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 82049807225247712697989346855 551155955869228690187192732112 83287747264533092972888471079 ⟨90, of_decide_eq_true rfl⟩ cert360 cert371 (by decide +kernel) checked360 checked371
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 372; `checked372` gives its partial assignment as masks of
+private theorem checked219 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 82049807225247712697989346855 cert219 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 82049807225247712697989346855 551155955869228690187192732112 83287747264533092972888471079 ⟨90, of_decide_eq_true rfl⟩ cert220 cert223 (by decide +kernel) checked220 checked223
+/-- The coverage subtree at node 224; `checked224` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert372 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
+noncomputable def cert224 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked372 : Certificate.checkMask projection candidates clauses 629146178344207647505837558224 2821644710983375104445396519 cert372 = true := by
+private theorem checked224 : Certificate.checkMask projection candidates clauses 629146178344207647505837558224 2821644710983375104445396519 cert224 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 358; `checked358` gives its partial assignment as masks of
+/-- The coverage subtree at node 218; `checked218` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert358 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert359 cert372
+noncomputable def cert218 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert219 cert224
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked358 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 2821644710983375104445396519 cert358 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 2821644710983375104445396519 629146178344207647505837558224 82049807225247712697989346855 ⟨96, of_decide_eq_true rfl⟩ cert359 cert372 (by decide +kernel) checked359 checked372
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 373; `checked373` gives its partial assignment as masks of
+private theorem checked218 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 2821644710983375104445396519 cert218 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 2821644710983375104445396519 629146178344207647505837558224 82049807225247712697989346855 ⟨96, of_decide_eq_true rfl⟩ cert219 cert224 (by decide +kernel) checked219 checked224
+/-- The coverage subtree at node 225; `checked225` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert373 : Certificate 99 610 640 := (.reject ⟨88, of_decide_eq_true rfl⟩)
+noncomputable def cert225 : Certificate 99 610 640 := (.reject ⟨88, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked373 : Certificate.checkMask projection candidates clauses 550227500839764654981018388944 2512159701162030035720615463 cert373 = true := by
+private theorem checked225 : Certificate.checkMask projection candidates clauses 550227500839764654981018388944 2512159701162030035720615463 cert225 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 357; `checked357` gives its partial assignment as masks of
+/-- The coverage subtree at node 217; `checked217` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert357 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert358 cert373
+noncomputable def cert217 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert218 cert225
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked357 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 2512159701162030035720615463 cert357 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 2512159701162030035720615463 550227500839764654981018388944 2821644710983375104445396519 ⟨88, of_decide_eq_true rfl⟩ cert358 cert373 (by decide +kernel) checked358 checked373
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 355; `checked355` gives its partial assignment as masks of
+private theorem checked217 : Certificate.checkMask projection candidates clauses 549918015829943309912293607888 2512159701162030035720615463 cert217 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607888 2512159701162030035720615463 550227500839764654981018388944 2821644710983375104445396519 ⟨88, of_decide_eq_true rfl⟩ cert218 cert225 (by decide +kernel) checked218 checked225
+/-- The coverage subtree at node 215; `checked215` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert355 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert356 cert357
+noncomputable def cert215 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert216 cert217
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked355 : Certificate.checkMask projection candidates clauses 549918015829943309912293607632 2512159701162030035720615463 cert355 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607632 2512159701162030035720615463 549918015829943309912293607888 2512159701162030035720615719 ⟨8, of_decide_eq_true rfl⟩ cert356 cert357 (by decide +kernel) checked356 checked357
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 374; `checked374` gives its partial assignment as masks of
+private theorem checked215 : Certificate.checkMask projection candidates clauses 549918015829943309912293607632 2512159701162030035720615463 cert215 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607632 2512159701162030035720615463 549918015829943309912293607888 2512159701162030035720615719 ⟨8, of_decide_eq_true rfl⟩ cert216 cert217 (by decide +kernel) checked216 checked217
+/-- The coverage subtree at node 226; `checked226` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert374 : Certificate 99 610 640 := (.reject ⟨84, of_decide_eq_true rfl⟩)
+noncomputable def cert226 : Certificate 99 610 640 := (.reject ⟨84, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked374 : Certificate.checkMask projection candidates clauses 549918015829943309912293608144 2512159701162030035720614951 cert374 = true := by
+private theorem checked226 : Certificate.checkMask projection candidates clauses 549918015829943309912293608144 2512159701162030035720614951 cert226 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 354; `checked354` gives its partial assignment as masks of
+/-- The coverage subtree at node 214; `checked214` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert354 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert355 cert374
+noncomputable def cert214 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert215 cert226
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked354 : Certificate.checkMask projection candidates clauses 549918015829943309912293607632 2512159701162030035720614951 cert354 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607632 2512159701162030035720614951 549918015829943309912293608144 2512159701162030035720615463 ⟨9, of_decide_eq_true rfl⟩ cert355 cert374 (by decide +kernel) checked355 checked374
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 308; `checked308` gives its partial assignment as masks of
+private theorem checked214 : Certificate.checkMask projection candidates clauses 549918015829943309912293607632 2512159701162030035720614951 cert214 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293607632 2512159701162030035720614951 549918015829943309912293608144 2512159701162030035720615463 ⟨9, of_decide_eq_true rfl⟩ cert215 cert226 (by decide +kernel) checked215 checked226
+/-- The coverage subtree at node 206; `checked206` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert308 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert309 cert354
+noncomputable def cert206 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert207 cert214
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked308 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159701162030035720614951 cert308 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159701162030035720614951 549918015829943309912293607632 2512159701162030035720680487 ⟨16, of_decide_eq_true rfl⟩ cert309 cert354 (by decide +kernel) checked309 checked354
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 375; `checked375` gives its partial assignment as masks of
+private theorem checked206 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159701162030035720614951 cert206 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159701162030035720614951 549918015829943309912293607632 2512159701162030035720680487 ⟨16, of_decide_eq_true rfl⟩ cert207 cert214 (by decide +kernel) checked207 checked214
+/-- The coverage subtree at node 227; `checked227` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert375 : Certificate 99 610 640 := (.reject ⟨205, of_decide_eq_true rfl⟩)
+noncomputable def cert227 : Certificate 99 610 640 := (.reject ⟨205, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked375 : Certificate.checkMask projection candidates clauses 549918015829943327504479586512 2512159701162012443534570535 cert375 = true := by
+private theorem checked227 : Certificate.checkMask projection candidates clauses 549918015829943327504479586512 2512159701162012443534570535 cert227 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 307; `checked307` gives its partial assignment as masks of
+/-- The coverage subtree at node 205; `checked205` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert307 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert308 cert375
+noncomputable def cert205 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert206 cert227
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked307 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159701162012443534570535 cert307 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159701162012443534570535 549918015829943327504479586512 2512159701162030035720614951 ⟨44, of_decide_eq_true rfl⟩ cert308 cert375 (by decide +kernel) checked308 checked375
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 376; `checked376` gives its partial assignment as masks of
+private theorem checked205 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159701162012443534570535 cert205 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159701162012443534570535 549918015829943327504479586512 2512159701162030035720614951 ⟨44, of_decide_eq_true rfl⟩ cert206 cert227 (by decide +kernel) checked206 checked227
+/-- The coverage subtree at node 228; `checked228` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert376 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
+noncomputable def cert228 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked376 : Certificate.checkMask projection candidates clauses 549918015866836798059712645328 2512159664268524296115467303 cert376 = true := by
+private theorem checked228 : Certificate.checkMask projection candidates clauses 549918015866836798059712645328 2512159664268524296115467303 cert228 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 306; `checked306` gives its partial assignment as masks of
+/-- The coverage subtree at node 204; `checked204` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert306 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert307 cert376
+noncomputable def cert204 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert205 cert228
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked306 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524296115467303 cert306 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524296115467303 549918015866836798059712645328 2512159701162012443534570535 ⟨65, of_decide_eq_true rfl⟩ cert307 cert376 (by decide +kernel) checked307 checked376
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 377; `checked377` gives its partial assignment as masks of
+private theorem checked204 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524296115467303 cert204 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524296115467303 549918015866836798059712645328 2512159701162012443534570535 ⟨65, of_decide_eq_true rfl⟩ cert205 cert228 (by decide +kernel) checked205 checked228
+/-- The coverage subtree at node 229; `checked229` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert377 : Certificate 99 610 640 := (.reject ⟨184, of_decide_eq_true rfl⟩)
+noncomputable def cert229 : Certificate 99 610 640 := (.reject ⟨184, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked377 : Certificate.checkMask projection candidates clauses 549918015829943309920883476688 2512159664268524287525532711 cert377 = true := by
+private theorem checked229 : Certificate.checkMask projection candidates clauses 549918015829943309920883476688 2512159664268524287525532711 cert229 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 305; `checked305` gives its partial assignment as masks of
+/-- The coverage subtree at node 203; `checked203` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert305 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert306 cert377
+noncomputable def cert203 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert204 cert229
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked305 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524287525532711 cert305 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524287525532711 549918015829943309920883476688 2512159664268524296115467303 ⟨33, of_decide_eq_true rfl⟩ cert306 cert377 (by decide +kernel) checked306 checked377
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 378; `checked378` gives its partial assignment as masks of
+private theorem checked203 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524287525532711 cert203 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524287525532711 549918015829943309920883476688 2512159664268524296115467303 ⟨33, of_decide_eq_true rfl⟩ cert204 cert229 (by decide +kernel) checked204 checked229
+/-- The coverage subtree at node 230; `checked230` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert378 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
+noncomputable def cert230 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked378 : Certificate.checkMask projection candidates clauses 549918015829943309912561977552 2512159664268524287257097255 cert378 = true := by
+private theorem checked230 : Certificate.checkMask projection candidates clauses 549918015829943309912561977552 2512159664268524287257097255 cert230 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 304; `checked304` gives its partial assignment as masks of
+/-- The coverage subtree at node 202; `checked202` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert304 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert305 cert378
+noncomputable def cert202 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert203 cert230
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked304 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524287257097255 cert304 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524287257097255 549918015829943309912561977552 2512159664268524287525532711 ⟨28, of_decide_eq_true rfl⟩ cert305 cert378 (by decide +kernel) checked305 checked378
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 379; `checked379` gives its partial assignment as masks of
+private theorem checked202 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524287257097255 cert202 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524287257097255 549918015829943309912561977552 2512159664268524287525532711 ⟨28, of_decide_eq_true rfl⟩ cert203 cert230 (by decide +kernel) checked203 checked230
+/-- The coverage subtree at node 231; `checked231` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert379 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
+noncomputable def cert231 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked379 : Certificate.checkMask projection candidates clauses 549918015829943309912293804240 2512159664268524287256835111 cert379 = true := by
+private theorem checked231 : Certificate.checkMask projection candidates clauses 549918015829943309912293804240 2512159664268524287256835111 cert231 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 303; `checked303` gives its partial assignment as masks of
+/-- The coverage subtree at node 201; `checked201` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert303 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert304 cert379
+noncomputable def cert201 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert202 cert231
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked303 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524287256835111 cert303 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524287256835111 549918015829943309912293804240 2512159664268524287257097255 ⟨18, of_decide_eq_true rfl⟩ cert304 cert379 (by decide +kernel) checked304 checked379
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 380; `checked380` gives its partial assignment as masks of
+private theorem checked201 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268524287256835111 cert201 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268524287256835111 549918015829943309912293804240 2512159664268524287257097255 ⟨18, of_decide_eq_true rfl⟩ cert202 cert231 (by decide +kernel) checked202 checked231
+/-- The coverage subtree at node 232; `checked232` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert380 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
+noncomputable def cert232 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked380 : Certificate.checkMask projection candidates clauses 549918015829943345096665630928 2512159664268489102884746279 cert380 = true := by
+private theorem checked232 : Certificate.checkMask projection candidates clauses 549918015829943345096665630928 2512159664268489102884746279 cert232 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 302; `checked302` gives its partial assignment as masks of
+/-- The coverage subtree at node 200; `checked200` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert302 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert303 cert380
+noncomputable def cert200 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert201 cert232
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked302 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489102884746279 cert302 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489102884746279 549918015829943345096665630928 2512159664268524287256835111 ⟨45, of_decide_eq_true rfl⟩ cert303 cert380 (by decide +kernel) checked303 checked380
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 382; `checked382` gives its partial assignment as masks of
+private theorem checked200 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489102884746279 cert200 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489102884746279 549918015829943345096665630928 2512159664268524287256835111 ⟨45, of_decide_eq_true rfl⟩ cert201 cert232 (by decide +kernel) checked201 checked232
+/-- The coverage subtree at node 234; `checked234` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert382 : Certificate 99 610 640 := (.reject ⟨187, of_decide_eq_true rfl⟩)
+noncomputable def cert234 : Certificate 99 610 640 := (.reject ⟨187, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked382 : Certificate.checkMask projection candidates clauses 549918015829943309929473411280 2512159959416394265057702951 cert382 = true := by
+private theorem checked234 : Certificate.checkMask projection candidates clauses 549918015829943309929473411280 2512159959416394265057702951 cert234 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 385; `checked385` gives its partial assignment as masks of
+/-- The coverage subtree at node 237; `checked237` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert385 : Certificate 99 610 640 := (.reject ⟨188, of_decide_eq_true rfl⟩)
+noncomputable def cert237 : Certificate 99 610 640 := (.reject ⟨188, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked385 : Certificate.checkMask projection candidates clauses 549918016125091215108826237136 2512235222132215000162513959 cert385 = true := by
+private theorem checked237 : Certificate.checkMask projection candidates clauses 549918016125091215108826237136 2512235222132215000162513959 cert237 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 387; `checked387` gives its partial assignment as masks of
+/-- The coverage subtree at node 239; `checked239` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert387 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
+noncomputable def cert239 : Certificate 99 610 640 := (.reject ⟨331, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked387 : Certificate.checkMask projection candidates clauses 549918091682954941023149656272 2512310779995940914485933095 cert387 = true := by
+private theorem checked239 : Certificate.checkMask projection candidates clauses 549918091682954941023149656272 2512310779995940914485933095 cert239 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 389; `checked389` gives its partial assignment as masks of
+/-- The coverage subtree at node 241; `checked241` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert389 : Certificate 99 610 640 := (.reject ⟨378, of_decide_eq_true rfl⟩)
+noncomputable def cert241 : Certificate 99 610 640 := (.reject ⟨378, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked389 : Certificate.checkMask projection candidates clauses 549918242798682392851796494544 2512159664268489085841191975 cert389 = true := by
+private theorem checked241 : Certificate.checkMask projection candidates clauses 549918242798682392851796494544 2512159664268489085841191975 cert241 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 392; `checked392` gives its partial assignment as masks of
+/-- The coverage subtree at node 244; `checked244` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert392 : Certificate 99 610 640 := (.reject ⟨293, of_decide_eq_true rfl⟩)
+noncomputable def cert244 : Certificate 99 610 640 := (.reject ⟨293, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked392 : Certificate.checkMask projection candidates clauses 549918242798682392851798591696 2512461895723397141179282471 cert392 = true := by
+private theorem checked244 : Certificate.checkMask projection candidates clauses 549918242798682392851798591696 2512461895723397141179282471 cert244 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 402; `checked402` gives its partial assignment as masks of
+/-- The coverage subtree at node 251; `checked251` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert402 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert251 : Certificate 99 610 640 := (.split ⟨88, of_decide_eq_true rfl⟩
+(.split ⟨90, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨28, of_decide_eq_true rfl⟩
@@ -4541,15 +3038,7 @@ noncomputable def cert402 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.reject ⟨207, of_decide_eq_true rfl⟩))
 (.reject ⟨163, of_decide_eq_true rfl⟩)))
 (.reject ⟨211, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked402 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 83288087293366568450777101359 cert402 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 403; `checked403` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert403 : Certificate 99 610 640 := (.split ⟨18, of_decide_eq_true rfl⟩
+(.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
@@ -4571,97 +3060,28 @@ noncomputable def cert403 : Certificate 99 610 640 := (.split ⟨18, of_decide_e
 (.accept ⟨591, of_decide_eq_true rfl⟩))))
 (.reject ⟨207, of_decide_eq_true rfl⟩)))
 (.reject ⟨164, of_decide_eq_true rfl⟩))
-(.reject ⟨101, of_decide_eq_true rfl⟩))
+(.reject ⟨101, of_decide_eq_true rfl⟩)))
+(.reject ⟨432, of_decide_eq_true rfl⟩))
+(.reject ⟨287, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked403 : Certificate.checkMask projection candidates clauses 549918280577614260207006812368 83288049514434705493615391791 cert403 = true := by
+private theorem checked251 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 81740624465327980149991486511 cert251 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 401; `checked401` gives its partial assignment as masks of
+/-- The coverage subtree at node 252; `checked252` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert401 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert402 cert403
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked401 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 83288049514434705493615391791 cert401 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 83288049514434705493615391791 549918280577614260207006812368 83288087293366568450777101359 ⟨75, of_decide_eq_true rfl⟩ cert402 cert403 (by decide +kernel) checked402 checked403
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 404; `checked404` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert404 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked404 : Certificate.checkMask projection candidates clauses 551156182837967777524744227024 82050109475149325218716267567 cert404 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 400; `checked400` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert400 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert401 cert404
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked400 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 82050109475149325218716267567 cert400 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 82050109475149325218716267567 551156182837967777524744227024 83288049514434705493615391791 ⟨90, of_decide_eq_true rfl⟩ cert401 cert404 (by decide +kernel) checked401 checked404
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 405; `checked405` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert405 : Certificate 99 610 640 := (.reject ⟨287, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked405 : Certificate.checkMask projection candidates clauses 550227727808503742318569883856 81740624465327980149991486511 cert405 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 399; `checked399` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert399 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert400 cert405
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked399 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 81740624465327980149991486511 cert399 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 81740624465327980149991486511 550227727808503742318569883856 82050109475149325218716267567 ⟨88, of_decide_eq_true rfl⟩ cert400 cert405 (by decide +kernel) checked400 checked405
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 410; `checked410` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert410 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked410 : Certificate.checkMask projection candidates clauses 629146405312946734843389053136 3750401990466116421658293295 cert410 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 412; `checked412` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert412 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked412 : Certificate.checkMask projection candidates clauses 630384345352232115118288177360 2821946961002081215483950127 cert412 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 414; `checked414` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert414 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked414 : Certificate.checkMask projection candidates clauses 630693830362053460187012958416 2512461951180736696514982959 cert414 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 416; `checked416` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert416 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked416 : Certificate.checkMask projection candidates clauses 630693830362053460736768772304 3131431970823426284208731183 cert416 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 418; `checked418` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert418 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert252 : Certificate 99 610 640 := (.split ⟨55, of_decide_eq_true rfl⟩
+(.split ⟨56, of_decide_eq_true rfl⟩
+(.split ⟨53, of_decide_eq_true rfl⟩
+(.split ⟨90, of_decide_eq_true rfl⟩
+(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨88, of_decide_eq_true rfl⟩
+(.reject ⟨432, of_decide_eq_true rfl⟩)
+(.split ⟨39, of_decide_eq_true rfl⟩
+(.reject ⟨424, of_decide_eq_true rfl⟩)
+(.split ⟨89, of_decide_eq_true rfl⟩
+(.reject ⟨426, of_decide_eq_true rfl⟩)
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨28, of_decide_eq_true rfl⟩
@@ -4724,15 +3144,7 @@ noncomputable def cert418 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.reject ⟨207, of_decide_eq_true rfl⟩))
 (.reject ⟨163, of_decide_eq_true rfl⟩)))
 (.reject ⟨211, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked418 : Certificate.checkMask projection candidates clauses 631312800381696150874218334416 2512499730112599103920878639 cert418 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 419; `checked419` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert419 : Certificate 99 610 640 := (.split ⟨18, of_decide_eq_true rfl⟩
+(.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
@@ -4754,142 +3166,38 @@ noncomputable def cert419 : Certificate 99 610 640 := (.split ⟨18, of_decide_e
 (.accept ⟨593, of_decide_eq_true rfl⟩))))
 (.reject ⟨207, of_decide_eq_true rfl⟩)))
 (.reject ⟨164, of_decide_eq_true rfl⟩))
-(.reject ⟨101, of_decide_eq_true rfl⟩))
+(.reject ⟨101, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨268, of_decide_eq_true rfl⟩))
+(.reject ⟨264, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked419 : Certificate.checkMask projection candidates clauses 631312838160628013831380043984 2512461951180736146759169071 cert419 = true := by
+private theorem checked252 : Certificate.checkMask projection candidates clauses 629146405312946734843389053136 2512461951063642556447536175 cert252 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 417; `checked417` gives its partial assignment as masks of
+/-- The coverage subtree at node 250; `checked250` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert417 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert418 cert419
+noncomputable def cert250 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert251 cert252
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked417 : Certificate.checkMask projection candidates clauses 631312800381696150874218334416 2512461951180736146759169071 cert417 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312800381696150874218334416 2512461951180736146759169071 631312838160628013831380043984 2512499730112599103920878639 ⟨75, of_decide_eq_true rfl⟩ cert418 cert419 (by decide +kernel) checked418 checked419
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 415; `checked415` gives its partial assignment as masks of
+private theorem checked250 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461951063642556447536175 cert250 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461951063642556447536175 629146405312946734843389053136 81740624465327980149991486511 ⟨96, of_decide_eq_true rfl⟩ cert251 cert252 (by decide +kernel) checked251 checked252
+/-- The coverage subtree at node 253; `checked253` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert415 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert416 cert417
+noncomputable def cert253 : Certificate 99 610 640 := (.reject ⟨336, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked415 : Certificate.checkMask projection candidates clauses 630693830362053460736768772304 2512461951180736146759169071 cert415 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 630693830362053460736768772304 2512461951180736146759169071 631312800381696150874218334416 3131431970823426284208731183 ⟨89, of_decide_eq_true rfl⟩ cert416 cert417 (by decide +kernel) checked416 checked417
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 413; `checked413` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert413 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert414 cert415
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked413 : Certificate.checkMask projection candidates clauses 630693830362053460187012958416 2512461951180736146759169071 cert413 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 630693830362053460187012958416 2512461951180736146759169071 630693830362053460736768772304 2512461951180736696514982959 ⟨39, of_decide_eq_true rfl⟩ cert414 cert415 (by decide +kernel) checked414 checked415
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 411; `checked411` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert411 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert412 cert413
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked411 : Certificate.checkMask projection candidates clauses 630384345352232115118288177360 2512461951180736146759169071 cert411 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 630384345352232115118288177360 2512461951180736146759169071 630693830362053460187012958416 2821946961002081215483950127 ⟨88, of_decide_eq_true rfl⟩ cert412 cert413 (by decide +kernel) checked412 checked413
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 409; `checked409` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert409 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert410 cert411
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked409 : Certificate.checkMask projection candidates clauses 629146405312946734843389053136 2512461951180736146759169071 cert409 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146405312946734843389053136 2512461951180736146759169071 630384345352232115118288177360 3750401990466116421658293295 ⟨90, of_decide_eq_true rfl⟩ cert410 cert411 (by decide +kernel) checked410 checked411
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 420; `checked420` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert420 : Certificate 99 610 640 := (.reject ⟨259, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked420 : Certificate.checkMask projection candidates clauses 629146405312955742042643794128 2512461951171728947504428079 cert420 = true := by
+private theorem checked253 : Certificate.checkMask projection candidates clauses 549918242798682414842031147216 2512461951063624964261491759 cert253 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 408; `checked408` gives its partial assignment as masks of
+/-- The coverage subtree at node 249; `checked249` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert408 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert409 cert420
+noncomputable def cert249 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert250 cert253
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked408 : Certificate.checkMask projection candidates clauses 629146405312946734843389053136 2512461951171728947504428079 cert408 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146405312946734843389053136 2512461951171728947504428079 629146405312955742042643794128 2512461951180736146759169071 ⟨53, of_decide_eq_true rfl⟩ cert409 cert420 (by decide +kernel) checked409 checked420
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 421; `checked421` gives its partial assignment as masks of
+private theorem checked249 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461951063624964261491759 cert249 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461951063624964261491759 549918242798682414842031147216 2512461951063642556447536175 ⟨44, of_decide_eq_true rfl⟩ cert250 cert253 (by decide +kernel) checked250 checked253
+/-- The coverage subtree at node 254; `checked254` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert421 : Certificate 99 610 640 := (.reject ⟨268, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked421 : Certificate.checkMask projection candidates clauses 629146405313018792437426981072 2512461951099671353466500143 cert421 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 407; `checked407` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert407 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert408 cert421
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked407 : Certificate.checkMask projection candidates clauses 629146405312946734843389053136 2512461951099671353466500143 cert407 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146405312946734843389053136 2512461951099671353466500143 629146405313018792437426981072 2512461951171728947504428079 ⟨56, of_decide_eq_true rfl⟩ cert408 cert421 (by decide +kernel) checked408 checked421
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 422; `checked422` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert422 : Certificate 99 610 640 := (.reject ⟨264, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked422 : Certificate.checkMask projection candidates clauses 629146405312982763640408017104 2512461951063642556447536175 cert422 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 406; `checked406` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert406 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert407 cert422
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked406 : Certificate.checkMask projection candidates clauses 629146405312946734843389053136 2512461951063642556447536175 cert406 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 629146405312946734843389053136 2512461951063642556447536175 629146405312982763640408017104 2512461951099671353466500143 ⟨55, of_decide_eq_true rfl⟩ cert407 cert422 (by decide +kernel) checked407 checked422
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 398; `checked398` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert398 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert399 cert406
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked398 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461951063642556447536175 cert398 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461951063642556447536175 629146405312946734843389053136 81740624465327980149991486511 ⟨96, of_decide_eq_true rfl⟩ cert399 cert406 (by decide +kernel) checked399 checked406
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 423; `checked423` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert423 : Certificate 99 610 640 := (.reject ⟨336, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked423 : Certificate.checkMask projection candidates clauses 549918242798682414842031147216 2512461951063624964261491759 cert423 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 397; `checked397` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert397 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert398 cert423
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked397 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461951063624964261491759 cert397 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461951063624964261491759 549918242798682414842031147216 2512461951063642556447536175 ⟨44, of_decide_eq_true rfl⟩ cert398 cert423 (by decide +kernel) checked398 checked423
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 424; `checked424` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert424 : Certificate 99 610 640 := (.split ⟨33, of_decide_eq_true rfl⟩
+noncomputable def cert254 : Certificate 99 610 640 := (.split ⟨33, of_decide_eq_true rfl⟩
 (.reject ⟨124, of_decide_eq_true rfl⟩)
 (.split ⟨44, of_decide_eq_true rfl⟩
 (.reject ⟨246, of_decide_eq_true rfl⟩)
@@ -4944,67 +3252,55 @@ noncomputable def cert424 : Certificate 99 610 640 := (.split ⟨33, of_decide_e
 (.reject ⟨163, of_decide_eq_true rfl⟩)))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked424 : Certificate.checkMask projection candidates clauses 549918242835575885397264206032 2512461914170136816842388527 cert424 = true := by
+private theorem checked254 : Certificate.checkMask projection candidates clauses 549918242835575885397264206032 2512461914170136816842388527 cert254 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 396; `checked396` gives its partial assignment as masks of
+/-- The coverage subtree at node 248; `checked248` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert396 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert397 cert424
+noncomputable def cert248 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert249 cert254
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked396 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461914170136816842388527 cert396 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461914170136816842388527 549918242835575885397264206032 2512461951063624964261491759 ⟨65, of_decide_eq_true rfl⟩ cert397 cert424 (by decide +kernel) checked397 checked424
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 425; `checked425` gives its partial assignment as masks of
+private theorem checked248 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461914170136816842388527 cert248 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461914170136816842388527 549918242835575885397264206032 2512461951063624964261491759 ⟨65, of_decide_eq_true rfl⟩ cert249 cert254 (by decide +kernel) checked249 checked254
+/-- The coverage subtree at node 255; `checked255` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert425 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
+noncomputable def cert255 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked425 : Certificate.checkMask projection candidates clauses 549918242798682397249845102808 2512461914170136816842388519 cert425 = true := by
+private theorem checked255 : Certificate.checkMask projection candidates clauses 549918242798682397249845102808 2512461914170136816842388519 cert255 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 395; `checked395` gives its partial assignment as masks of
+/-- The coverage subtree at node 247; `checked247` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert395 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert396 cert425
+noncomputable def cert247 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert248 cert255
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked395 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461914170136816842388519 cert395 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461914170136816842388519 549918242798682397249845102808 2512461914170136816842388527 ⟨3, of_decide_eq_true rfl⟩ cert396 cert425 (by decide +kernel) checked396 checked425
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 426; `checked426` gives its partial assignment as masks of
+private theorem checked247 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461914170136816842388519 cert247 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461914170136816842388519 549918242798682397249845102808 2512461914170136816842388527 ⟨3, of_decide_eq_true rfl⟩ cert248 cert255 (by decide +kernel) checked248 checked255
+/-- The coverage subtree at node 256; `checked256` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert426 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
+noncomputable def cert256 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked426 : Certificate.checkMask projection candidates clauses 549918242817129141323554654416 2512461895723392743132836903 cert426 = true := by
+private theorem checked256 : Certificate.checkMask projection candidates clauses 549918242817129141323554654416 2512461895723392743132836903 cert256 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 394; `checked394` gives its partial assignment as masks of
+/-- The coverage subtree at node 246; `checked246` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert394 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert395 cert426
+noncomputable def cert246 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert247 cert256
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked394 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461895723392743132836903 cert394 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461895723392743132836903 549918242817129141323554654416 2512461914170136816842388519 ⟨64, of_decide_eq_true rfl⟩ cert395 cert426 (by decide +kernel) checked395 checked426
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 429; `checked429` gives its partial assignment as masks of
+private theorem checked246 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461895723392743132836903 cert246 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461895723392743132836903 549918242817129141323554654416 2512461914170136816842388519 ⟨64, of_decide_eq_true rfl⟩ cert247 cert256 (by decide +kernel) checked247 checked256
+/-- The coverage subtree at node 257; `checked257` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert429 : Certificate 99 610 640 := (.reject ⟨34, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked429 : Certificate.checkMask projection candidates clauses 549918242798682397249845168336 2512461895723392743132772135 cert429 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 436; `checked436` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert436 : Certificate 99 610 640 := (.split ⟨46, of_decide_eq_true rfl⟩
+noncomputable def cert257 : Certificate 99 610 640 := (.split ⟨9, of_decide_eq_true rfl⟩
+(.split ⟨8, of_decide_eq_true rfl⟩
+(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.split ⟨88, of_decide_eq_true rfl⟩
+(.split ⟨96, of_decide_eq_true rfl⟩
+(.split ⟨90, of_decide_eq_true rfl⟩
+(.split ⟨65, of_decide_eq_true rfl⟩
+(.split ⟨44, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨28, of_decide_eq_true rfl⟩
@@ -5067,15 +3363,7 @@ noncomputable def cert436 : Certificate 99 610 640 := (.split ⟨46, of_decide_e
 (.reject ⟨207, of_decide_eq_true rfl⟩))
 (.reject ⟨163, of_decide_eq_true rfl⟩)))
 (.reject ⟨211, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked436 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 83288087274919824377067484711 cert436 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 437; `checked437` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert437 : Certificate 99 610 640 := (.split ⟨18, of_decide_eq_true rfl⟩
+(.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
@@ -5097,43 +3385,9 @@ noncomputable def cert437 : Certificate 99 610 640 := (.split ⟨18, of_decide_e
 (.accept ⟨592, of_decide_eq_true rfl⟩))))
 (.reject ⟨207, of_decide_eq_true rfl⟩)))
 (.reject ⟨164, of_decide_eq_true rfl⟩))
-(.reject ⟨101, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked437 : Certificate.checkMask projection candidates clauses 549918280577614260207006878160 83288049495987961419905775143 cert437 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 435; `checked435` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert435 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert436 cert437
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked435 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 83288049495987961419905775143 cert435 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168592 83288049495987961419905775143 549918280577614260207006878160 83288087274919824377067484711 ⟨75, of_decide_eq_true rfl⟩ cert436 cert437 (by decide +kernel) checked436 checked437
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 438; `checked438` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert438 : Certificate 99 610 640 := (.reject ⟨336, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked438 : Certificate.checkMask projection candidates clauses 549918242798682414842031213008 83288049495987943827719730727 cert438 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 434; `checked434` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert434 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert435 cert438
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked434 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 83288049495987943827719730727 cert434 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168592 83288049495987943827719730727 549918242798682414842031213008 83288049495987961419905775143 ⟨44, of_decide_eq_true rfl⟩ cert435 cert438 (by decide +kernel) checked435 checked438
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 439; `checked439` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert439 : Certificate 99 610 640 := (.split ⟨33, of_decide_eq_true rfl⟩
+(.reject ⟨101, of_decide_eq_true rfl⟩)))
+(.reject ⟨336, of_decide_eq_true rfl⟩))
+(.split ⟨33, of_decide_eq_true rfl⟩
 (.reject ⟨124, of_decide_eq_true rfl⟩)
 (.split ⟨44, of_decide_eq_true rfl⟩
 (.reject ⟨246, of_decide_eq_true rfl⟩)
@@ -5155,349 +3409,208 @@ noncomputable def cert439 : Certificate 99 610 640 := (.split ⟨33, of_decide_e
 (.accept ⟨595, of_decide_eq_true rfl⟩)
 (.accept ⟨598, of_decide_eq_true rfl⟩))
 (.reject ⟨101, of_decide_eq_true rfl⟩)))))
-(.reject ⟨163, of_decide_eq_true rfl⟩)))))
+(.reject ⟨163, of_decide_eq_true rfl⟩))))))
+(.reject ⟨432, of_decide_eq_true rfl⟩))
+(.reject ⟨90, of_decide_eq_true rfl⟩))
+(.reject ⟨88, of_decide_eq_true rfl⟩)))
+(.reject ⟨84, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked439 : Certificate.checkMask projection candidates clauses 549918242835575885397264271824 83288049459094455680300627495 cert439 = true := by
+private theorem checked257 : Certificate.checkMask projection candidates clauses 549918242798682397249845168336 2512461895723392743132771367 cert257 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 433; `checked433` gives its partial assignment as masks of
+/-- The coverage subtree at node 245; `checked245` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert433 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert434 cert439
+noncomputable def cert245 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert246 cert257
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked433 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 83288049459094455680300627495 cert433 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168592 83288049459094455680300627495 549918242835575885397264271824 83288049495987943827719730727 ⟨65, of_decide_eq_true rfl⟩ cert434 cert439 (by decide +kernel) checked434 checked439
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 440; `checked440` gives its partial assignment as masks of
+private theorem checked245 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461895723392743132771367 cert245 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461895723392743132771367 549918242798682397249845168336 2512461895723392743132836903 ⟨16, of_decide_eq_true rfl⟩ cert246 cert257 (by decide +kernel) checked246 checked257
+/-- The coverage subtree at node 243; `checked243` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert440 : Certificate 99 610 640 := (.reject ⟨432, of_decide_eq_true rfl⟩)
+noncomputable def cert243 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert244 cert245
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked440 : Certificate.checkMask projection candidates clauses 551156182837967777524744292816 82050109419809075405401503271 cert440 = true := by
+private theorem checked243 : Certificate.checkMask projection candidates clauses 549918242798682392851798591696 2512461895723392743132771367 cert243 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682392851798591696 2512461895723392743132771367 549918242798682397249845102800 2512461895723397141179282471 ⟨42, of_decide_eq_true rfl⟩ cert244 cert245 (by decide +kernel) checked244 checked245
+/-- The coverage subtree at node 258; `checked258` gives its partial assignment as masks of
+the coordinates fixed true and of those fixed false. -/
+noncomputable def cert258 : Certificate 99 610 640 := (.reject ⟨379, of_decide_eq_true rfl⟩)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked258 : Certificate.checkMask projection candidates clauses 549918545030137296509092268240 2512159664268489085839094823 cert258 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 432; `checked432` gives its partial assignment as masks of
+/-- The coverage subtree at node 242; `checked242` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert432 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert433 cert440
+noncomputable def cert242 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert243 cert258
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked432 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 82050109419809075405401503271 cert432 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168592 82050109419809075405401503271 551156182837967777524744292816 83288049459094455680300627495 ⟨90, of_decide_eq_true rfl⟩ cert433 cert440 (by decide +kernel) checked433 checked440
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 441; `checked441` gives its partial assignment as masks of
+private theorem checked242 : Certificate.checkMask projection candidates clauses 549918242798682392851798591696 2512159664268489085839094823 cert242 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682392851798591696 2512159664268489085839094823 549918545030137296509092268240 2512461895723392743132771367 ⟨78, of_decide_eq_true rfl⟩ cert243 cert258 (by decide +kernel) checked243 checked258
+/-- The coverage subtree at node 240; `checked240` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert441 : Certificate 99 610 640 := (.reject ⟨90, of_decide_eq_true rfl⟩)
+noncomputable def cert240 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert241 cert242
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked441 : Certificate.checkMask projection candidates clauses 629146405312946734843389118928 2821946905544737811857552935 cert441 = true := by
+private theorem checked240 : Certificate.checkMask projection candidates clauses 549918242798682392851796494544 2512159664268489085839094823 cert240 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918242798682392851796494544 2512159664268489085839094823 549918242798682392851798591696 2512159664268489085841191975 ⟨21, of_decide_eq_true rfl⟩ cert241 cert242 (by decide +kernel) checked241 checked242
+/-- The coverage subtree at node 238; `checked238` gives its partial assignment as masks of
+the coordinates fixed true and of those fixed false. -/
+noncomputable def cert238 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert239 cert240
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked238 : Certificate.checkMask projection candidates clauses 549918091682954941023149656272 2512159664268489085839094823 cert238 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918091682954941023149656272 2512159664268489085839094823 549918242798682392851796494544 2512310779995940914485933095 ⟨77, of_decide_eq_true rfl⟩ cert239 cert240 (by decide +kernel) checked239 checked240
+/-- The coverage subtree at node 236; `checked236` gives its partial assignment as masks of
+the coordinates fixed true and of those fixed false. -/
+noncomputable def cert236 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert237 cert238
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked236 : Certificate.checkMask projection candidates clauses 549918016125091215108826237136 2512159664268489085839094823 cert236 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918016125091215108826237136 2512159664268489085839094823 549918091682954941023149656272 2512235222132215000162513959 ⟨76, of_decide_eq_true rfl⟩ cert237 cert238 (by decide +kernel) checked237 checked238
+/-- The coverage subtree at node 259; `checked259` gives its partial assignment as masks of
+the coordinates fixed true and of those fixed false. -/
+noncomputable def cert259 : Certificate 99 610 640 := (.reject ⟨160, of_decide_eq_true rfl⟩)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked259 : Certificate.checkMask projection candidates clauses 549918016125091215108960454864 2512159664268489085704877095 cert259 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 431; `checked431` gives its partial assignment as masks of
+/-- The coverage subtree at node 235; `checked235` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert431 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert432 cert441
+noncomputable def cert235 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert236 cert259
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked431 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 2821946905544737811857552935 cert431 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168592 2821946905544737811857552935 629146405312946734843389118928 82050109419809075405401503271 ⟨96, of_decide_eq_true rfl⟩ cert432 cert441 (by decide +kernel) checked432 checked441
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 442; `checked442` gives its partial assignment as masks of
+private theorem checked235 : Certificate.checkMask projection candidates clauses 549918016125091215108826237136 2512159664268489085704877095 cert235 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918016125091215108826237136 2512159664268489085704877095 549918016125091215108960454864 2512159664268489085839094823 ⟨27, of_decide_eq_true rfl⟩ cert236 cert259 (by decide +kernel) checked236 checked259
+/-- The coverage subtree at node 233; `checked233` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert442 : Certificate 99 610 640 := (.reject ⟨88, of_decide_eq_true rfl⟩)
+noncomputable def cert233 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert234 cert235
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked442 : Certificate.checkMask projection candidates clauses 550227727808503742318569949648 2512461895723392743132771879 cert442 = true := by
+private theorem checked233 : Certificate.checkMask projection candidates clauses 549918015829943309929473411280 2512159664268489085704877095 cert233 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309929473411280 2512159664268489085704877095 549918016125091215108826237136 2512159959416394265057702951 ⟨68, of_decide_eq_true rfl⟩ cert234 cert235 (by decide +kernel) checked234 checked235
+/-- The coverage subtree at node 199; `checked199` gives its partial assignment as masks of
+the coordinates fixed true and of those fixed false. -/
+noncomputable def cert199 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert200 cert233
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked199 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489085704877095 cert199 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489085704877095 549918015829943309929473411280 2512159664268489102884746279 ⟨34, of_decide_eq_true rfl⟩ cert200 cert233 (by decide +kernel) checked200 checked233
+/-- The coverage subtree at node 260; `checked260` gives its partial assignment as masks of
+the coordinates fixed true and of those fixed false. -/
+noncomputable def cert260 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked260 : Certificate.checkMask projection candidates clauses 549918015829943309912830413008 2512159664268489085168006183 cert260 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 430; `checked430` gives its partial assignment as masks of
+/-- The coverage subtree at node 198; `checked198` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert430 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert431 cert442
+noncomputable def cert198 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert199 cert260
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked430 : Certificate.checkMask projection candidates clauses 549918242798682397249845168592 2512461895723392743132771879 cert430 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168592 2512461895723392743132771879 550227727808503742318569949648 2821946905544737811857552935 ⟨88, of_decide_eq_true rfl⟩ cert431 cert442 (by decide +kernel) checked431 checked442
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 428; `checked428` gives its partial assignment as masks of
+private theorem checked198 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489085168006183 cert198 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489085168006183 549918015829943309912830413008 2512159664268489085704877095 ⟨29, of_decide_eq_true rfl⟩ cert199 cert260 (by decide +kernel) checked199 checked260
+/-- The coverage subtree at node 261; `checked261` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert428 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert429 cert430
+noncomputable def cert261 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked428 : Certificate.checkMask projection candidates clauses 549918242798682397249845168336 2512461895723392743132771879 cert428 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168336 2512461895723392743132771879 549918242798682397249845168592 2512461895723392743132772135 ⟨8, of_decide_eq_true rfl⟩ cert429 cert430 (by decide +kernel) checked429 checked430
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 443; `checked443` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert443 : Certificate 99 610 640 := (.reject ⟨84, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked443 : Certificate.checkMask projection candidates clauses 549918242798682397249845168848 2512461895723392743132771367 cert443 = true := by
+private theorem checked261 : Certificate.checkMask projection candidates clauses 549918015829943309913367283920 2512159664268489084094264359 cert261 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 427; `checked427` gives its partial assignment as masks of
+/-- The coverage subtree at node 197; `checked197` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert427 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert428 cert443
+noncomputable def cert197 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert198 cert261
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked427 : Certificate.checkMask projection candidates clauses 549918242798682397249845168336 2512461895723392743132771367 cert427 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845168336 2512461895723392743132771367 549918242798682397249845168848 2512461895723392743132771879 ⟨9, of_decide_eq_true rfl⟩ cert428 cert443 (by decide +kernel) checked428 checked443
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 393; `checked393` gives its partial assignment as masks of
+private theorem checked197 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489084094264359 cert197 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489084094264359 549918015829943309913367283920 2512159664268489085168006183 ⟨30, of_decide_eq_true rfl⟩ cert198 cert261 (by decide +kernel) checked198 checked261
+/-- The coverage subtree at node 262; `checked262` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert393 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert394 cert427
+noncomputable def cert262 : Certificate 99 610 640 := (.reject ⟨91, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked393 : Certificate.checkMask projection candidates clauses 549918242798682397249845102800 2512461895723392743132771367 cert393 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682397249845102800 2512461895723392743132771367 549918242798682397249845168336 2512461895723392743132836903 ⟨16, of_decide_eq_true rfl⟩ cert394 cert427 (by decide +kernel) checked394 checked427
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 391; `checked391` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert391 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert392 cert393
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked391 : Certificate.checkMask projection candidates clauses 549918242798682392851798591696 2512461895723392743132771367 cert391 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682392851798591696 2512461895723392743132771367 549918242798682397249845102800 2512461895723397141179282471 ⟨42, of_decide_eq_true rfl⟩ cert392 cert393 (by decide +kernel) checked392 checked393
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 444; `checked444` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert444 : Certificate 99 610 640 := (.reject ⟨379, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked444 : Certificate.checkMask projection candidates clauses 549918545030137296509092268240 2512159664268489085839094823 cert444 = true := by
+private theorem checked262 : Certificate.checkMask projection candidates clauses 549918015829943309912293673168 2512159664268489084094133287 cert262 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 390; `checked390` gives its partial assignment as masks of
+/-- The coverage subtree at node 196; `checked196` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert390 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert391 cert444
+noncomputable def cert196 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert197 cert262
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked390 : Certificate.checkMask projection candidates clauses 549918242798682392851798591696 2512159664268489085839094823 cert390 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682392851798591696 2512159664268489085839094823 549918545030137296509092268240 2512461895723392743132771367 ⟨78, of_decide_eq_true rfl⟩ cert391 cert444 (by decide +kernel) checked391 checked444
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 388; `checked388` gives its partial assignment as masks of
+private theorem checked196 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489084094133287 cert196 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489084094133287 549918015829943309912293673168 2512159664268489084094264359 ⟨17, of_decide_eq_true rfl⟩ cert197 cert262 (by decide +kernel) checked197 checked262
+/-- The coverage subtree at node 194; `checked194` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert388 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert389 cert390
+noncomputable def cert194 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert195 cert196
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked388 : Certificate.checkMask projection candidates clauses 549918242798682392851796494544 2512159664268489085839094823 cert388 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918242798682392851796494544 2512159664268489085839094823 549918242798682392851798591696 2512159664268489085841191975 ⟨21, of_decide_eq_true rfl⟩ cert389 cert390 (by decide +kernel) checked389 checked390
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 386; `checked386` gives its partial assignment as masks of
+private theorem checked194 : Certificate.checkMask projection candidates clauses 510303934572811141115521566928 2512159664268489084094133287 cert194 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566928 2512159664268489084094133287 549918015829943309912293542096 42126240921400657880866108455 ⟨95, of_decide_eq_true rfl⟩ cert195 cert196 (by decide +kernel) checked195 checked196
+/-- The coverage subtree at node 192; `checked192` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert386 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert387 cert388
+noncomputable def cert192 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert193 cert194
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked386 : Certificate.checkMask projection candidates clauses 549918091682954941023149656272 2512159664268489085839094823 cert386 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918091682954941023149656272 2512159664268489085839094823 549918242798682392851796494544 2512310779995940914485933095 ⟨77, of_decide_eq_true rfl⟩ cert387 cert388 (by decide +kernel) checked387 checked388
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 384; `checked384` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert384 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert385 cert386
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked384 : Certificate.checkMask projection candidates clauses 549918016125091215108826237136 2512159664268489085839094823 cert384 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918016125091215108826237136 2512159664268489085839094823 549918091682954941023149656272 2512235222132215000162513959 ⟨76, of_decide_eq_true rfl⟩ cert385 cert386 (by decide +kernel) checked385 checked386
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 445; `checked445` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert445 : Certificate 99 610 640 := (.reject ⟨160, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked445 : Certificate.checkMask projection candidates clauses 549918016125091215108960454864 2512159664268489085704877095 cert445 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 383; `checked383` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert383 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert384 cert445
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked383 : Certificate.checkMask projection candidates clauses 549918016125091215108826237136 2512159664268489085704877095 cert383 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918016125091215108826237136 2512159664268489085704877095 549918016125091215108960454864 2512159664268489085839094823 ⟨27, of_decide_eq_true rfl⟩ cert384 cert445 (by decide +kernel) checked384 checked445
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 381; `checked381` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert381 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert382 cert383
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked381 : Certificate.checkMask projection candidates clauses 549918015829943309929473411280 2512159664268489085704877095 cert381 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309929473411280 2512159664268489085704877095 549918016125091215108826237136 2512159959416394265057702951 ⟨68, of_decide_eq_true rfl⟩ cert382 cert383 (by decide +kernel) checked382 checked383
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 301; `checked301` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert301 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert302 cert381
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked301 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489085704877095 cert301 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489085704877095 549918015829943309929473411280 2512159664268489102884746279 ⟨34, of_decide_eq_true rfl⟩ cert302 cert381 (by decide +kernel) checked302 checked381
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 446; `checked446` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert446 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked446 : Certificate.checkMask projection candidates clauses 549918015829943309912830413008 2512159664268489085168006183 cert446 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 300; `checked300` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert300 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert301 cert446
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked300 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489085168006183 cert300 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489085168006183 549918015829943309912830413008 2512159664268489085704877095 ⟨29, of_decide_eq_true rfl⟩ cert301 cert446 (by decide +kernel) checked301 checked446
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 447; `checked447` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert447 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked447 : Certificate.checkMask projection candidates clauses 549918015829943309913367283920 2512159664268489084094264359 cert447 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 299; `checked299` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert299 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert300 cert447
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked299 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489084094264359 cert299 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489084094264359 549918015829943309913367283920 2512159664268489085168006183 ⟨30, of_decide_eq_true rfl⟩ cert300 cert447 (by decide +kernel) checked300 checked447
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 448; `checked448` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert448 : Certificate 99 610 640 := (.reject ⟨91, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked448 : Certificate.checkMask projection candidates clauses 549918015829943309912293673168 2512159664268489084094133287 cert448 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 298; `checked298` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert298 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert299 cert448
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked298 : Certificate.checkMask projection candidates clauses 549918015829943309912293542096 2512159664268489084094133287 cert298 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015829943309912293542096 2512159664268489084094133287 549918015829943309912293673168 2512159664268489084094264359 ⟨17, of_decide_eq_true rfl⟩ cert299 cert448 (by decide +kernel) checked299 checked448
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 296; `checked296` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert296 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert297 cert298
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked296 : Certificate.checkMask projection candidates clauses 510303934572811141115521566928 2512159664268489084094133287 cert296 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566928 2512159664268489084094133287 549918015829943309912293542096 42126240921400657880866108455 ⟨95, of_decide_eq_true rfl⟩ cert297 cert298 (by decide +kernel) checked297 checked298
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 294; `checked294` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert294 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert295 cert296
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked294 : Certificate.checkMask projection candidates clauses 510303934572811141115521566864 2512159664268489084094133287 cert294 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566864 2512159664268489084094133287 510303934572811141115521566928 2512159664268489084094133351 ⟨6, of_decide_eq_true rfl⟩ cert295 cert296 (by decide +kernel) checked295 checked296
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked192 : Certificate.checkMask projection candidates clauses 510303934572811141115521566864 2512159664268489084094133287 cert192 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566864 2512159664268489084094133287 510303934572811141115521566928 2512159664268489084094133351 ⟨6, of_decide_eq_true rfl⟩ cert193 cert194 (by decide +kernel) checked193 checked194
 /-- The coverage subtree at node 96; `checked96` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert96 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert97 cert294
+noncomputable def cert96 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert97 cert192
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked96 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489084094133287 cert96 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489084094133287 510303934572811141115521566864 2512159664268489084094133415 ⟨7, of_decide_eq_true rfl⟩ cert97 cert294 (by decide +kernel) checked97 checked294
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 449; `checked449` gives its partial assignment as masks of
+private theorem checked96 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489084094133287 cert96 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489084094133287 510303934572811141115521566864 2512159664268489084094133415 ⟨7, of_decide_eq_true rfl⟩ cert97 cert192 (by decide +kernel) checked97 checked192
+/-- The coverage subtree at node 263; `checked263` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert449 : Certificate 99 610 640 := (.reject ⟨72, of_decide_eq_true rfl⟩)
+noncomputable def cert263 : Certificate 99 610 640 := (.reject ⟨72, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked449 : Certificate.checkMask projection candidates clauses 510303934572811141115521570832 2512159664268489084094129191 cert449 = true := by
+private theorem checked263 : Certificate.checkMask projection candidates clauses 510303934572811141115521570832 2512159664268489084094129191 cert263 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 95; `checked95` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert95 : Certificate 99 610 640 := .split ⟨12, of_decide_eq_true rfl⟩ cert96 cert449
+noncomputable def cert95 : Certificate 99 610 640 := .split ⟨12, of_decide_eq_true rfl⟩ cert96 cert263
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked95 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489084094129191 cert95 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489084094129191 510303934572811141115521570832 2512159664268489084094133287 ⟨12, of_decide_eq_true rfl⟩ cert96 cert449 (by decide +kernel) checked96 checked449
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 451; `checked451` gives its partial assignment as masks of
+private theorem checked95 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664268489084094129191 cert95 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664268489084094129191 510303934572811141115521570832 2512159664268489084094133287 ⟨12, of_decide_eq_true rfl⟩ cert96 cert263 (by decide +kernel) checked96 checked263
+/-- The coverage subtree at node 265; `checked265` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert451 : Certificate 99 610 640 := (.reject ⟨51, of_decide_eq_true rfl⟩)
+noncomputable def cert265 : Certificate 99 610 640 := (.reject ⟨51, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked451 : Certificate.checkMask projection candidates clauses 510303934572815644715148937232 2512159664263985484466762791 cert451 = true := by
+private theorem checked265 : Certificate.checkMask projection candidates clauses 510303934572815644715148937232 2512159664263985484466762791 cert265 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 455; `checked455` gives its partial assignment as masks of
+/-- The coverage subtree at node 269; `checked269` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert455 : Certificate 99 610 640 := (.reject ⟨253, of_decide_eq_true rfl⟩)
+noncomputable def cert269 : Certificate 99 610 640 := (.reject ⟨253, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked455 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512310779991437313382294567 cert455 = true := by
+private theorem checked269 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512310779991437313382294567 cert269 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 460; `checked460` gives its partial assignment as masks of
+/-- The coverage subtree at node 274; `checked274` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert460 : Certificate 99 610 640 := (.reject ⟨254, of_decide_eq_true rfl⟩)
+noncomputable def cert274 : Certificate 99 610 640 := (.reject ⟨254, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked460 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985486346216487 cert460 = true := by
+private theorem checked274 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985486346216487 cert274 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 463; `checked463` gives its partial assignment as masks of
+/-- The coverage subtree at node 277; `checked277` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert463 : Certificate 99 610 640 := (.reject ⟨255, of_decide_eq_true rfl⟩)
+noncomputable def cert277 : Certificate 99 610 640 := (.reject ⟨255, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked463 : Certificate.checkMask projection candidates clauses 510304085688543096543795795984 2512159959411890665833243687 cert463 = true := by
+private theorem checked277 : Certificate.checkMask projection candidates clauses 510304085688543096543795795984 2512159959411890665833243687 cert277 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 465; `checked465` gives its partial assignment as masks of
+/-- The coverage subtree at node 279; `checked279` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert465 : Certificate 99 610 640 := (.reject ⟨381, of_decide_eq_true rfl⟩)
+noncomputable def cert279 : Certificate 99 610 640 := (.reject ⟨381, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked465 : Certificate.checkMask projection candidates clauses 510304085983691001723148621840 2512159664263989884526928935 cert465 = true := by
+private theorem checked279 : Certificate.checkMask projection candidates clauses 510304085983691001723148621840 2512159664263989884526928935 cert279 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 469; `checked469` gives its partial assignment as masks of
+/-- The coverage subtree at node 282; `checked282` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert469 : Certificate 99 610 640 := (.split ⟨8, of_decide_eq_true rfl⟩
+noncomputable def cert282 : Certificate 99 610 640 := (.split ⟨33, of_decide_eq_true rfl⟩
+(.split ⟨8, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -5560,51 +3673,22 @@ noncomputable def cert469 : Certificate 99 610 640 := (.split ⟨8, of_decide_eq
 (.reject ⟨50, of_decide_eq_true rfl⟩))
 (.reject ⟨39, of_decide_eq_true rfl⟩))
 (.reject ⟨36, of_decide_eq_true rfl⟩))
+(.reject ⟨17, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked469 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512461895718889152364029095 cert469 = true := by
+private theorem checked282 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512461895718889143774094503 cert282 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 470; `checked470` gives its partial assignment as masks of
+/-- The coverage subtree at node 283; `checked283` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert470 : Certificate 99 610 640 := (.reject ⟨17, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked470 : Certificate.checkMask projection candidates clauses 510304085983691006129785067536 2512461895718889143774094503 cert470 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 468; `checked468` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert468 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert469 cert470
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked468 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512461895718889143774094503 cert468 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195132944 2512461895718889143774094503 510304085983691006129785067536 2512461895718889152364029095 ⟨33, of_decide_eq_true rfl⟩ cert469 cert470 (by decide +kernel) checked469 checked470
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 472; `checked472` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert472 : Certificate 99 610 640 := (.reject ⟨33, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked472 : Certificate.checkMask projection candidates clauses 510304085983691006121195133072 2512461895718889143774094439 cert472 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 474; `checked474` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert474 : Certificate 99 610 640 := (.reject ⟨57, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked474 : Certificate.checkMask projection candidates clauses 510304085983691006121195133136 42126543152851057940546069543 cert474 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 479; `checked479` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert479 : Certificate 99 610 640 := (.split ⟨45, of_decide_eq_true rfl⟩
+noncomputable def cert283 : Certificate 99 610 640 := (.split ⟨6, of_decide_eq_true rfl⟩
+(.reject ⟨33, of_decide_eq_true rfl⟩)
+(.split ⟨95, of_decide_eq_true rfl⟩
+(.reject ⟨57, of_decide_eq_true rfl⟩)
+(.split ⟨16, of_decide_eq_true rfl⟩
+(.split ⟨64, of_decide_eq_true rfl⟩
+(.split ⟨3, of_decide_eq_true rfl⟩
+(.split ⟨33, of_decide_eq_true rfl⟩
+(.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨65, of_decide_eq_true rfl⟩
 (.split ⟨44, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -5625,42 +3709,13 @@ noncomputable def cert479 : Certificate 99 610 640 := (.split ⟨45, of_decide_e
 (.reject ⟨205, of_decide_eq_true rfl⟩))
 (.reject ⟨124, of_decide_eq_true rfl⟩))
 (.reject ⟨50, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked479 : Certificate.checkMask projection candidates clauses 549918167240823174917967108304 2512461914165633226073646127 cert479 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 481; `checked481` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert481 : Certificate 99 610 640 := (.reject ⟨49, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked481 : Certificate.checkMask projection candidates clauses 549918167240823174926557042896 2512461914165668401855800367 cert481 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 483; `checked483` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert483 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked483 : Certificate.checkMask projection candidates clauses 549918167240823210110929131728 2512461914165633234663580719 cert483 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 485; `checked485` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert485 : Certificate 99 610 640 := (.reject ⟨188, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked485 : Certificate.checkMask projection candidates clauses 549918167240823210128109000912 2512537472029359131807130671 cert485 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 486; `checked486` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert486 : Certificate 99 610 640 := (.split ⟨21, of_decide_eq_true rfl⟩
+(.split ⟨45, of_decide_eq_true rfl⟩
+(.reject ⟨49, of_decide_eq_true rfl⟩)
+(.split ⟨34, of_decide_eq_true rfl⟩
+(.reject ⟨62, of_decide_eq_true rfl⟩)
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.reject ⟨188, of_decide_eq_true rfl⟩)
+(.split ⟨21, of_decide_eq_true rfl⟩
 (.reject ⟨378, of_decide_eq_true rfl⟩)
 (.split ⟨96, of_decide_eq_true rfl⟩
 (.split ⟨88, of_decide_eq_true rfl⟩
@@ -5722,88 +3777,10 @@ noncomputable def cert486 : Certificate 99 610 640 := (.split ⟨21, of_decide_e
 (.accept ⟨601, of_decide_eq_true rfl⟩))))))))))
 (.reject ⟨259, of_decide_eq_true rfl⟩))
 (.reject ⟨268, of_decide_eq_true rfl⟩))
-(.reject ⟨264, of_decide_eq_true rfl⟩))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked486 : Certificate.checkMask projection candidates clauses 549918242798686936042432420048 2512461914165633217483711535 cert486 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 484; `checked484` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert484 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert485 cert486
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked484 : Certificate.checkMask projection candidates clauses 549918167240823210128109000912 2512461914165633217483711535 cert484 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823210128109000912 2512461914165633217483711535 549918242798686936042432420048 2512537472029359131807130671 ⟨76, of_decide_eq_true rfl⟩ cert485 cert486 (by decide +kernel) checked485 checked486
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 482; `checked482` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert482 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert483 cert484
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked482 : Certificate.checkMask projection candidates clauses 549918167240823210110929131728 2512461914165633217483711535 cert482 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823210110929131728 2512461914165633217483711535 549918167240823210128109000912 2512461914165633234663580719 ⟨34, of_decide_eq_true rfl⟩ cert483 cert484 (by decide +kernel) checked483 checked484
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 480; `checked480` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert480 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert481 cert482
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked480 : Certificate.checkMask projection candidates clauses 549918167240823174926557042896 2512461914165633217483711535 cert480 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823174926557042896 2512461914165633217483711535 549918167240823210110929131728 2512461914165668401855800367 ⟨45, of_decide_eq_true rfl⟩ cert481 cert482 (by decide +kernel) checked481 checked482
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 478; `checked478` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert478 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert479 cert480
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked478 : Certificate.checkMask projection candidates clauses 549918167240823174917967108304 2512461914165633217483711535 cert478 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823174917967108304 2512461914165633217483711535 549918167240823174926557042896 2512461914165633226073646127 ⟨33, of_decide_eq_true rfl⟩ cert479 cert480 (by decide +kernel) checked479 checked480
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 487; `checked487` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert487 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked487 : Certificate.checkMask projection candidates clauses 549918167240823174917967108312 2512461914165633217483711527 cert487 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 477; `checked477` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert477 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert478 cert487
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked477 : Certificate.checkMask projection candidates clauses 549918167240823174917967108304 2512461914165633217483711527 cert477 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823174917967108304 2512461914165633217483711527 549918167240823174917967108312 2512461914165633217483711535 ⟨3, of_decide_eq_true rfl⟩ cert478 cert487 (by decide +kernel) checked478 checked487
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 488; `checked488` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert488 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked488 : Certificate.checkMask projection candidates clauses 549918167259269918991676659920 2512461895718889143774159911 cert488 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 476; `checked476` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert476 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert477 cert488
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked476 : Certificate.checkMask projection candidates clauses 549918167240823174917967108304 2512461895718889143774159911 cert476 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823174917967108304 2512461895718889143774159911 549918167259269918991676659920 2512461914165633217483711527 ⟨64, of_decide_eq_true rfl⟩ cert477 cert488 (by decide +kernel) checked477 checked488
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 489; `checked489` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert489 : Certificate 99 610 640 := (.split ⟨9, of_decide_eq_true rfl⟩
+(.reject ⟨264, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨14, of_decide_eq_true rfl⟩))
+(.reject ⟨321, of_decide_eq_true rfl⟩))
+(.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨8, of_decide_eq_true rfl⟩
 (.reject ⟨34, of_decide_eq_true rfl⟩)
 (.split ⟨88, of_decide_eq_true rfl⟩
@@ -5851,394 +3828,238 @@ noncomputable def cert489 : Certificate 99 610 640 := (.split ⟨9, of_decide_eq
 (.reject ⟨251, of_decide_eq_true rfl⟩)))
 (.reject ⟨90, of_decide_eq_true rfl⟩))
 (.reject ⟨88, of_decide_eq_true rfl⟩)))
-(.reject ⟨84, of_decide_eq_true rfl⟩))
+(.reject ⟨84, of_decide_eq_true rfl⟩)))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked489 : Certificate.checkMask projection candidates clauses 549918167240823174917967173840 2512461895718889143774094375 cert489 = true := by
+private theorem checked283 : Certificate.checkMask projection candidates clauses 510304085983691006121195133072 2512461895718889143774094375 cert283 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 475; `checked475` gives its partial assignment as masks of
+/-- The coverage subtree at node 281; `checked281` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert475 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert476 cert489
+noncomputable def cert281 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert282 cert283
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked475 : Certificate.checkMask projection candidates clauses 549918167240823174917967108304 2512461895718889143774094375 cert475 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918167240823174917967108304 2512461895718889143774094375 549918167240823174917967173840 2512461895718889143774159911 ⟨16, of_decide_eq_true rfl⟩ cert476 cert489 (by decide +kernel) checked476 checked489
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 473; `checked473` gives its partial assignment as masks of
+private theorem checked281 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512461895718889143774094375 cert281 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195132944 2512461895718889143774094375 510304085983691006121195133072 2512461895718889143774094503 ⟨7, of_decide_eq_true rfl⟩ cert282 cert283 (by decide +kernel) checked282 checked283
+/-- The coverage subtree at node 284; `checked284` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert473 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert474 cert475
+noncomputable def cert284 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked473 : Certificate.checkMask projection candidates clauses 510304085983691006121195133136 2512461895718889143774094375 cert473 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195133136 2512461895718889143774094375 549918167240823174917967108304 42126543152851057940546069543 ⟨95, of_decide_eq_true rfl⟩ cert474 cert475 (by decide +kernel) checked474 checked475
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 471; `checked471` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert471 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert472 cert473
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked471 : Certificate.checkMask projection candidates clauses 510304085983691006121195133072 2512461895718889143774094375 cert471 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195133072 2512461895718889143774094375 510304085983691006121195133136 2512461895718889143774094439 ⟨6, of_decide_eq_true rfl⟩ cert472 cert473 (by decide +kernel) checked472 checked473
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 467; `checked467` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert467 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert468 cert471
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked467 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512461895718889143774094375 cert467 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195132944 2512461895718889143774094375 510304085983691006121195133072 2512461895718889143774094503 ⟨7, of_decide_eq_true rfl⟩ cert468 cert471 (by decide +kernel) checked468 checked471
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 490; `checked490` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert490 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked490 : Certificate.checkMask projection candidates clauses 510304388215145909778488809488 2512159664263985486480417831 cert490 = true := by
+private theorem checked284 : Certificate.checkMask projection candidates clauses 510304388215145909778488809488 2512159664263985486480417831 cert284 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 466; `checked466` gives its partial assignment as masks of
+/-- The coverage subtree at node 280; `checked280` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert466 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert467 cert490
+noncomputable def cert280 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert281 cert284
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked466 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512159664263985486480417831 cert466 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195132944 2512159664263985486480417831 510304388215145909778488809488 2512461895718889143774094375 ⟨78, of_decide_eq_true rfl⟩ cert467 cert490 (by decide +kernel) checked467 checked490
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 464; `checked464` gives its partial assignment as masks of
+private theorem checked280 : Certificate.checkMask projection candidates clauses 510304085983691006121195132944 2512159664263985486480417831 cert280 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085983691006121195132944 2512159664263985486480417831 510304388215145909778488809488 2512461895718889143774094375 ⟨78, of_decide_eq_true rfl⟩ cert281 cert284 (by decide +kernel) checked281 checked284
+/-- The coverage subtree at node 278; `checked278` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert464 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert465 cert466
+noncomputable def cert278 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert279 cert280
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked464 : Certificate.checkMask projection candidates clauses 510304085983691001723148621840 2512159664263985486480417831 cert464 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085983691001723148621840 2512159664263985486480417831 510304085983691006121195132944 2512159664263989884526928935 ⟨42, of_decide_eq_true rfl⟩ cert465 cert466 (by decide +kernel) checked465 checked466
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 462; `checked462` gives its partial assignment as masks of
+private theorem checked278 : Certificate.checkMask projection candidates clauses 510304085983691001723148621840 2512159664263985486480417831 cert278 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085983691001723148621840 2512159664263985486480417831 510304085983691006121195132944 2512159664263989884526928935 ⟨42, of_decide_eq_true rfl⟩ cert279 cert280 (by decide +kernel) checked279 checked280
+/-- The coverage subtree at node 276; `checked276` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert462 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert463 cert464
+noncomputable def cert276 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert277 cert278
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked462 : Certificate.checkMask projection candidates clauses 510304085688543096543795795984 2512159664263985486480417831 cert462 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795795984 2512159664263985486480417831 510304085983691001723148621840 2512159959411890665833243687 ⟨68, of_decide_eq_true rfl⟩ cert463 cert464 (by decide +kernel) checked463 checked464
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 491; `checked491` gives its partial assignment as masks of
+private theorem checked276 : Certificate.checkMask projection candidates clauses 510304085688543096543795795984 2512159664263985486480417831 cert276 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795795984 2512159664263985486480417831 510304085983691001723148621840 2512159959411890665833243687 ⟨68, of_decide_eq_true rfl⟩ cert277 cert278 (by decide +kernel) checked277 checked278
+/-- The coverage subtree at node 285; `checked285` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert491 : Certificate 99 610 640 := (.reject ⟨152, of_decide_eq_true rfl⟩)
+noncomputable def cert285 : Certificate 99 610 640 := (.reject ⟨152, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked491 : Certificate.checkMask projection candidates clauses 510304085688543096543930013712 2512159664263985486346200103 cert491 = true := by
+private theorem checked285 : Certificate.checkMask projection candidates clauses 510304085688543096543930013712 2512159664263985486346200103 cert285 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 461; `checked461` gives its partial assignment as masks of
+/-- The coverage subtree at node 275; `checked275` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert461 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert462 cert491
+noncomputable def cert275 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert276 cert285
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked461 : Certificate.checkMask projection candidates clauses 510304085688543096543795795984 2512159664263985486346200103 cert461 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795795984 2512159664263985486346200103 510304085688543096543930013712 2512159664263985486480417831 ⟨27, of_decide_eq_true rfl⟩ cert462 cert491 (by decide +kernel) checked462 checked491
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 459; `checked459` gives its partial assignment as masks of
+private theorem checked275 : Certificate.checkMask projection candidates clauses 510304085688543096543795795984 2512159664263985486346200103 cert275 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795795984 2512159664263985486346200103 510304085688543096543930013712 2512159664263985486480417831 ⟨27, of_decide_eq_true rfl⟩ cert276 cert285 (by decide +kernel) checked276 checked285
+/-- The coverage subtree at node 273; `checked273` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert459 : Certificate 99 610 640 := .split ⟨14, of_decide_eq_true rfl⟩ cert460 cert461
+noncomputable def cert273 : Certificate 99 610 640 := .split ⟨14, of_decide_eq_true rfl⟩ cert274 cert275
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked459 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985486346200103 cert459 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985486346200103 510304085688543096543795795984 2512159664263985486346216487 ⟨14, of_decide_eq_true rfl⟩ cert460 cert461 (by decide +kernel) checked460 checked461
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 492; `checked492` gives its partial assignment as masks of
+private theorem checked273 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985486346200103 cert273 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985486346200103 510304085688543096543795795984 2512159664263985486346216487 ⟨14, of_decide_eq_true rfl⟩ cert274 cert275 (by decide +kernel) checked274 checked275
+/-- The coverage subtree at node 286; `checked286` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert492 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
+noncomputable def cert286 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked492 : Certificate.checkMask projection candidates clauses 510304085688543096544332650512 2512159664263985485809329191 cert492 = true := by
+private theorem checked286 : Certificate.checkMask projection candidates clauses 510304085688543096544332650512 2512159664263985485809329191 cert286 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 458; `checked458` gives its partial assignment as masks of
+/-- The coverage subtree at node 272; `checked272` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert458 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert459 cert492
+noncomputable def cert272 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert273 cert286
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked458 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985485809329191 cert458 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985485809329191 510304085688543096544332650512 2512159664263985486346200103 ⟨29, of_decide_eq_true rfl⟩ cert459 cert492 (by decide +kernel) checked459 checked492
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 493; `checked493` gives its partial assignment as masks of
+private theorem checked272 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985485809329191 cert272 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985485809329191 510304085688543096544332650512 2512159664263985486346200103 ⟨29, of_decide_eq_true rfl⟩ cert273 cert286 (by decide +kernel) checked273 checked286
+/-- The coverage subtree at node 287; `checked287` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert493 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
+noncomputable def cert287 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked493 : Certificate.checkMask projection candidates clauses 510304085688543096544869521424 2512159664263985484735587367 cert493 = true := by
+private theorem checked287 : Certificate.checkMask projection candidates clauses 510304085688543096544869521424 2512159664263985484735587367 cert287 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 457; `checked457` gives its partial assignment as masks of
+/-- The coverage subtree at node 271; `checked271` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert457 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert458 cert493
+noncomputable def cert271 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert272 cert287
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked457 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985484735587367 cert457 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985484735587367 510304085688543096544869521424 2512159664263985485809329191 ⟨30, of_decide_eq_true rfl⟩ cert458 cert493 (by decide +kernel) checked458 checked493
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 494; `checked494` gives its partial assignment as masks of
+private theorem checked271 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985484735587367 cert271 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985484735587367 510304085688543096544869521424 2512159664263985485809329191 ⟨30, of_decide_eq_true rfl⟩ cert272 cert287 (by decide +kernel) checked272 checked287
+/-- The coverage subtree at node 288; `checked288` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert494 : Certificate 99 610 640 := (.reject ⟨94, of_decide_eq_true rfl⟩)
+noncomputable def cert288 : Certificate 99 610 640 := (.reject ⟨94, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked494 : Certificate.checkMask projection candidates clauses 510304085688543096543795910672 2512159664263985484735456295 cert494 = true := by
+private theorem checked288 : Certificate.checkMask projection candidates clauses 510304085688543096543795910672 2512159664263985484735456295 cert288 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 456; `checked456` gives its partial assignment as masks of
+/-- The coverage subtree at node 270; `checked270` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert456 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert457 cert494
+noncomputable def cert270 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert271 cert288
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked456 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985484735456295 cert456 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985484735456295 510304085688543096543795910672 2512159664263985484735587367 ⟨17, of_decide_eq_true rfl⟩ cert457 cert494 (by decide +kernel) checked457 checked494
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 454; `checked454` gives its partial assignment as masks of
+private theorem checked270 : Certificate.checkMask projection candidates clauses 510304085688543096543795779600 2512159664263985484735456295 cert270 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510304085688543096543795779600 2512159664263985484735456295 510304085688543096543795910672 2512159664263985484735587367 ⟨17, of_decide_eq_true rfl⟩ cert271 cert288 (by decide +kernel) checked271 checked288
+/-- The coverage subtree at node 268; `checked268` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert454 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert455 cert456
+noncomputable def cert268 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert269 cert270
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked454 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512159664263985484735456295 cert454 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148941328 2512159664263985484735456295 510304085688543096543795779600 2512310779991437313382294567 ⟨77, of_decide_eq_true rfl⟩ cert455 cert456 (by decide +kernel) checked455 checked456
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 495; `checked495` gives its partial assignment as masks of
+private theorem checked268 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512159664263985484735456295 cert268 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148941328 2512159664263985484735456295 510304085688543096543795779600 2512310779991437313382294567 ⟨77, of_decide_eq_true rfl⟩ cert269 cert270 (by decide +kernel) checked269 checked270
+/-- The coverage subtree at node 289; `checked289` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert495 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
+noncomputable def cert289 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked495 : Certificate.checkMask projection candidates clauses 510303934572815644715417376784 2512159664263985484467020839 cert495 = true := by
+private theorem checked289 : Certificate.checkMask projection candidates clauses 510303934572815644715417376784 2512159664263985484467020839 cert289 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 453; `checked453` gives its partial assignment as masks of
+/-- The coverage subtree at node 267; `checked267` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert453 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert454 cert495
+noncomputable def cert267 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert268 cert289
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked453 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512159664263985484467020839 cert453 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148941328 2512159664263985484467020839 510303934572815644715417376784 2512159664263985484735456295 ⟨28, of_decide_eq_true rfl⟩ cert454 cert495 (by decide +kernel) checked454 checked495
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 496; `checked496` gives its partial assignment as masks of
+private theorem checked267 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512159664263985484467020839 cert267 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148941328 2512159664263985484467020839 510303934572815644715417376784 2512159664263985484735456295 ⟨28, of_decide_eq_true rfl⟩ cert268 cert289 (by decide +kernel) checked268 checked289
+/-- The coverage subtree at node 290; `checked290` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert496 : Certificate 99 610 640 := (.reject ⟨99, of_decide_eq_true rfl⟩)
+noncomputable def cert290 : Certificate 99 610 640 := (.reject ⟨99, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked496 : Certificate.checkMask projection candidates clauses 510303934572815644715149203472 2512159664263985484466758695 cert496 = true := by
+private theorem checked290 : Certificate.checkMask projection candidates clauses 510303934572815644715149203472 2512159664263985484466758695 cert290 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 452; `checked452` gives its partial assignment as masks of
+/-- The coverage subtree at node 266; `checked266` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert452 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert453 cert496
+noncomputable def cert266 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert267 cert290
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked452 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512159664263985484466758695 cert452 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148941328 2512159664263985484466758695 510303934572815644715149203472 2512159664263985484467020839 ⟨18, of_decide_eq_true rfl⟩ cert453 cert496 (by decide +kernel) checked453 checked496
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 450; `checked450` gives its partial assignment as masks of
+private theorem checked266 : Certificate.checkMask projection candidates clauses 510303934572815644715148941328 2512159664263985484466758695 cert266 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148941328 2512159664263985484466758695 510303934572815644715149203472 2512159664263985484467020839 ⟨18, of_decide_eq_true rfl⟩ cert267 cert290 (by decide +kernel) checked267 checked290
+/-- The coverage subtree at node 264; `checked264` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert450 : Certificate 99 610 640 := .split ⟨12, of_decide_eq_true rfl⟩ cert451 cert452
+noncomputable def cert264 : Certificate 99 610 640 := .split ⟨12, of_decide_eq_true rfl⟩ cert265 cert266
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked450 : Certificate.checkMask projection candidates clauses 510303934572815644715148937232 2512159664263985484466758695 cert450 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148937232 2512159664263985484466758695 510303934572815644715148941328 2512159664263985484466762791 ⟨12, of_decide_eq_true rfl⟩ cert451 cert452 (by decide +kernel) checked451 checked452
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked264 : Certificate.checkMask projection candidates clauses 510303934572815644715148937232 2512159664263985484466758695 cert264 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572815644715148937232 2512159664263985484466758695 510303934572815644715148941328 2512159664263985484466762791 ⟨12, of_decide_eq_true rfl⟩ cert265 cert266 (by decide +kernel) checked265 checked266
 /-- The coverage subtree at node 94; `checked94` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert94 : Certificate 99 610 640 := .split ⟨52, of_decide_eq_true rfl⟩ cert95 cert450
+noncomputable def cert94 : Certificate 99 610 640 := .split ⟨52, of_decide_eq_true rfl⟩ cert95 cert264
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked94 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664263985484466758695 cert94 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664263985484466758695 510303934572815644715148937232 2512159664268489084094129191 ⟨52, of_decide_eq_true rfl⟩ cert95 cert450 (by decide +kernel) checked95 checked450
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 497; `checked497` gives its partial assignment as masks of
+private theorem checked94 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2512159664263985484466758695 cert94 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2512159664263985484466758695 510303934572815644715148937232 2512159664268489084094129191 ⟨52, of_decide_eq_true rfl⟩ cert95 cert264 (by decide +kernel) checked95 checked264
+/-- The coverage subtree at node 291; `checked291` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert497 : Certificate 99 610 640 := (.reject ⟨398, of_decide_eq_true rfl⟩)
+noncomputable def cert291 : Certificate 99 610 640 := (.reject ⟨398, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked497 : Certificate.checkMask projection candidates clauses 510313605979368058148919216144 2502488257707068451069109287 cert497 = true := by
+private theorem checked291 : Certificate.checkMask projection candidates clauses 510313605979368058148919216144 2502488257707068451069109287 cert291 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 93; `checked93` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert93 : Certificate 99 610 640 := .split ⟨83, of_decide_eq_true rfl⟩ cert94 cert497
+noncomputable def cert93 : Certificate 99 610 640 := .split ⟨83, of_decide_eq_true rfl⟩ cert94 cert291
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked93 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2502488257707068451069109287 cert93 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2502488257707068451069109287 510313605979368058148919216144 2512159664263985484466758695 ⟨83, of_decide_eq_true rfl⟩ cert94 cert497 (by decide +kernel) checked94 checked497
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 498; `checked498` gives its partial assignment as masks of
+private theorem checked93 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2502488257707068451069109287 cert93 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2502488257707068451069109287 510313605979368058148919216144 2512159664263985484466758695 ⟨83, of_decide_eq_true rfl⟩ cert94 cert291 (by decide +kernel) checked94 checked291
+/-- The coverage subtree at node 292; `checked292` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert498 : Certificate 99 610 640 := (.reject ⟨347, of_decide_eq_true rfl⟩)
+noncomputable def cert292 : Certificate 99 610 640 := (.reject ⟨347, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked498 : Certificate.checkMask projection candidates clauses 510303944017544106854811994128 2502478812974102711778681895 cert498 = true := by
+private theorem checked292 : Certificate.checkMask projection candidates clauses 510303944017544106854811994128 2502478812974102711778681895 cert292 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 92; `checked92` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert92 : Certificate 99 610 640 := .split ⟨73, of_decide_eq_true rfl⟩ cert93 cert498
+noncomputable def cert92 : Certificate 99 610 640 := .split ⟨73, of_decide_eq_true rfl⟩ cert93 cert292
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked92 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2502478812974102711778681895 cert92 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2502478812974102711778681895 510303944017544106854811994128 2502488257707068451069109287 ⟨73, of_decide_eq_true rfl⟩ cert93 cert498 (by decide +kernel) checked93 checked498
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 499; `checked499` gives its partial assignment as masks of
+private theorem checked92 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2502478812974102711778681895 cert92 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2502478812974102711778681895 510303944017544106854811994128 2502488257707068451069109287 ⟨73, of_decide_eq_true rfl⟩ cert93 cert292 (by decide +kernel) checked93 checked292
+/-- The coverage subtree at node 293; `checked293` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert499 : Certificate 99 610 640 := (.reject ⟨346, of_decide_eq_true rfl⟩)
+noncomputable def cert293 : Certificate 99 610 640 := (.reject ⟨346, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked499 : Certificate.checkMask projection candidates clauses 510306352424450370373870979088 2500060961334873453429269543 cert499 = true := by
+private theorem checked293 : Certificate.checkMask projection candidates clauses 510306352424450370373870979088 2500060961334873453429269543 cert293 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 91; `checked91` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert91 : Certificate 99 610 640 := .split ⟨81, of_decide_eq_true rfl⟩ cert92 cert499
+noncomputable def cert91 : Certificate 99 610 640 := .split ⟨81, of_decide_eq_true rfl⟩ cert92 cert293
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked91 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2500060961334873453429269543 cert91 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2500060961334873453429269543 510306352424450370373870979088 2502478812974102711778681895 ⟨81, of_decide_eq_true rfl⟩ cert92 cert499 (by decide +kernel) checked92 checked499
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 500; `checked500` gives its partial assignment as masks of
+private theorem checked91 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2500060961334873453429269543 cert91 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2500060961334873453429269543 510306352424450370373870979088 2502478812974102711778681895 ⟨81, of_decide_eq_true rfl⟩ cert92 cert293 (by decide +kernel) checked92 checked293
+/-- The coverage subtree at node 294; `checked294` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert500 : Certificate 99 610 640 := (.reject ⟨74, of_decide_eq_true rfl⟩)
+noncomputable def cert294 : Certificate 99 610 640 := (.reject ⟨74, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked500 : Certificate.checkMask projection candidates clauses 510303934572811141115521574928 2500060961334873453429261351 cert500 = true := by
+private theorem checked294 : Certificate.checkMask projection candidates clauses 510303934572811141115521574928 2500060961334873453429261351 cert294 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 90; `checked90` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert90 : Certificate 99 610 640 := .split ⟨13, of_decide_eq_true rfl⟩ cert91 cert500
+noncomputable def cert90 : Certificate 99 610 640 := .split ⟨13, of_decide_eq_true rfl⟩ cert91 cert294
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked90 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2500060961334873453429261351 cert90 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2500060961334873453429261351 510303934572811141115521574928 2500060961334873453429269543 ⟨13, of_decide_eq_true rfl⟩ cert91 cert500 (by decide +kernel) checked91 checked500
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 502; `checked502` gives its partial assignment as masks of
+private theorem checked90 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2500060961334873453429261351 cert90 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2500060961334873453429261351 510303934572811141115521574928 2500060961334873453429269543 ⟨13, of_decide_eq_true rfl⟩ cert91 cert294 (by decide +kernel) checked91 checked294
+/-- The coverage subtree at node 295; `checked295` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert502 : Certificate 99 610 640 := (.reject ⟨52, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked502 : Certificate.checkMask projection candidates clauses 510303934573387601867824990224 2500060960758412701260055591 cert502 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 504; `checked504` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert504 : Certificate 99 610 640 := (.reject ⟨53, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked504 : Certificate.checkMask projection candidates clauses 510303934573387601867959207952 2500060960758412701394273319 cert504 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 506; `checked506` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert506 : Certificate 99 610 640 := (.reject ⟨155, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked506 : Certificate.checkMask projection candidates clauses 510303934573387601868227643408 2500060960758412701126362151 cert506 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 508; `checked508` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert508 : Certificate 99 610 640 := (.reject ⟨158, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked508 : Certificate.checkMask projection candidates clauses 510303934573387601868228167696 2500060960758417099172348967 cert508 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 510; `checked510` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert510 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked510 : Certificate.checkMask projection candidates clauses 510303934573387606266274678800 2500060960758412701126100007 cert510 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 512; `checked512` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert512 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked512 : Certificate.checkMask projection candidates clauses 510303934573387606266274940944 2500060960758412718305707047 cert512 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 514; `checked514` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert514 : Certificate 99 610 640 := (.reject ⟨61, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked514 : Certificate.checkMask projection candidates clauses 510303934573387606283454810128 2500060960758412701125837991 cert514 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 516; `checked516` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert516 : Certificate 99 610 640 := (.reject ⟨33, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked516 : Certificate.checkMask projection candidates clauses 510303934573387606283454810256 2500060960758412701125837927 cert516 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 518; `checked518` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert518 : Certificate 99 610 640 := (.reject ⟨57, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked518 : Certificate.checkMask projection candidates clauses 510303934573387606283454810320 42114142217890581497897813031 cert518 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 521; `checked521` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert521 : Certificate 99 610 640 := (.reject ⟨162, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked521 : Certificate.checkMask projection candidates clauses 549918015830519775080226785488 2500098739690275658287678503 cert521 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 522; `checked522` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert522 : Certificate 99 610 640 := (.split ⟨30, of_decide_eq_true rfl⟩
+noncomputable def cert295 : Certificate 99 610 640 := (.split ⟨27, of_decide_eq_true rfl⟩
+(.reject ⟨52, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.reject ⟨53, of_decide_eq_true rfl⟩)
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.reject ⟨155, of_decide_eq_true rfl⟩)
+(.split ⟨42, of_decide_eq_true rfl⟩
+(.reject ⟨158, of_decide_eq_true rfl⟩)
+(.split ⟨18, of_decide_eq_true rfl⟩
+(.reject ⟨164, of_decide_eq_true rfl⟩)
+(.split ⟨34, of_decide_eq_true rfl⟩
+(.reject ⟨97, of_decide_eq_true rfl⟩)
+(.split ⟨7, of_decide_eq_true rfl⟩
+(.reject ⟨61, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.reject ⟨33, of_decide_eq_true rfl⟩)
+(.split ⟨95, of_decide_eq_true rfl⟩
+(.reject ⟨57, of_decide_eq_true rfl⟩)
+(.split ⟨17, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.reject ⟨162, of_decide_eq_true rfl⟩)
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨29, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
 (.reject ⟨187, of_decide_eq_true rfl⟩)
@@ -6300,565 +4121,365 @@ noncomputable def cert522 : Certificate 99 610 640 := (.split ⟨30, of_decide_e
 (.reject ⟨84, of_decide_eq_true rfl⟩)))
 (.reject ⟨379, of_decide_eq_true rfl⟩))))))))))))))))
 (.reject ⟨166, of_decide_eq_true rfl⟩))
-(.reject ⟨170, of_decide_eq_true rfl⟩))
+(.reject ⟨170, of_decide_eq_true rfl⟩)))
+(.reject ⟨91, of_decide_eq_true rfl⟩)))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked522 : Certificate.checkMask projection candidates clauses 549918053609451638037388495056 2500060960758412701125968935 cert522 = true := by
+private theorem checked295 : Certificate.checkMask projection candidates clauses 510303934573387601867824990224 2500060960758412701125837863 cert295 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 520; `checked520` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert520 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert521 cert522
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked520 : Certificate.checkMask projection candidates clauses 549918015830519775080226785488 2500060960758412701125968935 cert520 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015830519775080226785488 2500060960758412701125968935 549918053609451638037388495056 2500098739690275658287678503 ⟨75, of_decide_eq_true rfl⟩ cert521 cert522 (by decide +kernel) checked521 checked522
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 523; `checked523` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert523 : Certificate 99 610 640 := (.reject ⟨91, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked523 : Certificate.checkMask projection candidates clauses 549918015830519775080226916560 2500060960758412701125837863 cert523 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 519; `checked519` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert519 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert520 cert523
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked519 : Certificate.checkMask projection candidates clauses 549918015830519775080226785488 2500060960758412701125837863 cert519 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 549918015830519775080226785488 2500060960758412701125837863 549918015830519775080226916560 2500060960758412701125968935 ⟨17, of_decide_eq_true rfl⟩ cert520 cert523 (by decide +kernel) checked520 checked523
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 517; `checked517` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert517 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert518 cert519
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked517 : Certificate.checkMask projection candidates clauses 510303934573387606283454810320 2500060960758412701125837863 cert517 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387606283454810320 2500060960758412701125837863 549918015830519775080226785488 42114142217890581497897813031 ⟨95, of_decide_eq_true rfl⟩ cert518 cert519 (by decide +kernel) checked518 checked519
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 515; `checked515` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert515 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert516 cert517
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked515 : Certificate.checkMask projection candidates clauses 510303934573387606283454810256 2500060960758412701125837863 cert515 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387606283454810256 2500060960758412701125837863 510303934573387606283454810320 2500060960758412701125837927 ⟨6, of_decide_eq_true rfl⟩ cert516 cert517 (by decide +kernel) checked516 checked517
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 513; `checked513` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert513 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert514 cert515
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked513 : Certificate.checkMask projection candidates clauses 510303934573387606283454810128 2500060960758412701125837863 cert513 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387606283454810128 2500060960758412701125837863 510303934573387606283454810256 2500060960758412701125837991 ⟨7, of_decide_eq_true rfl⟩ cert514 cert515 (by decide +kernel) checked514 checked515
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 511; `checked511` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert511 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert512 cert513
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked511 : Certificate.checkMask projection candidates clauses 510303934573387606266274940944 2500060960758412701125837863 cert511 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387606266274940944 2500060960758412701125837863 510303934573387606283454810128 2500060960758412718305707047 ⟨34, of_decide_eq_true rfl⟩ cert512 cert513 (by decide +kernel) checked512 checked513
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 509; `checked509` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert509 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert510 cert511
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked509 : Certificate.checkMask projection candidates clauses 510303934573387606266274678800 2500060960758412701125837863 cert509 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387606266274678800 2500060960758412701125837863 510303934573387606266274940944 2500060960758412701126100007 ⟨18, of_decide_eq_true rfl⟩ cert510 cert511 (by decide +kernel) checked510 checked511
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 507; `checked507` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert507 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert508 cert509
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked507 : Certificate.checkMask projection candidates clauses 510303934573387601868228167696 2500060960758412701125837863 cert507 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387601868228167696 2500060960758412701125837863 510303934573387606266274678800 2500060960758417099172348967 ⟨42, of_decide_eq_true rfl⟩ cert508 cert509 (by decide +kernel) checked508 checked509
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 505; `checked505` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert505 : Certificate 99 610 640 := .split ⟨19, of_decide_eq_true rfl⟩ cert506 cert507
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked505 : Certificate.checkMask projection candidates clauses 510303934573387601868227643408 2500060960758412701125837863 cert505 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387601868227643408 2500060960758412701125837863 510303934573387601868228167696 2500060960758412701126362151 ⟨19, of_decide_eq_true rfl⟩ cert506 cert507 (by decide +kernel) checked506 checked507
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 503; `checked503` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert503 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert504 cert505
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked503 : Certificate.checkMask projection candidates clauses 510303934573387601867959207952 2500060960758412701125837863 cert503 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387601867959207952 2500060960758412701125837863 510303934573387601868227643408 2500060960758412701394273319 ⟨28, of_decide_eq_true rfl⟩ cert504 cert505 (by decide +kernel) checked504 checked505
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 501; `checked501` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert501 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert502 cert503
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked501 : Certificate.checkMask projection candidates clauses 510303934573387601867824990224 2500060960758412701125837863 cert501 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934573387601867824990224 2500060960758412701125837863 510303934573387601867959207952 2500060960758412701260055591 ⟨27, of_decide_eq_true rfl⟩ cert502 cert503 (by decide +kernel) checked502 checked503
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 89; `checked89` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert89 : Certificate 99 610 640 := .split ⟨59, of_decide_eq_true rfl⟩ cert90 cert501
+noncomputable def cert89 : Certificate 99 610 640 := .split ⟨59, of_decide_eq_true rfl⟩ cert90 cert295
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked89 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2500060960758412701125837863 cert89 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2500060960758412701125837863 510303934573387601867824990224 2500060961334873453429261351 ⟨59, of_decide_eq_true rfl⟩ cert90 cert501 (by decide +kernel) checked90 checked501
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked89 : Certificate.checkMask projection candidates clauses 510303934572811141115521566736 2500060960758412701125837863 cert89 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 510303934572811141115521566736 2500060960758412701125837863 510303934573387601867824990224 2500060961334873453429261351 ⟨59, of_decide_eq_true rfl⟩ cert90 cert295 (by decide +kernel) checked90 checked295
 /-- The coverage subtree at node 87; `checked87` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert87 : Certificate 99 610 640 := .split ⟨98, of_decide_eq_true rfl⟩ cert88 cert89
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked87 : Certificate.checkMask projection candidates clauses 193391284515753790741345765392 2500060960758412701125837863 cert87 = true := by
+private theorem checked87 : Certificate.checkMask projection candidates clauses 193391284515753790741345765392 2500060960758412701125837863 cert87 = true := by
   exact Certificate.checkMask_split projection candidates clauses 193391284515753790741345765392 2500060960758412701125837863 510303934572811141115521566736 319412711017815763075301639207 ⟨98, of_decide_eq_true rfl⟩ cert88 cert89 (by decide +kernel) checked88 checked89
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 85; `checked85` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert85 : Certificate 99 610 640 := .split ⟨38, of_decide_eq_true rfl⟩ cert86 cert87
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked85 : Certificate.checkMask projection candidates clauses 193391284515753790466467858448 2500060960758412701125837863 cert85 = true := by
+private theorem checked85 : Certificate.checkMask projection candidates clauses 193391284515753790466467858448 2500060960758412701125837863 cert85 = true := by
   exact Certificate.checkMask_split projection candidates clauses 193391284515753790466467858448 2500060960758412701125837863 193391284515753790741345765392 2500060960758412976003744807 ⟨38, of_decide_eq_true rfl⟩ cert86 cert87 (by decide +kernel) checked86 checked87
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 83; `checked83` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert83 : Certificate 99 610 640 := .split ⟨97, of_decide_eq_true rfl⟩ cert84 cert85
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked83 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 2500060960758412701125837863 cert83 = true := by
+private theorem checked83 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 2500060960758412701125837863 cert83 = true := by
   exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 2500060960758412701125837863 193391284515753790466467858448 160956385989287087888213738535 ⟨97, of_decide_eq_true rfl⟩ cert84 cert85 (by decide +kernel) checked84 checked85
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 524; `checked524` gives its partial assignment as masks of
+/-- The coverage subtree at node 296; `checked296` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert524 : Certificate 99 610 640 := (.reject ⟨442, of_decide_eq_true rfl⟩)
+noncomputable def cert296 : Certificate 99 610 640 := (.reject ⟨442, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked524 : Certificate.checkMask projection candidates clauses 37410839565795875829178206224 24180882187652151327589415 cert524 = true := by
+private theorem checked296 : Certificate.checkMask projection candidates clauses 37410839565795875829178206224 24180882187652151327589415 cert296 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 82; `checked82` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert82 : Certificate 99 610 640 := .split ⟨91, of_decide_eq_true rfl⟩ cert83 cert524
+noncomputable def cert82 : Certificate 99 610 640 := .split ⟨91, of_decide_eq_true rfl⟩ cert83 cert296
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked82 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 24180882187652151327589415 cert82 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 24180882187652151327589415 37410839565795875829178206224 2500060960758412701125837863 ⟨91, of_decide_eq_true rfl⟩ cert83 cert524 (by decide +kernel) checked83 checked524
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 525; `checked525` gives its partial assignment as masks of
+private theorem checked82 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 24180882187652151327589415 cert82 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 24180882187652151327589415 37410839565795875829178206224 2500060960758412701125837863 ⟨91, of_decide_eq_true rfl⟩ cert83 cert296 (by decide +kernel) checked83 checked296
+/-- The coverage subtree at node 297; `checked297` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert525 : Certificate 99 610 640 := (.reject ⟨393, of_decide_eq_true rfl⟩)
+noncomputable def cert297 : Certificate 99 610 640 := (.reject ⟨393, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked525 : Certificate.checkMask projection candidates clauses 34939795190503573796078782480 19345178909193634628764711 cert525 = true := by
+private theorem checked297 : Certificate.checkMask projection candidates clauses 34939795190503573796078782480 19345178909193634628764711 cert297 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 81; `checked81` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert81 : Certificate 99 610 640 := .split ⟨82, of_decide_eq_true rfl⟩ cert82 cert525
+noncomputable def cert81 : Certificate 99 610 640 := .split ⟨82, of_decide_eq_true rfl⟩ cert82 cert297
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked81 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178909193634628764711 cert81 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178909193634628764711 34939795190503573796078782480 24180882187652151327589415 ⟨82, of_decide_eq_true rfl⟩ cert82 cert525 (by decide +kernel) checked82 checked525
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 526; `checked526` gives its partial assignment as masks of
+private theorem checked81 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178909193634628764711 cert81 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178909193634628764711 34939795190503573796078782480 24180882187652151327589415 ⟨82, of_decide_eq_true rfl⟩ cert82 cert297 (by decide +kernel) checked82 checked297
+/-- The coverage subtree at node 298; `checked298` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert526 : Certificate 99 610 640 := (.reject ⟨226, of_decide_eq_true rfl⟩)
+noncomputable def cert298 : Certificate 99 610 640 := (.reject ⟨226, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked526 : Certificate.checkMask projection candidates clauses 34934959487225396754356668432 19345178908912159652054055 cert526 = true := by
+private theorem checked298 : Certificate.checkMask projection candidates clauses 34934959487225396754356668432 19345178908912159652054055 cert298 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 80; `checked80` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert80 : Certificate 99 610 640 := .split ⟨48, of_decide_eq_true rfl⟩ cert81 cert526
+noncomputable def cert80 : Certificate 99 610 640 := .split ⟨48, of_decide_eq_true rfl⟩ cert81 cert298
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked80 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908912159652054055 cert80 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908912159652054055 34934959487225396754356668432 19345178909193634628764711 ⟨48, of_decide_eq_true rfl⟩ cert81 cert526 (by decide +kernel) checked81 checked526
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 527; `checked527` gives its partial assignment as masks of
+private theorem checked80 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908912159652054055 cert80 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908912159652054055 34934959487225396754356668432 19345178909193634628764711 ⟨48, of_decide_eq_true rfl⟩ cert81 cert298 (by decide +kernel) checked81 checked298
+/-- The coverage subtree at node 299; `checked299` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert527 : Certificate 99 610 640 := (.reject ⟨200, of_decide_eq_true rfl⟩)
+noncomputable def cert299 : Certificate 99 610 640 := (.reject ⟨200, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked527 : Certificate.checkMask projection candidates clauses 34934959487225124075472979984 19345178908903363559031847 cert527 = true := by
+private theorem checked299 : Certificate.checkMask projection candidates clauses 34934959487225124075472979984 19345178908903363559031847 cert299 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 79; `checked79` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert79 : Certificate 99 610 640 := .split ⟨43, of_decide_eq_true rfl⟩ cert80 cert527
+noncomputable def cert79 : Certificate 99 610 640 := .split ⟨43, of_decide_eq_true rfl⟩ cert80 cert299
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked79 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908903363559031847 cert79 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908903363559031847 34934959487225124075472979984 19345178908912159652054055 ⟨43, of_decide_eq_true rfl⟩ cert80 cert527 (by decide +kernel) checked80 checked527
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 528; `checked528` gives its partial assignment as masks of
+private theorem checked79 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908903363559031847 cert79 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908903363559031847 34934959487225124075472979984 19345178908912159652054055 ⟨43, of_decide_eq_true rfl⟩ cert80 cert299 (by decide +kernel) checked80 checked299
+/-- The coverage subtree at node 300; `checked300` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert528 : Certificate 99 610 640 := (.reject ⟨222, of_decide_eq_true rfl⟩)
+noncomputable def cert300 : Certificate 99 610 640 := (.reject ⟨222, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked528 : Certificate.checkMask projection candidates clauses 34934959487225256016868313104 19345178908762626070676519 cert528 = true := by
+private theorem checked300 : Certificate.checkMask projection candidates clauses 34934959487225256016868313104 19345178908762626070676519 cert300 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 78; `checked78` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert78 : Certificate 99 610 640 := .split ⟨47, of_decide_eq_true rfl⟩ cert79 cert528
+noncomputable def cert78 : Certificate 99 610 640 := .split ⟨47, of_decide_eq_true rfl⟩ cert79 cert300
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked78 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908762626070676519 cert78 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908762626070676519 34934959487225256016868313104 19345178908903363559031847 ⟨47, of_decide_eq_true rfl⟩ cert79 cert528 (by decide +kernel) checked79 checked528
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 529; `checked529` gives its partial assignment as masks of
+private theorem checked78 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908762626070676519 cert78 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908762626070676519 34934959487225256016868313104 19345178908903363559031847 ⟨47, of_decide_eq_true rfl⟩ cert79 cert300 (by decide +kernel) checked79 checked300
+/-- The coverage subtree at node 301; `checked301` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert529 : Certificate 99 610 640 := (.reject ⟨146, of_decide_eq_true rfl⟩)
+noncomputable def cert301 : Certificate 99 610 640 := (.reject ⟨146, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked529 : Certificate.checkMask projection candidates clauses 34934959487225116378891585552 19345178908761526559048743 cert529 = true := by
+private theorem checked301 : Certificate.checkMask projection candidates clauses 34934959487225116378891585552 19345178908761526559048743 cert301 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 77; `checked77` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert77 : Certificate 99 610 640 := .split ⟨40, of_decide_eq_true rfl⟩ cert78 cert529
+noncomputable def cert77 : Certificate 99 610 640 := .split ⟨40, of_decide_eq_true rfl⟩ cert78 cert301
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked77 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908761526559048743 cert77 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908761526559048743 34934959487225116378891585552 19345178908762626070676519 ⟨40, of_decide_eq_true rfl⟩ cert78 cert529 (by decide +kernel) checked78 checked529
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 530; `checked530` gives its partial assignment as masks of
+private theorem checked77 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908761526559048743 cert77 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908761526559048743 34934959487225116378891585552 19345178908762626070676519 ⟨40, of_decide_eq_true rfl⟩ cert78 cert301 (by decide +kernel) checked78 checked301
+/-- The coverage subtree at node 302; `checked302` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert530 : Certificate 99 610 640 := (.reject ⟨56, of_decide_eq_true rfl⟩)
+noncomputable def cert302 : Certificate 99 610 640 := (.reject ⟨56, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked530 : Certificate.checkMask projection candidates clauses 34934959487225115279379957808 19345178908761526559048711 cert530 = true := by
+private theorem checked302 : Certificate.checkMask projection candidates clauses 34934959487225115279379957808 19345178908761526559048711 cert302 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 76; `checked76` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert76 : Certificate 99 610 640 := .split ⟨5, of_decide_eq_true rfl⟩ cert77 cert530
+noncomputable def cert76 : Certificate 99 610 640 := .split ⟨5, of_decide_eq_true rfl⟩ cert77 cert302
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked76 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908761526559048711 cert76 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908761526559048711 34934959487225115279379957808 19345178908761526559048743 ⟨5, of_decide_eq_true rfl⟩ cert77 cert530 (by decide +kernel) checked77 checked530
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked76 : Certificate.checkMask projection candidates clauses 34934959487225115279379957776 19345178908761526559048711 cert76 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934959487225115279379957776 19345178908761526559048711 34934959487225115279379957808 19345178908761526559048743 ⟨5, of_decide_eq_true rfl⟩ cert77 cert302 (by decide +kernel) checked77 checked302
 /-- The coverage subtree at node 74; `checked74` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert74 : Certificate 99 610 640 := .split ⟨72, of_decide_eq_true rfl⟩ cert75 cert76
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked74 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 19345178908761526559048711 cert74 = true := by
+private theorem checked74 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 19345178908761526559048711 cert74 = true := by
   exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 19345178908761526559048711 34934959487225115279379957776 19349901275244396204262407 ⟨72, of_decide_eq_true rfl⟩ cert75 cert76 (by decide +kernel) checked75 checked76
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 531; `checked531` gives its partial assignment as masks of
+/-- The coverage subtree at node 303; `checked303` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert531 : Certificate 99 610 640 := (.reject ⟨402, of_decide_eq_true rfl⟩)
+noncomputable def cert303 : Certificate 99 610 640 := (.reject ⟨402, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked531 : Certificate.checkMask projection candidates clauses 34954297577972466476530042896 2365794927459763749895 cert531 = true := by
+private theorem checked303 : Certificate.checkMask projection candidates clauses 34954297577972466476530042896 2365794927459763749895 cert303 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 73; `checked73` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert73 : Certificate 99 610 640 := .split ⟨84, of_decide_eq_true rfl⟩ cert74 cert531
+noncomputable def cert73 : Certificate 99 610 640 := .split ⟨84, of_decide_eq_true rfl⟩ cert74 cert303
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked73 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2365794927459763749895 cert73 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2365794927459763749895 34954297577972466476530042896 19345178908761526559048711 ⟨84, of_decide_eq_true rfl⟩ cert74 cert531 (by decide +kernel) checked74 checked531
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 532; `checked532` gives its partial assignment as masks of
+private theorem checked73 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2365794927459763749895 cert73 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2365794927459763749895 34954297577972466476530042896 19345178908761526559048711 ⟨84, of_decide_eq_true rfl⟩ cert74 cert303 (by decide +kernel) checked74 checked303
+/-- The coverage subtree at node 304; `checked304` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert532 : Certificate 99 610 640 := (.reject ⟨304, of_decide_eq_true rfl⟩)
+noncomputable def cert304 : Certificate 99 610 640 := (.reject ⟨304, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked532 : Certificate.checkMask projection candidates clauses 34934954769470318428162131984 2361183241441336361991 cert532 = true := by
+private theorem checked304 : Certificate.checkMask projection candidates clauses 34934954769470318428162131984 2361183241441336361991 cert304 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 72; `checked72` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert72 : Certificate 99 610 640 := .split ⟨62, of_decide_eq_true rfl⟩ cert73 cert532
+noncomputable def cert72 : Certificate 99 610 640 := .split ⟨62, of_decide_eq_true rfl⟩ cert73 cert304
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked72 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241441336361991 cert72 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241441336361991 34934954769470318428162131984 2365794927459763749895 ⟨62, of_decide_eq_true rfl⟩ cert73 cert532 (by decide +kernel) checked73 checked532
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 533; `checked533` gives its partial assignment as masks of
+private theorem checked72 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241441336361991 cert72 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241441336361991 34934954769470318428162131984 2365794927459763749895 ⟨62, of_decide_eq_true rfl⟩ cert73 cert304 (by decide +kernel) checked73 checked304
+/-- The coverage subtree at node 305; `checked305` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert533 : Certificate 99 610 640 := (.reject ⟨173, of_decide_eq_true rfl⟩)
+noncomputable def cert305 : Certificate 99 610 640 := (.reject ⟨173, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked533 : Certificate.checkMask projection candidates clauses 34934954764858632414029711376 2361183241437041394695 cert533 = true := by
+private theorem checked305 : Certificate.checkMask projection candidates clauses 34934954764858632414029711376 2361183241437041394695 cert305 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 71; `checked71` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert71 : Certificate 99 610 640 := .split ⟨32, of_decide_eq_true rfl⟩ cert72 cert533
+noncomputable def cert71 : Certificate 99 610 640 := .split ⟨32, of_decide_eq_true rfl⟩ cert72 cert305
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked71 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241437041394695 cert71 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241437041394695 34934954764858632414029711376 2361183241441336361991 ⟨32, of_decide_eq_true rfl⟩ cert72 cert533 (by decide +kernel) checked72 checked533
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 534; `checked534` gives its partial assignment as masks of
+private theorem checked71 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241437041394695 cert71 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241437041394695 34934954764858632414029711376 2361183241441336361991 ⟨32, of_decide_eq_true rfl⟩ cert72 cert305 (by decide +kernel) checked72 checked305
+/-- The coverage subtree at node 306; `checked306` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert534 : Certificate 99 610 640 := (.reject ⟨172, of_decide_eq_true rfl⟩)
+noncomputable def cert306 : Certificate 99 610 640 := (.reject ⟨172, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked534 : Certificate.checkMask projection candidates clauses 34934954764858632411882227728 2361183241434893911047 cert534 = true := by
+private theorem checked306 : Certificate.checkMask projection candidates clauses 34934954764858632411882227728 2361183241434893911047 cert306 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 70; `checked70` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert70 : Certificate 99 610 640 := .split ⟨31, of_decide_eq_true rfl⟩ cert71 cert534
+noncomputable def cert70 : Certificate 99 610 640 := .split ⟨31, of_decide_eq_true rfl⟩ cert71 cert306
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked70 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434893911047 cert70 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434893911047 34934954764858632411882227728 2361183241437041394695 ⟨31, of_decide_eq_true rfl⟩ cert71 cert534 (by decide +kernel) checked71 checked534
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 535; `checked535` gives its partial assignment as masks of
+private theorem checked70 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434893911047 cert70 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434893911047 34934954764858632411882227728 2361183241437041394695 ⟨31, of_decide_eq_true rfl⟩ cert71 cert306 (by decide +kernel) checked71 checked306
+/-- The coverage subtree at node 307; `checked307` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert535 : Certificate 99 610 640 := (.reject ⟨3, of_decide_eq_true rfl⟩)
+noncomputable def cert307 : Certificate 99 610 640 := (.reject ⟨3, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked535 : Certificate.checkMask projection candidates clauses 34934954764858632409734744081 2361183241434893911046 cert535 = true := by
+private theorem checked307 : Certificate.checkMask projection candidates clauses 34934954764858632409734744081 2361183241434893911046 cert307 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 69; `checked69` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert69 : Certificate 99 610 640 := .split ⟨0, of_decide_eq_true rfl⟩ cert70 cert535
+noncomputable def cert69 : Certificate 99 610 640 := .split ⟨0, of_decide_eq_true rfl⟩ cert70 cert307
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked69 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434893911046 cert69 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434893911046 34934954764858632409734744081 2361183241434893911047 ⟨0, of_decide_eq_true rfl⟩ cert70 cert535 (by decide +kernel) checked70 checked535
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 536; `checked536` gives its partial assignment as masks of
+private theorem checked69 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434893911046 cert69 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434893911046 34934954764858632409734744081 2361183241434893911047 ⟨0, of_decide_eq_true rfl⟩ cert70 cert307 (by decide +kernel) checked70 checked307
+/-- The coverage subtree at node 308; `checked308` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert536 : Certificate 99 610 640 := (.reject ⟨132, of_decide_eq_true rfl⟩)
+noncomputable def cert308 : Certificate 99 610 640 := (.reject ⟨132, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked536 : Certificate.checkMask projection candidates clauses 34934954764858632409801852944 2361183241434826802182 cert536 = true := by
+private theorem checked308 : Certificate.checkMask projection candidates clauses 34934954764858632409801852944 2361183241434826802182 cert308 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 68; `checked68` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert68 : Certificate 99 610 640 := .split ⟨26, of_decide_eq_true rfl⟩ cert69 cert536
+noncomputable def cert68 : Certificate 99 610 640 := .split ⟨26, of_decide_eq_true rfl⟩ cert69 cert308
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked68 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434826802182 cert68 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434826802182 34934954764858632409801852944 2361183241434893911046 ⟨26, of_decide_eq_true rfl⟩ cert69 cert536 (by decide +kernel) checked69 checked536
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 537; `checked537` gives its partial assignment as masks of
+private theorem checked68 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434826802182 cert68 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434826802182 34934954764858632409801852944 2361183241434893911046 ⟨26, of_decide_eq_true rfl⟩ cert69 cert308 (by decide +kernel) checked69 checked308
+/-- The coverage subtree at node 309; `checked309` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert537 : Certificate 99 610 640 := (.reject ⟨10, of_decide_eq_true rfl⟩)
+noncomputable def cert309 : Certificate 99 610 640 := (.reject ⟨10, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked537 : Certificate.checkMask projection candidates clauses 34934954764858632409734744084 2361183241434826802178 cert537 = true := by
+private theorem checked309 : Certificate.checkMask projection candidates clauses 34934954764858632409734744084 2361183241434826802178 cert309 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 67; `checked67` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert67 : Certificate 99 610 640 := .split ⟨2, of_decide_eq_true rfl⟩ cert68 cert537
+noncomputable def cert67 : Certificate 99 610 640 := .split ⟨2, of_decide_eq_true rfl⟩ cert68 cert309
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked67 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434826802178 cert67 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434826802178 34934954764858632409734744084 2361183241434826802182 ⟨2, of_decide_eq_true rfl⟩ cert68 cert537 (by decide +kernel) checked68 checked537
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 538; `checked538` gives its partial assignment as masks of
+private theorem checked67 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434826802178 cert67 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434826802178 34934954764858632409734744084 2361183241434826802182 ⟨2, of_decide_eq_true rfl⟩ cert68 cert309 (by decide +kernel) checked68 checked309
+/-- The coverage subtree at node 310; `checked310` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert538 : Certificate 99 610 640 := (.reject ⟨59, of_decide_eq_true rfl⟩)
+noncomputable def cert310 : Certificate 99 610 640 := (.reject ⟨59, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked538 : Certificate.checkMask projection candidates clauses 34934954764858632409738938384 2361183241434822607874 cert538 = true := by
+private theorem checked310 : Certificate.checkMask projection candidates clauses 34934954764858632409738938384 2361183241434822607874 cert310 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 66; `checked66` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert66 : Certificate 99 610 640 := .split ⟨22, of_decide_eq_true rfl⟩ cert67 cert538
+noncomputable def cert66 : Certificate 99 610 640 := .split ⟨22, of_decide_eq_true rfl⟩ cert67 cert310
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked66 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434822607874 cert66 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434822607874 34934954764858632409738938384 2361183241434826802178 ⟨22, of_decide_eq_true rfl⟩ cert67 cert538 (by decide +kernel) checked67 checked538
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 539; `checked539` gives its partial assignment as masks of
+private theorem checked66 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434822607874 cert66 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434822607874 34934954764858632409738938384 2361183241434826802178 ⟨22, of_decide_eq_true rfl⟩ cert67 cert310 (by decide +kernel) checked67 checked310
+/-- The coverage subtree at node 311; `checked311` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert539 : Certificate 99 610 640 := (.reject ⟨7, of_decide_eq_true rfl⟩)
+noncomputable def cert311 : Certificate 99 610 640 := (.reject ⟨7, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked539 : Certificate.checkMask projection candidates clauses 34934954764858632409734744082 2361183241434822607872 cert539 = true := by
+private theorem checked311 : Certificate.checkMask projection candidates clauses 34934954764858632409734744082 2361183241434822607872 cert311 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 65; `checked65` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert65 : Certificate 99 610 640 := .split ⟨1, of_decide_eq_true rfl⟩ cert66 cert539
+noncomputable def cert65 : Certificate 99 610 640 := .split ⟨1, of_decide_eq_true rfl⟩ cert66 cert311
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked65 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434822607872 cert65 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434822607872 34934954764858632409734744082 2361183241434822607874 ⟨1, of_decide_eq_true rfl⟩ cert66 cert539 (by decide +kernel) checked66 checked539
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 541; `checked541` gives its partial assignment as masks of
+private theorem checked65 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 2361183241434822607872 cert65 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 2361183241434822607872 34934954764858632409734744082 2361183241434822607874 ⟨1, of_decide_eq_true rfl⟩ cert66 cert311 (by decide +kernel) checked66 checked311
+/-- The coverage subtree at node 313; `checked313` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert541 : Certificate 99 610 640 := (.reject ⟨68, of_decide_eq_true rfl⟩)
+noncomputable def cert313 : Certificate 99 610 640 := (.reject ⟨68, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked541 : Certificate.checkMask projection candidates clauses 34934957126041873844557350928 151115727451828646839296 cert541 = true := by
+private theorem checked313 : Certificate.checkMask projection candidates clauses 34934957126041873844557350928 151115727451828646839296 cert313 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 544; `checked544` gives its partial assignment as masks of
+/-- The coverage subtree at node 316; `checked316` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert544 : Certificate 99 610 640 := (.reject ⟨320, of_decide_eq_true rfl⟩)
+noncomputable def cert316 : Certificate 99 610 640 := (.reject ⟨320, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked544 : Certificate.checkMask projection candidates clauses 34935108241769325673204189200 79228162514264337593544082432 cert544 = true := by
+private theorem checked316 : Certificate.checkMask projection candidates clauses 34935108241769325673204189200 79228162514264337593544082432 cert316 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 546; `checked546` gives its partial assignment as masks of
+/-- The coverage subtree at node 318; `checked318` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert546 : Certificate 99 610 640 := (.reject ⟨358, of_decide_eq_true rfl⟩)
+noncomputable def cert318 : Certificate 99 610 640 := (.reject ⟨358, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked546 : Certificate.checkMask projection candidates clauses 114163270756033663266748139536 309485009821345068724913152 cert546 = true := by
+private theorem checked318 : Certificate.checkMask projection candidates clauses 114163270756033663266748139536 309485009821345068724913152 cert318 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 548; `checked548` gives its partial assignment as masks of
+/-- The coverage subtree at node 320; `checked320` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert548 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
+noncomputable def cert320 : Certificate 99 610 640 := (.reject ⟨424, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked548 : Certificate.checkMask projection candidates clauses 114472755765855008335472920592 549755945984 cert548 = true := by
+private theorem checked320 : Certificate.checkMask projection candidates clauses 114472755765855008335472920592 549755945984 cert320 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 550; `checked550` gives its partial assignment as masks of
+/-- The coverage subtree at node 322; `checked322` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert550 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
+noncomputable def cert322 : Certificate 99 610 640 := (.reject ⟨426, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked550 : Certificate.checkMask projection candidates clauses 114472755765855008885228734480 618970019642690137449694208 cert550 = true := by
+private theorem checked322 : Certificate.checkMask projection candidates clauses 114472755765855008885228734480 618970019642690137449694208 cert322 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 552; `checked552` gives its partial assignment as masks of
+/-- The coverage subtree at node 324; `checked324` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert552 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
+noncomputable def cert324 : Certificate 99 610 640 := (.reject ⟨452, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked552 : Certificate.checkMask projection candidates clauses 115091725785497699022678296592 1237940039285380274899256320 cert552 = true := by
+private theorem checked324 : Certificate.checkMask projection candidates clauses 115091725785497699022678296592 1237940039285380274899256320 cert324 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 576; `checked576` gives its partial assignment as masks of
+/-- The coverage subtree at node 348; `checked348` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert576 : Certificate 99 610 640 := (.reject ⟨381, of_decide_eq_true rfl⟩)
+noncomputable def cert348 : Certificate 99 610 640 := (.reject ⟨381, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked576 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 2427320124615944480957485 cert576 = true := by
+private theorem checked348 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 2427320124615944480957485 cert348 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 587; `checked587` gives its partial assignment as masks of
+/-- The coverage subtree at node 359; `checked359` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert587 : Certificate 99 610 640 := (.reject ⟨19, of_decide_eq_true rfl⟩)
+noncomputable def cert359 : Certificate 99 610 640 := (.reject ⟨19, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked587 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 36584233788713438598603821 cert587 = true := by
+private theorem checked359 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 36584233788713438598603821 cert359 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 589; `checked589` gives its partial assignment as masks of
+/-- The coverage subtree at node 361; `checked361` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert589 : Certificate 99 610 640 := (.reject ⟨357, of_decide_eq_true rfl⟩)
+noncomputable def cert361 : Certificate 99 610 640 := (.reject ⟨357, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked589 : Certificate.checkMask projection candidates clauses 116329670547149566565269145616 36579511422232767976645677 cert589 = true := by
+private theorem checked361 : Certificate.checkMask projection candidates clauses 116329670547149566565269145616 36579511422232767976645677 cert361 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 592; `checked592` gives its partial assignment as masks of
+/-- The coverage subtree at node 364; `checked364` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert592 : Certificate 99 610 640 := (.reject ⟨543, of_decide_eq_true rfl⟩)
+noncomputable def cert364 : Certificate 99 610 640 := (.reject ⟨543, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked592 : Certificate.checkMask projection candidates clauses 116329670547149568764292401168 160968784618521666305839539245 cert592 = true := by
+private theorem checked364 : Certificate.checkMask projection candidates clauses 116329670547149568764292401168 160968784618521666305839539245 cert364 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 594; `checked594` gives its partial assignment as masks of
+/-- The coverage subtree at node 366; `checked366` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert594 : Certificate 99 610 640 := (.reject ⟨55, of_decide_eq_true rfl⟩)
+noncomputable def cert366 : Certificate 99 610 640 := (.reject ⟨55, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked594 : Certificate.checkMask projection candidates clauses 274785995575678243951380301840 2512459589992991393629545517 cert594 = true := by
+private theorem checked366 : Certificate.checkMask projection candidates clauses 274785995575678243951380301840 2512459589992991393629545517 cert366 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 596; `checked596` gives its partial assignment as masks of
+/-- The coverage subtree at node 368; `checked368` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert596 : Certificate 99 610 640 := (.reject ⟨591, of_decide_eq_true rfl⟩)
+noncomputable def cert368 : Certificate 99 610 640 := (.reject ⟨591, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked596 : Certificate.checkMask projection candidates clauses 274785995575678244226258208784 319425109647050341492927439917 cert596 = true := by
+private theorem checked368 : Certificate.checkMask projection candidates clauses 274785995575678244226258208784 319425109647050341492927439917 cert368 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 605; `checked605` gives its partial assignment as masks of
+/-- The coverage subtree at node 370; `checked370` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert605 : Certificate 99 610 640 := (.split ⟨12, of_decide_eq_true rfl⟩
+noncomputable def cert370 : Certificate 99 610 640 := (.split ⟨8, of_decide_eq_true rfl⟩
+(.split ⟨9, of_decide_eq_true rfl⟩
+(.split ⟨95, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.split ⟨46, of_decide_eq_true rfl⟩
+(.split ⟨52, of_decide_eq_true rfl⟩
+(.split ⟨12, of_decide_eq_true rfl⟩
 (.split ⟨34, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨18, of_decide_eq_true rfl⟩
@@ -6917,15 +4538,7 @@ noncomputable def cert605 : Certificate 99 610 640 := (.split ⟨12, of_decide_e
 (.accept ⟨87, of_decide_eq_true rfl⟩)
 (.accept ⟨97, of_decide_eq_true rfl⟩)))))))))
 (.reject ⟨72, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked605 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 42126578626061596841057396653 cert605 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 606; `checked606` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert606 : Certificate 99 610 640 := (.split ⟨45, of_decide_eq_true rfl⟩
+(.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨12, of_decide_eq_true rfl⟩
 (.reject ⟨51, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
@@ -6943,151 +4556,29 @@ noncomputable def cert606 : Certificate 99 610 640 := (.split ⟨45, of_decide_e
 (.reject ⟨252, of_decide_eq_true rfl⟩))
 (.reject ⟨164, of_decide_eq_true rfl⟩))
 (.reject ⟨99, of_decide_eq_true rfl⟩)))
-(.reject ⟨50, of_decide_eq_true rfl⟩))
+(.reject ⟨50, of_decide_eq_true rfl⟩)))
+(.reject ⟨211, of_decide_eq_true rfl⟩))
+(.reject ⟨371, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩))
+(.reject ⟨359, of_decide_eq_true rfl⟩))
+(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨36, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked606 : Certificate.checkMask projection candidates clauses 591698645632740098200061380624 42126578626057093241430026157 cert606 = true := by
+private theorem checked370 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 2512459589992991118751638701 cert370 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 604; `checked604` gives its partial assignment as masks of
+/-- The coverage subtree at node 371; `checked371` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert604 : Certificate 99 610 640 := .split ⟨52, of_decide_eq_true rfl⟩ cert605 cert606
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked604 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 42126578626057093241430026157 cert604 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 42126578626057093241430026157 591698645632740098200061380624 42126578626061596841057396653 ⟨52, of_decide_eq_true rfl⟩ cert605 cert606 (by decide +kernel) checked605 checked606
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 607; `checked607` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert607 : Certificate 99 610 640 := (.reject ⟨211, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked607 : Certificate.checkMask projection candidates clauses 591698645632735664969178187792 42126578626057022872685848493 cert607 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 603; `checked603` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert603 : Certificate 99 610 640 := .split ⟨46, of_decide_eq_true rfl⟩ cert604 cert607
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked603 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 42126578626057022872685848493 cert603 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 42126578626057022872685848493 591698645632735664969178187792 42126578626057093241430026157 ⟨46, of_decide_eq_true rfl⟩ cert604 cert607 (by decide +kernel) checked604 checked607
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 608; `checked608` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert608 : Certificate 99 610 640 := (.reject ⟨371, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked608 : Certificate.checkMask projection candidates clauses 591698683411667457557595719696 42126540847125159915524138925 cert608 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 602; `checked602` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert602 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert603 cert608
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked602 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 42126540847125159915524138925 cert602 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 42126540847125159915524138925 591698683411667457557595719696 42126578626057022872685848493 ⟨75, of_decide_eq_true rfl⟩ cert603 cert608 (by decide +kernel) checked603 checked608
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 609; `checked609` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert609 : Certificate 99 610 640 := (.reject ⟨69, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked609 : Certificate.checkMask projection candidates clauses 591698645632735594600434534416 42126540847125159915523614637 cert609 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 601; `checked601` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert601 : Certificate 99 610 640 := .split ⟨19, of_decide_eq_true rfl⟩ cert602 cert609
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked601 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 42126540847125159915523614637 cert601 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 42126540847125159915523614637 591698645632735594600434534416 42126540847125159915524138925 ⟨19, of_decide_eq_true rfl⟩ cert602 cert609 (by decide +kernel) checked602 checked609
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 610; `checked610` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert610 : Certificate 99 610 640 := (.reject ⟨359, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked610 : Certificate.checkMask projection candidates clauses 631312726889867763397205985296 2512459589992991118751639469 cert610 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 600; `checked600` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert600 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert601 cert610
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked600 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 2512459589992991118751639469 cert600 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 2512459589992991118751639469 631312726889867763397205985296 42126540847125159915523614637 ⟨95, of_decide_eq_true rfl⟩ cert601 cert610 (by decide +kernel) checked601 checked610
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 611; `checked611` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert611 : Certificate 99 610 640 := (.reject ⟨39, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked611 : Certificate.checkMask projection candidates clauses 591698645632735594600434010640 2512459589992991118751638957 cert611 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 599; `checked599` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert599 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert600 cert611
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked599 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 2512459589992991118751638957 cert599 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 2512459589992991118751638957 591698645632735594600434010640 2512459589992991118751639469 ⟨9, of_decide_eq_true rfl⟩ cert600 cert611 (by decide +kernel) checked600 checked611
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 612; `checked612` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert612 : Certificate 99 610 640 := (.reject ⟨36, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked612 : Certificate.checkMask projection candidates clauses 591698645632735594600434010384 2512459589992991118751638701 cert612 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 598; `checked598` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert598 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert599 cert612
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked598 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 2512459589992991118751638701 cert598 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 2512459589992991118751638701 591698645632735594600434010384 2512459589992991118751638957 ⟨8, of_decide_eq_true rfl⟩ cert599 cert612 (by decide +kernel) checked599 checked612
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 614; `checked614` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert614 : Certificate 99 610 640 := (.reject ⟨33, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked614 : Certificate.checkMask projection candidates clauses 591698645632735594600434010256 2512459589992991118751638637 cert614 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 616; `checked616` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert616 : Certificate 99 610 640 := (.reject ⟨57, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked616 : Certificate.checkMask projection candidates clauses 591698645632735594600434010320 42126540847125159915523613741 cert616 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 622; `checked622` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert622 : Certificate 99 610 640 := (.split ⟨28, of_decide_eq_true rfl⟩
+noncomputable def cert371 : Certificate 99 610 640 := (.split ⟨6, of_decide_eq_true rfl⟩
+(.reject ⟨33, of_decide_eq_true rfl⟩)
+(.split ⟨95, of_decide_eq_true rfl⟩
+(.reject ⟨57, of_decide_eq_true rfl⟩)
+(.split ⟨52, of_decide_eq_true rfl⟩
+(.split ⟨12, of_decide_eq_true rfl⟩
+(.split ⟨34, of_decide_eq_true rfl⟩
+(.split ⟨45, of_decide_eq_true rfl⟩
+(.split ⟨18, of_decide_eq_true rfl⟩
+(.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
 (.split ⟨46, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -7150,51 +4641,9 @@ noncomputable def cert622 : Certificate 99 610 640 := (.split ⟨28, of_decide_e
 (.reject ⟨332, of_decide_eq_true rfl⟩)))
 (.reject ⟨4, of_decide_eq_true rfl⟩))))
 (.reject ⟨164, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked622 : Certificate.checkMask projection candidates clauses 631312726889867763397205985488 2512459589997529919931233325 cert622 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 623; `checked623` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert623 : Certificate 99 610 640 := (.reject ⟨97, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked623 : Certificate.checkMask projection candidates clauses 631312726889867763397206247632 2512459589997529919930971181 cert623 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 621; `checked621` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert621 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert622 cert623
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked621 : Certificate.checkMask projection candidates clauses 631312726889867763397205985488 2512459589997529919930971181 cert621 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312726889867763397205985488 2512459589997529919930971181 631312726889867763397206247632 2512459589997529919931233325 ⟨18, of_decide_eq_true rfl⟩ cert622 cert623 (by decide +kernel) checked622 checked623
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 624; `checked624` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert624 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked624 : Certificate.checkMask projection candidates clauses 631312726889867798581578074320 2512459589997494735558882349 cert624 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 620; `checked620` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert620 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert621 cert624
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked620 : Certificate.checkMask projection candidates clauses 631312726889867763397205985488 2512459589997494735558882349 cert620 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312726889867763397205985488 2512459589997494735558882349 631312726889867798581578074320 2512459589997529919930971181 ⟨45, of_decide_eq_true rfl⟩ cert621 cert624 (by decide +kernel) checked621 checked624
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 625; `checked625` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert625 : Certificate 99 610 640 := (.split ⟨68, of_decide_eq_true rfl⟩
+(.reject ⟨97, of_decide_eq_true rfl⟩))
+(.reject ⟨62, of_decide_eq_true rfl⟩))
+(.split ⟨68, of_decide_eq_true rfl⟩
 (.reject ⟨187, of_decide_eq_true rfl⟩)
 (.split ⟨76, of_decide_eq_true rfl⟩
 (.reject ⟨188, of_decide_eq_true rfl⟩)
@@ -7240,43 +4689,9 @@ noncomputable def cert625 : Certificate 99 610 640 := (.split ⟨68, of_decide_e
 (.reject ⟨100, of_decide_eq_true rfl⟩))
 (.reject ⟨63, of_decide_eq_true rfl⟩))
 (.reject ⟨163, of_decide_eq_true rfl⟩))
-(.reject ⟨4, of_decide_eq_true rfl⟩))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked625 : Certificate.checkMask projection candidates clauses 631312726889867763414385854672 2512459589997494718379013165 cert625 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 619; `checked619` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert619 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert620 cert625
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked619 : Certificate.checkMask projection candidates clauses 631312726889867763397205985488 2512459589997494718379013165 cert619 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312726889867763397205985488 2512459589997494718379013165 631312726889867763414385854672 2512459589997494735558882349 ⟨34, of_decide_eq_true rfl⟩ cert620 cert625 (by decide +kernel) checked620 checked625
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 626; `checked626` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert626 : Certificate 99 610 640 := (.reject ⟨72, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked626 : Certificate.checkMask projection candidates clauses 631312726889867763397205989584 2512459589997494718379009069 cert626 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 618; `checked618` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert618 : Certificate 99 610 640 := .split ⟨12, of_decide_eq_true rfl⟩ cert619 cert626
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked618 : Certificate.checkMask projection candidates clauses 631312726889867763397205985488 2512459589997494718379009069 cert618 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312726889867763397205985488 2512459589997494718379009069 631312726889867763397205989584 2512459589997494718379013165 ⟨12, of_decide_eq_true rfl⟩ cert619 cert626 (by decide +kernel) checked619 checked626
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 627; `checked627` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert627 : Certificate 99 610 640 := (.split ⟨45, of_decide_eq_true rfl⟩
+(.reject ⟨4, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨72, of_decide_eq_true rfl⟩))
+(.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨12, of_decide_eq_true rfl⟩
 (.reject ⟨51, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
@@ -7300,889 +4715,553 @@ noncomputable def cert627 : Certificate 99 610 640 := (.split ⟨45, of_decide_e
 (.reject ⟨248, of_decide_eq_true rfl⟩))
 (.reject ⟨164, of_decide_eq_true rfl⟩))
 (.reject ⟨99, of_decide_eq_true rfl⟩)))
-(.reject ⟨50, of_decide_eq_true rfl⟩))
+(.reject ⟨50, of_decide_eq_true rfl⟩)))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked627 : Certificate.checkMask projection candidates clauses 631312726889872266996833355984 2512459589992991118751638573 cert627 = true := by
+private theorem checked371 : Certificate.checkMask projection candidates clauses 591698645632735594600434010256 2512459589992991118751638573 cert371 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 617; `checked617` gives its partial assignment as masks of
+/-- The coverage subtree at node 369; `checked369` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert617 : Certificate 99 610 640 := .split ⟨52, of_decide_eq_true rfl⟩ cert618 cert627
+noncomputable def cert369 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert370 cert371
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked617 : Certificate.checkMask projection candidates clauses 631312726889867763397205985488 2512459589992991118751638573 cert617 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 631312726889867763397205985488 2512459589992991118751638573 631312726889872266996833355984 2512459589997494718379009069 ⟨52, of_decide_eq_true rfl⟩ cert618 cert627 (by decide +kernel) checked618 checked627
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 615; `checked615` gives its partial assignment as masks of
+private theorem checked369 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 2512459589992991118751638573 cert369 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 2512459589992991118751638573 591698645632735594600434010256 2512459589992991118751638701 ⟨7, of_decide_eq_true rfl⟩ cert370 cert371 (by decide +kernel) checked370 checked371
+/-- The coverage subtree at node 367; `checked367` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert615 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert616 cert617
+noncomputable def cert367 : Certificate 99 610 640 := .split ⟨98, of_decide_eq_true rfl⟩ cert368 cert369
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked615 : Certificate.checkMask projection candidates clauses 591698645632735594600434010320 2512459589992991118751638573 cert615 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010320 2512459589992991118751638573 631312726889867763397205985488 42126540847125159915523613741 ⟨95, of_decide_eq_true rfl⟩ cert616 cert617 (by decide +kernel) checked616 checked617
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 613; `checked613` gives its partial assignment as masks of
+private theorem checked367 : Certificate.checkMask projection candidates clauses 274785995575678244226258208784 2512459589992991118751638573 cert367 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 274785995575678244226258208784 2512459589992991118751638573 591698645632735594600434010128 319425109647050341492927439917 ⟨98, of_decide_eq_true rfl⟩ cert368 cert369 (by decide +kernel) checked368 checked369
+/-- The coverage subtree at node 365; `checked365` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert613 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert614 cert615
+noncomputable def cert365 : Certificate 99 610 640 := .split ⟨38, of_decide_eq_true rfl⟩ cert366 cert367
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked613 : Certificate.checkMask projection candidates clauses 591698645632735594600434010256 2512459589992991118751638573 cert613 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010256 2512459589992991118751638573 591698645632735594600434010320 2512459589992991118751638637 ⟨6, of_decide_eq_true rfl⟩ cert614 cert615 (by decide +kernel) checked614 checked615
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 597; `checked597` gives its partial assignment as masks of
+private theorem checked365 : Certificate.checkMask projection candidates clauses 274785995575678243951380301840 2512459589992991118751638573 cert365 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 274785995575678243951380301840 2512459589992991118751638573 274785995575678244226258208784 2512459589992991393629545517 ⟨38, of_decide_eq_true rfl⟩ cert366 cert367 (by decide +kernel) checked366 checked367
+/-- The coverage subtree at node 363; `checked363` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert597 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert598 cert613
+noncomputable def cert363 : Certificate 99 610 640 := .split ⟨97, of_decide_eq_true rfl⟩ cert364 cert365
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked597 : Certificate.checkMask projection candidates clauses 591698645632735594600434010128 2512459589992991118751638573 cert597 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 591698645632735594600434010128 2512459589992991118751638573 591698645632735594600434010256 2512459589992991118751638701 ⟨7, of_decide_eq_true rfl⟩ cert598 cert613 (by decide +kernel) checked598 checked613
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 595; `checked595` gives its partial assignment as masks of
+private theorem checked363 : Certificate.checkMask projection candidates clauses 116329670547149568764292401168 2512459589992991118751638573 cert363 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329670547149568764292401168 2512459589992991118751638573 274785995575678243951380301840 160968784618521666305839539245 ⟨97, of_decide_eq_true rfl⟩ cert364 cert365 (by decide +kernel) checked364 checked365
+/-- The coverage subtree at node 372; `checked372` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert595 : Certificate 99 610 640 := .split ⟨98, of_decide_eq_true rfl⟩ cert596 cert597
+noncomputable def cert372 : Certificate 99 610 640 := (.reject ⟨441, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked595 : Certificate.checkMask projection candidates clauses 274785995575678244226258208784 2512459589992991118751638573 cert595 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 274785995575678244226258208784 2512459589992991118751638573 591698645632735594600434010128 319425109647050341492927439917 ⟨98, of_decide_eq_true rfl⟩ cert596 cert597 (by decide +kernel) checked596 checked597
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 593; `checked593` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert593 : Certificate 99 610 640 := .split ⟨38, of_decide_eq_true rfl⟩ cert594 cert595
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked593 : Certificate.checkMask projection candidates clauses 274785995575678243951380301840 2512459589992991118751638573 cert593 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 274785995575678243951380301840 2512459589992991118751638573 274785995575678244226258208784 2512459589992991393629545517 ⟨38, of_decide_eq_true rfl⟩ cert594 cert595 (by decide +kernel) checked594 checked595
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 591; `checked591` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert591 : Certificate 99 610 640 := .split ⟨97, of_decide_eq_true rfl⟩ cert592 cert593
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked591 : Certificate.checkMask projection candidates clauses 116329670547149568764292401168 2512459589992991118751638573 cert591 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329670547149568764292401168 2512459589992991118751638573 274785995575678243951380301840 160968784618521666305839539245 ⟨97, of_decide_eq_true rfl⟩ cert592 cert593 (by decide +kernel) checked592 checked593
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 628; `checked628` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert628 : Certificate 99 610 640 := (.reject ⟨441, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked628 : Certificate.checkMask projection candidates clauses 118805550625720329314090649616 36579511422230568953390125 cert628 = true := by
+private theorem checked372 : Certificate.checkMask projection candidates clauses 118805550625720329314090649616 36579511422230568953390125 cert372 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 590; `checked590` gives its partial assignment as masks of
+/-- The coverage subtree at node 362; `checked362` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert590 : Certificate 99 610 640 := .split ⟨91, of_decide_eq_true rfl⟩ cert591 cert628
+noncomputable def cert362 : Certificate 99 610 640 := .split ⟨91, of_decide_eq_true rfl⟩ cert363 cert372
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked590 : Certificate.checkMask projection candidates clauses 116329670547149568764292401168 36579511422230568953390125 cert590 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329670547149568764292401168 36579511422230568953390125 118805550625720329314090649616 2512459589992991118751638573 ⟨91, of_decide_eq_true rfl⟩ cert591 cert628 (by decide +kernel) checked591 checked628
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 588; `checked588` gives its partial assignment as masks of
+private theorem checked362 : Certificate.checkMask projection candidates clauses 116329670547149568764292401168 36579511422230568953390125 cert362 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329670547149568764292401168 36579511422230568953390125 118805550625720329314090649616 2512459589992991118751638573 ⟨91, of_decide_eq_true rfl⟩ cert363 cert372 (by decide +kernel) checked363 checked372
+/-- The coverage subtree at node 360; `checked360` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert588 : Certificate 99 610 640 := .split ⟨41, of_decide_eq_true rfl⟩ cert589 cert590
+noncomputable def cert360 : Certificate 99 610 640 := .split ⟨41, of_decide_eq_true rfl⟩ cert361 cert362
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked588 : Certificate.checkMask projection candidates clauses 116329670547149566565269145616 36579511422230568953390125 cert588 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329670547149566565269145616 36579511422230568953390125 116329670547149568764292401168 36579511422232767976645677 ⟨41, of_decide_eq_true rfl⟩ cert589 cert590 (by decide +kernel) checked589 checked590
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 586; `checked586` gives its partial assignment as masks of
+private theorem checked360 : Certificate.checkMask projection candidates clauses 116329670547149566565269145616 36579511422230568953390125 cert360 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329670547149566565269145616 36579511422230568953390125 116329670547149568764292401168 36579511422232767976645677 ⟨41, of_decide_eq_true rfl⟩ cert361 cert362 (by decide +kernel) checked361 checked362
+/-- The coverage subtree at node 358; `checked358` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert586 : Certificate 99 610 640 := .split ⟨72, of_decide_eq_true rfl⟩ cert587 cert588
+noncomputable def cert358 : Certificate 99 610 640 := .split ⟨72, of_decide_eq_true rfl⟩ cert359 cert360
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked586 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 36579511422230568953390125 cert586 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 36579511422230568953390125 116329670547149566565269145616 36584233788713438598603821 ⟨72, of_decide_eq_true rfl⟩ cert587 cert588 (by decide +kernel) checked587 checked588
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 629; `checked629` gives its partial assignment as masks of
+private theorem checked358 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 36579511422230568953390125 cert358 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 36579511422230568953390125 116329670547149566565269145616 36584233788713438598603821 ⟨72, of_decide_eq_true rfl⟩ cert359 cert360 (by decide +kernel) checked359 checked360
+/-- The coverage subtree at node 373; `checked373` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert629 : Certificate 99 610 640 := (.reject ⟨400, of_decide_eq_true rfl⟩)
+noncomputable def cert373 : Certificate 99 610 640 := (.reject ⟨400, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked629 : Certificate.checkMask projection candidates clauses 116349008637896917762419230736 17236698308396502158091309 cert629 = true := by
+private theorem checked373 : Certificate.checkMask projection candidates clauses 116349008637896917762419230736 17236698308396502158091309 cert373 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 585; `checked585` gives its partial assignment as masks of
+/-- The coverage subtree at node 357; `checked357` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert585 : Certificate 99 610 640 := .split ⟨84, of_decide_eq_true rfl⟩ cert586 cert629
+noncomputable def cert357 : Certificate 99 610 640 := .split ⟨84, of_decide_eq_true rfl⟩ cert358 cert373
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked585 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236698308396502158091309 cert585 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236698308396502158091309 116349008637896917762419230736 36579511422230568953390125 ⟨84, of_decide_eq_true rfl⟩ cert586 cert629 (by decide +kernel) checked586 checked629
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 630; `checked630` gives its partial assignment as masks of
+private theorem checked357 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236698308396502158091309 cert357 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236698308396502158091309 116349008637896917762419230736 36579511422230568953390125 ⟨84, of_decide_eq_true rfl⟩ cert358 cert373 (by decide +kernel) checked358 checked373
+/-- The coverage subtree at node 374; `checked374` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert630 : Certificate 99 610 640 := (.reject ⟨206, of_decide_eq_true rfl⟩)
+noncomputable def cert374 : Certificate 99 610 640 := (.reject ⟨206, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked630 : Certificate.checkMask projection candidates clauses 116329665824783101287809976336 17236698308378909972046893 cert630 = true := by
+private theorem checked374 : Certificate.checkMask projection candidates clauses 116329665824783101287809976336 17236698308378909972046893 cert374 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 584; `checked584` gives its partial assignment as masks of
+/-- The coverage subtree at node 356; `checked356` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert584 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert585 cert630
+noncomputable def cert356 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert357 cert374
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked584 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236698308378909972046893 cert584 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236698308378909972046893 116329665824783101287809976336 17236698308396502158091309 ⟨44, of_decide_eq_true rfl⟩ cert585 cert630 (by decide +kernel) checked585 checked630
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 631; `checked631` gives its partial assignment as masks of
+private theorem checked356 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236698308378909972046893 cert356 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236698308378909972046893 116329665824783101287809976336 17236698308396502158091309 ⟨44, of_decide_eq_true rfl⟩ cert357 cert374 (by decide +kernel) checked357 checked374
+/-- The coverage subtree at node 375; `checked375` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert631 : Certificate 99 610 640 := (.reject ⟨161, of_decide_eq_true rfl⟩)
+noncomputable def cert375 : Certificate 99 610 640 := (.reject ⟨161, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked631 : Certificate.checkMask projection candidates clauses 116329665824783083695758149648 17236698308378909837829165 cert631 = true := by
+private theorem checked375 : Certificate.checkMask projection candidates clauses 116329665824783083695758149648 17236698308378909837829165 cert375 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 583; `checked583` gives its partial assignment as masks of
+/-- The coverage subtree at node 355; `checked355` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert583 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert584 cert631
+noncomputable def cert355 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert356 cert375
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked583 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236698308378909837829165 cert583 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236698308378909837829165 116329665824783083695758149648 17236698308378909972046893 ⟨27, of_decide_eq_true rfl⟩ cert584 cert631 (by decide +kernel) checked584 checked631
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 632; `checked632` gives its partial assignment as masks of
+private theorem checked355 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236698308378909837829165 cert355 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236698308378909837829165 116329665824783083695758149648 17236698308378909972046893 ⟨27, of_decide_eq_true rfl⟩ cert356 cert375 (by decide +kernel) checked356 checked375
+/-- The coverage subtree at node 376; `checked376` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert632 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
+noncomputable def cert376 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked632 : Certificate.checkMask projection candidates clauses 116329665861676571843043035152 17236661414890762418725933 cert632 = true := by
+private theorem checked376 : Certificate.checkMask projection candidates clauses 116329665861676571843043035152 17236661414890762418725933 cert376 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 582; `checked582` gives its partial assignment as masks of
+/-- The coverage subtree at node 354; `checked354` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert582 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert583 cert632
+noncomputable def cert354 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert355 cert376
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked582 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236661414890762418725933 cert582 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236661414890762418725933 116329665861676571843043035152 17236698308378909837829165 ⟨65, of_decide_eq_true rfl⟩ cert583 cert632 (by decide +kernel) checked583 checked632
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 633; `checked633` gives its partial assignment as masks of
+private theorem checked354 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236661414890762418725933 cert354 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236661414890762418725933 116329665861676571843043035152 17236698308378909837829165 ⟨65, of_decide_eq_true rfl⟩ cert355 cert376 (by decide +kernel) checked355 checked376
+/-- The coverage subtree at node 377; `checked377` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert633 : Certificate 99 610 640 := (.reject ⟨67, of_decide_eq_true rfl⟩)
+noncomputable def cert377 : Certificate 99 610 640 := (.reject ⟨67, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked633 : Certificate.checkMask projection candidates clauses 116329665824783083704213866512 17236661414890753828791341 cert633 = true := by
+private theorem checked377 : Certificate.checkMask projection candidates clauses 116329665824783083704213866512 17236661414890753828791341 cert377 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 581; `checked581` gives its partial assignment as masks of
+/-- The coverage subtree at node 353; `checked353` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert581 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert582 cert633
+noncomputable def cert353 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert354 cert377
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked581 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236661414890753828791341 cert581 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236661414890753828791341 116329665824783083704213866512 17236661414890762418725933 ⟨33, of_decide_eq_true rfl⟩ cert582 cert633 (by decide +kernel) checked582 checked633
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 634; `checked634` gives its partial assignment as masks of
+private theorem checked353 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236661414890753828791341 cert353 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236661414890753828791341 116329665824783083704213866512 17236661414890762418725933 ⟨33, of_decide_eq_true rfl⟩ cert354 cert377 (by decide +kernel) checked354 checked377
+/-- The coverage subtree at node 378; `checked378` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert634 : Certificate 99 610 640 := (.reject ⟨108, of_decide_eq_true rfl⟩)
+noncomputable def cert378 : Certificate 99 610 640 := (.reject ⟨108, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked634 : Certificate.checkMask projection candidates clauses 116329665824783083695628126224 17236661414890753824597037 cert634 = true := by
+private theorem checked378 : Certificate.checkMask projection candidates clauses 116329665824783083695628126224 17236661414890753824597037 cert378 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 580; `checked580` gives its partial assignment as masks of
+/-- The coverage subtree at node 352; `checked352` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert580 : Certificate 99 610 640 := .split ⟨22, of_decide_eq_true rfl⟩ cert581 cert634
+noncomputable def cert352 : Certificate 99 610 640 := .split ⟨22, of_decide_eq_true rfl⟩ cert353 cert378
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked580 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236661414890753824597037 cert580 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236661414890753824597037 116329665824783083695628126224 17236661414890753828791341 ⟨22, of_decide_eq_true rfl⟩ cert581 cert634 (by decide +kernel) checked581 checked634
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 635; `checked635` gives its partial assignment as masks of
+private theorem checked352 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 17236661414890753824597037 cert352 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 17236661414890753824597037 116329665824783083695628126224 17236661414890753828791341 ⟨22, of_decide_eq_true rfl⟩ cert353 cert378 (by decide +kernel) checked353 checked378
+/-- The coverage subtree at node 379; `checked379` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert635 : Certificate 99 610 640 := (.reject ⟨398, of_decide_eq_true rfl⟩)
+noncomputable def cert379 : Certificate 99 610 640 := (.reject ⟨398, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked635 : Certificate.checkMask projection candidates clauses 116339337231340000729021581328 7565254857973720426947629 cert635 = true := by
+private theorem checked379 : Certificate.checkMask projection candidates clauses 116339337231340000729021581328 7565254857973720426947629 cert379 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 579; `checked579` gives its partial assignment as masks of
+/-- The coverage subtree at node 351; `checked351` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert579 : Certificate 99 610 640 := .split ⟨83, of_decide_eq_true rfl⟩ cert580 cert635
+noncomputable def cert351 : Certificate 99 610 640 := .split ⟨83, of_decide_eq_true rfl⟩ cert352 cert379
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked579 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 7565254857973720426947629 cert579 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 7565254857973720426947629 116339337231340000729021581328 17236661414890753824597037 ⟨83, of_decide_eq_true rfl⟩ cert580 cert635 (by decide +kernel) checked580 checked635
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 636; `checked636` gives its partial assignment as masks of
+private theorem checked351 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 7565254857973720426947629 cert351 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 7565254857973720426947629 116339337231340000729021581328 17236661414890753824597037 ⟨83, of_decide_eq_true rfl⟩ cert352 cert379 (by decide +kernel) checked352 checked379
+/-- The coverage subtree at node 380; `checked380` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert636 : Certificate 99 610 640 := (.reject ⟨393, of_decide_eq_true rfl⟩)
+noncomputable def cert380 : Certificate 99 610 640 := (.reject ⟨393, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked636 : Certificate.checkMask projection candidates clauses 116334501528061542212322756624 2729551579515203728122925 cert636 = true := by
+private theorem checked380 : Certificate.checkMask projection candidates clauses 116334501528061542212322756624 2729551579515203728122925 cert380 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 578; `checked578` gives its partial assignment as masks of
+/-- The coverage subtree at node 350; `checked350` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert578 : Certificate 99 610 640 := .split ⟨82, of_decide_eq_true rfl⟩ cert579 cert636
+noncomputable def cert350 : Certificate 99 610 640 := .split ⟨82, of_decide_eq_true rfl⟩ cert351 cert380
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked578 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 2729551579515203728122925 cert578 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 2729551579515203728122925 116334501528061542212322756624 7565254857973720426947629 ⟨82, of_decide_eq_true rfl⟩ cert579 cert636 (by decide +kernel) checked579 checked636
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 637; `checked637` gives its partial assignment as masks of
+private theorem checked350 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 2729551579515203728122925 cert350 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 2729551579515203728122925 116334501528061542212322756624 7565254857973720426947629 ⟨82, of_decide_eq_true rfl⟩ cert351 cert380 (by decide +kernel) checked351 checked380
+/-- The coverage subtree at node 381; `checked381` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert637 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
+noncomputable def cert381 : Certificate 99 610 640 := (.reject ⟨383, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked637 : Certificate.checkMask projection candidates clauses 116329968056237987352917608464 2427320124611546434446381 cert637 = true := by
+private theorem checked381 : Certificate.checkMask projection candidates clauses 116329968056237987352917608464 2427320124611546434446381 cert381 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 577; `checked577` gives its partial assignment as masks of
+/-- The coverage subtree at node 349; `checked349` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert577 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert578 cert637
+noncomputable def cert349 : Certificate 99 610 640 := .split ⟨78, of_decide_eq_true rfl⟩ cert350 cert381
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked577 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 2427320124611546434446381 cert577 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 2427320124611546434446381 116329968056237987352917608464 2729551579515203728122925 ⟨78, of_decide_eq_true rfl⟩ cert578 cert637 (by decide +kernel) checked578 checked637
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 575; `checked575` gives its partial assignment as masks of
+private theorem checked349 : Certificate.checkMask projection candidates clauses 116329665824783083695623931920 2427320124611546434446381 cert349 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783083695623931920 2427320124611546434446381 116329968056237987352917608464 2729551579515203728122925 ⟨78, of_decide_eq_true rfl⟩ cert350 cert381 (by decide +kernel) checked350 checked381
+/-- The coverage subtree at node 347; `checked347` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert575 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert576 cert577
+noncomputable def cert347 : Certificate 99 610 640 := .split ⟨42, of_decide_eq_true rfl⟩ cert348 cert349
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked575 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 2427320124611546434446381 cert575 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 2427320124611546434446381 116329665824783083695623931920 2427320124615944480957485 ⟨42, of_decide_eq_true rfl⟩ cert576 cert577 (by decide +kernel) checked576 checked577
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 638; `checked638` gives its partial assignment as masks of
+private theorem checked347 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 2427320124611546434446381 cert347 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 2427320124611546434446381 116329665824783083695623931920 2427320124615944480957485 ⟨42, of_decide_eq_true rfl⟩ cert348 cert349 (by decide +kernel) checked348 checked349
+/-- The coverage subtree at node 382; `checked382` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert638 : Certificate 99 610 640 := (.reject ⟨347, of_decide_eq_true rfl⟩)
+noncomputable def cert382 : Certificate 99 610 640 := (.reject ⟨347, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked638 : Certificate.checkMask projection candidates clauses 116329675269516045036867848208 2417875391645807144018989 cert638 = true := by
+private theorem checked382 : Certificate.checkMask projection candidates clauses 116329675269516045036867848208 2417875391645807144018989 cert382 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 574; `checked574` gives its partial assignment as masks of
+/-- The coverage subtree at node 346; `checked346` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert574 : Certificate 99 610 640 := .split ⟨73, of_decide_eq_true rfl⟩ cert575 cert638
+noncomputable def cert346 : Certificate 99 610 640 := .split ⟨73, of_decide_eq_true rfl⟩ cert347 cert382
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked574 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 2417875391645807144018989 cert574 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 2417875391645807144018989 116329675269516045036867848208 2427320124611546434446381 ⟨73, of_decide_eq_true rfl⟩ cert575 cert638 (by decide +kernel) checked575 checked638
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 639; `checked639` gives its partial assignment as masks of
+private theorem checked346 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 2417875391645807144018989 cert346 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 2417875391645807144018989 116329675269516045036867848208 2427320124611546434446381 ⟨73, of_decide_eq_true rfl⟩ cert347 cert382 (by decide +kernel) checked347 checked382
+/-- The coverage subtree at node 383; `checked383` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert639 : Certificate 99 610 640 := (.reject ⟨346, of_decide_eq_true rfl⟩)
+noncomputable def cert383 : Certificate 99 610 640 := (.reject ⟨346, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked639 : Certificate.checkMask projection candidates clauses 116332083676422308555926833168 23752416548794606637 cert639 = true := by
+private theorem checked383 : Certificate.checkMask projection candidates clauses 116332083676422308555926833168 23752416548794606637 cert383 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 573; `checked573` gives its partial assignment as masks of
+/-- The coverage subtree at node 345; `checked345` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert573 : Certificate 99 610 640 := .split ⟨81, of_decide_eq_true rfl⟩ cert574 cert639
+noncomputable def cert345 : Certificate 99 610 640 := .split ⟨81, of_decide_eq_true rfl⟩ cert346 cert383
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked573 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 23752416548794606637 cert573 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 23752416548794606637 116332083676422308555926833168 2417875391645807144018989 ⟨81, of_decide_eq_true rfl⟩ cert574 cert639 (by decide +kernel) checked574 checked639
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 640; `checked640` gives its partial assignment as masks of
+private theorem checked345 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 23752416548794606637 cert345 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 23752416548794606637 116332083676422308555926833168 2417875391645807144018989 ⟨81, of_decide_eq_true rfl⟩ cert346 cert383 (by decide +kernel) checked346 checked383
+/-- The coverage subtree at node 384; `checked384` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert640 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
+noncomputable def cert384 : Certificate 99 610 640 := (.reject ⟨14, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked640 : Certificate.checkMask projection candidates clauses 116329665824783079297577420824 23752416548794606629 cert640 = true := by
+private theorem checked384 : Certificate.checkMask projection candidates clauses 116329665824783079297577420824 23752416548794606629 cert384 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 572; `checked572` gives its partial assignment as masks of
+/-- The coverage subtree at node 344; `checked344` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert572 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert573 cert640
+noncomputable def cert344 : Certificate 99 610 640 := .split ⟨3, of_decide_eq_true rfl⟩ cert345 cert384
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked572 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 23752416548794606629 cert572 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 23752416548794606629 116329665824783079297577420824 23752416548794606637 ⟨3, of_decide_eq_true rfl⟩ cert573 cert640 (by decide +kernel) checked573 checked640
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 641; `checked641` gives its partial assignment as masks of
+private theorem checked344 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 23752416548794606629 cert344 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 23752416548794606629 116329665824783079297577420824 23752416548794606637 ⟨3, of_decide_eq_true rfl⟩ cert345 cert384 (by decide +kernel) checked345 checked384
+/-- The coverage subtree at node 385; `checked385` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert641 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
+noncomputable def cert385 : Certificate 99 610 640 := (.reject ⟨321, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked641 : Certificate.checkMask projection candidates clauses 116329665843229823371286972432 5305672475085055013 cert641 = true := by
+private theorem checked385 : Certificate.checkMask projection candidates clauses 116329665843229823371286972432 5305672475085055013 cert385 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 571; `checked571` gives its partial assignment as masks of
+/-- The coverage subtree at node 343; `checked343` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert571 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert572 cert641
+noncomputable def cert343 : Certificate 99 610 640 := .split ⟨64, of_decide_eq_true rfl⟩ cert344 cert385
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked571 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 5305672475085055013 cert571 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 5305672475085055013 116329665843229823371286972432 23752416548794606629 ⟨64, of_decide_eq_true rfl⟩ cert572 cert641 (by decide +kernel) checked572 checked641
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 642; `checked642` gives its partial assignment as masks of
+private theorem checked343 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 5305672475085055013 cert343 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 5305672475085055013 116329665843229823371286972432 23752416548794606629 ⟨64, of_decide_eq_true rfl⟩ cert344 cert385 (by decide +kernel) checked344 checked385
+/-- The coverage subtree at node 386; `checked386` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert642 : Certificate 99 610 640 := (.reject ⟨304, of_decide_eq_true rfl⟩)
+noncomputable def cert386 : Certificate 99 610 640 := (.reject ⟨304, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked642 : Certificate.checkMask projection candidates clauses 116329665829394765316004808720 693986456657667109 cert642 = true := by
+private theorem checked386 : Certificate.checkMask projection candidates clauses 116329665829394765316004808720 693986456657667109 cert386 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 570; `checked570` gives its partial assignment as masks of
+/-- The coverage subtree at node 342; `checked342` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert570 : Certificate 99 610 640 := .split ⟨62, of_decide_eq_true rfl⟩ cert571 cert642
+noncomputable def cert342 : Certificate 99 610 640 := .split ⟨62, of_decide_eq_true rfl⟩ cert343 cert386
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked570 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 693986456657667109 cert570 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 693986456657667109 116329665829394765316004808720 5305672475085055013 ⟨62, of_decide_eq_true rfl⟩ cert571 cert642 (by decide +kernel) checked571 checked642
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 643; `checked643` gives its partial assignment as masks of
+private theorem checked342 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 693986456657667109 cert342 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 693986456657667109 116329665829394765316004808720 5305672475085055013 ⟨62, of_decide_eq_true rfl⟩ cert343 cert386 (by decide +kernel) checked343 checked386
+/-- The coverage subtree at node 387; `checked387` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert643 : Certificate 99 610 640 := (.reject ⟨263, of_decide_eq_true rfl⟩)
+noncomputable def cert387 : Certificate 99 610 640 := (.reject ⟨263, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked643 : Certificate.checkMask projection candidates clauses 116329665824819108094596384784 657957659638703141 cert643 = true := by
+private theorem checked387 : Certificate.checkMask projection candidates clauses 116329665824819108094596384784 657957659638703141 cert387 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 569; `checked569` gives its partial assignment as masks of
+/-- The coverage subtree at node 341; `checked341` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert569 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert570 cert643
+noncomputable def cert341 : Certificate 99 610 640 := .split ⟨55, of_decide_eq_true rfl⟩ cert342 cert387
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked569 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 657957659638703141 cert569 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 657957659638703141 116329665824819108094596384784 693986456657667109 ⟨55, of_decide_eq_true rfl⟩ cert570 cert643 (by decide +kernel) checked570 checked643
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 644; `checked644` gives its partial assignment as masks of
+private theorem checked341 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 657957659638703141 cert341 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 657957659638703141 116329665824819108094596384784 693986456657667109 ⟨55, of_decide_eq_true rfl⟩ cert342 cert387 (by decide +kernel) checked342 checked387
+/-- The coverage subtree at node 388; `checked388` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert644 : Certificate 99 610 640 := (.reject ⟨195, of_decide_eq_true rfl⟩)
+noncomputable def cert388 : Certificate 99 610 640 := (.reject ⟨195, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked644 : Certificate.checkMask projection candidates clauses 116329665824855136891615348752 585900065600775205 cert644 = true := by
+private theorem checked388 : Certificate.checkMask projection candidates clauses 116329665824855136891615348752 585900065600775205 cert388 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 568; `checked568` gives its partial assignment as masks of
+/-- The coverage subtree at node 340; `checked340` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert568 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert569 cert644
+noncomputable def cert340 : Certificate 99 610 640 := .split ⟨56, of_decide_eq_true rfl⟩ cert341 cert388
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked568 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 585900065600775205 cert568 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 585900065600775205 116329665824855136891615348752 657957659638703141 ⟨56, of_decide_eq_true rfl⟩ cert569 cert644 (by decide +kernel) checked569 checked644
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 645; `checked645` gives its partial assignment as masks of
+private theorem checked340 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 585900065600775205 cert340 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 585900065600775205 116329665824855136891615348752 657957659638703141 ⟨56, of_decide_eq_true rfl⟩ cert341 cert388 (by decide +kernel) checked341 checked388
+/-- The coverage subtree at node 389; `checked389` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert645 : Certificate 99 610 640 := (.reject ⟨261, of_decide_eq_true rfl⟩)
+noncomputable def cert389 : Certificate 99 610 640 := (.reject ⟨261, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked645 : Certificate.checkMask projection candidates clauses 116329665824792086496832161808 576892866346034213 cert645 = true := by
+private theorem checked389 : Certificate.checkMask projection candidates clauses 116329665824792086496832161808 576892866346034213 cert389 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 567; `checked567` gives its partial assignment as masks of
+/-- The coverage subtree at node 339; `checked339` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert567 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert568 cert645
+noncomputable def cert339 : Certificate 99 610 640 := .split ⟨53, of_decide_eq_true rfl⟩ cert340 cert389
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked567 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576892866346034213 cert567 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576892866346034213 116329665824792086496832161808 585900065600775205 ⟨53, of_decide_eq_true rfl⟩ cert568 cert645 (by decide +kernel) checked568 checked645
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 646; `checked646` gives its partial assignment as masks of
+private theorem checked339 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576892866346034213 cert339 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576892866346034213 116329665824792086496832161808 585900065600775205 ⟨53, of_decide_eq_true rfl⟩ cert340 cert389 (by decide +kernel) checked340 checked389
+/-- The coverage subtree at node 390; `checked390` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert646 : Certificate 99 610 640 := (.reject ⟨224, of_decide_eq_true rfl⟩)
+noncomputable def cert390 : Certificate 99 610 640 := (.reject ⟨224, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked646 : Certificate.checkMask projection candidates clauses 116329665824783360772554131472 576611391369323557 cert646 = true := by
+private theorem checked390 : Certificate.checkMask projection candidates clauses 116329665824783360772554131472 576611391369323557 cert390 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 566; `checked566` gives its partial assignment as masks of
+/-- The coverage subtree at node 338; `checked338` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert566 : Certificate 99 610 640 := .split ⟨48, of_decide_eq_true rfl⟩ cert567 cert646
+noncomputable def cert338 : Certificate 99 610 640 := .split ⟨48, of_decide_eq_true rfl⟩ cert339 cert390
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked566 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576611391369323557 cert566 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576611391369323557 116329665824783360772554131472 576892866346034213 ⟨48, of_decide_eq_true rfl⟩ cert567 cert646 (by decide +kernel) checked567 checked646
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 647; `checked647` gives its partial assignment as masks of
+private theorem checked338 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576611391369323557 cert338 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576611391369323557 116329665824783360772554131472 576892866346034213 ⟨48, of_decide_eq_true rfl⟩ cert339 cert390 (by decide +kernel) checked339 checked390
+/-- The coverage subtree at node 391; `checked391` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert647 : Certificate 99 610 640 := (.reject ⟨200, of_decide_eq_true rfl⟩)
+noncomputable def cert391 : Certificate 99 610 640 := (.reject ⟨200, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked647 : Certificate.checkMask projection candidates clauses 116329665824783088093670443024 576602595276301349 cert647 = true := by
+private theorem checked391 : Certificate.checkMask projection candidates clauses 116329665824783088093670443024 576602595276301349 cert391 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 565; `checked565` gives its partial assignment as masks of
+/-- The coverage subtree at node 337; `checked337` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert565 : Certificate 99 610 640 := .split ⟨43, of_decide_eq_true rfl⟩ cert566 cert647
+noncomputable def cert337 : Certificate 99 610 640 := .split ⟨43, of_decide_eq_true rfl⟩ cert338 cert391
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked565 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576602595276301349 cert565 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576602595276301349 116329665824783088093670443024 576611391369323557 ⟨43, of_decide_eq_true rfl⟩ cert566 cert647 (by decide +kernel) checked566 checked647
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 648; `checked648` gives its partial assignment as masks of
+private theorem checked337 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576602595276301349 cert337 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576602595276301349 116329665824783088093670443024 576611391369323557 ⟨43, of_decide_eq_true rfl⟩ cert338 cert391 (by decide +kernel) checked338 checked391
+/-- The coverage subtree at node 392; `checked392` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert648 : Certificate 99 610 640 := (.reject ⟨214, of_decide_eq_true rfl⟩)
+noncomputable def cert392 : Certificate 99 610 640 := (.reject ⟨214, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked648 : Certificate.checkMask projection candidates clauses 116329665824783220035065776144 576461857787946021 cert648 = true := by
+private theorem checked392 : Certificate.checkMask projection candidates clauses 116329665824783220035065776144 576461857787946021 cert392 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 564; `checked564` gives its partial assignment as masks of
+/-- The coverage subtree at node 336; `checked336` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert564 : Certificate 99 610 640 := .split ⟨47, of_decide_eq_true rfl⟩ cert565 cert648
+noncomputable def cert336 : Certificate 99 610 640 := .split ⟨47, of_decide_eq_true rfl⟩ cert337 cert392
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked564 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461857787946021 cert564 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461857787946021 116329665824783220035065776144 576602595276301349 ⟨47, of_decide_eq_true rfl⟩ cert565 cert648 (by decide +kernel) checked565 checked648
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 649; `checked649` gives its partial assignment as masks of
+private theorem checked336 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461857787946021 cert336 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461857787946021 116329665824783220035065776144 576602595276301349 ⟨47, of_decide_eq_true rfl⟩ cert337 cert392 (by decide +kernel) checked337 checked392
+/-- The coverage subtree at node 393; `checked393` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert649 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
+noncomputable def cert393 : Certificate 99 610 640 := (.reject ⟨166, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked649 : Certificate.checkMask projection candidates clauses 116329665824783079298114291728 576461857251075109 cert649 = true := by
+private theorem checked393 : Certificate.checkMask projection candidates clauses 116329665824783079298114291728 576461857251075109 cert393 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 563; `checked563` gives its partial assignment as masks of
+/-- The coverage subtree at node 335; `checked335` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert563 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert564 cert649
+noncomputable def cert335 : Certificate 99 610 640 := .split ⟨29, of_decide_eq_true rfl⟩ cert336 cert393
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked563 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461857251075109 cert563 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461857251075109 116329665824783079298114291728 576461857787946021 ⟨29, of_decide_eq_true rfl⟩ cert564 cert649 (by decide +kernel) checked564 checked649
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 650; `checked650` gives its partial assignment as masks of
+private theorem checked335 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461857251075109 cert335 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461857251075109 116329665824783079298114291728 576461857787946021 ⟨29, of_decide_eq_true rfl⟩ cert336 cert393 (by decide +kernel) checked336 checked393
+/-- The coverage subtree at node 394; `checked394` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert650 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
+noncomputable def cert394 : Certificate 99 610 640 := (.reject ⟨170, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked650 : Certificate.checkMask projection candidates clauses 116329665824783079298651162640 576461856177333285 cert650 = true := by
+private theorem checked394 : Certificate.checkMask projection candidates clauses 116329665824783079298651162640 576461856177333285 cert394 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 562; `checked562` gives its partial assignment as masks of
+/-- The coverage subtree at node 334; `checked334` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert562 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert563 cert650
+noncomputable def cert334 : Certificate 99 610 640 := .split ⟨30, of_decide_eq_true rfl⟩ cert335 cert394
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked562 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461856177333285 cert562 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461856177333285 116329665824783079298651162640 576461857251075109 ⟨30, of_decide_eq_true rfl⟩ cert563 cert650 (by decide +kernel) checked563 checked650
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 651; `checked651` gives its partial assignment as masks of
+private theorem checked334 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461856177333285 cert334 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461856177333285 116329665824783079298651162640 576461857251075109 ⟨30, of_decide_eq_true rfl⟩ cert335 cert394 (by decide +kernel) checked335 checked394
+/-- The coverage subtree at node 395; `checked395` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert651 : Certificate 99 610 640 := (.reject ⟨173, of_decide_eq_true rfl⟩)
+noncomputable def cert395 : Certificate 99 610 640 := (.reject ⟨173, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked651 : Certificate.checkMask projection candidates clauses 116329665824783079301872388112 576461851882365989 cert651 = true := by
+private theorem checked395 : Certificate.checkMask projection candidates clauses 116329665824783079301872388112 576461851882365989 cert395 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 561; `checked561` gives its partial assignment as masks of
+/-- The coverage subtree at node 333; `checked333` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert561 : Certificate 99 610 640 := .split ⟨32, of_decide_eq_true rfl⟩ cert562 cert651
+noncomputable def cert333 : Certificate 99 610 640 := .split ⟨32, of_decide_eq_true rfl⟩ cert334 cert395
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked561 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461851882365989 cert561 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461851882365989 116329665824783079301872388112 576461856177333285 ⟨32, of_decide_eq_true rfl⟩ cert562 cert651 (by decide +kernel) checked562 checked651
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 652; `checked652` gives its partial assignment as masks of
+private theorem checked333 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576461851882365989 cert333 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576461851882365989 116329665824783079301872388112 576461856177333285 ⟨32, of_decide_eq_true rfl⟩ cert334 cert395 (by decide +kernel) checked334 checked395
+/-- The coverage subtree at node 396; `checked396` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert652 : Certificate 99 610 640 := (.reject ⟨146, of_decide_eq_true rfl⟩)
+noncomputable def cert396 : Certificate 99 610 640 := (.reject ⟨146, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked652 : Certificate.checkMask projection candidates clauses 116329665824783080397089048592 576460752370738213 cert652 = true := by
+private theorem checked396 : Certificate.checkMask projection candidates clauses 116329665824783080397089048592 576460752370738213 cert396 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 560; `checked560` gives its partial assignment as masks of
+/-- The coverage subtree at node 332; `checked332` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert560 : Certificate 99 610 640 := .split ⟨40, of_decide_eq_true rfl⟩ cert561 cert652
+noncomputable def cert332 : Certificate 99 610 640 := .split ⟨40, of_decide_eq_true rfl⟩ cert333 cert396
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked560 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370738213 cert560 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370738213 116329665824783080397089048592 576461851882365989 ⟨40, of_decide_eq_true rfl⟩ cert561 cert652 (by decide +kernel) checked561 checked652
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 653; `checked653` gives its partial assignment as masks of
+private theorem checked332 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370738213 cert332 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370738213 116329665824783080397089048592 576461851882365989 ⟨40, of_decide_eq_true rfl⟩ cert333 cert396 (by decide +kernel) checked333 checked396
+/-- The coverage subtree at node 397; `checked397` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert653 : Certificate 99 610 640 := (.reject ⟨21, of_decide_eq_true rfl⟩)
+noncomputable def cert397 : Certificate 99 610 640 := (.reject ⟨21, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked653 : Certificate.checkMask projection candidates clauses 116329665824783079297577420848 576460752370738181 cert653 = true := by
+private theorem checked397 : Certificate.checkMask projection candidates clauses 116329665824783079297577420848 576460752370738181 cert397 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 559; `checked559` gives its partial assignment as masks of
+/-- The coverage subtree at node 331; `checked331` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert559 : Certificate 99 610 640 := .split ⟨5, of_decide_eq_true rfl⟩ cert560 cert653
+noncomputable def cert331 : Certificate 99 610 640 := .split ⟨5, of_decide_eq_true rfl⟩ cert332 cert397
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked559 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370738181 cert559 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370738181 116329665824783079297577420848 576460752370738213 ⟨5, of_decide_eq_true rfl⟩ cert560 cert653 (by decide +kernel) checked560 checked653
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 654; `checked654` gives its partial assignment as masks of
+private theorem checked331 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370738181 cert331 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370738181 116329665824783079297577420848 576460752370738213 ⟨5, of_decide_eq_true rfl⟩ cert332 cert397 (by decide +kernel) checked332 checked397
+/-- The coverage subtree at node 398; `checked398` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert654 : Certificate 99 610 640 := (.reject ⟨88, of_decide_eq_true rfl⟩)
+noncomputable def cert398 : Certificate 99 610 640 := (.reject ⟨88, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked654 : Certificate.checkMask projection candidates clauses 116329665824783079297577486352 576460752370672645 cert654 = true := by
+private theorem checked398 : Certificate.checkMask projection candidates clauses 116329665824783079297577486352 576460752370672645 cert398 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 558; `checked558` gives its partial assignment as masks of
+/-- The coverage subtree at node 330; `checked330` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert558 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert559 cert654
+noncomputable def cert330 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert331 cert398
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked558 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370672645 cert558 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370672645 116329665824783079297577486352 576460752370738181 ⟨16, of_decide_eq_true rfl⟩ cert559 cert654 (by decide +kernel) checked559 checked654
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 655; `checked655` gives its partial assignment as masks of
+private theorem checked330 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370672645 cert330 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370672645 116329665824783079297577486352 576460752370738181 ⟨16, of_decide_eq_true rfl⟩ cert331 cert398 (by decide +kernel) checked331 checked398
+/-- The coverage subtree at node 399; `checked399` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert655 : Certificate 99 610 640 := (.reject ⟨13, of_decide_eq_true rfl⟩)
+noncomputable def cert399 : Certificate 99 610 640 := (.reject ⟨13, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked655 : Certificate.checkMask projection candidates clauses 116329665824783079297577420820 576460752370672641 cert655 = true := by
+private theorem checked399 : Certificate.checkMask projection candidates clauses 116329665824783079297577420820 576460752370672641 cert399 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 557; `checked557` gives its partial assignment as masks of
+/-- The coverage subtree at node 329; `checked329` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert557 : Certificate 99 610 640 := .split ⟨2, of_decide_eq_true rfl⟩ cert558 cert655
+noncomputable def cert329 : Certificate 99 610 640 := .split ⟨2, of_decide_eq_true rfl⟩ cert330 cert399
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked557 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370672641 cert557 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370672641 116329665824783079297577420820 576460752370672645 ⟨2, of_decide_eq_true rfl⟩ cert558 cert655 (by decide +kernel) checked558 checked655
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 656; `checked656` gives its partial assignment as masks of
+private theorem checked329 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370672641 cert329 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370672641 116329665824783079297577420820 576460752370672645 ⟨2, of_decide_eq_true rfl⟩ cert330 cert399 (by decide +kernel) checked330 checked399
+/-- The coverage subtree at node 400; `checked400` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert656 : Certificate 99 610 640 := (.reject ⟨3, of_decide_eq_true rfl⟩)
+noncomputable def cert400 : Certificate 99 610 640 := (.reject ⟨3, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked656 : Certificate.checkMask projection candidates clauses 116329665824783079297577420817 576460752370672640 cert656 = true := by
+private theorem checked400 : Certificate.checkMask projection candidates clauses 116329665824783079297577420817 576460752370672640 cert400 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 556; `checked556` gives its partial assignment as masks of
+/-- The coverage subtree at node 328; `checked328` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert556 : Certificate 99 610 640 := .split ⟨0, of_decide_eq_true rfl⟩ cert557 cert656
+noncomputable def cert328 : Certificate 99 610 640 := .split ⟨0, of_decide_eq_true rfl⟩ cert329 cert400
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked556 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370672640 cert556 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370672640 116329665824783079297577420817 576460752370672641 ⟨0, of_decide_eq_true rfl⟩ cert557 cert656 (by decide +kernel) checked557 checked656
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 657; `checked657` gives its partial assignment as masks of
+private theorem checked328 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752370672640 cert328 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752370672640 116329665824783079297577420817 576460752370672641 ⟨0, of_decide_eq_true rfl⟩ cert329 cert400 (by decide +kernel) checked329 checked400
+/-- The coverage subtree at node 401; `checked401` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert657 : Certificate 99 610 640 := (.reject ⟨133, of_decide_eq_true rfl⟩)
+noncomputable def cert401 : Certificate 99 610 640 := (.reject ⟨133, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked657 : Certificate.checkMask projection candidates clauses 116329665824783079297644529680 576460752303563776 cert657 = true := by
+private theorem checked401 : Certificate.checkMask projection candidates clauses 116329665824783079297644529680 576460752303563776 cert401 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 555; `checked555` gives its partial assignment as masks of
+/-- The coverage subtree at node 327; `checked327` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert555 : Certificate 99 610 640 := .split ⟨26, of_decide_eq_true rfl⟩ cert556 cert657
+noncomputable def cert327 : Certificate 99 610 640 := .split ⟨26, of_decide_eq_true rfl⟩ cert328 cert401
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked555 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752303563776 cert555 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752303563776 116329665824783079297644529680 576460752370672640 ⟨26, of_decide_eq_true rfl⟩ cert556 cert657 (by decide +kernel) checked556 checked657
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 658; `checked658` gives its partial assignment as masks of
+private theorem checked327 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752303563776 cert327 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752303563776 116329665824783079297644529680 576460752370672640 ⟨26, of_decide_eq_true rfl⟩ cert328 cert401 (by decide +kernel) checked328 checked401
+/-- The coverage subtree at node 402; `checked402` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert658 : Certificate 99 610 640 := (.reject ⟨74, of_decide_eq_true rfl⟩)
+noncomputable def cert402 : Certificate 99 610 640 := (.reject ⟨74, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked658 : Certificate.checkMask projection candidates clauses 116329665824783079297577429008 576460752303555584 cert658 = true := by
+private theorem checked402 : Certificate.checkMask projection candidates clauses 116329665824783079297577429008 576460752303555584 cert402 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 554; `checked554` gives its partial assignment as masks of
+/-- The coverage subtree at node 326; `checked326` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert554 : Certificate 99 610 640 := .split ⟨13, of_decide_eq_true rfl⟩ cert555 cert658
+noncomputable def cert326 : Certificate 99 610 640 := .split ⟨13, of_decide_eq_true rfl⟩ cert327 cert402
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked554 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752303555584 cert554 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752303555584 116329665824783079297577429008 576460752303563776 ⟨13, of_decide_eq_true rfl⟩ cert555 cert658 (by decide +kernel) checked555 checked658
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 660; `checked660` gives its partial assignment as masks of
+private theorem checked326 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 576460752303555584 cert326 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 576460752303555584 116329665824783079297577429008 576460752303563776 ⟨13, of_decide_eq_true rfl⟩ cert327 cert402 (by decide +kernel) checked327 checked402
+/-- The coverage subtree at node 403; `checked403` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert660 : Certificate 99 610 640 := (.reject ⟨52, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked660 : Certificate.checkMask projection candidates clauses 116329665825359540049880844304 134349824 cert660 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 662; `checked662` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert662 : Certificate 99 610 640 := (.reject ⟨53, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked662 : Certificate.checkMask projection candidates clauses 116329665825359540050015062032 268567552 cert662 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 664; `checked664` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert664 : Certificate 99 610 640 := (.reject ⟨65, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked664 : Certificate.checkMask projection candidates clauses 116329665825359540050283497488 4503599627502592 cert664 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 666; `checked666` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert666 : Certificate 99 610 640 := (.reject ⟨155, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked666 : Certificate.checkMask projection candidates clauses 116329665825364043649910867984 656384 cert666 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 668; `checked668` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert668 : Certificate 99 610 640 := (.reject ⟨69, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked668 : Certificate.checkMask projection candidates clauses 116329665825364043649911392272 39614081257132168796772107264 cert668 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 670; `checked670` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert670 : Certificate 99 610 640 := (.reject ⟨161, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked670 : Certificate.checkMask projection candidates clauses 155943747082496212446683367440 4326400 cert670 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 672; `checked672` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert672 : Certificate 99 610 640 := (.reject ⟨108, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked672 : Certificate.checkMask projection candidates clauses 155943747082496212446687561744 9671406556917033397781504 cert672 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 674; `checked674` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert674 : Certificate 99 610 640 := (.reject ⟨109, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked674 : Certificate.checkMask projection candidates clauses 155953418489053129480085211152 132608 cert674 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 677; `checked677` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert677 : Certificate 99 610 640 := (.reject ⟨38, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked677 : Certificate.checkMask projection candidates clauses 155953418489053129480085211664 132416 cert677 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 679; `checked679` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert679 : Certificate 99 610 640 := (.reject ⟨39, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked679 : Certificate.checkMask projection candidates clauses 155953418489053129480085211728 132480 cert679 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 681; `checked681` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert681 : Certificate 99 610 640 := (.reject ⟨111, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked681 : Certificate.checkMask projection candidates clauses 155953418489053129480085211856 17592186176768 cert681 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 683; `checked683` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert683 : Certificate 99 610 640 := (.reject ⟨112, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked683 : Certificate.checkMask projection candidates clauses 155953418489053147072271256272 70368744310016 cert683 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 685; `checked685` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert685 : Certificate 99 610 640 := (.reject ⟨114, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked685 : Certificate.checkMask projection candidates clauses 155953418489053217441015433936 37778931862957161841920 cert685 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 687; `checked687` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert687 : Certificate 99 610 640 := (.reject ⟨118, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked687 : Certificate.checkMask projection candidates clauses 155953456267985080398177143504 36893488147419235584 cert687 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 689; `checked689` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert689 : Certificate 99 610 640 := (.reject ⟨124, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked689 : Certificate.checkMask projection candidates clauses 155953456304878568545596246736 8590066944 cert689 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 691; `checked691` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert691 : Certificate 99 610 640 := (.reject ⟨49, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked691 : Certificate.checkMask projection candidates clauses 155953456304878568554186181328 35184372221184 cert691 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 693; `checked693` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert693 : Certificate 99 610 640 := (.reject ⟨62, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked693 : Certificate.checkMask projection candidates clauses 155953456304878603738558270160 17180001536 cert693 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 695; `checked695` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert695 : Certificate 99 610 640 := (.reject ⟨107, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked695 : Certificate.checkMask projection candidates clauses 155953456304878603755738139344 9444732965739290559744 cert695 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 697; `checked697` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert697 : Certificate 99 610 640 := (.reject ⟨164, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked697 : Certificate.checkMask projection candidates clauses 155953465749611569495028566736 394496 cert697 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 699; `checked699` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert699 : Certificate 99 610 640 := (.reject ⟨187, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked699 : Certificate.checkMask projection candidates clauses 155953465749611569495028828880 295147905179352958208 cert699 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 701; `checked701` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert701 : Certificate 99 610 640 := (.reject ⟨188, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked701 : Certificate.checkMask projection candidates clauses 155953466044759474674381654736 75557863725914323551488 cert701 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 703; `checked703` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert703 : Certificate 99 610 640 := (.reject ⟨209, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked703 : Certificate.checkMask projection candidates clauses 155953541602623200588705073872 148736 cert703 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 705; `checked705` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert705 : Certificate 99 610 640 := (.reject ⟨210, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked705 : Certificate.checkMask projection candidates clauses 155953541602623200588705090256 2229504 cert705 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 707; `checked707` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert707 : Certificate 99 610 640 := (.reject ⟨278, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked707 : Certificate.checkMask projection candidates clauses 155953541602623200588707187408 2417851639229258349544704 cert707 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 709; `checked709` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert709 : Certificate 99 610 640 := (.reject ⟨282, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked709 : Certificate.checkMask projection candidates clauses 155955959454262429847056599760 140544 cert709 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 715; `checked715` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert715 : Certificate 99 610 640 := (.split ⟨43, of_decide_eq_true rfl⟩
+noncomputable def cert403 : Certificate 99 610 640 := (.split ⟨27, of_decide_eq_true rfl⟩
+(.reject ⟨52, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.reject ⟨53, of_decide_eq_true rfl⟩)
+(.split ⟨52, of_decide_eq_true rfl⟩
+(.reject ⟨65, of_decide_eq_true rfl⟩)
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.reject ⟨155, of_decide_eq_true rfl⟩)
+(.split ⟨95, of_decide_eq_true rfl⟩
+(.reject ⟨69, of_decide_eq_true rfl⟩)
+(.split ⟨22, of_decide_eq_true rfl⟩
+(.reject ⟨161, of_decide_eq_true rfl⟩)
+(.split ⟨83, of_decide_eq_true rfl⟩
+(.reject ⟨108, of_decide_eq_true rfl⟩)
+(.split ⟨9, of_decide_eq_true rfl⟩
+(.reject ⟨109, of_decide_eq_true rfl⟩)
+(.split ⟨8, of_decide_eq_true rfl⟩
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.reject ⟨38, of_decide_eq_true rfl⟩)
+(.split ⟨7, of_decide_eq_true rfl⟩
+(.reject ⟨39, of_decide_eq_true rfl⟩)
+(.split ⟨44, of_decide_eq_true rfl⟩
+(.reject ⟨111, of_decide_eq_true rfl⟩)
+(.split ⟨46, of_decide_eq_true rfl⟩
+(.reject ⟨112, of_decide_eq_true rfl⟩)
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.reject ⟨114, of_decide_eq_true rfl⟩)
+(.split ⟨65, of_decide_eq_true rfl⟩
+(.reject ⟨118, of_decide_eq_true rfl⟩)
+(.split ⟨33, of_decide_eq_true rfl⟩
+(.reject ⟨124, of_decide_eq_true rfl⟩)
+(.split ⟨45, of_decide_eq_true rfl⟩
+(.reject ⟨49, of_decide_eq_true rfl⟩)
+(.split ⟨34, of_decide_eq_true rfl⟩
+(.reject ⟨62, of_decide_eq_true rfl⟩)
+(.split ⟨73, of_decide_eq_true rfl⟩
+(.reject ⟨107, of_decide_eq_true rfl⟩)
+(.split ⟨18, of_decide_eq_true rfl⟩
+(.reject ⟨164, of_decide_eq_true rfl⟩)
+(.split ⟨68, of_decide_eq_true rfl⟩
+(.reject ⟨187, of_decide_eq_true rfl⟩)
+(.split ⟨76, of_decide_eq_true rfl⟩
+(.reject ⟨188, of_decide_eq_true rfl⟩)
+(.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨209, of_decide_eq_true rfl⟩)
+(.split ⟨21, of_decide_eq_true rfl⟩
+(.reject ⟨210, of_decide_eq_true rfl⟩)
+(.split ⟨81, of_decide_eq_true rfl⟩
+(.reject ⟨278, of_decide_eq_true rfl⟩)
+(.split ⟨13, of_decide_eq_true rfl⟩
+(.reject ⟨282, of_decide_eq_true rfl⟩)
+(.split ⟨16, of_decide_eq_true rfl⟩
+(.split ⟨5, of_decide_eq_true rfl⟩
+(.split ⟨40, of_decide_eq_true rfl⟩
+(.split ⟨48, of_decide_eq_true rfl⟩
+(.split ⟨47, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨64, of_decide_eq_true rfl⟩
 (.split ⟨3, of_decide_eq_true rfl⟩
 (.split ⟨82, of_decide_eq_true rfl⟩
@@ -8245,87 +5324,11 @@ noncomputable def cert715 : Certificate 99 610 640 := (.split ⟨43, of_decide_e
 (.reject ⟨14, of_decide_eq_true rfl⟩))
 (.reject ⟨321, of_decide_eq_true rfl⟩))
 (.reject ⟨200, of_decide_eq_true rfl⟩))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked715 : Certificate.checkMask projection candidates clauses 155955959454262429847056607952 423311976891680 cert715 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 716; `checked716` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert716 : Certificate 99 610 640 := (.reject ⟨220, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked716 : Certificate.checkMask projection candidates clauses 155955959454262570584544963280 282574488536352 cert716 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 714; `checked714` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert714 : Certificate 99 610 640 := .split ⟨47, of_decide_eq_true rfl⟩ cert715 cert716
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked714 : Certificate.checkMask projection candidates clauses 155955959454262429847056607952 282574488536352 cert714 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155955959454262429847056607952 282574488536352 155955959454262570584544963280 423311976891680 ⟨47, of_decide_eq_true rfl⟩ cert715 cert716 (by decide +kernel) checked715 checked716
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 717; `checked717` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert717 : Certificate 99 610 640 := (.reject ⟨224, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked717 : Certificate.checkMask projection candidates clauses 155955959454262711322033318608 1099511825696 cert717 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 713; `checked713` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert713 : Certificate 99 610 640 := .split ⟨48, of_decide_eq_true rfl⟩ cert714 cert717
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked713 : Certificate.checkMask projection candidates clauses 155955959454262429847056607952 1099511825696 cert713 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155955959454262429847056607952 1099511825696 155955959454262711322033318608 282574488536352 ⟨48, of_decide_eq_true rfl⟩ cert714 cert717 (by decide +kernel) checked714 checked717
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 718; `checked718` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert718 : Certificate 99 610 640 := (.reject ⟨146, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked718 : Certificate.checkMask projection candidates clauses 155955959454262430946568235728 197920 cert718 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 712; `checked712` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert712 : Certificate 99 610 640 := .split ⟨40, of_decide_eq_true rfl⟩ cert713 cert718
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked712 : Certificate.checkMask projection candidates clauses 155955959454262429847056607952 197920 cert712 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155955959454262429847056607952 197920 155955959454262430946568235728 1099511825696 ⟨40, of_decide_eq_true rfl⟩ cert713 cert718 (by decide +kernel) checked713 checked718
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 719; `checked719` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert719 : Certificate 99 610 640 := (.reject ⟨21, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked719 : Certificate.checkMask projection candidates clauses 155955959454262429847056607984 197888 cert719 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 711; `checked711` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert711 : Certificate 99 610 640 := .split ⟨5, of_decide_eq_true rfl⟩ cert712 cert719
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked711 : Certificate.checkMask projection candidates clauses 155955959454262429847056607952 197888 cert711 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155955959454262429847056607952 197888 155955959454262429847056607984 197920 ⟨5, of_decide_eq_true rfl⟩ cert712 cert719 (by decide +kernel) checked712 checked719
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 720; `checked720` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert720 : Certificate 99 610 640 := (.split ⟨82, of_decide_eq_true rfl⟩
+(.reject ⟨220, of_decide_eq_true rfl⟩))
+(.reject ⟨224, of_decide_eq_true rfl⟩))
+(.reject ⟨146, of_decide_eq_true rfl⟩))
+(.reject ⟨21, of_decide_eq_true rfl⟩))
+(.split ⟨82, of_decide_eq_true rfl⟩
 (.reject ⟨41, of_decide_eq_true rfl⟩)
 (.split ⟨26, of_decide_eq_true rfl⟩
 (.reject ⟨88, of_decide_eq_true rfl⟩)
@@ -8361,649 +5364,312 @@ noncomputable def cert720 : Certificate 99 610 640 := (.split ⟨82, of_decide_e
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.accept ⟨609, of_decide_eq_true rfl⟩)
 (.reject ⟨171, of_decide_eq_true rfl⟩))))))))))))))))
-(.reject ⟨6, of_decide_eq_true rfl⟩))))
+(.reject ⟨6, of_decide_eq_true rfl⟩))))))))))))))))))))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked720 : Certificate.checkMask projection candidates clauses 155955959454262429847056673488 132352 cert720 = true := by
+private theorem checked403 : Certificate.checkMask projection candidates clauses 116329665825359540049880844304 132096 cert403 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 710; `checked710` gives its partial assignment as masks of
+/-- The coverage subtree at node 325; `checked325` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert710 : Certificate 99 610 640 := .split ⟨16, of_decide_eq_true rfl⟩ cert711 cert720
+noncomputable def cert325 : Certificate 99 610 640 := .split ⟨59, of_decide_eq_true rfl⟩ cert326 cert403
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked710 : Certificate.checkMask projection candidates clauses 155955959454262429847056607952 132352 cert710 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155955959454262429847056607952 132352 155955959454262429847056673488 197888 ⟨16, of_decide_eq_true rfl⟩ cert711 cert720 (by decide +kernel) checked711 checked720
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 708; `checked708` gives its partial assignment as masks of
+private theorem checked325 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 132096 cert325 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 132096 116329665825359540049880844304 576460752303555584 ⟨59, of_decide_eq_true rfl⟩ cert326 cert403 (by decide +kernel) checked326 checked403
+/-- The coverage subtree at node 323; `checked323` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert708 : Certificate 99 610 640 := .split ⟨13, of_decide_eq_true rfl⟩ cert709 cert710
+noncomputable def cert323 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert324 cert325
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked708 : Certificate.checkMask projection candidates clauses 155955959454262429847056599760 132352 cert708 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155955959454262429847056599760 132352 155955959454262429847056607952 140544 ⟨13, of_decide_eq_true rfl⟩ cert709 cert710 (by decide +kernel) checked709 checked710
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 706; `checked706` gives its partial assignment as masks of
+private theorem checked323 : Certificate.checkMask projection candidates clauses 115091725785497699022678296592 132096 cert323 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 115091725785497699022678296592 132096 116329665824783079297577420816 1237940039285380274899256320 ⟨90, of_decide_eq_true rfl⟩ cert324 cert325 (by decide +kernel) checked324 checked325
+/-- The coverage subtree at node 321; `checked321` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert706 : Certificate 99 610 640 := .split ⟨81, of_decide_eq_true rfl⟩ cert707 cert708
+noncomputable def cert321 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert322 cert323
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked706 : Certificate.checkMask projection candidates clauses 155953541602623200588707187408 132352 cert706 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953541602623200588707187408 132352 155955959454262429847056599760 2417851639229258349544704 ⟨81, of_decide_eq_true rfl⟩ cert707 cert708 (by decide +kernel) checked707 checked708
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 704; `checked704` gives its partial assignment as masks of
+private theorem checked321 : Certificate.checkMask projection candidates clauses 114472755765855008885228734480 132096 cert321 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 114472755765855008885228734480 132096 115091725785497699022678296592 618970019642690137449694208 ⟨89, of_decide_eq_true rfl⟩ cert322 cert323 (by decide +kernel) checked322 checked323
+/-- The coverage subtree at node 319; `checked319` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert704 : Certificate 99 610 640 := .split ⟨21, of_decide_eq_true rfl⟩ cert705 cert706
+noncomputable def cert319 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert320 cert321
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked704 : Certificate.checkMask projection candidates clauses 155953541602623200588705090256 132352 cert704 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953541602623200588705090256 132352 155953541602623200588707187408 2229504 ⟨21, of_decide_eq_true rfl⟩ cert705 cert706 (by decide +kernel) checked705 checked706
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 702; `checked702` gives its partial assignment as masks of
+private theorem checked319 : Certificate.checkMask projection candidates clauses 114472755765855008335472920592 132096 cert319 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 114472755765855008335472920592 132096 114472755765855008885228734480 549755945984 ⟨39, of_decide_eq_true rfl⟩ cert320 cert321 (by decide +kernel) checked320 checked321
+/-- The coverage subtree at node 317; `checked317` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert702 : Certificate 99 610 640 := .split ⟨14, of_decide_eq_true rfl⟩ cert703 cert704
+noncomputable def cert317 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert318 cert319
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked702 : Certificate.checkMask projection candidates clauses 155953541602623200588705073872 132352 cert702 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953541602623200588705073872 132352 155953541602623200588705090256 148736 ⟨14, of_decide_eq_true rfl⟩ cert703 cert704 (by decide +kernel) checked703 checked704
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 700; `checked700` gives its partial assignment as masks of
+private theorem checked317 : Certificate.checkMask projection candidates clauses 114163270756033663266748139536 132096 cert317 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 114163270756033663266748139536 132096 114472755765855008335472920592 309485009821345068724913152 ⟨88, of_decide_eq_true rfl⟩ cert318 cert319 (by decide +kernel) checked318 checked319
+/-- The coverage subtree at node 315; `checked315` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert700 : Certificate 99 610 640 := .split ⟨76, of_decide_eq_true rfl⟩ cert701 cert702
+noncomputable def cert315 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert316 cert317
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked700 : Certificate.checkMask projection candidates clauses 155953466044759474674381654736 132352 cert700 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953466044759474674381654736 132352 155953541602623200588705073872 75557863725914323551488 ⟨76, of_decide_eq_true rfl⟩ cert701 cert702 (by decide +kernel) checked701 checked702
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 698; `checked698` gives its partial assignment as masks of
+private theorem checked315 : Certificate.checkMask projection candidates clauses 34935108241769325673204189200 132096 cert315 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34935108241769325673204189200 132096 114163270756033663266748139536 79228162514264337593544082432 ⟨96, of_decide_eq_true rfl⟩ cert316 cert317 (by decide +kernel) checked316 checked317
+/-- The coverage subtree at node 404; `checked404` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert698 : Certificate 99 610 640 := .split ⟨68, of_decide_eq_true rfl⟩ cert699 cert700
+noncomputable def cert404 : Certificate 99 610 640 := (.reject ⟨94, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked698 : Certificate.checkMask projection candidates clauses 155953465749611569495028828880 132352 cert698 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953465749611569495028828880 132352 155953466044759474674381654736 295147905179352958208 ⟨68, of_decide_eq_true rfl⟩ cert699 cert700 (by decide +kernel) checked699 checked700
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 696; `checked696` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert696 : Certificate 99 610 640 := .split ⟨18, of_decide_eq_true rfl⟩ cert697 cert698
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked696 : Certificate.checkMask projection candidates clauses 155953465749611569495028566736 132352 cert696 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953465749611569495028566736 132352 155953465749611569495028828880 394496 ⟨18, of_decide_eq_true rfl⟩ cert697 cert698 (by decide +kernel) checked697 checked698
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 694; `checked694` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert694 : Certificate 99 610 640 := .split ⟨73, of_decide_eq_true rfl⟩ cert695 cert696
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked694 : Certificate.checkMask projection candidates clauses 155953456304878603755738139344 132352 cert694 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953456304878603755738139344 132352 155953465749611569495028566736 9444732965739290559744 ⟨73, of_decide_eq_true rfl⟩ cert695 cert696 (by decide +kernel) checked695 checked696
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 692; `checked692` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert692 : Certificate 99 610 640 := .split ⟨34, of_decide_eq_true rfl⟩ cert693 cert694
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked692 : Certificate.checkMask projection candidates clauses 155953456304878603738558270160 132352 cert692 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953456304878603738558270160 132352 155953456304878603755738139344 17180001536 ⟨34, of_decide_eq_true rfl⟩ cert693 cert694 (by decide +kernel) checked693 checked694
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 690; `checked690` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert690 : Certificate 99 610 640 := .split ⟨45, of_decide_eq_true rfl⟩ cert691 cert692
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked690 : Certificate.checkMask projection candidates clauses 155953456304878568554186181328 132352 cert690 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953456304878568554186181328 132352 155953456304878603738558270160 35184372221184 ⟨45, of_decide_eq_true rfl⟩ cert691 cert692 (by decide +kernel) checked691 checked692
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 688; `checked688` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert688 : Certificate 99 610 640 := .split ⟨33, of_decide_eq_true rfl⟩ cert689 cert690
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked688 : Certificate.checkMask projection candidates clauses 155953456304878568545596246736 132352 cert688 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953456304878568545596246736 132352 155953456304878568554186181328 8590066944 ⟨33, of_decide_eq_true rfl⟩ cert689 cert690 (by decide +kernel) checked689 checked690
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 686; `checked686` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert686 : Certificate 99 610 640 := .split ⟨65, of_decide_eq_true rfl⟩ cert687 cert688
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked686 : Certificate.checkMask projection candidates clauses 155953456267985080398177143504 132352 cert686 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953456267985080398177143504 132352 155953456304878568545596246736 36893488147419235584 ⟨65, of_decide_eq_true rfl⟩ cert687 cert688 (by decide +kernel) checked687 checked688
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 684; `checked684` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert684 : Certificate 99 610 640 := .split ⟨75, of_decide_eq_true rfl⟩ cert685 cert686
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked684 : Certificate.checkMask projection candidates clauses 155953418489053217441015433936 132352 cert684 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053217441015433936 132352 155953456267985080398177143504 37778931862957161841920 ⟨75, of_decide_eq_true rfl⟩ cert685 cert686 (by decide +kernel) checked685 checked686
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 682; `checked682` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert682 : Certificate 99 610 640 := .split ⟨46, of_decide_eq_true rfl⟩ cert683 cert684
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked682 : Certificate.checkMask projection candidates clauses 155953418489053147072271256272 132352 cert682 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053147072271256272 132352 155953418489053217441015433936 70368744310016 ⟨46, of_decide_eq_true rfl⟩ cert683 cert684 (by decide +kernel) checked683 checked684
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 680; `checked680` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert680 : Certificate 99 610 640 := .split ⟨44, of_decide_eq_true rfl⟩ cert681 cert682
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked680 : Certificate.checkMask projection candidates clauses 155953418489053129480085211856 132352 cert680 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053129480085211856 132352 155953418489053147072271256272 17592186176768 ⟨44, of_decide_eq_true rfl⟩ cert681 cert682 (by decide +kernel) checked681 checked682
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 678; `checked678` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert678 : Certificate 99 610 640 := .split ⟨7, of_decide_eq_true rfl⟩ cert679 cert680
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked678 : Certificate.checkMask projection candidates clauses 155953418489053129480085211728 132352 cert678 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053129480085211728 132352 155953418489053129480085211856 132480 ⟨7, of_decide_eq_true rfl⟩ cert679 cert680 (by decide +kernel) checked679 checked680
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 676; `checked676` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert676 : Certificate 99 610 640 := .split ⟨6, of_decide_eq_true rfl⟩ cert677 cert678
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked676 : Certificate.checkMask projection candidates clauses 155953418489053129480085211664 132352 cert676 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053129480085211664 132352 155953418489053129480085211728 132416 ⟨6, of_decide_eq_true rfl⟩ cert677 cert678 (by decide +kernel) checked677 checked678
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 721; `checked721` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert721 : Certificate 99 610 640 := (.reject ⟨37, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked721 : Certificate.checkMask projection candidates clauses 155953418489053129480085211920 132096 cert721 = true := by
+private theorem checked404 : Certificate.checkMask projection candidates clauses 34935108241769325673204320272 1024 cert404 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 675; `checked675` gives its partial assignment as masks of
+/-- The coverage subtree at node 314; `checked314` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert675 : Certificate 99 610 640 := .split ⟨8, of_decide_eq_true rfl⟩ cert676 cert721
+noncomputable def cert314 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert315 cert404
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked675 : Certificate.checkMask projection candidates clauses 155953418489053129480085211664 132096 cert675 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053129480085211664 132096 155953418489053129480085211920 132352 ⟨8, of_decide_eq_true rfl⟩ cert676 cert721 (by decide +kernel) checked676 checked721
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 673; `checked673` gives its partial assignment as masks of
+private theorem checked314 : Certificate.checkMask projection candidates clauses 34935108241769325673204189200 1024 cert314 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34935108241769325673204189200 1024 34935108241769325673204320272 132096 ⟨17, of_decide_eq_true rfl⟩ cert315 cert404 (by decide +kernel) checked315 checked404
+/-- The coverage subtree at node 312; `checked312` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert673 : Certificate 99 610 640 := .split ⟨9, of_decide_eq_true rfl⟩ cert674 cert675
+noncomputable def cert312 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert313 cert314
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked673 : Certificate.checkMask projection candidates clauses 155953418489053129480085211152 132096 cert673 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155953418489053129480085211152 132096 155953418489053129480085211664 132608 ⟨9, of_decide_eq_true rfl⟩ cert674 cert675 (by decide +kernel) checked674 checked675
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 671; `checked671` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert671 : Certificate 99 610 640 := .split ⟨83, of_decide_eq_true rfl⟩ cert672 cert673
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked671 : Certificate.checkMask projection candidates clauses 155943747082496212446687561744 132096 cert671 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155943747082496212446687561744 132096 155953418489053129480085211152 9671406556917033397781504 ⟨83, of_decide_eq_true rfl⟩ cert672 cert673 (by decide +kernel) checked672 checked673
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 669; `checked669` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert669 : Certificate 99 610 640 := .split ⟨22, of_decide_eq_true rfl⟩ cert670 cert671
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked669 : Certificate.checkMask projection candidates clauses 155943747082496212446683367440 132096 cert669 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 155943747082496212446683367440 132096 155943747082496212446687561744 4326400 ⟨22, of_decide_eq_true rfl⟩ cert670 cert671 (by decide +kernel) checked670 checked671
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 667; `checked667` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert667 : Certificate 99 610 640 := .split ⟨95, of_decide_eq_true rfl⟩ cert668 cert669
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked667 : Certificate.checkMask projection candidates clauses 116329665825364043649911392272 132096 cert667 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665825364043649911392272 132096 155943747082496212446683367440 39614081257132168796772107264 ⟨95, of_decide_eq_true rfl⟩ cert668 cert669 (by decide +kernel) checked668 checked669
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 665; `checked665` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert665 : Certificate 99 610 640 := .split ⟨19, of_decide_eq_true rfl⟩ cert666 cert667
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked665 : Certificate.checkMask projection candidates clauses 116329665825364043649910867984 132096 cert665 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665825364043649910867984 132096 116329665825364043649911392272 656384 ⟨19, of_decide_eq_true rfl⟩ cert666 cert667 (by decide +kernel) checked666 checked667
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 663; `checked663` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert663 : Certificate 99 610 640 := .split ⟨52, of_decide_eq_true rfl⟩ cert664 cert665
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked663 : Certificate.checkMask projection candidates clauses 116329665825359540050283497488 132096 cert663 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665825359540050283497488 132096 116329665825364043649910867984 4503599627502592 ⟨52, of_decide_eq_true rfl⟩ cert664 cert665 (by decide +kernel) checked664 checked665
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 661; `checked661` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert661 : Certificate 99 610 640 := .split ⟨28, of_decide_eq_true rfl⟩ cert662 cert663
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked661 : Certificate.checkMask projection candidates clauses 116329665825359540050015062032 132096 cert661 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665825359540050015062032 132096 116329665825359540050283497488 268567552 ⟨28, of_decide_eq_true rfl⟩ cert662 cert663 (by decide +kernel) checked662 checked663
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 659; `checked659` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert659 : Certificate 99 610 640 := .split ⟨27, of_decide_eq_true rfl⟩ cert660 cert661
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked659 : Certificate.checkMask projection candidates clauses 116329665825359540049880844304 132096 cert659 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665825359540049880844304 132096 116329665825359540050015062032 134349824 ⟨27, of_decide_eq_true rfl⟩ cert660 cert661 (by decide +kernel) checked660 checked661
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 553; `checked553` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert553 : Certificate 99 610 640 := .split ⟨59, of_decide_eq_true rfl⟩ cert554 cert659
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked553 : Certificate.checkMask projection candidates clauses 116329665824783079297577420816 132096 cert553 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 116329665824783079297577420816 132096 116329665825359540049880844304 576460752303555584 ⟨59, of_decide_eq_true rfl⟩ cert554 cert659 (by decide +kernel) checked554 checked659
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 551; `checked551` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert551 : Certificate 99 610 640 := .split ⟨90, of_decide_eq_true rfl⟩ cert552 cert553
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked551 : Certificate.checkMask projection candidates clauses 115091725785497699022678296592 132096 cert551 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 115091725785497699022678296592 132096 116329665824783079297577420816 1237940039285380274899256320 ⟨90, of_decide_eq_true rfl⟩ cert552 cert553 (by decide +kernel) checked552 checked553
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 549; `checked549` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert549 : Certificate 99 610 640 := .split ⟨89, of_decide_eq_true rfl⟩ cert550 cert551
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked549 : Certificate.checkMask projection candidates clauses 114472755765855008885228734480 132096 cert549 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 114472755765855008885228734480 132096 115091725785497699022678296592 618970019642690137449694208 ⟨89, of_decide_eq_true rfl⟩ cert550 cert551 (by decide +kernel) checked550 checked551
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 547; `checked547` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert547 : Certificate 99 610 640 := .split ⟨39, of_decide_eq_true rfl⟩ cert548 cert549
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked547 : Certificate.checkMask projection candidates clauses 114472755765855008335472920592 132096 cert547 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 114472755765855008335472920592 132096 114472755765855008885228734480 549755945984 ⟨39, of_decide_eq_true rfl⟩ cert548 cert549 (by decide +kernel) checked548 checked549
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 545; `checked545` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert545 : Certificate 99 610 640 := .split ⟨88, of_decide_eq_true rfl⟩ cert546 cert547
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked545 : Certificate.checkMask projection candidates clauses 114163270756033663266748139536 132096 cert545 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 114163270756033663266748139536 132096 114472755765855008335472920592 309485009821345068724913152 ⟨88, of_decide_eq_true rfl⟩ cert546 cert547 (by decide +kernel) checked546 checked547
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 543; `checked543` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert543 : Certificate 99 610 640 := .split ⟨96, of_decide_eq_true rfl⟩ cert544 cert545
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked543 : Certificate.checkMask projection candidates clauses 34935108241769325673204189200 132096 cert543 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34935108241769325673204189200 132096 114163270756033663266748139536 79228162514264337593544082432 ⟨96, of_decide_eq_true rfl⟩ cert544 cert545 (by decide +kernel) checked544 checked545
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 722; `checked722` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert722 : Certificate 99 610 640 := (.reject ⟨94, of_decide_eq_true rfl⟩)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked722 : Certificate.checkMask projection candidates clauses 34935108241769325673204320272 1024 cert722 = true := by
-  decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 542; `checked542` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert542 : Certificate 99 610 640 := .split ⟨17, of_decide_eq_true rfl⟩ cert543 cert722
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked542 : Certificate.checkMask projection candidates clauses 34935108241769325673204189200 1024 cert542 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34935108241769325673204189200 1024 34935108241769325673204320272 132096 ⟨17, of_decide_eq_true rfl⟩ cert543 cert722 (by decide +kernel) checked543 checked722
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 540; `checked540` gives its partial assignment as masks of
-the coordinates fixed true and of those fixed false. -/
-noncomputable def cert540 : Certificate 99 610 640 := .split ⟨77, of_decide_eq_true rfl⟩ cert541 cert542
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked540 : Certificate.checkMask projection candidates clauses 34934957126041873844557350928 1024 cert540 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934957126041873844557350928 1024 34935108241769325673204189200 151115727451828646839296 ⟨77, of_decide_eq_true rfl⟩ cert541 cert542 (by decide +kernel) checked541 checked542
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked312 : Certificate.checkMask projection candidates clauses 34934957126041873844557350928 1024 cert312 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934957126041873844557350928 1024 34935108241769325673204189200 151115727451828646839296 ⟨77, of_decide_eq_true rfl⟩ cert313 cert314 (by decide +kernel) checked313 checked314
 /-- The coverage subtree at node 64; `checked64` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert64 : Certificate 99 610 640 := .split ⟨71, of_decide_eq_true rfl⟩ cert65 cert540
+noncomputable def cert64 : Certificate 99 610 640 := .split ⟨71, of_decide_eq_true rfl⟩ cert65 cert312
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked64 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 1024 cert64 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 1024 34934957126041873844557350928 2361183241434822607872 ⟨71, of_decide_eq_true rfl⟩ cert65 cert540 (by decide +kernel) checked65 checked540
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked64 : Certificate.checkMask projection candidates clauses 34934954764858632409734744080 1024 cert64 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 34934954764858632409734744080 1024 34934957126041873844557350928 2361183241434822607872 ⟨71, of_decide_eq_true rfl⟩ cert65 cert312 (by decide +kernel) checked65 checked312
 /-- The coverage subtree at node 62; `checked62` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert62 : Certificate 99 610 640 := .split ⟨93, of_decide_eq_true rfl⟩ cert63 cert64
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked62 : Certificate.checkMask projection candidates clauses 25031434450575590210541750288 1024 cert62 = true := by
+private theorem checked62 : Certificate.checkMask projection candidates clauses 25031434450575590210541750288 1024 cert62 = true := by
   exact Certificate.checkMask_split projection candidates clauses 25031434450575590210541750288 1024 34934954764858632409734744080 9903520314283042199192994816 ⟨93, of_decide_eq_true rfl⟩ cert63 cert64 (by decide +kernel) checked63 checked64
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 60; `checked60` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert60 : Certificate 99 610 640 := .split ⟨37, of_decide_eq_true rfl⟩ cert61 cert62
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked60 : Certificate.checkMask projection candidates clauses 25031434450575590073102796816 1024 cert60 = true := by
+private theorem checked60 : Certificate.checkMask projection candidates clauses 25031434450575590073102796816 1024 cert60 = true := by
   exact Certificate.checkMask_split projection candidates clauses 25031434450575590073102796816 1024 25031434450575590210541750288 137438954496 ⟨37, of_decide_eq_true rfl⟩ cert61 cert62 (by decide +kernel) checked61 checked62
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 58; `checked58` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert58 : Certificate 99 610 640 := .split ⟨85, of_decide_eq_true rfl⟩ cert59 cert60
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked58 : Certificate.checkMask projection candidates clauses 24992748824347921939512199184 1024 cert58 = true := by
+private theorem checked58 : Certificate.checkMask projection candidates clauses 24992748824347921939512199184 1024 cert58 = true := by
   exact Certificate.checkMask_split projection candidates clauses 24992748824347921939512199184 1024 25031434450575590073102796816 38685626227668133590598656 ⟨85, of_decide_eq_true rfl⟩ cert59 cert60 (by decide +kernel) checked59 checked60
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 56; `checked56` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert56 : Certificate 99 610 640 := .split ⟨35, of_decide_eq_true rfl⟩ cert57 cert58
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked56 : Certificate.checkMask projection candidates clauses 24992748824347921905152460816 1024 cert56 = true := by
+private theorem checked56 : Certificate.checkMask projection candidates clauses 24992748824347921905152460816 1024 cert56 = true := by
   exact Certificate.checkMask_split projection candidates clauses 24992748824347921905152460816 1024 24992748824347921939512199184 34359739392 ⟨35, of_decide_eq_true rfl⟩ cert57 cert58 (by decide +kernel) checked57 checked58
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 54; `checked54` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert54 : Certificate 99 610 640 := .split ⟨86, of_decide_eq_true rfl⟩ cert55 cert56
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked54 : Certificate.checkMask projection candidates clauses 24915377571892585637971265552 1024 cert54 = true := by
+private theorem checked54 : Certificate.checkMask projection candidates clauses 24915377571892585637971265552 1024 cert54 = true := by
   exact Certificate.checkMask_split projection candidates clauses 24915377571892585637971265552 1024 24992748824347921905152460816 77371252455336267181196288 ⟨86, of_decide_eq_true rfl⟩ cert55 cert56 (by decide +kernel) checked55 checked56
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 52; `checked52` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert52 : Certificate 99 610 640 := .split ⟨92, of_decide_eq_true rfl⟩ cert53 cert54
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked52 : Certificate.checkMask projection candidates clauses 19963617414751064538374768656 1024 cert52 = true := by
+private theorem checked52 : Certificate.checkMask projection candidates clauses 19963617414751064538374768656 1024 cert52 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963617414751064538374768656 1024 24915377571892585637971265552 4951760157141521099596497920 ⟨92, of_decide_eq_true rfl⟩ cert53 cert54 (by decide +kernel) checked53 checked54
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 50; `checked50` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert50 : Certificate 99 610 640 := .split ⟨49, of_decide_eq_true rfl⟩ cert51 cert52
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked50 : Certificate.checkMask projection candidates clauses 19963617414750501588421347344 1024 cert50 = true := by
+private theorem checked50 : Certificate.checkMask projection candidates clauses 19963617414750501588421347344 1024 cert50 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963617414750501588421347344 1024 19963617414751064538374768656 562949953422336 ⟨49, of_decide_eq_true rfl⟩ cert51 cert52 (by decide +kernel) checked51 checked52
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 48; `checked48` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert48 : Certificate 99 610 640 := .split ⟨54, of_decide_eq_true rfl⟩ cert49 cert50
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked48 : Certificate.checkMask projection candidates clauses 19963617414732487189911865360 1024 cert48 = true := by
+private theorem checked48 : Certificate.checkMask projection candidates clauses 19963617414732487189911865360 1024 cert48 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963617414732487189911865360 1024 19963617414750501588421347344 18014398509483008 ⟨54, of_decide_eq_true rfl⟩ cert49 cert50 (by decide +kernel) checked49 checked50
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 46; `checked46` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert46 : Certificate 99 610 640 := .split ⟨74, of_decide_eq_true rfl⟩ cert47 cert48
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked46 : Certificate.checkMask projection candidates clauses 19963598525266555711331010576 1024 cert46 = true := by
+private theorem checked46 : Certificate.checkMask projection candidates clauses 19963598525266555711331010576 1024 cert46 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963598525266555711331010576 1024 19963617414732487189911865360 18889465931478580855808 ⟨74, of_decide_eq_true rfl⟩ cert47 cert48 (by decide +kernel) checked47 checked48
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 44; `checked44` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert44 : Certificate 99 610 640 := .split ⟨67, of_decide_eq_true rfl⟩ cert45 cert46
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked44 : Certificate.checkMask projection candidates clauses 19963598377692603121654597648 1024 cert44 = true := by
+private theorem checked44 : Certificate.checkMask projection candidates clauses 19963598377692603121654597648 1024 cert44 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963598377692603121654597648 1024 19963598525266555711331010576 147573952589676413952 ⟨67, of_decide_eq_true rfl⟩ cert45 cert46 (by decide +kernel) checked45 checked46
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 42; `checked42` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert42 : Certificate 99 610 640 := .split ⟨4, of_decide_eq_true rfl⟩ cert43 cert44
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked42 : Certificate.checkMask projection candidates clauses 19963598377692603121654597632 1024 cert42 = true := by
+private theorem checked42 : Certificate.checkMask projection candidates clauses 19963598377692603121654597632 1024 cert42 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963598377692603121654597632 1024 19963598377692603121654597648 1040 ⟨4, of_decide_eq_true rfl⟩ cert43 cert44 (by decide +kernel) checked43 checked44
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 40; `checked40` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert40 : Certificate 99 610 640 := .split ⟨70, of_decide_eq_true rfl⟩ cert41 cert42
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked40 : Certificate.checkMask projection candidates clauses 19963597197100982404243294208 1024 cert40 = true := by
+private theorem checked40 : Certificate.checkMask projection candidates clauses 19963597197100982404243294208 1024 cert40 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963597197100982404243294208 1024 19963598377692603121654597632 1180591620717411304448 ⟨70, of_decide_eq_true rfl⟩ cert41 cert42 (by decide +kernel) checked41 checked42
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 38; `checked38` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert38 : Certificate 99 610 640 := .split ⟨15, of_decide_eq_true rfl⟩ cert39 cert40
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked38 : Certificate.checkMask projection candidates clauses 19963597197100982404243261440 1024 cert38 = true := by
+private theorem checked38 : Certificate.checkMask projection candidates clauses 19963597197100982404243261440 1024 cert38 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963597197100982404243261440 1024 19963597197100982404243294208 33792 ⟨15, of_decide_eq_true rfl⟩ cert39 cert40 (by decide +kernel) checked39 checked40
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 36; `checked36` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert36 : Certificate 99 610 640 := .split ⟨36, of_decide_eq_true rfl⟩ cert37 cert38
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked36 : Certificate.checkMask projection candidates clauses 19963597197100982335523784704 1024 cert36 = true := by
+private theorem checked36 : Certificate.checkMask projection candidates clauses 19963597197100982335523784704 1024 cert36 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963597197100982335523784704 1024 19963597197100982404243261440 68719477760 ⟨36, of_decide_eq_true rfl⟩ cert37 cert38 (by decide +kernel) checked37 checked38
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 34; `checked34` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert34 : Certificate 99 610 640 := .split ⟨60, of_decide_eq_true rfl⟩ cert35 cert36
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked34 : Certificate.checkMask projection candidates clauses 19963597195948060830916937728 1024 cert34 = true := by
+private theorem checked34 : Certificate.checkMask projection candidates clauses 19963597195948060830916937728 1024 cert34 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963597195948060830916937728 1024 19963597197100982335523784704 1152921504606848000 ⟨60, of_decide_eq_true rfl⟩ cert35 cert36 (by decide +kernel) checked35 checked36
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 32; `checked32` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert32 : Certificate 99 610 640 := .split ⟨69, of_decide_eq_true rfl⟩ cert33 cert34
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked32 : Certificate.checkMask projection candidates clauses 19963596605652250472211286016 1024 cert32 = true := by
+private theorem checked32 : Certificate.checkMask projection candidates clauses 19963596605652250472211286016 1024 cert32 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19963596605652250472211286016 1024 19963597195948060830916937728 590295810358705652736 ⟨69, of_decide_eq_true rfl⟩ cert33 cert34 (by decide +kernel) checked33 checked34
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 30; `checked30` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert30 : Certificate 99 610 640 := .split ⟨87, of_decide_eq_true rfl⟩ cert31 cert32
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked30 : Certificate.checkMask projection candidates clauses 19808854100741577937848895488 1024 cert30 = true := by
+private theorem checked30 : Certificate.checkMask projection candidates clauses 19808854100741577937848895488 1024 cert30 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19808854100741577937848895488 1024 19963596605652250472211286016 154742504910672534362391552 ⟨87, of_decide_eq_true rfl⟩ cert31 cert32 (by decide +kernel) checked31 checked32
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 28; `checked28` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert28 : Certificate 99 610 640 := .split ⟨80, of_decide_eq_true rfl⟩ cert29 cert30
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked28 : Certificate.checkMask projection candidates clauses 19807645174921963308674189312 1024 cert28 = true := by
+private theorem checked28 : Certificate.checkMask projection candidates clauses 19807645174921963308674189312 1024 cert28 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645174921963308674189312 1024 19808854100741577937848895488 1208925819614629174707200 ⟨80, of_decide_eq_true rfl⟩ cert29 cert30 (by decide +kernel) checked29 checked30
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 26; `checked26` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert26 : Certificate 99 610 640 := .split ⟨51, of_decide_eq_true rfl⟩ cert27 cert28
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked26 : Certificate.checkMask projection candidates clauses 19807645174919711508860504064 1024 cert26 = true := by
+private theorem checked26 : Certificate.checkMask projection candidates clauses 19807645174919711508860504064 1024 cert26 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645174919711508860504064 1024 19807645174921963308674189312 2251799813686272 ⟨51, of_decide_eq_true rfl⟩ cert27 cert28 (by decide +kernel) checked27 checked28
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 24; `checked24` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert24 : Certificate 99 610 640 := .split ⟨58, of_decide_eq_true rfl⟩ cert25 cert26
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked24 : Certificate.checkMask projection candidates clauses 19807645174631481132708792320 1024 cert24 = true := by
+private theorem checked24 : Certificate.checkMask projection candidates clauses 19807645174631481132708792320 1024 cert24 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645174631481132708792320 1024 19807645174919711508860504064 288230376151712768 ⟨58, of_decide_eq_true rfl⟩ cert25 cert26 (by decide +kernel) checked25 checked26
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The coverage subtree at node 723; `checked723` gives its partial assignment as masks of
+/-- The coverage subtree at node 405; `checked405` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert723 : Certificate 99 610 640 := (.reject ⟨40, of_decide_eq_true rfl⟩)
+noncomputable def cert405 : Certificate 99 610 640 := (.reject ⟨40, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked723 : Certificate.checkMask projection candidates clauses 19807645174631481132708793344 0 cert723 = true := by
+private theorem checked405 : Certificate.checkMask projection candidates clauses 19807645174631481132708793344 0 cert405 = true := by
   decide +kernel
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 23; `checked23` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert23 : Certificate 99 610 640 := .split ⟨10, of_decide_eq_true rfl⟩ cert24 cert723
+noncomputable def cert23 : Certificate 99 610 640 := .split ⟨10, of_decide_eq_true rfl⟩ cert24 cert405
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked23 : Certificate.checkMask projection candidates clauses 19807645174631481132708792320 0 cert23 = true := by
-  exact Certificate.checkMask_split projection candidates clauses 19807645174631481132708792320 0 19807645174631481132708793344 1024 ⟨10, of_decide_eq_true rfl⟩ cert24 cert723 (by decide +kernel) checked24 checked723
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked23 : Certificate.checkMask projection candidates clauses 19807645174631481132708792320 0 cert23 = true := by
+  exact Certificate.checkMask_split projection candidates clauses 19807645174631481132708792320 0 19807645174631481132708793344 1024 ⟨10, of_decide_eq_true rfl⟩ cert24 cert405 (by decide +kernel) checked24 checked405
 /-- The coverage subtree at node 21; `checked21` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert21 : Certificate 99 610 640 := .split ⟨20, of_decide_eq_true rfl⟩ cert22 cert23
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked21 : Certificate.checkMask projection candidates clauses 19807645174631481132707743744 0 cert21 = true := by
+private theorem checked21 : Certificate.checkMask projection candidates clauses 19807645174631481132707743744 0 cert21 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645174631481132707743744 0 19807645174631481132708792320 1048576 ⟨20, of_decide_eq_true rfl⟩ cert22 cert23 (by decide +kernel) checked22 checked23
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 19; `checked19` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert19 : Certificate 99 610 640 := .split ⟨24, of_decide_eq_true rfl⟩ cert20 cert21
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked19 : Certificate.checkMask projection candidates clauses 19807645174631481132690966528 0 cert19 = true := by
+private theorem checked19 : Certificate.checkMask projection candidates clauses 19807645174631481132690966528 0 cert19 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645174631481132690966528 0 19807645174631481132707743744 16777216 ⟨24, of_decide_eq_true rfl⟩ cert20 cert21 (by decide +kernel) checked20 checked21
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 17; `checked17` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert17 : Certificate 99 610 640 := .split ⟨66, of_decide_eq_true rfl⟩ cert18 cert19
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked17 : Certificate.checkMask projection candidates clauses 19807645100844504837852760064 0 cert17 = true := by
+private theorem checked17 : Certificate.checkMask projection candidates clauses 19807645100844504837852760064 0 cert17 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645100844504837852760064 0 19807645174631481132690966528 73786976294838206464 ⟨66, of_decide_eq_true rfl⟩ cert18 cert19 (by decide +kernel) checked18 checked19
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 15; `checked15` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert15 : Certificate 99 610 640 := .split ⟨50, of_decide_eq_true rfl⟩ cert16 cert17
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked15 : Certificate.checkMask projection candidates clauses 19807645100843378937945917440 0 cert15 = true := by
+private theorem checked15 : Certificate.checkMask projection candidates clauses 19807645100843378937945917440 0 cert15 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645100843378937945917440 0 19807645100844504837852760064 1125899906842624 ⟨50, of_decide_eq_true rfl⟩ cert16 cert17 (by decide +kernel) checked16 checked17
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 13; `checked13` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert13 : Certificate 99 610 640 := .split ⟨25, of_decide_eq_true rfl⟩ cert14 cert15
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked13 : Certificate.checkMask projection candidates clauses 19807645100843378937912363008 0 cert13 = true := by
+private theorem checked13 : Certificate.checkMask projection candidates clauses 19807645100843378937912363008 0 cert13 = true := by
   exact Certificate.checkMask_split projection candidates clauses 19807645100843378937912363008 0 19807645100843378937945917440 33554432 ⟨25, of_decide_eq_true rfl⟩ cert14 cert15 (by decide +kernel) checked14 checked15
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 11; `checked11` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert11 : Certificate 99 610 640 := .split ⟨94, of_decide_eq_true rfl⟩ cert12 cert13
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked11 : Certificate.checkMask projection candidates clauses 604472277294539526375424 0 cert11 = true := by
+private theorem checked11 : Certificate.checkMask projection candidates clauses 604472277294539526375424 0 cert11 = true := by
   exact Certificate.checkMask_split projection candidates clauses 604472277294539526375424 0 19807645100843378937912363008 19807040628566084398385987584 ⟨94, of_decide_eq_true rfl⟩ cert12 cert13 (by decide +kernel) checked12 checked13
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 9; `checked9` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert9 : Certificate 99 610 640 := .split ⟨79, of_decide_eq_true rfl⟩ cert10 cert11
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked9 : Certificate.checkMask projection candidates clauses 9367487224939022336 0 cert9 = true := by
+private theorem checked9 : Certificate.checkMask projection candidates clauses 9367487224939022336 0 cert9 = true := by
   exact Certificate.checkMask_split projection candidates clauses 9367487224939022336 0 604472277294539526375424 604462909807314587353088 ⟨79, of_decide_eq_true rfl⟩ cert10 cert11 (by decide +kernel) checked10 checked11
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 7; `checked7` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert7 : Certificate 99 610 640 := .split ⟨63, of_decide_eq_true rfl⟩ cert8 cert9
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked7 : Certificate.checkMask projection candidates clauses 144115188084246528 0 cert7 = true := by
+private theorem checked7 : Certificate.checkMask projection candidates clauses 144115188084246528 0 cert7 = true := by
   exact Certificate.checkMask_split projection candidates clauses 144115188084246528 0 9367487224939022336 9223372036854775808 ⟨63, of_decide_eq_true rfl⟩ cert8 cert9 (by decide +kernel) checked8 checked9
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 5; `checked5` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert5 : Certificate 99 610 640 := .split ⟨57, of_decide_eq_true rfl⟩ cert6 cert7
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked5 : Certificate.checkMask projection candidates clauses 8390656 0 cert5 = true := by
+private theorem checked5 : Certificate.checkMask projection candidates clauses 8390656 0 cert5 = true := by
   exact Certificate.checkMask_split projection candidates clauses 8390656 0 144115188084246528 144115188075855872 ⟨57, of_decide_eq_true rfl⟩ cert6 cert7 (by decide +kernel) checked6 checked7
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 3; `checked3` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert3 : Certificate 99 610 640 := .split ⟨23, of_decide_eq_true rfl⟩ cert4 cert5
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked3 : Certificate.checkMask projection candidates clauses 2048 0 cert3 = true := by
+private theorem checked3 : Certificate.checkMask projection candidates clauses 2048 0 cert3 = true := by
   exact Certificate.checkMask_split projection candidates clauses 2048 0 8390656 8388608 ⟨23, of_decide_eq_true rfl⟩ cert4 cert5 (by decide +kernel) checked4 checked5
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The coverage subtree at node 1; `checked1` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
 noncomputable def cert1 : Certificate 99 610 640 := .split ⟨11, of_decide_eq_true rfl⟩ cert2 cert3
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem checked1 : Certificate.checkMask projection candidates clauses 0 0 cert1 = true := by
+private theorem checked1 : Certificate.checkMask projection candidates clauses 0 0 cert1 = true := by
   exact Certificate.checkMask_split projection candidates clauses 0 0 2048 2048 ⟨11, of_decide_eq_true rfl⟩ cert2 cert3 (by decide +kernel) checked2 checked3
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
