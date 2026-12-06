@@ -28,3 +28,35 @@
     locator: Chapter 3 (van Douwen), Theorem 5.1, p. 127
   note: Take $\kappa=\aleph_1$ and $\lambda=\aleph_2$ to obtain $\mathfrak b=\aleph_1<\mathfrak
     c=\aleph_2$.
+- axioms:
+  - splitting-number-aleph-one
+  - continuum-power-aleph-one
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter VII, §5–§6
+  - source: blass-2003-combinatorial-cardinal
+    locator: §11
+  note: Adding $\aleph_2$ Cohen reals to a model of GCH yields $\mathfrak s=\aleph_1$ and $2^{\aleph_1}=\mathfrak c=\aleph_2$ (and hence $\neg\mathrm{CH}$).
+- axioms:
+  - ~splitting-number-aleph-one
+  - continuum-power-aleph-one
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter II, §2 and Chapter VIII, §6
+  note: Under $\mathsf{MA}+\neg\mathrm{CH}$, $\mathfrak s=\mathfrak c>\aleph_1$ and $2^{\aleph_1}=\mathfrak c$.
+- axioms:
+  - splitting-number-aleph-one
+  - ~ch
+  - ~continuum-power-aleph-one
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter VII, §5–§6
+  note: Starting from a model with $2^{\aleph_1}>\aleph_2$ and adding $\aleph_2$ Cohen reals yields $\mathfrak s=\aleph_1<\mathfrak c=\aleph_2<2^{\aleph_1}$.
+- axioms:
+  - ~splitting-number-aleph-one
+  - ~ch
+  - ~continuum-power-aleph-one
+  references:
+  - source: blass-2003-combinatorial-cardinal
+    locator: §11
+  note: Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1}>\aleph_2$ yields $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ with $2^{\aleph_1}>\mathfrak c$.

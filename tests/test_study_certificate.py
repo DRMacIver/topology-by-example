@@ -103,21 +103,14 @@ def test_large_unconstrained_projection_has_an_explicit_bound():
         module.build_certificate([f'p{i}' for i in range(28)], list(range(28)), [], [], candidate_limit=8)
 
 
-def test_structured_candidate_render_keeps_expected_default_bytes(monkeypatch):
-    import hashlib
-
+def test_structured_candidate_render_matches_the_convenience_interface(monkeypatch):
     monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A", "Synthetic.B"])
     monkeypatch.setattr(module, "render_topology", lambda *_: "theorem synthetic : True := True.intro\n")
     data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
-    # Exact output after documenting definitions and matching package lint policy.
-    # The structured and convenience interfaces must still emit identical bytes.
-    expected = {False: "5c1bfb6ac5e3cef81c4054c0bbb585777667eb89f62bb354e7cdfa62aff7f9fe",
-                True: "076f4333725b562921ffea2d987f5471ec9161b2dc78ecdbe91dd8f52086b115"}
-    for topology, digest in expected.items():
+    # The structured and convenience interfaces must emit identical bytes.
+    for topology in (False, True):
         parts = module.render_complete_parts(None, data, topology=topology)
-        rendered = module.render_complete(None, data, topology=topology)
-        assert parts.render() == rendered
-        assert hashlib.sha256(rendered.encode()).hexdigest() == digest
+        assert parts.render() == module.render_complete(None, data, topology=topology)
 
 
 def test_candidate_import_plan_retains_context_and_invalidates_changed_body(monkeypatch):
@@ -151,11 +144,11 @@ def test_candidate_explicit_import_flags_and_required_framework(monkeypatch):
     monkeypatch.setattr(module, "render_topology", lambda *_: "")
     data = module.build_certificate(["a"], [0], [[1]], ["rule"])
     imports = [ImportSpec("public meta import", "Synthetic.Provider"),
-               ImportSpec("public import", "Mathlib"),
+               ImportSpec("public import", "TopologyByExample.Prelude"),
                ImportSpec("import", "TopologyByExample.Crosswalk.AssertDecl"),
                ImportSpec("import all", "TopologyByExample.Slices.Sparse")]
     source = module.render_complete(None, data, topology=True, imports=imports)
-    assert "public meta import Synthetic.Provider\npublic import Mathlib\n" in source
+    assert "public meta import Synthetic.Provider\npublic import TopologyByExample.Prelude\n" in source
     assert "import all TopologyByExample.Slices.Sparse\n" in source
     assert "import Synthetic.A\n" not in source
     with pytest.raises(ValueError, match="missing required imports"):

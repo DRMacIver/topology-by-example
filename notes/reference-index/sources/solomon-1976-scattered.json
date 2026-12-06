@@ -1,0 +1,125 @@
+{
+ "source_id": "solomon-1976-scattered",
+ "existing_id": true,
+ "title": "A scattered space that is not zero-dimensional",
+ "authors": [
+  "R. C. Solomon"
+ ],
+ "year": 1976,
+ "kind": "paper",
+ "edition_note": "Journal paper; first printed in Bull. London Math. Soc. 8 (1976), 239-240 (received 4 March 1975).",
+ "subject": "Constructs a completely regular scattered space that is not zero-dimensional, answering a question of Semadeni about scattered spaces and their compactifications.",
+ "file_key": "f28e2f5c2",
+ "pages": 2,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "Printed page 240 is PDF page 2; the first PDF page carries the journal header giving pages 239-240.",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 2,
+   "offset": 238,
+   "votes": 2
+  }
+ ],
+ "overview": "A two-page journal note that constructs a completely regular scattered space which is not zero-dimensional, answering a question of Semadeni about scattered spaces and their compactifications. It sets the result against Nyikos's zero-dimensional example and Rajagopalan's countably compact example under CH. The note is brief and self-contained, so it is useful mainly as a citable source for the construction and its three claims (scattered, completely regular, not zero-dimensional) and as a pointer to the compactification question.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Title and introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "States the question of Semadeni, defines scattered spaces, and notes that compact scattered spaces are zero-dimensional while the new space cannot be embedded in a compact scattered space."
+  },
+  {
+   "number": "",
+   "title": "Construction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Builds the space from a discrete set S of size 2^aleph_0 and, for each r in (0,1), a maximal almost-disjoint family of monotone sequences converging to r, adding one further point x_0."
+  },
+  {
+   "number": "",
+   "title": "Claims 1 to 3 (proofs)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Proves that the space is scattered and completely regular, and that it is not zero-dimensional by a maximality argument on the almost-disjoint families."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Lists the two cited works, Nyikos (1974) and Semadeni (1959)."
+  },
+  {
+   "number": "",
+   "title": "Author affiliation",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Gives the author's department and address at the University of Lancaster."
+  }
+ ],
+ "conventions": [
+  "The note uses 'scattered' in the sense that every non-empty subset contains an isolated point, and 'zero-dimensional' in the sense of having a base of clopen sets.",
+  "The journal's printed page numbers 239-240 correspond to PDF pages 1-2; the note has no printed table of contents."
+ ],
+ "local_conventions": [],
+ "topics": [
+  "scattered spaces",
+  "zero-dimensional spaces",
+  "completely regular spaces",
+  "compactifications",
+  "almost-disjoint families",
+  "Semadeni's question",
+  "countable compactness",
+  "continuum hypothesis",
+  "clopen bases"
+ ],
+ "caveats": [
+  "The OCR of the construction and proofs is noisy: some symbols are garbled (for example the family F_r, the sets U_n and V_n, and the map f), and the text has to be read against the argument.",
+  "The first PDF page shows no printed section numbers, so the section page ranges are inferred from the headings and the page break."
+ ],
+ "notes": "Front matter present; the journal citation line is printed on PDF page 1. Matches known-sources entry solomon-1976-scattered by author, title and year.",
+ "item_counts": {
+  "axiom": 1,
+  "construction": 2,
+  "definition": 3,
+  "example": 2,
+  "notation": 1,
+  "other": 3,
+  "theorem": 3
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A scattered space that is not zero-dimensional",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Construction",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 2,
+   "printed_page": "240"
+  }
+ ]
+}

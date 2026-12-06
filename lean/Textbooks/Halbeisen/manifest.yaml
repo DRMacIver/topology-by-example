@@ -1,0 +1,49 @@
+id: halbeisen
+name: "Halbeisen, Combinatorial Set Theory: With a Gentle Introduction to Forcing (3rd ed.)"
+source: halbeisen-2025-combinatorial-set-theory
+lean_lib: Halbeisen
+tier: textbook
+provenance:
+  origin: "Formalized in this repository's working tree by an automated pipeline (Haiku-class model agents for transcription, statements and proofs; Opus-class agents as reviewers and for the hardest proofs), directed and reviewed as described in AGENTS.md; all 29 chapters, 0 sorry, 0 axioms."
+  source_toolchain: "leanprover/lean4:v4.37.0-rc1"
+  source_mathlib: "d747d5237e0ed5c590edf2e8a9bf17702373c0a4"
+  notes: >-
+    Tier-2 bulk textbook import, kept raw. Scope: what is a theorem of Lean's own
+    foundations (ZFC-style) is formalized. Items that need choiceless ZF, models of ZF
+    with atoms, forcing extensions or other metatheory, and items with no formal
+    content, are not formalized; they are classified and listed in working reports that
+    are not tracked. Of 1,898 book items, 1,113 are in scope: 547 definitions, 467
+    statements proved as theorems, 13 results the book cites without proof and 86 of
+    the book's "Related Results"; no in-scope statement is left unproved. The cited
+    results (14 propositions) are kept as `Halbeisen.Cited.*` propositions and taken as
+    explicit hypotheses where used, never as axioms; the Related Results (221
+    propositions) are stated without proof as `Halbeisen.RelatedResult.*`. Checks: the whole library
+    builds against the pinned Mathlib with no errors or warnings, and each of its 3,318
+    declarations depends only on `propext`, `Classical.choice` and `Quot.sound`.
+    Not yet integrated: the library is declared in `lean/Textbooks/lakefile.toml` and
+    builds there with `--wfail` on the pinned Mathlib, and CI builds it in a separate
+    path-filtered workflow (`.github/workflows/textbooks.yml`, not a required check), but
+    there are no bridges to the canonical content yet.
+    The tree was consolidated from one file per book item into per-chapter modules by
+    `tools/consolidate_textbook.py`; each module's docstring lists the items it contains,
+    and the public declarations are unchanged (verified declaration by declaration).
+    Conventions: omega is `ℕ`; set-level statements of the axioms chapter are about
+    Mathlib's `ZFSet` and `ZFClass`, type-level ones about `Ordinal` and `Cardinal`;
+    cardinal characteristics are infima in `Cardinal`; Martin's Axiom is a proposition
+    over non-empty partial orders; from the chapter on Martin's Axiom on, `p ≤ q`
+    means that q is the stronger condition. Passages of the book that are wrong or
+    cannot be read literally were repaired to the one plausible reading (21 logged
+    repairs), among them: the three partitions without complements in chapter 12 (the
+    printed triple does not have the stated meets, which Lean proves), Lemma 12.4 (a
+    variable left unbound in the statement, and the density levels in one claim of its
+    proof), Lemma 20.5 (the third clause must range over omega-one), Fact 27.10 (the
+    printed statement is refutable; the tail-splitting version is proved), the order of
+    the random forcing in Related Results 155 and 156, Related Result 8 (the sequence
+    must have distinct terms), Related Result 63 (the tower condition is for distinct
+    indices), the remark of chapter 25 that the reduced Miller conditions are open
+    dense (they are dense, not open), and smaller slips in chapters 5, 9, 12 and 18.
+    Gaps in the printed proofs of Proposition 29.3, Lemma 12.4 and Theorem 12.3 were
+    closed by a different route. A further 17 passages whose intended meaning was
+    unclear were left unformalized.
+dialect_notes: []
+bridges: []

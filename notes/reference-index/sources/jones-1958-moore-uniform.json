@@ -1,0 +1,128 @@
+{
+ "source_id": "jones-1958-moore-uniform",
+ "existing_id": false,
+ "title": "Moore Spaces and Uniform Spaces",
+ "authors": [
+  "F. Burton Jones"
+ ],
+ "year": 1958,
+ "kind": "paper",
+ "edition_note": "Journal article offprint PDF (AMS journal, running heads dated June 1958); journal name not printed in the pages seen",
+ "subject": "Compares Moore spaces with uniform spaces, giving an example of a complete, connected, locally connected Moore space that is not completely regular at one point and so is not uniform.",
+ "file_key": "f0dd85961",
+ "pages": 4,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 483 is PDF page 1; printed 484, 485 and 486 are PDF pages 2, 3 and 4",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 4,
+   "offset": 482,
+   "votes": 21
+  }
+ ],
+ "overview": "A four-page 1958 journal paper by F. Burton Jones comparing Moore spaces with uniform spaces through characterisations by families of open coverings. Its main result is an example: a connected, locally connected, complete Moore space with a point at which the space is not completely regular, so the space is not uniform. The construction is a countable chain of copies of a non-normal Moore space A, joined at their boundaries. The paper is useful to a formaliser as the original source for that example and for its supporting lemma on splitting the x-axis; it is not a textbook and gives no general theory.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Moore spaces and uniform spaces",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Introduces the two covering characterisations (Moore spaces and uniform spaces), notes that they differ only in the first countability axiom and the star-refinement condition, cites McAuley's normal semi-metric space that is not a Moore space, and states the main example."
+  },
+  {
+   "number": "",
+   "title": "The space A",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Defines a non-normal Moore space A on the points on or below the x-axis, verifies that it is a complete, connected, locally connected Moore space with a discrete x-axis, and proves a lemma splitting the x-axis into two uncountable sets with a countability-based separation property."
+  },
+  {
+   "number": "",
+   "title": "Construction of the space A*",
+   "first_pdf_page": 2,
+   "last_pdf_page": 3,
+   "summary": "Glues countably many congruent copies of A along their boundaries and adjoins one ideal point p, giving a complete, connected, locally connected Moore space that is completely regular everywhere except at p, where a continuity argument via the lemma shows it is not completely regular."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 3,
+   "last_pdf_page": 4,
+   "summary": "Seven references: Jones (1937) on normal spaces, Kelley (1955), McAuley (1956) on semi-metric spaces, Moore (1932) for the axioms, Tukey (1940) and Vickery (1940) on uniformity and metrisation, and Weil (1937) on uniform structures."
+  }
+ ],
+ "conventions": [
+  "Moore space is used in the paper's own sense: a space satisfying Moore's Axiom 0 and parts (1), (2) and (3) of Axiom 1 of Moore's 1932 Foundations, with the regular Hausdorff hypothesis supplied by the characterisation at the start; a complete Moore space satisfies Axioms 0 and 1 of Moore.",
+  "The opening characterisations assume a regular Hausdorff space S, so the Hausdorff first countability axiom is what separates Moore spaces from uniform spaces at the level of the covering conditions.",
+  "A uniform space is taken in Weil's sense (a uniform structure whose topology agrees with the given topology), and the paper does not restate the separation axioms it assumes for uniform spaces.",
+  "Covering notation: for a covering G of S and a point p, G_p is the collection of members of G containing p, and G_p* is the sum (union) of those members.",
+  "Regions are basis elements for the topology of the space being constructed, not arbitrary open sets."
+ ],
+ "local_conventions": [],
+ "topics": [
+  "Moore spaces",
+  "uniform spaces",
+  "metrisation",
+  "first countability",
+  "complete Moore spaces",
+  "complete regularity",
+  "normal spaces",
+  "semi-metric spaces",
+  "local connectedness",
+  "covering characterisations",
+  "star refinements",
+  "counterexamples"
+ ],
+ "caveats": [
+  "The OCR is poor throughout. Several symbols are garbled, including the covering letters G and U, the space names A and A* (rendered as 'Ai', 'AM', 'Aco' in places) and the subscripts and ideal point notation in the construction on PDF pages 2 and 3; statements should be checked against the scan before being quoted.",
+  "The proof that the space is not completely regular at p (PDF page 3) is partly unreadable: the sets U_1, U_2, U_3 and the bounds 1/2, 3/4, 7/8 are recovered from fragments, and the final contradiction is stated in one line.",
+  "The journal name and volume are not printed in the pages given; only the running heads (June 1958) and the reception dates are available.",
+  "The source has no table of contents and no section headings beyond the title and the lemma, proof and construction labels; the four structure entries are derived from those labels and the text.",
+  "All four PDF pages are covered by chunk output; no page is missing."
+ ],
+ "notes": "No table of contents. Identified from the first-page title, the running heads (MOORE SPACES AND UNIFORM SPACES, June 1958) and the reference list. Known-sources has no matching Jones entry, so a new key is proposed. Journal name and volume are not printed in the pages given, so they are null.",
+ "item_counts": {
+  "construction": 2,
+  "definition": 3,
+  "example": 3,
+  "lemma": 1,
+  "notation": 1,
+  "proposition": 2,
+  "remark": 2,
+  "theorem": 3
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Moore spaces and uniform spaces",
+   "pdf_page": 1,
+   "printed_page": "483"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The space A",
+   "pdf_page": 2,
+   "printed_page": "484"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Construction of the space A*",
+   "pdf_page": 2,
+   "printed_page": "484"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 3,
+   "printed_page": "485"
+  }
+ ]
+}

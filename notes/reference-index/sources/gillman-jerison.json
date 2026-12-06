@@ -1,0 +1,3387 @@
+{
+ "source_id": "gillman-jerison",
+ "existing_id": true,
+ "title": "Rings of Continuous Functions",
+ "authors": [
+  "Leonard Gillman",
+  "Meyer Jerison"
+ ],
+ "year": 1960,
+ "kind": "book",
+ "edition_note": "First edition, 1960 (Library of Congress Catalogue Card No. 60-14787); the title page is OCR-read as 'Lines of Continuous Functions' but the preface describes the ring C(X), so the title is taken to be Rings of Continuous Functions.",
+ "subject": "A systematic study of the rings of real-valued continuous functions on topological spaces, focusing on ideals, maximal ideals, the Stone-Cech compactification, and extension problems for continuous functions.",
+ "file_key": "f8685af36",
+ "pages": 308,
+ "page_unit": "pdf-page",
+ "text_source": "earlier OCR",
+ "text_quality": "good 1, partial 22",
+ "toc_pages": [],
+ "page_offset_note": "Roman-numbered front matter: PDF page 3 is printed page v, PDF page 4 is printed page vi, PDF page 5 is printed page vii, PDF page 6 is printed page viii (the preface and acknowledgments).",
+ "page_offsets": [
+  {
+   "first_pdf": 10,
+   "last_pdf": 308,
+   "offset": -8,
+   "votes": 1937
+  }
+ ],
+ "overview": "Gillman and Jerison's 1960 monograph is a systematic study of the ring C(X) of real-valued continuous functions on a completely regular space X and its bounded subring C*(X). Its central themes are ideals and especially maximal ideals, their residue class rings, the Stone-Cech compactification and the realcompact spaces, and extension of continuous functions. It is written for graduate students and active researchers, assumes general topology and algebra, and is most useful as a reference for ring-theoretic characterisations of topological properties and for the classical results on maximal ideals and compactifications. Each chapter ends with a long, graded problem set, many of which are pathological examples.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (title, copyright, preface, acknowledgments, contents)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 8,
+   "summary": "Title and publisher pages, the preface describing the book's plan and three-part structure, and the acknowledgments; the front pages contain no table of contents."
+  },
+  {
+   "number": "0",
+   "title": "Foreword: notation and background",
+   "first_pdf_page": 9,
+   "last_pdf_page": 17,
+   "summary": "Fixes notation and collects set-theoretic, order-theoretic, topological and algebraic conventions and elementary lemmas used throughout."
+  },
+  {
+   "number": "1",
+   "title": "Functions on a topological space",
+   "first_pdf_page": 18,
+   "last_pdf_page": 31,
+   "summary": "Introduces C(X) and C*(X), units, zero-sets, complete separation, C-embedding and C*-embedding, with problems 1A to 1J."
+  },
+  {
+   "number": "2",
+   "title": "Ideals and z-filters",
+   "first_pdf_page": 32,
+   "last_pdf_page": 43,
+   "summary": "Studies ideals, z-filters, z-ideals and prime ideals, and the m-topology on C(X), with problems 2A to 2N."
+  },
+  {
+   "number": "3",
+   "title": "Completely regular spaces",
+   "first_pdf_page": 44,
+   "last_pdf_page": 61,
+   "summary": "Develops zero-set bases, weak topologies, Urysohn's lemma, compactness and local compactness, and convergence of z-filters, with problems 3A to 3P."
+  },
+  {
+   "number": "4",
+   "title": "Fixed ideals. Compact spaces",
+   "first_pdf_page": 62,
+   "last_pdf_page": 73,
+   "summary": "Treats fixed and free ideals, maximal ideals, residue class rings, the Tychonoff product theorem and P-spaces and P-points, with problems 4A to 4O."
+  },
+  {
+   "number": "5",
+   "title": "Ordered residue class rings",
+   "first_pdf_page": 74,
+   "last_pdf_page": 89,
+   "summary": "Studies residue class rings with their induced orders, real and hyper-real maximal ideals, realcompact spaces, and the ordinal spaces W and W*, with problems 5A to 5R."
+  },
+  {
+   "number": "6",
+   "title": "The Stone-Cech compactification",
+   "first_pdf_page": 90,
+   "last_pdf_page": 108,
+   "summary": "Constructs BX and proves the compactification theorem, with examples BN, BQ and BR and problems 6A to 6W."
+  },
+  {
+   "number": "7",
+   "title": "Characterization of maximal ideals",
+   "first_pdf_page": 109,
+   "last_pdf_page": 121,
+   "summary": "Gives the Gelfand-Kolmogoroff characterisation of maximal ideals via structure spaces M and M*, with prime ideals and problems 7A to 7R."
+  },
+  {
+   "number": "8",
+   "title": "Realcompact spaces",
+   "first_pdf_page": 122,
+   "last_pdf_page": 137,
+   "summary": "Develops the Hewitt realcompactification vX and its properties, including the Tychonoff plank, with problems 8A to 8N."
+  },
+  {
+   "number": "9",
+   "title": "Cardinals of closed sets in beta X",
+   "first_pdf_page": 138,
+   "last_pdf_page": 147,
+   "summary": "Analyses the remainder beta X minus nu X and pseudocompact spaces, with problems 9A to 9O."
+  },
+  {
+   "number": "10",
+   "title": "Homomorphisms and continuous mappings",
+   "first_pdf_page": 148,
+   "last_pdf_page": 161,
+   "summary": "Studies ring homomorphisms and maps induced by continuous mappings, filters and z-filters, and quotient mappings, with problems 10A to 10N."
+  },
+  {
+   "number": "11",
+   "title": "Embedding in products of real lines",
+   "first_pdf_page": 162,
+   "last_pdf_page": 168,
+   "summary": "Embeds beta X and vX in products of real lines and proves the realcompactness theorem, with problems 11A to 11E."
+  },
+  {
+   "number": "12",
+   "title": "Discrete spaces. Nonmeasurable cardinals",
+   "first_pdf_page": 169,
+   "last_pdf_page": 178,
+   "summary": "Treats {0,1}-valued measures, measurable and inaccessible cardinals, and residue class fields of C(X) for discrete X, with problems 12A to 12I."
+  },
+  {
+   "number": "13",
+   "title": "Hyper-real residue class fields",
+   "first_pdf_page": 179,
+   "last_pdf_page": 201,
+   "summary": "Covers real-closed fields, eta_1-sets and their isomorphism and cardinality results, and Dedekind completion, with problems 13A to 13P."
+  },
+  {
+   "number": "14",
+   "title": "Prime ideals",
+   "first_pdf_page": 202,
+   "last_pdf_page": 223,
+   "summary": "Studies prime ideals in C(X) and in residue rings, prime z-ideals, and characterisations of F-spaces and P-spaces, with problems 14A to 14Q."
+  },
+  {
+   "number": "15",
+   "title": "Uniform spaces",
+   "first_pdf_page": 224,
+   "last_pdf_page": 247,
+   "summary": "Develops uniform structures via pseudometrics, completeness, completions, and Shirota's theorem, with problems 15A to 15W."
+  },
+  {
+   "number": "16",
+   "title": "Dimension",
+   "first_pdf_page": 248,
+   "last_pdf_page": 273,
+   "summary": "Covers dimension of completely regular spaces via C*(X), zero-dimensional spaces, the analytic dimension of C*(X) and Katetov's theorem, with problems 16A to 16P."
+  },
+  {
+   "number": "",
+   "title": "Notes to Chapters 1-16",
+   "first_pdf_page": 274,
+   "last_pdf_page": 285,
+   "summary": "Historical attributions and references for each chapter, with the chapter notes gathered under 1 to 9 and 10 to 16."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 286,
+   "last_pdf_page": 292,
+   "summary": "Bibliography of original sources cited in the book and its notes."
+  },
+  {
+   "number": "",
+   "title": "List of symbols",
+   "first_pdf_page": 293,
+   "last_pdf_page": 294,
+   "summary": "Table of notation used in the book with page references."
+  },
+  {
+   "number": "",
+   "title": "Index",
+   "first_pdf_page": 295,
+   "last_pdf_page": 308,
+   "summary": "Subject index of terms, spaces and notions, with references to sections, problems and notes; the text is OCR-damaged on many symbols."
+  }
+ ],
+ "conventions": [
+  "Compact, normal, completely regular and locally compact are applied only to Hausdorff spaces; a completely regular space is by definition Hausdorff (Foreword and Chapter 3).",
+  "From Chapter 4 on, all given spaces are assumed completely regular (blanket assumption); Chapter 16 takes covers to be finite open covers of a nonempty completely regular space.",
+  "In Chapter 15 uniform spaces are assumed Hausdorff once Theorem 15.6 is established.",
+  "Ideal, unmodified, means proper ideal; C itself is called an improper ideal (Chapters 0 and 2).",
+  "Countable means finite or denumerably infinite (Foreword).",
+  "A partial order includes antisymmetry; ordered field means totally ordered field; in Chapter 13 ordered (unmodified) means totally ordered.",
+  "Unity is the multiplicative identity; identity is reserved for the map x to x; the symbols i and j are reserved for the identity function and the sequence (1/n).",
+  "A real-valued mapping is called a function; C(X) denotes the real continuous functions on X.",
+  "Ring homomorphisms are algebra homomorphisms over R; functions are never multiplied by real numbers, only by other functions (notes).",
+  "The copy of R in each residue class field is identified with R (Chapters 5, 7, 14).",
+  "From Chapter 12 onward all measures are {0,1}-valued.",
+  "Residue class rings described as ordered carry the order induced from the ordered ring A.",
+  "For practical purposes every discrete space may be assumed realcompact; this is justified in Chapter 12.",
+  "Discrete-space and realcompactness results are often stated for completely regular spaces without distinguishing the Hausdorff-dependent cases (Chapter 3)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 9,
+   "text": "The symbols i and j are reserved: i is the identity function on R or its subsets, and j is the sequence (1/n)."
+  },
+  {
+   "pdf_page": 9,
+   "text": "In a ring, 'unity' means the multiplicative identity, and 'identity' is reserved for the mapping x to x."
+  },
+  {
+   "pdf_page": 10,
+   "text": "When a mapping is real-valued it is called a function, and phi(x) is written in place of phi x."
+  },
+  {
+   "pdf_page": 10,
+   "text": "Countable means finite or denumerably infinite."
+  },
+  {
+   "pdf_page": 11,
+   "text": "For a partial order, the axiom that a <= b and b <= a imply a = b is included."
+  },
+  {
+   "pdf_page": 12,
+   "text": "The terms completely regular, compact and normal are applied to Hausdorff spaces only."
+  },
+  {
+   "pdf_page": 12,
+   "text": "From Chapter 4 on, all given spaces are assumed to be completely regular."
+  },
+  {
+   "pdf_page": 14,
+   "text": "In what follows, A denotes a commutative ring having a unity element."
+  },
+  {
+   "pdf_page": 14,
+   "text": "'Ideal', unmodified, always means proper ideal."
+  },
+  {
+   "pdf_page": 14,
+   "text": "'Homomorphism', unmodified, always means ring homomorphism."
+  },
+  {
+   "pdf_page": 16,
+   "text": "In referring to totally ordered fields, one customarily drops the adverb, so ordered field means totally ordered field."
+  },
+  {
+   "pdf_page": 18,
+   "text": "The ring R^X of all real functions on X has a unity element provided that X is not empty."
+  },
+  {
+   "pdf_page": 19,
+   "text": "N denotes the set of positive integers."
+  },
+  {
+   "pdf_page": 19,
+   "text": "The set of continuous real functions on X is written C(X), or for short C."
+  },
+  {
+   "pdf_page": 19,
+   "text": "The same symbols for sum, order, join and so on are used for R and for R^X, and the ambiguity should cause no difficulty."
+  },
+  {
+   "pdf_page": 32,
+   "text": "In this chapter the word ideal, unmodified, always means proper ideal; the ring C itself is called an improper ideal."
+  },
+  {
+   "pdf_page": 44,
+   "text": "A completely regular space is by definition a Hausdorff space."
+  },
+  {
+   "pdf_page": 49,
+   "text": "Results are stated without systematically distinguishing those valid only for completely regular spaces from those of more general validity."
+  },
+  {
+   "pdf_page": 49,
+   "text": "Beginning with Chapter 4, all given spaces are assumed completely regular (blanket assumption)."
+  },
+  {
+   "pdf_page": 50,
+   "text": "A compact space is by definition Hausdorff."
+  },
+  {
+   "pdf_page": 51,
+   "text": "A normal space is by definition Hausdorff."
+  },
+  {
+   "pdf_page": 53,
+   "text": "A locally compact space is by definition Hausdorff."
+  },
+  {
+   "pdf_page": 62,
+   "text": "In the sequel, all given spaces are assumed to be completely regular."
+  },
+  {
+   "pdf_page": 62,
+   "text": "When a space is constructed, its complete regularity must be checked."
+  },
+  {
+   "pdf_page": 70,
+   "text": "Recall the blanket assumption that X is completely regular (used in the definition of P-spaces)."
+  },
+  {
+   "pdf_page": 75,
+   "text": "A residue class ring described as partially or totally ordered is always understood to carry the order induced from the ordered ring A, as defined just before."
+  },
+  {
+   "pdf_page": 78,
+   "text": "The canonical copy of the real field inside a residue class field is identified with R."
+  },
+  {
+   "pdf_page": 82,
+   "text": "The symbol for the cardinality of a set A denotes the cardinal of A."
+  },
+  {
+   "pdf_page": 82,
+   "text": "The symbol omega_1 denotes the first uncountable ordinal."
+  },
+  {
+   "pdf_page": 90,
+   "text": "The general case treated in this chapter is an arbitrary (completely regular) space X."
+  },
+  {
+   "pdf_page": 109,
+   "text": "The copy of R in each residue class field of C or C* is identified with R itself, so that M(r) = r for every real number r."
+  },
+  {
+   "pdf_page": 111,
+   "text": "Each function f in C(X) is regarded as a continuous mapping of X into the one-point compactification R* of R, and so has a Stone extension f* into R*."
+  },
+  {
+   "pdf_page": 119,
+   "text": "In the discussion of the structure space of a commutative ring, A denotes an arbitrary commutative ring with unity element."
+  },
+  {
+   "pdf_page": 126,
+   "text": "In the realcompactification theorem the space X is taken to be completely regular."
+  },
+  {
+   "pdf_page": 141,
+   "text": "For practical purposes it may be assumed that every discrete space is realcompact; this is justified in Chapter 12."
+  },
+  {
+   "pdf_page": 145,
+   "text": "In the problems of Section 9K, α denotes a nonlimit ordinal greater than 0."
+  },
+  {
+   "pdf_page": 171,
+   "text": "From 12.3 onward, all measures are understood to be {0,1}-valued."
+  },
+  {
+   "pdf_page": 180,
+   "text": "Throughout chapter 13, ordered (unmodified) means totally ordered."
+  },
+  {
+   "pdf_page": 184,
+   "printed_page": "176",
+   "text": "In the proof of Lemma 13.5, an a' or a'' is simply omitted when the set defining it is empty."
+  },
+  {
+   "pdf_page": 185,
+   "printed_page": "177",
+   "text": "For brevity, A < x means a < x for every a in A, and similarly for A < B; these conditions hold vacuously when the set is empty."
+  },
+  {
+   "pdf_page": 198,
+   "text": "In 13D, F denotes an ordered field."
+  },
+  {
+   "pdf_page": 199,
+   "text": "In 13G, F denotes an ordered field."
+  },
+  {
+   "pdf_page": 202,
+   "text": "The image of the constant functions in C/P is a copy of R, which is identified with R itself."
+  },
+  {
+   "pdf_page": 208,
+   "text": "The possibility that A or B is empty is included in the definition of eta-set, so an eta-set is nonempty and no countable subset is coinitial or cofinal."
+  },
+  {
+   "pdf_page": 225,
+   "text": "The d-diameter of an empty or unbounded set is taken as infinity: d{A} = infinity in case d(x, y) is unbounded for x, y in A."
+  },
+  {
+   "pdf_page": 226,
+   "text": "Reference to R as a uniform space means, unless stated otherwise, the standard metric uniform structure generated by |r - s|."
+  },
+  {
+   "pdf_page": 227,
+   "text": "Once Theorem 15.6 is established, all given uniform spaces are assumed Hausdorff unless the adjective is needed explicitly."
+  },
+  {
+   "pdf_page": 236,
+   "text": "Tacit conventions: d{empty set} = 0 and d[empty set, A] = +infinity, used in the proof of Theorem 15.17."
+  },
+  {
+   "pdf_page": 241,
+   "text": "Problem 15B: X is a subspace of a Hausdorff uniform space T."
+  },
+  {
+   "pdf_page": 242,
+   "text": "Problem 15E: X is a completely regular space."
+  },
+  {
+   "pdf_page": 245,
+   "text": "Problem 15P: X, Y and T are completely regular spaces, with X a subspace of T."
+  },
+  {
+   "pdf_page": 246,
+   "text": "Problem 15R: the listed conditions are equivalent for any completely regular space X."
+  },
+  {
+   "pdf_page": 251,
+   "text": "Throughout Chapter 16, a cover of a (nonempty) completely regular space means a finite open cover."
+  },
+  {
+   "pdf_page": 251,
+   "text": "A refinement of a cover is understood, from context, to mean a cover that refines it."
+  },
+  {
+   "pdf_page": 253,
+   "text": "The applications of the dimension theory developed here are almost exclusively to compact spaces."
+  },
+  {
+   "pdf_page": 260,
+   "text": "Bounded functions in C_n(X) are not treated separately, since X is taken to be compact in all applications."
+  },
+  {
+   "pdf_page": 267,
+   "text": "Section 16.34 takes X to be an arbitrary completely regular space."
+  },
+  {
+   "pdf_page": 268,
+   "text": "In the proof of Theorem 16.35 (and generally) X may be assumed compact, since ad C*(X) = ad C*(betaX) and dim X = dim betaX."
+  },
+  {
+   "pdf_page": 274,
+   "text": "Ring homomorphisms between C(Y) and C(X) are algebra homomorphisms over R; the text never multiplies a function by a real number, only by another function."
+  },
+  {
+   "pdf_page": 276,
+   "text": "In the notes, normal is for Hausdorff spaces: disjoint closed sets are completely separated, equivalent to the text's definition by Urysohn's lemma."
+  }
+ ],
+ "topics": [
+  "rings of continuous functions",
+  "C(X) and C*(X)",
+  "maximal ideals",
+  "prime ideals",
+  "z-ideals and z-filters",
+  "Stone-Cech compactification",
+  "realcompact spaces",
+  "Hewitt realcompactification",
+  "completely regular spaces",
+  "pseudocompact spaces",
+  "P-spaces and P-points",
+  "residue class rings and fields",
+  "ordered fields and eta-sets",
+  "uniform spaces and pseudometrics",
+  "dimension theory and Katetov's theorem",
+  "ordinal spaces W and W*"
+ ],
+ "caveats": [
+  "The title page is OCR-read as 'Lines of Continuous Functions'; the title Rings of Continuous Functions is taken from the preface.",
+  "The front pages contain no table of contents, so the structure above is taken from the chunk outline headings rather than the printed contents.",
+  "Many formulas are garbled by OCR throughout, especially in chunks 001 to 005 and the index chunks 022 and 023; the index entries have damaged symbols.",
+  "The name of problem 6Q is garbled in the extraction.",
+  "Chunks 001 through 023 are marked partial; the chunk ending pages (for example PDF 28, 42, 56, 70, 84, 98, 112 and 126) break mid-section, so headings at chunk boundaries may be duplicated or incomplete.",
+  "The page-number mapping is Roman for front matter (PDF 3 is printed page v) and offset by about 8 for the main text; printed page numbers are not given in the outline for every heading (marked '?')."
+ ],
+ "notes": "Identified from the title page, copyright page (PDF page 2) and preface. The front pages given contain no table of contents; toc_pages is empty for that reason. ISBN and page count are not printed in the pages seen. The copy is the 1960 first edition, not the later Springer reprint, so the edition note records that.",
+ "item_counts": {
+  "axiom": 3,
+  "construction": 23,
+  "corollary": 43,
+  "definition": 196,
+  "example": 67,
+  "exercise": 545,
+  "lemma": 38,
+  "notation": 26,
+  "other": 83,
+  "problem": 107,
+  "proposition": 124,
+  "remark": 76,
+  "theorem": 207
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface",
+   "pdf_page": 3,
+   "printed_page": "v"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Acknowledgments",
+   "pdf_page": 6,
+   "printed_page": "viii"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Contents",
+   "pdf_page": 7,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Foreword",
+   "pdf_page": 9,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "0.2",
+   "title": "Mappings",
+   "pdf_page": 9,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "0.3",
+   "title": "Finite intersection property",
+   "pdf_page": 10,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "0.4",
+   "title": "Partially ordered sets",
+   "pdf_page": 11,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "0.5",
+   "title": "Lattices",
+   "pdf_page": 11,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "0.6",
+   "title": "Totally ordered sets",
+   "pdf_page": 11,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "0.7",
+   "title": "Hausdorff's maximal principle",
+   "pdf_page": 11,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "0.8",
+   "title": "Topology",
+   "pdf_page": 12,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "0.9",
+   "title": "Neighborhoods",
+   "pdf_page": 12,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "0.13",
+   "title": "Discrete subspaces",
+   "pdf_page": 13,
+   "printed_page": "5"
+  },
+  {
+   "level": 2,
+   "number": "0.14",
+   "title": "Ideals and homomorphisms",
+   "pdf_page": 14,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "0.15",
+   "title": "Prime ideals and maximal ideals",
+   "pdf_page": 14,
+   "printed_page": "6"
+  },
+  {
+   "level": 2,
+   "number": "0.16",
+   "title": "Prime ideals",
+   "pdf_page": 14,
+   "printed_page": "6"
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Functions on a topological space",
+   "pdf_page": 18,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Prospectus",
+   "pdf_page": 20,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Invariants of homomorphisms",
+   "pdf_page": 20,
+   "printed_page": "12"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Zero-sets",
+   "pdf_page": 22,
+   "printed_page": "14"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "C-embedding and C*-embedding",
+   "pdf_page": 25,
+   "printed_page": "17"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 28,
+   "printed_page": "20"
+  },
+  {
+   "level": 3,
+   "number": "1A",
+   "title": "Continuity on subsets",
+   "pdf_page": 28,
+   "printed_page": "20"
+  },
+  {
+   "level": 3,
+   "number": "1B",
+   "title": "Components of X",
+   "pdf_page": 28,
+   "printed_page": "20"
+  },
+  {
+   "level": 3,
+   "number": "1C",
+   "title": "C AND C* FOR VARIOUS SUBSPACES OF R.",
+   "pdf_page": 29,
+   "printed_page": "21"
+  },
+  {
+   "level": 3,
+   "number": "1D",
+   "title": "DIVISORS OF FUNCTIONS.",
+   "pdf_page": 29,
+   "printed_page": "21"
+  },
+  {
+   "level": 3,
+   "number": "1E",
+   "title": "UNITS.",
+   "pdf_page": 29,
+   "printed_page": "21"
+  },
+  {
+   "level": 3,
+   "number": "1F",
+   "title": "C-EMBEDDING.",
+   "pdf_page": 30,
+   "printed_page": "22"
+  },
+  {
+   "level": 3,
+   "number": "1G",
+   "title": "PSEUDOCOMPACT SPACES.",
+   "pdf_page": 30,
+   "printed_page": "22"
+  },
+  {
+   "level": 3,
+   "number": "1H",
+   "title": "BASICALLY AND EXTREMALLY DISCONNECTED SPACES.",
+   "pdf_page": 30,
+   "printed_page": "22"
+  },
+  {
+   "level": 3,
+   "number": "1I",
+   "title": "ALGEBRA HOMOMORPHISMS.",
+   "pdf_page": 31,
+   "printed_page": "23"
+  },
+  {
+   "level": 3,
+   "number": "1J",
+   "title": "PRESERVATION OR REDUCTION OF NORM.",
+   "pdf_page": 31,
+   "printed_page": "23"
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "IDEALS AND z-FILTERS",
+   "pdf_page": 32,
+   "printed_page": "24"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "z-IDEALS AND PRIME IDEALS",
+   "pdf_page": 35,
+   "printed_page": "27"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "PROBLEMS",
+   "pdf_page": 38,
+   "printed_page": "30"
+  },
+  {
+   "level": 3,
+   "number": "2A",
+   "title": "BOUNDED FUNCTIONS IN IDEALS.",
+   "pdf_page": 38,
+   "printed_page": "30"
+  },
+  {
+   "level": 3,
+   "number": "2B",
+   "title": "PRIME IDEALS.",
+   "pdf_page": 38,
+   "printed_page": "30"
+  },
+  {
+   "level": 3,
+   "number": "2C",
+   "title": "FUNCTIONS CONGRUENT TO CONSTANTS.",
+   "pdf_page": 39,
+   "printed_page": "31"
+  },
+  {
+   "level": 3,
+   "number": "2D",
+   "title": "z-IDEALS.",
+   "pdf_page": 39,
+   "printed_page": "31"
+  },
+  {
+   "level": 3,
+   "number": "2E",
+   "title": "PRIME z-FILTERS.",
+   "pdf_page": 39,
+   "printed_page": "31"
+  },
+  {
+   "level": 3,
+   "number": "2F",
+   "title": "FINITE SPACES.",
+   "pdf_page": 39,
+   "printed_page": "31"
+  },
+  {
+   "level": 3,
+   "number": "2G",
+   "title": "PRIME VS. z-IDEALS IN C(R).",
+   "pdf_page": 39,
+   "printed_page": "31"
+  },
+  {
+   "level": 3,
+   "number": "2H",
+   "title": "THE IDENTITY FUNCTION i IN C(R).",
+   "pdf_page": 40,
+   "printed_page": "32"
+  },
+  {
+   "level": 3,
+   "number": "2I",
+   "title": "C(Q) AND C*(Q).",
+   "pdf_page": 40,
+   "printed_page": "32"
+  },
+  {
+   "level": 3,
+   "number": "2J",
+   "title": "IDEAL CHAINS IN C(R), C(Q), AND C(N).",
+   "pdf_page": 40,
+   "printed_page": "32"
+  },
+  {
+   "level": 3,
+   "number": "2K",
+   "title": "z-FILTERS AND C*.",
+   "pdf_page": 40,
+   "printed_page": "32"
+  },
+  {
+   "level": 3,
+   "number": "2L",
+   "title": "z-FILTERS AND z-IDEALS.",
+   "pdf_page": 40,
+   "printed_page": "32"
+  },
+  {
+   "level": 3,
+   "number": "2M",
+   "title": "THE UNIFORM NORM TOPOLOGY ON C*.",
+   "pdf_page": 42,
+   "printed_page": "34"
+  },
+  {
+   "level": 2,
+   "number": "2N",
+   "title": "The m-topology on C(X)",
+   "pdf_page": 43,
+   "printed_page": "35"
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Completely regular spaces",
+   "pdf_page": 44,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "3.1",
+   "title": "Why completely regular spaces",
+   "pdf_page": 44,
+   "printed_page": "36"
+  },
+  {
+   "level": 2,
+   "number": "3.2",
+   "title": "Zero-set bases for closed sets",
+   "pdf_page": 46,
+   "printed_page": "38"
+  },
+  {
+   "level": 2,
+   "number": "3.3",
+   "title": "Weak topology",
+   "pdf_page": 46,
+   "printed_page": "38"
+  },
+  {
+   "level": 2,
+   "number": "3.4",
+   "title": "Subbases for weak topologies",
+   "pdf_page": 47,
+   "printed_page": "39"
+  },
+  {
+   "level": 2,
+   "number": "3.5",
+   "title": "Determining the topology",
+   "pdf_page": 47,
+   "printed_page": "39"
+  },
+  {
+   "level": 2,
+   "number": "3.6",
+   "title": "Weak topology and zero-sets",
+   "pdf_page": 48,
+   "printed_page": "40"
+  },
+  {
+   "level": 2,
+   "number": "3.7",
+   "title": "Sharpening: determined topologies",
+   "pdf_page": 48,
+   "printed_page": "40"
+  },
+  {
+   "level": 2,
+   "number": "3.8",
+   "title": "Continuity via determining families",
+   "pdf_page": 48,
+   "printed_page": "40"
+  },
+  {
+   "level": 2,
+   "number": "3.9",
+   "title": "Reduction to completely regular spaces",
+   "pdf_page": 48,
+   "printed_page": "40"
+  },
+  {
+   "level": 2,
+   "number": "3.10",
+   "title": "Products of completely regular spaces",
+   "pdf_page": 49,
+   "printed_page": "41"
+  },
+  {
+   "level": 2,
+   "number": "3.11",
+   "title": "Complete separation of compact sets",
+   "pdf_page": 50,
+   "printed_page": "42"
+  },
+  {
+   "level": 2,
+   "number": "3.12",
+   "title": "Normal spaces",
+   "pdf_page": 51,
+   "printed_page": "43"
+  },
+  {
+   "level": 2,
+   "number": "3.13",
+   "title": "Urysohn's lemma",
+   "pdf_page": 52,
+   "printed_page": "44"
+  },
+  {
+   "level": 2,
+   "number": "3.14",
+   "title": "Compact spaces; compactification",
+   "pdf_page": 52,
+   "printed_page": "44"
+  },
+  {
+   "level": 2,
+   "number": "3.15",
+   "title": "Locally compact spaces",
+   "pdf_page": 53,
+   "printed_page": "45"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Convergence of z-filters",
+   "pdf_page": 53,
+   "printed_page": "45"
+  },
+  {
+   "level": 2,
+   "number": "3.16",
+   "title": "Cluster points and convergence",
+   "pdf_page": 53,
+   "printed_page": "45"
+  },
+  {
+   "level": 2,
+   "number": "3.17",
+   "title": "Limits of z-filters",
+   "pdf_page": 54,
+   "printed_page": "46"
+  },
+  {
+   "level": 2,
+   "number": "3.18",
+   "title": "Cluster points of z-ultrafilters",
+   "pdf_page": 55,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 56,
+   "printed_page": "48"
+  },
+  {
+   "level": 3,
+   "number": "3A",
+   "title": "Zero-divisors, units, square roots",
+   "pdf_page": 56,
+   "printed_page": "48"
+  },
+  {
+   "level": 3,
+   "number": "3B",
+   "title": "Countable sets",
+   "pdf_page": 56,
+   "printed_page": "48"
+  },
+  {
+   "level": 3,
+   "number": "3C",
+   "title": "G_δ-points of a completely regular space",
+   "pdf_page": 56,
+   "printed_page": "48"
+  },
+  {
+   "level": 3,
+   "number": "3D",
+   "title": "Normal spaces",
+   "pdf_page": 56,
+   "printed_page": "48"
+  },
+  {
+   "level": 2,
+   "number": "3E",
+   "title": "NONNORMAL SPACES",
+   "pdf_page": 57,
+   "printed_page": "49"
+  },
+  {
+   "level": 2,
+   "number": "3F",
+   "title": "T0-spaces",
+   "pdf_page": 57,
+   "printed_page": "49"
+  },
+  {
+   "level": 2,
+   "number": "3G",
+   "title": "WEAK TOPOLOGY",
+   "pdf_page": 57,
+   "printed_page": "49"
+  },
+  {
+   "level": 2,
+   "number": "3H",
+   "title": "COMPLETELY REGULAR FAMILY",
+   "pdf_page": 57,
+   "printed_page": "49"
+  },
+  {
+   "level": 2,
+   "number": "3I",
+   "title": "THEOREM 3.9",
+   "pdf_page": 58,
+   "printed_page": "50"
+  },
+  {
+   "level": 2,
+   "number": "3J",
+   "title": "A HAUSDORFF QUOTIENT SPACE THAT IS NOT COMPLETELY REGULAR",
+   "pdf_page": 58,
+   "printed_page": "50"
+  },
+  {
+   "level": 2,
+   "number": "3K",
+   "title": "THE COMPLETELY REGULAR, NONNORMAL SPACE I'",
+   "pdf_page": 58,
+   "printed_page": "50"
+  },
+  {
+   "level": 2,
+   "number": "3L",
+   "title": "EXTENSION OF FUNCTIONS FROM A DISCRETE SET",
+   "pdf_page": 59,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "3M",
+   "title": "SUPREMA IN C(R)",
+   "pdf_page": 59,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "3N",
+   "title": "THE LATTICE C(X)",
+   "pdf_page": 59,
+   "printed_page": "51"
+  },
+  {
+   "level": 2,
+   "number": "3O",
+   "title": "TOTALLY ORDERED SPACES",
+   "pdf_page": 60,
+   "printed_page": "52"
+  },
+  {
+   "level": 2,
+   "number": "3P",
+   "title": "CONVERGENCE OF z-FILTERS",
+   "pdf_page": 61,
+   "printed_page": "53"
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "FIXED IDEALS. COMPACT SPACES",
+   "pdf_page": 62,
+   "printed_page": "54"
+  },
+  {
+   "level": 2,
+   "number": "4.3",
+   "title": "Examples",
+   "pdf_page": 63,
+   "printed_page": "55"
+  },
+  {
+   "level": 2,
+   "number": "4.5",
+   "title": "Residue class",
+   "pdf_page": 64,
+   "printed_page": "56"
+  },
+  {
+   "level": 2,
+   "number": "4.12",
+   "title": "The mapping π",
+   "pdf_page": 67,
+   "printed_page": "59"
+  },
+  {
+   "level": 2,
+   "number": "4.14",
+   "title": "TYCHONOFF PRODUCT THEOREM",
+   "pdf_page": 68,
+   "printed_page": "60"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "PROBLEMS",
+   "pdf_page": 68,
+   "printed_page": "60"
+  },
+  {
+   "level": 2,
+   "number": "4A",
+   "title": "MAXIMAL IDEALS; z-IDEALS",
+   "pdf_page": 68,
+   "printed_page": "60"
+  },
+  {
+   "level": 2,
+   "number": "4B",
+   "title": "PRINCIPAL MAXIMAL IDEALS",
+   "pdf_page": 68,
+   "printed_page": "60"
+  },
+  {
+   "level": 2,
+   "number": "4C",
+   "title": "FINITELY GENERATED IDEALS",
+   "pdf_page": 69,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "4D",
+   "title": "FUNCTIONS WITH COMPACT SUPPORT",
+   "pdf_page": 69,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "4E",
+   "title": "FREE IDEALS",
+   "pdf_page": 69,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "4F",
+   "title": "z-ULTRAFILTERS ON R THAT CONTAIN NO SMALL SETS",
+   "pdf_page": 69,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "4G",
+   "title": "BASE FOR A FREE ULTRAFILTER",
+   "pdf_page": 69,
+   "printed_page": "61"
+  },
+  {
+   "level": 2,
+   "number": "4H",
+   "title": "THE MAPPING π#",
+   "pdf_page": 70,
+   "printed_page": "62"
+  },
+  {
+   "level": 2,
+   "number": "4I",
+   "title": "THE IDEALS O_p",
+   "pdf_page": 70,
+   "printed_page": "62"
+  },
+  {
+   "level": 2,
+   "number": "4J",
+   "title": "P-SPACES",
+   "pdf_page": 70,
+   "printed_page": "62"
+  },
+  {
+   "level": 2,
+   "number": "4K",
+   "title": "Further properties of P-spaces",
+   "pdf_page": 71,
+   "printed_page": "63"
+  },
+  {
+   "level": 2,
+   "number": "4L",
+   "title": "P-points",
+   "pdf_page": 71,
+   "printed_page": "63"
+  },
+  {
+   "level": 2,
+   "number": "4M",
+   "title": "The space Σ",
+   "pdf_page": 72,
+   "printed_page": "64"
+  },
+  {
+   "level": 2,
+   "number": "4N",
+   "title": "A nondiscrete P-space",
+   "pdf_page": 72,
+   "printed_page": "64"
+  },
+  {
+   "level": 2,
+   "number": "4O",
+   "title": "Closed ideals in C(X) for compact X",
+   "pdf_page": 72,
+   "printed_page": "64"
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Ordered residue class rings",
+   "pdf_page": 74,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "5.4",
+   "title": "z-ideals",
+   "pdf_page": 76,
+   "printed_page": "68"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Residue class fields",
+   "pdf_page": 78,
+   "printed_page": "70"
+  },
+  {
+   "level": 3,
+   "number": "5.6",
+   "title": "Real ideals; hyper-real ideals",
+   "pdf_page": 78,
+   "printed_page": "70"
+  },
+  {
+   "level": 3,
+   "number": "5.9",
+   "title": "Realcompact spaces",
+   "pdf_page": 79,
+   "printed_page": "71"
+  },
+  {
+   "level": 3,
+   "number": "5.10",
+   "title": "Examples",
+   "pdf_page": 80,
+   "printed_page": "72"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Spaces of ordinals",
+   "pdf_page": 80,
+   "printed_page": "72"
+  },
+  {
+   "level": 3,
+   "number": "5.12",
+   "title": "The spaces W and W*",
+   "pdf_page": 82,
+   "printed_page": "74"
+  },
+  {
+   "level": 3,
+   "number": "5.13",
+   "title": "The rings C(W) and C(W*)",
+   "pdf_page": 83,
+   "printed_page": "75"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Real maximal ideals",
+   "pdf_page": 84,
+   "printed_page": "76"
+  },
+  {
+   "level": 3,
+   "number": "5.15",
+   "title": "Real z-ultrafilters",
+   "pdf_page": 85,
+   "printed_page": "77"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "PROBLEMS",
+   "pdf_page": 85,
+   "printed_page": "77"
+  },
+  {
+   "level": 2,
+   "number": "5A",
+   "title": "Absolute value",
+   "pdf_page": 85,
+   "printed_page": "77"
+  },
+  {
+   "level": 2,
+   "number": "5B",
+   "title": "Convex ideals",
+   "pdf_page": 85,
+   "printed_page": "77"
+  },
+  {
+   "level": 2,
+   "number": "5C",
+   "title": "Homomorphism into a function ring",
+   "pdf_page": 86,
+   "printed_page": "78"
+  },
+  {
+   "level": 2,
+   "number": "5D",
+   "title": "Prime ideals",
+   "pdf_page": 86,
+   "printed_page": "78"
+  },
+  {
+   "level": 2,
+   "number": "5E",
+   "title": "Ideals in C(R)",
+   "pdf_page": 86,
+   "printed_page": "78"
+  },
+  {
+   "level": 2,
+   "number": "5F",
+   "title": "Directed ring",
+   "pdf_page": 86,
+   "printed_page": "78"
+  },
+  {
+   "level": 2,
+   "number": "5G",
+   "title": "Totally ordered residue class ring",
+   "pdf_page": 86,
+   "printed_page": "78"
+  },
+  {
+   "level": 2,
+   "number": "5H",
+   "title": "Realcompact and pseudocompact spaces",
+   "pdf_page": 87,
+   "printed_page": "79"
+  },
+  {
+   "level": 2,
+   "number": "5I",
+   "title": "The space Psi",
+   "pdf_page": 87,
+   "printed_page": "79"
+  },
+  {
+   "level": 2,
+   "number": "5J",
+   "title": "Cardinals of residue class rings",
+   "pdf_page": 87,
+   "printed_page": "79"
+  },
+  {
+   "level": 2,
+   "number": "5K",
+   "title": "Maximal ideals in C and C*",
+   "pdf_page": 88,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "5L",
+   "title": "Unique free maximal ideal in C(W)",
+   "pdf_page": 88,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "5M",
+   "title": "Further properties of W and W*",
+   "pdf_page": 88,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "5N",
+   "title": "Well-ordered spaces",
+   "pdf_page": 88,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "5O",
+   "title": "P-points of totally ordered spaces",
+   "pdf_page": 88,
+   "printed_page": "80"
+  },
+  {
+   "level": 2,
+   "number": "5P",
+   "title": "P-spaces",
+   "pdf_page": 89,
+   "printed_page": "81"
+  },
+  {
+   "level": 2,
+   "number": "5Q",
+   "title": "e-ideals",
+   "pdf_page": 89,
+   "printed_page": "81"
+  },
+  {
+   "level": 2,
+   "number": "5R",
+   "title": "Algebraic invariance of the norm",
+   "pdf_page": 89,
+   "printed_page": "81"
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "The Stone-Cech compactification",
+   "pdf_page": 90,
+   "printed_page": "82"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Construction of BX",
+   "pdf_page": 94,
+   "printed_page": "86"
+  },
+  {
+   "level": 3,
+   "number": "6.5",
+   "title": "Compactification theorem",
+   "pdf_page": 94,
+   "printed_page": "86"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Applications of the compactification theorem",
+   "pdf_page": 97,
+   "printed_page": "89"
+  },
+  {
+   "level": 3,
+   "number": "6.10",
+   "title": "Examples: N, BN, BR",
+   "pdf_page": 98,
+   "printed_page": "90"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The space βQ",
+   "pdf_page": 99,
+   "printed_page": "91"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The space βR",
+   "pdf_page": 99,
+   "printed_page": "91"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "PROBLEMS",
+   "pdf_page": 101,
+   "printed_page": "93"
+  },
+  {
+   "level": 3,
+   "number": "6A",
+   "title": "C*",
+   "pdf_page": 101,
+   "printed_page": "93"
+  },
+  {
+   "level": 3,
+   "number": "6B",
+   "title": "Theorem 6.4",
+   "pdf_page": 101,
+   "printed_page": "93"
+  },
+  {
+   "level": 3,
+   "number": "6C",
+   "title": "Compactification theorem",
+   "pdf_page": 101,
+   "printed_page": "93"
+  },
+  {
+   "level": 3,
+   "number": "6D",
+   "title": "Lemma 6.11",
+   "pdf_page": 102,
+   "printed_page": "94"
+  },
+  {
+   "level": 3,
+   "number": "6E",
+   "title": "Zero-sets",
+   "pdf_page": 102,
+   "printed_page": "94"
+  },
+  {
+   "level": 3,
+   "number": "6F",
+   "title": "Convergence of z-filters",
+   "pdf_page": 102,
+   "printed_page": "94"
+  },
+  {
+   "level": 3,
+   "number": "6G",
+   "title": "Extension of continuous mappings",
+   "pdf_page": 103,
+   "printed_page": "95"
+  },
+  {
+   "level": 3,
+   "number": "6H",
+   "title": "Continuity of extended mapping",
+   "pdf_page": 103,
+   "printed_page": "95"
+  },
+  {
+   "level": 3,
+   "number": "6I",
+   "title": "Pseudocompact spaces",
+   "pdf_page": 103,
+   "printed_page": "95"
+  },
+  {
+   "level": 3,
+   "number": "6J",
+   "title": "Almost compact spaces",
+   "pdf_page": 103,
+   "printed_page": "95"
+  },
+  {
+   "level": 3,
+   "number": "6K",
+   "title": "Homomorphism of C(Y) onto C*(Y)",
+   "pdf_page": 104,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6L",
+   "title": "Connectedness",
+   "pdf_page": 104,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6M",
+   "title": "Extremally disconnected spaces",
+   "pdf_page": 104,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6N",
+   "title": "Compactification of a product",
+   "pdf_page": 104,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "6O",
+   "title": "βN, βQ and βR",
+   "pdf_page": 105,
+   "printed_page": "97"
+  },
+  {
+   "level": 3,
+   "number": "6P",
+   "title": "The space A",
+   "pdf_page": 105,
+   "printed_page": "97"
+  },
+  {
+   "level": 3,
+   "number": "6Q",
+   "title": "The space JT (name garbled in the extraction)",
+   "pdf_page": 105,
+   "printed_page": "97"
+  },
+  {
+   "level": 3,
+   "number": "6R",
+   "title": "Extremally disconnected subspaces",
+   "pdf_page": 106,
+   "printed_page": "98"
+  },
+  {
+   "level": 3,
+   "number": "6S",
+   "title": "Open-and-closed sets in βN − N",
+   "pdf_page": 106,
+   "printed_page": "98"
+  },
+  {
+   "level": 3,
+   "number": "6T",
+   "title": "Non-P-points of βN − N",
+   "pdf_page": 107,
+   "printed_page": "99"
+  },
+  {
+   "level": 3,
+   "number": "6U",
+   "title": "z-ultrafilters containing no small sets",
+   "pdf_page": 107,
+   "printed_page": "99"
+  },
+  {
+   "level": 3,
+   "number": "6V",
+   "title": "P-points and nonhomogeneity of βN − N",
+   "pdf_page": 108,
+   "printed_page": "100"
+  },
+  {
+   "level": 3,
+   "number": "6W",
+   "title": "Disconnectedness of βN − N",
+   "pdf_page": 108,
+   "printed_page": "100"
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "Characterization of maximal ideals",
+   "pdf_page": 109,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The extension f*",
+   "pdf_page": 110,
+   "printed_page": "102"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "STRUCTURE SPACES",
+   "pdf_page": 113,
+   "printed_page": "105"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "O* AND PRIME IDEALS",
+   "pdf_page": 114,
+   "printed_page": "106"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "PROBLEMS",
+   "pdf_page": 116,
+   "printed_page": "108"
+  },
+  {
+   "level": 3,
+   "number": "7A",
+   "title": "ISOMORPHISM OF FUNCTION RINGS.",
+   "pdf_page": 116,
+   "printed_page": "108"
+  },
+  {
+   "level": 3,
+   "number": "7B",
+   "title": "RESIDUE CLASS FIELDS.",
+   "pdf_page": 116,
+   "printed_page": "108"
+  },
+  {
+   "level": 3,
+   "number": "7C",
+   "title": "REAL MAXIMAL IDEALS.",
+   "pdf_page": 117,
+   "printed_page": "109"
+  },
+  {
+   "level": 3,
+   "number": "7D",
+   "title": "CHARACTERIZATION OF M^p",
+   "pdf_page": 117,
+   "printed_page": "109"
+  },
+  {
+   "level": 3,
+   "number": "7E",
+   "title": "FUNCTIONS WITH COMPACT SUPPORT.",
+   "pdf_page": 117,
+   "printed_page": "109"
+  },
+  {
+   "level": 3,
+   "number": "7F",
+   "title": "FUNCTIONS VANISHING AT INFINITY.",
+   "pdf_page": 117,
+   "printed_page": "109"
+  },
+  {
+   "level": 3,
+   "number": "7G",
+   "title": "Cx AND C_inf FOR LOCALLY COMPACT SPACES.",
+   "pdf_page": 117,
+   "printed_page": "109"
+  },
+  {
+   "level": 3,
+   "number": "7H",
+   "title": "THE IDEALS O^p.",
+   "pdf_page": 118,
+   "printed_page": "110"
+  },
+  {
+   "level": 3,
+   "number": "7I",
+   "title": "GENERATORS FOR M^p AND O^p.",
+   "pdf_page": 118,
+   "printed_page": "110"
+  },
+  {
+   "level": 3,
+   "number": "7J",
+   "title": "PRIME IDEALS.",
+   "pdf_page": 118,
+   "printed_page": "110"
+  },
+  {
+   "level": 3,
+   "number": "7K",
+   "title": "RESIDUE CLASS RINGS MODULO PRIME IDEALS.",
+   "pdf_page": 118,
+   "printed_page": "110"
+  },
+  {
+   "level": 3,
+   "number": "7L",
+   "title": "P-SPACES.",
+   "pdf_page": 119,
+   "printed_page": "111"
+  },
+  {
+   "level": 3,
+   "number": "7M",
+   "title": "THE STRUCTURE SPACE OF A COMMUTATIVE RING WITH UNITY.",
+   "pdf_page": 119,
+   "printed_page": "111"
+  },
+  {
+   "level": 3,
+   "number": "7N",
+   "title": "M^t and M* AS MODELS FOR βX.",
+   "pdf_page": 119,
+   "printed_page": "111"
+  },
+  {
+   "level": 3,
+   "number": "7O",
+   "title": "PROPERTIES OF cl Z(f).",
+   "pdf_page": 120,
+   "printed_page": "112"
+  },
+  {
+   "level": 3,
+   "number": "7P",
+   "title": "IDEALS IN C AND C*.",
+   "pdf_page": 120,
+   "printed_page": "112"
+  },
+  {
+   "level": 3,
+   "number": "7Q",
+   "title": "CLOSED IDEALS IN THE m-TOPOLOGY.",
+   "pdf_page": 120,
+   "printed_page": "112"
+  },
+  {
+   "level": 3,
+   "number": "7R",
+   "title": "e-IDEALS.",
+   "pdf_page": 121,
+   "printed_page": "113"
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "REALCOMPACT SPACES",
+   "pdf_page": 122,
+   "printed_page": "114"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "THE SPACE vX",
+   "pdf_page": 124,
+   "printed_page": "116"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Properties of realcompact spaces",
+   "pdf_page": 127,
+   "printed_page": "119"
+  },
+  {
+   "level": 3,
+   "number": "8.19",
+   "title": "Intersection of free maximal ideals",
+   "pdf_page": 131,
+   "printed_page": "123"
+  },
+  {
+   "level": 3,
+   "number": "8.20",
+   "title": "The Tychonoff plank",
+   "pdf_page": 131,
+   "printed_page": "123"
+  },
+  {
+   "level": 2,
+   "number": "8A",
+   "title": "Realcompact spaces",
+   "pdf_page": 133,
+   "printed_page": "125"
+  },
+  {
+   "level": 2,
+   "number": "8B",
+   "title": "Spaces between X and beta X",
+   "pdf_page": 133,
+   "printed_page": "125"
+  },
+  {
+   "level": 2,
+   "number": "8C",
+   "title": "Stone extension of an injection",
+   "pdf_page": 134,
+   "printed_page": "126"
+  },
+  {
+   "level": 2,
+   "number": "8D",
+   "title": "Theorem 8.6",
+   "pdf_page": 134,
+   "printed_page": "126"
+  },
+  {
+   "level": 2,
+   "number": "8E",
+   "title": "Bounded restrictions",
+   "pdf_page": 134,
+   "printed_page": "126"
+  },
+  {
+   "level": 2,
+   "number": "8F",
+   "title": "Convergence of z-ultrafilters",
+   "pdf_page": 134,
+   "printed_page": "126"
+  },
+  {
+   "level": 2,
+   "number": "8G",
+   "title": "C-embedded sets",
+   "pdf_page": 134,
+   "printed_page": "126"
+  },
+  {
+   "level": 2,
+   "number": "8H",
+   "title": "Examples of realcompact spaces",
+   "pdf_page": 135,
+   "printed_page": "127"
+  },
+  {
+   "level": 2,
+   "number": "8I",
+   "title": "W as a quotient space of a realcompact space",
+   "pdf_page": 135,
+   "printed_page": "127"
+  },
+  {
+   "level": 2,
+   "number": "8J",
+   "title": "Properties of the plank",
+   "pdf_page": 135,
+   "printed_page": "127"
+  },
+  {
+   "level": 2,
+   "number": "8K",
+   "title": "An enlargement of the plank",
+   "pdf_page": 136,
+   "printed_page": "128"
+  },
+  {
+   "level": 2,
+   "number": "8L",
+   "title": "The space Q",
+   "pdf_page": 136,
+   "printed_page": "128"
+  },
+  {
+   "level": 2,
+   "number": "8M",
+   "title": "Further properties of Q",
+   "pdf_page": 136,
+   "printed_page": "128"
+  },
+  {
+   "level": 2,
+   "number": "8N",
+   "title": "Discrete subspaces of pseudocompact spaces",
+   "pdf_page": 137,
+   "printed_page": "129"
+  },
+  {
+   "level": 1,
+   "number": "9",
+   "title": "Cardinals of closed sets in beta X",
+   "pdf_page": 138,
+   "printed_page": "130"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Pseudocompact spaces",
+   "pdf_page": 142,
+   "printed_page": "134"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9A",
+   "title": "The cardinal of βX",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9B",
+   "title": "The space R",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9C",
+   "title": "The space βQ",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9D",
+   "title": "βX − νX",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9E",
+   "title": "The space A",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9F",
+   "title": "Ultrafilters",
+   "pdf_page": 144,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "9G",
+   "title": "Ultrafilters on N that contain no small sets",
+   "pdf_page": 145,
+   "printed_page": "137"
+  },
+  {
+   "level": 3,
+   "number": "9H",
+   "title": "Basically disconnected spaces",
+   "pdf_page": 145,
+   "printed_page": "137"
+  },
+  {
+   "level": 3,
+   "number": "9I",
+   "title": "Realcompactification of a product",
+   "pdf_page": 145,
+   "printed_page": "137"
+  },
+  {
+   "level": 3,
+   "number": "9J",
+   "title": "Countably compact product space",
+   "pdf_page": 145,
+   "printed_page": "137"
+  },
+  {
+   "level": 3,
+   "number": "9K",
+   "title": "Generalizations of W and T",
+   "pdf_page": 145,
+   "printed_page": "137"
+  },
+  {
+   "level": 3,
+   "number": "9L",
+   "title": "A P-space that is not realcompact",
+   "pdf_page": 146,
+   "printed_page": "138"
+  },
+  {
+   "level": 3,
+   "number": "9M",
+   "title": "P-points and nonhomogeneity of βX − X",
+   "pdf_page": 146,
+   "printed_page": "138"
+  },
+  {
+   "level": 3,
+   "number": "9N",
+   "title": "Theorem 9.7",
+   "pdf_page": 147,
+   "printed_page": "139"
+  },
+  {
+   "level": 3,
+   "number": "9O",
+   "title": "The cardinal of βN",
+   "pdf_page": 147,
+   "printed_page": "139"
+  },
+  {
+   "level": 1,
+   "number": "10",
+   "title": "Homomorphisms and continuous mappings",
+   "pdf_page": 148,
+   "printed_page": "140"
+  },
+  {
+   "level": 3,
+   "number": "10.2",
+   "title": "Induced mappings",
+   "pdf_page": 148,
+   "printed_page": "140"
+  },
+  {
+   "level": 3,
+   "number": "10.10",
+   "title": "Examples",
+   "pdf_page": 153,
+   "printed_page": "145"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Quotient mappings",
+   "pdf_page": 153,
+   "printed_page": "145"
+  },
+  {
+   "level": 2,
+   "number": "10.17",
+   "title": "Filters and z-filters",
+   "pdf_page": 157,
+   "printed_page": "149"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 158,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "10A",
+   "title": "Induced mappings",
+   "pdf_page": 158,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "10B",
+   "title": "Isomorphism of residue class fields",
+   "pdf_page": 158,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "10C",
+   "title": "The smallest compactification",
+   "pdf_page": 158,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "10D",
+   "title": "Kernel and image of a homomorphism",
+   "pdf_page": 158,
+   "printed_page": "150"
+  },
+  {
+   "level": 3,
+   "number": "10E",
+   "title": "Extension of the identity map",
+   "pdf_page": 159,
+   "printed_page": "151"
+  },
+  {
+   "level": 3,
+   "number": "10F",
+   "title": "Topologies on C(X)",
+   "pdf_page": 159,
+   "printed_page": "151"
+  },
+  {
+   "level": 3,
+   "number": "10G",
+   "title": "Lemma 10.12",
+   "pdf_page": 159,
+   "printed_page": "151"
+  },
+  {
+   "level": 3,
+   "number": "10H",
+   "title": "Filters",
+   "pdf_page": 159,
+   "printed_page": "151"
+  },
+  {
+   "level": 3,
+   "number": "10I",
+   "title": "Convergence of z-filters",
+   "pdf_page": 159,
+   "printed_page": "151"
+  },
+  {
+   "level": 3,
+   "number": "10J",
+   "title": "The mappings from filters and ultrafilters",
+   "pdf_page": 160,
+   "printed_page": "152"
+  },
+  {
+   "level": 3,
+   "number": "10K",
+   "title": "Ultrafilters containing a z-ultrafilter",
+   "pdf_page": 160,
+   "printed_page": "152"
+  },
+  {
+   "level": 3,
+   "number": "10L",
+   "title": "z-ultrafilters on R, A and T",
+   "pdf_page": 160,
+   "printed_page": "152"
+  },
+  {
+   "level": 3,
+   "number": "10M",
+   "title": "Real ideals and realcompact spaces",
+   "pdf_page": 161,
+   "printed_page": "153"
+  },
+  {
+   "level": 3,
+   "number": "10N",
+   "title": "Components of zero-sets in βR+",
+   "pdf_page": 161,
+   "printed_page": "153"
+  },
+  {
+   "level": 1,
+   "number": "11",
+   "title": "Embedding in products of real lines",
+   "pdf_page": 162,
+   "printed_page": "154"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 168,
+   "printed_page": "160"
+  },
+  {
+   "level": 3,
+   "number": "11A",
+   "title": "The product P",
+   "pdf_page": 168,
+   "printed_page": "160"
+  },
+  {
+   "level": 3,
+   "number": "11B",
+   "title": "Restriction of projections",
+   "pdf_page": 168,
+   "printed_page": "160"
+  },
+  {
+   "level": 3,
+   "number": "11C",
+   "title": "Embedding of an arbitrary compactification",
+   "pdf_page": 168,
+   "printed_page": "160"
+  },
+  {
+   "level": 3,
+   "number": "11D",
+   "title": "Analogue of Theorem 11.7",
+   "pdf_page": 168,
+   "printed_page": "160"
+  },
+  {
+   "level": 3,
+   "number": "11E",
+   "title": "Closed subspaces of a realcompact space",
+   "pdf_page": 168,
+   "printed_page": "160"
+  },
+  {
+   "level": 1,
+   "number": "12",
+   "title": "Discrete spaces. Nonmeasurable cardinals",
+   "pdf_page": 169,
+   "printed_page": "161"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Cardinals of residue class fields",
+   "pdf_page": 174,
+   "printed_page": "166"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 176,
+   "printed_page": "168"
+  },
+  {
+   "level": 3,
+   "number": "12A",
+   "title": "Closed discrete subspaces",
+   "pdf_page": 176,
+   "printed_page": "168"
+  },
+  {
+   "level": 3,
+   "number": "12B",
+   "title": "Almost disjoint subsets",
+   "pdf_page": 176,
+   "printed_page": "168"
+  },
+  {
+   "level": 3,
+   "number": "12C",
+   "title": "Zero-sets of large cardinal",
+   "pdf_page": 176,
+   "printed_page": "168"
+  },
+  {
+   "level": 3,
+   "number": "12D",
+   "title": "Free real ideals",
+   "pdf_page": 176,
+   "printed_page": "168"
+  },
+  {
+   "level": 3,
+   "number": "12E",
+   "title": "Residue class fields of large cardinal",
+   "pdf_page": 176,
+   "printed_page": "168"
+  },
+  {
+   "level": 3,
+   "number": "12F",
+   "title": "Cardinals of residue class rings",
+   "pdf_page": 177,
+   "printed_page": "169"
+  },
+  {
+   "level": 3,
+   "number": "12G",
+   "title": "Nonmeasurable sums of spaces",
+   "pdf_page": 177,
+   "printed_page": "169"
+  },
+  {
+   "level": 3,
+   "number": "12H",
+   "title": "Extremally disconnected P-spaces",
+   "pdf_page": 177,
+   "printed_page": "169"
+  },
+  {
+   "level": 3,
+   "number": "12I",
+   "title": "betaX for discrete X",
+   "pdf_page": 178,
+   "printed_page": "170"
+  },
+  {
+   "level": 1,
+   "number": "13",
+   "title": "Hyper-real residue class fields",
+   "pdf_page": 179,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "ORDER STRUCTURE OF HYPER-REAL FIELDS",
+   "pdf_page": 184,
+   "printed_page": "176"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "ISOMORPHISM OF η₁-FIELDS",
+   "pdf_page": 187,
+   "printed_page": "179"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "DEDEKIND COMPLETION OF η₁-SETS",
+   "pdf_page": 193,
+   "printed_page": "185"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "PROBLEMS",
+   "pdf_page": 197,
+   "printed_page": "189"
+  },
+  {
+   "level": 3,
+   "number": "13A",
+   "title": "Continuity of zeros of polynomials",
+   "pdf_page": 197,
+   "printed_page": "189"
+  },
+  {
+   "level": 3,
+   "number": "13B",
+   "title": "o-sets (eta-zero sets, OCR 'o-SETS')",
+   "pdf_page": 197,
+   "printed_page": "189"
+  },
+  {
+   "level": 3,
+   "number": "13C",
+   "title": "Countable subfields of R",
+   "pdf_page": 198,
+   "printed_page": "190"
+  },
+  {
+   "level": 3,
+   "number": "13D",
+   "title": "Orders on field extensions",
+   "pdf_page": 198,
+   "printed_page": "190"
+  },
+  {
+   "level": 3,
+   "number": "13E",
+   "title": "Simple extensions of Q",
+   "pdf_page": 198,
+   "printed_page": "190"
+  },
+  {
+   "level": 3,
+   "number": "13F",
+   "title": "Transcendental extensions",
+   "pdf_page": 199,
+   "printed_page": "191"
+  },
+  {
+   "level": 3,
+   "number": "13G",
+   "title": "Isomorphism of real-closed fields",
+   "pdf_page": 199,
+   "printed_page": "191"
+  },
+  {
+   "level": 3,
+   "number": "13H",
+   "title": "Lemma 13.7",
+   "pdf_page": 199,
+   "printed_page": "191"
+  },
+  {
+   "level": 3,
+   "number": "13I",
+   "title": "Cofinal well-ordered subsets",
+   "pdf_page": 200,
+   "printed_page": "192"
+  },
+  {
+   "level": 3,
+   "number": "13J",
+   "title": "Cofinality in subsets of S",
+   "pdf_page": 200,
+   "printed_page": "192"
+  },
+  {
+   "level": 3,
+   "number": "13K",
+   "title": "Similarity of eta_1-sets",
+   "pdf_page": 200,
+   "printed_page": "192"
+  },
+  {
+   "level": 3,
+   "number": "13L",
+   "title": "Subsets of eta_1-sets",
+   "pdf_page": 200,
+   "printed_page": "192"
+  },
+  {
+   "level": 3,
+   "number": "13M",
+   "title": "Embedding of R",
+   "pdf_page": 201,
+   "printed_page": "193"
+  },
+  {
+   "level": 3,
+   "number": "13N",
+   "title": "Dedekind-complete sets",
+   "pdf_page": 201,
+   "printed_page": "193"
+  },
+  {
+   "level": 3,
+   "number": "13O",
+   "title": "eta_alpha-sets",
+   "pdf_page": 201,
+   "printed_page": "193"
+  },
+  {
+   "level": 3,
+   "number": "13P",
+   "title": "Ordered P-spaces",
+   "pdf_page": 201,
+   "printed_page": "193"
+  },
+  {
+   "level": 1,
+   "number": "14",
+   "title": "Prime ideals",
+   "pdf_page": 202,
+   "printed_page": "194"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Prime ideals in C/P",
+   "pdf_page": 203,
+   "printed_page": "195"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Prime ideals in C",
+   "pdf_page": 205,
+   "printed_page": "197"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "eta-sets",
+   "pdf_page": 208,
+   "printed_page": "200"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Prime z-ideals",
+   "pdf_page": 213,
+   "printed_page": "205"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 220,
+   "printed_page": "212"
+  },
+  {
+   "level": 3,
+   "number": "14A",
+   "title": "Convex ideals",
+   "pdf_page": 220,
+   "printed_page": "212"
+  },
+  {
+   "level": 3,
+   "number": "14B",
+   "title": "Prime ideals",
+   "pdf_page": 220,
+   "printed_page": "212"
+  },
+  {
+   "level": 3,
+   "number": "14C",
+   "title": "Generators of ideals in C/P",
+   "pdf_page": 220,
+   "printed_page": "212"
+  },
+  {
+   "level": 3,
+   "number": "14D",
+   "title": "Lower ideals in C",
+   "pdf_page": 220,
+   "printed_page": "212"
+  },
+  {
+   "level": 3,
+   "number": "14E",
+   "title": "C(N) and C(Σ)",
+   "pdf_page": 221,
+   "printed_page": "213"
+  },
+  {
+   "level": 3,
+   "number": "14F",
+   "title": "Prime z-filters",
+   "pdf_page": 221,
+   "printed_page": "213"
+  },
+  {
+   "level": 3,
+   "number": "14G",
+   "title": "Prime ideals in C(N*)",
+   "pdf_page": 221,
+   "printed_page": "213"
+  },
+  {
+   "level": 3,
+   "number": "14H",
+   "title": "Prime ideals in C(T)",
+   "pdf_page": 221,
+   "printed_page": "213"
+  },
+  {
+   "level": 3,
+   "number": "14I",
+   "title": "Prime ideals in C(R)",
+   "pdf_page": 222,
+   "printed_page": "214"
+  },
+  {
+   "level": 3,
+   "number": "14J",
+   "title": "C/P as an η1-set",
+   "pdf_page": 222,
+   "printed_page": "214"
+  },
+  {
+   "level": 3,
+   "number": "14K",
+   "title": "Finitely generated ideals contained in M^p",
+   "pdf_page": 222,
+   "printed_page": "214"
+  },
+  {
+   "level": 3,
+   "number": "14L",
+   "title": "Finitely generated ideals contained in a given ideal",
+   "pdf_page": 222,
+   "printed_page": "214"
+  },
+  {
+   "level": 3,
+   "number": "14M",
+   "title": "The space βQ − Q",
+   "pdf_page": 223,
+   "printed_page": "215"
+  },
+  {
+   "level": 3,
+   "number": "14N",
+   "title": "Sequences of points in an F-space",
+   "pdf_page": 223,
+   "printed_page": "215"
+  },
+  {
+   "level": 3,
+   "number": "14O",
+   "title": "Some special F-spaces",
+   "pdf_page": 223,
+   "printed_page": "215"
+  },
+  {
+   "level": 3,
+   "number": "14P",
+   "title": "P-spaces",
+   "pdf_page": 223,
+   "printed_page": "215"
+  },
+  {
+   "level": 3,
+   "number": "14Q",
+   "title": "F-spaces and product spaces",
+   "pdf_page": 223,
+   "printed_page": "215"
+  },
+  {
+   "level": 1,
+   "number": "15",
+   "title": "Uniform spaces",
+   "pdf_page": 224,
+   "printed_page": "216"
+  },
+  {
+   "level": 2,
+   "number": "15.2",
+   "title": "Pseudometrics",
+   "pdf_page": 224,
+   "printed_page": "216"
+  },
+  {
+   "level": 2,
+   "number": "15.3",
+   "title": "Uniform spaces",
+   "pdf_page": 225,
+   "printed_page": "217"
+  },
+  {
+   "level": 2,
+   "number": "15.4",
+   "title": "Uniform topology",
+   "pdf_page": 226,
+   "printed_page": "218"
+  },
+  {
+   "level": 2,
+   "number": "15.5",
+   "title": "Admissible uniform structures; U(X) and U*(X)",
+   "pdf_page": 227,
+   "printed_page": "219"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Complete spaces",
+   "pdf_page": 228,
+   "printed_page": "220"
+  },
+  {
+   "level": 2,
+   "number": "15.7",
+   "title": "Cauchy z-filters",
+   "pdf_page": 228,
+   "printed_page": "220"
+  },
+  {
+   "level": 2,
+   "number": "15.8",
+   "title": "Subspaces; completion",
+   "pdf_page": 229,
+   "printed_page": "221"
+  },
+  {
+   "level": 2,
+   "number": "15.10",
+   "title": "Uniform continuity; uniqueness of completion",
+   "pdf_page": 232,
+   "printed_page": "224"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "BX and vX as completions",
+   "pdf_page": 233,
+   "printed_page": "225"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Compact and realcompact completions",
+   "pdf_page": 234,
+   "printed_page": "226"
+  },
+  {
+   "level": 3,
+   "number": "15.24",
+   "title": "Metric spaces",
+   "pdf_page": 240,
+   "printed_page": "232"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 240,
+   "printed_page": "232"
+  },
+  {
+   "level": 3,
+   "number": "15A",
+   "title": "Admissible uniform structures on R",
+   "pdf_page": 240,
+   "printed_page": "232"
+  },
+  {
+   "level": 3,
+   "number": "15B",
+   "title": "z-filters on a subspace",
+   "pdf_page": 241,
+   "printed_page": "233"
+  },
+  {
+   "level": 3,
+   "number": "15C",
+   "title": "Closed subspace; complete subspace",
+   "pdf_page": 241,
+   "printed_page": "233"
+  },
+  {
+   "level": 3,
+   "number": "15D",
+   "title": "Bounded pseudometrics",
+   "pdf_page": 241,
+   "printed_page": "233"
+  },
+  {
+   "level": 3,
+   "number": "15E",
+   "title": "Total boundedness of (X; U*)",
+   "pdf_page": 242,
+   "printed_page": "234"
+  },
+  {
+   "level": 3,
+   "number": "15F",
+   "title": "Metric uniform structure",
+   "pdf_page": 242,
+   "printed_page": "234"
+  },
+  {
+   "level": 3,
+   "number": "15G",
+   "title": "Continuity of pseudometrics; the universal structure",
+   "pdf_page": 242,
+   "printed_page": "234"
+  },
+  {
+   "level": 3,
+   "number": "15H",
+   "title": "A compact space admits a unique uniform structure",
+   "pdf_page": 242,
+   "printed_page": "234"
+  },
+  {
+   "level": 3,
+   "number": "15I",
+   "title": "Generators for a precompact structure",
+   "pdf_page": 243,
+   "printed_page": "235"
+  },
+  {
+   "level": 3,
+   "number": "15J",
+   "title": "Admissible precompact structures",
+   "pdf_page": 243,
+   "printed_page": "235"
+  },
+  {
+   "level": 3,
+   "number": "15K",
+   "title": "Minimal admissible structures",
+   "pdf_page": 243,
+   "printed_page": "235"
+  },
+  {
+   "level": 3,
+   "number": "15L",
+   "title": "The space Y",
+   "pdf_page": 244,
+   "printed_page": "236"
+  },
+  {
+   "level": 3,
+   "number": "15M",
+   "title": "The product of uniform spaces",
+   "pdf_page": 244,
+   "printed_page": "236"
+  },
+  {
+   "level": 3,
+   "number": "15N",
+   "title": "Uniform continuity of pseudometrics",
+   "pdf_page": 245,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "15O",
+   "title": "Uniform structures that agree on a dense subspace",
+   "pdf_page": 245,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "15P",
+   "title": "The uniform structures U and U*",
+   "pdf_page": 245,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "15Q",
+   "title": "Pseudocompact spaces",
+   "pdf_page": 245,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "15R",
+   "title": "Spaces with unique uniform structure",
+   "pdf_page": 246,
+   "printed_page": "238"
+  },
+  {
+   "level": 3,
+   "number": "15S",
+   "title": "Topological properties of the completion",
+   "pdf_page": 246,
+   "printed_page": "238"
+  },
+  {
+   "level": 3,
+   "number": "15T",
+   "title": "Real z-ultrafilters",
+   "pdf_page": 246,
+   "printed_page": "238"
+  },
+  {
+   "level": 3,
+   "number": "15U",
+   "title": "Complete structures containing U",
+   "pdf_page": 247,
+   "printed_page": "239"
+  },
+  {
+   "level": 3,
+   "number": "15V",
+   "title": "The pseudometric d",
+   "pdf_page": 247,
+   "printed_page": "239"
+  },
+  {
+   "level": 3,
+   "number": "15W",
+   "title": "C-embedding of d-discrete sets",
+   "pdf_page": 247,
+   "printed_page": "239"
+  },
+  {
+   "level": 1,
+   "number": "16",
+   "title": "Dimension",
+   "pdf_page": 248,
+   "printed_page": "240"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The Stone-Weierstrass theorem",
+   "pdf_page": 249,
+   "printed_page": "241"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Dimension of a completely regular space",
+   "pdf_page": 251,
+   "printed_page": "243"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Zero-dimensional spaces",
+   "pdf_page": 254,
+   "printed_page": "246"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "The Euclidean spaces R^n",
+   "pdf_page": 257,
+   "printed_page": "249"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Envelopment",
+   "pdf_page": 261,
+   "printed_page": "253"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Analytic dimension of C*(X)",
+   "pdf_page": 264,
+   "printed_page": "256"
+  },
+  {
+   "level": 2,
+   "number": "16.34",
+   "title": "Analytic dimension",
+   "pdf_page": 267,
+   "printed_page": "259"
+  },
+  {
+   "level": 2,
+   "number": "16.36",
+   "title": "Remarks",
+   "pdf_page": 268,
+   "printed_page": "260"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 269,
+   "printed_page": "261"
+  },
+  {
+   "level": 3,
+   "number": "16A",
+   "title": "Closure of an algebraic subring",
+   "pdf_page": 269,
+   "printed_page": "261"
+  },
+  {
+   "level": 3,
+   "number": "16B",
+   "title": "Polynomials over an analytic subring",
+   "pdf_page": 269,
+   "printed_page": "261"
+  },
+  {
+   "level": 3,
+   "number": "16C",
+   "title": "Subrings of C*(R)",
+   "pdf_page": 269,
+   "printed_page": "261"
+  },
+  {
+   "level": 3,
+   "number": "16D",
+   "title": "Zero-dimensional compactification",
+   "pdf_page": 269,
+   "printed_page": "261"
+  },
+  {
+   "level": 3,
+   "number": "16E",
+   "title": "Closed subrings of C*",
+   "pdf_page": 270,
+   "printed_page": "262"
+  },
+  {
+   "level": 3,
+   "number": "16F",
+   "title": "Dimension of R",
+   "pdf_page": 270,
+   "printed_page": "262"
+  },
+  {
+   "level": 3,
+   "number": "16G",
+   "title": "An analytic base for all of C*",
+   "pdf_page": 270,
+   "printed_page": "262"
+  },
+  {
+   "level": 3,
+   "number": "16H",
+   "title": "The long line",
+   "pdf_page": 270,
+   "printed_page": "262"
+  },
+  {
+   "level": 3,
+   "number": "16I",
+   "title": "The subspace theorem",
+   "pdf_page": 271,
+   "printed_page": "263"
+  },
+  {
+   "level": 3,
+   "number": "16J",
+   "title": "The product theorem",
+   "pdf_page": 271,
+   "printed_page": "263"
+  },
+  {
+   "level": 3,
+   "number": "16K",
+   "title": "Components not separated by a partition",
+   "pdf_page": 271,
+   "printed_page": "263"
+  },
+  {
+   "level": 3,
+   "number": "16L",
+   "title": "Totally disconnected space of positive dimension",
+   "pdf_page": 271,
+   "printed_page": "263"
+  },
+  {
+   "level": 3,
+   "number": "16M",
+   "title": "The zero-dimensional space and its one-dimensional subspace",
+   "pdf_page": 272,
+   "printed_page": "264"
+  },
+  {
+   "level": 3,
+   "number": "16N",
+   "title": "Normality",
+   "pdf_page": 272,
+   "printed_page": "264"
+  },
+  {
+   "level": 3,
+   "number": "16O",
+   "title": "Basically disconnected spaces",
+   "pdf_page": 273,
+   "printed_page": "265"
+  },
+  {
+   "level": 3,
+   "number": "16P",
+   "title": "Bases of open-and-closed sets",
+   "pdf_page": 273,
+   "printed_page": "265"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Notes",
+   "pdf_page": 274,
+   "printed_page": "266"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Chapter 1 notes",
+   "pdf_page": 274,
+   "printed_page": "266"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Chapter 2 notes",
+   "pdf_page": 275,
+   "printed_page": "267"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Chapter 3 notes",
+   "pdf_page": 275,
+   "printed_page": "267"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Chapter 4 notes",
+   "pdf_page": 276,
+   "printed_page": "268"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Chapter 5 notes",
+   "pdf_page": 277,
+   "printed_page": "269"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Chapter 6 notes",
+   "pdf_page": 277,
+   "printed_page": "269"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Chapter 7 notes",
+   "pdf_page": 278,
+   "printed_page": "270"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Chapter 8 notes",
+   "pdf_page": 279,
+   "printed_page": "271"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "Chapter 9 notes",
+   "pdf_page": 280,
+   "printed_page": "272"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Isomorphism implies homeomorphism",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Pseudocompact spaces",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "P-points and nonhomogeneity",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 1,
+   "number": "10",
+   "title": "Chapter 10",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Duality",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Stone's theorem",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 1,
+   "number": "11",
+   "title": "Chapter 11",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Embedding in a product",
+   "pdf_page": 281,
+   "printed_page": "273"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Axiom of choice",
+   "pdf_page": 282,
+   "printed_page": "274"
+  },
+  {
+   "level": 1,
+   "number": "12",
+   "title": "Chapter 12",
+   "pdf_page": 282,
+   "printed_page": "274"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Realcompact discrete spaces",
+   "pdf_page": 282,
+   "printed_page": "274"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Measurable and inaccessible cardinals",
+   "pdf_page": 282,
+   "printed_page": "274"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Residue class fields",
+   "pdf_page": 282,
+   "printed_page": "274"
+  },
+  {
+   "level": 1,
+   "number": "13",
+   "title": "Chapter 13",
+   "pdf_page": 282,
+   "printed_page": "274"
+  },
+  {
+   "level": 1,
+   "number": "14",
+   "title": "Chapter 14",
+   "pdf_page": 283,
+   "printed_page": "275"
+  },
+  {
+   "level": 1,
+   "number": "15",
+   "title": "Chapter 15",
+   "pdf_page": 283,
+   "printed_page": "275"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Base for a uniform structure",
+   "pdf_page": 284,
+   "printed_page": "276"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Completion theorem",
+   "pdf_page": 284,
+   "printed_page": "276"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Shirota's theorem",
+   "pdf_page": 284,
+   "printed_page": "276"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Problems",
+   "pdf_page": 284,
+   "printed_page": "276"
+  },
+  {
+   "level": 1,
+   "number": "16",
+   "title": "Chapter 16",
+   "pdf_page": 284,
+   "printed_page": "276"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dimension theory",
+   "pdf_page": 284,
+   "printed_page": "276"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Stone-Weierstrass theorem",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dimension of BX",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Katétov's theorem",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dimension-raising mappings",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Miscellaneous problems",
+   "pdf_page": 285,
+   "printed_page": "277"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 286,
+   "printed_page": "278"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "List of symbols",
+   "pdf_page": 293,
+   "printed_page": "285"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 295,
+   "printed_page": "287"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Index",
+   "pdf_page": 307,
+   "printed_page": "299"
+  }
+ ]
+}

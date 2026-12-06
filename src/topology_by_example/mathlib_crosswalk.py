@@ -30,6 +30,7 @@ from typing import Any, Iterable
 import yaml
 
 from . import REPO_ROOT
+from .yaml_load import safe_load_yaml
 
 MATHLIB_CROSSWALK = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib"
 LEAN_DIR = REPO_ROOT / "lean"
@@ -405,7 +406,7 @@ def _read(path: Path, cw: MathlibCrosswalk) -> Any:
         cw.problems.append(f"{path.name}: missing")
         return None
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8"))
+        return safe_load_yaml(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         cw.problems.append(f"{path.name}: invalid YAML: {exc}")
         return None
@@ -672,7 +673,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+{imports}
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -761,10 +762,25 @@ def _all_decls(cw: MathlibCrosswalk) -> dict[str, Decl]:
 
 def render_lean(cw: MathlibCrosswalk) -> str:
     """The Lean check file for a (valid) crosswalk. Deterministic."""
-    lines = _HEADER.format(generator=GENERATOR, commit=cw.snapshot.get("commit", "?")).splitlines()
+    decls = _all_decls(cw)
+    extra_mods = sorted(
+        {d.module for d in decls.values() if d.module.startswith("Mathlib.")}
+        | {
+            r.module
+            for s in cw.spaces.values()
+            for r in s.realisations
+            if r.library == "Mathlib" and r.module and r.module.startswith("Mathlib.")
+        }
+    )
+    import_lines = ["public import TopologyByExample.Prelude", *(f"public import {m}" for m in extra_mods)]
+    lines = _HEADER.format(
+        imports="\n".join(dict.fromkeys(import_lines)),
+        generator=GENERATOR,
+        commit=cw.snapshot.get("commit", "?"),
+    ).splitlines()
 
     lines += ["", "/-! ## Declarations: existence, kind and module -/", ""]
-    for name, d in sorted(_all_decls(cw).items()):
+    for name, d in sorted(decls.items()):
         lines.append(f'assert_decl {name} "{d.kind}" {d.module}')
 
     lines += ["", "/-! ## Properties: each expression is a `Prop` about `X` -/", ""]

@@ -22,8 +22,10 @@ The slice algorithm (``decide``), the slice check, the status roll-up and the CL
 
 from __future__ import annotations
 
+import heapq
 import re
-from dataclasses import dataclass, field
+from copy import deepcopy
+from dataclasses import dataclass, field, fields
 from functools import cached_property
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -31,6 +33,7 @@ from typing import Any, Iterable, Mapping, Sequence
 import yaml
 
 from . import REPO_ROOT, SOURCES_DIR
+from .yaml_load import safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -138,7 +141,7 @@ THEOREM_KEYS = frozenset(
      "cross_ids", "sources", "references", "spaces"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
-SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
+SLICE_KEYS = frozenset({"name", "properties", "ambient", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
                         "order", "references", "chains", "conditional_spaces", "conditional", "combine", "sparse"})
 #: How a study's witnesses combine its basic examples (a slice's ``combine``, default ``sum``): the
 #: operator id of the nodes of its witness expressions. Every property of a ``sum`` study holds of a
@@ -758,6 +761,8 @@ class Slice:
     combine: str = "sum"
     #: A generated candidate/witness certificate, without any closure assumption.
     sparse: Any = None
+    #: Ambient hypotheses assumed to hold for every space classified by this slice.
+    ambient: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -905,6 +910,17 @@ class Content:
     def _rows(self) -> dict:
         return {}
 
+    def scratch_copy(self) -> Content:
+        """An independent deep copy of the recorded content, with empty memo caches.
+
+        Every initialisable field is deep-copied; the caches derived from them (``_rows``,
+        ``_induced`` and ``_derived_case_cache``) start empty on the copy and are recomputed on
+        demand. Edits to either content are isolated from the other. This is much cheaper than
+        ``deepcopy`` of a content whose rows have been computed.
+        """
+        recorded = {f.name: getattr(self, f.name) for f in fields(self) if f.init}
+        return type(self)(**deepcopy(recorded))
+
 
 # ---------------------------------------------------------------------------
 # Loading
@@ -922,7 +938,7 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     if end < 0:
         raise _Bad("front matter is not closed by a '---' line")
     try:
-        meta = yaml.safe_load(text[4:end]) or {}
+        meta = safe_load_yaml(text[4:end]) or {}
     except yaml.YAMLError as exc:
         raise _Bad(f"front matter is not valid YAML: {exc}") from None
     if not isinstance(meta, dict):
@@ -1270,6 +1286,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
 
     def sl(sid, meta, body, path):
         _check_keys(meta, SLICE_KEYS)
+        ambient = _str_list(meta, "ambient")
         sparse = None
         if "sparse" in meta:
             from .sparse_studies import load_sparse
@@ -1277,9 +1294,11 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if dense_fields & set(meta):
                 raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
             try:
-                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"))
+                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient)
             except ValueError as exc:
                 raise _Bad(str(exc)) from exc
+        elif ambient:
+            raise _Bad("'ambient' hypotheses are currently supported only on sparse studies")
         lean = meta.get("lean")
         if lean is not None:
             from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS
@@ -1336,7 +1355,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
                               _str(meta, "top_space", required=sparse is None), body, path, lean, _references(meta), lean_name, in_progress,
                               order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"),
-                              tuple(conditional), combine, sparse)
+                              tuple(conditional), combine, sparse, ambient)
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -1618,7 +1637,7 @@ def _load_conditions(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{CONDITIONS_FILE}: not valid YAML: {exc}")
         return
@@ -1664,7 +1683,7 @@ def _load_property_order(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{PROPERTY_ORDER_FILE}: not valid YAML: {exc}")
         return
@@ -1700,7 +1719,7 @@ def _load_property_groups(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{PROPERTY_GROUPS_FILE}: not valid YAML: {exc}")
         return
@@ -1757,7 +1776,7 @@ def _load_space_groups(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{SPACE_GROUPS_FILE}: not valid YAML: {exc}")
         return
@@ -1808,7 +1827,7 @@ def _load_consistency(c: Content) -> None:
     if not path.is_file():
         return
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         c.problems.append(f"{CONSISTENCY_FILE}: not valid YAML: {exc}")
         return
@@ -2061,7 +2080,7 @@ class Row:
 
 
 def weakest(statuses: Iterable[str]) -> str:
-    return min(statuses, key=lambda s: STATUS_RANK[s], default="lean")
+    return min(statuses, key=STATUS_RANK.__getitem__, default="lean")
 
 
 GroundClause = tuple[str, str, tuple[tuple[str, str, bool], ...]]  # (theorem id, status, literals)
@@ -2120,16 +2139,36 @@ def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[Gro
     fewest premises about ``secondary`` properties, then fewest premises, then premises earliest in ``order`` (the canonical order of
     properties, most basic first; properties it does not list come after, all alike), then the
     theorem id. The facts are kept as given."""
-    known, problems = _unit_propagate(facts, clauses)
-    best = _preferred_derivations(facts, clauses, known, frozenset(secondary), tuple(order), frozenset(deferred))
+    occurs = _occurrences(clauses)
+    known, problems = _unit_propagate(facts, clauses, occurs)
+    best = _preferred_derivations(facts, clauses, known, frozenset(secondary), tuple(order), frozenset(deferred),
+                                  occurs)
     return {k: best.get(k, d) for k, d in known.items()}, problems
+
+
+def _occurrences(clauses: Sequence[GroundClause]) -> dict[tuple[str, str], list[tuple[int, bool]]]:
+    """Where each (subject, property) occurs: (clause index, value of the literal), in clause order
+    (a clause that repeats a literal is listed once per occurrence)."""
+    occurs: dict[tuple[str, str], list[tuple[int, bool]]] = {}
+    get = occurs.get
+    for j, (_, _, lits) in enumerate(clauses):
+        for s, p, v in lits:
+            k = (s, p)
+            at = get(k)
+            if at is None:
+                occurs[k] = [(j, v)]
+            else:
+                at.append((j, v))
+    return occurs
 
 
 def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
                            target: Mapping[tuple[str, str], Derivation],
                            secondary: frozenset[str],
                            order: tuple[str, ...] = (),
-                           deferred: frozenset[str] = frozenset()) -> dict[tuple[str, str], Derivation]:
+                           deferred: frozenset[str] = frozenset(),
+                           occurs: Mapping[tuple[str, str], Sequence[tuple[int, bool]]] | None = None,
+                           ) -> dict[tuple[str, str], Derivation]:
     """A preferred derivation of each value of ``target`` (the result of unit propagation).
 
     The statuses are taken from best to worst. At each status, propagation uses only the facts and
@@ -2142,7 +2181,16 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     that can assign a value it takes the least by (whether the theorem is ``deferred``, premises
     about secondary properties, premises, the premises' properties ranked by ``order`` and sorted,
     theorem id, premises). Only values of ``target`` are assigned, so a
-    contradictory set of clauses cannot lead elsewhere."""
+    contradictory set of clauses cannot lead elsewhere.
+
+    (Equivalently: at each status, rounds that each scan every usable clause for the steps it
+    allows and assign the shallowest. A clause allows a step only while every value it mentions but
+    one is assigned, contrary to it, at a good enough status; ``occurs``
+    (:func:`_occurrences` of ``clauses``) keeps count of that, so that a round looks only at the
+    clauses whose values have just been assigned. The steps, and so the choices, are those of the
+    full scans; values are assigned in the order a scan would first meet them.)"""
+    if occurs is None:
+        occurs = _occurrences(clauses)
     position = {p: i for i, p in enumerate(order)}
 
     def rank(p: str) -> int:
@@ -2159,79 +2207,148 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             continue
         # phase 0 uses only the content's own theorems; phase 1 adds the deferred clauses, so a
         # value is derived by a deferred clause only where nothing else derives it at this status
-        usable = [cl for cl in clauses if cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= STATUS_RANK[level]
-                  and (phase or cl[0] not in deferred)]
+        threshold = STATUS_RANK[level]
+        usable = [cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold and (phase or cl[0] not in deferred)
+                  for cl in clauses]
+        # per clause: its literals without a value, and whether it is blocked (a literal true, or
+        # one with a value below this status)
+        unknown = [len(cl[2]) for cl in clauses]
+        blocked = [not u for u in usable]
+        for k, d in known.items():
+            low = STATUS_RANK.get(d.status, -1) < threshold
+            for j, v in occurs.get(k, ()):
+                if not blocked[j]:
+                    if low or d.value == v:
+                        blocked[j] = True
+                    else:
+                        unknown[j] -= 1
+        # for each value some step can assign: the least (key, clause index) with its derivation,
+        # and the first clause giving such a step
+        best: dict[tuple[str, str], tuple[tuple, int, Derivation]] = {}
+        first: dict[tuple[str, str], int] = {}
+
+        def consider(j: int) -> None:
+            """Clause ``j`` has one literal without a value and is not blocked: record its step."""
+            tid, status, lits = clauses[j]
+            for s, p, v in lits:
+                if (s, p) not in known:
+                    break
+            t = target.get((s, p))
+            if t is None or t.value != v:
+                return
+            k = (s, p)
+            if k not in first or j < first[k]:
+                first[k] = j
+            premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
+            dp = 1 + max((depth[(a, b)] for a, b, _ in premises), default=0)
+            old = best.get(k)
+            if old is not None and dp > old[0][0]:
+                return  # a shallower step is known: this key is greater
+            key = (dp, tid in deferred, sum(b in secondary for _, b, _ in premises), len(premises),
+                   tuple(sorted(rank(b) for _, b, _ in premises)), tid, premises)
+            if old is None or key < old[0] or (key == old[0] and j < old[1]):
+                st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
+                best[k] = (key, j, Derivation(v, st, tid, premises))
+
+        for j, u in enumerate(unknown):
+            if u == 1 and not blocked[j]:
+                consider(j)
         while True:
             if len(known) == len(target):
                 return known
-            candidates: dict[tuple[str, str], tuple] = {}
-            for tid, status, lits in usable:
-                open_lits = []
-                for s, p, v in lits:
-                    d = known.get((s, p))
-                    if d is None:
-                        open_lits.append((s, p, v))
-                        if len(open_lits) > 1:
-                            break
-                    elif d.value == v:
-                        break
-                    elif STATUS_RANK.get(d.status, -1) < STATUS_RANK[level]:
-                        break  # a premise below this level: not usable yet
-                else:
-                    if len(open_lits) != 1:
-                        continue
-                    s, p, v = open_lits[0]
-                    t = target.get((s, p))
-                    if t is None or t.value != v:
-                        continue
-                    premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
-                    dp = 1 + max((depth[(a, b)] for a, b, _ in premises), default=0)
-                    key = (dp, tid in deferred, sum(b in secondary for _, b, _ in premises), len(premises),
-                           tuple(sorted(rank(b) for _, b, _ in premises)), tid, premises)
-                    st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
-                    if (s, p) not in candidates or key < candidates[(s, p)][0]:
-                        candidates[(s, p)] = (key, Derivation(v, st, tid, premises))
-            if not candidates:
+            if not best:
                 break
-            least = min(key[0] for key, _ in candidates.values())
-            for k, (key, d) in candidates.items():
-                if key[0] == least:
-                    known[k] = d
-                    depth[k] = least
+            least = min(key[0] for key, _, _ in best.values())
+            # in the order a scan of the clauses would first meet each value
+            chosen = sorted((first[k], k) for k, (key, _, _) in best.items() if key[0] == least)
+            ready: list[int] = []
+            for _, k in chosen:
+                _, _, d = best.pop(k)
+                del first[k]
+                known[k] = d
+                depth[k] = least
+                low = STATUS_RANK.get(d.status, -1) < threshold
+                for j, v in occurs.get(k, ()):
+                    if not blocked[j]:
+                        if low or d.value == v:
+                            blocked[j] = True
+                        else:
+                            unknown[j] -= 1
+                            if unknown[j] == 1:
+                                ready.append(j)
+            for j in ready:
+                if not blocked[j] and unknown[j] == 1:
+                    consider(j)
     return known
 
 
-def _unit_propagate(facts: Mapping[tuple[str, str], Derivation],
-                    clauses: Sequence[GroundClause]) -> tuple[dict, list[str]]:
-    """Plain unit propagation in clause order: the derived values and the violated clauses."""
+def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
+                    occurs: Mapping[tuple[str, str], Sequence[tuple[int, bool]]] | None = None,
+                    ) -> tuple[dict, list[str]]:
+    """Plain unit propagation in clause order: the derived values and the violated clauses.
+
+    This is the result of sweeping the clauses in order, each assignment visible to the clauses
+    after it, until a sweep assigns nothing. Only a clause with at most one literal without a value
+    and none true can assign a value or be violated, and a clause's state changes only when one of
+    its values is assigned; so only such clauses are visited, at the point the sweeps would reach
+    them next (``occurs``, :func:`_occurrences` of ``clauses``, keeps the counts). The other visits
+    would do nothing."""
+    if occurs is None:
+        occurs = _occurrences(clauses)
     known: dict[tuple[str, str], Derivation] = dict(facts)
     problems: list[str] = []
-    changed = True
-    while changed:
-        changed = False
-        for tid, status, lits in clauses:
-            open_lits = []
-            satisfied = False
-            for s, p, v in lits:
-                d = known.get((s, p))
+    unknown = [len(cl[2]) for cl in clauses]  # per clause: literals without a value
+    satisfied = [False] * len(clauses)
+    for k, d in known.items():
+        for j, v in occurs.get(k, ()):
+            if d.value == v:
+                satisfied[j] = True
+            else:
+                unknown[j] -= 1
+    # this sweep's clauses still to visit (a heap of clause indices) and those of the next sweep
+    pending = [j for j, u in enumerate(unknown) if u <= 1 and not satisfied[j]]
+    queued = set(pending)
+    later: set[int] = set()
+    while pending:
+        while pending:
+            j = heapq.heappop(pending)
+            tid, status, lits = clauses[j]
+            open_lit = None
+            n_open = 0
+            for lit in lits:
+                d = known.get((lit[0], lit[1]))
                 if d is None:
-                    open_lits.append((s, p, v))
-                elif d.value == v:
-                    satisfied = True
+                    n_open += 1
+                    open_lit = lit
+                elif d.value == lit[2]:
                     break
-            if satisfied:
-                continue
-            premises = tuple((s, p, not v) for s, p, v in lits if (s, p, v) not in open_lits)
-            if not open_lits:
-                msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
-                if msg not in problems:
-                    problems.append(msg)
-                continue
-            if len(open_lits) == 1:
-                s, p, v = open_lits[0]
-                st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
-                known[(s, p)] = Derivation(v, st, tid, premises)
-                changed = True
+            else:
+                if n_open == 0:
+                    premises = tuple((s, p, not v) for s, p, v in lits)
+                    msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
+                    if msg not in problems:
+                        problems.append(msg)
+                elif n_open == 1:
+                    s, p, v = open_lit
+                    premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
+                    st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
+                    known[(s, p)] = Derivation(v, st, tid, premises)
+                    for q, w in occurs[(s, p)]:
+                        if satisfied[q]:
+                            continue
+                        if w == v:
+                            satisfied[q] = True
+                            continue
+                        unknown[q] -= 1
+                        if unknown[q] <= 1:
+                            if q <= j:
+                                later.add(q)
+                            elif q not in queued:
+                                queued.add(q)
+                                heapq.heappush(pending, q)
+        pending = sorted(later)
+        queued = set(pending)
+        later = set()
     return known, problems
 
 
@@ -2312,11 +2429,24 @@ def established_conditions(c: Content, subject: str, _stack: tuple[str, ...] = (
 
 def _implication_ground(theorems: Iterable[Theorem], subject: str, c: Content | None = None) -> list[GroundClause]:
     out = []
+    established: dict[str, str] | None = None  # the subject's conditions, computed when first needed
     for t in theorems:
-        cs = _conditions_status(c, t, {None: subject})
-        if cs is None:
-            continue
-        out.append((t.id, weakest([t.status, cs]), tuple((subject, p, v) for p, v in t.implication_clause())))
+        # as _conditions_status(c, t, {None: subject}), with the subject's conditions computed once
+        statuses = []
+        for role, cid in t.conditions:
+            if role is not None or c is None:
+                break
+            if established is None:
+                established = established_conditions(c, subject)
+            st = established.get(cid)
+            if st is None:
+                break
+            statuses.append(st)
+        else:
+            # weakest([t.status, "lean"]) is t.status (a valid status; weakest raises otherwise)
+            status = (t.status if not statuses and t.status in STATUS_RANK
+                      else weakest([t.status, weakest(statuses)]))
+            out.append((t.id, status, tuple([(subject, p, v) for p, v in t.implication_clause()])))
     return out
 
 
@@ -2324,8 +2454,25 @@ def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[st
                      c: Content | None = None) -> list[GroundClause]:
     out = []
     roles = {"result": result, **{f"arg{i}": a for i, a in enumerate(args, start=1)}}
+    established: dict[str, dict[str, str]] = {}  # each subject's conditions, computed once
+
+    def conditions_status(t: Theorem) -> str | None:
+        """:func:`_conditions_status` of ``t`` for ``roles``."""
+        statuses = []
+        for role, cid in t.conditions:
+            subj = roles.get(role)
+            if c is None or subj is None:
+                return None
+            if subj not in established:
+                established[subj] = established_conditions(c, subj)
+            st = established[subj].get(cid)
+            if st is None:
+                return None
+            statuses.append(st)
+        return weakest(statuses)
+
     for t in theorems:
-        cs = _conditions_status(c, t, roles)
+        cs = conditions_status(t)
         for cl in t.clauses:
             if not t.clause_conditions(cl):
                 status = t.status  # this clause holds with no side condition (``forward_lean``)
@@ -2666,7 +2813,7 @@ def load_references() -> References:
     from .sources import load_source
 
     books = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
-    index = yaml.safe_load((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    index = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     return References(
         book_properties={b: {p.id for p in s.properties} for b, s in books.items()},
         book_spaces={b: {sp.number for sp in s.spaces} for b, s in books.items()},
@@ -3075,10 +3222,18 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     # slices
     for slid, s in c.slices.items():
         where = rel(s.path)
+        for pid in s.ambient:
+            if pid not in c.properties:
+                problems.append(f"{where}: unknown ambient property {pid!r}")
+        if len(set(s.ambient)) != len(s.ambient):
+            problems.append(f"{where}: repeated ambient property")
+        overlap = set(s.ambient) & set(s.properties)
+        if overlap:
+            problems.append(f"{where}: ambient property also listed in properties: {', '.join(sorted(overlap))}")
         for pid in s.properties:
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
-            elif not c.properties[pid].main:
+            elif not c.properties[pid].main and not s.ambient:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")

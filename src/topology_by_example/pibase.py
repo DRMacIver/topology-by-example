@@ -29,6 +29,8 @@ from typing import Any, Iterable, Mapping
 
 import yaml
 
+from .yaml_load import safe_load_yaml
+
 PROPERTIES_FILE = "properties.yaml"
 SPACES_FILE = "spaces.yaml"
 THEOREMS_FILE = "theorems.yaml"
@@ -381,7 +383,7 @@ def _load_yaml(path: Path, pb: PiBase) -> Any:
         pb.problems.append(f"{path.name}: missing")
         return None
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8"))
+        return safe_load_yaml(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         pb.problems.append(f"{path.name}: invalid YAML: {exc}")
         return None

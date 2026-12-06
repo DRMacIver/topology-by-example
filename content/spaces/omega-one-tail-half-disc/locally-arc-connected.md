@@ -1,0 +1,8 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.OmegaOneTailHalfDisc.locallyArcConnectedSpace
+---
+## Proof
+
+The half-disc topology $X$ is T₀, nontrivial, arc connected, locally arc connected, and not completely normal. Around any point $\iota_1(x)$, images under the open embedding $\iota_1$ of open arc-connected neighbourhoods in $X$ give arbitrarily small open arc-connected neighbourhoods. Around any $\iota_2(\alpha)$, the smallest open neighbourhood $R_\alpha$ is arc connected by the same arc constructions through $\iota_1(X)$ that show $Y$ is [arc connected](arc-connected.md), as every constructed arc stays inside $\iota_1(X) \cup \{\iota_2(\beta_1), \iota_2(\beta_2)\} \subseteq R_\alpha$. $\blacksquare$

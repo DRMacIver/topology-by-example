@@ -24,7 +24,8 @@ from topology_by_example.content_lean import (
     SLICE_GENERATED,
     SLICE_GENERATED_MODULE,
     render,
-    render_slices,
+    render_content_files,
+    render_slice_files,
     slice_module_path,
 )
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
@@ -55,6 +56,12 @@ def refs():
 @pytest.fixture(scope="module")
 def cells(content, refs):
     return grid(content, refs, book_claims())
+
+
+@pytest.fixture(scope="module")
+def slice_files(content):
+    """The rendered slice check and its conditional modules (rendering is slow; do it once)."""
+    return render_slice_files(content)
 
 
 def test_families_and_their_members(content):
@@ -104,7 +111,7 @@ def test_families_and_their_members(content):
      'cocountable-reals': ['cardinality-c'],
      'cofinite-reals': ['cardinality-c'],
      'excluded-point-uncountable': ['cardinality-c'],
-     'fort-uncountable': ['cardinality-c'],
+     'fort-uncountable': ['cardinality-c', 'eberlein-compact', 'hereditarily-paracompact'],
      'particular-point-countable': ['has-closed-point'],
      'particular-point-uncountable': ['cardinality-c', 'has-closed-point'],
      'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c',
@@ -146,22 +153,25 @@ def test_families_and_their_members(content):
         # Failure of countable paracompactness refutes fully T4, hence discreteness
         # and Alexandrovness, already under the same family hypothesis.
         "line-power-set-many-origins": ["almost-discrete",
-             "cardinality-at-most-2-to-c", "cardinality-c", "cardinality-less-than-c",
-             "countable"],
-        "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
-                                           "cardinality-less-than-c"],
+             "cardinality-at-most-2-to-c", "cardinality-at-most-c", "cardinality-c",
+             "cardinality-less-than-c", "countable"],
+        "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-at-most-c",
+                                           "cardinality-c", "cardinality-less-than-c",
+                                           "contains-beta-nat"],
      'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',
-                                'has-dispersion-point', 'kc-space', 'sequentially-discrete',
-                                't1', 'totally-disconnected', 'totally-path-disconnected',
-                                'unique-sequential-limits'],
+                                'has-dispersion-point', 'has-nontrivial-convergent-sequence',
+                                'sequentially-discrete',
+                                't1', 'totally-disconnected', 'totally-path-disconnected'],
      'closed-ray-omega-one': [
          'realcompact',
          'arc-connected',
          'cardinality-at-most-2-to-c',
          'complete-linearly-orderable',
          'completely-metrizable',
+         'corson-compact',
          'discrete',
-         'finite-cantor-bendixson-rank',
+         'dyadic',
+         'eberlein-compact',
          'fully-normal',
          'functionally-hausdorff',
          'kc-space',
@@ -170,7 +180,6 @@ def test_families_and_their_members(content):
          'metrizable',
          'perfectly-normal',
          'r0',
-         'scattered',
          'sequentially-discrete',
          'submetrizable',
          'subsingleton',
@@ -182,74 +191,92 @@ def test_families_and_their_members(content):
          'unique-sequential-limits',
          'urysohn',
      ],
-     'fortissimo-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'fortissimo-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c'],
      'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
-     'cocountable-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
-     'cofinite-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
-     'excluded-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
-     'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'countable', 'countable-chain-condition', 'separable'],
+     'cocountable-reals': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat'],
+     'cofinite-reals': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat'],
+     'excluded-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'complete-linearly-orderable', 'corson-compact', 'countable', 'countable-chain-condition', 'countable-tightness', 'eberlein-compact', 'frechet-urysohn', 'hereditarily-lindelof', 'hereditarily-paracompact', 'hereditarily-separable', 'linearly-orderable', 'radial', 'separable', 'sequential', 'weight-at-most-c'],
      'particular-point-countable': ['has-closed-point'],
-     'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'has-closed-point'],
-     'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c'],
+     'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat', 'has-closed-point'],
+     'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c', 'realcompact'],
      'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
+                                  'cardinality-at-most-c',
                                   'cardinality-c',
-                                  'cardinality-less-than-c'],
-     'discrete-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
-     'indiscrete-naturals': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+                                  'cardinality-less-than-c',
+                                  'realcompact',
+                                  'weight-at-most-c'],
+     'discrete-reals': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'cardinality-c', 'cardinality-less-than-c', 'contains-beta-nat', 'pseudocompact', 'realcompact'],
+     'indiscrete-naturals': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+        'corson-compact', 'dyadic', 'eberlein-compact',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
         'arc-connected', 'locally-arc-connected',
                              'biconnected',
                              'cardinality-at-most-2-to-c',
+                             'cardinality-at-most-c',
                              'cardinality-c',
                              'cardinality-less-than-c',
                              'countable',
                              'has-dispersion-point',
                              'sequentially-compact'],
-     'indiscrete-pair': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'indiscrete-pair': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+        'corson-compact', 'dyadic', 'eberlein-compact',
         'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
-        'alexandrov', 'finite', 'arc-connected', 'locally-arc-connected',
+        'finite', 'arc-connected', 'locally-arc-connected',
                          'biconnected',
                          'cardinality-at-most-2-to-c',
+                         'cardinality-at-most-c',
                          'cardinality-c',
                          'cardinality-less-than-c',
                          'countable',
                          'has-dispersion-point',
+                         'has-nontrivial-convergent-sequence',
                          'sequentially-compact'],
      # Arc connectedness and nontriviality now refute scatteredness, and hence
      # almost discreteness, for this witness (not for every family parameter).
-     'indiscrete-reals': ['locally-connected', 'locally-path-connected',
+     'indiscrete-reals': ['alexandrov', 'locally-connected', 'locally-path-connected',
                           'totally-path-disconnected', 'almost-discrete', 'scattered',
                           'arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
+                          'cardinality-at-most-c',
                           'cardinality-c',
                           'cardinality-less-than-c',
+                          'contains-beta-nat',
                           'countable',
                           'finite',
                           'finite-cantor-bendixson-rank',
                           'has-dispersion-point',
+                          'has-nontrivial-convergent-sequence',
                           'sequentially-discrete'],
-     'indiscrete-three': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+     'indiscrete-three': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+        'corson-compact', 'dyadic', 'eberlein-compact',
         'functionally-hausdorff', 'linearly-orderable', 'metrizable', 'submetrizable', 't2',
         'totally-separated', 'urysohn',
-        'alexandrov', 'finite', 'arc-connected', 'locally-arc-connected',
+        'finite', 'arc-connected', 'locally-arc-connected',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
+                          'cardinality-at-most-c',
                           'cardinality-c',
                           'cardinality-less-than-c',
                           'connected',
                           'countable',
                           'has-dispersion-point',
+                          'has-nontrivial-convergent-sequence',
+                          'kc-space',
                           'sequentially-compact',
-                          'totally-disconnected'],
-     'right-order-bounded-real': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
-        'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
+                          'totally-disconnected',
+                          'unique-sequential-limits'],
+     'right-order-bounded-real': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+        'completely-regular', 'corson-compact', 'dyadic', 'eberlein-compact', 'functionally-hausdorff',
+        'linearly-orderable', 'metrizable', 'regular', 'semiregular', 'submetrizable', 't2', 'totally-separated', 'urysohn', 'zero-dimensional',
         'arc-connected', 'locally-arc-connected',
                                   'cardinality-c',
                                   'cardinality-less-than-c',
                                   'countable',
                                   'fully-normal',
+                                  'has-nontrivial-convergent-sequence',
                                   'kc-space',
                                   'perfectly-normal',
                                   'r0',
@@ -257,13 +284,15 @@ def test_families_and_their_members(content):
                                   'sequentially-discrete',
                                   't1',
                                   'unique-sequential-limits'],
-     'right-order-omega-plus-one-plus-reverse-omega': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
-        'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
+     'right-order-omega-plus-one-plus-reverse-omega': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+        'completely-regular', 'corson-compact', 'dyadic', 'eberlein-compact', 'functionally-hausdorff',
+        'linearly-orderable', 'metrizable', 'regular', 'semiregular', 'submetrizable', 't2', 'totally-separated', 'urysohn', 'zero-dimensional',
         'arc-connected', 'locally-arc-connected',
                                                        'cardinality-c',
                                                        'cardinality-less-than-c',
                                                        'countable',
                                                        'fully-normal',
+                                                       'has-nontrivial-convergent-sequence',
                                                        'kc-space',
                                                        'perfectly-normal',
                                                        'r0',
@@ -271,13 +300,15 @@ def test_families_and_their_members(content):
                                                        'sequentially-discrete',
                                                        't1',
                                                        'unique-sequential-limits'],
-     'right-order-rational-unit-interval': ['realcompact', 'complete-linearly-orderable', 'completely-metrizable',
-        'linearly-orderable', 'metrizable', 't2', 'totally-separated', 'urysohn',
+     'right-order-rational-unit-interval': ['has-countable-dispersion-set', 'realcompact', 'complete-linearly-orderable', 'completely-metrizable',
+        'completely-regular', 'corson-compact', 'dyadic', 'eberlein-compact', 'functionally-hausdorff',
+        'linearly-orderable', 'metrizable', 'regular', 'semiregular', 'submetrizable', 't2', 'totally-separated', 'urysohn', 'zero-dimensional',
         'arc-connected', 'locally-arc-connected',
                                             'cardinality-c',
                                             'cardinality-less-than-c',
                                             'countable',
                                             'fully-normal',
+                                            'has-nontrivial-convergent-sequence',
                                             'kc-space',
                                             'perfectly-normal',
                                             'r0',
@@ -291,13 +322,15 @@ def test_families_and_their_members(content):
          'cardinality-at-most-2-to-c',
          'complete-linearly-orderable',
          'completely-metrizable',
+         'corson-compact',
          'discrete',
-         'finite-cantor-bendixson-rank',
+         'dyadic',
+         'eberlein-compact',
          'functionally-hausdorff',
+         'kc-space',
          'linearly-orderable',
          'locally-arc-connected',
          'metrizable',
-         'scattered',
          'sequentially-discrete',
          'submetrizable',
          'subsingleton',
@@ -305,9 +338,10 @@ def test_families_and_their_members(content):
          'totally-disconnected',
          'totally-path-disconnected',
          'totally-separated',
+         'unique-sequential-limits',
          'urysohn',
      ],
-     'right-order-reals': ['cardinality-at-most-2-to-c', 'locally-connected', 'locally-path-connected',
+     'right-order-reals': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'locally-connected', 'locally-path-connected',
          'discrete',
          'alexandrov',
          'almost-discrete',
@@ -331,14 +365,16 @@ def test_families_and_their_members(content):
      ],
      'right-order-reverse-well-ordered': ['alexandrov', 'locally-compact', 'biconnected',
                                           'complete-linearly-orderable', 'completely-metrizable', 'completely-regular',
-                                          'connected', 'discrete', 'finite', 'finite-cantor-bendixson-rank',
+                                          'connected', 'corson-compact', 'discrete', 'dyadic', 'eberlein-compact',
+                                          'finite', 'finite-cantor-bendixson-rank',
                                           'fully-normal', 'functionally-hausdorff',
-                                          'has-dispersion-point', 'kc-space', 'linearly-orderable',
+                                          'has-dispersion-point', 'has-nontrivial-convergent-sequence',
+                                          'kc-space', 'linearly-orderable',
                                           'locally-connected', 'metrizable', 'realcompact', 'sequentially-discrete',
                                           'strongly-connected', 'submetrizable', 't1', 't2', 'totally-disconnected',
                                           'totally-path-disconnected', 'totally-separated',
                                           'unique-sequential-limits', 'urysohn', 'zero-dimensional'],
-     'right-order-unit-interval': ['cardinality-at-most-2-to-c', 'locally-connected', 'locally-path-connected', 'sequentially-discrete', 'totally-disconnected', 'totally-path-disconnected',
+     'right-order-unit-interval': ['cardinality-at-most-2-to-c', 'cardinality-at-most-c', 'locally-connected', 'locally-path-connected', 'sequentially-discrete', 'totally-disconnected', 'totally-path-disconnected',
          'alexandrov',
          'arc-connected',
          'biconnected',
@@ -416,10 +452,23 @@ def test_s1_basis_equivalent_not_equal_to_pibase_projection(content, refs):
 
 
 def test_generated_lean_up_to_date(content, refs):
-    expected = render(content, refs.mathlib_crosswalk)
+    expected, content_shards = render_content_files(content, refs.mathlib_crosswalk)
     assert GENERATED.is_file(), f"{GENERATED} is missing; run `uv run {GENERATOR}`"
     assert GENERATED.read_text(encoding="utf-8") == expected, (
         f"{GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+    )
+    shard_dir = GENERATED.with_suffix("")
+    expected_shard_paths = set()
+    for mod, text in sorted(content_shards.items()):
+        path = shard_dir / (mod.rsplit(".", 1)[-1] + ".lean")
+        expected_shard_paths.add(path)
+        assert path.is_file(), f"{path} is missing; run `uv run {GENERATOR}`"
+        assert path.read_text(encoding="utf-8") == text, (
+            f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+        )
+    actual_shard_paths = set(shard_dir.glob("*.lean")) if shard_dir.is_dir() else set()
+    assert actual_shard_paths == expected_shard_paths, (
+        f"stale content check shard files; run `uv run {GENERATOR}`"
     )
 
 
@@ -429,10 +478,8 @@ def test_lean_root_imports_generated_check():
     assert f"import {SLICE_GENERATED_MODULE}" in root
 
 
-def test_generated_slice_check_up_to_date(content):
-    from topology_by_example.content_lean import render_slice_files
-
-    expected, cond_sources = render_slice_files(content)
+def test_generated_slice_check_up_to_date(slice_files):
+    expected, cond_sources = slice_files
     assert SLICE_GENERATED.is_file(), f"{SLICE_GENERATED} is missing; run `uv run {GENERATOR}`"
     assert SLICE_GENERATED.read_text(encoding="utf-8") == expected, (
         f"{SLICE_GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
@@ -451,17 +498,17 @@ def test_generated_slice_check_up_to_date(content):
     )
 
 
-def test_s1_is_formalised(content):
+def test_s1_is_formalised(slice_files):
     """S1 has a Lean module, so the slice check covers its data and all 64 rows."""
     assert slice_module_path("s1").is_file()
-    text = render_slices(content)
+    text, _ = slice_files
     assert ("example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by\n"
             "  decide +kernel") in text
     s1 = text.split("section S1", 1)[1].split("end S1", 1)[0]
     assert s1.count("-- 0") >= 1 and s1.count(": refuted by ") == 44 and s1.count(": witness") == 20
 
 
-def test_second_study(content):
+def test_second_study(content, slice_files):
     """The compactness study: published, with its Lean module S2 checked against the content on
     all 128 rows (22 realised, 106 refuted by its seven implications), and eight examples."""
     from topology_by_example.slices import check_slice, slice_theorems
@@ -473,7 +520,7 @@ def test_second_study(content):
     kinds = [r.kind for r in rep.results.values()]
     assert len(kinds) == 128 and kinds.count("witness") == 22 and kinds.count("refuted") == 106
     assert len(slice_theorems(content, s)) == 7 and len(s.base_spaces) == 8
-    text = render_slices(content)
+    text, _ = slice_files
     s2 = text.split("section S2", 1)[1].split("end S2", 1)[0]
     assert s2.count(": refuted by ") == 106 and s2.count(": witness") == 22
 
@@ -492,10 +539,10 @@ def test_open_problems(content):
     assert p.status == "open" and p.origin == "literature" and "ch" in p.axioms
     assert "tower-number-aleph-one" in p.axioms
     assert set(p.studies) == {"s1", "compactness", "countability-and-compactness",
-                              "metrizability-normality-compactness"}
+                              "metrizability-normality-compactness", "other-properties"}
     q = content.open_problems["separable-countably-compact-non-normal"]
     assert q.status == "open" and q.origin == "literature"
-    assert set(q.studies) == {"metrizability-normality-compactness"}
+    assert set(q.studies) == {"metrizability-normality-compactness", "other-properties"}
 
 
 def test_prose_lint_clean(content):

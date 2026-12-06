@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.LuzinGenericRecursion
-public import TopologyByExample.Theorems.LuzinRealSubsets
+public import TopologyByExample.Theorems.LuzinSets
 
 /-!
 # The generic Luzin subset of the real line

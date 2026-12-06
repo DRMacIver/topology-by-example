@@ -1,0 +1,169 @@
+\chapter{Cardinality, Weight, Metrizability, and Chain Conditions}
+\label{ch:mot-size-cardinals}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Finite ($\mathrm{Fin}$), Countable ($\mathrm{Cnt}$), Cardinality at most continuum ($\card{X} \le \cont$), Weight at most continuum ($w \le \cont$), Metrizable ($\mathrm{Met}$), Separable ($\mathrm{Sep}$), Countable chain condition ($\mathrm{ccc}$).\\
+\textbf{Central theme:} In compact Hausdorff spaces, cardinality, topological weight, and metric structure interlock tightly with the separability of $C(K)$, measure algebras, and Suslin's problem.
+\end{summarybox}
+
+% ============================================================================
+\section{Size, Weight, and Metrizability: \texorpdfstring{$\mathrm{Fin}$, $\mathrm{Cnt}$, $\card{X} \le \cont$, $w \le \cont$, and $\mathrm{Met}$}{Fin, Cnt, |X| <= c, w <= c, and Met}}
+\label{sec:mot-size-weight-met}
+% ============================================================================
+
+Once compactness and Hausdorffness are fixed, the first question about a space
+$X$ is how large it is---both as a set of points and in the complexity of its
+topology, measured by the minimum size of a basis (its \emph{weight} $w(X)$).
+Historically, three classical theorems anchored this scale. First, Stefan
+Mazurkiewicz and Wac\l{}aw Sierpi\'nski~\cite{mazurkiewicz-sierpinski-1920}
+proved in 1920 that every nonempty countable compact Hausdorff space is
+homeomorphic to a compact ordinal $[1, \omega^\alpha \cdot n]$, showing that
+countable compacta are rigid, scattered, and metrizable. Second, Paul
+Urysohn~\cite{urysohn-1925-metrization} proved in 1925 that a compact Hausdorff
+space is metrizable if and only if it has a countable basis ($w(X) \le \aleph_0$,
+\cref{prop:ambient-ch}(3)), which in turn is equivalent to embedding into the
+Hilbert cube $\I^\omega$. Third, Pavel Alexandroff asked in 1923 whether a
+first-countable compact Hausdorff space can have cardinality exceeding the
+continuum $\cont = 2^{\aleph_0}$; after nearly fifty years, A.~V.\
+Arhangel'ski\u{\i}~\cite{arhangelskii-1969} answered negatively in 1969,
+establishing $\card{X} \le \cont$ as a fundamental ceiling across compact
+topology (\cref{thm:arhangelskii}).
+
+Outside point-set topology, weight and metrizability govern the Banach space
+$C(K)$ of continuous real-valued functions on a compactum $K$ endowed with the
+supremum norm:
+\begin{itemize}
+  \item \textbf{Functional analysis and $C(K)$ spaces:} By the
+        Stone--Weierstrass theorem, the density character (minimum size of a
+        norm-dense subset) of $C(K)$ equals the topological weight $w(K)$ for
+        every infinite compact Hausdorff space $K$. In particular, $K$ is
+        metrizable if and only if $C(K)$ is norm-separable, and $w(K) \le \cont$
+        if and only if $C(K)$ has a dense subset of size at most $\cont$.
+  \item \textbf{Dual unit balls and weak-$*$ topologies:} By the
+        Banach--Alaoglu theorem, the closed unit ball $B_{E^*}$ of the dual of
+        any Banach space $E$ is compact Hausdorff in the weak-$*$ topology; it
+        is metrizable precisely when $E$ is separable, and more generally its
+        weight is bounded by the density character of $E$.
+\end{itemize}
+
+\begin{definition}[Size, weight, and metrizability: $\mathrm{Fin}$, $\mathrm{Cnt}$, $\card{X} \le \cont$, $w \le \cont$, $\mathrm{Met}$]
+\label{def:size-weight-met}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \textbf{finite} ($\mathrm{Fin}$) if its underlying set is finite;
+  \item \textbf{countable} ($\mathrm{Cnt}$) if there is an injection
+        $X \hookrightarrow \N$;
+  \item of \textbf{cardinality at most continuum} ($\card{X} \le \cont$) if
+        $\card{X} \le 2^{\aleph_0}$;
+  \item of \textbf{weight at most continuum} ($w \le \cont$) if the topology of
+        $X$ admits a basis $\mathcal{B}$ with $\card{\mathcal{B}} \le \cont$;
+  \item \textbf{metrizable} ($\mathrm{Met}$) if there exists a metric $d$ on
+        $X$ whose open balls generate the topology of $X$.
+\end{enumerate}
+\end{definition}
+
+Under $\mathrm{Cmp} \land \Ttwo$, cardinality bounds weight directly: every
+compact Hausdorff space $X$ satisfies $w(X) \le \card{X}$ (because the network
+weight satisfies $w(X) \le \mathrm{nw}(X) \le \card{X}$ via compactness of the
+diagonal complement), so $\card{X} \le \cont \Rightarrow w \le \cont$. The
+converse fails dramatically: the Stone--\v{C}ech compactification $\beta\N$ and
+the Cantor cube $\{0,1\}^{\cont}$ both have weight $\cont$ yet cardinality
+$2^{\cont} > \cont$. Likewise, every countable compact Hausdorff space is
+metrizable ($\mathrm{Cnt} \Rightarrow \mathrm{Met}$), while every compact
+metrizable space is second countable and therefore has cardinality at most
+$\cont$ ($\mathrm{Met} \Rightarrow \card{X} \le \cont$).
+
+In this monograph, all three small layers---$\mathrm{Fin}$ ($2/2$),
+$\mathrm{Cnt}$ ($3/3$), and $\mathrm{Met}$ ($8/8$)---are completely classified
+unconditionally in $\ZFC$ (\cref{ch:theorems,ch:atlas}). Above metrizability,
+the boundary between $\card{X} \le \cont$ and $w \le \cont$ drives some of the
+deepest cardinal-invariant theorems in \cref{ch:theorems}, including
+Arhangel'ski\u{\i}'s theorem ($\mathrm{C}_1 \Rightarrow \card{X} \le \cont$,
+\cref{thm:arhangelskii}), \v{S}apirovski\u{\i}'s weight theorems
+($(t \le \omega) \land \mathrm{ccc} \Rightarrow w \le \cont$ and
+$\mathrm{SeqC} \land \mathrm{ccc} \Rightarrow w \le \cont$,
+\cref{thm:sapirovskii,thm:sapirovskii-seqc-ccc}), and the
+Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} radial cardinality bound
+($\mathrm{Rad} \land \mathrm{ccc} \Rightarrow \card{X} \le \cont$,
+\cref{thm:arhangelskii-sapirovskii-rad-ccc}).
+
+% ============================================================================
+\section{Separability (\texorpdfstring{$\mathrm{Sep}$}{Sep}) and the Countable Chain Condition (\texorpdfstring{$\mathrm{ccc}$}{ccc})}
+\label{sec:mot-sep-ccc}
+% ============================================================================
+
+In metric spaces, having a countable dense subset is equivalent to having a
+countable basis and also to forbidding uncountably many pairwise disjoint
+nonempty open sets. Beyond metric spaces, these three notions diverge. In
+1920, Mikhail Souslin~\cite{suslin-1920} asked whether every complete dense
+linear order without endpoints that forbids uncountable families of pairwise
+disjoint open intervals must be separable (and hence order-isomorphic to $\R$);
+a compactified version asks whether every connected linearly ordered compactum
+satisfying this disjoint-open-set condition is separable. In the 1940s, Edward
+Marczewski~\cite{marczewski-1947} systematically studied the behaviour of both
+separability and the countable chain condition under arbitrary products,
+proving that arbitrary products of separable spaces always satisfy the
+countable chain condition and that products of up to $\cont$ separable spaces
+remain separable (the Hewitt--Marczewski--Pondiczery theorem).
+
+The countable chain condition ($\mathrm{ccc}$) is a central finiteness
+principle well beyond general topology:
+\begin{enumerate}
+  \item \textbf{Measure theory and probability:} Whenever a compact Hausdorff
+        space $K$ carries a \emph{strictly positive} finite regular Borel
+        measure $\mu$ (meaning $\mu(U) > 0$ for every nonempty open set $U$),
+        $K$ automatically satisfies $\mathrm{ccc}$: for each $n \ge 1$, at most
+        $n \cdot \mu(K)$ pairwise disjoint open sets can have measure at least
+        $1/n$. In particular, every compact Hausdorff topological group (via
+        Haar measure) and the Stone space of any probability measure algebra
+        satisfies $\mathrm{ccc}$, even when it is far from separable---for
+        instance, the product $\{0,1\}^{\cont^+}$ or the Stone space of the
+        Lebesgue measure algebra on $[0,1]$.
+  \item \textbf{Set theory and forcing:} In Cohen's forcing method, a partial
+        order satisfies the countable chain condition if every antichain is
+        countable; forcing with a $\mathrm{ccc}$ poset preserves all cardinals
+        and cofinalities~\cite{kunen-1980-independence-proofs}. Martin's Axiom
+        $\mathsf{MA}(\kappa)$ is formulated directly as a Baire-category
+        principle for $\mathrm{ccc}$ compact Hausdorff spaces
+        (\cref{app:set-theory}).
+  \item \textbf{Harmonic analysis and compact groups:} Because compact groups
+        carry Haar measure and are dyadic (\cref{ch:mot-structure-compacta}),
+        they automatically satisfy $\mathrm{ccc}$, whereas many non-group
+        compacta (such as the one-point compactification of an uncountable
+        discrete set or the lexicographic square $\I^2_{\mathrm{lex}}$) fail
+        $\mathrm{ccc}$ immediately.
+\end{enumerate}
+
+\begin{definition}[Separability and the countable chain condition: $\mathrm{Sep}$, $\mathrm{ccc}$]
+\label{def:sep-ccc}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \textbf{separable} ($\mathrm{Sep}$) if $X$ contains a countable dense
+        subset;
+  \item satisfies the \textbf{countable chain condition} ($\mathrm{ccc}$) if
+        every family of pairwise disjoint nonempty open subsets of $X$ is
+        countable.
+\end{enumerate}
+\end{definition}
+
+Every separable space satisfies $\mathrm{ccc}$ (each nonempty open set must
+meet the countable dense set, so pairwise disjoint nonempty open sets inject
+into it). Moreover, in any regular space---and hence in every compact Hausdorff
+space---each regular open set is determined by its intersection with a dense
+subset, yielding the bound $\mathrm{Sep} \Rightarrow w \le \cont$. That bound
+is sharp: the Cantor cube $\{0,1\}^{\cont}$ and the Stone--\v{C}ech
+compactification $\beta\N$ are both separable compacta of weight $\cont$,
+whereas $\{0,1\}^{\cont^+}$ is $\mathrm{ccc}$ (even dyadic) with weight
+$\cont^+ > \cont$, hence not separable.
+
+In this monograph, $\mathrm{ccc}$ acts as a catalyst for structural collapses
+across nearly every other chapter: combined with $F$-spacehood it forces
+extremal disconnectedness (\cref{thm:f-ccc-ed}), combined with Eberlein
+compactness it forces metrizability (\cref{thm:rosenthal-eberlein-ccc}),
+combined with countable tightness or sequential compactness it forces
+$w \le \cont$ (\cref{thm:sapirovskii,thm:sapirovskii-seqc-ccc}), and combined
+with radiality it forces $\card{X} \le \cont$
+(\cref{thm:arhangelskii-sapirovskii-rad-ccc}). By contrast, whether a
+$\mathrm{ccc}$ compact linear order (Suslin's problem) or a $\mathrm{ccc}$
+Corson compactum must be metrizable is independent of $\ZFC$
+(\cref{ch:frontier}).

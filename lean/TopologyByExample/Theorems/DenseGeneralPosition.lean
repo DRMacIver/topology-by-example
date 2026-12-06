@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Theorems.PlaneBaire
 public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Order.Interval.Set.Nat

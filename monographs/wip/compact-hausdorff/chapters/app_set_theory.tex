@@ -1,0 +1,1569 @@
+This appendix pins down the combinatorial set theory underlying the independence
+phenomena and conditional constructions of \cref{ch:frontier} and
+\cref{app:conditional,app:theorems}: the definitions of the classical cardinal
+characteristics of the continuum, the combinatorial principles $\Diam$, $\ST$,
+$\mathsf{MA}(\kappa)$, and $\mathsf{MA}(\sigma\text{-centred})$, the
+$\Delta$-system lemma, $P$-point ultrafilters, Luzin sets, and the complete
+directed graph of $\ZFC$ implications connecting them. Every definition,
+inequality, combinatorial lemma, and implication theorem in
+\cref{sec:st-cardinals,sec:st-principles,sec:st-implications} is proved purely
+inside $\ZFC$ and is machine-checked in Lean~4 (indexed in
+\cref{sec:st-lean-index}).
+
+\begin{summarybox}[Architectural Boundary: Verified $\ZFC$ Core vs.\ External Consistency Metatheory]
+This appendix deliberately enforces a sharp boundary between \emph{internal
+$\ZFC$ theorems} and \emph{metamathematical consistency results}:
+\begin{enumerate}
+  \item \textbf{Inside Lean~4 (verified $\ZFC$ core):} every cardinal invariant
+  definition, every inequality of van Douwen's diagram (\cref{thm:van-douwen}),
+  the $\Delta$-system lemma (\cref{thm:delta-system}), the Rasiowa--Sikorski
+  lemma (\cref{prop:rasiowa-sikorski}), and every implication in
+  \cref{fig:axiom-graph}---including Jensen's $\Diam \Rightarrow \ST$, Bell's
+  $\mathsf{MA}(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont$,
+  almost-disjoint coding $\mathsf{MA}(\sigma\text{-centred}) \Rightarrow
+  (\forall \kappa < \cont,\; 2^\kappa = \cont)$, $\mathsf{MA}(\aleph_1)
+  \Rightarrow \neg\ST$, Ketonen's $\mathfrak{d} = \cont \Rightarrow
+  \exists\text{P-point}$, and $\CH \Rightarrow \exists\text{Luzin}$---is proved
+  purely in $\ZFC$ and formally verified in Lean~4. Forcing posets enter only as
+  combinatorial preorders; no forcing extensions or generic models are built.
+  \item \textbf{External to Lean~4 (forcing and inner-model metatheory):}
+  relative consistency and joint consistency assertions (showing that specific
+  combinations of axioms hold in G\"odel's constructible universe $L$ or in
+  forcing extensions) require metatheory outside the Lean~4 library and are
+  explicitly segregated into the literature reference table of
+  \cref{sec:st-consistency}.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Cardinal Characteristics of the Continuum and van Douwen's Diagram}
+\label{sec:st-cardinals}
+% ============================================================================
+
+The continuum $\cont = 2^{\aleph_0} = \card{\R} = \card{\pow{\N}} = \card{\N^\N}$
+satisfies $\aleph_1 \le \cont$ in $\ZFC$. Between $\aleph_1$ and $\cont$ sit
+numerous \emph{cardinal characteristics of the continuum}, each measuring the
+smallest size of a combinatorial family on $\N$ that witnesses a failure of
+countable diagonalization~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}.
+We collect the seven invariants formalized in the repository---$\mathfrak{p}$,
+$\mathfrak{t}$, $\mathfrak{b}$, $\mathfrak{d}$, $\mathfrak{s}$, $\mathfrak{r}$,
+and $\mathfrak{a}$---using definitions that match their Lean~4 counterparts
+exactly.
+
+\begin{definition}[Almost inclusion, SFIP, pseudo-intersections, and towers]
+\label{def:st-almost-inclusion}
+Let $A, B \subseteq \N$ and let $\mathcal{F} \subseteq \pow{\N}$.
+\begin{enumerate}
+  \item $A$ is \emph{almost contained} in $B$, written $A \subseteq^* B$, if
+  $A \setminus B$ is finite. Equivalently, $A \setminus B$ is empty modulo the
+  cofinite filter on $\N$.
+  \item $\mathcal{F}$ has the \emph{strong finite intersection property}
+  (\emph{SFIP}) if $\bigcap \mathcal{G}$ is infinite for every finite subfamily
+  $\mathcal{G} \subseteq \mathcal{F}$.
+  \item A set $S \subseteq \N$ is an \emph{infinite pseudo-intersection} of
+  $\mathcal{F}$ if $S$ is infinite and $S \subseteq^* A$ for every
+  $A \in \mathcal{F}$.
+  \item A \emph{tower} on $\N$ is a family $T = (T_i)_{i \in I}$ of infinite
+  subsets of $\N$, indexed by a well-ordered set $(I, <)$, such that:
+  \begin{enumerate}
+    \item $T_j \subseteq^* T_i$ whenever $i \le j$ in $I$;
+    \item $T_i \setminus T_j$ is infinite whenever $i < j$ in $I$ (strict almost
+    decrease);
+    \item $T$ has no infinite pseudo-intersection: for every infinite
+    $S \subseteq \N$ there exists $i \in I$ with $S \setminus T_i$ infinite.
+  \end{enumerate}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Eventual domination, splitting, reaping, and MAD families]
+\label{def:st-families}
+\leavevmode
+\begin{enumerate}
+  \item For functions $f, g : \N \to \N$, write $f \le^* g$ (respectively
+  $f <^* g$) if $\{n \in \N : f(n) > g(n)\}$ (respectively
+  $\{n \in \N : f(n) \ge g(n)\}$) is finite. A family $\mathcal{F} \subseteq
+  \N^\N$ is \emph{eventually bounded} if there exists $g \in \N^\N$ with
+  $f \le^* g$ for all $f \in \mathcal{F}$, \emph{unbounded} if it is not
+  eventually bounded, and \emph{dominating} if for every $g \in \N^\N$ there
+  exists $f \in \mathcal{F}$ with $g \le^* f$. (Replacing $\le^*$ by $<^*$
+  yields equivalent notions, since $f \le^* g \Rightarrow f <^* g + 1$ and
+  $g <^* f \Rightarrow g \le^* f$.)
+  \item A subset $X \subseteq \N$ \emph{splits} a subset $Y \subseteq \N$ if
+  both $Y \cap X$ and $Y \setminus X$ are infinite. A family $\mathcal{S}
+  \subseteq \pow{\N}$ of infinite subsets of $\N$ is a \emph{splitting family}
+  if every infinite $Y \subseteq \N$ is split by some $X \in \mathcal{S}$.
+  \item A family $\mathcal{R} \subseteq \pow{\N}$ of infinite subsets of $\N$ is
+  a \emph{reaping} (or \emph{unsplittable}) \emph{family} if no single infinite
+  subset $X \subseteq \N$ splits every $Y \in \mathcal{R}$.
+  \item Two subsets $X, Y \subseteq \N$ are \emph{almost disjoint} if $X \cap Y$
+  is finite. A family $\mathcal{A} \subseteq \pow{\N}$ of infinite subsets of
+  $\N$ is \emph{almost disjoint} if its distinct members are pairwise almost
+  disjoint; it is a \emph{maximal almost disjoint} (\emph{MAD}) \emph{family}
+  if $\mathcal{A}$ is infinite, almost disjoint, and admits no proper almost
+  disjoint extension $\mathcal{A}' \supsetneq \mathcal{A}$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[The seven cardinal characteristics]
+\label{def:st-cardinals}
+Each invariant below is defined as a least cardinal in $\ZFC$:
+\begin{align*}
+  \mathfrak{p} &= \min\bigl\{\card{\mathcal{F}} : \mathcal{F} \subseteq \pow{\N}
+    \text{ has the SFIP and no infinite pseudo-intersection}\bigr\}, \\
+  \mathfrak{t} &= \min\bigl\{\card{I} : (T_i)_{i \in I} \text{ is a tower indexed
+    by a well-ordered set } I\bigr\}, \\
+  \mathfrak{b} &= \min\bigl\{\card{\mathcal{F}} : \mathcal{F} \subseteq \N^\N
+    \text{ is unbounded under } \le^*\bigr\}, \\
+  \mathfrak{d} &= \min\bigl\{\card{\mathcal{F}} : \mathcal{F} \subseteq \N^\N
+    \text{ is dominating under } \le^*\bigr\}, \\
+  \mathfrak{s} &= \min\bigl\{\card{\mathcal{S}} : \mathcal{S} \subseteq \pow{\N}
+    \text{ is a splitting family}\bigr\}, \\
+  \mathfrak{r} &= \min\bigl\{\card{\mathcal{R}} : \mathcal{R} \subseteq \pow{\N}
+    \text{ is a reaping family}\bigr\}, \\
+  \mathfrak{a} &= \min\bigl\{\card{\mathcal{A}} : \mathcal{A} \subseteq \pow{\N}
+    \text{ is a MAD family}\bigr\}.
+\end{align*}
+\end{definition}
+
+Because cardinals are well ordered, each minimum in \cref{def:st-cardinals} is
+attained once we verify in $\ZFC$ that the corresponding witness class is
+nonempty. For $\mathfrak{b}$ and $\mathfrak{d}$, the full space $\N^\N$ is
+dominating (hence unbounded); for $\mathfrak{s}$ and $\mathfrak{r}$, the family
+of all infinite subsets of $\N$ is both splitting (every infinite set partitions
+into two infinite subsets) and reaping (no set splits itself); for $\mathfrak{p}$,
+any non-principal ultrafilter $\mathcal{U}$ on $\N$ has the SFIP and no infinite
+pseudo-intersection (if $Y \subseteq \N$ were infinite, splitting $Y$ into two
+infinite pieces $A, B$ gives either $A \in \mathcal{U}$ or $A^c \in \mathcal{U}$,
+and in either case $Y$ fails almost inclusion); for $\mathfrak{t}$, Zorn's lemma
+or transfinite thinning yields a tower of cardinality at most $\cont$; and for
+$\mathfrak{a}$, \cref{thm:van-douwen}(8) constructs a MAD family of cardinality
+$\cont$ in $\ZFC$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  cardnode/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    minimum width=1.15cm,
+    minimum height=0.68cm,
+    font=\normalsize,
+    inner sep=3pt
+  },
+  arr/.style={->, thick, linknavy}
+]
+  \node[cardnode] (a1) at (0.0, 1.6) {$\aleph_1$};
+  \node[cardnode] (p)  at (2.2, 1.6) {$\mathfrak{p}$};
+  \node[cardnode] (t)  at (4.4, 1.6) {$\mathfrak{t}$};
+  \node[cardnode] (b)  at (6.8, 2.4) {$\mathfrak{b}$};
+  \node[cardnode] (s)  at (6.8, 0.6) {$\mathfrak{s}$};
+  \node[cardnode] (r)  at (9.6, 3.2) {$\mathfrak{r}$};
+  \node[cardnode] (a)  at (9.6, 2.0) {$\mathfrak{a}$};
+  \node[cardnode] (d)  at (9.6, 0.8) {$\mathfrak{d}$};
+  \node[cardnode] (c)  at (12.2, 1.8) {$\cont$};
+
+  \draw[arr] (a1) -- (p);
+  \draw[arr] (p)  -- (t);
+  \draw[arr] (t)  -- (b);
+  \draw[arr] (t)  -- (s);
+  \draw[arr] (b)  -- (r);
+  \draw[arr] (b)  -- (a);
+  \draw[arr] (b)  -- (d);
+  \draw[arr] (s)  -- (d);
+  \draw[arr] (r)  -- (c);
+  \draw[arr] (a)  -- (c);
+  \draw[arr] (d)  -- (c);
+\end{tikzpicture}
+\caption{The Lean-verified fragment of van Douwen's diagram
+(\cref{thm:van-douwen}). An arrow $\kappa \to \lambda$ denotes the $\ZFC$
+inequality $\kappa \le \lambda$. (In $\ZFC$, Malliaris and Shelah proved the
+deep equality $\mathfrak{p} = \mathfrak{t}$; the repository formalizes the
+classical inequality $\mathfrak{p} \le \mathfrak{t}$, which suffices for all
+collapse and implication theorems in this monograph.)}
+\label{fig:van-douwen}
+\end{figure}
+
+\begin{theorem}[van Douwen's Diagram in $\ZFC$~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}]
+\label{thm:van-douwen}
+The following inequalities and regularity properties hold in $\ZFC$:
+\begin{enumerate}
+  \item $\aleph_1 \le \mathfrak{p} \le \mathfrak{t}$;
+  \item $\mathfrak{t}$ is a regular cardinal, equal to the cofinality of the
+  least ordinal indexing a tower;
+  \item $\mathfrak{t} \le \mathfrak{b}$ and $\mathfrak{t} \le \mathfrak{s}$;
+  \item $\mathfrak{b} \le \mathfrak{d} \le \cont$;
+  \item $\mathfrak{s} \le \mathfrak{d}$;
+  \item $\mathfrak{b} \le \mathfrak{r} \le \cont$;
+  \item $\mathfrak{b} \le \mathfrak{a}$;
+  \item there exists a MAD family of cardinality $\cont$, and consequently
+  $\mathfrak{a} \le \cont$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish each inequality in turn, matching the proofs formalized in
+\texttt{Set\allowbreak{}Theory\allowbreak{}Foundation.lean} and \texttt{Tower\allowbreak{}Number.lean}.
+
+\smallskip\noindent\textbf{(1) $\aleph_1 \le \mathfrak{p} \le \mathfrak{t}$.}
+For $\aleph_1 \le \mathfrak{p}$, it suffices to show that every countable family
+$\mathcal{F} \subseteq \pow{\N}$ with the SFIP admits an infinite
+pseudo-intersection. If $\mathcal{F} = \emptyset$, take $S = \N$. Otherwise
+enumerate $\mathcal{F} = \{X_k : k \in \N\}$. By the SFIP, each finite
+intersection $\bigcap_{k \le n} X_k$ is infinite, so for every $n \in \N$ we may
+pick $x_n \in \bigcap_{k \le n} X_k$ with $x_n > n$. Then $S = \{x_n : n \in \N\}$
+is unbounded in $\N$ (hence infinite), and for every $m \in \N$ we have
+$x_n \in X_m$ for all $n \ge m$, so $S \setminus X_m \subseteq \{x_0, \dots,
+x_{m-1}\}$ is finite.
+
+For $\mathfrak{p} \le \mathfrak{t}$, let $T = (T_i)_{i \in I}$ be a tower with
+$\card{I} = \mathfrak{t}$ and put $\mathcal{F} = \{T_i : i \in I\}$. Given any
+nonempty finite $\mathcal{G} \subseteq \mathcal{F}$, choose indices
+$i_1, \dots, i_r \in I$ realizing the members of $\mathcal{G}$ and let
+$m = \max\{i_1, \dots, i_r\}$. Since $T_m \subseteq^* T_{i_k}$ for each $k$, we
+have $T_m \subseteq^* \bigcap \mathcal{G}$; because $T_m$ is infinite,
+$\bigcap \mathcal{G}$ is infinite. Thus $\mathcal{F}$ has the SFIP, and it has
+no infinite pseudo-intersection because $T$ is a tower. Hence
+$\mathfrak{p} \le \card{\mathcal{F}} \le \card{I} = \mathfrak{t}$.
+
+\smallskip\noindent\textbf{(2) Regularity of $\mathfrak{t}$.}
+Let $\lambda$ be the least ordinal indexing a tower $T = (T_\alpha)_{\alpha <
+\lambda}$, so $\mathfrak{t} = \card{\lambda}$. If $S \subseteq \lambda$ is a
+cofinal subset of order type $\cf(\lambda)$, then the restricted family
+$(T_\alpha)_{\alpha \in S}$ is still strictly almost decreasing and has no
+infinite pseudo-intersection (any $Y$ almost contained in all $T_\alpha$ for
+$\alpha \in S$ is almost contained in all $T_\beta$ for $\beta < \lambda$ by
+cofinality). Minimality of $\lambda$ forces $\lambda \le \cf(\lambda) \le
+\lambda$, so $\lambda$ is an initial regular ordinal and $\mathfrak{t} =
+\card{\lambda} = \cf(\mathfrak{t})$.
+
+\smallskip\noindent\textbf{(3) $\mathfrak{t} \le \mathfrak{b}$ and
+$\mathfrak{t} \le \mathfrak{s}$.}
+Both follow from a single transfinite tower-recursion principle: suppose
+$(I, <)$ is a well-ordered set with $\card{I} < \mathfrak{t}$, and
+$P(\alpha, B)$ is a property of infinite sets $B \subseteq \N$ such that for
+every $\alpha \in I$ and every infinite $A \subseteq \N$ there exists an
+infinite $B \subseteq A$ with $A \setminus B$ infinite and $P(\alpha, B)$.
+Define $(S_\alpha)_{\alpha \in I}$ by transfinite recursion: given
+$(S_\beta)_{\beta < \alpha}$ strictly almost decreasing, the initial segment
+has cardinality at most $\card{I} < \mathfrak{t}$, so it cannot be a tower and
+therefore admits an infinite pseudo-intersection $A_\alpha$; choose $S_\alpha
+\subseteq A_\alpha$ infinite with $A_\alpha \setminus S_\alpha$ infinite and
+$P(\alpha, S_\alpha)$. Then $S_\alpha \subseteq^* S_\beta$ and $S_\beta
+\setminus S_\alpha$ is infinite for every $\beta < \alpha$. Once the recursion
+finishes, the full sequence $(S_\alpha)_{\alpha \in I}$ still has length
+$\card{I} < \mathfrak{t}$, so it is not a tower and admits an infinite
+pseudo-intersection $Y$ with $Y \subseteq^* S_\alpha$ for every $\alpha \in I$.
+
+To deduce $\mathfrak{t} \le \mathfrak{b}$, let $\mathcal{F} \subseteq \N^\N$
+have cardinality $\card{\mathcal{F}} < \mathfrak{t}$, and enumerate it as
+$(f_\alpha)_{\alpha \in I}$ with $I$ well ordered of size $\card{\mathcal{F}}$.
+Replace each $f_\alpha$ by the monotone function $f'_\alpha(n) = \sum_{i \le n}
+f_\alpha(i) \ge f_\alpha(n)$. For an infinite set $B \subseteq \N$, let
+$b_0 < b_1 < \dots$ be its strictly increasing enumeration, and let
+$P(\alpha, B)$ assert that $f'_\alpha(b_n) < b_{n+1}$ for all $n \in \N$. Given
+any infinite $A \subseteq \N$, we thin $A$ recursively by setting $a_0 = \min A$,
+choosing an auxiliary skipped element $u_n \in A$ with $u_n > \max(a_n,
+f'_\alpha(a_n))$, and then choosing $a_{n+1} \in A$ with $a_{n+1} > u_n$. The
+set $B = \{a_n : n \in \N\} \subseteq A$ is infinite, misses the infinite set
+$\{u_n : n \in \N\} \subseteq A \setminus B$, and satisfies $P(\alpha, B)$. The
+tower-recursion principle produces an infinite set $Y = \{y_0 < y_1 < \dots\}$
+with $Y \subseteq^* S_\alpha$ and $P(\alpha, S_\alpha)$ for all $\alpha \in I$.
+We claim that $h(k) = y_{k+1}$ eventually dominates every $f_\alpha$: choose $M$
+so that $Y \setminus S_\alpha \subseteq [0, M]$. For all $k \ge M + 1$ we have
+$M < k \le y_k < y_{k+1}$, so both $y_k$ and $y_{k+1}$ lie in $S_\alpha$. Writing
+$y_k = \operatorname{enum}_{S_\alpha}(j)$ and $y_{k+1} =
+\operatorname{enum}_{S_\alpha}(j_1)$ gives $j < j_1$, hence
+$\operatorname{enum}_{S_\alpha}(j+1) \le y_{k+1}$, and therefore
+\[
+  f_\alpha(k) \le f'_\alpha(k) \le f'_\alpha(y_k)
+  = f'_\alpha\bigl(\operatorname{enum}_{S_\alpha}(j)\bigr)
+  < \operatorname{enum}_{S_\alpha}(j+1) \le y_{k+1} = h(k).
+\]
+Thus no family of size $< \mathfrak{t}$ is unbounded, proving
+$\mathfrak{t} \le \mathfrak{b}$.
+
+To deduce $\mathfrak{t} \le \mathfrak{s}$, let $\mathcal{S} = (X_\alpha)_{\alpha
+\in I}$ have cardinality $< \mathfrak{t}$, and let $P(\alpha, B)$ assert that
+$B \subseteq X_\alpha$ or $B \subseteq \N \setminus X_\alpha$. For any infinite
+$A \subseteq \N$, either $A \cap X_\alpha$ or $A \setminus X_\alpha$ is
+infinite; taking an infinite coinfinite subset $B$ of that infinite half
+verifies the step hypothesis. The tower-recursion principle yields an infinite
+set $Y$ with $Y \subseteq^* S_\alpha$ and $P(\alpha, S_\alpha)$ for every
+$\alpha \in I$. If $S_\alpha \subseteq X_\alpha$ then $Y \setminus X_\alpha
+\subseteq Y \setminus S_\alpha$ is finite; if $S_\alpha \subseteq \N \setminus
+X_\alpha$ then $Y \cap X_\alpha \subseteq Y \setminus S_\alpha$ is finite.
+Hence no $X_\alpha$ splits $Y$, so $\mathcal{S}$ is not splitting and
+$\mathfrak{t} \le \mathfrak{s}$.
+
+\smallskip\noindent\textbf{(4) $\mathfrak{b} \le \mathfrak{d} \le \cont$.}
+Every dominating family $\mathcal{D}$ is unbounded: if $g \in \N^\N$ eventually
+dominated every member of $\mathcal{D}$, then some $f \in \mathcal{D}$ would
+satisfy $g + 1 \le^* f \le^* g$, an impossibility. Hence $\mathfrak{b} \le
+\mathfrak{d}$, and $\mathcal{D} = \N^\N$ gives $\mathfrak{d} \le \card{\N^\N} =
+\cont$.
+
+\smallskip\noindent\textbf{(5) $\mathfrak{s} \le \mathfrak{d}$.}
+Let $\mathcal{D} \subseteq \N^\N$ be a dominating family of cardinality
+$\mathfrak{d}$. For each $g \in \mathcal{D}$, define the strictly increasing
+function $\tilde{g}(n) = \sum_{i \le n} (g(i) + 1)$, which satisfies
+$0 < \tilde{g}(0)$ and $g(k) < \tilde{g}(k)$ for all $k \in \N$. Consequently,
+the iterates $a_k = \tilde{g}^k(0)$ are strictly increasing with $a_k \ge k$,
+and the alternating-block set
+\[
+  \sigma(\tilde{g})
+  = \bigcup_{n \in \N} \bigl[\tilde{g}^{2n}(0),\, \tilde{g}^{2n+1}(0)\bigr)
+\]
+is infinite. We claim that $\mathcal{S} = \{\sigma(\tilde{g}) : g \in
+\mathcal{D}\}$ is a splitting family. Let $Y \subseteq \N$ be infinite with
+strictly increasing enumeration $e_Y : \N \to \N$. Pick $g \in \mathcal{D}$
+such that $e_Y(k) \le g(k) < \tilde{g}(k)$ for all $k \ge n_0$. For every
+$k \ge n_0$, since $a_k = \tilde{g}^k(0) \ge k \ge n_0$ and $e_Y$ is strictly
+increasing, we have
+\[
+  \tilde{g}^k(0) \le e_Y\bigl(\tilde{g}^k(0)\bigr)
+  < \tilde{g}\bigl(\tilde{g}^k(0)\bigr) = \tilde{g}^{k+1}(0).
+\]
+Hence $e_Y(\tilde{g}^k(0)) \in \sigma(\tilde{g})$ if and only if $k$ is even.
+Varying $k \ge n_0$ over even and odd integers produces infinitely many elements
+of $Y \cap \sigma(\tilde{g})$ and infinitely many elements of
+$Y \setminus \sigma(\tilde{g})$, so $\sigma(\tilde{g})$ splits $Y$. Thus
+$\mathfrak{s} \le \card{\mathcal{S}} \le \card{\mathcal{D}} = \mathfrak{d}$.
+
+\smallskip\noindent\textbf{(6) $\mathfrak{b} \le \mathfrak{r} \le \cont$.}
+We already noted $\mathfrak{r} \le \cont$. Suppose $\mathcal{R} \subseteq
+\pow{\N}$ is a family of infinite sets with $\card{\mathcal{R}} < \mathfrak{b}$.
+Then $\{e_Y : Y \in \mathcal{R}\}$ has size $< \mathfrak{b}$, so some
+$f \in \N^\N$ satisfies $e_Y(n) < f(n)$ for all sufficiently large $n$, for
+every $Y \in \mathcal{R}$. Define a strictly increasing staircase sequence by
+$s_0 = 0$ and $s_{k+1} = f(s_k) + s_k + 1$, and set
+\[
+  X = \bigcup_{j \in \N} [s_{2j},\, s_{2j+1}).
+\]
+For any $Y \in \mathcal{R}$, pick $N$ with $e_Y(n) < f(n)$ for all $n \ge N$.
+For every $k \ge N$ we have $s_k \ge k \ge N$, whence
+\[
+  s_k \le e_Y(s_k) < f(s_k) < s_{k+1}.
+\]
+Thus $e_Y(s_k) \in Y \cap [s_k, s_{k+1})$ lies in $X$ for even $k \ge N$ and
+outside $X$ for odd $k \ge N$. Therefore $X$ splits every $Y \in \mathcal{R}$,
+so $\mathcal{R}$ is not reaping. Hence $\mathfrak{b} \le \mathfrak{r}$.
+
+\smallskip\noindent\textbf{(7) $\mathfrak{b} \le \mathfrak{a}$.}
+Let $\mathcal{A}$ be a MAD family of cardinality $\mathfrak{a}$. Since
+$\mathcal{A}$ is infinite, choose a sequence of pairwise distinct members
+$E_0, E_1, \dots \in \mathcal{A}$. The uncovered complement
+$z = \N \setminus \bigcup \mathcal{A}$ is finite (otherwise $z$ would be an
+infinite set disjoint from every member of $\mathcal{A}$, contradicting
+maximality). Disjointify recursively into columns by setting $U_0 = \emptyset$,
+\[
+  C_n = \bigl(E_n \cup z \cup \{n\}\bigr) \setminus U_n,
+  \qquad U_{n+1} = U_n \cup C_n.
+\]
+Then $(C_n)_{n \in \N}$ is a pairwise disjoint partition of $\N$; each $C_n$ is
+infinite because $E_n \cap U_n$ is a finite union of intersections $E_n \cap E_i$
+($i < n$), $z$, and $\{0, \dots, n-1\}$; and $E_k \subseteq U_{k+1}$ for every
+$k$. Moreover, for each $X \in \mathcal{A}' = \mathcal{A} \setminus \{E_n : n
+\in \N\}$ and each $n \in \N$, the intersection $X \cap C_n \subseteq (X \cap
+E_n) \cup z \cup \{n\}$ is finite, so we may define $g_X : \N \to \N$ by
+\[
+  g_X(n) = \sup\bigl\{k \in \N : \operatorname{enum}_{C_n}(k) \in X\bigr\}
+\]
+(with $\sup \emptyset = 0$). We claim that $\mathcal{B} = \{g_X : X \in
+\mathcal{A}'\}$ is unbounded under $<^*$. Indeed, suppose toward a contradiction
+that some $f \in \N^\N$ satisfies $g_X <^* f$ for all $X \in \mathcal{A}'$, and
+set $Y = \{\operatorname{enum}_{C_n}(f(n)) : n \in \N\}$. Since the columns
+$C_n$ are pairwise disjoint, $Y$ is infinite. For every $k \in \N$, since
+$E_k \subseteq U_{k+1}$ is disjoint from $C_n$ for all $n > k$, we have
+$Y \cap E_k \subseteq \{\operatorname{enum}_{C_n}(f(n)) : n \le k\}$ (finite).
+For every $X \in \mathcal{A}'$, pick $N$ with $g_X(n) < f(n)$ for all $n \ge N$;
+then $\operatorname{enum}_{C_n}(f(n)) \notin X$ for all $n \ge N$, so
+$Y \cap X \subseteq \{\operatorname{enum}_{C_n}(f(n)) : n < N\}$ (finite). Thus
+$Y$ is an infinite set almost disjoint from every member of $\mathcal{A}$ (and
+hence $Y \notin \mathcal{A}$), contradicting maximality of $\mathcal{A}$.
+Therefore $\mathfrak{b} \le \card{\mathcal{B}} \le \card{\mathcal{A}'} \le
+\card{\mathcal{A}} = \mathfrak{a}$.
+
+\smallskip\noindent\textbf{(8) $\mathfrak{a} \le \cont$.}
+Fix an injective encoding $\operatorname{code} : \N^{<\omega} \hookrightarrow
+\N$ of finite sequences of natural numbers, and for each $f \in \N^\N$ define
+$P_f = \{\operatorname{code}(f \upharpoonright n) : n \in \N\} \subseteq \N$.
+Each $P_f$ is infinite because $n \mapsto \operatorname{code}(f \upharpoonright
+n)$ is injective. If $f \ne g$ in $\N^\N$ first disagree at $n_0$, then
+$P_f \cap P_g \subseteq \{\operatorname{code}(f \upharpoonright k) : k \le
+n_0\}$ is finite. Hence $\mathcal{P}_0 = \{P_f : f \in \N^\N\}$ is an almost
+disjoint family of cardinality $\card{\N^\N} = \cont$. By Zorn's lemma applied
+to almost disjoint families containing $\mathcal{P}_0$, $\mathcal{P}_0$ extends
+to a MAD family $\mathcal{M}$ satisfying $\cont = \card{\mathcal{P}_0} \le
+\card{\mathcal{M}} \le \card{\pow{\N}} = \cont$, so $\card{\mathcal{M}} = \cont$
+and $\mathfrak{a} \le \cont$.
+\end{proof}
+
+\begin{corollary}[Collapse of van Douwen's Diagram]
+\label{cor:cardinal-collapse}
+In $\ZFC$:
+\begin{enumerate}
+  \item Under $\CH$ ($\cont = \aleph_1$), all seven invariants collapse to
+  $\aleph_1$:
+  \[
+    \mathfrak{p} = \mathfrak{t} = \mathfrak{b} = \mathfrak{d} = \mathfrak{s}
+    = \mathfrak{r} = \mathfrak{a} = \aleph_1 = \cont.
+  \]
+  \item Under $\mathfrak{p} = \cont$, all seven invariants collapse to $\cont$:
+  \[
+    \mathfrak{p} = \mathfrak{t} = \mathfrak{b} = \mathfrak{d} = \mathfrak{s}
+    = \mathfrak{r} = \mathfrak{a} = \cont.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Immediate by sandwiching every invariant between $\aleph_1$ and $\cont$ (for
+(1)) or between $\mathfrak{p}$ and $\cont$ (for (2)) using
+\cref{thm:van-douwen}.
+\end{proof}
+
+% ============================================================================
+\section{Combinatorial Principles, Trees, Ultrafilters, and Martin's Axiom}
+\label{sec:st-principles}
+% ============================================================================
+
+We next record the exact definitions of the set-theoretic axioms and
+combinatorial tools formalized alongside van Douwen's diagram.
+
+\subsection{Cardinal Arithmetic and Small-Cardinal Hypotheses}
+\label{sec:st-card-hyp}
+
+Six cardinal equalities appear as named axioms in the repository's compact
+Hausdorff study:
+\begin{itemize}
+  \item the \emph{Continuum Hypothesis} $\CH$: $\cont = \aleph_1$;
+  \item $2^{\aleph_1} = \cont$: by Cantor's theorem $\aleph_1 < 2^{\aleph_1}$,
+  this hypothesis immediately implies $\neg\CH$ in $\ZFC$;
+  \item the small-cardinal hypotheses $\mathfrak{b} = \aleph_1$ and
+  $\mathfrak{s} = \aleph_1$ (both implied by $\CH$, yet each consistent with
+  $\neg\CH$);
+  \item the large-cardinal-characteristic hypotheses $\mathfrak{p} = \cont$ and
+  $\mathfrak{t} = \cont$ (each implied by both $\CH$ and
+  $\mathsf{MA}(\sigma\text{-centred})$).
+\end{itemize}
+
+\subsection{Jensen's Diamond Principle \texorpdfstring{$\Diam$}{Diamond} and Binary Souslin Trees}
+\label{sec:st-diamond-suslin}
+
+A subset $C \subseteq \omega_1$ is \emph{closed unbounded} (\emph{club}) if it
+is unbounded in $\omega_1$ and closed under suprema of nonempty bounded subsets.
+The intersection of countably many clubs, as well as the diagonal intersection
+$\triangle_{\beta < \omega_1} C_\beta = \{\alpha < \omega_1 : \forall \beta <
+\alpha,\; \alpha \in C_\beta\}$ of any $\omega_1$-sequence of clubs, is again a
+club in $\omega_1$~\cite{kunen-1980-independence-proofs}. A subset
+$S \subseteq \omega_1$ is \emph{stationary} if $S \cap C \ne \emptyset$ for
+every club $C \subseteq \omega_1$.
+
+\begin{definition}[Jensen's diamond principle $\Diam$~\cite{jensen-1972-fine-structure}]
+\label{def:st-diamond}
+A \emph{diamond sequence} on $\omega_1$ is a sequence $(D_\alpha)_{\alpha <
+\omega_1}$ with $D_\alpha \subseteq \alpha$ for every $\alpha < \omega_1$ such
+that for every subset $A \subseteq \omega_1$, the guessing set
+\[
+  \{\alpha < \omega_1 : D_\alpha = A \cap \alpha\}
+\]
+is stationary in $\omega_1$. The \emph{diamond principle} $\Diam$ asserts that a
+diamond sequence exists.
+\end{definition}
+
+From any diamond sequence $(D_\alpha)_{\alpha < \omega_1}$ one immediately
+extracts a \emph{delayed enumeration} of all countable subsets of $\omega_1$:
+define $D^{\mathrm{del}}_\alpha = D_\alpha$ if $D_\alpha \subseteq \beta$ for
+some $\beta < \alpha$, and $D^{\mathrm{del}}_\alpha = \emptyset$ otherwise.
+Because every countable $A \subseteq \omega_1$ is bounded below some
+$\beta < \omega_1$, the club $(\beta, \omega_1)$ meets
+$\{\alpha < \omega_1 : D_\alpha = A \cap \alpha\}$ at some $\alpha > \beta$,
+giving $D^{\mathrm{del}}_\alpha = D_\alpha = A$. Restricting this observation to
+subsets of $\omega \subseteq \omega_1$ yields $\Diam \Rightarrow \CH$ in one
+stroke: every $A \subseteq \omega$ equals $D_\alpha$ for some $\alpha <
+\omega_1$, so $\cont = \card{\pow{\omega}} \le \aleph_1$, hence $\cont =
+\aleph_1$.
+
+\begin{definition}[Normal binary Souslin tree ($\ST$)]
+\label{def:st-suslin-tree}
+A \emph{normal binary Souslin tree} consists of a nonempty set $T$ of padded
+binary sequences $t : \omega_1 \to \{-1, 0, 1\}$ equipped with a height map
+$\operatorname{ht} : T \to \omega_1$ such that, writing $s \preceq t$
+(\emph{prefix extension}) when $\operatorname{ht}(s) \le \operatorname{ht}(t)$
+and $s(\gamma) = t(\gamma)$ for all $\gamma < \operatorname{ht}(s)$:
+\begin{enumerate}
+  \item $t(\gamma) \in \{-1, 1\}$ for all $\gamma < \operatorname{ht}(t)$ and
+  $t(\gamma) = 0$ for all $\gamma \ge \operatorname{ht}(t)$;
+  \item \emph{(initial segments)} for every $t \in T$ and $\alpha \le
+  \operatorname{ht}(t)$, there exists $s \in T$ with $\operatorname{ht}(s) =
+  \alpha$ and $s \preceq t$;
+  \item \emph{(binary splitting)} every $t \in T$ has immediate children
+  $t_{\mathrm{L}}, t_{\mathrm{R}} \in T$ of height $\operatorname{ht}(t) + 1$
+  extending $t$ with values $-1$ and $+1$ at coordinate $\operatorname{ht}(t)$;
+  \item \emph{(normality)} for every $t \in T$ and $\alpha$ with
+  $\operatorname{ht}(t) \le \alpha < \omega_1$, there exists $s \in T$ of height
+  $\alpha$ with $t \preceq s$;
+  \item \emph{(ccc / countable antichains)} every subset $A \subseteq T$ of
+  pairwise prefix-incomparable nodes is countable.
+\end{enumerate}
+The axiom $\ST$ asserts that a normal binary Souslin tree exists.
+\end{definition}
+
+Using $\{-1, 0, 1\}$ with terminating zeros makes the lexicographic order on $T$
+place $t_{\mathrm{L}} < t < t_{\mathrm{R}}$ automatically, facilitating the
+construction of the Suslin line in \cref{sec:suslin}. Moreover, every chain
+(set of pairwise $\preceq$-comparable nodes) in a normal binary Souslin tree is
+automatically countable: if a chain $C \subseteq T$ were uncountable, then each
+$t \in C$ would be properly extended by some $u \in C$ (since $t$ has only
+countably many initial segments), and picking the opposite child of $t$ at
+coordinate $\operatorname{ht}(t)$ would produce an uncountable antichain in $T$.
+
+\subsection{The \texorpdfstring{$\Delta$}{Delta}-System Lemma}
+\label{sec:st-delta-system}
+
+The $\Delta$-system (sunflower) lemma is a basic $\ZFC$ tool behind ccc proofs
+for finite-condition forcing posets and calibre arguments in general
+topology~\cite{kunen-1980-independence-proofs}.
+
+\begin{theorem}[$\Delta$-system lemma~\cite{kunen-1980-independence-proofs}]
+\label{thm:delta-system}
+Every uncountable family $\mathcal{E}$ of finite sets contains an uncountable
+subfamily $\mathcal{C} \subseteq \mathcal{E}$ and a finite set $\Delta$ (the
+\emph{root}) such that $x \cap y = \Delta$ for all distinct $x, y \in
+\mathcal{C}$.
+\end{theorem}
+
+\begin{proof}
+Since $\mathcal{E} = \bigcup_{n \in \N} \{x \in \mathcal{E} : \card{x} \le n\}$
+is uncountable, there exists $n \in \N$ such that $\mathcal{E}_n = \{x \in
+\mathcal{E} : \card{x} \le n\}$ is uncountable. We prove by induction on
+$n \in \N$ that every uncountable family $\mathcal{E}$ of sets of cardinality
+$\le n$ contains an uncountable $\Delta$-system.
+
+For $n = 0$, $\mathcal{E} \subseteq \{\emptyset\}$ is countable, so the claim is
+vacuous. For the inductive step from $n$ to $n + 1$, discard $\emptyset$ if
+present so that $\mathcal{E}_1 = \mathcal{E} \setminus \{\emptyset\}$ remains
+uncountable. By Zorn's lemma, choose a maximal pairwise disjoint subfamily
+$\mathcal{D} \subseteq \mathcal{E}_1$.
+\begin{itemize}
+  \item If $\mathcal{D}$ is uncountable, then $\mathcal{C} = \mathcal{D}$ is an
+  uncountable $\Delta$-system with root $\Delta = \emptyset$.
+  \item Otherwise $\mathcal{D}$ is countable, so $U = \bigcup \mathcal{D}$ is a
+  countable union of finite sets, hence countable. By maximality of
+  $\mathcal{D}$, every $x \in \mathcal{E}_1$ meets $U$ in at least one element.
+  Because $\mathcal{E}_1 = \bigcup_{t \in U} \{x \in \mathcal{E}_1 : t \in x\}$
+  is uncountable and $U$ is countable, some $t \in U$ belongs to an uncountable
+  subfamily $\mathcal{E}_t = \{x \in \mathcal{E}_1 : t \in x\}$. The family
+  $\mathcal{F} = \{x \setminus \{t\} : x \in \mathcal{E}_t\}$ is uncountable
+  (as $y \mapsto y \cup \{t\}$ recovers $\mathcal{E}_t$) and consists of sets
+  of cardinality at most $n$. By the induction hypothesis, $\mathcal{F}$
+  contains an uncountable $\Delta$-system $\mathcal{C}'$ with finite root
+  $\Delta'$. Setting $\mathcal{C} = \{x \in \mathcal{E}_t : x \setminus \{t\}
+  \in \mathcal{C}'\}$ yields an uncountable subfamily of $\mathcal{E}$ with
+  $x \cap y = \Delta' \cup \{t\}$ for all distinct $x, y \in \mathcal{C}$.
+\end{itemize}
+\end{proof}
+
+\subsection{Forcing Posets as Combinatorial Preorders and Martin's Axiom}
+\label{sec:st-ma}
+
+To keep the theory completely inside $\ZFC$ with no forcing metatheory, we treat
+forcing posets purely as nonempty preorders $(P, \le)$. Following Halbeisen and
+the repository's Lean convention, we orient the order \emph{upward}: $p \le q$
+means that $q$ is a \emph{stronger} condition extending $p$. (Readers consulting
+Kunen~\cite{kunen-1980-independence-proofs}, where stronger conditions are
+smaller, need only reverse $\le$; all statements are order-dual.)
+
+\begin{definition}[Combinatorial poset vocabulary]
+\label{def:st-poset-vocab}
+Let $(P, \le)$ be a preorder.
+\begin{enumerate}
+  \item Elements $p, q \in P$ are \emph{compatible} if there exists $r \in P$
+  with $p \le r$ and $q \le r$.
+  \item A subset $A \subseteq P$ is a \emph{forcing antichain} if distinct
+  elements of $A$ are pairwise incompatible.
+  \item $P$ satisfies the \emph{countable chain condition} (\emph{ccc}) if every
+  forcing antichain in $P$ is countable.
+  \item A subset $Q \subseteq P$ is \emph{centred} if every finite subset
+  $F \subseteq Q$ has a common upper bound $p \in P$ ($\forall q \in F,\;
+  q \le p$). The preorder $P$ is \emph{$\sigma$-centred} if $P = \bigcup_{n \in
+  \N} Q_n$ for a countable family of centred subsets $Q_n \subseteq P$.
+  \item A subset $D \subseteq P$ is \emph{dense} (cofinal) if for every
+  $p \in P$ there exists $q \in D$ with $p \le q$; it is \emph{open dense} if
+  it is both dense and upward closed ($p \in D$ and $p \le q \Rightarrow
+  q \in D$).
+  \item A \emph{poset filter} on $P$ is a nonempty subset $G \subseteq P$ that
+  is upward directed ($\forall p, q \in G,\; \exists r \in G$ with $p \le r$
+  and $q \le r$) and downward closed ($q \in G$ and $p \le q \Rightarrow
+  p \in G$). Given a family $\mathcal{D}$ of subsets of $P$, $G$ is
+  \emph{$\mathcal{D}$-generic} if $G$ is a poset filter and $G \cap D \ne
+  \emptyset$ for every $D \in \mathcal{D}$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Martin's Axiom and its $\sigma$-centred restriction~\cite{kunen-1980-independence-proofs}]
+\label{def:st-ma}
+Let $\kappa$ be a cardinal.
+\begin{enumerate}
+  \item $\mathsf{MA}(\kappa)$ asserts that for every nonempty ccc preorder $P$
+  and every family $\mathcal{D}$ of at most $\kappa$ open dense subsets of $P$,
+  there exists a $\mathcal{D}$-generic filter on $P$.
+  \item $\mathsf{MA}_{\sigma\text{-centred}}(\kappa)$ asserts the same
+  conclusion for every nonempty $\sigma$-centred preorder $P$.
+  \item \emph{Martin's Axiom} $\mathsf{MA}$ asserts that $\mathsf{MA}(\kappa)$
+  holds for every cardinal $\kappa < \cont$.
+  \item $\mathsf{MA}(\sigma\text{-centred})$ asserts that
+  $\mathsf{MA}_{\sigma\text{-centred}}(\kappa)$ holds for every cardinal
+  $\kappa < \cont$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Elementary $\ZFC$ properties of Martin's Axiom]
+\label{prop:rasiowa-sikorski}
+The following hold in $\ZFC$:
+\begin{enumerate}
+  \item \emph{(Dense vs.\ open dense)} $\mathsf{MA}(\kappa)$ is equivalent to
+  the statement obtained by requiring each $D \in \mathcal{D}$ to be merely
+  dense (cofinal) rather than open dense.
+  \item \emph{(Monotonicity)} If $\mu \le \kappa$ and $\mathsf{MA}(\kappa)$
+  holds, then $\mathsf{MA}(\mu)$ holds.
+  \item \emph{(Rasiowa--Sikorski lemma)} $\mathsf{MA}(\aleph_0)$ holds in
+  $\ZFC$, even without the ccc hypothesis.
+  \item \emph{($\sigma$-centred implies ccc)} Every $\sigma$-centred preorder
+  satisfies ccc.
+  \item \emph{(Immediate implications)} $\CH \Rightarrow \mathsf{MA}$,
+  $\mathsf{MA} \Rightarrow \mathsf{MA}(\sigma\text{-centred})$, and
+  $\mathsf{MA} \land \neg\CH \Rightarrow \mathsf{MA}(\aleph_1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Given dense sets $D \in \mathcal{D}$, their upward closures
+$\operatorname{up}(D) = \{p \in P : \exists q \in D,\; q \le p\}$ are open
+dense; any downward-closed filter meeting $\operatorname{up}(D)$ meets $D$.
+
+(2) Immediate from $\card{\mathcal{D}} \le \mu \le \kappa$.
+
+(3) If $\mathcal{D} = \{D_n : n \in \N\}$ is a countable family of dense subsets
+of a nonempty preorder $P$, pick $p_0 \in P$ arbitrarily and recursively pick
+$p_{n+1} \in D_n$ with $p_n \le p_{n+1}$ by density. The downward closure
+$G = \{q \in P : \exists n \in \N,\; q \le p_n\}$ is a $\mathcal{D}$-generic
+filter.
+
+(4) Write $P = \bigcup_{c \in \mathcal{C}} c$ with $\mathcal{C}$ countable and
+each $c \in \mathcal{C}$ centred. For any forcing antichain $A \subseteq P$ and
+any $c \in \mathcal{C}$, $A \cap c$ has at most one element (any two elements of
+$c$ have a common upper bound and are thus compatible). Hence
+$A = \bigcup_{c \in \mathcal{C}} (A \cap c)$ is a countable union of
+subsingletons, therefore countable.
+
+(5) Under $\CH$, every cardinal $\kappa < \cont = \aleph_1$ satisfies
+$\kappa \le \aleph_0$, so (2) and (3) yield $\mathsf{MA}(\kappa)$. By (4),
+$\mathsf{MA} \Rightarrow \mathsf{MA}(\sigma\text{-centred})$. Finally, under
+$\neg\CH$ we have $\aleph_1 < \cont$, so $\mathsf{MA}$ specializes directly to
+$\mathsf{MA}(\aleph_1)$.
+\end{proof}
+
+\subsection{\texorpdfstring{$P$}{P}-Point Ultrafilters and Luzin Sets}
+\label{sec:st-ppoint-luzin}
+
+\begin{definition}[$P$-point ultrafilters and Luzin sets]
+\label{def:st-ppoint-luzin}
+\leavevmode
+\begin{enumerate}
+  \item An ultrafilter $\mathcal{U}$ on $\N$ is \emph{free} (\emph{non-principal})
+  if it contains every cofinite subset of $\N$ (equivalently, every member of
+  $\mathcal{U}$ is infinite).
+  \item A free ultrafilter $\mathcal{U}$ on $\N$ is a \emph{$P$-point} if for
+  every indexed partition $(u_n)_{n \in \N}$ of $\N$ (meaning
+  $\bigcup_{n \in \N} u_n = \N$ and $u_m \cap u_n = \emptyset$ for $m \ne n$),
+  either a unique piece $u_n$ belongs to $\mathcal{U}$, or there exists
+  $x \in \mathcal{U}$ such that $x \cap u_n$ is finite for every $n \in \N$.
+  (Equivalently, $\mathcal{U}$ is a $P$-point of the Stone--\v{C}ech remainder
+  $\beta\N \setminus \N$: every countable intersection of neighbourhoods of
+  $\mathcal{U}$ in $\beta\N \setminus \N$ is again a neighbourhood~\cite{gillman-jerison,hart-van-mill-2025}.)
+  \item Let $X$ be a topological space. A subset $L \subseteq X$ is a
+  \emph{Luzin set} if $L$ is uncountable and $L \cap M$ is countable for every
+  meagre (first-category) subset $M \subseteq X$.
+\end{enumerate}
+\end{definition}
+
+% ============================================================================
+\section{The Verified Axiom Implication Graph and Joint Consistency}
+\label{sec:st-implications}
+% ============================================================================
+
+\Cref{fig:axiom-graph} displays the complete directed graph of Lean-verified
+$\ZFC$ implications connecting the combinatorial principles of
+\cref{sec:st-principles} and the cardinal invariants of
+\cref{sec:st-cardinals}, together with dashed links showing how these axioms
+drive the conditional constructions and exclusions of \cref{ch:frontier}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  axnode/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\scriptsize,
+    align=center,
+    inner sep=3.5pt,
+    minimum height=0.58cm
+  },
+  topnode/.style={
+    draw=accentteal,
+    fill=white,
+    densely dashed,
+    rounded corners=2pt,
+    font=\scriptsize,
+    align=center,
+    inner sep=3pt,
+    minimum height=0.55cm
+  },
+  imp/.style={->, thick, linknavy},
+  toparr/.style={->, thick, densely dashed, accentteal},
+  lbl/.style={font=\tiny, inner sep=1.5pt, fill=white}
+]
+  % Top perimeter: topological consequences of Diamond and CH
+  \node[topnode] (topdiam) at (1.3, 9.5) {Ostaszewski $O^*$, Fedorchuk, \\ Conn.\ Fedorchuk \& duplicates};
+  \node[topnode] (topch)   at (6.0, 9.5) {Kunen $\mathrm{Cor}$ \& $\mathrm{C}_1$ S-space; \\ excludes $|X|\le\cont\land\neg\mathrm{SeqC}$ \\ \& $\mathrm{ED}\land w\le\cont\land\neg\mathrm{ccc}$};
+
+  % Row 1: principal global axioms
+  \node[axnode] (diam)  at (1.3, 7.6) {$\Diam$};
+  \node[axnode] (ch)    at (5.4, 7.6) {$\CH$};
+  \node[axnode] (ma)    at (9.5, 7.6) {$\mathsf{MA}$};
+  \node[axnode] (manch) at (13.0, 7.6) {$\mathsf{MA} + \neg\CH$};
+
+  % Row 2: direct consequences
+  \node[axnode] (st)    at (1.3, 5.4) {$\ST$};
+  \node[axnode] (luzin) at (3.5, 5.4) {$\exists\text{Luzin}$};
+  \node[axnode] (chcol) at (6.1, 5.4) {$\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$};
+  \node[axnode] (masc)  at (9.8, 5.4) {$\mathsf{MA}(\sigma\text{-centred})$};
+  \node[axnode] (ma1)   at (13.0, 5.4) {$\mathsf{MA}(\aleph_1)$};
+
+  % Row 3: cardinal consequences & tree exclusion
+  \node[topnode] (topst) at (1.3, 3.1) {Suslin $S,\, X_{\mathrm{SC}},\, D_S$ \\ \& $\N \cup K_T,\, \N \cup S$};
+  \node[topnode] (topb)  at (3.7, 3.1) {Strong S-space \\ $X_{\mathrm{S}}^*$};
+  \node[axnode]  (deqc)  at (6.1, 3.1) {$\mathfrak{d} = \cont$};
+  \node[axnode]  (peqc)  at (8.6, 3.1) {$\mathfrak{p} = \cont$};
+  \node[axnode]  (twok)  at (11.2, 3.1) {$\forall\kappa<\cont,\; 2^\kappa=\cont$ \\ $\cf(\cont)=\cont$};
+  \node[axnode]  (nost)  at (14.1, 3.1) {$\neg\ST$};
+
+  % Row 4: downstream ultrafilter, power-cardinal, and MA(aleph1) consequences
+  \node[axnode]  (ppoint) at (6.1, 0.9) {$\exists\text{P-point}$};
+  \node[axnode]  (twoa1)  at (9.6, 0.9) {$2^{\aleph_1} = \cont$};
+  \node[topnode] (topma1) at (13.0, 0.9) {Excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$, \\ $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, \\ \& $\Tsix\land\neg\mathrm{hSep}$};
+
+  % Row 5: cubes & beta D(omega1) under s and 2^{aleph1} = c
+  \node[topnode] (topcube) at (9.7, -0.9) {Cubes $\{0,1\}^{\omega_1},\, [0,1]^{\omega_1}$ \\ \& $\beta D(\omega_1)$};
+
+  % Solid ZFC implications
+  \draw[imp] (diam)  -- (ch);
+  \draw[imp] (ch)    -- (ma);
+  \draw[imp] (manch) -- (ma);
+  \draw[imp] (diam)  -- (st);
+  \draw[imp] (ch)    -- (luzin);
+  \draw[imp] (ch)    -- (chcol);
+  \draw[imp] (ma)    -- (masc);
+  \draw[imp] (manch) -- (ma1);
+  \draw[imp] (chcol) -- node[lbl, right=1pt] {$\CH$} (deqc);
+  \draw[imp] (masc)  -- (peqc);
+  \draw[imp] (peqc)  -- node[lbl, below=3pt] {\cref{cor:cardinal-collapse}} (deqc);
+  \draw[imp] (masc)  -- (twok);
+  \draw[imp] (ma1)   -- (nost);
+  \draw[imp] (deqc)  -- (ppoint);
+  \draw[imp] (twok)  -- node[lbl, left=2pt] {$+\,\neg\CH$} (twoa1);
+
+  % Dashed links to compact Hausdorff topology (Chapter 5)
+  \draw[toparr] (diam)  -- (topdiam);
+  \draw[toparr] (ch)    -- (topch);
+  \draw[toparr] (st)    -- (topst);
+  \draw[toparr] (chcol) -- node[lbl, above left=-1pt] {$\mathfrak{b}=\aleph_1$} (topb);
+  \draw[toparr] (ma1)   -- (topma1);
+  \draw[toparr] (twoa1) -- node[lbl, right=2pt] {$+\,\mathfrak{s}=\aleph_1$} (topcube);
+\end{tikzpicture}
+\caption{The Lean-verified $\ZFC$ axiom implication graph (solid boxes and
+arrows) and its primary links to the compact Hausdorff independence results of
+\cref{ch:frontier} (dashed boxes and arrows). In addition,
+$2^{\aleph_1} = \cont$ implies $\neg\CH$ in $\ZFC$ by Cantor's theorem.}
+\label{fig:axiom-graph}
+\end{figure}
+
+\subsection{Proofs of the Flagship \texorpdfstring{$\ZFC$}{ZFC} Implications}
+\label{sec:st-flagship-proofs}
+
+We now give self-contained proofs of the six non-trivial implication theorems
+forming the backbone of \cref{fig:axiom-graph}, each closely tracking its
+formalization in \texttt{Set\allowbreak{}Theory\allowbreak{}Foundation.lean}.
+
+\begin{theorem}[Jensen's theorem: $\Diam \Rightarrow \ST$~\cite{jensen-1972-fine-structure,handbook-set-theoretic-topology}]
+\label{thm:diamond-to-suslin}
+Assume $\Diam$. Then there exists a normal binary Souslin tree.
+\end{theorem}
+
+\begin{proof}
+Fix a diamond sequence $(D_\alpha)_{\alpha < \omega_1}$ on $\omega_1$. We first
+transfer $\Diam$ from $\omega_1$ to $\omega_1 \times \N$: choose a bijection
+$\varphi : \omega_1 \times \N \to \omega_1$. For each $\beta < \omega_1$, pick
+an ordinal $b(\beta) < \omega_1$ strictly above $\{\varphi(\beta, n) : n \in
+\N\} \cup \{\pi_1(\varphi^{-1}(\beta))\}$. The set
+$C_\varphi = \{\alpha < \omega_1 : \forall \beta < \alpha,\; b(\beta) < \alpha\}$
+is a club (as a diagonal intersection), and for every $\alpha \in C_\varphi$ the
+map $\varphi$ restricts to a bijection between $\alpha \times \N$ and $\alpha$.
+Setting $g_\alpha = \varphi^{-1}(D_\alpha) \subseteq \omega_1 \times \N$, for
+every $S \subseteq \omega_1 \times \N$ the set
+\[
+  \bigl\{\alpha < \omega_1 : \alpha \text{ is a nonzero limit ordinal and }
+    g_\alpha = S \cap (\alpha \times \N)\bigr\}
+\]
+is stationary in $\omega_1$ (intersecting any club $D$ with $C_\varphi$ and the
+club of limit ordinals gives a club on which $D_\alpha = \varphi(S) \cap \alpha$
+occurs).
+
+We construct the levels of our tree by transfinite recursion on $\alpha <
+\omega_1$ as countable sequences of padded binary strings
+$t_{\alpha, n} : \omega_1 \to \{-1, 0, 1\}$ ($n \in \N$) of length $\alpha$,
+maintaining the coherence and normality invariant $\mathrm{Good}(\alpha)$ on all
+levels $\beta \le \gamma < \alpha$:
+\begin{enumerate}
+  \item each $t_{\beta, n}$ takes values in $\{-1, 1\}$ on $[0, \beta)$ and $0$
+  on $[\beta, \omega_1)$;
+  \item every restriction $t_{\gamma, k} \upharpoonright \beta$ equals
+  $t_{\beta, n}$ for some $n \in \N$;
+  \item every $t_{\beta, n}$ extends to some $t_{\gamma, k}$ on level $\gamma$.
+\end{enumerate}
+The recursive step at stage $\alpha < \omega_1$ is as follows:
+\begin{itemize}
+  \item \emph{Root ($\alpha = 0$):} set $t_{0, n} \equiv 0$ for all $n \in \N$.
+  \item \emph{Successor ($\alpha = \beta + 1$):} set $t_{\beta+1, 2k}$ and
+  $t_{\beta+1, 2k+1}$ to be the extensions of $t_{\beta, k}$ taking values $-1$
+  and $+1$ at coordinate $\beta$, respectively.
+  \item \emph{Limit ($\alpha$ a nonzero limit ordinal):} fix a strictly
+  increasing cofinal ladder $(\xi_j)_{j \in \N} \uparrow \alpha$. Call
+  $g_\alpha$ \emph{predense below $\alpha$} if for every $\beta < \alpha$ and
+  $n \in \N$ there exist $\gamma < \alpha$, $k \in \N$, and
+  $(\delta, m) \in g_\alpha$ with $\beta, \delta \le \gamma$ such that
+  $t_{\gamma, k}$ extends both $t_{\beta, n}$ and $t_{\delta, m}$. For each pair
+  $(\beta, n) \in \alpha \times \N$, choose a branch $f_{\beta, n}$ of length
+  $\alpha$ as follows: if $g_\alpha$ is predense below $\alpha$, pick
+  $(\gamma_0, k_0)$ above $(\beta, n)$ and above some $(\delta, m) \in g_\alpha$;
+  otherwise set $(\gamma_0, k_0) = (\beta, n)$. Then recursively choose
+  $(\gamma_{j+1}, k_{j+1})$ at height $\max(\gamma_j, \xi_j) < \alpha$ extending
+  $t_{\gamma_j, k_j}$ by normality $\mathrm{Good}(\alpha)$. The union of this
+  cofinal chain is a padded binary sequence $f_{\beta, n}$ of length $\alpha$
+  whose proper initial segments all lie in earlier levels, which extends
+  $t_{\beta, n}$, and which seals $g_\alpha$ whenever $g_\alpha$ is predense
+  below $\alpha$. Enumerating the countable set $\alpha \times \N$ by $\N$
+  defines the level $(t_{\alpha, k})_{k \in \N}$ and preserves
+  $\mathrm{Good}(\alpha + 1)$.
+\end{itemize}
+
+Let $T = \{t_{\alpha, n} : \alpha < \omega_1,\; n \in \N\}$. By construction,
+$T$ satisfies properties~(1)--(4) of \cref{def:st-suslin-tree}. To verify~(5),
+let $A \subseteq T$ be a prefix antichain, and use Zorn's lemma to extend $A$ to
+a maximal antichain $M \subseteq T$. For every $(\beta, n) \in \omega_1 \times
+\N$, maximality of $M$ implies that $t_{\beta, n}$ is compatible with some
+$t_{\delta(\beta, n), m(\beta, n)} \in M$, witnessed by a common extension at
+some level $\gamma(\beta, n) < \omega_1$. Define $B(\beta) < \omega_1$ strictly
+above $\{\gamma(\beta, n), \delta(\beta, n) : n \in \N\}$; then
+$C_M = \{\alpha < \omega_1 : \forall \beta < \alpha,\; B(\beta) < \alpha\}$ is a
+club. Letting $S = \{(\delta, m) \in \omega_1 \times \N : t_{\delta, m} \in M\}$,
+the stationary guessing property of $(g_\alpha)$ yields a nonzero limit ordinal
+$\alpha \in C_M$ with $g_\alpha = S \cap (\alpha \times \N)$. Because
+$\alpha \in C_M$, the witnesses $\gamma(\beta, n)$ and $\delta(\beta, n)$ lie
+strictly below $\alpha$ whenever $\beta < \alpha$, so $g_\alpha$ is predense
+below $\alpha$. By construction of level $\alpha$, every node $t_{\alpha, k}$ on
+level $\alpha$ extends some $t_{\delta, m} \in M$ with $\delta < \alpha$.
+Consequently, every node $t \in T$ of height $\ge \alpha$ restricts to some
+$t_{\alpha, k}$ and therefore strictly extends an element of $M \cap
+T_{<\alpha}$. Since $M$ is an antichain, no element of $M$ can have height
+$\ge \alpha$. Thus $A \subseteq M \subseteq \{t_{\beta, n} : \beta < \alpha,\;
+n \in \N\}$, which is countable.
+\end{proof}
+
+\begin{theorem}[Bell's implication: $\mathsf{MA}(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont$~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}]
+\label{thm:ma-sc-to-p}
+Assume $\mathsf{MA}(\sigma\text{-centred})$. Then $\mathfrak{p} = \cont$, and
+hence $\mathfrak{p} = \mathfrak{t} = \mathfrak{b} = \mathfrak{d} = \mathfrak{s}
+= \mathfrak{r} = \mathfrak{a} = \cont$.
+\end{theorem}
+
+\begin{proof}
+Because $\mathfrak{p} \le \cont$ holds in $\ZFC$, it suffices to show that every
+nonempty family $\mathcal{F} \subseteq \pow{\N}$ with the SFIP and
+$\card{\mathcal{F}} < \cont$ has an infinite pseudo-intersection. Define the
+Mathias--Bell preorder $P = [\N]^{<\omega} \times [\mathcal{F}]^{<\omega}$
+ordered by
+\[
+  (s, E) \le (t, E') \iff s \subseteq t,\quad E \subseteq E',\quad
+  \text{and}\quad \forall n \in t \setminus s,\; \forall A \in E,\; n \in A.
+\]
+Clearly $\le$ is reflexive and transitive, and $(\emptyset, \emptyset) \in P$.
+For each fixed $s \in [\N]^{<\omega}$, the slice $Q_s = \{(s, E) : E \in
+[\mathcal{F}]^{<\omega}\}$ is centred: any finite subset $\{(s, E_1), \dots,
+(s, E_r)\} \subseteq Q_s$ has the common upper bound $(s, \bigcup_{i=1}^r E_i)$
+(with $s \setminus s = \emptyset$). Because $[\N]^{<\omega}$ is countable, $P$
+is $\sigma$-centred.
+
+For each $A \in \mathcal{F}$ and $n \in \N$, define
+\[
+  D_{A, n} = \{(s, E) \in P : A \in E \text{ and } \card{s} > n\}.
+\]
+Each $D_{A, n}$ is clearly upward closed. Given $(s, E) \in P$, the SFIP implies
+that $\bigcap E$ is infinite, so $(\bigcap E) \setminus s$ contains a finite set
+$T$ of cardinality $n + 1$; then $(s \cup T, E \cup \{A\}) \in D_{A, n}$
+extends $(s, E)$. Thus each $D_{A, n}$ is open dense. The family
+$\mathcal{D} = \{D_{A, n} : A \in \mathcal{F},\; n \in \N\}$ has cardinality at
+most $\card{\mathcal{F}} \cdot \aleph_0 < \cont$, so
+$\mathsf{MA}(\sigma\text{-centred})$ provides a $\mathcal{D}$-generic filter
+$G \subseteq P$.
+
+Put $S = \bigcup_{(s, E) \in G} s \subseteq \N$. Fixing any $A_0 \in
+\mathcal{F}$ and any $a \in \N$, choosing $(s, E) \in G \cap D_{A_0, a+1}$ gives
+$\card{s} > a + 1$, so $s$ (and hence $S$) contains an element strictly greater
+than $a$; thus $S$ is infinite. Given any $A \in \mathcal{F}$, pick
+$(s_A, E_A) \in G \cap D_{A, 0}$, so $A \in E_A$. For any $n \in S \setminus
+s_A$, pick $(s', E') \in G$ with $n \in s'$; by upward directedness of $G$, some
+$(t, E'') \in G$ extends both $(s_A, E_A)$ and $(s', E')$. Then $n \in t
+\setminus s_A$, whence $(s_A, E_A) \le (t, E'')$ forces $n \in A$. Therefore
+$S \setminus A \subseteq s_A$ is finite, proving that $S$ is an infinite
+pseudo-intersection of $\mathcal{F}$. The full collapse follows from
+\cref{cor:cardinal-collapse}(2).
+\end{proof}
+
+\begin{theorem}[Cardinal arithmetic under $\mathsf{MA}(\sigma\text{-centred})$~\cite{kunen-1980-independence-proofs}]
+\label{thm:ma-sc-cardinal-arith}
+Assume $\mathsf{MA}(\sigma\text{-centred})$. Then:
+\begin{enumerate}
+  \item $2^\kappa = \cont$ for every infinite cardinal $\kappa < \cont$;
+  \item in particular, $\mathsf{MA}(\sigma\text{-centred}) \land \neg\CH
+  \Rightarrow 2^{\aleph_1} = \cont$;
+  \item the continuum $\cont$ is a regular cardinal ($\cf(\cont) = \cont$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\aleph_0 \le \kappa$, we already have $\cont = 2^{\aleph_0} \le
+2^\kappa$. For the reverse inequality, fix by \cref{thm:van-douwen}(8) a MAD
+family of cardinality $\cont$ and pick a subfamily $\mathcal{A} \subseteq
+\pow{\N}$ of cardinality $\kappa < \cont$; then $\mathcal{A}$ is an almost
+disjoint family of infinite subsets of $\N$. We claim that for every
+$\mathcal{B} \subseteq \mathcal{A}$ there exists a coding set
+$c_{\mathcal{B}} \subseteq \N$ such that
+\[
+  \forall X \in \mathcal{A}, \qquad
+  (c_{\mathcal{B}} \cap X) \text{ is infinite} \iff X \in \mathcal{B}.
+\]
+Define the coding preorder $Q = [\N]^{<\omega} \times [\mathcal{A}]^{<\omega}$
+ordered by $(s, F) \le (t, F')$ iff $s \subseteq t$, $F \subseteq F'$, and no
+$m \in t \setminus s$ belongs to any $Z \in F \setminus \mathcal{B}$. Just as in
+\cref{thm:ma-sc-to-p}, partitioning $Q$ by the first coordinate $s \in
+[\N]^{<\omega}$ shows that $Q$ is $\sigma$-centred. Consider the family
+$\mathcal{D}$ consisting of:
+\begin{itemize}
+  \item $D^{\mathrm{out}}_X = \{(s, F) \in Q : X \in F\}$ for each
+  $X \in \mathcal{A} \setminus \mathcal{B}$;
+  \item $D^{\mathrm{in}}_{X, n} = \{(s, F) \in Q : \exists m \in s \cap X,\;
+  m \ge n\}$ for each $X \in \mathcal{B}$ and $n \in \N$.
+\end{itemize}
+Every $D^{\mathrm{out}}_X$ is trivially open dense (adjoin $X$ to $F$ without
+changing $s$). Every $D^{\mathrm{in}}_{X, n}$ is upward closed and dense: given
+$(s, F) \in Q$ and $X \in \mathcal{B}$, every $Z \in F \setminus \mathcal{B}$ is
+distinct from $X$ and hence meets $X$ in a finite set, so
+$K = \bigcup_{Z \in F \setminus \mathcal{B}} (X \cap Z)$ is finite; since $X$ is
+infinite we may pick $m \in X \setminus K$ with $m \ge n$, and then
+$(s \cup \{m\}, F) \in D^{\mathrm{in}}_{X, n}$ extends $(s, F)$.
+
+Because $\card{\mathcal{D}} \le \card{\mathcal{A}} \cdot \aleph_0 = \kappa \cdot
+\aleph_0 < \cont$, $\mathsf{MA}(\sigma\text{-centred})$ yields a
+$\mathcal{D}$-generic filter $G \subseteq Q$. Set $c_{\mathcal{B}} =
+\bigcup_{(s, F) \in G} s$. If $X \in \mathcal{B}$, meeting every
+$D^{\mathrm{in}}_{X, n}$ makes $c_{\mathcal{B}} \cap X$ unbounded, hence
+infinite. If $X \in \mathcal{A} \setminus \mathcal{B}$, pick $(s_X, F_X) \in
+G \cap D^{\mathrm{out}}_X$; by upward directedness of $G$, every element of
+$c_{\mathcal{B}} \cap X$ must already lie in the finite set $s_X$, so
+$c_{\mathcal{B}} \cap X$ is finite.
+
+The assignment $\mathcal{B} \mapsto c_{\mathcal{B}}$ is therefore an injection
+from $\pow{\mathcal{A}}$ into $\pow{\N}$, giving $2^\kappa =
+\card{\pow{\mathcal{A}}} \le \card{\pow{\N}} = \cont$.
+
+(2) Immediate from (1) with $\kappa = \aleph_1 < \cont$.
+
+(3) Suppose for contradiction that $\kappa = \cf(\cont) < \cont$. Because
+$\cont$ is an infinite cardinal, $\kappa \ge \aleph_0$, so (1) gives
+$2^\kappa = \cont$. By K\"onig's theorem,
+\[
+  \cont < \cont^\kappa = (2^\kappa)^\kappa = 2^{\kappa \cdot \kappa}
+  = 2^\kappa = \cont,
+\]
+a contradiction. Hence $\cf(\cont) = \cont$.
+\end{proof}
+
+\begin{theorem}[$\mathsf{MA}(\aleph_1)$ refutes $\ST$~\cite{kunen-1980-independence-proofs}]
+\label{thm:ma-to-no-suslin}
+Assume $\mathsf{MA}(\aleph_1)$. Then no normal binary Souslin tree exists.
+\end{theorem}
+
+\begin{proof}
+Suppose toward a contradiction that $T$ is a normal binary Souslin tree
+(\cref{def:st-suslin-tree}). Equip $P = T$ with the prefix extension order
+$\preceq$ ($p \le q$ iff $p \preceq q$). Because $T$ is a tree, two nodes have a
+common extension only if one is a prefix of the other; thus every forcing
+antichain in $P$ is a prefix antichain in $T$, which is countable by
+\cref{def:st-suslin-tree}(5). Hence $P$ is a nonempty ccc preorder.
+
+For each $\alpha < \omega_1$, set $D_\alpha = \{p \in T : \operatorname{ht}(p)
+\ge \alpha\}$. Each $D_\alpha$ is upward closed and, by normality
+(\cref{def:st-suslin-tree}(4)), dense in $P$. Since
+$\card{\{D_\alpha : \alpha < \omega_1\}} \le \aleph_1$, $\mathsf{MA}(\aleph_1)$
+produces a generic filter $G \subseteq P$ meeting every $D_\alpha$.
+
+For each $\alpha < \omega_1$, pick $p \in G \cap D_\alpha$ and let $b_\alpha$
+be the unique initial segment of $p$ of height $\alpha$
+(\cref{def:st-suslin-tree}(2)). By upward directedness of $G$, any two nodes
+$p, q \in G$ have a common extension $r \in G$, so whenever $\alpha \le \beta <
+\omega_1$, both $b_\alpha$ and $b_\beta$ are initial segments of a single node
+and hence $b_\alpha \preceq b_\beta$. For each $\alpha < \omega_1$, let
+$u_\alpha \in T$ be the immediate child of $b_\alpha$ of height $\alpha + 1$
+whose value at coordinate $\alpha$ disagrees with $b_{\alpha+1}(\alpha)$
+(\cref{def:st-suslin-tree}(3)). Then $\alpha \mapsto u_\alpha$ is injective
+(since $\operatorname{ht}(u_\alpha) = \alpha + 1$), and $\{u_\alpha : \alpha <
+\omega_1\}$ is an uncountable prefix antichain in $T$: if $u_\alpha \preceq
+u_\beta$ with $\alpha < \beta$, then $\alpha + 1 \le \beta$ implies
+$b_{\alpha+1} \preceq b_\beta \preceq u_\beta$, yielding
+$u_\alpha(\alpha) = u_\beta(\alpha) = b_\beta(\alpha) = b_{\alpha+1}(\alpha)$,
+contradicting the choice of $u_\alpha$. This contradicts
+\cref{def:st-suslin-tree}(5).
+\end{proof}
+
+\begin{theorem}[Ketonen's theorem: $\mathfrak{d} = \cont \Rightarrow \exists\text{P-point}$~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}]
+\label{thm:d-eq-c-to-ppoint}
+Assume $\mathfrak{d} = \cont$. Then there exists a $P$-point ultrafilter on
+$\N$. In particular, a $P$-point ultrafilter exists under $\CH$ and under
+$\mathsf{MA}(\sigma\text{-centred})$.
+\end{theorem}
+
+\begin{proof}
+We first prove the core step lemma: suppose $\mathcal{G} \subseteq \pow{\N}$ has
+$\card{\mathcal{G}} < \cont$ and generates a free filter $\mathcal{F} =
+\langle \mathcal{G} \rangle$ (every member of $\mathcal{F}$ is infinite, and
+$\mathcal{F}$ contains all cofinite sets), and let $(s_n)_{n \in \N}$ be any
+sequence in $\mathcal{F}$. Put $Y_n = \bigcap_{k \le n} s_k \in \mathcal{F}$,
+and let $\mathcal{G}^* = \{\bigcap F : F \in [\mathcal{G}]^{<\omega}\}$, so
+$\card{\mathcal{G}^*} < \cont$ and every $w \in \mathcal{G}^*$ belongs to
+$\mathcal{F}$. For each $w \in \mathcal{G}^*$, the intersection $w \cap Y_n$ is
+infinite (hence nonempty), so define $g_w(n) = \min(w \cap Y_n)$. Because
+$\card{\{g_w : w \in \mathcal{G}^*\}} \le \card{\mathcal{G}^*} < \cont =
+\mathfrak{d}$, there exists $f \in \N^\N$ that is not eventually strictly
+dominated by any $g_w$; in particular, for every $w \in \mathcal{G}^*$ there
+exists $n \in \N$ with $g_w(n) \le f(n)$. Set
+\[
+  x = \bigcup_{n \in \N} \bigl(Y_n \cap [0, f(n)]\bigr).
+\]
+For every $m \in \N$, any $p \in x \setminus s_m$ must come from some $k < m$
+(since $Y_k \subseteq s_m$ for all $k \ge m$), so
+$x \setminus s_m \subseteq \bigcup_{k < m} [0, f(k)]$ is finite. Moreover, for
+every $y \in \mathcal{F}$ and every $M \in \N$, the set $y \cap (M, \infty)$
+belongs to $\mathcal{F}$ and therefore contains some $w \in \mathcal{G}^*$;
+picking $n$ with $g_w(n) \le f(n)$ puts $g_w(n) \in (w \cap Y_n) \cap [0, f(n)]
+\subseteq x \cap y \cap (M, \infty)$. Thus $x \cap y$ is unbounded, hence
+infinite, for every $y \in \mathcal{F}$.
+
+Now let $\mathcal{G}_0 = \{\N \setminus \{p\} : p \in \N\}$, which generates the
+cofinite filter and has cardinality $\aleph_0 < \cont$. Since
+$\card{(\pow{\N})^\N} = \cont^{\aleph_0} = \cont$, enumerate all countable
+sequences $\sigma : \N \to \pow{\N}$ as $(E_\beta)_{\beta < \cont}$ (identifying
+$\cont$ with its initial ordinal). Define a sequence $(x_\beta)_{\beta < \cont}$
+by transfinite recursion on $\beta < \cont$: set
+\[
+  \mathcal{F}_\beta = \mathcal{G}_0 \cup \{x_\gamma : \gamma < \beta\},
+  \qquad
+  \mathcal{G}_\beta = \mathcal{F}_\beta \cup \{E_\beta(n) : n \in \N\}.
+\]
+Notice that $\card{\mathcal{G}_\beta} \le \aleph_0 + \card{\beta} + \aleph_0 <
+\cont$. If $\langle \mathcal{G}_\beta \rangle$ is a free filter (every member is
+infinite), apply the step lemma to $\mathcal{G}_\beta$ and $E_\beta$ to obtain
+$x_\beta \subseteq \N$ with $x_\beta \setminus E_\beta(n)$ finite for every $n$
+and $x_\beta \cap y$ infinite for every $y \in \langle \mathcal{G}_\beta
+\rangle$; otherwise set $x_\beta = \N$.
+
+By transfinite induction on $\beta$, every member of $\langle \mathcal{F}_\beta
+\rangle$ is infinite (at successor stages $\gamma + 1$, $x_\gamma$ meets every
+member of $\langle \mathcal{F}_\gamma \rangle$ infinitely; at limit stages,
+finite intersections depend only on boundedly many earlier generators). Let
+$\mathcal{U} = \langle \mathcal{G}_0 \cup \{x_\beta : \beta < \cont\} \rangle$.
+Then every member of $\mathcal{U}$ is infinite and $\mathcal{U}$ contains all
+cofinite sets.
+
+To see that $\mathcal{U}$ is an ultrafilter, let $s \subseteq \N$ and pick
+$\beta < \cont$ with $E_\beta(n) = s$ for all $n$. If $\langle \mathcal{G}_\beta
+\rangle$ is free, then $x_\beta \in \mathcal{U}$ and $x_\beta \setminus s$ is
+finite, so $s \supseteq x_\beta \cap (x_\beta \setminus s)^c \in \mathcal{U}$.
+Otherwise, some finite intersection $y \cap s$ with $y \in \langle
+\mathcal{F}_\beta \rangle$ is finite, whence $s^c \supseteq y \cap
+(y \cap s)^c \in \mathcal{U}$.
+
+Finally, let $(u_n)_{n \in \N}$ be any indexed partition of $\N$. If some
+$u_n \in \mathcal{U}$, it is unique by pairwise disjointness. Otherwise
+$u_n^c \in \mathcal{U}$ for every $n \in \N$. Pick $\beta < \cont$ with
+$E_\beta(n) = u_n^c$ for all $n$. Because $\mathcal{G}_\beta \subseteq
+\mathcal{U}$, the filter $\langle \mathcal{G}_\beta \rangle$ is free, so by
+construction $x_\beta \in \mathcal{U}$ satisfies that
+$x_\beta \cap u_n = x_\beta \setminus u_n^c$ is finite for every $n \in \N$.
+Thus $\mathcal{U}$ is a $P$-point ultrafilter. The corollaries follow from
+\cref{cor:cardinal-collapse} and \cref{thm:ma-sc-to-p}.
+\end{proof}
+
+\begin{theorem}[Luzin sets under $\CH$~\cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology}]
+\label{thm:ch-to-luzin}
+Assume $\CH$. Every nonempty second-countable Baire space $X$ in which every
+singleton is nowhere dense (in particular, every nonempty $T_1$ second-countable
+Baire space with no isolated points) contains a Luzin set. In particular, both
+the Baire space $\N^\N$ and the real line $\R$ contain Luzin sets under $\CH$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{B}$ be a countable base for $X$. Every open subset of $X$ is
+uniquely determined by the subset of $\mathcal{B}$ of basic sets contained in
+it, so $X$ has at most $2^{\aleph_0} = \cont$ closed sets. Under $\CH$, the
+family of all closed nowhere dense subsets of $X$ is nonempty (it contains
+$\emptyset$) and has cardinality at most $\aleph_1$, so we may enumerate it as
+$(N_\alpha)_{\alpha < \omega_1}$.
+
+By hypothesis, every singleton $\{x\}$ is nowhere dense.
+Define points $x_\alpha \in X$ by transfinite recursion on $\alpha < \omega_1$:
+given $(x_\beta)_{\beta < \alpha}$, the set
+\[
+  M_\alpha = \bigcup_{\beta < \alpha} N_\beta \cup \{x_\beta : \beta < \alpha\}
+\]
+is a countable union of nowhere dense sets, hence meagre. Since $X$ is a
+nonempty Baire space, $X \setminus M_\alpha$ is nonempty, and we choose
+$x_\alpha \in X \setminus M_\alpha$.
+
+Let $L = \{x_\alpha : \alpha < \omega_1\}$. By construction $x_\alpha \ne
+x_\beta$ for $\beta < \alpha$, so $\alpha \mapsto x_\alpha$ is injective and
+$L$ is uncountable. Let $M \subseteq X$ be meagre, and write
+$M = \bigcup_{k \in \N} A_k$ with each $A_k$ nowhere dense. For each $k$, the
+closure $\cl{A_k}$ is closed and nowhere dense, so $\cl{A_k} = N_{\beta_k}$ for
+some $\beta_k < \omega_1$. For every $\alpha > \beta_k$ we have
+$x_\alpha \notin N_{\beta_k} \supseteq A_k$, whence $L \cap A_k \subseteq
+\{x_\alpha : \alpha \le \beta_k\}$ is countable. Therefore
+$L \cap M = \bigcup_{k \in \N} (L \cap A_k)$ is countable, proving that $L$ is a
+Luzin set. Both $\N^\N$ and $\R$ are nonempty, second countable, completely
+metrizable (hence Baire), and have no isolated points.
+\end{proof}
+
+\subsection{Connections to the Compact Hausdorff Classification}
+\label{sec:st-topological-links}
+
+The implication graph of \cref{fig:axiom-graph} organizes every conditional
+theorem and witness entering the Version~\MonographVersion\ compact Hausdorff study of
+\cref{ch:frontier} ($164$ conditional-only profiles in \cref{app:conditional}):
+\begin{itemize}
+  \item \textbf{Under $\Diam$ ($97$ profiles):} Ostaszewski's compactification
+  $O^*$ (\cref{con:ostaszewski,thm:ostaszewski}), Fedorchuk's $1975$ compactum
+  (\cref{con:fedorchuk,thm:fedorchuk}), the connected Fedorchuk compactum
+  (\texttt{Connected\allowbreak{}Fedorchuk.\allowbreak{}Space}), and the four
+  full and partial Alexandroff duplicates of Fedorchuk's compactum and its
+  connected counterpart
+  (\texttt{Fedorchuk\allowbreak{}Duplicate.\allowbreak{}Space},
+  \texttt{Fedorchuk\allowbreak{}Partial\allowbreak{}Duplicate.\allowbreak{}Space},
+  \texttt{Connected\allowbreak{}Fedorchuk\allowbreak{}Duplicate.\allowbreak{}Space},
+  and
+  \texttt{Connected\allowbreak{}Fedorchuk\allowbreak{}Partial\allowbreak{}Duplicate.\allowbreak{}Space}),
+  together with products, sums, cones, and wedges (including mixed combinations
+  with $\CH$-, $\ST$-, and $(\mathfrak{b} = \aleph_1)$-witnesses, all of which
+  exist under $\Diam$ since $\Diam \Rightarrow \ST$ and
+  $\Diam \Rightarrow \CH \Rightarrow \mathfrak{b} = \aleph_1$), resolve $97$
+  conditional-only profiles in \cref{app:conditional}. They refute the
+  Moore--Mr\'owka conjecture and realise $\neg\mathrm{Conv} \land
+  \mathrm{hSep}$, $\neg\mathrm{Conv} \land \Tfive$, connected Efimov compacta,
+  and non-$\mathrm{hSep}$ Efimov compacta.
+  \item \textbf{Under $\mathfrak{s}$ and $2^{\aleph_1} = \cont$ ($29$
+  profiles):} the cubes $\{0, 1\}^{\omega_1}$ and $[0, 1]^{\omega_1}$
+  (\cref{con:cubes-omega1,thm:cubes-omega1}) satisfy $\mathrm{SeqC} \iff
+  \aleph_1 < \mathfrak{s}$ and $|X| \le \cont \iff 2^{\aleph_1} = \cont$,
+  resolving $28$ conditional-only profiles, closing
+  $|X| \le \cont \land \neg\mathrm{SeqC}$ under
+  $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$, and completing the
+  $\mathrm{Dy}$ layer ($26/26$). Alongside them, $\beta D(\omega_1)$
+  (\cref{con:beta-omega1,prop:beta-omega1}) realises
+  $\mathrm{ED} \land w \le \cont \land \neg\mathrm{ccc}$ under
+  $2^{\aleph_1} = \cont$ (completing both the $\mathrm{ED}$ layer to $7/7$ and
+  the $F$-space layer to $13/13$).
+  \item \textbf{Under $\ST$ ($19$ profiles):} the compact Suslin interval $S$,
+  the Cantor cone with Suslin height $X_{\mathrm{SC}}$, and the Suslin double
+  arrow $D_S$ (\cref{con:suslin-spaces,thm:suslin-spaces})---which complete the
+  $\mathrm{LO}$ layer ($25/25$)---are joined by the Parovi\v{c}enko
+  compactifications $\N \cup K_T$ and $\N \cup S$
+  (\texttt{Suslin\allowbreak{}Parovicenko\allowbreak{}Zero\allowbreak{}Dim.\allowbreak{}Space}
+  and
+  \texttt{Suslin\allowbreak{}Parovicenko\allowbreak{}Interval.\allowbreak{}Space},
+  constructed via Parovi\v{c}enko's $\ZFC$ surjection
+  \cref{thm:parovicenko-zfc}), realizing $\mathrm{Sep} \land \Tsix \land
+  \neg\mathrm{hSep}$ across zero-dimensional, mixed, and connected (cone)
+  compacta and bringing the $\ST$ column of \cref{app:conditional} to $19$
+  conditional-only profiles.
+  \item \textbf{Under $\CH$ ($10$ profiles plus $2$ conditional exclusions):}
+  Kunen's $\CH$ $\mathrm{ccc}$ perfectly normal Corson compactum
+  (\texttt{Kunen\allowbreak{}Ch\allowbreak{}Corson.\allowbreak{}Space}) and a
+  first-countable compact $S$-space under $\CH$
+  (\texttt{CHCompact\allowbreak{}SSpace.\allowbreak{}Space}), together with
+  their sums, cones, and wedges, resolve $10$ conditional-only profiles in
+  \cref{app:conditional}---introducing the first $6$ conditional-only Corson
+  profiles and realizing $\mathrm{C}_1 \land \mathrm{hSep} \land \neg\Tfive$.
+  In the opposite direction, the $\ZFC$ cardinality lower bound
+  $2^{\aleph_1} \le |X|$ for non-sequentially-compact compacta yields
+  $|X| \le \cont \Rightarrow \mathrm{SeqC}$ under $\CH$
+  (\cref{thm:zfc-nonseqc-card,cor:ch-card-seqc}), while $\CH$ also forces
+  $\mathrm{ED} \land w \le \cont \Rightarrow \mathrm{ccc}$
+  (\cref{thm:ch-ed-weight-ccc}), and supplies Luzin sets
+  (\cref{thm:ch-to-luzin}, used in Filippov's disk of \cref{rem:filippov-disk})
+  and $P$-points (\cref{thm:d-eq-c-to-ppoint}).
+  \item \textbf{Under $\mathfrak{b} = \aleph_1$ ($9$ profiles):} the one-point
+  compactification $X_{\mathrm{S}}^*$ of Todor\v{c}evi\'c's strong S-space
+  (\cref{con:strong-s,thm:strong-s}) resolves $9$ conditional-only profiles
+  under $\mathfrak{b} = \aleph_1$ (and participates in further mixed $\Diam$
+  recipes), decoupling $\mathrm{FU} \land \Tfive \land \mathrm{hSep}$ from both
+  $\mathrm{C}_1$ and $\mathrm{hPar}$.
+  \item \textbf{Under $\mathsf{MA}(\aleph_1)$ ($3$ conditional topological
+  exclusions plus $\neg\ST$):} besides refuting $\ST$
+  (\cref{thm:ma-to-no-suslin}), $\mathsf{MA}(\aleph_1)$ proves Suslin's
+  hypothesis---excluding $\mathrm{LO} \land \mathrm{ccc} \land \neg\mathrm{Sep}$
+  (\cref{thm:ma-suslin-elim})---gives every $\mathrm{ccc}$ space calibre
+  $\aleph_1$---excluding $\mathrm{Cor} \land \mathrm{ccc} \land \neg\mathrm{Met}$
+  (\cref{thm:ma-corson-ccc}, pairing with Kunen's $\CH$ Corson compactum for
+  strict $\ZFC$ independence)---and proves Szentmikl\'ossy's theorem
+  (\texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}perfectly\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Separable},
+  via
+  \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}hereditarily\allowbreak{}Lindelof\_\allowbreak{}hereditarily\allowbreak{}Separable}),
+  excluding all compact $L$-spaces ($\Tsix \land \neg\mathrm{hSep}$) and
+  pairing with the $\ST$ Parovi\v{c}enko compactifications $\N \cup K_T$ and
+  $\N \cup S$ to establish strict $\ZFC$ independence of
+  $\mathrm{Sep} \land \Tsix \land \neg\mathrm{hSep}$ (\cref{thm:ma-szentmiklossy}). All
+  three conditional topological exclusions are machine-checked in Lean~4
+  (\cref{sec:st-lean-index}).
+\end{itemize}
+
+\subsection{External Joint Consistency Reference Table}
+\label{sec:st-consistency}
+
+\begin{remark}[Scope of external consistency citations]
+\label{rem:consistency-boundary}
+While every implication arrow in \cref{fig:axiom-graph} is proved inside $\ZFC$
+and verified in Lean~4, proving that any non-$\ZFC$ axiom (or combination of
+axioms) is \emph{consistent relative to $\ZFC$} requires inner-model or forcing
+metatheory, which lies outside the Lean~4 formalization. \Cref{tab:joint-consistency}
+records the standard literature provenance (matching the repository's
+\texttt{content/\allowbreak{}consistency.yaml} and axiom records) for every axiom combination
+used in this monograph.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{3.2cm} p{4.1cm} p{5.0cm} p{2.2cm}@{}}
+\toprule
+\textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Standard model / forcing construction (external to Lean~4)} & \textbf{References} \\
+\midrule
+$\Diam$ &
+$\CH$, $\ST$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
+Holds in G\"odel's constructible universe $L$ (Jensen, 1972). &
+\cite{jensen-1972-fine-structure,kunen-1980-independence-proofs} \\[4pt]
+
+$\CH$ &
+$\mathsf{MA}$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{t}=\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
+Holds in G\"odel's constructible universe $L$ (G\"odel, 1938); also consistent with $\neg\ST$. &
+\cite{kunen-1980-independence-proofs} \\[4pt]
+
+$\ST$ &
+$\neg\mathsf{MA}(\aleph_1)$ &
+Follows from $\Diam$ in $L$; also consistent with $\neg\CH$ (e.g.\ persists under Cohen forcing). &
+\cite{jensen-1972-fine-structure,handbook-set-theoretic-topology,kunen-1980-independence-proofs} \\[4pt]
+
+$\mathfrak{b} = \aleph_1 \land \neg\CH$ &
+$\mathfrak{p} = \mathfrak{t} = \mathfrak{b} = \aleph_1 < \cont$ &
+Adding $\aleph_2$ Cohen reals to a model of $\mathsf{GCH}$ (or van Douwen's model with $\kappa = \aleph_1 < \lambda = \aleph_2$). &
+\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal} \\[4pt]
+
+$\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ &
+$\neg\CH$, $\mathfrak{p} = \mathfrak{t} = \mathfrak{s} = \aleph_1 < \cont$ &
+Adding $\aleph_2$ Cohen reals to a model of $\mathsf{GCH}$ yields $\mathfrak{s} = \aleph_1$ and $2^{\aleph_1} = \cont = \aleph_2$. &
+\cite{kunen-1980-independence-proofs,blass-2003-combinatorial-cardinal} \\[4pt]
+
+$\mathfrak{s} > \aleph_1 \land 2^{\aleph_1} = \cont$ &
+$\neg\CH$ &
+Holds in any Solovay--Tennenbaum model of $\mathsf{MA} + \neg\CH$, where $\mathfrak{s} = \cont > \aleph_1$ and $2^{\aleph_1} = \cont$. &
+\cite{kunen-1980-independence-proofs} \\[4pt]
+
+$\mathfrak{s} = \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
+$\mathfrak{p} = \mathfrak{t} = \mathfrak{s} = \aleph_1 < \cont < 2^{\aleph_1}$ &
+Adding $\aleph_2$ Cohen reals over a ground model with $2^{\aleph_1} > \aleph_2$ yields $\mathfrak{s} = \aleph_1 < \cont = \aleph_2 < 2^{\aleph_1}$. &
+\cite{kunen-1980-independence-proofs} \\[4pt]
+
+$\mathfrak{s} > \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
+$\aleph_1 < \mathfrak{s} \le \cont < 2^{\aleph_1}$ &
+Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1} > \aleph_2$ yields $\mathfrak{s} = \cont = \aleph_2 > \aleph_1$ and $2^{\aleph_1} > \cont$. &
+\cite{blass-2003-combinatorial-cardinal} \\[4pt]
+
+$\mathsf{MA}(\aleph_1)$ &
+$\neg\ST$ (and excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$, $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, and $\Tsix\land\neg\mathrm{hSep}$) &
+Holds in any model of $\mathsf{MA} + \neg\CH$ (or under $\mathsf{PFA}$). &
+\cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology} \\[4pt]
+
+$\mathsf{MA} + \neg\CH$ &
+$\mathsf{MA}(\aleph_1)$, $\neg\ST$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathfrak{p}=\dots=\mathfrak{a}=\cont > \aleph_1$, $2^{\aleph_1}=\cont$, $\cf(\cont)=\cont$, $\exists\text{P-point}$ &
+Finite-support iterated ccc forcing of length $\omega_2$ (or any regular $\kappa > \aleph_1$) over a model of $\mathsf{GCH}$ (Solovay--Tennenbaum, 1971). &
+\cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology} \\
+\bottomrule
+\end{tabular}
+\caption{External joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$). Forcing and inner-model metatheory are cited from the literature and are not formalized in Lean~4.}
+\label{tab:joint-consistency}
+\end{table}
+
+% ============================================================================
+\section{Lean~4 Formalization Cross-Reference}
+\label{sec:st-lean-index}
+% ============================================================================
+
+The table below maps every combinatorial construct, cardinal invariant,
+principle, and $\ZFC$ implication theorem presented in this appendix to its
+exact Lean~4 module and declaration name inside the
+\texttt{Topology\allowbreak{}By\allowbreak{}Example} library. All declarations
+listed here are proved without additional axioms beyond Lean's standard
+classical foundations (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}).
+
+\begingroup\scriptsize
+\begin{longtable}{@{}p{4.3cm} p{4.2cm} p{6.3cm}@{}}
+\toprule
+\textbf{Mathematical item} & \textbf{Lean~4 module} & \textbf{Declaration name} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mathematical item} & \textbf{Lean~4 module} & \textbf{Declaration name} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\multicolumn{3}{@{}l}{\textbf{Part 1: Almost inclusion, towers, and cardinal characteristics (\cref{sec:st-cardinals})}} \\
+\midrule
+Almost inclusion $A \subseteq^* B$ &
+\texttt{Theorems.\allowbreak{}Towers} &
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Almost\allowbreak{}Subset} \\
+
+Countable diagonal lemma &
+\texttt{Theorems.\allowbreak{}Towers} &
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}exists\_\allowbreak{}infinite\_\allowbreak{}forall\_\allowbreak{}almost\allowbreak{}Subset} \\
+
+Tower predicate &
+\texttt{Theorems.\allowbreak{}Towers} &
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Is\allowbreak{}Tower} \\
+
+Tower ordinal \& cardinal $\mathfrak{t}$ &
+\texttt{Axioms.\allowbreak{}Tower\allowbreak{}Number} &
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}tower\allowbreak{}Length}, \texttt{tower\allowbreak{}Number} \\
+
+$\aleph_1 \le \mathfrak{t} \le \cont$ &
+\texttt{Axioms.\allowbreak{}Tower\allowbreak{}Number} &
+\texttt{aleph\_\allowbreak{}one\_\allowbreak{}le\_\allowbreak{}tower\allowbreak{}Number}, \texttt{tower\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}continuum} \\
+
+Regularity of $\mathfrak{t}$ &
+\texttt{Axioms.\allowbreak{}Tower\allowbreak{}Number} &
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}is\allowbreak{}Regular\_\allowbreak{}tower\allowbreak{}Number} \\
+
+Eventual bounds, $\mathfrak{b}$, $\mathfrak{d}$ &
+\texttt{Theorems.\allowbreak{}Eventual\allowbreak{}Bounds} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}Is\allowbreak{}Unbounded}, \texttt{Is\allowbreak{}Dominating}, \texttt{bounding\allowbreak{}Number}, \texttt{dominating\allowbreak{}Number} \\
+
+$\aleph_1 \le \mathfrak{b} \le \mathfrak{d} \le \cont$ &
+\texttt{Theorems.\allowbreak{}Eventual\allowbreak{}Bounds} &
+\texttt{aleph\_\allowbreak{}one\_\allowbreak{}le\_\allowbreak{}bounding\allowbreak{}Number}, \texttt{bounding\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}dominating\allowbreak{}Number}, \texttt{dominating\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}continuum} \\
+
+Splitting relation \& $\mathfrak{s}$ &
+\texttt{Theorems.\allowbreak{}Splitting\allowbreak{}Number} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}Splits}, \texttt{Is\allowbreak{}Splitting}, \texttt{splitting\allowbreak{}Number} \\
+
+$\aleph_1 \le \mathfrak{s} \le \cont$ &
+\texttt{Theorems.\allowbreak{}Splitting\allowbreak{}Number} &
+\texttt{aleph\_\allowbreak{}one\_\allowbreak{}le\_\allowbreak{}splitting\allowbreak{}Number}, \texttt{splitting\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}continuum} \\
+
+SFIP, pseudo-intersection, $\mathfrak{p}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}Has\allowbreak{}SFIP}, \texttt{Has\allowbreak{}Pseudo\allowbreak{}Intersection}, \texttt{pseudo\allowbreak{}Intersection\allowbreak{}Number} \\
+
+Splitting \& reaping families, $\mathfrak{r}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}Is\allowbreak{}Splitting\allowbreak{}Family}, \texttt{Is\allowbreak{}Reaping\allowbreak{}Family}, \texttt{reaping\allowbreak{}Number} \\
+
+AD / MAD families \& $\mathfrak{a}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}Almost\allowbreak{}Disjoint}, \texttt{Is\allowbreak{}Almost\allowbreak{}Disjoint\allowbreak{}Family}, \texttt{Is\allowbreak{}MAD\allowbreak{}Family}, \texttt{almost\allowbreak{}Disjoint\allowbreak{}Number} \\
+
+$\ZFC$ MAD family of size $\cont$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}exists\_\allowbreak{}mad\_\allowbreak{}family\_\allowbreak{}card\_\allowbreak{}continuum} \\
+
+$\aleph_1 \le \mathfrak{p} \le \mathfrak{t}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{aleph\_\allowbreak{}one\_\allowbreak{}le\_\allowbreak{}pseudo\allowbreak{}Intersection\allowbreak{}Number}, \texttt{pseudo\allowbreak{}Intersection\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}tower\allowbreak{}Number} \\
+
+$\mathfrak{t} \le \mathfrak{b}$ and $\mathfrak{t} \le \mathfrak{s}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{tower\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}bounding\allowbreak{}Number}, \texttt{tower\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}splitting\allowbreak{}Number} \\
+
+$\mathfrak{s} \le \mathfrak{d}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Cardinal\allowbreak{}Characteristics.\allowbreak{}splitting\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}dominating\allowbreak{}Number} \\
+
+$\mathfrak{b} \le \mathfrak{r} \le \cont$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{bounding\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}reaping\allowbreak{}Number}, \texttt{reaping\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}continuum} \\
+
+$\mathfrak{b} \le \mathfrak{a} \le \cont$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{bounding\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}almost\allowbreak{}Disjoint\allowbreak{}Number}, \texttt{almost\allowbreak{}Disjoint\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}continuum} \\
+
+$\CH$ collapse ($= \aleph_1$) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{pseudo\allowbreak{}Intersection\allowbreak{}Number\_\allowbreak{}eq\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}ch} (and \texttt{\_of\_ch} for $\mathfrak{t},\mathfrak{b},\mathfrak{s},\mathfrak{d},\mathfrak{r},\mathfrak{a}$) \\
+
+$\mathfrak{p} = \cont$ collapse ($= \cont$) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{tower\allowbreak{}Number\_\allowbreak{}eq\_\allowbreak{}continuum\_\allowbreak{}of\_\allowbreak{}p\_\allowbreak{}eq\_\allowbreak{}c} (and \texttt{\_of\_p\_eq\_c} for $\mathfrak{b},\mathfrak{s},\mathfrak{d},\mathfrak{r},\mathfrak{a}$) \\
+
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Part 2: Combinatorial principles, trees, $\Delta$-systems, and Martin's Axiom (\cref{sec:st-principles})}} \\
+\midrule
+
+Diamond principle $\Diam$ &
+\texttt{Axioms.\allowbreak{}Diamond} &
+\texttt{Ordinal\allowbreak{}Combinatorics.\allowbreak{}Diamond\allowbreak{}Sequence}, \texttt{Diamond} \\
+
+Delayed $\Diam$ enumeration &
+\texttt{Axioms.\allowbreak{}Diamond} &
+\texttt{Ordinal\allowbreak{}Combinatorics.\allowbreak{}Diamond\allowbreak{}Sequence.\allowbreak{}delayed}, \texttt{exists\_\allowbreak{}delayed} \\
+
+Normal binary Souslin tree ($\ST$) &
+\texttt{Axioms.\allowbreak{}Binary\allowbreak{}Souslin\allowbreak{}Tree} &
+\texttt{Suslin\allowbreak{}Line.\allowbreak{}Is\allowbreak{}Prefix}, \texttt{Binary\allowbreak{}Souslin\allowbreak{}Tree}, \texttt{Exists\allowbreak{}Binary\allowbreak{}Souslin\allowbreak{}Tree} \\
+
+$\Delta$-system lemma (\cref{thm:delta-system}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}exists\_\allowbreak{}uncountable\_\allowbreak{}delta\_\allowbreak{}system} \\
+
+Forcing poset vocabulary &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Compatible}, \texttt{Is\allowbreak{}Forcing\allowbreak{}Antichain}, \texttt{CCC}, \texttt{Is\allowbreak{}Centred}, \texttt{Is\allowbreak{}Sigma\allowbreak{}Centred}, \texttt{Is\allowbreak{}Poset\allowbreak{}Filter}, \texttt{Is\allowbreak{}Generic\allowbreak{}Filter} \\
+
+$\mathsf{MA}(\kappa)$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathsf{MA}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Martins\allowbreak{}Axiom\allowbreak{}Kappa}, \texttt{Martins\allowbreak{}Axiom\allowbreak{}Sigma\allowbreak{}Centred}, \texttt{Martins\allowbreak{}Axiom\allowbreak{}Sigma\allowbreak{}Centred\allowbreak{}Full}, \texttt{Martins\allowbreak{}Axiom} \\
+
+Rasiowa--Sikorski ($\mathsf{MA}(\aleph_0)$) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}martins\allowbreak{}Axiom\allowbreak{}Kappa\_\allowbreak{}aleph0} \\
+
+$\sigma$-centred $\Rightarrow$ ccc &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}is\allowbreak{}Sigma\allowbreak{}Centred\_\allowbreak{}ccc} \\
+
+$P$-point ultrafilters &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Is\allowbreak{}Free\allowbreak{}Ultrafilter}, \texttt{Is\allowbreak{}Indexed\allowbreak{}Partition}, \texttt{Is\allowbreak{}PPoint\allowbreak{}Ultrafilter}, \texttt{Exists\allowbreak{}PPoint\allowbreak{}Ultrafilter} \\
+
+Luzin sets &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Is\allowbreak{}Luzin\allowbreak{}Set}, \texttt{Exists\allowbreak{}Luzin\allowbreak{}Set} \\
+
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Part 3: Verified $\ZFC$ axiom implications (\cref{sec:st-implications})}} \\
+\midrule
+
+$\Diam \Rightarrow \CH$ &
+\texttt{Axioms.\allowbreak{}Diamond} \& \texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Ordinal\allowbreak{}Combinatorics.\allowbreak{}Diamond.\allowbreak{}continuum\_\allowbreak{}hypothesis}, \texttt{Set\allowbreak{}Theory.\allowbreak{}ch\_\allowbreak{}of\_\allowbreak{}diamond} \\
+
+$\Diam \Rightarrow \ST$ (\cref{thm:diamond-to-suslin}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}exists\allowbreak{}Binary\allowbreak{}Souslin\allowbreak{}Tree\_\allowbreak{}of\_\allowbreak{}diamond} \\
+
+$\CH \Rightarrow \mathsf{MA}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}martins\allowbreak{}Axiom\_\allowbreak{}of\_\allowbreak{}ch} \\
+
+$\mathsf{MA} \Rightarrow \mathsf{MA}(\sigma\text{-centred})$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}martins\allowbreak{}Axiom\allowbreak{}Sigma\allowbreak{}Centred\_\allowbreak{}of\_\allowbreak{}martins\allowbreak{}Axiom} \\
+
+$\mathsf{MA} \land \neg\CH \Rightarrow \mathsf{MA}(\aleph_1)$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}martins\allowbreak{}Axiom\allowbreak{}Kappa\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}martins\allowbreak{}Axiom\_\allowbreak{}not\_\allowbreak{}ch} \\
+
+$\mathsf{MA}(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont$ (\cref{thm:ma-sc-to-p}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}pseudo\allowbreak{}Intersection\allowbreak{}Number\_\allowbreak{}eq\_\allowbreak{}continuum\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Sigma\allowbreak{}Centred} \\
+
+$\mathsf{MA}(\sigma\text{-centred}) \Rightarrow 2^\kappa = \cont$ (\cref{thm:ma-sc-cardinal-arith}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}two\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}continuum\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Sigma\allowbreak{}Centred} \\
+
+$\mathsf{MA}(\sigma\text{-centred}) \land \neg\CH \Rightarrow 2^{\aleph_1} = \cont$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}two\_\allowbreak{}pow\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}continuum\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Sigma\allowbreak{}Centred\_\allowbreak{}not\_\allowbreak{}ch} \\
+
+$\mathsf{MA}(\sigma\text{-centred}) \Rightarrow \cf(\cont) = \cont$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}is\allowbreak{}Regular\_\allowbreak{}continuum\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Sigma\allowbreak{}Centred} \\
+
+$\mathsf{MA}(\aleph_1) \Rightarrow \neg\ST$ (\cref{thm:ma-to-no-suslin}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}not\_\allowbreak{}exists\allowbreak{}Binary\allowbreak{}Souslin\allowbreak{}Tree\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One} \\
+
+$\mathfrak{d} = \cont \Rightarrow \exists\text{P-point}$ (\cref{thm:d-eq-c-to-ppoint}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}exists\allowbreak{}PPoint\allowbreak{}Ultrafilter\_\allowbreak{}of\_\allowbreak{}dominating\allowbreak{}Number\_\allowbreak{}eq\_\allowbreak{}continuum} \\
+
+$\CH / \mathsf{MA}(\sigma\text{-centred}) \Rightarrow \exists\text{P-point}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}exists\allowbreak{}PPoint\allowbreak{}Ultrafilter\_\allowbreak{}of\_\allowbreak{}ch}, \texttt{exists\allowbreak{}PPoint\allowbreak{}Ultrafilter\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Sigma\allowbreak{}Centred} \\
+
+$\CH \Rightarrow \exists\text{Luzin}$ (\cref{thm:ch-to-luzin}) &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}exists\_\allowbreak{}luzin\allowbreak{}Set\_\allowbreak{}of\_\allowbreak{}ch}, \texttt{exists\allowbreak{}Luzin\allowbreak{}Set\_\allowbreak{}of\_\allowbreak{}ch}, \texttt{exists\_\allowbreak{}luzin\allowbreak{}Set\_\allowbreak{}real\_\allowbreak{}of\_\allowbreak{}ch} \\
+
+$2^{\aleph_1} = \cont \Rightarrow \neg\CH$ &
+\texttt{Theorems.\allowbreak{}Cardinal\allowbreak{}Arithmetic\allowbreak{}Cases} &
+\texttt{Cardinal\allowbreak{}Arithmetic\allowbreak{}Cases.\allowbreak{}power\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}implies\_\allowbreak{}not\_\allowbreak{}ch} \\
+
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Part 4: Verified conditional topological exclusions under $\CH$ and $\mathsf{MA}(\aleph_1)$ (\cref{ch:frontier})}} \\
+\midrule
+
+$\CH \vdash |X|\le\cont \Rightarrow \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ch\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}sequentially\allowbreak{}Compact} \\
+
+$\CH \vdash \mathrm{ED} \land w\le\cont \Rightarrow \mathrm{ccc}$ (\cref{thm:ch-ed-weight-ccc}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ch\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}extremally\allowbreak{}Disconnected\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}ccc} \\
+
+$\mathsf{MA}(\aleph_1) \vdash \mathrm{LO} \land \mathrm{ccc} \Rightarrow \mathrm{Sep}$ (\cref{thm:ma-suslin-elim}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}linearly\allowbreak{}Orderable\_\allowbreak{}ccc\_\allowbreak{}separable} \\
+
+$\mathsf{MA}(\aleph_1) \vdash \mathrm{Cor} \land \mathrm{ccc} \Rightarrow \mathrm{Met}$ (\cref{thm:ma-corson-ccc}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}ccc\_\allowbreak{}metrizable} \\
+
+$\mathsf{MA}(\aleph_1) \vdash \Tsix \Rightarrow \mathrm{hSep}$ (Szentmikl\'ossy; \cref{thm:ma-szentmiklossy}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch6\allowbreak{}SLSpaces} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}perfectly\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Separable}, \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}hereditarily\allowbreak{}Lindelof\_\allowbreak{}hereditarily\allowbreak{}Separable} \\
+\end{longtable}
+\endgroup

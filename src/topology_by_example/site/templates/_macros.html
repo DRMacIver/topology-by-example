@@ -132,14 +132,19 @@
 <li id="c-{{ sid }}-{{ o.rv.row }}" data-combo="{{ o.rv.row }}">
   <p class="example">{% if o.kind == "witness" or site.drafts %}{{ site.expr_html(o.expression, root) }}{% if o.rv.requires and not o.basic %} <span class="req">(assuming {% for a in o.rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}{% endif %}{% if o.kind != "witness" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(o.awaiting) }}{% endif %}</p>
   <p class="combo-values">{{ site.values_html(sid, o.rv.values) }}</p>
-  {% if site.c.slices[sid].sparse and o.kind == "witness" %}<p>{{ site.see_lean("slice-witness", sid ~ "/" ~ o.rv.row, root, "Proof") }}</p>{% endif %}
+  {% if site.c.slices[sid].sparse and o.kind == "witness" %}
+    <p>{{ site.see_lean("slice-witness", sid ~ "/" ~ o.rv.row, root, "Proof") }}</p>
+    {% for cd in site.studies[sid].sparse_conditionals.get(o.rv.row, []) if cd.witness_kind == "witness" %}
+      <p>{{ site.conditional_html(cd, root) }}</p>
+    {% endfor %}
+  {% endif %}
 </li>
 {% endmacro %}
 
 {# ``groups`` (optional): the columns in groups, (``ColumnGroup``, properties), labelled above them. #}
 {% macro matrix(spaces, props, caption, cap_id, groups=none) %}
 {% set ns = namespace(open=false, expected=false) %}
-{% for sid in spaces %}{% for p in props %}{% set cell = site.cell[(sid, p)] %}{% if cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
+{% for sid in spaces %}{% for p in props %}{% set cell = site.cell.get((sid, p)) %}{% if cell is none or cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
 {% if ns.open %}<p class="legend nv-legend" role="note">{{ site.value_html("unknown") }}: no verified value is recorded. Researched questions link to the <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>.</p>{% endif %}
 {{ nv_legend(false, ns.expected) }}
 <div class="table-scroll{% if groups %} matrix-scroll{% endif %}" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
@@ -155,8 +160,8 @@
     {% else %}
     <tr{% if site.is_member(sid) %} class="member-row"{% endif %}>
       <th scope="row">{{ site.link("space", sid, root) }}</th>
-      {% for p in props %}{% set cell = site.cell[(sid, p)] %}
-      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ {"unknown": "currently unknown", "independent": "independent of ZFC"}.get(cell.value, cell.value) }}{% if cell.value != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(cell.value, compact=True) }}{% if cell.value != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
+      {% for p in props %}{% set cell = site.cell.get((sid, p)) %}{% set val = cell.value if cell is not none else "unknown" %}{% set has_anchor = site.c.properties[p].main or (cell is not none and site.has_fact_anchor(sid, p)) %}
+      <td class="cell v-{{ val }}"><a href="{{ root }}{{ site.href('space', sid, ('p-' ~ p) if has_anchor else none) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ {"unknown": "currently unknown", "independent": "independent of ZFC"}.get(val, val) }}{% if val != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(val, compact=True) }}{% if val != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
       {% endfor %}
     </tr>
     {% endif %}
@@ -436,8 +441,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
   <div><dt>Additional combinations with conditional examples</dt><dd><strong>{{ ss.conditional_only }}</strong></dd></div>
   {% if ss.conditional_refuted_only %}<div><dt>Additional combinations conditionally impossible</dt><dd><strong>{{ ss.conditional_refuted_only }}</strong></dd></div>{% endif %}
   <div><dt>Without an example or refutation here</dt><dd><strong>{{ ss.without_checked_resolution }}</strong></dd></div>
-  <div><dt>Candidate combinations</dt><dd><strong>{{ ss.candidates }}</strong> <span class="of">of {{ ss.total }}</span></dd></div>
-  <div><dt>Outside the candidate cover</dt><dd><strong>{{ ss.outside }}</strong>{% if not ss.coverage_verified %} (coverage not yet verified){% endif %}</dd></div>
+  <div><dt>Candidate combinations</dt><dd><strong>{{ ss.candidates }}</strong>{% if not ss.coverage_verified %} (coverage not yet verified){% endif %}</dd></div>
   {% if ss.researched_open %}<div><dt>Researched open combinations</dt><dd>{{ ss.researched_open }}</dd></div>{% endif %}
   {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd>{{ ss.independent }}</dd></div>{% endif %}
 </dl>
@@ -450,7 +454,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 <div class="study sparse-study" data-study="{{ sid }}">
   <section aria-labelledby="imp-{{ sid }}">
     <{{ hx }} id="imp-{{ sid }}">The candidate cover</{{ hx }}>
-    {% if ss.coverage_verified %}<p>Every space has one of {{ ss.candidates }} combinations. This rules out the other {{ ss.outside }} assignments of the {{ ss.n }} properties. Membership in the candidate cover alone does not show that a combination occurs.</p>{% else %}<p>The proposed cover has {{ ss.candidates }} combinations; it has not yet been verified.</p>{% endif %}
+    {% if ss.coverage_verified %}<p>Every space has one of {{ ss.candidates }} combinations of these {{ ss.n }} properties. Membership in the candidate cover alone does not show that a combination occurs.</p>{% else %}<p>The proposed cover has {{ ss.candidates }} combinations; it has not yet been verified.</p>{% endif %}
     {% if hy.results %}
     <p>Each of the following results rules out a combination of several properties.</p>
     <ul class="imp-list results">

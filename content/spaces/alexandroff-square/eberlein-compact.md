@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.CompactHausdorff.alexandroffSquare_eberleinCompact
+---
+Recall that the [Alexandroff square](index.md) is the union of two copies $X_0 = [0, 1] \times \{0\}$ and $X_1 = [0, 1] \times \{1\}$ of the unit interval, where every point $(t, 1)$ is isolated and a neighbourhood of $(t, 0)$ contains an open interval $(a, b) \times \{0, 1\}$ minus at most finitely many points of $X_1$. Define an index set $\Gamma = \{0\} \sqcup [0, 1]$ and a map $e : X \to c_0(\Gamma)$ by $e(t, 0)(0) = t$, $e(t, 0)(s) = 0$ for all $s \in [0, 1]$, and $e(t, 1)(0) = t$, $e(t, 1)(t) = 1$, $e(t, 1)(s) = 0$ for $s \ne t$. Every value $e(x)$ has at most two nonzero coordinates and thus belongs to $c_0(\Gamma)$. Coordinate evaluation at $0$ is continuous because projection onto the first coordinate is continuous, and for each $s \in [0, 1]$ the coordinate $x \mapsto e(x)(s)$ is the indicator function of the clopen singleton $\{(s, 1)\}$, hence continuous. Thus $e$ is a continuous injection from the compact space $X$ into the Hausdorff space $c_0(\Gamma)$ with the pointwise topology, hence an embedding. Therefore the Alexandroff square is Eberlein compact. $\blacksquare$

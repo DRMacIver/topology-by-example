@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Tactic
-
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 /-!
 # Uniformly small paths in compact locally path connected spaces
 

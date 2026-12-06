@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TodorcevicStrongSStructuralFacts
-public import TopologyByExample.Theorems.TodorcevicStrongSClosestCells
+public import TopologyByExample.Theorems.TodorcevicPart02
 public import TopologyByExample.Theorems.FullNormalSeparable
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.CountableChainCondition

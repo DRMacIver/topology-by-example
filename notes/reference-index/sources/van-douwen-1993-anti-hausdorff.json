@@ -1,0 +1,248 @@
+{
+ "source_id": "van-douwen-1993-anti-hausdorff",
+ "existing_id": true,
+ "title": "An anti-Hausdorff Fréchet space in which convergent sequences have unique limits",
+ "authors": [
+  "Eric K. van Douwen"
+ ],
+ "year": 1993,
+ "kind": "paper",
+ "edition_note": "Journal article as printed in Topology and its Applications 51 (1993); the pages show no other version.",
+ "subject": "Constructs an anti-Hausdorff Fréchet space in which convergent sequences have unique limits, answering a question of Novák, using slicings of MAD families.",
+ "file_key": "f4ea59025",
+ "pages": 12,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "PDF page 1 carries the journal header with printed pages 147-158; PDF page 2 shows printed page 148, PDF page 3 shows printed page 149, and so on, so printed page n is PDF page n-146.",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 12,
+   "offset": 146,
+   "votes": 60
+  }
+ ],
+ "overview": "A 12-page research article by Eric K. van Douwen answering a question of Novák: it constructs a compact, countable, anti-Hausdorff Fréchet space in ZFC in which convergent sequences have unique limits. The construction rests on a technique for slicing maximal almost disjoint (MAD) families, which is developed in general and then applied to ω-MAD families, singular cardinals, and a homogeneous variant under a = c. The level is research-paper, aimed at specialists in general topology and set theory of the continuum; the text is useful for its definitions of sequential closure, Fréchet and anti-Hausdorff properties, and for the MAD-family slicing lemmas and cardinal invariants a_κ.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (journal header, title, abstract, keywords, AMS classes)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Journal header for Topology and its Applications 51 (1993), the abstract, keywords and AMS subject classes."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "States the main result, an anti-Hausdorff Fréchet space with unique limits, and the MAD-family slicing property it depends on."
+  },
+  {
+   "number": "2",
+   "title": "Set theoretic conventions",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Fixes cardinal notation, the definitions of almost disjoint and κ-MAD families, and the cardinal a_κ."
+  },
+  {
+   "number": "3",
+   "title": "Terminology",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Defines convergence of infinite subsets, sequential closure, Fréchet and sequential spaces, s-neighbourhoods, s-Hausdorff and anti-Hausdorff, and USL spaces."
+  },
+  {
+   "number": "4",
+   "title": "Anti-Hausdorff USL Fréchet spaces: history",
+   "first_pdf_page": 2,
+   "last_pdf_page": 3,
+   "summary": "Traces the history of Novák's question on anti-Hausdorff USL Fréchet spaces through Urysohn, Novák, Katětov and Franklin and Rajagopalan."
+  },
+  {
+   "number": "5",
+   "title": "An anti-Hausdorff space",
+   "first_pdf_page": 3,
+   "last_pdf_page": 4,
+   "summary": "Constructs the space on a MAD family with a limit function, verifies compactness, T1, anti-Hausdorffness and the Fréchet and USL conditions, reducing them to combinatorial conditions (E)."
+  },
+  {
+   "number": "6",
+   "title": "Slicing MAD families: easy results",
+   "first_pdf_page": 5,
+   "last_pdf_page": 5,
+   "summary": "Defines y-slicings of K-MAD families, proves the easy cardinal bounds and the 2^ω-sliceability corollary, and poses the sliceability questions."
+  },
+  {
+   "number": "7",
+   "title": "Sliceability of ω-MAD families",
+   "first_pdf_page": 6,
+   "last_pdf_page": 9,
+   "summary": "Proves that a suitable ω-MAD family admits an ω-slicing, the combinatorial core needed for Section 5."
+  },
+  {
+   "number": "8",
+   "title": "Singular cardinals",
+   "first_pdf_page": 10,
+   "last_pdf_page": 10,
+   "summary": "Extends the slicing discussion to singular κ, with the cardinal bounds that hold there."
+  },
+  {
+   "number": "9",
+   "title": "A consistent homogeneous example",
+   "first_pdf_page": 11,
+   "last_pdf_page": 11,
+   "summary": "Under the additional axiom a = c, obtains a homogeneous version of the example, and notes that a ZFC homogeneous construction is not known to the author."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 11,
+   "last_pdf_page": 12,
+   "summary": "Bibliography of the paper, including Novák, Katětov, Franklin and Rajagopalan, and the set-theory references."
+  }
+ ],
+ "conventions": [
+  "Stated in Section 3: all spaces considered are T1 (the subscript is garbled in the extraction, but later uses such as 'since 0 is T1' confirm it). So 'compact' and 'Fréchet' carry no separation axiom beyond T1 for this paper.",
+  "Section 3: 'convergent sequences' means convergent infinite subsets, not ordered sequences. C converges to x if C = {x}, or C is infinite and every neighbourhood of x contains all but finitely many points of C.",
+  "Section 3: X is Fréchet if every point of the sequential closure of A is in A's closure, equivalently A = A' for every A; sequential means A = A'' implies A = A'. s-neighbourhoods are the sets U with x not in the sequential closure of X minus U.",
+  "Section 3: 'anti-Hausdorff' means no two points have disjoint neighbourhoods; 's-anti-Hausdorff' uses s-neighbourhoods instead. USL (unique sequential limits) means no infinite subset converges to two points.",
+  "Section 2: cardinals are initial ordinals, κ is an infinite cardinal, ω is the first infinite ordinal, c = 2^ω, cf(κ) is the cofinality, [X]^κ is the subsets of size κ, [X]^<κ the subsets of size less than κ, and A ⊆^κ B abbreviates |A − B| < κ. A κ-MAD family must have size at least cf(κ); a_κ is the minimum size of such a family.",
+  "Section 6 onward: the family under discussion is a subcollection of [κ]^ω, and α, γ, κ are cardinals with κ at least ω; the 'ω-MAD' case is the one needed for Section 5."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "Cardinals are initial ordinals; κ denotes an infinite cardinal; ω is the first infinite ordinal; c denotes 2^ω; cf(κ) is the cofinality of κ."
+  },
+  {
+   "pdf_page": 1,
+   "text": "[X]^κ denotes the subsets of X of size κ and [X]^<κ those of size less than κ; A ⊆^κ B abbreviates |A − B| < κ."
+  },
+  {
+   "pdf_page": 2,
+   "text": "All spaces considered are T1 (the subscript is garbled in the extraction; later uses such as 'since 0 is T1' confirm it)."
+  },
+  {
+   "pdf_page": 5,
+   "text": "Throughout Section 6 the family under discussion is a subcollection of [κ]^ω, and α, γ, κ are cardinals with κ at least ω."
+  }
+ ],
+ "topics": [
+  "anti-Hausdorff spaces",
+  "Fréchet spaces",
+  "sequential closure and sequential spaces",
+  "unique sequential limits (USL)",
+  "MAD families",
+  "almost disjoint families",
+  "slicing of MAD families",
+  "cardinal invariant a_κ",
+  "Novák's question",
+  "compact countable spaces in ZFC",
+  "singular cardinals",
+  "homogeneous examples under a = c"
+ ],
+ "caveats": [
+  "OCR is poor throughout: Greek letters, set-theoretic symbols and many words are corrupted (e.g. 'Frkhet', 'Mausdor', 'USI' for USL, 'eardinality'), and several displayed formulas and numbered conditions (1), (A), (E) are partly garbled.",
+  "The printed page for Section 6 is unknown in the outline (given as 'p. ?'); the PDF page range is taken from the chunk headings.",
+  "The heading of Section 7 is partly garbled in the extraction; the title here is the reading the outline gave.",
+  "Section 3 'T1' convention is garbled in the extraction; the reading relies on later uses in the text.",
+  "Section 9 and the References are on the last PDF pages; the reference list extracted poorly and should be checked against the scan before quoting its entries."
+ ],
+ "notes": "No table of contents. Front matter is present (journal header, title, abstract, keywords, AMS subject classes).",
+ "item_counts": {
+  "axiom": 1,
+  "construction": 1,
+  "corollary": 3,
+  "definition": 18,
+  "example": 4,
+  "lemma": 6,
+  "notation": 1,
+  "other": 7,
+  "problem": 5,
+  "proposition": 7,
+  "remark": 6,
+  "theorem": 3
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "An anti-Hausdorff Fréchet space in which convergent sequences have unique limits",
+   "pdf_page": 1,
+   "printed_page": "147"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "147"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Set theoretic conventions",
+   "pdf_page": 1,
+   "printed_page": "147"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Terminology",
+   "pdf_page": 2,
+   "printed_page": "148"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Anti-Hausdorff USL Fréchet spaces: history",
+   "pdf_page": 2,
+   "printed_page": "148"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "An anti-Hausdorff space",
+   "pdf_page": 3,
+   "printed_page": "149"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Slicing MAD families: Easy results",
+   "pdf_page": 5,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Sliceability of ω-MAD families (heading partly garbled in extraction)",
+   "pdf_page": 6,
+   "printed_page": "152"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Singular cardinals",
+   "pdf_page": 10,
+   "printed_page": "156"
+  },
+  {
+   "level": 2,
+   "number": "9",
+   "title": "A consistent homogeneous example",
+   "pdf_page": 11,
+   "printed_page": "157"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 11,
+   "printed_page": "157"
+  }
+ ]
+}

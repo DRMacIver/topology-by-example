@@ -1,0 +1,94 @@
+@IMPORTS@
+/-!
+# Declaration dump for the consolidation check
+
+For every non-private, non-internal constant defined in a module whose name starts with
+`@LIB@`, print one line
+
+`<name> <kind> inst=<bool> simp=<bool> nc=<bool> red=<status> lps=<level params> type=<hash> value=<hash|-> doc=<hash|->`
+
+where the hashes are `Expr.hash` (32 bits) and a 64-bit structural hash (`h64`) of the type (and of the value, for definitions) after every
+private constant name is replaced by `PRIVATE` (private names embed the module name and may be
+renamed by the consolidation, so they are erased; the rest of the term is compared exactly).
+The module is not printed: it is expected to differ. Theorems' proofs are not compared.
+Instantiated for a library by `run_check.sh` (which substitutes `@IMPORTS@` and `@LIB@`) and run with
+`lake env lean` from a Lake project that builds the library.
+-/
+open Lean Elab Command Meta
+
+/-- Auxiliary proof constants (`foo._proof_1`, `_auxLemma`) are shared within a module: elaboration
+reuses an existing one of the same statement, so after merging a definition may cite another
+declaration's auxiliary proof. By proof irrelevance the choice does not matter; they are read as
+`AUXPROOF` (universe arguments dropped too). Private names embed the module name and may be renamed; they are read as `PRIVATE`. -/
+def constKey (n : Name) : Name :=
+  if n.components.any (fun c => match c with
+      | .str _ s => s.startsWith "_proof_" || s.startsWith "_auxLemma" | _ => false) then `AUXPROOF
+  else if isPrivateName n then `PRIVATE else n
+
+/-- A 64-bit structural hash, ignoring binder names and metadata (which carry hygienic names that
+embed the module name), with constants read through `constKey`. Cached, so shared
+subterms are hashed once. -/
+partial def h64 (e : Expr) : StateM (Std.HashMap Expr UInt64) UInt64 := do
+  if let some r := (← get)[e]? then return r
+  let bi : BinderInfo → UInt64
+    | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3
+  let r ← match e with
+    | .bvar i => pure (mixHash 1 (hash i))
+    | .fvar _ => pure 2
+    | .mvar _ => pure 3
+    | .sort l => pure (mixHash 4 (hash l))
+    | .const n ls =>
+      let k := constKey n
+      pure (if k == `AUXPROOF then 13 else mixHash 5 (mixHash (hash k) (hash ls)))
+    | .app f a => return mixHash 6 (mixHash (← h64 f) (← h64 a))
+    | .lam _ t b i => return mixHash 7 (mixHash (← h64 t) (mixHash (← h64 b) (bi i)))
+    | .forallE _ t b i => return mixHash 8 (mixHash (← h64 t) (mixHash (← h64 b) (bi i)))
+    | .letE _ t v b _ => return mixHash 9 (mixHash (← h64 t) (mixHash (← h64 v) (← h64 b)))
+    | .lit (.natVal n) => pure (mixHash 10 (hash n))
+    | .lit (.strVal s) => pure (mixHash 11 (hash s))
+    | .mdata _ e => h64 e
+    | .proj s i e => return mixHash 12 (mixHash (hash s) (mixHash (hash i) (← h64 e)))
+  modify (·.insert e r)
+  return r
+
+def normPriv (e : Expr) : Expr :=
+  e.replace fun
+    | .const n ls =>
+      let k := constKey n
+      if k == `AUXPROOF then some (.const k []) else if k != n then some (.const k ls) else none
+    | _ => none
+
+run_cmd do
+  let env ← getEnv
+  let simpExt ← liftCoreM (getSimpExtension? `simp)
+  let simpThms ← match simpExt with
+    | some ext => liftCoreM (ext.getTheorems)
+    | none => pure {}
+  let mut lines : Array String := #[]
+  for (n, ci) in env.constants.toList do
+    if n.isInternalDetail || isPrivateName n then continue
+    let some idx := env.getModuleIdxFor? n | continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless (`@LIB@).isPrefixOf mod do continue
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .axiomInfo _ => "axiom"
+      | .opaqueInfo _ => "opaque" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor"
+      | .recInfo _ => "rec" | .quotInfo _ => "quot"
+    let inst := isInstanceCore env n
+    let simp := simpThms.isLemma (.decl n)
+    let nc := isNoncomputable env n
+    let red ← liftCoreM (getReducibilityStatus n)
+    let red := match red with
+      | .reducible => "reducible" | .semireducible => "semi" | .irreducible => "irreducible"
+      | _ => "other"
+    let ty := normPriv ci.type
+    let th := s!"{ty.hash}/{(h64 ty).run' {}}"
+    let vh := match ci with
+      | .defnInfo d => let v := normPriv d.value; s!"{v.hash}/{(h64 v).run' {}}"
+      | _ => "-"
+    let doc ← liftCoreM (findDocString? env n)
+    let dh := match doc with | some d => toString (hash d) | none => "-"
+    lines := lines.push
+      s!"{n} {kind} inst={inst} simp={simp} nc={nc} red={red} lps={ci.levelParams} type={th} value={vh} doc={dh}"
+  for l in lines.qsort (· < ·) do IO.println l
+  IO.println s!"TOTAL {lines.size}"

@@ -12,6 +12,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   records and the declared screening scope; `stats` and `coverage` report the
   index. See [the index guide](../../notes/literature-index/README.md). This
   tool never changes canonical knowledge or proves a study classification.
+- `reference_index.py`: builds and searches the [reference index](../../notes/reference-index/README.md) of the
+  whole reference collection (`scan`, `extract`, `plan` prepare work under `work/reference-index/`;
+  `check-ident`, `check-chunk`, `check-source` validate the indexing agents' outputs; `outline`, `assemble`,
+  `check`; `find --text TERMS [--kind K] [--source ID]` and `stats` search it; `path ID` prints the local
+  copy of a source from the untracked id-to-file map `references/SOURCES.json`).
 - `chart_images_2e.py [--pdf PATH]`: reads the `steen-seebach-2e` PDF (default path in the
   script; see `work/refs/FILES.md`). `prepare` extracts and deskews the chart pages,
   fits cell grids and cuts strips into `work/<source>/charts/` (needs
@@ -140,6 +145,9 @@ and condition implications, enumerates their study projections with SAT, and
 emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
 tree are generated together from the same payload. Balanced lookup trees and
 small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
+Each chunk is checked by `Certificate.checkMask`, with the partial assignment at
+its root written as two numeric bit masks (coordinates fixed true, fixed false);
+clause satisfaction is proved by direct terms from `Sparse.Satisfies`'s lemmas.
 Run the generated file with `lake env lean` from `lean/`.
 
 The default coverage theorem assumes the encoded clauses. `--topology` additionally
@@ -175,6 +183,24 @@ below connects these bounds to the candidate cover; the standalone witness tool
 does not classify unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.
+
+A large inventory is rendered by the bundle as `WitnessCore`, parallel `WitnessShardNN`
+modules and an `AllWitnessRows` facade. In the shards each shared fact whose tactic
+script has the engine's usual shape is rewritten as an equivalent term (other facts keep
+the tactic proof), and the per-command style linters for hand-written source are off;
+the facade proves `witnessRows_realised` by a balanced split on the index instead of
+`fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
+time; the statements are unchanged. The rewriting into terms is part of the proof engine
+(`term_mode_declaration` and `SharedProof(term_mode=True)` in `construction_lean.py`), and
+the conditional witness shards `Generated/SliceCheckConditional*` use it too. The list of
+style linters switched off is `GENERATED_STYLE_LINTERS` in `content_lean.py`; every large
+purely generated module switches them off (`CandidateCoverage`, `WitnessCore`, the witness
+shards, `AllWitnessRows`, `Generated/ContentCheck.lean`, `Generated/SliceCheck.lean` and the
+`Generated/SliceCheckConditional*` modules). The list includes Mathlib's whitespace linter
+(`linter.style.whitespace`), the largest single per-command cost in these modules: the owner
+approved switching it off in generated files on 2026-12-05, superseding on that point the
+batch-7 generated-style preflight policy. Linters that catch real defects (`unusedVariables`,
+`deprecated`, ...) are not on the list.
 
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving
@@ -252,9 +278,27 @@ data, real frontier/report checks, certificate integration and real site builds.
 `-m integration` runs just the real-data group. Do not routinely run both the fast selector
 and then the full suite. Use `--durations=20` when investigating iteration speed.
 
-The full suite includes real-data frontier enumeration and one strict published and
-one draft site build; keep both modes. The real published-site fixture records the
-builder's actual HTML/link check instead of scanning the same output again. The suite
+pytest runs in parallel by default: `addopts` in `pyproject.toml` passes
+`-n auto --dist loadgroup` to pytest-xdist (one worker per CPU core), so pytest-xdist must be
+installed (it is a dev dependency). Add `-n 0` to run serially in one process (for `--pdb`, to
+rule out parallelism, or to run a single test or a small file without starting a worker per
+core). To run with xdist not loaded at all, `-p no:xdist` also needs `-o addopts="-ra"` (or
+other options without `-n`/`--dist`). `tests/conftest.py`
+supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
+a module-scoped fixture is built once), except that the published-build and drafts-build tests
+of `test_site_data.py` form two groups (so the two builds run in parallel) and a few single
+slow tests get groups of their own; the heavy groups start first. (`xdist_group` marks have no
+effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
+
+The full suite includes real-data frontier enumeration, one strict published site build and
+one complete drafts build; keep both modes. Each build checks every page and link (the builder
+fails on any problem; `BuildResult.checked_pages` is the number of pages its check resolved);
+the published build, with `scan_resources=True`, makes the external-resource scan from the same
+parse. (A partial drafts fixture, without the Lean pages, was tried on 2026-12-05 and reverted:
+the drafts Lean pages differ from the published ones, and with the parallel build the complete
+drafts build cost no suite wall time: 90.4 s vs 89.3 s with `-n auto`, 96.2 s vs 97.4 s with
+`-n 4`.) Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
+`tests/conftest.py` sets it, unless set, to a third of the CPUs (at least 2). The suite
 also covers canonical validation, prose lint, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on
@@ -289,3 +333,28 @@ manifest installation and verification. The verifier refuses stale canonical
 imports without rebuilding them, then checks the three generated modules in
 dependency order. Prepare the library once per changed batch and reuse matching
 verification evidence; do not run large certificates after prose-only edits.
+
+## Knowledge, serendipity, and bulk textbook tools
+
+Read [the knowledge-tooling guide](../knowledge-tooling.md) and [the textbook-imports guide](../textbook-imports.md) for full options:
+
+- `tools/lean_index.py` (`topology_by_example.lean_index`): incremental Lean signature
+  index across canonical, `Wip/`, and Tier-2 `lean/Textbooks/` modules (`build`, `search`,
+  `digest`, `resolve`, `harvest`); plus `tools/lean_env_export.lean` for kernel-exact
+  `.olean` exports.
+- `tools/textbook_import.py` (`topology_by_example.textbook_import`): `audit`, `scaffold`,
+  `check`, and `list` for Tier-2 raw textbook imports (`lean/Textbooks/<Book>/` with
+  `manifest.yaml` and `Bridge.lean`).
+- `tools/neighborhood.py` (`topology_by_example.neighborhood`): `nearest` (Hamming and
+  rarity-weighted space neighbors), `what-if` (consistency, SAT redundancy, and impact of
+  a hypothetical implication or transfer rule), and `cross-join` (target combination ×
+  nearest spaces × 2,828-entry literature index × Lean index).
+- `tools/sharpness.py` (`topology_by_example.sharpness`): automated hypothesis-necessity
+  analysis across implication theorems (`sharp`, `redundant`, `sharp_via_source`,
+  `candidate_sharpening`).
+- `tools/mine_conjectures.py` (`topology_by_example.mine_conjectures`): Role-SAT transfer
+  rule mining (`transfers`) and minimal implication mining (`implications`, with optional
+  `--try-refute` construction search).
+- `tools/gen_field_guides.py` (`topology_by_example.field_guides`): generates compact,
+  token-efficient orientation cheat-sheets (`operator-matrix.md`, `space-taxonomy.md`,
+  `property-atlas.md`, `gaps-and-serendipity.md`) in `work/field-guides/`.

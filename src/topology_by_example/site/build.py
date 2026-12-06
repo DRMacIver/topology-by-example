@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import hashlib
 import json
 import os
 import re
@@ -22,7 +23,6 @@ from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import urlsplit
 
-import yaml
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
 from markupsafe import Markup, escape
 
@@ -55,15 +55,16 @@ from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresol
                       clause_theorems, conditional_results, except_rows, impossible_combinations, row_str,
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
-from .check import check_site
+from .check import check_output
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
-from .lean_pages import (CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight,
-                         load_library, write_certificate_sources)
+from .lean_pages import (COMPACT_PREFIX, CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, compact_module,
+                         fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
+from ..yaml_load import safe_load_yaml
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -135,15 +136,15 @@ KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems",
              "family": "families"}
 #: where each kind's pages are in the built site (named as the reader meets them: a slice is a
-#: "study", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
-OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "studies"}
+#: "monograph", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
+OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
     ("Explore", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
                  ("grid.html", "The grid", None), ("constructions/index.html", "Constructions", "operator"))),
-    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("studies/index.html", "Studies", "slice"))),
+    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("monographs/index.html", "Monographs", "slice"))),
     ("Frontier", (("problems/index.html", "Open problems", "problem"), ("axioms/index.html", "Axioms beyond ZFC", "axiom"))),
     ("About", (("about.html", "About this site", None), ("errata.html", "Errata", None),
                ("lean/index.html", "The Lean library", None))),
@@ -227,9 +228,53 @@ class SiteConfig:
     strict: bool = False
     lean_dir: Path | str | None = "auto"
     lint: bool | None = None
+    #: present every Lean module in full; by default a large generated module (the content and
+    #: study checks) gets a compact page: the statements the site links to, an index of its
+    #: declarations and its exact source (:meth:`Site._compact_lean_modules`)
+    full_lean_pages: bool = False
     #: studies with at most this many properties embed every answer of the decide control; larger
     #: ones compute it in the browser (set to -1 to compute it everywhere, e.g. to test that mode)
     decide_lookup_max: int = DECIDE_LOOKUP_MAX
+    #: optional directory of compiled monograph PDFs (<id>.pdf) to publish under ``monographs/``
+    monographs_dir: Path | str | None = None
+    #: directory holding monograph source metadata (``monographs/*/monograph.yaml`` and ``wip/*/``);
+    #: ``"auto"`` uses ``repo_root / "monographs"`` when ``monographs_dir`` is set
+    monographs_source_dir: Path | str | None = "auto"
+
+
+@dataclass(frozen=True)
+class MonographEntry:
+    """Metadata and output paths for a published or work-in-progress monograph."""
+
+    id: str
+    series: str
+    status: str  # "series" or "wip"
+    volume: int | None
+    title: str
+    subtitle: str
+    version: str
+    date: str
+    slice: str | None
+    summary: str
+    pdf_src: Path | None
+    pdf_href: str | None
+    page_href: str | None
+
+    @property
+    def href(self) -> str | None:
+        return self.pdf_href or self.page_href
+
+    @property
+    def short_title(self) -> str:
+        if self.status == "series" and self.volume is not None:
+            return f"Volume {self.volume}: {self.title}"
+        return f"WIP: {self.title}"
+
+    @property
+    def full_title(self) -> str:
+        if self.status == "series" and self.volume is not None:
+            return f"{self.series} {self.volume}: {self.title}"
+        return f"{self.series} WIP: {self.title}"
 
 
 @dataclass
@@ -261,7 +306,7 @@ def load_sources() -> Sources:
     refs = load_references()
     pinned = load_pinned()
     notes = {d["subject"]: d.get("note", "") for d in pinned if d.get("source") == "grid"}
-    bib = yaml.safe_load((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     pbs = SOURCES_DIR / "pi-base" / "snapshot.yaml"
     mls = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib" / "snapshot.yaml"
     return Sources(
@@ -272,8 +317,8 @@ def load_sources() -> Sources:
         pinned_notes=notes,
         pinned_differences=pinned,
         pibase_disagreements=load_pibase_disagreements(STEEN_SEEBACH_PIBASE / DISAGREEMENTS_FILE),
-        pibase_snapshot=yaml.safe_load(pbs.read_text(encoding="utf-8")) if pbs.is_file() else {},
-        mathlib_snapshot=yaml.safe_load(mls.read_text(encoding="utf-8")) if mls.is_file() else {},
+        pibase_snapshot=safe_load_yaml(pbs.read_text(encoding="utf-8")) if pbs.is_file() else {},
+        mathlib_snapshot=safe_load_yaml(mls.read_text(encoding="utf-8")) if mls.is_file() else {},
         ref_ctx=load_reference_context(),
     )
 
@@ -433,6 +478,70 @@ class Site:
         self.full = c if config.drafts else publishable(c)
         self.out = out_dir.resolve()
         self.config = config
+        self.monographs: list[MonographEntry] = []
+        self.series_monographs: list[MonographEntry] = []
+        self.wip_monographs: list[MonographEntry] = []
+        self.monograph_by_slice: dict[str, MonographEntry] = {}
+        pdf_dir: Path | None = None
+        if config.monographs_dir is not None:
+            pdf_dir = Path(config.monographs_dir).resolve()
+            if not pdf_dir.is_dir():
+                raise SiteError(f"monographs PDF directory not found: {config.monographs_dir}")
+        src_dir_cfg = config.monographs_source_dir
+        if src_dir_cfg == "auto":
+            candidate_src = repo_root.resolve() / "monographs"
+            use_auto = (pdf_dir is not None) or (c.root.resolve() == CONTENT_DIR.resolve())
+            src_dir = candidate_src if (use_auto and candidate_src.is_dir()) else None
+        else:
+            src_dir = Path(src_dir_cfg).resolve() if src_dir_cfg is not None else None
+            if src_dir is not None and not src_dir.is_dir():
+                raise SiteError(f"monographs source directory not found: {src_dir_cfg}")
+        if pdf_dir is not None and src_dir is None:
+            raise SiteError(f"monographs source directory not found: {src_dir_cfg}")
+        if src_dir is not None:
+            manifests = sorted(src_dir.glob("*/monograph.yaml")) + sorted((src_dir / "wip").glob("*/monograph.yaml"))
+            entries: list[MonographEntry] = []
+            for yml in manifests:
+                meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
+                mid = str(meta["id"])
+                pdf_src: Path | None = None
+                pdf_href: str | None = None
+                if pdf_dir is not None:
+                    pdf_src = pdf_dir / f"{mid}.pdf"
+                    if not pdf_src.is_file():
+                        raise SiteError(f"compiled monograph PDF not found for {mid}: {pdf_src}")
+                    pdf_href = f"monographs/{mid}.pdf"
+                sl_id = str(meta["slice"]) if meta.get("slice") else None
+                page_href = f"monographs/{mid}.html" if sl_id and sl_id in self.full.slices else None
+                entries.append(MonographEntry(
+                    id=mid,
+                    series=str(meta.get("series", "Topology by Example")),
+                    status=str(meta.get("status", "series")),
+                    volume=int(meta["volume"]) if meta.get("volume") is not None else None,
+                    title=str(meta["title"]),
+                    subtitle=str(meta.get("subtitle", "")),
+                    version=str(meta["version"]),
+                    date=str(meta["date"]),
+                    slice=sl_id,
+                    summary=str(meta.get("summary", "")).strip(),
+                    pdf_src=pdf_src,
+                    pdf_href=pdf_href,
+                    page_href=page_href,
+                ))
+            entries.sort(key=lambda e: (0 if e.status == "series" else 1, e.volume or 9999, e.id))
+            self.monographs = entries
+            self.series_monographs = [e for e in entries if e.status == "series"]
+            self.wip_monographs = [e for e in entries if e.status != "series"]
+            for e in entries:
+                if e.slice and e.slice in self.full.slices:
+                    self.monograph_by_slice[e.slice] = e
+            if self.monograph_by_slice:
+                # Archived non-monograph slices stay in content/slices/ and Lean, but only
+                # monograph-backed slices are published on the site.
+                self.full = dataclasses.replace(
+                    self.full,
+                    slices={sid: sl for sid, sl in self.full.slices.items() if sid in self.monograph_by_slice},
+                )
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -444,7 +553,19 @@ class Site:
             from ..content import mathlib_declarations
 
             self.mathlib_decls = mathlib_declarations(sources.refs.mathlib_crosswalk)
-        self.renderer = Renderer(c.root, self.repo_root, self.content_url, self.source_url)
+        self._init_rendering()
+        self.pages: dict[str, str] = {}
+        self.exclusions = Exclusions()
+        self._load_lean()
+        self._compute()
+        self._compute_citations()
+        self._resolve_lean_links()
+        if not config.full_lean_pages:
+            self._compact_lean_modules()
+
+    def _init_rendering(self) -> None:
+        """The body renderer and the template environment (not pickled: :meth:`__getstate__`)."""
+        self.renderer = Renderer(self.all.root, self.repo_root, self.content_url, self.source_url)
         self.env = Environment(
             loader=PackageLoader("topology_by_example.site", "templates"),
             autoescape=select_autoescape(["html"]),
@@ -456,12 +577,17 @@ class Site:
                                 LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
         self.env.filters["json_script"] = json_script
         self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
-        self.pages: dict[str, str] = {}
-        self.exclusions = Exclusions()
-        self._load_lean()
-        self._compute()
-        self._compute_citations()
-        self._resolve_lean_links()
+
+    def __getstate__(self) -> dict:
+        """For a page-rendering worker started without ``fork``: everything but the renderer and the
+        template environment, which :meth:`__setstate__` makes afresh."""
+        state = dict(self.__dict__)
+        del state["renderer"], state["env"]
+        return state
+
+    def __setstate__(self, state: dict) -> None:
+        self.__dict__.update(state)
+        self._init_rendering()
 
     # ----- computed views
 
@@ -562,16 +688,19 @@ class Site:
         self.featured = featured
 
     def study_order(self, sids) -> list[str]:
-        """Studies in their ``order`` (the field of the study record); those without one after, in
-        the order they were set up: by their Lean module name (``S1``, ``S2``, ...; the id's by
-        default), then id."""
+        """Monographs/studies in display order: series monographs by volume, WIP monographs by id,
+        then any unattached slices by their ``order`` / Lean name / id."""
+        monographs = getattr(self, "monograph_by_slice", {})
         def key(sid: str):
+            mono = monographs.get(sid)
+            if mono is not None:
+                return (0, 0 if mono.status == "series" else 1, mono.volume or 9999, mono.id, sid)
             sl = self.all.slices[sid]
             if sl.order is not None:
-                return (0, sl.order, sid)
+                return (1, 0, sl.order, "", sid)
             name = sl.lean_name or sid.upper()
             m = re.fullmatch(r"([A-Za-z]*)(\d+)", name)
-            return (1, m.group(1), int(m.group(2)), sid) if m else (2, "", 0, name, sid)
+            return (2, 0, int(m.group(2)), m.group(1), sid) if m else (3, 0, 0, name, sid)
         return sorted(sids, key=key)
 
     @staticmethod
@@ -758,6 +887,10 @@ class Site:
             listed = self.listed_facts[sid]
             rest = [x for x in by_space[sid] if (sid, x.property) in shown and x not in listed]
             self.shown_facts[sid] = listed + rest
+        self._shown_fact_keys = {(sid, x.property) for sid, xs in self.shown_facts.items() for x in xs}
+
+    def has_fact_anchor(self, sid: str, pid: str) -> bool:
+        return (sid, pid) in self._shown_fact_keys
 
     # ----- citations: which shown prose links to which record
 
@@ -811,7 +944,7 @@ class Site:
                        v.body, v.path, None)
         for t in self.sorted_theorems():
             yield Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id)), t.body, t.path, ("theorem", t.id)
-        others = ([("slice", "Study", s, c.slices[s]) for s in self.study_order(c.slices)]
+        others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
                   + [("problem", "Open problem", p.id, p) for p in self.problems_sorted()]
                   + [("operator", "Construction", o, c.operators[o]) for o in sorted(c.operators)]
                   + [("axiom", "Axiom", a, c.axioms[a]) for a in sorted(c.axioms)]
@@ -1100,10 +1233,13 @@ class Site:
 
     # ----- addressing
 
-    @staticmethod
-    def page_path(kind: str, rid: str | None = None) -> str:
+    def page_path(self, kind: str, rid: str | None = None) -> str:
         d = OUT_DIRS[kind]
-        return f"{d}/index.html" if rid is None else f"{d}/{rid}.html"
+        if rid is None:
+            return f"{d}/index.html"
+        if kind == "slice" and rid in self.monograph_by_slice:
+            return f"{d}/{self.monograph_by_slice[rid].id}.html"
+        return f"{d}/{rid}.html"
 
     def record(self, kind: str, rid: str):
         table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
@@ -1382,6 +1518,8 @@ class Site:
     # ----- names and links (used by templates)
 
     def name(self, kind: str, rid: str) -> Markup:
+        if kind == "slice" and rid in self.monograph_by_slice:
+            return Markup(escape(self.monograph_by_slice[rid].short_title))
         rec = self.record(kind, rid)
         return self.renderer.inline(rec.name, f"{kind} {rid}")
 
@@ -1392,6 +1530,8 @@ class Site:
     def plain(self, kind: str, rid: str) -> str:
         """A name as plain text, for places that cannot hold markup (the ``<title>`` element,
         ``title=`` attributes): its TeX rendered as Unicode text ($G_\\delta$ as "Gδ")."""
+        if kind == "slice" and rid in self.monograph_by_slice:
+            return self.monograph_by_slice[rid].short_title
         return plain_text(self.record(kind, rid).name, f"{kind} {rid}")
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
@@ -2026,7 +2166,7 @@ class Site:
         self.lean_modules: list[Module] = []
         self.lean_decl: dict[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
         self.lean_module: dict[str, Module] = {}
-        self.check_anchor: dict[tuple[str, str], str] = {}  # content subject -> anchor in the check
+        self.check_anchor: dict[tuple[str, str], tuple[str, str]] = {}  # content subject -> (page, anchor)
         self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
         if self.lean_dir is None:
             return
@@ -2038,9 +2178,21 @@ class Site:
             prefix, d = m['module_prefix'], m['declarations']
             base = prefix.replace('.', '/') + '/'
             certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
-            certificates[base + 'AllWitnessRows.lean'] = {
-                d['row'], d['realised'], d['witness_rows'],
-                *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
+            shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
+            if shard_files:
+                certificates[base + 'AllWitnessRows.lean'] = {
+                    d['row'], d['realised'], d['witness_rows']}
+                shard_count = len(shard_files)
+                for sf in shard_files:
+                    certificates[base + sf] = set()
+                for w in m['witnesses']:
+                    shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % shard_count
+                    certificates[base + f'WitnessShard{shard_idx:02d}.lean'].add(
+                        f"{prefix}.Witnesses.realises{w['proof_index']}")
+            else:
+                certificates[base + 'AllWitnessRows.lean'] = {
+                    d['row'], d['realised'], d['witness_rows'],
+                    *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
             certificates[base + 'StudyClassification.lean'] = {
                 d['classify'], *(m['lean'][k] for k in ('correctness', 'coverage', 'bounds'))}
             for extra in m['source_sha256']:
@@ -2052,8 +2204,60 @@ class Site:
             for d in m.decls:
                 if d.name:
                     self.lean_decl.setdefault(d.name, (m, d))
-                if m.name == CONTENT_CHECK and d.subject is not None:
-                    self.check_anchor[d.subject] = d.anchor
+                if is_content_check_module(m.name) and d.subject is not None:
+                    self.check_anchor[d.subject] = (m.page, d.anchor)
+
+    def _compact_lean_modules(self) -> None:
+        """Present each generated check module (:data:`.lean_pages.COMPACT_PREFIX`) compactly
+        (:func:`.lean_pages.compact_module`), showing in full every declaration the site links to:
+        from content pages, and from the code and docstrings shown on any Lean page, including
+        the compact pages themselves (until nothing more is shown)."""
+        compact = {m.name: m for m in self.lean_modules
+                   if m.name.startswith(COMPACT_PREFIX) and not m.certificate_mode}
+        if not compact:
+            return
+        shown: dict[str, set[str]] = {m.page: set() for m in compact.values()}
+        todo: list[tuple[str, str, tuple[str, ...]]] = []  # (text, namespace, opens) still to scan
+
+        def show(page: str, anchor: str) -> None:
+            if page in shown and anchor not in shown[page]:
+                shown[page].add(anchor)
+                d = anchors[page].get(anchor)
+                if d is not None:
+                    todo.extend((x, d.namespace, d.opens) for x in (d.statement, d.proof, d.doc) if x)
+
+        anchors = {m.page: {d.anchor: d for d in m.decls} for m in compact.values()}
+        for m in self.lean_modules:
+            for item in m.items:
+                if item.kind == "doc":
+                    todo.append((item.text, item.namespace, item.opens))
+                elif m.name in compact:
+                    continue  # its declarations are scanned when shown
+                elif item.kind == "context" and not m.certificate_mode:
+                    todo.append((item.text, item.namespace, item.opens))
+                elif item.decl is not None and (not m.certificate_mode or m.is_endpoint(item.decl)):
+                    d = item.decl
+                    todo.extend((x, d.namespace, d.opens) for x in (d.statement, d.proof, d.doc) if x)
+        for page, anchor in [*self.lean_links.values(), *self.decl_uses]:
+            show(page, anchor)
+        # Identifiers that may name a declaration of a compact module: those with a part that is
+        # the last part of such a name (the highlighter links a name or its longest prefix that
+        # resolves, :func:`.lean_pages.highlight`; a docstring links a code span that resolves).
+        last = {d.name.rsplit(".", 1)[-1] for m in compact.values() for d in m.decls if d.name}
+        while todo:
+            text, namespace, opens = todo.pop()
+            for ident in _LEAN_IDENT.findall(text):
+                parts = ident.split(".")
+                if not any(p in last for p in parts):
+                    continue
+                for k in range(len(parts), 0, -1):
+                    target = self._lean_lookup(".".join(parts[:k]), namespace, opens)
+                    if target is not None:
+                        if isinstance(target, tuple):
+                            show(target[0].page, target[1].anchor)
+                        break
+        for name, m in compact.items():
+            compact_module(m, shown[m.page], (self.repo_root / m.path).read_bytes())
 
     def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
         """(module page, anchor) for a content item proved by ``name`` (a declaration, or
@@ -2066,8 +2270,8 @@ class Site:
             return m.page, d.anchor
         if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
-        if subject is not None and subject in self.check_anchor and CONTENT_CHECK in self.lean_module:
-            return self.lean_module[CONTENT_CHECK].page, self.check_anchor[subject]
+        if subject is not None and subject in self.check_anchor:
+            return self.check_anchor[subject]
         raise SiteError(f"{where}: no Lean declaration {name!r} and no statement of it in {CONTENT_CHECK} "
                         "(regenerate it with tools/gen_content_check.py)")
 
@@ -2263,27 +2467,34 @@ class Site:
 
     def lean_resolver(self, root: str):
         """Identifier -> URL, for highlighting code on a page at depth ``root``."""
-        decls, mathlib = self.lean_decl, self.mathlib_decls
-
         def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-            if ident.startswith("_root_."):
-                cands = [ident[len("_root_."):]]
-            else:
-                ns = namespace.split(".") if namespace else []
-                cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
-                cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
-            for x in cands:
-                if x in decls:
-                    m, d = decls[x]
-                    return root + m.page + "#" + fragment(d.anchor)
-            for x in cands:
-                if x in mathlib:
-                    url = self.mathlib_module_url(mathlib[x].module)
-                    if url:
-                        return url
-            return None
+            target = self._lean_lookup(ident, namespace, opens)
+            if isinstance(target, tuple):
+                m, d = target
+                return root + m.page + "#" + fragment(d.anchor)
+            return target
 
         return resolve
+
+    def _lean_lookup(self, ident: str, namespace: str, opens: tuple[str, ...]) -> tuple[Module, Decl] | str | None:
+        """What an identifier in code at ``namespace`` with ``opens`` names: our declaration
+        (module, declaration), else the URL of a Mathlib declaration's module, else None."""
+        decls, mathlib = self.lean_decl, self.mathlib_decls
+        if ident.startswith("_root_."):
+            cands = [ident[len("_root_."):]]
+        else:
+            ns = namespace.split(".") if namespace else []
+            cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
+            cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
+        for x in cands:
+            if x in decls:
+                return decls[x]
+        for x in cands:
+            if x in mathlib:
+                url = self.mathlib_module_url(mathlib[x].module)
+                if url:
+                    return url
+        return None
 
     def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
@@ -2713,8 +2924,10 @@ class Site:
                     continue
                 children = ([(self.href("slice", s), self.name("slice", s)) for s in self.study_order(self.c.slices)]
                             if kind == "slice" else [])
+                count = ((len(self.monographs) if self.monographs else len(self.c.slices))
+                         if kind == "slice" else (len(self._table(kind)) if kind else None))
                 xs.append({"path": path, "label": label, "section": path.split("/")[0],
-                           "count": len(self._table(kind)) if kind else None, "children": children})
+                           "count": count, "children": children})
             out.append((heading, xs))
         return out
 
@@ -2730,7 +2943,9 @@ class Site:
                 "main_properties": len(self.c.main_properties),
                 "supporting_properties": len(self.c.properties) - len(self.c.main_properties),
                 "theorems": len(self.c.theorems),
-                "studies": len(self.c.slices), "constructions": len(self.c.operators),
+                "studies": len(self.c.slices),
+                "monographs": len(self.monographs) if self.monographs else len(self.c.slices),
+                "constructions": len(self.c.operators),
                 "open_problems": sum(1 for p in self.c.open_problems.values() if p.status == "open"),
                 "problems": len(self.c.open_problems)}
 
@@ -2840,7 +3055,7 @@ class Site:
         the site root)."""
         out = []
         for kind, label in (("space", "Space"), ("family", "Family of spaces"), ("property", "Property"),
-                            ("slice", "Study"), ("theorem", "Theorem"), ("operator", "Construction"),
+                            ("slice", "Monograph"), ("theorem", "Theorem"), ("operator", "Construction"),
                             ("problem", "Open problem"), ("axiom", "Axiom")):
             ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
                    else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
@@ -3648,27 +3863,38 @@ class Site:
             html = html.replace(marker, text)
         return html
 
-    def build_pages(self) -> None:
+    def page_specs(self) -> list[tuple[str, str, Any]]:
+        """Every page, in the order the build renders them: (path, template, a function giving the
+        template's arguments). The arguments are computed when the page is rendered (the front
+        page's featured items record exclusions as they are computed)."""
         c = self.c
-        self.render("index.html", "index.html", study_ids=self.front_studies, featured=self.home_featured())
-        self.render("about.html", "about.html")
-        self.render("grid.html", "grid.html")
-        self.render("errata.html", "errata.html")
+        specs: list[tuple[str, str, Any]] = [
+            ("index.html", "index.html",
+             lambda: {"study_ids": self.front_studies, "featured": self.home_featured()}),
+            ("about.html", "about.html", dict),
+            ("grid.html", "grid.html", dict),
+            ("errata.html", "errata.html", dict),
+        ]
         for fid, f in c.families.items():
-            self.render(self.page_path("family", fid), "family.html", rid=fid, rec=f)
+            specs.append((self.page_path("family", fid), "family.html", functools.partial(dict, rid=fid, rec=f)))
         for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
                                   ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html"),
                                   ("problem", c.open_problems, "problem.html")):
-            self.render(self.page_path(kind), f"list_{KIND_DIRS[kind]}.html")
+            specs.append((self.page_path(kind), f"list_{KIND_DIRS[kind]}.html", dict))
             for rid in table:
                 if kind == "space" and table[rid].family is not None:
                     continue  # a member of a family is a section of the family's page
-                self.render(self.page_path(kind, rid), tmpl, rid=rid, rec=table[rid])
+                specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
         if self.lean_modules:
-            self.render("lean/index.html", "lean_index.html")
+            specs.append(("lean/index.html", "lean_index.html", dict))
             for mod in self.lean_modules:
-                self.render(mod.page, "lean_module.html", module=mod)
+                specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
+        return specs
+
+    def build_pages(self) -> None:
+        for path, template, args in self.page_specs():
+            self.render(path, template, **args())
 
     def write(self) -> list[Path]:
         out = self.out
@@ -3693,10 +3919,20 @@ class Site:
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
         write_certificate_sources(self.lean_modules, out)
+        if any(m.pdf_src is not None for m in self.monographs):
+            mono_out = out / "monographs"
+            mono_out.mkdir(parents=True, exist_ok=True)
+            for m in self.monographs:
+                if m.pdf_src is not None and m.pdf_href is not None:
+                    shutil.copy2(m.pdf_src, out / m.pdf_href)
         return written
 
 
 SEARCH_INDEX = "static/search-index.js"
+
+#: identifiers (with their dotted parts) in Lean code, generously: those of compact modules'
+#: declarations that shown code may name (:meth:`Site._compact_lean_modules`)
+_LEAN_IDENT = re.compile(r"[^\W\d][\w'!?\u2080-\u209c]*(?:\.[^\W\d][\w'!?\u2080-\u209c]*)*")
 
 _NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
@@ -3789,6 +4025,11 @@ class BuildResult:
     out: Path
     pages: list[Path]
     site: Site
+    #: the HTML pages the check of the output scanned and whose links it resolved (``check.check_output``)
+    checked_pages: int = 0
+    #: with ``scan_resources``: what the output would load from another host
+    #: (``check.external_resources``, from the same parse of each page as the check)
+    external_resources: tuple[str, ...] | None = None
 
     @property
     def exclusions(self) -> Exclusions:
@@ -3796,10 +4037,20 @@ class BuildResult:
 
 
 def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, config: SiteConfig | None = None,
-               sources: Sources | None = None, with_sources: bool = True) -> BuildResult:
+               sources: Sources | None = None, with_sources: bool = True, jobs: int | None = None,
+               scan_resources: bool = False) -> BuildResult:
     """Build the site into ``out_dir``. ``sources`` defaults to the real source layers (or none,
     with ``with_sources=False``, e.g. for a synthetic fixture). The result's ``exclusions`` says
-    what was left out as not yet verified in Lean."""
+    what was left out as not yet verified in Lean.
+
+    ``jobs`` processes render and check the pages (:mod:`.parallel`; the output is the same for
+    any number). By default, :func:`.parallel.default_jobs`, for a site of at least
+    :data:`.parallel.PARALLEL_MIN_PAGES` pages; ``jobs=1`` renders in this process. With
+    ``scan_resources``, the result also has ``external_resources`` of the output."""
+    from . import parallel
+
+    if jobs is not None and jobs < 1:
+        raise SiteError(f"jobs must be at least 1 (got {jobs})")
     config = config or SiteConfig()
     c = load_content(content_dir)
     if sources is None:
@@ -3817,12 +4068,20 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     if config.strict and site.exclusions.unverified:
         raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                         + "\n  ".join(site.exclusions.lines()))
-    site.build_pages()
-    pages = site.write()
-    problems = check_site(site.out)
-    if problems:
-        raise SiteError(f"{len(problems)} problem(s) in the built site:\n  " + "\n  ".join(problems[:50]))
-    return BuildResult(site.out, pages, site)
+    if jobs is None:
+        jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
+    if jobs == 1:
+        site.build_pages()
+        pages = site.write()
+        check = check_output(site.out, {}, scan_resources)  # check_site, counting the pages
+    else:
+        scans = parallel.render_pages(site, jobs, scan_resources)
+        pages = site.write()
+        check = check_output(site.out, scans, scan_resources)
+    if check.problems:
+        raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
+    return BuildResult(site.out, pages, site, check.pages,
+                       None if check.resources is None else tuple(check.resources))
 
 
 __all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "load_sources", "grid_totals"]

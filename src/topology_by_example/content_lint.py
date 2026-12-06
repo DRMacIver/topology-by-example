@@ -34,6 +34,7 @@ nothing is itself a problem (so the list cannot go stale).
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -41,6 +42,7 @@ from typing import Any, Iterable
 import yaml
 
 from .content import Content, ProblemLean, iter_records
+from .yaml_load import safe_load_yaml
 
 EXEMPTIONS_FILE = "lint-exemptions.yaml"
 EXEMPTION_KEYS = frozenset({"file", "rule", "match", "reason"})
@@ -107,7 +109,8 @@ RULES: tuple[Rule, ...] = (
        "inline citation (author or title): put it in the record's references"),
     _r("source-pibase", "source", r"π-Base|\bpi-?Base\b|\b[PST][0-9]{6}\b",
        "inline citation of π-Base: put it in the record's references", _I),
-    _r("source-example", "source", r"\bExamples? [0-9]+", "a book example number: put it in the references", _I),
+    _r("source-example", "source", r"(?<!Topology by )\bExamples? [0-9]+",
+       "a book example number: put it in the references", _I),
     _r("source-page", "source", r"\bpp?\. ?[0-9]+", "a page number: put it in the references"),
     # mathematics outside TeX (content/STYLE.md, "Mathematical typesetting")
     _r("math-pseudo-tex", "math", rf"(?:[^\W_]|[)\]}}]){_SUBSUP}(?:[^\W_]|[{{(\\])",
@@ -147,6 +150,7 @@ _MASKS = (
     re.compile(r"(?<=\])\([^)\s]*\)"),  # link targets
 )
 _CODE = re.compile(r"`[^`\n]+`")
+_NEWLINE = re.compile("\n")
 
 
 def _mask(text: str, pattern: re.Pattern) -> str:
@@ -174,16 +178,25 @@ def lint_body(body: str, file: str, rules: Iterable[Rule] = RULES) -> list[Findi
     for m in _MASKS:
         text = _mask(text, m)
     definition = _definition_section(text, file)
+    # Every mask keeps the text's length and newlines, so one table of line starts serves each scan.
+    line_starts = [m.end() for m in _NEWLINE.finditer(text)]
+    text_code = definition_code = None
     out = []
     for rule in rules:
         if rule.scope == "definition":
             if definition is None:
                 continue
-            scan = _mask(definition, _CODE)
+            if definition_code is None:
+                definition_code = _mask(definition, _CODE)
+            scan = definition_code
+        elif rule.id == "lean-code":
+            scan = text
         else:
-            scan = text if rule.id == "lean-code" else _mask(text, _CODE)
+            if text_code is None:
+                text_code = _mask(text, _CODE)
+            scan = text_code
         for m in rule.pattern.finditer(scan):
-            line = scan.count("\n", 0, m.start()) + 1
+            line = bisect_right(line_starts, m.start()) + 1
             out.append(Finding(file, line, rule.id, rule.category, m.group(0), rule.why))
     return sorted(out, key=lambda f: (f.line, f.rule))
 
@@ -193,7 +206,7 @@ def load_exemptions(root: Path) -> tuple[list[dict], list[str]]:
     if not path.is_file():
         return [], []
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or []
     except yaml.YAMLError as exc:
         return [], [f"{EXEMPTIONS_FILE}: not valid YAML: {exc}"]
     problems, out = [], []

@@ -8,7 +8,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NyikosDowker.Space required_pos_diamond
-  module: TopologyByExample.Spaces.NyikosPublicationResults
+  module: TopologyByExample.Spaces.NyikosPart03
 forms:
   subject: Nyikos’s diamond Dowker space
 references:

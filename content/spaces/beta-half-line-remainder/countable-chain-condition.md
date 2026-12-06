@@ -1,0 +1,6 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.BetaHalfLineRemainder.not_countableChainCondition
+---
+The discrete closed copy $\mathbb{N} \subseteq [0, \infty)$ is $C^*$-embedded in $[0, \infty)$ (every bounded function on $\mathbb{N}$ extends piecewise linearly to $[0, \infty)$), so its closure in $\beta H$ is homeomorphic to $\beta\mathbb{N}$, and $\beta\mathbb{N} \setminus \mathbb{N}$ embeds into $X$. More directly, take an almost disjoint family $\{A_\alpha : \alpha < \mathfrak{c}\}$ of infinite subsets of $\mathbb{N}$. For each $\alpha$, the open set $W_\alpha = \bigcup_{n \in A_\alpha} (n - \tfrac{1}{4}, n + \tfrac{1}{4}) \subseteq H$ yields a nonempty open subset $U_\alpha = X \cap \operatorname{int}_{\beta H}(\overline{W_\alpha})$ of $X$ (specifically, via the continuous bump function supported on $W_\alpha$ whose Stone–Čech extension takes value $1$ on $\overline{A_\alpha} \cap X$). Because $A_\alpha \cap A_\beta$ is finite for $\alpha \ne \beta$, the sets $W_\alpha \cap W_\beta$ are bounded in $H$ and hence the open sets $U_\alpha$ are pairwise disjoint in $X$, forming a family of cardinality $\mathfrak{c}$ of pairwise disjoint nonempty open sets. Thus $X$ does not satisfy the countable chain condition. $\blacksquare$

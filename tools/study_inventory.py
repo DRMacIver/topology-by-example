@@ -12,7 +12,6 @@ import sys
 from itertools import combinations, product
 from pathlib import Path
 
-import yaml
 from pysat.solvers import Solver
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -25,10 +24,11 @@ from topology_by_example.enumerate import Theory
 from topology_by_example.frontier import Theory as CanonicalTheory, closure, load_sources
 from topology_by_example.pibase import Atom
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
+from topology_by_example.yaml_load import safe_load_yaml
 
 
 def projected_models(solver: Solver, literals: list[int], activation: int,
-                     limit: int = 10000) -> list[tuple[bool, ...]]:
+                     limit: int = 10000, assumptions: list[int] = ()) -> list[tuple[bool, ...]]:
     """Enumerate distinct signed-coordinate patterns; retire all blockers afterwards.
 
     ``activation`` must be a fresh variable, distinct from all solver variables.
@@ -38,15 +38,17 @@ def projected_models(solver: Solver, literals: list[int], activation: int,
         raise ValueError("model limit must be positive")
     if len({abs(q) for q in literals}) != len(literals):
         raise ValueError("coordinates must have distinct variables")
-    if activation <= max([solver.nof_vars(), *(abs(q) for q in literals)], default=0):
+    if activation <= max([solver.nof_vars(), *(abs(q) for q in literals),
+                          *(abs(q) for q in assumptions)], default=0):
         raise ValueError("activation must be a fresh variable")
     found = []
+    base_assumptions = [activation, *assumptions]
     try:
         # Mention unconstrained coordinates so they occur in the returned model.
         for q in literals:
             solver.add_clause([q, -q])
         solver.add_clause([activation, -activation])
-        while solver.solve(assumptions=[activation]):
+        while solver.solve(assumptions=base_assumptions):
             model = set(solver.get_model())
             pattern = tuple(q in model for q in literals)
             if len(found) == limit:
@@ -102,18 +104,22 @@ class CombinedTheory:
                 out[p] = False
         return out
 
-    def patterns(self, properties, limit):
+    def patterns(self, properties, limit, ambient=()):
         coords = [self.literal(p) for p in properties]
+        amb_lits = [self.literal(p, True) for p in ambient]
         activation = self.theory.var("inventory-activation")
-        return projected_models(self.theory.solver, coords, activation, limit)
+        return projected_models(self.theory.solver, coords, activation, limit,
+                                assumptions=amb_lits)
 
 
-def canonical_patterns(content, properties, limit):
+def canonical_patterns(content, properties, limit, ambient=()):
     """Enumerate using verified canonical implications, without source exclusions."""
     theory = CanonicalTheory(content)
     try:
         coords = [theory.var[p] for p in properties]
-        return projected_models(theory.solver, coords, max(theory.var.values()) + 1, limit)
+        amb_lits = [theory.var[p] for p in ambient]
+        return projected_models(theory.solver, coords, max(theory.var.values()) + 1, limit,
+                                assumptions=amb_lits)
     finally:
         theory.close()
 
@@ -166,11 +172,12 @@ supplied construction search has exhausted possible examples.
 
 
 def inventory(content, source, properties, excluded, limit, max_depth=0, max_nodes=20000,
-              witness_recipes=(), frontier_size=0):
-    canonical = canonical_patterns(content, properties, limit)
+              witness_recipes=(), frontier_size=0, ambient=()):
+    ambient = list(ambient)
+    canonical = canonical_patterns(content, properties, limit, ambient=ambient)
     combined = CombinedTheory(content, source)
     try:
-        patterns = combined.patterns(properties, limit)
+        patterns = combined.patterns(properties, limit, ambient=ambient)
         pattern_set = set(patterns)
         verified = {}
         supported = {}
@@ -178,6 +185,7 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
         skipped = []
         own_assumptions = {}
         aliases = {pid: sid for sid, sp in content.spaces.items() for pid in sp.pibase_ids}
+        eval_props = list(dict.fromkeys([*properties, *ambient]))
         for sid, sp in content.spaces.items():
             try:
                 validate_unconditional_recipe(content, sid)
@@ -188,12 +196,15 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
             if row.contradictions:
                 raise ValueError(f"contradictory canonical row: {sid}")
             vals = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
-            verified[sid] = {p: v for p, v in vals.items() if p in properties}
+            if all(vals.get(p) is True for p in ambient):
+                verified[sid] = {p: v for p, v in vals.items() if p in properties}
             given = [combined.literal(p, v) for p, v in vals.items()]
             given += [combined.theory.var("condition:" + cid)
                       for cid, status in established_conditions(content, sid).items() if status == "lean"]
             own_assumptions[sid] = given
-            supported[sid] = combined.values(given, properties)
+            sup = combined.values(given, eval_props)
+            if all(sup.get(p) is True for p in ambient):
+                supported[sid] = {p: v for p, v in sup.items() if p in properties}
         for sid in sorted(source.spaces):
             if sid in excluded:
                 skipped.append({"space": sid, "reason": excluded[sid]})
@@ -207,7 +218,9 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
                     given.append(q)
                 else:
                     excluded_claims.append({"space": sid, "property": p, "value": v})
-            supported[sid] = combined.values(given, properties)
+            sup = combined.values(given, eval_props)
+            if all(sup.get(p) is True for p in ambient):
+                supported[sid] = {p: v for p, v in sup.items() if p in properties}
         def complete_index(rows):
             out = {}
             for sid, vals in rows.items():
@@ -220,12 +233,16 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
             if row.contradictions:
                 raise ValueError(f"contradictory construction: {name}")
             vals = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+            if not all(vals.get(p) is True for p in ambient):
+                return
             verified[name] = {p: v for p, v in vals.items() if p in properties}
             given = [combined.literal(p, v) for p, v in vals.items()]
             given += [combined.theory.var("condition:" + cid)
                       for cid, status in established_conditions(content, name).items()
                       if status == "lean"]
-            supported[name] = combined.values(given, properties)
+            sup = combined.values(given, eval_props)
+            if all(sup.get(p) is True for p in ambient):
+                supported[name] = {p: v for p, v in sup.items() if p in properties}
 
         recipes = sorted({expr_str(parse_expr(text)) for text in witness_recipes})
         for name in recipes:
@@ -260,7 +277,7 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
                     name for name, values in supported.items()
                     if all(values.get(p) == v for p, v in literals)),
             })
-        return {
+        result = {
             "properties": properties, "candidate_count": len(rows),
             "canonical_candidate_count": len(canonical),
             "source_refuted_rows": ["".join("1" if b else "0" for b in pat)
@@ -282,6 +299,9 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
                                      for s, vals in sorted(supported.items()) if len(vals) < len(properties)},
             "rows": rows,
         }
+        if ambient:
+            result["ambient"] = ambient
+        return result
     finally:
         combined.theory.solver.delete()
 
@@ -297,11 +317,14 @@ def main():
     parser.add_argument("--frontier-size", type=int, default=0,
                         help="minimal unresolved combinations up to this size, using partial witnesses")
     args = parser.parse_args()
-    spec = yaml.safe_load(args.spec.read_text())
+    spec = safe_load_yaml(args.spec.read_text())
     c = load_content()
     props = spec["properties"]
+    ambient = list(spec.get("ambient") or ())
     if len(set(props)) != len(props) or any(p not in c.properties for p in props):
         parser.error("properties must be distinct canonical property ids")
+    if len(set(ambient)) != len(ambient) or any(p not in c.properties for p in ambient):
+        parser.error("ambient must be distinct canonical property ids")
     source = load_sources().pibase
     if args.max_depth < 0 or args.max_nodes < 1 or args.frontier_size < 0:
         parser.error("construction depth and frontier size must be nonnegative, and node limit positive")
@@ -311,7 +334,8 @@ def main():
         recipes = [line.strip() for line in recipe_path.read_text().splitlines()
                    if line.strip() and not line.lstrip().startswith("#")]
     report = inventory(c, source, props, spec.get("excluded_source_spaces", {}), args.limit,
-                       args.max_depth, args.max_nodes, recipes, args.frontier_size)
+                       args.max_depth, args.max_nodes, recipes, args.frontier_size,
+                       ambient=ambient)
     report["study"] = spec["id"]
     report["provenance"] = {
         "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),

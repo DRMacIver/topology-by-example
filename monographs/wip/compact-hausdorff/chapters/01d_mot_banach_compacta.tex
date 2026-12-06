@@ -1,0 +1,205 @@
+\chapter{Weakly Compact Sets in Banach Spaces: Eberlein and Corson Compacta}
+\label{ch:mot-banach-compacta}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Eberlein compact ($\mathrm{Eb}$), Corson compact ($\mathrm{Cor}$).\\
+\textbf{Central theme:} Seen in isolation, embeddings into $c_0(\Gamma)$ or $\Sigma(\R^\Gamma)$ look like unmotivated coordinate exercises; in reality, Eberlein and Corson compacta are the exact topological duals of weakly compactly generated (WCG) and weakly Lindel\"of determined (WLD) Banach spaces, unifying weak compactness, renorming theory, and separate-versus-joint continuity.
+\end{summarybox}
+
+% ============================================================================
+\section{Eberlein Compacta (\texorpdfstring{$\mathrm{Eb}$}{Eb}) and Weak Compactness in Banach Spaces}
+\label{sec:mot-eberlein}
+% ============================================================================
+
+In an infinite-dimensional Banach space $E$, the closed unit ball is never
+compact in the norm topology. Analysts working with variational problems,
+partial differential equations, convex optimisation, and ergodic theory
+therefore replace the norm topology by the \emph{weak topology}
+$\sigma(E, E^*)$---the coarsest topology making every continuous linear
+functional $\varphi \in E^*$ continuous. In reflexive spaces such as $L^p$
+($1 < p < \infty$), Sobolev spaces $W^{k,p}$, and Hilbert spaces, bounded
+closed convex sets are weakly compact; more generally, weak compactness
+governs the existence of minimisers, fixed points, and invariant means.
+
+William Eberlein~\cite{eberlein-1947} proved in 1947 that weak compactness and
+weak sequential compactness coincide in every Banach space (the
+Eberlein--\v{S}mulian theorem). That result raised an intrinsic topological
+question: which compact Hausdorff spaces can occur as a weakly compact subset
+of some Banach space? In 1968, Dan Amir and Joram
+Lindenstrauss~\cite{amir-lindenstrauss-1968} gave a complete, purely
+topological characterisation of these spaces---subsequently named
+\emph{Eberlein compacta}---by showing that every weakly compactly generated
+(WCG) Banach space (one containing a weakly compact subset whose linear span is
+norm-dense, including every separable Banach space, every reflexive Banach
+space, $L^1(\mu)$ for finite measures $\mu$, and $c_0(\Gamma)$ for any set
+$\Gamma$) admits a bounded injective linear operator into $c_0(\Gamma)$ for
+some index set $\Gamma$.
+
+Translated to topology, the Amir--Lindenstrauss theorem states that a compact
+Hausdorff space $K$ is homeomorphic to a weakly compact subset of a Banach
+space if and only if $K$ embeds topologically into the space $c_0(\Gamma)$ of
+real-valued functions vanishing at infinity, equipped with the pointwise
+topology. Intuitively, an embedding into $c_0(\Gamma)$ gives the compactum a
+generalised coordinate system in which, at any tolerance $\varepsilon > 0$,
+each point has only \emph{finitely many} coordinates exceeding $\varepsilon$ in
+absolute value. This generalises both the Hilbert cube $\prod_{n=1}^\infty
+[0, 1/n] \subseteq c_0(\N)$ (hence every compact metrizable space) and the
+one-point compactification $\alpha(\Gamma)$ of an arbitrary discrete set
+(embedded as the standard unit vectors $e_\gamma$ together with $0$).
+
+\begin{definition}[Eberlein compacta: $\mathrm{Eb}$]
+\label{def:eberlein}
+A topological space $X$ is \textbf{Eberlein compact} ($\mathrm{Eb}$) if $X$ is
+compact Hausdorff and embeds topologically into the pointwise-topology subspace
+\[
+  c_0(\Gamma)
+  = \bigl\{f \in \R^\Gamma :
+    \forall \varepsilon > 0,\;
+    \{\gamma \in \Gamma : \card{f(\gamma)} \ge \varepsilon\}
+    \text{ is finite}\bigr\}
+  \subseteq \R^\Gamma
+\]
+for some index set $\Gamma$.
+\end{definition}
+
+\begin{remark}[Amir--Lindenstrauss equivalence]
+\label{rem:equiv-char-eb}
+By the Amir--Lindenstrauss theorem~\cite{amir-lindenstrauss-1968,
+encyclopedia-general-topology}, a compact Hausdorff space $K$ satisfies
+\cref{def:eberlein} if and only if $K$ is homeomorphic to a weakly compact
+subset of a Banach space, if and only if the Banach space $C(K)$ is weakly
+compactly generated, if and only if $K$ embeds in the dual unit ball
+$(B_{E^*}, w^*)$ of a WCG Banach space. Our formalisation adopts the intrinsic
+$c_0(\Gamma)$ coordinate definition directly, which avoids importing
+Banach-space weak topologies into the core definition while remaining
+mathematically equivalent.
+\end{remark}
+
+The vanishing-at-infinity coordinate constraint gives Eberlein compacta strong
+analytic and topological regularity:
+\begin{enumerate}
+  \item \textbf{Renorming and Banach space geometry:} By the
+        Amir--Lindenstrauss theorem, if $K$ is Eberlein compact, then $C(K)$
+        admits an equivalent strictly convex (and even locally uniformly
+        rotund) norm.
+  \item \textbf{Separate versus joint continuity (Namioka's theorem):} Isaac
+        Namioka~\cite{namioka-1974} proved that every Eberlein compactum
+        contains a dense $G_\delta$ subset of points at which the topology is
+        first countable (in fact, metrizable in the induced topology of a dense
+        $G_\delta$ metrizable subspace), which implies strong joint-continuity
+        theorems for separately continuous functions on products.
+  \item \textbf{Rosenthal's $\mathrm{ccc}$ theorem (1974):} Haskell
+        Rosenthal~\cite{rosenthal-1974} proved that every Eberlein compactum
+        satisfying the countable chain condition is metrizable
+        (\cref{thm:rosenthal-eberlein-ccc}). In particular, every separable
+        Eberlein compactum is metrizable, and every Eberlein compactum carrying
+        a strictly positive regular Borel measure is metrizable.
+  \item \textbf{Yakovlev's covering theorem:} Every open subset of an Eberlein
+        compactum admits a $\sigma$-point-finite open cover by sets with
+        compact closures inside it (\cref{thm:yakovlev-open}), a structural
+        fact with deep consequences for hereditary normality and
+        paracompactness inside $\mathrm{Eb}$.
+\end{enumerate}
+
+Examples of non-metrizable Eberlein compacta include the one-point
+compactification $\alpha(\kappa)$ of any uncountable discrete set, the
+Alexandroff duplicate of $[0,1]$ (whose isolated points appear as unit vectors
+in $c_0(\I)$), and the connected Eberlein comb constructed in \cref{ch:atlas}.
+In this monograph, all $30$ currently resolved Eberlein profiles (out of $41$
+candidates) are realised unconditionally in $\ZFC$, while the $11$ remaining
+candidates all lie in $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$, which
+is consistently empty under $\mathsf{MA}(\aleph_1)$ (\cref{rem:yakovlev-eb-11}).
+
+% ============================================================================
+\section{Corson Compacta (\texorpdfstring{$\mathrm{Cor}$}{Cor}), \texorpdfstring{$\Sigma$}{Sigma}-Products, and WLD Banach Spaces}
+\label{sec:mot-corson}
+% ============================================================================
+
+At first encounter, defining a class of compacta as compact subsets of a
+$\Sigma$-product $\Sigma(\R^\Gamma)$---the points of $\R^\Gamma$ with at most
+countably many nonzero coordinates---can look arbitrary. In fact, Corson
+compacta emerged from the convergence of two major lines of research in
+functional analysis and general topology.
+
+First, in 1959, H.~H.\ Corson~\cite{corson-1959} introduced $\Sigma$-products
+while studying when infinite product spaces are normal and when Banach spaces
+are Lindel\"of in their weak topology. Second, after Amir and Lindenstrauss
+characterised weakly compactly generated (WCG) Banach spaces via Eberlein
+compacta, Haskell Rosenthal~\cite{rosenthal-1974} proved in 1974 that a closed
+linear subspace of a WCG Banach space need not itself be WCG---in topological
+terms, the dual unit ball $(B_{E^*}, w^*)$ of a subspace of a WCG space need
+not be Eberlein compact. Analysts therefore sought a larger, more stable class
+of non-separable Banach spaces that is closed under taking subspaces and
+retains the central structural tools of WCG theory: \emph{projectional
+resolutions of the identity} (transfinite decompositions of a non-separable
+Banach space into separable pieces), \emph{Markushevich bases}, and
+\emph{weak Lindel\"ofness}.
+
+That class---formalised through work of Gul'ko, Amir--Lindenstrauss, Va\v{s}\'ak,
+and Argyros, Mercourakis, and
+Negrepontis~\cite{argyros-mercourakis-negrepontis-1988}---is the class of
+\textbf{weakly Lindel\"of determined (WLD)} Banach spaces (those admitting a
+linear weak-$*$-to-pointwise embedding of $E^*$ into $\Sigma(\R^\Gamma)$). A
+Banach space $E$ is WLD if and only if its dual unit ball $(B_{E^*}, w^*)$ is a
+\textbf{Corson compactum}~\cite{argyros-mercourakis-negrepontis-1988,
+encyclopedia-general-topology}. Replacing the Eberlein condition
+(``finitely many coordinates $\ge \varepsilon$'') by the Corson condition
+(``at most countably many nonzero coordinates'') is therefore the exact
+topological counterpart of passing from WCG Banach spaces to WLD Banach spaces.
+
+\begin{definition}[Corson compacta: $\mathrm{Cor}$]
+\label{def:corson}
+A topological space $X$ is \textbf{Corson compact} ($\mathrm{Cor}$) if $X$ is
+compact Hausdorff and embeds topologically into the $\Sigma$-product
+\[
+  \Sigma(\R^\Gamma)
+  = \bigl\{f \in \R^\Gamma :
+    \{\gamma \in \Gamma : f(\gamma) \ne 0\}
+    \text{ is countable}\bigr\}
+  \subseteq \R^\Gamma
+\]
+with the subspace topology inherited from the product $\R^\Gamma$, for some
+index set $\Gamma$.
+\end{definition}
+
+Every function in $c_0(\Gamma)$ has countable support (being the union over
+$n \ge 1$ of the finite sets $\{\gamma : \card{f(\gamma)} \ge 1/n\}$), so
+$c_0(\Gamma) \subseteq \Sigma(\R^\Gamma)$ and every Eberlein compactum is
+Corson compact ($\mathrm{Eb} \Rightarrow \mathrm{Cor}$). Comparing what
+survives and what breaks when moving from $\mathrm{Eb}$ to $\mathrm{Cor}$
+illuminates why Corson compacta occupy such a rich middle ground:
+\begin{itemize}
+  \item \textbf{What survives in $\ZFC$:} Every Corson compactum is
+        Fr\'echet--Urysohn ($\mathrm{Cor} \Rightarrow \mathrm{FU}$): because
+        every point has countable support, closure in $\Sigma(\R^\Gamma)$ is
+        captured by countable coordinate projections, which are metrizable.
+        Likewise, every linearly orderable Corson compactum is metrizable
+        (\cref{thm:corson-lo-metrizable}), and by Kazimierz Alster's
+        theorem~\cite{alster-1979}, every \emph{scattered} Corson compactum is
+        already Eberlein compact (\cref{thm:alster-corson-scattered}).
+  \item \textbf{Non-Eberlein Corson compacta in $\ZFC$:} The gap between
+        $\mathrm{Eb}$ and $\mathrm{Cor}$ is genuine in $\ZFC$. Using coherent
+        Aronszajn trees and families of chains in non-special trees, Stevo
+        Todor\v{c}evi\'c constructed non-Eberlein Corson compacta (including
+        first-countable ones) unconditionally in $\ZFC$
+        (\cref{thm:todorcevic-corson,thm:todorcevic-c1-corson} in
+        \cref{ch:atlas}).
+  \item \textbf{The $\mathrm{ccc}$ bifurcation (independence of $\ZFC$):}
+        Whereas Rosenthal's theorem forces every $\mathrm{ccc}$ Eberlein
+        compactum to be metrizable in $\ZFC$, the corresponding statement for
+        Corson compacta is \emph{independent of $\ZFC$}. Under Martin's Axiom
+        $\mathsf{MA}(\aleph_1)$, every $\mathrm{ccc}$ Corson compactum is
+        metrizable (\cref{thm:ma-corson-ccc}). Under the Continuum Hypothesis
+        $\CH$, however, Kenneth Kunen constructed a non-metrizable
+        $\mathrm{ccc}$ (even hereditarily separable, carrying a strictly
+        positive Radon measure) Corson compactum (\cref{thm:kunen-corson} in
+        \cref{ch:frontier}), showing that a WLD Banach space $C(K)$ can support
+        a strictly positive measure without being separable.
+\end{itemize}
+
+In this monograph, $\mathrm{Cor}$ bridges Banach space geometry, convergence
+($\mathrm{Cor} \Rightarrow \mathrm{FU}$), order ($\mathrm{Cor} \land
+\mathrm{LO} \Rightarrow \mathrm{Met}$), scatteredness ($\mathrm{Cor} \land
+\mathrm{Sc} \Rightarrow \mathrm{Eb}$), and set-theoretic independence, with
+$51/83$ candidates currently resolved ($45$ in $\ZFC$ and $6$ conditionally via
+Kunen's $\CH$ space).

@@ -3,7 +3,7 @@ name: "Nyikos's Problem 1: a separable, first countable, countably compact, nonc
 origin: literature
 status: open
 axioms: [ch, tower-number-aleph-one]
-studies: [s1, compactness, countability-and-compactness, metrizability-normality-compactness]
+studies: [s1, compactness, countability-and-compactness, metrizability-normality-compactness, other-properties]
 properties: [first-countable, separable, countably-compact, compact, weakly-locally-compact, t2, regular, normal]
 combinations:
   - [first-countable, separable, countably-compact, t2, ~compact, weakly-locally-compact]
@@ -113,9 +113,10 @@ answer to it would answer this problem positively too.
 ## Why it matters here
 
 The problem concerns the combinations of the properties first countable,
-separable, Hausdorff, countably compact, compact and weakly locally compact in the
-study of [countability, metrizability and compactness](../slices/countability-and-compactness.md).
-Two combinations are affected: first countable, separable, Hausdorff and
+separable, Hausdorff, countably compact, compact and weakly locally compact in
+[other properties](../slices/other-properties.md).
+Two combinations of those countability and compactness properties are affected: first countable,
+separable, Hausdorff and
 countably compact but not compact, either with or without weak local
 compactness. A space with either combination is an example for the problem,
 and every example has one of them. So whether ZFC alone realises at least one of
@@ -129,9 +130,9 @@ countable power the one without.
 The problem also concerns the combinations of the properties first countable,
 separable, countably compact, regular, normal and compact. One combination is
 affected: first countable, separable, countably compact, regular and normal but not
-compact. In the study of
-[metrizability, normality and compactness](../slices/metrizability-normality-compactness.md)
-it consists of two combinations of the eleven properties there, with and without the
+compact. Among the countability, normality, and compactness properties of
+[other properties](../slices/other-properties.md)
+it splits into two combinations, with and without the
 Hausdorff property; both are then sequentially compact, and neither second countable,
 Lindelöf nor metrizable. A space with either of them gives an example for the problem,
 by the Kolmogorov quotient described above. Every example for the problem is regular,

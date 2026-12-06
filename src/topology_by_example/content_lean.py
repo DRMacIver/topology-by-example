@@ -56,6 +56,7 @@ So the content and the Lean cannot drift. Run ``uv run tools/gen_content_check.p
 
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -69,11 +70,29 @@ from .mathlib_crosswalk import CLASS_EXPR_RE, LEAN_DIR, _substitute_x, _wrap
 
 GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "ContentCheck.lean"
 GENERATED_MODULE = "TopologyByExample.Generated.ContentCheck"
+CONTENT_SHARD_THRESHOLD = 64
+THEOREM_SHARD_COUNT = 4
+SPACE_SHARD_COUNT = 16
 GENERATOR = "tools/gen_content_check.py"
 SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lean"
 SLICE_GENERATED_MODULE = "TopologyByExample.Generated.SliceCheck"
 #: Hand-written Lean the content may name: every module under these directories is imported.
 HAND_WRITTEN_DIRS = ("Axioms", "Operators", "Spaces", "Theorems")
+#: Mathlib's per-command style linters for hand-written source, switched off in large generated
+#: modules: over thousands of generated declarations they are a large share of elaboration
+#: (``dupNamespace`` rescans every declaration range in the file, so it is quadratic). Generated
+#: names repeat no namespace, carry no instance hypotheses, and are not prose. Only style
+#: linters belong here, never one that catches a real defect (unused variables, deprecations).
+GENERATED_STYLE_LINTERS = (
+    "dupNamespace", "unnecessarySeqFocus", "style.docString", "style.nameCheck",
+    "internalConstructors", "tacticAnalysis", "overlappingInstances", "concreteInstances",
+    "unusedDecidableInType", "unusedFintypeInType", "style.whitespace",
+)
+
+
+def generated_linter_options(comment: str) -> str:
+    """The Lean commands switching off :data:`GENERATED_STYLE_LINTERS`, after a ``--`` comment."""
+    return f"-- {comment}\n" + "".join(f"set_option linter.{name} false\n" for name in GENERATED_STYLE_LINTERS)
 
 _HEADER = """\
 /-
@@ -109,7 +128,8 @@ set_option linter.style.longLine false
 set_option linter.unusedVariables false
 -- This validation-only module intentionally exports no named declarations.
 set_option linter.privateModule false
-
+""" + generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of this module's cost.") + """
 universe u v
 
 open Set Filter Topology Cardinal
@@ -144,6 +164,7 @@ _IMPORT_LINE_RE = re.compile(
     r"^(?:public )?(?:meta )?import(?: all)? (TopologyByExample\.[A-Za-z0-9_.]+)"
 )
 _TBE_REF_RE = re.compile(r"TopologyByExample(?:\.[A-Za-z0-9_']+)+")
+_DOTTED_REF_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']+)+")
 
 
 def _hand_written_index(lean_dir: Path = LEAN_DIR):
@@ -169,7 +190,8 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 continue
             m = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
             if m:
-                stack.append(("ns", m.group(1)))
+                for seg in m.group(1).split("."):
+                    stack.append(("ns", seg))
                 continue
             m = re.match(r"^section(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
             if m:
@@ -181,10 +203,12 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 if target_end is None:
                     stack.pop()
                 else:
-                    while stack:
-                        _, nm = stack.pop()
-                        if nm == target_end:
-                            break
+                    segs = target_end.split(".")
+                    for seg in reversed(segs):
+                        while stack:
+                            _, nm = stack.pop()
+                            if nm == seg:
+                                break
                 continue
             ns = [nm for kind, nm in stack if kind == "ns" and nm is not None]
             md = _DECL_LINE_RE.match(s)
@@ -224,17 +248,19 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
         mod for mod in has_instance
         if not mod.startswith("TopologyByExample.Spaces.") and not imports_any_space(mod)
     }
-    # If a Spaces.* module M defines instances and directly imports another Spaces.* module S
-    # from the same space family (same prefix), or is a companion instance module, we still catch
-    # all explicit references via decl_to_mods; also record direct space->instance importers if needed.
+    # Companion Spaces.* modules that define typeclass instances for spaces declared in
+    # another Spaces.* module (e.g. Spaces.WheelAdditionalProperties -> Spaces.WheelWithoutHub)
+    # without declaring their own TopologicalSpace: pull them in whenever the base space module
+    # is selected so `lean: instance` checks always find the companion instances.
     space_ext_instances: dict[str, set[str]] = {}
     for mod in has_instance:
         if mod.startswith("TopologyByExample.Spaces."):
-            for imp in mod_imports.get(mod, ()):
-                if imp.startswith("TopologyByExample.Spaces."):
-                    # Same-stem family companion (e.g. Spaces.FooBasic -> Spaces.FooExtra)?
-                    # Only include if the companion doesn't introduce its own distinct unrelated space.
-                    pass
+            path = lean_dir.joinpath(*mod.split(".")).with_suffix(".lean")
+            text = path.read_text(encoding="utf-8")
+            if "instance " in text and "TopologicalSpace " not in re.sub(r"\[[^\]]*TopologicalSpace[^\]]*\]", "", text):
+                for imp in mod_imports.get(mod, ()):
+                    if imp.startswith("TopologyByExample.Spaces."):
+                        space_ext_instances.setdefault(imp, set()).add(mod)
     result = (decl_to_mods, core_instance_mods, mod_imports, space_ext_instances)
     _DECL_INDEX_CACHE[key] = result
     return result
@@ -243,14 +269,14 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
 def needed_hand_written_modules(text: str, lean_dir: Path = LEAN_DIR, *, extra_modules=()) -> list[str]:
     """Return a minimal deterministic subset of hand-written modules needed by ``text``.
 
-    Resolves every ``TopologyByExample.*`` identifier referenced in ``text`` to its defining
-    module, plus core non-space instance providers so typeclass synthesis on Mathlib and
-    operator types always succeeds without coupling the file to unrelated ``Spaces.*`` modules.
+    Resolves every ``TopologyByExample.*`` and dotted project identifier referenced in ``text``
+    to its defining module, plus core non-space instance providers and companion space-instance
+    modules so typeclass synthesis always succeeds without coupling the file to unrelated spaces.
     """
     modules = hand_written_modules(lean_dir)
     if not modules:
         return []
-    decl_to_mods, core_instance_mods, _, _ = _hand_written_index(lean_dir)
+    decl_to_mods, core_instance_mods, _, space_ext_instances = _hand_written_index(lean_dir)
     selected: set[str] = set(core_instance_mods) | set(extra_modules)
     for ref in _TBE_REF_RE.findall(text):
         parts = ref.split(".")
@@ -259,6 +285,13 @@ def needed_hand_written_modules(text: str, lean_dir: Path = LEAN_DIR, *, extra_m
             if pref in decl_to_mods:
                 selected.update(decl_to_mods[pref])
                 break
+    for ref in _DOTTED_REF_RE.findall(text):
+        if ref in decl_to_mods:
+            selected.update(decl_to_mods[ref])
+    # Pull in companion instance-provider modules for any selected Spaces.* module.
+    for mod in list(selected):
+        if mod in space_ext_instances:
+            selected.update(space_ext_instances[mod])
     return [m for m in modules if m in selected]
 
 
@@ -656,6 +689,303 @@ def _member_lines(c: Content, sid: str) -> list[str]:
     return out
 
 
+def _shard_bucket(key: str, count: int) -> int:
+    return int(hashlib.sha256(key.encode("utf-8")).hexdigest(), 16) % count
+
+
+def _render_shard_file(
+    ns: str,
+    title: str,
+    body_lines: list[str],
+    *,
+    lean_dir: Path,
+    extra_modules: set[str] | tuple[str, ...] = (),
+    extra_mathlib: list[str] | tuple[str, ...] = (),
+    needs_assert_decl: bool = False,
+) -> str:
+    body_text = "\n".join(body_lines)
+    imports = ["public import TopologyByExample.Prelude"]
+    for m in sorted(set(extra_mathlib)):
+        imports.append(f"public import {m}")
+    for m in needed_hand_written_modules(body_text, lean_dir, extra_modules=extra_modules):
+        imports.append(f"public import {m}")
+    if needs_assert_decl or "assert_decl " in body_text or "assert_standard_axioms " in body_text:
+        imports.append("public meta import TopologyByExample.Crosswalk.AssertDecl")
+    header = _HEADER.replace(
+        "# Machine check of the canonical content",
+        f"# {title}",
+        1,
+    ).replace(
+        "namespace TopologyByExample.Generated.ContentCheck",
+        f"namespace {ns}",
+        1,
+    )
+    lines = header.format(imports="\n".join(dict.fromkeys(imports)), generator=GENERATOR).splitlines()
+    lines += body_lines
+    lines += ["", f"end {ns}", ""]
+    return "\n".join(lines)
+
+
+def render_content_files(
+    c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR
+) -> tuple[str, dict[str, str]]:
+    """Render the Lean check of ``content/`` across stably partitioned parallel shards.
+
+    Small synthetic content trees (below :data:`CONTENT_SHARD_THRESHOLD`) stay in a single
+    ``ContentCheck.lean`` file; the canonical library shards into ``ContentCheck/Core.lean``,
+    ``ContentCheck/TheoremsNN.lean``, ``ContentCheck/SpacesNN.lean``, and
+    ``ContentCheck/DerivedCases.lean``, with ``ContentCheck.lean`` as a thin root importing them.
+    """
+    if len(c.spaces) + len(c.theorems) < CONTENT_SHARD_THRESHOLD:
+        return render(c, mathlib_cw, lean_dir), {}
+
+    decls = mathlib_declarations(mathlib_cw) if mathlib_cw is not None else {}
+    cited = sorted({x.cross_ids["mathlib"] for x in list(c.properties.values()) + list(c.theorems.values())
+                    if x.cross_ids.get("mathlib")})
+    core_extra_mathlib = sorted({
+        decls[name].module for name in cited
+        if name in decls and decls[name].module.startswith("Mathlib.")
+    })
+
+    # 1. Core shard: crosswalk assertions, properties, invariance, axioms, conditions, operators
+    core_lines: list[str] = ["", "/-! ## Mathlib declarations cited by the content -/", ""]
+    for name in cited:
+        d = decls.get(name)
+        if d is None:
+            core_lines.append(f"-- {name}: not in the Mathlib crosswalk")
+        else:
+            core_lines.append(f'assert_decl {name} "{d.kind}" {d.module}')
+
+    core_lines += ["", "/-! ## Properties: each `lean` expression is a `Prop` about a space `X` -/", ""]
+    for pid, p in c.properties.items():
+        if p.lean is None:
+            core_lines.append(f"-- {pid}: no Lean expression")
+            continue
+        core_lines.append(f"-- {pid}")
+        core_lines.append(f"example {' '.join(_space_binders(['X']))} : Prop :=")
+        core_lines.append(f"    {p.lean}")
+
+    core_lines += ["", "/-! ## Properties invariant under homeomorphism: `X ≃ₜ Y → (P X ↔ P Y)` -/", ""]
+    for pid, p in c.properties.items():
+        if p.lean_invariant is None or p.lean is None:
+            continue
+        core_lines.append(f"-- {pid}")
+        core_lines += _invariance(c, pid)
+
+    core_lines += ["", "/-! ## Properties defined in prose by an equivalent form: the equivalence lemmas exist -/", ""]
+    for pid, p in c.properties.items():
+        if p.definition_note is None:
+            continue
+        core_lines.append(f"-- {pid}")
+        core_lines += [f"example := @{d}" for d in p.definition_note.lean]
+
+    core_lines += ["", "/-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/", ""]
+    for aid, a in c.axioms.items():
+        if a.lean is None:
+            core_lines.append(f"-- {aid}: no Lean statement")
+            continue
+        core_lines.append(f"-- {aid}")
+        core_lines.append("example : Prop :=")
+        core_lines.append(f"    {a.lean}")
+
+    core_lines += ["", "/-! ## Side conditions: each property literal recorded as implying a condition implies it -/", ""]
+    for cid, cond in c.conditions.items():
+        for pid, value in cond.implied_by:
+            core_lines.append(f"-- {cid} is implied by {'' if value else '~'}{pid}")
+            core_lines.append(f"example {' '.join(_space_binders(['X']))} :")
+            core_lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
+            core_lines.append(f"    {cond.implied_by_proof}")
+
+    core_lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
+    for oid, o in c.operators.items():
+        if o.lean is None:
+            core_lines.append(f"-- {oid}: no Lean construction")
+            continue
+        vars_ = list(ARG_VARS[: o.arity])
+        core_lines.append(f"-- {oid}")
+        core_lines.append(f"example {' '.join(_space_binders(vars_))} :")
+        core_lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
+        core_lines.append("    inferInstance")
+
+    shards: dict[str, str] = {}
+    core_mod = f"{GENERATED_MODULE}.Core"
+    shards[core_mod] = _render_shard_file(
+        core_mod,
+        "Machine check of canonical properties, axioms, side conditions, and operators",
+        core_lines,
+        lean_dir=lean_dir,
+        extra_mathlib=core_extra_mathlib,
+        needs_assert_decl=True,
+    )
+
+    # 2. Theorem shards (theorems + induced clauses)
+    thm_buckets: dict[int, list[str]] = {i: [] for i in range(THEOREM_SHARD_COUNT)}
+    thm_extra_mods: dict[int, set[str]] = {i: set() for i in range(THEOREM_SHARD_COUNT)}
+    for tid, t in c.theorems.items():
+        b = _shard_bucket(tid, THEOREM_SHARD_COUNT)
+        if t.status != "lean":
+            thm_buckets[b].append(f"-- {tid}: status {t.status}")
+            continue
+        thm_buckets[b].append(f"-- {tid}: {t.name}")
+        if t.kind == "general":
+            thm_buckets[b] += _general(t)
+        elif t.kind == "characterisation":
+            thm_buckets[b] += _characterisation(c, t)
+            thm_buckets[b].append(f"assert_standard_axioms {t.lean}")
+            for sid in t.spaces:
+                sp = c.spaces[sid]
+                if sp.lean and sp.lean.get("module"):
+                    thm_extra_mods[b].add(sp.lean["module"])
+        else:
+            thm_buckets[b] += {"implication": _implication, "transfer": _transfer}[t.kind](c, t)
+
+    for x in induced_clauses(c):
+        if x.status != "lean":
+            continue
+        b = _shard_bucket(x.characterisation, THEOREM_SHARD_COUNT)
+        thm_buckets[b].append(f"-- {x.characterisation} ⇒ {'' if x.value else '~'}{x.property}")
+        thm_buckets[b] += _induced(c, x)
+        ct = c.theorems[x.characterisation]
+        for sid in ct.spaces:
+            sp = c.spaces[sid]
+            if sp.lean and sp.lean.get("module"):
+                thm_extra_mods[b].add(sp.lean["module"])
+
+    for b in range(THEOREM_SHARD_COUNT):
+        if not thm_buckets[b]:
+            continue
+        mod = f"{GENERATED_MODULE}.Theorems{b:02d}"
+        shards[mod] = _render_shard_file(
+            mod,
+            f"Machine check of canonical theorems (shard {b:02d})",
+            ["", "/-! ## Theorems and induced clauses with status `lean` -/", ""] + thm_buckets[b],
+            lean_dir=lean_dir,
+            extra_modules=thm_extra_mods[b],
+        )
+
+    # 3. Space & family shards
+    sp_buckets: dict[int, list[str]] = {i: [] for i in range(SPACE_SHARD_COUNT)}
+    sp_extra_mods: dict[int, set[str]] = {i: set() for i in range(SPACE_SHARD_COUNT)}
+
+    def _add_space_modules(b: int, sid: str) -> None:
+        sp = c.spaces[sid]
+        if sp.lean and sp.lean.get("module"):
+            sp_extra_mods[b].add(sp.lean["module"])
+        for arg in sp.args:
+            _add_space_modules(b, arg)
+
+    for fid, f in c.families.items():
+        b = _shard_bucket("family:" + fid, SPACE_SHARD_COUNT)
+        if f.lean is None:
+            sp_buckets[b].append(f"-- family {fid}: no Lean form")
+            continue
+        if f.lean.get("module"):
+            sp_extra_mods[b].add(f.lean["module"])
+        sp_buckets[b] += _family_lines(c, f)
+
+    for sid, sp in c.spaces.items():
+        key = "family:" + sp.family if (sp.family and sp.family in c.families) else "space:" + sid
+        b = _shard_bucket(key, SPACE_SHARD_COUNT)
+        _add_space_modules(b, sid)
+        if sp.lean is None:
+            sp_buckets[b].append(f"-- {sid}: not formalised")
+        else:
+            sp_buckets[b].append(f"-- {sid}")
+            sp_buckets[b].append(
+                f"noncomputable example{_required_binders(c, sid)} : TopologicalSpace {_wrap(sp.lean['type'])} := inferInstance"
+            )
+        if sp.family is not None and sp.family in c.families and c.families[sp.family].lean is not None:
+            sp_buckets[b] += _member_lines(c, sid)
+        for pid, v in sp.values.items():
+            if v.value == "independent":
+                for k, cs in enumerate(v.cases, start=1):
+                    if cs.status != "lean":
+                        continue
+                    sp_buckets[b].append(
+                        f"-- Case {k} of {sid}/{pid}: {', '.join(cs.axioms)} → {pid} = {str(cs.value).lower()}"
+                    )
+                    sp_buckets[b] += _case(c, cs, pid, sp.lean["type"], _required_binders(c, sid))
+            elif v.status == "lean":
+                ty = sp.lean["type"]
+                sp_buckets[b].append(f"-- {sid}: {pid} = {v.value}")
+                sp_buckets[b].append(f"example{_required_binders(c, sid)} : {_lit(c, pid, v.value == 'true', ty)} :=")
+                sp_buckets[b].append(f"    {_proof(v.lean, v.lean_proof)}")
+        for r in sp.results.values():
+            if r.status != "lean":
+                continue
+            sp_buckets[b].append(f"-- Result {r.key}: {r.name}")
+            sp_buckets[b] += [f"noncomputable example := @{r.lean}", f"assert_standard_axioms {r.lean}"]
+        for cid, sc in sp.conditions.items():
+            if sc.status != "lean":
+                continue
+            sp_buckets[b].append(f"-- Condition {cid} of {sid}")
+            e = _substitute_x(c.conditions[cid].lean, sp.lean["type"])
+            sp_buckets[b].append(f"example{_required_binders(c, sid)} : {e} :=")
+            sp_buckets[b].append(f"    {_proof(sc.lean, sc.lean_proof)}")
+
+    for b in range(SPACE_SHARD_COUNT):
+        if not sp_buckets[b]:
+            continue
+        mod = f"{GENERATED_MODULE}.Spaces{b:02d}"
+        shards[mod] = _render_shard_file(
+            mod,
+            f"Machine check of canonical spaces, families, and values (shard {b:02d})",
+            ["", "/-! ## Spaces, families, asserted values, results, and side conditions -/", ""] + sp_buckets[b],
+            lean_dir=lean_dir,
+            extra_modules=sp_extra_mods[b],
+        )
+
+    # 4. Derived independent cases shard
+    from .conditional_lean import render_derived_cases
+    derived_lines = render_derived_cases(c)
+    if any(ln.startswith("example ") for ln in derived_lines):
+        derived_mod = f"{GENERATED_MODULE}.DerivedCases"
+        derived_extra: set[str] = set()
+        for sid, sp in c.spaces.items():
+            if sp.lean and sp.lean.get("module") and f"Derived case of {sid}/" in "\n".join(derived_lines):
+                derived_extra.add(sp.lean["module"])
+                for arg in sp.args:
+                    asp = c.spaces[arg]
+                    if asp.lean and asp.lean.get("module"):
+                        derived_extra.add(asp.lean["module"])
+        shards[derived_mod] = _render_shard_file(
+            derived_mod,
+            "Machine check of derived independent property cases",
+            derived_lines,
+            lean_dir=lean_dir,
+            extra_modules=derived_extra,
+        )
+
+    root_imports = "\n".join(f"public import {m}" for m in sorted(shards))
+    root_text = "\n".join([
+        "/-",
+        "Copyright (c) 2026 David R. MacIver. All rights reserved.",
+        "Released under Apache 2.0 license as described in the file LICENSE.",
+        "Authors: David R. MacIver",
+        "-/",
+        "module",
+        "",
+        root_imports,
+        "",
+        "/-!",
+        "# Machine check of the canonical content",
+        "",
+        f"GENERATED by `{GENERATOR}` from `content/`. Do not edit by hand: change the",
+        "content and regenerate. The Python tests fail if this file or any shard under",
+        "`Generated/ContentCheck/` is out of date.",
+        "",
+        "This root module imports the sharded checks (`Core`, `TheoremsNN`, `SpacesNN`,",
+        "`DerivedCases`) so `lake build` compiles them in parallel and incremental changes",
+        "re-elaborate only the affected shard(s).",
+        "",
+        "The generator was written by Claude (Anthropic's AI model) and Gemini (Google's AI model)",
+        "working under the direction of David R. MacIver, who reviews it and is responsible for it.",
+        "-/",
+        "",
+    ])
+    return root_text, shards
+
+
 def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
     """The Lean check file for (valid) content. Deterministic."""
     imports = ["public import Mathlib"]
@@ -862,7 +1192,8 @@ David R. MacIver, who reviews it and is responsible for it.
 -- Generated lines are not wrapped, and the per-row tables are long.
 set_option linter.style.longLine false
 set_option linter.longDeclaration false
-
+""" + generated_linter_options(
+    "Per-command style linters for hand-written source are a large share of this module's cost.") + """
 @[expose] public section
 
 universe u
@@ -1106,8 +1437,9 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index,
     lines.append("    ]")
     lines.append("")
     lines.append("-- The table lists every row exactly once, in the order of `Row.all`.")
-    lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList := by")
-    lines.append("  decide +kernel")
+    lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList :=")
+    lines.append("  -- Compared through the numbers of the rows, which kernel evaluation computes faster.")
+    lines.append("  Row.map_toList_fst_eq_map_toList_all (by decide +kernel)")
     lines.append("-- The Lean algorithm agrees with the Python one on every row.")
     lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by")
     lines.append("  decide +kernel")
@@ -1150,6 +1482,8 @@ def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index,
     lines.append("-- (`Row.all` lists the rows in Python's order, as the table of a study without open rows checks).")
     lines.append(f"example : (Row.all {n}).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =")
     lines.append(f"    {table} := by")
+    lines.append("  -- Rows as the binary digits of numbers, which kernel evaluation handles faster.")
+    lines.append("  rw [SliceData.map_code_solveExcept_all]")
     lines.append("  decide +kernel")
     return lines
 
@@ -1282,7 +1616,14 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(problems))
         print(f"{len(problems)} problem(s); not generating.")
         return 1
-    outputs = [(args.output, render(c, refs.mathlib_crosswalk))]
+    root_text, content_shards = render_content_files(c, refs.mathlib_crosswalk)
+    outputs = [(args.output, root_text)]
+    expected_content_shard_paths: set[Path] = set()
+    content_shard_dir = args.output.with_suffix("")
+    for mod, text in sorted(content_shards.items()):
+        path = content_shard_dir / (mod.rsplit(".", 1)[-1] + ".lean")
+        expected_content_shard_paths.add(path)
+        outputs.append((path, text))
     expected_cond_paths: set[Path] = set()
     if args.slice_output is not None:
         slice_text, cond_sources = render_slice_files(c)
@@ -1305,6 +1646,16 @@ def main(argv: list[str] | None = None) -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         print(f"wrote {rel}")
+    if content_shard_dir.is_dir():
+        for stale in sorted(content_shard_dir.glob("*.lean")):
+            if stale not in expected_content_shard_paths:
+                rel = stale.relative_to(REPO_ROOT) if stale.is_relative_to(REPO_ROOT) else stale
+                if args.check:
+                    print(f"{rel} is stale; run `uv run {GENERATOR}`.")
+                    status = 1
+                else:
+                    stale.unlink()
+                    print(f"removed stale {rel}")
     if args.slice_output is not None and args.slice_output.parent.is_dir():
         for stale in sorted(args.slice_output.parent.glob("SliceCheckConditional*.lean")):
             if stale not in expected_cond_paths:

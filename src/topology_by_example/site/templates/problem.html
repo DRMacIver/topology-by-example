@@ -14,7 +14,7 @@
   {% if p.combinations %}<div><dt>Combinations</dt><dd>{% for cl in p.combinations %}{% for q, v in cl %}{{ site.literal_html(q, v, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>{% endif %}
   {% if p.axioms %}<div><dt>Axioms in known results</dt><dd>{% for a in p.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
   {% set studies = p.studies|select("in", site.c.slices)|list %}
-  {% if studies %}<div><dt>Studies</dt><dd>{% for s in studies %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if studies %}<div><dt>Monographs</dt><dd>{% for s in studies %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
 <div class="prose">
 {{ site.body(p.body, p.path, root) }}

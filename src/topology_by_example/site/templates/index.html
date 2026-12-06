@@ -16,7 +16,7 @@
     {% else %}<li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.spaces }}</strong> space{{ "s" if n.spaces != 1 }}</a></li>{% endif %}
     <li><a href="{{ root }}{{ site.page_path('property') }}"><strong>{{ n.main_properties }}</strong> main propert{{ "ies" if n.main_properties != 1 else "y" }}{% if n.supporting_properties %} and {{ n.supporting_properties }} supporting{% endif %}</a></li>
     <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ "{:,}".format(n.theorems) }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
-    <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.studies }}</strong> stud{{ "ies" if n.studies != 1 else "y" }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.monographs }}</strong> monograph{{ "s" if n.monographs != 1 }}</a></li>
     <li><a href="{{ root }}{{ site.page_path('problem') }}"><strong>{{ n.open_problems }}</strong> open problem{{ "s" if n.open_problems != 1 }}</a></li>
   </ul>
 </section>
@@ -28,7 +28,7 @@
       <p>{% if site.drafts %}In a published build every result shown is proved in the Lean proof assistant; this draft build also shows results not yet proved there, labelled “not yet formalised”.{% else %}Every theorem and every known property value shown here is proved in the Lean proof assistant and checked against its library of mathematics, Mathlib. A space may have a partial profile: other values are marked “currently unknown”.{% endif %}
       <a href="{{ root }}about.html#lean">What “proved in Lean” means</a></p></li>
     <li><p class="pillar-title">Every combination</p>
-      <p>A study examines a chosen set of properties and determines which combinations of them occur, giving either an example space or a theorem that rules the combination out, with any open or unresolved combinations marked explicitly.</p></li>
+      <p>Each monograph examines a chosen set of properties and determines which combinations of them occur, giving either an example space or a theorem that rules the combination out, with any open or unresolved combinations marked explicitly.</p></li>
     <li><p class="pillar-title">Clear about the limits</p>
       <p>Results that need axioms beyond ZFC state them explicitly; where an answer is independent of ZFC, both sides are given, and researched questions that remain open are listed as open problems.</p></li>
   </ul>
@@ -42,9 +42,9 @@
       <p>{% if n.families %}{{ n.spaces }} grid row{{ "s" if n.spaces != 1 }} across {{ n.space_pages }} page{{ "s" if n.space_pages != 1 }}: {{ n.single_spaces }} individual space{{ "s" if n.single_spaces != 1 }} and {{ n.families }} parameterised famil{{ "ies" if n.families != 1 else "y" }} ({{ n.members }} row{{ "s" if n.members != 1 }} between them). Each page gives the definition and proofs of its known properties.{% else %}{{ n.spaces }} space{{ "s" if n.spaces != 1 }}, each with its definition and proofs of its known properties.{% endif %}</p></li>
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('property') }}">Look up a property</a>
       <p>Its definition, the theorems about it, and which spaces have it.</p></li>
-    {% if site.c.slices %}
-    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('slice') }}">Is there a space that is … but not …?</a>
-      <p>Choose the properties a space should have and lack, and see an example or the theorem that rules it out.</p></li>
+    {% if site.monographs or site.c.slices %}
+    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('slice') }}">Read the monographs &amp; decide combinations</a>
+      <p>Explore the <cite>Topology by Example</cite> monographs, download PDF editions, or pick properties to see an example or obstruction theorem.</p></li>
     {% endif %}
     <li class="card"><a class="card-link" href="{{ root }}grid.html">See everything at once</a>
       <p>The grid: every space against every property, each entry linked to its proof or current status.</p></li>
@@ -67,10 +67,39 @@
 </section>
 {% endif %}
 
-{% if study_ids %}
-<section class="front-studies" aria-labelledby="studies-h">
-  <h2 id="studies-h">The studies</h2>
-  <p>Each examines combinations of a chosen set of properties. Its page lists examples, impossibility results and any remaining gaps, and lets you look up a combination. Conditional examples state their additional assumptions; incomplete classifications are marked.</p>
+{% if site.monographs %}
+<section class="front-monographs" aria-labelledby="monographs-h">
+  <h2 id="monographs-h">Monographs</h2>
+  <p>Self-contained mathematical monographs in the <cite>Topology by Example</cite> series, versioned and backed by Lean 4 formalisations. Each volume’s page provides an interactive combination lookup, verified examples, and obstruction theorems alongside the PDF edition.</p>
+  {% if site.series_monographs %}
+  <ul class="study-cards">
+  {% for mono in site.series_monographs %}
+    <li class="study-card" id="monograph-{{ mono.id }}">
+      {% if mono.page_href %}<a class="card-link" href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a class="card-link" href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }} (PDF)</a>{% else %}<strong>{{ mono.full_title }}</strong>{% endif %}
+      <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href and mono.page_href %} · <a href="{{ root }}{{ mono.pdf_href }}">PDF</a>{% endif %}</p>
+      {% if mono.slice and mono.slice in site.c.slices %}<p class="study-count">{{ m.study_line(mono.slice) }}</p>{% elif mono.summary %}<p class="study-count">{{ mono.summary }}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+  {% if site.wip_monographs %}
+  <h3 id="wip-monographs-h">Work-in-progress monographs</h3>
+  <p>Unnumbered drafts under active restructuring; these may be split, merged, or retired rather than graduating directly into numbered volumes.</p>
+  <ul class="study-cards">
+  {% for mono in site.wip_monographs %}
+    <li class="study-card" id="monograph-{{ mono.id }}">
+      {% if mono.page_href %}<a class="card-link" href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a class="card-link" href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }} (PDF)</a>{% else %}<strong>{{ mono.full_title }}</strong>{% endif %}
+      <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href and mono.page_href %} · <a href="{{ root }}{{ mono.pdf_href }}">PDF</a>{% endif %}</p>
+      {% if mono.slice and mono.slice in site.c.slices %}<p class="study-count">{{ m.study_line(mono.slice) }}</p>{% elif mono.summary %}<p class="study-count">{{ mono.summary }}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% elif study_ids %}
+<section class="front-studies" aria-labelledby="monographs-h">
+  <h2 id="monographs-h">Monographs</h2>
+  <p>Each monograph examines combinations of a chosen set of properties. Its page lists examples, impossibility results and any remaining gaps, and lets you look up a combination. Conditional examples state their additional assumptions; incomplete classifications are marked.</p>
   <ul class="study-cards">
   {% for sid in study_ids %}{% set ss = site.study_summary(sid) %}
     <li class="study-card" id="study-{{ sid }}"><a class="card-link" href="{{ root }}{{ site.href('slice', sid) }}">{{ site.name("slice", sid) }}</a>
@@ -80,7 +109,7 @@
   </ul>
   {% set others = site.c.slices|reject("in", study_ids)|list %}
   {% if others %}
-  <p>Other studies: {% for sid in site.study_order(others) %}{{ site.link("slice", sid, root) }}{% if site.c.slices[sid].in_progress %} (in progress){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  <p>Other monographs: {% for sid in site.study_order(others) %}{{ site.link("slice", sid, root) }}{% if site.c.slices[sid].in_progress %} (in progress){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
   {% endif %}
 </section>
 {% endif %}

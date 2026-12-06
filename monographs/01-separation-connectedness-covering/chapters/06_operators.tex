@@ -1,0 +1,562 @@
+\chapter{The Calculus of Eleven Topological Operators}
+\label{ch:operators}
+
+\begin{summarybox}[Chapter Roadmap]
+To generate all $1{,}467$ realisable profiles from $214$ $\ZFC$ base spaces and $6$ conditional seeds, our classification relies on eleven canonical topological operators arranged in four families:
+\begin{enumerate}
+  \item \emph{Binary operators:} disjoint sum ($X \oplus Y$), binary product ($X \times Y$), and closed-point wedge sum ($X \vee Y$).
+  \item \emph{Point extensions and compactification:} open extension ($\OpExt{X}$), closed extension ($\ClExt{X}$), and one-point compactification ($\Opc{X}$).
+  \item \emph{Cones:} uniform-height cone ($\UCone{X}$) and pathless cone with lexicographic height ($\PCone{X}$).
+  \item \emph{Indiscrete blow-ups and powers:} indiscrete tail blow-up ($\TailB{X}$), indiscrete loop blow-up ($\LoopB{X}$), and countable power ($X^\omega$).
+\end{enumerate}
+Table~\ref{tab:operator-transfers} collects their transfer behaviour across all thirty study properties. In this chapter we state the exact definition of each operator and prove its main preservation, reflection, and forcing theorems in full.
+\end{summarybox}
+
+\section{The Master Transfer Matrix and Two Preliminary Lemmas}
+\label{sec:operator-matrix}
+
+An operator $F$ of arity $k$ acts on topological spaces to produce a new space $F(X_1, \dots, X_k)$. For any topological property $P$, we distinguish five basic transfer behaviours:
+\begin{itemize}
+  \item \emph{Forced true} (\textbf{T}) or \emph{forced false} (\textbf{F}): $F(X_1,\dots,X_k)$ always satisfies $P$ (respectively $\neg P$), modulo non-degeneracy hypotheses such as nonemptiness or the existence of a closed basepoint.
+  \item \emph{Preserved} ($\Rightarrow$): if every input satisfies $P$, then $F(X_1,\dots,X_k)$ satisfies $P$.
+  \item \emph{Reflected} ($\Leftarrow$): if $F(X_1,\dots,X_k)$ satisfies $P$, then every input satisfies $P$.
+  \item \emph{Preserved and reflected} ($\leftrightarrow$): $F(X_1,\dots,X_k)$ satisfies $P$ if and only if every input satisfies $P$.
+  \item \emph{Conditional transfer} ($\ast$): whether $P$ holds for $F(X_1,\dots,X_k)$ depends on auxiliary properties of the inputs (such as weak local compactness for $\Opc{X}$, countable paracompactness for $\UCone{X}$, or the presence of a closed dispersion point for $X \vee Y$).
+\end{itemize}
+Table~\ref{tab:operator-transfers} displays all $30 \times 11 = 330$ cells of this transfer calculus.
+
+\input{generated/operator_table}
+
+Before analysing the eleven operators individually, we record two short, reusable lemmas: one for reflection along retracts, and one for breaking biconnectedness.
+
+\begin{lemma}[Retract Reflection of Normality, Countable Metacompactness, and Paracompactness]
+\label{lem:retract-reflection}
+Let $i : X \to Z$ and $r : Z \to X$ be continuous maps with $r \circ i = \mathrm{id}_X$.
+\begin{enumerate}
+  \item If $Z$ is normal ($\Tfour$), then $X$ is normal.
+  \item If $Z$ is countably metacompact ($\mathrm{CM}$), then $X$ is countably metacompact.
+  \item If $i(X)$ is closed in $Z$ and $Z$ is paracompact ($\mathrm{Par}$), then $X$ is paracompact.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $A, B \subseteq X$ be disjoint closed sets. By continuity of $r$, the preimages $r^{-1}(A)$ and $r^{-1}(B)$ are disjoint closed subsets of $Z$. Since $Z$ is normal, there exist disjoint open sets $U, V \subseteq Z$ with $r^{-1}(A) \subseteq U$ and $r^{-1}(B) \subseteq V$. Then $i^{-1}(U)$ and $i^{-1}(V)$ are disjoint open subsets of $X$, and $r \circ i = \mathrm{id}_X$ implies $A \subseteq i^{-1}(U)$ and $B \subseteq i^{-1}(V)$.
+
+(2) Given a countable open cover $\{U_n\}_{n \in \N}$ of $X$, the preimages $\{r^{-1}(U_n)\}_{n \in \N}$ form a countable open cover of $Z$, which admits a point-finite open refinement $\mathcal{V}$. Pulling back via $i$ yields a point-finite open cover $\{i^{-1}(V) : V \in \mathcal{V}\}$ of $X$ refining $\{U_n\}$.
+
+(3) Every closed subspace of a paracompact space is paracompact: given an open cover $\mathcal{U}$ of $i(X)$, extend each $U \in \mathcal{U}$ to an open set $\widetilde{U} \subseteq Z$ with $\widetilde{U} \cap i(X) = U$, adjoin $Z \setminus i(X)$, take a locally finite open refinement in $Z$, and intersect with $i(X)$. Since $i$ is an embedding onto $i(X)$, $X$ is paracompact.
+\end{proof}
+
+Notice that parts~(1) and~(2) of Lemma~\ref{lem:retract-reflection} require no separation hypothesis and do not require $i(X)$ to be closed. Moreover, every hereditary property ($\Tzero$, $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$, $\Tfive$, $\Tsix$, $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{ZD}$, $\mathrm{Sc}$, $\mathrm{Disc}$, $\mathrm{Met}$) is reflected by any topological embedding $i : X \hookrightarrow Z$, while $\mathrm{Cmp}$ and $\mathrm{CMet}$ are reflected by any closed embedding.
+
+\begin{lemma}[Disjoint Connected Subsets of a Biconnected Space]
+\label{lem:op-biconnected-disjoint}
+If $P$ and $Q$ are disjoint connected subsets of a biconnected space $Z$, then at least one of $P$ or $Q$ has at most one point.
+\end{lemma}
+
+\begin{proof}
+If $P = \emptyset$, the claim is trivial. Otherwise pick $x \in P$ and let $T$ be the connected component of $x$ in $Z \setminus Q$. Then $P \subseteq T$ and $Q \subseteq Z \setminus T$. We claim that $Z \setminus T$ is connected. Suppose for contradiction that $Z \setminus T = A \cup B$ with $A, B$ nonempty and separated ($\cl{A} \cap B = A \cap \cl{B} = \emptyset$). Since $Q \subseteq A \cup B$ is connected, we may assume $Q \subseteq A$. Then $T \cup B$ is connected: if $T \cup B = C \cup D$ with $C, D$ nonempty separated and $T \subseteq C$, then $D \subseteq B$, so $D$ is separated from both $A$ and $C$, whence $D$ and $A \cup C$ separate $Z$, contradicting connectedness of $Z$. Since $B \subseteq Z \setminus A \subseteq Z \setminus Q$ is nonempty and disjoint from $T$, the connected set $T \cup B \subseteq Z \setminus Q$ strictly contains the component $T$, a contradiction. Thus $T$ and $Z \setminus T$ partition $Z$ into two disjoint connected subsets. By biconnectedness, one of them has at most one point, and hence so does the corresponding subset $P \subseteq T$ or $Q \subseteq Z \setminus T$.
+\end{proof}
+
+\section{Binary Operators: Disjoint Sums, Products, and Closed-Point Wedges}
+\label{sec:op-binary}
+
+\subsection{Disjoint Sum ($X \oplus Y$)}
+\label{subsec:op-sum}
+
+\begin{definition}[Disjoint Sum]
+\label{def:sum}
+The \emph{disjoint sum} (topological coproduct) $X \oplus Y$ of spaces $X$ and $Y$ is the disjoint union $X \sqcup Y$ in which $W \subseteq X \oplus Y$ is open if and only if $W \cap X$ is open in $X$ and $W \cap Y$ is open in $Y$. Both summands sit inside $X \oplus Y$ as complementary clopen subspaces with their original topologies; if one summand is empty, $X \oplus \emptyset \cong X$.
+\end{definition}
+
+\begin{theorem}[Transfer Laws for Disjoint Sums]
+\label{thm:sum-transfers}
+Let $X$ and $Y$ be nonempty topological spaces.
+\begin{enumerate}
+  \item $X \oplus Y$ is never connected ($\neg\mathrm{C}$), and hence never $\mathrm{P}, \mathrm{A}, \mathrm{Bic}, \mathrm{DP}$, or $\mathrm{SC}$.
+  \item $X \oplus Y$ preserves and reflects ($\leftrightarrow$) every remaining study property:
+  \begin{itemize}
+    \item all ten separation axioms $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$;
+    \item all three local connectedness properties $\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$;
+    \item all six disconnectedness and discreteness properties $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}$;
+    \item metrizability $\mathrm{Met}$ and complete metrizability $\mathrm{CMet}$; and
+    \item all three covering properties $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Both $X$ and $Y$ are nonempty complementary clopen subsets of $X \oplus Y$, so $X \oplus Y$ is disconnected.
+
+(2) Because $X$ and $Y$ are clopen subspaces of $X \oplus Y$, every hereditary property, every closed-hereditary property ($\Tfour, \mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}, \mathrm{CMet}$), and every open-hereditary property ($\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$) is reflected to both summands.
+
+Conversely, suppose both $X$ and $Y$ satisfy a property $P$ from the list. Since $X$ and $Y$ are disjoint clopen sets, separation witnesses (disjoint open neighbourhoods, separating functions into $\I$, disjoint neighbourhoods of separated sets, and $G_\delta$ representations of closed sets $F = (F \cap X) \cup (F \cap Y)$) are built independently on $X$ and $Y$ and united; points in opposite summands are separated immediately by the clopen partition $\{X, Y\}$ and its continuous indicator function $\mathbf{1}_X : X \oplus Y \to \I$.
+
+Local connectedness properties ($\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$) hold because every open neighbourhood $U$ of $x \in X$ contains the open neighbourhood $U \cap X$ inside $X$, which contains a connected (respectively path- or arc-connected) neighbourhood of $x$ inside $X$; symmetrically for $Y$. Every connected subset (and every path image) in $X \oplus Y$ lies inside a single summand, preserving $\mathrm{TPD}$ and $\mathrm{TD}$. Clopen bases on $X$ and $Y$ unite to a clopen base on $X \oplus Y$, preserving $\mathrm{ZD}$ and $\mathrm{TS}$. If $A \subseteq X \oplus Y$ is nonempty, at least one of $A \cap X$ or $A \cap Y$ is a nonempty open subset of $A$, so an isolated point of that trace is isolated in $A$, preserving $\mathrm{Sc}$ and $\mathrm{Disc}$.
+
+If $d_X$ and $d_Y$ are compatible (complete) metrics bounded by $1$, setting $d(x,y) = 2$ for $x \in X, y \in Y$ yields a compatible (complete) metric on $X \oplus Y$, preserving $\mathrm{Met}$ and $\mathrm{CMet}$. Finally, restricting any open cover $\mathcal{U}$ of $X \oplus Y$ to $X$ and $Y$ separately produces finite subcovers ($\mathrm{Cmp}$), point-finite open refinements ($\mathrm{CM}$), or locally finite open refinements ($\mathrm{Par}$) on each summand whose union is the desired refinement on $X \oplus Y$.
+\end{proof}
+
+\subsection{Binary Product ($X \times Y$)}
+\label{subsec:op-product}
+
+\begin{definition}[Binary Product]
+\label{def:product}
+The \emph{binary product} $X \times Y$ is the Cartesian product equipped with the coarsest topology making both coordinate projections $\pi_X : X \times Y \to X$ and $\pi_Y : X \times Y \to Y$ continuous, with base $\{U \times V : U \subseteq X\text{ open},\, V \subseteq Y\text{ open}\}$.
+\end{definition}
+
+\begin{theorem}[General Transfer Laws for Binary Products]
+\label{thm:product-transfers}
+Let $X$ and $Y$ be nonempty topological spaces.
+\begin{enumerate}
+  \item \emph{Preserved and reflected ($\leftrightarrow$):} $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf$, $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}, \mathrm{SC}$, $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}$, $\mathrm{Met}, \mathrm{CMet}$, and $\mathrm{Cmp}$.
+  \item \emph{Preserved ($\Rightarrow$):} $\mathrm{A}$ and $\mathrm{LA}$.
+  \item \emph{Reflected ($\Leftarrow$):} $\Tfour, \Tfive, \Tsix, \mathrm{CM}$, and (whenever the complementary factor has a closed point) $\mathrm{Par}$.
+  \item \emph{Auxiliary preservation of covering and normality:}
+  \begin{itemize}
+    \item If $X$ is $\mathrm{Par}$ (respectively $\mathrm{CM}$) and $Y$ is $\mathrm{Cmp}$, then $X \times Y$ is $\mathrm{Par}$ (respectively $\mathrm{CM}$).
+    \item If $X$ is $\Tfour$ and countably paracompact ($\mathrm{CP}$), and $Y$ is $\mathrm{Cmp}$, $\Tthree$, and second countable, then $X \times Y$ is $\Tfour$.
+    \item If $Y$ is discrete, then $X \times Y$ preserves and reflects $\Tfour, \Tfive, \Tsix$, and $\mathrm{Par}$.
+  \end{itemize}
+  \item \emph{Biconnected product obstruction:} If $X \times Y$ is biconnected, then at least one of $X$ or $Y$ has at most one point.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix basepoints $x_0 \in X$ and $y_0 \in Y$. The slice embeddings $e_X(x) = (x, y_0)$ and $e_Y(y) = (x_0, y)$ are right inverses to the projections $\pi_X$ and $\pi_Y$.
+
+\emph{Reflection.} Every hereditary property in~(1) and~(3) is reflected by $e_X$ and $e_Y$. Normality ($\Tfour$) and countable metacompactness ($\mathrm{CM}$) are reflected by Lemma~\ref{lem:retract-reflection}(1)--(2). If $y_0$ is closed in $Y$, then $X \times \{y_0\}$ is closed in $X \times Y$, reflecting $\mathrm{Par}$ by Lemma~\ref{lem:retract-reflection}(3). Connectedness, path connectedness, strong connectedness, and compactness pass to continuous surjective images under $\pi_X$ and $\pi_Y$. Because $\pi_X$ and $\pi_Y$ are open continuous surjections, they also reflect $\mathrm{LC}$ and $\mathrm{LP}$: if $U \ni x$ is open in $X$ and $W \subseteq U \times Y$ is a connected (or path-connected) open neighbourhood of $(x, y_0)$, then $\pi_X(W) \subseteq U$ is a connected (or path-connected) open neighbourhood of $x$. Complete metrizability is reflected because any slice $X \times \{y_0\}$ is closed whenever $Y$ is $\Ttwo$.
+
+\emph{Preservation in~(1) and~(2).} Separation axioms $\Tzero$ through $\Tthreehalf$ are verified coordinatewise on basic boxes $U \times V$, pulling back real-valued separating functions along $\pi_X$ and $\pi_Y$. Compactness is Tychonoff's theorem for two factors~\cite{engelking}. Connectedness, path connectedness, local connectedness, local path connectedness, and $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Disc}$ follow immediately from basic boxes and coordinate projections. For scatteredness ($\mathrm{Sc}$), if $S \subseteq X \times Y$ is nonempty, choose an isolated point $x^*$ of $\pi_X(S)$ (witnessed by $U \subseteq X$ open) and then an isolated point $y^*$ of $\{y \in Y : (x^*, y) \in S\}$ (witnessed by $V \subseteq Y$ open); then $(U \times V) \cap S = \{(x^*, y^*)\}$. For strong connectedness ($\mathrm{SC}$), any continuous $f : X \times Y \to \R$ is constant on every horizontal slice $X \times \{y\}$ and on every vertical slice $\{x\} \times Y$, hence globally constant. For $\mathrm{Met}$ and $\mathrm{CMet}$, the sum metric $d((x,y),(x',y')) = d_X(x,x') + d_Y(y,y')$ induces the product topology and preserves completeness.
+
+For arc connectedness in~(2), let $(x_1, y_1) \ne (x_2, y_2)$ in $X \times Y$. If $x_1 = x_2$ or $y_1 = y_2$, follow an arc along the shared slice; if $x_1 \ne x_2$ and $y_1 \ne y_2$, concatenate an arc from $(x_1, y_1)$ to $(x_2, y_1)$ inside $X \times \{y_1\}$ with an arc from $(x_2, y_1)$ to $(x_2, y_2)$ inside $\{x_2\} \times Y$. The two halves meet only at $(x_2, y_1)$, so the concatenation is injective. Applying the same construction inside any basic open box $U \times V$ with arc-connected factors preserves $\mathrm{LA}$.
+
+\emph{Auxiliary preservation in~(4).} If $X$ is $\mathrm{Par}$ and $Y$ is $\mathrm{Cmp}$, given an open cover $\mathcal{U}$ of $X \times Y$, cover each compact fibre $\{x\} \times Y$ by finitely many basic boxes $U_{x,k} \times V_{x,k}$ refining $\mathcal{U}$ and set $W_x = \bigcap_k U_{x,k}$. Taking a locally finite open refinement $\mathcal{W}'$ of $\{W_x : x \in X\}$ in $X$ and forming $\{W' \times V_{x,k}\}$ (where $W' \subseteq W_x$) gives a locally finite open refinement of $\mathcal{U}$~\cite{engelking}. The same tube-lemma argument with point-finite refinements yields preservation of $\mathrm{CM}$. The normality of $X \times Y$ when $X$ is $\Tfour \wedge \mathrm{CP}$ and $Y$ is $\mathrm{Cmp} \wedge \Tthree$ and second countable is Dowker's theorem~\cite{dowker-1951,engelking} (Chapter~\ref{ch:obstructions-sep-cov}). When $Y$ is discrete, $X \times Y$ is a disjoint union of copies of $X$, preserving and reflecting $\Tfour, \Tfive, \Tsix, \mathrm{Par}$ exactly as in Theorem~\ref{thm:sum-transfers}. (By contrast, general products preserve neither $\Tfour$ nor $\mathrm{Par}$, as demonstrated by the Sorgenfrey plane~\cite{sorgenfrey-1947}, Michael's product~\cite{michael-1963}, Stone's theorem~\cite{stone-1948-products}, and Rudin's Dowker space~\cite{rudin-1971-dowker}.)
+
+\emph{Biconnected obstruction in~(5).} Suppose $X \times Y$ is biconnected, and suppose for contradiction that $|X| \ge 2$ and $|Y| \ge 2$. Since $X \times Y$ is connected, its continuous image $X = \pi_X(X \times Y)$ is connected. Choosing distinct $y_1, y_2 \in Y$, the slices $X \times \{y_1\}$ and $X \times \{y_2\}$ are disjoint connected subsets of $X \times Y$, each of cardinality $|X| \ge 2$, contradicting Lemma~\ref{lem:op-biconnected-disjoint}.
+\end{proof}
+
+A decisive special case of binary products drives Reduction~I (Section~\ref{subsec:reduction-non-t0}): multiplying an arbitrary space $X$ by a nonempty indiscrete space $I$.
+
+\begin{theorem}[Products with Indiscrete Factors]
+\label{thm:product-indiscrete}
+Let $X$ be a topological space and let $I$ be a nonempty indiscrete space.
+\begin{enumerate}
+  \item The open sets of $X \times I$ are precisely the sets $U \times I$ with $U \subseteq X$ open, and the closed sets are precisely $F \times I$ with $F \subseteq X$ closed.
+  \item $X \times I$ preserves and reflects ($\leftrightarrow$) $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$, $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}, \mathrm{SC}$, and $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$. Whenever $|I| \ge 2$ and $X$ is nonempty, $X \times I$ fails $\Tzero$ (and hence $\Tone$--$\FH$ and $\mathrm{TPD}$--$\mathrm{Sc}$).
+  \item If $X$ is arc-connected and has at least two points, then $X \times I$ is arc-connected; if $X$ is locally arc-connected and either arc-connected with $|X| \ge 2$ or $\Tone$ and connected with $|X| \ge 2$, then $X \times I$ is locally arc-connected.
+  \item \emph{Continuum-sized indiscrete upgrade:} If $|I| \ge \cont$ (for example $I = I_\R$), then:
+  \begin{itemize}
+    \item if $X$ is path-connected, then $X \times I$ is arc-connected;
+    \item if $X$ is locally path-connected, then $X \times I$ is locally arc-connected.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every nonempty basic open box of $X \times I$ has the form $U \times I$ with $U \subseteq X$ open, because the only nonempty open subset of $I$ is $I$ itself. Unions of such boxes have the form $(\bigcup_\alpha U_\alpha) \times I$, and complements have the form $(X \setminus U) \times I$.
+
+(2) The map $U \mapsto U \times I$ is a complete lattice isomorphism between the open sets of $X$ and those of $X \times I$ (and $F \mapsto F \times I$ between closed sets). Consequently every property defined solely by the lattice of open and closed sets---namely $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix, \mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$---holds in $X \times I$ if and only if it holds in $X$. For example, if $X$ is $\Tsix$ and $F \times I$ is closed, writing $F = \bigcap_{n \in \N} U_n$ yields $F \times I = \bigcap_{n \in \N} (U_n \times I)$; and locally finite open refinements in $X$ lift directly to locally finite open refinements in $X \times I$. The transfers for $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}, \mathrm{SC}$ follow from Theorem~\ref{thm:product-transfers}(1), since every indiscrete space satisfies all five. If $|I| \ge 2$ and $x \in X$, distinct points $(x, i_1)$ and $(x, i_2)$ belong to exactly the same open sets, so $X \times I$ is not $\Tzero$.
+
+(3) Suppose $X$ is arc-connected with $|X| \ge 2$, and take distinct points $(x, i), (y, j) \in X \times I$. If $x \ne y$, let $\gamma : \I \to X$ be an injective path from $x$ to $y$ and set $\beta(t) = i$ for $t < 1$ and $\beta(1) = j$; because $I$ is indiscrete, $\beta$ is continuous, and $t \mapsto (\gamma(t), \beta(t))$ is an injective path from $(x, i)$ to $(y, j)$. If $x = y$ (so $i \ne j$), choose $w \in X \setminus \{x\}$ and an injective path $\gamma : \I \to X$ from $x$ to $w$, and define $\alpha : \I \to X \times I$ by
+\[
+  \alpha(t) = \begin{cases}
+    (\gamma(2t),\, i) & \text{if } 0 \le t \le \tfrac{1}{2}, \\
+    (\gamma(2 - 2t),\, j) & \text{if } \tfrac{1}{2} < t \le 1.
+  \end{cases}
+\]
+The first coordinate is continuous (both branches equal $w$ at $t = 1/2$), the second is continuous because $I$ is indiscrete, $\alpha(0) = (x, i)$, and $\alpha(1) = (x, j)$. Moreover $\alpha$ is injective on $[0, 1/2]$ and on $(1/2, 1]$ since $\gamma$ is injective, and the two images are disjoint because $i \ne j$. (The hypothesis $|X| \ge 2$ is essential: $\{*\} \times I_2 \cong I_2$ has only two points and is not arc-connected.) For $\mathrm{LA}$, every nonempty open subset $V$ of a connected space with $|X| \ge 2$ that is either arc-connected or $\Tone$ has $|V| \ge 2$ (if $V = \{x\}$ were an open singleton and $y \in X \setminus \{x\}$, then in a $\Tone$ space $\{x\}$ would be clopen, contradicting connectedness, while in an arc-connected space any continuous path $\gamma : \I \to X$ from $x$ to $y$ would have $\gamma^{-1}(\{x\})$ a nonempty open proper subset of $\I$, forcing $\gamma$ to equal $x$ on a whole interval $[0, \varepsilon)$ and violating injectivity), so applying the preceding argument to each arc-connected open neighbourhood $V \subseteq X$ makes $V \times I$ arc-connected.
+
+(4) Suppose $|I| \ge \cont$, and fix an injection $e : \R \to I$. If $X$ is path-connected and $(x, i) \ne (y, j)$ in $X \times I$, pick a continuous path $p : \I \to X$ from $x$ to $y$. Since $e$ is injective, at most two real numbers satisfy $e(r) \in \{i, j\}$, so some interval $[a, a+1] \subseteq \R$ satisfies $e([a, a+1]) \cap \{i, j\} = \emptyset$. Define $q : \I \to I$ by $q(0) = i$, $q(1) = j$, and $q(t) = e(a + t)$ for $0 < t < 1$. Because $I$ is indiscrete, $q$ is continuous, so $\gamma(t) = (p(t), q(t))$ is a continuous path from $(x, i)$ to $(y, j)$. Its values on $(0, 1)$ have pairwise distinct second coordinates outside $\{i, j\}$, and $(x, i) \ne (y, j)$ prevents collision at the endpoints; hence $\gamma$ is injective. Thus $X \times I$ is arc-connected.
+
+If $X$ is locally path-connected, every open neighbourhood of $(x, i)$ in $X \times I$ has the form $U \times I$ with $U$ open in $X$. Choosing a path-connected open neighbourhood $V \subseteq U$ of $x$, the same argument shows that $V \times I$ is an arc-connected open neighbourhood of $(x, i)$ inside $U \times I$, proving that $X \times I$ is locally arc-connected.
+\end{proof}
+
+\subsection{Closed-Point Wedge Sum ($X \vee Y$)}
+\label{subsec:op-wedge}
+
+\begin{definition}[Closed-Point Wedge Sum]
+\label{def:wedge}
+Let $X$ and $Y$ be spaces that each possess at least one closed point. Select canonical closed basepoints $x_0 \in X$ and $y_0 \in Y$, choosing a closed dispersion point whenever a summand admits one. The \emph{closed-point wedge sum} $X \vee Y$ is the quotient of $X \oplus Y$ obtained by identifying $x_0$ with $y_0$ to a single \emph{glued point} $g$, equipped with the quotient topology: $W \subseteq X \vee Y$ is open if and only if $i_X^{-1}(W)$ is open in $X$ and $i_Y^{-1}(W)$ is open in $Y$, where $i_X : X \to X \vee Y$ and $i_Y : Y \to X \vee Y$ are the canonical inclusions. (If either summand lacks a closed point, the construction defaults to a one-point space.)
+\end{definition}
+
+Because $\{x_0\}$ is closed in $X$ and $\{y_0\}$ is closed in $Y$, the maps $i_X$ and $i_Y$ are \emph{closed embeddings} intersecting only at the closed singleton $\{g\}$, while $i_X(X \setminus \{x_0\})$ and $i_Y(Y \setminus \{y_0\})$ are disjoint open subspaces of $X \vee Y$. Collapsing $Y$ to $x_0$ defines a continuous retraction $r_X : X \vee Y \to X$ with $r_X \circ i_X = \mathrm{id}_X$, and symmetrically $r_Y : X \vee Y \to Y$.
+
+\begin{theorem}[Universal Transfer Laws for Closed-Point Wedges]
+\label{thm:wedge-transfers}
+Let $X$ and $Y$ be spaces that each have a closed point. Then $X \vee Y$ preserves and reflects ($\leftrightarrow$) twenty-eight of the thirty study properties---every study property except $\mathrm{Bic}$ and $\mathrm{DP}$:
+\begin{enumerate}
+  \item all ten separation axioms $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$;
+  \item $\mathrm{C}, \mathrm{P}, \mathrm{A}, \mathrm{LC}, \mathrm{LP}, \mathrm{LA}$, and $\mathrm{SC}$;
+  \item $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}$;
+  \item $\mathrm{Met}$ and $\mathrm{CMet}$; and
+  \item $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Reflection ($\Leftarrow$).} Because $i_X$ and $i_Y$ are closed embeddings and $r_X, r_Y$ are continuous retractions, every hereditary property, every closed-hereditary property ($\Tfour, \mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}, \mathrm{CMet}$), and every continuous-image property ($\mathrm{C}, \mathrm{P}, \mathrm{SC}$) is immediately reflected to both summands.
+
+For arc connectedness ($\mathrm{A}$), let $\gamma : \I \to X \vee Y$ be an injective path between $i_X(x_1)$ and $i_X(x_2)$. If $\gamma(t_0) \in i_Y(Y \setminus \{y_0\})$ for some $t_0 \in (0, 1)$, let $(a, b) \subseteq (0, 1)$ be the connected component of $\gamma^{-1}(i_Y(Y \setminus \{y_0\}))$ containing $t_0$. Since $i_Y(Y \setminus \{y_0\})$ is open and its boundary in $X \vee Y$ is contained in $\{g\}$, we obtain $\gamma(a) = \gamma(b) = g$ with $a < b$, contradicting injectivity of $\gamma$. Hence $\gamma(\I) \subseteq i_X(X)$, reflecting $\mathrm{A}$.
+
+For $\mathrm{LC}$ and $\mathrm{LP}$, let $x \in X$ and let $W \ni x$ be open in $X$. If $x \ne x_0$, then $i_X(W \setminus \{x_0\})$ is open in $X \vee Y$ and contains a connected (or path-connected) open neighbourhood of $i_X(x)$, pulling back directly to $X$. If $x = x_0$, then $r_X^{-1}(W)$ is an open neighbourhood of $g$ in $X \vee Y$; choosing a connected (or path-connected) open neighbourhood $V \subseteq r_X^{-1}(W)$ of $g$, its continuous image $r_X(V) = i_X^{-1}(V)$ is open in $X$ (by definition of the quotient topology), contains $x_0$, lies in $W$, and is connected (or path-connected). For $\mathrm{LA}$, if $V \subseteq r_X^{-1}(W)$ is an arc-connected open neighbourhood of $g$, then $i_X^{-1}(V)$ is arc-connected by the exact same injectivity argument as for $\mathrm{A}$.
+
+\medskip
+\noindent\emph{Preservation ($\Rightarrow$).}
+\emph{Separation ($\Tzero$--$\Tsix$).} Points in $i_X(X \setminus \{x_0\})$ and $i_Y(Y \setminus \{y_0\})$ are separated by those disjoint open subspaces, giving $\Tzero, \Tone, \Ttwo$; separation between $i_X(x)$ ($x \ne x_0$) and $g$ reduces to separating $x$ from $x_0$ in $X$; and separating $g$ from a closed set $F \subseteq X \vee Y$ avoiding $g$ is obtained by uniting open neighbourhoods $U_X \ni x_0$ and $U_Y \ni y_0$ disjoint from $i_X^{-1}(F)$ and $i_Y^{-1}(F)$ (preserving $\Tthree$). For $\Ttwohalf$ (Urysohn) between $i_X(x)$ ($x \ne x_0$) and $i_Y(y)$ ($y \ne y_0$), choose open $U_X \ni x$, $V_X \ni x_0$ in $X$ with $\cl{U_X} \cap \cl{V_X} = \emptyset$ and open $U_Y \ni y$, $V_Y \ni y_0$ in $Y$ with $\cl{U_Y} \cap \cl{V_Y} = \emptyset$; because $x_0 \notin \cl{U_X}$ and $y_0 \notin \cl{U_Y}$, the closures $i_X(\cl{U_X})$ and $i_Y(\cl{U_Y})$ in $X \vee Y$ are disjoint. For $\FH$ between $i_X(x)$ and $i_Y(y)$, choose continuous $f_X : X \to [0, \tfrac{1}{2}]$ with $f_X(x) = 0, f_X(x_0) = \tfrac{1}{2}$ and $f_Y : Y \to [\tfrac{1}{2}, 1]$ with $f_Y(y_0) = \tfrac{1}{2}, f_Y(y) = 1$, which paste to a continuous map $X \vee Y \to \I$ separating $i_X(x)$ from $i_Y(y)$; similarly, continuous functions $f_X : X \to \I$ and $f_Y : Y \to \I$ agreeing at $x_0$ and $y_0$ paste to preserve $\FH$ and $\Tthreehalf$ in all remaining cases.
+
+For \emph{normality} ($\Tfour$), let $A, B \subseteq X \vee Y$ be disjoint closed sets. Without loss of generality $g \notin B$. Because $\{x_0\}$ and $\{y_0\}$ are closed, $A_X = i_X^{-1}(A) \cup \{x_0\}$ and $B_X = i_X^{-1}(B)$ are disjoint closed sets in $X$, admitting disjoint open neighbourhoods $U_X, V_X$ in $X$; symmetrically, $A_Y = i_Y^{-1}(A) \cup \{y_0\}$ and $B_Y = i_Y^{-1}(B)$ admit disjoint open neighbourhoods $U_Y, V_Y$ in $Y$. Since $x_0 \in U_X, y_0 \in U_Y$ and $x_0 \notin V_X, y_0 \notin V_Y$, both $U = i_X(U_X) \cup i_Y(U_Y)$ and $V = i_X(V_X) \cup i_Y(V_Y)$ are open in $X \vee Y$, disjoint, and contain $A$ and $B$ respectively.
+
+For \emph{complete normality} ($\Tfive$), let $A, B \subseteq X \vee Y$ be separated ($\cl{A} \cap B = A \cap \cl{B} = \emptyset$). Because $i_X$ and $i_Y$ are closed embeddings, the preimages $i_X^{-1}(A)$ and $i_X^{-1}(B)$ are separated in $X$, and similarly in $Y$. If $g \notin A \cup B$, separate $i_X^{-1}(A)$ from $i_X^{-1}(B)$ by disjoint open $U_X, V_X$ in $X$ and symmetrically $U_Y, V_Y$ in $Y$; removing the closed basepoints yields disjoint open sets $i_X(U_X \setminus \{x_0\}) \cup i_Y(U_Y \setminus \{y_0\})$ and $i_X(V_X \setminus \{x_0\}) \cup i_Y(V_Y \setminus \{y_0\})$ separating $A$ and $B$ in $X \vee Y$. Otherwise one of $A, B$ contains $g$, say $g \in A$; then $g \notin \cl{B}$, so $x_0 \notin \cl{i_X^{-1}(B)}$ and $y_0 \notin \cl{i_Y^{-1}(B)}$. Separating $i_X^{-1}(A) \cup \{x_0\}$ from $i_X^{-1}(B)$ in $X$ and $i_Y^{-1}(A) \cup \{y_0\}$ from $i_Y^{-1}(B)$ in $Y$ yields disjoint open $U_X \ni x_0, V_X \not\ni x_0$ and $U_Y \ni y_0, V_Y \not\ni y_0$ whose unions separate $A$ and $B$.
+
+For \emph{perfect normality} ($\Tsix$), $X \vee Y$ is normal as above. Given any closed $F \subseteq X \vee Y$, write $i_X^{-1}(F) = \bigcap_n U_n$ and $i_Y^{-1}(F) = \bigcap_n V_n$ with $U_n \subseteq X$ and $V_n \subseteq Y$ open. If $g \in F$, then $x_0 \in U_n$ and $y_0 \in V_n$ for all $n$, so $W_n = i_X(U_n) \cup i_Y(V_n)$ is open in $X \vee Y$ and $F = \bigcap_n W_n$. If $g \notin F$, then $W_n = i_X(U_n \setminus \{x_0\}) \cup i_Y(V_n \setminus \{y_0\})$ is open in $X \vee Y$ and $F = \bigcap_n W_n$.
+
+\emph{Covering ($\mathrm{Cmp}, \mathrm{CM}, \mathrm{Par}$).} Compactness passes to the continuous image $X \vee Y$ of $X \oplus Y$. For \emph{paracompactness}, let $\mathcal{U}$ be an open cover of $X \vee Y$. Choose locally finite open refinements $\mathcal{V}_X$ of $\{i_X^{-1}(U) : U \in \mathcal{U}\}$ on $X$ and $\mathcal{V}_Y$ of $\{i_Y^{-1}(U) : U \in \mathcal{U}\}$ on $Y$. For each $V \in \mathcal{V}_X$ pick $U_V \in \mathcal{U}$ with $V \subseteq i_X^{-1}(U_V)$, and for each $V \in \mathcal{V}_Y$ pick $U'_V \in \mathcal{U}$ with $V \subseteq i_Y^{-1}(U'_V)$. Define four open families in $X \vee Y$:
+\begin{align*}
+  \mathcal{W}_1 &= \{i_X(V) : V \in \mathcal{V}_X,\ x_0 \notin V\}, \\
+  \mathcal{W}_2 &= \{i_X(V) \cup i_Y(i_Y^{-1}(U_V)) : V \in \mathcal{V}_X,\ x_0 \in V\}, \\
+  \mathcal{W}_3 &= \{i_Y(V) : V \in \mathcal{V}_Y,\ y_0 \notin V\}, \\
+  \mathcal{W}_4 &= \{i_X(i_X^{-1}(U'_V)) \cup i_Y(V) : V \in \mathcal{V}_Y,\ y_0 \in V\}.
+\end{align*}
+Every member of $\mathcal{W}_1 \cup \mathcal{W}_3$ avoids $g$ and is open; every member of $\mathcal{W}_2$ has preimage $V \ni x_0$ in $X$ and $i_Y^{-1}(U_V) \ni y_0$ in $Y$, hence is open and contained in $U_V$; likewise for $\mathcal{W}_4$. Together $\mathcal{W} = \mathcal{W}_1 \cup \mathcal{W}_2 \cup \mathcal{W}_3 \cup \mathcal{W}_4$ covers $X \vee Y$ and refines $\mathcal{U}$. Local finiteness of $\mathcal{V}_X$ at $x_0$ and $\mathcal{V}_Y$ at $y_0$ implies that $\mathcal{W}_2$ and $\mathcal{W}_4$ are \emph{finite}. At $g$, uniting neighbourhoods $N_X$ of $x_0$ and $N_Y$ of $y_0$ meeting only finitely many sets of $\mathcal{V}_X$ and $\mathcal{V}_Y$ gives a neighbourhood of $g$ meeting only finitely many sets of $\mathcal{W}_1 \cup \mathcal{W}_3$; at $z = i_X(x)$ with $x \ne x_0$, taking $i_X(N_X \setminus \{x_0\})$ avoids $\mathcal{W}_3$ completely and meets only finitely many sets of $\mathcal{W}_1$ (and symmetrically for $Y$). Thus $\mathcal{W}$ is a locally finite open refinement of $\mathcal{U}$. The identical construction with point-finite refinements proves preservation of $\mathrm{CM}$.
+
+\emph{Connectedness, disconnectedness, and metrizability.} Because $i_X(X)$ and $i_Y(Y)$ share $g$, $\mathrm{C}, \mathrm{P}, \mathrm{A}, \mathrm{SC}$ are preserved (for $\mathrm{A}$, concatenate an arc in $X$ to $x_0$ with an arc in $Y$ from $y_0$, meeting only at $g$). For $\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$, points outside $g$ inherit local bases from the open subspaces $i_X(X \setminus \{x_0\})$ and $i_Y(Y \setminus \{y_0\})$, while at $g$ any open neighbourhood $U$ yields connected (or path-/arc-connected) open neighbourhoods $V_X \subseteq i_X^{-1}(U)$ of $x_0$ and $V_Y \subseteq i_Y^{-1}(U)$ of $y_0$ whose union $i_X(V_X) \cup i_Y(V_Y)$ is open and connected (respectively path- or arc-connected) in $X \vee Y$.
+
+For $\mathrm{TPD}$ and $\mathrm{TD}$, if $C \subseteq X \vee Y$ is connected (or a path image), then $r_X(C)$ and $r_Y(C)$ are singletons, forcing $|C| \le 1$. For $\mathrm{ZD}$ and $\mathrm{TS}$, clopen neighbourhoods away from $g$ lift directly, and uniting clopen neighbourhoods of $x_0$ and $y_0$ gives a clopen neighbourhood of $g$. For $\mathrm{Sc}$, any nonempty $A \subseteq X \vee Y$ is either $\{g\}$ (isolated in $A$) or meets one of the open subspaces $i_X(X \setminus \{x_0\})$ or $i_Y(Y \setminus \{y_0\})$, which provides an isolated point of $A$; similarly for $\mathrm{Disc}$.
+
+Finally, if $d_X$ and $d_Y$ are compatible (complete) metrics on $X$ and $Y$, the wedge metric
+\[
+  d(z, w) = \begin{cases}
+    d_X(x, x') & \text{if } z = i_X(x),\ w = i_X(x'), \\
+    d_Y(y, y') & \text{if } z = i_Y(y),\ w = i_Y(y'), \\
+    d_X(x, x_0) + d_Y(y_0, y) & \text{if } z = i_X(x),\ w = i_Y(y)
+  \end{cases}
+\]
+induces the quotient topology on $X \vee Y$ and is complete whenever $d_X$ and $d_Y$ are complete.
+\end{proof}
+
+\begin{theorem}[Dispersion Points and Biconnectedness of Wedges]
+\label{thm:wedge-dispersion}
+Let $X$ and $Y$ be connected spaces that each have a closed point.
+\begin{enumerate}
+  \item \emph{Dispersion-point preservation:} Suppose each of $X$ and $Y$ is either $\Tone$ or ultraconnected, and both $X$ and $Y$ have a dispersion point. Then the glued point $g$ is a dispersion point of $X \vee Y$.
+  \item \emph{Biconnectedness destruction:} Suppose $Y$ has at least two points and $X$ has no dispersion point. Then $X \vee Y$ is not biconnected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every $\Tone$ space with a dispersion point has a closed dispersion point because all singletons are closed. Likewise, if $Z$ is ultraconnected with a closed point $z_1$ and a dispersion point $z_0$, then $z_1$ is also a dispersion point (so $Z$ admits a closed dispersion point): indeed, if $z_0 \ne z_1$ and $|Z| \ge 3$, picking any $z \in Z \setminus \{z_0, z_1\}$ gives $\cl{\{z\}} \cap \{z_1\} \ne \emptyset$ by ultraconnectedness, so $z_1 \in \cl{\{z\}}$ and $\{z, z_1\} \subseteq Z \setminus \{z_0\}$ is a nontrivial connected subset, contradicting that $z_0$ is a dispersion point; and if $Z = \{z_0, z_1\}$ then $Z \setminus \{z_1\} = \{z_0\}$ is trivially totally disconnected. By Definition~\ref{def:wedge}, the canonical basepoints $x_0$ and $y_0$ are chosen to be closed dispersion points. Then $X \vee Y$ is connected by Theorem~\ref{thm:wedge-transfers}, and $(X \vee Y) \setminus \{g\}$ is the disjoint sum of the two open totally disconnected subspaces $X \setminus \{x_0\}$ and $Y \setminus \{y_0\}$, hence is totally disconnected by Theorem~\ref{thm:sum-transfers}. Therefore $g$ is a dispersion point of $X \vee Y$.
+
+(2) Since $X$ has no dispersion point, the chosen basepoint $x_0 \in X$ is not a dispersion point, so $X \setminus \{x_0\}$ contains a connected subset $C$ with at least two points. Then $i_X(C)$ and $i_Y(Y)$ are disjoint connected subsets of $X \vee Y$, each having at least two points. By Lemma~\ref{lem:op-biconnected-disjoint}, $X \vee Y$ is not biconnected.
+\end{proof}
+
+\section{Point Extensions and One-Point Compactification}
+\label{sec:op-extensions}
+
+The next three operators are unary extensions that adjoin a single new point to $X$, varying the neighbourhood filter of the added point from the coarsest possible (open extension) through intermediate compact-complement neighbourhoods (one-point compactification) to the finest open singleton (closed extension).
+
+\subsection{Open Extension ($\OpExt{X}$)}
+\label{subsec:op-open-ext}
+
+\begin{definition}[Open Extension]
+\label{def:open-ext}
+The \emph{open extension} $\OpExt{X}$ of a space $X$ is the set $X \cup \{p\}$ (for a new point $p \notin X$) whose open sets are the open sets of $X$ together with $X \cup \{p\}$ itself~\cite{steen-seebach-2e}. Equivalently, $X$ sits inside $\OpExt{X}$ as an open subspace, the only open neighbourhood of $p$ is the whole space $\OpExt{X}$, and the closed sets of $\OpExt{X}$ are $\emptyset$ and $F \cup \{p\}$ for $F \subseteq X$ closed.
+\end{definition}
+
+In particular, $\{p\}$ is closed and lies in the closure of every nonempty subset of $\OpExt{X}$. The open extensions of discrete spaces are the excluded-point topologies~\cite{steen-seebach-2e}.
+
+\begin{theorem}[Transfer Laws for Open Extensions]
+\label{thm:open-ext-transfers}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $\OpExt{X}$ is always compact ($\mathrm{Cmp}$), paracompact ($\mathrm{Par}$), countably metacompact ($\mathrm{CM}$), normal ($\Tfour$), ultraconnected, strongly connected ($\mathrm{SC}$), path-connected ($\mathrm{P}$), and connected ($\mathrm{C}$).
+  \item $\OpExt{X}$ preserves and reflects ($\leftrightarrow$) $\Tzero$, $\Tfive$, $\mathrm{LC}$, $\mathrm{LP}$, and $\mathrm{Sc}$.
+  \item If $X$ is nonempty, $\OpExt{X}$ fails $\Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tsix$, $\mathrm{Met}, \mathrm{CMet}$, and $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Disc}$.
+  \item \emph{Arc connectedness:} If $X$ is arc-connected with at least two points, then $\OpExt{X}$ is arc-connected; and $\OpExt{X}$ reflects $\mathrm{LA}$. Conversely, if $X$ is $\mathrm{TPD}$ and nonempty, then $\OpExt{X}$ is not arc-connected.
+  \item \emph{Dispersion point characterization:} $\OpExt{X}$ has a dispersion point if and only if $X$ is totally disconnected ($\mathrm{TD}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every open cover of $\OpExt{X}$ must contain the unique open neighbourhood $\OpExt{X}$ of $p$, giving a one-element subcover; hence $\OpExt{X}$ is compact (and thus $\mathrm{Par}$ and $\mathrm{CM}$). Every nonempty closed set contains $p$, so any two nonempty closed sets intersect; thus $\OpExt{X}$ is ultraconnected, hence vacuously normal ($\Tfour$) and strongly connected ($\mathrm{SC}$), since any continuous $f : \OpExt{X} \to \R$ must send every point $x \in X$ to $f(p)$ (as $p \in \cl{\{x\}}$). For path connectedness, any $x \in X$ is joined to $p$ by the continuous path $\gamma(t) = x$ for $t < 1$ and $\gamma(1) = p$ (the preimage of any open $U \subsetneq \OpExt{X}$ is either $[0,1)$ or $\emptyset$, both open in $\I$).
+
+(2) Since $X$ is an open subspace of $\OpExt{X}$, all five properties $\Tzero, \Tfive, \mathrm{LC}, \mathrm{LP}, \mathrm{Sc}$ are reflected from $\OpExt{X}$ to $X$. Conversely:
+\begin{itemize}
+  \item If $X$ is $\Tzero$, any $x \in X$ is separated from $p$ by the open set $X$, so $\OpExt{X}$ is $\Tzero$.
+  \item If $X$ is $\Tfive$, let $A, B \subseteq \OpExt{X}$ be nonempty separated sets. Since $p$ lies in the closure of every nonempty set, $p \notin A \cup B$, so $A$ and $B$ are separated subsets of $X$, admitting disjoint open neighbourhoods in $X$ (which are open in $\OpExt{X}$).
+  \item If $X$ is $\mathrm{LC}$ (respectively $\mathrm{LP}$), every point $x \in X$ retains its open local base inside $X$, while the unique open neighbourhood $\OpExt{X}$ of $p$ is already connected (respectively path-connected).
+  \item If $X$ is $\mathrm{Sc}$ and $A \subseteq \OpExt{X}$ is nonempty, either $A = \{p\}$ (isolated in $A$) or $A \cap X$ is a nonempty open subset of $A$ containing an isolated point.
+\end{itemize}
+
+(3) If $x \in X$, then $p \in \cl{\{x\}}$, so $\{x\}$ is not closed; hence $\OpExt{X}$ is not $\Tone$ (ruling out $\Ttwo$, $\Ttwohalf$, $\FH$, $\mathrm{Met}$, $\mathrm{CMet}$, $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, and $\mathrm{Disc}$). Moreover, the closed set $\{p\}$ cannot be separated from $x$ by disjoint open sets (every open neighbourhood of $p$ is $\OpExt{X}$), ruling out $\Tthree$, $\Tthreehalf$, and $\mathrm{ZD}$, and $\{p\}$ is not a $G_\delta$ set (the only open set containing $p$ is $\OpExt{X} \ne \{p\}$), ruling out $\Tsix$.
+
+(4) Suppose $X$ is arc-connected and has at least two points. Any two distinct points of $X$ are joined by an arc in $X \subseteq \OpExt{X}$. Given $x \in X$, pick $y \in X \setminus \{x\}$ and an injective continuous path $f : \I \to X$ from $y$ to $x$, and define $g : \I \to \OpExt{X}$ by $g(0) = p$ and $g(t) = f(t)$ for $t \in (0, 1]$. Then $g$ is injective (since $p \notin X$ and $f$ is injective), and continuous: any open set $U \subseteq \OpExt{X}$ containing $p$ is $\OpExt{X}$ (giving $g^{-1}(U) = \I$), while any open $U \not\ni p$ is open in $X$ (giving $g^{-1}(U) = f^{-1}(U) \setminus \{0\}$, open in $\I$). Thus $\OpExt{X}$ is arc-connected. (The hypothesis $|X| \ge 2$ is needed because $\OpExt{\{*\}}$ has only two points and admits no injection from $\I$.) Conversely, if $X$ is $\mathrm{TPD}$ and nonempty, let $\gamma : \I \to \OpExt{X}$ be continuous; on each connected component of the open set $\gamma^{-1}(X) \subseteq \I$, the continuous map $\gamma$ takes values in $X$ and is therefore constant, so $\gamma$ cannot be injective whenever $\gamma^{-1}(X)$ is nonempty, and cannot be injective if $\gamma$ is constantly $p$. Reflection of $\mathrm{LA}$ holds because $X$ is open in $\OpExt{X}$.
+
+(5) If $X$ is $\mathrm{TD}$, then $\OpExt{X}$ is connected by~(1) and $\OpExt{X} \setminus \{p\} = X$ is totally disconnected, so $p$ is a dispersion point. Conversely, suppose $w \in \OpExt{X}$ is a dispersion point. If $w = p$, then $X = \OpExt{X} \setminus \{p\}$ is totally disconnected. If $w \in X$, then $\OpExt{X} \setminus \{w\}$ is totally disconnected and hence $\Tone$; yet the only open neighbourhood of $p$ in $\OpExt{X} \setminus \{w\}$ is the whole space, which forces $X \setminus \{w\} = \emptyset$, so $X = \{w\}$ is trivially totally disconnected.
+\end{proof}
+
+\subsection{Closed Extension ($\ClExt{X}$)}
+\label{subsec:op-closed-ext}
+
+\begin{definition}[Closed Extension]
+\label{def:closed-ext}
+The \emph{closed extension} $\ClExt{X}$ of a space $X$ is the set $X \cup \{p\}$ (for a new point $p \notin X$) in which $W \subseteq \ClExt{X}$ is open if and only if $W = \emptyset$ or $W = U \cup \{p\}$ with $U \subseteq X$ open~\cite{steen-seebach-2e}. Equivalently, $X$ is a closed subspace of $\ClExt{X}$, the singleton $\{p\}$ is open and dense, and every nonempty open set contains $p$.
+\end{definition}
+
+The closed extension of a one-point space is Sierpi\'nski space, and the closed extensions of discrete spaces are the particular-point topologies~\cite{steen-seebach-2e}.
+
+\begin{theorem}[Transfer Laws for Closed Extensions]
+\label{thm:closed-ext-transfers}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $\ClExt{X}$ is always hyperconnected (hence strongly connected $\mathrm{SC}$ and connected $\mathrm{C}$), path-connected ($\mathrm{P}$), and locally path-connected ($\mathrm{LP}$, hence $\mathrm{LC}$).
+  \item $\ClExt{X}$ preserves and reflects ($\leftrightarrow$) $\Tzero$, $\mathrm{Cmp}$, and $\mathrm{Sc}$.
+  \item If $X$ is nonempty, $\ClExt{X}$ fails $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$, $\Tsix$, $\mathrm{A}$, $\mathrm{LA}$, $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{ZD}$, $\mathrm{Disc}$, $\mathrm{Met}$, and $\mathrm{CMet}$. If $X$ is $\Tone$ with at least two points, $\ClExt{X}$ also fails $\Tfour$.
+  \item \emph{Dispersion point characterization:} $\ClExt{X}$ has a dispersion point if and only if $X$ is totally disconnected ($\mathrm{TD}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every two nonempty open sets contain $p$, so $\ClExt{X}$ is hyperconnected (hence $\mathrm{SC}$ and $\mathrm{C}$). Every open neighbourhood $U \cup \{p\}$ of any point is itself path-connected: any $x \in U$ is joined to $p$ by the continuous path $\gamma(0) = x$ and $\gamma(t) = p$ for $t > 0$ (the preimage of any nonempty open set $V \cup \{p\}$ is either $\I$ or $(0, 1]$, both open in $\I$). Thus $\ClExt{X}$ is both $\mathrm{P}$ and $\mathrm{LP}$.
+
+(2) Since $X$ is a closed subspace, $\Tzero$, $\mathrm{Cmp}$, and $\mathrm{Sc}$ are reflected to $X$. Conversely, if $X$ is $\Tzero$, $\{p\}$ separates $p$ from every $x \in X$; if $X$ is compact, any open cover of $\ClExt{X}$ restricts to an open cover of $X$ with a finite subcover, which already covers $p$ as soon as it is nonempty (and if $X = \emptyset$, $\ClExt{X} = \{p\}$ is finite); if $X$ is scattered and $A \subseteq \ClExt{X}$ is nonempty, either $p \in A$ (isolated in $A$ by $\{p\}$) or $A \subseteq X$ (which has an isolated point since $X$ is scattered).
+
+(3) Because $\{p\}$ is open and dense in $\ClExt{X}$ and $X \ne \emptyset$, $\{p\}$ is not closed, ruling out $\Tone$ (and therefore $\Ttwo$, $\Ttwohalf$, $\FH$, $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{Disc}$, $\mathrm{Met}$, and $\mathrm{CMet}$). Because every nonempty open set contains $p$, $p \notin X$ cannot be separated from the closed set $X$, ruling out $\Tthree$ (and hence $\Tthreehalf$ and $\mathrm{ZD}$). The closed set $X$ is not a $G_\delta$ set (every open superset of $X$ contains $p$), ruling out $\Tsix$. If $X$ is $\Tone$ with distinct $x_1, x_2 \in X$, then $\{x_1\}$ and $\{x_2\}$ are disjoint closed sets in $\ClExt{X}$ with no disjoint open neighbourhoods (every nonempty open set contains $p$), ruling out $\Tfour$. Finally, $\ClExt{X}$ is never arc-connected (nor locally arc-connected) when $X$ is nonempty: if $\gamma : \I \to \ClExt{X}$ is continuous and $\gamma(t_0) = p$, then $\gamma^{-1}(\{p\})$ is a nonempty open subset of $\I$, so $\gamma$ takes the value $p$ on an entire open interval and therefore cannot be injective!
+
+(4) If $X$ is $\mathrm{TD}$, then $\ClExt{X} \setminus \{p\} = X$ is totally disconnected, so $p$ is a dispersion point. Conversely, if $w \in \ClExt{X}$ is a dispersion point and $w \ne p$, then $\ClExt{X} \setminus \{w\}$ is totally disconnected and hence $\Tone$; yet every open neighbourhood of any $x \in X \setminus \{w\}$ contains $p$, forcing $X = \{w\}$, which is totally disconnected.
+\end{proof}
+
+\subsection{One-Point Compactification ($\Opc{X}$)}
+\label{subsec:op-opc}
+
+\begin{definition}[One-Point Compactification]
+\label{def:opc}
+The \emph{one-point compactification} (Alexandroff extension) $\Opc{X}$ of an arbitrary space $X$ is the set $X \cup \{\infty\}$ (for a new point $\infty \notin X$) in which $W \subseteq \Opc{X}$ is open if and only if $W \cap X$ is open in $X$ and, whenever $\infty \in W$, the complement $X \setminus W$ is closed and compact in $X$~\cite{willard}. Thus $X$ sits inside $\Opc{X}$ as an open subspace.
+\end{definition}
+
+\begin{theorem}[Transfer Laws for One-Point Compactifications]
+\label{thm:opc-transfers}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $\Opc{X}$ is always compact ($\mathrm{Cmp}$, hence $\mathrm{Par}$ and $\mathrm{CM}$).
+  \item $\Opc{X}$ preserves and reflects ($\leftrightarrow$) $\Tzero$, $\Tone$, and $\mathrm{Sc}$.
+  \item \emph{Alexandroff--Urysohn separation criterion:}
+  \begin{itemize}
+    \item $\Opc{X}$ is Hausdorff ($\Ttwo$)---equivalently Urysohn ($\Ttwohalf$)---if and only if $X$ is Hausdorff and weakly locally compact ($\mathrm{WLC}$).
+    \item If $X$ is $\Tone$, then $\Opc{X}$ is regular ($\Tthree$)---equivalently $\Tthreehalf$ or $\Tfour$---if and only if $X$ is $\Ttwo$ and $\mathrm{WLC}$.
+  \end{itemize}
+  \item $\Opc{X}$ reflects ($\Leftarrow$) $\Tthree, \Tthreehalf, \Tfive, \Tsix$, $\mathrm{LC}, \mathrm{LP}$, and $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}$. Moreover, if $X$ is $\Ttwo$ and $\mathrm{WLC}$, then $\Opc{X}$ preserves $\Tfive$; if $X$ is $\mathrm{ZD}$ and $\mathrm{WLC}$, then $\Opc{X}$ is $\mathrm{ZD}$.
+  \item \emph{Non-discreteness and dispersion points:} If $X$ is non-compact, then $\Opc{X}$ is not discrete (since $\infty$ is not isolated). If $\Opc{X}$ is connected and $X$ is totally disconnected, then $\infty$ is a dispersion point of $\Opc{X}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Given any open cover $\mathcal{U}$ of $\Opc{X}$, choose $U_0 \in \mathcal{U}$ with $\infty \in U_0$. Then $K = X \setminus U_0$ is compact in $X$, so finitely many members of $\mathcal{U}$ cover $K$; adjoining $U_0$ yields a finite subcover of $\Opc{X}$.
+
+(2) Since $X$ is an open subspace of $\Opc{X}$, $\Tzero$, $\Tone$, and $\mathrm{Sc}$ are reflected to $X$. Conversely, if $X$ is $\Tzero$, the open set $X$ separates any $x \in X$ from $\infty$. If $X$ is $\Tone$, every singleton $\{x\} \subseteq X$ is closed and compact in $X$, so $\Opc{X} \setminus \{x\}$ is open, making $\{x\}$ closed in $\Opc{X}$; and $\{\infty\} = \Opc{X} \setminus X$ is closed since $X$ is open. If $X$ is scattered and $A \subseteq \Opc{X}$ is nonempty, either $A = \{\infty\}$ or $A \cap X$ is a nonempty open subset of $A$, which supplies an isolated point of $A$.
+
+(3) Suppose $X$ is $\Ttwo$ and $\mathrm{WLC}$. Any two points of $X$ are separated by open sets of $X$. For $x \in X$, choose a compact neighbourhood $K$ of $x$ containing an open set $U \ni x$; since $X$ is $\Ttwo$, $K$ is closed in $X$, so $U$ and $\{\infty\} \cup (X \setminus K)$ are disjoint open neighbourhoods of $x$ and $\infty$. Thus $\Opc{X}$ is compact and $\Ttwo$, hence $\Tfour$, $\Tthreehalf$, $\Tthree$, and $\Ttwohalf$. Conversely, if $\Opc{X}$ is $\Ttwo$, then its subspace $X$ is $\Ttwo$, and for any $x \in X$ choosing disjoint open neighbourhoods $U \ni x$ and $V \ni \infty$ yields the compact neighbourhood $K = X \setminus V \supseteq U \cap X$ of $x$, so $X$ is $\mathrm{WLC}$. If $X$ is $\Tone$ and $\Opc{X}$ is $\Tthree$ (or $\Tthreehalf$ or $\Tfour$), then $\Opc{X}$ is $\Tone$ by~(2), hence $\Ttwo$ (as $\Tone \wedge \Tthree \Rightarrow \Ttwo$ and $\Tone \wedge \Tfour \Rightarrow \Tthree$), forcing $X$ to be $\Ttwo$ and $\mathrm{WLC}$.
+
+(4) Reflection follows immediately because $X$ is an open subspace of $\Opc{X}$. Suppose now that $X$ is $\Tfive$, $\Ttwo$, and $\mathrm{WLC}$, so that $\Opc{X}$ is compact $\Ttwo$ and hence regular by~(3). Let $A, B \subseteq \Opc{X}$ be separated ($\cl{A} \cap B = A \cap \cl{B} = \emptyset$). Their traces $A_0 = A \setminus \{\infty\}$ and $B_0 = B \setminus \{\infty\}$ are separated in $X$, hence admit disjoint open neighbourhoods $U_0, V_0$ in $X$ (which are open in $\Opc{X}$). If $\infty \notin A \cup B$, we are done. Otherwise assume without loss of generality that $\infty \in A$; then $\infty \notin \cl{B}$, so by regularity of $\Opc{X}$ there exist disjoint open sets $W \ni \infty$ and $W' \supseteq \cl{B}$. Setting $U = U_0 \cup W$ and $V = V_0 \cap W'$ gives disjoint open subsets of $\Opc{X}$ with $A \subseteq U$ and $B \subseteq V$, proving that $\Opc{X}$ is $\Tfive$. Finally, if $X$ is $\mathrm{ZD}$ and $\mathrm{WLC}$, every point $x \in X$ has a compact neighbourhood $C_x$ containing a clopen neighbourhood $U_x \subseteq C_x$; being closed in $C_x$, $U_x$ is compact and clopen in $X$, hence remains clopen in $\Opc{X}$ (supplying a clopen base at every $x \in X$). Moreover, every basic neighbourhood $\{\infty\} \cup (X \setminus K)$ of $\infty$ contains a clopen neighbourhood: cover the compact set $K$ by finitely many compact clopen sets in $X$, whose union $K'$ is compact and clopen in $X$, making $\{\infty\} \cup (X \setminus K')$ clopen in $\Opc{X}$.
+
+(5) If $X$ is non-compact, then $\{\infty\}$ is not open in $\Opc{X}$ (its complement $X$ is not compact), so $\Opc{X}$ is not discrete. If $\Opc{X}$ is connected and $X$ is totally disconnected, then $\Opc{X} \setminus \{\infty\} = X$ is totally disconnected, making $\infty$ a dispersion point (as occurs for $\Opc{\Q}$).
+\end{proof}
+
+\section{Cones: Uniform-Height Cones and Pathless Cones}
+\label{sec:op-cones}
+
+The two cone operators are our primary engines for turning disconnected spaces into connected ones while preserving separation, local connectedness, and covering properties. The crucial distinction between them is the choice of height space: the real unit interval $\I$ gives unconditional arc connectedness, whereas the lexicographically ordered Hilbert cube $K$ preserves total path disconnectedness!
+
+\subsection{Uniform-Height Cone ($\UCone{X}$)}
+\label{subsec:op-ucone}
+
+\begin{definition}[Uniform-Height Cone]
+\label{def:ucone}
+The \emph{uniform-height cone} over a space $X$ is the set
+\[
+  \UCone{X} \;=\; \{v\} \cup \bigl(X \times (0, 1]\bigr),
+\]
+where $v$ is a new point called the \emph{apex}. A subset $U \subseteq \UCone{X}$ is open if and only if $U \cap (X \times (0, 1])$ is open in the product topology on $X \times (0, 1]$ and, whenever $v \in U$, there exists $\varepsilon > 0$ such that
+\[
+  \{v\} \cup \{(x, t) \in X \times (0, 1] : t < \varepsilon\} \;\subseteq\; U.
+\]
+The \emph{height function} $h : \UCone{X} \to \I$ defined by $h(v) = 0$ and $h(x, t) = t$ is continuous, the cylinder $X \times (0, 1]$ is an open subspace with its product topology, and the base slice $X \times \{1\}$ is a closed subspace homeomorphic to $X$.
+\end{definition}
+
+Note that $\UCone{X}$ is \emph{not} in general the quotient cone $(X \times \I)/(X \times \{0\})$ unless $X$ is compact: using uniform height strips $\{h < \varepsilon\}$ as the neighbourhood base at $v$ keeps $v$ first countable and guarantees preservation of $\Tthree$, $\Tthreehalf$, $\mathrm{Par}$, and $\Tsix$ even for non-compact $X$.
+
+\begin{theorem}[Transfer Laws for Uniform-Height Cones]
+\label{thm:ucone-transfers}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item \emph{Unconditional arc connectedness and non-biconnectedness:} $\UCone{X}$ is always arc-connected ($\mathrm{A}$, hence $\mathrm{P}$ and $\mathrm{C}$). If $X$ is nonempty, $\UCone{X}$ is neither biconnected ($\neg\mathrm{Bic}$) nor strongly connected ($\neg\mathrm{SC}$).
+  \item \emph{Preserved and reflected ($\leftrightarrow$):} $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf$, $\mathrm{LC}, \mathrm{LP}$, $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$, and $\Tsix$.
+  \item \emph{Preserved ($\Rightarrow$):} $\mathrm{LA}$.
+  \item \emph{Reflected ($\Leftarrow$):} $\Tfour, \Tfive, \mathrm{Met}, \mathrm{CMet}$.
+  \item \emph{Normality criterion:} If $X$ is normal ($\Tfour$) and countably paracompact ($\mathrm{CP}$), then $\UCone{X}$ is normal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For each $x \in X$, the spine $\sigma_x : \I \to \UCone{X}$ defined by $\sigma_x(0) = v$ and $\sigma_x(t) = (x, t)$ for $t > 0$ is continuous (the preimage of any strip $\{h < \varepsilon\}$ is $[0, \varepsilon)$) and injective. Any positive-height point $(x, t)$ is joined to $v$ by $s \mapsto \sigma_x(st)$; two points $(x, s), (x, t)$ on the same spine are joined linearly along $\sigma_x$; and two points $(x, s), (y, t)$ with $x \ne y$ are joined by descending along $\sigma_x$ to $v$ and ascending along $\sigma_y$, which is injective because the spines meet only at $v$. Thus $\UCone{X}$ is always arc-connected (without requiring $X$ to be $\Ttwo$!). If $x_0 \in X$, the height function $h : \UCone{X} \to \I$ is nonconstant ($h(v) = 0$, $h(x_0, 1) = 1$), so $\UCone{X}$ is not $\mathrm{SC}$; and the spine segments $\sigma_{x_0}([0, 1/3])$ and $\sigma_{x_0}([2/3, 1])$ are disjoint nontrivial connected subsets, so $\UCone{X}$ is not biconnected by Lemma~\ref{lem:op-biconnected-disjoint}.
+
+(2)--(4) \emph{Reflection.} The base slice $X \times \{1\}$ is a closed subspace homeomorphic to $X$, reflecting every hereditary and closed-hereditary property ($\Tzero$--$\Tsix$, $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}, \mathrm{Met}, \mathrm{CMet}$). Because the cylinder $X \times (0, 1]$ is open in $\UCone{X}$ and its projection onto $X$ is an open continuous surjection, $\UCone{X}$ reflects $\mathrm{LC}$ and $\mathrm{LP}$.
+
+\emph{Preservation of separation $\Tzero$--$\Tthreehalf$.} Points in the open cylinder $X \times (0, 1]$ are separated using Theorem~\ref{thm:product-transfers}(1). Any point $(x, t)$ at height $t > 0$ is separated from $v$ by the disjoint open strips $\{h < t/2\}$ and $\{h > t/2\}$, and by the continuous height function $h$ itself (which separates $v$ from any closed set $F \not\ni v$, since $v \notin F$ implies $h(z) \ge \varepsilon$ on $F$ for some $\varepsilon > 0$, whence $\min(h/\varepsilon, 1)$ vanishes at $v$ and equals $1$ on $F$). Similarly, for any closed $F \subseteq \UCone{X}$ and $(x, t) \notin F$, intersecting a separation in $X \times (t/2, 1]$ with the strip $\{h > t/2\}$ preserves $\Tthree$ and $\Tthreehalf$.
+
+\emph{Preservation of $\mathrm{Cmp}$, $\mathrm{Par}$, and $\mathrm{CM}$.} Let $\mathcal{U}$ be an open cover of $\UCone{X}$. Pick $U_0 \in \mathcal{U}$ containing $v$, choose $\varepsilon > 0$ with $W_0 = \{h < \varepsilon\} \subseteq U_0$, and set $\delta = \varepsilon / 2$. The closed slab $S = \{h \ge \delta\}$ is homeomorphic to $X \times [\delta, 1]$, and $O = \{h > \delta\} \subseteq S$ is open in $\UCone{X}$.
+\begin{itemize}
+  \item If $X$ is compact, then $S \cong X \times [\delta, 1]$ is compact, so finitely many members of $\mathcal{U}$ cover $S$ and together with $U_0$ cover $\UCone{X}$.
+  \item If $X$ is paracompact, then $S \cong X \times [\delta, 1]$ is paracompact by Theorem~\ref{thm:product-transfers}(4). Choose a locally finite open refinement $\mathcal{V}_S$ of $\{U \cap S : U \in \mathcal{U}\}$ on $S$, and set $\mathcal{W} = \{W_0\} \cup \{V \cap O : V \in \mathcal{V}_S\}$. Every $V \cap O$ is open in $\UCone{X}$ (since $O$ is open and $O \subseteq S$), and $\mathcal{W}$ covers $\UCone{X}$ and refines $\mathcal{U}$. At any point $z$ with $h(z) < \delta$, the neighbourhood $\{h < \delta\}$ misses $O$ and meets only $W_0$; at any $z \in S$, a neighbourhood of $z$ whose trace on $S$ meets only finitely many $V \in \mathcal{V}_S$ meets only those finitely many $V \cap O$ and possibly $W_0$. Thus $\mathcal{W}$ is a locally finite open refinement!
+  \item Replacing ``locally finite'' by ``point-finite'' in the same slab construction proves preservation of $\mathrm{CM}$.
+\end{itemize}
+
+\emph{Normality in~(5).} Suppose $X$ is $\Tfour$ and $\mathrm{CP}$, and let $A, B \subseteq \UCone{X}$ be disjoint closed sets. Without loss of generality $v \notin B$. Choose $\varepsilon > 0$ such that $\{h < \varepsilon\} \cap B = \emptyset$, and set $\delta = \varepsilon / 2$, $S = \{h \ge \delta\}$, and $O = \{h > \delta\}$. Since $[\delta, 1]$ is compact, regular, and second countable, $S \cong X \times [\delta, 1]$ is normal by Theorem~\ref{thm:product-transfers}(4). Separate the disjoint closed traces $A \cap S$ and $B \cap S$ by disjoint open subsets $U_S = W_U \cap S$ and $V_S = W_V \cap S$ of $S$ (with $W_U, W_V$ open in $\UCone{X}$), and set
+\[
+  U = \{h < \delta\} \cup W_U, \qquad V = W_V \cap O.
+\]
+Then $U$ and $V$ are open in $\UCone{X}$, $A \subseteq U$, $B \subseteq V$ (since $B \subseteq \{h \ge \varepsilon\} \subseteq O$), and any $z \in U \cap V$ has $h(z) > \delta$, forcing $z \in (W_U \cap S) \cap (W_V \cap S) = U_S \cap V_S = \emptyset$.
+
+\emph{Preservation of $\Tsix$ in~(2).} Suppose $X$ is perfectly normal. Then $X$ is $\Tfour$ and $\mathrm{CP}$ (Chapter~\ref{ch:obstructions-sep-cov}), so $\UCone{X}$ is normal by~(5). It remains to express any closed $F \subseteq \UCone{X}$ as a $G_\delta$ set. Since $(0, 1]$ is second countable and metrizable, every closed subset of $X \times (0, 1]$ is a $G_\delta$ set in $X \times (0, 1]$ (for every $U \subseteq X \times (0,1]$ open, write $U = \bigcup_k (W_k \times B_k)$ over a countable open base $\{B_k\}$ of $(0,1]$, where each $W_k \subseteq X$ is an $F_\sigma$ set since $X$ is $\Tsix$, making $U$ an $F_\sigma$ set!). Write $F_0 = F \cap (X \times (0, 1]) = \bigcap_{n=0}^\infty U_n$ with each $U_n$ open in $X \times (0, 1]$ (hence open in $\UCone{X}$). If $v \notin F$, then $F = F_0 = \bigcap_n U_n$ is $G_\delta$. If $v \in F$, set $V_n = \bigcap_{k=0}^n U_k$ and
+\[
+  G_n \;=\; V_n \cup \Bigl\{z \in \UCone{X} : h(z) < \frac{1}{n + 1}\Bigr\}.
+\]
+Each $G_n$ is open and contains $F$. Conversely, if $z \in \bigcap_n G_n$ and $z \ne v$, then $h(z) > 0$, so choosing $N$ with $1/(N+1) < h(z)$ forces $z \in V_n \subseteq U_m$ for all $m$ (taking $n = \max(m, N)$), whence $z \in F_0 \subseteq F$. Thus $F = \bigcap_n G_n$ is a $G_\delta$ set.
+
+\emph{Preservation of $\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$.} Every open strip $\{h < \varepsilon\}$ around $v$ is itself arc-connected (hence path-connected and connected) by the spine construction of~(1). Points in the open cylinder $X \times (0, 1]$ inherit local connected (respectively local path-connected or local arc-connected) bases from $X \times (0, 1]$ by Theorem~\ref{thm:product-transfers}(1)--(2).
+\end{proof}
+
+\subsection{Pathless Cone with Lexicographic Height ($\PCone{X}$)}
+\label{subsec:op-pcone}
+
+\begin{definition}[Pathless Cone with Lexicographic Height]
+\label{def:pcone}
+Let $K$ denote the lexicographically ordered Hilbert cube $\I^\omega_{\mathrm{lex}}$ (Chapter~\ref{ch:ordinals-classic}), which is a compact, connected, first-countable, totally path-disconnected linearly ordered topological space with least element $0_K$ and greatest element $1_K$. For any space $X$, the \emph{pathless cone} (uniform cone with lexicographic height) over $X$ is the set
+\[
+  \PCone{X} \;=\; \{v\} \cup \bigl(X \times (K \setminus \{0_K\})\bigr),
+\]
+where $U \subseteq \PCone{X}$ is open if and only if $U \cap (X \times (K \setminus \{0_K\}))$ is open in the product topology and, whenever $v \in U$, there exists $\varepsilon \in K$ with $\varepsilon > 0_K$ such that $\{v\} \cup (X \times (0_K, \varepsilon)) \subseteq U$. The height function $h : \PCone{X} \to K$ given by $h(v) = 0_K$ and $h(x, t) = t$ is continuous, $X \times (K \setminus \{0_K\})$ is an open subspace, and $X \times \{1_K\}$ is a closed subspace homeomorphic to $X$.
+\end{definition}
+
+\begin{theorem}[Transfer Laws for Pathless Cones]
+\label{thm:pcone-transfers}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item \emph{Connectedness and path suppression:} $\PCone{X}$ is always connected ($\mathrm{C}$). If $X$ is totally path-disconnected ($\mathrm{TPD}$), then $\PCone{X}$ is totally path-disconnected ($\mathrm{TPD}$). If $X$ is nonempty, $\PCone{X}$ is not biconnected ($\neg\mathrm{Bic}$).
+  \item \emph{Preserved and reflected ($\leftrightarrow$):} $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf$, $\mathrm{LC}$, and $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$.
+  \item \emph{Reflected ($\Leftarrow$):} $\Tfour, \Tfive, \Tsix$, and $\mathrm{TPD}$.
+  \item \emph{Dowker obstruction on normality:} If $\PCone{X}$ is normal ($\Tfour$), then $X$ is countably paracompact ($\mathrm{CP}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Each lexicographic spine $\sigma_x : K \to \PCone{X}$ ($\sigma_x(0_K) = v$, $\sigma_x(t) = (x, t)$ for $t > 0_K$) is continuous, so $\sigma_x(K)$ is connected and contains $v$. As a union of connected subspaces sharing the point $v$, $\PCone{X}$ is connected.
+
+Now assume $X$ is $\mathrm{TPD}$, and let $\gamma : \I \to \PCone{X}$ be any continuous path. Composing with the continuous height function gives a continuous path $h \circ \gamma : \I \to K$. Because $K$ is totally path-disconnected, $h \circ \gamma$ is constant, say with value $t \in K$. If $t = 0_K$, then $\gamma$ is constantly $v$. If $t > 0_K$, then $\gamma$ takes values inside the slice $X \times \{t\} \cong X$, which is $\mathrm{TPD}$, so $\gamma$ is again constant. Hence $\PCone{X}$ is $\mathrm{TPD}$.
+
+If $X$ is nonempty, choose $x_0 \in X$ and distinct heights $0_K < a < b < 1_K$; the closed spine intervals $\sigma_{x_0}([0_K, a])$ and $\sigma_{x_0}([b, 1_K])$ are disjoint nontrivial connected subsets of $\PCone{X}$, so $\PCone{X}$ is not biconnected by Lemma~\ref{lem:op-biconnected-disjoint}.
+
+(2)--(3) Because $X \times \{1_K\} \cong X$ is a closed subspace and $X \times (K \setminus \{0_K\})$ is an open subspace with open projection onto $X$, all reflection claims ($\Tzero$--$\Tsix$, $\mathrm{LC}$, $\mathrm{TPD}$, $\mathrm{CM}$, $\mathrm{Cmp}$, $\mathrm{Par}$) follow immediately. Preservation of $\Tzero$--$\Tthreehalf$, $\mathrm{LC}$, $\mathrm{CM}$, $\mathrm{Cmp}$, and $\mathrm{Par}$ follows by the exact same height-strip and closed-slab proofs as in Theorem~\ref{thm:ucone-transfers}, using that $K$ is compact, connected, linearly ordered (hence normal, completely regular, and locally connected), and that every closed interval $[\delta, 1_K] \subseteq K$ is compact; in particular, for $\FH$ and $\Tthreehalf$ at the apex $v$, Urysohn's lemma on the compact Hausdorff space $K$ supplies for each $\varepsilon > 0_K$ a continuous function $\varphi : K \to \I$ with $\varphi(0_K) = 0$ and $\varphi([\varepsilon, 1_K]) = \{1\}$, whose composition $\varphi \circ h : \PCone{X} \to \I$ separates $v$ continuously from any point $(x, t)$ or closed set $F \not\ni v$.
+
+(4) Suppose $\PCone{X}$ is normal. Choose $\delta \in K$ with $0_K < \delta < 1_K$. The closed slab $S = h^{-1}([\delta, 1_K]) = X \times [\delta, 1_K]$ is a closed subspace of $\PCone{X}$, hence normal. Because $K$ is densely ordered and first countable, there exists a strictly decreasing sequence $(t_n)_{n \in \N}$ in $(\delta, 1_K)$ converging to $\delta$, so $[\delta, 1_K]$ is a $\Tone$ space containing a nontrivial convergent sequence. By Dowker's convergent-sequence criterion for normal products~\cite[Chapter~18, Corollary~4.3]{handbook-set-theoretic-topology}, the normality of $X \times [\delta, 1_K]$ forces $X$ to be countably paracompact.
+\end{proof}
+
+\section{Indiscrete Blow-Ups and Countable Powers}
+\label{sec:op-blowups-powers}
+
+\subsection{Indiscrete Tail and Loop Blow-Ups ($\TailB{X}$ and $\LoopB{X}$)}
+\label{subsec:op-blowups}
+
+\begin{definition}[Indiscrete Tail Blow-Up and Indiscrete Loop Blow-Up]
+\label{def:blowups}
+Let $X$ be a space that possesses a closed point $x_0 \in X$.
+\begin{enumerate}
+  \item Form the closed-point wedge $W_{\mathrm{tail}} = X \vee \I$ by identifying $x_0$ with $1 \in \I$. The \emph{indiscrete tail blow-up} $\TailB{X}$ is obtained from $W_{\mathrm{tail}}$ by replacing the free endpoint $0 \in \I$ with an indiscrete pair $\{0_a, 0_b\}$, equipped with the initial topology induced by the surjection $r : \TailB{X} \to W_{\mathrm{tail}}$ sending $0_a, 0_b \mapsto 0$ and fixing every other point.
+  \item Form the closed-point wedge $W_{\mathrm{loop}} = X \vee S^1$ by identifying $x_0$ with $1 \in S^1$. The \emph{indiscrete loop blow-up} $\LoopB{X}$ is obtained from $W_{\mathrm{loop}}$ by replacing the antipodal point $-1 \in S^1$ with an indiscrete pair $\{(-1)_a, (-1)_b\}$, equipped with the initial topology induced by the surjection $r : \LoopB{X} \to W_{\mathrm{loop}}$ sending $(-1)_a, (-1)_b \mapsto -1$ and fixing every other point.
+\end{enumerate}
+(If $X$ lacks a closed point, both operators default to a one-point space.)
+\end{definition}
+
+The transfer properties of both blow-ups hinge on a single conceptual observation about initial topologies induced by surjections.
+
+\begin{lemma}[Inducing-Retraction Invariance]
+\label{lem:inducing-retraction}
+Let $r : \widetilde{W} \to W$ be a surjection, and endow $\widetilde{W}$ with the initial topology induced by $r$ (so the open sets of $\widetilde{W}$ are precisely $r^{-1}(U)$ for $U \subseteq W$ open, and the closed sets are precisely $r^{-1}(F)$ for $F \subseteq W$ closed). Then $\widetilde{W}$ and $W$ have the exact same truth value for each of the twelve properties $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix, \mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}, \mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$.
+\end{lemma}
+
+\begin{proof}
+Since $r$ is surjective, $U \mapsto r^{-1}(U)$ is a complete lattice isomorphism between the open sets of $W$ and those of $\widetilde{W}$ (and likewise for closed sets). Therefore every lattice-determined property ($\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix, \mathrm{C}, \mathrm{LC}, \mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$) holds in $\widetilde{W}$ if and only if it holds in $W$. For $\mathrm{P}$ and $\mathrm{LP}$, choosing any section $s : W \to \widetilde{W}$ (with $r \circ s = \mathrm{id}_W$) automatically yields a continuous map $s$ because $s^{-1}(r^{-1}(U)) = U$; hence any path $\gamma : \I \to W$ between $r(a)$ and $r(b)$ lifts to a continuous path $\tilde{\gamma} : \I \to \widetilde{W}$ from $a$ to $b$ by setting $\tilde{\gamma}(0) = a$, $\tilde{\gamma}(1) = b$, and $\tilde{\gamma}(t) = s(\gamma(t))$ for $0 < t < 1$ (any open set $r^{-1}(U)$ has the exact same preimage under $\tilde{\gamma}$ as $U$ has under $\gamma$, because $r \circ \tilde{\gamma} = \gamma$!). Conversely, $r$ pushes paths down continuously.
+\end{proof}
+
+\begin{theorem}[Transfer Laws for Indiscrete Tail and Loop Blow-Ups]
+\label{thm:blowup-transfers}
+Let $X$ be a space that has a closed point $x_0$.
+\begin{enumerate}
+  \item \emph{Shared forced failures (\textbf{F}):} Both $\TailB{X}$ and $\LoopB{X}$ fail $\Tzero$, $\mathrm{LA}$, $\mathrm{Bic}$, $\mathrm{SC}$, $\mathrm{TPD}$, and $\mathrm{ZD}$ (and hence also $\Tone$--$\FH$, $\mathrm{DP}$, $\mathrm{TD}$--$\mathrm{Disc}$, $\mathrm{Met}$, $\mathrm{CMet}$).
+  \item \emph{Shared equivalences ($\leftrightarrow$):} Both $\TailB{X}$ and $\LoopB{X}$ preserve and reflect $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$, $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}$, and $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$.
+  \item \emph{The sharp arc-connectedness asymmetry:}
+  \begin{itemize}
+    \item $\TailB{X}$ is \textbf{never} arc-connected ($\neg\mathrm{A}$).
+    \item $\LoopB{X}$ is arc-connected \textbf{if and only if} $X$ is arc-connected ($\leftrightarrow$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2) Both $\I$ and $S^1$ satisfy all twelve properties $\Tthree$--$\Tsix$, $\mathrm{C}, \mathrm{P}, \mathrm{LC}, \mathrm{LP}$, $\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$. By Theorem~\ref{thm:wedge-transfers}, each wedge $W_{\mathrm{tail}} = X \vee \I$ and $W_{\mathrm{loop}} = X \vee S^1$ satisfies any of these twelve properties if and only if $X$ does. By Lemma~\ref{lem:inducing-retraction}, $\TailB{X}$ and $\LoopB{X}$ inherit the exact same twelve equivalences.
+
+(1) The two blown-up points ($0_a \ne 0_b$ in $\TailB{X}$, $(-1)_a \ne (-1)_b$ in $\LoopB{X}$) share the exact same open neighbourhoods, killing $\Tzero$. Both spaces contain a continuous embedded arc (e.g.\ $[1/2, 1] \subseteq \I$ or an upper arc of $S^1$), killing $\mathrm{TPD}$ and $\mathrm{ZD}$, and carry a nonconstant continuous real-valued function vanishing on $X$ and equal to $1$ on the blown-up pair, killing $\mathrm{SC}$. Taking two disjoint nontrivial subarcs inside the open attached interval or circle kills $\mathrm{Bic}$ by Lemma~\ref{lem:op-biconnected-disjoint}.
+
+To see that \emph{neither} space is locally arc-connected ($\neg\mathrm{LA}$), consider a sufficiently small open neighbourhood $U$ of the blown-up point $q_a$ inside the attached interval ($[0, 1/2)$ in $\TailB{X}$) or circle (an open arc $J \subset S^1 \setminus \{1\}$ around $-1$ in $\LoopB{X}$). Because $U$ is $r$-saturated, it also contains $q_b$. Suppose $\gamma : \I \to U$ is a continuous path from $q_a$ to $q_b$, and consider the continuous distance-from-the-blown-up-point coordinate $\varphi : U \to [0, \infty)$ (with $\varphi^{-1}(0) = \{q_a, q_b\}$). In $\TailB{X}$, $\varphi$ is injective on $U \setminus \{0_a, 0_b\}$; if $\gamma$ is injective, then $\varphi(\gamma(1/2)) > 0$, so by the Intermediate Value Theorem $\varphi \circ \gamma$ assumes the value $\varphi(\gamma(1/2))/2 > 0$ both in $(0, 1/2)$ and in $(1/2, 1)$, contradicting injectivity! In $\LoopB{X}$, $J \setminus \{-1\}$ is a homeomorphic copy of $(-1, 0) \cup (0, 1)$ with a continuous signed coordinate $\psi : U \to (-1, 1)$ such that $\psi^{-1}(0) = \{(-1)_a, (-1)_b\}$ and $\psi$ is injective off $\{(-1)_a, (-1)_b\}$. If $\gamma : \I \to U$ is an injective path from $(-1)_a$ to $(-1)_b$, then $\psi(\gamma(1/2)) \ne 0$ (say $> 0$), so by the Intermediate Value Theorem $\psi \circ \gamma$ assumes $\psi(\gamma(1/2))/2$ both in $(0, 1/2)$ and in $(1/2, 1)$, again contradicting injectivity! Thus no open neighbourhood of $q_a$ inside $U$ is arc-connected, proving $\neg\mathrm{LA}$ for both operators.
+
+(3) \emph{Why $\TailB{X}$ is never arc-connected.} Define the continuous height map $\varphi : \TailB{X} \to \I$ taking value $t$ on the attached interval $\I$ (with $\varphi(0_a) = \varphi(0_b) = 0$) and value $1$ on all of $X$. Every value in $(0, 1)$ has a unique preimage under $\varphi$. If $\gamma : \I \to \TailB{X}$ is any injective continuous path from $0_a$ to $0_b$, then $\varphi(\gamma(0)) = \varphi(\gamma(1)) = 0$ and $\varphi(\gamma(1/2)) > 0$ (since $0_a, 0_b$ are already used at $t = 0, 1$). By the Intermediate Value Theorem, $\varphi \circ \gamma$ attains the value $\varphi(\gamma(1/2))/2 \in (0, 1)$ once in $(0, 1/2)$ and once in $(1/2, 1)$, violating injectivity. Hence $\TailB{X}$ is never arc-connected.
+
+\emph{Why $\LoopB{X}$ preserves and reflects arc connectedness.} Suppose first that $\LoopB{X}$ is arc-connected, and let $x_1, x_2 \in X$ be distinct. Take an injective path $\gamma : \I \to \LoopB{X}$ from $x_1$ to $x_2$. Exactly as in Theorem~\ref{thm:wedge-transfers}, if $\gamma$ ever entered the open set $r^{-1}(S^1 \setminus \{1\})$, the connected component of $\gamma^{-1}(r^{-1}(S^1 \setminus \{1\}))$ would be an open interval $(a, b) \subset (0, 1)$ with $\gamma(a) = \gamma(b) = x_0$, contradicting injectivity. Hence $\gamma$ stays in $X$, proving that $X$ is arc-connected.
+
+Conversely, suppose $X$ is arc-connected. Then $W_{\mathrm{loop}} = X \vee S^1$ is arc-connected (Theorem~\ref{thm:wedge-transfers}). Any two points of $\LoopB{X}$ not both in $\{(-1)_a, (-1)_b\}$ are joined by lifting an arc in $W_{\mathrm{loop}}$ that hits $-1$ at most at an endpoint (replacing $-1$ by $(-1)_a$ or $(-1)_b$ as needed; on $S^1$, choose the semicircle avoiding $-1$, or travel along one semicircle from $(-1)_a$ to $1 = x_0$ and then follow an arc in $X$). Finally, to join $(-1)_a$ to $(-1)_b$ injectively, traverse the entire circle once: define $\gamma(0) = (-1)_a$, $\gamma(1) = (-1)_b$, and $\gamma(t) = e^{i\pi(1 + 2t)} \in S^1 \setminus \{-1\}$ for $0 < t < 1$. Because $r(\gamma(t)) = e^{i\pi(1 + 2t)}$ is continuous into $S^1$ and $\LoopB{X}$ carries the topology induced by $r$, $\gamma$ is continuous and visibly injective! Thus $\LoopB{X}$ is arc-connected.
+\end{proof}
+
+\subsection{Countable Power ($X^\omega$)}
+\label{subsec:op-power}
+
+\begin{definition}[Countable Power]
+\label{def:power}
+The \emph{countable power} $X^\omega$ of a space $X$ is the space of sequences $(x_n)_{n \in \N}$ in $X$ equipped with the product topology: the coarsest topology making every coordinate projection $\pi_n : X^\omega \to X$ continuous, with base consisting of all cylinders $\prod_{n \in \N} U_n$ where each $U_n \subseteq X$ is open and $U_n = X$ for all but finitely many $n$.
+\end{definition}
+
+\begin{theorem}[Transfer Laws for Countable Powers]
+\label{thm:power-transfers}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item \emph{Preserved and reflected ($\leftrightarrow$):} $\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf$, $\mathrm{C}, \mathrm{P}, \mathrm{SC}$, $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}$, $\mathrm{Met}, \mathrm{CMet}$, and $\mathrm{Cmp}$.
+  \item \emph{Preserved ($\Rightarrow$):} $\mathrm{A}$. Moreover, if $X$ is both $\mathrm{A}$ and $\mathrm{LA}$, then $X^\omega$ is $\mathrm{LA}$.
+  \item \emph{Local connectedness criterion:}
+  \begin{itemize}
+    \item $X^\omega$ is $\mathrm{LC}$ if and only if $X$ is $\mathrm{LC}$ and $\mathrm{C}$.
+    \item $X^\omega$ is $\mathrm{LP}$ if and only if $X$ is $\mathrm{LP}$ and $\mathrm{P}$.
+  \end{itemize}
+  \item \emph{Reflection of higher separation and covering ($\Leftarrow$):} $X^\omega$ reflects $\Tfour$, $\Tfive$, and $\Tsix$. If $X$ has a closed point, then $X^\omega$ also reflects $\mathrm{Par}$ and $\mathrm{CM}$.
+  \item \emph{Collapse of discreteness and scatteredness:} $X^\omega$ is discrete if and only if $|X| \le 1$, and $X^\omega$ is scattered if and only if $|X| \le 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The diagonal map $\delta : X \to X^\omega$ sending $x \mapsto (x, x, \dots)$ is a topological embedding with continuous left inverse $\pi_0 : X^\omega \to X$.
+
+(1) All reflection claims follow immediately from $\delta$ (for hereditary properties), $\pi_0$ (for $\mathrm{C}, \mathrm{P}, \mathrm{SC}, \mathrm{Cmp}$), and closedness of the diagonal when $X$ is Hausdorff (for $\mathrm{CMet}$). Conversely:
+\begin{itemize}
+  \item Separation axioms $\Tzero$--$\Tthreehalf$ and disconnectedness properties $\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}$ are verified coordinatewise on basic cylinders $\prod_n U_n$ (for $\mathrm{ZD}$ and $\mathrm{TS}$, finitely constrained clopen cylinders form a clopen base).
+  \item Compactness is Tychonoff's theorem~\cite{engelking}.
+  \item Connectedness holds because fixing a point $a \in X^\omega$, the dense subspace of sequences eventually equal to $a$ is an increasing union of finite products $X^k \times \{(a_n)_{n \ge k}\}$, each connected by Theorem~\ref{thm:product-transfers}(1). Path connectedness holds coordinatewise: a path from $(x_n)$ to $(y_n)$ is just a sequence of paths $\gamma_n$ from $x_n$ to $y_n$.
+  \item Strong connectedness ($\mathrm{SC}$): if $f : X^\omega \to \R$ is continuous and $x, y \in X^\omega$, changing coordinates one by one shows $f(x) = f(z)$ for every $z$ agreeing with $x$ on all but finitely many coordinates; since such $z$ are dense in $X^\omega$ and $\R$ is Hausdorff, $f$ is constant.
+  \item Metrizability and complete metrizability: if $d$ is a compatible (complete) metric on $X$, then $D(x, y) = \sum_{n=0}^\infty 2^{-n} \min(d(x_n, y_n), 1)$ is a compatible (complete) metric on $X^\omega$~\cite{engelking}.
+\end{itemize}
+
+(2) If $X$ is arc-connected and $x \ne y$ in $X^\omega$, pick a coordinate $m$ with $x_m \ne y_m$, let $\gamma_m : \I \to X$ be an injective path from $x_m$ to $y_m$, and for every $n \ne m$ choose any continuous path $\gamma_n$ from $x_n$ to $y_n$; then $t \mapsto (\gamma_n(t))_{n \in \N}$ is continuous and injective because its $m$-th coordinate is injective. If $X$ is both $\mathrm{A}$ and $\mathrm{LA}$, every basic open neighbourhood $\prod_{n < N} U_n \times \prod_{n \ge N} X$ contains a basic open subneighbourhood $\prod_{n < N} V_n \times \prod_{n \ge N} X$ with each $V_n$ arc-connected, and the same single-coordinate injectivity argument shows that this subneighbourhood is arc-connected.
+
+(3) If $X^\omega$ is $\mathrm{LC}$ (respectively $\mathrm{LP}$), then the open continuous surjection $\pi_0$ reflects $\mathrm{LC}$ (respectively $\mathrm{LP}$) to $X$. Moreover, if $X$ were disconnected (respectively not path-connected), then for any basic open neighbourhood $B = \prod_{n < N} U_n \times \prod_{n \ge N} X$, projection onto coordinate $N$ maps $B$ onto all of $X$, so $B$ cannot be connected (respectively path-connected); thus no point of $X^\omega$ has a connected (respectively path-connected) neighbourhood inside a small cylinder unless $X$ is $\mathrm{C}$ (respectively $\mathrm{P}$). Conversely, if $X$ is $\mathrm{LC} \wedge \mathrm{C}$ (respectively $\mathrm{LP} \wedge \mathrm{P}$), every basic cylinder $\prod_{n < N} U_n \times \prod_{n \ge N} X$ shrinks to $\prod_{n < N} V_n \times \prod_{n \ge N} X$ with each $V_n$ connected (respectively path-connected) and open, and the product of connected (respectively path-connected) spaces is connected (respectively path-connected).
+
+(4) Because $\delta : X \to X^\omega$ has continuous left inverse $\pi_0$, Lemma~\ref{lem:retract-reflection}(1) reflects $\Tfour$ (without any separation assumption!), while the embedding $\delta$ reflects the hereditary properties $\Tfive$ and $\Tsix$. If $X$ has a closed point $x_0 \in X$, define $f : X \to X^\omega$ by $f(x)_0 = x$ and $f(x)_n = x_0$ for all $n \ge 1$. Then $f$ is continuous with continuous left inverse $\pi_0$, and its image is $\bigcap_{n \ge 1} \pi_n^{-1}(\{x_0\})$, which is closed in $X^\omega$. Hence $X$ embeds as a closed subspace of $X^\omega$, reflecting $\mathrm{Par}$ and $\mathrm{CM}$ by Lemma~\ref{lem:retract-reflection}(3). (Failure of preservation for $\Tfour$ and $\mathrm{Par}$ is classical: for the Sorgenfrey line $S$, the square $S^2$ embeds as a closed subspace of $S^\omega$, so $S^\omega$ is neither normal nor paracompact~\cite{sorgenfrey-1947}.)
+
+(5) If $|X| \le 1$, then $|X^\omega| \le 1$, so $X^\omega$ is both discrete and scattered. Conversely, suppose $X$ contains two distinct points $a \ne b$, and let $S = \{a, b\}^\omega \subseteq X^\omega$. Then $S$ is nonempty, and no point $x \in S$ is isolated in $S$: any open neighbourhood $W$ of $x$ contains a basic cylinder $\prod_n U_n$ with $U_m = X$ for some coordinate $m$; flipping the $m$-th coordinate of $x$ between $a$ and $b$ produces a point $y \in S \cap W$ with $y \ne x$. Thus $S$ has no isolated points, so $X^\omega$ is neither scattered nor discrete.
+\end{proof}

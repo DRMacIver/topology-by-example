@@ -1,0 +1,153 @@
+{
+ "source_id": "heath-michael-1971",
+ "existing_id": true,
+ "title": "A property of the Sorgenfrey line",
+ "authors": [
+  "Robert W. Heath",
+  "Ernest A. Michael"
+ ],
+ "year": 1971,
+ "kind": "paper",
+ "edition_note": "Journal article, Compositio Mathematica tome 23, no 2 (1971), scanned copy from the Numdam archive",
+ "subject": "Shows that the countable power of the Sorgenfrey line is perfect, meaning every open set is a countable intersection of closed sets, and notes consequences for semi-stratifiability.",
+ "file_key": "f20603745",
+ "pages": 5,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 185 is PDF page 2; printed pages run 185 to 188 over PDF pages 2 to 5 (printed = PDF page + 183)",
+ "page_offsets": [
+  {
+   "first_pdf": 2,
+   "last_pdf": 5,
+   "offset": 183,
+   "votes": 19
+  }
+ ],
+ "overview": "A five-page research note from 1971 by Heath and Michael showing that the countable power of the Sorgenfrey line is perfect, meaning every open set is a countable intersection of closed sets (an F_sigma). The proof reduces to a product proposition for perfect spaces and an induction on finite powers of the Sorgenfrey line, with a lemma about products with metrizable spaces. A final short section notes that semi-stratifiable spaces are perfect, so the countable power of any semi-stratifiable space is perfect, and that the Sorgenfrey line is not semi-stratifiable. It is useful as a reference for the countable-product behaviour of the Sorgenfrey line and of the perfectness and semi-stratifiability properties, and it is written at the level of a working general topologist.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (Numdam cover page)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Numdam archive cover with the journal citation, copyright notice and archive terms; carries no mathematical content."
+  },
+  {
+   "number": "",
+   "title": "Journal title page and opening of the paper",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Title, authors, affiliations, the journal running head and the start of the introduction, which states Theorem 1.1 (the Sorgenfrey line countable power is perfect) and the definition of perfect used in the paper."
+  },
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 2,
+   "last_pdf_page": 2,
+   "summary": "Recalls Sorgenfrey's 1948 example of a paracompact space whose square is not normal, defines the Sorgenfrey line and the notion of perfect space used in the paper, and states the main theorem that the countable power is perfect."
+  },
+  {
+   "number": "2",
+   "title": "Proof of Theorem 1.1",
+   "first_pdf_page": 2,
+   "last_pdf_page": 4,
+   "summary": "Proves that countable products of perfect spaces are perfect when all finite partial products are perfect (Proposition 2.1), records a product lemma for perfect spaces times metrizable spaces (Lemma 2.2), and proves by induction that every finite power of the Sorgenfrey line is perfect (Lemma 2.3)."
+  },
+  {
+   "number": "3",
+   "title": "Semi-stratifiable spaces",
+   "first_pdf_page": 4,
+   "last_pdf_page": 4,
+   "summary": "Defines semi-stratifiable spaces, observes that they are perfect and preserved by countable products, deduces that their countable powers are perfect, and notes that the Sorgenfrey line is not semi-stratifiable, so the converse fails."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 5,
+   "last_pdf_page": 5,
+   "summary": "Seven references: Creede on semi-stratifiable spaces, Lutzer on generalized ordered spaces, Katetov on complete normality of products, Michael on paracompact spaces and on paracompactness and the Lindelof property in products, Okuyama on generalized metric spaces, and Sorgenfrey on products of paracompact spaces; also the received date and author affiliation."
+  }
+ ],
+ "conventions": [
+  "Perfect here means every open subset is an F_sigma (a countable intersection of closed sets), as the paper defines it in its introduction. This is a term coined by the authors, chosen by analogy with perfectly normal, and it has no connection with perfect maps or perfect subsets; a reader should not identify it with the perfectly normal property, which also requires normality.",
+  "The zeroth power S^0 of the Sorgenfrey line is defined to be a one-point space (Lemma 2.3 convention, PDF page 3).",
+  "Products are countable or finite Cartesian products with the product topology; the paper writes the countable power of S as S^omega and the finite power as S^n.",
+  "Semi-stratifiable (in the sense of Creede) is defined by a closed-set expansion U = intersection over n of A_n(U) indexed by open sets, monotone in U; for first-countable spaces it coincides with semi-metrizability (Remark 1.3 of the cited Creede paper)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 3,
+   "text": "The zeroth power S^0 of the Sorgenfrey line is defined to be a one-point space."
+  }
+ ],
+ "topics": [
+  "sorgenfrey line",
+  "perfect spaces",
+  "f-sigma sets",
+  "countable products",
+  "product topology",
+  "perfectly normal spaces",
+  "semi-stratifiable spaces",
+  "semi-metrizable spaces",
+  "paracompactness",
+  "normality of products",
+  "lindelof property",
+  "generalized ordered spaces"
+ ],
+ "caveats": [
+  "Several displayed formulas are lost in the OCR and cannot be read from the text: the product of open sets and the closed-set equation in the proof of Proposition 2.1 (PDF page 3), and the definitions of W_j(x), A_{j,L}(x), the set V and the closed sets A_i in the proof of Lemma 2.3 (PDF pages 3 and 4). The argument should be read from the page image, not from the extracted text.",
+  "Symbols are garbled in places: the power notation (Pi, omega, n), the zero power in S^0, and the set-builder and inclusion signs in the proofs appear as OCR artefacts (for example, '03A0' and '&#x3E;'). Mathematical content of the sentences around them is legible.",
+  "The bibliography layout is jumbled: author names and titles are split across lines in the OCR, and the name of the Creede entry and the spelling of the Lutzer and Michael entries need checking against the page image.",
+  "The outline gives the paper's section headings but no heading for the front-matter title block on PDF page 2; the title is taken from the outline's top-level record."
+ ],
+ "notes": "Front matter present on PDF page 1 (Numdam cover). Publisher line 'Wolters-Noordhoff Publishing' appears only as a journal running head, so publisher is left null.",
+ "item_counts": {
+  "definition": 2,
+  "example": 1,
+  "lemma": 2,
+  "notation": 1,
+  "problem": 1,
+  "proposition": 1,
+  "remark": 6,
+  "theorem": 1
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A property of the Sorgenfrey line",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 2,
+   "printed_page": "185"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Proof of Theorem 1.1",
+   "pdf_page": 2,
+   "printed_page": "185"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Semi-stratifiable spaces",
+   "pdf_page": 4,
+   "printed_page": "187"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 5,
+   "printed_page": "188"
+  }
+ ]
+}

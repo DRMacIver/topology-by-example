@@ -111,6 +111,12 @@ def render(content, manifest, *, current_imports=None):
     c, w, cl = (prefix + suffix for suffix in (".Candidates", ".Witnesses", ".Classification"))
     properties = manifest["properties"]
     n, m, k = len(properties), manifest["witness_count"], manifest["candidate_count"]
+    ambient = list(manifest.get("ambient") or ())
+    if (any(not isinstance(p, str) or p not in content.properties or not content.properties[p].lean for p in ambient)
+            or len(set(ambient)) != len(ambient) or set(ambient) & set(properties)):
+        raise ValueError("invalid ambient properties in study manifest")
+    amb_binders = "".join(f" (h_amb_{i} : {_expr(content, pid, 'X')})" for i, pid in enumerate(ambient))
+    amb_args = "".join(f" h_amb_{i}" for i in range(len(ambient)))
     if isinstance(current_imports, (str, bytes)):
         raise ValueError("current_imports must contain dotted Lean module names")
     imports = list(hand_written_modules() if current_imports is None else current_imports)
@@ -120,6 +126,10 @@ def render(content, manifest, *, current_imports=None):
     # including hidden properties and side conditions; no solver query is run.
     theory = Theory(replace(content))
     try:
+        for p in properties:
+            theory._v(p)
+        for p in ambient:
+            theory._v(p)
         variables = list(theory.var)
     finally:
         theory.close()
@@ -141,7 +151,7 @@ def render(content, manifest, *, current_imports=None):
         "Authors: David R. MacIver",
         "-/",
         "module",
-        "import Mathlib",
+        "import TopologyByExample.Prelude",
         "import TopologyByExample.Crosswalk.AssertDecl",
         "import TopologyByExample.Slices.SparseDecision",
         f"import {prefix}.StudyClassification",
@@ -182,10 +192,24 @@ def render(content, manifest, *, current_imports=None):
         lines += [f"/-- The truth values of the freshly elaborated `{prop}` coordinates. -/",
                   f"noncomputable def {row} (X : Type u) [TopologicalSpace X] : Fin {size} → Bool :=",
                   f"  fun i ↦ @decide ({prop} X i) (Classical.propDecidable _)"]
-    lines += ["/-- The current study assignments realised by topological spaces with carriers in `Type`. -/",
-              f"def realisedRows : Set (Fin {n} → Bool) :=",
-              "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}",
-              "example (X : Type u) [t : TopologicalSpace X] :",
+    if ambient:
+        amb_prop = " ∧ ".join(f"({_expr(content, pid, 'X')})" for pid in ambient)
+        lines += [
+            "/-- The freshly elaborated ambient hypotheses assumed for every space in this study. -/",
+            f"def ambient (X : Type u) [TopologicalSpace X] : Prop := {amb_prop}",
+            "example (X : Type u) [t : TopologicalSpace X] :",
+            f"    @{w}.ambient X t = @ambient X t := rfl",
+            "/-- The current study assignments realised by topological spaces with carriers in `Type`. -/",
+            f"def realisedRows : Set (Fin {n} → Bool) :=",
+            "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = r}",
+        ]
+    else:
+        lines += [
+            "/-- The current study assignments realised by topological spaces with carriers in `Type`. -/",
+            f"def realisedRows : Set (Fin {n} → Bool) :=",
+            "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}",
+        ]
+    lines += ["example (X : Type u) [t : TopologicalSpace X] :",
               f"    @{w}.studyRow X t = @studyRow X t := rfl",
               "example (X : Type u) [t : TopologicalSpace X] :",
               f"    @{c}.topologyRow X t = @topologyRow X t := rfl",
@@ -199,20 +223,28 @@ def render(content, manifest, *, current_imports=None):
         index, pattern = entry["proof_index"], entry["pattern"]
         terms = [_lit(content, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
         conjunction = " ∧ ".join(f"({term})" for term in terms)
-        lines += [f"-- Retained witness {index}; table position {i}; pattern {pattern}",
-                  f"example : {conjunction} := {w}.witness{index}",
-                  f"example : studyRow ({typ}) = {encoded(pattern)} := {w}.realises{index}",
-                  "example : ∃ X : Type, ∃ t : TopologicalSpace X,",
-                  f"    @studyRow X t = {encoded(pattern)} := {w}.existsRow{index}",
-                  f"example : {w}.witnessRows {fin(i)} = {encoded(pattern)} := rfl"]
+        if ambient:
+            lines += [f"-- Retained witness {index}; table position {i}; pattern {pattern}",
+                      f"example : {conjunction} := {w}.witness{index}",
+                      f"example : studyRow ({typ}) = {encoded(pattern)} := {w}.realises{index}",
+                      "example : ∃ X : Type, ∃ t : TopologicalSpace X,",
+                      f"    @ambient X t ∧ @studyRow X t = {encoded(pattern)} := {w}.existsRow{index}",
+                      f"example : {w}.witnessRows {fin(i)} = {encoded(pattern)} := rfl"]
+        else:
+            lines += [f"-- Retained witness {index}; table position {i}; pattern {pattern}",
+                      f"example : {conjunction} := {w}.witness{index}",
+                      f"example : studyRow ({typ}) = {encoded(pattern)} := {w}.realises{index}",
+                      "example : ∃ X : Type, ∃ t : TopologicalSpace X,",
+                      f"    @studyRow X t = {encoded(pattern)} := {w}.existsRow{index}",
+                      f"example : {w}.witnessRows {fin(i)} = {encoded(pattern)} := rfl"]
     lines += [
         "example (X : Type u) [TopologicalSpace X] :",
         f"    studyRow X = fun i ↦ topologyRow X ({c}.projection i) := {cl}.row_agreement X",
-        "example (X : Type u) [TopologicalSpace X] :",
+        f"example (X : Type u) [TopologicalSpace X]{amb_binders} :",
         f"    ∃ j, (fun i ↦ topologyRow X ({c}.projection i)) = {c}.candidates j :=",
-        f"  {c}.topology_coverage X",
-        "theorem topology_cover (X : Type u) [TopologicalSpace X] :",
-        f"    ∃ i, studyRow X = {c}.candidates i := {cl}.topology_cover X",
+        f"  {c}.topology_coverage X{amb_args}",
+        f"theorem topology_cover (X : Type u) [TopologicalSpace X]{amb_binders} :",
+        f"    ∃ i, studyRow X = {c}.candidates i := {cl}.topology_cover X{amb_args}",
         f"example (r : Fin {n} → Bool) (hr : r ∈ realisedRows) :",
         f"    ∃ i, r = {c}.candidates i := {cl}.cover r hr",
         f"example : ∀ i, {w}.witnessRows i ∈ realisedRows := {w}.witnessRows_realised",

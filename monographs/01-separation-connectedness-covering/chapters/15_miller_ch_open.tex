@@ -1,0 +1,1017 @@
+\chapter{Miller's Biconnected Set, Continuum Hypothesis Constructions, and Open Questions}
+\label{ch:miller-ch-open}
+
+\begin{summarybox}[Chapter Roadmap]
+This final chapter completes Part~\ref{part:beyond-zfc} by constructing three active
+conditional seed spaces under $\CH$, accounting for four of the nineteen
+conditional profiles (two in Regime~R1 and one each in Regimes~R5 and~R7)---and by surveying the sharp mathematical open questions along
+the $\ZFC$ frontier:
+\begin{itemize}
+  \item \textbf{Section~\ref{sec:miller-biconnected}:} Miller's 1937 planar
+        dispersion-free biconnected set under $\CH$~\cite{miller-1932} ($1$
+        combination in Regime~R1), and its two-limit attachment, which supplies
+        a conditional alternative to the doubled bridge point of Chapter~\ref{ch:dispersion-free-biconnected}.
+  \item \textbf{Section~\ref{sec:filippov-disk}:} Filippov's blown-up disk under
+        $\CH$~\cite{filippov-1969}, a compact, perfectly normal ($\Tsix$),
+        arc-connected, locally arc-connected, non-metrizable space ($1$ space
+        generating $2$ $\CH$ combinations, in Regimes~R5 and~R7).
+  \item \textbf{Section~\ref{sec:complete-metric-biconnected}:} a non-separable
+        completely metrizable dispersion-free biconnected space under $\CH$ ($1$
+        combination in Regime~R1), together with its structural properties: its
+        gluing core $D$ is a countable dispersion set, and every separable subspace
+        is totally disconnected.
+  \item \textbf{Section~\ref{sec:open-questions}:} the $19$-row
+        conditional frontier ($10$ $\CH$, $9$ $\ST$) and the four sharp remaining
+        open questions---including a self-contained proof of the \emph{Countable
+        Dispersion Set Theorem} for Polish biconnected spaces.
+\end{itemize}
+\end{summarybox}
+
+\section{Miller's Biconnected Set and the Two-Limit Attachment under $\CH$}
+\label{sec:miller-biconnected}
+
+Knaster and Kuratowski~\cite{knaster-kuratowski-1921} introduced biconnected spaces
+in 1921 via their celebrated fan (Chapter~\ref{ch:dispersion}) and immediately asked whether every
+biconnected space must possess a dispersion point. In 1937, Edwin
+Miller~\cite{miller-1932} answered this question in the negative under the continuum
+hypothesis $\CH$ (later strengthened in the plane by M.~E.~Rudin~\cite{rudin-1958-biconnected})
+by carving a dense biconnected subset $M$ out of a planar indecomposable continuum
+(specifically, the bucket-handle continuum). Every nondegenerate connected subset of
+$M$ is dense in the ambient continuum---that is, $M$ is \emph{widely connected}---which
+immediately precludes a dispersion point, while a transfinite family of planar
+separating curves destroys every possible partition of $M$ into two disjoint
+nondegenerate connected subsets.
+
+Miller's planar set gives a metrizable, non-completely-metrizable witness
+in Regime~R1 under $\CH$. Its two-limit attachment gives the same Regime~R3
+profile as the unconditional example on p.~\pageref{sp:doubled-bridge-point}.
+
+\subsection{Miller's Biconnected Set}
+\spacelabel{miller-biconnected-set}
+
+\begin{construction}[Miller's Biconnected Set \cite{miller-1932,steen-seebach-2e}]
+\label{con:miller-biconnected}
+Assume $\CH$. Embed the \emph{bucket-handle continuum} as a compact planar
+indecomposable continuum $K \subseteq \R^2$ whose intersection with
+$[0, 1] \times [-1, 1]$ is the vertical Cantor strip $\Cset \times [-1, 1]$ (where
+$\Cset \subseteq [0, 1]$ is the middle-thirds Cantor set), closed above $y = 1$ by
+concentric polygonal arches centred at $x = \frac{1}{2}$ and below $y = -1$ by
+concentric polygonal arches over the disjoint intervals
+$[\frac{2}{3} \cdot 3^{-n}, 3^{-n}]$ ($n \in \N$) together with the vertical
+segment at $x = 0$. Recall that the \emph{composant} $\kappa(q)$ of a point
+$q \in K$ is the union of all proper subcontinua of $K$ containing $q$; in an
+indecomposable metrizable continuum, the composants partition $K$ into
+$\cont$-many pairwise disjoint dense $F_\sigma$ meagre subsets.
+
+Fix a countable dense subset $\Delta_0 \subseteq K$. Call a closed connected subset
+$B \subseteq \R^2$ a \emph{good separator} if $B \cap \Delta_0 = \emptyset$ and
+$B \cap K$ separates $K$ (meaning $K \setminus B$ is the union of two disjoint
+nonempty open subsets of $K$). Call a subset $\delta \subseteq \Delta_0$ a
+\emph{good trace} if there exist $x \in \Cset$, $l < x < r$, and
+$-1 \le c < d \le 1$ such that every point of $K \cap ((l, r) \times (c, d))$ lies
+in $\cl{\delta}^K$. Because $\R^2$ is second countable and $\Delta_0$ is countable,
+there are at most $\cont$ good separators and at most $2^{\aleph_0} = \cont$ good
+traces. Under $\CH$ ($\cont = \aleph_1$), enumerate all good separators as
+$(B_\alpha)_{\alpha < \omega_1}$ and all good traces as
+$(\delta_\alpha)_{\alpha < \omega_1}$.
+
+A \emph{local curve} for a subset $\delta \subseteq \Delta_0$ is a simple closed
+curve $J \subseteq \R^2$ formed by the graphs of two continuous functions $f < g$
+on a closed interval $[a, b]$ with $a, b \notin \Cset$,
+$\Cset \cap [a, b] \ne \emptyset$, and $J \subseteq \R \times (-1, 1)$, closed by
+the vertical segments $\{a\} \times [f(a), g(a)]$ and $\{b\} \times [f(b), g(b)]$,
+such that $\{x \in \Cset \cap [a, b] : (x, f(x)) \in \delta\}$ and
+$\{x \in \Cset \cap [a, b] : (x, g(x)) \in \delta\}$ are both dense in
+$\Cset \cap [a, b]$. Every local curve separates $K$ (its bounded interior meets
+$\Cset \times (-1, 1) \subseteq K$, while its unbounded exterior contains the top
+arches of $K$).
+
+By transfinite recursion on $\alpha < \omega_1$, choose a point
+$p_\alpha \in B_\alpha \cap K$ and a local curve $J_\alpha$ for $\delta_\alpha$
+satisfying:
+\begin{enumerate}
+  \item $p_\alpha \notin J_\beta$ and $p_\alpha \notin \kappa(p_\beta)$ for every
+        $\beta < \alpha$;
+  \item $J_\alpha$ is disjoint from $\{p_\beta : \beta \le \alpha\} \cup
+        (\Delta_0 \setminus \delta_\alpha)$.
+\end{enumerate}
+
+Both stage choices succeed because the previously constructed objects at stage
+$\alpha < \omega_1$ form a countable family:
+\begin{itemize}
+  \item \emph{Choice of $p_\alpha$.} Discard the countably many occupied composants
+        $\kappa(p_\beta)$ ($\beta < \alpha$) together with the countably many
+        composants containing points whose Cantor coordinate is isolated from the
+        left or right in $\Cset$. Because $K$ has uncountably many pairwise disjoint
+        dense connected composants, pick a fresh composant $\kappa$ outside this
+        countable list. Since $B_\alpha \cap K$ separates $K$ and $\kappa$ is
+        connected and dense in $K$, $\kappa$ must meet $B_\alpha$ at some point
+        $x_0$. If $x_0 \notin \R \times (-1, 1)$, then since every earlier local curve
+        $J_\beta$ lies inside $\R \times (-1, 1)$, we may take $p_\alpha = x_0$ directly.
+        Otherwise $x_0 \in \Cset \times (-1, 1)$; by boundary bumping in the closed
+        connected planar set $B_\alpha$ (restricting inside a small closed ball around
+        $x_0$ contained in $\R \times (-1, 1)$ and not containing all of $B_\alpha$),
+        $B_\alpha$ contains a nondegenerate local subcontinuum
+        $L \subseteq B_\alpha \cap (\R \times (-1, 1))$ containing $x_0$. Either $L$ stays inside a single
+        vertical fibre $\{c\} \times [-1, 1]$---in which case $L$ contains an
+        uncountable vertical segment inside $\kappa$, whereas the countably many
+        earlier local curves $J_\beta$ meet that fibre in only countably many
+        points (at most two per curve), yielding $p_\alpha \in L \setminus
+        \bigcup_{\beta < \alpha} J_\beta$---or $L$ crosses vertical fibres, so its
+        horizontal projection covers a nondegenerate real interval meeting $\Cset$
+        in a nonempty clopen Cantor window $C_0 \subseteq \Cset$. On $C_0$, each
+        occupied composant $\kappa(p_\beta)$ projects to a meagre subset of $C_0$,
+        and each $B_\alpha \cap J_\beta$ projects to a closed nowhere dense subset
+        of $C_0$ (since $B_\alpha \cap \Delta_0 = \emptyset$ while
+        $J_\beta \cap \delta_\beta$ is dense over $\Cset \cap [a_\beta, b_\beta]$).
+        By the Baire category theorem in $C_0$, some coordinate $c \in C_0$ avoids
+        all occupied composants and all earlier $B_\alpha \cap J_\beta$, yielding
+        $p_\alpha \in L \cap (\{c\} \times [-1, 1])$.
+  \item \emph{Choice of $J_\alpha$.} On the open rectangle $(l, r) \times (c, d)$
+        where $\delta_\alpha$ is dense in $K$, pick a closed subinterval
+        $[a, b] \subseteq (l, r)$ with $a, b \notin \Cset$ and
+        $\Cset \cap [a, b] \ne \emptyset$. Because the forbidden set
+        $E_\alpha = \{p_\beta : \beta \le \alpha\} \cup (\Delta_0 \setminus \delta_\alpha)$
+        is countable, standard uniform approximation (a fusion of piecewise
+        constant approximations on clopen Cantor partitions) constructs two
+        continuous functions $f < g$ on $[a, b]$ with images in $(c, d)$ whose
+        graphs pass through a dense subset of $\delta_\alpha$ over
+        $\Cset \cap [a, b]$ while missing $E_\alpha$, and whose vertical end
+        segments at $x = a, b$ lie outside $\Cset \times [-1, 1]$ (hence miss
+        $K \supseteq E_\alpha$).
+\end{itemize}
+\emph{Miller's biconnected set} is the planar subspace
+\[
+  M = \Delta_0 \cup \{p_\alpha : \alpha < \omega_1\} \subseteq K \subseteq \R^2.
+\]
+\end{construction}
+
+\begin{theorem}[Properties of Miller's Biconnected Set \cite{miller-1932}]
+\label{thm:miller-biconnected}
+Under $\CH$, Miller's biconnected set $M$ is metrizable, second countable (hence
+separable, perfectly normal $\Tsix$, paracompact, and countably metacompact),
+connected, widely connected, biconnected, and totally path-disconnected, yet has no
+dispersion point and is not completely metrizable. Furthermore:
+\begin{enumerate}
+  \item for every finite subset $F \subseteq M$, the complement $M \setminus F$ is
+        connected;
+  \item any two nondegenerate connected subsets of $M$ have infinite intersection.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $M \subseteq \R^2$, it is metrizable and second countable, hence $\Tsix$,
+paracompact, and countably metacompact.
+
+\emph{Connectedness.} Suppose for contradiction that $M = A \cup B$ for two nonempty
+separated subsets $A, B \subseteq K$. In $\R^2$, the open sets
+$U = \{z \in \R^2 : d(z, A) < d(z, B)\}$ and
+$V = \{z \in \R^2 : d(z, B) < d(z, A)\}$ are disjoint and contain $A$ and $B$
+respectively. Choose $R > 0$ with $K \subseteq B(0, R)$ and set
+$U' = U \cap B(0, R)$ and $V' = V \cup (\R^2 \setminus \cl{B(0, R)})$. Then
+$F = \R^2 \setminus (U' \cup V')$ is a compact planar set disjoint from $M$ that
+separates a point $a \in A$ from a point $b \in B$ in $\R^2$. Identifying $\R^2$
+with $\mathbb{C}$, recall that a compact set $E \subseteq \mathbb{C} \setminus \{a, b\}$
+fails to separate $a$ from $b$ if and only if $(z - a)/(z - b)$ admits a continuous
+complex logarithm on $E$ (by Eilenberg's theorem / Janiszewski's lemma): if every
+connected component of $F$ admitted a continuous logarithm, extending each logarithm
+to a clopen neighbourhood in $F$ and glueing along a finite clopen partition of $F$
+would produce a global logarithm on $F$, contradicting that $F$ separates $a$ from
+$b$. Hence some connected component $C_0$ of $F$ separates $a$ from $b$ in $\R^2$.
+Then $C_0$ is a closed connected subset of $\R^2$, disjoint from $M$ (hence from
+$\Delta_0$), and $C_0 \cap K$ separates $K$. Thus $C_0 = B_\alpha$ for some
+$\alpha < \omega_1$, giving $p_\alpha \in C_0 \cap M$, a contradiction.
+
+\emph{Wide connectedness.} For every $q \in K$, the intersection $M \cap \kappa(q)$
+is countable because $\Delta_0$ is countable and the points $p_\alpha$ lie in
+pairwise distinct composants (so at most one $p_\alpha$ lies in $\kappa(q)$). If
+$S \subseteq M$ is a nondegenerate connected subset whose closure $\cl{S}^K$ were
+proper in $K$, then $\cl{S}^K$ would be a proper subcontinuum of $K$, forcing
+$S \subseteq M \cap \kappa(q)$ to be countable; but every countable subset of the
+compact Hausdorff space $K$ is zero-dimensional and hence totally disconnected,
+contradicting that $S$ is nondegenerate and connected. Thus every nondegenerate
+connected subset of $M$ is dense in $K$ (and hence dense in $M$).
+
+\emph{Finite-deletion connectedness and absence of dispersion points.} If $p \in M$
+and $M \setminus \{p\} = A \cup B$ is a separation into two nonempty relatively
+closed sets, then $A \cup \{p\}$ and $B \cup \{p\}$ are closed subsets of $M$
+meeting only at $\{p\}$. Both are connected (any clopen subset of $A \cup \{p\}$
+avoiding $p$ would be clopen in $M$, contradicting connectedness of $M$). Hence
+$A \cup \{p\}$ is a closed nondegenerate connected subset of $M$; by wide
+connectedness, $A \cup \{p\} = \cl{A \cup \{p\}}^M = M$, contradicting
+$B \ne \emptyset$. Moreover, any nondegenerate connected subset of $M \setminus \{p\}$
+is dense in $M$ and hence dense in $M \setminus \{p\}$, so $M \setminus \{p\}$ is
+again widely connected. Iterating by induction shows that $M \setminus F$ is
+connected for every finite $F \subseteq M$, establishing~(1) and showing in
+particular that $M$ has no dispersion point (since $M$ is uncountable).
+
+\emph{Biconnectedness and infinite intersection~(2).} For each $\alpha < \omega_1$,
+the local curve $J_\alpha$ separates $K$; because $M \supseteq \Delta_0$ is dense
+in $K$, the trace $S_\alpha = M \cap J_\alpha$ separates $M$. By stage
+conditions~(1) and~(2), $S_\alpha \subseteq \delta_\alpha$ (every $p_\beta$ with
+$\beta \le \alpha$ and every point of $\Delta_0 \setminus \delta_\alpha$ is avoided
+by $J_\alpha$, while every $p_\gamma$ with $\gamma > \alpha$ is chosen outside
+$J_\alpha$). Now suppose $Q, R \subseteq M$ are two nondegenerate connected subsets
+whose intersection $F = Q \cap R$ is finite (in particular, this covers the
+biconnectedness case $F = \emptyset$). Put $D_1 = (Q \setminus F) \cap \Delta_0$
+and $D_2 = (\Delta_0 \setminus D_1) \setminus F$. Because $F$ is finite and $K$ has
+no isolated points, $\cl{D_1}^K \cup \cl{D_2}^K = \cl{\Delta_0 \setminus F}^K = K$.
+Consider the open strip $W = K \cap (\R \times (-1, 1))$. Either
+$W \subseteq \cl{D_1}^K$, or $W \setminus \cl{D_1}^K$ is a nonempty open subset of
+$W$ contained in $\cl{D_2}^K$. In either case, one of $D_1$ or $D_2$ is a good
+trace and therefore equals $\delta_\alpha$ for some $\alpha < \omega_1$. Then the
+separating set $S_\alpha \subseteq \delta_\alpha$ lies either entirely inside
+$Q \setminus R$ (hence misses $R$) or entirely inside $M \setminus Q$ (hence misses
+$Q$). Either way, one of the nondegenerate connected sets $Q, R$ misses the
+separating set $S_\alpha$, contradicting wide connectedness (every dense connected
+subset meets every separating set). Thus $Q \cap R$ is infinite, proving~(2) and
+biconnectedness.
+
+\emph{Non-completeness.} Suppose $M$ were completely metrizable. Then $M$ would be
+a dense $G_\delta$ subset of the compact metric space $K$, so $M \cap (\Cset \times
+[-1, 1])$ would be a dense $G_\delta$ subset of the product of Baire spaces
+$\Cset \times [-1, 1]$ (with second-countable second factor $[-1, 1]$). By the
+Kuratowski--Ulam / Baire-section theorem, there would exist a dense set of
+coordinates $c \in \Cset$ whose vertical sections
+$\{y \in [-1, 1] : (c, y) \in M\}$ are dense $G_\delta$ subsets of $[-1, 1]$, hence
+uncountable. Yet every vertical fibre $\{c\} \times [-1, 1]$ lies in a single
+composant of $K$, and $M$ meets every composant in only countably many points---a
+contradiction. Hence $M$ is not completely metrizable.
+\end{proof}
+
+\subsection{Miller Attachment of the Convergent Sequence with Two Limits}
+\label{sec:miller-two-limit-attachment}
+\spacelabel{miller-two-limit-attachment}
+
+The bridge tree with a doubled point realises this profile in $\ZFC$.
+Under $\CH$, replacing one point $p_0\in M$ with a convergent sequence
+with two limits gives a second construction.
+
+\begin{construction}[Miller Attachment of the Convergent Sequence with Two Limits]
+\label{con:miller-two-limit-attachment}
+Assume $\CH$. Let $M$ be Miller's biconnected set with its Euclidean metric $d$, fix
+a point $p_0 \in M \setminus \Delta_0$, put $M^\circ = M \setminus \{p_0\}$, choose
+$q_0 \in M^\circ$, and set $d_0 = d(p_0, q_0) > 0$. By connectedness of $M$ and the
+intermediate value theorem applied to $z \mapsto d(z, p_0)$, each open annulus
+\[
+  A_j = \Bigl\{z \in M^\circ : \frac{d_0}{2j + 4} < d(z, p_0) < \frac{d_0}{2j + 3}\Bigr\}
+  \qquad (j \in \N)
+\]
+is nonempty. For each $j \in \N$, choose a centre $c_j \in A_j$ and radius $r_j > 0$
+such that $\cl{B_M(c_j, 2 r_j)} \subseteq A_j$. Note that the closed balls
+$\cl{B_M(c_j, 2 r_j)}$ are pairwise disjoint, form a locally finite family in
+$M^\circ$, and shrink to $p_0$ as $j \to \infty$.
+
+Let $D$ be the \emph{convergent sequence with two limits} (Chapter~\ref{ch:ordinals-classic}), which is
+countable, compact, $\Tone$, totally disconnected, and not Hausdorff. Fix a dense
+sequence $(d_n)_{n \in \N}$ in $D$ (e.g.\ an enumeration of $D$), and index the
+annuli by Cantor pairs $\langle n, k \rangle \in \N$. The \emph{Miller attachment of
+the convergent sequence with two limits} is the disjoint union
+\[
+  X = M^\circ \sqcup D,
+\]
+where a subset $W \subseteq X$ is declared open if and only if $W \cap M^\circ$ is
+open in $M^\circ$ and every $x \in W \cap D$ admits an open neighbourhood
+$U \subseteq D$ and real numbers $\varepsilon > 0$ and $0 < s \le 1$ such that the
+uniformly scaled collar
+\[
+  C(U, \varepsilon, s) = U \cup
+  \bigcup_{\substack{n, k \in \N \\ d_n \in U}}
+  \Bigl(B_M(p_0, \varepsilon) \cap B_M\bigl(c_{\langle n, k \rangle},\, s\, r_{\langle n, k \rangle}\bigr)\Bigr)
+\]
+is contained in $W$.
+\end{construction}
+
+Because $C(U_1, \varepsilon_1, s_1) \cap C(U_2, \varepsilon_2, s_2) =
+C(U_1 \cap U_2, \min(\varepsilon_1, \varepsilon_2), \min(s_1, s_2))$ (by pairwise
+disjointness of the annuli $A_j$), these sets define a topology on $X$ in which
+$M^\circ$ is an open dense metrizable subspace and $D$ is a closed embedded subspace.
+
+\begin{proposition}[Properties of the Miller Two-Limit Attachment]
+\label{prop:miller-two-limit-attachment}
+Under $\CH$, the Miller attachment $X = M^\circ \sqcup D$ of the convergent sequence
+with two limits is $\Tone$, connected, biconnected, dispersion-free, totally
+path-disconnected, countably metacompact, and paracompact, yet not Hausdorff
+($\neg\Ttwo$), not strongly connected, not locally connected, not compact, and not
+metrizable.
+\end{proposition}
+
+\begin{proof}
+\emph{Separation.} Because $D$ embeds as a closed subspace of $X$ and is not
+Hausdorff, $X$ is not Hausdorff (hence not regular, normal, or metrizable). Every
+singleton $\{z\}$ ($z \in M^\circ$) is closed in $X$ because its complement contains
+the collar $C(D, d(z, p_0)/2, 1)$ together with $M^\circ \setminus \{z\}$, and every
+singleton $\{x\}$ ($x \in D$) is closed in $D$ and hence closed in $X$. Thus $X$ is
+$\Tone$.
+
+\emph{Connectedness, biconnectedness, and dispersion-freeness.} By
+Theorem~\ref{thm:miller-biconnected}(1), $M^\circ = M \setminus \{p_0\}$ is
+connected. Every nonempty collar $C(U, \varepsilon, s)$ meets $M^\circ$ because
+$(d_n)$ is dense in $D$ (giving $n$ with $d_n \in U$) and
+$d(c_{\langle n, k \rangle}, p_0) \to 0$ as $k \to \infty$. Thus $M^\circ$ is dense
+in $X$, so $X$ is connected.
+
+Define the collapse map $\pi : X \to M$ by $\pi(z) = z$ for $z \in M^\circ$ and
+$\pi(x) = p_0$ for $x \in D$. For any $\delta > 0$, the collar
+$C(D, \delta, 1)$ maps into $B_M(p_0, \delta)$, so $\pi$ is continuous and
+surjective. Composing $\pi$ with a non-constant continuous real-valued function on
+the nontrivial metrizable space $M$ shows that $X$ is not strongly connected.
+Because $M$ is not completely metrizable (Theorem~\ref{thm:miller-biconnected}), $M$
+is not compact, so $X$ cannot be compact either. Every fibre of $\pi$ is either a
+singleton in $M^\circ$ or the totally disconnected space $D$. If $A, B \subseteq X$
+were disjoint nondegenerate connected subsets, then $\pi(A)$ and $\pi(B)$ would be
+nondegenerate connected subsets of $M$ with $\pi(A) \cap \pi(B) \subseteq \{p_0\}$,
+contradicting Theorem~\ref{thm:miller-biconnected}(2). Hence $X$ is biconnected.
+For any $p \in X$, the set $M \setminus \{p_0, \pi(p)\}$ is a nondegenerate
+connected subset of $M^\circ \setminus \{p\} \subseteq X \setminus \{p\}$ by
+Theorem~\ref{thm:miller-biconnected}(1), so $X$ has no dispersion point. Being
+nontrivial, $\Tone$, biconnected, and not strongly connected, $X$ is totally
+path-disconnected and not locally connected.
+
+\emph{Paracompactness (and countable metacompactness).} We first verify that for
+every $\varepsilon > 0$ and $0 < s \le 1$,
+\[
+  \cl{C(D, \varepsilon / 2, s / 2)} \subseteq C(D, \varepsilon, s).
+\]
+Indeed, every point of $D$ already lies in $C(D, \varepsilon, s)$. Take
+$z \in M^\circ \cap \cl{C(D, \varepsilon / 2, s / 2)}$ and set
+$\delta = d(z, p_0) > 0$. Choose $N \in \N$ such that
+$\frac{d_0}{2j + 3} < \delta / 2$ for all $j \ge N$. By the triangle inequality,
+every $w \in B_M(z, \delta / 2) \cap M^\circ$ satisfies $d(w, p_0) > \delta / 2$ and
+thus avoids $A_j$ for all $j \ge N$. Consequently $B_M(z, \delta / 2) \cap M^\circ$
+meets $C(D, \varepsilon / 2, s / 2)$ inside the finite union over
+$j = \langle n, k \rangle < N$ of the sets
+$B_M(p_0, \varepsilon / 2) \cap B_M(c_j, \frac{s}{2} r_j)$. Hence $z$ belongs to the
+closure in $M$ of one of those sets, giving $d(z, p_0) \le \varepsilon / 2 < \varepsilon$
+and $d(z, c_j) \le \frac{s}{2} r_j < s r_j$, so $z \in C(D, \varepsilon, s)$.
+
+Now let $\mathcal{U}$ be any open cover of $X$. Because $D$ is compact, a finite
+subfamily $\mathcal{F} \subseteq \mathcal{U}$ has union $W = \bigcup \mathcal{F}$
+containing $D$. For each $x \in D$, pick an open neighbourhood $V_x \subseteq D$,
+$\varepsilon_x > 0$, and $0 < s_x \le 1$ with $C(V_x, \varepsilon_x, s_x) \subseteq W$.
+By compactness of $D$, finitely many sets $V_{x_1}, \dots, V_{x_m}$ cover $D$. Put
+$\varepsilon = \min_i \varepsilon_{x_i} > 0$ and $s = \min_i s_{x_i} \in (0, 1]$;
+then $G_2 = C(D, \varepsilon, s) \subseteq W$. Setting
+$G_1 = C(D, \varepsilon / 2, s / 2)$, the shrinking claim yields
+$D \subseteq G_1 \subseteq \cl{G_1} \subseteq G_2 \subseteq W$.
+
+The open sets $O_1 = M^\circ \setminus \cl{G_1}$ and $O_2 = M^\circ \cap G_2$ cover
+the metrizable space $M^\circ$, so the open cover
+$\mathcal{C} = \{O_2\} \cup \{U \cap O_1 : U \in \mathcal{U}\}$ of $M^\circ$ admits
+a locally finite open refinement $\mathcal{R}$ in $M^\circ$ (by Stone's theorem).
+Let $\mathcal{R}' = \{R \in \mathcal{R} : R \subseteq O_1 \text{ and } (\exists U
+\in \mathcal{U})\, R \subseteq U\}$, and define
+\[
+  \mathcal{V} = \{U \cap G_2 : U \in \mathcal{F}\} \cup \mathcal{R}'.
+\]
+Every member of $\mathcal{V}$ is open in $X$ and contained in a member of
+$\mathcal{U}$. Points in $G_2 \subseteq \bigcup \mathcal{F}$ are covered by
+$\{U \cap G_2 : U \in \mathcal{F}\}$; any $x \notin G_2$ lies in
+$M^\circ \setminus O_2$, so any $R \in \mathcal{R}$ covering $x$ cannot lie in $O_2$
+and must therefore belong to $\mathcal{R}'$. Finally, $\mathcal{V}$ is locally
+finite: $\{U \cap G_2 : U \in \mathcal{F}\}$ is finite, every $x \in D$ has the open
+neighbourhood $G_1$ disjoint from every $R \in \mathcal{R}'$ (since
+$R \subseteq M^\circ \setminus \cl{G_1}$), and every $z \in M^\circ$ has an open
+neighbourhood in $M^\circ$ meeting only finitely many members of $\mathcal{R}$. Thus
+$X$ is paracompact (and hence countably metacompact).
+\end{proof}
+
+\section{Filippov's Blown-Up Disk under $\CH$}
+\label{sec:filippov-disk}
+\spacelabel{filippov-disk}
+
+While the compact Suslin interval of Section~\ref{sec:suslin-regime} is compact,
+perfectly normal ($\Tsix$), locally connected, and \emph{totally path-disconnected},
+our classification also contains the opposite compact non-metrizable $\Tsix$
+extreme: a compact, perfectly normal, \emph{arc-connected and locally
+arc-connected} non-metrizable space. Under $\CH$, V.~V.~Filippov~\cite{filippov-1969}
+(see also \cite[Article~b-11, p.~72]{encyclopedia-general-topology}) achieved this
+by blowing up every point of a planar Luzin set inside the closed unit disk into a
+circle of tangent directions.
+
+\begin{construction}[Filippov's Blown-Up Disk \cite{filippov-1969}]
+\label{con:filippov-disk}
+Assume $\CH$. Let $D = \{z \in \mathbb{C} : |z| < 1\}$ be the open unit disk,
+$\cl{D} = \{z \in \mathbb{C} : |z| \le 1\}$ the closed unit disk, and
+$S^1 = \{u \in \mathbb{C} : |u| = 1\}$ the unit circle. A subset $L \subseteq D$ is
+a \emph{Luzin set} if $L$ is uncountable and $L \cap M$ is countable for every
+meagre subset $M \subseteq D$. Under $\CH$, a Luzin set exists in $D$: since $D$ is
+second countable, there are at most $\cont = \aleph_1$ closed nowhere dense subsets
+of $D$; enumerating them as $(N_\alpha)_{\alpha < \omega_1}$ and recursively
+choosing distinct points $p_\alpha \in D \setminus \bigcup_{\beta \le \alpha} N_\beta$
+(possible at every countable stage $\alpha < \omega_1$ by the Baire category
+theorem in $D$) produces a Luzin set $L = \{p_\alpha : \alpha < \omega_1\} \subseteq D$.
+
+\emph{Filippov's blown-up disk} is the subspace
+\[
+  F(L) = \bigl\{(q, \omega) \in \cl{D} \times (S^1)^L :
+  (\forall p \in L)\; |q - p|\,\omega(p) = q - p\bigr\}
+  \subseteq \cl{D} \times (S^1)^L,
+\]
+with the product subspace topology and projection $\pi : F(L) \to \cl{D}$,
+$\pi(q, \omega) = q$.
+\end{construction}
+
+For $q \in \cl{D} \setminus L$, the defining equation uniquely fixes
+$\omega(p) = (q - p)/|q - p|$ for every $p \in L$, so $\pi^{-1}(\{q\})$ is a
+singleton. For $p \in L$, the equation fixes $\omega(p') = (p - p')/|p - p'|$ for
+all $p' \in L \setminus \{p\}$ while leaving $\omega(p) \in S^1$ unconstrained, so
+$\pi^{-1}(\{p\}) \cong S^1$. Thus a base for the topology of $F(L)$ consists of all
+preimages $\pi^{-1}(B(q, r) \cap \cl{D})$ ($q \in \cl{D} \setminus L$, $r > 0$)
+together with all \emph{open sector neighbourhoods}
+\[
+  U(p, A, r) = \{(q, \omega) \in F(L) : |q - p| < r \text{ and } \omega(p) \in A\}
+\]
+for $p \in L$, $A \subseteq S^1$ open, and $r > 0$.
+
+\begin{theorem}[Properties of Filippov's Blown-Up Disk \cite{filippov-1969}]
+\label{thm:filippov-disk}
+Under $\CH$, Filippov's blown-up disk $F(L)$ is compact, Hausdorff, perfectly
+normal ($\Tsix$), paracompact, countably metacompact, connected, path-connected,
+arc-connected, locally connected, locally path-connected, and locally
+arc-connected, yet not metrizable.
+\end{theorem}
+
+\begin{proof}
+\emph{Compactness and Hausdorffness.} By Tychonoff's theorem, $\cl{D} \times (S^1)^L$
+is compact Hausdorff. For each $p \in L$, the set
+$\{(q, \omega) : |q - p|\,\omega(p) = q - p\}$ is the equalizer of two continuous
+maps into $\mathbb{C}$, hence closed. As an intersection of closed sets, $F(L)$ is
+closed in $\cl{D} \times (S^1)^L$, hence compact Hausdorff (and paracompact and
+countably metacompact).
+
+\emph{Lifting straight line segments and path-connectedness.} Let $a, b \in \cl{D}$
+be distinct, and set $u = (b - a)/|b - a| \in S^1$. Because the straight segment
+$[a, b]$ is closed with empty interior in $\mathbb{C}$ and $L$ is a Luzin set, the
+parameter set $S = \{t \in (0, 1) : (1 - t) a + t b \in L\}$ is countable. Fix an
+injection $\operatorname{idx} : S \to \N$, assign weights
+$w(s) = 2^{-(\operatorname{idx}(s) + 1)}$ ($s \in S$), and set
+\[
+  h_-(t) = t + \sum_{s \in S,\, s < t} w(s), \qquad
+  h_+(t) = t + \sum_{s \in S,\, s \le t} w(s), \qquad M = h_+(1) \ge 1.
+\]
+For $x \in [0, M]$, put $\tau(x) = \sup\{t \in \I : h_-(t) \le x\}$. Then
+$\tau : [0, M] \to \I$ is continuous and surjective, satisfies $\tau(0) = 0$,
+$\tau(M) = 1$, and $0 < \tau(x) < 1$ for $0 < x < M$, and pauses at each $s \in S$
+precisely on $[h_-(s), h_+(s)]$. Define $\gamma : \I \to F(L)$ by $x(r) = M r$,
+$q(r) = (1 - \tau(x(r))) a + \tau(x(r)) b \in \cl{D}$, and for each $p \in L$:
+\begin{itemize}
+  \item $\omega_p(r) = u$ if $p = a$, and $\omega_p(r) = -u$ if $p = b$;
+  \item if $p = (1 - s) a + s b$ for $s \in S$,
+        \[
+          \omega_p(r) = (-u)\exp\!\Bigl(i \pi \min\!\bigl(1, \max\!\bigl(0,
+          (x(r) - h_-(s))/w(s)\bigr)\bigr)\Bigr),
+        \]
+        which stays at $-u$ before $h_-(s)$, sweeps smoothly through a semicircle
+        while $q(r) = p$ on $[h_-(s), h_+(s)]$, and equals $(-u)e^{i\pi} = u$
+        after $h_+(s)$;
+  \item otherwise $\omega_p(r) = (q(r) - p)/|q(r) - p|$.
+\end{itemize}
+Every coordinate of $\gamma$ is continuous and satisfies
+$|q(r) - p|\,\omega_p(r) = q(r) - p$, so $\gamma$ is a continuous path in $F(L)$
+from a point over $a$ (with direction $u$ if $a \in L$) to a point over $b$ (with
+direction $-u$ if $b \in L$), projecting into $(a, b)$ on $(0, 1)$.
+
+Since $1 \notin D \supseteq L$, joining the unique point $z_0 \in \pi^{-1}(\{1\})$
+to any $z \in F(L)$ by a lifted segment from $1$ to $\pi(z)$ (followed by an arc
+inside the fibre $\pi^{-1}(\{\pi(z)\}) \cong S^1$ if $\pi(z) \in L$) shows that
+$F(L)$ is path-connected and hence connected.
+
+\emph{Local path-connectedness.} Let $z \in F(L)$ and let $W \subseteq F(L)$ be an
+open neighbourhood of $z$.
+\begin{itemize}
+  \item If $\pi(z) \notin L$, pick $r > 0$ with
+        $V = \pi^{-1}(B(\pi(z), r) \cap \cl{D}) \subseteq W$. Because
+        $B(\pi(z), r) \cap \cl{D}$ is convex, any $w \in V$ joins to $z$ inside $V$
+        by the lifted straight segment from $\pi(z)$ to $\pi(w)$ followed by an arc
+        in $\pi^{-1}(\{\pi(w)\})$ if $\pi(w) \in L$.
+  \item If $\pi(z) = p \in L$ with direction $u_0 = \omega(p)$, choose an open arc
+        $A_0 = \{u_0 e^{it} : t \in (-\delta, \delta)\} \subseteq S^1$
+        ($0 < \delta \le \pi / 2$) and $r > 0$ such that
+        $V = U(p, A_0, r) \subseteq W$. Any $w \in V$ with $\pi(w) = p$ joins to
+        $z$ along $A_0$ inside $\pi^{-1}(\{p\})$. If $\pi(w) \ne p$, set
+        $v = (\pi(w) - p)/|\pi(w) - p| \in A_0$: move first inside
+        $\pi^{-1}(\{p\})$ along $A_0$ from $z$ to the point with direction $v$,
+        then follow the lifted straight segment from $p$ to $\pi(w)$ (whose points
+        all have radius $< r$ and direction $v \in A_0$ from $p$, staying inside
+        $V$), and finish inside $\pi^{-1}(\{\pi(w)\})$ if $\pi(w) \in L$.
+\end{itemize}
+Thus $F(L)$ is locally path-connected; being Hausdorff, connected, and locally
+path-connected, it is arc-connected, locally connected, and locally arc-connected.
+
+\emph{Perfect normality ($\Tsix$).} Since $F(L)$ is compact Hausdorff (hence
+regular), it suffices to show that $F(L)$ is hereditarily Lindel\"of, i.e.\ that
+every open cover $\mathcal{U}$ of an open subset $W \subseteq F(L)$ admits a
+countable subcover. Fix countable bases $\mathcal{B}_D$ for $\cl{D}$ and
+$\mathcal{B}_{S^1}$ (of nonempty open sets) for $S^1$. For each
+$B \in \mathcal{B}_D$ such that $\pi^{-1}(B)$ lies inside some $U_B \in \mathcal{U}$,
+select one such $U_B$; this countable family covers all $(q, \omega) \in W$ with
+$q \notin L$.
+
+Now fix $A \in \mathcal{B}_{S^1}$ and $k \in \N$, put $r = \frac{1}{k + 1}$, and
+let $M_{A, k}$ be the set of $p \in L$ for which $U(p, A, r)$ lies inside some
+chosen $U_{p, A, k} \in \mathcal{U}$. Let
+\[
+  S(p, A, r) = \Bigl\{q \in \mathbb{C} : 0 < |q - p| < r \text{ and }
+               \frac{q - p}{|q - p|} \in A\Bigr\}
+\]
+be the corresponding open Euclidean sector, and set
+$G_{A, k} = \bigcup_{p \in M_{A, k}} S(p, A, r)$. Because $\mathbb{C}$ is second
+countable (hence hereditarily Lindel\"of), choose a countable subset
+$C_{A, k} \subseteq M_{A, k}$ with
+$\bigcup_{p \in C_{A, k}} S(p, A, r) = G_{A, k}$. Observe that if
+$p' \in M_{A, k} \cap G_{A, k}$, then $p' \in S(p, A, r)$ for some
+$p \in C_{A, k}$, so every $(q, \omega) \in U(p', A, r)$ has either
+$q = p' \in S(p, A, r)$ or $q \in S(p', A, r) \subseteq G_{A, k}$; in either case
+$(q, \omega) \in U(p'', A, r)$ for some $p'' \in C_{A, k}$.
+
+Next, the remainder $E_{A, k} = M_{A, k} \setminus G_{A, k}$ is nowhere dense in
+$\mathbb{C}$: if $\cl{E_{A, k}}$ contained a nonempty open ball $B(c, \delta)$,
+picking $p \in E_{A, k} \cap B(c, \delta)$ would make the nonempty open set
+$S(p, A, r) \cap B(c, \delta) \subseteq G_{A, k}$ disjoint from $E_{A, k}$, a
+contradiction. Since $E_{A, k} \subseteq L$ is nowhere dense and $L$ is a Luzin
+set, $E_{A, k}$ is countable. Collecting the sets $U_B$ together with $U_{p, A, k}$
+for all $(A, k) \in \mathcal{B}_{S^1} \times \N$ and $p \in C_{A, k} \cup E_{A, k}$
+yields a countable subcover of $\mathcal{U}$. Hence $F(L)$ is hereditarily
+Lindel\"of and therefore $\Tsix$.
+
+\emph{Non-metrizability.} For each $p \in L$, let $x_p \in F(L)$ be the unique point
+with $\pi(x_p) = p$ and $\omega(p) = 1$, and consider the open neighbourhood
+\[
+  W_p = \{(q, \omega) \in F(L) : \operatorname{Re}(\omega(p)) > 0\}
+\]
+of $x_p$. Given any base $\mathcal{B}$ for $F(L)$, choose $B_p \in \mathcal{B}$
+with $x_p \in B_p \subseteq W_p$. If $B_{p_1} = B_{p_2}$ for distinct
+$p_1, p_2 \in L$, then $x_{p_1} \in W_{p_2}$ gives
+$\operatorname{Re}((p_1 - p_2)/|p_1 - p_2|) > 0$, i.e.\
+$\operatorname{Re}(p_1) > \operatorname{Re}(p_2)$, while $x_{p_2} \in W_{p_1}$
+gives the opposite inequality. Thus $p \mapsto B_p$ is injective on the uncountable
+set $L$, so $F(L)$ is not second countable. Since every compact metrizable space is
+second countable, $F(L)$ is not metrizable.
+\end{proof}
+
+Filippov's disk $F(L)$ realises $2$ $\CH$ combinations: $F(L)$ itself in Regime~R5,
+and the disconnected sum $F(L) \oplus \I$ in Regime~R7.
+
+\section{A Completely Metrizable Dispersion-Free Biconnected Space under $\CH$}
+\label{sec:complete-metric-biconnected}
+\spacelabel{complete-metric-biconnected-space}
+
+Recall from Theorem~\ref{thm:miller-biconnected} that Miller's planar biconnected
+set $M$ is metrizable and dispersion-free, yet fails to be completely metrizable
+(via a Baire-section obstruction on the vertical Cantor strip). In fact, of the
+$39$ realisable non-discrete metrizable combinations in Regime~R1, $37$ are
+witnessed in $\ZFC$, one is Miller's set $M$ under $\CH$, and the final combination
+asks for a \emph{completely metrizable} biconnected space with \emph{no dispersion
+point} (cf.\ Lipham's open question in the separable/Polish case~\cite[\S7, Question~1]{lipham-2018}).
+We now present a non-separable $\CH$ construction that realises this final
+metrizable profile: a complete metric space $X$ whose complement after deleting any
+finite set remains connected, yet in which no two disjoint nondegenerate connected
+subsets can exist.
+
+The construction proceeds in two clean stages: first, an enhanced Miller-type planar
+carrier $M$ embedding compact Cantor witnesses for every non-constant two-colouring
+of its countable dense core; second, an uncountable metric amalgam of totally
+disconnected Polish strip pieces (adapting the strip construction of Dijkstra and
+Lipham~\cite[\S5.1]{dijkstra-lipham-2021}) glued along that countable core at unit
+discrete distance.
+
+\begin{construction}[Completely Metrizable Dispersion-Free Biconnected Space under $\CH$]
+\label{con:complete-metric-biconnected}
+Assume $\CH$.
+
+\emph{Stage~1: The enhanced planar carrier $M$.}
+Let $K \subseteq \R^2$ be the bucket-handle continuum of
+Construction~\ref{con:miller-biconnected}, and fix a countable dense subset
+$D \subseteq K$ whose points lie in pairwise distinct composants of $K$. Under
+$\CH$, enumerate all good planar separators $(B_\alpha)_{\alpha < \omega_1}$
+disjoint from $D$, all good traces $(\delta_\alpha)_{\alpha < \omega_1}$ in $D$,
+and all pairs $(P_\alpha, \chi_\alpha)_{\alpha < \omega_1}$ consisting of a finite
+subset $P_\alpha \subseteq D$ and a non-constant colouring
+$\chi_\alpha : D \to \{0, 1\}$ that takes both values on $D \setminus P_\alpha$.
+
+By transfinite recursion on $\alpha < \omega_1$, build a point
+$p_\alpha \in B_\alpha \cap K$, a separating local curve $J_\alpha$ for
+$\delta_\alpha$, and a Cantor set $C_\alpha \subseteq K$ such that:
+\begin{enumerate}
+  \item $D \cap C_\alpha$ is dense in $C_\alpha$, disjoint from $P_\alpha$, and
+        contains two disjoint sequences converging to a common limit point in
+        $C_\alpha \setminus D$ on which $\chi_\alpha$ takes the opposite values $0$
+        and $1$;
+  \item each $C_\alpha$ is \emph{composant-independent} (distinct points of
+        $C_\alpha$ lie in pairwise distinct composants of $K$), and its composant
+        saturation $\bigcup_{q \in C_\alpha} \kappa(q)$ is meagre and $F_\sigma$ in
+        $K$;
+  \item at stage $\alpha$, the new point $p_\alpha$ and the new Cantor remainder
+        $C_\alpha \setminus D$ avoid all earlier local curves $J_\beta$ and all
+        composants of earlier points $p_\beta$ and earlier Cantor sets $C_\beta$
+        ($\beta < \alpha$), while $J_\alpha$ avoids $\{p_\beta : \beta \le \alpha\}$,
+        all sets $C_\beta \setminus D$ ($\beta \le \alpha$), and
+        $D \setminus \delta_\alpha$.
+\end{enumerate}
+Each Cantor extension $C_\alpha$ is produced by a Cantor fusion scheme inside $K$
+avoiding the countably many forbidden meagre $F_\sigma$ sets (earlier curves and
+earlier composant saturations), and compact graph avoidance lets $J_\alpha$ steer
+clear of the countably many compact sets $C_\beta \setminus D$ ($\beta \le \alpha$).
+Set
+\[
+  M = D \cup \bigcup_{\alpha < \omega_1} \bigl(\{p_\alpha\} \cup C_\alpha\bigr),
+\]
+equipped with the bounded metric $d_M(x, y) = \min(1, \|x - y\|)$. Because the
+points of $D$ lie in pairwise distinct composants and the new sets $\{p_\alpha\}$
+and $C_\alpha \setminus D$ ($\alpha < \omega_1$) are placed in pairwise disjoint
+composants across all stages, every composant of $K$ meets $M$ in a finite (in
+particular, countable) set. Consequently, every nondegenerate connected subset of
+$M$ is dense in $K$. By the same local-curve argument as in
+Theorem~\ref{thm:miller-biconnected}, any two nondegenerate connected subsets $S, T$
+of $M$ intersect in a point of the countable core $D$: indeed, if
+$S \cap T \cap D = \emptyset$, setting $D_1 = S \cap D$ and $D_2 = D \setminus D_1$
+produces a good trace $\delta_\alpha$ whose separating curve trace
+$M \cap J_\alpha \subseteq \delta_\alpha$ misses one of $S$ or $T$, contradicting
+wide connectedness.
+
+\emph{Stage~2: Thinned Polish pieces and the shortest-path metric amalgam.}
+We next construct a totally disconnected Polish seed $S$ whose clopen partitions
+obstruct a prescribed two-colouring on a closed discrete set of \emph{ports}.
+Enumerate distinct Cantor coordinates $(b_j)_{j \in \N}$ in $\Cset$ having a dense
+subsequence assigned to every rational height $q_m \in \Q$, set
+$w_j = 2^{-j} / 64$, define the continuous strictly increasing tilt function
+\[
+  g(c) = \sum_{j = 0}^{\infty} w_j \Bigl(\sqrt{\max(c - b_j, 0)}
+         - \sqrt{\max(b_j - c, 0)}\Bigr) \qquad (c \in \Cset),
+\]
+and apply the completed height transformation
+\[
+  F(c, t) = t + \sum_{j = 0}^{\infty} w_j \frac{t - z_{j, 2}}{|c - b_j| + |t - z_{j, 2}|},
+  \qquad z_j = \bigl(b_j,\, q_{m(j)} + g(b_j)\bigr),
+\]
+whose singular $j$-th summand jumps from $-w_j$ to $+w_j$ across the centre $z_j$.
+Restricting the completion to the graphs $t = q_m + g(c)$ produces pairwise
+disjoint compact rows with dense vertical union and oriented jump limits at every
+centre. Thinning along a dense $G_\delta$ (residual) set removes all nondegenerate
+connected subsets while preserving Baire/Polish completeness, yielding a
+completely metrizable, totally disconnected Polish seed $S$ equipped with a
+countable closed discrete set of \emph{ports} and a continuous projection onto
+$\Cset$ mapping the ports injectively onto a dense subset of $\Cset$ with singleton
+fibres over the port images, satisfying two key properties:
+\begin{itemize}
+  \item \emph{(Port detection.)} After deleting any finite subset of non-port
+        points from $S$, every clopen subset of the punctured seed is determined by
+        its trace on the surviving ports (in particular, if a clopen subset is
+        constant on all ports, it is either empty or the whole punctured seed).
+  \item \emph{(Colouring obstruction.)} For every Cantor set $C_\alpha$ and
+        non-constant two-colouring $\chi_\alpha$ on $D \cap C_\alpha$ witnessing a
+        two-colour limit point in $C_\alpha \setminus D$, there exists a Cantor
+        homeomorphism parametrising $S$ over $C_\alpha$ (identifying the ports with
+        $D \cap C_\alpha$) such that no clopen partition of $S$ agrees with
+        $\chi_\alpha$ on the ports.
+\end{itemize}
+
+For each stage witness $(C_\alpha, P_\alpha, \chi_\alpha)$ ($\alpha < \omega_1$),
+fix such an obstructing parametrisation $Q_\alpha$ of $S$ over $C_\alpha$, and
+replicate every $Q_\alpha$ across continuum-many copies indexed by $\R$, forming an
+uncountable index set $I = \omega_1 \times \R$. On each piece $Y_i$ ($i \in I$),
+combine a continuous real function separating its closed discrete ports by at least
+$1$ with a compatible complete metric and the carrier metric $d_M$, truncate at $1$
+so that distinct ports lie at distance exactly $1$, and adjoin all remaining points
+of $D$ as isolated points at distance $1$ from everything else. Thus every piece
+$Y_i$ is a complete metric space containing the countable unit-discrete core
+$(D, \rho)$ ($\rho(u, v) = 1$ for $u \ne v$) isometrically as a closed subset, and
+admits a $1$-Lipschitz projection $\pi_i : Y_i \to M$ extending the inclusion
+$D \hookrightarrow M$ with singleton fibres over $D$.
+
+The \emph{complete metric dispersion-free biconnected space} $X$ is the metric
+amalgam of $(Y_i)_{i \in I}$ along the common isometric core $D$: form the quotient
+of $\bigsqcup_{i \in I} Y_i$ identifying all copies of each $d \in D$, endowed with
+the shortest-path metric $d$ agreeing with $d_{Y_i}$ inside each piece $Y_i$ and
+given for $x \in Y_i$, $y \in Y_j$ ($i \ne j$) by
+\[
+  d(x, y) = \inf_{u, v \in D} \bigl(d_{Y_i}(x, u) + \rho(u, v) + d_{Y_j}(v, y)\bigr).
+\]
+\end{construction}
+
+\begin{theorem}[Properties of the Complete Metric Amalgam]
+\label{thm:complete-metric-biconnected}
+Under $\CH$, the metric amalgam $(X, d)$ of
+Construction~\ref{con:complete-metric-biconnected} is completely metrizable (hence
+metrizable, $\Tsix$, paracompact, and countably metacompact), biconnected, totally
+path-disconnected, and non-separable, and has no dispersion point; indeed,
+$X \setminus E$ is connected for every finite subset $E \subseteq X$.
+\end{theorem}
+
+\begin{proof}
+\emph{Completeness of $(X, d)$.} Let $(x_n)_{n \in \N}$ be a Cauchy sequence in
+$(X, d)$, and let $r_n = d(x_n, D)$ be its distance to the closed core $D$. Since
+$x \mapsto d(x, D)$ is $1$-Lipschitz, $(r_n)$ converges to some $r \ge 0$.
+\begin{itemize}
+  \item If $r = 0$, choose $N$ such that $d(x_n, x_m) < \frac{1}{4}$ and
+        $r_n < \frac{1}{4}$ for all $n, m \ge N$. For each $n \ge N$, pick
+        $u_n \in D$ with $d(x_n, u_n) < \frac{1}{4}$. Then for all $n, m \ge N$,
+        \[
+          \rho(u_n, u_m) = d(u_n, u_m) \le d(u_n, x_n) + d(x_n, x_m) + d(x_m, u_m)
+          < \frac{3}{4} < 1,
+        \]
+        forcing $u_n = u_N$ for all $n \ge N$. Hence
+        $d(x_n, u_N) = r_n \to 0$, so $x_n \to u_N \in D$.
+  \item If $r > 0$, choose $N$ such that $r_n > \frac{r}{2}$ and
+        $d(x_n, x_m) < \frac{r}{2}$ for all $n, m \ge N$. Any path joining points
+        in two distinct pieces must pass through $D$ and thus has length at least
+        $r_n + r_m > r > d(x_n, x_m)$. Consequently all $x_n$ ($n \ge N$) lie in a
+        single piece $Y_{i_0}$, where $d$ coincides with the complete metric
+        $d_{Y_{i_0}}$; hence $(x_n)$ converges in $Y_{i_0} \subseteq X$.
+\end{itemize}
+Thus $(X, d)$ is a complete metric space.
+
+\emph{Finite-deletion connectedness and absence of dispersion points.} Let
+$E \subseteq X$ be finite, and suppose $H \subseteq X \setminus E$ is clopen and
+neither empty nor all of $X \setminus E$. Because each punctured piece
+$Y_i \setminus E$ detects clopen colours on its surviving ports in $D \setminus E$,
+$H$ cannot be constant on $D \setminus E$. Let $\chi : D \to \{0, 1\}$ extend the
+characteristic function of $H \cap (D \setminus E)$ and put $P = E \cap D$. By
+construction of $M$ and $I$, there exist uncountably many (in particular,
+infinitely many) indices $i \in I$ for which $Y_i$ is parametrised over a Cantor
+witness for $(P, \chi)$ whose ports avoid $P$ and obstruct $\chi$. Since $E$ is
+finite, at least one such piece $Y_{i_0}$ is completely disjoint from
+$E \setminus D$, hence misses $E$ on its non-port bulk and avoids $P$ on its ports.
+Restricting $H$ to $Y_{i_0}$ then produces a clopen partition of $Y_{i_0}$ agreeing
+with $\chi$ on its ports, contradicting the obstructing parametrisation. Thus
+$X \setminus E$ is connected for every finite $E \subseteq X$. Taking $E = \emptyset$
+gives connectedness of $X$; taking $E = \{p\}$ leaves an infinite connected space
+$X \setminus \{p\}$, so $X$ has no dispersion point.
+
+\emph{Biconnectedness.} Because the $1$-Lipschitz maps $\pi_i : Y_i \to M$ agree on
+$D$, they assemble into a continuous map $\pi : X \to M$ with $\pi^{-1}(\{d\}) =
+\{d\}$ for every $d \in D$. For $z \in M \setminus D$, the fibre $\pi^{-1}(\{z\})$
+avoids the closed core $D$ and therefore decomposes as the topological disjoint
+union of its intersections with the pairwise disjoint open bulk pieces
+$Y_i \setminus D$; since every $Y_i$ is totally disconnected, every fibre of $\pi$
+is totally disconnected. Now let $A, B \subseteq X$ be two nondegenerate connected
+subsets. Neither can lie inside a single fibre of $\pi$, so $\pi(A)$ and $\pi(B)$
+are nondegenerate connected subsets of $M$. By Stage~1, $\pi(A)$ and $\pi(B)$
+intersect at some core point $d \in D$; because $\pi^{-1}(\{d\}) = \{d\}$, we
+conclude $d \in A \cap B$. Thus $X$ is biconnected (and hence totally
+path-disconnected, not locally connected, and not strongly connected).
+
+\emph{Non-separability.} Because $D$ is closed and moving between distinct pieces
+passes through $D$, the nonempty bulk sets $\{Y_i \setminus D : i \in I\}$ form an
+uncountable family of pairwise disjoint nonempty open subsets of $X$, preventing $X$
+from being separable.
+\end{proof}
+
+In view of Lipham's open problem for \emph{Polish} (separable completely metrizable)
+biconnected spaces (Open Question~\ref{oq:polish-biconnected}), one might naturally
+ask whether a suitable separable connected subspace of $(X, d)$ yields a Polish
+dispersion-free biconnected space. The next result reveals a sharp structural
+obstruction: $(X, d)$ itself admits a countable dispersion set (matching the
+necessary condition proved for all Polish biconnected spaces in
+Theorem~\ref{thm:polish-countable-dispersion-set}), yet \emph{no} separable subspace
+of $(X, d)$ contains a nondegenerate connected subset at all.
+
+\begin{proposition}[Countable Dispersion Set and Separable-Subspace Obstruction]
+\label{prop:complete-metric-separable-obstruction}
+In the completely metrizable dispersion-free biconnected amalgam $(X, d)$ of
+Construction~\ref{con:complete-metric-biconnected}:
+\begin{enumerate}
+  \item The countable gluing core $D \subseteq X$ is a \emph{countable dispersion
+        set}: its complement $X \setminus D$ is totally disconnected.
+  \item Every separable subspace $A \subseteq X$ is totally disconnected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~(1).} The complement $X \setminus D = \bigsqcup_{i \in I} (Y_i \setminus D)$
+is the topological disjoint union of the open bulk interiors $Y_i \setminus D$. Any
+connected subset of $X \setminus D$ must lie inside a single piece $Y_i \setminus D$,
+and since each $Y_i$ is totally disconnected, it has at most one point.
+
+\emph{Part~(2).} Let $A \subseteq X$ be separable. Because the open bulk interiors
+$\{Y_i \setminus D : i \in I\}$ are pairwise disjoint, $A$ meets at most countably
+many of them, say for $i \in I_0$ with $I_0 \subseteq I$ countable. Each piece $Y_i$
+projects under $\pi : X \to M$ into $D \cup C_{\alpha(i)}$, so $\pi(A)$ lies inside
+the $\sigma$-compact subspace
+\[
+  H = D \cup \bigcup_{i \in I_0} C_{\alpha(i)} \subseteq M
+\]
+of the metrizable biconnected carrier $M$.
+
+We claim that every $\sigma$-compact normal Hausdorff biconnected space $E$ has at
+most one point. Write $E = \bigcup_{n \in \N} K_n$ with each $K_n$ compact. For
+every connected subset $C \subseteq K_n$, its closure $\cl{C}^{K_n}$ inside $K_n$ is
+compact, Hausdorff (hence normal), connected, and therefore biconnected (every
+connected subspace of a biconnected space is biconnected), so $\cl{C}^{K_n}$---and
+hence $C$---has at most one point
+(Theorem~\ref{thm:compact-normal-biconnected-implies-strongly-connected});
+thus each $K_n$ is compact Hausdorff and totally disconnected, hence
+zero-dimensional. If $E$ contained two distinct points $x \ne y$, we could
+recursively build open sets $U_0 \subseteq U_1 \subseteq \dots$ and
+$V_0 \subseteq V_1 \subseteq \dots$ in $E$ with $x \in U_0$, $y \in V_0$,
+$\cl{U_n} \cap \cl{V_n} = \emptyset$, and $K_n \subseteq U_{n+1} \cup V_{n+1}$: at
+step $n$, the disjoint closed subsets $K_n \cap \cl{U_n}$ and $K_n \cap \cl{V_n}$ of
+the compact zero-dimensional space $K_n$ are separated by a clopen partition
+$K_n = P_n \sqcup Q_n$ of $K_n$, and normality of $E$ separates the disjoint closed
+sets $\cl{U_n} \cup P_n$ and $\cl{V_n} \cup Q_n$ by open sets $U_{n+1}, V_{n+1}$
+with disjoint closures. Then $\bigcup_n U_n$ and $\bigcup_n V_n$ would partition $E$
+into two disjoint nonempty open sets, contradicting connectedness of $E$.
+
+Now let $B \subseteq A$ be connected. Then $\pi(B) \subseteq H$ is connected, so its
+connected component $E$ in $H$ is closed in the $\sigma$-compact space $H$ and is
+therefore a $\sigma$-compact, metrizable (hence normal Hausdorff), biconnected
+subspace of $M$. By the claim above, $E$---and hence $\pi(B)$---has at most one
+point. Thus $B$ lies in a single fibre of $\pi$. Because every fibre of $\pi$ is
+totally disconnected (Theorem~\ref{thm:complete-metric-biconnected}), $B$ has at
+most one point. Therefore $A$ is totally disconnected.
+\end{proof}
+
+\section{Open Questions on the Frontier of $\ZFC$}
+\label{sec:open-questions}
+
+Our global classification of the thirty study properties leaves \emph{zero}
+combinations unresolved: every one of the $1{,}073{,}741{,}824$ truth assignments
+is either ruled out by one of the $104$ $\ZFC$ exclusion theorems (Part~\ref{part:obstructions}),
+witnessed unconditionally in $\ZFC$ ($1{,}448$ combinations, Part~\ref{part:zfc}), or witnessed
+under one of the two consistent extensions $\CH$ or $\ST$ ($19$ combinations,
+Part~\ref{part:beyond-zfc}), with \emph{zero} combinations unresolved.
+Table~\ref{tab:conditional-frontier} organises those $19$ conditional-only
+combinations by macro-regime and axiom; Regimes~R0, R2, R3, and~R4 are $100\%$
+unconditional in $\ZFC$.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of the $19$ conditional-only combinations by macro-regime and axiom (Regimes~R0, R2, R3, and~R4 are $100\%$ $\ZFC$).}
+\label{tab:conditional-frontier}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Macro-Regime & $\ST$ & $\CH$ & Total \\
+\midrule
+R1. Non-Discrete Metrizable & $0$ & $2$ & $2$ \\
+R5. General Connected (Non-Metr., Non-Bic., Non-SC) & $6$ & $1$ & $7$ \\
+R6. Non-Metrizable Disconnected Totally Disconnected & $0$ & $6$ & $6$ \\
+R7. Disconnected Non-Totally-Disconnected & $3$ & $1$ & $4$ \\
+\midrule
+\textbf{Total} & \textbf{9} & \textbf{10} & \textbf{19} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crucially, having a conditional witness under $\CH$ or $\ST$ does \emph{not} mean
+that the corresponding thirty-property combination is proved to be independent of
+$\ZFC$. Proving independence requires \emph{two} consistency results: one model of
+$\ZFC$ containing a witness (which Part~\ref{part:beyond-zfc} supplies) and a second model of $\ZFC$
+(typically under forcing axioms such as Martin's axiom $\mathsf{MA} + \neg\CH$ or
+the proper forcing axiom $\mathsf{PFA}$) in which \emph{no} topological space
+satisfies the combination. Distinguishing genuine independence from mere reliance on
+a convenient set-theoretic construction is one of the deepest themes of
+set-theoretic topology~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,nyikos-antidiamond-draft}.
+
+These $19$ conditional-only combinations cluster into three sharp mathematical
+frontiers inside our thirty-property grid, together with one structural frontier
+immediately beyond it. None of these problems is new to this monograph; each reflects
+a well-known question from the general-topology literature.
+
+\begin{openproblem}[Completely and Perfectly Normal Scattered Non-Zero-Dimensional Spaces: $6$ $\CH$ Combinations]
+\label{oq:scattered-zd}
+Does there exist in $\ZFC$ a completely normal ($\Tfive$) or perfectly normal
+($\Tsix$) Hausdorff scattered space that is not zero-dimensional (or not totally
+separated)?
+\end{openproblem}
+
+In $\ZFC$, Solomon's space~\cite{solomon-1976-scattered} achieves
+$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ (answering
+Semadeni~\cite{semadeni-1959}), and the stationary-graph quotients of Chapter~\ref{ch:ordinals-classic}
+now achieve \emph{normal} ($\Tfour$) Hausdorff scattered spaces failing $\mathrm{ZD}$
+and $\mathrm{TS}$ unconditionally in $\ZFC$, while Telg\'arsky's
+theorem~\cite{telgarsky-1968} forces every paracompact Hausdorff scattered space to
+be zero-dimensional. Under $\CH$, the Juh\'asz--Kunen--Rudin scattered-plane line
+quotients of Section~\ref{sec:ch-scattered-plane} (together with their disjoint sums
+with $\omega_1$ and Balogh's Dowker space) realise all $6$ remaining $\Tfive$ and
+$\Tsix$ scattered non-ZD and non-TS profiles in Regime~R6. Whether $\ZFC$ alone
+suffices to build a completely normal (let alone perfectly normal) Hausdorff
+scattered space that fails zero-dimensionality or total separatedness remains open.
+
+\begin{openproblem}[Eleven compact perfectly normal profiles]
+\label{oq:compact-t6-connected}
+Which of the nine profiles witnessed using the compact Suslin interval and the
+two profiles witnessed using Filippov's disk also have witnesses in $\ZFC$?
+\end{openproblem}
+
+All eleven profiles are compact, locally connected, perfectly normal and nonmetrizable. The six connected
+Suslin profiles and three disconnected ones are listed after
+Proposition~\ref{prop:suslin-cantor-cone}. The two Filippov profiles are
+in Regimes~R5 and~R7. A related compact, perfectly normal profile, connected
+and totally path-disconnected but not locally connected, has the unconditional
+pseudo-arc bouquet witness on p.~\pageref{sp:split-interval-pseudo-arc}.
+The independence of the existence of a Suslin line does not decide the
+profiles of its constructions: linear orderability and the countable chain
+condition are absent from the thirty properties.
+
+\begin{openproblem}[Two metrizable dispersion-free biconnected profiles under $\CH$]
+\label{oq:dispersion-free-biconnected}
+Does there exist in $\ZFC$ a metrizable biconnected space with no dispersion
+point? Can such a space be completely metrizable?
+\end{openproblem}
+
+Miller's biconnected set~\cite{miller-1932,rudin-1958-biconnected} and the space
+of Section~\ref{sec:complete-metric-biconnected} provide the two witnesses
+under $\CH$. Chapter~\ref{ch:dispersion-free-biconnected} settles all forty nonmetrizable Regime~R3 profiles
+in $\ZFC$, including the paracompact non-Hausdorff example.
+
+\begin{openproblem}[Polish Dispersion-Free Biconnected Spaces --- Beyond the Thirty-Property Grid]
+\label{oq:polish-biconnected}
+Can the non-separable completely metrizable dispersion-free biconnected space of
+Section~\ref{sec:complete-metric-biconnected} be constructed in $\ZFC$?
+Independently of $\CH$, does there exist a \emph{separable} completely metrizable
+(i.e.\ Polish) biconnected space with no dispersion point
+(Lipham~\cite[\S7, Question~1]{lipham-2018})?
+\end{openproblem}
+
+Because separability is not among our thirty study properties,
+Construction~\ref{con:complete-metric-biconnected} settles the thirty-property
+combination $\mathrm{CMet} \wedge \mathrm{Bic} \wedge \neg\mathrm{DP}$ under $\CH$
+via a \emph{non-separable} metric amalgam. For \emph{Polish} spaces, however,
+biconnectedness imposes a remarkably tight structural constraint: even if a
+dispersion \emph{point} is not yet forced, a \emph{countable dispersion set} always
+exists in $\ZFC$.
+
+\begin{theorem}[Countable Dispersion Set Theorem for Polish Biconnected Spaces]
+\label{thm:polish-countable-dispersion-set}
+Every separable completely metrizable (Polish) biconnected space $X$ contains a
+countable subset $A \subseteq X$ whose complement $X \setminus A$ is totally
+disconnected.
+\end{theorem}
+
+\begin{proof}
+\emph{Step~1: Every nondegenerate Polish biconnected space has a countable closed
+separator.} Suppose for contradiction that $Y$ is a nondegenerate Polish biconnected
+space every closed separator of which is uncountable. Because every uncountable
+closed subset of a Polish space has cardinality $\cont$ (the perfect set theorem)
+and a second-countable space has at most $\cont$ closed subsets (while a
+nondegenerate connected metric space admits $\cont$-many closed separators via
+concentric spheres), we may enumerate
+all closed separators of $Y$ as $(F_\alpha)_{\alpha < \cont}$ (with repetition if
+necessary). By transfinite recursion on $\alpha < \cont$, pick two
+distinct fresh points $a_\alpha, b_\alpha \in F_\alpha \setminus
+\{a_\beta, b_\beta : \beta < \alpha\}$ (possible since
+$\card{\{a_\beta, b_\beta : \beta < \alpha\}} < \cont = \card{F_\alpha}$). Setting
+$A = \{a_\alpha : \alpha < \cont\}$ and $B = \{b_\alpha : \alpha < \cont\}$ yields
+two disjoint nondegenerate subsets of $Y$ that both meet every closed separator of
+$Y$. Each of $A$ and $B$ is connected: if $A = A_1 \cup A_2$ were a separation into
+nonempty separated subsets, then by complete normality of the metrizable space $Y$
+there would exist disjoint open sets $U, V \subseteq Y$ with $A_1 \subseteq U$ and
+$A_2 \subseteq V$, making $Y \setminus (U \cup V)$ a closed separator of $Y$
+disjoint from $A$, a contradiction. Thus $A$ and $B$ are disjoint nondegenerate
+connected subsets of $Y$, contradicting biconnectedness.
+
+\emph{Step~2: Minimal closure over countable deletions.} Suppose for contradiction
+that no countable subset of $X$ has totally disconnected complement. For every
+countable subset $A \subseteq X$, $X \setminus A$ has a nondegenerate connected
+component $C_A$; moreover, $C_A$ is \emph{unique} because any two nondegenerate
+connected subsets of the biconnected space $X$ must intersect. Since $A$ is
+countable and $X$ is $\Tone$, $X \setminus A$ is a $G_\delta$ subset of the Polish
+space $X$, hence Polish, and the component $C_A$ is closed in $X \setminus A$, hence
+Polish (and biconnected). Put $K_A = \cl{C_A}^X$. Whenever $A \subseteq B$ are
+countable, $C_B \subseteq X \setminus B \subseteq X \setminus A$ is connected and
+nondegenerate, forcing $C_B \subseteq C_A$ and hence $K_B \subseteq K_A$.
+
+Because $X$ is second countable (hence hereditarily Lindel\"of), the open cover
+$\{X \setminus K_A : A \subseteq X \text{ countable}\}$ of
+$X \setminus \bigcap_A K_A$ has a countable subcover indexed by a countable family
+$\mathcal{J}$ of countable subsets of $X$. Set $A_* = \bigcup_{A \in \mathcal{J}} A$,
+which is countable. By monotonicity, $K_{A_*} \subseteq K_A$ for every
+$A \in \mathcal{J}$, whence
+\[
+  K_{A_*} = \bigcap_{A \subseteq X \text{ countable}} K_A
+\]
+is the least member of the family $\{K_A\}$.
+
+\emph{Step~3: Contradiction via Step~1.} Applying Step~1 to the nondegenerate Polish
+biconnected space $C_{A_*}$ produces a countable closed separator
+$S \subseteq C_{A_*}$, so $C_{A_*} \setminus S = U \sqcup V$ for disjoint nonempty
+relatively open subsets $U, V$ of $C_{A_*}$. Put $B = A_* \cup S$ (countable). Since
+$C_B$ is a connected subset of $C_{A_*} \setminus S$, it lies entirely in one side,
+say $C_B \subseteq U$. The other side $V$ is nonempty and relatively open in
+$C_{A_*}$, so there exists an open set $W \subseteq X$ with $W \cap C_{A_*} \ne \emptyset$
+and $W \cap C_B = \emptyset$. Then $W \cap K_B = \emptyset$, contradicting
+$C_{A_*} \subseteq K_{A_*} \subseteq K_B$.
+\end{proof}
+
+Notice the striking contrast with our non-separable completely metrizable space
+$(X, d)$ of Section~\ref{sec:complete-metric-biconnected}: $(X, d)$ likewise admits
+a countable dispersion set (its gluing core $D$,
+Proposition~\ref{prop:complete-metric-separable-obstruction}(1)), yet every
+separable subspace of $(X, d)$ is totally disconnected
+(Proposition~\ref{prop:complete-metric-separable-obstruction}(2)), blocking any
+direct extraction of a Polish dispersion-free biconnected counterexample. Thus
+Lipham's Polish question~\cite[\S7, Question~1]{lipham-2018} stands as a compelling
+boundary just beyond the thirty-property grid.
+
+\begin{remark}[A Complete Map, Not a Closed Subject]
+Taken together, Parts~\ref{part:foundations}--\ref{part:beyond-zfc} achieve a complete logical classification of thirty
+core properties of general topology: $104$ irredundant theorems restrict every
+space to $1{,}467$ candidate profiles, of which $1{,}448$ are realised
+unconditionally in $\ZFC$ and $19$ under $\CH$ ($10$) or $\ST$ ($9$). Yet as Open
+Questions~\ref{oq:scattered-zd}--\ref{oq:polish-biconnected} make plain, the
+boundary between the $1{,}448$ unconditional rows and the $19$ conditional rows is
+not an artefact of our bookkeeping---it traces out the genuine, living frontier of
+set-theoretic topology.
+\end{remark}

@@ -58,8 +58,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   module of the library, but not under `lake env lean File.lean`, which ignores the lakefile's
   options. The environment linters (`docBlame` for missing docstrings, `simpNF`, ...) are not run
   by `lake build`; run them with `lake lint` (Batteries' `runLinter`, set as the lint driver).
-  Before calling the library warning-free, rebuild it from scratch (`rm -rf .lake/build`, which
-  leaves Mathlib's cache in `.lake/packages/` alone) and run `lake lint`.
+  Check with `lake build --wfail` (an incremental build replays stored warnings, so it fails on
+  old warnings too) and `lake lint`. Rebuild from scratch (`rm -rf .lake/build`, which leaves
+  Mathlib's cache in `.lake/packages/` alone) after changing the toolchain, manifest or lakefile;
+  see `docs/agents/lean.md`.
 
 ## The main result
 
@@ -230,7 +232,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   order), base rows and top space against the content, and that `SliceData.solve` returns
   exactly the Python `decide` result on every row. For a study with open rows it checks the
   module's `openRows` against the content's and compares `SliceData.solveExcept` with Python on
-  every row through a compact table of outcome codes (by `decide +kernel`). If the slice's `lean` field names correctness and completeness theorems, it imports
+  every row through a compact table of outcome codes (by `decide +kernel`, after
+  `SliceData.map_code_solveExcept_all` rewrites the rows to numbers). If the slice's `lean` field names correctness and completeness theorems, it imports
   their module and checks their statements and axioms; likewise the `count` theorem (the number
   of realised rows), and each entry of the slice's `conditional` list (completeness and the count
   with the recorded axioms' statements as hypotheses). It imports every module under
@@ -238,6 +241,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
 - `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
   candidate rows under arbitrary signed clauses, without enumerating every full assignment.
+  `Certificate.checkMask` (sound by `Certificate.coversMask`) keeps the partial assignment as two
+  bit masks, which the kernel checks far faster than the list-based `Certificate.check`; the
+  generated study cover uses it.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
@@ -255,7 +261,16 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   properties conjunctive for it and admissible base spaces), in particular for products of
   nonempty spaces and product-conjunctive properties (`SpaceProperty.ProdConjunctive`,
   `solve_correct_prod`, `exists_realises_iff_consistent_prod`). `realises_of_determines`
-  completes a space's row from a few of its values.
+  completes a space's row from a few of its values; its side condition `SliceData.Determines`
+  is decided by `decide +kernel` through `determinesB`. The boolean checks behind `Covers`,
+  `Determines` and (in `Slices/Open.lean`) `CoversExcept` and `ConsistentExtensions` read the
+  row `Row.ofNat n s` off the binary digits of `s` and hold a set of rows as a number of `2 ^ n`
+  bits (`Row.bitsTrue`, `Clause.bits`, `SliceData.consistentBits`: every consistent row at
+  once, in a few bitwise operations); witness expressions are checked on the numbers of the base
+  rows (`SliceData.witnessCoversNat`). Counts of consistent rows are rewritten to
+  `countBelowNat` over the same numbers (`SliceData.length_filter_consistent`), and the per-row
+  table checks of `SliceCheck.lean` to numbers through `Row.all_eq_map_ofNat`. The kernel
+  evaluates all of these in well under a second each.
 - `TopologyByExample/Slices/S1.lean`: the slice S1. `S1.valid`, `S1.sumConjunctive`,
   `S1.covers` (by `decide`); `S1.not_realises_of_solve_eq_refuted` (unconditional, every
   universe); `S1.solve_correct` and `S1.exists_realises_iff_consistent` for any
@@ -1901,3 +1916,45 @@ non-countably-metacompact dispersion-free biconnected spaces under $\diamondsuit
 and `Spaces/MillerDiamondCompactAttachment` build the `K`-modified Miller space and eight
 separable-fibre `MillerAttach` dispersion-free biconnected spaces across the countably
 metacompact separation ladder.
+
+## Conjecture 5 examples and working proofs
+
+`Theorems/CountableDispersionSet` defines `HasCountableDispersionSet`, without
+requiring the removed set to be closed or nonempty, and proves its basic
+implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
+proves that every Polish biconnected space has this property.
+
+`Spaces/OscillatoryGraph` constructs the connected Polish punctiform graph of
+an explicit sum of rational-pole sine functions. `Spaces/ClopenTransversalSeed`
+constructs a totally disconnected Polish space with a proper compact Cantor
+clopen transversal. `Spaces/DispersionDouble` constructs a Polish
+dispersion-point double with a continuous circle map having no real lift.
+The supporting graph lemmas are in `Theorems/OscillatoryGraph*`, and
+`Theorems/ClopenPiBaseObstruction` also proves the clopen π-base obstruction
+for complete Erdős space and the puncture of its dispersion-point extension.
+
+`Spaces/ClopenDispersionTree` constructs the Polish dispersion-point space
+whose puncture has no countable clopen algebra π-base but has a Polish binary
+function group in the compact-open topology. `Theorems/ClopenDispersionTree*`
+and `ClopenTransversalSeedPorts` build its complete metric seed tree;
+`ClosedSetMetricCollapse` supplies the continuous metric identification and
+puncture homeomorphism. `ClopenFunctionSpace*` proves the compact-reflection
+and locally finite closed-cover theorems and applies them to the actual tree.
+
+The CH example is canonical in `Spaces/CompleteMetricBiconnected`, with
+construction modules under `Theorems/CompleteBiconnected*`.
+`Spaces/CompleteMetricBiconnectedSeparable` proves that every separable
+subspace is totally disconnected and that its countable core disperses it.
+The superseded, identical working copies of the construction have been removed.
+
+Completed auxiliary proofs are deliberately kept out of the library root and
+the main site. Build their entry point separately:
+
+```sh
+lake build --wfail TopologyByExample.Wip.Conjecture5Research
+```
+
+The [formal proof index](../notes/connectedness-separation-study/working-notes/formal-proof-index.md)
+and [research account](../notes/connectedness-separation-study/working-notes/research-account.md)
+record the exact endpoints, informal arguments, corrected attempts, and
+remaining separable question.

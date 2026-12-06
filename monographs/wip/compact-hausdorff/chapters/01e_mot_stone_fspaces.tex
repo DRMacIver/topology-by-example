@@ -1,0 +1,200 @@
+\chapter{Stone Duality, Extremally Disconnected Spaces, and \texorpdfstring{$F$}{F}-Spaces}
+\label{ch:mot-stone-fspaces}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Zero-dimensional ($\mathrm{ZD}$), Extremally disconnected ($\mathrm{ED}$), $F$-space ($F$).\\
+\textbf{Central theme:} Stone duality translates Boolean algebras into zero-dimensional compacta and complete Boolean algebras into extremally disconnected (Stonean) spaces---which simultaneously characterise $1$-injective Banach spaces, commutative von Neumann algebras, and projective compacta---while $F$-spaces capture B\'ezout rings of continuous functions and the rigidity of Stone--\v{C}ech remainders such as $\beta\N \setminus \N$.
+\end{summarybox}
+
+% ============================================================================
+\section{Zero-Dimensional Compacta (\texorpdfstring{$\mathrm{ZD}$}{ZD}) and Stone Duality}
+\label{sec:mot-zd-stone}
+% ============================================================================
+
+In general topology, zero-dimensionality, total separatedness, and total
+disconnectedness form three distinct levels of disconnectedness. Under ambient
+compactness and Hausdorffness, \cref{prop:ambient-ch}(4) collapses them into a
+single notion: a compact Hausdorff space has a basis of clopen sets if and only
+if every connected component is a singleton.
+
+The prominence of zero-dimensional compacta across mathematics stems from
+\textbf{Stone's Representation Theorem}~\cite{stone-1937}: Marshall Stone
+proved in 1936--1937 that the category of Boolean algebras and Boolean
+homomorphisms is contravariantly equivalent to the category of compact
+Hausdorff zero-dimensional spaces (\emph{Stone spaces}) and continuous maps.
+The duality assigns to each Stone space $K$ its Boolean algebra
+$\operatorname{Clop}(K)$ of clopen subsets, and to each Boolean algebra $B$
+its space $\operatorname{Ult}(B)$ of ultrafilters. Through this dictionary,
+zero-dimensional compacta appear across three major fields outside point-set
+topology:
+\begin{enumerate}
+  \item \textbf{Mathematical logic and model theory:} For any first-order
+        theory $T$, the Stone space of its Lindenbaum--Tarski algebra is the
+        space of complete consistent extensions of $T$ (and similarly the space
+        $S_n(T)$ of complete $n$-types). The Compactness Theorem of first-order
+        logic is equivalent to topological compactness of these Stone spaces,
+        and Morley rank in stability theory corresponds directly to
+        Cantor--Bendixson rank on type spaces.
+  \item \textbf{Number theory and profinite Galois groups:} A topological group
+        is \emph{profinite} (an inverse limit of finite discrete groups) if and
+        only if it is compact, Hausdorff, and zero-dimensional. This class
+        includes the $p$-adic integers $\Z_p$ and the absolute Galois group
+        $\operatorname{Gal}(\overline{\Q}/\Q)$ in the Krull topology, where
+        open subgroups correspond to finite Galois extensions.
+  \item \textbf{Computability and symbolic dynamics:} Cantor space
+        $\{0,1\}^\N$ and subshifts over finite alphabets are compact metrizable
+        zero-dimensional spaces; every zero-dimensional compact metrizable
+        space is even linearly orderable (\cref{thm:zd-met-lo}).
+\end{enumerate}
+
+\begin{definition}[Zero-dimensionality: $\mathrm{ZD}$]
+\label{def:zd}
+A topological space $X$ is \textbf{zero-dimensional} ($\mathrm{ZD}$) if the
+clopen (simultaneously closed and open) subsets of $X$ form a basis for the
+topology of $X$.
+\end{definition}
+
+Under $\mathrm{Cmp} \land \Ttwo$, every scattered compactum is
+zero-dimensional ($\mathrm{Sc} \Rightarrow \mathrm{ZD}$), and every connected
+zero-dimensional compactum has at most one point ($\mathrm{ZD} \land \mathrm{C}
+\Rightarrow \mathrm{Fin}$).
+
+% ============================================================================
+\section{Extremally Disconnected Compacta (\texorpdfstring{$\mathrm{ED}$}{ED}, Stonean Spaces)}
+\label{sec:mot-ed}
+% ============================================================================
+
+Under Stone duality, a natural algebraic question asks which compact Hausdorff
+spaces correspond to \emph{complete} Boolean algebras---those in which every
+arbitrary subset has a least upper bound (supremum). Marshall
+Stone~\cite{stone-1949} answered this in 1949: the clopen algebra
+$\operatorname{Clop}(K)$ is complete if and only if the closure of every open
+subset of $K$ is again open. Compact Hausdorff spaces with this property are
+called \textbf{Stonean spaces} or \textbf{extremally disconnected} compacta.
+
+Extremal disconnectedness looks restrictive at first glance, yet it turns out
+to be an exact characterising invariant in three separate areas of mathematics:
+\begin{enumerate}
+  \item \textbf{Injective Banach spaces (Goodner--Nachbin--Kelley,
+        1950--1952):} The Hahn--Banach theorem states that every bounded linear
+        functional $Y \to \R$ on a subspace $Y \subseteq Z$ extends to $Z$
+        without increasing its norm. Replacing $\R$ by a general real Banach
+        space $E$ defines the \emph{$1$-injective} (or $\mathcal{P}_1$) Banach
+        spaces. Independently, Dwight Goodner~\cite{goodner-1950}, Leopoldo
+        Nachbin~\cite{nachbin-1950}, and John Kelley~\cite{kelley-1952} proved
+        that a real Banach space $E$ has this vector-valued Hahn--Banach
+        extension property if and only if $E$ is isometrically isomorphic to
+        $C(K)$ for a compact Hausdorff \emph{extremally disconnected} space
+        $K$ (for example, $\ell^\infty(\Gamma) \cong C(\beta\Gamma)$).
+  \item \textbf{Operator algebras and $L^\infty$ spaces:} By the commutative
+        Gelfand--Naimark theorem, every commutative $C^*$-algebra with unit is
+        isomorphic to $C(K)$ for a compact Hausdorff space $K$. A commutative
+        $C^*$-algebra is an $AW^*$-algebra precisely when $K$ is extremally
+        disconnected, and every commutative \emph{von Neumann algebra}---such
+        as $L^\infty([0,1], \mu)$---is isometrically $*$-isomorphic to $C(K)$
+        for an extremally disconnected (\emph{hyperstonean}) space $K$, namely
+        the Stone space of its measure algebra.
+  \item \textbf{Projective objects in $\mathbf{CompHaus}$ (Gleason, 1958):}
+        Andrew Gleason~\cite{gleason-1958} proved that in the category of
+        compact Hausdorff spaces and continuous maps, the \emph{projective
+        objects} (spaces $P$ such that every continuous map $P \to Y$ lifts
+        along any continuous surjection $X \twoheadrightarrow Y$) are precisely
+        the extremally disconnected compacta. Consequently, every compact
+        Hausdorff space $K$ admits a minimal irreducible cover by an extremally
+        disconnected space, its \emph{Gleason cover} (or \emph{absolute})
+        $E(K)$.
+\end{enumerate}
+
+\begin{definition}[Extremal disconnectedness: $\mathrm{ED}$]
+\label{def:ed}
+A topological space $X$ is \textbf{extremally disconnected} ($\mathrm{ED}$) if
+the closure of every open subset of $X$ is open.
+\end{definition}
+
+Every extremally disconnected compact Hausdorff space is zero-dimensional
+($\mathrm{ED} \Rightarrow \mathrm{ZD}$: for any $x \in U$ open, regularity
+gives an open $V$ with $x \in V \subseteq \cl{V} \subseteq U$, and $\cl{V}$ is
+clopen). Canonical examples include $\beta D$ for any discrete space $D$ (such
+as $\beta\N$ and $\beta D(\omega_1)$) and the Stone space of the Lebesgue
+measure algebra on $[0,1]$ (\cref{ch:atlas}), which is $\mathrm{ED}$ and
+$\mathrm{ccc}$ yet non-separable. In this monograph, the entire $\mathrm{ED}$
+layer is $100\%$ classified ($7/7$ profiles: $6$ in $\ZFC$ and $1$
+conditionally via $\beta D(\omega_1)$ under $2^{\aleph_1} = \cont$).
+
+% ============================================================================
+\section{\texorpdfstring{$F$}{F}-Spaces (\texorpdfstring{$F$}{F}), Rings of Continuous Functions, and \texorpdfstring{$\beta\N \setminus \N$}{beta N minus N}}
+\label{sec:mot-fspaces}
+% ============================================================================
+
+Whereas extremally disconnected compacta require disjoint \emph{arbitrary} open
+sets to have disjoint closures (so $C(K)$ is Dedekind complete as a lattice),
+a slightly weaker condition emerged from the ring-theoretic study of $C(X)$ by
+Leonard Gillman and Melvin Henriksen~\cite{gillman-henriksen-1956} and Gillman
+and Meyer Jerison~\cite{gillman-jerison}. Asking when every finitely generated
+ideal in the commutative ring $C(X)$ is principal---making $C(X)$ a
+\emph{B\'ezout ring}---leads directly to a separation condition on
+\emph{cozero sets} (open $F_\sigma$ sets of the form $\{x \in X : f(x) \ne 0\}$
+for continuous $f : X \to \R$). Equivalently, every bounded continuous function
+defined on a cozero set extends continuously to the whole space $X$. Spaces
+with this property are called \textbf{$F$-spaces}.
+
+\begin{definition}[$F$-spaces: $F$]
+\label{def:f-space}
+A topological space $X$ is an \textbf{$F$-space} ($F$) if any two disjoint
+cozero sets of $X$ have disjoint closures, where a \emph{cozero set} is a set
+of the form $\{x \in X : f(x) \ne 0\}$ for a continuous function $f : X \to \R$.
+\end{definition}
+
+\begin{remark}[Equivalent algebraic and topological characterisations of $F$-spaces]
+\label{rem:equiv-char}
+In the literature~\cite{gillman-jerison,encyclopedia-general-topology}, an
+$F$-space is frequently defined algebraically by requiring every finitely
+generated ideal of $C(X)$ to be principal, or topologically by requiring every
+cozero set to be $C^*$-embedded in $X$, or by requiring disjoint cozero sets to
+be completely separated. For normal---and in particular compact
+Hausdorff---spaces, disjoint closures of disjoint cozero sets are immediately
+completely separated by Urysohn's lemma, so all of these definitions coincide.
+\end{remark}
+
+Every extremally disconnected space is an $F$-space ($\mathrm{ED} \Rightarrow
+F$), because disjoint open sets already have disjoint closures. What makes
+$F$-spaces indispensable is that they strictly widen $\mathrm{ED}$ to include
+\emph{Stone--\v{C}ech remainders} of locally compact $\sigma$-compact spaces
+(Gillman--Henriksen 1956):
+\begin{itemize}
+  \item \textbf{The remainder $\N^* = \beta\N \setminus \N$:} The Stone space
+        of the Boolean algebra $\mathcal{P}(\N) / \mathrm{Fin}$ (corresponding
+        to the Banach algebra $\ell^\infty / c_0$) is a compact Hausdorff
+        zero-dimensional $F$-space that is \emph{not} extremally disconnected
+        (indeed, $\N^*$ fails $\mathrm{ccc}$, having $\cont$ pairwise disjoint
+        clopen sets corresponding to an almost-disjoint family in $\N$). By
+        Parovi\v{c}enko's 1963 theorem~\cite{parovicenko-1963}
+        (\cref{thm:parovicenko-zfc}), every nonempty zero-dimensional compactum
+        of weight at most $\aleph_1$ is a continuous image of $\N^*$.
+  \item \textbf{Connected $F$-spaces and asymptotic analysis:} Unlike
+        extremally disconnected compacta (which are always zero-dimensional),
+        $F$-spaces can be connected: the Stone--\v{C}ech remainder
+        $\mathbb{H}^* = \beta[0, \infty) \setminus [0, \infty)$ is a connected
+        compact Hausdorff $F$-space encoding the asymptotic behaviour at
+        infinity of bounded continuous functions on the half-line $[0, \infty)$
+        (\cref{ch:atlas}).
+\end{itemize}
+
+Despite allowing connected spaces and remainders, compact Hausdorff $F$-spaces
+exhibit strong rigidity:
+\begin{enumerate}
+  \item Every infinite compact Hausdorff $F$-space contains a topological copy
+        of $\beta\N$ and admits \emph{no} nontrivial convergent sequence
+        (\cref{thm:f-space-beta-nat}). In particular, no infinite compact
+        metrizable space is an $F$-space, and no Efimov space can be an
+        $F$-space.
+  \item Under $\mathrm{ccc}$, the distinction between $F$-spaces and extremally
+        disconnected spaces vanishes completely: every compact Hausdorff
+        $\mathrm{ccc}$ $F$-space is extremally disconnected
+        (\cref{thm:f-ccc-ed}).
+\end{enumerate}
+
+In this monograph, the $F$-space layer is $100\%$ classified ($13/13$
+profiles: $12$ in $\ZFC$ and $1$ conditionally via $\beta D(\omega_1)$ under
+$2^{\aleph_1} = \cont$), and Parovi\v{c}enko's theorem (\cref{thm:parovicenko-zfc})
+powers the Suslin--Parovi\v{c}enko compactifications in \cref{ch:frontier}.

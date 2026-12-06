@@ -1,0 +1,104 @@
+{
+ "source_id": "rudin-1971-dowker-announcement",
+ "existing_id": false,
+ "title": "A normal space X for which X × I is not normal",
+ "authors": [
+  "Mary Ellen Rudin"
+ ],
+ "year": 1971,
+ "kind": "paper",
+ "edition_note": "Journal article, Bulletin of the AMS, Volume 77, Number 2, March 1971; one-page excerpt as printed.",
+ "subject": "Constructs a normal Hausdorff space whose product with the closed unit interval is not normal, a Dowker space, which is also collectionwise normal, using only the axiom of choice.",
+ "file_key": "f408a704b",
+ "pages": 1,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 246 is PDF page 1",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 1,
+   "offset": 245,
+   "votes": 8
+  }
+ ],
+ "overview": "A one-page research announcement by Mary Ellen Rudin in the Bulletin of the AMS (1971) that describes a normal Hausdorff space X whose product with the closed unit interval is not normal, a Dowker space. The construction uses only the axiom of choice and the space is also claimed to be collectionwise normal. The announcement states the construction and the claimed properties but gives no proof; the full argument is in the companion Fundamenta Mathematicae paper catalogued separately. It is useful as a short pointer to the origin of the first ZFC Dowker space and to the definitions of the cofinality and the basic neighbourhood system used in the construction.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Title, journal header and communication note",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Journal header for the Bulletin of the AMS, Rudin's name and institution, and the editor's communication date."
+  },
+  {
+   "number": "",
+   "title": "Announcement",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "States the Dowker space construction: the ordinal-indexed family F, the subspace X, the basis of sets U_f,g, and the claims that X is collectionwise normal and Dowker."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Three references: Dowker's 1951 characterisations of normal spaces with non-normal products with the unit interval, Rudin's 1953 consistency paper, and Tennenbaum's 1968 paper on Souslin's problem."
+  },
+  {
+   "number": "",
+   "title": "Classification, keywords and copyright",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "AMS 1969 subject classifications, key words and phrases, and the 1971 AMS copyright line."
+  }
+ ],
+ "conventions": [
+  "An ordinal λ is identified with the set of all ordinals less than λ (stated in the announcement).",
+  "The cofinality cf(λ) is the smallest ordinal cofinal with λ, where an ordinal γ is cofinal with λ if there is a subset T of λ order-isomorphic to γ that is unbounded in λ.",
+  "The space is called a Dowker space when it is normal Hausdorff and its product with the closed unit interval is not normal; the announcement follows Dowker's characterisations.",
+  "The announcement uses only the axiom of choice in its construction, in contrast with the earlier consistency results of Rudin (1953) and Tennenbaum (1968)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "An ordinal λ is identified with the set of all ordinals less than λ."
+  }
+ ],
+ "topics": [
+  "dowker spaces",
+  "normal spaces",
+  "products with the unit interval",
+  "collectionwise normality",
+  "countable paracompactness",
+  "normality of products",
+  "ordinal-indexed functions",
+  "cofinality of ordinals",
+  "axiom of choice",
+  "souslin's problem",
+  "basis of a topology"
+ ],
+ "caveats": [
+  "The source is a one-page announcement with no proofs; the claims that X is normal, that X x I is not normal, and that X is collectionwise normal are stated without argument and rely on the companion paper rudin-1971-dowker.",
+  "The OCR of page 1 is poor in places: the product symbol is rendered as 'XXI' in the title and 'Ƒ'/'œ' substitute characters appear in the definitions, so the set definitions should be checked against the printed page.",
+  "The text is a research announcement, so no proofs are given; treat the stated definition of X as a claim to be checked against the full paper before quoting it."
+ ],
+ "notes": "One-page research announcement in the Bulletin of the AMS of the result whose full proof is the Fundamenta Mathematicae paper catalogued as rudin-1971-dowker; a different publication with the same title.",
+ "item_counts": {
+  "construction": 2,
+  "definition": 2,
+  "remark": 2,
+  "theorem": 1
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "A normal space X for which X × I is not normal",
+   "pdf_page": 1,
+   "printed_page": "246"
+  }
+ ]
+}

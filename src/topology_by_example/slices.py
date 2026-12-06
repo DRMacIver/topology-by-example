@@ -56,8 +56,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-import yaml
-
 from . import REPO_ROOT
 from .content import space_requirements
 from .content import (
@@ -92,6 +90,7 @@ from .content import (
     validate_content,
     weakest,
 )
+from .yaml_load import safe_load_yaml
 
 DIFFERENCES_FILE = REPO_ROOT / "data" / "crosswalks" / "content--sources" / "differences.yaml"
 
@@ -925,7 +924,7 @@ def source_differences(c: Content, cells: Iterable) -> list[dict]:
 def load_pinned(path: Path = DIFFERENCES_FILE) -> list[dict]:
     if not path.is_file():
         return []
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    return safe_load_yaml(path.read_text(encoding="utf-8")) or []
 
 
 def _key(d: dict) -> tuple:

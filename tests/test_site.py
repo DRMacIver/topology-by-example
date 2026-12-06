@@ -17,7 +17,8 @@ from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
 from topology_by_example.site.build import MARKER, MATHJAX_CDN, MATHJAX_CDN_INTEGRITY
-from topology_by_example.site.check import check_site, external_resources, internal_links, parse_page
+from topology_by_example.site.check import (check_site, check_site_and_resources, external_resources, internal_links,
+                                             parse_page)
 from topology_by_example.site.lean_pages import highlight, parse_module
 from topology_by_example.site.render import extract_math, lint_tex, math_html
 from topology_by_example.site.jscheck import decide_in_node, node
@@ -72,7 +73,7 @@ def test_every_record_has_a_page(built, lean_content):
     c = load_content(lean_content)
     out = built.out
     for d, table in (("properties", c.properties), ("spaces", c.spaces), ("theorems", c.theorems),
-                     ("constructions", c.operators), ("axioms", c.axioms), ("studies", c.slices)):
+                     ("constructions", c.operators), ("axioms", c.axioms), ("monographs", c.slices)):
         assert (out / d / "index.html").is_file()
         for rid in table:
             assert (out / d / f"{rid}.html").is_file(), (d, rid)
@@ -83,6 +84,8 @@ def test_every_record_has_a_page(built, lean_content):
 def test_links_resolve_and_html_is_well_formed(built, built_raw):
     assert check_site(built.out) == []
     assert check_site(built_raw.out) == []
+    for out in (built.out, built_raw.out):
+        assert check_site_and_resources(out) == ([], external_resources(out))
     links = internal_links(built.out)
     assert sum(len(v) for v in links.values()) > 50
 
@@ -109,11 +112,11 @@ def test_study_lists_match_decide(built, lean_content):
     s = c.slices["toy"]
     n = len(s.properties)
     front = (built.out / "index.html").read_text(encoding="utf-8")
-    html = page = (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = page = (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     results = {row_str(r, n): decide(c, s, r) for r in range(2 ** n)}
     # the front page lists the study and links its page, where every combination that occurs is
     # listed once; the basic examples first, each with its own combination
-    assert not _occurring(front) and "decide-data" not in front and 'href="studies/toy.html"' in front
+    assert not _occurring(front) and "decide-data" not in front and 'href="monographs/toy.html"' in front
     occ = _occurring(page)
     assert sorted(occ) == sorted(code for code, res in results.items() if res.kind == "witness")
     basic = [row_str(base_rows(c, s)[b], n) for b in s.base_spaces]
@@ -179,11 +182,11 @@ def test_browser_decision_procedure_matches_the_package(built, built_raw, tmp_pa
 def test_computed_mode(tmp_path, lean_content):
     """Beyond the threshold the control embeds no answers; it is forced here on the small fixture."""
     res = build_site(tmp_path / "site", lean_content, SiteConfig(decide_lookup_max=-1), with_sources=False)
-    m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
+    m = _model((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"))
     assert m["mode"] == "computed" and "answers" not in m
     assert [b["id"] for b in m["bases"]] == ["top", "s011", "s110", "s001"]
     assert m["impossible"][0]["lits"] == [[0, 1], [1, 0]]
-    assert "worked out in your browser" in (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    assert "worked out in your browser" in (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     assert site_build.DECIDE_LOOKUP_MAX >= 6  # the real studies (six and seven properties) look answers up
 
 
@@ -194,7 +197,7 @@ def test_chains_of_theorems(tmp_path, monkeypatch):
     chain = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta", "sum-alpha"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain]))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
+    imp = _section((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
     item = re.search(r'<li id="x-toy-alpha-implies-beta--sum-alpha">.*?</li>\s*</ul>', imp, re.S).group(0)
     assert '<ol class="chain">' in item and "two theorems" in item
     assert item.index("theorems/alpha-implies-beta.html") < item.index("theorems/sum-alpha.html")
@@ -204,12 +207,12 @@ def test_chains_of_theorems(tmp_path, monkeypatch):
     assert edge.groups() == ("#x-toy-alpha-implies-beta--sum-alpha", "Alpha implies Beta (by two theorems together)")
     assert "a dashed arrow" in imp
     page = (res.out / "theorems" / "sum-alpha.html").read_text(encoding="utf-8")
-    assert "Combinations it rules out" in page and "studies/toy.html#x-toy-alpha-implies-beta--sum-alpha" in page
+    assert "Combinations it rules out" in page and "monographs/toy.html#x-toy-alpha-implies-beta--sum-alpha" in page
     # with a theorem of the chain unformalised, the entry (and what it rules out) is expected
     chain2 = ImpossibleCombination(chain.literals, ("alpha-implies-beta", "sum-gamma"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain2]))
     res = build_site(tmp_path / "site2", content, with_sources=False)
-    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
+    imp = _section((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
     assert "expected, not yet formalised" in imp and "(awaiting theorem “Sum gamma”)" in imp
     assert '<a class="dag-edge dag-chain dag-pending" href="#x-toy-alpha-implies-beta--sum-gamma"' in imp
     assert {r for _, r, d, _ in res.exclusions.rows_expected if d == "refuted"} == {"100", "101"}
@@ -224,7 +227,7 @@ def test_implication_diagram(built):
     property (linking its page), one arrow per implication (linking its theorem), a property in no
     implication in a row of its own; the text alternative, always in the page, lists every
     implication under its anchor."""
-    html = (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     hier = _section(html, "hierarchy")
     svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
     assert '<title id="dag-toy-t">' in svg and '<desc id="dag-toy-d">' in svg
@@ -253,7 +256,7 @@ def test_redundant_implication_listed_beneath(tmp_path, monkeypatch):
     chain = ImpossibleCombination(single.literals, ("alpha-implies-beta", "sum-alpha"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [single, chain]))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    hier = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
+    hier = _section((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
     svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
     assert svg.count('class="dag-line"') == 1 and "dag-chain" not in svg
     also = re.search(r'<p class="dag-note">Also proved directly.*?</p>', hier, re.S).group(0)
@@ -271,7 +274,7 @@ def test_results_with_several_hypotheses(tmp_path, monkeypatch):
     single = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta",))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [single, imp]))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     sec = _section(html, "impossible")
     assert "Results combining several properties" in sec and "this result rules out" in sec
     assert "either has a property but lacks one that an arrow of the diagram says it implies" in sec
@@ -367,12 +370,12 @@ def test_raw_fixture_excludes_unformalised(built_raw):
     assert {s for s, _ in ex.spaces} == {"top", "s011", "s110", "s001", "pair"}
     assert not list((out / "spaces").glob("[!i]*.html"))
     assert not (out / "theorems" / "sum-alpha.html").exists()
-    html = (out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (out / "monographs" / "toy.html").read_text(encoding="utf-8")
     # alpha => beta is Lean-verified, so the impossible combination is listed as a result; every
     # combination that occurs is expected (no space is Lean-verified), and links no space
     assert _impossible(html) == ["alpha-implies-beta"]
     assert "expected" not in _section(html, "impossible")
-    page = (out / "studies" / "toy.html").read_text(encoding="utf-8")
+    page = (out / "monographs" / "toy.html").read_text(encoding="utf-8")
     occ = _section(page, "occurring")
     assert len(_occurring(page)) == 6 and occ.count("expected, not yet formalised") == 6
     assert "spaces/" not in occ and "nv-legend" in html
@@ -396,7 +399,7 @@ def test_partial_profile_keeps_space_and_filters_unproved_values(tmp_path):
     ex = res.exclusions
     assert ex.spaces == []
     assert ex.values == [("s001/beta", "status proved")]
-    m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
+    m = _model((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"))
     assert any(d["kind"] == "expected" for d in m["answers"].values())
     for s, r, d, awaiting in ex.rows_expected:
         assert "value s001/beta" in awaiting
@@ -475,7 +478,7 @@ def _with_open_problem(tmp_path) -> Path:
 def test_open_combinations(tmp_path):
     res = build_site(tmp_path / "site", _with_open_problem(tmp_path), with_sources=False)
     assert sorted(r for _, r in res.exclusions.rows_open) == ["000", "001"]
-    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     sec = _section(html, "open-combos")
     assert "Combinations whose status is open" in sec
     # the combination the problem asks about links to it, with what is known under the extra axiom
@@ -502,7 +505,7 @@ def test_drafts_build(tmp_path):
     html = (out / "theorems" / "sum-alpha.html").read_text(encoding="utf-8")
     assert "not yet formalised" in html
     # expected combinations still carry their mark, alongside the unformalised example
-    occ = _section((out / "studies" / "toy.html").read_text(encoding="utf-8"), "occurring")
+    occ = _section((out / "monographs" / "toy.html").read_text(encoding="utf-8"), "occurring")
     assert "expected, not yet formalised" in occ and 'href="../spaces/' in occ
     assert check_site(out) == []
 
@@ -671,6 +674,7 @@ def test_external_resources_detects_loads(tmp_path):
     (tmp_path / "s.css").write_text('@font-face { src: url("https://x.example/f.woff2") }')
     found = external_resources(tmp_path)
     assert len(found) == 7 and not any("ok.example" in x for x in found), found
+    assert check_site_and_resources(tmp_path) == (check_site(tmp_path), found)
 
 
 def test_no_source_comparison_on_object_pages(built):
@@ -689,6 +693,7 @@ def test_check_site_reports_problems(tmp_path):
     assert any("no id 'x'" in p for p in problems)
     assert any("missing.html" in p for p in problems)
     assert parse_page(tmp_path / "b.html").ids == {"y"}
+    assert check_site_and_resources(tmp_path) == (problems, external_resources(tmp_path))
 
 
 LEAN_SAMPLE = """/-
@@ -984,8 +989,8 @@ def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
     content = _with_study_in_progress(tmp_path)
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
     out = res.out
-    assert not (out / "studies" / "later.html").exists()
-    assert (out / "studies" / "toy.html").is_file() and res.site.featured == "toy"
+    assert not (out / "monographs" / "later.html").exists()
+    assert (out / "monographs" / "toy.html").is_file() and res.site.featured == "toy"
     assert (out / "properties" / "delta.html").is_file()  # properties are always listed
     assert "delta" not in res.site.c.main_properties  # but not a column of the published grid
     assert res.exclusions.in_progress == ["later"]
@@ -995,9 +1000,9 @@ def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
 def test_study_in_progress_is_in_drafts_builds(tmp_path):
     content = _with_study_in_progress(tmp_path)
     res = build_site(tmp_path / "site", content, SiteConfig(drafts=True), with_sources=False)
-    assert (res.out / "studies" / "later.html").is_file()
+    assert (res.out / "monographs" / "later.html").is_file()
     assert res.site.front_studies == ["toy"]  # the front page presents published studies only
-    assert 'href="studies/later.html"' in (res.out / "index.html").read_text(encoding="utf-8")
+    assert 'href="monographs/later.html"' in (res.out / "index.html").read_text(encoding="utf-8")
     # in a drafts build the unsettled study shows open rows; --strict is about published studies
     assert res.exclusions.rows_open or res.exclusions.rows_expected
 
@@ -1147,7 +1152,7 @@ def test_real_chain_in_a_study(tmp_path):
     decide control (both modes)."""
     content = leanify(sf.chain_study(_copy_fixture(tmp_path)))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     assert _impossible(html) == [sf.CHAIN_KEY]
     item = re.search(rf'<li id="x-toy-{sf.CHAIN_KEY}">.*?</li>\s*</ul>', _section(html, "hierarchy"), re.S).group(0)
     assert '<ol class="chain">' in item and "two theorems" in item
@@ -1155,7 +1160,7 @@ def test_real_chain_in_a_study(tmp_path):
     m = _model(html)
     assert m["answers"]["100"]["kind"] == "refuted" and m["impossible"][m["answers"]["100"]["imp"]]["key"] == sf.CHAIN_KEY
     page = (res.out / "theorems" / "delta-implies-beta.html").read_text(encoding="utf-8")
-    assert f"studies/toy.html#x-toy-{sf.CHAIN_KEY}" in page
+    assert f"monographs/toy.html#x-toy-{sf.CHAIN_KEY}" in page
     assert not res.exclusions.unverified
     ref = str(res.site.clause_ref(sf.CHAIN_KEY, ""))
     assert ref.index("theorems/alpha-implies-delta.html") < ref.index("theorems/delta-implies-beta.html")
@@ -1178,7 +1183,7 @@ def test_open_combinations_explained_by_a_problem(tmp_path):
     assert sorted(ex.rows_explained) == [("toy", "000", "toy-problem"), ("toy", "001", "toy-problem")]
     assert ex.rows_unexplained == [] and not ex.unverified
     assert any("open because an open problem asks about them" in line for line in ex.lines())
-    sec = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "open-combos")
+    sec = _section((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"), "open-combos")
     assert re.search(r'<li id="o-toy-toy-problem">', sec) and 'href="../problems/toy-problem.html"' in sec
     assert check_site(res.out) == []
     # the fixture whose open combination 000 no problem asks about still fails --strict
@@ -1190,7 +1195,7 @@ def test_conditional_spaces_in_a_study(tmp_path):
     """A conditional space gives the open combinations an example under the problem's axiom."""
     content = leanify(sf.conditional_study(_copy_fixture(tmp_path)))
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
-    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     sec = _section(html, "open-combos")
     row = re.search(r'<li class="open-row" data-combo="001">.*?</li>', sec, re.S).group(0)
     assert "It occurs assuming" in row and 'href="../axioms/toy-axiom.html"' in row
@@ -1215,7 +1220,7 @@ def test_product_study_page(tmp_path):
     content = leanify(sf.product_study(_copy_fixture(tmp_path)))
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
     assert not res.exclusions.unverified
-    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     summary = re.search(r'<dl class="summary">.*?</dl>', html, re.S).group(0)
     assert "<strong>4</strong>; binary products of them give the other 2" in summary
     assert "disjoint sum" not in html and "Sums of" not in html
@@ -1254,7 +1259,7 @@ def test_conditional_result_with_exceptions_on_the_study_page(tmp_path):
     which remain open, and bounds the count."""
     content = leanify(sf.exception_study(_copy_fixture(tmp_path)))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    html = (res.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     sec = re.search(r'<section class="conditional".*?</section>', html, re.S).group(0)
     text = re.sub(r"<[^>]+>", "", sec)
     assert ("Assuming TA, the open combination that is not gamma occurs; the one that is gamma remains open, so "
@@ -1296,7 +1301,7 @@ def test_independent_value_on_the_space_page(tmp_path):
     assert len(items) == 2
     assert "false" in items[0] and 'href="../axioms/toy-axiom.html"' in items[0] and "¬" not in items[0]
     assert "true" in items[1] and "¬" in items[1]
-    m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
+    m = _model((res.out / "monographs" / "toy.html").read_text(encoding="utf-8"))
     assert m["conditionalWitnesses"]["001"] == {"bases": [3], "axioms": ["toy-axiom"]}
     assert check_site(res.out) == []
     # One case not in Lean: omit the independent claim, retaining the partial space.
@@ -1519,7 +1524,7 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
     assert "<title>The space X^ℕ · " in s011
     assert '<span class="math">\\(\\omega_1\\)</span>' in page("spaces/s110.html")
     # the decide control's embedded model carries the typeset name (the script typesets it on insertion)
-    study = page("studies/toy.html")
+    study = page("monographs/toy.html")
     # the combinations it rules out name it, typeset, in the generated sentences
     # (the list beneath the diagram typesets it; the diagram, which cannot hold mathematics, gives
     # names as plain text)
@@ -1559,9 +1564,9 @@ def test_every_page_has_the_site_menu_and_landmarks(built):
     nav = re.search(r'<nav id="site-nav".*?</nav>', page, re.S).group(0)
     assert re.search(r'<a href="\.\./spaces/index\.html" aria-current="true">Spaces', nav)
     assert nav.count("aria-current") == 1
-    study = (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    study = (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     nav = re.search(r'<nav id="site-nav".*?</nav>', study, re.S).group(0)
-    assert 'href="../studies/toy.html" aria-current="page"' in nav  # the study itself, under Studies
+    assert 'href="../monographs/toy.html" aria-current="page"' in nav  # the study itself, under Studies
     for heading in ("Explore", "Results", "Frontier", "About"):
         assert f'<p class="nav-heading" id="nav-{heading.lower()}">{heading}</p>' in nav
     # a page without the menu is reported by the checker
@@ -1585,7 +1590,7 @@ def test_front_page_introduces_and_features(built, built_raw):
     assert re.findall(r'<a href="([^"]+)">', feat) == ["spaces/s011.html", "properties/beta.html",
                                                        "spaces/s011.html#p-beta"]
     assert '<span class="math">\\(\\beta\\)</span>' in feat
-    assert html.index('id="ways-h"') < html.index('id="featured-h"') < html.index('id="studies-h"')
+    assert html.index('id="ways-h"') < html.index('id="featured-h"') < html.index('id="monographs-h"')
     # a featured item whose page a publishing build leaves out is dropped, and reported
     raw = (built_raw.out / "index.html").read_text(encoding="utf-8")
     assert "spaces/s011.html" not in raw and built_raw.exclusions.featured == ["spaces/s011/index.md", "spaces/s011/beta.md"]
@@ -1627,7 +1632,7 @@ def test_search_index(built):
     assert text.startswith("window.TBX_SEARCH = ") and text.endswith(";\n")
     index = json.loads(text[len("window.TBX_SEARCH = "):-2])
     hrefs = {x["h"] for x in index}
-    assert {"spaces/s011.html", "properties/alpha.html", "studies/toy.html", "theorems/alpha-implies-beta.html",
+    assert {"spaces/s011.html", "properties/alpha.html", "monographs/toy.html", "theorems/alpha-implies-beta.html",
             "constructions/sum.html"} <= hrefs
     assert all((built.out / h).is_file() for h in hrefs)
 
@@ -1644,7 +1649,7 @@ def test_lead_on_links(built):
     ex = re.search(r'<section aria-labelledby="ex-h">.*?</section>', alpha, re.S).group(0)
     assert "Spaces that are alpha" in ex and "Spaces that are not alpha" in ex
     # a study page: the others, previous and next (one study here: none)
-    assert "prev-next" not in (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    assert "prev-next" not in (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
 
 
 def test_characterisation_pages(tmp_path):
@@ -1699,10 +1704,10 @@ def test_property_groups_for_properties_outside_studies(tmp_path):
     grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', grid_html) == ["3", "1"]
     assert '<span class="group-name">Further toy properties</span>' in grid_html
-    assert "grouped by the study that settles them, then by subject" in grid_html
+    assert "grouped by the monograph that covers them, then by subject" in grid_html
     props = (res.out / "properties" / "index.html").read_text(encoding="utf-8")
     assert '<h2 id="pg-group-further">Further toy properties' in props
-    assert "those that no study covers yet are grouped by subject" in props
+    assert "those that no monograph covers yet are grouped by subject" in props
     # without a group the property is among "Other properties"
     content2 = leanify(_copy_fixture(tmp_path, "content2"))
     _further_property(content2, None)
@@ -1880,3 +1885,198 @@ def test_constructed_space_displays_inherited_assumptions(tmp_path):
     assert '<dt>Assumes</dt>' in html
     assert 'href="../axioms/ch.html"' in html
     assert check_site(res.out) == []
+
+
+def test_site_monographs(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    mono_src = tmp_path / "monographs_src"
+    (mono_src / "01-toy-volume").mkdir(parents=True)
+    (mono_src / "01-toy-volume" / "monograph.yaml").write_text(
+        "id: 01-toy-volume\nseries: Topology by Example\nstatus: series\nvolume: 1\n"
+        "title: Toy Volume\nsubtitle: A toy classification\nversion: '0.1.0'\ndate: '2026-12-05'\n"
+        "slice: toy\nsummary: Complete toy classification.\n",
+        encoding="utf-8",
+    )
+    (mono_src / "wip" / "other-properties").mkdir(parents=True)
+    (mono_src / "wip" / "other-properties" / "monograph.yaml").write_text(
+        "id: other-properties\nseries: Topology by Example\nstatus: wip\n"
+        "title: Other Properties\nversion: '0.1.0'\ndate: '2026-12-05'\n"
+        "summary: Work-in-progress collection.\n",
+        encoding="utf-8",
+    )
+    pdfs = tmp_path / "built_pdfs"
+    pdfs.mkdir()
+    (pdfs / "01-toy-volume.pdf").write_bytes(b"%PDF-1.4\n% vol 1\n")
+    (pdfs / "other-properties.pdf").write_bytes(b"%PDF-1.4\n% wip\n")
+
+    # Without monographs_dir: HTML monograph pages still render, no PDF files copied
+    res_plain = build_site(
+        tmp_path / "site_plain",
+        content,
+        SiteConfig(monographs_source_dir=mono_src),
+        with_sources=False,
+    )
+    assert not (res_plain.out / "studies").exists()
+    assert (res_plain.out / "monographs" / "index.html").is_file()
+    assert (res_plain.out / "monographs" / "01-toy-volume.html").is_file()
+    assert not (res_plain.out / "monographs" / "01-toy-volume.pdf").exists()
+    assert check_site(res_plain.out) == []
+
+    # With monographs_dir: copies both PDFs, separates series and WIP on index and monographs/index.html
+    res_m = build_site(
+        tmp_path / "site_mono",
+        content,
+        SiteConfig(monographs_dir=pdfs, monographs_source_dir=mono_src),
+        with_sources=False,
+    )
+    assert not (res_m.out / "studies").exists()
+    assert (res_m.out / "monographs" / "01-toy-volume.html").is_file()
+    assert (res_m.out / "monographs" / "01-toy-volume.pdf").read_bytes() == (pdfs / "01-toy-volume.pdf").read_bytes()
+    assert (res_m.out / "monographs" / "other-properties.pdf").read_bytes() == (pdfs / "other-properties.pdf").read_bytes()
+    idx_html = (res_m.out / "index.html").read_text(encoding="utf-8")
+    assert "Topology by Example 1: Toy Volume" in idx_html
+    assert 'href="monographs/01-toy-volume.html"' in idx_html
+    assert 'href="monographs/01-toy-volume.pdf"' in idx_html
+    assert "Work-in-progress monographs" in idx_html
+    assert "Topology by Example WIP: Other Properties (PDF)" in idx_html
+    assert "Version 0.1.0 · 2026-12-05" in idx_html
+    vol_html = (res_m.out / "monographs" / "01-toy-volume.html").read_text(encoding="utf-8")
+    assert "Download PDF" in vol_html
+    assert 'href="../monographs/01-toy-volume.pdf"' in vol_html
+    assert check_site(res_m.out) == []
+
+    # Missing compiled PDF fails fast with SiteError
+    (pdfs / "other-properties.pdf").unlink()
+    with pytest.raises(SiteError, match="compiled monograph PDF not found"):
+        build_site(
+            tmp_path / "site_missing",
+            content,
+            SiteConfig(monographs_dir=pdfs, monographs_source_dir=mono_src),
+            with_sources=False,
+        )
+
+
+# ----- parallel builds (site/parallel.py): the output does not depend on the number of processes
+
+
+def _output(out: Path) -> dict[str, bytes]:
+    return {p.relative_to(out).as_posix(): p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+
+
+def _excluding_content(tmp_path):
+    """The fixture with body links to excluded items on several pages (some to the same item),
+    and its featured items, some excluded: what rendering records in the exclusions."""
+    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s110/results/toy-lemma.md",))
+    for rel, extra in (("properties/alpha.md", "See [the lemma](../spaces/s110/results/toy-lemma.md)."),
+                       ("properties/beta.md", "See [the lemma](../spaces/s110/results/toy-lemma.md) "
+                                              "and [alpha](alpha.md)."),
+                       ("spaces/s110/alpha.md", "Again [the lemma](results/toy-lemma.md).")):
+        p = content / rel
+        p.write_text(p.read_text() + "\n" + extra + "\n")
+    return content
+
+
+def _check_parallel_matches_serial(tmp_path, drafts, method_check=None):
+    content = _excluding_content(tmp_path)
+    config = SiteConfig(drafts=drafts)
+    serial = build_site(tmp_path / "serial", content, config, with_sources=False, jobs=1, scan_resources=True)
+    assert bool(serial.exclusions.links) != drafts  # the comparison covers what rendering records
+    for jobs in (2, 3):
+        res = build_site(tmp_path / f"jobs{jobs}", content, config, with_sources=False, jobs=jobs,
+                         scan_resources=True)
+        assert _output(res.out) == _output(serial.out)
+        assert list(res.site.pages.items()) == list(serial.site.pages.items())
+        assert dataclasses.asdict(res.exclusions) == dataclasses.asdict(serial.exclusions)
+        assert res.site._current_body == serial.site._current_body
+        assert (res.checked_pages, res.external_resources) == (serial.checked_pages, serial.external_resources)
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_parallel_build_matches_serial(tmp_path, monkeypatch, drafts):
+    """Workers started with ``spawn`` (as in a process with other threads, such as a pytest-xdist
+    worker), which receive the site pickled."""
+    from topology_by_example.site import parallel
+
+    monkeypatch.setattr(parallel, "start_method", lambda: "spawn")
+    _check_parallel_matches_serial(tmp_path, drafts)
+
+
+def test_parallel_build_with_fork_matches_serial(tmp_path):
+    """Workers started with ``fork``, as from the command line: in a fresh single-threaded process
+    (a pytest-xdist worker has another thread, so it would not fork). The output, and the first
+    error of a failing build, are those of the serial build."""
+    import subprocess
+    import sys
+
+    script = (
+        "import sys; from pathlib import Path\n"
+        f"sys.path.insert(0, {str(Path(__file__).parent)!r})\n"
+        "from topology_by_example.site import parallel\n"
+        "assert parallel.start_method() == 'fork', parallel.start_method()\n"
+        "import test_site\n"
+        "for drafts in (False, True):\n"
+        f"    d = Path({str(tmp_path)!r}) / str(drafts)\n"
+        "    d.mkdir()\n"
+        "    test_site._check_parallel_matches_serial(d, drafts)\n"
+        f"d = Path({str(tmp_path)!r}) / 'error'\n"
+        "d.mkdir()\n"
+        "test_site._check_first_error(d)\n"
+    )
+    if "fork" not in __import__("multiprocessing").get_all_start_methods():
+        pytest.skip("no fork on this platform")
+    subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
+
+
+def test_parallel_build_reports_the_first_error(tmp_path, monkeypatch):
+    """A page that fails to render fails a parallel build (workers started with ``spawn``; for
+    ``fork`` see :func:`test_parallel_build_with_fork_matches_serial`) with the serial build's
+    error."""
+    from topology_by_example.site import parallel
+
+    monkeypatch.setattr(parallel, "start_method", lambda: "spawn")
+    _check_first_error(tmp_path)
+
+
+def _check_first_error(tmp_path):
+    content = _copy_fixture(tmp_path)
+    for rel in ("properties/alpha.md", "properties/beta.md"):
+        p = content / rel
+        p.write_text(p.read_text() + f"\nSee [nowhere]({rel[11:-3]}-missing.md).\n")
+    errors = []
+    for jobs in (1, 2):
+        with pytest.raises(SiteError) as exc:
+            build_site(tmp_path / f"site{jobs}", content, with_sources=False, jobs=jobs)
+        errors.append(str(exc.value))
+    assert "alpha-missing" in errors[0] and errors[0] == errors[1]
+
+
+def test_parallel_check_matches_serial_check(tmp_path, built):
+    """The check made from the workers' scans (``check_pages``) reports what ``check_site`` does on
+    a broken site, in the same order, with the external-resource scan."""
+    from topology_by_example.site.check import check_pages, scan_text
+
+    out = tmp_path / "site"
+    shutil.copytree(built.out, out)
+    page = out / "properties" / "alpha.html"
+    html = page.read_text(encoding="utf-8").replace(
+        "<main", '<a href="nope.html">x</a><a href="beta.html#no-such-id">y</a><a href="#nowhere">z</a>'
+                 '<img src="https://example.org/x.png"><span id="dup"></span><span id="dup"></span><main', 1)
+    page.write_text(html.replace("\n", "\r\n", 5), encoding="utf-8")
+    scans = {p.relative_to(out).as_posix(): scan_text(p.read_bytes().decode("utf-8"), True)
+             for p in out.rglob("*.html")}
+    problems, resources = check_pages(out, scans, resources=True)
+    assert len(problems) >= 4 and resources
+    assert (problems, resources) == check_site_and_resources(out)
+    assert problems == check_site(out)
+
+
+def test_jobs_default(monkeypatch):
+    from topology_by_example.site import parallel
+
+    monkeypatch.setenv(parallel.JOBS_ENV, "3")
+    assert parallel.default_jobs() == 3
+    monkeypatch.setenv(parallel.JOBS_ENV, "x")
+    with pytest.raises(SiteError):
+        parallel.default_jobs()
+    monkeypatch.delenv(parallel.JOBS_ENV)
+    assert 1 <= parallel.default_jobs() <= parallel.MAX_DEFAULT_JOBS

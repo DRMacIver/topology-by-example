@@ -1,0 +1,775 @@
+\chapter{Connectedness, Disconnectedness, and Biconnectedness}
+\label{ch:obstructions-conn-biconn}
+
+\begin{summarybox}[Scope of Chapter~\ref{ch:obstructions-conn-biconn}]
+This chapter establishes the remaining $64$ obstruction theorems of our $104$-theorem irredundant core (Appendix~\ref{app:theorems}), governing the entire spectrum from strong forms of connectedness (hyperconnectedness, ultraconnectedness, strong connectedness, arc and path connectedness, biconnectedness, and dispersion points) to strong forms of disconnectedness (total path-disconnectedness, total disconnectedness, total separatedness, zero-dimensionality, and discreteness).
+
+Six structural phenomena organise the chapter:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Paths, arcs, and local connectedness} (Section~\ref{sec:conn-path-arc}), highlighted by the Moore--Mazurkiewicz arc-extraction theorem for Hausdorff paths, its extensions to regular and normal locally arc-connected spaces, and the Mazurkiewicz--Moore theorem for completely metrizable locally connected spaces.
+  \item \emph{Disconnectedness and zero-dimensional collapses} (Section~\ref{sec:disconn-collapses}), including locally compact totally disconnected Hausdorff spaces and the simultaneous collapse of locally connected zero-dimensional spaces to locally path-connected, paracompact, and perfectly normal spaces.
+  \item \emph{Strong connectedness, hyperconnectedness, and ultraconnectedness} (Section~\ref{sec:strong-hyper-ultra}), together with their interactions with separation axioms and countable covering properties.
+  \item \emph{Scattered connectedness collapses} (Section~\ref{sec:scattered-connected}), showing six distinct ways in which scatteredness annihilates non-constant continuous real-valued functions.
+  \item \emph{Biconnectedness obstructions} (Section~\ref{sec:biconnected-obstructions}), culminating in the total path-disconnectedness of $\Tone$ biconnected spaces and the strong connectedness of compact normal biconnected spaces.
+  \item \emph{Dispersion-point obstructions and the non-$\Tone$ finiteness theorem} (Section~\ref{sec:dispersion-obstructions}), showing how dispersion points collapse topology under non-$\Tzero$, path-connected, locally connected, or scattered hypotheses, and proving that every non-$\Tone$ biconnected space without a dispersion point has exactly three points.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Connectedness, Paths, Arcs, and Local Connectedness}
+\label{sec:conn-path-arc}
+% ============================================================================
+
+We begin with the direct implications linking global and local connectedness, path connectedness, arc connectedness, discreteness, indiscreteness, and the Alexandrov property.
+
+\begin{proposition}[Elementary connectedness and local connectedness hierarchy]
+\label{prop:elem-conn-hierarchy}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{arc-connected-implies-path-connected}
+    If $X$ is arc-connected, then $X$ is path-connected.
+  \item\thmlabel{path-connected-implies-connected}
+    If $X$ is path-connected, then $X$ is connected.
+  \item\thmlabel{locally-arc-connected-implies-locally-path-connected}
+    If $X$ is locally arc-connected, then $X$ is locally path-connected.
+  \item\thmlabel{locally-path-connected-implies-locally-connected}
+    If $X$ is locally path-connected, then $X$ is locally connected.
+  \item\thmlabel{connected-locally-path-connected-implies-path-connected}
+    If $X$ is connected and locally path-connected, then $X$ is path-connected \cite{willard}.
+  \item\thmlabel{discrete-implies-locally-arc-connected}
+    If $X$ is discrete, then $X$ is locally arc-connected.
+  \item\thmlabel{alexandrov-implies-locally-path-connected}
+    If $X$ is Alexandrov, then $X$ is locally path-connected.
+  \item\thmlabel{indiscrete-arc-connected-implies-locally-arc-connected}
+    If $X$ is indiscrete and arc-connected, then $X$ is locally arc-connected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For distinct points $x, y \in X$, an injective continuous path $\gamma : \I \to X$ from $x$ to $y$ is in particular a path; any point is joined to itself by the constant path.
+
+(ii) Suppose $X = U \cup V$ with $U, V$ disjoint nonempty open sets. Pick $x \in U$, $y \in V$, and a path $\gamma : \I \to X$ from $x$ to $y$. Then $\gamma^{-1}(U)$ and $\gamma^{-1}(V)$ partition $\I$ into two disjoint open subsets containing $0$ and $1$ respectively, contradicting the connectedness of $\I$.
+
+(iii) By~(i), every open arc-connected set is open and path-connected, so a base of open arc-connected sets is a base of open path-connected sets.
+
+(iv) By~(ii), every open path-connected neighbourhood of a point is an open connected neighbourhood of that point.
+
+(v) If $X = \emptyset$, the claim is vacuous. Otherwise fix $x_0 \in X$ and let $P$ be the set of points joined to $x_0$ by a path in $X$. For every $y \in P$, local path connectedness yields a path-connected neighbourhood $M$ of $y$, and concatenating a path from $x_0$ to $y$ with paths inside $M$ shows $M \subseteq P$; hence $P$ is open. Similarly, for every $y \in X \setminus P$, a path-connected neighbourhood $M$ of $y$ cannot meet $P$ (else concatenation would place $y \in P$), so $M \subseteq X \setminus P$ and $P$ is closed. Since $x_0 \in P$ and $X$ is connected, $P = X$, so any two points of $X$ are joined through $x_0$.
+
+(vi) In a discrete space, the singletons form a base of open sets, and every singleton is vacuously arc-connected.
+
+(vii) Let $X$ be Alexandrov and let $x \in X$. Because arbitrary intersections of open sets are open, the intersection $U_x$ of all open sets containing $x$ is an open neighbourhood of $x$ contained in every neighbourhood of $x$. For every $y \in U_x$, every open set containing $x$ contains $U_x$ and hence $y$; define $\gamma : \I \to U_x$ by $\gamma(t) = y$ for $t < 1$ and $\gamma(1) = x$. For any open set $W \subseteq X$, the preimage $\gamma^{-1}(W)$ is $\I$ if $x \in W$ (since then $y \in W$), $[0, 1)$ if $y \in W$ and $x \notin W$, and $\emptyset$ otherwise; all three are open in $\I$. Thus every $y \in U_x$ is joined to $x$ by a path in $U_x$, so $U_x$ is a path-connected open neighbourhood of $x$ inside every neighbourhood of $x$.
+
+(viii) In an indiscrete space, the only nonempty open set is $X$ itself. When $X$ is arc-connected, $\{X\}$ is an open arc-connected neighbourhood base at every point.
+\end{proof}
+
+A celebrated theorem of Mazurkiewicz~\cite{mazurkiewicz-1920} and Moore~\cite{moore-1920} (see also~\cite{willard}) asserts that in any Hausdorff space, every path between distinct points contains an arc (an injective path, hence an embedding of $\I$) between the same endpoints. We present a completely self-contained proof via Zorn's lemma and a countable separating family of Urysohn functions.
+
+\begin{theorem}[Moore--Mazurkiewicz Arc Extraction \cite{mazurkiewicz-1920,moore-1920,whyburn-1942,willard}]
+\thmlabel{hausdorff-path-connected-implies-arc-connected}
+Every Hausdorff, path-connected space is arc-connected. More generally, if $p : \I \to X$ is a continuous path in a Hausdorff space $X$ with $p(0) \ne p(1)$, then there exists an injective continuous path from $p(0)$ to $p(1)$ whose image is contained in $p(\I)$.
+\end{theorem}
+
+\begin{proof}
+Let $p : \I \to X$ be a continuous path in a Hausdorff space $X$ with $p(0) \ne p(1)$. Call a closed subset $K \subseteq \I$ \emph{admissible} if $0, 1 \in K$ and $p(a) = p(b)$ whenever $a, b \in K$ satisfy $a < b$ and $K \cap (a, b) = \emptyset$ (in which case we call $(a, b)$ a \emph{gap} of $K$). Clearly $\I$ itself is admissible.
+
+\emph{Step 1: Existence of a minimal admissible set.} Let $\mathcal{C}$ be a nonempty chain of admissible sets ordered by inclusion, and put $K = \bigcap \mathcal{C}$. Then $K$ is closed and contains $0$ and $1$. Suppose $(a, b)$ is a gap of $K$ and assume for contradiction that $p(a) \ne p(b)$. Because $X$ is Hausdorff, there exist disjoint open neighbourhoods $U \ni p(a)$ and $V \ni p(b)$. By continuity of $p$, choose $c, d$ with $a < c < d < b$ such that $p([a, c]) \subseteq U$ and $p([d, b]) \subseteq V$. Since $K \cap [c, d] = \emptyset$, the open sets $\I \setminus M$ ($M \in \mathcal{C}$) cover the compact interval $[c, d]$; because $\mathcal{C}$ is a chain, a single $M \in \mathcal{C}$ is disjoint from $[c, d]$. Let $a' = \max(M \cap [a, c])$ and $b' = \min(M \cap [d, b])$. Then $a' < b'$ bound a gap of $M$, so admissibility of $M$ yields $p(a') = p(b') \in U \cap V$, a contradiction. Thus $K$ is admissible. By Zorn's lemma, there exists an inclusion-minimal admissible set $K \subseteq \I$.
+
+Notice that if $a, b \in K$ satisfy $a < b$ and $p(a) = p(b)$, then $K \setminus (a, b)$ is again admissible (every gap of $K \setminus (a, b)$ is either a gap of $K$ or the new gap $(a, b)$, across which $p$ agrees). Minimality of $K$ therefore forces $K \cap (a, b) = \emptyset$.
+
+\emph{Step 2: Extending constantly across gaps.} For each $t \in \I$, compactness of $K$ supplies $a_t = \max(K \cap [0, t])$ and $b_t = \min(K \cap [t, 1])$. Either $t \in K$ (so $a_t = t = b_t$) or $(a_t, b_t)$ is a gap of $K$ (so $p(a_t) = p(b_t)$). Define $q : \I \to X$ by $q(t) = p(a_t)$. Then $q$ agrees with $p$ on $K$, is constant on every closed interval $[a, b]$ bounding a gap $(a, b)$ of $K$, satisfies $q(0) = p(0)$, $q(1) = p(1)$, and $q(\I) = p(K) \subseteq p(\I)$.
+
+To verify continuity of $q$, consider the set
+\[
+T = \bigl\{(a, b, t) \in K \times K \times \I : a \le t \le b \text{ and } K \cap (a, b) = \emptyset\bigr\}.
+\]
+The condition $K \cap (a, b) = \emptyset$ means that for every $s \in K$, either $s \le a$ or $b \le s$; hence $T$ is a closed---and therefore compact---subset of $\I^3$. The coordinate projection $\pi : T \to \I$, $(a, b, t) \mapsto t$, is a continuous surjection from a compact space onto a Hausdorff space, hence a closed (and therefore quotient) map. Because the continuous map $(a, b, t) \mapsto p(a)$ on $T$ is constant on each fibre of $\pi$ (on $\pi^{-1}(t)$, either $a = b = t$ or $(a, b)$ is the unique gap containing $t$, or $t$ is an endpoint of a gap where $p(a) = p(b) = p(t)$), it descends to the continuous map $q : \I \to X$.
+
+Furthermore, $q$ has \emph{interval fibres}: if $s \le r \le t$ and $q(s) = q(t)$, then $a_s \le a_t$ and $p(a_s) = q(s) = q(t) = p(a_t)$. By minimality of $K$, either $a_s = a_t$ or $(a_s, a_t)$ is a gap of $K$; in either case $q$ takes the constant value $p(a_s)$ throughout $[a_s, b_t]$, which contains $r$, so $q(r) = q(s)$.
+
+\emph{Step 3: Constructing a strictly separating monotone parameter.} Put $Y = q(\I)$. As the continuous image of the compact space $\I$ in the Hausdorff space $X$, $Y$ is compact and Hausdorff, and therefore normal (Proposition~\ref{prop:elem-covering} and Theorem~\ref{thm:paracompact-t2-implies-normal}). Moreover, $Y$ is second countable: fix a countable base $\mathcal{B}_0$ of $\I$, let $\mathcal{F}_0$ be the countable collection of finite unions of members of $\mathcal{B}_0$, and for each $V \in \mathcal{F}_0$ put $B_V = Y \setminus q(\I \setminus V)$. Because $q : \I \to Y$ is a closed map (continuous from compact to Hausdorff), each $B_V$ is open in $Y$; and for any open $W \subseteq Y$ and $y \in W$, the compact fibre $q^{-1}(\{y\})$ lies inside $q^{-1}(W)$ and is covered by some $V \in \mathcal{F}_0$ with $V \subseteq q^{-1}(W)$, whence $y \in B_V \subseteq W$. Thus $\mathcal{B} = \{B_V : V \in \mathcal{F}_0\}$ is a countable base for $Y$.
+
+Let $\mathcal{F}$ be the countable collection of all finite unions of members of $\mathcal{B}$. For each pair $(U, B) \in \mathcal{F} \times \mathcal{B}$ with $\cl{U} \cap \cl{B} = \emptyset$, Urysohn's lemma (Lemma~\ref{lem:urysohn}) provides a continuous function $f_{U, B} : Y \to \I$ with $f_{U, B} = 0$ on $\cl{U}$ and $f_{U, B} = 1$ on $\cl{B}$. Because $q(0) \ne q(1)$ and $Y$ is normal Hausdorff, at least one such pair exists; enumerate this countable family of functions as $(f_n)_{n=0}^{\infty}$ (repeating if finite), and define
+\[
+R_n(t) = \max_{0 \le u \le t} f_n(q(u)), \qquad h(t) = \sum_{n=0}^{\infty} 2^{-n} R_n(t) \qquad (t \in \I).
+\]
+Each $R_n : \I \to \I$ is nondecreasing and continuous (uniform continuity of $f_n \circ q$ on $\I$ bounds $0 \le R_n(t_2) - R_n(t_1) \le \max_{u \in [t_1, t_2]} |f_n(q(u)) - f_n(q(t_1))|$ for $t_1 < t_2$). Since the series converges uniformly, $h : \I \to \R$ is continuous and nondecreasing.
+
+We claim that $h$ and $q$ have the exact same fibres. If $s < t$ and $q(s) = q(t)$, then $q$ is constant on $[s, t]$ by the interval-fibre property, so $R_n(s) = R_n(t)$ for all $n$ and hence $h(s) = h(t)$. Conversely, suppose $s < t$ and $q(s) \ne q(t)$. By the interval-fibre property, $q(t) \notin q([0, s])$. Since $q([0, s])$ is compact (hence closed) in the normal Hausdorff space $Y$, there exist open sets $G \supseteq q([0, s])$ and $H \ni q(t)$ with $\cl{G} \cap \cl{H} = \emptyset$. Choose $B \in \mathcal{B}$ with $q(t) \in B \subseteq H$, and cover the compact set $q([0, s])$ by finitely many members of $\mathcal{B}$ inside $G$, letting $U \in \mathcal{F}$ be their union. Then $\cl{U} \cap \cl{B} = \emptyset$, so $f_{U, B} = f_n$ for some $n$. Now $f_n = 0$ on $q([0, s])$ gives $R_n(s) = 0$, while $f_n(q(t)) = 1$ gives $R_n(t) = 1$, whence $h(t) - h(s) \ge 2^{-n} > 0$.
+
+\emph{Step 4: Reparametrisation.} Because $h : \I \to [h(0), h(1)]$ is a continuous surjection from a compact space onto a Hausdorff space, $h$ is a quotient map. Since $q$ is constant on the fibres of $h$, $q$ factors as $q = k \circ h$ for a continuous map $k : [h(0), h(1)] \to Y$, which is injective because $h$ and $q$ have the same fibres. Since $q(0) \ne q(1)$, we have $h(0) < h(1)$. Composing $k$ with the affine homeomorphism $u \mapsto h(0) + u(h(1) - h(0))$ from $\I$ onto $[h(0), h(1)]$ yields an injective continuous path $\I \to X$ from $p(0)$ to $p(1)$ with image $Y \subseteq p(\I)$.
+\end{proof}
+
+\begin{corollary}
+\thmlabel{hausdorff-locally-path-connected-implies-locally-arc-connected}
+Every Hausdorff, locally path-connected space is locally arc-connected.
+\end{corollary}
+
+\begin{proof}
+Given $x \in X$ and an open neighbourhood $U$ of $x$, let $C$ be the path component of $x$ in $U$. Local path connectedness makes $C$ open in $X$ and path-connected. As a subspace of the Hausdorff space $X$, $C$ is Hausdorff and hence arc-connected by Theorem~\ref{thm:hausdorff-path-connected-implies-arc-connected}. Thus every point has a neighbourhood base of open arc-connected sets.
+\end{proof}
+
+The Hausdorff hypothesis in Theorem~\ref{thm:hausdorff-path-connected-implies-arc-connected} can be traded for non-$\Tzero$ regularity or normality provided the space is already locally arc-connected.
+
+\begin{theorem}
+\thmlabel{regular-path-connected-locally-arc-connected-implies-arc-connected}
+Every regular ($\Tthree$), path-connected, locally arc-connected space is arc-connected.
+\end{theorem}
+
+\begin{proof}
+Let $x, y \in X$ be distinct, and let $\pi : X \to Q$ be the Kolmogorov quotient of $X$, identifying points that belong to the exact same open sets. Then $\pi$ is continuous and surjective, and the topology of $X$ is the initial topology induced by $\pi$ (every open set $U \subseteq X$ is saturated under $\pi$, so $U = \pi^{-1}(\pi(U))$ with $\pi(U)$ open in $Q$).
+
+If $\pi(x) = \pi(y)$, pick an open arc-connected neighbourhood $V$ of $x$. Because $x$ and $y$ lie in the same open sets, $y \in V$, so there is an injective continuous path $\I \to V \subseteq X$ from $x$ to $y$.
+
+If $\pi(x) \ne \pi(y)$, observe that $Q$ is $\Tzero$ and regular (because open and closed sets correspond bijectively under $\pi^{-1}$), hence Hausdorff by Propositions~\ref{prop:r0-t0-bridges} and~\ref{prop:elem-sep-hierarchy}. Since $X$ is path-connected and $\pi$ is continuous and surjective, $Q$ is path-connected, and therefore arc-connected by Theorem~\ref{thm:hausdorff-path-connected-implies-arc-connected}. Pick an injective continuous path $\bar{\gamma} : \I \to Q$ from $\pi(x)$ to $\pi(y)$. Define $\gamma : \I \to X$ by $\gamma(0) = x$, $\gamma(1) = y$, and for each $t \in (0, 1)$ pick any $\gamma(t) \in \pi^{-1}(\{\bar{\gamma}(t)\})$. Then $\pi \circ \gamma = \bar{\gamma}$. Because $X$ carries the initial topology induced by $\pi$ and $\bar{\gamma}$ is continuous, $\gamma$ is continuous; because $\bar{\gamma} = \pi \circ \gamma$ is injective, $\gamma$ is injective.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{normal-connected-locally-arc-connected-implies-arc-connected}
+Every normal ($\Tfour$), connected, locally arc-connected space is arc-connected.
+\end{theorem}
+
+\begin{proof}
+Define a relation $\sim$ on $X$ by writing $x \sim y$ if either $x = y$ or there exists an injective continuous path $\gamma : \I \to X$ from $x$ to $y$. Clearly $\sim$ is reflexive and symmetric. Moreover, if $\cl{\{x\}} \cap \cl{\{y\}}$ contains a point $z$, then any open arc-connected neighbourhood $V$ of $z$ meets $\{x\}$ and $\{y\}$, so $x, y \in V$ and hence $x \sim y$.
+
+Observe also that in the normal space $X$, whenever two points $u, v \in X$ satisfy $\cl{\{u\}} \cap \cl{\{v\}} = \emptyset$, Urysohn's lemma (Lemma~\ref{lem:urysohn}) gives a continuous function $h : X \to \I$ equal to $0$ on $\cl{\{u\}}$ and $1$ on $\cl{\{v\}}$; the open neighbourhoods $U = h^{-1}([0, 1/3))$ of $u$ and $V = h^{-1}((2/3, 1])$ of $v$ then satisfy $\cl{U} \cap \cl{V} = \emptyset$, so $\cl{\{u'\}} \cap \cl{\{v'\}} = \emptyset$ for all $u' \in U$ and $v' \in V$. Consequently, for any continuous maps $\alpha, \beta : \I \to X$, the relation
+\[
+F(\alpha, \beta) = \bigl\{(t, s) \in \I^2 : \cl{\{\alpha(t)\}} \cap \cl{\{\beta(s)\}} \ne \emptyset\bigr\}
+\]
+is closed in $\I^2$ (its complement is covered by open rectangles $\alpha^{-1}(U) \times \beta^{-1}(V)$), and likewise $\{s \in \I : \cl{\{x\}} \cap \cl{\{\beta(s)\}} \ne \emptyset\}$ is closed in $\I$.
+
+\emph{Claim (splicing lemma):} Let $\alpha : \I \to X$ be an injective path from $x$ to $w$, and let $\beta : \I \to X$ be an injective path from $w$ to $w'$. Assume that $\cl{\{x\}} \cap \cl{\{\beta(s)\}} = \emptyset$ for all $s \in \I$ and $\cl{\{\alpha(t)\}} \cap \cl{\{w'\}} = \emptyset$ for all $t \in \I$. Then $x \sim w'$.
+
+To prove the claim, put $F = F(\alpha, \beta)$. Then $F$ is closed in $\I^2$ and nonempty because $(1, 0) \in F$. By compactness of $F$, let $t_0 = \min \{t \in \I : \exists s \in \I,\, (t, s) \in F\}$; our first hypothesis excludes $t = 0$, so $t_0 > 0$. Next let $s_0 = \max \{s \in \I : (t_0, s) \in F\}$; our second hypothesis excludes $s = 1$, so $s_0 < 1$. Choose $z \in \cl{\{\alpha(t_0)\}} \cap \cl{\{\beta(s_0)\}}$, and define $\gamma : \I \to X$ by
+\[
+\gamma(u) = \begin{cases}
+  \alpha(2u t_0), & 0 \le u < 1/2, \\
+  z, & u = 1/2, \\
+  \beta\bigl(s_0 + (2u - 1)(1 - s_0)\bigr), & 1/2 < u \le 1.
+\end{cases}
+\]
+Clearly $\gamma(0) = x$, $\gamma(1) = w'$, and $\gamma$ is continuous on $[0, 1/2)$ and on $(1/2, 1]$. For continuity at $u = 1/2$, let $W$ be any open neighbourhood of $z$; since $z \in \cl{\{\alpha(t_0)\}} \cap \cl{\{\beta(s_0)\}}$, we have $\alpha(t_0), \beta(s_0) \in W$, so by continuity of $\alpha$ at $t_0$ and $\beta$ at $s_0$, $\gamma$ maps a sufficiently small neighbourhood of $1/2$ into $W$. Finally, $\gamma$ is injective: it is injective on $[0, 1/2)$ (as $t_0 > 0$) and on $(1/2, 1]$ (as $s_0 < 1$); if $\gamma(u_1) = \gamma(u_2)$ with $u_1 < 1/2 < u_2$, then $(2u_1 t_0,\, s_0 + (2u_2-1)(1-s_0)) \in F$ contradicts minimality of $t_0$; if $\gamma(u_1) = z$ with $u_1 < 1/2$, then $(2u_1 t_0, s_0) \in F$ contradicts minimality of $t_0$; and if $\gamma(u_2) = z$ with $u_2 > 1/2$, then $(t_0,\, s_0 + (2u_2-1)(1-s_0)) \in F$ contradicts maximality of $s_0$. This proves the claim.
+
+\emph{Transitivity of $\sim$.} Suppose $x \sim w$ and $w \sim w'$. We may assume $x, w, w'$ are pairwise distinct and $\cl{\{x\}} \cap \cl{\{w'\}} = \emptyset$ (otherwise $x \sim w'$ immediately). Let $\alpha$ be an injective path from $x$ to $w$ and $\beta$ an injective path from $w$ to $w'$. By Urysohn's lemma, choose a continuous $f : X \to \I$ with $f = 0$ on $\cl{\{x\}}$ and $f = 1$ on $\cl{\{w'\}}$. Put $S_0 = \{s \in \I : \cl{\{x\}} \cap \cl{\{\beta(s)\}} \ne \emptyset\}$, which is closed in $\I$.
+
+If $S_0 \ne \emptyset$, let $s_0 = \max S_0 < 1$ (since $1 \notin S_0$), pick $z_0 \in \cl{\{x\}} \cap \cl{\{\beta(s_0)\}}$, and note $f(z_0) = 0$. By local arc connectedness, take an open arc-connected neighbourhood $V_0 \subseteq f^{-1}([0, 1/3))$ of $z_0$. Then $x, \beta(s_0) \in V_0$, so by continuity of $\beta$ at $s_0$ there is $s_2 \in (s_0, 1)$ with $\beta(s_2) \in V_0$. Because $s_2 > \max S_0$, we have $\beta(s_2) \ne x$; choose an injective path $\eta : \I \to V_0$ from $x$ to $\beta(s_2)$, and let $\beta'(r) = \beta(s_2 + r(1 - s_2))$. For all $r \in \I$ we have $s_2 + r(1 - s_2) > \max S_0$, so $\cl{\{x\}} \cap \cl{\{\beta'(r)\}} = \emptyset$; and for all $t \in \I$, $f(\cl{\{\eta(t)\}}) \subseteq [0, 1/3]$ while $f(\cl{\{w'\}}) = \{1\}$, so $\cl{\{\eta(t)\}} \cap \cl{\{w'\}} = \emptyset$. The splicing lemma applied to $\eta$ and $\beta'$ yields $x \sim w'$.
+
+If $S_0 = \emptyset$, put $T_1 = \{t \in \I : \cl{\{\alpha(t)\}} \cap \cl{\{w'\}} \ne \emptyset\}$. When $T_1 = \emptyset$, the splicing lemma applies directly to $\alpha$ and $\beta$. When $T_1 \ne \emptyset$, let $t_1 = \min T_1 > 0$, pick $z_1 \in \cl{\{\alpha(t_1)\}} \cap \cl{\{w'\}}$, take an open arc-connected neighbourhood $V_1 \subseteq f^{-1}((2/3, 1])$ of $z_1$, choose $t_2 \in (0, t_1)$ with $\alpha(t_2) \in V_1$, and apply the splicing lemma to the reparametrized segment $\alpha|_{[0, t_2]}$ and an injective path in $V_1$ from $\alpha(t_2)$ to $w'$, again giving $x \sim w'$.
+
+Finally, if $X = \emptyset$ there is nothing to show; otherwise fix $x \in X$ and put $C = \{z \in X : x \sim z\}$. By local arc connectedness and transitivity of $\sim$, both $C$ and $X \setminus C$ are open in $X$. Since $x \in C$ and $X$ is connected, $C = X$, so $X$ is arc-connected.
+\end{proof}
+
+We close this section with the classical Mazurkiewicz--Moore theorem: complete metrizability promotes local connectedness to local path connectedness (and hence, by Corollary~\ref{thm:hausdorff-locally-path-connected-implies-locally-arc-connected}, to local arc connectedness). Following Fremlin~\cite{fremlin-1992-finite-length}, we prove it via the Kuratowski isometric embedding into the Banach space $C_b(X)$ of bounded continuous real-valued functions on $X$.
+
+\begin{theorem}[Mazurkiewicz--Moore Local Path Theorem \cite{mazurkiewicz-1920,moore-1920,fremlin-1992-finite-length}]
+\thmlabel{completely-metrizable-locally-connected-implies-locally-path-connected}
+Every completely metrizable, locally connected space is locally path-connected.
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$ the statement is vacuous. Assume $X \ne \emptyset$, choose a compatible complete metric $d$ on $X$, and fix a basepoint $o \in X$. Let $C_b(X)$ denote the Banach space of bounded continuous functions $X \to \R$ equipped with the supremum norm $\|\cdot\|_\infty$. For each $x \in X$, define $\Phi(x) \in C_b(X)$ by
+\[
+\Phi(x)(z) = d(x, z) - d(o, z) \qquad (z \in X).
+\]
+By the triangle inequality, $|\Phi(x)(z)| \le d(x, o)$ for all $z$, and
+\[
+|\Phi(x)(z) - \Phi(y)(z)| = |d(x, z) - d(y, z)| \le d(x, y)
+\]
+with equality at $z = y$. Hence $\Phi : X \to C_b(X)$ is an isometric embedding. Because $(X, d)$ is complete, $\Phi(X)$ is closed in $C_b(X)$.
+
+\emph{Step 1: $\varepsilon$-chains in connected open sets.} Let $V \subseteq X$ be a connected open set, let $x, y \in V$, and let $\varepsilon > 0$. By local connectedness, every point of $V$ has a connected open neighbourhood contained in $V$ of diameter at most $\varepsilon$. Call a finite sequence $W_0, \dots, W_k$ of such neighbourhoods a \emph{chain} from $x$ to $z$ if $x \in W_0$, $z \in W_k$, and $W_i \cap W_{i+1} \ne \emptyset$ for $0 \le i < k$. The set $R \subseteq V$ of points reachable from $x$ by a chain is open in $V$, and $V \setminus R$ is also open in $V$ (if $z \in V \setminus R$ and $W \subseteq V$ is a connected open neighbourhood of $z$ of diameter at most $\varepsilon$, then $W \cap R = \emptyset$). Since $x \in R$ and $V$ is connected, $R = V$, so $y$ is reachable from $x$ by a chain.
+
+\emph{Step 2: Uniformly convergent polygonal approximations.} We prove that any two points $x, y$ in a connected open set $V \subseteq X$ are joined by a path in $\cl{V}$. We construct inductively a sequence of piecewise-linear paths $\gamma_n : \I \to C_b(X)$ from $\Phi(x)$ to $\Phi(y)$ such that at stage $n$, $\I$ is partitioned into finitely many closed subintervals $J_1, \dots, J_{m_n}$ on each of which $\gamma_n$ is affine between $\Phi(a)$ and $\Phi(b)$ for two vertices $a, b \in V$ belonging to a connected open subset $W_{J} \subseteq V$ of diameter at most $2^{-n}$.
+
+For $n = 0$, Step~1 provides a chain $W_0, \dots, W_k$ in $V$ from $x$ to $y$ of sets of diameter at most $1$; set $v_0 = x$, choose $v_{i+1} \in W_i \cap W_{i+1}$ for $0 \le i < k$, set $v_{k+1} = y$, subdivide $\I$ into $k + 1$ equal subintervals, and map the $i$-th subinterval affinely from $\Phi(v_i)$ to $\Phi(v_{i+1})$ with label $W_i$. Given stage $n$, to form stage $n + 1$ we replace each subinterval $J$ (with endpoints mapped to $\Phi(a), \Phi(b)$ and label $W_J$) by a chain of connected open subsets of $W_J$ of diameter at most $2^{-(n+1)}$ from $a$ to $b$, subdividing $J$ accordingly and mapping each new subinterval affinely between the $\Phi$-images of the consecutive vertices.
+
+Fix a stage-$n$ subinterval $J$ with label $W_J$ and initial vertex $a \in W_J$. Every vertex of both $\gamma_n|_J$ and $\gamma_{n+1}|_J$ lies in $\Phi(W_J)$, hence in the closed ball $\cl{B}_{C_b(X)}(\Phi(a), 2^{-n})$. By convexity of balls in $C_b(X)$, both $\gamma_n(t)$ and $\gamma_{n+1}(t)$ belong to this ball for every $t \in J$, so
+\[
+\|\gamma_{n+1}(t) - \gamma_n(t)\|_\infty \le 2 \cdot 2^{-n} = 2^{1-n} \qquad \text{for all } t \in \I.
+\]
+Hence $(\gamma_n)$ is uniformly Cauchy in the Banach space $C_b(X)$ and converges uniformly to a continuous path $\gamma : \I \to C_b(X)$ from $\Phi(x)$ to $\Phi(y)$. For every $t \in \I$ and every $n$, $\gamma_n(t)$ lies within $2^{-n}$ of a vertex in $\Phi(V)$, so $\gamma(t) \in \cl{\Phi(V)} \subseteq \cl{\Phi(X)} = \Phi(X)$. Since $\Phi$ is an isometric embedding, $\Phi^{-1} \circ \gamma : \I \to X$ is a continuous path from $x$ to $y$ with values in $\cl{V}$.
+
+\emph{Step 3: Local path connectedness.} Let $x \in X$ and let $O$ be any open neighbourhood of $x$. Because $X$ is metrizable (hence regular) and locally connected, there is a connected open neighbourhood $V$ of $x$ with $\cl{V} \subseteq O$. By Step~2, every point of $V$ is joined to $x$ by a path in $\cl{V} \subseteq O$. Thus the path component $P$ of $x$ in $O$ contains $V$, so $P$ is a path-connected neighbourhood of $x$ contained in $O$. Hence $X$ is locally path-connected.
+\end{proof}
+
+% ============================================================================
+\section{Disconnectedness, Zero-Dimensionality, and Discreteness Collapses}
+\label{sec:disconn-collapses}
+% ============================================================================
+
+We now examine the disconnectedness hierarchy and the obstructions that collapse disconnected or zero-dimensional spaces to discrete, indiscrete, subsingleton, or perfectly normal spaces. Notice that every connected subset of a space meeting a clopen set must be contained in it: if $C$ is connected and $U$ is clopen with $C \cap U \ne \emptyset$, then $\{C \cap U, C \setminus U\}$ cannot disconnect $C$, so $C \subseteq U$.
+
+\begin{proposition}[The disconnectedness hierarchy]
+\label{prop:disconn-hierarchy}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{totally-separated-implies-totally-disconnected}
+    If $X$ is totally separated, then $X$ is totally disconnected.
+  \item\thmlabel{totally-disconnected-implies-totally-path-disconnected}
+    If $X$ is totally disconnected, then $X$ is totally path-disconnected.
+  \item\thmlabel{totally-path-disconnected-implies-t1}
+    If $X$ is totally path-disconnected, then $X$ is $\Tone$.
+  \item\thmlabel{scattered-t1-implies-totally-disconnected}
+    If $X$ is scattered and $\Tone$, then $X$ is totally disconnected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $A \subseteq X$ contains distinct points $x$ and $y$. Total separatedness yields a clopen set $U$ containing $x$ and not $y$. Since $A$ meets both $U$ and $X \setminus U$, $A$ cannot be connected. Hence every connected subset of $X$ has at most one point.
+
+(ii) Let $\gamma : \I \to X$ be a path from $x$ to $y$. Because $\I$ is connected, $\gamma(\I)$ is a connected subset of $X$, hence has at most one point; therefore $x = y$.
+
+(iii) Let $x \in X$ and $y \in \cl{\{x\}}$. Define $\gamma : \I \to X$ by $\gamma(t) = x$ for $t < 1$ and $\gamma(1) = y$. For any open set $W \subseteq X$, if $y \in W$ then $x \in W$ (as $y \in \cl{\{x\}}$) so $\gamma^{-1}(W) = \I$; if $y \notin W$, then $\gamma^{-1}(W)$ is $[0, 1)$ or $\emptyset$ according as $x \in W$ or not. Thus $\gamma$ is a continuous path from $x$ to $y$, forcing $x = y$. Hence $\cl{\{x\}} = \{x\}$ for every $x \in X$.
+
+(iv) Suppose for contradiction that $C \subseteq X$ is a connected subset with at least two points. Since $X$ is scattered, some point $z \in C$ is isolated in $C$: there is an open set $V \subseteq X$ with $V \cap C = \{z\}$. Because $X$ is $\Tone$, $X \setminus \{z\}$ is open, so $\{z\}$ and $C \setminus \{z\}$ partition $C$ into two disjoint nonempty relatively open subsets, contradicting the connectedness of $C$.
+\end{proof}
+
+\begin{proposition}[Discreteness, indiscreteness, and subsingleton collapses]
+\label{prop:discreteness-collapses}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{connected-totally-disconnected-implies-discrete}
+    If $X$ is connected and totally disconnected, then $X$ is discrete (indeed $\card{X} \le 1$).
+  \item\thmlabel{locally-connected-totally-disconnected-implies-discrete}
+    If $X$ is locally connected and totally disconnected, then $X$ is discrete.
+  \item\thmlabel{totally-path-disconnected-path-connected-implies-subsingleton}
+    If $X$ is totally path-disconnected and path-connected, then $\card{X} \le 1$.
+  \item\thmlabel{totally-path-disconnected-locally-path-connected-implies-discrete}
+    If $X$ is totally path-disconnected and locally path-connected, then $X$ is discrete.
+  \item\thmlabel{connected-zero-dimensional-implies-indiscrete}
+    If $X$ is connected and zero-dimensional, then $X$ is indiscrete.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $X$ itself is a connected subset of the totally disconnected space $X$, we have $\card{X} \le 1$, and therefore $X$ is discrete by Proposition~\ref{prop:elem-metric}.
+
+(ii) For every $x \in X$, the connected component of $x$ in $X$ is open (by local connectedness) and equal to $\{x\}$ (by total disconnectedness). Thus every singleton is open.
+
+(iii) Any two points of $X$ are joined by a path (by path connectedness) and must therefore be equal (by total path-disconnectedness).
+
+(iv) Every point $x \in X$ has a path-connected neighbourhood $M$. Every $z \in M$ is joined to $x$ by a path in $M$, so $z = x$. Thus $M = \{x\}$ is a neighbourhood of $x$, so $\{x\}$ is open.
+
+(v) Let $W \subseteq X$ be any nonempty open set, and pick $x \in W$. By zero-dimensionality, there is a clopen set $U$ with $x \in U \subseteq W$. Because $X$ is connected and $U$ is nonempty and clopen, $U = X$, whence $W = X$. Thus the only open sets are $\emptyset$ and $X$.
+\end{proof}
+
+Combining local connectedness with zero-dimensionality forces a striking topological rigidity: every open set is closed (and vice versa), collapsing the space simultaneously into the locally path-connected, paracompact, and perfectly normal classes.
+
+\begin{theorem}[Locally connected zero-dimensional collapses]
+\label{thm:lc-zd-collapses}
+Let $X$ be a locally connected, zero-dimensional space. Then every connected component of $X$ is open and lies inside every open set that meets it, and every closed subset of $X$ is open. Consequently:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{locally-connected-zero-dimensional-implies-locally-path-connected}
+    $X$ is locally path-connected;
+  \item\thmlabel{locally-connected-zero-dimensional-implies-paracompact}
+    $X$ is paracompact;
+  \item\thmlabel{locally-connected-zero-dimensional-implies-perfectly-normal}
+    $X$ is perfectly normal ($\Tsix$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $C(x)$ denote the connected component of $x$ in $X$. Because $X$ is locally connected, every component $C(x)$ is open in $X$. Let $W \subseteq X$ be any open set containing a point $y \in C(x)$ (note $C(y) = C(x)$). By zero-dimensionality, there is a clopen set $U$ with $y \in U \subseteq W$. Because the connected set $C(x)$ meets the clopen set $U$ at $y$, we obtain $C(x) \subseteq U \subseteq W$.
+
+It follows that every open set $W \subseteq X$ is a union of connected components: $W = \bigcup_{x \in W} C(x)$. Since the components partition $X$ into open sets, the complement $X \setminus W = \bigcup_{x \notin W} C(x)$ is also open. Thus every open set is closed, and every closed set is open.
+
+(i) Fix $x \in X$. The open set $C(x)$ lies inside every open neighbourhood of $x$. Moreover, $C(x)$ is indiscrete in its subspace topology (any open set meeting $C(x)$ contains all of $C(x)$), so for any $y, z \in C(x)$, the map $\gamma : \I \to C(x)$ sending $0 \mapsto y$ and $t \mapsto z$ for $t > 0$ is continuous (the preimage of any open set is $\emptyset$ or $\I$). Hence $C(x)$ is a path-connected open neighbourhood of $x$ inside every neighbourhood of $x$, so $X$ is locally path-connected.
+
+(ii) Given any open cover $\mathcal{U}$ of $X$, the family $\mathcal{V} = \{C(x) : x \in X\}$ of connected components is an open cover of $X$. It refines $\mathcal{U}$ because each $x \in X$ lies in some $U \in \mathcal{U}$, forcing $C(x) \subseteq U$. It is locally finite because for every $x \in X$, the open neighbourhood $C(x)$ meets only the single member $C(x)$ of $\mathcal{V}$. Hence $X$ is paracompact.
+
+(iii) Because every closed set in $X$ is also open, any two disjoint closed sets are themselves disjoint open neighbourhoods of each other (so $X$ is normal), and every closed set $F$ is trivially a $G_\delta$ set ($F = \bigcap_{n=0}^{\infty} F$). Thus $X$ is perfectly normal.
+\end{proof}
+
+Our final theorem of this section is the classic zero-dimensionality criterion for weakly locally compact, totally disconnected Hausdorff spaces, proved via the coincidence of components and quasi-components in compact Hausdorff spaces.
+
+\begin{lemma}[Components and quasi-components in compact Hausdorff spaces \cite{willard}]
+\label{lem:compact-t2-quasi-component}
+Let $K$ be a compact Hausdorff space and let $x \in K$. Then the connected component $C$ of $x$ in $K$ equals the intersection $Q$ of all clopen subsets of $K$ containing $x$.
+\end{lemma}
+
+\begin{proof}
+Because $C$ is connected and contains $x$, it lies in every clopen set containing $x$, so $C \subseteq Q$. To prove $Q \subseteq C$, it suffices to show that $Q$ is connected. Suppose $Q = A \cup B$ with $A, B$ disjoint, relatively open (hence relatively closed) in $Q$, and $x \in A$. Because $Q$ is closed in $K$, both $A$ and $B$ are closed in $K$. By Proposition~\ref{prop:elem-covering} and Theorem~\ref{thm:paracompact-t2-implies-normal}, $K$ is normal, so there exist disjoint open sets $U \supseteq A$ and $V \supseteq B$ in $K$. The complements $K \setminus D$ of the clopen sets $D \ni x$ form an open cover of the closed (hence compact) set $K \setminus (U \cup V) \subseteq K \setminus Q$. Extracting a finite subcover and taking the intersection of the corresponding clopen sets (or setting $D_0 = K$ if $K \setminus (U \cup V) = \emptyset$) yields a clopen set $D_0 \ni x$ with $D_0 \subseteq U \cup V$. Then $D_0 \cap U = D_0 \setminus V$ is both open and closed in $K$ and contains $x$, so $Q \subseteq D_0 \cap U$. Therefore $B \subseteq Q \cap V = \emptyset$, proving that $Q$ is connected.
+\end{proof}
+
+\begin{theorem}[Weakly locally compact, totally disconnected Hausdorff spaces \cite{willard}]
+\thmlabel{t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional}
+Every weakly locally compact, totally disconnected, Hausdorff space is zero-dimensional.
+\end{theorem}
+
+\begin{proof}
+Let $x \in X$ and let $W$ be an open neighbourhood of $x$. By weak local compactness, pick a compact neighbourhood $K$ of $x$; because $X$ is Hausdorff, $K$ is closed in $X$. Put $O = W \cap \Int(K)$ (an open neighbourhood of $x$ inside $K$) and $F = K \setminus O$ (a closed, hence compact, subset of $K$).
+
+As a subspace of $X$, $K$ is compact, Hausdorff, and totally disconnected, so the component of $x$ in $K$ is $\{x\}$. By Lemma~\ref{lem:compact-t2-quasi-component}, $\{x\}$ is the intersection of all clopen subsets of $K$ containing $x$. Thus for every $p \in F$ there exists a clopen subset $C_p$ of $K$ with $x \in C_p$ and $p \notin C_p$. The open sets $K \setminus C_p$ cover the compact set $F$, so finitely many cover $F$; let $C$ be the intersection of the corresponding sets $C_p$ (taking $C = K$ if $F = \emptyset$). Then $C$ is clopen in $K$, contains $x$, and misses $F$, so $C \subseteq O \subseteq \Int(K)$. Because $C$ is closed in the closed set $K$, $C$ is closed in $X$; because $C$ is open in $K$ and lies inside the open set $\Int(K)$, $C$ is open in $X$. Thus $C$ is a clopen neighbourhood of $x$ contained in $W$, proving that $X$ is zero-dimensional.
+\end{proof}
+
+% ============================================================================
+\section{Strong Connectedness, Hyperconnectedness, and Ultraconnectedness}
+\label{sec:strong-hyper-ultra}
+% ============================================================================
+
+We turn now to the super-connectedness properties: hyperconnectedness (any two nonempty open sets intersect), ultraconnectedness (any two nonempty closed sets intersect, equivalently $\cl{\{x\}} \cap \cl{\{y\}} \ne \emptyset$ for all $x, y$), and strong connectedness (every continuous real-valued function is constant).
+
+\begin{proposition}[Strong connectedness and hyperconnectedness bridges]
+\label{prop:strong-hyper-bridges}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{indiscrete-implies-hyperconnected}
+    If $X$ is indiscrete, then $X$ is hyperconnected.
+  \item\thmlabel{hyperconnected-implies-strongly-connected}
+    If $X$ is hyperconnected, then $X$ is strongly connected.
+  \item\thmlabel{strongly-connected-implies-connected}
+    If $X$ is strongly connected, then $X$ is connected.
+  \item\thmlabel{open-sets-meet-locally-connected}
+    If $X$ is hyperconnected, then $X$ is locally connected.
+  \item\thmlabel{hyperconnected-t2-implies-subsingleton}
+    If $X$ is hyperconnected and Hausdorff ($\Ttwo$), then $\card{X} \le 1$.
+  \item\thmlabel{strongly-connected-functionally-hausdorff-implies-subsingleton}
+    If $X$ is strongly connected and functionally Hausdorff ($\FH$), then $\card{X} \le 1$.
+  \item\thmlabel{strongly-connected-completely-regular-implies-indiscrete}
+    If $X$ is strongly connected and completely regular ($\Tthreehalf$), then $X$ is indiscrete.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The only nonempty open set in an indiscrete space is $X$, so any two nonempty open sets intersect in $X$.
+
+(ii) If $f : X \to \R$ is continuous and $f(x) \ne f(y)$, put $\varepsilon = |f(x) - f(y)|/2 > 0$. The preimages of $(f(x) - \varepsilon, f(x) + \varepsilon)$ and $(f(y) - \varepsilon, f(y) + \varepsilon)$ are disjoint nonempty open subsets of $X$, contradicting hyperconnectedness.
+
+(iii) If $X = U \cup V$ with $U, V$ disjoint nonempty open sets, the function sending $U$ to $0$ and $V$ to $1$ is a non-constant continuous map $X \to \R$, contradicting strong connectedness.
+
+(iv) In a hyperconnected space, every open set $W \subseteq X$ is connected: any partition of $W$ into two disjoint nonempty relatively open sets would be a pair of disjoint nonempty open sets in $X$. Hence the interior of every neighbourhood of a point is an open connected neighbourhood.
+
+(v) Two distinct points in a Hausdorff space have disjoint open neighbourhoods, contradicting hyperconnectedness.
+
+(vi) Two distinct points in a functionally Hausdorff space are separated by a continuous function $f : X \to \I \subseteq \R$, contradicting strong connectedness.
+
+(vii) Let $X$ be strongly connected and completely regular. For any $x, y \in X$, we must have $x \in \cl{\{y\}}$: otherwise complete regularity would yield a continuous map $f : X \to \I \subseteq \R$ with $f(x) = 0$ and $f = 1$ on $\cl{\{y\}}$ (so $f(y) = 1$), contradicting strong connectedness. Thus every open set containing $x$ contains every $y \in X$, so the only open sets are $\emptyset$ and $X$.
+\end{proof}
+
+\begin{proposition}[Ultraconnectedness, normality, and path connectedness]
+\label{prop:ultra-bridges}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{normal-strongly-connected-implies-ultraconnected}
+    If $X$ is normal ($\Tfour$) and strongly connected, then $X$ is ultraconnected.
+  \item\thmlabel{ultraconnected-implies-normal}
+    If $X$ is ultraconnected, then $X$ is normal ($\Tfour$).
+  \item\thmlabel{ultraconnected-implies-path-connected}
+    If $X$ is ultraconnected, then $X$ is path-connected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For any $x, y \in X$, if the closed sets $\cl{\{x\}}$ and $\cl{\{y\}}$ were disjoint, Urysohn's lemma (Lemma~\ref{lem:urysohn}) would supply a continuous function $f : X \to \I \subseteq \R$ with $f(x) = 0$ and $f(y) = 1$, contradicting strong connectedness.
+
+(ii) If $A, B \subseteq X$ are disjoint closed subsets of an ultraconnected space, then at least one of $A$ and $B$ must be empty, so they are separated by $\emptyset$ and $X$.
+
+(iii) Let $x, y \in X$, and choose $z \in \cl{\{x\}} \cap \cl{\{y\}}$. Every open set containing $z$ contains both $x$ and $y$. Define $\gamma : \I \to X$ by $\gamma(t) = x$ for $t < 1/2$, $\gamma(1/2) = z$, and $\gamma(t) = y$ for $t > 1/2$. For any open set $W \subseteq X$, if $z \in W$ then $x, y \in W$ and $\gamma^{-1}(W) = \I$; if $z \notin W$, then $\gamma^{-1}(W)$ is a union of a subset of $\{[0, 1/2), (1/2, 1]\}$, hence open in $\I$. Thus $\gamma$ is a continuous path from $x$ to $y$.
+\end{proof}
+
+In the presence of weak countable covering axioms, both hyperconnectedness and ultraconnectedness collapse all the way to countable compactness.
+
+\begin{theorem}
+\thmlabel{countably-paracompact-hyperconnected-implies-countably-compact}
+Every countably paracompact, hyperconnected space is countably compact.
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$, every cover has the empty subcover. Assume $X \ne \emptyset$ and fix $x \in X$. Let $\mathcal{U}$ be a countable open cover of $X$, and let $\mathcal{V}$ be a locally finite open refinement of $\mathcal{U}$ covering $X$. Choose an open neighbourhood $N$ of $x$ meeting only finitely many members of $\mathcal{V}$. Because $X$ is hyperconnected and $N$ is nonempty and open, every nonempty member $V \in \mathcal{V}$ meets $N$. Hence $\mathcal{V}$ has only finitely many nonempty members $V_1, \dots, V_k$, which still cover $X$. Choosing $U_i \in \mathcal{U}$ with $V_i \subseteq U_i$ yields a finite subcover of $\mathcal{U}$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{ultraconnected-countably-metacompact-implies-countably-compact}
+Every ultraconnected, countably metacompact space is countably compact.
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$, it is countably compact. Assume $X \ne \emptyset$ and let $\mathcal{U}$ be a countable open cover of $X$, enumerated as $\{U_n : n \in \N\}$ (repeating a member if $\mathcal{U}$ is finite). We show that $U_n = X$ for some $n \in \N$.
+
+Suppose for contradiction that $U_n \subsetneq X$ for every $n \in \N$. By countable metacompactness, $\mathcal{U}$ admits a point-finite open refinement $\mathcal{V}$ covering $X$. For each $V \in \mathcal{V}$, let $n(V)$ be the least $n \in \N$ with $V \subseteq U_n$, and put $W_n = \bigcup \{V \in \mathcal{V} : n(V) = n\}$. Then $\{W_n : n \in \N\}$ is a countable open cover of $X$ with $W_n \subseteq U_n \subsetneq X$ for every $n$, and it is still point-finite (each $n$ with $x \in W_n$ requires a distinct $V \in \mathcal{V}$ containing $x$).
+
+We next apply the countable shrinking lemma in the normal space $X$ (Proposition~\ref{prop:ultra-bridges}): we recursively construct open sets $G_0, G_1, \dots$ such that $\cl{G_n} \subseteq W_n$ and $\{G_0, \dots, G_n, W_{n+1}, W_{n+2}, \dots\}$ covers $X$ for every $n \in \N$. At step $n$, assuming $G_0, \dots, G_{n-1}$ have been chosen, the closed set
+\[
+A_n = X \setminus \Bigl(\bigcup_{i < n} G_i \cup \bigcup_{j > n} W_j\Bigr)
+\]
+is contained in $W_n$ by the induction hypothesis; normality provides an open set $G_n$ with $A_n \subseteq G_n \subseteq \cl{G_n} \subseteq W_n$, preserving the covering property. Setting $F_n = \cl{G_n}$ gives closed sets $F_n \subseteq W_n$ that cover $X$: for any $x \in X$, point-finiteness yields a largest $N \in \N$ with $x \in W_N$, so $x \notin W_j$ for all $j > N$, forcing $x \in G_i \subseteq F_i$ for some $i \le N$.
+
+Now pick $x_0 \in X$, choose $n \in \N$ with $x_0 \in F_n$, and pick $y \in X \setminus W_n$ (which is nonempty since $W_n \subseteq U_n \subsetneq X$). By ultraconnectedness, $\cl{\{x_0\}} \cap \cl{\{y\}}$ contains some point $z \in X$. Since $F_n$ is closed and contains $x_0$, we have $z \in F_n \subseteq W_n$; since $X \setminus W_n$ is closed and contains $y$, we have $z \in X \setminus W_n$, a contradiction. Thus $U_n = X$ for some $n$, giving a one-element subcover.
+\end{proof}
+
+% ============================================================================
+\section{Scattered Connectedness Collapses}
+\label{sec:scattered-connected}
+% ============================================================================
+
+Because a scattered space contains no nonempty dense-in-itself subset, scatteredness is deeply incompatible with continuous maps into or out of $\I$ and $\R$. First, arcs in scattered spaces collapse immediately.
+
+\begin{proposition}[Arcs in scattered spaces]
+\label{prop:arcs-scattered}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{arc-connected-scattered-implies-subsingleton}
+    If $X$ is arc-connected and scattered, then $\card{X} \le 1$.
+  \item\thmlabel{locally-arc-connected-scattered-implies-discrete}
+    If $X$ is locally arc-connected and scattered, then $X$ is discrete.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $X$ contained two distinct points, an injective continuous path $\gamma : \I \to X$ between them would pull back scatteredness to $\I$ by Lemma~\ref{lem:inj-scattered}, contradicting the fact that $\I$ has no isolated points.
+
+(ii) Every point $x \in X$ has an open arc-connected neighbourhood $V$. By Lemma~\ref{lem:inj-scattered}, $V$ is scattered, so $\card{V} \le 1$ by~(i). Hence $V = \{x\}$ is open, and $X$ is discrete.
+\end{proof}
+
+Remarkably, scatteredness combined with connectedness forces \emph{strong} connectedness under six different auxiliary assumptions: compactness, local connectedness, complete normality, path connectedness, normality with paracompactness, and (in Section~\ref{sec:biconnected-obstructions}) biconnectedness. We establish the first five here, together with an immediate local path-connectedness corollary.
+
+\begin{theorem}
+\thmlabel{compact-connected-scattered-implies-strongly-connected}
+Every compact, connected, scattered space is strongly connected.
+\end{theorem}
+
+\begin{proof}
+Let $f : X \to \R$ be continuous. If $X = \emptyset$ then $f$ is vacuously constant; assume $X \ne \emptyset$. Then $f(X)$ is a nonempty compact connected subset of $\R$, hence a closed interval $[a, b]$ with $a \le b$. Suppose for contradiction that $a < b$.
+
+Let $\mathcal{M}$ be the family of all closed subsets $C \subseteq X$ with $f(C) = [a, b]$. Then $X \in \mathcal{M}$. For any nonempty decreasing chain $\mathcal{C} \subseteq \mathcal{M}$, the intersection $D = \bigcap \mathcal{C}$ is closed and satisfies $f(D) = [a, b]$: for every $r \in [a, b]$, the family $\{C \cap f^{-1}(\{r\}) : C \in \mathcal{C}\}$ is a decreasing chain of nonempty closed subsets of the compact space $X$, so its intersection $D \cap f^{-1}(\{r\})$ is nonempty. By Zorn's lemma, $\mathcal{M}$ has an inclusion-minimal element $M$.
+
+Because $X$ is scattered and $M \ne \emptyset$, there exists $x_0 \in M$ isolated in $M$: choose an open set $U \subseteq X$ with $U \cap M = \{x_0\}$. Then $M' = M \setminus \{x_0\} = M \setminus U$ is a proper closed subset of $M$. By minimality of $M$, $f(M') \ne [a, b]$; since $f(M) = [a, b]$ and $M = M' \cup \{x_0\}$, we must have $f(M') = [a, b] \setminus \{f(x_0)\}$. On the other hand, $M'$ is closed in the compact space $X$ and hence compact, so $f(M')$ is compact and therefore closed in $\R$. Because $a < b$, no singleton is isolated in $[a, b]$, so $[a, b] \setminus \{f(x_0)\}$ is not closed in $\R$, a contradiction. Thus $a = b$ and $f$ is constant.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{connected-locally-connected-scattered-implies-strongly-connected}
+Every connected, locally connected, scattered space is strongly connected.
+\end{theorem}
+
+\begin{proof}
+Let $f : X \to \R$ be continuous, and let $U \subseteq X$ be the set of points having an open neighbourhood on which $f$ is constant. Then $U$ is open, and $f$ is constant on every connected subset of $U$.
+
+Suppose for contradiction that $X \setminus U$ is nonempty. Because $X$ is scattered, pick $p \in X \setminus U$ and an open neighbourhood $V$ of $p$ with $V \cap (X \setminus U) = \{p\}$. By local connectedness, choose a connected open neighbourhood $C$ of $p$ with $C \subseteq V$; then $C \setminus \{p\} = C \cap U$ is open.
+
+Take any $y \in C \setminus \{p\}$ and let $K$ be the connected component of $y$ in the open set $C \cap U$. By local connectedness, every connected component of $C \cap U$ is open in $X$, so both $K$ and $(C \cap U) \setminus K$ are open. We claim $p \in \cl{K}$: otherwise
+\[
+W = \bigl((C \cap U) \setminus K\bigr) \cup (C \setminus \cl{K})
+\]
+would be an open subset of $X$ disjoint from $K$ with $C \subseteq K \cup W$, $y \in C \cap K$, and $p \in C \cap W$, contradicting the connectedness of $C$. Because $K$ is a connected subset of $U$, $f$ takes the constant value $f(y)$ on $K$, so $K \subseteq f^{-1}(\{f(y)\})$. Since $f^{-1}(\{f(y)\})$ is closed, $p \in \cl{K} \subseteq f^{-1}(\{f(y)\})$, giving $f(y) = f(p)$.
+
+This holds for every $y \in C \setminus \{p\}$, so $f$ is constant on the open neighbourhood $C$ of $p$, contradicting $p \notin U$. Hence $U = X$, so $f$ is locally constant, and connectedness of $X$ forces $f$ to be constant.
+\end{proof}
+
+\begin{corollary}
+\thmlabel{completely-normal-locally-connected-scattered-implies-locally-path-connected}
+Every completely normal ($\Tfive$), locally connected, scattered space is locally path-connected.
+\end{corollary}
+
+\begin{proof}
+Let $x \in X$ and let $V$ be an open neighbourhood of $x$. By local connectedness, choose a connected open neighbourhood $U \subseteq V$ of $x$. As an open subspace of $X$, $U$ is connected, locally connected, and scattered (Lemma~\ref{lem:inj-scattered}), so $U$ is strongly connected by Theorem~\ref{thm:connected-locally-connected-scattered-implies-strongly-connected}. Because $X$ is completely normal, every subspace of $X$---in particular $U$---is normal. Being normal and strongly connected, $U$ is ultraconnected and hence path-connected by Proposition~\ref{prop:ultra-bridges}. Thus every point has a neighbourhood base of open path-connected sets.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{completely-normal-connected-scattered-implies-strongly-connected}
+Every completely normal ($\Tfive$), connected, scattered space is strongly connected.
+\end{theorem}
+
+\begin{proof}
+Let $U \subseteq X$ be the open set of all points $x \in X$ possessing an open neighbourhood on which \emph{every} continuous function $g : X \to \R$ is constant. Once we show $U = X$, every continuous $g : X \to \R$ is locally constant and hence constant by connectedness.
+
+Observe first that if $U \ne X$, then $U$ contains no nonempty closed subset $F$ of $X$: otherwise, applying Urysohn's lemma (Lemma~\ref{lem:urysohn}) to the disjoint nonempty closed sets $F$ and $X \setminus U$ yields a continuous function $f : X \to \I$ equal to $0$ on $F$ and $1$ on $X \setminus U$. By connectedness of $X$, the nonempty proper closed set $f^{-1}(\{0\})$ cannot be open, so some $x \in f^{-1}(\{0\}) \subseteq U$ has no open neighbourhood on which $f$ is constant, contradicting $x \in U$.
+
+Now suppose for contradiction that $X \setminus U$ is nonempty. Because $X$ is scattered, choose $p \in X \setminus U$ and an open set $O \subseteq U \cup \{p\}$ containing $p$. Consider the sets $A = \{p\}$ and $B = (X \setminus O) \setminus \cl{\{p\}}$. They are separated in $X$: $\cl{B} \subseteq X \setminus O$ misses $p$, while $B$ misses $\cl{A} = \cl{\{p\}}$. By complete normality, there exist disjoint open sets $W_1 \ni p$ and $W_2 \supseteq B$. Set $W = W_1 \cap O$. Then $W$ is an open neighbourhood of $p$ whose closure $\cl{W}$ is disjoint from $W_2 \supseteq (X \setminus O) \setminus \cl{\{p\}}$, so $\cl{W} \subseteq O \cup \cl{\{p\}} \subseteq U \cup \cl{\{p\}}$.
+
+We claim that every continuous $g : X \to \R$ is constant on $W$. Suppose instead that $g(z) \ne g(p)$ for some $z \in W$. Then $F = \cl{W} \cap g^{-1}(\{g(z)\})$ is closed in $X$ and nonempty (as $z \in F$). Because $g$ is continuous and $\{g(p)\}$ is closed in $\R$, $g$ equals $g(p) \ne g(z)$ throughout $\cl{\{p\}}$, so $F$ misses $\cl{\{p\}}$ and hence $F \subseteq U$, contradicting the second paragraph. Thus $p \in U$, a contradiction. Therefore $U = X$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{path-connected-scattered-implies-strongly-connected}
+Every path-connected, scattered space is strongly connected.
+\end{theorem}
+
+\begin{proof}
+Let $f : X \to \R$ be continuous and let $x, y \in X$. Pick a continuous path $\gamma : \I \to X$ from $x$ to $y$, and extend it to a continuous map $g : \R \to X$ by setting $g(t) = \gamma(0)$ for $t \le 0$ and $g(t) = \gamma(1)$ for $t \ge 1$.
+
+Let $U \subseteq X$ be the union of all open sets $W \subseteq X$ with the property that $f \circ g$ is constant on every closed interval $[a, b] \subseteq \R$ satisfying $g([a, b]) \subseteq W$. Then $U$ is open, and $U$ itself enjoys this property: whenever $g([a, b]) \subseteq U$, every point of $[a, b]$ lies in an open subinterval mapped into one of the constituent open sets $W$, so $f \circ g$ is locally constant on the connected interval $[a, b]$ and hence constant on $[a, b]$.
+
+Suppose for contradiction that $X \setminus U$ is nonempty. Because $X$ is scattered, choose $p \in X \setminus U$ and an open neighbourhood $V$ of $p$ with $V \cap (X \setminus U) = \{p\}$. Then $W' = U \cup V = U \cup \{p\}$ is open. Let $[a, b] \subseteq \R$ satisfy $g([a, b]) \subseteq W'$. For every $t \in (a, b)$ with $g(t) \in U$, continuity of $g$ yields rational numbers $q_1 < t < q_2$ with $g([q_1, q_2]) \subseteq U$, whence $f(g(t)) = f(g(q_1))$. Every other point $t \in [a, b]$ either equals $a$ or $b$ or satisfies $g(t) = p$, so
+\[
+(f \circ g)([a, b]) \subseteq \{f(g(a)),\, f(g(b)),\, f(p)\} \cup \{f(g(q)) : q \in \Q\},
+\]
+which is countable. On the other hand, $(f \circ g)([a, b])$ is a connected subset of $\R$, and any connected subset of $\R$ with more than one point contains a nondegenerate interval and is uncountable. Hence $f \circ g$ is constant on $[a, b]$. This places $W'$ in the defining family of $U$, forcing $p \in U$, a contradiction.
+
+Thus $U = X$. Applying the property to $[a, b] = \I$ gives $f(x) = f(g(0)) = f(g(1)) = f(y)$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{normal-paracompact-connected-scattered-implies-strongly-connected}
+Every normal ($\Tfour$), paracompact, connected, scattered space is strongly connected.
+\end{theorem}
+
+\begin{proof}
+Recall from Section~\ref{sec:scattered-telgarsky} that a space is \emph{ultranormal} if every two disjoint closed subsets are separated by a clopen set, and that closed subspaces of ultranormal spaces are ultranormal. We prove by transfinite induction on the Cantor--Bendixson length $\alpha$ (Lemma~\ref{lem:cb-exhaustion}) that every normal, paracompact space $Y$ with $Y^{(\alpha)} = \emptyset$ is ultranormal. Once $X$ is known to be ultranormal, strong connectedness follows immediately: if a continuous $f : X \to \R$ took distinct values $f(x) \ne f(y)$, then the disjoint nonempty closed fibres $f^{-1}(\{f(x)\})$ and $f^{-1}(\{f(y)\})$ would be separated by a clopen set, contradicting the connectedness of $X$.
+
+Notice first that \emph{if a paracompact space $Y$ is locally ultranormal---meaning every $x \in Y$ has an open neighbourhood $N_x$ with $\cl{N_x}$ ultranormal---then $Y$ is ultranormal}: taking a locally finite open refinement $\{W_i\}_{i \in I}$ of $\{N_x : x \in Y\}$ yields a locally finite closed cover $\{\cl{W_i}\}_{i \in I}$ of $Y$ (Lemma~\ref{lem:lf-closure}) by closed subspaces of ultranormal sets $\cl{N_x}$, so $Y$ is ultranormal by Lemma~\ref{lem:lf-closed-sum-ultranormal}.
+
+We now prove by transfinite induction on $\alpha$ that every normal, paracompact space $Y$ with $Y^{(\alpha)} = \emptyset$ is ultranormal.
+
+\emph{Base case $\alpha = 0$.} Then $Y = \emptyset$, which is vacuously ultranormal.
+
+\emph{Successor case $\alpha = \beta + 1$.} Assume every normal, paracompact space $Z$ with $Z^{(\beta)} = \emptyset$ is ultranormal, and let $Y$ be normal and paracompact with $Y^{(\beta+1)} = \emptyset$. Every $y \in Y$ has a unique Cantor--Bendixson rank $\rho(y) \le \beta$ and an open neighbourhood $U_y$ with $U_y \cap Y^{(\rho(y))} = \{y\}$. Let $\{V_i\}_{i \in I}$ be a locally finite open refinement of $\{U_y : y \in Y\}$ covering $Y$, with $V_i \subseteq U_{y_i}$ for each $i \in I$.
+
+Fix $x \in Y$ and choose an open neighbourhood $N$ of $x$ meeting $V_i$ only for $i$ in a finite subset $S \subseteq I$. Put $K = \cl{N}$. For every $z \in K$, picking $i \in I$ with $z \in V_i$ forces $V_i \cap N \ne \emptyset$, hence $i \in S$ and $z \in U_{y_i}$. By Lemma~\ref{lem:lf-closed-subspaces}, $K$ is normal and paracompact. Furthermore, $D_{\mathrm{top}} = K \cap Y^{(\beta)}$ is contained in the finite set $\{y_i : i \in S\}$: if $z \in K \cap Y^{(\beta)}$ lies in $U_{y_i}$, then $\rho(y_i) < \beta$ is impossible (as $\rho(y_i) + 1 \le \beta$ puts $z \in Y^{(\rho(y_i))}$, forcing $z = y_i \in Y^{(\rho(y_i)+1)}$), so $\rho(y_i) = \beta$ and $z = y_i$.
+
+To show $K$ is ultranormal, let $A, B \subseteq K$ be disjoint closed sets. By Urysohn's lemma (Lemma~\ref{lem:urysohn}), pick a continuous function $g : K \to \I$ equal to $0$ on $A$ and $1$ on $B$. Because $D_{\mathrm{top}}$ is finite, the set $\{g(z) : z \in D_{\mathrm{top}},\, g(z) > 0\} \cup \{1\}$ has a least element $t_0 \in (0, 1]$, and $g(D_{\mathrm{top}}) \cap (0, t_0) = \emptyset$. Set $r_j = (j+1) t_0 / 5$ for $j \in \{0, 1, 2, 3\}$ (so $0 < r_0 < r_1 < r_2 < r_3 < t_0 \le 1$) and put $Z = g^{-1}([r_0, r_3]) \subseteq K$. Then $Z$ is closed in $K$ (hence normal and paracompact) and satisfies $Z^{(\beta)} \subseteq Z \cap Y^{(\beta)} = \emptyset$. By the induction hypothesis, $Z$ is ultranormal, so there exists a clopen subset $D$ of $Z$ containing $Z \cap g^{-1}([0, r_1])$ and disjoint from $Z \cap g^{-1}([r_2, 1])$. Define $C = g^{-1}([0, r_0)) \cup D \subseteq K$. Every $z \in K$ with $g(z) = r_0$ lies in $D$, so $C = g^{-1}([0, r_0]) \cup D$ is closed in $K$; and every $z \in K$ with $g(z) \ge r_3$ lies outside $C$, so $K \setminus C = (Z \setminus D) \cup g^{-1}([r_3, 1])$ is also closed in $K$. Hence $C$ is clopen in $K$ with $A \subseteq C$ and $C \cap B = \emptyset$. Since $x \in Y$ was arbitrary, $Y$ is locally ultranormal and therefore ultranormal.
+
+\emph{Limit case $\alpha > 0$ a limit ordinal.} Assume every normal, paracompact space $Z$ with $Z^{(\beta)} = \emptyset$ for some $\beta < \alpha$ is ultranormal, and let $Y^{(\alpha)} = \emptyset$. Again each $y \in Y$ has rank $\rho(y) < \alpha$ and an open neighbourhood $U_y$ with $U_y \cap Y^{(\rho(y))} = \{y\}$. Take a locally finite open refinement $\{V_i\}_{i \in I}$ with $V_i \subseteq U_{y_i}$. For any $x \in Y$, choose an open neighbourhood $N$ of $x$ meeting $V_i$ only for $i$ in a finite subset $S \subseteq I$, so $K = \cl{N} \subseteq \bigcup_{i \in S} U_{y_i}$. Since $S$ is finite and $\alpha$ is a limit ordinal, there exists $\beta < \alpha$ with $\rho(y_i) + 1 \le \beta$ for all $i \in S$. Every $z \in K$ lies in some $U_{y_i}$ ($i \in S$), so $z \notin Y^{(\rho(y_i)+1)}$ and hence $z \notin Y^{(\beta)}$. Thus $K^{(\beta)} \subseteq K \cap Y^{(\beta)} = \emptyset$. Being closed in $Y$, $K$ is normal and paracompact, so $K = \cl{N}$ is ultranormal by the induction hypothesis. Therefore $Y$ is locally ultranormal, hence ultranormal.
+
+Applying this induction to $X$ (whose Cantor--Bendixson derivative vanishes at some ordinal $\alpha$ by Lemma~\ref{lem:cb-exhaustion}) completes the proof.
+\end{proof}
+
+% ============================================================================
+\section{Biconnectedness Obstructions}
+\label{sec:biconnected-obstructions}
+% ============================================================================
+
+Introduced by Knaster and Kuratowski~\cite{knaster-kuratowski-1921}, a space $X$ is \emph{biconnected} if it is connected and cannot be partitioned into two disjoint connected subsets each having at least two points; a point $p \in X$ is a \emph{dispersion point} if $X$ is connected and $X \setminus \{p\}$ is totally disconnected. We first record the definitional implications and then establish the fundamental structural lemma on complements of components.
+
+\begin{proposition}[Biconnectedness and dispersion-point basics]
+\label{prop:bic-dp-basics}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{biconnected-implies-connected}
+    If $X$ is biconnected, then $X$ is connected.
+  \item\thmlabel{dispersion-point-implies-biconnected}
+    If $X$ has a dispersion point, then $X$ is biconnected.
+  \item\thmlabel{subsingleton-implies-biconnected}
+    If $\card{X} \le 1$, then $X$ is biconnected.
+  \item\thmlabel{nonempty-subsingleton-implies-dispersion-point}
+    If $X$ is nonempty with $\card{X} \le 1$, then $X$ has a dispersion point.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Connectedness is part of the definition of biconnectedness.
+
+(ii) Let $p$ be a dispersion point of $X$, and let $X = A \cup B$ be a partition into two disjoint connected subsets. One of $A, B$ misses $p$ and is therefore a connected subset of the totally disconnected space $X \setminus \{p\}$, so it has at most one point.
+
+(iii) If $\card{X} \le 1$, then $X$ is connected and has no subset with at least two points, so $X$ is vacuously biconnected (this holds for both $X = \emptyset$ and $X = \{*\}$).
+
+(iv) If $X = \{p\}$, then $X$ is connected and $X \setminus \{p\} = \emptyset$ is vacuously totally disconnected, so $p$ is a dispersion point.
+\end{proof}
+
+\begin{lemma}[Complements of components and disjoint connected subsets]
+\label{lem:biconnected-disjoint}
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\label{lem:compl-component-connected}
+    Let $X$ be a connected space, let $Q \subseteq X$ be a connected subset, and let $T$ be a connected component of $X \setminus Q$. Then $X \setminus T$ is connected.
+  \item\label{lem:disjoint-conn-biconn}
+    If $P$ and $Q$ are disjoint connected subsets of a biconnected space $X$, then at least one of $P$ and $Q$ has at most one point. In particular, every connected subspace of a biconnected space is biconnected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that a subset $S \subseteq X$ is disconnected if and only if $S = A \cup B$ for nonempty separated sets $A, B$ (meaning $\cl{A} \cap B = \emptyset = A \cap \cl{B}$), in which case every connected subset of $S$ lies wholly in $A$ or wholly in $B$.
+
+(i) Suppose for contradiction that $X \setminus T$ splits into nonempty separated sets $A$ and $B$. Because $Q \subseteq X \setminus T$ is connected, we may assume $Q \subseteq A$. We claim that $T \cup B$ is connected: if $T \cup B$ split into nonempty separated sets $C$ and $D$, then since $T$ is connected we could assume $T \subseteq C$, forcing $D \subseteq B$. Then $D$ would be separated from $A$ (as $A, B$ are separated) as well as from $C$, so $\cl{D} \cap (A \cup C) = \emptyset$ and $D \cap \cl{A \cup C} = D \cap (\cl{A} \cup \cl{C}) = \emptyset$. Thus $D$ and $A \cup C$ would separate $X = (A \cup C) \cup D$, contradicting the connectedness of $X$. Therefore $T \cup B$ is a connected subset of $X \setminus A \subseteq X \setminus Q$ strictly containing the component $T$ (as $B \ne \emptyset$ and $B \cap T = \emptyset$), a contradiction.
+
+(ii) If $P = \emptyset$ we are done. Otherwise pick $x \in P$ and let $T$ be the connected component of $x$ in $X \setminus Q$. Then $P \subseteq T$ and $Q \subseteq X \setminus T$. By~(i), $X \setminus T$ is connected, so $T$ and $X \setminus T$ partition $X$ into two disjoint connected subsets. By biconnectedness, one of them---and hence the corresponding set among $P$ and $Q$---has at most one point. Consequently, no connected subspace $Y \subseteq X$ can be partitioned into two connected subsets each with at least two points, so $Y$ is biconnected.
+\end{proof}
+
+Four immediate obstructions follow from Lemma~\ref{lem:disjoint-conn-biconn}.
+
+\begin{proposition}[Arcs, scatteredness, and local connectedness in biconnected spaces]
+\label{prop:biconn-immediate}
+For every topological space $X$:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{biconnected-arc-connected-implies-subsingleton}
+    If $X$ is biconnected and arc-connected, then $\card{X} \le 1$.
+  \item\thmlabel{biconnected-locally-arc-connected-implies-discrete}
+    If $X$ is biconnected and locally arc-connected, then $X$ is discrete (hence $\card{X} \le 1$).
+  \item\thmlabel{biconnected-scattered-implies-strongly-connected}
+    If $X$ is biconnected and scattered, then $X$ is strongly connected.
+  \item\thmlabel{t1-locally-connected-biconnected-implies-hyperconnected}
+    If $X$ is $\Tone$, locally connected, and biconnected, then $X$ is hyperconnected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) An injective continuous path $\gamma : \I \to X$ between two distinct points would map $[0, 1/3]$ and $[2/3, 1]$ onto disjoint connected subsets of $X$ each having at least two points, contradicting Lemma~\ref{lem:disjoint-conn-biconn}.
+
+(ii) Every point $x \in X$ has an open arc-connected neighbourhood $V$. If $V$ contained another point, an injective path in $V \subseteq X$ would again violate Lemma~\ref{lem:disjoint-conn-biconn}. Thus $V = \{x\}$ is open, so $X$ is discrete.
+
+(iii) Suppose for contradiction that $f : X \to \R$ is continuous with $f(a) < f(b)$. Choose $c_1 < c_2$ with $f(a) < c_1 < c_2 < f(b)$, and consider the nonempty open sets $U_1 = f^{-1}((-\infty, c_1))$ and $U_2 = f^{-1}((c_2, \infty))$. Since $X$ is scattered, $U_i$ has an isolated point $x_i$ ($i = 1, 2$); because $U_i$ is open, $\{x_i\}$ is open in $X$. Because $X$ is connected with at least two points, neither $\{x_i\}$ is closed, so there exist $y_1 \in \cl{\{x_1\}} \setminus \{x_1\}$ and $y_2 \in \cl{\{x_2\}} \setminus \{x_2\}$. Each two-point set $\{x_i, y_i\}$ lies between $\{x_i\}$ and $\cl{\{x_i\}}$ and is therefore connected. By continuity of $f$, $f(\cl{\{x_1\}}) \subseteq (-\infty, c_1]$ and $f(\cl{\{x_2\}}) \subseteq [c_2, \infty)$, so $\{x_1, y_1\}$ and $\{x_2, y_2\}$ are disjoint two-point connected subsets of $X$, contradicting Lemma~\ref{lem:disjoint-conn-biconn}.
+
+(iv) Let $U, V \subseteq X$ be nonempty open sets. If $\card{X} \le 1$, then $U = V = X$ and $U \cap V \ne \emptyset$. Suppose $\card{X} \ge 2$. Then $X$ has no isolated points: any open singleton would be clopen (by $\Tone$), nonempty, and proper, contradicting connectedness. Pick $x \in U$, $y \in V$, and let $C$ be the connected component of $x$ in $U$ and $D$ the connected component of $y$ in $V$. By local connectedness, $C$ and $D$ are open in $X$; since $X$ has no isolated points, neither can be a singleton, so both have at least two points. By Lemma~\ref{lem:disjoint-conn-biconn}, $C \cap D \ne \emptyset$, and hence $U \cap V \ne \emptyset$.
+\end{proof}
+
+We now prove the two deep obstructions for biconnected spaces: under $\Tone$, no non-constant path can exist at all; and under compactness plus normality, no non-constant continuous real-valued function can exist.
+
+\begin{theorem}
+\thmlabel{t1-biconnected-implies-totally-path-disconnected}
+Every $\Tone$ biconnected space is totally path-disconnected.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\gamma : \I \to X$ is a continuous path with $\gamma(0) \ne \gamma(1)$. Let $Y = \gamma(\I)$. Because $Y$ is a connected subspace of the $\Tone$ biconnected space $X$, $Y$ is $\Tone$ and biconnected (Lemma~\ref{lem:disjoint-conn-biconn}), and we obtain a continuous surjection $g : \I \to Y$ with $g(0) \ne g(1)$.
+
+Let $U \subseteq \I$ be the union of all open subsets of $\I$ on which $g$ is constant, and put $K = \I \setminus U$. Then $K$ is closed in $\I$, and $K \ne \emptyset$ (otherwise $g$ would be locally constant on the connected interval $\I$, contradicting $g(0) \ne g(1)$).
+
+\emph{Claim 1: for every relatively open interval $J \subseteq \I$ meeting $K$, we have $g(J \cap K) = g(J)$, and $g(J)$ is connected with at least two points.} Take any $s \in J \setminus K = J \cap U$, and let $C$ be the connected component of $s$ in $J \cap U$. Because $g$ is locally constant on $U$ and $C$ is connected, $g$ takes the constant value $g(s)$ on $C$. Moreover, $C$ is open in $J$ (since $\I$ is locally connected), nonempty, and strictly contained in the connected interval $J$ (since $J \cap K \ne \emptyset$), so $C$ cannot be closed in $J$. Pick $r \in \cl{C}^J \setminus C$. Because $C$ is a component of $J \cap U$, we must have $r \in J \cap K$. Since $\{g(s)\}$ is closed in the $\Tone$ space $Y$, continuity gives $g(r) \in \cl{g(C)} = \{g(s)\}$, so $g(s) = g(r) \in g(J \cap K)$. Thus $g(J \cap K) = g(J)$. Clearly $g(J)$ is connected, and it cannot be a singleton (otherwise $J \subseteq U$, contradicting $J \cap K \ne \emptyset$).
+
+\emph{Claim 2: $Y$ is hyperconnected, and for every relatively open interval $J \subseteq \I$ meeting $K$, $g(J)$ contains a nonempty open subset $W_J$ of $Y$.} Let $G \subseteq Y$ be any nonempty open set. Since $g(K) = g(\I) = Y$ by Claim~1, $g^{-1}(G)$ is an open subset of $\I$ meeting $K$ and hence contains a relatively open interval $J$ meeting $K$. Then $G \supseteq g(J)$ contains a connected set with at least two points. By Lemma~\ref{lem:disjoint-conn-biconn}, any two nonempty open subsets of $Y$ must intersect, so $Y$ is hyperconnected. Now fix any relatively open interval $J$ meeting $K$, and set $A = g(J)$. If $\card{Y \setminus A} \le 1$, then $Y \setminus A$ is closed in the $\Tone$ space $Y$, so $A$ itself is nonempty and open (take $W_J = A$). If $\card{Y \setminus A} \ge 2$, then Lemma~\ref{lem:disjoint-conn-biconn} forces $Y \setminus A$ to be disconnected (since $A$ is connected with at least two points); write $Y \setminus A = ((Y \setminus A) \cap F_1) \cup ((Y \setminus A) \cap F_2)$ with $F_1, F_2$ closed in $Y$, $(Y \setminus A) \cap F_1 \cap F_2 = \emptyset$, and neither side empty. Setting $U_1 = Y \setminus F_1$ and $U_2 = Y \setminus F_2$ gives two nonempty open subsets of $Y$ whose intersection $W_J = U_1 \cap U_2$ is contained in $A$ and is nonempty by hyperconnectedness.
+
+\emph{Claim 3: Baire category contradiction.} For every nonempty open set $W \subseteq Y$, the set $K \cap g^{-1}(W)$ is open and dense in $K$: for any basic nonempty open set $J \cap K$ of $K$ (with $J$ a relatively open interval meeting $K$), hyperconnectedness of $Y$ yields $W \cap W_J \ne \emptyset$, hence $W \cap g(J \cap K) = W \cap g(J) \ne \emptyset$, so $(J \cap K) \cap g^{-1}(W) \ne \emptyset$.
+
+Let $\mathcal{J}$ be the countable collection of all relatively open intervals $J = (p, q) \cap \I$ with rational endpoints $p, q \in \Q$ such that $J \cap K \ne \emptyset$. Because $K$ is a nonempty closed subset of $\I$, $K$ is a complete metric space, so the Baire category theorem supplies a point
+\[
+t_0 \in \bigcap_{J \in \mathcal{J}} \bigl(K \cap g^{-1}(W_J)\bigr).
+\]
+Put $y_0 = g(t_0)$. For every $t \in K$ and every $\varepsilon > 0$, choosing $J \in \mathcal{J}$ with $t \in J \subseteq (t - \varepsilon, t + \varepsilon)$ gives $y_0 \in W_J \subseteq g(J)$, so $J$ meets $g^{-1}(\{y_0\})$. Hence $K \subseteq \cl{g^{-1}(\{y_0\})} = g^{-1}(\{y_0\})$ (since $\{y_0\}$ is closed by $\Tone$). Thus $Y = g(K) = \{y_0\}$, contradicting $g(0) \ne g(1)$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{compact-normal-biconnected-implies-strongly-connected}
+Every compact, normal ($\Tfour$), biconnected space is strongly connected.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $f : X \to \R$ is continuous with $f(x_0) < f(x_1)$. Replacing $f$ by the affine rescaling $g(x) = (f(x) - f(x_0)) / (f(x_1) - f(x_0))$, we have $g(x_0) = 0$ and $g(x_1) = 1$.
+
+\emph{Claim: for any continuous $h : X \to \R$ with $h(u) = 0$ and $h(v) = 1$, and any $c \in (0, 1)$, the closed set $Y = h^{-1}((-\infty, c])$ contains a connected subset with at least two points.} Set $A = h^{-1}((-\infty, 0])$ and $B = h^{-1}(\{c\})$, which are disjoint closed subsets of $X$ contained in $Y$. Let $\mathcal{S}$ be the family of all closed subsets $C \subseteq Y$ admitting \emph{no} partition into disjoint closed sets $C \cap F_1$ and $C \cap F_2$ (with $F_1, F_2$ closed in $X$) such that $C \cap A \subseteq F_1$ and $C \cap B \subseteq F_2$.
+
+First, $Y \in \mathcal{S}$: if $F_1, F_2$ were closed in $X$ with $Y \subseteq F_1 \cup F_2$, $(Y \cap F_1) \cap (Y \cap F_2) = \emptyset$, $A \subseteq F_1$, and $B \subseteq F_2$, then $U = Y \cap F_1$ would be closed in $X$ and also equal to $(X \setminus (Y \cap F_2)) \cap h^{-1}((-\infty, c))$, hence open in $X$. Since $u \in A \subseteq U$ and $v \notin Y \supseteq U$, this would contradict the connectedness of $X$.
+
+Next, let $\mathcal{C} \subseteq \mathcal{S}$ be a nonempty chain ordered by reverse inclusion, and set $K = \bigcap \mathcal{C}$. Then $K$ is closed in $X$ and $K \subseteq Y$. We verify $K \in \mathcal{S}$. Suppose instead that $F_1, F_2$ are closed in $X$ with $K \subseteq F_1 \cup F_2$, $(K \cap F_1) \cap (K \cap F_2) = \emptyset$, $K \cap A \subseteq F_1$, and $K \cap B \subseteq F_2$. By normality of $X$, choose disjoint open sets $U_1 \supseteq K \cap F_1$ and $U_2 \supseteq K \cap F_2$. Then $K \subseteq U_1 \cup U_2$, $K \cap A \subseteq U_1$, and $K \cap B \subseteq U_2$. Because $X$ is compact and $\mathcal{C}$ is a chain of closed sets, there exist $C_1, C_2, C_3 \in \mathcal{C}$ such that $C_1 \subseteq U_1 \cup U_2$, $C_2 \cap A \subseteq U_1$, and $C_3 \cap B \subseteq U_2$. Letting $C$ be the smallest of $C_1, C_2, C_3$ under inclusion, the closed sets $C \setminus U_2$ and $C \setminus U_1$ form a disjoint closed partition of $C$ separating $C \cap A$ from $C \cap B$, contradicting $C \in \mathcal{S}$.
+
+By Zorn's lemma, $\mathcal{S}$ has an inclusion-minimal element $K$. Both $K \cap A$ and $K \cap B$ are nonempty (otherwise $(F_1, F_2) = (\emptyset, X)$ or $(X, \emptyset)$ would violate $K \in \mathcal{S}$); since $A \cap B = \emptyset$, $\card{K} \ge 2$. Moreover, $K$ is connected: if $K = K_1 \cup K_2$ for disjoint nonempty proper closed subsets $K_1, K_2$, minimality gives $K_1, K_2 \notin \mathcal{S}$, supplying closed partitions $(K_1 \cap E_1, K_1 \cap E_2)$ of $K_1$ and $(K_2 \cap G_1, K_2 \cap G_2)$ of $K_2$ separating their traces on $A$ from their traces on $B$; their unions $(K_1 \cap E_1) \cup (K_2 \cap G_1)$ and $(K_1 \cap E_2) \cup (K_2 \cap G_2)$ would then partition $K$ and contradict $K \in \mathcal{S}$. This proves the claim.
+
+Applying the claim to $g$ with $c = 1/3$ yields a connected subset $K_1 \subseteq g^{-1}((-\infty, 1/3])$ with $\card{K_1} \ge 2$. Applying the claim to $1 - g$ with $c = 1/3$ yields a connected subset $K_2 \subseteq g^{-1}([2/3, \infty))$ with $\card{K_2} \ge 2$. Since $K_1 \cap K_2 = \emptyset$, this contradicts Lemma~\ref{lem:disjoint-conn-biconn}.
+\end{proof}
+
+% ============================================================================
+\section{Dispersion-Point Obstructions and the Non-\texorpdfstring{$\Tone$}{T1} Finiteness Theorem}
+\label{sec:dispersion-obstructions}
+% ============================================================================
+
+Our final section collects the obstructions specific to spaces with a dispersion point and concludes with the finiteness and complete-normality theorem for non-$\Tone$ dispersion-free biconnected spaces. Throughout, observe that whenever $p$ is a dispersion point of $X$ and $q \in X \setminus \{p\}$, we have
+\begin{equation}
+\label{eq:dp-closure-bound}
+\cl{\{q\}} \subseteq \{p, q\}:
+\end{equation}
+indeed, any $z \in \cl{\{q\}} \setminus \{p, q\}$ would make $\{q, z\}$ a connected two-point subset of the totally disconnected subspace $X \setminus \{p\}$.
+
+\begin{theorem}[Non-$\Tzero$ spaces with a dispersion point \cite{patrickr-dispersion-t0}]
+\thmlabel{dispersion-point-not-t0-implies-indiscrete}
+Every space that has a dispersion point and is not $\Tzero$ is indiscrete (and in fact has cardinality $2$).
+\end{theorem}
+
+\begin{proof}
+Let $p \in X$ be a dispersion point. Because $X$ is not $\Tzero$, there exist distinct points $a, b \in X$ belonging to the exact same open sets. Then every open set meeting $\{a, b\}$ contains both points, so $\{a, b\}$ is connected. Since $X \setminus \{p\}$ is totally disconnected, $a$ and $b$ cannot both lie in $X \setminus \{p\}$; thus one of them is $p$, and we call the other $q$.
+
+Define $f : X \to X$ by $f(p) = q$ and $f(x) = x$ for $x \ne p$. Because $p$ and $q$ belong to the same open sets, $f^{-1}(U) = U$ for every open set $U \subseteq X$, so $f$ is continuous. Its image $f(X) = X \setminus \{p\}$ is therefore connected (as $X$ is connected) and totally disconnected, so $\card{X \setminus \{p\}} \le 1$. Since $q \in X \setminus \{p\}$, we obtain $X = \{p, q\}$, and because $p$ and $q$ share all open sets, the only open sets of $X$ are $\emptyset$ and $X$.
+\end{proof}
+
+\begin{theorem}[Neighbourhood dichotomy at a dispersion point \cite{gao-path-dispersion}]
+\thmlabel{path-dispersion-not-hyperconnected-implies-ultraconnected}
+Let $X$ be a path-connected space with a dispersion point $p$. Then either $\cl{\{p\}} = X$ (in which case $X$ is hyperconnected), or $p \in \cl{\{q\}}$ for every $q \in X$ (in which case every open neighbourhood of $p$ equals $X$, and $X$ is ultraconnected). In particular, every path-connected space with a dispersion point that is not hyperconnected is ultraconnected.
+\end{theorem}
+
+\begin{proof}
+We first prove that every $q \in X$ satisfies either $q \in \cl{\{p\}}$ or $p \in \cl{\{q\}}$. Suppose instead that $q \notin \cl{\{p\}}$ and $p \notin \cl{\{q\}}$. Then $q \ne p$, so~\eqref{eq:dp-closure-bound} forces $\cl{\{q\}} = \{q\}$, meaning $\{q\}$ is closed in $X$. Let $\gamma : \I \to X$ be a continuous path with $\gamma(0) = q$ and $\gamma(1) = p$, and put $F = \gamma^{-1}(\{q\})$. Then $F$ is closed in $\I$. Moreover, $F$ is open in $\I$: for any $t \in F$, we have $\gamma(t) = q \in X \setminus \cl{\{p\}}$, which is open in $X$, so by continuity of $\gamma$ and local connectedness of $\I$ there is a connected open neighbourhood $A$ of $t$ in $\I$ with $\gamma(A) \subseteq X \setminus \cl{\{p\}} \subseteq X \setminus \{p\}$; since $\gamma(A)$ is a connected subset of $X \setminus \{p\}$ containing $q$, total disconnectedness forces $\gamma(A) = \{q\}$, whence $A \subseteq F$. Thus $F$ is clopen in $\I$ with $0 \in F$ and $1 \notin F$, contradicting the connectedness of $\I$.
+
+Now suppose $\cl{\{p\}} \ne X$, and choose $q \in X \setminus \cl{\{p\}}$. By the preceding paragraph, $p \in \cl{\{q\}}$. For any $x \in X$: if $x \in \cl{\{p\}}$, then $x \in \cl{\{p\}} \subseteq \cl{\{q\}} \subseteq \{p, q\}$ by~\eqref{eq:dp-closure-bound}, and $q \notin \cl{\{p\}}$ forces $x = p$, so $p \in \cl{\{x\}}$; if $x \notin \cl{\{p\}}$, then the preceding paragraph gives $p \in \cl{\{x\}}$. Thus $p \in \cl{\{x\}}$ for every $x \in X$, so every nonempty closed subset of $X$ contains $p$, making $X$ ultraconnected. On the other hand, if $\cl{\{p\}} = X$, then every nonempty open subset of $X$ contains $p$, so any two nonempty open sets meet at $p$ and $X$ is hyperconnected.
+\end{proof}
+
+\begin{theorem}[Compactness collapses with a dispersion point]
+\label{thm:dp-compact-collapses}
+Let $X$ be a space with a dispersion point $p \in X$.
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{ultraconnected-dispersion-implies-compact}
+    If $X$ is ultraconnected, then $X$ is compact.
+  \item\thmlabel{paracompact-scattered-dispersion-point-implies-compact}
+    If $X$ is paracompact and scattered, then $X$ is compact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $\card{X \setminus \{p\}} \le 1$, then $X$ is finite and hence compact (Proposition~\ref{prop:finite-scattered-basics}). Otherwise, for every $q \ne p$, pick $r \in X \setminus \{p, q\}$. By ultraconnectedness, $\cl{\{q\}} \cap \cl{\{r\}} \ne \emptyset$. By~\eqref{eq:dp-closure-bound}, $\cl{\{q\}} \subseteq \{p, q\}$ and $\cl{\{r\}} \subseteq \{p, r\}$, so their intersection must be $\{p\}$; hence $p \in \cl{\{q\}}$ for every $q \ne p$. Consequently every open neighbourhood of $p$ contains every point of $X$ and therefore equals $X$. Given any open cover of $X$, a single member containing $p$ covers $X$.
+
+(ii) We claim that every open neighbourhood $U$ of $p$ meets every nonempty open set $V \subseteq X$. Suppose instead that $U \cap V = \emptyset$. Because $X$ is scattered, $V$ has an isolated point $x \in V$; since $V$ is open, $\{x\}$ is open in $X$. Because $U$ is an open neighbourhood of $p$ missing $x$, we have $p \notin \cl{\{x\}}$, so $\cl{\{x\}} \subseteq X \setminus \{p\}$. Since $\cl{\{x\}}$ is connected and $X \setminus \{p\}$ is totally disconnected, $\cl{\{x\}} = \{x\}$, making $\{x\}$ a nonempty proper clopen subset of $X$ and contradicting connectedness.
+
+Now let $\mathcal{U}$ be any open cover of $X$, and let $\mathcal{V}$ be a locally finite open refinement covering $X$. Pick an open neighbourhood $W$ of $p$ meeting only finitely many members of $\mathcal{V}$. By the claim, every nonempty member of $\mathcal{V}$ meets $W$, so $\mathcal{V}$ has only finitely many nonempty members, yielding a finite subcover of $\mathcal{U}$.
+\end{proof}
+
+\begin{theorem}
+\thmlabel{dispersion-point-locally-connected-implies-locally-path-connected}
+Every locally connected space with a dispersion point is locally path-connected.
+\end{theorem}
+
+\begin{proof}
+Let $p \in X$ be a dispersion point. We first show that every point $z \in X$ satisfies either $p \in \cl{\{z\}}$ or $z \in \cl{\{p\}}$. This is trivial if $z = p$. For $z \ne p$, if $p \notin \cl{\{z\}}$ and $z \notin \cl{\{p\}}$, then~\eqref{eq:dp-closure-bound} forces $\cl{\{z\}} = \{z\}$, while $V = X \setminus \cl{\{p\}}$ is an open neighbourhood of $z$ inside $X \setminus \{p\}$. By local connectedness, the connected component $C$ of $z$ in $V$ is open in $X$ and lies in the totally disconnected set $X \setminus \{p\}$, forcing $C = \{z\}$. Then $\{z\}$ is clopen, nonempty, and proper, contradicting connectedness of $X$.
+
+Notice that whenever $a, b \in S \subseteq X$ satisfy $b \in \cl{\{a\}}$, the two-point map $\gamma : \I \to S$ sending $t \mapsto a$ ($t < 1$) and $1 \mapsto b$ is a continuous path in $S$ from $a$ to $b$.
+
+Now let $U \subseteq X$ be open and $x \in U$, and let $C$ be the connected component of $x$ in $U$. By local connectedness, $C$ is open in $X$. We show that $C$ is path-connected. If $p \in C$, then every $z \in C$ satisfies either $p \in \cl{\{z\}}$ or $z \in \cl{\{p\}}$, so every $z \in C$ is joined to $p$ by a two-point path lying inside $C$; hence any two points of $C$ are joined in $C$. If $p \notin C$, then $C \subseteq X \setminus \{p\}$ is connected and therefore equals $\{x\}$, which is trivially path-connected. Thus every point has a neighbourhood base of open path-connected sets.
+\end{proof}
+
+\begin{theorem}[$\Tzero$ normal locally connected spaces with a dispersion point]
+\label{thm:t0-normal-dp-lc}
+Let $X$ be a $\Tzero$, normal ($\Tfour$), locally connected space with a dispersion point $p \in X$. Then $\card{\cl{\{p\}} \setminus \{p\}} \le 1$, and every singleton $\{x\}$ with $x \notin \cl{\{p\}}$ is open in $X$. Consequently:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{t0-normal-dispersion-point-locally-connected-implies-completely-normal}
+    $X$ is completely normal ($\Tfive$);
+  \item\thmlabel{t0-normal-dispersion-point-locally-connected-implies-scattered}
+    $X$ is scattered.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For every $q \in \cl{\{p\}} \setminus \{p\}$, equation~\eqref{eq:dp-closure-bound} gives $\cl{\{q\}} \subseteq \{p, q\}$; moreover $p \notin \cl{\{q\}}$, for otherwise $\cl{\{p\}} = \cl{\{q\}}$, contradicting $\Tzero$. Hence $\{q\}$ is closed in $X$. If there were distinct points $q_1, q_2 \in \cl{\{p\}} \setminus \{p\}$, normality would supply disjoint open neighbourhoods $U_1 \ni q_1$ and $U_2 \ni q_2$; because $q_1, q_2 \in \cl{\{p\}}$, both $U_1$ and $U_2$ would contain $p$, a contradiction. Therefore $\card{\cl{\{p\}} \setminus \{p\}} \le 1$.
+
+For any $x \notin \cl{\{p\}}$, the connected component of $x$ in the open set $X \setminus \cl{\{p\}} \subseteq X \setminus \{p\}$ is open (by local connectedness) and equal to $\{x\}$ (by total disconnectedness of $X \setminus \{p\}$). Thus $\{x\}$ is open in $X$, so every subset of $X$ disjoint from $\cl{\{p\}}$ is open.
+
+(i) Let $A, B \subseteq X$ be separated ($\cl{A} \cap B = \emptyset = A \cap \cl{B}$). We claim that $A$ and $B$ cannot both meet $\cl{\{p\}}$: if $a \in A \cap \cl{\{p\}}$ and $b \in B \cap \cl{\{p\}}$, then $a \ne b$ since $A \cap B = \emptyset$; if $a = p$ then $b \in \cl{\{p\}} \subseteq \cl{A}$, contradicting $\cl{A} \cap B = \emptyset$; symmetrically $b \ne p$; hence $a$ and $b$ would be distinct points of $\cl{\{p\}} \setminus \{p\}$, impossible. Without loss of generality, $A \cap \cl{\{p\}} = \emptyset$. Then $A$ is open in $X$, $X \setminus \cl{A}$ is an open neighbourhood of $B$, and $A \cap (X \setminus \cl{A}) = \emptyset$. Thus $X$ is completely normal.
+
+(ii) Let $S \subseteq X$ be nonempty. If $S$ contains a point $x \notin \cl{\{p\}}$, then $\{x\}$ is open in $X$ and isolates $x$ in $S$. Otherwise $S \subseteq \cl{\{p\}}$. If $p \notin S$, then $S \subseteq \cl{\{p\}} \setminus \{p\}$ is a singleton, so its unique point is isolated in $S$. If $p \in S$ and $\cl{\{p\}} = \{p\}$, then $S = \{p\}$. Finally, if $p \in S$ and $\cl{\{p\}} \setminus \{p\} = \{q\}$, then $\{q\}$ is closed in $X$ (as shown above), so $X \setminus \{q\}$ is an open neighbourhood of $p$ meeting $S \subseteq \{p, q\}$ in $\{p\}$ alone. Hence $X$ is scattered.
+\end{proof}
+
+We close Part~\ref{part:obstructions} with a remarkable structural obstruction: in the non-$\Tone$ regime, biconnectedness without a dispersion point leaves almost no room at all---every such space has cardinality exactly three, and is therefore both finite and completely normal.
+
+\begin{theorem}[Non-$\Tone$ dispersion-free biconnected spaces have cardinality three]
+\label{thm:not-t1-biconn-no-dp}
+Let $X$ be a biconnected space that is not $\Tone$ and has no dispersion point. Then $\card{X} = 3$. In particular:
+\begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
+  \item\thmlabel{not-t1-biconnected-not-dispersion-implies-finite}
+    $X$ is finite;
+  \item\thmlabel{not-t1-biconnected-not-dispersion-implies-completely-normal}
+    $X$ is completely normal ($\Tfive$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $x \bowtie y$ if $y \in \cl{\{x\}}$ or $x \in \cl{\{y\}}$. Note that for distinct $x, y \in X$, the pair $\{x, y\}$ is connected if and only if $x \bowtie y$: if $y \in \cl{\{x\}}$ then $\{x\} \subseteq \{x, y\} \subseteq \cl{\{x\}}$ is connected, while if neither $y \in \cl{\{x\}}$ nor $x \in \cl{\{y\}}$, then the open sets $X \setminus \cl{\{y\}}$ and $X \setminus \cl{\{x\}}$ disconnect $\{x, y\}$.
+
+We first establish two general lemmas about connected subsets.
+
+\emph{Lemma A (splitting a connected set at a cut point):} Let $Y \subseteq X$ be connected and let $p \in Y$ be such that $Y \setminus \{p\}$ is disconnected. Write $Y \setminus \{p\} = U \cup V$ where $U$ and $V$ are disjoint nonempty subsets relatively closed (hence relatively open) in $Y \setminus \{p\}$. Then both $U \cup \{p\}$ and $V \cup \{p\}$ are connected.
+
+\emph{Proof of Lemma A.} Suppose for contradiction that $U \cup \{p\} \subseteq A \cup B$ with $A, B$ open in $X$, $p \in A$, $(U \cup \{p\}) \cap B \ne \emptyset$, and $(U \cup \{p\}) \cap A \cap B = \emptyset$. We claim that $\cl{U \cap B} \cap Y \subseteq U \cap B$: if $x \in \cl{U \cap B} \cap Y$, then $x \notin A$ (any $x \in A$ would force $A \cap (U \cap B) \ne \emptyset$), so $x \ne p$; since $U$ is relatively closed in $Y \setminus \{p\}$ and $U \cap B \subseteq U$, we get $x \in U$, and then $x \in U \cup \{p\} \subseteq A \cup B$ forces $x \in B$. Now put $W_1 = B \setminus \cl{V}$ and $W_2 = X \setminus \cl{U \cap B}$, both open in $X$. Then $Y \subseteq W_1 \cup W_2$: if $x \in Y \cap \cl{U \cap B}$, then $x \in U \cap B$, and $x \notin \cl{V}$ because $V$ is relatively closed in $Y \setminus \{p\}$ and disjoint from $U$. Both $Y \cap W_1$ (which contains any point of $U \cap B$) and $Y \cap W_2$ (which contains $p \notin U \cap B$) are nonempty. By connectedness of $Y$, there exists $w \in Y \cap W_1 \cap W_2$. Then $w \notin U \cap B$ (as $w \in W_2$) and $w \in B$ (as $w \in W_1$), so $w \notin U$; also $w \ne p$ (as $p \in A$ and $A \cap B \cap (U \cup \{p\}) = \emptyset$). Hence $w \in V \subseteq \cl{V}$, contradicting $w \in W_1$. Thus $U \cup \{p\}$ is connected, and symmetrically so is $V \cup \{p\}$.
+
+\emph{Lemma B (two dispersion points collapse a connected set):} If $Y \subseteq X$ is connected, $p, q \in Y$ are distinct, and both $Y \setminus \{p\}$ and $Y \setminus \{q\}$ are totally disconnected, then $Y = \{p, q\}$.
+
+\emph{Proof of Lemma B.} Suppose for contradiction that there exists $r \in Y \setminus \{p, q\}$. Because $Y \setminus \{p\}$ is totally disconnected and contains the distinct points $q$ and $r$, $Y \setminus \{p\}$ is disconnected. By Lemma~A, $Y \setminus \{p\} = U \cup V$ for disjoint nonempty sets $U, V$ with both $U \cup \{p\}$ and $V \cup \{p\}$ connected. Exactly one of $U$ and $V$ contains $q$, say $q \in U$. Then $V \cup \{p\}$ is a connected subset of $Y \setminus \{q\}$ containing $p$ and any point $v \in V$ (distinct from $p$), contradicting the total disconnectedness of $Y \setminus \{q\}$.
+
+\emph{Main argument.} Because $X$ is not $\Tone$, there exist distinct points $a, b \in X$ with $b \in \cl{\{a\}}$, so $a \bowtie b$ and $\{a, b\}$ is a connected two-point subset of $X$. By Lemma~\ref{lem:disjoint-conn-biconn}, $X \setminus \{a, b\}$ is totally disconnected. Moreover, $X \setminus \{a, b\}$ cannot be empty (otherwise $X \setminus \{a\} = \{b\}$ is totally disconnected, making $a$ a dispersion point). We show that $\card{X \setminus \{a, b\}} \le 1$, so $\card{X} = 3$.
+
+Suppose for contradiction that $\card{X \setminus \{a, b\}} \ge 2$.
+
+\emph{Step 1: No $x \in X \setminus \{a, b\}$ satisfies $x \bowtie a$ or $x \bowtie b$.} Suppose $x \in X \setminus \{a, b\}$ satisfies $x \bowtie a$. Then $\{x, a\}$ is a two-point connected set, so $X \setminus \{x, a\}$ is totally disconnected by Lemma~\ref{lem:disjoint-conn-biconn}. Because $a$ is not a dispersion point, $X \setminus \{a\}$ contains a connected subset $C$ with $\card{C} \ge 2$. Because $X \setminus \{a, b\}$ and $X \setminus \{x, a\}$ are totally disconnected, $C$ must contain both $b$ and $x$, and both $C \setminus \{b\} \subseteq X \setminus \{a, b\}$ and $C \setminus \{x\} \subseteq X \setminus \{x, a\}$ are totally disconnected. By Lemma~B, $C = \{b, x\}$, so $\{b, x\}$ is connected and $X \setminus \{b, x\}$ is totally disconnected. On the other hand, since $X \setminus \{a, b\}$ is totally disconnected, $\{x\}$ is the connected component of $x$ in $X \setminus \{a, b\}$. By Lemma~\ref{lem:compl-component-connected}, $X \setminus \{x\}$ is connected! Now $a, b \in X \setminus \{x\}$, and both $(X \setminus \{x\}) \setminus \{a\} = X \setminus \{x, a\}$ and $(X \setminus \{x\}) \setminus \{b\} = X \setminus \{b, x\}$ are totally disconnected. Applying Lemma~B to $Y = X \setminus \{x\}$ forces $X \setminus \{x\} = \{a, b\}$, contradicting $\card{X \setminus \{a, b\}} \ge 2$. Symmetrically (exchanging the roles of $a$ and $b$), no $x \in X \setminus \{a, b\}$ satisfies $x \bowtie b$.
+
+In particular, $\cl{\{a, b\}} = \cl{\{a\}} \cup \cl{\{b\}} \subseteq \{a, b\}$, so $\{a, b\}$ is closed in $X$.
+
+\emph{Step 2: Splitting and transporting.} Because $b$ is not a dispersion point, $X \setminus \{b\}$ contains a connected subset $C$ with $\card{C} \ge 2$. Since $X \setminus \{a, b\}$ is totally disconnected, we must have $a \in C$. Moreover, $\card{C \setminus \{a\}} \ge 2$: if $C \setminus \{a\} = \{z\}$ were a singleton, then $\{a, z\} = C$ would be connected, giving $z \bowtie a$ for $z \in X \setminus \{a, b\}$ and contradicting Step~1. Since $C \setminus \{a\} \subseteq X \setminus \{a, b\}$ is totally disconnected and has at least two points, $C \setminus \{a\}$ is disconnected. By Lemma~A, $C \setminus \{a\} = U \cup V$ for disjoint nonempty sets $U, V \subseteq X \setminus \{a, b\}$ such that both $U \cup \{a\}$ and $V \cup \{a\}$ are connected.
+
+Define $\psi : X \setminus \{b\} \to X$ by $\psi(a) = b$ and $\psi(z) = z$ for $z \in X \setminus \{a, b\}$. We claim that $\psi$ is continuous. Let $O \subseteq X$ be open. If $b \in O$, then $a \in O$ because $b \in \cl{\{a\}}$, so $\psi^{-1}(O) = O \cap (X \setminus \{b\})$, which is open in $X \setminus \{b\}$. If $b \notin O$, then $\psi^{-1}(O) = O \cap (X \setminus \{a, b\})$, which is open in $X \setminus \{b\}$ because $\{a, b\}$ is closed in $X$. Therefore $\psi$ is continuous, and $\psi(V \cup \{a\}) = V \cup \{b\}$ is a connected subset of $X$ with at least two points that is disjoint from the two-point-or-larger connected subset $U \cup \{a\}$, contradicting Lemma~\ref{lem:disjoint-conn-biconn}.
+
+Hence $\card{X \setminus \{a, b\}} = 1$, proving $\card{X} = 3$ and immediately establishing~(i).
+
+(ii) Suppose for contradiction that $A, B \subseteq X$ are two nonempty separated subsets of $X$, and choose $x \in A$ and $y \in B$. Then $x \ne y$, $y \notin \cl{\{x\}}$, and $x \notin \cl{\{y\}}$, so $x$ and $y$ do not satisfy $x \bowtie y$, and hence the two-point subset $\{x, y\}$ is totally disconnected. Because $\card{X} = 3$, there is a unique remaining point $z \in X \setminus \{x, y\}$, and then $X \setminus \{z\} = \{x, y\}$ is totally disconnected. Thus $z$ is a dispersion point of $X$, contradicting our hypothesis. Therefore $X$ has no pair of nonempty separated subsets, so $X$ is vacuously completely normal.
+\end{proof}

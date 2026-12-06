@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.LuzinIntegerPower
+public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Operators.Product
 public import Mathlib.Topology.MetricSpace.Perfect
 

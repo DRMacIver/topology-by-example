@@ -189,14 +189,16 @@ class ConditionalProof:
                 return ' → '.join([f'({literal(expr,p,v,ty)})' for p,v,ty in hyps]+[f'({end})']), end
             statement, conclusion = statement_parts(lambda p,ty: _expr(c,p,ty))
             self.rules.add(t.id)
-            proof = rule_name(t.id, forward)
+            order_props = ('linearly-orderable', 'complete-linearly-orderable')
+            proof_base = rule_name(t.id, forward)
             explicit = [f'(a{i} := a{i})' for i in range(1, len(t.axioms)+1)]
             explicit += [f'({v} := {v})' for v in aliases]
             explicit += [f'(h{i} := h{i})' for i,(p,v,_) in enumerate(hyps,1)
                          if not(v and CLASS_EXPR_RE.match(c.properties[p].lean or ''))]
             explicit += [f'(c{i} := c{i})' for i,(_,cid) in enumerate(conds,1)
                          if not CLASS_EXPR_RE.match(c.conditions[cid].lean)]
-            proof = ' '.join([proof] + explicit)
+            proof = ' '.join([proof_base] + explicit)
+            has_order_hyp = any(v and p in order_props for p, v, _ in hyps)
             rule = self.fresh()
             self.lines.append(f'have {rule} : {statement} := by')
             keep = [pair[0][0] for pair in conds] + axiom_args
@@ -207,7 +209,26 @@ class ConditionalProof:
                 for i,(p,v,ty) in enumerate(hyps,1):
                     if v and CLASS_EXPR_RE.match(c.properties[p].lean or ''):
                         self.lines.append(f'  let : {_expr(c,p,ty)} := h{i}')
-            self.lines.append(f'  exact ({proof} : {conclusion})')
+            if has_order_hyp:
+                # When a concrete carrier already carries a global LinearOrder/Preorder instance,
+                # `letI := o; OrderTopology T` elaborates with that global Preorder rather than `o`,
+                # while the abstract rule expects `o.toPreorder`; re-pack with `inferInstance`.
+                explicit_ord = [f'(a{i} := a{i})' for i in range(1, len(t.axioms)+1)]
+                explicit_ord += [f'({v} := {v})' for v in aliases]
+                explicit_ord += [
+                    (f'(h{i} := ⟨inferInstance, h{i}.choose_spec⟩)'
+                     if v and p in order_props else f'(h{i} := h{i})')
+                    for i,(p,v,_) in enumerate(hyps,1)
+                    if not(v and CLASS_EXPR_RE.match(c.properties[p].lean or ''))
+                ]
+                explicit_ord += [f'(c{i} := c{i})' for i,(_,cid) in enumerate(conds,1)
+                                 if not CLASS_EXPR_RE.match(c.conditions[cid].lean)]
+                proof_ord = ' '.join([proof_base] + explicit_ord)
+                self.lines.append('  first')
+                self.lines.append(f'  | exact ({proof} : {conclusion})')
+                self.lines.append(f'  | exact ({proof_ord} : {conclusion})')
+            else:
+                self.lines.append(f'  exact ({proof} : {conclusion})')
             # Propositional reasoning is checked on opaque proposition variables: unfolding
             # concrete topological classes here can make even a three-literal step expensive.
             atoms = {(sid, pid)} | {(subj,p) for subj,p,_ in d.premises}

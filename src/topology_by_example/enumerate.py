@@ -52,12 +52,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
-import yaml
 from pysat.solvers import Solver
 
 from . import REPO_ROOT, SOURCES_DIR
 from .modelcount import Propagator
 from .pibase import And, Atom, Formula, PiBase, PiProperty, PiTheorem, deduce, evaluate, formula_properties, load_pibase
+from .yaml_load import safe_load_yaml
 
 PIBASE_DIR = SOURCES_DIR / "pi-base"
 CROSSWALK_PIBASE = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--pi-base"
@@ -444,7 +444,7 @@ def load_mathlib_properties() -> tuple[dict[str, str], str]:
     """pi-Base id -> Mathlib name. Uses the Mathlib crosswalk when it parses, else the built-in table."""
     path = CROSSWALK_MATHLIB / "properties.yaml"
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = safe_load_yaml(path.read_text(encoding="utf-8"))
         books = book_formulas()
     except Exception as exc:  # absent or mid-edit
         return dict(MATHLIB_PROPERTIES), f"built-in table ({path.name} not usable: {type(exc).__name__})"
@@ -832,7 +832,7 @@ class Context:
         self._constructed: dict[tuple[str, str, str], dict[str, bool] | None] = {}
         self.rule_problems: list[str] = []
         path = CROSSWALK_PIBASE / "disagreements.yaml"
-        self.disagreements = [e for e in yaml.safe_load(path.read_text(encoding="utf-8")) or [] if e.get("edition") == "steen-seebach-2e"]
+        self.disagreements = [e for e in safe_load_yaml(path.read_text(encoding="utf-8")) or [] if e.get("edition") == "steen-seebach-2e"]
 
     def tier(self, space: str) -> str:
         if space in MATHLIB_SPACES:
@@ -1076,7 +1076,7 @@ E_CHARTS = ("separation", "compactness", "paracompactness", "connectedness", "di
 
 
 def chart_presets(books: Mapping[str, Formula]) -> dict[str, tuple[str, list[str]]]:
-    raw = yaml.safe_load((BOOK_2E / "charts.yaml").read_text(encoding="utf-8"))
+    raw = safe_load_yaml((BOOK_2E / "charts.yaml").read_text(encoding="utf-8"))
     out = {}
     for chart in raw:
         if chart["id"] in E_CHARTS:
@@ -1391,7 +1391,7 @@ def count_report(ctx: Context, presets: Mapping[str, tuple[str, list[str]]], ana
         c, _ = project_count(ctx.theorems, props, props[:n])
         w(f"  {n:<4} {c:<19} {2.0 ** n:<12.3e} {c ** (1 / n):<12.4f} {time.time() - t:.1f}")
     w("")
-    raw = yaml.safe_load((BOOK_2E / "charts.yaml").read_text(encoding="utf-8"))
+    raw = safe_load_yaml((BOOK_2E / "charts.yaml").read_text(encoding="utf-8"))
     general = [c["property"] for ch in raw if ch["id"] == "general" for c in ch["columns"]]
     mapped = [b for b in general if b in ctx.books]
     under = sorted({p for b in mapped for p in formula_properties(ctx.books[b])})

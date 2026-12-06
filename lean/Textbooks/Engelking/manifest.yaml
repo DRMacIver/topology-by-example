@@ -1,0 +1,230 @@
+id: engelking
+name: "Engelking, General Topology (revised ed., 1989)"
+source: engelking
+lean_lib: Engelking
+tier: textbook
+provenance:
+  origin: "Imported raw from formalization-done-cheap (Chapters 1–8, all 1,249 in-scope items, 0 sorry, 0 axioms)."
+  source_toolchain: "leanprover/lean4:v4.36.0"
+  source_mathlib: "v4.36.0"
+  notes: >-
+    Tier-2 bulk textbook import. Proofs follow Engelking's arguments and are kept raw;
+    style linters are relaxed via lakefile.toml. Facts cited without proof in the book
+    are explicit `Cited` hypotheses, never axioms. Six errors in the book (1.5.9, remark
+    after 1.5.9, 3.11.7, 5.1.14 remark, 6.1.6, and §8.1 two-sided uniformity of
+    topological groups) were fixed in the formalization as documented in the source repo.
+    Re-checked in December 2026 on the repository's pin (Lean v4.37.0-rc1 with the Mathlib
+    commit of `lean/lake-manifest.json`), where it builds with `--wfail` after deprecated
+    Mathlib names were updated and one renamed argument (`WithTop.recTopCoe`'s motive) was
+    fixed; `source_toolchain` and `source_mathlib` record where it was first compiled.
+    The tree was consolidated from one file per book item into per-chapter modules by
+    `tools/consolidate_textbook.py`; each module's docstring lists the items it contains,
+    and the public declarations are unchanged (verified declaration by declaration).
+    Known issue of the raw import: 20 theorem names are each declared by more than one item
+    (41 declarations in all); for three of the names
+    (`isTychonoff_pi`, `isOpen_of_isFunctionallyOpen`, `ordinalW0_continuous_extendable`) the statements differ, and for the rest they agree.
+dialect_notes:
+  - "Engelking bundles T1 into regular, Tychonoff (completely regular), normal, hereditarily normal (T5), perfectly normal (T6), and zero-dimensional."
+  - "Engelking bundles T2 into compact, locally compact, sigma-compact, countably compact, sequentially compact, paracompact, countably paracompact, weakly paracompact (metacompact), and extremally disconnected."
+  - "Engelking bundles T3 (T1 + regular) into Lindelof and hereditarily Lindelof."
+  - "Engelking bundles Tychonoff (T1 + completely regular) into pseudocompact, realcompact, and Cech-complete."
+  - "Engelking requires Nonempty X in IsZeroDimensional and IsStronglyZeroDimensional."
+  - "Engelking's order on topologies is the reverse of Mathlib's (`Finer O1 O2 <-> O1 <= O2`)."
+bridges:
+  # Exact unbundled equivalences
+  - canonical: first-countable
+    kind: property
+    raw_lean: Engelking.FirstCountable
+    bridge_theorem: Engelking.Bridge.firstCountable_iff
+    status: pending
+    difference: ""
+  - canonical: second-countable
+    kind: property
+    raw_lean: Engelking.SecondCountable
+    bridge_theorem: Engelking.Bridge.secondCountable_iff
+    status: pending
+    difference: "Already bridged internally by Engelking.secondCountable_iff."
+  - canonical: separable
+    kind: property
+    raw_lean: Engelking.Separable
+    bridge_theorem: Engelking.Bridge.separable_iff
+    status: pending
+    difference: ""
+  - canonical: sequential
+    kind: property
+    raw_lean: Engelking.IsSequentialSpace
+    bridge_theorem: Engelking.Bridge.isSequentialSpace_iff
+    status: pending
+    difference: ""
+  - canonical: frechet-urysohn
+    kind: property
+    raw_lean: Engelking.IsFrechetSpace
+    bridge_theorem: Engelking.Bridge.isFrechetSpace_iff
+    status: pending
+    difference: ""
+  - canonical: lindelof
+    kind: property
+    raw_lean: Engelking.HasCountableOpenSubcovers
+    bridge_theorem: Engelking.Bridge.hasCountableOpenSubcovers_iff
+    status: pending
+    difference: "Unbundled Lindelof helper; Engelking.IsLindelofSpace additionally bundles T1 + regular."
+  - canonical: baire
+    kind: property
+    raw_lean: Engelking.IsBaireSpace
+    bridge_theorem: Engelking.Bridge.isBaireSpace_iff
+    status: pending
+    difference: ""
+  - canonical: metrizable
+    kind: property
+    raw_lean: Engelking.IsMetrizable
+    bridge_theorem: Engelking.Bridge.isMetrizable_iff
+    status: pending
+    difference: ""
+  - canonical: fully-normal
+    kind: property
+    raw_lean: Engelking.IsFullyNormal
+    bridge_theorem: Engelking.Bridge.isFullyNormal_iff
+    status: pending
+    difference: ""
+  - canonical: totally-separated
+    kind: property
+    raw_lean: Engelking.IsTotallyDisconnectedQC
+    bridge_theorem: Engelking.Bridge.isTotallyDisconnectedQC_iff
+    status: pending
+    difference: "Engelking calls singleton quasi-components 'totally disconnected' (canonical 'totally separated')."
+
+  # Bundled separation/covering/compactness predicates (separation axioms recorded in `bundles`)
+  - canonical: regular
+    kind: property
+    raw_lean: Engelking.IsRegularSpace
+    bundles: [t1]
+    bridge_theorem: Engelking.Bridge.isRegularSpace_iff
+    status: pending
+    difference: "Engelking defines regular as T1 + regular (T3)."
+  - canonical: completely-regular
+    kind: property
+    raw_lean: Engelking.IsTychonoff
+    bundles: [t1]
+    bridge_theorem: Engelking.Bridge.isTychonoff_iff
+    status: pending
+    difference: "Engelking defines Tychonoff as T1 + completely regular (T3.5)."
+  - canonical: normal
+    kind: property
+    raw_lean: Engelking.IsNormalSpace
+    bundles: [t1]
+    bridge_theorem: Engelking.Bridge.isNormalSpace_iff
+    status: pending
+    difference: "Engelking defines normal as T1 + normal (T4)."
+  - canonical: completely-normal
+    kind: property
+    raw_lean: Engelking.IsHereditarilyNormal
+    bundles: [t1]
+    bridge_theorem: Engelking.Bridge.isHereditarilyNormal_iff
+    status: pending
+    difference: "Engelking defines hereditarily normal (T5) as hereditarily (T1 + normal)."
+  - canonical: perfectly-normal
+    kind: property
+    raw_lean: Engelking.IsPerfectlyNormal
+    bundles: [t1]
+    bridge_theorem: Engelking.Bridge.isPerfectlyNormal_iff
+    status: pending
+    difference: "Engelking defines perfectly normal (T6) as T1 + normal + every closed set is G_delta."
+  - canonical: compact
+    kind: property
+    raw_lean: Engelking.IsCompactSpace
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isCompactSpace_iff
+    status: pending
+    difference: "Engelking requires compact spaces to be Hausdorff."
+  - canonical: locally-compact
+    kind: property
+    raw_lean: Engelking.IsLocallyCompactSpace
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isLocallyCompactSpace_iff
+    status: pending
+    difference: "Engelking defines locally compact via compact Hausdorff closure of a neighbourhood."
+  - canonical: lindelof
+    kind: property
+    raw_lean: Engelking.IsLindelofSpace
+    bundles: [t1, regular]
+    bridge_theorem: Engelking.Bridge.isLindelofSpace_iff
+    status: pending
+    difference: "Engelking requires Lindelof spaces to be regular T1 (T3)."
+  - canonical: hereditarily-lindelof
+    kind: property
+    raw_lean: Engelking.IsHereditarilyLindelof
+    bundles: [t1, regular]
+    bridge_theorem: Engelking.Bridge.isHereditarilyLindelof_iff
+    status: pending
+    difference: "Engelking defines hereditarily Lindelof via IsLindelofSpace (bundles T1 + regular)."
+  - canonical: sigma-compact
+    kind: property
+    raw_lean: Engelking.IsSigmaCompactSpace
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isSigmaCompactSpace_iff
+    status: pending
+    difference: "Engelking requires sigma-compact spaces to be Hausdorff."
+  - canonical: countably-compact
+    kind: property
+    raw_lean: Engelking.IsCountablyCompactSpace
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isCountablyCompactSpace_iff
+    status: pending
+    difference: "Engelking requires countably compact spaces to be Hausdorff."
+  - canonical: pseudocompact
+    kind: property
+    raw_lean: Engelking.IsPseudocompactSpace
+    bundles: [t1, completely-regular]
+    bridge_theorem: Engelking.Bridge.isPseudocompactSpace_iff
+    status: pending
+    difference: "Engelking requires pseudocompact spaces to be Tychonoff (T1 + completely regular)."
+  - canonical: sequentially-compact
+    kind: property
+    raw_lean: Engelking.IsSequentiallyCompactSpace
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isSequentiallyCompactSpace_iff
+    status: pending
+    difference: "Engelking requires sequentially compact spaces to be Hausdorff."
+  - canonical: realcompact
+    kind: property
+    raw_lean: Engelking.IsRealcompactSpace
+    bundles: [t1, completely-regular]
+    bridge_theorem: Engelking.Bridge.isRealcompactSpace_iff
+    status: pending
+    difference: "Engelking requires realcompact spaces to be Tychonoff (T1 + completely regular)."
+  - canonical: paracompact
+    kind: property
+    raw_lean: Engelking.IsParacompact
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isParacompact_iff
+    status: pending
+    difference: "Engelking requires paracompact spaces to be Hausdorff."
+  - canonical: countably-paracompact
+    kind: property
+    raw_lean: Engelking.IsCountablyParacompact
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isCountablyParacompact_iff
+    status: pending
+    difference: "Engelking requires countably paracompact spaces to be Hausdorff."
+  - canonical: metacompact
+    kind: property
+    raw_lean: Engelking.IsWeaklyParacompact
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isWeaklyParacompact_iff
+    status: pending
+    difference: "Engelking calls Hausdorff metacompact spaces 'weakly paracompact'."
+  - canonical: extremally-disconnected
+    kind: property
+    raw_lean: Engelking.IsExtremallyDisconnected
+    bundles: [t2]
+    bridge_theorem: Engelking.Bridge.isExtremallyDisconnected_iff
+    status: pending
+    difference: "Engelking requires extremally disconnected spaces to be Hausdorff."
+  - canonical: zero-dimensional
+    kind: property
+    raw_lean: Engelking.IsZeroDimensional
+    bundles: [t1]
+    extra_conditions: [nonempty]
+    bridge_theorem: Engelking.Bridge.isZeroDimensional_iff
+    status: pending
+    difference: "Engelking requires zero-dimensional spaces to be nonempty and T1."

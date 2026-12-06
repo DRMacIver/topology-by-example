@@ -9,6 +9,17 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
+**Compact Hausdorff study & WIP Monograph (`v0.3.0`, paused 6 December 2026):**
+The ambient Compact Hausdorff study (`content/slices/compact-hausdorff.md`,
+WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **340 / 610
+resolved candidates (55.7%)** — 176 ZFC + 164 conditional, 0 / 1,568 size-$\le 2$
+frontier, 49 minimal size-3 triples, and 7 complete layers (`Fin`, `Cnt`, `Met`,
+`LO`, `Dy`, `ED`, `F`) — plus the formalized set-theoretic implication graph in
+`SetTheoryFoundation.lean`. Work on this segment is paused at the owner's request;
+see [the v0.3.0 pause & handoff note](compact-hausdorff-study/handoff-v0.3.0.md)
+for the reusable Lean inventory, dead ends/caveats, exact remaining frontier,
+and prioritized next directions.
+
 **Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
 eight additional patterns under a normal binary Souslin-tree hypothesis, and
 seven additional club-guessing-star patterns: **484 checked resolutions and
@@ -47,9 +58,12 @@ The separate [Conjecture 5 formalization](connectedness-separation-study/conject
 constructs, under CH, a nontrivial nonseparable complete metric biconnected
 space with no dispersion point and connected complements of every finite set.
 `Conj5Complete.exists_counterexample` has CH as its sole hypothesis and uses
-only the standard Lean axioms. The construction remains in `Wip/`; canonical
-publication and study counts have not been changed. The separable question
-remains outside this result.
+only the standard Lean axioms. The construction is now canonical in
+`Spaces/CompleteMetricBiconnected` and `Theorems/CompleteBiconnected*`.
+The [publication pass](connectedness-separation-study/publication/plan.md)
+adds the interesting Polish examples, the countable-dispersion property and
+theorem, and a [working research account](connectedness-separation-study/working-notes/README.md)
+outside the site. The separable question remains outside the CH result.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need
@@ -62,7 +76,9 @@ claims and proof obligations without admitting them to the verified study.
 
 Consult the 2,828-entry textbook index before commissioning later mathematics;
 its 251-property vocabulary and signed mappings are research aids. Verify the
-cited passage before using any entry. The conditional universe repair and open-extension integration are complete;
+cited passage before using any entry. A wider [reference index](reference-index/README.md)
+covers the whole reference collection (47 sources, 39,435 machine-extracted entries with PDF and printed pages);
+search it with `uv run tools/reference_index.py find --text 'TERMS' [--kind K] [--source ID]`. The conditional universe repair and open-extension integration are complete;
 the historical accounts below retain their original checkpoint counts.
 
 ## Current verified state
