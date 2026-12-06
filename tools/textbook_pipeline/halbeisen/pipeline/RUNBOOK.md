@@ -346,5 +346,17 @@ exceeds ~400 agents; if a chapter's statement work-list is larger than 150 items
 
 ---
 
+## 6. Consolidation (added after the run)
+
+This section was added after the run described above. The per-item layout suits the pipeline but builds slowly,
+because every file pays the fixed cost of loading its imports. Once everything else is done, and while the
+per-item build output still exists, merge the library into per-chapter modules with
+`tools/consolidate_textbook.py`, keeping the glossary chapters unmerged, and accept the result only if a strict
+build is clean, the declaration dump is byte-identical before and after, and the axiom audit is unchanged
+(`tools/textbook_pipeline/checks/`). For Halbeisen this took 634 files to 68 and the strict build from about 15
+minutes to 103 seconds.
+
+---
+
 This runbook was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.

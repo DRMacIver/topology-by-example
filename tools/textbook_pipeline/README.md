@@ -22,6 +22,9 @@ Read `halbeisen/pipeline/RUNBOOK.md` for the full procedure. In one line each:
 7. Check mechanically: strict build, axiom audit, the statement-freeze audit, and the checks for
    duplicated declarations and for docstrings too close to the book's wording (`check.sh`,
    `check_all.sh`, `audit.py`, `AxiomAudit.lean`, `hb_freeze.py`, `hb_dedupe.py`, `hb_overlap.py`).
+8. Consolidate the per-item library into per-chapter modules (`tools/consolidate_textbook.py`), accepted by a
+   strict build, an identical declaration dump and an axiom audit (`checks/`). This stage was added after the
+   Halbeisen run, and it was applied to both tracked libraries; see `docs/textbook-imports.md`.
 
 ## What is not here
 
@@ -39,10 +42,17 @@ ran. The scripts locate everything relative to their own directory and expect to
 `hb_` file naming, the chapter tables in `hb_common.py`, the Lean namespace `Halbeisen`, and
 `DECISIONS.md`.
 
+The tracked tree `lean/Textbooks/Halbeisen/` is the consolidated one, so the per-item scripts in
+`halbeisen/scripts/` (the per-file checks, the statement-freeze audit, the duplicate and overlap checks) apply
+to the per-item working layout only, not to the tracked modules.
+
 ## Lessons
 
 - Check every definition that theorems assume for being false or trivial in a degenerate case.
 - Statements that are never proved (cited results, related results) need an independent review, because no prover will catch a slip in them.
+- Freeze statements before proving and log every later change to one.
+- Consolidate before deleting the per-item build output: the consolidation tool reads its `.ilean` files, and the
+  "before" declaration dump must be taken from it.
 - A prover's Lean-checked counterexample is an erratum to triage against the page, not a failed proof.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
