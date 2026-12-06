@@ -15,11 +15,13 @@ compact-supercontinuum-star
 compact-uncountable-star
 concentric-circles
 cone-lexicographic-square
+connected-eberlein-comb
 connected-lexicographic-cube-kappa
 continuum-cube
 countable-power(beta-half-line-identified-pair)
 double-arrow
 finite-discrete
+first-countable-corson-non-eberlein
 fort-two-to-c
 fort-uncountable
 franklin-compact
@@ -29,10 +31,12 @@ lexicographic-interval-cantor
 lexicographic-square
 long-circle
 measure-algebra-stone-space
+measure-algebra-two-to-c
 omega-one-plus-one
 one-point-compactification(discrete-naturals)
 one-point-space
 product(alexandroff-duplicate-cantor, cantor-set)
+product(alexandroff-duplicate-cantor, first-countable-corson-non-eberlein)
 product(alexandroff-duplicate-cantor, franklin-compact)
 product(alexandroff-square, cantor-set)
 product(beta-half-line-high-weight-remainder, beta-half-line-identified-pair)
@@ -51,6 +55,7 @@ product(cantor-set, omega-one-plus-one)
 product(cantor-set, sum(alexandroff-duplicate-cantor, double-arrow))
 product(cantor-set, todorcevic-corson-compact)
 product(circle, closed-long-ray)
+product(circle, first-countable-corson-non-eberlein)
 product(compact-supercontinuum-star, todorcevic-corson-compact)
 product(concentric-circles, franklin-compact)
 product(concentric-circles, torus)
@@ -76,6 +81,7 @@ sum(beta-half-line-identified-pair, finite-discrete)
 sum(beta-half-line-identified-pair, stone-cech-uncountable)
 sum(beta-half-line-remainder, finite-discrete)
 sum(beta-half-line-remainder, stone-cech-uncountable)
+sum(beta-nat-identified-pair, measure-algebra-two-to-c)
 sum(beta-nat-identified-pair, stone-cech-remainder)
 sum(beta-nat-identified-pair, stone-cech-uncountable)
 sum(bucket-handle, todorcevic-corson-compact)
@@ -96,6 +102,7 @@ sum(cantor-set, stone-cech-uncountable)
 sum(cantor-set, sum(fort-two-to-c, omega-one-plus-one))
 sum(circle, closed-long-ray)
 sum(circle, compact-uncountable-star)
+sum(circle, first-countable-corson-non-eberlein)
 sum(circle, lexicographic-hilbert-cube)
 sum(closed-ordinal-c-plus, helly-space)
 sum(closed-ordinal-c-plus, rational-sequence-compactification)
@@ -114,12 +121,14 @@ sum(fort-two-to-c, helly-space)
 sum(fort-two-to-c, lexicographic-square)
 sum(fort-two-to-c, long-circle)
 sum(fort-two-to-c, omega-one-plus-one)
+sum(fort-two-to-c, rational-sequence-compactification)
 sum(fort-two-to-c, todorcevic-corson-compact)
 sum(fort-two-to-c, torus)
 sum(fort-uncountable, franklin-compact)
 sum(fort-uncountable, helly-space)
 sum(fort-uncountable, lexicographic-square)
 sum(fort-uncountable, omega-one-plus-one)
+sum(fort-uncountable, rational-sequence-compactification)
 sum(franklin-compact, omega-one-plus-one)
 sum(helly-space, long-circle)
 sum(lexicographic-cube-kappa, alexandroff-duplicate-cantor)
@@ -132,9 +141,11 @@ sum(measure-algebra-stone-space, beta-nat-identified-pair)
 sum(omega-one-plus-one, product(cantor-set, fort-two-to-c))
 sum(omega-one-plus-one, product(cantor-set, fort-uncountable))
 sum(omega-one-plus-one, product(fort-uncountable, fort-uncountable))
+sum(product(alexandroff-duplicate-cantor, franklin-compact), fort-two-to-c)
 sum(stone-cech-remainder, stone-cech-uncountable)
 sum(stone-cech-remainder, torus)
 sum(stone-cech-uncountable, torus)
+sum(sum(cantor-set, rational-sequence-compactification), circle)
 sum(sum(double-arrow, torus), torus)
 sum(torus, torus)
 todorcevic-corson-compact
@@ -143,11 +154,13 @@ tychonoff-cube-two-to-c
 uniform-cone(closed-ordinal-c-plus)
 uniform-cone(concentric-circles)
 uniform-cone(double-arrow)
+uniform-cone(first-countable-corson-non-eberlein)
 uniform-cone(fort-two-to-c)
 uniform-cone(franklin-compact)
 uniform-cone(lexicographic-cube-kappa)
 uniform-cone(measure-algebra-stone-space)
 uniform-cone(stone-cech-uncountable)
+uniform-cone(sum(compact-supercontinuum-star, franklin-compact))
 uniform-cone(sum(fort-two-to-c, todorcevic-corson-compact))
 uniform-cone(todorcevic-corson-compact)
 unit-interval

@@ -24,6 +24,8 @@ public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
+public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompleteErdos
@@ -558,6 +560,44 @@ example : TotallySeparatedSpace TopologyByExample.DoubleArrow :=
 -- Result double-arrow/projection: The projection onto the unit interval
 noncomputable example := @TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres
 assert_standard_axioms TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres
+-- fedorchuk-duplicate
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) := inferInstance
+-- fedorchuk-duplicate: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.FedorchukDuplicate.not_cardinalityAtMostContinuum
+-- fedorchuk-duplicate: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukDuplicate.compactSpace
+-- fedorchuk-duplicate: completely-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukDuplicate.completelyNormalSpace
+-- fedorchuk-duplicate: connected = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukDuplicate.not_preconnectedSpace
+-- fedorchuk-duplicate: countable-chain-condition = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.FedorchukDuplicate.not_ccc
+-- fedorchuk-duplicate: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukDuplicate.countablyTightSpace
+-- fedorchuk-duplicate: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukDuplicate.not_hasNontrivialConvergentSequence
+-- fedorchuk-duplicate: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukDuplicate.t2Space
+-- fedorchuk-duplicate: weight-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukDuplicate.not_weightAtMostContinuum
+-- fedorchuk-duplicate: zero-dimensional = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukDuplicate.zeroDimensionalSpace
+-- Condition nonempty of fedorchuk-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of fedorchuk-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) :=
+    inferInstance
 -- finite-support-sequences
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportSequences := inferInstance
 -- finite-support-sequences: arc-connected = true
@@ -581,6 +621,44 @@ example : Nonempty TopologyByExample.FiniteSupportSequences :=
 -- Condition nontrivial of finite-support-sequences
 example : Nontrivial TopologyByExample.FiniteSupportSequences :=
     inferInstance
+-- first-countable-corson-non-eberlein
+noncomputable example : TopologicalSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space := inferInstance
+-- first-countable-corson-non-eberlein: compact = true
+example : CompactSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.compactSpace
+-- first-countable-corson-non-eberlein: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space) :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.not_preconnectedSpace
+-- first-countable-corson-non-eberlein: corson-compact = true
+example : TopologyByExample.CorsonCompactSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.corsonCompactSpace
+-- first-countable-corson-non-eberlein: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.FirstCountableCorsonNonEberlein.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.not_ccc
+-- first-countable-corson-non-eberlein: eberlein-compact = false
+example : ¬(TopologyByExample.EberleinCompactSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space) :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.not_eberleinCompactSpace
+-- first-countable-corson-non-eberlein: first-countable = true
+example : FirstCountableTopology TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.firstCountableTopology
+-- first-countable-corson-non-eberlein: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.hereditarilyParacompactSpace
+-- first-countable-corson-non-eberlein: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space) :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.not_scatteredSpace
+-- first-countable-corson-non-eberlein: t2 = true
+example : T2Space TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.t2Space
+-- first-countable-corson-non-eberlein: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.zeroDimensionalSpace
+-- Condition nonempty of first-countable-corson-non-eberlein
+example : Nonempty TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.nonempty
+-- Condition nontrivial of first-countable-corson-non-eberlein
+example : Nontrivial TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
+    TopologyByExample.FirstCountableCorsonNonEberlein.nontrivial
 -- four-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) := inferInstance
 -- Result four-real-lines/complement-closed-interior-closure: Complementing the closed interior of the closure gives four real lines

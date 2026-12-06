@@ -21,6 +21,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DiscreteReals
@@ -590,6 +591,38 @@ assert_standard_axioms TopologyByExample.CircleTwoOrigins.nonempty_homeomorph_on
 -- Condition nonempty of circle-two-origins
 example : Nonempty TopologyByExample.CircleTwoOrigins :=
     inferInstance
+-- connected-eberlein-comb
+noncomputable example : TopologicalSpace TopologyByExample.ConnectedEberleinComb.Space := inferInstance
+-- connected-eberlein-comb: compact = true
+example : CompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.compactSpace
+-- connected-eberlein-comb: connected = true
+example : PreconnectedSpace TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.preconnectedSpace
+-- connected-eberlein-comb: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ConnectedEberleinComb.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.ConnectedEberleinComb.not_countableChainCondition
+-- connected-eberlein-comb: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.eberleinCompactSpace
+-- connected-eberlein-comb: first-countable = true
+example : FirstCountableTopology TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.firstCountableTopology
+-- connected-eberlein-comb: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.hereditarilyParacompactSpace
+-- connected-eberlein-comb: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.ConnectedEberleinComb.Space, @OrderTopology TopologyByExample.ConnectedEberleinComb.Space _ o.toPreorder) :=
+    TopologyByExample.ConnectedEberleinComb.not_linearlyOrderable
+-- connected-eberlein-comb: t2 = true
+example : T2Space TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.t2Space
+-- Condition nonempty of connected-eberlein-comb
+example : Nonempty TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.nonempty
+-- Condition nontrivial of connected-eberlein-comb
+example : Nontrivial TopologyByExample.ConnectedEberleinComb.Space :=
+    TopologyByExample.ConnectedEberleinComb.nontrivial
 -- deleted-radius
 noncomputable example : TopologicalSpace TopologyByExample.DeletedRadius := inferInstance
 -- deleted-radius: baire = true

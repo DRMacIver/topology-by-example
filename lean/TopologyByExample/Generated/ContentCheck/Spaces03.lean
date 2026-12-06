@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ChCorson
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.ComplementClosureIntervals
@@ -787,6 +788,38 @@ example : Nonempty TopologyByExample.KnasterRudinBouquet :=
 -- Condition nontrivial of knaster-rudin-bouquet
 example : Nontrivial TopologyByExample.KnasterRudinBouquet :=
     inferInstance
+-- kunen-ch-corson-compactum
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) := inferInstance
+-- kunen-ch-corson-compactum: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.compactSpace
+-- kunen-ch-corson-compactum: connected = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PreconnectedSpace (TopologyByExample.KunenChCorson.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorson.not_preconnectedSpace
+-- kunen-ch-corson-compactum: corson-compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.corsonCompactSpace
+-- kunen-ch-corson-compactum: hereditarily-paracompact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.hereditarilyParacompactSpace
+-- kunen-ch-corson-compactum: perfectly-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.perfectlyNormalSpace
+-- kunen-ch-corson-compactum: separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.KunenChCorson.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorson.not_separableSpace
+-- kunen-ch-corson-compactum: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.t2Space
+-- kunen-ch-corson-compactum: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.zeroDimensionalSpace
+-- Condition nonempty of kunen-ch-corson-compactum
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.nonempty
+-- Condition nontrivial of kunen-ch-corson-compactum
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorson.nontrivial
 -- left-ray-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- left-ray-omega-one: arc-connected = false

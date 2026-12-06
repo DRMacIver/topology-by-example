@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -21,6 +22,8 @@ public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
@@ -761,6 +764,35 @@ example : Nonempty TopologyByExample.HewittTelophase :=
 -- Condition nontrivial of hewitt-telophase
 example : Nontrivial TopologyByExample.HewittTelophase :=
     inferInstance
+-- measure-algebra-two-to-c
+noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraTwoToC.Space := inferInstance
+-- measure-algebra-two-to-c: compact = true
+example : CompactSpace TopologyByExample.MeasureAlgebraTwoToC.Space :=
+    TopologyByExample.MeasureAlgebraTwoToC.compactSpace
+-- measure-algebra-two-to-c: countable-chain-condition = true
+example : ∀ S : Set (Set TopologyByExample.MeasureAlgebraTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.MeasureAlgebraTwoToC.countableChainCondition
+-- measure-algebra-two-to-c: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.MeasureAlgebraTwoToC.Space :=
+    TopologyByExample.MeasureAlgebraTwoToC.extremallyDisconnected
+-- measure-algebra-two-to-c: finite = false
+example : ¬(Finite TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+    TopologyByExample.MeasureAlgebraTwoToC.not_finite
+-- measure-algebra-two-to-c: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+    TopologyByExample.MeasureAlgebraTwoToC.not_separableSpace
+-- measure-algebra-two-to-c: t2 = true
+example : T2Space TopologyByExample.MeasureAlgebraTwoToC.Space :=
+    TopologyByExample.MeasureAlgebraTwoToC.t2Space
+-- measure-algebra-two-to-c: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraTwoToC.Space) :=
+    TopologyByExample.MeasureAlgebraTwoToC.not_weightAtMostContinuum
+-- Condition nonempty of measure-algebra-two-to-c
+example : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space :=
+    TopologyByExample.MeasureAlgebraTwoToC.nonempty
+-- Condition nontrivial of measure-algebra-two-to-c
+example : Nontrivial TopologyByExample.MeasureAlgebraTwoToC.Space :=
+    TopologyByExample.MeasureAlgebraTwoToC.nontrivial
 -- michael-line
 noncomputable example : TopologicalSpace TopologyByExample.MichaelLine := inferInstance
 -- michael-line: baire = true
@@ -1229,6 +1261,41 @@ assert_standard_axioms TopologyByExample.UltrafilterCardinalities.strong
 -- Condition nonempty of strong-ultrafilter
 example : Nonempty TopologyByExample.StrongUltrafilter :=
     inferInstance
+-- suslin-parovicenko-zero-dim
+noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) := inferInstance
+-- suslin-parovicenko-zero-dim: compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.compactSpace
+-- suslin-parovicenko-zero-dim: connected = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.not_preconnectedSpace
+-- suslin-parovicenko-zero-dim: hereditarily-paracompact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.hereditarilyParacompactSpace
+-- suslin-parovicenko-zero-dim: hereditarily-separable = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.not_hereditarilySeparableSpace
+-- suslin-parovicenko-zero-dim: perfectly-normal = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.perfectlyNormalSpace
+-- suslin-parovicenko-zero-dim: scattered = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.not_scatteredSpace
+-- suslin-parovicenko-zero-dim: separable = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace.SeparableSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.separableSpace
+-- suslin-parovicenko-zero-dim: t2 = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.t2Space
+-- suslin-parovicenko-zero-dim: zero-dimensional = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ZeroDimensionalSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.zeroDimensionalSpace
+-- Condition nonempty of suslin-parovicenko-zero-dim
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nonempty (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.nonempty
+-- Condition nontrivial of suslin-parovicenko-zero-dim
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinParovicenkoZeroDim.Space required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinParovicenkoZeroDim.nontrivial
 -- todorcevic-strong-s-space
 noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSSpace := inferInstance
 -- todorcevic-strong-s-space: cardinality-at-most-c = true

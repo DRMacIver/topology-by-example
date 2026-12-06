@@ -729,8 +729,8 @@ drive the conditional constructions and exclusions of \cref{ch:frontier}.
   lbl/.style={font=\tiny, inner sep=1.5pt, fill=white}
 ]
   % Top perimeter: topological consequences of Diamond and CH
-  \node[topnode] (topdiam) at (1.3, 9.5) {Ostaszewski $O^*$ \\ \& Fedorchuk};
-  \node[topnode] (topch)   at (5.4, 9.5) {Excludes $|X|\le\cont\land\neg\mathrm{SeqC}$ \\ \& $\mathrm{ED}\land w\le\cont\land\neg\mathrm{ccc}$};
+  \node[topnode] (topdiam) at (1.3, 9.5) {Ostaszewski $O^*$, Fedorchuk, \\ Conn.\ Fedorchuk \& duplicates};
+  \node[topnode] (topch)   at (6.0, 9.5) {Kunen $\mathrm{Cor}$ \& $\mathrm{C}_1$ S-space; \\ excludes $|X|\le\cont\land\neg\mathrm{SeqC}$ \\ \& $\mathrm{ED}\land w\le\cont\land\neg\mathrm{ccc}$};
 
   % Row 1: principal global axioms
   \node[axnode] (diam)  at (1.3, 7.6) {$\Diam$};
@@ -746,7 +746,7 @@ drive the conditional constructions and exclusions of \cref{ch:frontier}.
   \node[axnode] (ma1)   at (13.0, 5.4) {$\mathsf{MA}(\aleph_1)$};
 
   % Row 3: cardinal consequences & tree exclusion
-  \node[topnode] (topst) at (1.3, 3.1) {Suslin compacta \\ $S,\, X_{\mathrm{SC}},\, D_S$};
+  \node[topnode] (topst) at (1.3, 3.1) {Suslin $S,\, X_{\mathrm{SC}},\, D_S$ \\ \& $\N \cup K_T,\, \N \cup S$};
   \node[topnode] (topb)  at (3.7, 3.1) {Strong S-space \\ $X_{\mathrm{S}}^*$};
   \node[axnode]  (deqc)  at (6.1, 3.1) {$\mathfrak{d} = \cont$};
   \node[axnode]  (peqc)  at (8.6, 3.1) {$\mathfrak{p} = \cont$};
@@ -755,8 +755,8 @@ drive the conditional constructions and exclusions of \cref{ch:frontier}.
 
   % Row 4: downstream ultrafilter, power-cardinal, and MA(aleph1) consequences
   \node[axnode]  (ppoint) at (6.1, 0.9) {$\exists\text{P-point}$};
-  \node[axnode]  (twoa1)  at (9.7, 0.9) {$2^{\aleph_1} = \cont$};
-  \node[topnode] (topma1) at (13.1, 0.9) {Excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$ \\ \& $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$};
+  \node[axnode]  (twoa1)  at (9.6, 0.9) {$2^{\aleph_1} = \cont$};
+  \node[topnode] (topma1) at (13.0, 0.9) {Excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$, \\ $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, \\ \& $\Tsix\land\neg\mathrm{hSep}$};
 
   % Row 5: cubes & beta D(omega1) under s and 2^{aleph1} = c
   \node[topnode] (topcube) at (9.7, -0.9) {Cubes $\{0,1\}^{\omega_1},\, [0,1]^{\omega_1}$ \\ \& $\beta D(\omega_1)$};
@@ -1162,30 +1162,30 @@ metrizable (hence Baire), and have no isolated points.
 \label{sec:st-topological-links}
 
 The implication graph of \cref{fig:axiom-graph} organizes every conditional
-theorem and witness entering the compact Hausdorff study of \cref{ch:frontier}:
+theorem and witness entering the Version~0.3.0 compact Hausdorff study of
+\cref{ch:frontier} ($164$ conditional-only profiles in \cref{app:conditional}):
 \begin{itemize}
-  \item \textbf{Under $\Diam$:} Ostaszewski's compactification $O^*$
-  (\cref{con:ostaszewski,thm:ostaszewski}) resolves $33$ conditional-only
-  profiles and refutes the Moore--Mr\'owka conjecture, while Fedorchuk's
-  compactum (\cref{con:fedorchuk,thm:fedorchuk}) resolves $22$ conditional-only
-  profiles (for $55$ total under $\Diam$), closing both
-  $\neg\mathrm{Conv} \land \mathrm{hSep}$ and $\neg\mathrm{Conv} \land \Tfive$.
-  Because $\Diam \Rightarrow \ST$ and $\Diam \Rightarrow \CH \Rightarrow
-  \mathfrak{b} = \aleph_1$, every $\ST$- and $(\mathfrak{b} = \aleph_1)$-witness
-  also exists under $\Diam$.
-  \item \textbf{Under $\ST$:} the compact Suslin interval $S$, the Cantor cone
-  with Suslin height $X_{\mathrm{SC}}$, and the Suslin double arrow
-  (\cref{con:suslin-spaces,thm:suslin-spaces}) realise $\mathrm{ccc} \land
-  \neg\mathrm{Sep}$ across $16$ conditional-only profiles inside perfectly
-  normal and linearly orderable compacta, completing the $\mathrm{LO}$ layer
-  ($25/25$).
-  \item \textbf{Under $\mathfrak{b} = \aleph_1$:} the one-point compactification
-  $X_{\mathrm{S}}^*$ of Todor\v{c}evi\'c's strong S-space
-  (\cref{con:strong-s,thm:strong-s}) resolves $13$ conditional-only profiles and
-  decouples $\mathrm{FU} \land \Tfive \land \mathrm{hSep}$ from both
-  $\mathrm{C}_1$ and $\mathrm{hPar}$.
-  \item \textbf{Under $\mathfrak{s}$ and $2^{\aleph_1} = \cont$:}
-  the cubes $\{0, 1\}^{\omega_1}$ and $[0, 1]^{\omega_1}$
+  \item \textbf{Under $\Diam$ ($97$ profiles):} Ostaszewski's compactification
+  $O^*$ (\cref{con:ostaszewski,thm:ostaszewski}), Fedorchuk's $1975$ compactum
+  (\cref{con:fedorchuk,thm:fedorchuk}), the connected Fedorchuk compactum
+  (\texttt{Connected\allowbreak{}Fedorchuk.\allowbreak{}Space}), and the four
+  full and partial Alexandroff duplicates of Fedorchuk's compactum and its
+  connected counterpart
+  (\texttt{Fedorchuk\allowbreak{}Duplicate.\allowbreak{}Space},
+  \texttt{Fedorchuk\allowbreak{}Partial\allowbreak{}Duplicate.\allowbreak{}Space},
+  \texttt{Connected\allowbreak{}Fedorchuk\allowbreak{}Duplicate.\allowbreak{}Space},
+  and
+  \texttt{Connected\allowbreak{}Fedorchuk\allowbreak{}Partial\allowbreak{}Duplicate.\allowbreak{}Space}),
+  together with products, sums, cones, and wedges (including mixed combinations
+  with $\CH$-, $\ST$-, and $(\mathfrak{b} = \aleph_1)$-witnesses, all of which
+  exist under $\Diam$ since $\Diam \Rightarrow \ST$ and
+  $\Diam \Rightarrow \CH \Rightarrow \mathfrak{b} = \aleph_1$), resolve $97$
+  conditional-only profiles in \cref{app:conditional}. They refute the
+  Moore--Mr\'owka conjecture and realise $\neg\mathrm{Conv} \land
+  \mathrm{hSep}$, $\neg\mathrm{Conv} \land \Tfive$, connected Efimov compacta,
+  and non-$\mathrm{hSep}$ Efimov compacta.
+  \item \textbf{Under $\mathfrak{s}$ and $2^{\aleph_1} = \cont$ ($29$
+  profiles):} the cubes $\{0, 1\}^{\omega_1}$ and $[0, 1]^{\omega_1}$
   (\cref{con:cubes-omega1,thm:cubes-omega1}) satisfy $\mathrm{SeqC} \iff
   \aleph_1 < \mathfrak{s}$ and $|X| \le \cont \iff 2^{\aleph_1} = \cont$,
   resolving $28$ conditional-only profiles, closing
@@ -1194,22 +1194,60 @@ theorem and witness entering the compact Hausdorff study of \cref{ch:frontier}:
   $\mathrm{Dy}$ layer ($26/26$). Alongside them, $\beta D(\omega_1)$
   (\cref{con:beta-omega1,prop:beta-omega1}) realises
   $\mathrm{ED} \land w \le \cont \land \neg\mathrm{ccc}$ under
-  $2^{\aleph_1} = \cont$.
-  \item \textbf{Under $\CH$:} the ZFC cardinality lower bound
+  $2^{\aleph_1} = \cont$ (completing both the $\mathrm{ED}$ layer to $7/7$ and
+  the $F$-space layer to $13/13$).
+  \item \textbf{Under $\ST$ ($19$ profiles):} the compact Suslin interval $S$,
+  the Cantor cone with Suslin height $X_{\mathrm{SC}}$, and the Suslin double
+  arrow $D_S$ (\cref{con:suslin-spaces,thm:suslin-spaces})---which complete the
+  $\mathrm{LO}$ layer ($25/25$)---are joined by the Parovi\v{c}enko
+  compactifications $\N \cup K_T$ and $\N \cup S$
+  (\texttt{Suslin\allowbreak{}Parovicenko\allowbreak{}Zero\allowbreak{}Dim.\allowbreak{}Space}
+  and
+  \texttt{Suslin\allowbreak{}Parovicenko\allowbreak{}Interval.\allowbreak{}Space},
+  constructed via Parovi\v{c}enko's $\ZFC$ surjection
+  \cref{thm:parovicenko-zfc}), realizing $\mathrm{Sep} \land \Tsix \land
+  \neg\mathrm{hSep}$ across zero-dimensional, mixed, and connected (cone)
+  compacta and bringing the $\ST$ column of \cref{app:conditional} to $19$
+  conditional-only profiles.
+  \item \textbf{Under $\CH$ ($10$ profiles plus $2$ conditional exclusions):}
+  Kunen's $\CH$ $\mathrm{ccc}$ perfectly normal Corson compactum
+  (\texttt{Kunen\allowbreak{}Ch\allowbreak{}Corson.\allowbreak{}Space}) and a
+  first-countable compact $S$-space under $\CH$
+  (\texttt{CHCompact\allowbreak{}SSpace.\allowbreak{}Space}), together with
+  their sums, cones, and wedges, resolve $10$ conditional-only profiles in
+  \cref{app:conditional}---introducing the first $6$ conditional-only Corson
+  profiles and realizing $\mathrm{C}_1 \land \mathrm{hSep} \land \neg\Tfive$.
+  In the opposite direction, the $\ZFC$ cardinality lower bound
   $2^{\aleph_1} \le |X|$ for non-sequentially-compact compacta yields
-  $|X| \le \cont \Rightarrow \mathrm{SeqC}$
+  $|X| \le \cont \Rightarrow \mathrm{SeqC}$ under $\CH$
   (\cref{thm:zfc-nonseqc-card,cor:ch-card-seqc}), while $\CH$ also forces
   $\mathrm{ED} \land w \le \cont \Rightarrow \mathrm{ccc}$
   (\cref{thm:ch-ed-weight-ccc}), and supplies Luzin sets
   (\cref{thm:ch-to-luzin}, used in Filippov's disk of \cref{rem:filippov-disk})
   and $P$-points (\cref{thm:d-eq-c-to-ppoint}).
-  \item \textbf{Under $\mathsf{MA}(\aleph_1)$:} besides refuting $\ST$
+  \item \textbf{Under $\mathfrak{b} = \aleph_1$ ($9$ profiles):} the one-point
+  compactification $X_{\mathrm{S}}^*$ of Todor\v{c}evi\'c's strong S-space
+  (\cref{con:strong-s,thm:strong-s}) resolves $9$ conditional-only profiles
+  under $\mathfrak{b} = \aleph_1$ (and participates in further mixed $\Diam$
+  recipes), decoupling $\mathrm{FU} \land \Tfive \land \mathrm{hSep}$ from both
+  $\mathrm{C}_1$ and $\mathrm{hPar}$.
+  \item \textbf{Under $\mathsf{MA}(\aleph_1)$ ($3$ conditional topological
+  exclusions plus $\neg\ST$):} besides refuting $\ST$
   (\cref{thm:ma-to-no-suslin}), $\mathsf{MA}(\aleph_1)$ proves Suslin's
   hypothesis---excluding $\mathrm{LO} \land \mathrm{ccc} \land \neg\mathrm{Sep}$
-  (\cref{thm:ma-suslin-elim})---and gives every ccc space calibre $\aleph_1$,
-  excluding $\mathrm{Cor} \land \mathrm{ccc} \land \neg\mathrm{Met}$
-  (\cref{thm:ma-corson-ccc}). Both conditional exclusions are machine-checked
-  in Lean~4.
+  (\cref{thm:ma-suslin-elim})---gives every $\mathrm{ccc}$ space calibre
+  $\aleph_1$---excluding $\mathrm{Cor} \land \mathrm{ccc} \land \neg\mathrm{Met}$
+  (\cref{thm:ma-corson-ccc}, pairing with Kunen's $\CH$ Corson compactum for
+  strict $\ZFC$ independence)---and proves Szentmikl\'ossy's theorem
+  (\texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}perfectly\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Separable},
+  via
+  \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}hereditarily\allowbreak{}Lindelof\_\allowbreak{}hereditarily\allowbreak{}Separable}),
+  excluding all compact $L$-spaces ($\Tsix \land \neg\mathrm{hSep}$) and
+  pairing with the $\ST$ Parovi\v{c}enko compactifications $\N \cup K_T$ and
+  $\N \cup S$ to establish strict $\ZFC$ independence of
+  $\mathrm{Sep} \land \Tsix \land \neg\mathrm{hSep}$ (\cref{thm:ma-szentmiklossy}). All
+  three conditional topological exclusions are machine-checked in Lean~4
+  (\cref{sec:st-lean-index}).
 \end{itemize}
 
 \subsection{External Joint Consistency Reference Table}
@@ -1274,7 +1312,7 @@ Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1} 
 \cite{blass-2003-combinatorial-cardinal} \\[4pt]
 
 $\mathsf{MA}(\aleph_1)$ &
-$\neg\ST$ (and excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$ and $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$) &
+$\neg\ST$ (and excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$, $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, and $\Tsix\land\neg\mathrm{hSep}$) &
 Holds in any model of $\mathsf{MA} + \neg\CH$ (or under $\mathsf{PFA}$). &
 \cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology} \\[4pt]
 
@@ -1503,5 +1541,29 @@ $\CH \Rightarrow \exists\text{Luzin}$ (\cref{thm:ch-to-luzin}) &
 $2^{\aleph_1} = \cont \Rightarrow \neg\CH$ &
 \texttt{Theorems.\allowbreak{}Cardinal\allowbreak{}Arithmetic\allowbreak{}Cases} &
 \texttt{Cardinal\allowbreak{}Arithmetic\allowbreak{}Cases.\allowbreak{}power\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}implies\_\allowbreak{}not\_\allowbreak{}ch} \\
+
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Part 4: Verified conditional topological exclusions under $\CH$ and $\mathsf{MA}(\aleph_1)$ (\cref{ch:frontier})}} \\
+\midrule
+
+$\CH \vdash |X|\le\cont \Rightarrow \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ch\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}sequentially\allowbreak{}Compact} \\
+
+$\CH \vdash \mathrm{ED} \land w\le\cont \Rightarrow \mathrm{ccc}$ (\cref{thm:ch-ed-weight-ccc}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ch\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}extremally\allowbreak{}Disconnected\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}ccc} \\
+
+$\mathsf{MA}(\aleph_1) \vdash \mathrm{LO} \land \mathrm{ccc} \Rightarrow \mathrm{Sep}$ (\cref{thm:ma-suslin-elim}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}linearly\allowbreak{}Orderable\_\allowbreak{}ccc\_\allowbreak{}separable} \\
+
+$\mathsf{MA}(\aleph_1) \vdash \mathrm{Cor} \land \mathrm{ccc} \Rightarrow \mathrm{Met}$ (\cref{thm:ma-corson-ccc}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}ccc\_\allowbreak{}metrizable} \\
+
+$\mathsf{MA}(\aleph_1) \vdash \Tsix \Rightarrow \mathrm{hSep}$ (Szentmikl\'ossy; \cref{thm:ma-szentmiklossy}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch6\allowbreak{}SLSpaces} &
+\texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}perfectly\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Separable}, \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}hereditarily\allowbreak{}Lindelof\_\allowbreak{}hereditarily\allowbreak{}Separable} \\
 \end{longtable}
 \endgroup

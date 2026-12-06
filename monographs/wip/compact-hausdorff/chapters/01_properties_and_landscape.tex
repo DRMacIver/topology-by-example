@@ -330,11 +330,14 @@ $\mathrm{Sep} \Rightarrow w \le \cont$), the dyadic arrow
 $\mathrm{Met} \Rightarrow \mathrm{Dy} \Rightarrow \mathrm{ccc}$, the scattered
 chain $\mathrm{Cnt} \Rightarrow \mathrm{Sc} \Rightarrow \mathrm{ZD}, \mathrm{SeqC}$,
 and the $F$-space chain $\mathrm{ED} \Rightarrow F$ (with $\mathrm{ED}
-\Rightarrow \mathrm{ZD}$ under $\mathrm{Cmp} \land \Ttwo$, and every infinite
-compact Hausdorff $F$-space containing $\beta\N$ while admitting no nontrivial
+\Rightarrow \mathrm{ZD}$ and $F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$
+under $\mathrm{Cmp} \land \Ttwo$, \cref{thm:f-ccc-ed}, while every infinite
+compact Hausdorff $F$-space contains $\beta\N$ and admits no nontrivial
 convergent sequence). \Cref{app:theorems} lists all $81$ direct
 unconditional Lean-verified implication theorems stated inside these
-twenty-eight properties and the ambient hypotheses.
+twenty-eight properties and the ambient hypotheses (supplemented by auxiliary
+multi-step exclusions such as $\Tthreehalf \land F \land \mathrm{ccc}
+\Rightarrow \mathrm{ED}$ via complete regularity).
 
 \section{Classification Dashboard and Per-Property Balance}
 \label{sec:dashboard}
@@ -342,19 +345,22 @@ twenty-eight properties and the ambient hypotheses.
 \input{generated/summary_tables}
 
 \Cref{tab:ch-status,tab:ch-property-coverage} summarise the exact state of the
-Lean-verified classification in Version~0.2.0. From the $2^{28} =
+Lean-verified classification in Version~0.3.0. From the $2^{28} =
 268{,}435{,}456$ formal truth assignments, the initial $1{,}687$-candidate
-baseline is cut by $63.3\%$ down to precisely $619$ candidates once the $81$
+baseline is cut by $63.8\%$ down to precisely $610$ candidates once the $81$
 direct unconditional $\ZFC$ implication theorems (\cref{app:theorems}) and
-their auxiliary-property chains proved in \cref{ch:theorems} are incorporated.
-Of these $619$ candidates, $163$ ($26.3\%$) are witnessed unconditionally in
-$\ZFC$ and $113$ ($18.3\%$) are witnessed conditionally only under $\Diam$
-($55$), $\mathfrak{s}/2^{\aleph_1}$ ($29$), $\mathfrak{b}=\aleph_1$ ($13$), or
-$\ST$ ($16$), giving $276$ resolved profiles ($44.6\%$) and leaving $343$
-unresolved candidates ($55.4\%$). Across all witness recipes, \cref{app:spaces}
-indexes $55$ base spaces in total ($46$ $\ZFC$ base spaces plus $9$ additional
-spaces appearing only in conditional recipes: $6$ requiring axioms beyond
-$\ZFC$ and $3$ $\ZFC$ partner spaces).
+their auxiliary-property chains proved in \cref{ch:theorems} (including the
+collapse $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow
+\mathrm{ED}$ of \cref{thm:f-ccc-ed}, which eliminates nine $F$-space
+candidates) are incorporated. Of these $610$ candidates, $176$ ($28.9\%$) are
+witnessed unconditionally in $\ZFC$ and $164$ ($26.9\%$) are witnessed
+conditionally only under $\Diam$ ($97$), $\mathfrak{s}/2^{\aleph_1}$ ($29$),
+$\ST$ ($19$), $\CH$ ($10$), or $\mathfrak{b}=\aleph_1$ ($9$), giving $340$
+resolved profiles ($55.7\%$, over half of the entire classification) and
+leaving $270$ unresolved candidates ($44.3\%$). Across all witness recipes,
+\cref{app:spaces} indexes $67$ base spaces in total ($49$ $\ZFC$ base spaces
+plus $18$ additional spaces appearing only in conditional recipes: $15$
+requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
 
 Inspecting \cref{tab:ch-property-coverage} row by row reveals sharp structural
 contrasts across the five property groups:
@@ -370,46 +376,54 @@ contrasts across the five property groups:
     linearly orderable (\cref{thm:zd-met-lo}) eliminates the candidate
     $\mathrm{Met} \land \mathrm{ZD} \land \neg\mathrm{Sc} \land \neg\mathrm{LO}$
     and closes the entire metrizable layer unconditionally.
-  \item \textbf{Complete and near-complete structural layers.} Two further
-    non-metrizable structural layers are now $100\%$ resolved: linearly
+  \item \textbf{Seven $100\%$-complete layers and near-complete structural
+    classes.} Four non-metrizable structural layers are now $100\%$ resolved
+    alongside $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$: linearly
     orderable compacta $\mathrm{LO}$ reach $25/25$ ($22$ $\ZFC$ and $3$
-    conditional) and dyadic compacta $\mathrm{Dy}$ reach $26/26$ ($14$ $\ZFC$
-    and $12$ conditional). Several neighbouring classes are likewise heavily
-    populated: extremally disconnected compacta $\mathrm{ED}$ reach $6/7$
-    ($85.7\%$: $5$ $\ZFC$ and $1$ conditional); scattered compacta
-    $\mathrm{Sc}$ reach $34/43$ ($79.1\%$: $20$ $\ZFC$ and $14$ conditional);
-    hereditarily paracompact compacta $\mathrm{hPar}$ reach $43/57$ ($75.4\%$:
-    $38$ $\ZFC$ and $5$ conditional); Eberlein compacta $\mathrm{Eb}$ reach
-    $29/41$ ($70.7\%$, all $\ZFC$); perfectly normal compacta $\Tsix$ reach
-    $17/25$ ($68.0\%$: $12$ $\ZFC$ and $5$ conditional); spaces containing
-    $\beta\N$ reach $38/56$ ($67.9\%$: $37$ $\ZFC$ and $1$ conditional);
-    $F$-spaces reach $12/22$ ($54.5\%$: $11$ $\ZFC$ and $1$ conditional); and
-    Corson compacta $\mathrm{Cor}$ reach $39/83$ ($47.0\%$, all $\ZFC$).
+    conditional); dyadic compacta $\mathrm{Dy}$ reach $26/26$ ($14$ $\ZFC$ and
+    $12$ conditional); extremally disconnected compacta $\mathrm{ED}$ reach
+    $7/7$ ($6$ $\ZFC$ and $1$ conditional); and $F$-spaces reach $13/13$ ($12$
+    $\ZFC$ and $1$ conditional). Several neighbouring classes are likewise
+    almost completely resolved: hereditarily paracompact compacta
+    $\mathrm{hPar}$ reach $56/57$ ($98.2\%$: $41$ $\ZFC$ and $15$ conditional);
+    perfectly normal compacta $\Tsix$ reach $24/25$ ($96.0\%$: $12$ $\ZFC$ and
+    $12$ conditional); spaces containing $\beta\N$ reach $43/47$ ($91.5\%$:
+    $39$ $\ZFC$ and $4$ conditional); scattered compacta $\mathrm{Sc}$ reach
+    $34/43$ ($79.1\%$: $22$ $\ZFC$ and $12$ conditional); Eberlein compacta
+    $\mathrm{Eb}$ reach $30/41$ ($73.2\%$, all $\ZFC$, with all $11$ remaining
+    candidates lying in $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$,
+    which is consistently empty under $\mathsf{MA}(\aleph_1)$,
+    \cref{rem:yakovlev-eb-11}); Corson compacta
+    $\mathrm{Cor}$ reach $51/83$ ($61.4\%$: $45$ $\ZFC$ and $6$ conditional);
+    and hereditarily separable compacta $\mathrm{hSep}$ reach $36/69$
+    ($52.2\%$: $12$ $\ZFC$ and $24$ conditional).
   \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
-    are far from uniformly distributed. For $\mathrm{hSep}$, $15$ of the $27$
-    resolved profiles ($12$ $\ZFC$, $15$ conditional, out of $69$ candidates)
-    require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$ or $\Diam$),
-    reflecting compact $S$-spaces and Fedorchuk's compactum; similarly, $14$ of
-    the $34$ resolved scattered profiles and $69$ of the $147$ resolved
-    countably tight profiles ($78$ $\ZFC$, $69$ conditional, out of $360$
+    are far from uniformly distributed. For $\mathrm{hSep}$, $24$ of the $36$
+    resolved profiles ($12$ $\ZFC$, $24$ conditional, out of $69$ candidates)
+    require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$, $\CH$, or
+    $\Diam$), reflecting compact $S$-spaces and Fedorchuk's compacta;
+    similarly, $115$ of the $204$ resolved countably tight profiles ($89$
+    $\ZFC$, $115$ conditional, out of $360$ candidates) and $12$ of the $34$
+    resolved scattered profiles ($22$ $\ZFC$, $12$ conditional, out of $43$
     candidates) rely on axioms beyond $\ZFC$. Inside dyadic compacta, $12$ of
     the $26$ resolved profiles arise from the $\mathfrak{s}/2^{\aleph_1}$
-    splitting-number dichotomy on $\{0,1\}^{\omega_1}$ and $[0,1]^{\omega_1}$,
-    while $\mathrm{ED}$ ($1$ of $6$) and $F$ ($1$ of $12$) each gain a
-    conditional-only witness via $\beta D(\omega_1)$. By contrast,
-    $\mathrm{Eb}$ ($29$ $\ZFC$, $0$ conditional) and $\mathrm{Cor}$ ($39$
-    $\ZFC$, $0$ conditional)---alongside the completely $\ZFC$-resolved small
-    classes $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$---still have
-    zero conditional-only witnesses: their resolved profiles are entirely
-    $\ZFC$.
+    splitting-number dichotomy on $\{0,1\}^{\omega_1}$ and $[0,1]^{\omega_1}$;
+    $\mathrm{ED}$ ($1$ of $7$) and $F$ ($1$ of $13$) each gain their lone
+    conditional-only witness via $\beta D(\omega_1)$ under $2^{\aleph_1} =
+    \cont$; and $\mathrm{Cor}$ now includes $6$ conditional-only profiles
+    ($45$ $\ZFC$, $6$ conditional) generated by Kunen's $\CH$ $\mathrm{ccc}$
+    Corson compactum. By contrast, $\mathrm{Eb}$ ($30$ $\ZFC$, $0$
+    conditional)---alongside the completely $\ZFC$-resolved small classes
+    $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$---still has zero
+    conditional-only witnesses: its resolved profiles are entirely $\ZFC$.
   \item \textbf{Unresolved bulk and the size-$3$ frontier.} The largest pools
     of unresolved candidates sit in non-metrizable, non-structured
-    regions---for example, $w \le \cont$ ($496$ candidates, $198$ resolved),
-    $\mathrm{ccc}$ ($348$ candidates, $99$ resolved), $\Tfive$ ($300$
-    candidates, $102$ resolved), and $\neg\mathrm{SeqC}$ ($266$ candidates,
-    $79$ resolved). As shown in \cref{ch:frontier}, however, all $1{,}568$
+    regions---for example, $w \le \cont$ ($490$ candidates, $252$ resolved),
+    $\mathrm{ccc}$ ($339$ candidates, $142$ resolved), $\Tfive$ ($300$
+    candidates, $140$ resolved), and $\neg\mathrm{SeqC}$ ($257$ candidates,
+    $109$ resolved). As shown in \cref{ch:frontier}, however, all $1{,}568$
     literal combinations of size $\le 2$ ($56$ singletons and $1{,}512$ signed
-    pairs) are now $100.0\%$ resolved ($0$ remaining), pushing the unresolved
-    frontier entirely to $99$ minimal size-$3$ triples
-    (\cref{tab:ch-frontier-size2}) across the $343$ remaining candidates.
+    pairs) remain $100.0\%$ resolved ($0$ remaining), while the minimal
+    unresolved size-$3$ frontier has shrunk to $49$ minimal size-$3$ triples
+    (\cref{tab:ch-frontier-size2}) across the $270$ remaining candidates.
 \end{itemize}

@@ -1,5 +1,5 @@
 % Auto-generated base-space inventory
-This appendix lists all 55 base spaces appearing in the 163 $\ZFC$ witnesses (46 $\ZFC$ base spaces) and 113 conditional-only witnesses (9 additional spaces appearing only in conditional recipes: 6 requiring axioms beyond $\ZFC$ and 3 $\ZFC$ spaces used as partners in conditional constructions), together with their canonical Lean~4 declarations.
+This appendix lists all 67 base spaces appearing in the 176 $\ZFC$ witnesses (49 $\ZFC$ base spaces) and 164 conditional-only witnesses (18 additional spaces appearing only in conditional recipes: 15 requiring axioms beyond $\ZFC$ and 3 $\ZFC$ spaces used as partners in conditional constructions), together with their canonical Lean~4 declarations.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}
@@ -29,44 +29,56 @@ This appendix lists all 55 base spaces appearing in the 163 $\ZFC$ witnesses (46
 14 & Compact uncountable star & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Uncountable\allowbreak{}Star} \\
 15 & Concentric circles & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Concentric\allowbreak{}Circles} \\
 16 & Cone over the lexicographic square & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cone\allowbreak{}Lexicographic\allowbreak{}Square} \\
-17 & Connected lexicographic binary cube of weight $\mathfrak{c}$ and size $> \mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Connected\allowbreak{}Lexicographic\allowbreak{}Cube\allowbreak{}Kappa.\allowbreak{}Space} \\
-18 & Continuum power of the unit interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Continuum\allowbreak{}Cube} \\
-19 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
-20 & Double arrow space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Double\allowbreak{}Arrow} \\
-21 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
-22 & Fort space of cardinality $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fort\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
-23 & Fort space on an uncountable set & $\ZFC$ & \texttt{One\allowbreak{}Point (With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$)} \\
-24 & Franklin's compactum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Franklin\allowbreak{}Compact.\allowbreak{}Space} \\
-25 & Helly space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Helly.\allowbreak{}Space} \\
-26 & Lexicographic binary cube of weight $\mathfrak{c}$ and size $> \mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Cube\allowbreak{}Kappa.\allowbreak{}Space} \\
-27 & Lexicographic product of the unit interval and the Cantor set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Interval\allowbreak{}Cantor.\allowbreak{}Space} \\
-28 & Lexicographically ordered Hilbert cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Hilbert\allowbreak{}Cube} \\
-29 & Lexicographically ordered unit square & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Square} \\
-30 & Long circle & $\ZFC$ & \texttt{One\allowbreak{}Point Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Long\allowbreak{}Ray} \\
-31 & One-point compactification of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Franklin\allowbreak{}Rajagopalan} \\
-32 & One-point compactification of the rational sequence topology & $\ZFC$ & \texttt{One\allowbreak{}Point Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rational\allowbreak{}Sequence} \\
-33 & One-point space & $\ZFC$ & \texttt{Unit} \\
-34 & Stone space of the Lebesgue measure algebra & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Measure\allowbreak{}Algebra\allowbreak{}Stone\allowbreak{}Space.\allowbreak{}Space} \\
-35 & Stone--\v{C}ech compactification of $\mathbb{N}$ with two remainder points identified & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Nat\allowbreak{}Identified\allowbreak{}Pair.\allowbreak{}Space} \\
-36 & Stone--\v{C}ech compactification of discrete $\mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Stone\allowbreak{}Cech\allowbreak{}Uncountable.\allowbreak{}Space} \\
-37 & Stone--\v{C}ech compactification of the natural numbers & $\ZFC$ & \texttt{Ultrafilter $\mathbb{N}$} \\
-38 & Stone--\v{C}ech remainder of $[0, \infty) \times [0, 1]^{2^{\mathfrak{c}}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Half\allowbreak{}Line\allowbreak{}High\allowbreak{}Weight\allowbreak{}Remainder.\allowbreak{}Space} \\
-39 & Stone--\v{C}ech remainder of $[0, \infty)$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Half\allowbreak{}Line\allowbreak{}Remainder.\allowbreak{}Space} \\
-40 & Stone--\v{C}ech remainder of $[0, \infty)$ with two points identified & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Half\allowbreak{}Line\allowbreak{}Identified\allowbreak{}Pair.\allowbreak{}Space} \\
-41 & Sum of two closed intervals & $\ZFC$ & \texttt{unit\allowbreak{}Interval $\oplus$ unit\allowbreak{}Interval} \\
-42 & The Stone--\v{C}ech remainder of the natural numbers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Stone\allowbreak{}Cech\allowbreak{}Remainder} \\
-43 & Todor\v{c}evi\'c's Corson non-Eberlein compactum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Todorcevic\allowbreak{}Corson\allowbreak{}Compact.\allowbreak{}Space} \\
-44 & Torus & $\ZFC$ & \texttt{Circle $\times$ Circle} \\
-45 & Tychonoff cube of weight $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Tychonoff\allowbreak{}Cube\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
-46 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
-47 & A compact Suslin interval & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Product\allowbreak{}Cone.\allowbreak{}Interval required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
-48 & Cantor cube of weight $\aleph_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cantor\allowbreak{}Cube\allowbreak{}Omega\allowbreak{}One.\allowbreak{}Space} \\
-49 & Fedorchuk's compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fedorchuk.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
-50 & One-point compactification of Ostaszewski's space & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Ostaszewski.\allowbreak{}Ostaszewski\allowbreak{}Compact required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
-51 & One-point compactification of Todor\v{c}evi\'c's strong S-space & $\mathfrak{b}=\aleph_1$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}One\allowbreak{}Point\allowbreak{}Todorcevic\allowbreak{}Strong\allowbreak{}S} \\
-52 & Ordinal space of a countable successor ordinal above $\omega$ & $\ZFC$ & \texttt{Set.\allowbreak{}Iio ((Ordinal.\allowbreak{}omega0 + 1 : Ordinal.\allowbreak{}\{0\}))} \\
-53 & Stone--\v{C}ech compactification of discrete $\omega_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Stone\allowbreak{}Cech\allowbreak{}Omega\allowbreak{}One.\allowbreak{}Space} \\
-54 & Suslin double arrow & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Double\allowbreak{}Arrow.\allowbreak{}Conditional\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
-55 & The Cantor cone with Suslin height & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Cantor\allowbreak{}Cone.\allowbreak{}Conditional\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
+17 & Connected Eberlein comb & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Connected\allowbreak{}Eberlein\allowbreak{}Comb.\allowbreak{}Space} \\
+18 & Connected lexicographic binary cube of weight $\mathfrak{c}$ and size $> \mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Connected\allowbreak{}Lexicographic\allowbreak{}Cube\allowbreak{}Kappa.\allowbreak{}Space} \\
+19 & Continuum power of the unit interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Continuum\allowbreak{}Cube} \\
+20 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
+21 & Double arrow space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Double\allowbreak{}Arrow} \\
+22 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
+23 & Fort space of cardinality $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fort\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
+24 & Fort space on an uncountable set & $\ZFC$ & \texttt{One\allowbreak{}Point (With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$)} \\
+25 & Franklin's compactum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Franklin\allowbreak{}Compact.\allowbreak{}Space} \\
+26 & Helly space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Helly.\allowbreak{}Space} \\
+27 & Lexicographic binary cube of weight $\mathfrak{c}$ and size $> \mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Cube\allowbreak{}Kappa.\allowbreak{}Space} \\
+28 & Lexicographic product of the unit interval and the Cantor set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Interval\allowbreak{}Cantor.\allowbreak{}Space} \\
+29 & Lexicographically ordered Hilbert cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Hilbert\allowbreak{}Cube} \\
+30 & Lexicographically ordered unit square & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Square} \\
+31 & Long circle & $\ZFC$ & \texttt{One\allowbreak{}Point Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Long\allowbreak{}Ray} \\
+32 & One-point compactification of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Franklin\allowbreak{}Rajagopalan} \\
+33 & One-point compactification of the rational sequence topology & $\ZFC$ & \texttt{One\allowbreak{}Point Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rational\allowbreak{}Sequence} \\
+34 & One-point space & $\ZFC$ & \texttt{Unit} \\
+35 & Stone space of the Lebesgue measure algebra & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Measure\allowbreak{}Algebra\allowbreak{}Stone\allowbreak{}Space.\allowbreak{}Space} \\
+36 & Stone space of the measure algebra on $\{0, 1\}^{2^{\mathfrak{c}}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Measure\allowbreak{}Algebra\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
+37 & Stone--\v{C}ech compactification of $\mathbb{N}$ with two remainder points identified & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Nat\allowbreak{}Identified\allowbreak{}Pair.\allowbreak{}Space} \\
+38 & Stone--\v{C}ech compactification of discrete $\mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Stone\allowbreak{}Cech\allowbreak{}Uncountable.\allowbreak{}Space} \\
+39 & Stone--\v{C}ech compactification of the natural numbers & $\ZFC$ & \texttt{Ultrafilter $\mathbb{N}$} \\
+40 & Stone--\v{C}ech remainder of $[0, \infty) \times [0, 1]^{2^{\mathfrak{c}}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Half\allowbreak{}Line\allowbreak{}High\allowbreak{}Weight\allowbreak{}Remainder.\allowbreak{}Space} \\
+41 & Stone--\v{C}ech remainder of $[0, \infty)$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Half\allowbreak{}Line\allowbreak{}Remainder.\allowbreak{}Space} \\
+42 & Stone--\v{C}ech remainder of $[0, \infty)$ with two points identified & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Beta\allowbreak{}Half\allowbreak{}Line\allowbreak{}Identified\allowbreak{}Pair.\allowbreak{}Space} \\
+43 & Sum of two closed intervals & $\ZFC$ & \texttt{unit\allowbreak{}Interval $\oplus$ unit\allowbreak{}Interval} \\
+44 & The Stone--\v{C}ech remainder of the natural numbers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Stone\allowbreak{}Cech\allowbreak{}Remainder} \\
+45 & Todor\v{c}evi\'c's Corson non-Eberlein compactum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Todorcevic\allowbreak{}Corson\allowbreak{}Compact.\allowbreak{}Space} \\
+46 & Todor\v{c}evi\'c's first-countable Corson non-Eberlein compactum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}First\allowbreak{}Countable\allowbreak{}Corson\allowbreak{}Non\allowbreak{}Eberlein.\allowbreak{}Space} \\
+47 & Torus & $\ZFC$ & \texttt{Circle $\times$ Circle} \\
+48 & Tychonoff cube of weight $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Tychonoff\allowbreak{}Cube\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
+49 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+50 & A compact Suslin interval & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Product\allowbreak{}Cone.\allowbreak{}Interval required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
+51 & Alexandroff duplicate of Fedorchuk's compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fedorchuk\allowbreak{}Duplicate.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+52 & Alexandroff duplicate of the connected Fedorchuk compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Connected\allowbreak{}Fedorchuk\allowbreak{}Duplicate.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+53 & Cantor cube of weight $\aleph_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cantor\allowbreak{}Cube\allowbreak{}Omega\allowbreak{}One.\allowbreak{}Space} \\
+54 & Connected Fedorchuk compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Connected\allowbreak{}Fedorchuk.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+55 & Fedorchuk's compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fedorchuk.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+56 & First-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}CHCompact\allowbreak{}SSpace.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}ch} \\
+57 & Kunen's Corson compactum & $\mathsf{CH}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Kunen\allowbreak{}Ch\allowbreak{}Corson.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}ch} \\
+58 & One-point compactification of Ostaszewski's space & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Ostaszewski.\allowbreak{}Ostaszewski\allowbreak{}Compact required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+59 & One-point compactification of Todor\v{c}evi\'c's strong S-space & $\mathfrak{b}=\aleph_1$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}One\allowbreak{}Point\allowbreak{}Todorcevic\allowbreak{}Strong\allowbreak{}S} \\
+60 & Ordinal space of a countable successor ordinal above $\omega$ & $\ZFC$ & \texttt{Set.\allowbreak{}Iio ((Ordinal.\allowbreak{}omega0 + 1 : Ordinal.\allowbreak{}\{0\}))} \\
+61 & Parovi\v{c}enko compactification of $\mathbb{N}$ with Suslin interval remainder & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Parovicenko\allowbreak{}Interval.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
+62 & Partial Alexandroff duplicate of Fedorchuk's compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fedorchuk\allowbreak{}Partial\allowbreak{}Duplicate.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+63 & Partial Alexandroff duplicate of the connected Fedorchuk compactum & $\diamondsuit$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Connected\allowbreak{}Fedorchuk\allowbreak{}Partial\allowbreak{}Duplicate.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}diamond} \\
+64 & Stone--\v{C}ech compactification of discrete $\omega_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Stone\allowbreak{}Cech\allowbreak{}Omega\allowbreak{}One.\allowbreak{}Space} \\
+65 & Suslin double arrow & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Double\allowbreak{}Arrow.\allowbreak{}Conditional\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
+66 & The Cantor cone with Suslin height & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Cantor\allowbreak{}Cone.\allowbreak{}Conditional\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
+67 & Zero-dimensional Parovi\v{c}enko compactification of $\mathbb{N}$ with Suslin remainder & $\mathsf{ST}$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suslin\allowbreak{}Parovicenko\allowbreak{}Zero\allowbreak{}Dim.\allowbreak{}Space required\_\allowbreak{}pos\_\allowbreak{}binary\_\allowbreak{}2d\_\allowbreak{}souslin\_\allowbreak{}2d\_\allowbreak{}tree} \\
 \end{longtable}
 \endgroup

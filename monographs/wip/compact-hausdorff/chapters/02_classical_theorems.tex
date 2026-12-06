@@ -3,13 +3,17 @@
 
 The reduction of the twenty-eight-property compact Hausdorff universe from
 $2^{28} = 268{,}435{,}456$ truth assignments (and the initial $1{,}687$-candidate
-baseline) down to $619$ candidates (a $63.3\%$ reduction) rests on a rich body
+baseline) down to $610$ candidates (a $63.8\%$ reduction) rests on a rich body
 of classical $\ZFC$ theorems of general topology. This chapter presents the
 central pillars of that implication architecture---all machine-checked in
 Lean~4, comprising $81$ direct unconditional implication theorems indexed in
-\cref{app:theorems}---grouped into five thematic sections, with self-contained
-mathematical proofs. Throughout this chapter, unless weaker hypotheses are
-explicitly noted, $X$ denotes a compact Hausdorff space.
+\cref{app:theorems} together with auxiliary-property multi-step exclusions
+(including \cref{thm:f-ccc-ed} via complete regularity) and structural
+foundations such as the cluster-point Kat\v{e}tov product theorem, Yakovlev's
+covering theorem, and Parovi\v{c}enko's $\N^*$-surjection theorem---grouped
+into five thematic sections, with self-contained mathematical proofs.
+Throughout this chapter, unless weaker hypotheses are explicitly noted, $X$
+denotes a compact Hausdorff space.
 
 \section{Cardinality and Weight Bounds}
 \label{sec:cardinal-bounds}
@@ -876,6 +880,81 @@ $B \cup P \subseteq \bigcup_{m \in \N} U_m$, we deduce $z \notin B \cup P \cup
 open, this contradicts $G \cap H = \emptyset$.
 \end{proof}
 
+Complete normality is notoriously fragile under Cartesian products. Kat\v{e}tov's
+classical theorem~\cite[Theorem~2.7.16]{engelking} is often stated under the
+assumption that the second factor contains a nontrivial convergent sequence; in
+fact, compactness and $\Tone$ separation of any infinite second factor already
+suffice, using only a countable non-closed cluster-point subset.
+
+\begin{theorem}[General cluster-point Kat\v{e}tov product theorem~\cite{engelking}]
+\label{thm:katetov-cluster-point}
+Let $X$ be a topological space and let $Y$ be an infinite compact $\Tone$
+space. If the product $X \times Y$ is completely normal ($\Tfive$), then $X$ is
+perfectly normal ($\Tsix$).
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}product\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}compact\_\allowbreak{}t1\_\allowbreak{}infinite\_\allowbreak{}perfectly\allowbreak{}Normal}.)}
+\end{theorem}
+
+\begin{proof}
+Because $Y$ is infinite, fix an injection $e : \N \hookrightarrow Y$. By
+compactness of $Y$, the sequence $(e(n))_{n \in \N}$ (formally, the pushforward
+of the cofinite filter along $e$) admits a cluster point $y_0 \in Y$. We claim
+that $y_0 \in \cl{S}$, where $S = e(\N) \setminus \{y_0\}$. Indeed, given any
+open neighbourhood $W$ of $y_0$ in $Y$, the cluster-point property ensures that
+$e(n) \in W$ for infinitely many $n \in \N$; because $e$ is injective, at most
+one index satisfies $e(n) = y_0$, so there exists $n \in \N$ with
+$e(n) \in W \cap S$. In particular, $S$ is nonempty and countable, so we may
+enumerate $S = \{y_n : n \in \N\}$ with $y_n \ne y_0$ for all $n \in \N$ and
+$y_0 \in \cl{\{y_n : n \in \N\}}$.
+
+Because $Y$ is nonempty, $X$ embeds homeomorphically into $X \times Y$ as the
+slice $X \times \{y_0\}$, so $X$ inherits complete normality (and in particular
+normality) from $X \times Y$. It remains to show that every closed subset
+$F \subseteq X$ is a $G_\delta$ set. Consider the two subsets
+\[
+  A = (X \setminus F) \times \{y_0\}, \qquad
+  B = F \times S
+\]
+of $X \times Y$. Since $Y$ is $\Tone$, the singleton $\{y_0\}$ is closed in
+$Y$, so $\cl{A} = \cl{X \setminus F} \times \{y_0\}$ is disjoint from $B$
+(as $y_0 \notin S$). Since $F$ is closed in $X$, we have
+$\cl{B} = F \times \cl{S}$, which is disjoint from $A$ (as
+$(X \setminus F) \cap F = \emptyset$). Thus $A$ and $B$ are separated sets in
+$X \times Y$.
+
+By complete normality of $X \times Y$, choose disjoint open subsets
+$U, V \subseteq X \times Y$ with $A \subseteq U$ and $B \subseteq V$. For each
+$n \in \N$, the horizontal slice
+\[
+  G_n = \{x \in X : (x, y_n) \in V\}
+\]
+is open in $X$ (being the preimage of $V$ under the continuous map
+$x \mapsto (x, y_n)$). We claim that
+\[
+  F = \bigcap_{n \in \N} G_n.
+\]
+If $x \in F$, then $(x, y_n) \in F \times S = B \subseteq V$ for every
+$n \in \N$, so $x \in \bigcap_{n \in \N} G_n$. Conversely, suppose for
+contradiction that $x \in \bigcap_{n \in \N} G_n$ while $x \notin F$. Then
+$(x, y_0) \in A \subseteq U$, so the vertical slice
+$U_x = \{z \in Y : (x, z) \in U\}$ is an open neighbourhood of $y_0$ in $Y$.
+Since $y_0 \in \cl{S}$, there exists $n \in \N$ with $y_n \in U_x$, i.e.\
+$(x, y_n) \in U$. Yet $x \in G_n$ gives $(x, y_n) \in V$, contradicting
+$U \cap V = \emptyset$. Hence $F = \bigcap_{n \in \N} G_n$ is a $G_\delta$ set
+in $X$, proving that $X$ is perfectly normal.
+\end{proof}
+
+\begin{remark}[Strength of the cluster-point formulation]
+\label{rem:katetov-cluster-strength}
+Eliminating the convergent-sequence hypothesis is essential in the compact
+Hausdorff classification: \cref{thm:katetov-cluster-point} rules out complete
+normality ($\Tfive$) for products $X \times Y$ even when \emph{neither} factor
+has a nontrivial convergent sequence---for example, products involving
+Fedorchuk's compactum $F_{\Diam}$ and its Alexandroff duplicates in
+\cref{ch:frontier} (since $F_{\Diam}$ is not perfectly normal, no product
+$F_{\Diam} \times Y$ with an infinite compact $\Tone$ factor $Y$ can be
+completely normal).
+\end{remark}
+
 \section{Linearly Ordered Compacta}
 \label{sec:linearly-orderable}
 
@@ -1545,6 +1624,176 @@ compact---contradicting $x \notin E$. Hence $E = X$, and compactness yields a
 finite clopen Eberlein cover of $X$, showing that $X$ is Eberlein compact.
 \end{proof}
 
+Beyond Rosenthal's and Alster's theorems, Eberlein compacta satisfy a sharp
+hereditary covering law proved by Yakovlev in 1980: every open subspace is
+covered by a $\sigma$-point-finite family of open sets with compact closures
+inside it, making every Eberlein compactum hereditarily $\sigma$-metacompact.
+
+\begin{theorem}[Yakovlev's open-subspace covering theorem~\cite{encyclopedia-general-topology,van-mill-reed-1990-open-problems}]
+\label{thm:yakovlev-open}
+Let $X$ be an Eberlein compact space and let $U \subseteq X$ be an open subset.
+Then there exists a sequence $(\mathcal{W}_m)_{m \in \N}$ of point-finite
+families of open subsets of $X$ such that $\cl{W} \subseteq U$ (and hence
+$\cl{W}$ is compact) for every $m \in \N$ and $W \in \mathcal{W}_m$, and
+\[
+  \bigcup_{m \in \N} \bigcup \mathcal{W}_m = U.
+\]
+\textup{(Formalised in Lean~4 as
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}eberlein\allowbreak{}Compact\_\allowbreak{}open\_\allowbreak{}sigma\allowbreak{}Point\allowbreak{}Finite\_\allowbreak{}compact\allowbreak{}Closure}.)}
+\end{theorem}
+
+\begin{proof}
+Fix a topological embedding $e : X \hookrightarrow c_0(\Gamma)$. For each
+$m \in \N$ and each finite set $q \subseteq \Gamma \times \Z$, define the open
+rational box $B(m, q)$ and closed rational cell $C(m, q)$ in $X$ by
+\begin{align*}
+  B(m, q) &= \biggl\{z \in X : \forall (\gamma, k) \in q,\;
+    \frac{1}{3(m+1)} < \card{e(z)(\gamma)} \text{ and }
+    \Bigl|e(z)(\gamma) - \frac{k}{4(m+1)}\Bigr| < \frac{2}{m+1}\biggr\}, \\
+  C(m, q) &= \biggl\{y \in X :
+    \Bigl(\forall (\gamma, k) \in q,\;
+      \Bigl|e(y)(\gamma) - \frac{k}{4(m+1)}\Bigr| \le \frac{1}{4(m+1)}\Bigr) \\
+    &\qquad\qquad\qquad \text{and }
+    \Bigl(\forall \gamma \in \Gamma,\;
+      (\forall k \in \Z,\; (\gamma, k) \notin q) \implies
+      \card{e(y)(\gamma)} \le \frac{1}{m+1}\Bigr)\biggr\}.
+\end{align*}
+Because $q$ is finite and each coordinate map $z \mapsto e(z)(\gamma)$ is
+continuous, $B(m, q)$ is open in $X$ and $C(m, q)$ is closed in $X$.
+
+\emph{Step 1: Point-finiteness of $\{B(m, q)\}_q$ for fixed $m \in \N$.}
+Fix $m \in \N$ and $z \in X$. Since $e(z) \in c_0(\Gamma)$, the coordinate set
+$S_z = \{\gamma \in \Gamma : \card{e(z)(\gamma)} \ge \frac{1}{3(m+1)}\}$ is
+finite. Whenever $z \in B(m, q)$ and $(\gamma, k) \in q$, we have
+$\gamma \in S_z$ and
+\[
+  \Bigl|e(z)(\gamma) - \frac{k}{4(m+1)}\Bigr| < \frac{2}{m+1}
+  \implies
+  4(m+1)\,e(z)(\gamma) - 8 < k < 4(m+1)\,e(z)(\gamma) + 8.
+\]
+Hence every pair $(\gamma, k) \in q$ lies in the finite set
+\[
+  P_z = \bigl\{(\gamma, k) \in S_z \times \Z :
+    \lfloor 4(m+1)\,e(z)(\gamma) - 8 \rfloor \le k \le
+    \lceil 4(m+1)\,e(z)(\gamma) + 8 \rceil\bigr\}.
+\]
+Thus $q \subseteq P_z$, leaving at most $2^{\card{P_z}} < \infty$ finite sets
+$q$ with $z \in B(m, q)$.
+
+\emph{Step 2: Separating cells inside $U \cap B(m, q)$.}
+For each $m \in \N$, let
+$I_m = \{q \in [\Gamma \times \Z]^{<\omega} : C(m, q) \subseteq U \text{ and }
+C(m, q) \subseteq B(m, q)\}$. For every $q \in I_m$, the closed set $C(m, q)$
+is contained in the open set $U \cap B(m, q)$; by normality of the compact
+Hausdorff space $X$ (\cref{prop:ambient-ch}(1)), choose an open set
+$W(m, q) \subseteq X$ with
+\[
+  C(m, q) \subseteq W(m, q) \subseteq \cl{W(m, q)} \subseteq U \cap B(m, q).
+\]
+Then $\cl{W(m, q)}$ is a closed (hence compact) subset of $U$. Because
+$W(m, q) \subseteq B(m, q)$, Step~1 guarantees that the family
+$\mathcal{W}_m = \{W(m, q) : q \in I_m\}$ is point-finite for every $m \in \N$.
+
+\emph{Step 3: Coverage of $U$.}
+Obviously $\bigcup_{m \in \N} \bigcup \mathcal{W}_m \subseteq U$. Conversely,
+let $x \in U$. Since $e : X \hookrightarrow c_0(\Gamma) \subseteq \R^\Gamma$ is
+a topological embedding, there exist a finite set $G \subseteq \Gamma$ and
+$\delta > 0$ such that every $y \in X$ satisfying
+$\card{e(y)(\gamma) - e(x)(\gamma)} < \delta$ for all $\gamma \in G$ belongs to
+$U$. Choose $m \in \N$ with $\frac{4}{m+1} < \delta$. Because
+$e(x) \in c_0(\Gamma)$, the set
+$F = \{\gamma \in \Gamma : \card{e(x)(\gamma)} \ge \frac{1}{m+1}\}$ is finite;
+define the finite set
+\[
+  q = \bigl\{\bigl(\gamma,\, k_\gamma\bigr) : \gamma \in F\bigr\},
+  \qquad k_\gamma = \bigl\lfloor 4(m+1)\,e(x)(\gamma) \bigr\rfloor \in \Z.
+\]
+For every $\gamma \in F$, the definition of the floor function yields
+\[
+  0 \le e(x)(\gamma) - \frac{k_\gamma}{4(m+1)} \le \frac{1}{4(m+1)},
+\]
+while every $\gamma \notin F$ satisfies $\card{e(x)(\gamma)} < \frac{1}{m+1}$;
+hence $x \in C(m, q)$.
+
+We verify that $q \in I_m$. Let $y \in C(m, q)$. First, to check $y \in U$,
+take any $\gamma \in G$:
+\begin{itemize}
+  \item if $\gamma \in F$, then $(\gamma, k_\gamma) \in q$, so the triangle
+    inequality gives
+    \[
+      \card{e(y)(\gamma) - e(x)(\gamma)}
+      \le \Bigl|e(y)(\gamma) - \frac{k_\gamma}{4(m+1)}\Bigr|
+        + \Bigl|e(x)(\gamma) - \frac{k_\gamma}{4(m+1)}\Bigr|
+      \le \frac{1}{4(m+1)} + \frac{1}{4(m+1)}
+      < \frac{4}{m+1} < \delta;
+    \]
+  \item if $\gamma \notin F$, then $(\gamma, k) \notin q$ for all $k \in \Z$,
+    so $\card{e(y)(\gamma)} \le \frac{1}{m+1}$ and
+    $\card{e(x)(\gamma)} \le \frac{1}{m+1}$, giving
+    \[
+      \card{e(y)(\gamma) - e(x)(\gamma)}
+      \le \card{e(y)(\gamma)} + \card{e(x)(\gamma)}
+      \le \frac{2}{m+1} < \frac{4}{m+1} < \delta.
+    \]
+\end{itemize}
+Hence $y \in U$, proving $C(m, q) \subseteq U$. Second, to check
+$y \in B(m, q)$, take any $(\gamma, k_\gamma) \in q$. As computed above,
+$\card{e(x)(\gamma) - e(y)(\gamma)} \le \frac{1}{2(m+1)}$ while
+$\card{e(x)(\gamma)} \ge \frac{1}{m+1}$, so
+\[
+  \card{e(y)(\gamma)} \ge \card{e(x)(\gamma)} - \card{e(x)(\gamma) - e(y)(\gamma)}
+  \ge \frac{1}{2(m+1)} > \frac{1}{3(m+1)},
+\]
+and $\card{e(y)(\gamma) - \frac{k_\gamma}{4(m+1)}} \le \frac{1}{4(m+1)} <
+\frac{2}{m+1}$. Thus $C(m, q) \subseteq B(m, q)$, so $q \in I_m$ and
+$x \in C(m, q) \subseteq W(m, q) \in \mathcal{W}_m$.
+\end{proof}
+
+\begin{corollary}[Yakovlev's theorem (1980): Eberlein compacta are hereditarily $\sigma$-metacompact]
+\label{cor:yakovlev-sigma-metacompact}
+Every Eberlein compact space $X$ is hereditarily $\sigma$-metacompact: for
+every family $\{U_i : i \in I\}$ of open subsets of $X$, there exists a
+sequence $(\mathcal{V}_m)_{m \in \N}$ of point-finite families of open subsets
+of $X$ such that every $V \in \mathcal{V}_m$ is contained in some $U_i$ and
+$\bigcup_{m \in \N} \bigcup \mathcal{V}_m = \bigcup_{i \in I} U_i$.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}eberlein\allowbreak{}Compact\_\allowbreak{}hereditarily\allowbreak{}Sigma\allowbreak{}Metacompact}.)}
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:yakovlev-open} to the open set $U = \bigcup_{i \in I} U_i$ to
+obtain point-finite open families $\mathcal{W}_m = \{W_{m,j} : j \in \iota_m\}$
+with $\cl{W_{m,j}}$ compact, $\cl{W_{m,j}} \subseteq U$, and
+$\bigcup_{m,j} W_{m,j} = U$. By compactness of $\cl{W_{m,j}}$, choose for each
+$(m, j)$ a finite subset $F_{m,j} \subseteq I$ such that
+$\cl{W_{m,j}} \subseteq \bigcup_{i \in F_{m,j}} U_i$. Define
+\[
+  \mathcal{V}_m = \{W_{m,j} \cap U_i : j \in \iota_m,\; i \in F_{m,j}\}.
+\]
+Each $W_{m,j} \cap U_i$ is open and contained in $U_i$, and every point
+$x \in U$ belongs to some $W_{m,j}$ and therefore to some $W_{m,j} \cap U_i$
+with $i \in F_{m,j}$. Finally, for fixed $m \in \N$ and $x \in X$, the set of
+indices $j \in \iota_m$ with $x \in W_{m,j}$ is finite, and each such $j$
+contributes only finitely many indices $i \in F_{m,j}$, so $\mathcal{V}_m$ is
+point-finite.
+\end{proof}
+
+\begin{remark}[Why the eleven remaining Eberlein candidates have no $\ZFC$ witness]
+\label{rem:yakovlev-eb-11}
+By \cref{thm:yakovlev-open,cor:yakovlev-sigma-metacompact}, every open subspace
+of an Eberlein compactum is locally compact and $\sigma$-metacompact (hence
+meta-Lindel\"of). In the literature (external to our Lean~4 core), Gruenhage
+and Koszmider~(1996) proved under $\mathsf{MA}(\aleph_1)$ that every normal,
+locally compact, meta-Lindel\"of space is
+paracompact~\cite{encyclopedia-general-topology,pearl-2007-open-problems-ii}
+(compare Watson~1982 and Balogh~1989 under $V = L$ for normal locally compact
+metacompact and submetacompact spaces). Consequently, every completely normal
+($\Tfive$) Eberlein compactum is hereditarily paracompact under
+$\mathsf{MA}(\aleph_1)$. In Version~0.3.0, $30$ of the $41$ Eberlein candidates
+are realised in $\ZFC$, and all $11$ remaining Eberlein candidates lie inside
+$\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$---so none of them can admit
+a $\ZFC$ witness.
+\end{remark}
+
 For scattered spaces, the countable chain condition directly forces
 separability (and in combination with \cref{thm:rosenthal-eberlein-ccc} and
 \cref{thm:alster-corson-scattered}, every scattered $\mathrm{ccc}$ Corson
@@ -1650,3 +1899,243 @@ every infinite dyadic compactum has a nontrivial convergent sequence
 (hence countably tight), and every linearly orderable space is completely
 normal, ruling out $\mathrm{Dy}$, $\mathrm{Cor}$, and $\mathrm{LO}$ as well.
 \end{proof}
+
+While non-$\mathrm{ccc}$ compact Hausdorff $F$-spaces need not be extremally
+disconnected (the Stone--\v{C}ech remainder $\N^*$ is a zero-dimensional
+$F$-space that is not extremally disconnected, and $\beta[0, \infty) \setminus
+[0, \infty)$ is even connected), imposing the countable chain condition forces
+an unconditional $\ZFC$ collapse all the way to extremal disconnectedness---not
+only for compact Hausdorff spaces, but for arbitrary completely regular
+$F$-spaces.
+
+\begin{theorem}[Completely regular $\mathrm{ccc}$ $F$-spaces are extremally disconnected~\cite{gillman-jerison,engelking}]
+\label{thm:f-ccc-ed}
+Every completely regular $F$-space $X$ satisfying the countable chain condition
+is extremally disconnected. In particular, every compact Hausdorff $F$-space
+satisfying $\mathrm{ccc}$ is extremally disconnected.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}completely\allowbreak{}Regular\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}ccc\_\allowbreak{}extremally\allowbreak{}Disconnected} and \texttt{compact\_\allowbreak{}t2\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}ccc\_\allowbreak{}extremally\allowbreak{}Disconnected}.)}
+\end{theorem}
+
+\begin{proof}
+We first establish a general density lemma for completely regular $\mathrm{ccc}$
+spaces: for every open set $W \subseteq X$, there exists a continuous function
+$F : X \to \R$ whose cozero set $C_F = \{x \in X : F(x) \ne 0\}$ satisfies
+$C_F \subseteq W \subseteq \cl{C_F}$.
+
+Consider the collection $\mathcal{G}$ of all families $\mathcal{F}$ of pairwise
+disjoint nonempty cozero subsets of $W$, ordered by inclusion. The union of
+any $\subseteq$-chain in $\mathcal{G}$ clearly belongs to $\mathcal{G}$, so
+Zorn's lemma yields a maximal family $\mathcal{F} \in \mathcal{G}$. Because
+every cozero set is open, the countable chain condition forces $\mathcal{F}$ to
+be countable. We claim that $W_0 = \bigcup \mathcal{F}$ is itself a cozero set.
+If $\mathcal{F} = \emptyset$, the constant zero function $F \equiv 0$ witnesses
+this. Otherwise, enumerate $\mathcal{F} = \{C_n : n \in \N\}$ (allowing
+repetitions if $\mathcal{F}$ is finite) and pick continuous functions
+$f_n : X \to \R$ with $C_n = \{x \in X : f_n(x) \ne 0\}$. Define
+\[
+  F(x) = \sum_{n=0}^\infty 2^{-n}\,\min\bigl(\card{f_n(x)},\, 1\bigr).
+\]
+Each summand is continuous, nonnegative, and bounded uniformly on $X$ by
+$2^{-n}$, so $F : X \to \R$ is continuous by the Weierstrass $M$-test. For
+every $x \in X$, nonnegativity of the terms implies $F(x) \ne 0$ if and only if
+some $n$ satisfies $f_n(x) \ne 0$, i.e.\ $x \in \bigcup_{n \in \N} C_n = W_0$.
+Thus $W_0 = \{x \in X : F(x) \ne 0\}$ is a cozero set contained in $W$.
+
+To verify $W \subseteq \cl{W_0}$, suppose toward a contradiction that there
+exists $x \in W \setminus \cl{W_0}$. Then $O = W \setminus \cl{W_0}$ is an open
+neighbourhood of $x$. By complete regularity of $X$, pick a continuous function
+$g : X \to \I$ with $g(x) = 0$ and $g \equiv 1$ on $X \setminus O$, and set
+$h(y) = 1 - g(y)$. Its cozero set $C = \{y \in X : h(y) \ne 0\}$ contains $x$
+(hence is nonempty), satisfies $C \subseteq O \subseteq W$, and avoids
+$\cl{W_0}$ (so $C$ is disjoint from every $D \in \mathcal{F}$, and
+$C \notin \mathcal{F}$). Then $\mathcal{F} \cup \{C\} \in \mathcal{G}$,
+contradicting the maximality of $\mathcal{F}$. This proves the lemma.
+
+Now assume that $X$ is also an $F$-space, and let $U \subseteq X$ be open. Set
+$V = X \setminus \cl{U}$, which is also open. Applying the lemma to $U$ and $V$
+yields cozero sets $C_U \subseteq U$ and $C_V \subseteq V$ with
+$U \subseteq \cl{C_U}$ and $V \subseteq \cl{C_V}$, whence $\cl{C_U} = \cl{U}$
+and $\cl{C_V} = \cl{V}$. Because $U \cap V = \emptyset$, the cozero sets $C_U$
+and $C_V$ are disjoint; the $F$-space property therefore forces
+$\cl{U} \cap \cl{V} = \cl{C_U} \cap \cl{C_V} = \emptyset$. On the other hand,
+$X \setminus \cl{U} = V \subseteq \cl{V}$, so $\cl{U} = X \setminus \cl{V}$,
+which is open. Thus $X$ is extremally disconnected.
+\end{proof}
+
+\begin{corollary}[Zero-dimensionality and separability corollaries for $F$-spaces]
+\label{cor:f-ccc-corollaries}
+Let $X$ be a completely regular (in particular, compact Hausdorff) $F$-space.
+\begin{enumerate}
+  \item If $X$ satisfies $\mathrm{ccc}$, then $X$ is zero-dimensional.
+    \textup{(Lean~4: \texttt{completely\allowbreak{}Regular\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}ccc\_\allowbreak{}zero\allowbreak{}Dimensional}.)}
+  \item If $X$ is separable, then $X$ is extremally disconnected.
+    \textup{(Lean~4: \texttt{completely\allowbreak{}Regular\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}separable\_\allowbreak{}extremally\allowbreak{}Disconnected}.)}
+\end{enumerate}
+Under $\mathrm{Cmp} \land \Ttwo$, \cref{thm:f-ccc-ed} eliminates all nine
+candidate combinations in $F \land \mathrm{ccc} \land \neg\mathrm{ED}$ via
+complete regularity, cutting the global candidate cover to $610$ and closing
+the entire $F$-space layer to $13/13$ ($100\%$).
+\end{corollary}
+
+\begin{proof}
+For~(1), every completely regular space is regular (hence semiregular), and
+every semiregular extremally disconnected space has a basis of clopen sets
+(the closures of open sets are clopen). Item~(2) follows immediately from
+\cref{thm:f-ccc-ed} because every separable space satisfies $\mathrm{ccc}$.
+\end{proof}
+
+We close this chapter with Parovi\v{c}enko's celebrated 1963 universality
+theorem for the Stone--\v{C}ech remainder $\N^* = \beta\N \setminus \N$. Unlike
+Parovi\v{c}enko's topological characterisation of $\N^*$ up to homeomorphism
+(which requires $\CH$), the continuous-image surjection theorem for weight at
+most $\aleph_1$ holds unconditionally in $\ZFC$, and relies directly on the
+$F$-space structure of $\N^*$.
+
+\begin{theorem}[Parovi\v{c}enko's 1963 $\ZFC$ $\N^*$-surjection theorem~\cite{parovicenko-1963,hart-van-mill-2025}]
+\label{thm:parovicenko-zfc}
+In $\ZFC$, every nonempty compact Hausdorff zero-dimensional space $K$ of
+weight at most $\aleph_1$ is a continuous image of the Stone--\v{C}ech
+remainder $\N^* = \beta\N \setminus \N$: there exists a continuous surjection
+$f : \N^* \twoheadrightarrow K$.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}parovicenko\_\allowbreak{}zfc\_\allowbreak{}surjection\_\allowbreak{}of\_\allowbreak{}zero\allowbreak{}Dimensional\_\allowbreak{}weight\_\allowbreak{}le\_\allowbreak{}aleph\_\allowbreak{}one}.)}
+\end{theorem}
+
+\begin{proof}
+We use two $\ZFC$ properties of the compact Hausdorff zero-dimensional space
+$\N^*$ (verified in Lean~4 in \texttt{Remainder\allowbreak{}Parovicenko.lean}):
+\begin{enumerate}
+  \item[(a)] \emph{Countable clopen separation:} whenever $(A_n)_{n \in \N}$
+    and $(B_n)_{n \in \N}$ are sequences of clopen subsets of $\N^*$ with
+    $(\bigcup_{n \in \N} A_n) \cap (\bigcup_{n \in \N} B_n) = \emptyset$, there
+    exists a clopen set $C \subseteq \N^*$ such that
+    $\bigcup_{n \in \N} A_n \subseteq C$ and
+    $\bigcup_{n \in \N} B_n \subseteq \N^* \setminus C$. (In a compact
+    zero-dimensional space, this is equivalent to the $F$-space condition:
+    disjoint open $F_\sigma$ sets have disjoint compact closures, which are
+    separated by a clopen set.)
+  \item[(b)] \emph{Infinite $G_\delta$-interior:} every nonempty $G_\delta$
+    subset $G \subseteq \N^*$ has infinite interior $\Int(G)$. (Every decreasing
+    sequence of clopen sets $\widehat{S_n} \cap \N^*$ has an infinite
+    pseudo-intersection $S \subseteq \N$ giving a nonempty clopen subset
+    $\widehat{S} \cap \N^* \subseteq G$, and $\N^*$ has no isolated points.)
+\end{enumerate}
+
+For any relation $R \subseteq \mathrm{Clopen}(K) \times \mathrm{Clopen}(\N^*)$
+and any finite signed subset $s \subseteq R \times \{0, 1\}$, define the
+corresponding clopen cells
+\[
+  C_K(s) = \bigcap_{((U, V), 1) \in s} U \;\cap\;
+           \bigcap_{((U, V), 0) \in s} (K \setminus U), \qquad
+  C_{\N^*}(s) = \bigcap_{((U, V), 1) \in s} V \;\cap\;
+                \bigcap_{((U, V), 0) \in s} (\N^* \setminus V).
+\]
+Call $R$ a \emph{pattern correspondence} if $C_K(s) \ne \emptyset \iff
+C_{\N^*}(s) \ne \emptyset$ for every finite $s \subseteq R \times \{0, 1\}$.
+
+\emph{Step 1: One-sided countable extension.}
+Suppose $R$ is a countable pattern correspondence and $U \in \mathrm{Clopen}(K)$
+is prescribed. We construct $V \in \mathrm{Clopen}(\N^*)$ such that
+$R \cup \{(U, V)\}$ is again a pattern correspondence.
+
+For each signature $t : R \to \{0, 1\}$, let
+$F_{\N^*}(t) = \bigcap_{r = (A, B) \in R} B^{t(r)}$, where $B^1 = B$ and
+$B^0 = \N^* \setminus B$. Because $R$ is countable, $F_{\N^*}(t)$ is a
+$G_\delta$ subset of $\N^*$. Whenever $F_{\N^*}(t)$ is nonempty, property~(b)
+gives that $\Int(F_{\N^*}(t))$ is infinite, so Hausdorffness and
+zero-dimensionality of $\N^*$ yield two disjoint nonempty clopen subsets
+$D_t, E_t \subseteq F_{\N^*}(t)$; when $F_{\N^*}(t) = \emptyset$, put
+$D_t = E_t = \emptyset$. Because distinct signatures $t \ne u$ define disjoint
+fibres $F_{\N^*}(t) \cap F_{\N^*}(u) = \emptyset$, we have
+$D_t \cap E_u = \emptyset$ for \emph{all} $t, u : R \to \{0, 1\}$.
+
+Let $\mathcal{S} = [R \times \{0, 1\}]^{<\omega}$ be the countable collection
+of finite signed patterns over $R$. For each $x \in K$, write
+$\sigma(x) : R \to \{0, 1\}$ for its indicator signature
+$\sigma(x)(A, B) = \mathbf{1}_{x \in A}$; since $R$ is a pattern
+correspondence, the family $\{B^{\sigma(x)(A, B)} : (A, B) \in R\}$ has the
+finite intersection property in the compact space $\N^*$, so
+$F_{\N^*}(\sigma(x))$ is nonempty and therefore $D_{\sigma(x)}$ and
+$E_{\sigma(x)}$ are both nonempty. For each $s \in \mathcal{S}$, abbreviate
+$\mathrm{pos}(s) \iff C_K(s) \cap U \ne \emptyset$ and
+$\mathrm{neg}(s) \iff C_K(s) \setminus U \ne \emptyset$, and define four clopen
+subsets of $\N^*$:
+\begin{itemize}
+  \item $L_w(s) = D_{\sigma(x)}$ for a chosen $x \in C_K(s) \cap U$ if
+    $\mathrm{pos}(s)$ holds, and $\emptyset$ otherwise;
+  \item $R_w(s) = E_{\sigma(x')}$ for a chosen $x' \in C_K(s) \setminus U$ if
+    $\mathrm{neg}(s)$ holds, and $\emptyset$ otherwise;
+  \item $L_f(s) = C_{\N^*}(s)$ if $\neg\mathrm{neg}(s)$ (meaning
+    $C_K(s) \subseteq U$), and $\emptyset$ otherwise;
+  \item $R_f(s) = C_{\N^*}(s)$ if $\neg\mathrm{pos}(s)$ (meaning
+    $C_K(s) \cap U = \emptyset$), and $\emptyset$ otherwise.
+\end{itemize}
+Set $\mathcal{L} = \bigcup_{s \in \mathcal{S}} (L_w(s) \cup L_f(s))$ and
+$\mathcal{R} = \bigcup_{s \in \mathcal{S}} (R_w(s) \cup R_f(s))$. Both
+$\mathcal{L}$ and $\mathcal{R}$ are countable unions of clopen subsets of
+$\N^*$. We check that $\mathcal{L} \cap \mathcal{R} = \emptyset$ across all
+four cross-terms for arbitrary $s, t \in \mathcal{S}$:
+\begin{itemize}
+  \item $L_w(s) \cap R_w(t) = \emptyset$, since $D_u \cap E_v = \emptyset$ for
+    all signatures $u, v$;
+  \item $L_f(s) \cap R_f(t) = \emptyset$: if $y \in C_{\N^*}(s) \cap
+    C_{\N^*}(t) = C_{\N^*}(s \cup t)$ with $\neg\mathrm{neg}(s)$ and
+    $\neg\mathrm{pos}(t)$, the pattern correspondence $R$ provides
+    $x \in C_K(s \cup t) = C_K(s) \cap C_K(t)$, impossible since
+    $C_K(s) \subseteq U$ and $C_K(t) \subseteq K \setminus U$;
+  \item $L_f(s) \cap R_w(t) = \emptyset$: if $y \in C_{\N^*}(s) \cap
+    E_{\sigma(x')}$ with $x' \in C_K(t) \setminus U$, then
+    $y \in F_{\N^*}(\sigma(x'))$ implies that $y$ and $x'$ have the same
+    signature on $R$, so $y \in C_{\N^*}(s)$ forces $x' \in C_K(s) \setminus U$,
+    contradicting $\neg\mathrm{neg}(s)$;
+  \item symmetrically, $L_w(s) \cap R_f(t) = \emptyset$.
+\end{itemize}
+Applying property~(a) (countable clopen separation) yields a clopen set
+$V \subseteq \N^*$ with $\mathcal{L} \subseteq V$ and
+$\mathcal{R} \subseteq \N^* \setminus V$. For every $s \in \mathcal{S}$: if
+$C_K(s) \cap U \ne \emptyset$, then $\emptyset \ne L_w(s) \subseteq
+C_{\N^*}(s) \cap V$; conversely, if $C_K(s) \cap U = \emptyset$, then
+$C_{\N^*}(s) = R_f(s) \subseteq \N^* \setminus V$, so $C_{\N^*}(s) \cap V =
+\emptyset$. Symmetrically, $C_K(s) \setminus U \ne \emptyset \iff
+C_{\N^*}(s) \setminus V \ne \emptyset$. Hence $R \cup \{(U, V)\}$ is a pattern
+correspondence.
+
+\emph{Step 2: One-sided $\omega_1$-recursion and Stone-dual surjection.}
+Because $K$ is compact with a basis $\mathcal{B}$ of cardinality at most
+$\aleph_1$, every clopen subset of $K$ is a finite union of members of
+$\mathcal{B}$, so $\card{\mathrm{Clopen}(K)} \le \card{[\mathcal{B}]^{<\omega}}
+\le \aleph_1$. Choose a surjection $\alpha \mapsto U_\alpha$ from $\omega_1$
+onto $\mathrm{Clopen}(K)$. Starting from the empty correspondence (valid since
+both $K$ and $\N^*$ are nonempty), define an increasing chain
+$(R_\alpha)_{\alpha < \omega_1}$ of countable pattern correspondences by
+transfinite recursion: at stage $\alpha < \omega_1$, the union
+$\bigcup_{\beta < \alpha} R_\beta$ is a countable directed union of pattern
+correspondences (hence itself a countable pattern correspondence), and Step~1
+extends it to a countable pattern correspondence $R_\alpha$ containing a pair
+$(U_\alpha, V_\alpha)$ for some $V_\alpha \in \mathrm{Clopen}(\N^*)$.
+
+Put $R = \bigcup_{\alpha < \omega_1} R_\alpha$; then $R$ is a pattern
+correspondence whose first projection covers all of $\mathrm{Clopen}(K)$. For
+each $p \in \N^*$, the collection
+\[
+  \mathcal{F}_p = \{U : (U, V) \in R,\; p \in V\} \cup
+                  \{K \setminus U : (U, V) \in R,\; p \notin V\}
+\]
+of closed subsets of $K$ has the finite intersection property (every finite
+intersection on the $\N^*$ side contains $p$, so its counterpart in $K$ is
+nonempty by $R$). Compactness of $K$ yields a point $f(p) \in \bigcap
+\mathcal{F}_p$, which is unique because $K$ is Hausdorff and zero-dimensional
+(so $\mathrm{Clopen}(K)$ separates points). For every $(U, V) \in R$, we have
+$f(p) \in U \iff p \in V$, i.e.\ $f^{-1}(U) = V$ is clopen in $\N^*$; because
+$\mathrm{Clopen}(K)$ is a basis for $K$, $f : \N^* \to K$ is continuous.
+Finally, for every $x \in K$, the symmetric family
+$\{V : (U, V) \in R,\; x \in U\} \cup \{\N^* \setminus V : (U, V) \in R,\;
+x \notin U\}$ has the finite intersection property in $\N^*$, so compactness of
+$\N^*$ produces a point $p \in \N^*$ satisfying $p \in V \iff x \in U$ for all
+$(U, V) \in R$. Then $x \in \bigcap \mathcal{F}_p = \{f(p)\}$, proving
+$f(p) = x$ and hence surjectivity of $f$.
+\end{proof}
+
+In \cref{ch:frontier}, \cref{thm:parovicenko-zfc} powers the $\beta\N$-quotient
+compactifications $\N \cup K_T$ and $\N \cup S$ of weight-$\aleph_1$ Suslin
+compacta, yielding separable perfectly normal non-hereditarily-separable
+compacta under $\ST$.
