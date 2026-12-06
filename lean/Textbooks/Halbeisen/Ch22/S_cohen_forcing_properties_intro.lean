@@ -32,12 +32,14 @@ open Set
 
 /-- Halbeisen 22.S.cohen_forcing_properties_intro. Cohen forcing, the poset of finite sequences of natural
 numbers, is countable. -/
-theorem cohen_forcing_countable : Countable CohenSeqForcing := by
-  sorry
+theorem cohen_forcing_countable : Countable CohenSeqForcing :=
+  inferInstance
 
 /-- Halbeisen 22.S.cohen_forcing_properties_intro. Cohen forcing satisfies the countable chain condition: every
 antichain of the poset is countable. -/
 theorem cohen_forcing_ccc : CCC CohenSeqForcing := by
-  sorry
+  -- Countability of the poset makes every antichain, being a set of conditions, countable.
+  intro A _
+  exact Set.to_countable A
 
 end Halbeisen

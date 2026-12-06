@@ -33,10 +33,30 @@ def eventuallyConstantFns : Set (ℕ → ℕ) :=
 /-- Halbeisen 22.S.c0_dense_infinite. The set `C_0` of eventually constant functions is dense in the Baire
 space `ω^ω`, meaning that it meets every nonempty open subset of `ω^ω`. -/
 theorem eventuallyConstantFns_isDense : IsDenseSet eventuallyConstantFns := by
-  sorry
+  rw [isDenseSet_iff, dense_iff_inter_open]
+  rintro U hU ⟨x, hx⟩
+  obtain ⟨I, u, hu, hsub⟩ := isOpen_pi_iff.mp hU x hx
+  -- Cut `x` off after a bound `n` on the finite set of coordinates `I`, and continue with zeros.
+  set n : ℕ := I.sup id + 1 with hn
+  have hlt : ∀ i ∈ I, i < n := fun i hi => Nat.lt_succ_of_le (Finset.le_sup (f := id) hi)
+  refine ⟨fun i => if i < n then x i else 0, ?_, ?_⟩
+  · apply hsub
+    intro i hi
+    have hi' : (if i < n then x i else 0) = x i := by simp [hlt i hi]
+    show (if i < n then x i else 0) ∈ u i
+    rw [hi']
+    exact (hu i hi).2
+  · refine ⟨n, fun i j hi hj => ?_⟩
+    simp [not_lt.mpr hi, not_lt.mpr hj]
 
 /-- Halbeisen 22.S.c0_dense_infinite. Every dense subset of the Baire space `ω^ω` is infinite. -/
 theorem infinite_of_isDense {A : Set (ℕ → ℕ)} (hA : IsDenseSet A) : A.Infinite := by
-  sorry
+  rw [isDenseSet_iff] at hA
+  intro hfin
+  -- A finite subset of a T1 space is closed, so being dense it is the whole space, which is infinite.
+  have hcl : IsClosed A := hfin.isClosed
+  have hAu : A = Set.univ := by
+    rw [← hcl.closure_eq, hA.closure_eq]
+  exact Set.infinite_univ (hAu ▸ hfin)
 
 end Halbeisen

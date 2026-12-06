@@ -31,6 +31,15 @@ open Set
 `𝒪(D)` is an open dense subset of the Baire space. -/
 theorem assocOpen_isBaireOpen_and_isDenseSet (D : Set CohenSeqForcing) (hD : IsCofinal D) :
     IsBaireOpen (assocOpen D) ∧ IsDenseSet (assocOpen D) := by
-  sorry
+  refine ⟨isBaireOpen_assocOpen D, ?_⟩
+  rw [isBaireDense_iff]
+  rintro U ⟨𝒮, rfl⟩ ⟨f, hf⟩
+  obtain ⟨s, hs, -⟩ := Set.mem_iUnion₂.1 hf
+  obtain ⟨t, ht, hst⟩ := hD (CohenSeqForcing.ofList s)
+  have hst' : s <+: t.toList := hst
+  have hgt : (fun i => t.toList.getD i 0) ∈ baireBasicOpen t.toList :=
+    (mem_baireBasicOpen_iff _ _).2 (fun i _ => rfl)
+  exact ⟨fun i => t.toList.getD i 0, Set.mem_iUnion₂.2 ⟨t, ht, hgt⟩,
+    Set.mem_iUnion₂.2 ⟨s, hs, baireBasicOpen_subset_of_prefix hst' hgt⟩⟩
 
 end Halbeisen

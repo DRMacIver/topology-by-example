@@ -16,7 +16,8 @@ meagre subset of `ω^ω` is dense. Both use the Chapter 22 glossary: the book's 
 (`IsBaireOpen`, `IsBaireMeagre`) and density at `ℕ → ℕ` (`IsDenseSet`, Chapter 10). No hypothesis is
 added. An empty family has the whole space as its intersection, which is dense, so no degenerate case
 needs a side condition. The Mathlib counterpart of the first claim is `dense_iInter_of_isOpen`, which is
-stated for arbitrary topological spaces. Both claims are stated here without proof.
+stated for arbitrary topological spaces; the proof below transfers the book's notions to Mathlib's and
+applies it. The second claim is proved from Mathlib's residual sets, which are dense in a Baire space.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -33,12 +34,15 @@ intersection is dense in the Baire space. -/
 theorem isDenseSet_iInter_of_isBaireOpen_of_isDenseSet {ι : Type u} [Countable ι]
     (D : ι → Set (ℕ → ℕ)) (hopen : ∀ i, IsBaireOpen (D i)) (hdense : ∀ i, IsDenseSet (D i)) :
     IsDenseSet (⋂ i, D i) := by
-  sorry
+  have hopen' : ∀ i, IsOpen (D i) := fun i => (isBaireOpen_iff_isOpen _).1 (hopen i)
+  have hdense' : ∀ i, Dense (D i) := fun i => (isDenseSet_iff _).1 (hdense i)
+  exact (isDenseSet_iff _).2 (dense_iInter_of_isOpen hopen' hdense')
 
 /-- Halbeisen 22.3 (the consequence stated with the theorem). The complement of a meagre subset of the
 Baire space is dense in the Baire space. -/
 theorem isDenseSet_compl_of_isBaireMeagre {A : Set (ℕ → ℕ)} (hA : IsBaireMeagre A) :
     IsDenseSet Aᶜ := by
-  sorry
+  have hm : IsMeagre A := (isMeagreSet_iff A).1 ((isBaireMeagre_iff_isMeagreSet A).1 hA)
+  exact (isDenseSet_iff _).2 (dense_of_mem_residual hm)
 
 end Halbeisen

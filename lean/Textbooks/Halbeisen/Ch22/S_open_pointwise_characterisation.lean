@@ -28,6 +28,21 @@ open Set
 point of it lies in some basic open set contained in it. -/
 theorem isBaireOpen_iff_forall_exists_baireBasicOpen (A : Set (ℕ → ℕ)) :
     IsBaireOpen A ↔ ∀ x ∈ A, ∃ s : List ℕ, x ∈ baireBasicOpen s ∧ baireBasicOpen s ⊆ A := by
-  sorry
+  constructor
+  · rintro ⟨𝒮, rfl⟩ x hx
+    obtain ⟨s, hs, hxs⟩ := Set.mem_iUnion₂.1 hx
+    refine ⟨s, hxs, ?_⟩
+    intro g hg
+    exact Set.mem_iUnion₂.2 ⟨s, hs, hg⟩
+  · intro h
+    refine ⟨{s | baireBasicOpen s ⊆ A}, ?_⟩
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨s, hxs, hsA⟩ := h x hx
+      exact Set.mem_iUnion₂.2 ⟨s, hsA, hxs⟩
+    · intro hx
+      obtain ⟨s, hsA, hxs⟩ := Set.mem_iUnion₂.1 hx
+      exact hsA hxs
 
 end Halbeisen

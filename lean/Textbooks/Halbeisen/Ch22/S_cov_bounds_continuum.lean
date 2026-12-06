@@ -26,11 +26,30 @@ namespace Halbeisen
 
 /-- Halbeisen 22.S.cov_bounds_continuum. The covering number of the meagre sets is at least `ω₁`. -/
 theorem aleph_one_le_covMeagre : Cardinal.aleph 1 ≤ covMeagre := by
-  sorry
+  obtain ⟨C₀, hC₀, hU₀⟩ := covMeagre_exists_witness
+  unfold covMeagre
+  refine le_csInf ⟨_, C₀, hC₀, hU₀, rfl⟩ ?_
+  rintro κ ⟨C, hC, hU, rfl⟩
+  by_contra h
+  rw [not_le, Cardinal.lt_aleph_one_iff] at h
+  have hcount : C.Countable := Cardinal.mk_le_aleph0_iff.1 h
+  have hmeagre : IsMeagre (⋃₀ C) := by
+    rw [Set.sUnion_eq_biUnion]
+    exact isMeagre_biUnion hcount fun c hc => hC c hc
+  rw [hU] at hmeagre
+  exact not_isMeagre_of_isOpen isOpen_univ Set.univ_nonempty hmeagre
 
 /-- Halbeisen 22.S.cov_bounds_continuum. The covering number of the meagre sets is at most the
 continuum. -/
 theorem covMeagre_le_continuum : covMeagre ≤ Cardinal.continuum := by
-  sorry
+  have hcard : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum := by
+    have hpow : Cardinal.mk (ℕ → ℕ) = Cardinal.mk ℕ ^ Cardinal.mk ℕ := (Cardinal.power_def ℕ ℕ).symm
+    rw [hpow, Cardinal.mk_nat, Cardinal.aleph0_power_aleph0]
+  refine (covMeagre_le_of_witness (C := Set.range fun f : ℕ → ℕ => ({f} : Set (ℕ → ℕ)))
+    ?_ ?_).trans ?_
+  · rintro _ ⟨f, rfl⟩
+    exact isMeagre_singleton_baire f
+  · exact Set.eq_univ_of_forall fun f => ⟨{f}, ⟨f, rfl⟩, rfl⟩
+  · exact Cardinal.mk_range_le.trans hcard.le
 
 end Halbeisen

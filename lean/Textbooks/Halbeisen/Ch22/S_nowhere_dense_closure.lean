@@ -15,8 +15,9 @@ bridged to Mathlib's `IsClosed`), with Mathlib's `closure` for the topological c
 The first statement is the closure claim, and the second is the existence claim, stated for the closure as its
 witness. Mathlib's `IsNowhereDense.closure` is the counterpart of the closure claim.
 
-The item has no proof in the book ("omitted as obvious"), so there is no separate proof obligation beyond the
-statements themselves.
+The item gives no argument, so both statements are proved here directly from Mathlib's fact that the closure of a
+nowhere dense set is nowhere dense, transported along the glossary's bridge `isNowhereDenseSet_iff`. The closure is
+closed, and it contains the original set, which gives the second statement.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -30,12 +31,14 @@ open Set
 dense. -/
 theorem isNowhereDenseSet_closure (A : Set (ℕ → ℕ)) (hA : IsNowhereDenseSet A) :
     IsNowhereDenseSet (closure A) := by
-  sorry
+  rw [isNowhereDenseSet_iff] at hA ⊢
+  exact hA.closure
 
 /-- Halbeisen 22.S.nowhere_dense_closure. Every nowhere dense subset of the Baire space is contained in a closed
 nowhere dense subset of the Baire space. -/
 theorem exists_closed_nowhere_dense_superset (A : Set (ℕ → ℕ)) (hA : IsNowhereDenseSet A) :
     ∃ C : Set (ℕ → ℕ), IsBaireClosed C ∧ IsNowhereDenseSet C ∧ A ⊆ C := by
-  sorry
+  refine ⟨closure A, (isBaireClosed_iff_isClosed _).2 isClosed_closure,
+    isNowhereDenseSet_closure A hA, subset_closure⟩
 
 end Halbeisen
