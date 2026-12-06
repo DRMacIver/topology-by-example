@@ -48,7 +48,9 @@ def check_monograph_versions(base_ref: str, *, root: Path = ROOT) -> list[str]:
         mdir = yml.parent
         rel_dir = mdir.relative_to(root).as_posix()
         prefix = rel_dir + "/"
-        touched = [f for f in changed_files if f.startswith(prefix)]
+        # Pure generator-script refactors that leave all generated .tex/.bib outputs unchanged
+        # do not alter the published monograph and need no version bump.
+        touched = [f for f in changed_files if f.startswith(prefix) and f != prefix + "generate.py"]
         if not touched:
             continue
 
