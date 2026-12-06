@@ -49,18 +49,18 @@ theorem cover (r : Fin 28 → Bool) (hr : r ∈ TopologyByExample.Slices.Compact
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem upper_bound : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ≤ 1687 :=
+theorem upper_bound : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ≤ 912 :=
   TopologyByExample.Slices.Sparse.ncard_le_of_cover _ TopologyByExample.Slices.CompactHausdorff.Candidates.candidates cover
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 37 1687 :=
+theorem bounds : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 123 912 :=
   ⟨TopologyByExample.Slices.CompactHausdorff.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 28 → Bool) : TopologyByExample.Slices.Sparse.Outcome 37 1687 :=
+def classify (r : Fin 28 → Bool) : TopologyByExample.Slices.Sparse.Outcome 123 912 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows TopologyByExample.Slices.CompactHausdorff.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

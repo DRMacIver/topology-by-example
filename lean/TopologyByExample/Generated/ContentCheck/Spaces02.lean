@@ -69,6 +69,8 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -434,6 +436,9 @@ example : CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace :
 -- closure-fourteen-set-example: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_preconnected_closure
+-- closure-fourteen-set-example: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace _ o.toPreorder :=
+    TopologyByExample.CompactHausdorff.closureFourteenSetExample_linearlyOrderable
 -- closure-fourteen-set-example: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_locallyConnected_closure
@@ -1603,6 +1608,9 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- suslin-cantor-cone: connected = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
+-- suslin-cantor-cone: corson-compact = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    by exact TopologyByExample.CompactHausdorff.suslinCantorCone_not_corsonCompact required_pos_binary_2d_souslin_2d_tree
 -- suslin-cantor-cone: locally-connected = false
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
     TopologyByExample.SuslinCantorCone.Conditional.not_locallyConnectedSpace
@@ -1767,6 +1775,9 @@ example : CompactSpace TopologyByExample.UniversalDendriteConstruction.Space :=
 -- wazewski-universal-dendrite: finite = false
 example : ¬(Finite TopologyByExample.UniversalDendriteConstruction.Space) :=
     @Infinite.not_finite _ TopologyByExample.UniversalDendriteConstruction.infinite
+-- wazewski-universal-dendrite: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.UniversalDendriteConstruction.Space, @OrderTopology TopologyByExample.UniversalDendriteConstruction.Space _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.wazewskiUniversalDendrite_not_linearlyOrderable
 -- wazewski-universal-dendrite: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     TopologyByExample.UniversalDendriteConstruction.locallyArcConnectedSpace

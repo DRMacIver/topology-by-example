@@ -23,6 +23,8 @@ public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompleteErdos
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosTruncation
@@ -75,6 +77,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -190,6 +193,32 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces09
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- beta-half-line-remainder
+noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineRemainder.Space := inferInstance
+-- beta-half-line-remainder: compact = true
+example : CompactSpace TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.compactSpace
+-- beta-half-line-remainder: connected = true
+example : PreconnectedSpace TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.preconnectedSpace
+-- beta-half-line-remainder: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BetaHalfLineRemainder.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BetaHalfLineRemainder.not_countableChainCondition
+-- beta-half-line-remainder: f-space = true
+example : TopologyByExample.FSpace TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.fSpace
+-- beta-half-line-remainder: t2 = true
+example : T2Space TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.t2Space
+-- beta-half-line-remainder: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.weightAtMostContinuum
+-- Condition nonempty of beta-half-line-remainder
+example : Nonempty TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.nonempty_space
+-- Condition nontrivial of beta-half-line-remainder
+example : Nontrivial TopologyByExample.BetaHalfLineRemainder.Space :=
+    TopologyByExample.BetaHalfLineRemainder.nontrivial
 -- bridge-tree-omega-one-plus-one
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.ClosedOrdinal := inferInstance
 -- bridge-tree-omega-one-plus-one: biconnected = true
@@ -265,6 +294,29 @@ example : Nonempty (OnePoint TopologyByExample.LongRay) :=
 -- Condition nontrivial of closed-long-ray
 example : Nontrivial (OnePoint TopologyByExample.LongRay) :=
     inferInstance
+-- closed-ordinal-c-plus
+noncomputable example : TopologicalSpace TopologyByExample.ClosedOrdinalCPlus.Space := inferInstance
+-- closed-ordinal-c-plus: compact = true
+example : CompactSpace TopologyByExample.ClosedOrdinalCPlus.Space :=
+    TopologyByExample.ClosedOrdinalCPlus.compactSpace
+-- closed-ordinal-c-plus: hereditarily-paracompact = false
+example : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ClosedOrdinalCPlus.Space) :=
+    TopologyByExample.ClosedOrdinalCPlus.not_hereditarilyParacompactSpace
+-- closed-ordinal-c-plus: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder :=
+    TopologyByExample.ClosedOrdinalCPlus.linearlyOrderable
+-- closed-ordinal-c-plus: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ClosedOrdinalCPlus.Space :=
+    TopologyByExample.ClosedOrdinalCPlus.scatteredSpace
+-- closed-ordinal-c-plus: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ClosedOrdinalCPlus.Space) :=
+    TopologyByExample.ClosedOrdinalCPlus.not_weightAtMostContinuum
+-- Condition nonempty of closed-ordinal-c-plus
+example : Nonempty TopologyByExample.ClosedOrdinalCPlus.Space :=
+    TopologyByExample.ClosedOrdinalCPlus.nonempty
+-- Condition nontrivial of closed-ordinal-c-plus
+example : Nontrivial TopologyByExample.ClosedOrdinalCPlus.Space :=
+    TopologyByExample.ClosedOrdinalCPlus.nontrivial
 -- cocountable-fibre-attachment
 noncomputable example : TopologicalSpace TopologyByExample.CocountableFibre.RealSpace := inferInstance
 -- cocountable-fibre-attachment: anticompact = true

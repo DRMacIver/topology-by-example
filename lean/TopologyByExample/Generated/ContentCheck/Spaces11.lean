@@ -71,6 +71,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -1011,6 +1012,9 @@ example : CompactSpace TopologyByExample.HawaiianEarring :=
 -- hawaiian-earring: finite = false
 example : ¬(Finite TopologyByExample.HawaiianEarring) :=
     TopologyByExample.HawaiianEarring.not_finite
+-- hawaiian-earring: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.HawaiianEarring, @OrderTopology TopologyByExample.HawaiianEarring _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.hawaiianEarring_not_linearlyOrderable
 -- hawaiian-earring: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.locallyArcConnectedSpace

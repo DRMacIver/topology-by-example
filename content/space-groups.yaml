@@ -19,7 +19,7 @@
            baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Infinite products and subspaces
-  spaces: [countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube]
+  spaces: [countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, cantor-cube-two-to-c, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
@@ -27,10 +27,10 @@
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
   spaces: [particular-point-topologies, excluded-point-topologies, either-or, rationals-open-extension,
-           fort-spaces, fortissimo-spaces, fortissimo-sierpinski, modified-fort, arens-fort-space]
+           fort-spaces, fort-two-to-c, fortissimo-spaces, fortissimo-sierpinski, modified-fort, arens-fort-space]
 - id: ordered
   name: Ordinals and ordered spaces
-  spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega,
+  spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, closed-ordinal-c-plus,
            lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one, cofinite-right-ray-omega-one-plus-one,
@@ -70,19 +70,21 @@
 - id: ultrafilters
   name: Ultrafilter spaces
   spaces: [single-ultrafilter, free-ultrafilter-topology, strong-ultrafilter, stone-cech-naturals,
+           stone-cech-uncountable, beta-nat-identified-pair, beta-half-line-remainder,
+           beta-half-line-high-weight-remainder, beta-half-line-identified-pair,
            katetov-subspace, novak-space]
 - id: compactifications
   name: Compactifications
   spaces: [opc-rationals, opc-rationals-square, rational-sequence-compactification]
 - id: compact-squares
   name: Concentric circles and the Alexandroff square
-  spaces: [concentric-circles, alexandroff-square]
+  spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
 - id: fans
   name: Fans and sequential spaces
-  spaces: [metric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort]
+  spaces: [metric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact]
 - id: hedgehogs
   name: Hedgehogs and wedges
-  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, countable-bouquet-of-circles, uniform-corkscrew-cone, suslin-cantor-cone]
+  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, countable-bouquet-of-circles, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone]
 - id: continua
   name: Plane continua and related spaces
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
@@ -93,7 +95,7 @@
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
-           vaughan-space, todorcevic-strong-s-space, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification]
+           vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
   spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,

@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
@@ -82,6 +83,8 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -219,6 +222,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.AlexandroffSquare) :=
 -- alexandroff-square: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.AlexandroffSquare), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.AlexandroffSquare.not_countableChainCondition
+-- alexandroff-square: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.AlexandroffSquare :=
+    TopologyByExample.CompactHausdorff.alexandroffSquare_eberleinCompact
 -- alexandroff-square: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.AlexandroffSquare) :=
     TopologyByExample.AlexandroffSquare.not_firstCountableTopology
@@ -611,6 +617,44 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Cl
 -- Condition nonempty of fourteen-set-original
 example : Nonempty TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_original
+-- franklin-compact
+noncomputable example : TopologicalSpace TopologyByExample.FranklinCompact.Space := inferInstance
+-- franklin-compact: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.FranklinCompact.Space ≤ Cardinal.continuum :=
+    TopologyByExample.FranklinCompact.cardinalityAtMostContinuum
+-- franklin-compact: compact = true
+example : CompactSpace TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.compactSpace
+-- franklin-compact: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.FranklinCompact.Space) :=
+    TopologyByExample.FranklinCompact.not_completelyNormalSpace
+-- franklin-compact: dyadic = false
+example : ¬(TopologyByExample.DyadicSpace TopologyByExample.FranklinCompact.Space) :=
+    TopologyByExample.FranklinCompact.not_dyadicSpace
+-- franklin-compact: frechet-urysohn = false
+example : ¬(FrechetUrysohnSpace TopologyByExample.FranklinCompact.Space) :=
+    TopologyByExample.FranklinCompact.not_frechetUrysohnSpace
+-- franklin-compact: hereditarily-separable = false
+example : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.FranklinCompact.Space) :=
+    TopologyByExample.FranklinCompact.not_hereditarilySeparableSpace
+-- franklin-compact: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.scatteredSpace
+-- franklin-compact: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.separableSpace
+-- franklin-compact: sequential = true
+example : SequentialSpace TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.sequentialSpace
+-- franklin-compact: t2 = true
+example : T2Space TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.t2Space
+-- Condition nonempty of franklin-compact
+example : Nonempty TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.nonempty_space
+-- Condition nontrivial of franklin-compact
+example : Nontrivial TopologyByExample.FranklinCompact.Space :=
+    TopologyByExample.FranklinCompact.nontrivial
 -- hewitt-condensed-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedCorkscrew.Space := inferInstance
 -- hewitt-condensed-corkscrew: biconnected = false
