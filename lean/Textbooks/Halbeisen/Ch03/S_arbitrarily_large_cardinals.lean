@@ -10,7 +10,7 @@ import Halbeisen.Glossary.Ch03
 
 The item observes that Cantor's theorem yields cardinals of unbounded size: for every cardinal there is a
 strictly larger one. The Lean statement takes cardinals at Mathlib's `Cardinal.{u}` (the type level of the
-glossary, DECISIONS R6), so the claim is universe-polymorphic. It is a single claim with no deferred parts
+glossary), so the claim is universe-polymorphic. It is a single claim with no deferred parts
 and no added hypothesis. The formal proof goes through Mathlib's form of Cantor's theorem, `κ < 2 ^ κ`,
 which is the book's Theorem 3.18, taken from Mathlib rather than reproved here. The witness is the power
 set cardinal `2 ^ κ`.

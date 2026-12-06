@@ -12,7 +12,7 @@ The item is a worked example: the set of ordinals below `ω + ω` is equinumerou
 the type level of the chapter (table A, cardinal and ordinal arithmetic) on Mathlib's `Ordinal.{0}`, with `ω` as
 `Ordinal.omega0` and the sum as Mathlib's ordinal addition. The cardinality `|ω + ω|` is Mathlib's `Ordinal.card`,
 the cardinality of the ordinal read as a type, which is the cardinality of the set of ordinals below it. The
-ordinals live on `ω`, so the statement is in universe `0` (DECISIONS U1).
+ordinals live on `ω`, so the statement is in universe `0`.
 
 The book's proof exhibits an explicit bijection from `ω + ω` onto `ω`. The formal proof instead uses the additivity
 of Mathlib's cardinal of an ordinal, the cardinality of `ω` being `ℵ₀`, and the identity `ℵ₀ + ℵ₀ = ℵ₀`; this

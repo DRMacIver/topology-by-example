@@ -17,7 +17,7 @@ is one biconditional, using the glossary predicates `RudinKeislerLE`, `IsRamseyU
 `composedLegal`, `composedDeathLegal`, `composedDeathWins` and `IsWinningStrategy`; the families of the game are
 the sets of the two ultrafilters, `(U : Filter ℕ).sets` and `(V : Filter ℕ).sets`.
 
-The composed game drops the freeness of its two families (glossary notion `composedLegal`, DECISIONS S7). The
+The composed game drops the freeness of its two families (glossary notion `composedLegal`). The
 book takes them free, so the freeness of `U` and `V` is restored as explicit conjuncts on the game side of the
 biconditional. Both are consequences of the hypotheses, since a Ramsey ultrafilter and a P-point are free.
 

@@ -14,7 +14,7 @@ yields a P-point on ω. The glossary's P-point predicate `IsPPointUltrafilter` i
 first clause quantifies over arbitrary countable sets, so the file gives generic copies `IsFreeFilterOn` and
 `IsPPointOn` (marked LOCAL DEF, same clauses as the glossary) for filters and ultrafilters on an arbitrary
 type. The universe of the countable set is free; the generated family is compared with the continuum by
-`Cardinal.lift`, as in DECISIONS U5. The "in particular" clause is a separate theorem about ω.
+`Cardinal.lift`. The "in particular" clause is a separate theorem about ω.
 
 Nothing of the item is deferred. The forward direction builds the P-point by a transfinite recursion of
 length the continuum, with one pseudo-intersection step for each countable family of sets, after a bijection

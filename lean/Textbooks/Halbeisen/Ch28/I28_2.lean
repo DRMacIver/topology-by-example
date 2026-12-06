@@ -17,7 +17,7 @@ between the levels `k m` and `k (m + 1)`. The Lean statement is one existential 
 claims, using the glossary notions `ShelahTreeForcing`, `metaLevel`, `fbt`, `binRestrict`, `fullBinaryTree` and
 the order `≥` of the forcing.
 
-Readings and restored conditions (DECISIONS S7 and S3):
+Readings and restored conditions:
 
 * The book takes `V` to be a P-family throughout the section. Its hypothesis `IsPFamily V` is restored
   explicitly, since the forcing `𝕋^⊗_V` is only meant for P-families.
