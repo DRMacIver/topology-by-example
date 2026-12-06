@@ -21,7 +21,8 @@ provenance:
     builds against the pinned Mathlib with no errors or warnings, and each of its 3,318
     declarations depends only on `propext`, `Classical.choice` and `Quot.sound`.
     Not yet integrated: the library is declared in `lean/Textbooks/lakefile.toml` and
-    builds there with `--wfail` on the pinned Mathlib, but it is not built by CI, and
+    builds there with `--wfail` on the pinned Mathlib, and CI builds it in a separate
+    path-filtered workflow (`.github/workflows/textbooks.yml`, not a required check), but
     there are no bridges to the canonical content yet.
     The tree was consolidated from one file per book item into per-chapter modules by
     `tools/consolidate_textbook.py`; each module's docstring lists the items it contains,

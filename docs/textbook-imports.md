@@ -195,7 +195,10 @@ unaffected.
 
 ### Building the textbook package
 
-The package in `lean/Textbooks/` is built in place, never by CI:
+The package in `lean/Textbooks/` is built in place. CI builds it too, in a separate path-filtered workflow
+(`.github/workflows/textbooks.yml`, which runs `lake build --wfail` there when the package, the toolchain, the
+main manifest or main lakefile, or the workflow itself changes, and is not a required check); it reuses the main
+Lean job's dependency cache and never builds Mathlib. Locally:
 
 ```sh
 (cd lean && lake exe cache get)                 # once: Mathlib's cached build, as for the main library
@@ -213,7 +216,8 @@ shared with the main build. Its `lake-manifest.json` is written by hand, because
 the main pin is bumped, copy the updated entries (`rev`, `inputRev`, and any added or removed
 package) and the top-level `version` from `lean/lake-manifest.json` into it, keeping the path
 entry, `"packagesDir": "../.lake/packages"` and the package `name`, then rebuild every
-library with `--wfail` and repair what the new Mathlib breaks. The package has no lint driver
+library with `--wfail` and repair what the new Mathlib breaks. The textbooks workflow fails if the two
+manifests disagree on any package's `name`, `rev` or `inputRev`. The package has no lint driver
 of its own: `lake lint` applies to the main library only.
 
 ### Step 5 — Index, search, harvest, and mine
@@ -247,7 +251,7 @@ plus `lake build`).
 ## 4. Currently imported Tier-2 textbooks
 
 Run `uv run tools/textbook_import.py list` for live counts. Both are declared in
-`lean/Textbooks/lakefile.toml`, build there with `--wfail` on the current pin, and are not built by CI.
+`lean/Textbooks/lakefile.toml`, build there with `--wfail` on the current pin, and are built by CI in the separate path-filtered workflow `.github/workflows/textbooks.yml` (not a required check).
 Both were consolidated from one file per book item into per-chapter modules, with the public
 declarations unchanged.
 
