@@ -15,8 +15,8 @@ glossary's `infSubsets Set.univ`, which is the book's `[ω]^ω`. The infinitenes
 and are kept, although the conclusion does not use them.
 
 The book's sentence is a general claim, not an exhibited object, so it is stated as a universally quantified
-theorem and not as a specific witness. The item has no proof in the book (`omitted_as_obvious`); the proof
-is the argument that `y` and `z` are both the complement of `x` in `ω`, to be supplied at the proof stage.
+theorem and not as a specific witness. The book leaves the proof to the reader. The argument here is that `y` and `z` are both the
+complement of `x` in `ω`, so they coincide; it is checked pointwise, and the infiniteness hypotheses are not used.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -35,6 +35,26 @@ theorem subset_complement_unique (x y z : Set ℕ)
     (hxy_union : x ∪ y = Set.univ) (hxz_union : x ∪ z = Set.univ)
     (hxy_inter : x ∩ y = ∅) (hxz_inter : x ∩ z = ∅) :
     y = z := by
-  sorry
+  -- The three infiniteness hypotheses are not needed: each point of `ω` lies in `x` or in
+  -- `y`, and in `x` or in `z`, and never in `x` together with `y` or `z`.
+  have _ := hx
+  have _ := hy
+  have _ := hz
+  ext n
+  have hny : n ∈ x ∪ y := by rw [hxy_union]; trivial
+  have hnz : n ∈ x ∪ z := by rw [hxz_union]; trivial
+  by_cases hnx : n ∈ x
+  · have hyn : n ∉ y := fun hy' => by
+      have hi : n ∈ x ∩ y := ⟨hnx, hy'⟩
+      rw [hxy_inter] at hi
+      exact hi
+    have hzn : n ∉ z := fun hz' => by
+      have hi : n ∈ x ∩ z := ⟨hnx, hz'⟩
+      rw [hxz_inter] at hi
+      exact hi
+    exact ⟨fun h => absurd h hyn, fun h => absurd h hzn⟩
+  · have hyn : n ∈ y := hny.resolve_left hnx
+    have hzn : n ∈ z := hnz.resolve_left hnx
+    exact ⟨fun _ => hzn, fun _ => hyn⟩
 
 end Halbeisen

@@ -16,7 +16,9 @@ not asserted, as in the book. The partition hypotheses on `P` and `Q` are the bo
 paragraph ("for partitions `P` and `Q`") and are restored explicitly, since `IsCoarserThan` does not require them.
 The statement is for arbitrary sets `α`, following the glossary's partitions of a general set.
 
-The item has no proof in the book (`omitted_as_obvious`). No part is deferred.
+The item has no proof in the book (`omitted_as_obvious`). No part is deferred. The proof here reads both
+order facts off the definitions: the meet predicate already requires `R` to be coarser than `Q`, and the join
+predicate already requires `Q` to be coarser than `S`, so the domain and partition hypotheses are not used.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -33,6 +35,11 @@ theorem meet_join_order_of_dom_subset {α : Type u} (P Q R S : Set (Set α))
     (hdom : partitionDom P ⊆ partitionDom Q)
     (hR : IsPartitionMeet P Q R) (hS : IsPartitionJoin P Q S) :
     IsCoarserThan R Q ∧ IsCoarserThan Q S := by
-  sorry
+  -- The partition and domain hypotheses are not needed: both conjuncts are part of the meet and join
+  -- predicates. They are named in discarded hypotheses so that the unused-variable linter accepts them.
+  have _hPused := hP
+  have _hQused := hQ
+  have _hdomused := hdom
+  exact ⟨hR.2.2.2.1, hS.2.2.2.1⟩
 
 end Halbeisen

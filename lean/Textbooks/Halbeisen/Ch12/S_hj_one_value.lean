@@ -28,6 +28,25 @@ open Set
 is `1`. -/
 theorem halesJewettFunction_one_value :
     ∀ r : ℕ, 0 < r → halesJewettFunction 1 r = 1 := by
-  sorry
+  intro r hr
+  -- The bound `1`: the domain `funsLToN 1 1` has a single element, so the constant set `{0}` of
+  -- coordinates and the value of the colouring at that element give the required monochromatic set.
+  have hbound : IsHalesJewettBound 1 r 1 := by
+    intro π
+    refine ⟨{0}, Finset.singleton_nonempty 0, fun _ => 0, π (fun _ => 0), ?_⟩
+    intro f _ _
+    have hf : f = fun _ => 0 := funext fun i => Subsingleton.elim _ _
+    rw [hf]
+  -- `0` is not a bound: with no coordinates available, the coordinate set `s` cannot be non-empty.
+  have hex : ∃ l, IsHalesJewettBound 1 r l := ⟨1, hbound⟩
+  have hmem := isHalesJewettBound_halesJewettFunction hex
+  have hle : halesJewettFunction 1 r ≤ 1 := halesJewettFunction_le hbound
+  have hpos : halesJewettFunction 1 r ≠ 0 := by
+    intro h0
+    rw [h0] at hmem
+    obtain ⟨s, hs, _⟩ := hmem (fun _ => ⟨0, hr⟩)
+    obtain ⟨x, _⟩ := hs
+    exact x.elim0
+  omega
 
 end Halbeisen
