@@ -167,3 +167,8 @@ Run `uv run tools/textbook_import.py list` for live counts.
 - **Engelking (`lean/Textbooks/Engelking/`)**: *General Topology* (revised ed., 1989),
   Chapters 1–8 (1,338 raw `.lean` files, 8,636 declarations, 0 `sorry`/axioms, 29 curated
   glossary bridges in `manifest.yaml`; originally compiled on Lean `v4.36.0`).
+- **Halbeisen (`lean/Textbooks/Halbeisen/`)**: *Combinatorial Set Theory* (3rd ed.), all 29
+  chapters (633 raw `.lean` files, 3,318 declarations, 0 `sorry`/axioms; 1,113 of the book's 1,898 items in
+  scope; originally compiled on Lean `v4.37.0-rc1`). Not yet declared in `lean/Textbooks/lakefile.toml`
+  or built by CI, and it has no bridges. The pipeline that produced it is archived under
+  `tools/textbook_pipeline/`.
