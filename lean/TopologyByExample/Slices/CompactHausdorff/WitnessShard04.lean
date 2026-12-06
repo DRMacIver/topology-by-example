@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.AlexandrovSpaces

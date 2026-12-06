@@ -2,7 +2,7 @@
 \label{ch:macro-reductions}
 
 \begin{summarybox}[Chapter Roadmap]
-Chapters~3 and~4 established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: those $104$ theorems restrict every topological space to $1{,}467$ candidate profiles, and Parts~III--V realise all $1{,}467$ ($1{,}446$ in $\ZFC$, $21$ under $\CH$ or $\ST$, with zero unresolved rows).
+Chapters~3 and~4 established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: those $104$ theorems restrict every topological space to $1{,}467$ candidate profiles, and Parts~III--V realise all $1{,}467$ ($1{,}448$ in $\ZFC$, $19$ under $\CH$ or $\ST$, with zero unresolved rows).
 
 To make a $1{,}467$-row classification genuinely intelligible rather than a mere catalogue, we first partition the realisable universe into eight disjoint macro-regimes $\mathrm{R0}$--$\mathrm{R7}$. We then carry out a complete, self-contained hand classification of the $43$ metrizable combinations ($\mathrm{R0} \cup \mathrm{R1}$) without machine search, followed by five structural reduction principles that collapse the remaining $1{,}424$ non-metrizable combinations to a compact core of base spaces and eleven topological operators. We close with an explicit accounting of the division of labour between human structural proof and the machine-checked Lean~4 exhaustion certificate.
 \end{summarybox}
@@ -26,18 +26,18 @@ Every topological space $X$ determines a $30$-bit \emph{profile} $\chi_{\mathcal
 For the thirty binary topological properties $\mathcal{P}_{30}$:
 \begin{enumerate}
   \item \textbf{Exhaustive Obstruction Bound.} Every topological space satisfies one of at most $1{,}467$ profiles in $\{0,1\}^{30}$. Every other combination is excluded by the $104$ irredundant unconditional theorems proved in Chapters~3 and~4 ($65$ pure $30$-property implications and $39$ auxiliary-bridge implications over the ten auxiliary notions $|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Fin}$, $\mathrm{Hyp}$, $\mathrm{Ult}$, $\mathrm{CC}$, $\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, and $\mathrm{Alex}$; see Appendix~\ref{app:theorems}).
-  \item \textbf{Unconditional $\ZFC$ Realisation.} Exactly $1{,}446$ of the $1{,}467$ candidate profiles ($98.57\%$) are realised unconditionally in $\ZFC$. All $1{,}446$ are generated from $212$ atomic $\ZFC$ base spaces (Part~IV, Chapters~7--13) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
-  \item \textbf{Conditional Realisation.} The remaining $21$ candidate profiles ($1.43\%$) are realised under just two standard set-theoretic axioms consistent with $\ZFC$ (Jensen's diamond principle $\Diam$ is no longer required):
+  \item \textbf{Unconditional $\ZFC$ Realisation.} Exactly $1{,}448$ of the $1{,}467$ candidate profiles ($98.70\%$) are realised unconditionally in $\ZFC$. All $1{,}448$ are generated from $214$ atomic $\ZFC$ base spaces (Part~IV, Chapters~7--13) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
+  \item \textbf{Conditional Realisation.} The remaining $19$ candidate profiles ($1.30\%$) are realised under just two standard set-theoretic axioms consistent with $\ZFC$ (Jensen's diamond principle $\Diam$ is no longer required):
   \begin{itemize}
-    \item $11$ under the continuum hypothesis $\CH$~\cite{godel-1940}, and
-    \item $10$ under the existence of a normal binary Souslin tree $\ST$~\cite{suslin-1920,jensen-1972-fine-structure},
+    \item $10$ under the continuum hypothesis $\CH$~\cite{godel-1940}, and
+    \item $9$ under the existence of a normal binary Souslin tree $\ST$~\cite{suslin-1920,jensen-1972-fine-structure},
   \end{itemize}
-  generated from $8$ conditional seed spaces (Part~V, Chapters~14--15) together with the $\ZFC$ base spaces and the eleven operators ($220$ base and seed spaces in total).
-  \item \textbf{Zero Unresolved Profiles.} Every surviving candidate is accounted for: $1{,}446 + 21 = 1{,}467$, leaving zero unresolved rows.
+  generated from $6$ conditional seed spaces (Part~V, Chapters~14--15) together with the $\ZFC$ base spaces and the eleven operators ($220$ base and seed spaces in total).
+  \item \textbf{Zero Unresolved Profiles.} Every surviving candidate is accounted for: $1{,}448 + 19 = 1{,}467$, leaving zero unresolved rows.
 \end{enumerate}
 \end{theorem}
 
-The full master index of all $1{,}467$ realisable profiles, with explicit witness recipes, appears in Appendix~\ref{app:combinations}, and the profiles of all $212$ $\ZFC$ base spaces and $8$ conditional seeds appear in Appendix~\ref{app:spaces}.
+The full master index of all $1{,}467$ realisable profiles, with explicit witness recipes, appears in Appendix~\ref{app:combinations}, and the profiles of all $214$ $\ZFC$ base spaces and $6$ conditional seeds appear in Appendix~\ref{app:spaces}.
 
 Even after the $104$ obstruction theorems reduce the classification to $1{,}467$ profiles, that list is far too large to absorb unstructured. To expose the geometry of the realisable set, we partition all $1{,}467$ candidates by a priority cascade of seven defining properties into eight pairwise disjoint \emph{macro-regimes}:
 \begin{description}
@@ -59,7 +59,12 @@ Several striking structural features jump out immediately from Table~\ref{tab:ma
   \item \emph{Metrizable rigidity.} All metrizable spaces combined ($\mathrm{R0} \cup \mathrm{R1}$) account for only $43$ of the $1{,}467$ profiles, and only $2$ of them require an axiom beyond $\ZFC$ (both are Miller-type dispersion-free biconnected spaces under $\CH$).
   \item \emph{Pure $\ZFC$ regimes.} Three entire macro-regimes are $100\%$ resolved unconditionally in $\ZFC$: discrete spaces ($\mathrm{R0}$, $4$ profiles), non-metrizable dispersion-point spaces ($\mathrm{R2}$, $63$ profiles), and strongly connected non-biconnected spaces ($\mathrm{R4}$, $309$ profiles---more than a fifth of the entire universe).
   \item \emph{Concentration of bulk in $\mathrm{R5}$ and $\mathrm{R7}$.} Over $62\%$ of all realisable profiles ($573 + 344 = 917$) lie in the general connected regime $\mathrm{R5}$ and the non-totally-disconnected disconnected regime $\mathrm{R7}$, where operator reductions and mirror symmetries do almost all the work.
-  \item \emph{Extreme concentration of set-theoretic hardness.} Conditional witnesses span only five regimes and total just $21$ profiles ($1.43\%$ of the $1{,}467$), with $\Diam$ eliminated altogether: $2$ metrizable Miller-type dispersion-free biconnected profiles in $\mathrm{R1}$ ($\CH$), just $1$ non-Hausdorff paracompact dispersion-free biconnected profile in $\mathrm{R3}$ ($\CH$, with every Hausdorff profile in $\mathrm{R3}$ now proved in $\ZFC$), $6$ $\Tfive$/$\Tsix$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ profiles in $\mathrm{R6}$ ($\CH$), $2$ Filippov-disk profiles in $\mathrm{R5}$ and $\mathrm{R7}$ ($\CH$), and $10$ strictly compact Souslin-continuum profiles in $\mathrm{R5}$ ($7$) and $\mathrm{R7}$ ($3$) ($\ST$).
+  \item \emph{Conditional witnesses.} Four regimes contain the $19$ profiles
+  whose witnesses use additional axioms. Under $\CH$ there are two metrizable
+  dispersion-free biconnected profiles in $\mathrm{R1}$, six scattered profiles
+  in $\mathrm{R6}$, and two Filippov-disk profiles, one each in $\mathrm{R5}$
+  and $\mathrm{R7}$. The compact Suslin interval yields the remaining nine
+  under $\ST$, six in $\mathrm{R5}$ and three in $\mathrm{R7}$.
 \end{itemize}
 
 \section{Warm-Up Classification: The 43 Metrizable Combinations}
@@ -211,7 +216,7 @@ Within the general connected regime $\mathrm{R5}$ ($573$ rows), the two mirrors 
   \item \emph{Path-connected, non-arc-connected ($\mathrm{R5c}$, $141$ rows: $140$ $\ZFC$, $1$ cond.).} Because $\Ttwo \wedge \mathrm{P} \Rightarrow \mathrm{A}$, every space in $\mathrm{R5c}$ is necessarily non-Hausdorff, and all $141$ rows have distinct ambient $(\text{sep}, \mathrm{LC}, \mathrm{cov})$ profiles. Two operator mechanisms manufacture almost the entire stratum: in the non-$\Tzero$ shadow, the indiscrete tail blow-up $\TailB{X}$ preserves $\mathrm{P}$ and $\Tthree$--$\Tsix$ while killing $\mathrm{A}$ via the Intermediate Value Theorem; in the $\Tzero$ non-$\Ttwo$ regime, closed-point wedges with non-Hausdorff path-connected gadgets (such as the line with two origins or closed extensions) kill $\mathrm{A}$ while keeping $\mathrm{P}$ and all lower separation and covering properties under control.
   \item \emph{Connected, non-path-connected, non-$\mathrm{TPD}$ ($\mathrm{R5d}$, $137$ rows: $135$ $\ZFC$, $2$ cond.).} These project onto $132$ distinct ambient profiles, with $5$ non-$\Tone$ ambient profiles occurring both in non-scattered and in scattered form (via Khalimsky-type and scattered $\omega_1$-interval constructions). A typical space in $\mathrm{R5d}$ is obtained simply by wedging a connected $\mathrm{TPD}$ space (such as the Knaster--Kuratowski fan, the pseudo-arc, or Bernstein's connected set) with an arc-connected space such as $\I$ or the Warsaw circle: the wedge contains nonconstant paths from the $\I$ summand (destroying $\mathrm{TPD}$) yet cannot join points across the $\mathrm{TPD}$ summand by a path (destroying $\mathrm{P}$).
 \end{itemize}
-The combined leverage of Reductions~I--III on $\mathrm{R5}$ is dramatic: across all $565$ $\ZFC$ profiles of $\mathrm{R5}$, top-level operators account for $529$ rows ($266$ wedges, $94$ loop blow-ups, $64$ uniform-height cones, $51$ tail blow-ups, $41$ products, and $13$ pathless cones), leaving only \textbf{$36$ atomic $\ZFC$ seeds} for the entire general connected regime.
+The combined leverage of Reductions~I--III on $\mathrm{R5}$ is dramatic: across all $566$ $\ZFC$ profiles of $\mathrm{R5}$, top-level operators account for $529$ rows ($266$ wedges, $94$ loop blow-ups, $64$ uniform-height cones, $51$ tail blow-ups, $41$ products, and $13$ pathless cones), leaving only \textbf{$37$ atomic $\ZFC$ seeds} for the entire general connected regime.
 
 \subsection{Reduction IV: The Purely $\ZFC$ Strongly Connected Regime}
 \label{subsec:reduction-r4}
@@ -235,19 +240,23 @@ Once Reductions~I--IV have factored out the non-$\Tzero$ shadow, the $\mathrm{R5
   \item \textbf{Core 1: Non-Metrizable Dispersion-Point Spaces ($\mathrm{R2}$, $63$ rows: $63$ $\ZFC$, $0$ cond.).}
   Because a closed-point wedge of two $\Tone$ or ultraconnected dispersion-point spaces identifies their dispersion points into a single dispersion point (Chapter~\ref{ch:operators}), $28$ $\ZFC$ rows of $\mathrm{R2}$ arise as wedges, alongside $6$ closed extensions and $4$ open extensions of totally disconnected spaces. The remaining $25$ atomic $\ZFC$ seeds (Chapter~12) are organized into Knaster--Kuratowski bouquets over non-metrizable bases (now including the Knaster--Balogh bouquet built from Balogh's $\ZFC$ hereditarily normal Dowker space~\cite{balogh-1996-dowker}), corkscrew dispersion trees, dispersion tails, refined Erd\H{o}s spaces, $\Opc{\Q}$, Roy's lattice space, Sierpi\'nski space, and $I_2$. All $63$ rows of $\mathrm{R2}$ are resolved unconditionally in $\ZFC$.
 
-  \item \textbf{Core 2: Non-Metrizable Dispersion-Free Biconnected Spaces ($\mathrm{R3}$, $40$ rows: $39$ $\ZFC$, $1$ $\CH$).}
-  Dispersion-free biconnectedness is almost completely opaque to binary operators: a product of two nontrivial spaces is never biconnected, and wedging a dispersion-free connected space with any nontrivial connected space destroys biconnectedness (Chapter~\ref{ch:operators}). Consequently \emph{every single one} of the $39$ $\ZFC$ rows and the lone conditional row in $\mathrm{R3}$ is an atomic construction! The $39$ $\ZFC$ seeds ($34$ in Chapter~13 together with $I_3$, $\OpExt{I_2}$, the right-order three-point chain, the free ultrafilter topology, and the ultrafilter closed extension of Rudin's Dowker space in Chapters~7--9) resolve every Hausdorff tier of $\mathrm{R3}$ unconditionally in $\ZFC$, combining ultrafilter topologies, ultrafilter attachments to the punctured fan, ultrafilter corkscrew trees, six Swingle radial-graph dense-filter expansions~\cite{swingle-1931}, and fourteen ultrafilter punctured-fan bridge trees powered by Michael's paracompactness transfer~\cite{michael-1953}. Only a single non-Hausdorff paracompact profile remains conditional (Miller's two-limit attachment under $\CH$, Chapter~15).
+  \item \textbf{Core 2: Non-Metrizable Dispersion-Free Biconnected Spaces ($\mathrm{R3}$, $40$ rows, all in $\ZFC$).}
+  The forty selected witnesses are individual spaces. Thirty-five come from
+  Chapter~13, including the paracompact non-Hausdorff bridge tree with a
+  doubled point. Five come from Chapters~7--9: $I_3$, $\OpExt{I_2}$,
+  the right-order three-point chain, the free ultrafilter topology, and
+  the ultrafilter closed extension of Rudin's Dowker space.
 
   \item \textbf{Core 3: Non-Metrizable Disconnected Totally Disconnected Spaces ($\mathrm{R6}$, $95$ rows: $89$ $\ZFC$, $6$ $\CH$).}
   Since $\mathrm{TD} \Rightarrow \mathrm{TPD} \Rightarrow \Tone \Rightarrow \Tzero$, every space in $\mathrm{R6}$ is $\Tone$ (and $\Tzero$). Disjoint sums ($63$ rows), products ($5$ rows), and countable powers ($2$ rows) reduce the $89$ $\ZFC$ rows to just $19$ atomic $\ZFC$ seeds (Chapters~8 and~9): $\omega_1$, the double arrow, Rudin's Dowker space~\cite{rudin-1971-dowker}, Balogh's hereditarily normal Dowker space~\cite{balogh-1996-dowker}, Bing's Example~H, Mysior's space~\cite{mysior-1981}, Thomas's corkscrew~\cite{thomas-1968}, Solomon's scattered space~\cite{solomon-1976-scattered} and its doubled counterpart, Appert's space, Mr\'owka's $\Psi$-space~\cite{mrowka-1954}, Fort's uncountable space, $\N^\cont$, and six further classical spaces (together with the $\ZFC$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ quotients contributing via sums). The remaining $6$ conditional rows all use $\CH$ and realize the $\Tfive$/$\Tsix$ scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ frontier via two $\CH$ scattered-plane line quotients and their sums with $\omega_1$ and Balogh's Dowker space (Chapter~14).
 
-  \item \textbf{Core 4: The Four Conditional Seed Families ($21$ rows total).}
-  Every one of the $21$ conditional profiles in Theorem~\ref{thm:main-classification-full} arises from just four conceptual seed families using $8$ conditional seeds (Table~\ref{tab:cond-families}), developed in full in Chapters~14 and~15:
+  \item \textbf{Core 4: The Four Conditional Seed Families ($19$ rows total).}
+  Every one of the $19$ conditional profiles in Theorem~\ref{thm:main-classification-full} arises from just four conceptual seed families using $6$ conditional seeds (Table~\ref{tab:cond-families}), developed in full in Chapters~14 and~15:
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact partition of all $21$ conditional combinations into four seed families.}
+\caption{Exact partition of all $19$ conditional combinations into four seed families.}
 \label{tab:cond-families}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -255,12 +264,12 @@ Once Reductions~I--IV have factored out the non-$\Tzero$ shadow, the $\mathrm{R5
 \toprule
 Family & Axiom & Rows & Regimes & Chapter \\
 \midrule
-F1. Compact Souslin interval and Cantor cone & $\ST$ & 10 & $\mathrm{R5}\,(7),\,\mathrm{R7}\,(3)$ & Ch.~14 \\
+F1. Compact Souslin interval & $\ST$ & 9 & $\mathrm{R5}\,(6),\,\mathrm{R7}\,(3)$ & Ch.~14 \\
 F2. $\CH$ scattered-plane line quotients (and sums) & $\CH$ & 6 & $\mathrm{R6}\,(6)$ & Ch.~14 \\
-F3. Miller's $\CH$ biconnected set and attachments~\cite{miller-1932} & $\CH$ & 3 & $\mathrm{R1}\,(2),\,\mathrm{R3}\,(1)$ & Ch.~15 \\
+F3. Metrizable dispersion-free biconnected spaces~\cite{miller-1932} & $\CH$ & 2 & $\mathrm{R1}\,(2)$ & Ch.~15 \\
 F4. Filippov's blown-up disk~\cite{filippov-1969} & $\CH$ & 2 & $\mathrm{R5}\,(1),\,\mathrm{R7}\,(1)$ & Ch.~15 \\
 \midrule
-\textbf{Total} & $\CH/\ST$ & \textbf{21} & All $5$ cond.\ regimes & Ch.~14--15 \\
+\textbf{Total} & $\CH/\ST$ & \textbf{19} & All $4$ cond.\ regimes & Ch.~14--15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -284,8 +293,8 @@ What human case analysis alone cannot reliably certify across thirty interacting
 That gap is closed formally by a machine-checked bit-mask exhaustion certificate in Lean~4 in the companion formalisation (cross-referenced in Appendices~\ref{app:spaces} and~\ref{app:theorems}). The formalisation establishes three linked theorems verified against only the standard Lean/$\ZFC$ foundational axioms (checked mechanically via \texttt{assert\_standard\_axioms}):
 \begin{enumerate}
   \item \texttt{topology\_cover}: for every topological space $X$, the $30$-bit profile $\chi_{\mathcal{P}}(X)$ agrees with one of the $1{,}467$ explicitly tabulated candidate bit-vectors. Internally, the module \texttt{CandidateCoverage} translates the proved topological implications into finite Boolean clauses over the study and auxiliary properties and discharges every assignment outside the $1{,}467$-element table inside Lean's kernel.
-  \item \texttt{bounds}: the cardinality of the set of realised $\ZFC$ profiles lies in the closed interval $[1{,}446,\, 1{,}467]$, combining the formal lower bound from the $1{,}446$ verified $\ZFC$ witnesses with the upper bound $1{,}467$ from \texttt{topology\_cover}.
-  \item \texttt{classify\_correct}: the decision procedure matching any $30$-bit query against the $1{,}446$ $\ZFC$ witness rows and the $1{,}467$ candidate rows is sound and complete. In addition, a separate suite of conditional check modules verifies each of the $21$ conditional witness recipes explicitly under its declared axiom ($\CH$ or $\ST$).
+  \item \texttt{bounds}: the cardinality of the set of realised $\ZFC$ profiles lies in the closed interval $[1{,}448,\, 1{,}467]$, combining the formal lower bound from the $1{,}448$ verified $\ZFC$ witnesses with the upper bound $1{,}467$ from \texttt{topology\_cover}.
+  \item \texttt{classify\_correct}: the decision procedure matching any $30$-bit query against the $1{,}448$ $\ZFC$ witness rows and the $1{,}467$ candidate rows is sound and complete. In addition, a separate suite of conditional check modules verifies each of the $19$ conditional witness recipes explicitly under its declared axiom ($\CH$ or $\ST$).
 \end{enumerate}
 
 The two halves are therefore complementary: the Lean~4 certificate guarantees zero missed combinations and zero unverified claims across $\{0,1\}^{30}$, while the structural reductions of this chapter and the operator calculus of Chapter~\ref{ch:operators} explain \emph{why} the realisable universe takes the exact form that it does.
