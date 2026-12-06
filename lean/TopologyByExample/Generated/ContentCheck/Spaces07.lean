@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -25,6 +26,7 @@ public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -151,6 +153,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -224,6 +227,59 @@ assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_i
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
     inferInstance
+-- cantor-cube-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.CantorCubeOmegaOne.Space := inferInstance
+-- Case 1 of cantor-cube-omega-one/cardinality-at-most-c: continuum-power-aleph-one → cardinality-at-most-c = true
+example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Cardinal.mk TopologyByExample.CantorCubeOmegaOne.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.CantorCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one
+-- Case 2 of cantor-cube-omega-one/cardinality-at-most-c: ~continuum-power-aleph-one → cardinality-at-most-c = false
+example : (¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.CantorCubeOmegaOne.Space ≤ Cardinal.continuum)) :=
+    TopologyByExample.CantorCubeOmegaOne.not_cardinalityAtMostContinuum_of_two_pow_aleph_one_ne
+-- cantor-cube-omega-one: compact = true
+example : CompactSpace TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.compactSpace
+-- cantor-cube-omega-one: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.CantorCubeOmegaOne.not_preconnectedSpace
+-- Case 1 of cantor-cube-omega-one/contains-beta-nat: ch → contains-beta-nat = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.CantorCubeOmegaOne.containsBetaNat_of_ch
+-- Case 2 of cantor-cube-omega-one/contains-beta-nat: ~ch → contains-beta-nat = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space)) :=
+    TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch
+-- cantor-cube-omega-one: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.dyadicSpace
+-- cantor-cube-omega-one: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.hasNontrivialConvergentSequence
+-- cantor-cube-omega-one: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.CantorCubeOmegaOne.not_metrizableSpace
+-- cantor-cube-omega-one: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.separableSpace
+-- Case 1 of cantor-cube-omega-one/sequentially-compact: ~splitting-number-aleph-one → sequentially-compact = true
+example : (¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) → (SeqCompactSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.CantorCubeOmegaOne.seqCompactSpace_of_splittingNumber_ne_aleph_one
+-- Case 2 of cantor-cube-omega-one/sequentially-compact: splitting-number-aleph-one → sequentially-compact = false
+example : (TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) → (¬(SeqCompactSpace TopologyByExample.CantorCubeOmegaOne.Space)) :=
+    TopologyByExample.CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one
+-- cantor-cube-omega-one: t2 = true
+example : T2Space TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.t2Space
+-- cantor-cube-omega-one: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.weightAtMostContinuum
+-- cantor-cube-omega-one: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.zeroDimensionalSpace
+-- Condition nonempty of cantor-cube-omega-one
+example : Nonempty TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.nonempty
+-- Condition nontrivial of cantor-cube-omega-one
+example : Nontrivial TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.CantorCubeOmegaOne.nontrivial
 -- cantor-cube-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.CantorCubeTwoToC.Space := inferInstance
 -- cantor-cube-two-to-c: contains-beta-nat = true
@@ -1193,6 +1249,44 @@ assert_standard_axioms TopologyByExample.SimplifiedArensSquare.eq_of_continuous
 -- Condition nonempty of simplified-arens-square
 example : Nonempty TopologyByExample.SimplifiedArensSquare :=
     ⟨TopologyByExample.SimplifiedArensSquare.left⟩
+-- suslin-double-arrow
+noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) := inferInstance
+-- suslin-double-arrow: compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.compactSpace
+-- suslin-double-arrow: connected = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(PreconnectedSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.not_preconnectedSpace
+-- suslin-double-arrow: countable-chain-condition = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ S : Set (Set (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.countableChainCondition
+-- suslin-double-arrow: first-countable = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.firstCountableTopology
+-- suslin-double-arrow: linearly-orderable = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree), @OrderTopology (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) _ o.toPreorder :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.exists_linearOrder_orderTopology
+-- suslin-double-arrow: perfectly-normal = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.perfectlyNormalSpace
+-- suslin-double-arrow: scattered = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.not_scatteredSpace
+-- suslin-double-arrow: separable = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.not_separableSpace
+-- suslin-double-arrow: t2 = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.t2Space
+-- suslin-double-arrow: zero-dimensional = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ZeroDimensionalSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.zeroDimensionalSpace
+-- Condition nonempty of suslin-double-arrow
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nonempty (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.nonempty
+-- Condition nontrivial of suslin-double-arrow
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    TopologyByExample.SuslinDoubleArrow.Conditional.nontrivial
 -- thomas-plank
 noncomputable example : TopologicalSpace TopologyByExample.ThomasPlank := inferInstance
 -- thomas-plank: cardinality-c = true

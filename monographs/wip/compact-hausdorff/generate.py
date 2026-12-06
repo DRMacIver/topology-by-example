@@ -107,7 +107,17 @@ AXIOM_SHORT = {
     "diamond": r"$\diamondsuit$",
     "bounding-number-aleph-one": r"$\mathfrak{b}=\aleph_1$",
     "tower-number-aleph-one": r"$\mathfrak{t}=\aleph_1$",
+    "~tower-number-aleph-one": r"$\mathfrak{t}>\aleph_1$",
+    "tower-number-continuum": r"$\mathfrak{t}=\mathfrak{c}$",
+    "splitting-number-aleph-one": r"$\mathfrak{s}=\aleph_1$",
+    "~splitting-number-aleph-one": r"$\mathfrak{s}>\aleph_1$",
+    "continuum-power-aleph-one": r"$2^{\aleph_1}=\mathfrak{c}$",
+    "~continuum-power-aleph-one": r"$2^{\aleph_1}>\mathfrak{c}$",
     "ch": r"$\mathsf{CH}$",
+    "~ch": r"$\neg\mathsf{CH}$",
+    "martins-axiom-aleph-one": r"$\mathsf{MA}(\aleph_1)$",
+    "martins-axiom-sigma-centred": r"$\mathsf{MA}(\sigma\text{-centred})$",
+    "pseudo-intersection-number-continuum": r"$\mathfrak{p}=\mathfrak{c}$",
 }
 
 
@@ -309,7 +319,11 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
     n_cond = len(cond_set)
     n_res = len(all_w)
     n_unres = n_cands - n_res
-    ax_counts = Counter(axs[0] for _, axs in cond_by_pat.values())
+    ax_counts = Counter(tuple(axs) for _, axs in cond_by_pat.values())
+    n_st = ax_counts[("binary-souslin-tree",)]
+    n_b1 = ax_counts[("bounding-number-aleph-one",)]
+    n_diam = ax_counts[("diamond",)]
+    n_other = n_cond - n_st - n_b1 - n_diam
 
     lines = [
         "% Auto-generated summary and per-property coverage tables",
@@ -323,7 +337,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
         f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
-        f"Realised conditionally only ($\\ST$: {ax_counts['binary-souslin-tree']}, $\\mathfrak{{b}}=\\aleph_1$: {ax_counts['bounding-number-aleph-one']}, $\\diamondsuit$: {ax_counts['diamond']}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
+        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}, $\\ST$: {n_st}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
         r"\midrule",
         f"Total resolved profiles & {n_res:,} & {100.0 * n_res / n_cands:.1f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",
@@ -539,6 +553,48 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
         ("cardinality-at-most-c", "0", "hereditarily-separable", "1"):
             r"Independent of $\ZFC$: refuted under $\mathsf{PFA}$ (no S-spaces, so compact $\mathrm{hSep}$ implies first countable and $|X|\le\mathfrak{c}$); realised under $\diamondsuit$ by Fedorchuk's compactum of cardinality $2^{\mathfrak{c}}$.",
     }
+
+    if not f2:
+        f3 = []
+        n_props = len(props)
+        for i in range(n_props):
+            for j in range(i + 1, n_props):
+                for k in range(j + 1, n_props):
+                    for vi in ("0", "1"):
+                        for vj in ("0", "1"):
+                            for vk in ("0", "1"):
+                                cnt = sum(
+                                    1 for pat in cands
+                                    if pat[i] == vi and pat[j] == vj and pat[k] == vk
+                                )
+                                if cnt > 0 and not any(
+                                    pat[i] == vi and pat[j] == vj and pat[k] == vk
+                                    for pat in all_w
+                                ):
+                                    f3.append((cnt, props[i], vi, props[j], vj, props[k], vk))
+        f3.sort(reverse=True)
+        lines = [
+            "% Auto-generated size-3 frontier table (0 remaining size-<=2 frontier pairs!)",
+            r"\begin{table}[htbp]",
+            r"\centering",
+            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are the top 15 of {len(f3)} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
+            r"\label{tab:ch-frontier-size2}",
+            r"\scriptsize",
+            r"\begin{tabular}{@{}r l r@{}}",
+            r"\toprule",
+            r"\textbf{\#} & \textbf{Unresolved size-3 combination} & \textbf{Unresolved cands.} \\",
+            r"\midrule",
+        ]
+        for r_idx, (cnt, pi, vi, pj, vj, pk, vk) in enumerate(f3[:15], 1):
+            triple_tex = f"{lit_tex(pi, vi)} $\\land$ {lit_tex(pj, vj)} $\\land$ {lit_tex(pk, vk)}"
+            lines.append(f"{r_idx} & {triple_tex} & {cnt} \\\\")
+        lines += [
+            r"\bottomrule",
+            r"\end{tabular}",
+            r"\end{table}",
+            "",
+        ]
+        return "\n".join(lines)
 
     lines = [
         "% Auto-generated size-<=2 frontier table",

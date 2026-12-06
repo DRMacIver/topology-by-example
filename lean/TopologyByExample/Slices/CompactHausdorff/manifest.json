@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "c1dbc35984cd67e587212a69dd24c91cc6209e3c4e527c058598c87e8828dfa8",
+  "input_sha256": "258eea4cc4b570cd5a339a4ff62f9fde54de0f2169e5243960bd7a0405003a6d",
   "properties": [
     "finite",
     "countable",
@@ -157,18 +157,6 @@
     "0000001000000110000000001001",
     "0000001000000110000010000000",
     "0000001000000110000010001000",
-    "0000001000001100000000000000",
-    "0000001000001100000000000001",
-    "0000001000001100000010000000",
-    "0000001000001100010000000000",
-    "0000001000001100010000000001",
-    "0000001000001100010010000000",
-    "0000001000011100000000000000",
-    "0000001000011100000000000001",
-    "0000001000011100000010000000",
-    "0000001000011100010000000000",
-    "0000001000011100010000000001",
-    "0000001000011100010010000000",
     "0001000000000000000000000000",
     "0001000000000000000000000001",
     "0001000000000000000010000000",
@@ -194,23 +182,18 @@
     "0001000000001100000000000000",
     "0001000000001100000000000001",
     "0001000000001100000010000000",
-    "0001000000001100000110000000",
     "0001000000001100010000000000",
     "0001000000001100010000000001",
     "0001000000001100010010000000",
-    "0001000000001100010110000000",
     "0001000000011100000000000000",
     "0001000000011100000000000001",
     "0001000000011100000010000000",
-    "0001000000011100000110000000",
     "0001000000011100010000000000",
     "0001000000011100010000000001",
     "0001000000011100010000010000",
     "0001000000011100010000010001",
     "0001000000011100010010000000",
     "0001000000011100010010010000",
-    "0001000000011100010110000000",
-    "0001000000011100010110010000",
     "0001000000100000000000000000",
     "0001000000100000000000000001",
     "0001000000100000000010000000",
@@ -226,26 +209,9 @@
     "0001000000101100000000000000",
     "0001000000101100000000000001",
     "0001000000101100000010000000",
-    "0001000000101100000110000000",
     "0001000000101100010000000000",
     "0001000000101100010000000001",
     "0001000000101100010010000000",
-    "0001000000101100010110000000",
-    "0001000001101100000000000000",
-    "0001000001101100000000000001",
-    "0001000001101100000010000000",
-    "0001000001101100000110000000",
-    "0001000011111100000000000000",
-    "0001000011111100000000000001",
-    "0001000011111100000010000000",
-    "0001000011111100000110000000",
-    "0001000011111100010000000000",
-    "0001000011111100010000000001",
-    "0001000011111100010010000000",
-    "0001000011111100010110000000",
-    "0001000011111100110000000000",
-    "0001000011111100110000000001",
-    "0001000011111100110010000000",
     "0001001000000000000000000000",
     "0001001000000000000000000001",
     "0001001000000000000010000000",
@@ -274,12 +240,6 @@
     "0001001000001100010000000000",
     "0001001000001100010000000001",
     "0001001000001100010010000000",
-    "0001001000011100000000000000",
-    "0001001000011100000000000001",
-    "0001001000011100000010000000",
-    "0001001000011100010000000000",
-    "0001001000011100010000000001",
-    "0001001000011100010010000000",
     "0001001000100000000000000000",
     "0001001000100000000000000001",
     "0001001000100000000010000000",
@@ -298,9 +258,6 @@
     "0001001000101100010000000000",
     "0001001000101100010000000001",
     "0001001000101100010010000000",
-    "0001001001101100000000000000",
-    "0001001001101100000000000001",
-    "0001001001101100000010000000",
     "0001011000000000000000000000",
     "0001011000000000000000000001",
     "0001011000000000000010000000",
@@ -335,11 +292,9 @@
     "0001011000001100000000001001",
     "0001011000001100000010000000",
     "0001011000001100000010001000",
-    "0001011000001100000110000000",
     "0001011000001100010000000000",
     "0001011000001100010000000001",
     "0001011000001100010010000000",
-    "0001011000001100010110000000",
     "0001011000100000000000000000",
     "0001011000100000000000000001",
     "0001011000100000000010000000",
@@ -367,27 +322,15 @@
     "0001011000101100000000000000",
     "0001011000101100000000000001",
     "0001011000101100000010000000",
-    "0001011000101100000110000000",
     "0001011000101100001000000000",
     "0001011000101100001000000001",
     "0001011000101100001010000000",
-    "0001011000101100001110000000",
     "0001011000101100010000000000",
     "0001011000101100010000000001",
     "0001011000101100010010000000",
-    "0001011000101100010110000000",
     "0001011000101100011000000000",
     "0001011000101100011000000001",
     "0001011000101100011010000000",
-    "0001011000101100011110000000",
-    "0001011001101100000000000000",
-    "0001011001101100000000000001",
-    "0001011001101100000010000000",
-    "0001011001101100000110000000",
-    "0001011001101100001000000000",
-    "0001011001101100001000000001",
-    "0001011001101100001010000000",
-    "0001011001101100001110000000",
     "0011000000000000000000000000",
     "0011000000000000000000000001",
     "0011000000000000000010000000",
@@ -706,7 +649,6 @@
     "0011111111111101111000001111",
     "0011111111111101111000011110",
     "0011111111111101111000011111",
-    "0011111111111101111010001110",
     "0011111111111101111010011110",
     "0111111111111101111110011110",
     "1111111111111001111111111110",
@@ -716,722 +658,822 @@
     {
       "pattern": "0000000000001100000000000000",
       "recipe": "product(fort-two-to-c, long-circle)",
-      "proof_index": 10
+      "proof_index": 59
+    },
+    {
+      "pattern": "0001000000001100000000000000",
+      "recipe": "product(lexicographic-interval-cantor, connected-lexicographic-cube-kappa)",
+      "proof_index": 65
     },
     {
       "pattern": "0011000000001100000000000000",
       "recipe": "product(cantor-set, closed-long-ray)",
-      "proof_index": 67
+      "proof_index": 40
     },
     {
       "pattern": "0011011000001100000000000000",
       "recipe": "product(bucket-handle, compact-franklin-rajagopalan)",
-      "proof_index": 119
+      "proof_index": 38
     },
     {
       "pattern": "0000000001101100000000000000",
       "recipe": "sum(compact-supercontinuum-star, franklin-compact)",
-      "proof_index": 25
+      "proof_index": 103
     },
     {
       "pattern": "0011000001101100000000000000",
       "recipe": "product(concentric-circles, franklin-compact)",
-      "proof_index": 83
+      "proof_index": 54
     },
     {
       "pattern": "0011011001101100000000000000",
       "recipe": "product(bucket-handle, franklin-compact)",
-      "proof_index": 123
+      "proof_index": 39
     },
     {
       "pattern": "0000000000011100000000000000",
       "recipe": "sum(closed-ordinal-c-plus, helly-space)",
-      "proof_index": 14
+      "proof_index": 99
+    },
+    {
+      "pattern": "0001000000011100000000000000",
+      "recipe": "sum(lexicographic-cube-kappa, alexandroff-square)",
+      "proof_index": 125
     },
     {
       "pattern": "0011000000011100000000000000",
       "recipe": "sum(helly-space, long-circle)",
-      "proof_index": 71
+      "proof_index": 123
     },
     {
       "pattern": "0000000011111100000000000000",
       "recipe": "sum(fort-two-to-c, helly-space)",
-      "proof_index": 27
+      "proof_index": 112
     },
     {
       "pattern": "0011000011111100000000000000",
       "recipe": "sum(fort-uncountable, helly-space)",
-      "proof_index": 87
+      "proof_index": 119
     },
     {
       "pattern": "0011000111111100000000000000",
       "recipe": "product(cantor-set, cone-lexicographic-square)",
-      "proof_index": 106
+      "proof_index": 43
     },
     {
       "pattern": "0011011111111100000000000000",
       "recipe": "product(cantor-set, helly-space)",
-      "proof_index": 129
+      "proof_index": 48
     },
     {
       "pattern": "0000000000000010000000000000",
       "recipe": "sum(beta-half-line-identified-pair, stone-cech-uncountable)",
-      "proof_index": 0
+      "proof_index": 75
     },
     {
       "pattern": "0001000000000010000000000000",
       "recipe": "sum(beta-half-line-identified-pair, finite-discrete)",
-      "proof_index": 51
+      "proof_index": 74
     },
     {
       "pattern": "0000000000000110000000000000",
       "recipe": "sum(stone-cech-uncountable, torus)",
-      "proof_index": 7
+      "proof_index": 136
     },
     {
       "pattern": "0001000000000110000000000000",
       "recipe": "sum(stone-cech-remainder, torus)",
-      "proof_index": 57
+      "proof_index": 135
     },
     {
       "pattern": "0000001000000110000000000000",
       "recipe": "sum(cantor-cube-two-to-c, helly-space)",
-      "proof_index": 46
+      "proof_index": 83
+    },
+    {
+      "pattern": "0001001000000110000000000000",
+      "recipe": "sum(measure-algebra-stone-space, arcless-hereditarily-decomposable-continuum)",
+      "proof_index": 129
     },
     {
       "pattern": "0001011000000110000000000000",
       "recipe": "sum(continuum-cube, helly-space)",
-      "proof_index": 62
+      "proof_index": 105
     },
     {
       "pattern": "0000000000011100010000000000",
       "recipe": "sum(fort-two-to-c, long-circle)",
-      "proof_index": 18
+      "proof_index": 114
+    },
+    {
+      "pattern": "0001000000011100010000000000",
+      "recipe": "sum(lexicographic-cube-kappa, arcless-hereditarily-decomposable-continuum)",
+      "proof_index": 126
     },
     {
       "pattern": "0011000000011100010000000000",
       "recipe": "sum(circle, closed-long-ray)",
-      "proof_index": 75
+      "proof_index": 96
     },
     {
       "pattern": "0000000011111100110000000000",
       "recipe": "sum(fort-two-to-c, lexicographic-square)",
-      "proof_index": 37
+      "proof_index": 113
     },
     {
       "pattern": "0011000011111100110000000000",
       "recipe": "sum(fort-uncountable, lexicographic-square)",
-      "proof_index": 97
+      "proof_index": 120
     },
     {
       "pattern": "0011000111111100110000000000",
       "recipe": "sum(circle, lexicographic-hilbert-cube)",
-      "proof_index": 112
+      "proof_index": 98
     },
     {
       "pattern": "0011011111111101111000000000",
       "recipe": "sum(sum(double-arrow, torus), torus)",
-      "proof_index": 131
+      "proof_index": 137
     },
     {
       "pattern": "0000000000001100000010000000",
       "recipe": "product(cantor-set, closed-ordinal-c-plus)",
-      "proof_index": 12
+      "proof_index": 41
+    },
+    {
+      "pattern": "0001000000001100000010000000",
+      "recipe": "product(lexicographic-interval-cantor, lexicographic-cube-kappa)",
+      "proof_index": 66
     },
     {
       "pattern": "0011000000001100000010000000",
       "recipe": "product(cantor-set, omega-one-plus-one)",
-      "proof_index": 69
+      "proof_index": 49
     },
     {
       "pattern": "0011011000001100000010000000",
       "recipe": "product(cantor-set, compact-franklin-rajagopalan)",
-      "proof_index": 121
+      "proof_index": 42
     },
     {
       "pattern": "0011000001101100000010000000",
       "recipe": "product(alexandroff-duplicate-cantor, franklin-compact)",
-      "proof_index": 85
+      "proof_index": 35
     },
     {
       "pattern": "0011011001101100000010000000",
       "recipe": "product(cantor-set, franklin-compact)",
-      "proof_index": 125
+      "proof_index": 47
     },
     {
       "pattern": "0000000000011100000010000000",
       "recipe": "sum(omega-one-plus-one, product(cantor-set, fort-two-to-c))",
-      "proof_index": 16
+      "proof_index": 131
+    },
+    {
+      "pattern": "0001000000011100000010000000",
+      "recipe": "sum(lexicographic-cube-kappa, rational-sequence-compactification)",
+      "proof_index": 127
     },
     {
       "pattern": "0011000000011100000010000000",
       "recipe": "sum(omega-one-plus-one, product(cantor-set, fort-uncountable))",
-      "proof_index": 73
+      "proof_index": 132
     },
     {
       "pattern": "0000000011111100000010000000",
       "recipe": "sum(double-arrow, product(cantor-set, fort-two-to-c))",
-      "proof_index": 33
+      "proof_index": 108
     },
     {
       "pattern": "0011000011111100000010000000",
       "recipe": "sum(double-arrow, product(cantor-set, fort-uncountable))",
-      "proof_index": 93
+      "proof_index": 109
     },
     {
       "pattern": "0011011011111100000010000000",
       "recipe": "sum(cantor-set, rational-sequence-compactification)",
-      "proof_index": 127
+      "proof_index": 91
     },
     {
       "pattern": "0011000111111100000010000000",
       "recipe": "product(cantor-set, sum(alexandroff-duplicate-cantor, double-arrow))",
-      "proof_index": 110
+      "proof_index": 50
     },
     {
       "pattern": "0000000000000010000010000000",
       "recipe": "sum(beta-nat-identified-pair, stone-cech-uncountable)",
-      "proof_index": 4
+      "proof_index": 79
     },
     {
       "pattern": "0001000000000010000010000000",
       "recipe": "sum(beta-nat-identified-pair, stone-cech-remainder)",
-      "proof_index": 55
+      "proof_index": 78
+    },
+    {
+      "pattern": "0001001000000010000010000000",
+      "recipe": "sum(measure-algebra-stone-space, beta-nat-identified-pair)",
+      "proof_index": 130
     },
     {
       "pattern": "0001011000000010000010000000",
       "recipe": "beta-nat-identified-pair",
-      "proof_index": 60
+      "proof_index": 5
     },
     {
       "pattern": "0000000000000110000010000000",
       "recipe": "sum(cantor-set, stone-cech-uncountable)",
-      "proof_index": 9
+      "proof_index": 94
     },
     {
       "pattern": "0001000000000110000010000000",
       "recipe": "sum(cantor-set, stone-cech-remainder)",
-      "proof_index": 59
+      "proof_index": 93
     },
     {
       "pattern": "0000001000000110000010000000",
       "recipe": "sum(cantor-cube-two-to-c, double-arrow)",
-      "proof_index": 49
+      "proof_index": 82
+    },
+    {
+      "pattern": "0001001000000110000010000000",
+      "recipe": "sum(cantor-cube-continuum, measure-algebra-stone-space)",
+      "proof_index": 81
     },
     {
       "pattern": "0001011000000110000010000000",
       "recipe": "sum(cantor-set, stone-cech-naturals)",
-      "proof_index": 66
+      "proof_index": 92
     },
     {
       "pattern": "0000000000011100010010000000",
       "recipe": "sum(cantor-set, sum(fort-two-to-c, omega-one-plus-one))",
-      "proof_index": 21
+      "proof_index": 95
+    },
+    {
+      "pattern": "0001000000011100010010000000",
+      "recipe": "sum(lexicographic-cube-kappa, alexandroff-duplicate-cantor)",
+      "proof_index": 124
     },
     {
       "pattern": "0011000000011100010010000000",
       "recipe": "sum(alexandroff-duplicate-cantor, omega-one-plus-one)",
-      "proof_index": 79
+      "proof_index": 73
     },
     {
       "pattern": "0000000011111100110010000000",
       "recipe": "sum(double-arrow, fort-two-to-c)",
-      "proof_index": 42
+      "proof_index": 106
     },
     {
       "pattern": "0011000011111100110010000000",
       "recipe": "sum(double-arrow, fort-uncountable)",
-      "proof_index": 102
+      "proof_index": 107
     },
     {
       "pattern": "0011000111111100110010000000",
       "recipe": "sum(alexandroff-duplicate-cantor, double-arrow)",
-      "proof_index": 117
+      "proof_index": 72
     },
     {
       "pattern": "0000000000001100000110000000",
       "recipe": "product(fort-two-to-c, omega-one-plus-one)",
-      "proof_index": 13
+      "proof_index": 60
     },
     {
       "pattern": "0011000000001100000110000000",
       "recipe": "sum(franklin-compact, omega-one-plus-one)",
-      "proof_index": 70
+      "proof_index": 122
     },
     {
       "pattern": "0011011000001100000110000000",
       "recipe": "sum(compact-franklin-rajagopalan, franklin-compact)",
-      "proof_index": 122
+      "proof_index": 102
     },
     {
       "pattern": "0000000001101100000110000000",
       "recipe": "sum(fort-two-to-c, franklin-compact)",
-      "proof_index": 26
+      "proof_index": 111
     },
     {
       "pattern": "0011000001101100000110000000",
       "recipe": "sum(fort-uncountable, franklin-compact)",
-      "proof_index": 86
+      "proof_index": 118
     },
     {
       "pattern": "0011011001101100000110000000",
       "recipe": "franklin-compact",
-      "proof_index": 126
+      "proof_index": 24
     },
     {
       "pattern": "0000000000011100000110000000",
       "recipe": "sum(closed-ordinal-c-plus, rational-sequence-compactification)",
-      "proof_index": 17
+      "proof_index": 100
     },
     {
       "pattern": "0011000000011100000110000000",
       "recipe": "sum(omega-one-plus-one, product(fort-uncountable, fort-uncountable))",
-      "proof_index": 74
+      "proof_index": 133
     },
     {
       "pattern": "0011011011111100000110000000",
       "recipe": "rational-sequence-compactification",
-      "proof_index": 128
+      "proof_index": 68
     },
     {
       "pattern": "0000000000011100010110000000",
       "recipe": "sum(fort-two-to-c, omega-one-plus-one)",
-      "proof_index": 23
+      "proof_index": 115
     },
     {
       "pattern": "0011000000011100010110000000",
       "recipe": "sum(fort-uncountable, omega-one-plus-one)",
-      "proof_index": 81
+      "proof_index": 121
     },
     {
       "pattern": "0000000000000010000000100000",
       "recipe": "sum(beta-half-line-remainder, stone-cech-uncountable)",
-      "proof_index": 2
+      "proof_index": 77
     },
     {
       "pattern": "0001000000000010000000100000",
       "recipe": "sum(beta-half-line-remainder, finite-discrete)",
-      "proof_index": 53
+      "proof_index": 76
     },
     {
       "pattern": "0000000000000010000010100000",
       "recipe": "sum(stone-cech-remainder, stone-cech-uncountable)",
-      "proof_index": 5
+      "proof_index": 134
     },
     {
       "pattern": "0001000000000010000010100000",
       "recipe": "stone-cech-remainder",
-      "proof_index": 56
+      "proof_index": 70
     },
     {
       "pattern": "0000000000000010000011100000",
       "recipe": "stone-cech-uncountable",
-      "proof_index": 6
+      "proof_index": 71
+    },
+    {
+      "pattern": "0001001000000010000011100000",
+      "recipe": "measure-algebra-stone-space",
+      "proof_index": 30
     },
     {
       "pattern": "0001011000000010000011100000",
       "recipe": "stone-cech-naturals",
-      "proof_index": 61
+      "proof_index": 69
     },
     {
       "pattern": "0000000000011100010000010000",
       "recipe": "sum(closed-ordinal-c-plus, unit-interval)",
-      "proof_index": 20
+      "proof_index": 101
+    },
+    {
+      "pattern": "0001000000011100010000010000",
+      "recipe": "sum(lexicographic-interval-cantor, connected-lexicographic-cube-kappa)",
+      "proof_index": 128
     },
     {
       "pattern": "0011000000011100010000010000",
       "recipe": "sum(cantor-set, closed-long-ray)",
-      "proof_index": 77
+      "proof_index": 85
     },
     {
       "pattern": "0011000111111100110000010000",
       "recipe": "sum(cantor-set, lexicographic-square)",
-      "proof_index": 115
+      "proof_index": 89
     },
     {
       "pattern": "0011011111111101111000010000",
       "recipe": "sum(double-arrow, unit-interval)",
-      "proof_index": 133
+      "proof_index": 110
     },
     {
       "pattern": "0000000000011100010010010000",
       "recipe": "sum(cantor-set, closed-ordinal-c-plus)",
-      "proof_index": 22
+      "proof_index": 86
+    },
+    {
+      "pattern": "0001000000011100010010010000",
+      "recipe": "lexicographic-cube-kappa",
+      "proof_index": 26
     },
     {
       "pattern": "0011000000011100010010010000",
       "recipe": "sum(cantor-set, omega-one-plus-one)",
-      "proof_index": 80
+      "proof_index": 90
+    },
+    {
+      "pattern": "0011000111111100110010010000",
+      "recipe": "lexicographic-interval-cantor",
+      "proof_index": 27
     },
     {
       "pattern": "0011011111111101111010010000",
       "recipe": "double-arrow",
-      "proof_index": 134
+      "proof_index": 20
     },
     {
       "pattern": "0000000000011100010110010000",
       "recipe": "closed-ordinal-c-plus",
-      "proof_index": 24
+      "proof_index": 12
     },
     {
       "pattern": "0011000000011100010110010000",
       "recipe": "omega-one-plus-one",
-      "proof_index": 82
+      "proof_index": 31
     },
     {
       "pattern": "0000001000000110000000001000",
       "recipe": "sum(cantor-cube-two-to-c, torus)",
-      "proof_index": 47
+      "proof_index": 84
     },
     {
       "pattern": "0001011000000110000000001000",
       "recipe": "product(cantor-set, continuum-cube)",
-      "proof_index": 64
+      "proof_index": 44
     },
     {
       "pattern": "0000001000000110000010001000",
       "recipe": "cantor-cube-two-to-c",
-      "proof_index": 50
+      "proof_index": 7
+    },
+    {
+      "pattern": "0001011000000110000010001000",
+      "recipe": "cantor-cube-continuum",
+      "proof_index": 6
     },
     {
       "pattern": "0000000011111100000000000010",
       "recipe": "product(compact-supercontinuum-star, todorcevic-corson-compact)",
-      "proof_index": 29
+      "proof_index": 53
     },
     {
       "pattern": "0011000011111100000000000010",
       "recipe": "product(todorcevic-corson-compact, torus)",
-      "proof_index": 89
+      "proof_index": 67
     },
     {
       "pattern": "0000000011111100110000000010",
       "recipe": "sum(compact-supercontinuum-star, todorcevic-corson-compact)",
-      "proof_index": 39
+      "proof_index": 104
     },
     {
       "pattern": "0011000011111100110000000010",
       "recipe": "sum(bucket-handle, todorcevic-corson-compact)",
-      "proof_index": 99
+      "proof_index": 80
     },
     {
       "pattern": "0000000011111100000010000010",
       "recipe": "product(fort-two-to-c, todorcevic-corson-compact)",
-      "proof_index": 34
+      "proof_index": 61
     },
     {
       "pattern": "0011000011111100000010000010",
       "recipe": "product(cantor-set, todorcevic-corson-compact)",
-      "proof_index": 94
+      "proof_index": 51
     },
     {
       "pattern": "0000000011111100110010000010",
       "recipe": "sum(fort-two-to-c, todorcevic-corson-compact)",
-      "proof_index": 43
+      "proof_index": 116
     },
     {
       "pattern": "0011000011111100110010000010",
       "recipe": "todorcevic-corson-compact",
-      "proof_index": 103
+      "proof_index": 139
     },
     {
       "pattern": "0000000011111100000000000110",
       "recipe": "product(fort-two-to-c, torus)",
-      "proof_index": 31
+      "proof_index": 62
     },
     {
       "pattern": "0011000011111100000000000110",
       "recipe": "product(alexandroff-square, cantor-set)",
-      "proof_index": 91
+      "proof_index": 36
     },
     {
       "pattern": "0011000111111100000000000110",
       "recipe": "product(concentric-circles, torus)",
-      "proof_index": 108
+      "proof_index": 55
     },
     {
       "pattern": "0000000011111100110000000110",
       "recipe": "sum(fort-two-to-c, torus)",
-      "proof_index": 40
+      "proof_index": 117
     },
     {
       "pattern": "0011000011111100110000000110",
       "recipe": "sum(circle, compact-uncountable-star)",
-      "proof_index": 100
+      "proof_index": 97
     },
     {
       "pattern": "0011000111111100110000000110",
       "recipe": "concentric-circles",
-      "proof_index": 114
+      "proof_index": 15
     },
     {
       "pattern": "0000000011111100000010000110",
       "recipe": "product(cantor-set, fort-two-to-c)",
-      "proof_index": 35
+      "proof_index": 45
     },
     {
       "pattern": "0011000011111100000010000110",
       "recipe": "product(cantor-set, fort-uncountable)",
-      "proof_index": 95
+      "proof_index": 46
     },
     {
       "pattern": "0011000111111100000010000110",
       "recipe": "product(alexandroff-duplicate-cantor, cantor-set)",
-      "proof_index": 111
+      "proof_index": 34
     },
     {
       "pattern": "0000000011111100110010000110",
       "recipe": "sum(cantor-set, fort-two-to-c)",
-      "proof_index": 44
+      "proof_index": 87
     },
     {
       "pattern": "0011000011111100110010000110",
       "recipe": "sum(cantor-set, fort-uncountable)",
-      "proof_index": 104
+      "proof_index": 88
     },
     {
       "pattern": "0011000111111100110010000110",
       "recipe": "alexandroff-duplicate-cantor",
-      "proof_index": 118
+      "proof_index": 0
     },
     {
       "pattern": "0000000011111100000110000110",
       "recipe": "product(fort-two-to-c, fort-two-to-c)",
-      "proof_index": 36
+      "proof_index": 58
     },
     {
       "pattern": "0011000011111100000110000110",
       "recipe": "product(fort-uncountable, fort-uncountable)",
-      "proof_index": 96
+      "proof_index": 63
     },
     {
       "pattern": "0000000011111100110110000110",
       "recipe": "fort-two-to-c",
-      "proof_index": 45
+      "proof_index": 22
     },
     {
       "pattern": "0011000011111100110110000110",
       "recipe": "fort-uncountable",
-      "proof_index": 105
+      "proof_index": 23
     },
     {
       "pattern": "0011111111111101111000001110",
       "recipe": "sum(torus, torus)",
-      "proof_index": 135
+      "proof_index": 138
     },
     {
       "pattern": "0011111111111101111000011110",
       "recipe": "two-closed-intervals",
-      "proof_index": 137
+      "proof_index": 140
     },
     {
       "pattern": "0011111111111101111010011110",
       "recipe": "cantor-set",
-      "proof_index": 139
+      "proof_index": 8
     },
     {
       "pattern": "0111111111111101111110011110",
       "recipe": "one-point-compactification(discrete-naturals)",
-      "proof_index": 140
+      "proof_index": 32
     },
     {
       "pattern": "1111111111111001111111111110",
       "recipe": "finite-discrete",
-      "proof_index": 141
+      "proof_index": 21
     },
     {
       "pattern": "0000000000001100000000000001",
       "recipe": "uniform-cone(closed-ordinal-c-plus)",
-      "proof_index": 11
+      "proof_index": 142
+    },
+    {
+      "pattern": "0001000000001100000000000001",
+      "recipe": "uniform-cone(lexicographic-cube-kappa)",
+      "proof_index": 147
     },
     {
       "pattern": "0011000000001100000000000001",
       "recipe": "product(circle, closed-long-ray)",
-      "proof_index": 68
+      "proof_index": 52
     },
     {
       "pattern": "0011011000001100000000000001",
       "recipe": "product(helly-space, uniform-cone(compact-franklin-rajagopalan))",
-      "proof_index": 120
+      "proof_index": 64
     },
     {
       "pattern": "0011000001101100000000000001",
       "recipe": "product(cone-lexicographic-square, uniform-cone(franklin-compact))",
-      "proof_index": 84
+      "proof_index": 56
     },
     {
       "pattern": "0011011001101100000000000001",
       "recipe": "uniform-cone(franklin-compact)",
-      "proof_index": 124
+      "proof_index": 146
     },
     {
       "pattern": "0000000000011100000000000001",
       "recipe": "wedge(long-circle, uniform-cone(fort-two-to-c))",
-      "proof_index": 15
+      "proof_index": 161
+    },
+    {
+      "pattern": "0001000000011100000000000001",
+      "recipe": "wedge(connected-lexicographic-cube-kappa, alexandroff-square)",
+      "proof_index": 158
     },
     {
       "pattern": "0011000000011100000000000001",
       "recipe": "wedge(helly-space, long-circle)",
-      "proof_index": 72
+      "proof_index": 160
     },
     {
       "pattern": "0000000011111100000000000001",
       "recipe": "wedge(compact-supercontinuum-star, helly-space)",
-      "proof_index": 28
+      "proof_index": 155
     },
     {
       "pattern": "0011000011111100000000000001",
       "recipe": "wedge(alexandroff-square, helly-space)",
-      "proof_index": 88
+      "proof_index": 153
     },
     {
       "pattern": "0011000111111100000000000001",
       "recipe": "cone-lexicographic-square",
-      "proof_index": 107
+      "proof_index": 16
     },
     {
       "pattern": "0011011111111100000000000001",
       "recipe": "helly-space",
-      "proof_index": 130
+      "proof_index": 25
     },
     {
       "pattern": "0000000000000010000000000001",
       "recipe": "product(beta-half-line-high-weight-remainder, beta-half-line-identified-pair)",
-      "proof_index": 1
+      "proof_index": 37
     },
     {
       "pattern": "0001000000000010000000000001",
       "recipe": "beta-half-line-identified-pair",
-      "proof_index": 52
+      "proof_index": 3
     },
     {
       "pattern": "0000000000000110000000000001",
       "recipe": "uniform-cone(stone-cech-uncountable)",
-      "proof_index": 8
+      "proof_index": 149
     },
     {
       "pattern": "0001000000000110000000000001",
       "recipe": "countable-power(beta-half-line-identified-pair)",
-      "proof_index": 58
+      "proof_index": 19
+    },
+    {
+      "pattern": "0001001000000110000000000001",
+      "recipe": "uniform-cone(measure-algebra-stone-space)",
+      "proof_index": 148
     },
     {
       "pattern": "0001011000000110000000000001",
       "recipe": "product(continuum-cube, helly-space)",
-      "proof_index": 63
+      "proof_index": 57
     },
     {
       "pattern": "0000000000011100010000000001",
       "recipe": "wedge(uniform-cone(double-arrow), wedge(compact-supercontinuum-star, long-circle))",
-      "proof_index": 19
+      "proof_index": 162
+    },
+    {
+      "pattern": "0001000000011100010000000001",
+      "recipe": "wedge(connected-lexicographic-cube-kappa, arcless-hereditarily-decomposable-continuum)",
+      "proof_index": 159
     },
     {
       "pattern": "0011000000011100010000000001",
       "recipe": "long-circle",
-      "proof_index": 76
+      "proof_index": 29
     },
     {
       "pattern": "0000000011111100110000000001",
       "recipe": "wedge(compact-supercontinuum-star, lexicographic-square)",
-      "proof_index": 38
+      "proof_index": 156
     },
     {
       "pattern": "0011000011111100110000000001",
       "recipe": "wedge(compact-uncountable-star, lexicographic-square)",
-      "proof_index": 98
+      "proof_index": 157
     },
     {
       "pattern": "0011000111111100110000000001",
       "recipe": "wedge(arcless-hereditarily-decomposable-continuum, lexicographic-square)",
-      "proof_index": 113
+      "proof_index": 154
     },
     {
       "pattern": "0011011111111101111000000001",
       "recipe": "uniform-cone(double-arrow)",
-      "proof_index": 132
+      "proof_index": 144
     },
     {
       "pattern": "0000000000000010000000100001",
       "recipe": "beta-half-line-high-weight-remainder",
-      "proof_index": 3
+      "proof_index": 2
     },
     {
       "pattern": "0001000000000010000000100001",
       "recipe": "beta-half-line-remainder",
-      "proof_index": 54
+      "proof_index": 4
+    },
+    {
+      "pattern": "0000000000011100010000010001",
+      "recipe": "closed-long-ray-c-plus",
+      "proof_index": 11
+    },
+    {
+      "pattern": "0001000000011100010000010001",
+      "recipe": "connected-lexicographic-cube-kappa",
+      "proof_index": 17
     },
     {
       "pattern": "0011000000011100010000010001",
       "recipe": "closed-long-ray",
-      "proof_index": 78
+      "proof_index": 10
     },
     {
       "pattern": "0011000111111100110000010001",
       "recipe": "lexicographic-square",
-      "proof_index": 116
+      "proof_index": 28
     },
     {
       "pattern": "0000001000000110000000001001",
       "recipe": "tychonoff-cube-two-to-c",
-      "proof_index": 48
+      "proof_index": 141
     },
     {
       "pattern": "0001011000000110000000001001",
       "recipe": "continuum-cube",
-      "proof_index": 65
+      "proof_index": 18
     },
     {
       "pattern": "0000000011111100000000000011",
       "recipe": "uniform-cone(sum(fort-two-to-c, todorcevic-corson-compact))",
-      "proof_index": 30
+      "proof_index": 150
     },
     {
       "pattern": "0011000011111100000000000011",
       "recipe": "uniform-cone(todorcevic-corson-compact)",
-      "proof_index": 90
+      "proof_index": 151
     },
     {
       "pattern": "0000000011111100000000000111",
       "recipe": "uniform-cone(fort-two-to-c)",
-      "proof_index": 32
+      "proof_index": 145
     },
     {
       "pattern": "0011000011111100000000000111",
       "recipe": "alexandroff-square",
-      "proof_index": 92
+      "proof_index": 1
     },
     {
       "pattern": "0011000111111100000000000111",
       "recipe": "uniform-cone(concentric-circles)",
-      "proof_index": 109
+      "proof_index": 143
     },
     {
       "pattern": "0000000011111100110000000111",
       "recipe": "compact-supercontinuum-star",
-      "proof_index": 41
+      "proof_index": 13
     },
     {
       "pattern": "0011000011111100110000000111",
       "recipe": "compact-uncountable-star",
-      "proof_index": 101
+      "proof_index": 14
     },
     {
       "pattern": "0011111111111101111000001111",
       "recipe": "circle",
-      "proof_index": 136
+      "proof_index": 9
     },
     {
       "pattern": "0011111111111101111000011111",
       "recipe": "unit-interval",
-      "proof_index": 138
+      "proof_index": 152
     },
     {
       "pattern": "1111111111111001111111111111",
       "recipe": "one-point-space",
-      "proof_index": 142
+      "proof_index": 33
     }
   ],
-  "candidate_count": 677,
-  "witness_count": 143,
-  "unresolved_candidate_count": 534,
+  "candidate_count": 619,
+  "witness_count": 163,
+  "unresolved_candidate_count": 456,
   "lean": {
     "module": "TopologyByExample.Slices.CompactHausdorff.StudyClassification",
     "correctness": "TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct",
@@ -1446,26 +1488,26 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "2629b96e2b90c307b6a6a09c1c79a1fd660b8e7ce8d9755c1f66a3dcb74a230a",
-    "WitnessCore.lean": "eb660b7583409d7b2399c924e7415ee0b697149a4d4e2c33b1849e66b8c9ea15",
-    "WitnessShard00.lean": "81614047956b8c948e1ed63516d85ca85659a7bd4fcad9520130ae015c84eb4d",
-    "WitnessShard01.lean": "32a515d6e2322418770605a3f6f86bd68729bfb8bd10efea7d3543756a5f28ab",
-    "WitnessShard02.lean": "d29a818bfd980581c14e650253a1f60b973842fb88e7533269ff86844ea4067e",
-    "WitnessShard03.lean": "408f4f226bac235d98bc19ff16904b07c0e68769b4301791d086e85a3cc5a780",
-    "WitnessShard04.lean": "aa93541e107a17bef94a8ecfccb97e73605ee05b686c75490f7c476924720819",
-    "WitnessShard05.lean": "1788adb2ddb7c21e5fdf8d9317d5b609e0a903802ac8d53a31d990e1781267e7",
-    "WitnessShard06.lean": "c88b54f5e477b6ad95818bfdbf673ff467b673fd91eee939ffedf4d5f3f6d827",
-    "WitnessShard07.lean": "9dbc25cc1a0eb0dbe5048814bf12008e4eb9e06361691f2bebfcc6a836770c52",
-    "WitnessShard08.lean": "c5b222ea05ae2f12455b5db680b458344da13716630d043dba0863cca87f265d",
-    "WitnessShard09.lean": "4d668be9773e25cddecdb45813a3d979792abc23b63c2ffab025d754ecfb267b",
-    "WitnessShard10.lean": "63e65c31ce94fe35481de51ec5623cf7ec801c84335be3ecb6d29aada277d05b",
-    "WitnessShard11.lean": "c3dcc668a8d4f329346b7732328d5022863c9b8baa5853df2e89e6e68c23be0d",
-    "WitnessShard12.lean": "cbe25fa2b779bf83e45439b25b01cd9f42214dc201d50249524610de75580ad3",
-    "WitnessShard13.lean": "078f6c4f4e4ac414ec81c8705a3b41c5292d93be6bccb5b0b184b24a361b09f9",
-    "WitnessShard14.lean": "653b4aee3251ebc80d4e870f40a2e9b6f206561644ab1f8bd528346e09fc8a84",
-    "WitnessShard15.lean": "f7d6b152f16dddc42013da4d435e98b4ac8a0bc1c886b7ce7d5763aa9510de3d",
-    "AllWitnessRows.lean": "fcc8d61c9fbbfefd12922ccb2f3406ac269bc5dc16a425fc8ef4bc5e06ade037",
-    "StudyClassification.lean": "ff15dffb6b07306132058395c6652fefb90d730addad23f1d83f15f604a21813"
+    "CandidateCoverage.lean": "9942dced869943dfd0f00d0a97efd8b962103592c20c3bb4dd8bf91beca0ed1b",
+    "WitnessCore.lean": "15ffc04ce1a539e18430cef34839bb67c85361713cc5f08f9aa99c8dac3efe1a",
+    "WitnessShard00.lean": "c65f505c954b834ece0520497faa1086ec1116854965d1b3ed71ca57e9b72fa1",
+    "WitnessShard01.lean": "8b2ead25f4f565ec1cbde6d36c53f782d93040c2cfce255e9f0a1cbdb41fb05f",
+    "WitnessShard02.lean": "4551b9fef99f7a1d054b18e39345aa18adc1f6e5b5eb3a7b113bc16ef142315c",
+    "WitnessShard03.lean": "f15350e48ddcbb75590e12cafbc125f23a9bf3590e40f5974c1f7223fad80f97",
+    "WitnessShard04.lean": "24c561bfebfdcf8664d09ef9ffdd32120f7c0efdb261fb018e6fe7ffcd2daa55",
+    "WitnessShard05.lean": "286df09ee15d2fb6989c0dfa9cdc4126e20caae6cc3a4c7fc0f864832d26a205",
+    "WitnessShard06.lean": "833310246f06e0340e455e8a0aafd17c53135d4a410ee48d74254b0a67aebbcd",
+    "WitnessShard07.lean": "b08f2baf54a86d356966a3de326a73b5f9bd1cba8ea0c51751a65c5c27205e55",
+    "WitnessShard08.lean": "25aed276dc6a4c45e4dd068a1e41c8e77fef0e97b633d850bca57aedc38153c5",
+    "WitnessShard09.lean": "f848e83b25189c7ac519492f6e0dae9ba22f2c9c20f1ee2c77734991913e550f",
+    "WitnessShard10.lean": "81b3a51c49b819859dac76a1723aec4f1258ae2bb80caffec0a3134b281e3621",
+    "WitnessShard11.lean": "d1e2c1a7ae84e0dfd183e377577d7e48e5832fca3e663c4c6194f75435bb5666",
+    "WitnessShard12.lean": "0871de1fcd4a85a378c43701ac580cd0c662c5ff1d13dec22fe8faa9f2751166",
+    "WitnessShard13.lean": "f8fcd7cba07d0633e3b41ce6eca616150da650ad475dc1a8b9c1dd35ee6d24d0",
+    "WitnessShard14.lean": "130949912a6fb470df2a2b3fa245324be1a8ac537763541114399ff37937deb7",
+    "WitnessShard15.lean": "1f6eae909bc8d95375c7951037ce7e68f2df4a4e548a13a7572c2eb3bdf63515",
+    "AllWitnessRows.lean": "2e18f8a80f99bceaa87911ce4ff67b03d40442fb6d02498146f632197ac80102",
+    "StudyClassification.lean": "105aaa95371766b9a46acdf7c1a6d4034fe188b5145bd5e0fe1f52cb44129074"
   },
   "ambient": [
     "compact",

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -19,6 +20,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -52,6 +54,7 @@ public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
@@ -351,6 +354,9 @@ assert_standard_axioms TopologyByExample.CauchySequenceCompletion.distance_limit
 -- cauchy-sequence-completion: Cauchy sequences give a complete metric space with dense isometric embedding
 noncomputable example := @TopologyByExample.CauchySequenceCompletion.completion_spec
 assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spec
+-- ch-implies-splitting-number-aleph-one: The continuum hypothesis implies $\mathfrak{s} = \aleph_1$
+noncomputable example := @TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
 -- ch-implies-tower-number-aleph-one: The continuum hypothesis implies $\mathfrak{t} = \aleph_1$
 noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
@@ -487,6 +493,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Topology
 -- compact-t2-component-quasi-component: In a compact Hausdorff space the component of a point is the intersection of the clopen sets containing it
 noncomputable example := @connectedComponent_eq_iInter_isClopen
 assert_standard_axioms connectedComponent_eq_iInter_isClopen
+-- compact-t2-metrizable-zero-dimensional-implies-linearly-orderable: Zero-dimensional compact metrizable spaces are linearly orderable
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable
 -- completely-metrizable-implies-baire: Completely metrizable spaces are Baire spaces
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     BaireSpace X :=
@@ -914,6 +924,9 @@ assert_standard_axioms Topology.IsLowerSet.irreducibleSpace
 -- lower-set-sequentially-compact: A lower set topology in which every sequence is bounded above is sequentially compact
 noncomputable example := @Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 assert_standard_axioms Topology.IsLowerSet.seqCompactSpace_of_bddAbove
+-- ma-aleph-one-corson-compact-ccc-implies-metrizable: Under $\mathsf{MA}(\aleph_1)$, ccc Corson compacta are metrizable
+noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
+assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
 -- mathias-analytic-partition: Mathias's analytic partition theorem
 noncomputable example := @TopologyByExample.Mathias.analytic_or_coanalytic_homogeneous
 assert_standard_axioms TopologyByExample.Mathias.analytic_or_coanalytic_homogeneous

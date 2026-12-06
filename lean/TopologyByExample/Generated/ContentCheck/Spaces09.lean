@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompleteErdos
@@ -855,6 +856,35 @@ example : Nonempty TopologyByExample.KnasterTychonoffPlankBouquet :=
 -- Condition nontrivial of knaster-tychonoff-plank-bouquet
 example : Nontrivial TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.nontrivial
+-- measure-algebra-stone-space
+noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraStoneSpace.Space := inferInstance
+-- measure-algebra-stone-space: compact = true
+example : CompactSpace TopologyByExample.MeasureAlgebraStoneSpace.Space :=
+    TopologyByExample.MeasureAlgebraStoneSpace.compactSpace
+-- measure-algebra-stone-space: countable-chain-condition = true
+example : ∀ S : Set (Set TopologyByExample.MeasureAlgebraStoneSpace.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.MeasureAlgebraStoneSpace.countableChainCondition
+-- measure-algebra-stone-space: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.MeasureAlgebraStoneSpace.Space :=
+    TopologyByExample.MeasureAlgebraStoneSpace.extremallyDisconnected
+-- measure-algebra-stone-space: finite = false
+example : ¬(Finite TopologyByExample.MeasureAlgebraStoneSpace.Space) :=
+    TopologyByExample.MeasureAlgebraStoneSpace.not_finite
+-- measure-algebra-stone-space: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.MeasureAlgebraStoneSpace.Space) :=
+    TopologyByExample.MeasureAlgebraStoneSpace.not_separableSpace
+-- measure-algebra-stone-space: t2 = true
+example : T2Space TopologyByExample.MeasureAlgebraStoneSpace.Space :=
+    TopologyByExample.MeasureAlgebraStoneSpace.t2Space
+-- measure-algebra-stone-space: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.MeasureAlgebraStoneSpace.Space :=
+    TopologyByExample.MeasureAlgebraStoneSpace.weightAtMostContinuum
+-- Condition nonempty of measure-algebra-stone-space
+example : Nonempty TopologyByExample.MeasureAlgebraStoneSpace.Space :=
+    TopologyByExample.MeasureAlgebraStoneSpace.nonempty
+-- Condition nontrivial of measure-algebra-stone-space
+example : Nontrivial TopologyByExample.MeasureAlgebraStoneSpace.Space :=
+    TopologyByExample.MeasureAlgebraStoneSpace.nontrivial
 -- miller-mad-psi-attachment
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerMADPsi required_pos_ch) := inferInstance
 -- miller-mad-psi-attachment: biconnected = true

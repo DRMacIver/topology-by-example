@@ -9102,7 +9102,7 @@ private theorem fact1764 : ¬(TopologyByExample.StronglyConnectedSpace TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact1765 : ¬(LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
-  propLogic195 (PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval) (LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) (TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) (fun _ _ _ ↦ («conditional_rule.connected-locally-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval)) fact1739 fact1737 fact1764
+  propLogic196 (PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval) (LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) (TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) (fun _ _ _ ↦ («conditional_rule.connected-locally-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval)) fact1739 fact1737 fact1764
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact1766 : ¬(LocallyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.ScatteredOmegaOneInterval))) :=
@@ -14182,7 +14182,7 @@ private theorem fact2951 : ¬(TopologyByExample.ScatteredSpace (sp27)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2952 : ¬(WeaklyLocallyCompactSpace TopologyByExample.KnasterOmegaOnePlusOneBouquet) :=
-  propLogic186 (TopologyByExample.BiconnectedSpace TopologyByExample.KnasterOmegaOnePlusOneBouquet) (Subsingleton TopologyByExample.KnasterOmegaOnePlusOneBouquet) (T2Space TopologyByExample.KnasterOmegaOnePlusOneBouquet) (WeaklyLocallyCompactSpace TopologyByExample.KnasterOmegaOnePlusOneBouquet) (fun _ _ _ ↦ («conditional_rule.weakly-locally-compact-t2-biconnected-implies-subsingleton» (X := (TopologyByExample.KnasterOmegaOnePlusOneBouquet)) : Subsingleton TopologyByExample.KnasterOmegaOnePlusOneBouquet)) fact2907 fact2927 fact2932
+  propLogic187 (TopologyByExample.BiconnectedSpace TopologyByExample.KnasterOmegaOnePlusOneBouquet) (Subsingleton TopologyByExample.KnasterOmegaOnePlusOneBouquet) (T2Space TopologyByExample.KnasterOmegaOnePlusOneBouquet) (WeaklyLocallyCompactSpace TopologyByExample.KnasterOmegaOnePlusOneBouquet) (fun _ _ _ ↦ («conditional_rule.weakly-locally-compact-t2-biconnected-implies-subsingleton» (X := (TopologyByExample.KnasterOmegaOnePlusOneBouquet)) : Subsingleton TopologyByExample.KnasterOmegaOnePlusOneBouquet)) fact2907 fact2927 fact2932
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2953 : ¬(WeaklyLocallyCompactSpace (sp27)) :=
@@ -15004,7 +15004,7 @@ private theorem fact3148 : FirstCountableTopology ℝ :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3149 : ¬(CompletelyNormalSpace ((OnePoint TopologyByExample.LongRay) × (ℝ))) :=
-  propLogic196 _ _ _ _ _ _ _ _ _ ((«conditional_rule.product-first-countable-not-completely-normal» (X := (OnePoint TopologyByExample.LongRay)) (Y := (ℝ)) : ((T1Space ℝ) → (FirstCountableTopology ℝ) → (CompletelyNormalSpace ((OnePoint TopologyByExample.LongRay) × (ℝ))) → (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay)) ∨ (DiscreteTopology ℝ)) ∧ ((T1Space (OnePoint TopologyByExample.LongRay)) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay)) → (CompletelyNormalSpace ((OnePoint TopologyByExample.LongRay) × (ℝ))) → (PerfectlyNormalSpace ℝ) ∨ (DiscreteTopology (OnePoint TopologyByExample.LongRay))))) fact3147 fact3084 fact3148 fact828
+  propLogic197 _ _ _ _ _ _ _ _ _ ((«conditional_rule.product-first-countable-not-completely-normal» (X := (OnePoint TopologyByExample.LongRay)) (Y := (ℝ)) : ((T1Space ℝ) → (FirstCountableTopology ℝ) → (CompletelyNormalSpace ((OnePoint TopologyByExample.LongRay) × (ℝ))) → (PerfectlyNormalSpace (OnePoint TopologyByExample.LongRay)) ∨ (DiscreteTopology ℝ)) ∧ ((T1Space (OnePoint TopologyByExample.LongRay)) → (FirstCountableTopology (OnePoint TopologyByExample.LongRay)) → (CompletelyNormalSpace ((OnePoint TopologyByExample.LongRay) × (ℝ))) → (PerfectlyNormalSpace ℝ) ∨ (DiscreteTopology (OnePoint TopologyByExample.LongRay))))) fact3147 fact3084 fact3148 fact828
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3150 : ¬(CompletelyNormalSpace (sp29)) :=
@@ -15473,7 +15473,7 @@ private theorem fact3262 : NormalSpace (sp59) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3263 : ¬(CompletelyNormalSpace (sp59)) :=
-  propLogic196 _ _ _ _ _ _ _ _ _ ((«conditional_rule.product-first-countable-not-completely-normal» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (ℝ)) : ((T1Space ℝ) → (FirstCountableTopology ℝ) → (CompletelyNormalSpace (sp59)) → (PerfectlyNormalSpace (OnePoint TopologyByExample.OpenLongRay)) ∨ (DiscreteTopology ℝ)) ∧ ((T1Space (OnePoint TopologyByExample.OpenLongRay)) → (FirstCountableTopology (OnePoint TopologyByExample.OpenLongRay)) → (CompletelyNormalSpace (sp59)) → (PerfectlyNormalSpace ℝ) ∨ (DiscreteTopology (OnePoint TopologyByExample.OpenLongRay))))) fact513 fact3084 fact3148 fact828
+  propLogic197 _ _ _ _ _ _ _ _ _ ((«conditional_rule.product-first-countable-not-completely-normal» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (ℝ)) : ((T1Space ℝ) → (FirstCountableTopology ℝ) → (CompletelyNormalSpace (sp59)) → (PerfectlyNormalSpace (OnePoint TopologyByExample.OpenLongRay)) ∨ (DiscreteTopology ℝ)) ∧ ((T1Space (OnePoint TopologyByExample.OpenLongRay)) → (FirstCountableTopology (OnePoint TopologyByExample.OpenLongRay)) → (CompletelyNormalSpace (sp59)) → (PerfectlyNormalSpace ℝ) ∨ (DiscreteTopology (OnePoint TopologyByExample.OpenLongRay))))) fact513 fact3084 fact3148 fact828
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3264 : ¬(PerfectlyNormalSpace (sp59)) :=
@@ -18220,7 +18220,7 @@ private theorem fact3890 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp22
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3891 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.TwoLimitSequence)) :=
-  propLogic204 _ _ ((«conditional_rule.pathless-cone-countably-metacompact» (X := (TopologyByExample.TwoLimitSequence)) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.TwoLimitSequence) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.TwoLimitSequence)))))) fact3795
+  propLogic205 _ _ ((«conditional_rule.pathless-cone-countably-metacompact» (X := (TopologyByExample.TwoLimitSequence)) : ((TopologyByExample.CountablyMetacompactSpace TopologyByExample.TwoLimitSequence) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone (TopologyByExample.TwoLimitSequence)))))) fact3795
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3892 : TopologyByExample.CountablyMetacompactSpace (sp22) :=
@@ -20837,7 +20837,7 @@ private theorem fact4488 : ¬(TopologyByExample.StronglyConnectedSpace TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4489 : ¬(NormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic234 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4485 fact4487 fact4488
+  propLogic235 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4485 fact4487 fact4488
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4490 : ¬(T2Space TopologyByExample.CompactDispersionCantor) :=

@@ -46,9 +46,6 @@ sparse:
   - recipe: sum(suslin-cantor-cone, cantor-set)
     axioms:
     - binary-souslin-tree
-  - recipe: sum(suslin-cantor-cone, continuum-cube)
-    axioms:
-    - binary-souslin-tree
   - recipe: sum(suslin-cantor-cone, franklin-compact)
     axioms:
     - binary-souslin-tree
@@ -59,9 +56,6 @@ sparse:
     axioms:
     - binary-souslin-tree
   - recipe: uniform-cone(sum(suslin-cantor-cone, franklin-compact))
-    axioms:
-    - binary-souslin-tree
-  - recipe: wedge(suslin-cantor-cone, continuum-cube)
     axioms:
     - binary-souslin-tree
   - recipe: wedge(suslin-cantor-cone, helly-space)
@@ -194,6 +188,232 @@ sparse:
     axioms:
     - diamond
   - recipe: uniform-cone(sum(ostaszewski-compactification, helly-space))
+    axioms:
+    - diamond
+  - recipe: suslin-double-arrow
+    axioms:
+    - binary-souslin-tree
+  - recipe: stone-cech-omega-one
+    axioms:
+    - continuum-power-aleph-one
+  - recipe: cantor-cube-omega-one
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: uniform-cone(cantor-cube-omega-one)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: cantor-cube-omega-one
+    axioms:
+    - ~splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: uniform-cone(cantor-cube-omega-one)
+    axioms:
+    - ~splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: cantor-cube-omega-one
+    axioms:
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: uniform-cone(cantor-cube-omega-one)
+    axioms:
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: cantor-cube-omega-one
+    axioms:
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: uniform-cone(cantor-cube-omega-one)
+    axioms:
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(sum(suslin-cantor-cone, franklin-compact), compact-franklin-rajagopalan)
+    axioms:
+    - binary-souslin-tree
+  - recipe: wedge(uniform-cone(sum(suslin-cantor-cone, franklin-compact)), compact-supercontinuum-star)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(sum(sum(one-point-todorcevic-strong-s, cantor-set), fort-two-to-c),
+      franklin-compact)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(ostaszewski-compactification, connected-lexicographic-cube-kappa)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, lexicographic-cube-kappa)
+    axioms:
+    - diamond
+  - recipe: sum(suslin-double-arrow, franklin-compact)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(suslin-double-arrow, rational-sequence-compactification)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(cantor-cube-omega-one, alexandroff-duplicate-cantor)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, alexandroff-square)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, closed-long-ray-c-plus)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, closed-ordinal-c-plus)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, compact-franklin-rajagopalan)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, connected-lexicographic-cube-kappa)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, helly-space)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, lexicographic-cube-kappa)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: wedge(uniform-cone(cantor-cube-omega-one), alexandroff-square)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: wedge(uniform-cone(cantor-cube-omega-one), closed-long-ray-c-plus)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: wedge(uniform-cone(cantor-cube-omega-one), connected-lexicographic-cube-kappa)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - ~splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, compact-franklin-rajagopalan)
+    axioms:
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, helly-space)
+    axioms:
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, compact-franklin-rajagopalan)
+    axioms:
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, helly-space)
+    axioms:
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: product(uniform-cone(cantor-cube-omega-one), helly-space)
+    axioms:
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: uniform-cone(sum(sum(suslin-cantor-cone, franklin-compact), compact-franklin-rajagopalan))
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(sum(suslin-double-arrow, franklin-compact), compact-franklin-rajagopalan)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(sum(suslin-double-arrow, rational-sequence-compactification), arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - binary-souslin-tree
+  - recipe: fedorchuk-compactum
+    axioms:
+    - diamond
+  - recipe: uniform-cone(fedorchuk-compactum)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, alexandroff-duplicate-cantor)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, alexandroff-square)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, cantor-set)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, closed-long-ray)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, closed-long-ray-c-plus)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, closed-ordinal-c-plus)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, compact-supercontinuum-star)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, compact-uncountable-star)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, franklin-compact)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, helly-space)
+    axioms:
+    - diamond
+  - recipe: sum(fedorchuk-compactum, lexicographic-cube-kappa)
+    axioms:
+    - diamond
+  - recipe: wedge(uniform-cone(fedorchuk-compactum), alexandroff-square)
+    axioms:
+    - diamond
+  - recipe: sum(uniform-cone(fedorchuk-compactum), arcless-hereditarily-decomposable-continuum)
+    axioms:
+    - diamond
+  - recipe: sum(uniform-cone(fedorchuk-compactum), compact-supercontinuum-star)
+    axioms:
+    - diamond
+  - recipe: wedge(uniform-cone(fedorchuk-compactum), compact-supercontinuum-star)
+    axioms:
+    - diamond
+  - recipe: wedge(uniform-cone(fedorchuk-compactum), helly-space)
+    axioms:
+    - diamond
+  - recipe: sum(sum(fedorchuk-compactum, alexandroff-duplicate-cantor), franklin-compact)
+    axioms:
+    - diamond
+  - recipe: sum(sum(fedorchuk-compactum, fort-two-to-c), franklin-compact)
     axioms:
     - diamond
 lean:

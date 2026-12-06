@@ -35,6 +35,7 @@ public import Mathlib.Topology.UniformSpace.Cauchy
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -111,6 +112,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -1036,9 +1038,21 @@ example : Prop :=
 -- diamond
 example : Prop :=
     TopologyByExample.OrdinalCombinatorics.Diamond
+-- martins-axiom-aleph-one
+example : Prop :=
+    TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)
+-- martins-axiom-sigma-centred
+example : Prop :=
+    TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull
 -- power-continuum-at-least-aleph-omega
 example : Prop :=
     Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum
+-- pseudo-intersection-number-continuum
+example : Prop :=
+    TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber = Cardinal.continuum
+-- splitting-number-aleph-one
+example : Prop :=
+    TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1
 -- tower-number-aleph-one
 example : Prop :=
     TopologyByExample.towerNumber = Cardinal.aleph 1

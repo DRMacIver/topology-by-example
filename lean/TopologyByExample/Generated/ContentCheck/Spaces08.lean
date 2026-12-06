@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.DiscreteNat
@@ -72,6 +73,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -284,6 +286,41 @@ example : Nonempty TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
 -- Condition nontrivial of bridge-tree-corkscrew-balogh
 example : Nontrivial TopologyByExample.BridgeProfiles.CorkscrewBalogh :=
     inferInstance
+-- cantor-cube-continuum
+noncomputable example : TopologicalSpace TopologyByExample.CantorCubeContinuum.Space := inferInstance
+-- cantor-cube-continuum: compact = true
+example : CompactSpace TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.compactSpace
+-- cantor-cube-continuum: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.CantorCubeContinuum.Space) :=
+    TopologyByExample.CantorCubeContinuum.not_preconnectedSpace
+-- cantor-cube-continuum: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.containsBetaNat
+-- cantor-cube-continuum: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.dyadicSpace
+-- cantor-cube-continuum: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.hasNontrivialConvergentSequence
+-- cantor-cube-continuum: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.separableSpace
+-- cantor-cube-continuum: t2 = true
+example : T2Space TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.t2Space
+-- cantor-cube-continuum: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.weightAtMostContinuum
+-- cantor-cube-continuum: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.zeroDimensionalSpace
+-- Condition nonempty of cantor-cube-continuum
+example : Nonempty TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.nonempty
+-- Condition nontrivial of cantor-cube-continuum
+example : Nontrivial TopologyByExample.CantorCubeContinuum.Space :=
+    TopologyByExample.CantorCubeContinuum.nontrivial
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-dispersion-space: cardinality-c = true

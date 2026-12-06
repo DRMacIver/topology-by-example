@@ -28,6 +28,7 @@ public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ContinuumCube
@@ -629,6 +630,41 @@ noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactS
 assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
+    inferInstance
+-- fedorchuk-compactum
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond) := inferInstance
+-- fedorchuk-compactum: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.Fedorchuk.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.Fedorchuk.not_cardinalityAtMostContinuum
+-- fedorchuk-compactum: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.Fedorchuk.compactSpace
+-- fedorchuk-compactum: completely-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.Fedorchuk.completelyNormalSpace
+-- fedorchuk-compactum: connected = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.Fedorchuk.not_preconnectedSpace
+-- fedorchuk-compactum: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.Fedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.Fedorchuk.not_hasNontrivialConvergentSequence
+-- fedorchuk-compactum: hereditarily-separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.Fedorchuk.hereditarilySeparableSpace
+-- fedorchuk-compactum: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.Fedorchuk.t2Space
+-- fedorchuk-compactum: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.Fedorchuk.weightAtMostContinuum
+-- fedorchuk-compactum: zero-dimensional = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.Fedorchuk.zeroDimensionalSpace
+-- Condition nonempty of fedorchuk-compactum
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of fedorchuk-compactum
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
     inferInstance
 -- fourteen-set-complement
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace := inferInstance
