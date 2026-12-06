@@ -1,0 +1,514 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+import Halbeisen.Glossary.Ch11
+import Halbeisen.Ch11.I11_11
+import Halbeisen.Ch11.I11_13
+
+/-!
+# Halbeisen 11.28: Rudin–Keisler reducibility and the Maiden's composed game
+
+Let `U` be a Ramsey ultrafilter and `V` a P-point. The item says that `U` lies below `V` in the Rudin–Keisler
+order exactly when the Maiden has a winning strategy in the composed game `G^U_V`, the game in which the Maiden
+alternately offers sets from `U` and from `V` and Death answers with finite sets inside them. The Lean statement
+is one biconditional, using the glossary predicates `RudinKeislerLE`, `IsRamseyUltrafilter`, `IsPPointUltrafilter`,
+`composedLegal`, `composedDeathLegal`, `composedDeathWins` and `IsWinningStrategy`; the families of the game are
+the sets of the two ultrafilters, `(U : Filter ℕ).sets` and `(V : Filter ℕ).sets`.
+
+The composed game drops the freeness of its two families (glossary notion `composedLegal`). The
+book takes them free, so the freeness of `U` and `V` is restored as explicit conjuncts on the game side of the
+biconditional. Both are consequences of the hypotheses, since a Ramsey ultrafilter and a P-point are free.
+
+The forward implication (from `U ≤_RK V` to a winning strategy for the Maiden) is proved here: the Maiden plays
+the image of a set of `V` minus the points Death has played so far, which excludes both the points Death has
+taken on the Maiden's sets and the preimages of the points he has taken on hers.
+
+For the converse, suppose `U` is not below `V` and fix a strategy for the Maiden. Using that both ultrafilters
+are P-points, one finds `x* ∈ U` and `y* ∈ V` lying, beyond a bound, inside every move the Maiden can make in
+the finitely many positions of bounded size. This yields blocks of consecutive integers; a set of `U` meeting each
+block at most once comes from the Ramsey property. Mapping each number to its block turns `U` and `V` into
+ultrafilters on the block indices; as `U` is not below `V`, the first differs from the image of the second under
+the identity and the two shifts by one, so they are separated by index sets that keep apart by at least two.
+Death then plays, block by block, the points of `x*` and `y*` in the chosen blocks, always legally, and wins.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
+reviews it and is responsible for it.
+-/
+
+namespace Halbeisen
+
+/-- The set of all elements Death has played in a position (the union of his finite moves). -/
+private def deathSet (h : List (Set ℕ × Finset ℕ)) : Set ℕ :=
+  {a | ∃ p ∈ h, a ∈ (p.2 : Set ℕ)}
+
+private lemma deathSet_finite (h : List (Set ℕ × Finset ℕ)) : (deathSet h).Finite := by
+  induction h with
+  | nil => simp [deathSet]
+  | cons p h ih =>
+    refine (p.2.finite_toSet.union ih).subset ?_
+    rintro a ⟨q, hq, ha⟩
+    rcases List.mem_cons.1 hq with rfl | hq
+    · exact Or.inl ha
+    · exact Or.inr ⟨q, hq, ha⟩
+
+/-- The Maiden's strategy for the forward direction: she plays `f[y₀]` minus the points Death has played
+(on her turns with an even number of completed rounds), and `y₀` minus the `f`-preimages of Death's points
+(otherwise). -/
+private def compStrategy (f : ℕ → ℕ) (y0 : Set ℕ) : MaidenStrategy (Set ℕ) (Finset ℕ) :=
+  fun h => if h.length % 2 = 0 then f '' y0 \ f '' deathSet h else y0 \ f ⁻¹' deathSet h
+
+private lemma compl_mem_of_isFree {W : Filter ℕ} (hW : IsFreeFilter W) {s : Set ℕ} (hs : s.Finite) :
+    sᶜ ∈ W :=
+  ((isFreeFilter_iff W).1 hW).2 sᶜ (by rwa [compl_compl])
+
+private lemma image_move_mem {f : ℕ → ℕ} {V : Ultrafilter ℕ} (hU : IsFreeFilter (imageUltrafilter f V : Filter ℕ))
+    {y0 : Set ℕ} (hy0 : y0 ∈ V) {G : Set ℕ} (hG : G.Finite) :
+    f '' y0 \ f '' G ∈ (imageUltrafilter f V : Filter ℕ) := by
+  have h1 : f '' y0 ∈ (imageUltrafilter f V : Filter ℕ) :=
+    Ultrafilter.mem_map.mpr (Filter.mem_of_superset hy0 (Set.subset_preimage_image f y0))
+  have h2 : (f '' G)ᶜ ∈ (imageUltrafilter f V : Filter ℕ) := compl_mem_of_isFree hU (hG.image f)
+  rw [Set.sdiff_eq]
+  exact Filter.inter_mem h1 h2
+
+private lemma move_mem_V {f : ℕ → ℕ} {V : Ultrafilter ℕ} (hV : IsFreeFilter (V : Filter ℕ)) {y0 : Set ℕ}
+    (hy0 : y0 ∈ V) {G : Set ℕ} (hyG : (y0 ∩ f ⁻¹' G).Finite) : y0 \ f ⁻¹' G ∈ (V : Filter ℕ) := by
+  have hset : y0 \ f ⁻¹' G = y0 ∩ (y0 ∩ f ⁻¹' G)ᶜ := by
+    ext x
+    simp only [Set.mem_sdiff, Set.mem_inter_iff, Set.mem_compl_iff]
+    tauto
+  rw [hset]
+  exact Filter.inter_mem hy0 (compl_mem_of_isFree hV hyG)
+
+private lemma isFreeFamily_of_free {U : Ultrafilter ℕ} (hU : IsFreeFilter (U : Filter ℕ)) :
+    IsFreeFamily (U : Filter ℕ).sets := by
+  refine ⟨(U : Filter ℕ), hU, ?_⟩
+  ext x
+  simp only [positiveSets, Filter.mem_sets]
+  show x ∈ U ↔ xᶜ ∉ U
+  rw [Ultrafilter.compl_mem_iff_notMem, not_not]
+
+/-! ### Runs generated by a sequence of Death's moves -/
+
+/-- The position after `n` rounds when the Maiden follows `σ` and Death plays the sets `d 0, d 1, …`. -/
+private def genHist (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) (d : ℕ → Finset ℕ) :
+    ℕ → List (Set ℕ × Finset ℕ)
+  | 0 => []
+  | n + 1 => genHist σ d n ++ [(σ (genHist σ d n), d n)]
+
+/-- The run in which the Maiden follows `σ` and Death plays the sets `d 0, d 1, …`. -/
+private def genRun (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) (d : ℕ → Finset ℕ) : Run (Set ℕ) (Finset ℕ) :=
+  fun n => (σ (genHist σ d n), d n)
+
+private lemma runHistory_genRun (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) (d : ℕ → Finset ℕ) (n : ℕ) :
+    runHistory (genRun σ d) n = genHist σ d n := by
+  induction n with
+  | zero => simp [runHistory, genHist]
+  | succ n ih =>
+    rw [runHistory, List.range_succ, List.map_append, ← runHistory, ih]
+    simp [genHist, genRun]
+
+private lemma follows_genRun (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) (d : ℕ → Finset ℕ) :
+    FollowsStrategy σ (genRun σ d) := fun n => by
+  rw [runHistory_genRun]
+  rfl
+
+private lemma genHist_congr (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) {d d' : ℕ → Finset ℕ} {n : ℕ}
+    (h : ∀ i < n, d i = d' i) : genHist σ d n = genHist σ d' n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [genHist]
+    rw [ih (fun i hi => h i (by omega)), h n (by omega)]
+
+/-- Death's moves `d i` for `i < n` obey his rules against the Maiden's strategy `σ`. -/
+private def LegalUpTo (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) (d : ℕ → Finset ℕ) (n : ℕ) : Prop :=
+  ∀ i < n, (Even i → (d i).card ≤ 1) ∧ (↑(d i) : Set ℕ) ⊆ σ (genHist σ d i)
+
+private lemma legalUpTo_congr {σ : MaidenStrategy (Set ℕ) (Finset ℕ)} {d d' : ℕ → Finset ℕ} {n : ℕ}
+    (h : ∀ i < n, d i = d' i) (hl : LegalUpTo σ d n) : LegalUpTo σ d' n := by
+  intro i hi
+  rw [← h i hi, ← genHist_congr σ (fun j hj => h j (by omega))]
+  exact hl i hi
+
+/-- Against a winning strategy, the Maiden's move after a legal sequence of Death's moves lies in the right
+family. -/
+private lemma move_mem_of_legal {U V : Set (Set ℕ)} {σ : MaidenStrategy (Set ℕ) (Finset ℕ)}
+    (hσ : IsWinningStrategy composedDeathLegal (composedLegal U V) (composedDeathWins U V) σ)
+    {d : ℕ → Finset ℕ} {n : ℕ} (hl : LegalUpTo σ d n) :
+    (Even n → σ (genHist σ d n) ∈ U) ∧ (Odd n → σ (genHist σ d n) ∈ V) := by
+  classical
+  let d' : ℕ → Finset ℕ := fun i => if i < n then d i else ∅
+  have hagree : ∀ i < n, d i = d' i := fun i hi => by simp [d', hi]
+  have hleg : composedDeathLegal (genRun σ d') := by
+    intro i
+    by_cases hi : i < n
+    · exact legalUpTo_congr hagree hl i hi
+    · have h0 : d' i = ∅ := by simp [d', hi]
+      show (Even i → (d' i).card ≤ 1) ∧ (↑(d' i) : Set ℕ) ⊆ σ (genHist σ d' i)
+      rw [h0]
+      simp
+  obtain ⟨hL, -⟩ := hσ _ (follows_genRun σ d') hleg
+  have h1 : (genRun σ d' n).1 = σ (genHist σ d n) := by
+    simp only [genRun]
+    rw [genHist_congr σ hagree]
+  have := hL n
+  rw [h1] at this
+  exact ⟨fun he => (this.1 he).1, this.2.1⟩
+
+/-- Death's moves when he plays, at each of the first `N` rounds, a subset of `{0, …, N - 1}` given by `e`, and
+nothing afterwards. -/
+private def boundedDeath (N : ℕ) (e : Fin N → (Finset.range N).powerset) (i : ℕ) : Finset ℕ :=
+  if h : i < N then (e ⟨i, h⟩).1 else ∅
+
+/-- The intersection of the Maiden's moves (in rounds with `par`) over the positions of fewer than `N` rounds in
+which Death has played legally and only numbers below `N`. -/
+private def capSet (σ : MaidenStrategy (Set ℕ) (Finset ℕ)) (par : ℕ → Prop) (N : ℕ) : Set ℕ :=
+  ⋂ (e : Fin N → (Finset.range N).powerset), ⋂ (j : Fin N),
+    {a | LegalUpTo σ (boundedDeath N e) j → par j → a ∈ σ (genHist σ (boundedDeath N e) j)}
+
+private lemma capSet_mem {W : Filter ℕ} {σ : MaidenStrategy (Set ℕ) (Finset ℕ)} {par : ℕ → Prop}
+    (h : ∀ d n, LegalUpTo σ d n → par n → σ (genHist σ d n) ∈ W) (N : ℕ) : capSet σ par N ∈ W := by
+  refine Filter.iInter_mem.2 fun e => Filter.iInter_mem.2 fun j => ?_
+  by_cases hp : LegalUpTo σ (boundedDeath N e) j ∧ par j
+  · exact Filter.mem_of_superset (h _ _ hp.1 hp.2) fun a ha _ _ => ha
+  · exact Filter.mem_of_superset Filter.univ_mem fun a _ h1 h2 => (hp ⟨h1, h2⟩).elim
+
+private lemma mem_move_of_mem_capSet {σ : MaidenStrategy (Set ℕ) (Finset ℕ)} {par : ℕ → Prop} {N : ℕ}
+    {d : ℕ → Finset ℕ} {n : ℕ} (hl : LegalUpTo σ d n) (hn : n < N)
+    (hsub : ∀ i < n, d i ⊆ Finset.range N) (hp : par n) {a : ℕ} (ha : a ∈ capSet σ par N) :
+    a ∈ σ (genHist σ d n) := by
+  classical
+  let e : Fin N → (Finset.range N).powerset := fun i =>
+    if hi : i.1 < n then ⟨d i, Finset.mem_powerset.2 (hsub i hi)⟩
+    else ⟨∅, Finset.mem_powerset.2 (Finset.empty_subset _)⟩
+  have hagree : ∀ i < n, d i = boundedDeath N e i := by
+    intro i hi
+    simp [boundedDeath, e, hi, show i < N by omega]
+  have hmem := Set.mem_iInter.1 (Set.mem_iInter.1 ha e) ⟨n, hn⟩
+  rw [genHist_congr σ hagree]
+  exact hmem (legalUpTo_congr hagree hl) hp
+
+/-- The block boundaries: `k 0 = 4` and `k (j + 1) = k j + 2 + F (k j)`. -/
+private def blockEnds (F : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 4
+  | j + 1 => blockEnds F j + 2 + F (blockEnds F j)
+
+private lemma exists_sparse_mem (W : Ultrafilter ℕ) :
+    ∃ P ∈ W, ∀ a ∈ P, ∀ b ∈ P, a ≠ b → a + 2 ≤ b ∨ b + 2 ≤ a := by
+  rcases Ultrafilter.mem_or_compl_mem W {n | n % 2 = 0} with hE | hO
+  · refine ⟨_, hE, fun a ha b hb hab => ?_⟩
+    simp only [Set.mem_ofPred_eq] at ha hb
+    omega
+  · refine ⟨_, hO, fun a ha b hb hab => ?_⟩
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq] at ha hb
+    omega
+
+private lemma exists_mem_compl_mem_of_ne {S W : Ultrafilter ℕ} (h : S ≠ W) : ∃ A ∈ S, Aᶜ ∈ W := by
+  by_contra hc
+  push Not at hc
+  refine h (Ultrafilter.eq_of_le ?_).symm
+  intro A hA
+  exact Ultrafilter.compl_notMem_iff.1 (hc A hA)
+
+/-- Halbeisen 11.28. For a Ramsey ultrafilter `U` and a P-point `V`, `U ≤_RK V` holds exactly when the Maiden
+has a winning strategy in the composed game `G^U_V`. -/
+theorem rudinKeisler_le_iff_maiden_wins_composed (U V : Ultrafilter ℕ)
+    (hU : IsRamseyUltrafilter U) (hV : IsPPointUltrafilter V) :
+    RudinKeislerLE U V ↔
+      (IsFreeFamily (U : Filter ℕ).sets ∧ IsFreeFamily (V : Filter ℕ).sets ∧
+        ∃ σ : MaidenStrategy (Set ℕ) (Finset ℕ),
+          IsWinningStrategy composedDeathLegal
+            (composedLegal (U : Filter ℕ).sets (V : Filter ℕ).sets)
+            (composedDeathWins (U : Filter ℕ).sets (V : Filter ℕ).sets) σ) := by
+  constructor
+  · rintro ⟨f, rfl⟩
+    have hVfree : IsFreeFilter (V : Filter ℕ) := hV.1
+    have hUfree : IsFreeFilter (imageUltrafilter f V : Filter ℕ) := hU.1
+    obtain ⟨y0, hy0V, hy0fin⟩ : ∃ y0 ∈ V, ∀ s : Set ℕ, s.Finite → (y0 ∩ f ⁻¹' s).Finite := by
+      have hpart : IsIndexedPartition (fun n => f ⁻¹' {n}) := by
+        refine ⟨?_, ?_⟩
+        · ext x
+          simp
+        · intro m n hmn
+          ext x
+          simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+            iff_false, not_and]
+          intro h1 h2
+          exact hmn (h1.symm.trans h2)
+      rcases hV.2 _ hpart with ⟨n, hn, -⟩ | ⟨y0, hy0, hfin⟩
+      · exfalso
+        have h1 : ({n} : Set ℕ) ∈ (imageUltrafilter f V : Filter ℕ) := Ultrafilter.mem_map.mpr hn
+        have h2 : ({n} : Set ℕ)ᶜ ∈ (imageUltrafilter f V : Filter ℕ) :=
+          compl_mem_of_isFree hUfree (Set.finite_singleton n)
+        obtain ⟨x, hx⟩ := Filter.nonempty_of_mem (Filter.inter_mem h1 h2)
+        exact hx.2 hx.1
+      · refine ⟨y0, hy0, fun s hs => ?_⟩
+        have hset : y0 ∩ f ⁻¹' s = ⋃ n ∈ s, y0 ∩ f ⁻¹' {n} := by
+          ext x
+          simp
+        rw [hset]
+        exact hs.biUnion (fun n _ => hfin n)
+    refine ⟨isFreeFamily_of_free hU.1, isFreeFamily_of_free hVfree, compStrategy f y0, ?_⟩
+    intro r hfol
+    have hfol' : ∀ n, (r n).1 = compStrategy f y0 (runHistory r n) := hfol
+    have hlen : ∀ n, (runHistory r n).length = n := fun n => by simp [runHistory]
+    have hUmove : ∀ n, n % 2 = 0 → (r n).1 = f '' y0 \ f '' deathSet (runHistory r n) := by
+      intro n hn
+      rw [hfol' n]
+      simp only [compStrategy, hlen]
+      simp only [hn, ↓reduceIte]
+    have hVmove : ∀ n, n % 2 = 1 → (r n).1 = y0 \ f ⁻¹' deathSet (runHistory r n) := by
+      intro n hn
+      rw [hfol' n]
+      simp only [compStrategy, hlen]
+      have hn' : ¬ (n % 2 = 0) := by omega
+      simp only [hn', ↓reduceIte]
+    have hdeath : ∀ n k, k < n → ∀ a, a ∈ (r k).2 → a ∈ deathSet (runHistory r n) := by
+      intro n k hk a ha
+      exact ⟨r k, List.mem_map_of_mem (List.mem_range.2 hk), Finset.mem_coe.2 ha⟩
+    intro hDL
+    refine ⟨fun i => ?_, fun hW => ?_⟩
+    · refine ⟨fun hi => ⟨?_, (hDL i).1 hi⟩, fun hi => ?_, (hDL i).2⟩
+      · rw [hUmove i (Nat.even_iff.1 hi)]
+        exact image_move_mem hUfree hy0V (deathSet_finite _)
+      · rw [hVmove i (Nat.odd_iff.1 hi)]
+        exact move_mem_V hVfree hy0V (hy0fin _ (deathSet_finite _))
+    · obtain ⟨hA, hB⟩ := hW
+      have hAV : f ⁻¹' (⋃ i, ⋃ (_ : Even i), (↑(r i).2 : Set ℕ)) ∈ V := Ultrafilter.mem_map.mp hA
+      obtain ⟨p, hpA, hpB⟩ := Filter.nonempty_of_mem (Filter.inter_mem hAV hB)
+      simp only [Set.mem_preimage, Set.mem_iUnion] at hpA hpB
+      obtain ⟨i, hi, hfp⟩ := hpA
+      obtain ⟨j, hj, hpj⟩ := hpB
+      have hi' : i % 2 = 0 := Nat.even_iff.1 hi
+      have hj' : j % 2 = 1 := Nat.odd_iff.1 hj
+      rcases Nat.lt_or_gt_of_ne (show i ≠ j by omega) with hlt | hlt
+      · -- Death's even move `f p` comes before the odd move `p`.
+        have hmem : f p ∈ deathSet (runHistory r j) := hdeath j i hlt (f p) (Finset.mem_coe.1 hfp)
+        have hpr : p ∈ (r j).1 := (hDL j).2 (Finset.mem_coe.1 hpj)
+        rw [hVmove j hj'] at hpr
+        exact hpr.2 hmem
+      · -- The odd move `p` comes before Death's even move `f p`.
+        have hmem : p ∈ deathSet (runHistory r i) := hdeath i j hlt p (Finset.mem_coe.1 hpj)
+        have hfr : f p ∈ (r i).1 := (hDL i).2 (Finset.mem_coe.1 hfp)
+        rw [hUmove i hi'] at hfr
+        exact hfr.2 (Set.mem_image_of_mem f hmem)
+  · rintro ⟨-, -, σ, hσ⟩
+    by_contra hRK
+    have hUfree : IsFreeFilter (U : Filter ℕ) := hU.1
+    have hVfree : IsFreeFilter (V : Filter ℕ) := hV.1
+    have hUP : IsPPointUltrafilter U := ((isRamseyUltrafilter_iff_pPoint_and_qPoint U).1 hU).1
+    have hmove := fun d n (hl : LegalUpTo σ d n) => move_mem_of_legal hσ hl
+    -- Pseudo-intersections of the Maiden's moves in bounded positions.
+    have hpi : ∀ W : Ultrafilter ℕ, IsPPointUltrafilter W → ∀ x_fam : ℕ → Set ℕ, (∀ n, x_fam n ∈ W) →
+        ∃ f : ℕ → ℕ, ∃ x ∈ W, ∀ n, x \ Set.Iio (f n) ⊆ x_fam n := fun W hW =>
+      ((isPPointUltrafilter_tfae_family W hW.1).out 1 3).1 hW
+    obtain ⟨F, xs, hxsU, hxs⟩ := hpi U hUP
+      (capSet σ Even) (capSet_mem (fun d n hl he => (hmove d n hl).1 he))
+    obtain ⟨G, ys, hysV, hys⟩ := hpi V hV
+      (capSet σ Odd) (capSet_mem (fun d n hl ho => (hmove d n hl).2 ho))
+    -- The blocks `[k j, k (j + 1))`.
+    obtain ⟨k, hkmono, hk2, hkF, hkG⟩ : ∃ k : ℕ → ℕ, StrictMono k ∧ (∀ j, 2 * j + 4 ≤ k j) ∧
+        (∀ j, F (k j) ≤ k (j + 1)) ∧ (∀ j, G (k j) ≤ k (j + 1)) := by
+      refine ⟨blockEnds (fun N => F N + G N), strictMono_nat_of_lt_succ fun j => ?_, fun j => ?_,
+        fun j => ?_, fun j => ?_⟩
+      · simp only [blockEnds]
+        omega
+      · induction j with
+        | zero => simp [blockEnds]
+        | succ j ih =>
+          simp only [blockEnds] at ih ⊢
+          omega
+      · simp only [blockEnds]
+        omega
+      · simp only [blockEnds]
+        omega
+    obtain ⟨h, hh1, hh2⟩ : ∃ h : ℕ → ℕ, (∀ n, n < k (h n + 1)) ∧ (∀ n, 1 ≤ h n → k (h n) ≤ n) := by
+      have hex : ∀ n, ∃ j, n < k (j + 1) := fun n => ⟨n, by have := hk2 (n + 1); omega⟩
+      classical
+      refine ⟨fun n => Nat.find (hex n), fun n => Nat.find_spec (hex n), fun n hn => ?_⟩
+      have hn' : 1 ≤ Nat.find (hex n) := hn
+      have := Nat.find_min (hex n) (show Nat.find (hex n) - 1 < Nat.find (hex n) by omega)
+      rw [Nat.sub_add_cancel hn'] at this
+      show k (Nat.find (hex n)) ≤ n
+      omega
+    have hh_ge : ∀ n, k 1 ≤ n → 1 ≤ h n := by
+      intro n hn
+      by_contra hc
+      have h0 : h n = 0 := by omega
+      have := hh1 n
+      rw [h0, zero_add] at this
+      omega
+    -- A member of `U` meeting each block in at most one point.
+    obtain ⟨xsel, hxselU, hinj⟩ : ∃ x ∈ U, Set.InjOn h x := by
+      obtain ⟨x, hxU, hc | hi⟩ := (isRamseyUltrafilter_iff_exists_const_or_injOn U hU.1).1 hU h
+      · exfalso
+        obtain ⟨c, hc⟩ := hc
+        have hfin : x.Finite := (Set.finite_Iio (k (c + 1))).subset fun n hn => by
+          have := hh1 n
+          rw [hc n hn] at this
+          exact this
+        exact (((isFreeFilter_iff _).1 hUfree).1 x hxU) hfin
+      · exact ⟨x, hxU, hi⟩
+    -- The block image of `U` is not an image of the block image of `V`.
+    have hnot : ∀ φ : ℕ → ℕ, U.map h ≠ (V.map h).map φ := by
+      intro φ hφ
+      apply hRK
+      refine ⟨Function.invFunOn h xsel ∘ φ ∘ h, ?_⟩
+      have hUeq : U = (U.map h).map (Function.invFunOn h xsel) := by
+        refine Ultrafilter.eq_of_le ?_
+        intro s hs
+        replace hs : h ⁻¹' (Function.invFunOn h xsel ⁻¹' s) ∈ U := hs
+        refine Filter.mem_of_superset (Filter.inter_mem hs hxselU) ?_
+        rintro a ⟨ha, hax⟩
+        have := hinj.leftInvOn_invFunOn hax
+        simp only [Set.mem_preimage] at ha
+        rwa [this] at ha
+      rw [hφ] at hUeq
+      exact hUeq.trans (by rw [Ultrafilter.map_map, Ultrafilter.map_map]; rfl)
+    obtain ⟨A0, hA0S, hA0T⟩ := exists_mem_compl_mem_of_ne
+      (by have := hnot id; rwa [Ultrafilter.map_id] at this)
+    obtain ⟨A1, hA1S, hA1T⟩ := exists_mem_compl_mem_of_ne (hnot Nat.succ)
+    obtain ⟨A2, hA2S, hA2T⟩ := exists_mem_compl_mem_of_ne (hnot (fun n => n - 1))
+    obtain ⟨PS, hPS, hPSsp⟩ := exists_sparse_mem (U.map h)
+    obtain ⟨PT, hPT, hPTsp⟩ := exists_sparse_mem (V.map h)
+    have hge1 : ∀ W : Ultrafilter ℕ, IsFreeFilter (W : Filter ℕ) → {b | 1 ≤ b} ∈ W.map h := by
+      intro W hW
+      rw [Ultrafilter.mem_map]
+      refine Filter.mem_of_superset (compl_mem_of_isFree hW (Set.finite_Iio (k 1))) ?_
+      intro n hn
+      simp only [Set.mem_compl_iff, Set.mem_Iio, not_lt] at hn
+      exact hh_ge n hn
+    -- Separated sets of block indices.
+    obtain ⟨A, B, hAS, hBT, hA1, hB1, hAsp, hBsp, hAB⟩ : ∃ A B : Set ℕ, A ∈ U.map h ∧ B ∈ V.map h ∧
+        (∀ b ∈ A, 1 ≤ b) ∧ (∀ b ∈ B, 1 ≤ b) ∧
+        (∀ a ∈ A, ∀ b ∈ A, a ≠ b → a + 2 ≤ b ∨ b + 2 ≤ a) ∧
+        (∀ a ∈ B, ∀ b ∈ B, a ≠ b → a + 2 ≤ b ∨ b + 2 ≤ a) ∧
+        (∀ a ∈ A, ∀ b ∈ B, a + 2 ≤ b ∨ b + 2 ≤ a) := by
+      refine ⟨A0 ∩ A1 ∩ A2 ∩ PS ∩ {b | 1 ≤ b},
+        A0ᶜ ∩ (Nat.succ ⁻¹' A1ᶜ) ∩ ((fun n => n - 1) ⁻¹' A2ᶜ) ∩ PT ∩ {b | 1 ≤ b},
+        Filter.inter_mem (Filter.inter_mem (Filter.inter_mem (Filter.inter_mem hA0S hA1S) hA2S) hPS)
+          (hge1 U hUfree),
+        Filter.inter_mem (Filter.inter_mem (Filter.inter_mem (Filter.inter_mem hA0T
+          (Ultrafilter.mem_map.1 hA1T)) (Ultrafilter.mem_map.1 hA2T)) hPT) (hge1 V hVfree),
+        fun b hb => hb.2, fun b hb => hb.2, fun a ha b hb hab => hPSsp a ha.1.2 b hb.1.2 hab,
+        fun a ha b hb hab => hPTsp a ha.1.2 b hb.1.2 hab, fun a ha b hb => ?_⟩
+      obtain ⟨⟨⟨⟨ha0, ha1⟩, ha2⟩, -⟩, -⟩ := ha
+      obtain ⟨⟨⟨⟨hb0, hb1⟩, hb2⟩, -⟩, hb⟩ := hb
+      simp only [Set.mem_ofPred_eq] at hb
+      by_contra hc
+      have : a = b ∨ a = b + 1 ∨ a = b - 1 := by omega
+      rcases this with rfl | rfl | rfl
+      · exact hb0 ha0
+      · exact hb1 ha1
+      · exact hb2 ha2
+    obtain ⟨DU, DV, hDU, hDV, hDUsel, hDUxs, hDUA, hDVys, hDVB⟩ : ∃ DU DV : Set ℕ, DU ∈ U ∧ DV ∈ V ∧
+        DU ⊆ xsel ∧ DU ⊆ xs ∧ (∀ a ∈ DU, h a ∈ A) ∧ DV ⊆ ys ∧ (∀ a ∈ DV, h a ∈ B) :=
+      ⟨xsel ∩ xs ∩ h ⁻¹' A, ys ∩ h ⁻¹' B,
+        Filter.inter_mem (Filter.inter_mem hxselU hxsU) (Ultrafilter.mem_map.1 hAS),
+        Filter.inter_mem hysV (Ultrafilter.mem_map.1 hBT),
+        fun a ha => ha.1.1, fun a ha => ha.1.2, fun a ha => ha.2, fun a ha => ha.1, fun a ha => ha.2⟩
+    -- Death's moves: in round `2b` the point of `DU` in block `b`, in round `2b+1` the points of `DV` there.
+    classical
+    let D : ℕ → Set ℕ := fun n => if n % 2 = 0 then DU else DV
+    let d : ℕ → Finset ℕ := fun n =>
+      (Finset.range (k (n / 2 + 1))).filter (fun a => h a = n / 2 ∧ a ∈ D n)
+    have hd : ∀ n a, a ∈ d n ↔ h a = n / 2 ∧ a ∈ D n := by
+      intro n a
+      simp only [d, Finset.mem_filter, Finset.mem_range]
+      constructor
+      · exact fun h1 => h1.2
+      · rintro ⟨h1, h2⟩
+        refine ⟨?_, h1, h2⟩
+        have := hh1 a
+        rw [h1] at this
+        exact this
+    have hD0 : ∀ n, n % 2 = 0 → D n = DU := fun n hn => by simp [D, hn]
+    have hD1 : ∀ n, n % 2 = 1 → D n = DV := fun n hn => by simp [D, hn]
+    have hgap : ∀ i n c a, i < n → c ∈ d i → a ∈ d n → h c + 2 ≤ h a := by
+      intro i n c a hin hc ha
+      obtain ⟨hc1, hc2⟩ := (hd i c).1 hc
+      obtain ⟨ha1, ha2⟩ := (hd n a).1 ha
+      rcases Nat.mod_two_eq_zero_or_one i with hi | hi <;>
+        rcases Nat.mod_two_eq_zero_or_one n with hn | hn
+      · rw [hD0 i hi] at hc2
+        rw [hD0 n hn] at ha2
+        have := hAsp _ (hDUA c hc2) _ (hDUA a ha2) (by omega)
+        omega
+      · rw [hD0 i hi] at hc2
+        rw [hD1 n hn] at ha2
+        have := hAB _ (hDUA c hc2) _ (hDVB a ha2)
+        omega
+      · rw [hD1 i hi] at hc2
+        rw [hD0 n hn] at ha2
+        have := hAB _ (hDUA a ha2) _ (hDVB c hc2)
+        omega
+      · rw [hD1 i hi] at hc2
+        rw [hD1 n hn] at ha2
+        have := hBsp _ (hDVB c hc2) _ (hDVB a ha2) (by omega)
+        omega
+    have hlegal : ∀ n, LegalUpTo σ d n := by
+      intro n
+      induction n with
+      | zero => intro i hi; omega
+      | succ n ih =>
+        intro i hi
+        by_cases hin : i < n
+        · exact ih i hin
+        have hi' : i = n := by omega
+        subst hi'
+        refine ⟨fun he => ?_, fun a ha => ?_⟩
+        · rw [Finset.card_le_one]
+          intro a ha b hb
+          have hn0 : i % 2 = 0 := Nat.even_iff.1 he
+          obtain ⟨ha1, ha2⟩ := (hd i a).1 ha
+          obtain ⟨hb1, hb2⟩ := (hd i b).1 hb
+          rw [hD0 i hn0] at ha2 hb2
+          exact hinj (hDUsel ha2) (hDUsel hb2) (ha1.trans hb1.symm)
+        · rw [Finset.mem_coe] at ha
+          obtain ⟨ha1, ha2⟩ := (hd i a).1 ha
+          have hsub : ∀ j < i, d j ⊆ Finset.range (k (h a - 1)) := by
+            intro j hj c hc
+            rw [Finset.mem_range]
+            have hg := hgap j i c a hj hc ha
+            have h3 := hh1 c
+            have h4 := hkmono.monotone (show h c + 1 ≤ h a - 1 by omega)
+            omega
+          rcases Nat.mod_two_eq_zero_or_one i with hn | hn
+          · rw [hD0 i hn] at ha2
+            have hb1 := hA1 _ (hDUA a ha2)
+            have hNn : i < k (h a - 1) := by have := hk2 (h a - 1); omega
+            have hkk : k (h a) = k (h a - 1 + 1) := by rw [Nat.sub_add_cancel hb1]
+            have hF := hkF (h a - 1)
+            have hlo := hh2 a hb1
+            have hxa : a ∈ capSet σ Even (k (h a - 1)) :=
+              hxs _ ⟨hDUxs ha2, by simp only [Set.mem_Iio, not_lt]; omega⟩
+            exact mem_move_of_mem_capSet ih hNn hsub (Nat.even_iff.2 hn) hxa
+          · rw [hD1 i hn] at ha2
+            have hb1 := hB1 _ (hDVB a ha2)
+            have hNn : i < k (h a - 1) := by have := hk2 (h a - 1); omega
+            have hkk : k (h a) = k (h a - 1 + 1) := by rw [Nat.sub_add_cancel hb1]
+            have hG := hkG (h a - 1)
+            have hlo := hh2 a hb1
+            have hya : a ∈ capSet σ Odd (k (h a - 1)) :=
+              hys _ ⟨hDVys ha2, by simp only [Set.mem_Iio, not_lt]; omega⟩
+            exact mem_move_of_mem_capSet ih hNn hsub (Nat.odd_iff.2 hn) hya
+    have hDL : composedDeathLegal (genRun σ d) := fun i => hlegal (i + 1) i (Nat.lt_succ_self i)
+    obtain ⟨-, hnw⟩ := hσ _ (follows_genRun σ d) hDL
+    apply hnw
+    refine ⟨Filter.mem_of_superset hDU ?_, Filter.mem_of_superset hDV ?_⟩
+    · intro a ha
+      simp only [Set.mem_iUnion]
+      refine ⟨2 * h a, even_two_mul _, ?_⟩
+      show a ∈ (↑(d (2 * h a)) : Set ℕ)
+      rw [Finset.mem_coe, hd, hD0 _ (by omega)]
+      exact ⟨by omega, ha⟩
+    · intro a ha
+      simp only [Set.mem_iUnion]
+      refine ⟨2 * h a + 1, odd_two_mul_add_one _, ?_⟩
+      show a ∈ (↑(d (2 * h a + 1)) : Set ℕ)
+      rw [Finset.mem_coe, hd, hD1 _ (by omega)]
+      exact ⟨by omega, ha⟩
+
+end Halbeisen
