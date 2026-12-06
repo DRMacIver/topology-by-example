@@ -678,7 +678,7 @@ def FSStageGood (M : Set ZFSet.{u}) [TransitiveModel M] (α leα F : ZFSet.{u}) 
 
 /-- Raw `PureDelta0` form of `FSNameMem` using `dom` membership for `Pα = { p ∈ P₂ | dom p ⊆ α }`:
 env `0=α, 1=leα, 2=F, 3=p, 4=ξ, 5=η, 6=P₂`. -/
-private theorem pureDelta0_fsNameMem :
+theorem pureDelta0_fsNameMem :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ q ∈ ρ 6, dom q ⊆ ρ 0 → ZFSet.pair q (ρ 3) ∈ ρ 1 →
         ∃ r ∈ ρ 6, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
@@ -701,7 +701,7 @@ private theorem pureDelta0_fsNameMem :
 
 /-- Raw `PureDelta0` form of `FSInA`:
 env `0=α, 1=leα, 2=g, 3=p, 4=ξ, 5=P₂`. -/
-private theorem pureDelta0_fsInA :
+theorem pureDelta0_fsInA :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ q ∈ ρ 5, dom q ⊆ ρ 0 → ZFSet.pair q (ρ 3) ∈ ρ 1 →
         ∃ r ∈ ρ 5, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
@@ -2397,7 +2397,7 @@ theorem fsIter_isPreorder_iff (M : CTM.{u}) {book α F : ZFSet.{u}} (hBookM : bo
 /-- Helper for `fsIter_isCCC_iff`: if `A ⊆ ω₁^M` is unbounded in `ω₁^M` and `HasCCC M P_α`, then
 `A` is uncountable in `M[K]`; conversely if `A ∈ M[K]` is uncountable and `A ⊆ ω₁^M`, it is
 unbounded in `ω₁^M`. -/
-private theorem unbounded_aleph1_iff_not_isCountableIn_ext (M : CTM.{u})
+theorem unbounded_aleph1_iff_not_isCountableIn_ext (M : CTM.{u})
     (poset : ForcingPoset M.carrier) (hCCC : HasCCC M.carrier poset)
     {K : Set ZFSet.{u}} (hK : IsGeneric poset K) {A : ZFSet.{u}}
     (hAM : A ∈ (M.extend poset hK).carrier) (hASub : A ⊆ aleph1In M.carrier) :
@@ -2440,7 +2440,7 @@ private theorem unbounded_aleph1_iff_not_isCountableIn_ext (M : CTM.{u})
     exact hUnc (isCountableIn_of_subset hAM (TransitiveModel.insert_mem hγMK hγMK) hSub hInsCnt)
 
 /-- Helper for `fsIter_isCCC_mp`: the deciding set `D = D_good ∪ D_fail1 ∪ D_fail2` lies in `M`. -/
-private theorem fsIter_isCCC_decide_mem {book α F g : ZFSet.{u}}
+theorem fsIter_isCCC_decide_mem {book α F g : ZFSet.{u}}
     (hBookM : book ∈ M) (hBookFunc : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
     (hα : α ∈ insert (aleph2In M) (aleph2In M))
     (hFN : F ∈ fsNicePreorders M) (hg : g ∈ fsCntFuns M) :
