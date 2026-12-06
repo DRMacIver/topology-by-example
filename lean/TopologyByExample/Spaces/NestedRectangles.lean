@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Algebra.CharP.Defs
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Instances.Nat
+import Mathlib.Topology.MetricSpace.Polish
+import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

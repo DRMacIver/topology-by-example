@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Spaces.CountableComplementExtension
-public import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Connected rays in the countable complement extension of the real line

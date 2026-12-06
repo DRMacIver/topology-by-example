@@ -5,28 +5,28 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.TietzeExtension
-public import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Topology.Compactification.StoneCech
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.TietzeExtension
+import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.LambdaCompactHulls
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffExamples
+import TopologyByExample.Spaces.LambdaCompactHulls
+import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Spaces.StoneCechRemainder
+import TopologyByExample.Theorems.BiconnectedBridgeParacompact
+import TopologyByExample.Theorems.CompactHausdorffClasses
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.WithTopology
+import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.WithTopology
 
 /-!
 # Batch 2 ZFC compact Hausdorff spaces

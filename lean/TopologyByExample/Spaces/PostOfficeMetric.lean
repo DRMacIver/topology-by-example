@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SeparatedSets

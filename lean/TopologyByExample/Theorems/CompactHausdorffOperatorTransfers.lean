@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.Product

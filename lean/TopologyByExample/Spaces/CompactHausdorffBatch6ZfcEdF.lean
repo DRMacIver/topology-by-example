@@ -5,21 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Zorn
+import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Zorn
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.Order.Compact
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.Order.Compact
+import TopologyByExample.Theorems.CompactHausdorffClasses
+import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Katetov
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Batch 6 ZFC Compact Hausdorff theorems and spaces (`ED`, `F`, and connected Eberlein comb)

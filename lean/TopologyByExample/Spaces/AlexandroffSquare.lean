@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Topology.Sequences

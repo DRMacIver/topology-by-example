@@ -5,18 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.LocallyFinite
-public import Mathlib.Topology.MetricSpace.ProperSpace.Real
-public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.LocallyFinite
+import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.Order.Basic
+import Mathlib.Topology.Order.IntermediateValue
 
 /-!
 # Prüfer attachment and corridor theorems (part 1)

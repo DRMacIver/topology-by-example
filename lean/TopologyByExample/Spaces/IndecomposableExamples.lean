@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
 public import TopologyByExample.Theorems.Composants
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
 # Arcs and connectedness obstructions in the two inverse-limit examples

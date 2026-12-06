@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Spaces.CircleTwoOrigins
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Injective paths on the circle with a multiplied point

@@ -5,21 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Card
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Filter.AtTopBot.Tendsto
-public import Mathlib.Order.Filter.Finite
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.InductiveDimension.Classes
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Data.Set.Card
+import Mathlib.Data.Set.Countable
+import Mathlib.Order.Filter.AtTopBot.Tendsto
+import Mathlib.Order.Filter.Finite
+import Mathlib.Order.Filter.Ultrafilter.Basic
+import Mathlib.Topology.Bases
+import Mathlib.Topology.Compactness.LocallyCompact
+import Mathlib.Topology.Constructions.SumProd
+import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Separation.GDelta
+import Mathlib.Topology.Separation.Basic
+import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.BoundingScale
+import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.EventualBounds
 
 /-!

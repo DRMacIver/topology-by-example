@@ -8,6 +8,9 @@ module
 public import TopologyByExample.Theorems.WeakPPoints
 public import TopologyByExample.Theorems.StoneCechRemainderCopies
 public import TopologyByExample.Theorems.ChartCardinality
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
 
 /-!
 # Removing a weak P-point which is not a P-point

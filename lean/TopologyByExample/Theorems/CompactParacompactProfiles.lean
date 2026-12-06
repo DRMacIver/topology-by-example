@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.EMetricSpace.Paracompact
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
@@ -17,10 +17,10 @@ public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
-public import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.BiconnectedObstructions
+import TopologyByExample.Theorems.Dowker
+import TopologyByExample.Theorems.NormalCountablyMetacompact
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Compactness and paracompactness profiles for Phase 1C (30-property extension)

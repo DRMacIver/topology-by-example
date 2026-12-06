@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Baire.LocallyCompactRegular

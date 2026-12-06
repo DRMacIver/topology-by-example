@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Topology.Separation.CompletelyRegular
+import TopologyByExample.Theorems.Connectedness
 
 /-!
 # The comb space
