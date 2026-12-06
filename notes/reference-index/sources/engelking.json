@@ -1,0 +1,2306 @@
+{
+ "source_id": "engelking",
+ "existing_id": true,
+ "title": "General topology",
+ "authors": [
+  "Ryszard Engelking"
+ ],
+ "year": 1989,
+ "kind": "book",
+ "edition_note": "Revised and completed edition, Heldermann Verlag 1989 (Sigma Series in Pure Mathematics, vol. 6); the translation of the 1977 Polish-language book, incorporating the 1976 preface to the first edition and the 1988 preface to the revised edition.",
+ "subject": "A comprehensive graduate-level exposition of general topology, covering topological spaces, operations, compact, metrizable, paracompact and connected spaces, dimension theory, and uniform and proximity spaces, with historical notes, exercises and problems.",
+ "file_key": "f131a0181",
+ "pages": 535,
+ "page_unit": "pdf-page",
+ "text_source": "OCR",
+ "text_quality": "good 1, partial 44",
+ "toc_pages": [
+  3,
+  4
+ ],
+ "page_offset_note": "Printed page 1 (start of the Introduction, I.1) is PDF page 7; the printed prefaces vii-viii are PDF pages 5-6, so the main text runs at PDF page = printed page + 6.",
+ "page_offsets": [
+  {
+   "first_pdf": 8,
+   "last_pdf": 535,
+   "offset": -6,
+   "votes": 2778
+  }
+ ],
+ "overview": "Engelking's General Topology is a comprehensive graduate-level treatment of general topology: topological spaces and their operations (subspaces, sums, products, quotients, inverse limits, function spaces), compact, metrizable, paracompact and connected spaces, dimension theory, and uniform and proximity spaces. Each section ends with historical notes and exercises, and each chapter ends with a long Problems section that often contains detailed proof sketches. It is best used as a reference for locating a theorem, its hypotheses and its standard proof, or for checking which separation axioms and compactness conventions a result assumes. The OCR text covers only parts of the body, so the index is partial for most chapters.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter: title, copyright, contents, prefaces to the first (1976) and revised (1988) editions",
+   "first_pdf_page": 1,
+   "last_pdf_page": 6,
+   "summary": "Title and imprint pages (PDF 1 OCR is garbled), the full table of contents, and the two prefaces describing the book's scope, the exercise grading and the 1989 revisions."
+  },
+  {
+   "number": "",
+   "title": "Introduction: set-theoretic prerequisites",
+   "first_pdf_page": 7,
+   "last_pdf_page": 14,
+   "summary": "Terminology and standard facts on sets, functions, cardinal numbers, ordinals and the axiom of choice, with its equivalent forms, stated mostly without proof."
+  },
+  {
+   "number": "1",
+   "title": "Topological spaces",
+   "first_pdf_page": 17,
+   "last_pdf_page": 70,
+   "summary": "Basic definitions, bases, closure and interior, generating topologies, boundary and derived sets, continuous maps and homeomorphisms, separation axioms T0 to T4 with Urysohn's lemma, nets, filters and sequential spaces, and the Section 1.7 problems."
+  },
+  {
+   "number": "2",
+   "title": "Operations on topological spaces",
+   "first_pdf_page": 71,
+   "last_pdf_page": 127,
+   "summary": "Subspaces, sums, Cartesian products with weight, density and product theorems, quotient spaces and quotient maps, inverse limits, and function spaces with the uniform and pointwise topologies."
+  },
+  {
+   "number": "3",
+   "title": "Compact spaces",
+   "first_pdf_page": 128,
+   "last_pdf_page": 252,
+   "summary": "Compactness and its operations, the Tychonoff theorem, locally compact spaces and k-spaces, the compact-open topology, compactifications including Cech-Stone and Wallman, perfect maps, Lindelof and Cech-complete spaces, countable and pseudocompactness, realcompact spaces and problems."
+  },
+  {
+   "number": "4",
+   "title": "Metric and metrizable spaces",
+   "first_pdf_page": 253,
+   "last_pdf_page": 304,
+   "summary": "Metric spaces, operations on metrizable spaces, total boundedness and completeness, the Nagata-Smirnov, Stone and Bing metrization theorems, perfect and closed images of metrizable spaces, and problems on extensions and metrization."
+  },
+  {
+   "number": "5",
+   "title": "Paracompact spaces",
+   "first_pdf_page": 305,
+   "last_pdf_page": 356,
+   "summary": "Paracompactness and its characterisations, countable paracompactness, weak and strong paracompactness, the Arhangel'skii and Nagata-Smirnov-type metrization theorems via developments, and problems on collectionwise normality and products."
+  },
+  {
+   "number": "6",
+   "title": "Connected spaces",
+   "first_pdf_page": 357,
+   "last_pdf_page": 387,
+   "summary": "Connectedness, components and quasi-components, continua, the various kinds of disconnectedness and zero-dimensionality, extremally disconnected spaces, and problems on linearly ordered and projective spaces."
+  },
+  {
+   "number": "7",
+   "title": "Dimension of topological spaces",
+   "first_pdf_page": 388,
+   "last_pdf_page": 430,
+   "summary": "The dimension functions ind, Ind and dim, their sum and product theorems, dimension of metrizable spaces, the Brouwer fixed-point theorem with its appendix proof, and dimension problems."
+  },
+  {
+   "number": "8",
+   "title": "Uniform spaces and proximity spaces",
+   "first_pdf_page": 431,
+   "last_pdf_page": 474,
+   "summary": "Uniformities and uniform spaces, operations, total boundedness and completeness, uniformities on function spaces, proximities and the Smirnov correspondence with compactifications, and problems on Dieudonne-complete and related topics."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 475,
+   "last_pdf_page": 511,
+   "summary": "Alphabetical list of cited works by author, from Aarts to Zorn, with no definitions or results."
+  },
+  {
+   "number": "",
+   "title": "Tables, list of special symbols and author index",
+   "first_pdf_page": 512,
+   "last_pdf_page": 525,
+   "summary": "Diagram and tables of relations between the main classes of spaces and of invariance of properties under operations and mappings, followed by the list of special symbols and the author index."
+  },
+  {
+   "number": "",
+   "title": "Subject index",
+   "first_pdf_page": 526,
+   "last_pdf_page": 535,
+   "summary": "Alphabetical subject index with printed page references, from Abelian group to zero-set."
+  }
+ ],
+ "conventions": [
+  "Compact spaces are Hausdorff by definition (Chapter 3): a compact space is a Hausdorff quasi-compact space; quasi-compact spaces need not be Hausdorff, and the Hausdorff assumption is not built into the quasi-compact notion.",
+  "Countably compact spaces are Hausdorff by definition, and sequentially compact spaces are Hausdorff by definition (Section 3.10).",
+  "Pseudocompact spaces are Tychonoff by definition (Section 3.10).",
+  "Lindelof spaces are regular by definition (Section 3.8).",
+  "Regular, completely regular and normal spaces are assumed to be T1 (Section 1.5), so their definitions include T1 by convention.",
+  "The dimension ind is considered for regular spaces, Ind for normal spaces and dim for Tychonoff spaces (Chapter 7); the empty space has dimension -1 and infinite-dimensional spaces are assigned infinity.",
+  "Uniformities are defined with symmetric entourages (V = V^-1), which differs slightly from Weil's original definition (Section 8.1).",
+  "Homeomorphic spaces are not distinguished in the later sections (noted at the end of Section 1.4 and used in Chapter 2).",
+  "Compactifications: a compactification of X is a compact space in which X is embedded as a dense subspace, and equivalent compactifications are identified (Section 3.5); in Section 3.6 X is identified with its image in any compactification.",
+  "The empty space and one-point spaces are regarded as connected (Chapter 6); the term 'hereditarily' in the disconnectedness section has a meaning that differs from the rest of the book (Section 6.2).",
+  "In the problems on cardinal functions (Problem 1.7.12 and later), weight, character and density are redefined to take only infinite values; a finite value is replaced by aleph-zero.",
+  "Only one topology on a set is considered at a time; a space means a topological space.",
+  "Sections 1.5 onward use the convention that the proofs of the Chapter 2 sums are stated for pairwise disjoint families, though the sum is determined up to homeomorphism.",
+  "Y^X denotes the continuous maps from X to Y, and R^X the continuous real-valued functions on X (Section 2.6).",
+  "Continuous mappings into the real line or into the closed unit interval are called continuous functions; I denotes [0,1] and N denotes the positive integers.",
+  "The directing relation of a net is written sigma1 >= sigma2 for sigma2 <= sigma1, and a sequence is treated as a net indexed by the positive integers (Section 1.6)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 7,
+   "text": "Throughout the book the rules of the algebra of sets (including De Morgan's laws) are used freely."
+  },
+  {
+   "pdf_page": 7,
+   "text": "The introduction is a list of standard set-theoretic facts and terminology; apart from the axiom of choice equivalences, the two maximal principles and the well-ordering theorem, no proofs are given there."
+  },
+  {
+   "pdf_page": 8,
+   "text": "Throughout the book both indexed and non-indexed families of sets are discussed; a non-indexed family is regarded as indexed by its own members."
+  },
+  {
+   "pdf_page": 9,
+   "text": "Finite Cartesian products identified with iterated ones via the obvious bijection, and the resulting set is regarded as the same set."
+  },
+  {
+   "pdf_page": 14,
+   "text": "The axiom of choice is used throughout the book without special mention."
+  },
+  {
+   "pdf_page": 16,
+   "text": "N denotes the set of natural numbers, i.e. the positive integers."
+  },
+  {
+   "pdf_page": 16,
+   "text": "The closed unit interval [0,1] is denoted by I; open, closed and half-open intervals are written (a,b), [a,b], and so on."
+  },
+  {
+   "pdf_page": 16,
+   "text": "Real numbers are used with their standard arithmetic, order, absolute value, limits, and the least upper bound property; sup and inf denote least upper and greatest lower bounds."
+  },
+  {
+   "pdf_page": 22,
+   "text": "Only one topology on a set is considered at a time; X is written for the space (X, O), and a space means a topological space."
+  },
+  {
+   "pdf_page": 23,
+   "text": "A statement in parentheses is a pair of parallel statements: read it with the parentheses omitted for one, and with the words before the parentheses omitted for the other."
+  },
+  {
+   "pdf_page": 35,
+   "text": "Continuous mappings into the real line or the closed unit interval are called continuous functions; this terminology is consistent with real analysis."
+  },
+  {
+   "pdf_page": 44,
+   "text": "Regular, completely regular and normal spaces are assumed to be T1-spaces, as in the definitions; the footnote notes that some authors omit this assumption."
+  },
+  {
+   "pdf_page": 55,
+   "text": "For the directing relation of a net, the author writes sigma1 >= sigma2 for sigma2 <= sigma1."
+  },
+  {
+   "pdf_page": 58,
+   "text": "In this section, a filter or filter-base in a topological space means one in the family of all subsets of the space; these are called simply filters and filter-bases."
+  },
+  {
+   "pdf_page": 59,
+   "text": "A sequence is regarded as a net indexed by the positive integers with their usual order."
+  },
+  {
+   "pdf_page": 65,
+   "text": "For simplicity, in all problems about cardinal functions the cardinal functions of the main body (weight, character, density) are redefined to take only infinite values: a finite value is replaced by aleph-zero."
+  },
+  {
+   "pdf_page": 81,
+   "text": "In the sequel any family of spaces is assumed to have a sum (determined up to homeomorphism), but in proofs the families are tacitly taken to be pairwise disjoint."
+  },
+  {
+   "pdf_page": 83,
+   "text": "The symbol for a Cartesian product of spaces denotes the set product carrying the Tychonoff topology, i.e. a topological space, not merely a set."
+  },
+  {
+   "pdf_page": 89,
+   "text": "Homeomorphic spaces are not distinguished (as explained at the end of Section 1.4)."
+  },
+  {
+   "pdf_page": 89,
+   "text": "A function is identified with its graph, following the definition of function given in the Introduction."
+  },
+  {
+   "pdf_page": 90,
+   "text": "The two-point discrete space D(2) is denoted simply by D and identified with the subspace {0,1} of the real line."
+  },
+  {
+   "pdf_page": 111,
+   "text": "Y^X denotes the set of all continuous mappings of X to Y, and R^X the set of all continuous real-valued functions on X."
+  },
+  {
+   "pdf_page": 128,
+   "text": "Compact spaces are defined as Hausdorff spaces in which every open cover contains a finite subcover; compactness includes the Hausdorff assumption."
+  },
+  {
+   "pdf_page": 129,
+   "text": "Footnote: some authors do not include the Hausdorff assumption in the definition of compactness; the book's notion of quasi-compactness is defined at the end of the section."
+  },
+  {
+   "pdf_page": 138,
+   "text": "Compact includes Hausdorff: compact spaces are Hausdorff quasi-compact spaces; quasi-compact spaces need not be Hausdorff."
+  },
+  {
+   "pdf_page": 172,
+   "text": "By a compactification of X is meant the compact space Y in which X is embedded as a dense subspace, not only the pair (Y, c)."
+  },
+  {
+   "pdf_page": 173,
+   "text": "Equivalent compactifications are identified, and any class of equivalent compactifications is denoted by a single symbol such as cX."
+  },
+  {
+   "pdf_page": 179,
+   "text": "In Section 3.6, X is identified with its image c(X) in any compactification cX, so X is a subspace of every compactification considered."
+  },
+  {
+   "pdf_page": 196,
+   "text": "In the sequel, when discussing inverse invariance, the mappings considered are closed mappings whose fibres satisfy compactness-related assumptions."
+  },
+  {
+   "pdf_page": 198,
+   "text": "A Lindelof space is by definition regular: it is a regular space in which every open cover has a countable subcover."
+  },
+  {
+   "pdf_page": 208,
+   "text": "A countably compact space is by definition a Hausdorff space."
+  },
+  {
+   "pdf_page": 211,
+   "text": "Compact means what earlier literature called bicompact; countably compact spaces were formerly called compact."
+  },
+  {
+   "pdf_page": 212,
+   "text": "A pseudocompact space is by definition a Tychonoff space."
+  },
+  {
+   "pdf_page": 214,
+   "text": "A sequentially compact space is by definition a Hausdorff space."
+  },
+  {
+   "pdf_page": 231,
+   "text": "The symbol k(X) denotes here the cardinality of X."
+  },
+  {
+   "pdf_page": 231,
+   "text": "A symbol T_i facing an arrow in a diagram means that the corresponding inequality holds for T_i-spaces."
+  },
+  {
+   "pdf_page": 236,
+   "text": "The character is taken as defined in the main body of the book, disregarding the convention of Problem 1.7.12 that makes values of cardinal functions infinite."
+  },
+  {
+   "pdf_page": 238,
+   "text": "The symbol k(X) denotes here the cardinality of X in the dyadic cardinal function diagram."
+  },
+  {
+   "pdf_page": 255,
+   "text": "A metric space (X, rho) is frequently denoted by the single letter X when the metric is clear from the context."
+  },
+  {
+   "pdf_page": 256,
+   "text": "The diameter of the empty set is defined to be 0."
+  },
+  {
+   "pdf_page": 259,
+   "text": "The distance from a point to the empty set is set equal to 1."
+  },
+  {
+   "pdf_page": 261,
+   "text": "In the proof of Theorem 4.1.15 the cardinal m is assumed infinite; the finite case reduces to |X| <= m."
+  },
+  {
+   "pdf_page": 359,
+   "text": "The empty space and one-point spaces are regarded as connected."
+  },
+  {
+   "pdf_page": 366,
+   "text": "In the context of disconnectedness, the term 'hereditarily' has a meaning slightly different from the one used throughout the book; its standard meaning would give the empty class of spaces."
+  },
+  {
+   "pdf_page": 388,
+   "text": "The dimension ind is considered for regular spaces, Ind for normal spaces and dim for Tychonoff spaces."
+  },
+  {
+   "pdf_page": 388,
+   "text": "The empty space is assigned the dimension -1, and infinite-dimensional spaces are assigned the symbol infinity."
+  },
+  {
+   "pdf_page": 389,
+   "text": "The formulas n <= infinity and n + infinity = infinity + n = infinity are assumed for every integer n."
+  },
+  {
+   "pdf_page": 391,
+   "text": "A family of order -1 consists of the empty set alone; a family of order 0 consists of pairwise disjoint sets, not all empty."
+  },
+  {
+   "pdf_page": 394,
+   "text": "Until the end of the proof of Theorem 7.2.17, the bar denotes the closure in the Cech-Stone compactification beta X; closure in X is written X intersect the closure."
+  },
+  {
+   "pdf_page": 442,
+   "text": "Uniformities are defined with symmetric entourages: each member V of a uniformity satisfies V = V^-1. This differs slightly from Weil's original definition."
+  }
+ ],
+ "topics": [
+  "topological spaces",
+  "separation axioms",
+  "continuous maps and homeomorphisms",
+  "nets and filters",
+  "subspaces, sums and products",
+  "quotient spaces and inverse limits",
+  "function spaces",
+  "compactness",
+  "compactifications",
+  "metrizable spaces",
+  "paracompact spaces",
+  "connectedness and disconnectedness",
+  "dimension theory",
+  "uniform spaces",
+  "proximity spaces",
+  "cardinal functions"
+ ],
+ "caveats": [
+  "Most chunks are marked partial in the index: the extracted text covers only part of each page range, so many results and examples are not indexed and must be checked in the book.",
+  "The OCR of PDF page 1 is garbled and the printed title page is not readable in the extraction.",
+  "Much of the mathematics in the Chapter 2 problems and in Chapter 3 problems (the Parovicenko, Dyadic and cardinal function material, chunks around PDF 229-241) is garbled in the extracted text.",
+  "The bibliography, tables, list of special symbols and subject index (PDF 475-535) are indexed for page structure only and contain no statements of results.",
+  "Printed page numbers are the PDF page minus 6 in the main text; the outline gives PDF page numbers and some printed page numbers are marked '?' where the extraction did not show them."
+ ],
+ "notes": "Identified from the CIP entry on PDF page 2 (Engelking, General topology, revised and completed ed., Heldermann 1989, ISBN as printed) and the contents pages PDF 3-4. The OCR text of PDF page 1 is garbled. The ISBN is transcribed with a plain hyphen for the printed dash. The edition 'Revised and completed' matches the engelking entry in known-sources.txt (the same work, edition by the 1989 Heldermann imprint).",
+ "item_counts": {
+  "axiom": 2,
+  "construction": 6,
+  "corollary": 127,
+  "definition": 410,
+  "example": 142,
+  "exercise": 500,
+  "lemma": 71,
+  "notation": 26,
+  "other": 50,
+  "problem": 519,
+  "proposition": 95,
+  "remark": 162,
+  "table": 3,
+  "theorem": 427
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface to the first edition",
+   "pdf_page": 5,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Preface to the revised edition",
+   "pdf_page": 6,
+   "printed_page": "viii"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Introduction",
+   "pdf_page": 7,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "I.1",
+   "title": "Algebra of sets. Functions",
+   "pdf_page": 7,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "I.2",
+   "title": "Cardinal numbers",
+   "pdf_page": 9,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "I.3",
+   "title": "Order relations. Ordinal numbers",
+   "pdf_page": 10,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "I.4",
+   "title": "The axiom of choice",
+   "pdf_page": 14,
+   "printed_page": "8"
+  },
+  {
+   "level": 2,
+   "number": "1.5",
+   "title": "Real numbers",
+   "pdf_page": 16,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 16,
+   "printed_page": "10"
+  },
+  {
+   "level": 1,
+   "number": "1",
+   "title": "Topological spaces",
+   "pdf_page": 17,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "1.1",
+   "title": "Topological spaces. Open and closed sets. Bases. Closure and interior of a set",
+   "pdf_page": 17,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 24,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 26,
+   "printed_page": "20"
+  },
+  {
+   "level": 2,
+   "number": "1.2",
+   "title": "Methods of generating topologies",
+   "pdf_page": 26,
+   "printed_page": "20"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 29,
+   "printed_page": "23"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 29,
+   "printed_page": "23"
+  },
+  {
+   "level": 2,
+   "number": "1.3",
+   "title": "Boundary of a set and derived set. Dense and nowhere dense sets. Borel sets",
+   "pdf_page": 30,
+   "printed_page": "24"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 33,
+   "printed_page": "27"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 33,
+   "printed_page": "27"
+  },
+  {
+   "level": 2,
+   "number": "1.4",
+   "title": "Continuous mappings. Closed and open mappings. Homeomorphisms",
+   "pdf_page": 33,
+   "printed_page": "27"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 41,
+   "printed_page": "35"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 41,
+   "printed_page": "35"
+  },
+  {
+   "level": 2,
+   "number": "1.5",
+   "title": "Axioms of separation",
+   "pdf_page": 42,
+   "printed_page": "36"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 53,
+   "printed_page": "47"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 53,
+   "printed_page": "47"
+  },
+  {
+   "level": 2,
+   "number": "1.6",
+   "title": "Convergence in topological spaces: Nets and filters. Sequential and Fréchet spaces",
+   "pdf_page": 55,
+   "printed_page": "49"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 61,
+   "printed_page": "55"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 61,
+   "printed_page": "55"
+  },
+  {
+   "level": 2,
+   "number": "1.7",
+   "title": "Problems",
+   "pdf_page": 62,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Closure and complement yield only 14 different sets",
+   "pdf_page": 62,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Left and right topology on an ordered set",
+   "pdf_page": 62,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Linearly ordered spaces I",
+   "pdf_page": 62,
+   "printed_page": "56"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Borel sets I (see Problems 4.5.7, 4.5.8 and 7.4.22)",
+   "pdf_page": 63,
+   "printed_page": "57"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normally placed sets I (see Problems 2.7.3 and 3.12.25)",
+   "pdf_page": 64,
+   "printed_page": "58"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Urysohn spaces and semiregular spaces I (see Problems 2.7.6 and 6.3.17)",
+   "pdf_page": 64,
+   "printed_page": "58"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Cantor-Bendixson theorem",
+   "pdf_page": 65,
+   "printed_page": "59"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Cardinal functions I (see Problems 2.7.9-2.7.11, 3.12.4, 3.12.7-3.12.11, 3.12.12(h), 3.12.12(j) and 8.5.17)",
+   "pdf_page": 65,
+   "printed_page": "59"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Semicontinuous functions I (see Problems 2.7.4, 3.12.23(g) and 5.5.20)",
+   "pdf_page": 67,
+   "printed_page": "61"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Set-valued mappings I (see Problems 2.7.21 and 3.12.28)",
+   "pdf_page": 69,
+   "printed_page": "63"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Topologies described by sequences",
+   "pdf_page": 69,
+   "printed_page": "63"
+  },
+  {
+   "level": 1,
+   "number": "2",
+   "title": "Operations on topological spaces",
+   "pdf_page": 71,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "2.1",
+   "title": "Subspaces",
+   "pdf_page": 71,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 78,
+   "printed_page": "72"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 78,
+   "printed_page": "72"
+  },
+  {
+   "level": 2,
+   "number": "2.2",
+   "title": "Sums",
+   "pdf_page": 80,
+   "printed_page": "74"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 82,
+   "printed_page": "76"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 82,
+   "printed_page": "76"
+  },
+  {
+   "level": 2,
+   "number": "2.3",
+   "title": "Cartesian products",
+   "pdf_page": 83,
+   "printed_page": "77"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 93,
+   "printed_page": "87"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 94,
+   "printed_page": "88"
+  },
+  {
+   "level": 2,
+   "number": "2.4",
+   "title": "Quotient spaces and quotient mappings",
+   "pdf_page": 96,
+   "printed_page": "90"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 102,
+   "printed_page": "96"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 102,
+   "printed_page": "96"
+  },
+  {
+   "level": 2,
+   "number": "2.5",
+   "title": "Limits of inverse systems",
+   "pdf_page": 104,
+   "printed_page": "98"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 110,
+   "printed_page": "104"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 110,
+   "printed_page": "104"
+  },
+  {
+   "level": 2,
+   "number": "2.6",
+   "title": "Function spaces I: The topology of uniform convergence and the topology of pointwise convergence",
+   "pdf_page": 111,
+   "printed_page": "105"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 117,
+   "printed_page": "111"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 117,
+   "printed_page": "111"
+  },
+  {
+   "level": 2,
+   "number": "2.7",
+   "title": "Problems",
+   "pdf_page": 118,
+   "printed_page": "112"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Locally closed sets",
+   "pdf_page": 118,
+   "printed_page": "112"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Separated F_sigma-sets in normal spaces",
+   "pdf_page": 118,
+   "printed_page": "112"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normally placed sets II",
+   "pdf_page": 119,
+   "printed_page": "113"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Semicontinuous functions II",
+   "pdf_page": 119,
+   "printed_page": "113"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Linearly ordered spaces II",
+   "pdf_page": 119,
+   "printed_page": "113"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Urysohn spaces and semiregular spaces II",
+   "pdf_page": 120,
+   "printed_page": "114"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Embedding in Cartesian products",
+   "pdf_page": 120,
+   "printed_page": "114"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Cardinal functions II",
+   "pdf_page": 120,
+   "printed_page": "114"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Functions on Cartesian products",
+   "pdf_page": 122,
+   "printed_page": "116"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "L-products I",
+   "pdf_page": 124,
+   "printed_page": "118"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normality and related properties in Cartesian products I",
+   "pdf_page": 125,
+   "printed_page": "119"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A regular space on which every continuous real-valued function is constant",
+   "pdf_page": 125,
+   "printed_page": "119"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Inverse systems I",
+   "pdf_page": 126,
+   "printed_page": "120"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of closed subsets I",
+   "pdf_page": 126,
+   "printed_page": "120"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Set-valued mappings II",
+   "pdf_page": 127,
+   "printed_page": "121"
+  },
+  {
+   "level": 1,
+   "number": "3",
+   "title": "Compact spaces",
+   "pdf_page": 128,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "3.1",
+   "title": "Compact spaces",
+   "pdf_page": 129,
+   "printed_page": "123"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 138,
+   "printed_page": "132"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 140,
+   "printed_page": "134"
+  },
+  {
+   "level": 2,
+   "number": "3.2",
+   "title": "Operations on compact spaces",
+   "pdf_page": 142,
+   "printed_page": "136"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 151,
+   "printed_page": "145"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 151,
+   "printed_page": "145"
+  },
+  {
+   "level": 2,
+   "number": "3.3",
+   "title": "Locally compact spaces and k-spaces",
+   "pdf_page": 154,
+   "printed_page": "148"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 161,
+   "printed_page": "155"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 161,
+   "printed_page": "155"
+  },
+  {
+   "level": 2,
+   "number": "3.4",
+   "title": "Function spaces II: The compact-open topology",
+   "pdf_page": 162,
+   "printed_page": "156"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 170,
+   "printed_page": "164"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 170,
+   "printed_page": "164"
+  },
+  {
+   "level": 2,
+   "number": "3.5",
+   "title": "Compactifications",
+   "pdf_page": 172,
+   "printed_page": "166"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 177,
+   "printed_page": "171"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 177,
+   "printed_page": "171"
+  },
+  {
+   "level": 2,
+   "number": "3.6",
+   "title": "The Cech-Stone compactification and the Wallman extension",
+   "pdf_page": 178,
+   "printed_page": "172"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 185,
+   "printed_page": "179"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 185,
+   "printed_page": "179"
+  },
+  {
+   "level": 2,
+   "number": "3.7",
+   "title": "Perfect mappings",
+   "pdf_page": 188,
+   "printed_page": "182"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 196,
+   "printed_page": "190"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 197,
+   "printed_page": "191"
+  },
+  {
+   "level": 2,
+   "number": "3.8",
+   "title": "Lindelof spaces",
+   "pdf_page": 198,
+   "printed_page": "192"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 200,
+   "printed_page": "194"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 201,
+   "printed_page": "195"
+  },
+  {
+   "level": 2,
+   "number": "3.9",
+   "title": "Cech-complete spaces",
+   "pdf_page": 202,
+   "printed_page": "196"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 205,
+   "printed_page": "199"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 206,
+   "printed_page": "200"
+  },
+  {
+   "level": 2,
+   "number": "3.10",
+   "title": "Countably compact spaces, pseudocompact spaces and sequentially compact spaces",
+   "pdf_page": 208,
+   "printed_page": "202"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 216,
+   "printed_page": "210"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 217,
+   "printed_page": "211"
+  },
+  {
+   "level": 2,
+   "number": "3.11",
+   "title": "Realcompact spaces",
+   "pdf_page": 220,
+   "printed_page": "214"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 224,
+   "printed_page": "218"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 225,
+   "printed_page": "219"
+  },
+  {
+   "level": 2,
+   "number": "3.12",
+   "title": "Problems",
+   "pdf_page": 226,
+   "printed_page": "220"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Further characterizations of compactness: complete accumulation points and the Alexander subbase theorem",
+   "pdf_page": 226,
+   "printed_page": "220"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Linearly ordered spaces III",
+   "pdf_page": 227,
+   "printed_page": "221"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "H-closed and H-minimal spaces",
+   "pdf_page": 228,
+   "printed_page": "222"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Cardinal functions III",
+   "pdf_page": 230,
+   "printed_page": "224"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dyadic spaces I",
+   "pdf_page": 237,
+   "printed_page": "231"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Inverse systems II",
+   "pdf_page": 239,
+   "printed_page": "233"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Around the Kuratowski and the Whitehead theorems",
+   "pdf_page": 239,
+   "printed_page": "233"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normality and related properties in Cartesian products II",
+   "pdf_page": 239,
+   "printed_page": "233"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Compactifications",
+   "pdf_page": 240,
+   "printed_page": "234"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Parovicenko spaces",
+   "pdf_page": 241,
+   "printed_page": "235"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The long line and the long segment",
+   "pdf_page": 243,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Tychonoff plank and related spaces",
+   "pdf_page": 243,
+   "printed_page": "237"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Cech-Stone compactification of Cartesian products",
+   "pdf_page": 244,
+   "printed_page": "238"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Rings of continuous functions and compactifications",
+   "pdf_page": 245,
+   "printed_page": "239"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Countable compactness",
+   "pdf_page": 248,
+   "printed_page": "242"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "L-products II (see Problems 2.7.14, 2.7.15, 4.5.12 and Exercise 3.10.D)",
+   "pdf_page": 249,
+   "printed_page": "243"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normally placed sets III (see Problems 1.7.6 and 2.7.3)",
+   "pdf_page": 249,
+   "printed_page": "243"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Regularly placed sets",
+   "pdf_page": 250,
+   "printed_page": "244"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of closed subsets II (see Problems 2.7.20, 4.5.23, 6.3.22, 8.5.13(i) and 8.5.16)",
+   "pdf_page": 250,
+   "printed_page": "244"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Set-valued mappings III (see Problems 1.7.17 and 2.7.21)",
+   "pdf_page": 251,
+   "printed_page": "245"
+  },
+  {
+   "level": 1,
+   "number": "4",
+   "title": "Metric and metrizable spaces",
+   "pdf_page": 253,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "4.1",
+   "title": "Metric and metrizable spaces",
+   "pdf_page": 254,
+   "printed_page": "248"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 262,
+   "printed_page": "256"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 263,
+   "printed_page": "257"
+  },
+  {
+   "level": 2,
+   "number": "4.2",
+   "title": "Operations on metrizable spaces",
+   "pdf_page": 264,
+   "printed_page": "258"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 270,
+   "printed_page": "264"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 270,
+   "printed_page": "264"
+  },
+  {
+   "level": 2,
+   "number": "4.3",
+   "title": "Totally bounded and complete metric spaces. Compactness in metric spaces",
+   "pdf_page": 272,
+   "printed_page": "266"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 282,
+   "printed_page": "276"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 283,
+   "printed_page": "277"
+  },
+  {
+   "level": 2,
+   "number": "4.4",
+   "title": "Metrization theorems I",
+   "pdf_page": 286,
+   "printed_page": "280"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 292,
+   "printed_page": "286"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 292,
+   "printed_page": "286"
+  },
+  {
+   "level": 2,
+   "number": "4.5",
+   "title": "Problems",
+   "pdf_page": 294,
+   "printed_page": "288"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extending open and closed sets",
+   "pdf_page": 294,
+   "printed_page": "288"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "R^n is homogeneous with respect to countable dense subsets",
+   "pdf_page": 295,
+   "printed_page": "289"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The topology of pointwise convergence and metrics",
+   "pdf_page": 295,
+   "printed_page": "289"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Expanding and contracting mappings of metric spaces",
+   "pdf_page": 295,
+   "printed_page": "289"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Every dense in itself completely metrizable space contains the Cantor set",
+   "pdf_page": 296,
+   "printed_page": "290"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A direct construction of the completion",
+   "pdf_page": 296,
+   "printed_page": "290"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Borel sets Π",
+   "pdf_page": 296,
+   "printed_page": "290"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dyadic spaces II",
+   "pdf_page": 297,
+   "printed_page": "291"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "L-products II",
+   "pdf_page": 297,
+   "printed_page": "291"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extending closed and open mappings",
+   "pdf_page": 298,
+   "printed_page": "292"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normality and related properties in Cartesian products III",
+   "pdf_page": 300,
+   "printed_page": "294"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Invariance of metrizability under open and quotient mappings",
+   "pdf_page": 301,
+   "printed_page": "295"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Closed images of metrizable spaces",
+   "pdf_page": 301,
+   "printed_page": "295"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extending functions and metrics",
+   "pdf_page": 301,
+   "printed_page": "295"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of closed subsets III",
+   "pdf_page": 304,
+   "printed_page": "298"
+  },
+  {
+   "level": 1,
+   "number": "5",
+   "title": "Paracompact spaces",
+   "pdf_page": 305,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "5.1",
+   "title": "Paracompact spaces",
+   "pdf_page": 305,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 319,
+   "printed_page": "313"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 320,
+   "printed_page": "314"
+  },
+  {
+   "level": 2,
+   "number": "5.2",
+   "title": "Countably paracompact spaces",
+   "pdf_page": 322,
+   "printed_page": "316"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 325,
+   "printed_page": "319"
+  },
+  {
+   "level": 2,
+   "number": "5.3",
+   "title": "Weakly and strongly paracompact spaces",
+   "pdf_page": 328,
+   "printed_page": ""
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 333,
+   "printed_page": "327"
+  },
+  {
+   "level": 2,
+   "number": "5.4",
+   "title": "Metrization theorems II",
+   "pdf_page": 335,
+   "printed_page": "329"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 340,
+   "printed_page": "334"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 341,
+   "printed_page": "335"
+  },
+  {
+   "level": 2,
+   "number": "5.5",
+   "title": "Problems",
+   "pdf_page": 343,
+   "printed_page": "337"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Collectionwise normality",
+   "pdf_page": 343,
+   "printed_page": "337"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Operation X_M",
+   "pdf_page": 344,
+   "printed_page": "338"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Around Bing's and Michael's examples",
+   "pdf_page": 344,
+   "printed_page": "338"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Paracompactness of Cartesian products",
+   "pdf_page": 345,
+   "printed_page": "339"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Paracompact spaces with G_delta-diagonals",
+   "pdf_page": 346,
+   "printed_page": "340"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Paracompactness and Cech-complete spaces",
+   "pdf_page": 346,
+   "printed_page": "340"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Paracompactness and realcompact spaces",
+   "pdf_page": 347,
+   "printed_page": "341"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Compact-covering mappings",
+   "pdf_page": 348,
+   "printed_page": "342"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Irreducible mappings",
+   "pdf_page": 348,
+   "printed_page": "342"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Paracompactness of function spaces",
+   "pdf_page": 349,
+   "printed_page": "343"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "F_sigma-sets in countably paracompact spaces",
+   "pdf_page": 349,
+   "printed_page": "343"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Countable paracompactness in normal spaces",
+   "pdf_page": 350,
+   "printed_page": "344"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extending locally finite families of sets",
+   "pdf_page": 350,
+   "printed_page": "344"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Normality and related properties in Cartesian products IV",
+   "pdf_page": 350,
+   "printed_page": "344"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Semicontinuous functions II",
+   "pdf_page": 353,
+   "printed_page": "347"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Borsuk homotopy extension theorem",
+   "pdf_page": 353,
+   "printed_page": "347"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Linearly ordered spaces IV",
+   "pdf_page": 354,
+   "printed_page": "348"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Every pseudocompact weakly paracompact space is compact",
+   "pdf_page": 356,
+   "printed_page": "350"
+  },
+  {
+   "level": 1,
+   "number": "6",
+   "title": "Connected spaces",
+   "pdf_page": 357,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "6.1",
+   "title": "Connected spaces",
+   "pdf_page": 358,
+   "printed_page": "352"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 365,
+   "printed_page": "359"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 365,
+   "printed_page": "359"
+  },
+  {
+   "level": 2,
+   "number": "6.2",
+   "title": "Various kinds of disconnectedness",
+   "pdf_page": 366,
+   "printed_page": "360"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 375,
+   "printed_page": "369"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 376,
+   "printed_page": "370"
+  },
+  {
+   "level": 2,
+   "number": "6.3",
+   "title": "Problems",
+   "pdf_page": 378,
+   "printed_page": "372"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A characterization of connectedness",
+   "pdf_page": 378,
+   "printed_page": "372"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Linearly ordered spaces (see Problems 1.7.4, 2.7.5, 3.12.3, 3.12.4, 3.12.12(f), 5.5.22 and 8.5.13(j))",
+   "pdf_page": 379,
+   "printed_page": "373"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Local connectedness",
+   "pdf_page": 379,
+   "printed_page": "373"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A topological characterization of the closed interval",
+   "pdf_page": 381,
+   "printed_page": "375"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Pathwise connectedness and local pathwise connectedness",
+   "pdf_page": 381,
+   "printed_page": "375"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Quasi-components of Cartesian products",
+   "pdf_page": 383,
+   "printed_page": "377"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Inverse systems III (see Problems 2.7.19 and 3.12.13)",
+   "pdf_page": 383,
+   "printed_page": "377"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Urysohn spaces and semiregular spaces III (see Problems 1.7.7-1.7.9 and 2.7.6)",
+   "pdf_page": 384,
+   "printed_page": "378"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extremal disconnectedness and axioms of separation",
+   "pdf_page": 384,
+   "printed_page": "378"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Projective spaces and projective resolutions (absolutes)",
+   "pdf_page": 384,
+   "printed_page": "378"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extremal disconnectedness and Cartesian products",
+   "pdf_page": 385,
+   "printed_page": "379"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of closed subsets IV",
+   "pdf_page": 385,
+   "printed_page": "379"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Knaster-Kuratowski fan",
+   "pdf_page": 386,
+   "printed_page": "380"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Around Erdős' example",
+   "pdf_page": 386,
+   "printed_page": "380"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "An inverse sequence of strongly zero-dimensional spaces whose limit is not strongly zero-dimensional",
+   "pdf_page": 387,
+   "printed_page": "381"
+  },
+  {
+   "level": 1,
+   "number": "7",
+   "title": "Dimension of topological spaces",
+   "pdf_page": 388,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "7.1",
+   "title": "Definition and basic properties of dimensions ind, Ind, and dim",
+   "pdf_page": 389,
+   "printed_page": "383"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 398,
+   "printed_page": "392"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 398,
+   "printed_page": "392"
+  },
+  {
+   "level": 2,
+   "number": "7.2",
+   "title": "Further properties of the dimension dim",
+   "pdf_page": 400,
+   "printed_page": "394"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 406,
+   "printed_page": "400"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 407,
+   "printed_page": "401"
+  },
+  {
+   "level": 2,
+   "number": "7.3",
+   "title": "Dimension of metrizable spaces",
+   "pdf_page": 408,
+   "printed_page": "402"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 415,
+   "printed_page": "409"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 416,
+   "printed_page": "410"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Appendix: Proof of the Brouwer fixed-point theorem",
+   "pdf_page": 417,
+   "printed_page": "411"
+  },
+  {
+   "level": 2,
+   "number": "7.4",
+   "title": "Problems",
+   "pdf_page": 424,
+   "printed_page": "418"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The addition theorems",
+   "pdf_page": 424,
+   "printed_page": "418"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A compact space X such that ind X differs from dim X",
+   "pdf_page": 424,
+   "printed_page": "418"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A Tychonoff space Z and a closed subspace M of Z such that dim Z < dim M",
+   "pdf_page": 425,
+   "printed_page": "419"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A normal space Z such that ind Z = 0 and dim Z = infinity",
+   "pdf_page": 425,
+   "printed_page": "419"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Polyhedra",
+   "pdf_page": 425,
+   "printed_page": "419"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A characterization of the dimension dim in terms of A-mappings",
+   "pdf_page": 426,
+   "printed_page": "420"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Covering dimension of Cartesian products",
+   "pdf_page": 426,
+   "printed_page": "420"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dimension of subspaces",
+   "pdf_page": 426,
+   "printed_page": "420"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A characterization of the dimension dim in terms of mappings into spheres",
+   "pdf_page": 427,
+   "printed_page": "421"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The Mardesic factorization theorem",
+   "pdf_page": 427,
+   "printed_page": "421"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Compactifications preserving dimension and weight",
+   "pdf_page": 428,
+   "printed_page": "422"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Universal spaces of dimension n and weight m",
+   "pdf_page": 428,
+   "printed_page": "422"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Enlarging n-dimensional sets to n-dimensional G_delta-sets",
+   "pdf_page": 428,
+   "printed_page": "422"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "n-dimensional subspaces of R^n",
+   "pdf_page": 428,
+   "printed_page": "422"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Mappings which raise and mappings which lower dimension",
+   "pdf_page": 429,
+   "printed_page": "423"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Around the Brouwer fixed-point theorem",
+   "pdf_page": 429,
+   "printed_page": "423"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Borel sets III",
+   "pdf_page": 430,
+   "printed_page": "424"
+  },
+  {
+   "level": 1,
+   "number": "8",
+   "title": "Uniform spaces and proximity spaces",
+   "pdf_page": 431,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "8.1",
+   "title": "Uniformities and uniform spaces",
+   "pdf_page": 432,
+   "printed_page": "426"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 441,
+   "printed_page": "435"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 442,
+   "printed_page": "436"
+  },
+  {
+   "level": 2,
+   "number": "8.2",
+   "title": "Operations on uniform spaces",
+   "pdf_page": 444,
+   "printed_page": "438"
+  },
+  {
+   "level": 2,
+   "number": "8.3",
+   "title": "Totally bounded and complete uniform spaces. Compactness in uniform spaces",
+   "pdf_page": 450,
+   "printed_page": "444"
+  },
+  {
+   "level": 2,
+   "number": "8.4",
+   "title": "Proximities and proximity spaces",
+   "pdf_page": 457,
+   "printed_page": "451"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Historical and bibliographic notes",
+   "pdf_page": 465,
+   "printed_page": "459"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Exercises",
+   "pdf_page": 465,
+   "printed_page": "459"
+  },
+  {
+   "level": 2,
+   "number": "8.5",
+   "title": "Problems",
+   "pdf_page": 466,
+   "printed_page": "460"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A characterization of paracompactness in terms of entourages of the diagonal",
+   "pdf_page": 466,
+   "printed_page": "460"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "p-adic uniformities",
+   "pdf_page": 466,
+   "printed_page": "460"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Topological groups",
+   "pdf_page": 467,
+   "printed_page": "461"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Uniformities in terms of pseudometrics",
+   "pdf_page": 467,
+   "printed_page": "461"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Extending uniform pseudometrics and uniformly continuous functions",
+   "pdf_page": 468,
+   "printed_page": "462"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Coarser totally bounded uniformities and Samuel compactifications",
+   "pdf_page": 468,
+   "printed_page": "462"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Universal uniformities",
+   "pdf_page": 469,
+   "printed_page": "463"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces with a coarsest uniformity",
+   "pdf_page": 469,
+   "printed_page": "463"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A characterization of pseudocompactness in terms of uniformities",
+   "pdf_page": 469,
+   "printed_page": "463"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces with a unique uniformity",
+   "pdf_page": 469,
+   "printed_page": "463"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces with no complete uniformity",
+   "pdf_page": 470,
+   "printed_page": "464"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Dieudonné complete spaces",
+   "pdf_page": 470,
+   "printed_page": "464"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "A direct construction of the completion",
+   "pdf_page": 472,
+   "printed_page": "466"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "The completion of an Abelian group is an Abelian group",
+   "pdf_page": 472,
+   "printed_page": "466"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Spaces of closed subsets V",
+   "pdf_page": 472,
+   "printed_page": "466"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Cardinal functions IV",
+   "pdf_page": 473,
+   "printed_page": "467"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Strong inclusions",
+   "pdf_page": 473,
+   "printed_page": "467"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Proximally continuous mappings of metric spaces",
+   "pdf_page": 473,
+   "printed_page": "467"
+  },
+  {
+   "level": 3,
+   "number": "",
+   "title": "Uniformities and proximities",
+   "pdf_page": 474,
+   "printed_page": "468"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 475,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "List of special symbols",
+   "pdf_page": 517,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Author Index",
+   "pdf_page": 520,
+   "printed_page": ""
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Subject Index",
+   "pdf_page": 526,
+   "printed_page": "521"
+  }
+ ]
+}

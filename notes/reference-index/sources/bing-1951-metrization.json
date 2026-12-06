@@ -1,0 +1,149 @@
+{
+ "source_id": "bing-1951-metrization",
+ "existing_id": true,
+ "title": "Metrization of topological spaces",
+ "authors": [
+  "R. H. Bing"
+ ],
+ "year": 1951,
+ "kind": "paper",
+ "edition_note": "Journal article; the printed DOI (10.4153/CJM-1951-022-3) indicates the Canadian Journal of Mathematics, 1951. Pages are PDF pages 1-6 of a longer article, printed pages 175-180 visible.",
+ "subject": "A 1951 paper giving a necessary and sufficient condition for a regular space to be metrizable (being perfectly screenable), together with related results and examples on developable, screenable and collectionwise normal spaces.",
+ "file_key": "fcbd17aac",
+ "pages": 12,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 175 is PDF page 1; printed page 177 is PDF page 3; printed page 180 is PDF page 6 (printed page = PDF page + 174)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 12,
+   "offset": 174,
+   "votes": 59
+  }
+ ],
+ "overview": "R. H. Bing's 1951 paper studies when a topological space admits a metric inducing its topology. Its main result (Theorem 3) is that a regular space is metrizable exactly when it is perfectly screenable, and Theorem 4 gives a variant without the disjointness requirement. Along the way it compares screenability, strong screenability, developability and collectionwise normality, illustrated by examples separating them. It is written at research-paper level for a reader who knows general topology and the Alexandroff-Urysohn theory of developments, and is useful as the origin of the screenability approach to metrization.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Metrization of topological spaces (introduction)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 1,
+   "summary": "Defines a metric and the Alexandroff-Urysohn development, states the main metrization criterion, and sets the standing conventions in footnotes."
+  },
+  {
+   "number": "1",
+   "title": "Screenable spaces",
+   "first_pdf_page": 2,
+   "last_pdf_page": 5,
+   "summary": "Defines discrete, screenable, strongly and perfectly screenable and collectionwise normal spaces, proves that regular strongly screenable spaces are collectionwise normal, and proves the metrization criterion Theorem 3 with Theorem 4 and Examples A-C."
+  },
+  {
+   "number": "2",
+   "title": "Developable spaces",
+   "first_pdf_page": 6,
+   "last_pdf_page": 8,
+   "summary": "Recalls the sequence-of-coverings (development) characterisation of developable spaces and the Moore space notion; the rest of this section is known only from the chunk digest."
+  },
+  {
+   "number": "3",
+   "title": "Collectionwise normality",
+   "first_pdf_page": 9,
+   "last_pdf_page": 11,
+   "summary": "Compares normality, full normality and collectionwise normality for Moore spaces, with further examples, per the chunk digest; not read in full."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 12,
+   "last_pdf_page": 12,
+   "summary": "The bibliography cited in the paper (numbered references [1] to [10] are cited in the text)."
+  }
+ ],
+ "conventions": [
+  "Regular (footnote 1) means that for each open set D and point p in D there is an open set containing p whose closure lies in D; no separation axiom is built into the definition.",
+  "The results hold in a topological space in Whyburn's sense or in a Hausdorff space (convention stated on PDF page 1).",
+  "A metric is a function D with D(x,y) >= 0, equality exactly when x = y, symmetry, the triangle inequality, and the condition that x lies in the closure of M exactly when the distance from x to M is not bounded away from 0.",
+  "Domain means open set, as used throughout the paper (e.g. 'mutually exclusive domains').",
+  "A collection is discrete when the closures of its members are mutually exclusive and every subcollection of those closures has a closed sum (a stronger notion than the usual locally finite).",
+  "Separable means having a countable dense subset; 'perfectly separable' (footnote 2) means having a countable basis, i.e. the second axiom of countability.",
+  "Developable spaces use a development with refinement and star conditions (Alexandroff-Urysohn); Bing notes the refinement condition is not necessary in the definition. A Moore space is a space satisfying the first three parts of Moore's Axiom 1, which is a regular developable space (footnote 6).",
+  "Locally connected (footnote 1) means having a basis of connected sets. Refinement, sum and star have the usual meanings given in footnotes 4 and 8.",
+  "Paracompact is defined in footnote 7 via two open covers H' and H'' (H' refines H, and no element of H'' meets infinitely many elements of H'); point-wise paracompact is defined in the same footnote. This form differs in wording from the locally finite refinement definition."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "The results of this paper hold in a topological space as defined by Whyburn, or in a Hausdorff space."
+  }
+ ],
+ "topics": [
+  "metrization",
+  "metric spaces",
+  "perfectly screenable spaces",
+  "strongly screenable spaces",
+  "screenable spaces",
+  "developable spaces",
+  "Moore spaces",
+  "Alexandroff-Urysohn development",
+  "collectionwise normality",
+  "normal spaces",
+  "paracompactness",
+  "separability",
+  "second axiom of countability",
+  "Stone's metric theorem"
+ ],
+ "caveats": [
+  "The chunk for this source (fcbd17aac-c001) is marked partial in the index. The text read covers PDF pages 1-6 only; PDF pages 7-12 (end of section 2, section 3 and the references) are known only from the chunk's headings and summary.",
+  "The digest's summary says the paper closes with examples A to H; only Examples A, B and C were read in the text, so the later examples and the section 3 content are unverified.",
+  "OCR is poor in places: symbols and subscripts are garbled (e.g. G-sequences shown as 'Gi, Gi', 'Hh H2j', 'fa'/'fp' in Examples B and C), and some words are misspelt ('metrizdble', 'satisfiy').",
+  "The journal name, volume and final page are not printed in the pages seen; the journal (Canadian Journal of Mathematics) is inferred from the DOI prefix CJM-1951."
+ ],
+ "notes": "Front matter only (pages 1-6 of the extract); title and author are printed on PDF page 1 and the running heads. Received date printed as November 26, 1949. Journal name, volume and final page are not printed in the pages seen (journal inferred from the DOI prefix CJM), so those fields are null. Identified as the existing key bing-1951-metrization.",
+ "item_counts": {
+  "definition": 21,
+  "example": 8,
+  "problem": 2,
+  "remark": 3,
+  "theorem": 23
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Metrization of topological spaces",
+   "pdf_page": 1,
+   "printed_page": "175"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Screenable spaces",
+   "pdf_page": 2,
+   "printed_page": "176"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Developable spaces",
+   "pdf_page": 6,
+   "printed_page": "180"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Collectionwise normality",
+   "pdf_page": 9,
+   "printed_page": "183"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 12,
+   "printed_page": "186"
+  }
+ ]
+}

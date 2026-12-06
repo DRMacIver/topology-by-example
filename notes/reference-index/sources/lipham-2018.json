@@ -1,0 +1,207 @@
+{
+ "source_id": "lipham-2018",
+ "existing_id": true,
+ "title": "Widely-connected sets in the bucket-handle continuum",
+ "authors": [
+  "David Lipham"
+ ],
+ "year": 2018,
+ "kind": "paper",
+ "edition_note": "arXiv preprint, version 8, dated 29 Jun 2018",
+ "subject": "Constructs widely-connected subsets of the plane, using the Knaster bucket-handle continuum, including a completely metrizable widely-connected example that answers a question of Erdős and Cook and a related question of Mioduszewski.",
+ "file_key": "f3a690a8c",
+ "pages": 15,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page n is PDF page n for the pages read (printed page 1 is PDF page 1; printed page 3 is PDF page 3)",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 15,
+   "offset": 0,
+   "votes": 65
+  }
+ ],
+ "overview": "A 15-page arXiv preprint (version 8) that constructs widely-connected subsets of the plane, where a widely-connected space is one in which every non-degenerate connected subset is dense. The main construction assembles a connected set from a dense, connectible, hereditarily disconnected subset of the Cantor-times-interval pieces of the Knaster bucket-handle continuum, and it yields a completely metrizable widely-connected example answering a question of Erdős and Cook together with a related answer to a question of Mioduszewski. The level is research-paper, aimed at specialists in continuum theory and general topology; it is useful for its explicit examples, its completeness and biconnectedness discussion, and its open question on dispersion points in separable completely metrizable biconnected spaces.",
+ "structure": [
+  {
+   "number": "1",
+   "title": "Introduction",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Gives the title, abstract and affiliation, defines punctiform, biconnected and widely-connected spaces, states the Erdős-Cook and Mioduszewski questions, and sketches the paper's results."
+  },
+  {
+   "number": "2",
+   "title": "Assembly of connectible sets",
+   "first_pdf_page": 3,
+   "last_pdf_page": 3,
+   "summary": "Defines connectible subsets of the Cantor set times the open interval and proves that the assembled set W[X] is connected, and widely-connected when X is hereditarily disconnected."
+  },
+  {
+   "number": "3",
+   "title": "Connectible sets X1 and X2",
+   "first_pdf_page": 4,
+   "last_pdf_page": 6,
+   "summary": "Constructs two dense, hereditarily disconnected, connectible sets: a Knaster-Kuratowski-type set X1 and a totally disconnected set X2 built from the Erdős space."
+  },
+  {
+   "number": "4",
+   "title": "Answer to Mioduszewski's question",
+   "first_pdf_page": 7,
+   "last_pdf_page": 7,
+   "summary": "Gives a negative answer to Mioduszewski's compactification question, even with countable in place of finite."
+  },
+  {
+   "number": "5",
+   "title": "Necessary conditions for completeness",
+   "first_pdf_page": 8,
+   "last_pdf_page": 8,
+   "summary": "Proves that W[X] is completely metrizable exactly when X is, and proves a Gδ-density lemma for dense Gδ sets in C × R used for the completeness analysis."
+  },
+  {
+   "number": "6",
+   "title": "Solution to the Erdős-Cook problem",
+   "first_pdf_page": 9,
+   "last_pdf_page": 13,
+   "summary": "Deletes countably many nowhere dense compact sets from the bucket-handle continuum to obtain a completely metrizable widely-connected subset of the plane, and shows that it is connected and not biconnected."
+  },
+  {
+   "number": "7",
+   "title": "Related question",
+   "first_pdf_page": 13,
+   "last_pdf_page": 13,
+   "summary": "Observes that separable completely metrizable biconnected spaces have a countable separator and poses Question 1, whether such spaces must have a dispersion point."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 13,
+   "last_pdf_page": 15,
+   "summary": "Bibliography of 22 entries, including Engelking, Knaster-Kuratowski, Miller, Rudin and Swingle, in which some continuation entries omit the author line."
+  }
+ ],
+ "conventions": [
+  "Every space is assumed to have more than one point (Introduction, PDF page 1); 'non-degenerate' means having more than one point.",
+  "'Punctiform' means having no compact connected subset of cardinality greater than one (Introduction).",
+  "'Widely-connected' means connected, with every non-degenerate connected subset dense in the space; 'biconnected' means not the union of two disjoint connected sets each with more than one point (Introduction).",
+  "'Connectible' is defined only for subsets of C × (0,1) (Section 2) and is not a general term.",
+  "In the proof of Proposition 1 (Section 2), each K_i is identified with C × [0,1] with C × {0,1} contained in the diagonal Δ (PDF page 4).",
+  "In Section 3 the space ({0} ∪ {1/n : n ∈ N})^ω is identified with the Cantor set C, and the two spaces are treated as equal (PDF page 5)."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "Every space is assumed to have more than one point."
+  },
+  {
+   "pdf_page": 4,
+   "text": "In the proof of Proposition 1, each K_i is thought of as C × [0,1] with C × {0,1} contained in the diagonal Δ."
+  },
+  {
+   "pdf_page": 5,
+   "text": "The space ({0} ∪ {1/n : n ∈ N})^ω is identified with the Cantor set C."
+  }
+ ],
+ "topics": [
+  "widely-connected spaces",
+  "biconnected spaces",
+  "punctiform spaces",
+  "dispersion points",
+  "bucket-handle continuum",
+  "Knaster-Kuratowski fan",
+  "Cantor set times interval",
+  "completely metrizable continua",
+  "Erdős space",
+  "hereditarily disconnected sets",
+  "Bernstein sets",
+  "Erdős-Cook problem",
+  "Mioduszewski question"
+ ],
+ "caveats": [
+  "The text comes from a single extraction chunk covering PDF pages 1-15, which is the whole paper; the outline marks it partial because the chunk is a preprint version rather than a journal typesetting.",
+  "Figure text is garbled in extraction on PDF pages 1 (Figure 1 class diagram), 3 (Figures 2 and 3), and 5 (graph of f in Figure 4), so those figures should be read from the original scan.",
+  "The proof of Proposition 2 (PDF page 4-5) is labelled a sketch of proof, and the author says some details are omitted.",
+  "PDF page 13 is shared by the end of Section 6, Section 7 and the start of the references, so the page ranges overlap there.",
+  "Bibliography entries [7], [10], [20] and [21] have no author line in the extraction (a dash stands in for the author); the author is the one from the preceding entry."
+ ],
+ "notes": "No table of contents in the pages supplied. Front matter is complete (title, author, arXiv stamp, abstract). The known-sources entry lipham-2018 has the same title and author; the version matches the arXiv stamp on the first page.",
+ "item_counts": {
+  "axiom": 1,
+  "construction": 2,
+  "definition": 10,
+  "example": 9,
+  "notation": 2,
+  "problem": 3,
+  "proposition": 10,
+  "remark": 9,
+  "theorem": 10
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Widely-connected sets in the bucket-handle continuum",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Introduction",
+   "pdf_page": 1,
+   "printed_page": "1"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Assembly of connectible sets",
+   "pdf_page": 3,
+   "printed_page": "3"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Connectible sets X1 and X2",
+   "pdf_page": 4,
+   "printed_page": "4"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Answer to Mioduszewski's question",
+   "pdf_page": 7,
+   "printed_page": "7"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Necessary conditions for completeness",
+   "pdf_page": 8,
+   "printed_page": "8"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Solution to the Erdős-Cook problem",
+   "pdf_page": 9,
+   "printed_page": "9"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Related question",
+   "pdf_page": 13,
+   "printed_page": "13"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 13,
+   "printed_page": "13"
+  }
+ ]
+}

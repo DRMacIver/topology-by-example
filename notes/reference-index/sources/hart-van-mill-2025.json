@@ -1,0 +1,247 @@
+{
+ "source_id": "hart-van-mill-2025",
+ "existing_id": true,
+ "title": "Problems on βN",
+ "authors": [
+  "Klaas Pieter Hart",
+  "Jan van Mill"
+ ],
+ "year": 2025,
+ "kind": "paper",
+ "edition_note": "Final published version, Topology and its Applications 364 (2025), article 109092; the cover page gives the publication date as 2024 and the online availability as 16 October 2024.",
+ "subject": "A list of open and solved problems about the Čech-Stone remainder βN and its remainder N*, covering autohomeomorphisms, subspaces, embeddings, and related set-theoretic questions, as an update of an earlier problem paper.",
+ "file_key": "f437173f2",
+ "pages": 25,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "good 2, partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 2 is PDF page 3 and printed page 3 is PDF page 4 (printed number = PDF page number minus 1); the cover is PDF page 1 and the journal title page is PDF page 2.",
+ "page_offsets": [
+  {
+   "first_pdf": 3,
+   "last_pdf": 25,
+   "offset": -1,
+   "votes": 226
+  }
+ ],
+ "overview": "This is a 25-page problem paper by Hart and van Mill, published in Topology and its Applications in 2025, listing open and solved questions about the Čech-Stone remainder βN and its remainder N*. It updates the authors' earlier problem list on βω and gathers questions on autohomeomorphisms, subspaces of N*, individual ultrafilters, orders, and questions about uncountable cardinals. The level is research-problem style for a set-theoretic topologist who already knows ultrafilters and βN. It is useful as a map of which questions are settled, which are independent of ZFC, and which remain open, and for locating the literature on each.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Front matter (cover, journal title page)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 2,
+   "summary": "Publication details, abstract, MSC codes and keywords for the article."
+  },
+  {
+   "number": "0",
+   "title": "Introduction",
+   "first_pdf_page": 3,
+   "last_pdf_page": 3,
+   "summary": "Places the paper as an update of the 1990 βω problem list and of Pearl's 2004 status report."
+  },
+  {
+   "number": "1",
+   "title": "Preliminaries",
+   "first_pdf_page": 3,
+   "last_pdf_page": 3,
+   "summary": "Defines βN as the ultrafilters, the basic clopen sets Â, N*, and the induced maps βϕ used throughout."
+  },
+  {
+   "number": "2",
+   "title": "Autohomeomorphisms",
+   "first_pdf_page": 3,
+   "last_pdf_page": 5,
+   "summary": "Questions 1 to 12 on trivial and non-trivial autohomeomorphisms of N*, the ideals I(h), weak triviality, shift conjugacy and universal autohomeomorphisms."
+  },
+  {
+   "number": "3",
+   "title": "Subspaces",
+   "first_pdf_page": 6,
+   "last_pdf_page": 8,
+   "summary": "Questions 13 to about 33 on subspaces of βN and N*, including normality of remainders, butterfly points, C*-embedding, embeddings into βω and Parovichenko-type spaces."
+  },
+  {
+   "number": "4",
+   "title": "Individual ultrafilters",
+   "first_pdf_page": 9,
+   "last_pdf_page": 11,
+   "summary": "Questions on the structure of particular ultrafilters, such as P-points and related classes, and their topological and combinatorial properties."
+  },
+  {
+   "number": "5",
+   "title": "Dynamics, algebra, and number theory",
+   "first_pdf_page": 11,
+   "last_pdf_page": 11,
+   "summary": "Questions linking N* to dynamical, algebraic and number-theoretic structure, opening in the middle of the problem list."
+  },
+  {
+   "number": "6",
+   "title": "Other",
+   "first_pdf_page": 12,
+   "last_pdf_page": 18,
+   "summary": "Questions 34 to 59 on covers by permuted nowhere dense sets, the Katowice problem, Efimov and Parovichenko spaces, continuous images of N*, P-points, character spectra and gap ideals."
+  },
+  {
+   "number": "7",
+   "title": "Orders",
+   "first_pdf_page": 19,
+   "last_pdf_page": 19,
+   "summary": "Questions on the Rudin-Keisler and Rudin-Frolík orders on ultrafilters."
+  },
+  {
+   "number": "8",
+   "title": "Uncountable cardinals",
+   "first_pdf_page": 20,
+   "last_pdf_page": 20,
+   "summary": "Questions 60 onward on uncountable cardinal invariants of ultrafilters, including Rudin-Frolík chains and uniform ultrafilters of small character."
+  },
+  {
+   "number": "",
+   "title": "References",
+   "first_pdf_page": 21,
+   "last_pdf_page": 25,
+   "summary": "Bibliography of the problem paper, cited by number throughout the problem list."
+  }
+ ],
+ "conventions": [
+  "An element n of N is identified with the principal ultrafilter {A : n ∈ A}, so N is a subset of βN (Preliminaries).",
+  "For A ⊆ N, A* is the closure of A in βN minus A, and N* is βN minus N; this is the notation used throughout, with Â the clopen set of ultrafilters containing A.",
+  "Trivial autohomeomorphisms of N* are those induced by a bijection between co-finite subsets of N (Autohomeomorphisms); 'totally non-trivial' and 'somewhere trivial' are defined relative to the ideal I(h) of subsets on which h is trivial.",
+  "In the section on P-points (Other), N is identified with N × N when defining the set B of pairs (f,k) used to describe non-P-points of N*.",
+  "In the section on Orders and the Efimov/Parovichenko questions, ultrafilters are viewed as subspaces of the Cantor set 2^ω by identifying a subset of ω with its characteristic function.",
+  "Questions are numbered 1 to 68 across the paper, not per section; the numbering differs from the 1990 paper. Comments following a question often record answers, so a question labelled open may be solved in its comment and vice versa."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 3,
+   "text": "An element n of N is identified with the principal ultrafilter {A : n ∈ A}, so N is regarded as a subset of βN."
+  },
+  {
+   "pdf_page": 3,
+   "text": "For A ⊆ N, A* denotes the set Â minus A, where Â is the set of ultrafilters containing A; N* denotes βN minus N."
+  },
+  {
+   "pdf_page": 12,
+   "text": "N is identified with N x N when defining the set B of pairs (f,k) used to describe the non-P-points of N*."
+  },
+  {
+   "pdf_page": 16,
+   "text": "An ultrafilter is viewed as a subspace of the Cantor set 2^omega by identifying a subset of omega with its characteristic function."
+  }
+ ],
+ "topics": [
+  "βN and its remainder N*",
+  "autohomeomorphisms of N*",
+  "trivial and non-trivial autohomeomorphisms",
+  "ultrafilters and P-points",
+  "butterfly points",
+  "C*-embedding in N*",
+  "Parovichenko and Efimov spaces",
+  "Katowice problem",
+  "Rudin-Keisler and Rudin-Frolík orders",
+  "continuous images of N*",
+  "uniform ultrafilters and character",
+  "set-theoretic independence (CH, MA, PFA, OCA)",
+  "Čech-Stone compactification",
+  "almost disjoint families and P(N)/fin"
+ ],
+ "caveats": [
+  "Chunk f437173f2-c003 (PDF 20-25) is marked partial in the index: the Section 8 questions and the reference list are only summarised at their start, so the references and the final questions are not fully indexed.",
+  "The text has OCR artefacts: ligatures (ﬁ, ﬂ, ﬀ) and some set-theoretic symbols and superscripts are rendered in ways that may need checking before quoting.",
+  "The printed table of contents is absent from the pages supplied; section boundaries here come from the PDF headings and page-offset note, with printed page numbers equal to PDF page minus 1.",
+  "Section 5 (Dynamics, algebra, and number theory) is a single PDF page and its content is only described by its heading in the outline, so its summary is less specific than the others.",
+  "Publication year is 2024 on the cover and 2025 in the journal header; this index uses 2025."
+ ],
+ "notes": "No table of contents in the pages supplied. Cover page gives publication date 2024; journal header and volume give 2025, and the known-sources entry says 2025, so 2025 is used. The pages field holds the article number 109092, the only page locator printed.",
+ "item_counts": {
+  "construction": 2,
+  "definition": 33,
+  "example": 2,
+  "notation": 7,
+  "other": 14,
+  "problem": 73,
+  "remark": 1,
+  "theorem": 84
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Problems on βN",
+   "pdf_page": 1,
+   "printed_page": ""
+  },
+  {
+   "level": 2,
+   "number": "0",
+   "title": "Introduction",
+   "pdf_page": 3,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "1",
+   "title": "Preliminaries",
+   "pdf_page": 3,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "2",
+   "title": "Autohomeomorphisms",
+   "pdf_page": 3,
+   "printed_page": "2"
+  },
+  {
+   "level": 2,
+   "number": "3",
+   "title": "Subspaces",
+   "pdf_page": 6,
+   "printed_page": "5"
+  },
+  {
+   "level": 2,
+   "number": "4",
+   "title": "Individual ultrafilters",
+   "pdf_page": 9,
+   "printed_page": "8"
+  },
+  {
+   "level": 2,
+   "number": "5",
+   "title": "Dynamics, algebra, and number theory",
+   "pdf_page": 11,
+   "printed_page": "10"
+  },
+  {
+   "level": 2,
+   "number": "6",
+   "title": "Other",
+   "pdf_page": 12,
+   "printed_page": "11"
+  },
+  {
+   "level": 2,
+   "number": "7",
+   "title": "Orders",
+   "pdf_page": 19,
+   "printed_page": "18"
+  },
+  {
+   "level": 2,
+   "number": "8",
+   "title": "Uncountable cardinals",
+   "pdf_page": 20,
+   "printed_page": "19"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "References",
+   "pdf_page": 21,
+   "printed_page": "20"
+  }
+ ]
+}

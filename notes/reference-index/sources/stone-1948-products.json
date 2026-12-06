@@ -1,0 +1,149 @@
+{
+ "source_id": "stone-1948-products",
+ "existing_id": true,
+ "title": "PARACOMPACTNESS AND PRODUCT SPACES",
+ "authors": [
+  "A. H. Stone"
+ ],
+ "year": 1948,
+ "kind": "paper",
+ "edition_note": "Journal article scan (1948); the PDF also contains the opening pages (printed 981-982) of a following article by W. H. Gottschalk, 'Transitivity and equicontinuity'.",
+ "subject": "Proves that paracompactness is equivalent to full normality for Hausdorff spaces, deduces that metric spaces are paracompact, and characterises when a product of metric spaces is normal.",
+ "file_key": "ff4655960",
+ "pages": 6,
+ "page_unit": "pdf-page",
+ "text_source": "text layer",
+ "text_quality": "partial 1",
+ "toc_pages": [],
+ "page_offset_note": "printed page 977 is PDF page 1; printed 978 is PDF page 2; printed 979 is PDF page 3; printed 980 is PDF page 4; printed 981 is PDF page 5; printed 982 is PDF page 6",
+ "page_offsets": [
+  {
+   "first_pdf": 1,
+   "last_pdf": 6,
+   "offset": 976,
+   "votes": 26
+  }
+ ],
+ "overview": "A short 1948 journal article by A. H. Stone proving that paracompactness is equivalent to full normality, which gives every metric space paracompact, and then characterising when a product of metric spaces is normal. It is written at research-article level for readers who already know the basic separation axioms and covering properties. It is useful as the primary source for the equivalence of paracompactness and full normality, for the Sorgenfrey-style non-normality of an uncountable power of a countable discrete space, and for the criterion for normal products of metric spaces. The PDF also contains the first two printed pages of a following article by W. H. Gottschalk, which is only partly indexed.",
+ "structure": [
+  {
+   "number": "",
+   "title": "Introduction and Theorem 1 (fully normal T1 spaces are paracompact)",
+   "first_pdf_page": 1,
+   "last_pdf_page": 3,
+   "summary": "States the definitions of paracompactness and full normality via star refinements and proves that every fully normal T1 space is paracompact, with Corollary 1 that metric spaces are paracompact."
+  },
+  {
+   "number": "",
+   "title": "Corollary 2 and Theorem 2 (paracompact implies fully normal)",
+   "first_pdf_page": 3,
+   "last_pdf_page": 4,
+   "summary": "Gives Corollary 2 on products of a metric space with a compact Hausdorff space and proves the converse direction, that every paracompact space is fully normal."
+  },
+  {
+   "number": "",
+   "title": "Theorem 3 (a product of countably many countable discrete spaces indexed by an uncountable set is not normal)",
+   "first_pdf_page": 4,
+   "last_pdf_page": 5,
+   "summary": "Shows that an uncountable power of the positive integers with the discrete topology is not normal, using a closed-set construction indexed by coordinates."
+  },
+  {
+   "number": "",
+   "title": "Theorem 4 (normal products of metric spaces) and remark",
+   "first_pdf_page": 5,
+   "last_pdf_page": 6,
+   "summary": "Proves that for a product of nonempty metric spaces, normality, full normality or paracompactness, and having at most countably many noncompact factors are equivalent, and notes Sorgenfrey's example showing the metric hypothesis cannot be weakened much."
+  },
+  {
+   "number": "",
+   "title": "Bibliography",
+   "first_pdf_page": 6,
+   "last_pdf_page": 6,
+   "summary": "Lists five references, including Dieudonne, Tukey, Sorgenfrey and Alexandroff and Hopf."
+  },
+  {
+   "number": "",
+   "title": "Transitivity and equicontinuity (W. H. Gottschalk, opening pages only)",
+   "first_pdf_page": 6,
+   "last_pdf_page": 6,
+   "summary": "Opens a separate article on algebraic and topological transitivity and equicontinuity of groups of homeomorphisms of a metric space, breaking off within a lemma on complete separable metric groups."
+  }
+ ],
+ "conventions": [
+  "A paracompact space is by definition Hausdorff, so paracompact includes the T2 axiom (Stone's introduction and Theorem 1).",
+  "Theorem 1 assumes a T1 space; Stone notes that a fully normal space is normal and therefore satisfies T2, so the Hausdorff property is obtained rather than assumed in that direction.",
+  "A refinement is called a star refinement (A-refinement in the OCR) when the stars of points form a covering refining the given covering; full normality is defined through such refinements.",
+  "In the proof of Theorem 1 the sets of each covering are assumed to be well-ordered, for convenience.",
+  "Compact means bicompact (every open covering has a finite subcover) and, as in Corollary 2, includes the Hausdorff property; 'countably compact' is defined in the paper's footnote as every infinite subset has a limit point.",
+  "Normal is used in the sense of separating disjoint closed sets, and in the corollary to Theorem 3 Stone relies on the fact that a closed subset of a normal space is normal.",
+  "In Gottschalk's article the star denotes closure, as opposed to the star of a point used in Stone's paper."
+ ],
+ "local_conventions": [
+  {
+   "pdf_page": 1,
+   "text": "A paracompact space is by definition Hausdorff (it satisfies the T2 axiom), so paracompact includes Hausdorff."
+  },
+  {
+   "pdf_page": 2,
+   "text": "For convenience in the proof of Theorem 1, the sets of each covering are assumed to be well-ordered."
+  },
+  {
+   "pdf_page": 6,
+   "text": "In the definition of topological transitivity, the star denotes the closure operator."
+  }
+ ],
+ "topics": [
+  "paracompactness",
+  "full normality",
+  "star refinement",
+  "locally finite refinement",
+  "metrisable spaces are paracompact",
+  "normality of products",
+  "countable compactness",
+  "uncountable products of countable discrete spaces",
+  "Sorgenfrey's counterexample",
+  "Tukey and Dieudonne results",
+  "transitivity and equicontinuity of groups of homeomorphisms"
+ ],
+ "caveats": [
+  "The OCR of the formulas and symbols in the proofs of Theorems 1 to 3 (PDF pages 2 to 5) is heavily garbled; the statements are readable but many displayed formulas need checking against the scan.",
+  "The journal name and volume are not visible in the pages seen, so no journal or volume is recorded for the paper.",
+  "The front-matter note places the opening of Gottschalk's article on PDF page 5, but the chunk headings place it on PDF page 6; this entry follows the chunk headings.",
+  "Gottschalk's article is only partly indexed: the chunk covers its first printed page and the start of a lemma, with the rest of the article not in the index.",
+  "Theorem 1 and Theorem 2 label their 'A-refinement' with an OCR artifact ('uA-refinement'); the intended term is star refinement."
+ ],
+ "notes": "No table of contents. The journal name and volume are not printed in the pages seen (the paper is Bull. Amer. Math. Soc., 1948, per the existing key list's title and author match, but the journal line is not visible here), so journal and volume are null. The PDF is a multi-article scan: Stone's paper occupies PDF pages 1-4 and Gottschalk's opens on PDF page 5.",
+ "item_counts": {
+  "construction": 1,
+  "corollary": 3,
+  "definition": 7,
+  "lemma": 1,
+  "notation": 2,
+  "problem": 1,
+  "remark": 3,
+  "theorem": 5
+ },
+ "headings": [
+  {
+   "level": 1,
+   "number": "",
+   "title": "Paracompactness and product spaces",
+   "pdf_page": 1,
+   "printed_page": "977"
+  },
+  {
+   "level": 2,
+   "number": "",
+   "title": "Bibliography",
+   "pdf_page": 6,
+   "printed_page": "982"
+  },
+  {
+   "level": 1,
+   "number": "",
+   "title": "Transitivity and equicontinuity",
+   "pdf_page": 6,
+   "printed_page": "982"
+  }
+ ]
+}
