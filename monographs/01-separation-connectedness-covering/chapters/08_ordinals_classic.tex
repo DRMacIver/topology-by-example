@@ -1,7 +1,7 @@
 \chapter{Ordinals, Doubled Spaces, and Classical Counterexamples}
 \label{ch:ordinals-classic}
 
-The fifty-three spaces of this chapter form the classical backbone of the
+The fifty-four spaces of this chapter form the classical backbone of the
 $\ZFC$ witness basis beyond elementary and metric spaces. They fall into six
 natural families: linearly ordered spaces built from $\omega_1$ and
 lexicographic products; non-Hausdorff lines, circles, and doubled spaces;
@@ -177,6 +177,25 @@ and every regular hereditarily Lindel\"of space is perfectly normal. Yet $D$ is
 dense), but not second countable, since any base must contain for every
 $x \in (0, 1)$ an open set $B_x$ with $(x, 1) \in B_x \subseteq [(x, 1), (1, 0)]$,
 which determines $x = \min \pi(B_x)$ uniquely.
+\end{example}
+
+\begin{example}[Bouquet of pseudo-arcs over the split interval]\spacelabel{split-interval-pseudo-arc}
+Let $D$ be the split interval and $P$ the plane pseudo-arc of Chapter~7.
+Collapse $D\times\{p\}$ in $D\times P$ to a single point, where $p=(0,0)\in P$.
+The quotient is compact Hausdorff. It is connected because it is the union
+of the connected images of $\{d\}\times P$, which all meet at the collapsed
+point. Every path projects to a constant path in $P$. The original path lies in a
+single fibre, which is a singleton or a copy of the totally disconnected
+space $D$, so it too is constant. The projection onto $P$ is a closed quotient map, so local
+connectedness would descend to $P$, which is not locally connected.
+
+The product $D\times P$ is hereditarily Lindel\"of: refine a cover of any
+subspace by traces of rectangles with second factor in a countable base of
+$P$. For each second factor the union of the first factors is Lindel\"of
+in $D$, so countably many rectangles suffice. The compact Hausdorff quotient
+is regular and inherits hereditary Lindel\"ofness, hence it is perfectly normal.
+Over $(1,0)\in P$ the fibre is a copy of the nonmetrizable split interval.
+The profile is \texttt{1111111111\,100000\,000\,100000\,00\,111}.
 \end{example}
 
 \begin{example}[Alexandroff square]\spacelabel{alexandroff-square}
@@ -1875,7 +1894,7 @@ $B((\sqrt{2}, 0), r)$.
 \end{example}
 
 \begin{summarybox}[Chapter~\ref{ch:ordinals-classic} Summary]
-The fifty-three spaces of this chapter populate the classical heart of the
+The fifty-four spaces of this chapter populate the classical heart of the
 classification: order spaces over $\omega_1$ and lexicographic cubes separating
 $\Tfive$ from $\Tsix$, compactness from countable compactness, and local
 connectedness from path connectedness; doubled lines, circles, and sequences
