@@ -311,15 +311,15 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.TinyTeX
-          key: tinytex-v1-${{ runner.os }}-${{ runner.arch }}-35pkgs
+          key: tinytex-v2026.12-${{ runner.os }}-${{ runner.arch }}-35pkgs
 
       - name: Install TinyTeX and required LaTeX packages
         if: steps.scope.outputs.run == 'true'
         run: |
           if [ ! -x "$HOME/.TinyTeX/bin/x86_64-linux/pdflatex" ]; then
-            curl -fsSL https://github.com/rstudio/tinytex-releases/releases/latest/download/TinyTeX-1.tar.gz -o /tmp/TinyTeX-1.tar.gz
-            tar -xzf /tmp/TinyTeX-1.tar.gz -C "$HOME"
-            rm -f /tmp/TinyTeX-1.tar.gz
+            curl -fsSL https://github.com/rstudio/tinytex-releases/releases/download/v2026.12/TinyTeX-1-linux-x86_64-v2026.12.tar.xz -o /tmp/TinyTeX-1.tar.xz
+            tar -xJf /tmp/TinyTeX-1.tar.xz -C "$HOME"
+            rm -f /tmp/TinyTeX-1.tar.xz
             "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" install $TINYTEX_PACKAGES
           fi
           echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
