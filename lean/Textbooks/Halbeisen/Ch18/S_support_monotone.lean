@@ -37,6 +37,11 @@ theorem support_monotone {ι : Type u} {P : ι → Type v} [∀ i, Preorder (P i
     (hmin : ∀ i, ∀ x : P i, x ≤ (hP i).zero → x = (hP i).zero)
     (p q : ∀ i, P i) (hpq : p ≤ q) :
     supportOf hP p ⊆ supportOf hP q := by
-  sorry
+  intro i hi
+  rw [mem_supportOf_iff] at hi ⊢
+  intro hq
+  apply hi
+  -- `q i` is the smallest condition of its factor, so `p i ≤ q i` puts `p i` below it too.
+  exact hmin i (p i) ((hpq i).trans hq.le)
 
 end Halbeisen

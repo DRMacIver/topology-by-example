@@ -14,8 +14,9 @@ order and has the pair `(𝟎₀, 𝟎₁)` as its smallest condition. The state
 chapter glossary's `ForcingNotion` (a preorder with a smallest condition, without the requirement
 of incompatible extensions used in Chapter 15). The conclusion has two parts: the existence of a
 forcing notion on `P₀ × P₁` whose smallest condition is the pair of the smallest conditions, and
-the description of the order of the product as the coordinatewise order. The construction
-`ForcingNotion.prod` of the glossary is the witness used in the proof.
+the description of the order of the product as the coordinatewise order. The witness is the pair
+of the smallest conditions, and its minimality is checked coordinatewise from the two given
+forcing notions; the order is Mathlib's product order, which is the coordinatewise order.
 
 No part of the item is deferred.
 
@@ -36,6 +37,8 @@ theorem product_two_is_forcing_notion {P0 : Type u} {P1 : Type v} [Preorder P0] 
     (hP0 : ForcingNotion P0) (hP1 : ForcingNotion P1) :
     (∃ h : ForcingNotion (P0 × P1), h.zero = (hP0.zero, hP1.zero)) ∧
       ∀ p q : P0 × P1, p ≤ q ↔ p.1 ≤ q.1 ∧ p.2 ≤ q.2 := by
-  sorry
+  refine ⟨⟨⟨(hP0.zero, hP1.zero), fun p => ⟨hP0.zero_le p.1, hP1.zero_le p.2⟩⟩, rfl⟩, ?_⟩
+  intro p q
+  exact Iff.rfl
 
 end Halbeisen

@@ -30,6 +30,35 @@ open Set
 `n`-element subsets of `ℕ` with `r` colours is in bijection with the real numbers. -/
 theorem colourings_nonempty_equiv_reals (n r : ℕ) (hn : 2 ≤ n) (hr : 2 ≤ r) :
     Nonempty ((↥(finSubsets (Set.univ : Set ℕ) n) → Fin r) ≃ ℝ) := by
-  sorry
+  have hinf : (finSubsets (Set.univ : Set ℕ) n).Infinite := by
+    refine Set.infinite_of_injective_forall_mem (f := fun m : ℕ => Finset.Ico m (m + n)) ?_ ?_
+    · intro m m' h
+      have h' : Finset.Ico m (m + n) = Finset.Ico m' (m' + n) := h
+      have h1 : m ∈ Finset.Ico m' (m' + n) := by
+        rw [← h']; exact Finset.mem_Ico.mpr ⟨le_refl _, by omega⟩
+      have h2 : m' ∈ Finset.Ico m (m + n) := by
+        rw [h']; exact Finset.mem_Ico.mpr ⟨le_refl _, by omega⟩
+      rw [Finset.mem_Ico] at h1 h2
+      omega
+    · intro m
+      show (↑(Finset.Ico m (m + n)) : Set ℕ) ⊆ Set.univ ∧ (Finset.Ico m (m + n)).card = n
+      exact ⟨Set.subset_univ _, by rw [Nat.card_Ico]; omega⟩
+  have : Infinite ↥(finSubsets (Set.univ : Set ℕ) n) := Set.infinite_coe_iff.mpr hinf
+  have : Countable ↥(finSubsets (Set.univ : Set ℕ) n) := inferInstance
+  have hD : Cardinal.mk ↥(finSubsets (Set.univ : Set ℕ) n) = Cardinal.aleph0 :=
+    Cardinal.mk_eq_aleph0 _
+  have hpow : ((r : ℕ) : Cardinal.{0}) ^ Cardinal.aleph0 = Cardinal.continuum := by
+    apply le_antisymm
+    · calc ((r : ℕ) : Cardinal.{0}) ^ Cardinal.aleph0
+          ≤ Cardinal.aleph0 ^ Cardinal.aleph0 :=
+            Cardinal.power_le_power_right Cardinal.natCast_le_aleph0
+        _ = Cardinal.continuum := Cardinal.aleph0_power_aleph0
+    · calc Cardinal.continuum = (2 : Cardinal.{0}) ^ Cardinal.aleph0 :=
+            Cardinal.two_power_aleph0.symm
+        _ ≤ ((r : ℕ) : Cardinal.{0}) ^ Cardinal.aleph0 :=
+            Cardinal.power_le_power_right (by exact_mod_cast hr)
+  have hcard : Cardinal.mk (↥(finSubsets (Set.univ : Set ℕ) n) → Fin r) = Cardinal.continuum := by
+    rw [← Cardinal.power_def, Cardinal.mk_fin, hD, hpow]
+  exact Cardinal.eq.mp (hcard.trans Cardinal.mk_real.symm)
 
 end Halbeisen

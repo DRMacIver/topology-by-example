@@ -31,12 +31,31 @@ namespace Halbeisen
 members of `I` is an infinite countable subset of `ω`. -/
 theorem booleanCombinations_subset_infSubsets (I : Set (Set ℕ)) (hI : IsIndependentFamily I) :
     booleanCombinations I ⊆ infSubsets (Set.univ : Set ℕ) := by
-  sorry
+  intro x hx
+  rw [mem_booleanCombinations_iff] at hx
+  obtain ⟨A, B, hA, hB, hAB, rfl⟩ := hx
+  rw [mem_infSubsets_nat]
+  refine ⟨Set.subset_univ _, ?_⟩
+  have hset : (⋂₀ (A : Set (Set ℕ))) \ ⋃₀ (B : Set (Set ℕ)) = (⋂ x ∈ A, x) ∩ ⋂ y ∈ B, yᶜ := by
+    ext n
+    simp [Set.mem_sInter, Set.mem_sUnion]
+  rw [hset]
+  exact hI.2 A B hA hB hAB
 
 /-- Halbeisen 18.S.bc_basic_facts. The boolean combinations of the empty family consist of the single set
 `ω`. -/
 theorem booleanCombinations_empty :
     booleanCombinations (∅ : Set (Set ℕ)) = {(Set.univ : Set ℕ)} := by
-  sorry
+  ext x
+  rw [Set.mem_singleton_iff, mem_booleanCombinations_iff]
+  constructor
+  · rintro ⟨A, B, hA, hB, -, rfl⟩
+    have hA' : A = ∅ := Finset.coe_eq_empty.mp (Set.subset_empty_iff.mp hA)
+    have hB' : B = ∅ := Finset.coe_eq_empty.mp (Set.subset_empty_iff.mp hB)
+    subst hA'
+    subst hB'
+    simp
+  · rintro rfl
+    exact ⟨∅, ∅, by simp, by simp, by simp, by simp⟩
 
 end Halbeisen
