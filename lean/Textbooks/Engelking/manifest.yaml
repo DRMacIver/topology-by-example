@@ -17,6 +17,9 @@ provenance:
     commit of `lean/lake-manifest.json`), where it builds with `--wfail` after deprecated
     Mathlib names were updated and one renamed argument (`WithTop.recTopCoe`'s motive) was
     fixed; `source_toolchain` and `source_mathlib` record where it was first compiled.
+    The tree was consolidated from one file per book item into per-chapter modules by
+    `tools/consolidate_textbook.py`; each module's docstring lists the items it contains,
+    and the public declarations are unchanged (verified declaration by declaration).
 dialect_notes:
   - "Engelking bundles T1 into regular, Tychonoff (completely regular), normal, hereditarily normal (T5), perfectly normal (T6), and zero-dimensional."
   - "Engelking bundles T2 into compact, locally compact, sigma-compact, countably compact, sequentially compact, paracompact, countably paracompact, weakly paracompact (metacompact), and extremally disconnected."

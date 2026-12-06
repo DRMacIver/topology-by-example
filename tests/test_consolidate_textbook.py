@@ -248,3 +248,87 @@ def test_docstring_after_open_is_lifted_and_standalone_kept_verbatim(tmp_path):
     assert a.index("## Lib 1.2: Y") < a.rindex("open Set")
     res = run(src, standalone={"Lib.A.Y"})
     assert res.files["Lib/A/Y.lean"] == y.replace("import Lib.G.Two", "import Lib.G")  # only imports change
+
+
+def write(root: Path, files: dict[str, str]) -> Path:
+    for rel, txt in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(txt)
+    return root
+
+
+def two_items(tmp_path, x_body: str, y_body: str, y_imports=("Lib.G.Basic",)) -> Path:
+    """Lib with a glossary item G.Basic and two independent items X, Y in directory A."""
+    return write(tmp_path, {
+        "Lib.lean": "import Lib.A\n",
+        "Lib/A.lean": "import Lib.A.X\nimport Lib.A.Y\n",
+        "Lib/G/Basic.lean": item(["Mathlib"], "G", "namespace Lib\n\ndef base : Nat := 1\n\nend Lib"),
+        "Lib/A/X.lean": item(["Lib.G.Basic"], "X", "namespace Lib\n\n" + x_body + "\n\nend Lib"),
+        "Lib/A/Y.lean": item(list(y_imports), "Y", "namespace Lib\n\n" + y_body + "\n\nend Lib"),
+    })
+
+
+def test_items_provenance_option(tmp_path):
+    res = run(make_flat_lib(tmp_path), provenance="The items come from the raw import.")
+    a = res.files["Lib/A.lean"]
+    assert "The items come from the raw import. This file was assembled by" in a
+    assert "The items collected here were written by" not in a
+
+
+def test_preserved_umbrella_and_root_order(tmp_path):
+    src = make_flat_lib(tmp_path)
+    (src / "Lib.lean").write_text("import Lib.G\nimport Lib.A\n")
+    umb = HEADER + "import Lib.G.Basic\nimport Lib.G.Two\n"
+    (src / "Lib/G.lean").write_text(umb)
+    res = run(src, no_merge={"Lib.G"})
+    assert res.files["Lib/G.lean"] == umb  # an umbrella over unchanged files is kept byte for byte
+    assert res.files["Lib/G/Basic.lean"] == (src / "Lib/G/Basic.lean").read_text()
+    assert imports_of(res.files["Lib.lean"]) == ["Lib.G", "Lib.A"]
+    assert res.map["umbrellas"]["Lib.G"] == ["Lib.G"]
+
+
+def test_duplicate_theorem_with_same_statement_is_omitted(tmp_path):
+    thm = "/-- doc -/\ntheorem dup : base = 1 := rfl"
+    res = run(two_items(tmp_path, thm, thm + "\n\ntheorem useY : base = 1 := dup"))
+    a = res.files["Lib/A.lean"]
+    assert a.count("theorem dup :") == 1
+    assert "`Lib.dup` is also declared, with the same statement, in `Lib.A.X`" in a
+    assert "theorem useY : base = 1 := dup" in a
+    [d] = res.map["dropped_duplicate_theorems"]
+    assert (d["item"], d["kept_in"], d["action"]) == ("Lib.A.Y", "Lib.A.X", "omitted")
+
+
+def test_duplicate_theorem_with_other_statement_keeps_last_public(tmp_path):
+    x = "/-- first doc -/\ntheorem dup {n : Nat} : n = n := rfl\n\ntheorem useX : base = base := dup"
+    y = "/-- second doc -/\ntheorem dup (n : Nat) : n = n := rfl"
+    res = run(two_items(tmp_path, x, y))
+    a = res.files["Lib/A.lean"]
+    # the earlier copy becomes private to its item; the last copy stays public with the first doc comment
+    assert "private theorem dup_X {n : Nat} : n = n := rfl" in a
+    assert "theorem useX : base = base := dup_X" in a
+    assert "/-- first doc -/\ntheorem dup (n : Nat) : n = n := rfl" in a
+    assert "second doc" not in a
+
+
+def test_capture_qualified_from_ilean(tmp_path):
+    # X declares Lib.foo; Y meant a root `foo` and did not see X before; merged, Y would see Lib.foo
+    src = two_items(tmp_path, "theorem foo : base = 1 := rfl", "theorem bar : True := foo")
+    y = (src / "Lib/A/Y.lean").read_text()
+    line = y[: y.index(":= foo")].count("\n")
+    col = len(y[: y.index(":= foo")].split("\n")[-1]) + 3
+    ilean = tmp_path / "ilean"
+    (ilean / "Lib/A").mkdir(parents=True)
+    (ilean / "Lib/A/Y.ilean").write_text(json.dumps({"version": 6, "module": "Lib.A.Y", "references": [
+        [0, "Other", "foo"], {"definition": None, "usages": [[line, col, line, col + 3, "Lib.bar"]]}]}))
+    res = run(src, ilean_dir=ilean)
+    assert "theorem bar : True := _root_.foo" in res.files["Lib/A.lean"]
+    assert res.map["qualified_captures"][0]["was"] == "foo"
+    assert "theorem bar : True := foo" in run(src).files["Lib/A.lean"]  # without .ilean: unchanged
+
+
+def test_private_instance_of_unimported_item_made_local(tmp_path):
+    res = run(two_items(tmp_path, "private instance instX : Inhabited Nat := ⟨2⟩", "def y : Nat := 0"))
+    assert "private local instance instX : Inhabited Nat" in res.files["Lib/A.lean"]
+    res = run(two_items(tmp_path / "b", "private instance instX : Inhabited Nat := ⟨2⟩", "def y : Nat := 0",
+                        y_imports=("Lib.A.X",)))
+    assert "private instance instX" in res.files["Lib/A.lean"]  # Y imported X: left as it was

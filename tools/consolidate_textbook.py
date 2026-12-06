@@ -278,6 +278,8 @@ class Decl:
     private: bool
     tok: int  # index of the name token
     anonymous_instance: bool = False
+    kw: str = ""  # the declaration keyword (theorem, def, ...)
+    kw_tok: int = -1  # index of the keyword token
 
 
 @dataclass
@@ -434,11 +436,11 @@ def _scan_scopes_and_decls(it: Item, k0: int) -> None:
             nm = toks[code[r]]
             if nm.kind != "ident" or nm.text in DECL_KWS or nm.text in ("where", "extends"):
                 if t.text == "instance" and private:
-                    it.decls.append(Decl([], [], True, -1, anonymous_instance=True))
+                    it.decls.append(Decl([], [], True, -1, anonymous_instance=True, kw="instance", kw_tok=i))
                 continue
             rel = nm.comps()
             full = rel[1:] if rel[0] == "_root_" else ns() + rel
-            it.decls.append(Decl(full, rel, private, code[r]))
+            it.decls.append(Decl(full, rel, private, code[r], kw=t.text, kw_tok=i))
     it.open_scopes = stack
 
 
@@ -586,6 +588,7 @@ class NewModule:
 def plan(lib: str, root_imports: list[str], items: dict[str, Item], *, group_depth: int | None,
          max_lines: int, standalone: set[str], no_merge: set[str] = frozenset(), split_by: str = "depth"
          ) -> tuple[list[NewModule], dict[str, list[str]]]:
+    LIB[0] = lib
     resolve_deps(lib, items)
     order = postorder(lib, root_imports, items)
     for k, m in enumerate(order):
@@ -710,6 +713,20 @@ def plan(lib: str, root_imports: list[str], items: dict[str, Item], *, group_dep
     clash = used & set(umbrellas)
     if clash:
         raise ConsolidateError(f"umbrella name clashes with a module: {sorted(clash)}")
+    # old modules that survive unchanged: items kept under their own name, and old umbrellas that
+    # import only such modules (e.g. a glossary umbrella over unmerged glossary files)
+    preserved = {nm.name for nm in modules if nm.items == [nm.name]}
+    new_names = {nm.name for nm in modules} | set(umbrellas)
+    changed = True
+    while changed:
+        changed = False
+        for m, it in items.items():
+            if it.umbrella and m not in preserved and m not in new_names and all(
+                    i in preserved for i in it.imports if lib_prefix(lib, i)):
+                preserved.add(m)
+                changed = True
+    PRESERVED_UMBRELLAS.clear()
+    PRESERVED_UMBRELLAS.update(m for m in preserved if items[m].umbrella)
     # imports
     pos = {nm.name: k for k, nm in enumerate(modules)}
     for nm in modules:
@@ -725,15 +742,26 @@ def plan(lib: str, root_imports: list[str], items: dict[str, Item], *, group_dep
                 mods[e] |= set(it.import_mods.get(e, []))
             for i in it.imports:
                 if lib_prefix(lib, i):
-                    for d in (it.deps & _expand_cache(lib, items, i)):
-                        mods[items[d].new_module] |= set(it.import_mods.get(i, []))
-            libmods |= {items[d].new_module for d in it.deps}
+                    for t in import_targets(lib, items, i):
+                        mods[t] |= set(it.import_mods.get(i, []))
+                        libmods.add(t)
         libmods.discard(nm.name)
-        nm.imports = ext + sorted(libmods, key=lambda x: pos[x])
+        nm.imports = ext + sorted(libmods, key=lambda x: pos.get(x, -1))
         nm.import_mods = {i: sorted(mods[i]) for i in nm.imports if mods[i]}
     check_acyclic(modules)
     check_item_order(modules, items)
     return modules, umbrellas
+
+
+PRESERVED_UMBRELLAS: set[str] = set()  # set by `plan`
+LIB: list[str] = [""]  # the library being planned, set by `plan`
+
+
+def import_targets(lib: str, items: dict[str, Item], i: str) -> set[str]:
+    """The new modules an old import of ``i`` becomes."""
+    if i in PRESERVED_UMBRELLAS:
+        return {i}
+    return {items[d].new_module for d in _expand_cache(lib, items, i)}
 
 
 def _expand_cache(lib: str, items: dict[str, Item], m: str) -> set[str]:
@@ -749,7 +777,169 @@ def _expand_cache(lib: str, items: dict[str, Item], m: str) -> set[str]:
     return out
 
 
-def widening_risks(modules: list[NewModule], items: dict[str, Item]) -> list[dict]:
+def module_closure(modules: list[NewModule], items: dict[str, Item]):
+    """A function giving the new modules a new module imports, transitively (through preserved umbrellas)."""
+    by_name = {nm.name: nm for nm in modules}
+    mclos: dict[str, set[str]] = {}
+
+    def targets(i: str) -> set[str]:
+        if i in by_name:
+            return {i}
+        if i in PRESERVED_UMBRELLAS:
+            return {items[d].new_module for d in _expand_cache(LIB[0], items, i)}
+        return set()
+
+    def mclosure(n: str) -> set[str]:
+        if n not in mclos:
+            res: set[str] = set()
+            for i in by_name[n].imports:
+                for t in targets(i):
+                    res |= {t} | mclosure(t)
+            mclos[n] = res
+        return mclos[n]
+
+    return mclosure
+
+
+def visible_items(modules: list[NewModule], items: dict[str, Item]) -> dict[str, set[str]]:
+    """For each item, the items it sees after merging: earlier items of its module and every item of
+    the modules its module imports, transitively."""
+    by_name = {nm.name: nm for nm in modules}
+    mclosure = module_closure(modules, items)
+    out: dict[str, set[str]] = {}
+    for nm in modules:
+        base: set[str] = set()
+        for i in mclosure(nm.name):
+            base.update(by_name[i].items)
+        earlier: list[str] = []
+        for x in nm.items:
+            out[x] = base | set(earlier)
+            earlier.append(x)
+    return out
+
+
+def duplicate_theorems(modules: list[NewModule], items: dict[str, Item], order: list[str]) -> dict[str, list[tuple[Decl, str]]]:
+    """Public theorems declared under the same name by several items.
+
+    Lean accepts importing two modules that both declare a theorem of the same name (it keeps the
+    first in import order, which is the order of ``order``), but not two such declarations in one
+    module, nor one that redeclares an imported name. After merging, a later copy whose item can
+    see an earlier copy is removed; the earlier copy is the one the library used before, so the
+    environment is unchanged. When the copies' statements read differently (other binders, say),
+    Lean's environment held the statement of the copy imported last; that copy stays public and
+    every earlier copy that a later copy would now see is made private to its item under a new
+    name, so that item's own uses keep their meaning (refused if another item that named that
+    copy cannot see the public one: keep the last copy's item in a module of its own with
+    ``--standalone`` instead, so that it does not see the earlier copy). Returns item -> [(declaration, item holding the kept copy, whether the statements read
+    the same)].
+    Duplicate names that are not theorems are refused.
+    """
+    pos = {m: k for k, m in enumerate(order)}
+    by: dict[str, list[tuple[str, Decl]]] = defaultdict(list)
+    for m in order:
+        for d in items[m].decls:
+            if d.full and not d.private:
+                by[".".join(d.full)].append((m, d))
+    vis = visible_items(modules, items)
+    out: dict[str, list[tuple[Decl, str]]] = defaultdict(list)
+    for name, copies in by.items():
+        if len({m for m, _ in copies}) < 2:
+            continue
+        if any(d.kw not in ("theorem", "lemma") for _, d in copies):
+            raise ConsolidateError(f"{name} is declared by several items and is not a theorem: {copies}")
+        copies.sort(key=lambda c: pos[c[0]])
+        if len({statement(items[m], d) for m, d in copies}) > 1:
+            # Different statements under one name. On import, Lean keeps the constant of the copy
+            # imported last (and records the module of the first), so the library exposed the last
+            # copy's statement: that copy stays public and the others become private to their items.
+            last = copies[-1][0]
+            for k, (m, d) in enumerate(copies[:-1]):
+                if any(m in vis[y] for y, _ in copies[k + 1 :]):  # a later copy would see it
+                    out[m].append((d, last, False))
+            continue
+        kept = [copies[0]]
+        for m, d in copies[1:]:
+            seen = [(k, kd) for k, kd in kept if k in vis[m]]
+            if seen:
+                out[m].append((d, seen[0][0], True))
+            else:
+                kept.append((m, d))
+    return out
+
+
+def statement(it: Item, d: Decl) -> str:
+    """The tokens of a declaration from its name to its `:=` (or `where`, `|`), space-separated."""
+    toks, out, depth = it.toks, [], 0
+    for i in range(d.tok, len(toks)):
+        t = toks[i]
+        if not t.code:
+            continue
+        if t.text in "([{⟨":
+            depth += 1
+        elif t.text in ")]}⟩":
+            depth -= 1
+        nxt = toks[i + 1] if i + 1 < len(toks) else None
+        if depth == 0 and ((t.text == ":" and nxt is not None and nxt.text == "=" and nxt.start == t.end)
+                           or t.text in ("where", "|")):
+            break
+        out.append(t.text)
+    return " ".join(out)
+
+
+def doc_of(it: Item, d: Decl) -> Tok | None:
+    """The doc comment of a declaration, if any."""
+    a, _ = decl_span(it, d)
+    for t in it.toks:
+        if t.start == a and t.kind == "doc":
+            return t
+    return None
+
+
+def modifiers_start(it: Item, d: Decl) -> int:
+    """Offset where `private` would go: before the declaration's modifiers (after doc and attributes)."""
+    i, start = d.kw_tok - 1, it.toks[d.kw_tok].start
+    while i >= 0 and it.toks[i].kind == "ident" and it.toks[i].text in MODIFIERS:
+        start = it.toks[i].start
+        i -= 1
+    return start
+
+
+def decl_span(it: Item, d: Decl) -> tuple[int, int]:
+    """The text of a declaration command: its doc comment, attributes and modifiers, up to the next
+    token at column 0 on a later line."""
+    toks = it.toks
+    i = d.kw_tok - 1
+    start = toks[d.kw_tok].start
+    while i >= 0:
+        t = toks[i]
+        if t.kind == "ident" and t.text in MODIFIERS:
+            start = t.start
+        elif t.kind == "doc":
+            start = t.start
+            break
+        elif t.text == "]":  # an attribute list `@[...]`
+            j = i
+            while j >= 0 and not (toks[j].text == "[" and j > 0 and toks[j - 1].text == "@"):
+                j -= 1
+            if j < 0:
+                break
+            i = j - 1
+            start = toks[i].start
+            i -= 1
+            continue
+        else:
+            break
+        i -= 1
+    line_end = it.text.find("\n", toks[d.kw_tok].start)
+    end = len(it.text)
+    for t in toks[d.kw_tok + 1 :]:
+        if t.col == 0 and t.start > line_end:
+            end = t.start
+            break
+    return start, end
+
+
+def widening_risks(modules: list[NewModule], items: dict[str, Item], hits: list | None = None) -> list[dict]:
     """Identifiers of an item that a newly visible public declaration could capture.
 
     After merging, an item sees every item its module imports (transitively) and the items before
@@ -769,16 +959,7 @@ def widening_risks(modules: list[NewModule], items: dict[str, Item]) -> list[dic
         return old[m]
 
     by_name = {nm.name: nm for nm in modules}
-    mclos: dict[str, set[str]] = {}
-
-    def mclosure(n: str) -> set[str]:
-        if n not in mclos:
-            res: set[str] = set()
-            for i in by_name[n].imports:
-                if i in by_name:
-                    res |= {i} | mclosure(i)
-            mclos[n] = res
-        return mclos[n]
+    mclosure = module_closure(modules, items)
 
     index: dict[str, list[tuple[str, list[str]]]] = defaultdict(list)
     for m, it in items.items():
@@ -797,18 +978,112 @@ def widening_risks(modules: list[NewModule], items: dict[str, Item]) -> list[dic
             if not widened:
                 continue
             seen: set[tuple[str, str]] = set()
-            for t in items[x].toks:
+            for ti, t in enumerate(items[x].toks):
                 if t.kind != "ident" or t.start < items[x].imports_end:
                     continue
                 c = t.comps()
                 for j, n in enumerate(c):
                     for w, full in index.get(n, ()):
                         if w in widened and c[: j + 1] == full[-(j + 1) :]:
+                            if hits is not None:
+                                hits.append((x, ti, ".".join(full)))
                             key = (".".join(c[: j + 1]), ".".join(full))
                             if key not in seen:
                                 seen.add(key)
                                 risks.append({"item": x, "identifier": key[0], "now_visible": key[1], "from": w})
     return risks
+
+
+def load_ilean_refs(ilean_dir: Path, module: str) -> dict[tuple[int, int], str] | None:
+    """(line, UTF-16 column) of each constant reference recorded in a module's ``.ilean`` file
+    (written by Lean when the module was built), mapped to the constant's name."""
+    f = ilean_dir.joinpath(*module.split(".")).with_suffix(".ilean")
+    if not f.is_file():
+        return None
+    refs = json.loads(f.read_text(encoding="utf-8"))["references"]
+    out: dict[tuple[int, int], str] = {}
+    for key, info in zip(refs[::2], refs[1::2]):
+        if isinstance(key, list) and key and key[0] == 0:  # a constant: [0, module, name]
+            for u in info.get("usages", []):
+                out[(u[0], u[1])] = key[2]
+    return out
+
+
+def lsp_pos(text: str, offset: int) -> tuple[int, int]:
+    line = text.count("\n", 0, offset)
+    start = text.rfind("\n", 0, offset) + 1
+    return line, len(text[start:offset].encode("utf-16-le")) // 2
+
+
+def capture_fixes(items: dict[str, Item], hits: list, ilean_dir: Path) -> tuple[dict, list[dict], list[dict]]:
+    """Qualify identifiers that a newly visible library declaration would capture.
+
+    For each flagged occurrence, the item's ``.ilean`` from the build of the original tree says
+    which constant Lean resolved it to. If that constant is not the capturing declaration, the
+    occurrence is rewritten to ``_root_.<constant>`` (followed by any remaining components), which
+    resolves exactly as before. Occurrences with no recorded constant (a local name, a binder) are
+    left alone, as are references to private constants (which cannot be written absolutely).
+    Returns item -> [(start, end, replacement)], the log of rewrites, and the occurrences left.
+    """
+    edits: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
+    log: list[dict] = []
+    left: list[dict] = []
+    cache: dict[str, dict | None] = {}
+    done: set[tuple[str, int]] = set()
+    for x, ti, cap in hits:
+        if (x, ti) in done:
+            continue
+        done.add((x, ti))
+        it = items[x]
+        if x not in cache:
+            cache[x] = load_ilean_refs(ilean_dir, x)
+        refs = cache[x]
+        t = it.toks[ti]
+        rec = {"item": x, "identifier": t.text, "captured_by": cap, "line": lsp_pos(it.text, t.start)[0] + 1}
+        if refs is None:
+            left.append({**rec, "why": "no .ilean for the item"})
+            continue
+        const = refs.get(lsp_pos(it.text, t.start))
+        if const is None or const == cap:
+            continue  # not a constant (a local or binder name), or already that declaration
+        if isPrivateName(const):
+            left.append({**rec, "why": f"resolved to a private constant {const}"})
+            continue
+        c, cc = t.comps(), split_name(const)
+        k = max((k for k in range(len(c)) if c[: k + 1] == cc[-(k + 1) :]), default=None)
+        if k is None:
+            left.append({**rec, "why": f"resolved to {const}, which the identifier does not name"})
+            continue
+        new = ".".join(["_root_", *cc, *c[k + 1 :]])
+        edits[x].append((t.start, t.end, new))
+        log.append({**rec, "was": const, "now": new})
+    return edits, log, left
+
+
+def usage_positions(ilean_dir: Path | None, item: str, const: str) -> set[tuple[int, int]] | None:
+    """Start positions of the uses of constant ``const`` recorded in ``item``'s .ilean (None: no .ilean)."""
+    f = ilean_dir.joinpath(*item.split(".")).with_suffix(".ilean") if ilean_dir else None
+    if f is None or not f.is_file():
+        return None
+    refs = json.loads(f.read_text(encoding="utf-8"))["references"]
+    out: set[tuple[int, int]] = set()
+    for k, v in zip(refs[::2], refs[1::2]):
+        if isinstance(k, list) and k and k[0] == 0 and k[2] == const:
+            out |= {(u[0], u[1]) for u in v.get("usages", [])}
+    return out
+
+
+def refs_to(ilean_dir: Path | None, item: str, module: str, name: str) -> bool:
+    """Does ``item``'s .ilean record a reference to constant ``name`` of ``module``?"""
+    f = ilean_dir.joinpath(*item.split(".")).with_suffix(".ilean") if ilean_dir else None
+    if f is None or not f.is_file():
+        return False
+    refs = json.loads(f.read_text(encoding="utf-8"))["references"]
+    return any(isinstance(k, list) and k[:3] == [0, module, name] for k in refs[::2])
+
+
+def isPrivateName(n: str) -> bool:
+    return n.startswith("_private.")
 
 
 def check_acyclic(modules: list[NewModule]) -> None:
@@ -911,30 +1186,38 @@ def plan_renames(modules: list[NewModule], items: dict[str, Item]) -> dict[str, 
     return out
 
 
-def rename_edits(it: Item, decl: Decl, new: str) -> list[tuple[int, int, str]]:
+def rename_edits(it: Item, decl: Decl, new: str, usages: set[tuple[int, int]] | None = None
+                 ) -> list[tuple[int, int, str]]:
+    """Rewrite the declaration's name and its uses in the item. With ``usages`` (the positions where
+    Lean recorded a use of the constant, from the item's .ilean), an occurrence is rewritten only if
+    Lean resolved it to this constant; otherwise the textual rules of the module docstring apply."""
     full = decl.full
     n = full[-1]
-    field_ok = len(decl.rel) >= 2
+    field_ok = len(decl.rel) >= 2 or usages is not None
     edits = []
-    for t in it.toks:
+    for k, t in enumerate(it.toks):
         if t.kind not in ("ident", "dotident") or t.start < it.imports_end:
             continue
         comps = t.comps()
+        hit = None
         if t.kind == "ident":
-            hit = None
             cs = comps[1:] if comps[0] == "_root_" else comps
             off = 1 if comps[0] == "_root_" else 0
             for j in range(len(cs)):
                 if cs[j] == n and cs[: j + 1] == full[-(j + 1) :] and (off == 0 or j + 1 == len(full)):
                     hit = j + off
                     break
+            if hit is not None and usages is not None and k != decl.tok and lsp_pos(it.text, t.start) not in usages:
+                hit = None
             if hit is None and field_ok:
                 for j in range(1, len(comps)):
                     if comps[j] == n:
-                        hit = j
+                        cstart = t.start + sum(len(c) + 1 for c in comps[:j])
+                        if usages is None or lsp_pos(it.text, cstart) in usages:
+                            hit = j
                         break
-        else:
-            hit = 0 if (field_ok and comps[0] == n) else None
+        elif field_ok and comps[0] == n and (usages is None or lsp_pos(it.text, t.start + 1) in usages):
+            hit = 0
         if hit is None:
             continue
         comps[hit] = new
@@ -1034,11 +1317,13 @@ def render_item(it: Item, edits: list[tuple[int, int, str]]) -> tuple[str, str |
     return "\n".join(parts), who
 
 
-def disclosure(writers: set[str]) -> str:
+def disclosure(writers: set[str], provenance: str | None = None) -> str:
     gen = (
         f"This file was assembled by `{GENERATOR}`, a generator written by Claude (Anthropic's AI model) "
         "working under the direction of David R. MacIver, who reviews it and is responsible for it."
     )
+    if provenance:
+        return provenance.strip() + " " + gen
     if not writers:
         return gen
     by_dir: dict[str, list[str]] = defaultdict(list)
@@ -1073,7 +1358,7 @@ def wrap(s: str, width: int = 110) -> str:
 
 
 def render_module(nm: NewModule, items: dict[str, Item], header: str, bodies: dict[str, str],
-                  writers: set[str], nparts: int, part: int) -> str:
+                  writers: set[str], nparts: int, part: int, provenance: str | None = None) -> str:
     title = f"`{nm.name}`" + (f" (part {part} of {nparts})" if nparts > 1 else "")
     listing = []
     for m in nm.items:
@@ -1088,7 +1373,7 @@ def render_module(nm: NewModule, items: dict[str, Item], header: str, bodies: di
         "",
         *listing,
         "",
-        wrap(disclosure(writers)),
+        wrap(disclosure(writers, provenance)),
         "-/",
     ]
     imports = [render_import(i, nm.import_mods.get(i, [])) for i in nm.imports]
@@ -1139,11 +1424,14 @@ class Result:
 
 def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_lines: int = 0,
                 standalone: set[str] | frozenset[str] = frozenset(), header: str | None = None,
-                no_merge: set[str] | frozenset[str] = frozenset(), split_by: str = "depth") -> Result:
+                no_merge: set[str] | frozenset[str] = frozenset(), split_by: str = "depth",
+                provenance: str | None = None, ilean_dir: Path | None = None) -> Result:
     root_imports, items = load_library(src, lib)
     modules, umbrellas = plan(lib, root_imports, items, group_depth=group_depth, max_lines=max_lines,
                               standalone=set(standalone), no_merge=set(no_merge), split_by=split_by)
-    risks = widening_risks(modules, items)
+    hits: list = []
+    risks = widening_risks(modules, items, hits)
+    cap_edits, cap_log, cap_left = capture_fixes(items, hits, ilean_dir) if ilean_dir else ({}, [], [])
     real = [m for m in items if not items[m].umbrella]
     if header is None:
         headers = {" ".join(items[m].header.split()) if items[m].header else None for m in real}
@@ -1154,16 +1442,81 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
             raise ConsolidateError(f"items have {len(headers)} different copyright headers; pass --header-file")
         header = next(items[m].header for m in real)
     renames = plan_renames(modules, items)
+    order = sorted(real, key=lambda m: items[m].order)
+    drops = duplicate_theorems(modules, items, order)
+    vis_all = visible_items(modules, items)
+    # Lean's environment kept the docstring of the FIRST copy (and the statement of the last): when an
+    # earlier copy goes private, the public copy takes over the first copy's doc comment.
+    doc_moves: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
+    for m in order:
+        for d, keeper, same in drops.get(m, []):
+            if same:
+                continue
+            name = ".".join(d.full)
+            firsts = [x for x in order if any(".".join(e.full) == name and not e.private for e in items[x].decls)]
+            if m != firsts[0]:
+                continue
+            src_doc = doc_of(items[m], d)
+            kd = next(e for e in items[keeper].decls if ".".join(e.full) == name and not e.private)
+            dst_doc = doc_of(items[keeper], kd)
+            new_text = src_doc.text if src_doc else ""
+            if dst_doc is not None and (src_doc is None or dst_doc.text != src_doc.text):
+                doc_moves[keeper].append((dst_doc.start, dst_doc.end, new_text))
+            elif dst_doc is None and src_doc is not None:
+                at = decl_span(items[keeper], kd)[0]
+                doc_moves[keeper].append((at, at, new_text + "\n"))
+    drop_log: list[dict] = []
+    local_log: list[dict] = []
+    imported = {d for m in real for d in items[m].deps}
+    merged_items = {m for nm in modules if len(nm.items) > 1 for m in nm.items}
     rename_log: list[Rename] = []
     bodies: dict[str, str] = {}
     writers_of: dict[str, str | None] = {}
     for m in real:
         it = items[m]
         edits: list[tuple[int, int, str]] = []
+        if m in merged_items and m not in imported:
+            for d in it.decls:  # a private instance must stay invisible to the items now after it
+                prev = it.toks[d.kw_tok - 1] if d.kw_tok > 0 else None
+                if d.private and d.kw == "instance" and not (prev is not None and prev.text in ("local", "scoped")):
+                    edits.append((it.toks[d.kw_tok].start, it.toks[d.kw_tok].start, "local "))
+                    local_log.append({"item": m, "instance": ".".join(d.full) or "(anonymous)"})
+        edits += doc_moves.get(m, [])
+        dropped_spans = []
+        for d, keeper, same in drops.get(m, []):
+            name = ".".join(d.full)
+            if same:
+                a, b = decl_span(it, d)
+                note = (f"-- `{name}` is also declared, with the same statement, in `{keeper}`, which this item now\n"
+                        f"-- sees; Lean used that copy wherever both were imported, so this one is omitted ({GENERATOR}).\n\n")
+                dropped_spans.append((a, b, note))
+                drop_log.append({"item": m, "theorem": name, "kept_in": keeper, "action": "omitted",
+                                 "text": it.text[a:b].strip()})
+            else:  # different statements: this copy becomes private to the item, under another name
+                users = [o for o in items if o != m and o != keeper and refs_to(ilean_dir, o, m, name)
+                         and keeper not in vis_all[o]] if ilean_dir else []
+                if users:
+                    raise ConsolidateError(f"{name} of {m} differs from the public copy in {keeper} and is named by "
+                                           f"{users}, which will not see the public copy; consider --standalone {keeper}")
+                stem = re.sub(r"[^A-Za-z0-9_]", "_", it.stem)
+                new = f"{d.full[-1]}_{stem}"
+                es = rename_edits(it, d, new, usage_positions(ilean_dir, m, name))
+                if not d.private:
+                    es.append((modifiers_start(it, d), modifiers_start(it, d), "private "))
+                edits += es
+                drop_log.append({"item": m, "theorem": name, "kept_in": keeper, "action": f"made private as {new}",
+                                 "occurrences": len(es) - 1})
         for d, new, reason in renames.get(m, []):
-            es = rename_edits(it, d, new)
+            us = usage_positions(ilean_dir, m, f"_private.{m}.0.{'.'.join(d.full)}")
+            es = [e for e in rename_edits(it, d, new, us) if not any(a <= e[0] < b for a, b, _ in dropped_spans)]
             edits += es
             rename_log.append(Rename(m, ".".join(d.full), new, reason, len(es)))
+        edits += dropped_spans
+        for e in cap_edits.get(m, []):
+            if any(a <= e[0] < b for a, b, _ in dropped_spans) or any(r[0] == e[0] for r in edits):
+                cap_left.append({"item": m, "offset": e[0], "why": "overlaps another edit"})
+            else:
+                edits.append(e)
         spans = sorted(edits)
         for a, b in zip(spans, spans[1:]):
             if a[1] > b[0]:
@@ -1193,28 +1546,42 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
             if nm.is_module:
                 pre += ["module", ""]
             order: list[str] = []  # the item's own import order, each import rewritten
+            names = [x.name for x in modules]
             for i in it.imports:
                 news = [i] if not lib_prefix(lib, i) else sorted(
-                    {items[d].new_module for d in _expand_cache(lib, items, i)} - {nm.name},
-                    key=[x.name for x in modules].index)
+                    import_targets(lib, items, i) - {nm.name}, key=lambda x: names.index(x) if x in names else -1)
                 order += [x for x in news if x not in order]
             assert set(order) == set(nm.imports), (nm.name, order, nm.imports)
-            imports = [render_import(i, nm.import_mods.get(i, [])) for i in order]
-            text = "\n".join([*pre, *imports, it.text[it.imports_end :].rstrip("\n").lstrip("\n")]) + "\n"
-            text = text.replace(imports[-1] + "\n" if imports else "\0", (imports[-1] + "\n\n") if imports else "", 1)
+            if order == it.imports:  # nothing to rewrite: the file is kept byte for byte
+                text = it.text
+            else:
+                imports = [render_import(i, nm.import_mods.get(i, [])) for i in order]
+                text = "\n".join([*pre, *imports, it.text[it.imports_end :].rstrip("\n").lstrip("\n")]) + "\n"
+                text = text.replace(imports[-1] + "\n" if imports else "\0",
+                                    (imports[-1] + "\n\n") if imports else "", 1)
         else:
-            text = render_module(nm, items, header, bodies, writers, group_sizes[nm.group], seen_in_group[nm.group])
+            text = render_module(nm, items, header, bodies, writers, group_sizes[nm.group], seen_in_group[nm.group],
+                                 provenance)
         files[nm.name.replace(".", "/") + ".lean"] = text
     for u, parts in umbrellas.items():
         is_mod = any(nm.is_module for nm in modules if nm.name in parts)
         files[u.replace(".", "/") + ".lean"] = render_umbrella(u, parts, header, is_mod)
-    top: list[str] = []
-    for nm in modules:
-        t = nm.group[1:] if nm.group.startswith("!") else nm.group if nm.group in umbrellas else nm.name
-        if nm.group == lib:
-            t = nm.name
-        if t not in top:
-            top.append(t)
+    for u in sorted(PRESERVED_UMBRELLAS):  # kept byte for byte
+        files[u.replace(".", "/") + ".lean"] = items[u].text
+
+    def top_of(nm: NewModule) -> str:
+        if nm.group.startswith("!") or nm.group == lib or nm.group not in umbrellas:
+            return nm.name
+        return nm.group
+
+    by_name = {nm.name: nm for nm in modules}
+    top: list[str] = []  # the root follows the old root's order; it covers what the old root covered
+    for i in root_imports:
+        news = [i] if i in PRESERVED_UMBRELLAS or not lib_prefix(lib, i) else [
+            top_of(by_name[t]) for t in sorted(import_targets(lib, items, i), key=list(by_name).index)]
+        for t in news:
+            if t not in top:
+                top.append(t)
     files[f"{lib}.lean"] = "".join(f"import {t}\n" for t in top)
     bad = [p for p, txt in files.items() if contains_sorry(txt)]
     if bad:
@@ -1233,7 +1600,7 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
                             stack.append(i)
                         else:
                             cover.add(items[i].new_module)
-            umb_old[m] = sorted(cover)
+            umb_old[m] = [m] if m in PRESERVED_UMBRELLAS else sorted(cover)
     mp = {
         "library": lib,
         "options": {"group_depth": group_depth, "max_lines": max_lines, "standalone": sorted(standalone),
@@ -1248,6 +1615,10 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
         ],
         "new_umbrellas": umbrellas,
         "private_renames": [r.__dict__ for r in rename_log],
+        "dropped_duplicate_theorems": drop_log,
+        "qualified_captures": cap_log,
+        "private_instances_made_local": local_log,
+        "captures_left": cap_left,
         "widening_risks": risks,
     }
     biggest = max(modules, key=lambda nm: nm.lines)
@@ -1260,6 +1631,11 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
         f"(of {sum(nm.lines for nm in modules)}; {MODULE_COST} per module)",
         f"private renames: {len(rename_log)} declarations in {len({r.item for r in rename_log})} items, "
         f"{sum(r.occurrences for r in rename_log)} occurrences",
+        f"duplicate theorems: {sum(d['action'] == 'omitted' for d in drop_log)} omitted, "
+        f"{sum(d['action'] != 'omitted' for d in drop_log)} made private (different statement)",
+        f"private instances made local (items nothing imports): {len(local_log)}",
+        *([f"captured identifiers qualified with _root_: {len(cap_log)} in {len({r['item'] for r in cap_log})} items; "
+           f"flagged occurrences left: {len(cap_left)}"] if ilean_dir else []),
         f"widening risks: {len(risks)} identifiers in {len({r['item'] for r in risks})} items could be captured "
         "by newly visible declarations (see the map's widening_risks)",
         *( [f"note: anonymous private instances (not renamable) in: {', '.join(anon)}"] if anon else []),
@@ -1306,6 +1682,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="module prefix of a directory (e.g. Halbeisen.Glossary) whose files directly in it keep "
                     "their own modules (subdirectories are grouped as usual) (repeatable)")
     ap.add_argument("--exceptions", type=Path, help="file listing --standalone modules, one per line (# comments)")
+    ap.add_argument("--items-provenance", metavar="TEXT",
+                    help="the sentence of a generated module's docstring that says where its items come from "
+                    "(default: built from the items' own 'This file was written by …' paragraphs)")
+    ap.add_argument("--ilean-dir", type=Path, metavar="DIR",
+                    help="the lib/lean directory of a build of the original tree (e.g. lean/Textbooks/.lake/build/"
+                    "lib/lean): its .ilean files say what each identifier resolved to, so identifiers that a newly "
+                    "visible library declaration would capture are rewritten to _root_.<what they meant>")
     ap.add_argument("--header-file", type=Path, help="copyright header to use instead of the items' common one")
     ap.add_argument("--map", type=Path, help="where to write the JSON map (default <out>/<lib>.consolidation.json; "
                     "with --in-place, required)")
@@ -1320,7 +1703,8 @@ def main(argv: list[str] | None = None) -> int:
     header = a.header_file.read_text() if a.header_file else None
     try:
         res = consolidate(a.src, a.lib, group_depth=a.group_depth, max_lines=a.max_lines,
-                          standalone=standalone, header=header, no_merge=set(a.no_merge), split_by=a.split_by)
+                          standalone=standalone, header=header, no_merge=set(a.no_merge), split_by=a.split_by,
+                          provenance=a.items_provenance, ilean_dir=a.ilean_dir)
     except ConsolidateError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
