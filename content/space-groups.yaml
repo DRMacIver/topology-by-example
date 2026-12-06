@@ -75,7 +75,8 @@
            katetov-subspace, novak-space]
 - id: compactifications
   name: Compactifications
-  spaces: [opc-rationals, opc-rationals-square, rational-sequence-compactification]
+  spaces: [opc-rationals, opc-rationals-square, rational-sequence-compactification,
+           one-point-todorcevic-strong-s, ostaszewski-compactification]
 - id: compact-squares
   name: Concentric circles and the Alexandroff square
   spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
@@ -98,7 +99,7 @@
            vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
-  spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,
+  spaces: [franklin-rajagopalan-space, compact-franklin-rajagopalan, franklin-rajagopalan-point, franklin-rajagopalan-initial,
            franklin-rajagopalan-initial-plus-naturals, franklin-rajagopalan-plus-compactification,
            franklin-rajagopalan-plank, franklin-rajagopalan-power, franklin-rajagopalan-power-plus-compactification]
 - id: dispersion-and-clopens

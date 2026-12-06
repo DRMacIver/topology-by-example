@@ -12321,7 +12321,7 @@ private theorem fact2600 : TopologyByExample.UltraconnectedSpace Prop :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2601 : TopologyByExample.HasDispersionPoint (sp42) :=
-  propLogic226 _ _ _ _ _ _ _ ((«conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (TopologyByExample.KnasterBingHBouquet)) : ((TopologyByExample.HasClosedPoint Prop) → (TopologyByExample.HasClosedPoint TopologyByExample.KnasterBingHBouquet) → (TopologyByExample.UltraconnectedSpace Prop) → (T1Space TopologyByExample.KnasterBingHBouquet) → (TopologyByExample.HasDispersionPoint Prop) → (TopologyByExample.HasDispersionPoint TopologyByExample.KnasterBingHBouquet) → (TopologyByExample.HasDispersionPoint (sp42))))) fact1684 fact1688 fact2600 fact1687 fact1775 fact1718
+  propLogic228 _ _ _ _ _ _ _ ((«conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (TopologyByExample.KnasterBingHBouquet)) : ((TopologyByExample.HasClosedPoint Prop) → (TopologyByExample.HasClosedPoint TopologyByExample.KnasterBingHBouquet) → (TopologyByExample.UltraconnectedSpace Prop) → (T1Space TopologyByExample.KnasterBingHBouquet) → (TopologyByExample.HasDispersionPoint Prop) → (TopologyByExample.HasDispersionPoint TopologyByExample.KnasterBingHBouquet) → (TopologyByExample.HasDispersionPoint (sp42))))) fact1684 fact1688 fact2600 fact1687 fact1775 fact1718
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2602 : TopologyByExample.BiconnectedSpace (sp42) :=
@@ -19340,7 +19340,7 @@ private theorem fact4208 : ¬(ZeroDimensionalSpace TopologyByExample.Ultrafilter
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4209 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCantorChain) :=
-  propLogic233 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCantorChain) (Finite TopologyByExample.UltrafilterCantorChain) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCantorChain) (TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCantorChain) (fun _ h2 _ ↦ («conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.UltrafilterCantorChain)) (h2 := h2) : Finite TopologyByExample.UltrafilterCantorChain)) fact4174 fact4178 fact4176
+  propLogic235 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCantorChain) (Finite TopologyByExample.UltrafilterCantorChain) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCantorChain) (TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCantorChain) (fun _ h2 _ ↦ («conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.UltrafilterCantorChain)) (h2 := h2) : Finite TopologyByExample.UltrafilterCantorChain)) fact4174 fact4178 fact4176
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4210 : ¬(TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCantorChain) :=

@@ -76,6 +76,7 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -1242,6 +1243,9 @@ example : ¬(TopologyByExample.EberleinCompactSpace TopologyByExample.Todorcevic
 -- todorcevic-corson-compact: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.TodorcevicCorsonCompact.Space) :=
     TopologyByExample.TodorcevicCorsonCompact.not_firstCountableTopology
+-- todorcevic-corson-compact: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.TodorcevicCorsonCompact.Space :=
+    TopologyByExample.todorcevicCorsonCompact_hereditarilyParacompact
 -- todorcevic-corson-compact: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.TodorcevicCorsonCompact.Space) :=
     TopologyByExample.TodorcevicCorsonCompact.not_scatteredSpace

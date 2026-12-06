@@ -51,6 +51,7 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
@@ -987,18 +988,38 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((Countable X) → (DiscreteTopology X) → (∃ o : LinearOrder (OnePoint X), @OrderTopology (OnePoint X) _ o.toPreorder)) :=
     fun _ _ ↦ TopologyByExample.CompactHausdorff.onePoint_countable_discrete_linearlyOrderable
+-- one-point-compactification-countable-tightness-reflection: One-point compactification reflects countable tightness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyTightSpace (OnePoint X)) → (TopologyByExample.CountablyTightSpace X)) :=
+    fun _ ↦ TopologyByExample.CompactHausdorff.onePoint_countableTightness_reflection
 -- one-point-compactification-first-countable-sequentially-compact: The one-point compactification of a first countable space is sequentially compact
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology X) → (SeqCompactSpace (OnePoint X))) :=
     fun _ ↦ TopologyByExample.seqCompactSpace_onePoint_of_firstCountableTopology
+-- one-point-compactification-hereditarily-paracompact: One-point compactification preserves and reflects hereditary paracompactness on weakly locally compact Hausdorff spaces
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space X) → (WeaklyLocallyCompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace (OnePoint X))) ∧ ((TopologyByExample.HereditarilyParacompactSpace (OnePoint X)) → (TopologyByExample.HereditarilyParacompactSpace X)) :=
+    ⟨fun _ _ _ ↦ TopologyByExample.CompactHausdorff.onePoint_hereditarilyParacompact_of_locallyCompact_t2, fun _ ↦ TopologyByExample.CompactHausdorff.onePoint_hereditarilyParacompact_reflection⟩
+-- one-point-compactification-hereditarily-separable: One-point compactification preserves and reflects hereditary separability
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilySeparableSpace (OnePoint X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
+    TopologyByExample.CompactHausdorff.onePoint_hereditarilySeparable_iff
 -- one-point-compactification-not-discrete: The one-point compactification of a non-compact space is not discrete
 example (X : Type u) [TopologicalSpace X] :
     ((DiscreteTopology (OnePoint X)) → (CompactSpace X)) :=
     fun h ↦ by_contra fun hc ↦ TopologyByExample.not_discreteTopology_onePoint_of_not_compactSpace hc h
+-- one-point-compactification-not-first-countable: One-point compactification of a non-Lindelöf T1 space is not first countable
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (FirstCountableTopology (OnePoint X)) → (LindelofSpace X)) :=
+    fun _ hfc ↦ by_contra fun hnl ↦ TopologyByExample.CompactHausdorff.onePoint_not_firstCountable_of_not_lindelof hnl hfc
 -- one-point-compactification-scattered: A one-point compactification is scattered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ScatteredSpace (OnePoint X)) ↔ (TopologyByExample.ScatteredSpace X) :=
     TopologyByExample.scatteredSpace_onePoint_iff
+-- one-point-compactification-sequential-reflection: One-point compactification reflects sequentiality
+example (X : Type u) [TopologicalSpace X] :
+    ((SequentialSpace (OnePoint X)) → (SequentialSpace X)) :=
+    fun _ ↦ TopologyByExample.CompactHausdorff.onePoint_sequential_reflection
 -- one-point-compactification-t2: A one-point compactification is Hausdorff iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space (OnePoint X)) → (T2Space X)) ∧ ((T2Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T2Space (OnePoint X))) :=
@@ -1007,6 +1028,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TotallyDisconnectedSpace (OnePoint X)) → (TotallyDisconnectedSpace X)) :=
     fun _ ↦ TopologyByExample.totallyDisconnectedSpace_of_onePoint
+-- one-point-compactification-weight-at-most-c: One-point compactification of a weakly locally compact Hausdorff space preserves and reflects weight at most continuum
+example (X : Type u) [TopologicalSpace X] :
+    ((WeaklyLocallyCompactSpace X) → (T2Space X) → (TopologyByExample.WeightAtMostContinuum X) → (TopologyByExample.WeightAtMostContinuum (OnePoint X))) ∧ ((WeaklyLocallyCompactSpace X) → (T2Space X) → (TopologyByExample.WeightAtMostContinuum (OnePoint X)) → (TopologyByExample.WeightAtMostContinuum X)) :=
+    ⟨fun _ _ h ↦ TopologyByExample.CompactHausdorff.onePoint_weightAtMostContinuum_iff_of_locallyCompact_t2.2 h, fun _ _ h ↦ TopologyByExample.CompactHausdorff.onePoint_weightAtMostContinuum_iff_of_locallyCompact_t2.1 h⟩
 -- one-point-compactification-zero-dimensional: If a one-point compactification is zero-dimensional, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
@@ -1616,6 +1641,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone X))) :=
     TopologyByExample.CompactHausdorff.uniformCone_hasNontrivialConvergentSequence
+-- uniform-cone-hereditarily-separable: Uniform-height cone is hereditarily separable iff the base is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
+    TopologyByExample.CompactHausdorff.uniformCone_hereditarilySeparable_iff
 -- uniform-cone-normal-countably-paracompact: Uniform-height cones over normal countably paracompact spaces are normal
 example (X : Type u) [TopologicalSpace X] :
     ((NormalSpace X) → (TopologyByExample.CountablyParacompactSpace X) → (NormalSpace (TopologyByExample.UniformCone X))) :=

@@ -12668,7 +12668,7 @@ private theorem fact2791 : TopologyByExample.HasDispersionPoint Prop := Topology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2792 : TopologyByExample.HasDispersionPoint (sp41) :=
-  propLogic226 _ _ _ _ _ _ _ ((«conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (TopologyByExample.RoyLattice.Space)) : ((TopologyByExample.HasClosedPoint Prop) → (TopologyByExample.HasClosedPoint TopologyByExample.RoyLattice.Space) → (TopologyByExample.UltraconnectedSpace Prop) → (T1Space TopologyByExample.RoyLattice.Space) → (TopologyByExample.HasDispersionPoint Prop) → (TopologyByExample.HasDispersionPoint TopologyByExample.RoyLattice.Space) → (TopologyByExample.HasDispersionPoint (sp41))))) fact2752 fact2753 fact2790 fact8 fact2791 fact14
+  propLogic228 _ _ _ _ _ _ _ ((«conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (TopologyByExample.RoyLattice.Space)) : ((TopologyByExample.HasClosedPoint Prop) → (TopologyByExample.HasClosedPoint TopologyByExample.RoyLattice.Space) → (TopologyByExample.UltraconnectedSpace Prop) → (T1Space TopologyByExample.RoyLattice.Space) → (TopologyByExample.HasDispersionPoint Prop) → (TopologyByExample.HasDispersionPoint TopologyByExample.RoyLattice.Space) → (TopologyByExample.HasDispersionPoint (sp41))))) fact2752 fact2753 fact2790 fact8 fact2791 fact14
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2793 : TopologyByExample.BiconnectedSpace (sp41) :=
@@ -14892,7 +14892,7 @@ private theorem fact3315 : ParacompactSpace TopologyByExample.KhalimskySequenceI
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3316 : ¬(NormalSpace TopologyByExample.KhalimskySequenceInterval) :=
-  propLogic231 (PreconnectedSpace TopologyByExample.KhalimskySequenceInterval) (NormalSpace TopologyByExample.KhalimskySequenceInterval) (ParacompactSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval) (fun _ _ _ _ ↦ («conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskySequenceInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval)) fact3315 fact3308 fact3305 fact3309
+  propLogic233 (PreconnectedSpace TopologyByExample.KhalimskySequenceInterval) (NormalSpace TopologyByExample.KhalimskySequenceInterval) (ParacompactSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval) (fun _ _ _ _ ↦ («conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskySequenceInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval)) fact3315 fact3308 fact3305 fact3309
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3317 : ¬(T2Space TopologyByExample.KhalimskySequenceInterval) :=
@@ -14940,7 +14940,7 @@ private theorem fact3327 : ¬(NormalSpace (sp45)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3328 : ¬(CompletelyNormalSpace TopologyByExample.KhalimskySequenceInterval) :=
-  propLogic227 (CompletelyNormalSpace TopologyByExample.KhalimskySequenceInterval) (PreconnectedSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval) (fun _ _ _ ↦ («conditional_rule.completely-normal-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskySequenceInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval)) fact3308 fact3305 fact3309
+  propLogic229 (CompletelyNormalSpace TopologyByExample.KhalimskySequenceInterval) (PreconnectedSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval) (fun _ _ _ ↦ («conditional_rule.completely-normal-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskySequenceInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval)) fact3308 fact3305 fact3309
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3329 : ¬(CompletelyNormalSpace (sp45)) :=
@@ -15052,7 +15052,7 @@ private theorem fact3354 : TopologyByExample.CountablyMetacompactSpace (sp45) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3355 : ¬(CompactSpace TopologyByExample.KhalimskySequenceInterval) :=
-  propLogic227 (CompactSpace TopologyByExample.KhalimskySequenceInterval) (PreconnectedSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval) (fun _ _ _ ↦ («conditional_rule.compact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskySequenceInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval)) fact3308 fact3305 fact3309
+  propLogic229 (CompactSpace TopologyByExample.KhalimskySequenceInterval) (PreconnectedSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.ScatteredSpace TopologyByExample.KhalimskySequenceInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval) (fun _ _ _ ↦ («conditional_rule.compact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.KhalimskySequenceInterval)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskySequenceInterval)) fact3308 fact3305 fact3309
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3356 : ¬(CompactSpace (sp45)) :=
@@ -15719,7 +15719,7 @@ private theorem fact3514 : TopologyByExample.LocallyArcConnectedSpace TopologyBy
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3515 : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly :=
-  propLogic225 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) (fun _ _ _ ↦ («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Butterfly)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)) fact3458 fact3505 fact3514
+  propLogic227 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) (fun _ _ _ ↦ («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Butterfly)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)) fact3458 fact3505 fact3514
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3516 : TopologyByExample.ArcConnectedSpace (sp0) :=
@@ -21853,7 +21853,7 @@ private theorem fact4842 : ¬(TopologyByExample.StronglyConnectedSpace TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4843 : ¬(NormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic232 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4839 fact4841 fact4842
+  propLogic234 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4839 fact4841 fact4842
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4844 : ¬(T2Space TopologyByExample.CompactDispersionCantor) :=

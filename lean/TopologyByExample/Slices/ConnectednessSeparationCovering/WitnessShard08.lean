@@ -8912,7 +8912,7 @@ private theorem fact1861 : NormalSpace TopologyByExample.ScatteredOmegaOneNatTai
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact1862 : ¬(ParacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
-  propLogic228 (PreconnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (NormalSpace TopologyByExample.ScatteredOmegaOneNatTail) (ParacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (fun _ _ _ _ ↦ («conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail)) fact1861 fact1823 fact1792 fact1825
+  propLogic230 (PreconnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (NormalSpace TopologyByExample.ScatteredOmegaOneNatTail) (ParacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (fun _ _ _ _ ↦ («conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail)) fact1861 fact1823 fact1792 fact1825
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact1863 : ¬(ParacompactSpace (sp54)) :=
@@ -9000,7 +9000,7 @@ private theorem fact1883 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace Topol
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact1884 : ¬(CompactSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
-  propLogic227 (CompactSpace TopologyByExample.ScatteredOmegaOneNatTail) (PreconnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (fun _ _ _ ↦ («conditional_rule.compact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail)) fact1823 fact1792 fact1825
+  propLogic229 (CompactSpace TopologyByExample.ScatteredOmegaOneNatTail) (PreconnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneNatTail) (TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail) (fun _ _ _ ↦ («conditional_rule.compact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneNatTail)) fact1823 fact1792 fact1825
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact1885 : T0Space (sp51) :=
@@ -16326,7 +16326,7 @@ private theorem fact3502 : TopologyByExample.ArcConnectedSpace (TopologyByExampl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3503 : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly :=
-  propLogic225 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) (fun _ _ _ ↦ («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Butterfly)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)) fact3342 fact3495 fact3362
+  propLogic227 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) (fun _ _ _ ↦ («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Butterfly)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)) fact3342 fact3495 fact3362
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3504 : TopologyByExample.ArcConnectedSpace (sp7) :=
@@ -21737,7 +21737,7 @@ private theorem fact4789 : ¬(TopologyByExample.StronglyConnectedSpace TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4790 : ¬(NormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic232 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4786 fact4788 fact4789
+  propLogic234 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4786 fact4788 fact4789
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4791 : ¬(T2Space TopologyByExample.CompactDispersionCantor) :=
@@ -21885,7 +21885,7 @@ private theorem fact4827 : TopologyByExample.HasDispersionPoint Prop := Topology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4828 : TopologyByExample.HasDispersionPoint (sp46) :=
-  propLogic226 _ _ _ _ _ _ _ ((«conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((TopologyByExample.HasClosedPoint Prop) → (TopologyByExample.HasClosedPoint TopologyByExample.CompactDispersionCantor) → (TopologyByExample.UltraconnectedSpace Prop) → (T1Space TopologyByExample.CompactDispersionCantor) → (TopologyByExample.HasDispersionPoint Prop) → (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) → (TopologyByExample.HasDispersionPoint (sp46))))) fact4779 fact4781 fact4826 fact4780 fact4827 fact4787
+  propLogic228 _ _ _ _ _ _ _ ((«conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)) : ((TopologyByExample.HasClosedPoint Prop) → (TopologyByExample.HasClosedPoint TopologyByExample.CompactDispersionCantor) → (TopologyByExample.UltraconnectedSpace Prop) → (T1Space TopologyByExample.CompactDispersionCantor) → (TopologyByExample.HasDispersionPoint Prop) → (TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor) → (TopologyByExample.HasDispersionPoint (sp46))))) fact4779 fact4781 fact4826 fact4780 fact4827 fact4787
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4829 : TopologyByExample.BiconnectedSpace (sp46) :=

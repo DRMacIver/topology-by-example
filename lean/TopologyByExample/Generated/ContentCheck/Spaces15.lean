@@ -28,6 +28,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -67,8 +68,10 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -579,6 +582,17 @@ example : Nonempty TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     inferInstance
 -- Condition nontrivial of cofinite-right-ray-omega-one-plus-one
 example : Nontrivial TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    inferInstance
+-- compact-franklin-rajagopalan
+noncomputable example : TopologicalSpace TopologyByExample.CompactFranklinRajagopalan := inferInstance
+-- compact-franklin-rajagopalan: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CompactFranklinRajagopalan) :=
+    TopologyByExample.onePoint_franklinRajagopalan_not_countableTightness
+-- compact-franklin-rajagopalan: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.CompactFranklinRajagopalan) :=
+    TopologyByExample.onePoint_franklinRajagopalan_not_radial
+-- Condition nonempty of compact-franklin-rajagopalan
+example : Nonempty TopologyByExample.CompactFranklinRajagopalan :=
     inferInstance
 -- compact-ultrafilter-doubled-cantor
 noncomputable example : TopologicalSpace TopologyByExample.CompactUltrafilterDoubledCantor := inferInstance
