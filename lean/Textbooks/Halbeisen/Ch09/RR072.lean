@@ -24,13 +24,16 @@ family on `ω`).
 The stated claims are: the chain `𝔟(κ) ≤ 𝔡(κ) ≤ 2^κ`, which the item gives as an example of the obvious
 restrictions on the generalised characteristics; the Raghavan and Shelah inequalities `𝔰(κ) ≤ 𝔟(κ)` for
 uncountable `κ` and `𝔡(κ) ≤ 𝔯(κ)` for `κ ≥ ℶ_ω`; and the implications, for uncountable `κ`, from
-`𝔡(κ) = κ⁺` (Blass, Hyttinen and Zhang) and from `𝔟(κ) = κ⁺` (Raghavan and Shelah) to `𝔞(κ) = κ⁺`. All
-are cited from the literature and stated, not proved.
+`𝔡(κ) = κ⁺` (Blass, Hyttinen and Zhang) and from `𝔟(κ) = κ⁺` (Raghavan and Shelah) to `𝔞(κ) = κ⁺`;
+and the Fischer and Soukup addendum that for a successor cardinal `κ = λ⁺` the hypothesis `𝔟(κ) = κ⁺`
+also gives `𝔞_e(κ) = 𝔞_p(κ) = κ⁺`. The numbers
+`𝔞_e` and `𝔞_p` are those of Related Result 70 (least sizes of maximal eventually different families of
+functions and of permutations), generalised to `κ` in the same way: two functions are eventually different
+when they agree on fewer than `κ` indices. All are cited from the literature and stated, not proved.
 
 The remaining claims are not formalised. The Cummings and Shelah global consistency results and the
 Shelah and Spasojević forcing results are consistency statements, and the consistency of `𝔟 < 𝔰` and the
-failure of `𝔡(ω) ≤ 𝔯(ω)` are independence results. The Fischer and Soukup equalities concern the numbers
-`𝔞_e(κ)` and `𝔞_p(κ)`, which the item does not identify, and the bound `𝔱(κ) ≤ 𝔟(κ)` concerns a
+failure of `𝔡(ω) ≤ 𝔯(ω)` are independence results. The bound `𝔱(κ) ≤ 𝔟(κ)` concerns a
 generalised tower number whose literal generalisation is degenerate (a decreasing `ω`-sequence of sets of
 size `κ` can have no pseudo-intersection of size `κ` when `κ` is uncountable), so its intended definition
 cannot be read off from the item. The open questions and literature pointers are not stated.
@@ -163,5 +166,41 @@ proved. -/
 def RelatedResult.generalised_almostDisjoint_eq_succ_of_bounding_eq_succ : Prop :=
   ∀ κ : Cardinal.{0}, κ.IsRegular → Cardinal.aleph0 < κ →
     genBoundingNumber κ = Order.succ κ → genAlmostDisjointNumber κ = Order.succ κ
+
+-- LOCAL DEF
+/-- Halbeisen, Related Result 72 (local definition). An eventually different family of functions `κ → κ`:
+any two distinct members agree on fewer than `κ` indices. This generalises the notion of Related Result 70
+from `ω` to `κ`. -/
+def GenIsEventuallyDifferent (κ : Cardinal.{0}) (F : Set (GenIndex κ → GenIndex κ)) : Prop :=
+  ∀ f ∈ F, ∀ g ∈ F, f ≠ g → #{ξ : GenIndex κ | f ξ = g ξ} < κ
+
+-- LOCAL DEF
+/-- Halbeisen, Related Result 72 (local definition). An eventually different family of permutations of
+`κ`: any two distinct members agree on fewer than `κ` indices. -/
+def GenIsEventuallyDifferentPerm (κ : Cardinal.{0}) (F : Set (Equiv.Perm (GenIndex κ))) : Prop :=
+  ∀ σ ∈ F, ∀ τ ∈ F, σ ≠ τ → #{ξ : GenIndex κ | σ ξ = τ ξ} < κ
+
+-- LOCAL DEF
+/-- Halbeisen, Related Result 72 (local definition). The generalised number `𝔞_e(κ)`: the least
+cardinality of a maximal eventually different family of functions `κ → κ`. -/
+noncomputable def genEventuallyDifferentNumber (κ : Cardinal.{0}) : Cardinal.{0} :=
+  sInf {c | ∃ F : Set (GenIndex κ → GenIndex κ), (GenIsEventuallyDifferent κ F ∧
+    ∀ G : Set (GenIndex κ → GenIndex κ), GenIsEventuallyDifferent κ G → F ⊆ G → G = F) ∧ #F = c}
+
+-- LOCAL DEF
+/-- Halbeisen, Related Result 72 (local definition). The generalised number `𝔞_p(κ)`: the least
+cardinality of a maximal eventually different family of permutations of `κ`. -/
+noncomputable def genEventuallyDifferentPermNumber (κ : Cardinal.{0}) : Cardinal.{0} :=
+  sInf {c | ∃ F : Set (Equiv.Perm (GenIndex κ)), (GenIsEventuallyDifferentPerm κ F ∧
+    ∀ G : Set (Equiv.Perm (GenIndex κ)), GenIsEventuallyDifferentPerm κ G → F ⊆ G → G = F) ∧ #F = c}
+
+/-- Halbeisen, Related Result 72 (Fischer and Soukup). For an uncountable successor cardinal `κ = λ⁺`, if
+the generalised bounding number is `κ⁺`, then so are the generalised numbers `𝔞_e(κ)` and `𝔞_p(κ)`.
+Stated, not proved. -/
+def RelatedResult.generalised_eventuallyDifferent_eq_succ_of_bounding_eq_succ : Prop :=
+  ∀ κ l : Cardinal.{0}, Cardinal.aleph0 < κ → κ = Order.succ l →
+    genBoundingNumber κ = Order.succ κ →
+      genEventuallyDifferentNumber κ = Order.succ κ ∧
+        genEventuallyDifferentPermNumber κ = Order.succ κ
 
 end Halbeisen

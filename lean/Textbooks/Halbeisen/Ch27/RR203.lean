@@ -21,8 +21,9 @@ sequences of nonempty length only. The book's wording also admits sequences of l
 stationary, and it could not be split into `κ` disjoint stationary pieces, which would make the Solovay claim
 false. We therefore assume that the length is nonzero. For sequences of successor length the condition is
 automatic (the supremum is the last term), so this is the usual notion of closure, which asks it for sequences of
-limit length. The continuity clause is taken at all limit ordinals, including `0` (the book's limit ordinals
-include `0`), so continuity forces `f(0) = 0`; the fixed-point claim holds with or without the clause at `0`. The intersection claim for fewer than `κ` clubs assumes that the
+limit length. The continuity clause is taken at non-zero limit ordinals, the usual reading. The book's limit
+ordinals include `0`, where the clause would read `f(0) = 0`; that is not part of the intended notion, and the
+fixed-point claim holds with or without it. The intersection claim for fewer than `κ` clubs assumes that the
 family of clubs is nonempty, since the empty intersection is the whole class of ordinals and is not inside `κ`.
 
 The claims are `def`s of kind `RelatedResult`, not theorems. Bloch's use of the word stationary and the
@@ -51,10 +52,10 @@ def IsClubIn (κ : Cardinal.{0}) (C : Set Ordinal.{0}) : Prop :=
 
 -- LOCAL DEF
 /-- Halbeisen, Related Result 203 (continuity on `κ`, a local notion). The map `f` is continuous on `κ` when,
-for every limit ordinal `lim` below `κ`, the value `f(lim)` is the supremum of the values `f(α)` for `α < lim`.
-Limit ordinals include `0`, as in the book, so the clause at `0` says `f(0) = 0`. -/
+for every non-zero limit ordinal `lim` below `κ`, the value `f(lim)` is the supremum of the values `f(α)` for
+`α < lim`. No condition is imposed at `0`. -/
 def IsContinuousOnKappa (κ : Cardinal.{0}) (f : Ordinal.{0} → Ordinal.{0}) : Prop :=
-  ∀ lim < κ.ord, Order.IsSuccPrelimit lim → (⨆ α : Set.Iio lim, f α) = f lim
+  ∀ lim < κ.ord, Order.IsSuccLimit lim → (⨆ α : Set.Iio lim, f α) = f lim
 
 -- LOCAL DEF
 /-- Halbeisen, Related Result 203 (stationary set in `κ`, a local notion). A set `S` of ordinals is stationary

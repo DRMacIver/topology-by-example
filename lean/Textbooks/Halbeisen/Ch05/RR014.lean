@@ -19,8 +19,9 @@ this, and `m = 0` is trivial.
 
 The worked examples about `m = 265` are stated about the named objects: the hereditary base `2` representation,
 the first Goodstein steps `265₁, …, 265₆`, and the ordinal `α₃(265)`, which replaces each base-`5` digit by `ω`
-(`omegaBump`). The book's argument that the sequence is eventually zero, via a strictly decreasing sequence of
-ordinals, is left to the reader and is only sketched. The remark that Goodstein's theorem is not provable in Peano
+(`omegaBump`). The book's route to the theorem, left to the reader, is that the ordinals `α_k(m)` obtained in
+this way from `m_k` in base `k + 2` strictly decrease while the sequence is non-zero; this claim is stated as a
+Prop at the end of the file. The remark that Goodstein's theorem is not provable in Peano
 Arithmetic is a metamathematical claim about provability and is not formalised here.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
@@ -387,5 +388,13 @@ theorem goodstein_265_alpha_three :
   · rw [Ordinal.opow_natCast, Ordinal.opow_natCast]
     simp only [Nat.cast_ofNat, add_assoc]
   all_goals norm_num
+
+/-- Halbeisen, Related Result 14 (exercise). Write `α_k(m)` for the ordinal obtained from the hereditary base
+`k + 2` representation of the term `m_k` by replacing each `k + 2` with `ω`. As long as the Goodstein sequence has
+not reached zero, each such ordinal is strictly smaller than the one before it. Since there is no infinite
+strictly decreasing sequence of ordinals, this yields Goodstein's theorem. Stated, not proved. -/
+def RelatedResult.goodstein_ordinals_strictly_decreasing : Prop :=
+  ∀ m k : ℕ, goodsteinSeq m k ≠ 0 →
+    omegaBump (k + 3) (goodsteinSeq m (k + 1)) < omegaBump (k + 2) (goodsteinSeq m k)
 
 end Halbeisen
