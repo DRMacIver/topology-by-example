@@ -42,6 +42,7 @@ import Halbeisen.Ch12.RR098
 import Halbeisen.Ch12.RR100
 import Halbeisen.Ch12.RR102
 import Halbeisen.Ch12.RR103
+import Halbeisen.Ch12.CarlsonAux
 
 /-!
 # Halbeisen, Chapter 12
