@@ -405,7 +405,8 @@ theorem genericExtension_collection {poset : ForcingPoset M} {G : Set ZFSet.{u}}
     · exact congrFun hρ'Val i
   exact ⟨val G η, hvalMem, hcomp₁ ▸ hy₁⟩
 
-private theorem definable3_upairName {one : ZFSet.{u}} (hone : one ∈ M) :
+/-- `z = upairName one a b` is definable in `M`. -/
+theorem definable3_upairName {one : ZFSet.{u}} (hone : one ∈ M) :
     Definable3 M (fun a b z => z = upairName one a b) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -422,7 +423,8 @@ private theorem definable3_upairName {one : ZFSet.{u}} (hone : one ∈ M) :
     exact ⟨_, TransitiveModel.pair_mem (hρ 0) hone, rfl,
       _, TransitiveModel.pair_mem (hρ 1) hone, rfl, hz⟩
 
-private theorem definable3_opairName {one : ZFSet.{u}} (hone : one ∈ M) :
+/-- `z = opairName one a b` is definable in `M`. -/
+theorem definable3_opairName {one : ZFSet.{u}} (hone : one ∈ M) :
     Definable3 M (fun a b z => z = opairName one a b) := by
   have hUp := definable3_upairName (M := M) hone
   refine (DefinablePred.ex
