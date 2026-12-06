@@ -9,31 +9,30 @@ public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Examples.CohenCardinals
 public import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
-# First-Order Sentences and Syntactic Independence / Consistency for All 12 Axioms
+# First-Order Sentences and Syntactic Independence for All 12 Axioms
 
 This file defines closed first-order `ZFFormula` sentences for all 12 set-theoretic axioms used
 across `TopologyByExample`, proves that each sentence is equivalent to the corresponding internal
 predicate in every `[TransitiveModel M]`, and combines our four countable transitive models
 (`L`, `L[Add(ω, ω₂)]`, `L[Add(ω, ℵ_ω)]`, and the Solovay–Tennenbaum `MA(ℵ₁)` iteration) with
-first-order soundness (`Provable.satisfies_of_sentences`) to prove syntactic unprovability from
-`zfcTheory`:
+first-order soundness (`Provable.satisfies_of_sentences`) to prove full syntactic independence from
+`zfcTheory` for every single one of the 12 axioms (24 unprovability theorems):
 
-* **Independent of `ZFC` (11 axioms — neither `φ` nor `¬ φ` is provable from `zfcTheory`):**
-  1. `CH` (`chSentence` from `Soundness.lean`)
-  2. `𝔠 = ℵ₂` (`continuumEqAleph2Sentence`)
-  3. `ℵ₂ < 𝔠` (`continuumGtAleph2Sentence`)
-  4. `ℵ_ω ≤ 𝔠` (`continuumGeAlephOmegaSentence`)
-  5. `ℵ_ω ≤ 2^𝔠` (`powerContinuumGeAlephOmegaSentence`)
-  6. `2^{ℵ₁} = 𝔠` (`powerAleph1EqContinuumSentence`)
-  7. `𝔟 = ℵ₁` (`boundingNumberEqAleph1Sentence`)
-  8. `𝔱 = ℵ₁` (`towerNumberEqAleph1Sentence`)
-  9. `𝔱 = 𝔠` (`towerNumberEqContinuumSentence`)
-  10. `♢` (`diamondSentence`)
-  11. Existence of a normal binary Souslin tree (`existsBinarySouslinTreeSentence`)
-* **Consistent with `ZFC` (1 axiom — `¬ φ` is not provable from `zfcTheory`):**
-  12. `♣*` (`clubGuessingStarSentence`)
+1. `CH` (`chSentence` from `Soundness.lean`)
+2. `𝔠 = ℵ₂` (`continuumEqAleph2Sentence`)
+3. `ℵ₂ < 𝔠` (`continuumGtAleph2Sentence`)
+4. `ℵ_ω ≤ 𝔠` (`continuumGeAlephOmegaSentence`)
+5. `ℵ_ω ≤ 2^𝔠` (`powerContinuumGeAlephOmegaSentence`)
+6. `2^{ℵ₁} = 𝔠` (`powerAleph1EqContinuumSentence`)
+7. `𝔟 = ℵ₁` (`boundingNumberEqAleph1Sentence`)
+8. `𝔱 = ℵ₁` (`towerNumberEqAleph1Sentence`)
+9. `𝔱 = 𝔠` (`towerNumberEqContinuumSentence`)
+10. `♢` (`diamondSentence`)
+11. Existence of a normal binary Souslin tree (`existsBinarySouslinTreeSentence`)
+12. `♣*` (`clubGuessingStarSentence`)
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -1640,11 +1639,23 @@ theorem existsBinarySouslinTree_independent_of_zfc :
   ⟨not_provable_zfc_existsBinarySouslinTree, not_provable_zfc_not_existsBinarySouslinTree⟩
 
 -- 12. `♣*`
+theorem not_provable_zfc_clubGuessingStar :
+    ¬ Provable zfcTheory clubGuessingStarSentence :=
+  not_provable_zfc_of_ctm <|
+    let ⟨M, h⟩ := exists_ctm_not_clubGuessingStar.{0}
+    ⟨M, fun hsat => h (satisfies_clubGuessingStarSentence_iff.mp hsat)⟩
+
 /-- Good's `♣*` principle is consistent with `ZFC` (`ZFC ⊬ ¬ ♣*`). -/
 theorem not_provable_zfc_not_clubGuessingStar :
     ¬ Provable zfcTheory (.not clubGuessingStarSentence) :=
   not_provable_zfc_not_of_ctm <|
     let ⟨M, h⟩ := exists_ctm_clubGuessingStar.{0}
     ⟨M, satisfies_clubGuessingStarSentence_iff.mpr h⟩
+
+/-- Good's `♣*` principle is independent of `ZFC`. -/
+theorem clubGuessingStar_independent_of_zfc :
+    ¬ Provable zfcTheory clubGuessingStarSentence ∧
+    ¬ Provable zfcTheory (.not clubGuessingStarSentence) :=
+  ⟨not_provable_zfc_clubGuessingStar, not_provable_zfc_not_clubGuessingStar⟩
 
 end TopologyByExample.Forcing

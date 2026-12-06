@@ -15,6 +15,7 @@ public import TopologyByExample.Forcing.Examples.Cohen
 public import TopologyByExample.Forcing.Examples.CohenCardinals
 public import TopologyByExample.Forcing.Examples.Collapse
 public import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.ExtensionZFC
 public import TopologyByExample.Forcing.Generic
 public import TopologyByExample.Forcing.Internal.Axioms
