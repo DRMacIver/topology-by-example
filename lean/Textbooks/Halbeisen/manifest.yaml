@@ -1,6 +1,6 @@
 id: halbeisen
 name: "Halbeisen, Combinatorial Set Theory: With a Gentle Introduction to Forcing (3rd ed.)"
-source: halbeisen-3e
+source: halbeisen-2025-combinatorial-set-theory
 lean_lib: Halbeisen
 tier: textbook
 provenance:

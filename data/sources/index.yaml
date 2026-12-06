@@ -68,18 +68,6 @@
     ISBN read from the cover (PDF page 1) and the copyright/CIP page (PDF
     page 2) of our copy. In our PDF, printed page = PDF page - 6.
 
-- id: halbeisen-3e
-  kind: reference
-  authors:
-    - Lorenz J. Halbeisen
-  title: "Combinatorial Set Theory: With a Gentle Introduction to Forcing"
-  edition: Third edition
-  year: 2025
-  publisher: Springer, Cham
-  isbn: null
-  notes: >-
-    Springer Monographs in Mathematics. ISBN not yet read from the copy.
-
 - id: encyclopedia-general-topology
   kind: reference
   authors:
