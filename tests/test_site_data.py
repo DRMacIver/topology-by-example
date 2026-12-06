@@ -193,7 +193,7 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "other-properties"
+        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties"
     ]
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
@@ -208,6 +208,11 @@ def test_front_page_lists(built, content):
             assert "21 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
+        elif sid == COMPACT_HAUSDORFF_STUDY:
+            assert "143 combinations have examples in ZFC" in block
+            assert "53 further combinations have conditional examples" in block
+            assert "481 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
