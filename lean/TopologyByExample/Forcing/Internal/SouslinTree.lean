@@ -3,7 +3,9 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.Forcing.Internal.Combinatorics
+module
+
+public import TopologyByExample.Forcing.Internal.Combinatorics
 
 /-!
 # Hessenberg's Theorem and Jensen's Souslin Tree from `♢` inside a Transitive Model
@@ -19,11 +21,11 @@ This file was written by Gemini (Google's AI model) working under the direction 
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
-namespace TopologyByExample.Forcing
-
-noncomputable section
+@[expose] public noncomputable section
 
 universe u
+
+namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -3148,7 +3150,5 @@ theorem diamondIn_implies_existsBinarySouslinTreeIn (hD : DiamondIn M) :
       exact ⟨s, (hTmem s).mpr ⟨β, hβ, hsβ⟩, dom_eq_of_isFunc ((hLevProps β hβ).2.1 s hsβ), hts⟩
     · exact ⟨t, ht, hdomEq, fun _ h => h⟩
     · exact (ZFSet.mem_irrefl β (hsub (hdomEq ▸ hgt))).elim
-
-end
 
 end TopologyByExample.Forcing
