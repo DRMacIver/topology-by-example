@@ -21,6 +21,7 @@ public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.ClosedHalfPlane
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FortissimoSierpinski
@@ -73,6 +74,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -255,6 +257,35 @@ assert_standard_axioms TopologyByExample.ClosedTopologistsSineCurve.joined_iff
 -- Condition nonempty of closed-topologists-sine-curve
 example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
     inferInstance
+-- connected-lexicographic-cube-kappa
+noncomputable example : TopologicalSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space := inferInstance
+-- connected-lexicographic-cube-kappa: cardinality-at-most-c = false
+example : ¬(Cardinal.mk TopologyByExample.ConnectedLexicographicCubeKappa.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.not_cardinalityAtMostContinuum
+-- connected-lexicographic-cube-kappa: compact = true
+example : CompactSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.compactSpace
+-- connected-lexicographic-cube-kappa: connected = true
+example : PreconnectedSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.preconnectedSpace
+-- connected-lexicographic-cube-kappa: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.hasNontrivialConvergentSequence
+-- connected-lexicographic-cube-kappa: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.linearlyOrderable
+-- connected-lexicographic-cube-kappa: t2 = true
+example : T2Space TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.t2Space
+-- connected-lexicographic-cube-kappa: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.weightAtMostContinuum
+-- Condition nonempty of connected-lexicographic-cube-kappa
+example : Nonempty TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.nonempty
+-- Condition nontrivial of connected-lexicographic-cube-kappa
+example : Nontrivial TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
+    TopologyByExample.ConnectedLexicographicCubeKappa.nontrivial
 -- countable-box-product-reals
 noncomputable example : TopologicalSpace TopologyByExample.BoxRealPower.Space := inferInstance
 -- countable-box-product-reals: baire = true

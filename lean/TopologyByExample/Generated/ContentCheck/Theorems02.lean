@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -62,6 +63,7 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
@@ -416,6 +418,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [NormalSpace X] [Topo
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetUrysohnSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.compact_t2_frechetUrysohn_ccc_cardAtMostContinuum h4
+-- compact-t2-radial-ccc-implies-cardinality-at-most-c: Compact Hausdorff radial ccc spaces have cardinality at most continuum
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.RadialSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.compact_t2_radial_ccc_cardAtMostContinuum h4
 -- complementary-enumeration-escape: Two complementary enumerations escaping a bound
 noncomputable example := @TopologyByExample.ScaleSets.exists_complement_escape
 assert_standard_axioms TopologyByExample.ScaleSets.exists_complement_escape
@@ -1052,6 +1058,9 @@ assert_standard_axioms TopologyByExample.BookOrderTopology.not_isPreconnected_pu
 -- order-refinement-character: Local character under order refinement
 noncomputable example := @TopologyByExample.OrderRefinement.localCharacter_le
 assert_standard_axioms TopologyByExample.OrderRefinement.localCharacter_le
+-- p-eq-c-implies-tower-number-continuum: $\mathfrak{p} = \mathfrak{c}$ implies $\mathfrak{t} = \mathfrak{c}$
+noncomputable example := @TopologyByExample.CardinalCharacteristics.towerNumber_eq_continuum_of_p_eq_c
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.towerNumber_eq_continuum_of_p_eq_c
 -- p-space-connected-strongly-connected: Connected P-spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [PreconnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -1591,6 +1600,9 @@ example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
 -- tower-countable-sets-bounded: Every countable set of indices of a tower is bounded
 noncomputable example := @TopologyByExample.IsTower.exists_forall_lt_of_countable
 assert_standard_axioms TopologyByExample.IsTower.exists_forall_lt_of_countable
+-- tower-number-le-splitting-number: The tower number is at most the splitting number
+noncomputable example := @TopologyByExample.CardinalCharacteristics.towerNumber_le_splittingNumber
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.towerNumber_le_splittingNumber
 -- tower-number-uncountable: The tower number is uncountable
 noncomputable example := @TopologyByExample.aleph_one_le_towerNumber
 assert_standard_axioms TopologyByExample.aleph_one_le_towerNumber

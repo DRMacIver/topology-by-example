@@ -21,6 +21,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CocountableReals
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -665,6 +666,44 @@ example : Nonempty TopologyByExample.IrrationalCoordinatePlane :=
 -- Condition nontrivial of irrational-coordinate-plane
 example : Nontrivial TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
+-- lexicographic-interval-cantor
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicIntervalCantor.Space := inferInstance
+-- lexicographic-interval-cantor: compact = true
+example : CompactSpace TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.compactSpace
+-- lexicographic-interval-cantor: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.LexicographicIntervalCantor.Space) :=
+    TopologyByExample.LexicographicIntervalCantor.not_preconnectedSpace
+-- lexicographic-interval-cantor: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.LexicographicIntervalCantor.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LexicographicIntervalCantor.not_countableChainCondition
+-- lexicographic-interval-cantor: first-countable = true
+example : FirstCountableTopology TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.firstCountableTopology
+-- lexicographic-interval-cantor: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.hasNontrivialConvergentSequence
+-- lexicographic-interval-cantor: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.LexicographicIntervalCantor.Space, @OrderTopology TopologyByExample.LexicographicIntervalCantor.Space _ o.toPreorder :=
+    TopologyByExample.LexicographicIntervalCantor.linearlyOrderable
+-- lexicographic-interval-cantor: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.LexicographicIntervalCantor.Space) :=
+    TopologyByExample.LexicographicIntervalCantor.not_scatteredSpace
+-- lexicographic-interval-cantor: t2 = true
+example : T2Space TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.t2Space
+-- lexicographic-interval-cantor: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.weightAtMostContinuum
+-- lexicographic-interval-cantor: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.zeroDimensionalSpace
+-- Condition nonempty of lexicographic-interval-cantor
+example : Nonempty TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.nonempty
+-- Condition nontrivial of lexicographic-interval-cantor
+example : Nontrivial TopologyByExample.LexicographicIntervalCantor.Space :=
+    TopologyByExample.LexicographicIntervalCantor.nontrivial
 -- lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
 -- lexicographic-square: cardinality-c = true

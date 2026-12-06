@@ -3,12 +3,13 @@
 
 The reduction of the twenty-eight-property compact Hausdorff universe from
 $2^{28} = 268{,}435{,}456$ truth assignments (and the initial $1{,}687$-candidate
-baseline) down to $677$ candidates rests on a rich body of classical $\ZFC$
-theorems of general topology. This chapter presents the central pillars of
-that implication architecture---all machine-checked in Lean~4 and indexed in
-\cref{app:theorems}---grouped into five thematic sections, with
-self-contained mathematical proofs. Throughout this chapter, unless weaker
-hypotheses are explicitly noted, $X$ denotes a compact Hausdorff space.
+baseline) down to $619$ candidates (a $63.3\%$ reduction) rests on a rich body
+of classical $\ZFC$ theorems of general topology. This chapter presents the
+central pillars of that implication architecture---all machine-checked in
+Lean~4, comprising $81$ direct unconditional implication theorems indexed in
+\cref{app:theorems}---grouped into five thematic sections, with self-contained
+mathematical proofs. Throughout this chapter, unless weaker hypotheses are
+explicitly noted, $X$ denotes a compact Hausdorff space.
 
 \section{Cardinality and Weight Bounds}
 \label{sec:cardinal-bounds}
@@ -243,10 +244,282 @@ a Hausdorff space gives an injection $X \hookrightarrow D^\N$, whence
 $\card{X} \le \cont^{\aleph_0} = \cont$.
 \end{proof}
 
-Two further cardinality bounds require neither compactness nor $\mathrm{ccc}$
-in full strength: radiality combines cleanly with separability via cofinality
-pigeonhole, while Corson compactness converts a weight bound directly into a
-cardinality bound via active coordinates.
+Remarkably, \v{S}apirovski\u{\i}'s weight bound and its cardinality refinement
+have exact counterparts when countable tightness and Fr\'echet--Urysohn
+convergence are replaced by sequential compactness and radiality---properties
+that do \emph{not} imply countable tightness (witness $\omega_1 + 1$). The
+combinatorial engine is a direct splitting theorem for sequentially compact
+compacta: if no point has a local $\pi$-base of cardinality at most $\cont$,
+then $X$ supports an independent family of pairs of disjoint closed sets of
+size $\cont$, which forbids sequential compactness.
+
+\begin{lemma}[Independent closed pairs forbid sequential compactness]
+\label{lem:indep-closed-not-seqc}
+Let $X$ be a compact space. Suppose there exists a family $\{(A_S, B_S) :
+S \in \pow{\N}\}$ of pairs of disjoint closed subsets of $X$ that is
+\emph{independent}, in the sense that for all disjoint finite subsets
+$F, G \subseteq \pow{\N}$,
+\[
+  \Bigl(\bigcap_{S \in F} A_S\Bigr) \cap \Bigl(\bigcap_{S \in G} B_S\Bigr)
+  \ne \emptyset.
+\]
+Then $X$ is not sequentially compact.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $X$ is sequentially compact. For each fixed
+$n \in \N$, define $C_n(S) = A_S$ if $n \in S$ and $C_n(S) = B_S$ if
+$n \notin S$. For any finite collection $\mathcal{T} \subseteq \pow{\N}$,
+partitioning $\mathcal{T}$ into $F = \{S \in \mathcal{T} : n \in S\}$ and
+$G = \{S \in \mathcal{T} : n \notin S\}$ shows by independence that
+$\bigcap_{S \in \mathcal{T}} C_n(S) \ne \emptyset$. By compactness of $X$,
+the full intersection $\bigcap_{S \in \pow{\N}} C_n(S)$ is nonempty; choose
+a point $x_n$ in it.
+
+By sequential compactness, the sequence $(x_n)_{n \in \N}$ admits a
+convergent subsequence $(x_{\varphi(k)})_{k \in \N}$ converging to some
+$y \in X$, where $\varphi : \N \to \N$ is strictly increasing. Set
+$S = \{\varphi(2m) : m \in \N\} \in \pow{\N}$. For every $m \in \N$ we have
+$\varphi(2m) \in S$ and hence $x_{\varphi(2m)} \in A_S$; because $A_S$ is
+closed and $x_{\varphi(2m)} \to y$, it follows that $y \in A_S$. On the other
+hand, injectivity of $\varphi$ ensures $\varphi(2m+1) \notin S$ for every
+$m \in \N$, so $x_{\varphi(2m+1)} \in B_S$, and closedness of $B_S$ forces
+$y \in B_S$. This contradicts $A_S \cap B_S = \emptyset$.
+\end{proof}
+
+\begin{lemma}[\v{S}apirovski\u{\i}'s splitting theorem for sequentially compact compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
+\label{lem:sapirovskii-splitting}
+Let $X$ be a sequentially compact, compact Hausdorff space.
+\begin{enumerate}
+  \item If $X$ is nonempty, then some point $p \in X$ admits a local
+    $\pi$-base of cardinality at most $\cont$.
+  \item The set $Y \subseteq X$ of all points admitting a local $\pi$-base of
+    cardinality at most $\cont$ is dense in $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), suppose for contradiction that no point of $X$ admits a local
+$\pi$-base of cardinality at most $\cont$.
+
+\emph{Step 1: Single-stage finite cover.} Let $\mathcal{V}$ be any family of
+nonempty open subsets of $X$ with $\card{\mathcal{V}} \le \cont$. For each
+$x \in X$, our hypothesis gives an open neighbourhood $O_x$ of $x$ containing
+no member of $\mathcal{V}$. By regularity of $X$, choose open neighbourhoods
+$U_x, G_x$ of $x$ with $x \in U_x \subseteq \cl{U_x} \subseteq G_x \subseteq
+\cl{G_x} \subseteq O_x$, and set $W_x = X \setminus \cl{G_x}$. Then $U_x$ and
+$W_x$ are open, $\cl{W_x} \subseteq X \setminus G_x$ so $\cl{U_x} \cap
+\cl{W_x} = \emptyset$, and every $V \in \mathcal{V}$ meets $W_x$ (otherwise
+$V \subseteq \cl{G_x} \subseteq O_x$, impossible). Compactness of $X$ extracts
+a finite subcover $X = \bigcup_{i < n} U_i$ together with open partners
+$W_0, \dots, W_{n-1}$ satisfying $\cl{U_i} \cap \cl{W_i} = \emptyset$ and
+$V \cap W_i \ne \emptyset$ for all $V \in \mathcal{V}$ and $i < n$.
+
+\emph{Step 2: Transfinite recursion over $\cont^+$.} By transfinite recursion
+for $\alpha < \cont^+$, let $\mathcal{V}_\alpha$ be the collection of all
+nonempty finite intersections of sets drawn from
+$\{U_\beta(i), W_\beta(i) : \beta < \alpha,\; i < n_\beta\}$. Because
+$\card{\alpha} \le \cont$, the pool of earlier sets has cardinality at most
+$\cont$, and so $\card{\mathcal{V}_\alpha} \le \cont$. Applying Step~1 to
+$\mathcal{V}_\alpha$ yields an integer $n_\alpha \in \N$ and finite families
+$(U_\alpha(i), W_\alpha(i))_{i < n_\alpha}$ of open subsets of $X$ such that
+$\cl{U_\alpha(i)} \cap \cl{W_\alpha(i)} = \emptyset$,
+$\bigcup_{i < n_\alpha} U_\alpha(i) = X$, and $V \cap W_\alpha(i) \ne
+\emptyset$ for every $V \in \mathcal{V}_\alpha$ and $i < n_\alpha$.
+
+\emph{Step 3: Extracting an independent family.} Because $\cont^+$ is a
+regular uncountable cardinal, there exists $n \in \N$ such that
+$J_0 = \{\beta < \cont^+ : n_\beta = n\}$ is cofinal in $\cont^+$. We prove by
+induction on $k = \card{E}$ for subsets $E \subseteq \{0, \dots, n-1\}$ that
+there do \emph{not} exist $\alpha_0 < \cont^+$, $V_0 \in \mathcal{V}_{\alpha_0}$,
+and a cofinal subset $J \subseteq \{\beta \in J_0 : \beta > \alpha_0\}$ such
+that $V_0 \subseteq \bigcup_{i \in E} U_\beta(i)$ for every $\beta \in J$.
+Applying this claim to $E = \{0, \dots, n-1\}$, $V_0 = X \in
+\mathcal{V}_{\alpha_0}$ (empty intersection), and $J = \{\beta \in J_0 :
+\beta > \alpha_0\}$ then yields the desired contradiction.
+
+For $k = 0$ ($E = \emptyset$), the claim is immediate since $V_0$ is nonempty.
+Suppose $k = \card{E} \ge 1$ and the claim holds for all proper subsets of
+$E$. Fix $i_0 \in E$, write $U'(\beta) = U_\beta(i_0)$ and $W'(\beta) =
+W_\beta(i_0)$, and for disjoint finite subsets $F, G \subseteq J$ set
+\[
+  P(F, G) = V_0 \cap \Bigl(\bigcap_{\beta \in F} U'(\beta)\Bigr) \cap
+  \Bigl(\bigcap_{\beta \in G} W'(\beta)\Bigr).
+\]
+Consider two exhaustive cases:
+\begin{itemize}
+  \item \emph{Blocked case:} There exist disjoint finite $F, G \subseteq J$
+    with $P(F, G) \ne \emptyset$ such that
+    $\{\beta \in J : P(F, G) \cap U'(\beta) = \emptyset\}$ is cofinal in
+    $\cont^+$. Choose $\alpha_1 < \cont^+$ strictly above $\alpha_0$ and all
+    elements of $F \cup G$; then $P(F, G) \in \mathcal{V}_{\alpha_1}$, and the
+    set $J_1 = \{\beta \in J : \beta > \alpha_1 \text{ and } P(F, G) \cap
+    U'(\beta) = \emptyset\}$ is cofinal in $\cont^+$. For every $\beta \in J_1$,
+    since $P(F, G) \subseteq V_0 \subseteq \bigcup_{i \in E} U_\beta(i)$ and
+    $P(F, G) \cap U_\beta(i_0) = \emptyset$, we have $P(F, G) \subseteq
+    \bigcup_{i \in E \setminus \{i_0\}} U_\beta(i)$, contradicting the
+    induction hypothesis for $E \setminus \{i_0\}$.
+  \item \emph{Unblocked case:} For every pair of disjoint finite subsets
+    $F, G \subseteq J$ with $P(F, G) \ne \emptyset$, there exists
+    $\gamma_0 < \cont^+$ such that $P(F, G) \cap U'(\beta) \ne \emptyset$ for
+    all $\beta \in J$ with $\beta > \gamma_0$. Choosing $\gamma < \cont^+$
+    strictly above $\alpha_0$, $\gamma_0$, and all elements of $F \cup G$,
+    every $\beta \in J$ with $\beta > \gamma$ satisfies $P(F, G) \in
+    \mathcal{V}_\beta$ and hence \emph{both} $P(F, G) \cap U'(\beta) \ne
+    \emptyset$ and $P(F, G) \cap W'(\beta) \ne \emptyset$.
+
+    We now choose a strictly increasing sequence $(\beta_\xi)_{\xi < \cont^+}$
+    in $J$ by transfinite recursion over $\cont^+$. At stage $\xi < \cont^+$,
+    there are at most $\card{\xi} \le \cont$ earlier indices $\beta_\eta$
+    ($\eta < \xi$) and hence at most $\cont$ pairs of disjoint finite subsets
+    $(F, G)$ drawn from $\{\beta_\eta : \eta < \xi\}$; inductively, each such
+    $P(F, G)$ is nonempty and carries a threshold $\gamma(F, G) < \cont^+$. By
+    regularity of $\cont^+$, there exists $b < \cont^+$ strictly dominating all
+    $\beta_\eta$ ($\eta < \xi$) and all $\gamma(F, G)$; by cofinality of $J$,
+    pick $\beta_\xi \in J$ with $\beta_\xi > b$. By induction on
+    $\card{F \cup G}$ (peeling off the largest index at each step), every
+    finite combination $V_0 \cap (\bigcap_{\eta \in F} U'(\beta_\eta)) \cap
+    (\bigcap_{\eta \in G} W'(\beta_\eta))$ for disjoint finite $F, G \subset
+    \cont^+$ is nonempty. Fixing an injection $\iota : \pow{\N} \hookrightarrow
+    \cont^+$ and setting $A_S = \cl{U'(\beta_{\iota(S)})}$ and $B_S =
+    \cl{W'(\beta_{\iota(S)})}$ produces an independent family of pairs of
+    disjoint closed subsets of $X$ indexed by $\pow{\N}$, contradicting
+    \cref{lem:indep-closed-not-seqc}.
+\end{itemize}
+This proves~(1).
+
+For~(2), let $U \subseteq X$ be any nonempty open set. By regularity, choose a
+nonempty open set $V$ with $\cl{V} \subseteq U$. Because $\cl{V}$ is a closed
+subspace of $X$, it is nonempty, compact, Hausdorff, and sequentially compact,
+so~(1) yields a point $p \in \cl{V} \subseteq U$ and a local $\pi$-base
+$\mathcal{B}_{\cl{V}}$ at $p$ in the subspace $\cl{V}$ with
+$\card{\mathcal{B}_{\cl{V}}} \le \cont$. For each $P \in \mathcal{B}_{\cl{V}}$,
+choose an open set $O_P \subseteq X$ with $O_P \cap \cl{V} = P$. Since $P$ is
+a nonempty subset of $\cl{V}$ contained in the open set $O_P$, the open set
+$O_P \cap V$ is nonempty. Moreover, given any open neighbourhood $W$ of $p$ in
+$X$, there exists $P \in \mathcal{B}_{\cl{V}}$ with $P \subseteq W \cap
+\cl{V}$, whence $O_P \cap V \subseteq O_P \cap \cl{V} = P \subseteq W$. Thus
+$\{O_P \cap V : P \in \mathcal{B}_{\cl{V}}\}$ is a local $\pi$-base at $p$ in
+$X$ of cardinality at most $\cont$, so $p \in Y \cap U$ and $Y$ is dense in
+$X$.
+\end{proof}
+
+\begin{theorem}[\v{S}apirovski\u{\i}'s weight bound for sequentially compact $\mathrm{ccc}$ compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
+\label{thm:sapirovskii-seqc-ccc}
+Every sequentially compact, compact Hausdorff space $X$ satisfying the
+countable chain condition has a dense subset of cardinality at most $\cont$ and
+satisfies $w(X) \le \cont$.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}seq\allowbreak{}Compact\_\allowbreak{}ccc\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:sapirovskii-splitting}(2), let $Y \subseteq X$ be a dense subset
+such that every $p \in Y$ admits a local $\pi$-base $\mathcal{B}_p$ of
+nonempty open sets in $X$ with $\card{\mathcal{B}_p} \le \cont$. We adapt the
+Charlesworth--\v{S}apirovski\u{\i} closure recursion of \cref{thm:sapirovskii}
+to the dense subspace $Y$ (using only regularity and $\mathrm{ccc}$).
+
+\emph{Step 1: A dense subset $D \subseteq Y$ of size at most $\cont$.} Define
+subsets $A_\alpha \subseteq Y$ for $\alpha < \omega_1$ by transfinite
+recursion: letting $S_\alpha = \bigcup_{\beta < \alpha} A_\beta \subseteq Y$
+and $\mathcal{V}_\alpha = \bigcup_{p \in S_\alpha} \mathcal{B}_p$, form
+$A_\alpha$ by adjoining to $S_\alpha$ one point from $Y \setminus
+\cl{\bigcup \mathcal{C}}$ for each countable subfamily $\mathcal{C} \subseteq
+\mathcal{V}_\alpha$ whose union is not dense in $X$ (such a point exists in
+$Y$ because $Y$ is dense and $X \setminus \cl{\bigcup \mathcal{C}}$ is
+nonempty and open). Inductively, $\card{S_\alpha} \le \aleph_0 \cdot \cont =
+\cont$, $\card{\mathcal{V}_\alpha} \le \cont \cdot \cont = \cont$, and there
+are at most $\cont^{\aleph_0} = \cont$ countable subfamilies of
+$\mathcal{V}_\alpha$, so $\card{A_\alpha} \le \cont$. Set $D =
+\bigcup_{\alpha < \omega_1} A_\alpha \subseteq Y$; then $\card{D} \le \aleph_1
+\cdot \cont = \cont$.
+
+To see that $D$ is dense in $X$, suppose for contradiction that there exists
+$y \in X \setminus \cl{D}$, and choose by regularity an open neighbourhood $R$
+of $y$ with $\cl{R} \cap \cl{D} = \emptyset$. Consider the open family
+$\mathcal{U} = \{P \in \bigcup_{p \in D} \mathcal{B}_p : P \cap R =
+\emptyset\}$. By the $\mathrm{ccc}$ maximal-disjoint-family observation of
+\cref{thm:sapirovskii}, there exists a countable subfamily $\mathcal{C}
+\subseteq \mathcal{U}$ with $\bigcup \mathcal{U} \subseteq \cl{\bigcup
+\mathcal{C}}$. Since $\omega_1$ has uncountable cofinality, there is $\alpha <
+\omega_1$ such that $\mathcal{C} \subseteq \mathcal{V}_\alpha$. Because every
+$P \in \mathcal{C}$ is disjoint from the nonempty open set $R$, we have
+$\cl{\bigcup \mathcal{C}} \ne X$, so stage $\alpha$ placed a point $w \in
+A_\alpha \subseteq D \subseteq Y$ outside $\cl{\bigcup \mathcal{C}}$. Then $O =
+(X \setminus \cl{R}) \cap (X \setminus \cl{\bigcup \mathcal{C}})$ is an open
+neighbourhood of $w$; picking $P \in \mathcal{B}_w$ with $P \subseteq O$ gives
+$P \in \mathcal{U}$ and hence $P \subseteq \cl{\bigcup \mathcal{C}}$,
+contradicting $P \subseteq O$ and $P \ne \emptyset$.
+
+\emph{Step 2: Weight at most $\cont$.} Let $\mathcal{B}_{\mathrm{all}} =
+\bigcup_{p \in D} \mathcal{B}_p$; then $\card{\mathcal{B}_{\mathrm{all}}} \le
+\cont \cdot \cont = \cont$. Exactly as in Step~2 of \cref{thm:sapirovskii},
+the family $\mathcal{W}$ of all regular open sets $\Int(\cl{\bigcup
+\mathcal{C}})$ over countable subfamilies $\mathcal{C} \subseteq
+\mathcal{B}_{\mathrm{all}}$ has cardinality at most $\cont^{\aleph_0} = \cont$
+and forms a basis for $X$: given open $U \ni x$, pick open $V \ni x$ with
+$\cl{V} \subseteq U$, use $\mathrm{ccc}$ to select a countable subfamily
+$\mathcal{C} \subseteq \{P \in \mathcal{B}_{\mathrm{all}} : P \subseteq V\}$
+with dense union inside $\bigcup \{P \in \mathcal{B}_{\mathrm{all}} : P
+\subseteq V\}$, and verify $\cl{\bigcup \mathcal{C}} = \cl{V}$ from density of
+$D$, whence $x \in V \subseteq \Int(\cl{\bigcup \mathcal{C}}) \subseteq U$.
+\end{proof}
+
+\begin{theorem}[Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} cardinality bound for radial $\mathrm{ccc}$ compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
+\label{thm:arhangelskii-sapirovskii-rad-ccc}
+Every radial, compact Hausdorff space $X$ satisfying the countable chain
+condition satisfies $\card{X} \le \cont$.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}radial\_\allowbreak{}ccc\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
+\end{theorem}
+
+\begin{proof}
+We first establish a general bound that holds in any regular Hausdorff radial
+$\mathrm{ccc}$ space $X$: for every dense subset $D \subseteq X$, every point
+$x \in X$ is the limit of an ordinary sequence in $D$, and therefore
+$\card{X} \le (\max(\aleph_0, \card{D}))^{\aleph_0}$. If $D = \emptyset$ then
+$X = \emptyset$ and the claim is trivial; assume $D \ne \emptyset$, and fix
+$x \in X$. If $x \in D$, the constant sequence $(x)$ converges to $x$. Assume
+instead that $x \notin D$. By Zorn's lemma, choose a maximal pairwise disjoint
+family $\mathcal{M}$ of nonempty open sets $U \subseteq X$ with
+$x \notin \cl{U}$. By $\mathrm{ccc}$, $\mathcal{M}$ is countable. Put $W =
+\bigcup \mathcal{M}$. We claim $W$ is dense in $X$: given any nonempty open
+set $O \subseteq X$, since $x \notin D$ and $D$ is dense, $O \setminus \{x\}$
+contains some point $z$; by regularity, pick a nonempty open neighbourhood
+$V \ni z$ with $\cl{V} \subseteq O \setminus \{x\}$. Then $x \notin \cl{V}$,
+so maximality of $\mathcal{M}$ forces $V$ (and hence $O$) to meet $W$. Since
+both $W$ and $D$ are dense and $W$ is open, $W \cap D$ is dense in $X$, so
+$x \in \cl{W \cap D}$.
+
+By radiality, there exists a nonempty well-ordered set $I$ and a transfinite
+sequence $(s_i)_{i \in I}$ in $W \cap D$ converging to $x$. In particular,
+$\mathcal{M}$ is nonempty and countable, so we may enumerate its members as
+$\{U_n : n \in \N\}$. For every $n \in \N$, since $x \notin \cl{U_n}$, the
+index set $\{i \in I : s_i \in U_n\}$ cannot be cofinal in $I$ (otherwise
+every neighbourhood of $x$ would meet $U_n$), so there exists $b_n \in I$ such
+that $s_i \notin U_n$ for all $i \ge b_n$. We deduce that $I$ admits a
+countable cofinal subset: if every countable subset of $I$ had a strict upper
+bound in $I$, then picking $m \in I$ with $b_n < m$ for all $n \in \N$ would
+force $s_m \notin \bigcup_{n \in \N} U_n = W$, a contradiction. Choosing a
+countable cofinal sequence $(u_k)_{k \in \N}$ in $I$ and replacing it by its
+cumulative maxima $v_0 = u_0$, $v_{k+1} = \max(v_k, u_{k+1})$ produces a
+monotone cofinal sequence $(v_k)_{k \in \N}$ in $I$, so $(s_{v_k})_{k \in \N}$
+is an ordinary sequence in $D$ converging to $x$. Because $X$ is Hausdorff,
+sequential limits are unique, giving an injection $X \hookrightarrow D^\N$ and
+hence $\card{X} \le (\max(\aleph_0, \card{D}))^{\aleph_0}$.
+
+Finally, assume $X$ is compact Hausdorff, radial, and $\mathrm{ccc}$. Every radial compact Hausdorff space is sequentially compact (if a sequence has no
+convergent subsequence, its range $R$ has a cluster point $x$ not appearing
+infinitely often, so $x \in \operatorname{cl}(R \setminus \{x\})$, and a
+well-ordered transfinite sequence in the countable set $R \setminus \{x\}$
+converging to $x$ must have countable cofinality by pigeonhole, yielding a
+convergent subsequence). Therefore \cref{thm:sapirovskii-seqc-ccc} produces
+a dense subset $D \subseteq X$ with $\card{D} \le \cont$, and the general
+bound above yields $\card{X} \le \cont^{\aleph_0} = \cont$.
+\end{proof}
+
+Another cardinality bound requires neither compactness nor $\mathrm{ccc}$ in
+full strength: radiality combines directly with separability via cofinality
+pigeonhole.
 
 \begin{proposition}[Radial separable cardinality bound]
 \label{prop:radial-sep-card}
@@ -265,6 +538,13 @@ contradiction. Hence $\kappa = \omega$, so every point of $X$ is the unique
 limit of a sequence in $D$, yielding $\card{X} \le \card{D}^{\aleph_0} \le
 \cont$.
 \end{proof}
+
+Three further cardinality bounds convert a weight bound $w(X) \le \cont$
+directly into the cardinality bound $\card{X} \le \cont$ without requiring
+$\mathrm{ccc}$ (and for sequential and scattered spaces, without even
+compactness): for Corson compacta via active coordinates, for Hausdorff
+sequential spaces via transfinite sequential closure, and for scattered spaces
+via Cantor--Bendixson ranks.
 
 \begin{proposition}[Corson weight--cardinality bound]
 \label{prop:corson-weight-card}
@@ -294,6 +574,92 @@ $\supp(e(x))$ is a countable subset of $\Gamma_0$. Since $\Gamma_0$ has at
 most $\cont^{\aleph_0} = \cont$ countable subsets and each countable set
 admits at most $\cont^{\aleph_0} = \cont$ real-valued functions, we conclude
 that $\card{X} \le \cont \cdot \cont = \cont$.
+\end{proof}
+
+\begin{proposition}[Sequential weight--cardinality bound]
+\label{prop:sequential-weight-card}
+Every Hausdorff sequential space $X$ of weight at most $\cont$ satisfies
+$\card{X} \le \cont$.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}t2\_\allowbreak{}sequential\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
+\end{proposition}
+
+\begin{proof}
+Fix a basis $\mathcal{B}$ for $X$ with $\card{\mathcal{B}} \le \cont$.
+Selecting one point from each nonempty basic open set $U \in \mathcal{B}$
+yields a dense subset $E_0 \subseteq X$ with $\card{E_0} \le \cont$. For any
+subset $S \subseteq X$, write $\mathrm{seq}(S) = S \cup \{x \in X : \exists
+(u_n) \in S^\N,\; u_n \to x\}$ for the one-step sequential closure of $S$.
+Because $X$ is Hausdorff, sequential limits are unique, so there is an
+injection from $\mathrm{seq}(S) \setminus S$ into $S^\N$; hence whenever
+$\card{S} \le \cont$, we have
+\[
+  \card{\mathrm{seq}(S)} \le \card{S} + \card{S}^{\aleph_0}
+  \le \cont + \cont^{\aleph_0} = \cont.
+\]
+
+Define sets $D_\alpha \subseteq X$ for $\alpha < \omega_1$ by transfinite
+recursion via
+\[
+  D_\alpha = \mathrm{seq}\Bigl(E_0 \cup \bigcup_{\beta < \alpha} D_\beta\Bigr).
+\]
+By transfinite induction on $\alpha < \omega_1$, since $\alpha$ is countable
+and $\card{D_\beta} \le \cont$ for all $\beta < \alpha$, the union
+$E_0 \cup \bigcup_{\beta < \alpha} D_\beta$ has cardinality at most
+$\cont + \aleph_0 \cdot \cont = \cont$, and therefore $\card{D_\alpha} \le
+\cont$. Put $S = \bigcup_{\alpha < \omega_1} D_\alpha$; then $\card{S} \le
+\aleph_1 \cdot \cont = \cont$.
+
+We verify that $S$ is sequentially closed. Let $(u_n)_{n \in \N}$ be a
+sequence in $S$ converging to $x \in X$. For each $n \in \N$ pick
+$\alpha_n < \omega_1$ with $u_n \in D_{\alpha_n}$. By uncountable cofinality
+of $\omega_1$, there exists $\gamma < \omega_1$ strictly above every
+$\alpha_n$; then every term $u_n$ lies in $\bigcup_{\beta < \gamma} D_\beta$,
+so $x \in D_\gamma \subseteq S$. Because $X$ is sequential, $S$ is closed in
+$X$. Finally, $E_0 \subseteq D_0 \subseteq S$; since $E_0$ is dense in $X$, we
+obtain $S = \cl{E_0} = X$, and therefore $\card{X} = \card{S} \le \cont$.
+\end{proof}
+
+\begin{proposition}[Scattered weight--cardinality bound]
+\label{prop:scattered-weight-card}
+Every scattered space $X$ satisfies $\card{X} \le w(X)$; in particular, every
+scattered space of weight at most $\cont$ satisfies $\card{X} \le \cont$.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}scattered\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
+\end{proposition}
+
+\begin{proof}
+Define the Cantor--Bendixson iterated derived sets $X^{(\alpha)}$
+transfinitely by $X^{(0)} = X$, $X^{(\alpha + 1)} = \{x \in X^{(\alpha)} :
+x \text{ is an accumulation point of } X^{(\alpha)}\}$, and $X^{(\lambda)} =
+\bigcap_{\alpha < \lambda} X^{(\alpha)}$ at limit ordinals $\lambda$. Clearly
+$X^{(\beta)} \subseteq X^{(\alpha)}$ whenever $\alpha \le \beta$. We first
+verify that $X^{(\beta_0)} = \emptyset$ for some ordinal $\beta_0$: if
+$X^{(\alpha)}$ were nonempty for every ordinal $\alpha < \card{X}^+$, then by
+scatteredness each $X^{(\alpha)}$ would contain an isolated point
+$p_\alpha \in X^{(\alpha)} \setminus X^{(\alpha+1)}$; for $\alpha < \beta <
+\card{X}^+$ we have $p_\beta \in X^{(\beta)} \subseteq X^{(\alpha+1)}$ whereas
+$p_\alpha \notin X^{(\alpha+1)}$, so $\alpha \mapsto p_\alpha$ would inject
+$\card{X}^+$ into $X$, a contradiction.
+
+Thus for every $x \in X$, the set $\{\gamma : x \notin X^{(\gamma+1)}\}$ is
+nonempty (it contains $\beta_0$), so it has a least ordinal $\operatorname{rk}(x)
+= \alpha$. By minimality of $\alpha$, $x \in X^{(\gamma+1)}$ for every
+$\gamma < \alpha$, which implies $x \in X^{(\alpha)}$ (trivially if $\alpha =
+0$ or $\alpha$ is a successor, and by monotonicity $X^{(\gamma+1)} \subseteq
+X^{(\gamma)}$ if $\alpha$ is a limit ordinal). Hence $x \in X^{(\alpha)}
+\setminus X^{(\alpha+1)}$, meaning that $x$ is isolated in $X^{(\alpha)}$.
+
+Fix any basis $\mathcal{B}$ for $X$ (in particular, one with
+$\card{\mathcal{B}} \le \cont$). For each $x \in X$, because $x$ is not an
+accumulation point of $X^{(\operatorname{rk}(x))}$, there is an open
+neighbourhood $V_x$ of $x$ with $V_x \cap X^{(\operatorname{rk}(x))} = \{x\}$.
+Choose a basic open set $B_x \in \mathcal{B}$ with $x \in B_x \subseteq V_x$.
+We claim that the map $\varphi : X \to \mathcal{B}$, $\varphi(x) = B_x$, is
+injective. Indeed, suppose $B_x = B_y$, and without loss of generality assume
+$\operatorname{rk}(x) \le \operatorname{rk}(y)$. Then $y \in
+X^{(\operatorname{rk}(y))} \subseteq X^{(\operatorname{rk}(x))}$ and
+$y \in B_y = B_x \subseteq V_x$, forcing $y \in V_x \cap
+X^{(\operatorname{rk}(x))} = \{x\}$ and hence $y = x$. Therefore $\card{X} \le
+\card{\mathcal{B}} \le \cont$.
 \end{proof}
 
 \section{Hereditary Paracompactness and Complete Normality}
@@ -515,9 +881,10 @@ open, this contradicts $G \cap H = \emptyset$.
 
 Linearly ordered compact Hausdorff spaces (compact LOTS) satisfy remarkably
 rigid structural laws. Every countable compact Hausdorff space is in fact a
-compact ordinal; inside all compact LOTS, first countability and hereditary
-paracompactness coincide; and every linearly orderable Corson compactum
-collapses to metrizability.
+compact ordinal, and more generally every zero-dimensional compact metrizable
+space is linearly orderable; inside all compact LOTS, first countability and
+hereditary paracompactness coincide; and every linearly orderable Corson
+compactum collapses to metrizability.
 
 \begin{theorem}[Mazurkiewicz--Sierpi\'nski theorem~\cite{engelking,encyclopedia-general-topology}]
 \label{thm:mazurkiewicz-sierpinski}
@@ -577,6 +944,90 @@ an order topology matching the topology of $X$, of order type
 $\bigl(\sum_{k=0}^\infty \tau(\beta_k, m_k)\bigr) + 1 =
 \omega^\alpha + 1 = \tau(\alpha, 1)$.
 \end{proof}
+
+Relaxing countability to zero-dimensionality inside compact metrizable spaces
+still guarantees linear orderability, via a direct Cantor-ternary embedding
+into the real line.
+
+\begin{theorem}[Zero-dimensional compact metrizable spaces are linearly orderable~\cite{engelking}]
+\label{thm:zd-met-lo}
+Every zero-dimensional compact metrizable space $X$ is linearly orderable.
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}metrizable\_\allowbreak{}zero\allowbreak{}Dimensional\_\allowbreak{}linearly\allowbreak{}Orderable}.)}
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:ambient-ch}(3), the compact metrizable space $X$ is second
+countable; fix a countable basis $\mathcal{B}$ for $X$. Because $X$ is
+zero-dimensional, the collection $\mathcal{C}$ of all clopen subsets of $X$ is
+also a basis for $X$. For each pair $(B_1, B_2) \in \mathcal{B} \times
+\mathcal{B}$, choose a clopen set $C(B_1, B_2) \in \mathcal{C}$ satisfying
+$B_1 \subseteq C(B_1, B_2)$ and $C(B_1, B_2) \cap B_2 = \emptyset$ whenever
+such a set exists, and put $C(B_1, B_2) = \emptyset$ otherwise. Because
+$\mathcal{B} \times \mathcal{B}$ is countable, we may enumerate the resulting
+family (padding with $\emptyset$ if needed) as a sequence $(U_n)_{n \in \N}$
+of clopen subsets of $X$.
+
+We claim that $(U_n)_{n \in \N}$ separates points of $X$. Given distinct
+points $x, y \in X$, zero-dimensionality provides a clopen set $C_0 \in
+\mathcal{C}$ with $x \in C_0$ and $y \notin C_0$. Because $C_0$ and
+$X \setminus C_0$ are open, there exist basic open sets $B_1, B_2 \in
+\mathcal{B}$ with $x \in B_1 \subseteq C_0$ and $y \in B_2 \subseteq
+X \setminus C_0$. Thus a clopen set separating $B_1$ from $B_2$ exists (namely
+$C_0$), so the chosen clopen set $U_n = C(B_1, B_2)$ contains $B_1$ (hence
+$x$) and is disjoint from $B_2$ (hence misses $y$).
+
+For each $n \in \N$, define $g_n : X \to \R$ by
+\[
+  g_n(x) =
+  \begin{cases}
+    2 \cdot 3^{-(n+1)} & \text{if } x \in U_n,\\
+    0 & \text{if } x \notin U_n,
+  \end{cases}
+\]
+and form the Cantor-ternary sum
+\[
+  f(x) = \sum_{n=0}^\infty g_n(x).
+\]
+Because $U_n$ is clopen, each $g_n$ is locally constant and hence continuous;
+since $\card{g_n(x)} \le 2 \cdot 3^{-(n+1)}$ uniformly on $X$ and
+$\sum_{n=0}^\infty 2 \cdot 3^{-(n+1)} = 1 < \infty$, the Weierstrass $M$-test
+shows that $f : X \to \R$ is continuous.
+
+We verify that $f$ is injective. Given distinct $x, y \in X$, let $m \in \N$
+be the least index at which $x$ and $y$ disagree on membership in $U_m$ (such
+an index exists because $(U_n)$ separates points). Without loss of generality,
+assume $x \in U_m$ and $y \notin U_m$. Then $g_k(x) = g_k(y)$ for all $k < m$,
+$g_m(x) = 2 \cdot 3^{-(m+1)}$, $g_m(y) = 0$, the tail $\sum_{k=m+1}^\infty
+g_k(x)$ is nonnegative, and the tail of $f(y)$ satisfies
+\[
+  \sum_{k=m+1}^\infty g_k(y)
+  \le \sum_{k=m+1}^\infty 2 \cdot 3^{-(k+1)}
+  = 3^{-(m+1)}
+  < 2 \cdot 3^{-(m+1)}.
+\]
+Hence $f(y) < f(x)$, proving injectivity of $f$.
+
+Finally, pull back the standard linear order of $\R$ along the injection $f$
+by declaring $x < y \iff f(x) < f(y)$, and let $\tau_{\mathrm{ord}}$ be the
+resulting order topology on $X$, alongside the original topology
+$\tau_{\mathrm{orig}}$. Because $f : (X, \tau_{\mathrm{orig}}) \to \R$ is
+continuous, every subbasic open ray of $\tau_{\mathrm{ord}}$,
+\[
+  \{x \in X : x < a\} = f^{-1}\bigl((-\infty, f(a))\bigr), \qquad
+  \{x \in X : x > a\} = f^{-1}\bigl((f(a), \infty)\bigr),
+\]
+is open in $\tau_{\mathrm{orig}}$. Thus the identity map
+$\mathrm{id}_X : (X, \tau_{\mathrm{orig}}) \to (X, \tau_{\mathrm{ord}})$ is a
+continuous bijection from a compact space onto a Hausdorff space (every order
+topology is Hausdorff), hence a homeomorphism by \cref{prop:ambient-ch}(2).
+Therefore $\tau_{\mathrm{orig}} = \tau_{\mathrm{ord}}$, so $X$ is linearly
+orderable.
+\end{proof}
+
+\Cref{thm:zd-met-lo} immediately eliminates the candidate
+$\mathrm{Met} \land \mathrm{ZD} \land \neg\mathrm{Sc} \land \neg\mathrm{LO}$
+and completes the classification of metrizable compacta at $8/8$ ($100\%$ in
+$\ZFC$; \cref{tab:ch-property-coverage}).
 
 \begin{theorem}[Compact LOTS equivalence of $\mathrm{C}_1$ and $\mathrm{hPar}$]
 \label{thm:compact-lots-c1-hpar}
@@ -947,7 +1398,7 @@ For the smaller class of Eberlein compacta, separability can be weakened all
 the way to $\mathrm{ccc}$: this is Rosenthal's 1974 theorem, which separates
 Eberlein compacta from Corson compacta at the independence level (under $\CH$,
 non-metrizable $\mathrm{ccc}$ Corson compacta exist, whereas under
-$\mathsf{MA}(\omega_1)$ every $\mathrm{ccc}$ Corson compactum is metrizable;
+$\mathsf{MA}(\aleph_1)$ every $\mathrm{ccc}$ Corson compactum is metrizable;
 unconditionally in $\ZFC$, Eberlein and Corson compacta are separated by
 Todor\v{c}evi\'c's non-$\mathrm{ccc}$ Corson compactum in \cref{ch:atlas}).
 

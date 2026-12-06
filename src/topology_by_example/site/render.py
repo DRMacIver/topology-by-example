@@ -176,7 +176,7 @@ _ALPHABETS = {
     "mathcal": {**{c: chr(0x1D49C + i) for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")},
                 "B": "ℬ", "E": "ℰ", "F": "ℱ", "H": "ℋ", "I": "ℐ", "L": "ℒ", "M": "ℳ", "R": "ℛ"},
 }
-_PASS_THROUGH = {"mathrm", "text", "mathit", "mathbf", "operatorname", "overline", "left", "right", "bigl",
+_PASS_THROUGH = {"mathrm", "mathsf", "text", "mathit", "mathbf", "operatorname", "overline", "left", "right", "bigl",
                  "bigr", "Bigl", "Bigr"}
 _SUB = dict(zip("0123456789+-=()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"))
 _SUP = dict(zip("0123456789+-=()n*", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ*"))

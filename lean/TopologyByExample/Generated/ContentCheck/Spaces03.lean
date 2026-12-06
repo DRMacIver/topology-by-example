@@ -20,6 +20,8 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.ComplementClosureIntervals
@@ -141,6 +143,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.SquareConeArcs
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -357,6 +360,35 @@ assert_standard_axioms TopologyByExample.Broom.slope_eq_of_isPreconnected
 -- Condition nonempty of closed-infinite-broom
 example : Nonempty TopologyByExample.ClosedInfiniteBroom :=
     inferInstance
+-- closed-long-ray-c-plus
+noncomputable example : TopologicalSpace TopologyByExample.ClosedLongRayCPlus.Space := inferInstance
+-- closed-long-ray-c-plus: compact = true
+example : CompactSpace TopologyByExample.ClosedLongRayCPlus.Space :=
+    TopologyByExample.ClosedLongRayCPlus.compactSpace
+-- closed-long-ray-c-plus: connected = true
+example : PreconnectedSpace TopologyByExample.ClosedLongRayCPlus.Space :=
+    TopologyByExample.ClosedLongRayCPlus.preconnectedSpace
+-- closed-long-ray-c-plus: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ClosedLongRayCPlus.Space) :=
+    TopologyByExample.ClosedLongRayCPlus.not_countablyTightSpace
+-- closed-long-ray-c-plus: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ClosedLongRayCPlus.Space :=
+    TopologyByExample.ClosedLongRayCPlus.hasNontrivialConvergentSequence
+-- closed-long-ray-c-plus: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.ClosedLongRayCPlus.Space, @OrderTopology TopologyByExample.ClosedLongRayCPlus.Space _ o.toPreorder :=
+    TopologyByExample.ClosedLongRayCPlus.linearlyOrderable
+-- closed-long-ray-c-plus: t2 = true
+example : T2Space TopologyByExample.ClosedLongRayCPlus.Space :=
+    TopologyByExample.ClosedLongRayCPlus.t2Space
+-- closed-long-ray-c-plus: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ClosedLongRayCPlus.Space) :=
+    TopologyByExample.ClosedLongRayCPlus.not_weightAtMostContinuum
+-- Condition nonempty of closed-long-ray-c-plus
+example : Nonempty TopologyByExample.ClosedLongRayCPlus.Space :=
+    TopologyByExample.ClosedLongRayCPlus.nonempty
+-- Condition nontrivial of closed-long-ray-c-plus
+example : Nontrivial TopologyByExample.ClosedLongRayCPlus.Space :=
+    TopologyByExample.ClosedLongRayCPlus.nontrivial
 -- cofinite-real-chain
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRealChain := inferInstance
 -- cofinite-real-chain: arc-connected = true
@@ -835,6 +867,41 @@ assert_standard_axioms TopologyByExample.OrdinalCardinalities.leftRay
 -- Condition nonempty of left-ray-omega-one
 example : Nonempty TopologyByExample.LeftRay :=
     ⟨(⊥ : TopologyByExample.LeftRay)⟩
+-- lexicographic-cube-kappa
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicCubeKappa.Space := inferInstance
+-- lexicographic-cube-kappa: cardinality-at-most-c = false
+example : ¬(Cardinal.mk TopologyByExample.LexicographicCubeKappa.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.LexicographicCubeKappa.not_cardinalityAtMostContinuum
+-- lexicographic-cube-kappa: compact = true
+example : CompactSpace TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.compactSpace
+-- lexicographic-cube-kappa: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.LexicographicCubeKappa.Space) :=
+    TopologyByExample.LexicographicCubeKappa.not_preconnectedSpace
+-- lexicographic-cube-kappa: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.hasNontrivialConvergentSequence
+-- lexicographic-cube-kappa: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.LexicographicCubeKappa.Space, @OrderTopology TopologyByExample.LexicographicCubeKappa.Space _ o.toPreorder :=
+    TopologyByExample.LexicographicCubeKappa.linearlyOrderable
+-- lexicographic-cube-kappa: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.LexicographicCubeKappa.Space) :=
+    TopologyByExample.LexicographicCubeKappa.not_scatteredSpace
+-- lexicographic-cube-kappa: t2 = true
+example : T2Space TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.t2Space
+-- lexicographic-cube-kappa: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.weightAtMostContinuum
+-- lexicographic-cube-kappa: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.zeroDimensionalSpace
+-- Condition nonempty of lexicographic-cube-kappa
+example : Nonempty TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.nonempty
+-- Condition nontrivial of lexicographic-cube-kappa
+example : Nontrivial TopologyByExample.LexicographicCubeKappa.Space :=
+    TopologyByExample.LexicographicCubeKappa.nontrivial
 -- lexicographic-dowker-cone
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicDowkerCone := inferInstance
 -- Case 1 of lexicographic-dowker-cone/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
@@ -1290,6 +1357,56 @@ example : Nonempty TopologyByExample.TychonoffCorkscrewBernsteinSpace :=
 -- Condition nontrivial of tychonoff-corkscrew-bernstein-space
 example : Nontrivial TopologyByExample.TychonoffCorkscrewBernsteinSpace :=
     inferInstance
+-- tychonoff-cube-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.TychonoffCubeOmegaOne.Space := inferInstance
+-- Case 1 of tychonoff-cube-omega-one/cardinality-at-most-c: continuum-power-aleph-one → cardinality-at-most-c = true
+example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.TychonoffCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one
+-- Case 2 of tychonoff-cube-omega-one/cardinality-at-most-c: ~continuum-power-aleph-one → cardinality-at-most-c = false
+example : (¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum)) :=
+    TopologyByExample.TychonoffCubeOmegaOne.not_cardinalityAtMostContinuum_of_two_pow_aleph_one_ne
+-- tychonoff-cube-omega-one: compact = true
+example : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.compactSpace
+-- tychonoff-cube-omega-one: connected = true
+example : PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.preconnectedSpace
+-- Case 1 of tychonoff-cube-omega-one/contains-beta-nat: ch → contains-beta-nat = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) :=
+    TopologyByExample.TychonoffCubeOmegaOne.containsBetaNat_of_ch
+-- Case 2 of tychonoff-cube-omega-one/contains-beta-nat: ~ch → contains-beta-nat = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space)) :=
+    TopologyByExample.TychonoffCubeOmegaOne.not_containsBetaNat_of_ne_ch
+-- tychonoff-cube-omega-one: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.dyadicSpace
+-- tychonoff-cube-omega-one: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.hasNontrivialConvergentSequence
+-- tychonoff-cube-omega-one: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) :=
+    TopologyByExample.TychonoffCubeOmegaOne.not_metrizableSpace
+-- tychonoff-cube-omega-one: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.separableSpace
+-- Case 1 of tychonoff-cube-omega-one/sequentially-compact: ~splitting-number-aleph-one → sequentially-compact = true
+example : (¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) → (SeqCompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) :=
+    TopologyByExample.TychonoffCubeOmegaOne.seqCompactSpace_of_splittingNumber_ne_aleph_one
+-- Case 2 of tychonoff-cube-omega-one/sequentially-compact: splitting-number-aleph-one → sequentially-compact = false
+example : (TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) → (¬(SeqCompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space)) :=
+    TopologyByExample.TychonoffCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one
+-- tychonoff-cube-omega-one: t2 = true
+example : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.t2Space
+-- tychonoff-cube-omega-one: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.weightAtMostContinuum
+-- Condition nonempty of tychonoff-cube-omega-one
+example : Nonempty TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.nonempty
+-- Condition nontrivial of tychonoff-cube-omega-one
+example : Nontrivial TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.TychonoffCubeOmegaOne.nontrivial
 -- ultrafilter-attachment-punctured-fan-point
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPoint := inferInstance
 -- ultrafilter-attachment-punctured-fan-point: biconnected = true

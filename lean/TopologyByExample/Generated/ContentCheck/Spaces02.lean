@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
@@ -1544,6 +1545,35 @@ example : Nonempty TopologyByExample.SolomonScattered :=
 -- Condition nontrivial of solomon-scattered
 example : Nontrivial TopologyByExample.SolomonScattered :=
     inferInstance
+-- stone-cech-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.StoneCechOmegaOne.Space := inferInstance
+-- stone-cech-omega-one: compact = true
+example : CompactSpace TopologyByExample.StoneCechOmegaOne.Space :=
+    TopologyByExample.StoneCechOmegaOne.compactSpace
+-- stone-cech-omega-one: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.StoneCechOmegaOne.Space :=
+    TopologyByExample.StoneCechOmegaOne.containsBetaNat
+-- stone-cech-omega-one: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.StoneCechOmegaOne.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.StoneCechOmegaOne.not_countableChainCondition
+-- stone-cech-omega-one: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.StoneCechOmegaOne.Space :=
+    TopologyByExample.StoneCechOmegaOne.extremallyDisconnected
+-- stone-cech-omega-one: t2 = true
+example : T2Space TopologyByExample.StoneCechOmegaOne.Space :=
+    TopologyByExample.StoneCechOmegaOne.t2Space
+-- Case 1 of stone-cech-omega-one/weight-at-most-c: continuum-power-aleph-one → weight-at-most-c = true
+example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (TopologyByExample.WeightAtMostContinuum TopologyByExample.StoneCechOmegaOne.Space) :=
+    TopologyByExample.StoneCechOmegaOne.weightAtMostContinuum_of_two_pow_aleph_one
+-- Case 2 of stone-cech-omega-one/weight-at-most-c: ~continuum-power-aleph-one → weight-at-most-c = false
+example : (¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) → (¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.StoneCechOmegaOne.Space)) :=
+    TopologyByExample.StoneCechOmegaOne.not_weightAtMostContinuum_of_two_pow_aleph_one_ne
+-- Condition nonempty of stone-cech-omega-one
+example : Nonempty TopologyByExample.StoneCechOmegaOne.Space :=
+    TopologyByExample.StoneCechOmegaOne.nonempty
+-- Condition nontrivial of stone-cech-omega-one
+example : Nontrivial TopologyByExample.StoneCechOmegaOne.Space :=
+    TopologyByExample.StoneCechOmegaOne.nontrivial
 -- strong-parallel-line
 noncomputable example : TopologicalSpace TopologyByExample.StrongParallelLine := inferInstance
 -- strong-parallel-line: baire = true
