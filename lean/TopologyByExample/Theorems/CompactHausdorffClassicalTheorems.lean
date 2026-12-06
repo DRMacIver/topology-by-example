@@ -845,7 +845,7 @@ private theorem antitone_iteratedDerivedSet_univ :
 
 /-- If `K` is closed in compact Hausdorff `X` and avoids `iteratedDerivedSet univ (β + 1)`, then
 `K ∩ iteratedDerivedSet univ β` is finite. -/
-private theorem finite_inter_iteratedDerivedSet [CompactSpace X] [T2Space X]
+private theorem finite_inter_iteratedDerivedSet [CompactSpace X]
     {K : Set X} (hK : IsClosed K) {β : Ordinal.{u}}
     (hdisj : K ∩ iteratedDerivedSet (Set.univ : Set X) (β + 1) = ∅) :
     (K ∩ iteratedDerivedSet (Set.univ : Set X) β).Finite := by
@@ -881,7 +881,7 @@ private theorem finite_inter_iteratedDerivedSet [CompactSpace X] [T2Space X]
 /-- If `K` is a nonempty closed subset of compact Hausdorff `X` avoiding
 `iteratedDerivedSet univ β`, then `K` already avoids `iteratedDerivedSet univ (γ + 1)` for some
 `γ < β`. -/
-private theorem exists_lt_inter_succ_eq_empty [CompactSpace X] [T2Space X]
+private theorem exists_lt_inter_succ_eq_empty [CompactSpace X]
     {K : Set X} (hK : IsClosed K) (hKne : K.Nonempty) {β : Ordinal.{u}}
     (hdisj : K ∩ iteratedDerivedSet (Set.univ : Set X) β = ∅) :
     ∃ γ < β, K ∩ iteratedDerivedSet (Set.univ : Set X) (γ + 1) = ∅ := by

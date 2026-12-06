@@ -1264,7 +1264,7 @@ private def coneEmbed {Γ : Type u} (e : X → (Γ → ℝ)) : UniformCone X →
   | some p, none => p.2.val
   | some p, some γ => p.2.val * squashReal (e p.1 γ)
 
-private theorem isEmbedding_coneEmbed [CompactSpace X] [T2Space X] {Γ : Type u}
+private theorem isEmbedding_coneEmbed [CompactSpace X] {Γ : Type u}
     {e : X → (Γ → ℝ)} (he : IsEmbedding e) : IsEmbedding (coneEmbed e) := by
   have : CompactSpace (UniformCone X) := UniformCone.compactSpace_iff.2 inferInstance
   have hE_cont : Continuous (coneEmbed e) := by

@@ -977,7 +977,7 @@ theorem lexicographicHilbertCube_not_corsonCompact :
 
 /-- One step of the Corson-compact closure construction: enlarging a countable set `D₀` to a
 countable set `D₁` whose image is dense in the projection onto the countable support of `D₀`. -/
-private theorem exists_countable_corson_step {X Γ : Type u} [TopologicalSpace X]
+private theorem exists_countable_corson_step {X Γ : Type u}
     (e : X → (Γ → ℝ)) (hsupp : ∀ x : X, {γ : Γ | e x γ ≠ 0}.Countable)
     (D₀ : Set X) (hD₀ : D₀.Countable) :
     ∃ D₁ : Set X, D₀ ⊆ D₁ ∧ D₁.Countable ∧
