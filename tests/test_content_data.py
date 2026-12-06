@@ -492,8 +492,10 @@ def test_generated_slice_check_up_to_date(slice_files):
         assert path.read_text(encoding="utf-8") == text, (
             f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
         )
-    actual_cond_paths = set(SLICE_GENERATED.parent.glob("SliceCheckConditional*.lean")) | set(
-        SLICE_GENERATED.parent.glob("SliceCheckSparse*.lean")
+    actual_cond_paths = (
+        set(SLICE_GENERATED.parent.glob("SliceCheckConditional*.lean"))
+        | set(SLICE_GENERATED.parent.glob("SliceCheckSparse*.lean"))
+        | set(SLICE_GENERATED.parent.glob("SliceCheckDense*.lean"))
     )
     assert actual_cond_paths == expected_cond_paths, (
         f"stale conditional slice check files; run `uv run {GENERATOR}`"
@@ -503,10 +505,11 @@ def test_generated_slice_check_up_to_date(slice_files):
 def test_s1_is_formalised(slice_files):
     """S1 has a Lean module, so the slice check covers its data and all 64 rows."""
     assert slice_module_path("s1").is_file()
-    text, _ = slice_files
+    text, extra = slice_files
+    s1_text = extra.get("TopologyByExample.Generated.SliceCheckDenseS1", text)
     assert ("example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by\n"
-            "  decide +kernel") in text
-    s1 = text.split("section S1", 1)[1].split("end S1", 1)[0]
+            "  decide +kernel") in s1_text
+    s1 = s1_text.split("section S1", 1)[1].split("end S1", 1)[0]
     assert s1.count("-- 0") >= 1 and s1.count(": refuted by ") == 44 and s1.count(": witness") == 20
 
 
@@ -522,8 +525,9 @@ def test_second_study(content, slice_files):
     kinds = [r.kind for r in rep.results.values()]
     assert len(kinds) == 128 and kinds.count("witness") == 22 and kinds.count("refuted") == 106
     assert len(slice_theorems(content, s)) == 7 and len(s.base_spaces) == 8
-    text, _ = slice_files
-    s2 = text.split("section S2", 1)[1].split("end S2", 1)[0]
+    text, extra = slice_files
+    s2_text = extra.get("TopologyByExample.Generated.SliceCheckDenseS2", text)
+    s2 = s2_text.split("section S2", 1)[1].split("end S2", 1)[0]
     assert s2.count(": refuted by ") == 106 and s2.count(": witness") == 22
 
 

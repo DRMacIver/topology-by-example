@@ -2236,13 +2236,15 @@ class Site:
             certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
             shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
             if shard_files:
+                from ..sparse_studies import partition_witness_shards
                 certificates[base + 'AllWitnessRows.lean'] = {
                     d['row'], d['realised'], d['witness_rows']}
                 shard_count = len(shard_files)
                 for sf in shard_files:
                     certificates[base + sf] = set()
+                pattern_to_shard = partition_witness_shards(m['witnesses'], shard_count)
                 for w in m['witnesses']:
-                    shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % shard_count
+                    shard_idx = pattern_to_shard[w['pattern']]
                     certificates[base + f'WitnessShard{shard_idx:02d}.lean'].add(
                         f"{prefix}.Witnesses.realises{w['proof_index']}")
             else:

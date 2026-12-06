@@ -144,6 +144,11 @@ def render(content, manifest, *, current_imports=None):
     def encoded(pattern):
         return f"(fun i : Fin {n} ↦ ({_word(pattern)} : Nat).testBit i.val)"
 
+    shard_imports = [
+        f"import {prefix}.{Path(name).stem}"
+        for name in sorted(manifest.get("source_sha256", ()))
+        if name.startswith("WitnessShard")
+    ]
     lines = [
         "/-",
         "Copyright (c) 2026 David R. MacIver. All rights reserved.",
@@ -155,6 +160,7 @@ def render(content, manifest, *, current_imports=None):
         "import TopologyByExample.Crosswalk.AssertDecl",
         "import TopologyByExample.Slices.SparseDecision",
         f"import {prefix}.StudyClassification",
+        *shard_imports,
         *("import " + name for name in imports),
         "",
         "/-!",

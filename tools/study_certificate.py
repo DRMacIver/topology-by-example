@@ -48,7 +48,7 @@ _FRAMEWORK = "TopologyByExample.Slices.Sparse"
 _TOPOLOGY_IMPORTS = ("TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl")
 
 
-def _render_body(d, *, topology_body=None):
+def _render_body(d, *, topology_body=None, expose_interface=False):
     """Generate the non-import source directly, without parsing generated Lean."""
     n = len(d["variables"])
     m = len(d["patterns"])
@@ -87,6 +87,8 @@ set_option maxRecDepth 20000
 set_option maxErrors 1
 namespace SparseStudyCertificate
 """
+    if expose_interface:
+        s += "@[expose] section\n"
     s += (
         "/-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/\n"
         f"def rowValue ({'i' if m > 1 else '_i'} : Fin {m}) : Nat := "
@@ -101,6 +103,8 @@ namespace SparseStudyCertificate
         + balanced(list(map(fin, d["coordinates"])), "i.val")
         + "\n"
     )
+    if expose_interface:
+        s += "end\n"
     s += (
         "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
         f"noncomputable def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
@@ -155,7 +159,7 @@ namespace SparseStudyCertificate
     if topology_body is not None:
         s += topology_body + "assert_standard_axioms topology_coverage\n"
     s += "end SparseStudyCertificate\n"
-    return scoped_heartbeats(s)
+    return scoped_heartbeats(s, skip_private_terms=True)
 
 
 def render(d, *, imports=None):
@@ -296,7 +300,7 @@ def _satisfies_term(clause, proof):
     return f"{lit('cons', clause[0])} (Or.imp_right ({rest}) ({proof}))"
 
 
-def render_topology(c, d):
+def render_topology(c, d, *, expose_interface=False):
     """Connect canonical implication proofs to the encoded Boolean clauses."""
     ts = [
         t
@@ -316,6 +320,8 @@ def render_topology(c, d):
 
     s = "universe u\nopen Set Filter Topology Cardinal\n"
     s += "".join(f"-- Coordinate {i}: {v}\n" for i, v in enumerate(d["variables"]))
+    if expose_interface:
+        s += "@[expose] section\n"
     s += (
         "/-- The topological proposition represented by each coordinate of the full Boolean theory. -/\n"
         f"def proposition (X : Type u) [TopologicalSpace X] ({'i' if len(d['variables']) > 1 else '_i'} : Fin {len(d['variables'])}) : Prop := "
@@ -324,6 +330,8 @@ def render_topology(c, d):
     )
     s += "/-- The truth values of the full Boolean theory on a topological space. -/\n"
     s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
+    if expose_interface:
+        s += "end\n"
     ambient = list(d.get("ambient", ()))
     amb_binders = "".join(f" (h_amb_{k} : {_expr(c, ap, 'X')})" for k, ap in enumerate(ambient))
     amb_args = "".join(f" h_amb_{k}" for k in range(len(ambient)))
@@ -485,10 +493,11 @@ def render_topology(c, d):
     return s
 
 
-def render_complete_parts(content, data, *, topology=False, minimal_imports=False, module_visibility=False):
+def render_complete_parts(content, data, *, topology=False, minimal_imports=False,
+                          module_visibility=False, expose_interface=False):
     """Return structured source before imports are joined to generated declarations."""
-    topo_body = render_topology(content, data) if topology else None
-    body = _render_body(data, topology_body=topo_body)
+    topo_body = render_topology(content, data, expose_interface=expose_interface) if topology else None
+    body = _render_body(data, topology_body=topo_body, expose_interface=expose_interface)
     if topology:
         hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()
         modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK]

@@ -8,22 +8,22 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.CompactHausdorff.WitnessCore
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard00
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard01
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard02
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard03
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard04
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard05
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard06
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard07
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard08
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard09
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard10
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard11
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard12
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard13
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard14
-public import TopologyByExample.Slices.CompactHausdorff.WitnessShard15
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard00
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard01
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard02
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard03
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard04
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard05
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard06
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard07
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard08
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard09
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard10
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard11
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard12
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard13
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard14
+import TopologyByExample.Slices.CompactHausdorff.WitnessShard15
 /-!
 Generated proofs of the signed study properties for explicit witness spaces.
 

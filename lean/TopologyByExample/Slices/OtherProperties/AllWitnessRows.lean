@@ -8,22 +8,22 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.OtherProperties.WitnessCore
-public import TopologyByExample.Slices.OtherProperties.WitnessShard00
-public import TopologyByExample.Slices.OtherProperties.WitnessShard01
-public import TopologyByExample.Slices.OtherProperties.WitnessShard02
-public import TopologyByExample.Slices.OtherProperties.WitnessShard03
-public import TopologyByExample.Slices.OtherProperties.WitnessShard04
-public import TopologyByExample.Slices.OtherProperties.WitnessShard05
-public import TopologyByExample.Slices.OtherProperties.WitnessShard06
-public import TopologyByExample.Slices.OtherProperties.WitnessShard07
-public import TopologyByExample.Slices.OtherProperties.WitnessShard08
-public import TopologyByExample.Slices.OtherProperties.WitnessShard09
-public import TopologyByExample.Slices.OtherProperties.WitnessShard10
-public import TopologyByExample.Slices.OtherProperties.WitnessShard11
-public import TopologyByExample.Slices.OtherProperties.WitnessShard12
-public import TopologyByExample.Slices.OtherProperties.WitnessShard13
-public import TopologyByExample.Slices.OtherProperties.WitnessShard14
-public import TopologyByExample.Slices.OtherProperties.WitnessShard15
+import TopologyByExample.Slices.OtherProperties.WitnessShard00
+import TopologyByExample.Slices.OtherProperties.WitnessShard01
+import TopologyByExample.Slices.OtherProperties.WitnessShard02
+import TopologyByExample.Slices.OtherProperties.WitnessShard03
+import TopologyByExample.Slices.OtherProperties.WitnessShard04
+import TopologyByExample.Slices.OtherProperties.WitnessShard05
+import TopologyByExample.Slices.OtherProperties.WitnessShard06
+import TopologyByExample.Slices.OtherProperties.WitnessShard07
+import TopologyByExample.Slices.OtherProperties.WitnessShard08
+import TopologyByExample.Slices.OtherProperties.WitnessShard09
+import TopologyByExample.Slices.OtherProperties.WitnessShard10
+import TopologyByExample.Slices.OtherProperties.WitnessShard11
+import TopologyByExample.Slices.OtherProperties.WitnessShard12
+import TopologyByExample.Slices.OtherProperties.WitnessShard13
+import TopologyByExample.Slices.OtherProperties.WitnessShard14
+import TopologyByExample.Slices.OtherProperties.WitnessShard15
 /-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
