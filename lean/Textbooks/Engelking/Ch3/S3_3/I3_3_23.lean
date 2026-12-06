@@ -21,7 +21,7 @@ private theorem isOpen_of_isKSpace_of_compact {X : Type u} [TopologicalSpace X] 
   have hC : IsOpen (Subtype.val ⁻¹' (g ⁻¹' A) : Set ↥(closure U)) := by
     have hL := hA (g '' closure U) (hCc.image hgc)
     have hφ : Continuous (fun c : ↥(closure U) => (⟨g c, mem_image_of_mem g c.2⟩ : ↥(g '' closure U))) :=
-      (hgc.comp continuous_subtype_val).subtype_mk _
+      (hgc.comp continuous_subtypeVal).subtype_mk _
     exact hL.preimage hφ
   obtain ⟨t, ht, htV⟩ := isOpen_induced_iff.1 hC
   have h1 : ∀ w (hw : w ∈ closure U), w ∈ t ↔ w ∈ g ⁻¹' A :=
@@ -89,7 +89,7 @@ theorem isKSpace_of_quotient_image_of_isKSpace {X : Type u} [TopologicalSpace X]
     have hLX : ∀ L : Set X, IsCompact L → IsOpen (Subtype.val ⁻¹' (f ⁻¹' U) : Set ↥L) := by
       intro L hL
       have hφ : Continuous (fun x : ↥L => (⟨f x, mem_image_of_mem f x.2⟩ : ↥(f '' L))) :=
-        (hfc.comp continuous_subtype_val).subtype_mk _
+        (hfc.comp continuous_subtypeVal).subtype_mk _
       exact (hcomp (f '' L) (hL.image hfc)).preimage hφ
     exact hfq.isCoinducing.isOpen_preimage.1 (isOpen_of_isKSpace_of_compact hX (f ⁻¹' U) hLX)
   refine ⟨inferInstance, Xtilde Y, inferInstance, Xtilde.fold Y,

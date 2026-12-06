@@ -296,7 +296,7 @@ theorem exists_open_mappings_diagonal_corestriction_not_isOpenMapping :
     · exact htent
     · exact hzig
   have hU : IsOpen {t : unitInterval | (t : ℝ) < 1 / 2} :=
-    isOpen_lt continuous_subtype_val continuous_const
+    isOpen_lt continuous_subtypeVal continuous_const
   have hS : IsOpen (h ⁻¹' (h '' {t : unitInterval | (t : ℝ) < 1 / 2})) :=
     (hopen.2 _ hU).preimage hopen.1
   have hmem : p56 ∈ h ⁻¹' (h '' {t : unitInterval | (t : ℝ) < 1 / 2}) := by

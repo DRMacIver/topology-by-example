@@ -123,7 +123,7 @@ theorem unitSphere_zero_exists_nbhd_frontier_empty (x : ↥(unitSphere 0)) (V : 
   set g : ↥(unitSphere 0) → ℝ := fun y => y.1 0 * x.1 0 with hg
   have hgc : Continuous g := by
     rw [hg]
-    exact ((continuous_apply 0).comp continuous_subtype_val).mul continuous_const
+    exact ((continuous_apply 0).comp continuous_subtypeVal).mul continuous_const
   have hset : ({x} : Set ↥(unitSphere 0)) = g ⁻¹' Set.Ioi 0 := by
     ext y
     simp only [Set.mem_singleton_iff, Set.mem_preimage, Set.mem_Ioi, hg]
@@ -352,11 +352,11 @@ private theorem euclidean_claim_19b : Cited.euclidean_nbhd_frontier_sphere := by
       (fun i => (p.1 i - x i) / r : Fin (n + 1) → ℝ) := by
     refine continuous_pi fun i => ?_
     have hpi : Continuous fun p : ↥{z : Fin (n + 1) → ℝ | -g z = -r ^ 2} => p.1 i :=
-      (continuous_apply i).comp continuous_subtype_val
+      (continuous_apply i).comp continuous_subtypeVal
     exact (hpi.sub continuous_const).div_const r
   have hc2 : Continuous fun v : ↥(unitSphere n) => (fun i => x i + r * v.1 i : Fin (n + 1) → ℝ) := by
     refine continuous_pi fun i => ?_
-    exact continuous_const.add (continuous_const.mul ((continuous_apply i).comp continuous_subtype_val))
+    exact continuous_const.add (continuous_const.mul ((continuous_apply i).comp continuous_subtypeVal))
   exact homeomorphic_iff_nonempty.2 ⟨{
     toFun := fun p => ⟨fun i => (p.1 i - x i) / r, memTo p⟩
     invFun := fun v => ⟨fun i => x i + r * v.1 i, memInv v⟩
@@ -537,7 +537,7 @@ private theorem frontier_homeo19b {n : ℕ} (c : ℝ) (hc1 : -1 < c) (hc2 : c < 
     refine Continuous.finCons continuous_const ?_
     exact continuous_pi fun i => continuous_const.mul (continuous_apply i)
   have hCvS : Continuous fun v : ↥(unitSphere n) => Cv v.1 :=
-    hCv.comp continuous_subtype_val
+    hCv.comp continuous_subtypeVal
   have hC0 : ∀ p : ↥{y : ↥(unitSphere (n + 1)) | hh19b nvec y.1 0 = c},
       Cv (fun i : Fin (n + 1) => hh19b nvec p.1.1 i.succ / s) = hh19b nvec p.1.1 := by
     intro p
@@ -551,7 +551,7 @@ private theorem frontier_homeo19b {n : ℕ} (c : ℝ) (hc1 : -1 < c) (hc2 : c < 
       (fun i : Fin (n + 1) => hh19b nvec p.1.1 i.succ / s) := by
     refine continuous_pi fun i => ?_
     have h1 : Continuous fun p : ↥{y : ↥(unitSphere (n + 1)) | hh19b nvec y.1 0 = c} =>
-        hh19b nvec p.1.1 := (continuous_hh19b nvec).comp (continuous_subtype_val.comp continuous_subtype_val)
+        hh19b nvec p.1.1 := (continuous_hh19b nvec).comp (continuous_subtypeVal.comp continuous_subtypeVal)
     exact ((continuous_apply i.succ).comp h1).div_const s
   exact homeomorphic_iff_nonempty.2 ⟨{
     toFun := fun p => ⟨fun i => hh19b nvec p.1.1 i.succ / s, memTo p⟩
@@ -694,7 +694,7 @@ private theorem unitSphere_claim_19b : Cited.unitSphere_nbhd_frontier_sphere := 
   have hc2 : c < 1 := by nlinarith
   have hx1 : dot19b x.1 x.1 = 1 := dot19b_of_mem x.2
   have hcont : Continuous fun y : ↥(unitSphere (n + 1)) => hh19b (nv19b x.1) y.1 0 :=
-    (continuous_apply 0).comp ((continuous_hh19b _).comp continuous_subtype_val)
+    (continuous_apply 0).comp ((continuous_hh19b _).comp continuous_subtypeVal)
   refine ⟨{y : ↥(unitSphere (n + 1)) | c < hh19b (nv19b x.1) y.1 0}, ⟨?_, ?_⟩, ?_, ?_⟩
   · exact isOpen_lt continuous_const hcont
   · show c < hh19b (nv19b x.1) x.1 0

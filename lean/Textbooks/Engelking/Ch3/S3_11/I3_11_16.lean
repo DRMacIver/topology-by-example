@@ -12,7 +12,7 @@ private theorem i31116_exists_continuous_real {X : Type u} [TopologicalSpace X]
     (hX : IsTychonoff X) {F : Set X} (hF : IsClosed F) {x : X} (hxF : x ∉ F) :
     ∃ g : X → ℝ, Continuous g ∧ g x = 0 ∧ ∀ y ∈ F, g y = 1 := by
   obtain ⟨φ, hφ, h0, h1⟩ := hX.2 x F hF hxF
-  refine ⟨fun z => (φ z : ℝ), continuous_subtype_val.comp hφ, ?_, fun y hy => ?_⟩
+  refine ⟨fun z => (φ z : ℝ), continuous_subtypeVal.comp hφ, ?_, fun y hy => ?_⟩
   · simp [h0]
   · simp [h1 y hy]
 
@@ -98,7 +98,7 @@ theorem nonempty_hewittRealcompactification {X : Type u} [TopologicalSpace X] (h
       ∃ G : ↥(closure (Set.range f)) → ℝ, Continuous G ∧ G ∘ c = g := by
     intro g hg
     obtain ⟨s, hs⟩ := hC g hg
-    exact ⟨fun y => y.1 s, (continuous_apply s).comp continuous_subtype_val, funext fun x => hs x⟩
+    exact ⟨fun y => y.1 s, (continuous_apply s).comp continuous_subtypeVal, funext fun x => hs x⟩
   exact ⟨{
     Y := ↥(closure (Set.range f))
     realcompact := hrc

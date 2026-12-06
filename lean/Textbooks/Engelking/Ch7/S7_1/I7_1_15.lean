@@ -31,7 +31,7 @@ private theorem closedEmb_codRestrict {Y X : Type u} [TopologicalSpace Y]
       · rintro ⟨z, hz⟩
         exact ⟨z, Subtype.ext hz⟩
     rw [hrange]
-    exact hf.isClosed_range.preimage continuous_subtype_val
+    exact hf.isClosed_range.preimage continuous_subtypeVal
 
 /-- Helper: the level form of closed embedding monotonicity of `IndLargeLEShift`, proved by induction
 on the level `k`. -/

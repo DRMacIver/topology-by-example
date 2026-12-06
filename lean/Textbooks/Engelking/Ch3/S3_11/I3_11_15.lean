@@ -29,7 +29,7 @@ theorem continuous_extension_closedSubspace_realPower_of_dense {X : Type u} [Top
   intro m B hB f hf
   -- Extend `f` into the whole power first; the extension takes values in `B` on the dense set `A`,
   -- and `B` is closed, so the extension takes values in `B` everywhere.
-  have hf' : Continuous (fun a => ((f a : B) : RealPower m)) := continuous_subtype_val.comp hf
+  have hf' : Continuous (fun a => ((f a : B) : RealPower m)) := continuous_subtypeVal.comp hf
   obtain ⟨F, hF, hFa⟩ :=
     continuous_extension_realPower_of_real_extension A hA m (fun a => ((f a : B) : RealPower m)) hf'
   have hsub : A ⊆ F ⁻¹' B := by

@@ -64,7 +64,7 @@ private theorem tietze_bounded_aux {X : Type u} [TopologicalSpace X] (hX : IsNor
         ∀ m : M, |f m - (S m + g m)| ≤ (2 / 3 : ℝ) ^ (n + 1) := by
     intro n S hS hD
     obtain ⟨g, hg, hgb, hgm⟩ := tietze_step_aux hX hM (c := (2 / 3 : ℝ) ^ n) (by positivity)
-      (fun m => f m - S m) (hf.sub (hS.comp continuous_subtype_val)) hD
+      (fun m => f m - S m) (hf.sub (hS.comp continuous_subtypeVal)) hD
     refine ⟨g, hg, fun x => ?_, fun m => ?_⟩
     · linarith [hgb x]
     · have e : 2 * (2 / 3 : ℝ) ^ n / 3 = (2 / 3 : ℝ) ^ (n + 1) := by
@@ -167,7 +167,7 @@ theorem isContinuouslyExtendable_unitInterval_of_isClosed
     IsContinuouslyExtendable M f := by
   -- Rescale the values of `f` from `[0, 1]` to `[-1, 1]`.
   have hcont : Continuous (fun m : M => 2 * ((f m : unitInterval) : ℝ) - 1) :=
-    (continuous_const.mul (continuous_subtype_val.comp hf)).sub continuous_const
+    (continuous_const.mul (continuous_subtypeVal.comp hf)).sub continuous_const
   obtain ⟨F, hFc, hFb, hFm⟩ := tietze_bounded_aux hX hM
     (fun m : M => 2 * ((f m : unitInterval) : ℝ) - 1) hcont (fun m => by
       have h := Set.mem_Icc.1 (f m).2

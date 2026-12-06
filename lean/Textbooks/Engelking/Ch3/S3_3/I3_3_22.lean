@@ -39,7 +39,7 @@ private def restrictImage {W : Type*} {Y : Type*} (g : W → Y) (K : Set W) : K 
 private theorem continuous_restrictImage {W : Type*} {Y : Type*} [TopologicalSpace W]
     [TopologicalSpace Y] {g : W → Y} (hg : Continuous g) (K : Set W) :
     Continuous (restrictImage g K) :=
-  (hg.comp continuous_subtype_val).subtype_mk _
+  (hg.comp continuous_subtypeVal).subtype_mk _
 
 /-- Helper: a k-space (Hausdorff quotient of a locally compact space) is compactly coherent,
 i.e. a set is closed as soon as its trace on every compact set is closed. -/
@@ -89,7 +89,7 @@ theorem isClosedMapping_iff_restrictPreimage_isClosedMapping
     refine ⟨hf, fun A hA => ?_⟩
     refine (CompactlyCoherentSpace.isClosed_iff (f '' A)).2 fun K hK => ?_
     have key := (h K (isCompactSpace_of_isCompact hK)).2 (Subtype.val ⁻¹' A)
-      (hA.preimage continuous_subtype_val)
+      (hA.preimage continuous_subtypeVal)
     rw [restrictPreimage_image_val] at key
     exact key
 
@@ -109,7 +109,7 @@ theorem isOpenMapping_iff_restrictPreimage_isOpenMapping
     refine ⟨hf, fun A hA => ?_⟩
     refine CompactlyCoherentSpace.isOpen_iff.2 fun K hK => ?_
     have key := (h K (isCompactSpace_of_isCompact hK)).2 (Subtype.val ⁻¹' A)
-      (hA.preimage continuous_subtype_val)
+      (hA.preimage continuous_subtypeVal)
     rw [restrictPreimage_image_val] at key
     exact key
 
@@ -139,7 +139,7 @@ theorem isQuotientMapping_iff_restrictPreimage_isQuotientMapping
       ⟨fun hs => ?_, fun hs => hs.preimage hf⟩, hsurj⟩
     refine (CompactlyCoherentSpace.isClosed_iff s).2 fun K hK => ?_
     have hqK := isQuotientMapping_iff.1 (h K (isCompactSpace_of_isCompact hK))
-    have hcl : IsClosed (Subtype.val ⁻¹' (f ⁻¹' s) : Set (f ⁻¹' K)) := hs.preimage continuous_subtype_val
+    have hcl : IsClosed (Subtype.val ⁻¹' (f ⁻¹' s) : Set (f ⁻¹' K)) := hs.preimage continuous_subtypeVal
     exact hqK.2.isCoinducing.isClosed_preimage.1 hcl
 
 end Engelking

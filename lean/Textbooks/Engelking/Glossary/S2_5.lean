@@ -89,7 +89,7 @@ def limProj (S : InverseSystem Idx X) (σ : Idx) : S.Limit → X σ :=
 
 /-- Engelking 2.5.D.projection-of-limit (continuity asserted in the definition): `π_σ` is continuous. -/
 theorem continuous_limProj (S : InverseSystem Idx X) (σ : Idx) : Continuous (S.limProj σ) :=
-  (continuous_apply σ).comp continuous_subtype_val
+  (continuous_apply σ).comp continuous_subtypeVal
 
 /-- Engelking 2.5.D.projection-of-limit ("clearly" clause): for `ρ ≤ σ`, `π_ρ = π^σ_ρ ∘ π_σ`. -/
 theorem bond_comp_limProj (S : InverseSystem Idx X) {σ ρ : Idx} (h : ρ ≤ σ) :
@@ -142,7 +142,7 @@ def limitMap {S : InverseSystem Idx X} {T : InverseSystem Idx' Y} (F : Mapping S
 theorem continuous_limitMap {S : InverseSystem Idx X} {T : InverseSystem Idx' Y} (F : Mapping S T) :
     Continuous F.limitMap :=
   Continuous.subtype_mk
-    (continuous_pi fun σ' => (F.f_cont σ').comp ((continuous_apply _).comp continuous_subtype_val))
+    (continuous_pi fun σ' => (F.f_cont σ').comp ((continuous_apply _).comp continuous_subtypeVal))
     F.isThread_map
 
 /-- Engelking 2.5.D.limit-mapping ("(6)"): `π'_σ' ∘ lim{φ, f} = f σ' ∘ π_{φ σ'}`. -/
@@ -184,7 +184,7 @@ noncomputable def constHomeomorph (Z : Type u) [TopologicalSpace Z] (Idx : Type 
     funext σ
     exact const_thread_eq hdir y (Classical.arbitrary Idx) σ
   continuous_toFun := Continuous.subtype_mk (continuous_pi fun _ => continuous_id) fun _ _ _ _ => rfl
-  continuous_invFun := (continuous_apply _).comp continuous_subtype_val
+  continuous_invFun := (continuous_apply _).comp continuous_subtypeVal
 
 /-- Engelking 2.5.D.induced-limit-mapping-from-X: for a family of continuous maps `f_σ : Z → X_σ` with
 `π^σ_ρ ∘ f_σ = f_ρ` for `ρ ≤ σ`, the map `z ↦ {f_σ z}_σ` from `Z` into `lim S`. (The book defines it as the
@@ -253,7 +253,7 @@ theorem continuous_limitMapInto {Z : Type w} [TopologicalSpace Z] {Idx : Type v}
     {X : Idx → Type u} [∀ σ, TopologicalSpace (X σ)] (S : InverseSystem Idx X) (f : ∀ σ, X σ → Z)
     (hf : ∀ σ ρ : Idx, ρ ≤ σ → f ρ ∘ S.bond σ ρ = f σ) (hc : ∀ σ, Continuous (f σ)) :
     Continuous (limitMapInto S f hf) :=
-  (hc _).comp ((continuous_apply _).comp continuous_subtype_val)
+  (hc _).comp ((continuous_apply _).comp continuous_subtypeVal)
 
 /-- Engelking 2.5.D.induced-limit-mapping-to-X (auxiliary): the mapping `{id, f_σ}` of `S` to the constant
 system `S(Z, Idx)`. -/

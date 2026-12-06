@@ -90,7 +90,7 @@ theorem exists_homeomorph_limitMap_reducedMapping {S : InverseSystem Idx X} {T :
   let bwd : (imageSystem F).Limit → S.Limit := fun y =>
     ⟨fun σ => S.bond (pick σ).1 σ (y.1 (pick σ)), fun σ ρ hρσ => hthread y σ ρ hρσ⟩
   have fwd_cont : Continuous fwd :=
-    Continuous.subtype_mk (continuous_pi fun a => (continuous_apply a.1).comp continuous_subtype_val)
+    Continuous.subtype_mk (continuous_pi fun a => (continuous_apply a.1).comp continuous_subtypeVal)
       (fun x => by
         intro a b hb
         exact x.2 a.1 b.1 hb)
@@ -98,7 +98,7 @@ theorem exists_homeomorph_limitMap_reducedMapping {S : InverseSystem Idx X} {T :
     Continuous.subtype_mk
       (continuous_pi fun σ =>
         (S.continuous_bond (pick σ).1 σ (pick_ge σ)).comp
-          ((continuous_apply (pick σ)).comp continuous_subtype_val))
+          ((continuous_apply (pick σ)).comp continuous_subtypeVal))
       (fun y σ ρ hρσ => hthread y σ ρ hρσ)
   have left_inv : ∀ x : S.Limit, bwd (fwd x) = x := by
     intro x

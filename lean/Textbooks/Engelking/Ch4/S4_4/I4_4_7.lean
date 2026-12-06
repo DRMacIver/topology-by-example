@@ -23,7 +23,7 @@ private theorem exists_cont_pos_iff_mem {X : Type u} [TopologicalSpace X] (hX : 
     ∃ g : X → ℝ, Continuous g ∧ (∀ x, 0 ≤ g x) ∧ ∀ x, 0 < g x ↔ x ∈ U := by
   have hF : IsFsigma U := isFsigma_iff_isGδ_compl.2 (hX.2 _ hU.isClosed_compl)
   obtain ⟨f, hf, hfU⟩ := (isOpen_and_isFsigma_iff_exists_continuous_preimage_Ioc hX.1 U).1 ⟨hU, hF⟩
-  refine ⟨fun x => (f x : ℝ), continuous_subtype_val.comp hf, fun x => (f x).2.1, fun x => ?_⟩
+  refine ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp hf, fun x => (f x).2.1, fun x => ?_⟩
   rw [hfU, mem_preimage, mem_Ioc]
   constructor
   · intro h

@@ -177,7 +177,7 @@ private theorem not_isZeroDimensional_ulift : ¬ IsZeroDimensional (ULift.{u} un
   rintro ⟨-, -, B, hB, hcl⟩
   have hTB := isBase_iff_isTopologicalBasis.1 hB
   have hU : IsOpen {y : ULift.{u} unitInterval | ((y.down : unitInterval) : ℝ) < 1 / 2} :=
-    isOpen_lt (continuous_subtype_val.comp Homeomorph.ulift.continuous) continuous_const
+    isOpen_lt (continuous_subtypeVal.comp Homeomorph.ulift.continuous) continuous_const
   have h0 : ULift.up (0 : unitInterval) ∈
       {y : ULift.{u} unitInterval | ((y.down : unitInterval) : ℝ) < 1 / 2} := by
     show ((0 : unitInterval) : ℝ) < 1 / 2
@@ -197,7 +197,7 @@ private theorem not_isStronglyZeroDimensional_ulift :
     ¬ IsStronglyZeroDimensional (ULift.{u} unitInterval) := by
   rintro ⟨-, -, href⟩
   let φ : ULift.{u} unitInterval → ℝ := fun y => ((y.down : unitInterval) : ℝ)
-  have hφ : Continuous φ := continuous_subtype_val.comp Homeomorph.ulift.continuous
+  have hφ : Continuous φ := continuous_subtypeVal.comp Homeomorph.ulift.continuous
   let A : Fin 2 → Set (ULift.{u} unitInterval) :=
     ![{y | φ y < 2 / 3}, {y | 1 / 3 < φ y}]
   have hA0 : IsFunctionallyOpen (A 0) := by

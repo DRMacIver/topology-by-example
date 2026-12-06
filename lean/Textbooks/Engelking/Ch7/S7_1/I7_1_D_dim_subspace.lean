@@ -20,7 +20,7 @@ theorem isTychonoff_subspace_of_isTychonoff {X : Type u} [TopologicalSpace X]
   intro x F hF hx
   obtain ⟨C, hC, rfl⟩ := isClosed_induced_iff.1 hF
   obtain ⟨f, hf, hfx, hfC⟩ := h2 (x : X) C hC hx
-  exact ⟨f ∘ Subtype.val, hf.comp continuous_subtype_val, hfx,
+  exact ⟨f ∘ Subtype.val, hf.comp continuous_subtypeVal, hfx,
     fun y hy => hfC y hy⟩
 
 end Engelking

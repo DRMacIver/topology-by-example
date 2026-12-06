@@ -63,7 +63,7 @@ theorem isParacompact_of_isFsigma_subset {X : Type u} [TopologicalSpace X] (hX :
     obtain ⟨t, ht⟩ := mem_iUnion.1 hcov
     exact mem_iUnion.2 ⟨⟨i, ⟨t, y, ht, hi⟩⟩, ht⟩
   · intro p
-    exact ((hBo p.1).2 p.2.1).preimage continuous_subtype_val
+    exact ((hBo p.1).2 p.2.1).preimage continuous_subtypeVal
   · -- refinement of `{A_s}`
     intro p
     obtain ⟨o, ho⟩ := hBR p.1 p.2.1
@@ -81,7 +81,7 @@ theorem isParacompact_of_isFsigma_subset {X : Type u} [TopologicalSpace X] (hX :
     refine ⟨fun n => {p | p.1 = n}, fun n => ?_, fun p => ⟨p.1, rfl⟩⟩
     intro y
     obtain ⟨U, hU, hfin⟩ := hBlf n (y : X)
-    refine ⟨Subtype.val ⁻¹' U, ⟨hU.1.preimage continuous_subtype_val, hU.2⟩, ?_⟩
+    refine ⟨Subtype.val ⁻¹' U, ⟨hU.1.preimage continuous_subtypeVal, hU.2⟩, ?_⟩
     have hT : Set.Finite {t : {t : T n // (B n t ∩ F n).Nonempty} | (U ∩ B n t.1).Nonempty} :=
       hfin.preimage Subtype.val_injective.injOn
     have hI := hT.image (fun t => (⟨n, t⟩ : Σ i : ℕ, {t : T i // (B i t ∩ F i).Nonempty}))

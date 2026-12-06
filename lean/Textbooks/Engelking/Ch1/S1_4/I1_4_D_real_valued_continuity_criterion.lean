@@ -39,7 +39,7 @@ theorem continuous_unitInterval_iff_forall_isNbhd_abs_sub_lt {X : Type u} [Topol
         ∃ U : Set X, IsNbhd x U ∧ ∀ x' ∈ U, |(f x : ℝ) - (f x' : ℝ)| < ε := by
   -- continuity into `I` is the same as continuity of the composite with the inclusion into `ℝ`
   have key : Continuous f ↔ Continuous (fun x => ((f x : unitInterval) : ℝ)) :=
-    ⟨fun hf => continuous_subtype_val.comp hf,
+    ⟨fun hf => continuous_subtypeVal.comp hf,
       fun hf => hf.subtype_mk fun x => (f x).2⟩
   rw [key]
   exact continuous_real_iff_forall_isNbhd_abs_sub_lt

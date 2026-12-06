@@ -32,7 +32,7 @@ private theorem charAt_subtype_le {X : Type u} [TopologicalSpace X] (M : Set X) 
   have hB' : IsBaseAt x ((fun U : Set X => (Subtype.val : M → X) ⁻¹' U) '' B) := by
     refine ⟨?_, ?_⟩
     · rintro _ ⟨U, hU, rfl⟩
-      exact ⟨(hB.1 U hU).1.preimage continuous_subtype_val, (hB.1 U hU).2⟩
+      exact ⟨(hB.1 U hU).1.preimage continuous_subtypeVal, (hB.1 U hU).2⟩
     · intro V hV
       obtain ⟨hVo, hxV⟩ := hV
       obtain ⟨W, hW, hWV⟩ := isOpen_induced_iff.1 hVo

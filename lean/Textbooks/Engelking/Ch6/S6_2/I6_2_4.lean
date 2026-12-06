@@ -98,11 +98,11 @@ private lemma exists_clopen_partition_aux {X : Type u} [TopologicalSpace X]
     have hac : Continuous a := by
       have : a = fun x => d x + ∑ i : Fin k, ((f i.castSucc x : unitInterval) : ℝ) := funext ha_def
       rw [this]
-      exact hdc.add (continuous_finsetSum _ fun i _ => (hfc _).subtype_val)
+      exact hdc.add (continuous_finsetSum _ fun i _ => (hfc _).subtypeVal)
     have hbc : Continuous b := by
       have : b = fun x => ((f (Fin.last k) x : unitInterval) : ℝ) := funext hb_def
       rw [this]
-      exact (hfc _).subtype_val
+      exact (hfc _).subtypeVal
     have hpos : ∀ x, a x + b x ≠ 0 := by
       intro x h
       have ha0 : a x = 0 := by linarith [ha_nn x, hb_nn x]

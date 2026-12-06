@@ -21,7 +21,7 @@ theorem isParacompact_of_locallyFinite_closedCover {X : Type u} [TopologicalSpac
   have hLF : LocallyFinite A := locallyFiniteFamily_iff.1 hlf
   -- The folding map from the sum onto `X` is continuous.
   have hcont : Continuous (fun p : (Σ s, ↥(A s)) => p.2.val) :=
-    continuous_sigma fun s => continuous_subtype_val
+    continuous_sigma fun s => continuous_subtypeVal
   -- It is a closed map: the image of a closed set is a locally finite union of closed sets.
   have hcl : ∀ C : Set (Σ s, ↥(A s)), IsClosed C →
       IsClosed ((fun p : (Σ s, ↥(A s)) => p.2.val) '' C) := by

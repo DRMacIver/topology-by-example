@@ -66,7 +66,7 @@ private theorem exists_extension_of_top {X : Type u} [TopologicalSpace X]
   have hle : classOf G hG_cube ≤ classOf K hK := htop _
   obtain ⟨φ, hφc, hφ⟩ := (classOf_le_classOf_iff hG_cube hK).1 hle
   refine ⟨fun y => (φ y).1.2, ?_, fun x => ?_⟩
-  · exact continuous_snd.comp (continuous_subtype_val.comp hφc)
+  · exact continuous_snd.comp (continuous_subtypeVal.comp hφc)
   · have := congrArg (fun q : closure S => q.1.2) (hφ x)
     exact this
 
@@ -262,9 +262,9 @@ theorem compactificationEquiv_beta_of_disjoint_closures {X : Type u} [Topologica
   let e2 : closure S ≃ B.Y := Equiv.ofBijective (fun p => p.1.2)
     ⟨fun p q h => hinj2 p q h, fun z => hsurj2 z⟩
   let h1 : closure S ≃ₜ α.Y :=
-    Continuous.homeoOfEquivCompactToT2 (f := e1) (continuous_fst.comp continuous_subtype_val)
+    Continuous.homeoOfEquivCompactToT2 (f := e1) (continuous_fst.comp continuous_subtypeVal)
   let h2 : closure S ≃ₜ B.Y :=
-    Continuous.homeoOfEquivCompactToT2 (f := e2) (continuous_snd.comp continuous_subtype_val)
+    Continuous.homeoOfEquivCompactToT2 (f := e2) (continuous_snd.comp continuous_subtypeVal)
   refine ⟨h1.symm.trans h2, fun x => ?_⟩
   have hx : h1.symm (α.c x) = ⟨(α.c x, B.c x), hSmem x⟩ := by
     rw [Homeomorph.symm_apply_eq]

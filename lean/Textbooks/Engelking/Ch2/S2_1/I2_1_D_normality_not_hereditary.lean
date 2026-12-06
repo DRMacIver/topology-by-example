@@ -40,9 +40,9 @@ private theorem not_isNormalSpace_zSet {S T : Type u} [Countable S] [Infinite S]
     (hT : ¬ Countable T) : ¬ IsNormalSpace ↥(zSet S T) := by
   rintro ⟨-, hN⟩
   have hAc : IsClosed {z : ↥(zSet S T) | z.1.2 = OnePoint.infty} :=
-    isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
   have hBc : IsClosed {z : ↥(zSet S T) | z.1.1 = OnePoint.infty} :=
-    isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   have hdisj : {z : ↥(zSet S T) | z.1.2 = OnePoint.infty} ∩
       {z : ↥(zSet S T) | z.1.1 = OnePoint.infty} = ∅ := by
     ext z

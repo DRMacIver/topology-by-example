@@ -30,7 +30,7 @@ theorem isLocallyCompactSpace_subspace_of_closed_inter_open
   -- Shrink to a closed neighbourhood of `z` inside `V`, using regularity of the compact
   -- Hausdorff space `closure W`.
   have hVK : (Subtype.val ⁻¹' V : Set ↥(closure W)) ∈ nhds (⟨z.1, hzK⟩ : ↥(closure W)) :=
-    (hV.preimage continuous_subtype_val).mem_nhds z.2.2
+    (hV.preimage continuous_subtypeVal).mem_nhds z.2.2
   obtain ⟨t, htn, htc, hts⟩ := exists_mem_nhds_isClosed_subset hVK
   obtain ⟨u, hu, hut⟩ := (mem_nhds_subtype _ _ _).1 htn
   obtain ⟨O0, hO0u, hO0o, hzO0⟩ := mem_nhds_iff.1 hu
@@ -52,7 +52,7 @@ theorem isLocallyCompactSpace_subspace_of_closed_inter_open
   have hclO : closure O ⊆ Subtype.val '' t := closure_minimal hOC hCcl
   -- The neighbourhood of `z` in the subspace `F ∩ V`.
   set N : Set ↥(F ∩ V) := Subtype.val ⁻¹' O with hNdef
-  have hNo : IsOpen N := hOo.preimage continuous_subtype_val
+  have hNo : IsOpen N := hOo.preimage continuous_subtypeVal
   have hzN : z ∈ N := hzO
   have hImg : Subtype.val '' N ⊆ O := by
     rintro _ ⟨c, hc, rfl⟩

@@ -116,7 +116,7 @@ theorem example156Space_isWeaklyParacompact : IsWeaklyParacompact Example156Spac
   choose G hGo hGU using hG
   -- Step 2: the cover of the paracompact subspace `P = ℝ \ Z`.
   have hWo : ∀ s, IsOpen (Subtype.val ⁻¹' G s : Set (example156Zᶜ : Set ℝ)) :=
-    fun s => (hGo s).preimage continuous_subtype_val
+    fun s => (hGo s).preimage continuous_subtypeVal
   have hWcov : (⋃ s, (Subtype.val ⁻¹' G s : Set (example156Zᶜ : Set ℝ))) = univ := by
     refine eq_univ_of_forall fun p => ?_
     have hp : (p.1 : Example156Space) ∈ ⋃ s, U s := by rw [hcov]; exact mem_univ _

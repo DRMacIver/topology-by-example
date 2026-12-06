@@ -53,10 +53,10 @@ theorem isQuotientMapping_combination_of_quotient_restrictions {S : Type*}
               ext a
               simp [Set.rangeFactorization, hg s a]
             rw [heq]
-            exact hU.preimage continuous_subtype_val
+            exact hU.preimage continuous_subtypeVal
           have hV : IsOpen (Subtype.val ⁻¹' U : Set (Set.range (f s))) :=
             hq.2.isCoinducing.isOpen_preimage.1 hpre
-          have himg := (hRo s).isOpenMap_subtype_val _ hV
+          have himg := (hRo s).isOpenMap_subtypeVal _ hV
           rwa [Subtype.image_preimage_coe] at himg
         have h1 : (⋃ s : S0, Set.range (f s) ∩ U) = (⋃ s : S0, Set.range (f s)) ∩ U :=
           (Set.iUnion_inter _ _).symm
@@ -78,10 +78,10 @@ theorem isQuotientMapping_combination_of_quotient_restrictions {S : Type*}
               ext a
               simp [Set.rangeFactorization, hg s a]
             rw [heq]
-            exact hF.preimage continuous_subtype_val
+            exact hF.preimage continuous_subtypeVal
           have hV : IsClosed (Subtype.val ⁻¹' F : Set (Set.range (f s))) :=
             hq.2.isCoinducing.isClosed_preimage.1 hpre
-          have himg := (hRc s).isClosedMap_subtype_val _ hV
+          have himg := (hRc s).isClosedMap_subtypeVal _ hV
           rwa [Subtype.image_preimage_coe] at himg
         have hloc : LocallyFinite (fun s : S0 => Set.range (f s) ∩ F) :=
           (locallyFiniteFamily_iff.1 hclosed.2).subset fun s => inter_subset_left

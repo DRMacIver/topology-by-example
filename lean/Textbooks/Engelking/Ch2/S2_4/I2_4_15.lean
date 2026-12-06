@@ -56,7 +56,7 @@ theorem isQuotientMapping_restrictPreimage_of_isClosed_or_isOpen {X : Type u} {Y
         obtain rfl : z = y := Subtype.ext hzy
         exact hz
     rw [hs_eq]
-    exact hCclosed.preimage continuous_subtype_val
+    exact hCclosed.preimage continuous_subtypeVal
   · exact hq.restrictPreimage_isOpen hB
 
 /-- Engelking 2.4.15. For an equivalence relation `E` on `X` and a closed or open subset `A` of

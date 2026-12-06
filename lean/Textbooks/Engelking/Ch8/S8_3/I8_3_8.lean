@@ -197,7 +197,7 @@ theorem isUniformlyIsomorphic_closed_subspace_productUniformity {X : Type u}
     have hfun : (fun x => Φ x s) = fun x => ((fs s (x s) : ↥(M s)) : Y s) :=
       funext fun x => hΦ x s
     rw [hfun]
-    exact uniformContinuous_subtype_val.comp ((hfsC s).comp (Pi.uniformContinuous_proj _ s))
+    exact uniformContinuous_subtypeVal.comp ((hfsC s).comp (Pi.uniformContinuous_proj _ s))
   -- `Φ` is uniform inducing: it factors as the coordinatewise inverse-having map followed by the inclusions.
   have hΦind : IsUniformInducing Φ := by
     have hPc : UniformContinuous (fun (x : ∀ s, Z0 s) (s : ι) => fs s (x s)) :=
@@ -213,7 +213,7 @@ theorem isUniformlyIsomorphic_closed_subspace_productUniformity {X : Type u}
       exact IsUniformInducing.id
     have hQind : IsUniformInducing (fun (t : ∀ s, ↥(M s)) (s : ι) => (t s : Y s)) :=
       pi_isUniformInducing_838 (fun s => (Subtype.val : ↥(M s) → Y s))
-        (fun s => isUniformEmbedding_subtype_val.isUniformInducing)
+        (fun s => isUniformEmbedding_subtypeVal.isUniformInducing)
     have hEq : Φ = (fun (t : ∀ s, ↥(M s)) (s : ι) => (t s : Y s)) ∘
         (fun (x : ∀ s, Z0 s) (s : ι) => fs s (x s)) :=
       funext fun x => funext fun s => hΦ x s
@@ -241,10 +241,10 @@ theorem isUniformlyIsomorphic_closed_subspace_productUniformity {X : Type u}
     funext y
     exact congrArg Subtype.val (eM.apply_symm_apply y)
   have hkC : UniformContinuous (fun y : ↥(Φ '' M0) => ((eM.symm y : ↥M0) : ∀ s, Z0 s)) :=
-    hΦind.uniformContinuous_iff.2 (by rw [hΦval]; exact uniformContinuous_subtype_val)
+    hΦind.uniformContinuous_iff.2 (by rw [hΦval]; exact uniformContinuous_subtypeVal)
   let E1 : ↥M0 ≃ᵤ ↥(Φ '' M0) :=
     { toEquiv := eM
-      uniformContinuous_toFun := (hΦc.comp uniformContinuous_subtype_val).subtype_mk _
+      uniformContinuous_toFun := (hΦc.comp uniformContinuous_subtypeVal).subtype_mk _
       uniformContinuous_invFun := hkC.subtype_mk _ }
   let E : X ≃ᵤ ↥(Φ '' M0) := E0.trans E1
   -- The final uniform isomorphism onto the subspace `Φ '' M0`.

@@ -340,7 +340,7 @@ private theorem frontier_homeo19b {n : ℕ} (c : ℝ) (hc1 : -1 < c) (hc2 : c < 
     refine Continuous.finCons continuous_const ?_
     exact continuous_pi fun i => continuous_const.mul (continuous_apply i)
   have hCvS : Continuous fun v : ↥(unitSphere n) => Cv v.1 :=
-    hCv.comp continuous_subtype_val
+    hCv.comp continuous_subtypeVal
   have hC0 : ∀ p : ↥{y : ↥(unitSphere (n + 1)) | hh19b nvec y.1 0 = c},
       Cv (fun i : Fin (n + 1) => hh19b nvec p.1.1 i.succ / s) = hh19b nvec p.1.1 := by
     intro p
@@ -354,7 +354,7 @@ private theorem frontier_homeo19b {n : ℕ} (c : ℝ) (hc1 : -1 < c) (hc2 : c < 
       (fun i : Fin (n + 1) => hh19b nvec p.1.1 i.succ / s) := by
     refine continuous_pi fun i => ?_
     have h1 : Continuous fun p : ↥{y : ↥(unitSphere (n + 1)) | hh19b nvec y.1 0 = c} =>
-        hh19b nvec p.1.1 := (continuous_hh19b nvec).comp (continuous_subtype_val.comp continuous_subtype_val)
+        hh19b nvec p.1.1 := (continuous_hh19b nvec).comp (continuous_subtypeVal.comp continuous_subtypeVal)
     exact ((continuous_apply i.succ).comp h1).div_const s
   exact homeomorphic_iff_nonempty.2 ⟨{
     toFun := fun p => ⟨fun i => hh19b nvec p.1.1 i.succ / s, memTo p⟩
@@ -500,7 +500,7 @@ private theorem c7210_unitSphere_claim :
   have hc2 : c < 1 := by nlinarith
   have hx1 : dot19b x.1 x.1 = 1 := dot19b_of_mem x.2
   have hcont : Continuous fun y : ↥(unitSphere (n + 1)) => hh19b (nv19b x.1) y.1 0 :=
-    (continuous_apply 0).comp ((continuous_hh19b _).comp continuous_subtype_val)
+    (continuous_apply 0).comp ((continuous_hh19b _).comp continuous_subtypeVal)
   refine ⟨{y : ↥(unitSphere (n + 1)) | c < hh19b (nv19b x.1) y.1 0}, ⟨?_, ?_⟩, ?_, ?_⟩
   · exact isOpen_lt continuous_const hcont
   · show c < hh19b (nv19b x.1) x.1 0

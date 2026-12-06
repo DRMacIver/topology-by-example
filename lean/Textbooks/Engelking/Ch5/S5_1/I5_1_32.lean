@@ -22,7 +22,7 @@ private theorem continuous_michaelLine_val :
   continuous_modified_val (Set.range (Rat.cast : ℚ → ℝ))
 
 private theorem continuous_irrationals_val : Continuous (Subtype.val : Irrationals → ℝ) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- The rationals form a closed subset of the Michael line. -/
 private theorem isClosed_michaelLine_rat :

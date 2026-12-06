@@ -17,7 +17,7 @@ theorem continuum_le_mk_of_preconnected_tychonoff {X : Type u} [TopologicalSpace
   have h1 : f x₂ = 1 := hf1 x₂ (mem_singleton x₂)
   -- the composite with the inclusion into `ℝ` is continuous and its range is connected
   set g : X → ℝ := fun x => ((f x : unitInterval) : ℝ) with hg_def
-  have hg : Continuous g := continuous_subtype_val.comp hf
+  have hg : Continuous g := continuous_subtypeVal.comp hf
   have hrange : IsPreconnected (Set.range g) := isPreconnected_range hg
   have h0mem : (0 : ℝ) ∈ Set.range g := ⟨x₁, by simp [hg_def, hf0]⟩
   have h1mem : (1 : ℝ) ∈ Set.range g := ⟨x₂, by simp [hg_def, h1]⟩

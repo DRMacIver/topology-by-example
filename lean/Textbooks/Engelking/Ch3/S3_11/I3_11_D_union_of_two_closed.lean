@@ -45,7 +45,7 @@ private theorem isClosed_range_comp_of_realcompact_piece {Z A : Type u} [Topolog
   · intro f hf
     obtain ⟨F, hF, hFf⟩ := hext f hf
     obtain ⟨g, hg, hgr⟩ := hr2 F hF
-    refine ⟨fun c => g c.val, hg.comp continuous_subtype_val, ?_⟩
+    refine ⟨fun c => g c.val, hg.comp continuous_subtypeVal, ?_⟩
     funext a
     exact (congrFun hgr (i a)).trans (hFf a)
 
@@ -108,7 +108,7 @@ private theorem isPerfectMapping_fold {X : Type u} [TopologicalSpace X] (A B : S
   unfold IsPerfectMapping
   refine ⟨inferInstance, ?_, ?_⟩
   · unfold IsClosedMapping
-    refine ⟨Continuous.sumElim continuous_subtype_val continuous_subtype_val, ?_⟩
+    refine ⟨Continuous.sumElim continuous_subtypeVal continuous_subtypeVal, ?_⟩
     intro S hS
     have hEq : Sum.elim (fun a : ↥A => (a : X)) (fun b : ↥B => (b : X)) '' S
         = Subtype.val '' (Sum.inl ⁻¹' S) ∪ Subtype.val '' (Sum.inr ⁻¹' S) := by

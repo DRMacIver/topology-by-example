@@ -27,7 +27,7 @@ theorem continuous_of_isCombination_of_locallyFinite_closedCover
   have hBcl : ∀ s, IsClosed (B s) := by
     intro s
     rw [hB s]
-    exact (hcover.2 s).isClosedMap_subtype_val _ (hK.preimage (hf s))
+    exact (hcover.2 s).isClosedMap_subtypeVal _ (hK.preimage (hf s))
   -- Shrinking the sets keeps the family locally finite.
   have hBlf : LocallyFiniteFamily B := by
     intro x

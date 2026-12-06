@@ -50,7 +50,7 @@ theorem example31017Space_not_isCompactSpace :
     ¬ IsCompactSpace Example31017Space := by
   rintro ⟨_, hcpt⟩
   have hK : IsCompact (Set.range (Subtype.val : Example31017Space → (ℝ → unitInterval))) :=
-    isCompact_range continuous_subtype_val
+    isCompact_range continuous_subtypeVal
   have hcl := hK.isClosed
   have hcl' := example31017Space_dense.closure_eq
   rw [hcl.closure_eq] at hcl'

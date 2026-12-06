@@ -14,7 +14,7 @@ private theorem i3113_exists_continuous_real {X : Type u} [TopologicalSpace X]
     (hX : IsTychonoff X) {F : Set X} (hF : IsClosed F) {x : X} (hxF : x ∉ F) :
     ∃ g : X → ℝ, Continuous g ∧ g x = 0 ∧ ∀ y ∈ F, g y = 1 := by
   obtain ⟨φ, hφ, h0, h1⟩ := hX.2 x F hF hxF
-  refine ⟨fun z => (φ z : ℝ), continuous_subtype_val.comp hφ, ?_, fun y hy => ?_⟩
+  refine ⟨fun z => (φ z : ℝ), continuous_subtypeVal.comp hφ, ?_, fun y hy => ?_⟩
   · simp [h0]
   · simp [h1 y hy]
 
@@ -104,7 +104,7 @@ private theorem i3113_isClosed_range_of_no_rc {X : Type u} [TopologicalSpace X]
   · unfold IsRC2
     intro h hh
     obtain ⟨s, hs⟩ := hC h hh
-    refine ⟨fun y => y.1 s, (continuous_apply s).comp continuous_subtype_val, ?_⟩
+    refine ⟨fun y => y.1 s, (continuous_apply s).comp continuous_subtypeVal, ?_⟩
     funext x
     show (r x).1 s = h x
     rw [hr x]

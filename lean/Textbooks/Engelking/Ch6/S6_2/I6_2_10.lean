@@ -21,7 +21,7 @@ private theorem isZeroDimensional_subtype_of {X : Type u} [TopologicalSpace X] {
       (u := Set.preimage (Subtype.val (p := fun x : X => x ∈ S)) '' {s : Set X | IsClopen s}) ?_
       (isTopologicalBasis_subtype hB (fun x : X => x ∈ S))⟩
   rintro _ ⟨O, hO, rfl⟩
-  exact (show IsClopen O from hO).preimage continuous_subtype_val
+  exact (show IsClopen O from hO).preimage continuous_subtypeVal
 
 /-- Given an open Lindelöf subspace `S` of a zero-dimensional space and a finite functionally open cover
 `U` of the space, `S` is the union of finitely many pairwise disjoint open sets, each inside some `U s`.
@@ -50,13 +50,13 @@ private theorem exists_open_disjoint_refinement {X : Type u} [TopologicalSpace X
         exact mem_iUnion.2 ⟨s, hs⟩
       · obtain ⟨g, hg, hgU⟩ := isFunctionallyOpen_iff_exists_real.1 (hU.2 s)
         exact isFunctionallyOpen_iff_exists_real.2
-          ⟨fun x => g x.1, hg.comp continuous_subtype_val,
+          ⟨fun x => g x.1, hg.comp continuous_subtypeVal,
             congrArg (fun A : Set X => Subtype.val ⁻¹' A) hgU⟩
     obtain ⟨-, -, href⟩ := hSZ
     obtain ⟨m, V', ⟨hV'cov, hV'o⟩, hV'ref, hV'int⟩ :=
       href k (fun s : Fin k => Subtype.val ⁻¹' U s) hcov
     have hV'cov' : (⋃ a, V' a) = univ := hV'cov
-    refine ⟨m, fun a => Subtype.val '' V' a, fun a => hSo.isOpenMap_subtype_val _ (hV'o a), ?_, ?_, ?_⟩
+    refine ⟨m, fun a => Subtype.val '' V' a, fun a => hSo.isOpenMap_subtypeVal _ (hV'o a), ?_, ?_, ?_⟩
     · intro a b hab
       rw [Set.disjoint_image_iff Subtype.val_injective]
       exact Set.disjoint_iff_inter_eq_empty.2 (hV'int a b hab)

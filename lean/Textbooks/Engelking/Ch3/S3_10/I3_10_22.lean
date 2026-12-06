@@ -17,7 +17,7 @@ private theorem exists_unbounded_of_seq {X : Type u} [TopologicalSpace X] (hX : 
   have hGc : ∀ n, Continuous (G n) := fun n => by
     have : G n = fun y => ((n : ℝ) + 1) * (1 - ((φ n y : unitInterval) : ℝ)) := funext (hG n)
     rw [this]
-    exact continuous_const.mul (continuous_const.sub (continuous_subtype_val.comp (hφc n)))
+    exact continuous_const.mul (continuous_const.sub (continuous_subtypeVal.comp (hφc n)))
   have hGnn : ∀ n y, 0 ≤ G n y := fun n y => by
     rw [hG]
     exact mul_nonneg (by positivity) (sub_nonneg.2 (φ n y).2.2)

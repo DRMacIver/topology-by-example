@@ -44,7 +44,7 @@ theorem isPerfectMapping_combination_of_isClosedCover {k : ℕ} {X Y : Type*}
   have hfib : ∀ y : Y, IsCompact (g ⁻¹' {y}) := by
     intro y
     rw [preimage_isCombination_eq_iUnion hA.1 hg {y}]
-    exact isCompact_iUnion fun i => ((hf i).2.2 y).image continuous_subtype_val
+    exact isCompact_iUnion fun i => ((hf i).2.2 y).image continuous_subtypeVal
   exact ⟨inferInstance, hcl, hfib⟩
 
 /-- Engelking 3.7.8. Let `X` be a Hausdorff space covered by finitely many open sets `A i`, and
@@ -62,14 +62,14 @@ theorem isPerfectMapping_combination_of_isOpenCover {k : ℕ} {X Y : Type*}
     refine continuous_def.2 fun V hV => ?_
     rw [preimage_isCombination_eq_iUnion hA.1 hg V]
     exact isOpen_iUnion fun i =>
-      (IsOpen.isOpenMap_subtype_val (hA.2 i)) _ ((hf i).continuous.isOpen_preimage V hV)
+      (IsOpen.isOpenMap_subtypeVal (hA.2 i)) _ ((hf i).continuous.isOpen_preimage V hV)
   have hcl : IsClosedMapping g :=
     isClosedMapping_of_isCombination_of_forall_isClosedMapping_locallyFinite_range hA.1 f hc
       (fun i => (hf i).2.1) hlfr hg hgc
   have hfib : ∀ y : Y, IsCompact (g ⁻¹' {y}) := by
     intro y
     rw [preimage_isCombination_eq_iUnion hA.1 hg {y}]
-    exact isCompact_iUnion fun i => ((hf i).2.2 y).image continuous_subtype_val
+    exact isCompact_iUnion fun i => ((hf i).2.2 y).image continuous_subtypeVal
   exact ⟨inferInstance, hcl, hfib⟩
 
 end Engelking

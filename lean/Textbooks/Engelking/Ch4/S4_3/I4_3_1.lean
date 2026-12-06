@@ -38,7 +38,7 @@ of `|x - y|` (via the subtype, whose uniform structure is the restricted one). -
 private theorem isTotallyBounded_restrictMetric_real_of_totallyBounded {s : Set ℝ} (h : TotallyBounded s) :
     IsTotallyBoundedMetric (restrictMetric (dist : ℝ → ℝ → ℝ) s) := by
   refine isTotallyBoundedMetric_dist_iff.2 ?_
-  exact (totallyBounded_image_iff isUniformEmbedding_subtype_val.isUniformInducing).1
+  exact (totallyBounded_image_iff isUniformEmbedding_subtypeVal.isUniformInducing).1
     (by rw [image_univ, Subtype.range_coe]; exact h)
 
 /-- Engelking 4.3.1. The discrete metric space `(X, ρ)` of 4.1.4 is totally bounded only if `X` is finite. -/

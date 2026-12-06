@@ -95,7 +95,7 @@ theorem tfae_metrizable_firstCountable_compact_frontier_fiber
         ((hcomp y).union isCompact_singleton)
     have hAm : IsMetrizable A := isMetrizable_iff_metrizableSpace.2 inferInstance
     have hpm : IsPerfectMapping (f ∘ Subtype.val : A → Y) := by
-      refine ⟨inferInstance, ⟨hcont.comp continuous_subtype_val, fun C hC => ?_⟩, hcptfib⟩
+      refine ⟨inferInstance, ⟨hcont.comp continuous_subtypeVal, fun C hC => ?_⟩, hcptfib⟩
       rw [Set.image_comp]
       exact hclos _ (hAc.isClosedEmbedding_subtypeVal.isClosedMap C hC)
     have hsurjA : Function.Surjective (f ∘ Subtype.val : A → Y) := by

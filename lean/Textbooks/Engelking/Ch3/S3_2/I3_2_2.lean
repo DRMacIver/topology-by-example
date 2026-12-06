@@ -81,7 +81,7 @@ theorem isContinuousImage_closed_subspace_cantorCube (X : Type u) [TopologicalSp
   let f0 : A → X := fun a => E.symm ⟨toAlexCube m a.1, a.2⟩
   have hf0 : Continuous f0 := by
     show Continuous (fun a : A => E.symm ⟨toAlexCube m a.1, a.2⟩)
-    exact E.symm.continuous.comp (Continuous.subtype_mk (hcont.comp continuous_subtype_val) fun a => a.2)
+    exact E.symm.continuous.comp (Continuous.subtype_mk (hcont.comp continuous_subtypeVal) fun a => a.2)
   have hef0 : ∀ a : A, e (f0 a) = toAlexCube m a.1 := fun a => by
     have := congrArg Subtype.val (E.apply_symm_apply ⟨toAlexCube m a.1, a.2⟩)
     exact this
@@ -95,7 +95,7 @@ theorem isContinuousImage_closed_subspace_cantorCube (X : Type u) [TopologicalSp
   let A' : Set (closure A) := Subtype.val ⁻¹' A
   let f' : A' → X := fun a => f0 ⟨a.1.1, a.2⟩
   have hf' : Continuous f' :=
-    hf0.comp (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) fun a => a.2)
+    hf0.comp (Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal) fun a => a.2)
   have hA' : Dense A' := by
     apply Subtype.dense_iff.2
     rw [Subtype.image_preimage_coe, Set.inter_eq_right.2 subset_closure]
@@ -121,7 +121,7 @@ theorem isContinuousImage_closed_subspace_cantorCube (X : Type u) [TopologicalSp
         rw [← h2]
         exact h1
       have hz' : z.1 ∈ closure (Subtype.val '' (Subtype.val '' (f' ⁻¹' B))) :=
-        closure_subset_preimage_closure_image continuous_subtype_val hz
+        closure_subset_preimage_closure_image continuous_subtypeVal hz
       have hmem := closure_mono hsub hz'
       exact ⟨closure_mono Set.inter_subset_left hmem,
         closure_minimal Set.inter_subset_right (hK.preimage hcont) hmem⟩

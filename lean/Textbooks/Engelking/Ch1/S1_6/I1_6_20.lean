@@ -319,7 +319,7 @@ theorem ex1620T_isOpen {I : Set ℕ} {P : ℕ → Set ℝ} (hI : I.Finite) (hIpo
 
 theorem ex1620_isOpen_of_val {U : Set Example1619Space} (hU : IsOpen U) :
     IsOpen (Subtype.val ⁻¹' U : Set Example1620Space) :=
-  hU.preimage continuous_subtype_val
+  hU.preimage continuous_subtypeVal
 
 theorem ex1620_isOpen_singleton (y : Example1620Space) (hy : y.1.1 ≠ 0) :
     IsOpen ({y} : Set Example1620Space) := by

@@ -66,7 +66,7 @@ theorem isKSpace_sigma_iff {S : Type v} {X : S → Type u} [∀ s, TopologicalSp
       let φ : ↥(Sigma.mk s ⁻¹' Z' : Set (X s)) → ↥Z' :=
         fun z => ⟨Sigma.mk s z.1, z.2⟩
       have hφ : Continuous φ :=
-        Continuous.subtype_mk (continuous_sigmaMk.comp continuous_subtype_val) _
+        Continuous.subtype_mk (continuous_sigmaMk.comp continuous_subtypeVal) _
       have hclosedImg : IsClosed (φ '' (Subtype.val ⁻¹' B)) :=
         (hCcpt.image hφ).isClosed
       have hset : (Subtype.val ⁻¹' (Sigma.mk s '' B) : Set ↥Z') = φ '' (Subtype.val ⁻¹' B) := by

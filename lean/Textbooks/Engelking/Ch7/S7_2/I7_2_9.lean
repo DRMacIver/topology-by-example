@@ -121,7 +121,7 @@ private lemma i729_dim_frontier_le {X : Type u} [TopologicalSpace X] (hX : IsLin
   have := hN
   have hNY : IsNormalSpace ↥(frontier W) := i729_isNormalSpace_of_isClosed isClosed_frontier
   have hcovF : IsClosedCover (fun j : ℕ => (Subtype.val ⁻¹' frontier (Wi j) : Set ↥(frontier W))) := by
-    refine ⟨Set.eq_univ_of_forall fun y => ?_, fun j => isClosed_frontier.preimage continuous_subtype_val⟩
+    refine ⟨Set.eq_univ_of_forall fun y => ?_, fun j => isClosed_frontier.preimage continuous_subtypeVal⟩
     obtain ⟨i, hi⟩ := mem_iUnion.1 (hfr y.2)
     exact mem_iUnion.2 ⟨i, hi⟩
   have hdimF : ∀ j : ℕ, dim ↥(Subtype.val ⁻¹' frontier (Wi j) : Set ↥(frontier W)) ≤
@@ -133,7 +133,7 @@ private lemma i729_dim_frontier_le {X : Type u} [TopologicalSpace X] (hX : IsLin
         i729_isLindelofSpace_of_isClosed hX isClosed_frontier
       exact (i729_Ind_le_zero_iff_dim hZL).1 ((i729_ind_le_zero_iff hZL).1 ((ind_le_iff _ 0).2 (hWi j)))
     have hM : IsClosed ((Subtype.val : ↥(frontier (Wi j)) → X) ⁻¹' frontier W) :=
-      isClosed_frontier.preimage continuous_subtype_val
+      isClosed_frontier.preimage continuous_subtypeVal
     have hsub := dim_closedSubspace_le_dim_of_isNormalSpace hZN _ hM
     have he : Homeomorphic ↥(Subtype.val ⁻¹' frontier (Wi j) : Set ↥(frontier W))
         ↥((Subtype.val : ↥(frontier (Wi j)) → X) ⁻¹' frontier W) :=

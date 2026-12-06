@@ -29,7 +29,7 @@ theorem isCompact_iff_evenlyContinuous_restrictions_and_compact_closure_of_kSpac
     refine ⟨fun Z _ => ?_, hK⟩
     intro x y V hV
     obtain ⟨U, W, hU, hW, h⟩ := hEC x.1 y V hV
-    refine ⟨Subtype.val ⁻¹' U, W, ⟨hU.1.preimage continuous_subtype_val, hU.2⟩, hW, ?_⟩
+    refine ⟨Subtype.val ⁻¹' U, W, ⟨hU.1.preimage continuous_subtypeVal, hU.2⟩, hW, ?_⟩
     rintro _ ⟨f, hf, rfl⟩ hfW u hu
     exact h f hf hfW u hu
   · -- Backward direction.
@@ -45,7 +45,7 @@ theorem isCompact_iff_evenlyContinuous_restrictions_and_compact_closure_of_kSpac
     have hFcZ : ∀ Z : Set X, ∀ g ∈ restrictFamily ((fun f : C(X, Y) => (f : X → Y)) '' F) Z,
         Continuous g := by
       rintro Z g ⟨h, ⟨f, hf, rfl⟩, rfl⟩
-      exact f.continuous.comp continuous_subtype_val
+      exact f.continuous.comp continuous_subtypeVal
     -- The closure `Cl` of the family in `Y^X` (product topology) is compact.
     have hcl : IsCompact (closure ((fun f : C(X, Y) => (f : X → Y)) '' F)) := by
       have hpi : IsCompact (Set.pi univ fun x : X => closure ((fun f : C(X, Y) => f x) '' F)) :=
@@ -137,7 +137,7 @@ theorem isCompact_iff_evenlyContinuous_restrictions_and_compact_closure_of_kSpac
       obtain ⟨K, hK', V, hV, rfl⟩ := Set.mem_image2.1 hs
       refine isOpen_iff_forall_mem_open.2 fun a ha => ?_
       obtain ⟨N, hN, haN, hNc⟩ := hL K hK' V hV a.1 a.2 ha
-      exact ⟨Subtype.val ⁻¹' N, fun b hb => hNc b.1 b.2 hb, hN.preimage continuous_subtype_val, haN⟩
+      exact ⟨Subtype.val ⁻¹' N, fun b hb => hNc b.1 b.2 hb, hN.preimage continuous_subtypeVal, haN⟩
     have hrange : Set.range (fun a : ↥(closure ((fun f : C(X, Y) => (f : X → Y)) '' F)) =>
         (⟨a.1, hcont a.1 a.2⟩ : C(X, Y))) = F := by
       ext f

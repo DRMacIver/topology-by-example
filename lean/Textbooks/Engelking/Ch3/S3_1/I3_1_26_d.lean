@@ -468,8 +468,8 @@ theorem alexandroffDoubleCircle_isHereditarilyNormal :
   have hd : ∀ x ∈ M, x ∈ FA → x ∈ FB → False := fun x hxM hxA hxB =>
     (Set.ext_iff.1 hAB ⟨x, hxM⟩).1 ⟨hxA, hxB⟩
   obtain ⟨GU, GV, hGU, hGV, hAs, hBs, hdis⟩ := ad_sep_core M FA FB hFA hFB hd
-  refine ⟨Subtype.val ⁻¹' GU, Subtype.val ⁻¹' GV, hGU.preimage continuous_subtype_val,
-    hGV.preimage continuous_subtype_val, fun y hy => hAs ⟨y.2, hy⟩,
+  refine ⟨Subtype.val ⁻¹' GU, Subtype.val ⁻¹' GV, hGU.preimage continuous_subtypeVal,
+    hGV.preimage continuous_subtypeVal, fun y hy => hAs ⟨y.2, hy⟩,
     fun y hy => hBs ⟨y.2, hy⟩, ?_⟩
   exact Set.eq_empty_of_forall_notMem fun y hy => hdis y.1 y.2 hy.1 hy.2
 

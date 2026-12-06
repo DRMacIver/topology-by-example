@@ -89,7 +89,7 @@ private theorem exists_seg_base {a : OrdinalW} {V : Set OrdinalW} (hV : IsOpen V
 
 /-- The projection of a summand `X_α` to `W`. -/
 private theorem continuous_toW (α : W0Space) : Continuous (fun z : W0Summand α => z.1.1) :=
-  continuous_subtype_val.comp continuous_subtype_val
+  continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem isOpen_segS (α : W0Space) (y x : W0Summand α) :
     IsOpen {z : W0Summand α | y < z ∧ z ≤ x} :=
@@ -274,7 +274,7 @@ private theorem mk_tail (y : W0Space) :
 theorem isOpen_w0Summand_set (α : W0Space) : IsOpen {x : W0Space | x ≤ α} := by
   have hE : {x : W0Space | x ≤ α} = Subtype.val ⁻¹' {z : OrdinalW | z ≤ α.1} := rfl
   rw [hE]
-  exact continuous_subtype_val.isOpen_preimage _ (isOpen_le_W α.1)
+  exact continuous_subtypeVal.isOpen_preimage _ (isOpen_le_W α.1)
 
 /-- Engelking 4.4.11: each summand `X_α` is second-countable (in fact it is countable). -/
 theorem secondCountable_w0Summand (α : W0Space) : Engelking.SecondCountable (W0Summand α) := by
@@ -289,7 +289,7 @@ theorem surjective_w0SumProj : Function.Surjective W0SumProj := by
 theorem isOpenMapping_w0SumProj : Engelking.IsOpenMapping W0SumProj := by
   refine ⟨?_, fun U hU => ?_⟩
   · show Continuous (fun p : W0SumSpace => p.2.1)
-    exact continuous_sigma_iff.2 fun α => continuous_subtype_val
+    exact continuous_sigma_iff.2 fun α => continuous_subtypeVal
   · have hEq : W0SumProj '' U =
         ⋃ α : W0Space, (fun z : W0Summand α => z.1) '' (Sigma.mk α ⁻¹' U) := by
       ext y
@@ -303,7 +303,7 @@ theorem isOpenMapping_w0SumProj : Engelking.IsOpenMapping W0SumProj := by
     refine isOpen_iUnion fun α => ?_
     have hopen : IsOpen (Sigma.mk α ⁻¹' U : Set (W0Summand α)) :=
       (continuous_sigmaMk (i := α)).isOpen_preimage U hU
-    exact (isOpen_w0Summand_set α).isOpenMap_subtype_val _ hopen
+    exact (isOpen_w0Summand_set α).isOpenMap_subtypeVal _ hopen
 
 /-- Engelking 4.4.11: the sum `X` is metrizable. -/
 theorem isMetrizable_w0SumSpace : Engelking.IsMetrizable W0SumSpace :=
@@ -345,7 +345,7 @@ theorem discreteTopology_w0SumProj_fibre (y : W0Space) :
       have hpq : W0SumProj q = W0SumProj p := hq'.trans hp'.symm
       exact Subtype.ext (sumProj_eq hpq h)
   rw [hE]
-  exact hS.preimage continuous_subtype_val
+  exact hS.preimage continuous_subtypeVal
 
 /-- A point of the fibre over `y` lies in a summand `X_α` with `y ≤ α`. -/
 private theorem le_of_mem_fibre {y : W0Space} (q : ↥(W0SumProj ⁻¹' {y})) : y ≤ q.1.1 := by

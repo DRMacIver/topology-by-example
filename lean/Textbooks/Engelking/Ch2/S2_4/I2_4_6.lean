@@ -17,6 +17,6 @@ theorem isQuotientMapping_of_restriction_isQuotientMapping
   -- inclusion `A ↪ X` (continuous) with `f`, so 2.4.5 applied to that composite gives the claim.
   have _unused := hA
   exact isQuotientMapping_of_isQuotientMapping_comp (fun a : A => (a : X)) f
-    continuous_subtype_val hf hres
+    continuous_subtypeVal hf hres
 
 end Engelking

@@ -68,7 +68,7 @@ private theorem exists_open_shrink_of_dim {X : Type u} [TopologicalSpace X] {S :
   have hU'fo : ∀ j, IsFunctionallyOpen (U' j) := by
     intro j
     rw [isFunctionallyOpen_iff_exists_real]
-    refine ⟨fun y => f (e.symm j).1 y.1, (f (e.symm j).1).continuous.comp continuous_subtype_val, ?_⟩
+    refine ⟨fun y => f (e.symm j).1 y.1, (f (e.symm j).1).continuous.comp continuous_subtypeVal, ?_⟩
     ext y
     simp [hU', hW]
   have hU'cov : IsCover U' := by
@@ -478,7 +478,7 @@ theorem exists_isOpenShrinking_orderLE_of_locallyFinite_closed_cover {X : Type u
   let _ : LinearOrder T := IsWellOrder.linearOrder WellOrderingRel
   have hT : WellFounded (· < · : T → T → Prop) := WellOrderingRel.isWellOrder.wf
   have hW : WellFounded (· < · : WithTop T → WithTop T → Prop) := withTop_wellFounded hT
-  let G : WithTop T → Set X := fun i => WithTop.recTopCoe (C := fun _ => Set X) ∅ F i
+  let G : WithTop T → Set X := fun i => WithTop.recTopCoe (motive := fun _ => Set X) ∅ F i
   have hGtop : G ⊤ = ∅ := rfl
   have hGcoe : ∀ t : T, G (t : WithTop T) = F t := fun t => rfl
   have hdimDL : ∀ t, DimLE (n : ℤ) ↥(F t) := fun t => (dim_le_iff _ n).1 (hdim t)

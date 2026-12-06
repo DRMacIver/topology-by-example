@@ -22,7 +22,7 @@ theorem weight_le_of_isCover_subspace_weight_le {X : Type u} [TopologicalSpace X
   have hNet : IsNetwork (Set.range g) := by
     intro x U hU
     obtain ⟨s, hxs⟩ := isCover_iff_forall_exists.1 hA x
-    have hV : IsOpen (Subtype.val ⁻¹' U : Set (A s)) := hU.1.preimage continuous_subtype_val
+    have hV : IsOpen (Subtype.val ⁻¹' U : Set (A s)) := hU.1.preimage continuous_subtypeVal
     have hmem : (⟨x, hxs⟩ : A s) ∈ (Subtype.val ⁻¹' U : Set (A s)) := hU.2
     obtain ⟨U', hU'B, hxU', hsub⟩ :=
       (isBase_iff_forall_isNbhd.1 (hBbase s)).2 ⟨x, hxs⟩ _ ⟨hV, hmem⟩

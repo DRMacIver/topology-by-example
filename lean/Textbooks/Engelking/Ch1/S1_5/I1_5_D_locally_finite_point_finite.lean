@@ -44,7 +44,7 @@ theorem isOpenCover_exampleIntervalFamily : IsOpenCover exampleIntervalFamily :=
   · intro s
     cases s with
     | none => exact isOpen_univ
-    | some j => exact isOpen_Ioo.preimage continuous_subtype_val
+    | some j => exact isOpen_Ioo.preimage continuous_subtypeVal
 
 /-- Engelking 1.5.D.locally-finite-point-finite.
 The family of the example is point-finite: each point of `I` lies in `I` and in at most one of the

@@ -18,7 +18,7 @@ private theorem closed_in_subspace_of_compact_or_closed {X : Type u} [Topologica
   have heq : (Subtype.val ⁻¹' A : Set ↥Z) = Subtype.val ⁻¹' (A ∩ Z) :=
     Set.ext fun z => ⟨fun hz => ⟨hz, z.2⟩, fun hz => hz.1⟩
   rw [heq]
-  exact hc.preimage continuous_subtype_val
+  exact hc.preimage continuous_subtypeVal
 
 /-- Conversely, if every `A ∩ Z` is closed in the subspace `Z` for each compact `Z`, then for each
 compact `Z` the set `A ∩ Z` is closed in `X` (compact sets are closed in a Hausdorff space). -/

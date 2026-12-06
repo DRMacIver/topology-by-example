@@ -29,9 +29,9 @@ theorem product_of_subspaces_homeomorph_subspace_of_product {S : Type u} {X : S 
   -- inducing map (a product of subspace inclusions), so the bijection is inducing as well.
   have hcont : Continuous (piSubtypeEquiv A) :=
     Continuous.subtype_mk
-      (continuous_pi fun s => continuous_subtype_val.comp (continuous_apply s)) _
+      (continuous_pi fun s => continuous_subtypeVal.comp (continuous_apply s)) _
   have hind : IsInducing (piSubtypeEquiv A) := by
-    refine IsInducing.of_comp hcont continuous_subtype_val ?_
+    refine IsInducing.of_comp hcont continuous_subtypeVal ?_
     exact IsInducing.piMap fun s => IsInducing.subtypeVal
   exact ⟨(piSubtypeEquiv A).toHomeomorphOfIsInducing hind, fun x => rfl⟩
 

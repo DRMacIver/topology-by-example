@@ -82,7 +82,7 @@ private theorem frechet_of_hereditarily_sequential {Z : Type*} [TopologicalSpace
       · exact h1
       · exact absurd h1 hpS
     refine ⟨fun n => (s n).1, fun n => hs n, mem_seqLim_iff.2 ?_⟩
-    have := (continuous_subtype_val.tendsto p).comp hp
+    have := (continuous_subtypeVal.tendsto p).comp hp
     rw [hpx] at this
     exact this
 
@@ -160,7 +160,7 @@ private theorem continuous_seqIndex_comp {X : Type u} [TopologicalSpace X] (c : 
     rw [Filter.mem_map]
     obtain ⟨N, hN⟩ := eventually_atTop.1 (hc.eventually_mem hV)
     have hsmall : ∀ᶠ t' in 𝓝 t, t'.1 < 1 / ((N : ℝ) + 1) :=
-      (continuous_subtype_val.tendsto t).eventually
+      (continuous_subtypeVal.tendsto t).eventually
         (gt_mem_nhds (by rw [ht0]; positivity))
     filter_upwards [hsmall] with t' ht'
     obtain ⟨k, hk⟩ := t'.2
@@ -312,7 +312,7 @@ private theorem restrict_isClosed {X : Type u} [TopologicalSpace X] (M : Set X)
   refine IsSeqClosed.isClosed ?_
   intro s p hs hp
   have hp' : Tendsto (fun k => (s k).1) atTop (𝓝 p.1) :=
-    (continuous_subtype_val.tendsto p).comp hp
+    (continuous_subtypeVal.tendsto p).comp hp
   let c : SeqCode X := codeOf p.1 (fun k => (s k).1) hp'
   have hD : ∀ k, sumMap X ⟨c, ((), ptSeq k)⟩ ∈ M := by
     intro k
@@ -786,7 +786,7 @@ private lemma c_seq_closed (s : ℕ → Ex2420X1 × Example1417Space)
   have hsA : Tendsto (fun n => 1 / (I n : ℝ) + Real.pi / (J n : ℝ)) atTop (𝓝 (α : ℝ)) := by
     have h1 : Tendsto (fun n => (s n).1) atTop (𝓝 α) := (continuous_fst.tendsto _).comp hw
     have h1r : Tendsto (fun n => ((s n).1 : ℝ)) atTop (𝓝 (α : ℝ)) :=
-      (continuous_subtype_val.tendsto _).comp h1
+      (continuous_subtypeVal.tendsto _).comp h1
     exact h1r.congr hA
   have hsB : Tendsto (fun n => example1417Map ((I n : ℝ) + 1 / (J n : ℝ))) atTop (𝓝 β) := by
     have h2 : Tendsto (fun n => (s n).2) atTop (𝓝 β) := (continuous_snd.tendsto _).comp hw

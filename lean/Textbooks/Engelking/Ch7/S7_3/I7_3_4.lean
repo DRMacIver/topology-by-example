@@ -78,7 +78,7 @@ private theorem dim_subspace_le_of_nat_aux {X : Type u} [TopologicalSpace X] (hX
     obtain ⟨W, hW, hxW⟩ := hx
     exact ⟨_, ⟨W, hW, rfl⟩, hxW⟩
   · rintro _ ⟨W, hW, rfl⟩
-    exact (hop W hW).preimage continuous_subtype_val
+    exact (hop W hW).preimage continuous_subtypeVal
   · rintro _ ⟨V, hV, rfl⟩
     obtain ⟨c, hc, hcV⟩ := hdiam V hV
     exact ⟨c, hc, fun x hx y hy => hcV _ hx _ hy⟩

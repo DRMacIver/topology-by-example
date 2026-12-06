@@ -25,7 +25,7 @@ theorem continuous_wrapMap : Continuous wrapMap := by
   fin_cases i <;> simp <;> fun_prop
 
 theorem continuous_wrapMapI : Continuous wrapMapI :=
-  continuous_wrapMap.comp continuous_subtype_val
+  continuous_wrapMap.comp continuous_subtypeVal
 
 theorem wrapMap_eq_iff_trig (x y : ℝ) :
     wrapMap x = wrapMap y ↔
@@ -307,7 +307,7 @@ an open mapping. -/
 theorem wrapMapI_not_isOpenMapping : ¬ IsOpenMapping wrapMapI := by
   intro h
   have hAo : IsOpen {x : unitInterval | (x : ℝ) < 1 / 2} :=
-    isOpen_lt continuous_subtype_val continuous_const
+    isOpen_lt continuous_subtypeVal continuous_const
   have hU : IsOpen (wrapMap ⁻¹' (wrapMapI '' {x : unitInterval | (x : ℝ) < 1 / 2})) :=
     (h.2 _ hAo).preimage continuous_wrapMap
   have h0 : (0 : ℝ) ∈ wrapMap ⁻¹' (wrapMapI '' {x : unitInterval | (x : ℝ) < 1 / 2}) := by

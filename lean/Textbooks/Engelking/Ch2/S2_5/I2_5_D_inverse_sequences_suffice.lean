@@ -107,12 +107,12 @@ private def seqHomeo {Idx : Type v} [Preorder Idx] {X : Idx → Type u} [∀ σ,
       (congrFun (S.bond_self (f i)) (y.1 i))
   continuous_toFun :=
     Continuous.subtype_mk
-      (continuous_pi fun i => (continuous_apply (f i)).comp continuous_subtype_val)
+      (continuous_pi fun i => (continuous_apply (f i)).comp continuous_subtypeVal)
       (fun x => (toSeqLimit S f hmono x).2)
   continuous_invFun :=
     Continuous.subtype_mk
       (continuous_pi fun σ =>
-        (S.continuous_bond (f (c σ)) σ (hc σ)).comp ((continuous_apply (c σ)).comp continuous_subtype_val))
+        (S.continuous_bond (f (c σ)) σ (hc σ)).comp ((continuous_apply (c σ)).comp continuous_subtypeVal))
       (fun y => (fromSeqLimit S f hmono c hc y).2)
 
 /-- Engelking 2.5.D.inverse-sequences-suffice (first claim): for an inverse system over a countable
@@ -190,12 +190,12 @@ private def reindexHomeo {X : ℕ+ → Type u} [∀ i, TopologicalSpace (X i)] (
       (congrFun (S.bond_self (phi i)) (y.1 i))
   continuous_toFun :=
     Continuous.subtype_mk
-      (continuous_pi fun i => (continuous_apply (phi i)).comp continuous_subtype_val)
+      (continuous_pi fun i => (continuous_apply (phi i)).comp continuous_subtypeVal)
       (fun x => (toReindexed S phi hmono x).2)
   continuous_invFun :=
     Continuous.subtype_mk
       (continuous_pi fun k =>
-        (S.continuous_bond (phi (c k)) k (hc k)).comp ((continuous_apply (c k)).comp continuous_subtype_val))
+        (S.continuous_bond (phi (c k)) k (hc k)).comp ((continuous_apply (c k)).comp continuous_subtypeVal))
       (fun y => (fromReindexed S phi hmono c hc y).2)
 
 /-- Engelking 2.5.D.inverse-sequences-suffice (second claim): any mapping of an inverse sequence to

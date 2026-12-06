@@ -123,7 +123,7 @@ theorem dim_closed_subspace_le_zero_of_normal {X : Type u} [TopologicalSpace X] 
         · rw [hU'0]; exact hM.isOpen_compl
         · rw [hU'S i]; exact hO i
     obtain ⟨m, Z, hZ, hZref, hZord⟩ := hXcov (k + 1) U' hUcov
-    refine ⟨m, fun j => Subtype.val ⁻¹' Z j, ⟨?_, fun j => (hZ.2 j).preimage continuous_subtype_val⟩, ?_, ?_⟩
+    refine ⟨m, fun j => Subtype.val ⁻¹' Z j, ⟨?_, fun j => (hZ.2 j).preimage continuous_subtypeVal⟩, ?_, ?_⟩
     · have hZc : ⋃ j, Z j = univ := hZ.1
       ext y
       simp only [mem_iUnion, mem_preimage, mem_univ, iff_true]

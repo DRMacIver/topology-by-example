@@ -91,7 +91,7 @@ theorem isNormalSpace_and_isCountablyParacompact_iff_prod_unitInterval_isNormalS
             intro U' hU' hxU'
             have hO : IsOpen (U' ×ˢ ((Subtype.val : unitInterval → ℝ) ⁻¹'
                 Set.Iio ((tpt N : unitInterval) : ℝ))) :=
-              hU'.prod (isOpen_Iio.preimage continuous_subtype_val)
+              hU'.prod (isOpen_Iio.preimage continuous_subtypeVal)
             have h0 : (x, (0 : unitInterval)) ∈ U' ×ˢ ((Subtype.val : unitInterval → ℝ) ⁻¹'
                 Set.Iio ((tpt N : unitInterval) : ℝ)) := by
               refine ⟨hxU', ?_⟩

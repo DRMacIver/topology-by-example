@@ -24,7 +24,7 @@ theorem isNormalSpace_of_disjoint_closed_completelySeparated
   -- separating map `f` at height `1/2`: `{f < 1/2}` and `{f > 1/2}` are open and separate `A`, `B`.
   refine ⟨inferInstance, fun A B hA hB hAB => ?_⟩
   obtain ⟨f, hf, hfA, hfB⟩ := h A B hA hB hAB
-  have hc : Continuous fun x => (f x : ℝ) := hf.subtype_val
+  have hc : Continuous fun x => (f x : ℝ) := hf.subtypeVal
   refine ⟨{x | (f x : ℝ) < 1 / 2}, {x | 1 / 2 < (f x : ℝ)},
     isOpen_lt hc continuous_const, isOpen_lt continuous_const hc,
     fun x hx => ?_, fun x hx => ?_, ?_⟩

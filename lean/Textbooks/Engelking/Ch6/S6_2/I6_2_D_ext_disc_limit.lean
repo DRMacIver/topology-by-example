@@ -81,7 +81,7 @@ private def cyl (k : ℕ) : Set famSeq.Limit :=
     {ULift.up (coord (some k) (Nat.succPNat k))}
 
 private lemma isOpen_cyl (k : ℕ) : IsOpen (cyl k) :=
-  ((continuous_apply (Nat.succPNat k)).comp continuous_subtype_val).isOpen_preimage _
+  ((continuous_apply (Nat.succPNat k)).comp continuous_subtypeVal).isOpen_preimage _
     (isOpen_discrete _)
 
 private def evenSet : Set famSeq.Limit := ⋃ (k : ℕ) (_ : Even k), cyl k

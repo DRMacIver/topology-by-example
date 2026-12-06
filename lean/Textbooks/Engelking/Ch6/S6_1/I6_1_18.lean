@@ -132,9 +132,9 @@ theorem isContinuum_iInter_of_directed_superset {X : Type u} [TopologicalSpace X
   -- Transport preconnectedness and compactness back to `X`.
   have hpre : IsPreconnected (⋂ s, C s) := by
     rw [← himage]
-    exact hD.image _ continuous_subtype_val.continuousOn
+    exact hD.image _ continuous_subtypeVal.continuousOn
   have hcpt : IsCompact (⋂ s, C s) := by
-    have := ((isClosed_iInter hFcl).isCompact).image (continuous_subtype_val)
+    have := ((isClosed_iInter hFcl).isCompact).image (continuous_subtypeVal)
     rw [himage] at this
     exact this
   -- Hausdorffness is inherited from `C s₀` through the embedding of `⋂ s, C s`.

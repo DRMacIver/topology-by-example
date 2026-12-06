@@ -16,9 +16,9 @@ private lemma exists_open_compact_between {X : Type u} [TopologicalSpace X]
   have : T2Space ↥(closure U₀) := hT2
   let x' : ↥(closure U₀) := ⟨x, subset_closure hxU₀⟩
   have hO' : IsOpen (Subtype.val ⁻¹' A : Set ↥(closure U₀)) :=
-    hA.preimage continuous_subtype_val
+    hA.preimage continuous_subtypeVal
   obtain ⟨C', hC'c, hx'C', hC'O⟩ := exists_compact_subset hO' (show x' ∈ Subtype.val ⁻¹' A from hx)
-  have hC : IsCompact (Subtype.val '' C' : Set X) := hC'c.image continuous_subtype_val
+  have hC : IsCompact (Subtype.val '' C' : Set X) := hC'c.image continuous_subtypeVal
   have hnhd : C' ∈ 𝓝 x' := mem_interior_iff_mem_nhds.1 hx'C'
   obtain ⟨u, hu, huC⟩ := (mem_nhds_subtype _ x' C').1 hnhd
   obtain ⟨t, htu, hto, hxt⟩ := mem_nhds_iff.1 hu

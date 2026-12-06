@@ -160,9 +160,9 @@ theorem isNormalSpace_subset_sigma {S : Type u} {X : S → Type u}
     let B_t : Set ↥(Sigma.mk t ⁻¹' M : Set (X t)) :=
       (fun b => (⟨t, b.1⟩ : Σ s, X s)) ⁻¹' CB
     have hA_t : IsClosed A_t :=
-      hCA.preimage (continuous_sigmaMk.comp continuous_subtype_val)
+      hCA.preimage (continuous_sigmaMk.comp continuous_subtypeVal)
     have hB_t : IsClosed B_t :=
-      hCB.preimage (continuous_sigmaMk.comp continuous_subtype_val)
+      hCB.preimage (continuous_sigmaMk.comp continuous_subtypeVal)
     have hdis : A_t ∩ B_t = ∅ :=
       Set.eq_empty_iff_forall_notMem.2 fun b hb => hD ⟨t, b.1⟩ b.2 hb.1 hb.2
     obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ := (h t).2 A_t B_t hA_t hB_t hdis
@@ -188,8 +188,8 @@ theorem isNormalSpace_subset_sigma {S : Type u} {X : S → Type u}
   choose W₁ W₂ hW₁ hW₂ hA' hB' hdis' using key
   refine ⟨Subtype.val ⁻¹' {p : Σ t, X t | p.2 ∈ W₁ p.1},
     Subtype.val ⁻¹' {p : Σ t, X t | p.2 ∈ W₂ p.1},
-    (sigma_isOpen_fiber hW₁).preimage continuous_subtype_val,
-    (sigma_isOpen_fiber hW₂).preimage continuous_subtype_val, ?_, ?_, ?_⟩
+    (sigma_isOpen_fiber hW₁).preimage continuous_subtypeVal,
+    (sigma_isOpen_fiber hW₂).preimage continuous_subtypeVal, ?_, ?_, ?_⟩
   · intro b hb
     exact hA' b.1.1 b.1.2 b.2 hb
   · intro b hb

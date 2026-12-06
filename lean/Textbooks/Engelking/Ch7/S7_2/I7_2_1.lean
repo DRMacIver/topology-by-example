@@ -37,7 +37,7 @@ private theorem cs721_step {X : Type u} [TopologicalSpace X] (hX : IsNormalSpace
   let Vs : Fin k → Set ↥F := fun i => Subtype.val ⁻¹' V i
   have hVs : IsOpenCover Vs := by
     have hcov : ⋃ i, V i = univ := hV.1
-    refine ⟨?_, fun i => (hV.2 i).preimage continuous_subtype_val⟩
+    refine ⟨?_, fun i => (hV.2 i).preimage continuous_subtypeVal⟩
     refine isCover_iff_forall_exists.2 fun x => ?_
     have hx : (x : X) ∈ ⋃ i, V i := by
       rw [hcov]

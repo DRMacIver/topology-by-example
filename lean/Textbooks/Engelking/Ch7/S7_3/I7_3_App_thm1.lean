@@ -80,7 +80,7 @@ theorem exists_continuous_barycentricCoord_of_isLinIndepPoints {n m : ℕ} (a : 
     exact ⟨t.1, t.2, rfl⟩
   let G : coeffSimplex m → simplexSpan a := fun t => ⟨∑ i, t.1 i • a i, hmem t⟩
   have hGcont : Continuous G :=
-    Continuous.subtype_mk ((continuous_linComb a).comp continuous_subtype_val) hmem
+    Continuous.subtype_mk ((continuous_linComb a).comp continuous_subtypeVal) hmem
   -- `G` is injective, by linear independence of the vertices.
   have hinj : Function.Injective G := by
     intro s t hst
@@ -109,7 +109,7 @@ theorem exists_continuous_barycentricCoord_of_isLinIndepPoints {n m : ℕ} (a : 
   refine ⟨fun x => ⟨(Hm.symm x).1 j, nonneg_of_mem_coeffSimplex (Hm.symm x).2 j,
     le_one_of_mem_coeffSimplex (Hm.symm x).2 j⟩, ?_, ?_⟩
   · have hc : Continuous (fun x : simplexSpan a => (Hm.symm x).1 j) :=
-      ((continuous_apply j).comp continuous_subtype_val).comp Hm.symm.continuous
+      ((continuous_apply j).comp continuous_subtypeVal).comp Hm.symm.continuous
     exact hc.subtype_mk _
   · intro x t ht
     -- The coordinates of `x` with respect to `a` are unique, and `Hm.symm x` provides a solution.

@@ -27,7 +27,7 @@ theorem isClosedMapping_restrict_preimage_of_isClosedMapping
         exact y.2
       exact ⟨⟨x, hxL⟩, hx, Subtype.ext hxy⟩
   rw [key]
-  exact (hf.2 t ht).preimage continuous_subtype_val
+  exact (hf.2 t ht).preimage continuous_subtypeVal
 
 /-- Engelking 2.1.4. If `f : X → Y` is an open mapping and `L` is a subspace of `Y`, then the
 restriction of `f` to `f⁻¹(L)`, viewed as a map `f⁻¹(L) → L`, is an open mapping. -/
@@ -52,6 +52,6 @@ theorem isOpenMapping_restrict_preimage_of_isOpenMapping
         exact y.2
       exact ⟨⟨x, hxL⟩, hx, Subtype.ext hxy⟩
   rw [key]
-  exact (hf.2 t ht).preimage continuous_subtype_val
+  exact (hf.2 t ht).preimage continuous_subtypeVal
 
 end Engelking

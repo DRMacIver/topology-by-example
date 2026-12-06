@@ -55,7 +55,7 @@ private noncomputable def fiberSystem {Idx : Type v} [Preorder Idx] {X : Idx →
       funext fun u => fiberBond_val F hy hfib h u
     refine continuous_induced_rng.2 ?_
     rw [key]
-    exact (S.continuous_bond _ _ (F.phi_mono h)).comp continuous_subtype_val
+    exact (S.continuous_bond _ _ (F.phi_mono h)).comp continuous_subtypeVal
   bond_comp σ ρ τ hτ hρ := by
     funext u
     apply Subtype.ext

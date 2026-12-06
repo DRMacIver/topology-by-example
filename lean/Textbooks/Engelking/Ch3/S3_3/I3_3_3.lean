@@ -48,7 +48,7 @@ theorem exists_continuous_unitInterval_zero_one_compact_preimage_Icc
     rw [h1]; norm_num
   · intro a ha
     have hclosed : IsClosed {x : X | (f x : ℝ) ∈ Set.Icc (0 : ℝ) a} :=
-      isClosed_Icc.preimage (continuous_subtype_val.comp hfc)
+      isClosed_Icc.preimage (continuous_subtypeVal.comp hfc)
     have hsub : {x : X | (f x : ℝ) ∈ Set.Icc (0 : ℝ) a} ⊆ tsupport g := by
       intro x hx
       have h2 : 1 - g x ≤ a := hx.2

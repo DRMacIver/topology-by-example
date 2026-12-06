@@ -37,7 +37,7 @@ theorem isPerfectMapping_combination_of_finite_cover {X Y : Type*}
         exact hp
     rw [hset]
     exact isCompact_iUnion fun i =>
-      ((hfp i).isAlmostPerfectMapping.2 y).image continuous_subtype_val
+      ((hfp i).isAlmostPerfectMapping.2 y).image continuous_subtypeVal
   exact ⟨inferInstance, hclosed, hfib⟩
 
 end Engelking

@@ -14,7 +14,7 @@ private theorem charSet_preimage_val_le {X : Type u} [TopologicalSpace X] (A F :
     Cardinal.mk_image_le.trans hcard⟩
   · rintro _ ⟨U, hU, rfl⟩
     obtain ⟨hUo, hFU⟩ := hB.1 U hU
-    exact ⟨hUo.preimage continuous_subtype_val, fun a ha => hFU ha⟩
+    exact ⟨hUo.preimage continuous_subtypeVal, fun a ha => hFU ha⟩
   · intro V hV hKV
     obtain ⟨W, hW, rfl⟩ := isOpen_induced_iff.1 hV
     have hZ : IsOpen (W ∪ Aᶜ) := hW.union hA.isOpen_compl
@@ -90,7 +90,7 @@ private theorem charSet_subtype_le_of_base {X : Type u} [TopologicalSpace X] (A 
     Cardinal.mk_le_aleph0_iff.2 (hBc.image _).to_subtype⟩
   · rintro _ ⟨U, hU, rfl⟩
     obtain ⟨hUo, hKU⟩ := hB.1 U hU
-    exact ⟨hUo.preimage continuous_subtype_val, fun a ha => hKU ha⟩
+    exact ⟨hUo.preimage continuous_subtypeVal, fun a ha => hKU ha⟩
   · intro V hV hKV
     obtain ⟨W, hW, rfl⟩ := isOpen_induced_iff.1 hV
     have hKW : K ⊆ W := fun x hx =>

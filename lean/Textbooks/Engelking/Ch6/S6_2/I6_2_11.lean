@@ -23,7 +23,7 @@ theorem isZeroDimensional_subtype_of_isZeroDimensional {X : Type u} [Topological
   refine ZeroDimensionalSpace.of_isTopologicalBasis
     (u := (preimage Subtype.val) '' {s : Set X | IsClopen s}) ?_ ?_
   · rintro _ ⟨C, hC, rfl⟩
-    exact hC.preimage continuous_subtype_val
+    exact hC.preimage continuous_subtypeVal
   · exact Topology.IsInducing.subtypeVal.isTopologicalBasis isTopologicalBasis_isClopen
 
 /-- Engelking 6.2.11. If a strongly zero-dimensional space `X` has a non-empty subspace `M` such that every
@@ -58,7 +58,7 @@ theorem isStronglyZeroDimensional_subtype_of_extendable {X : Type u} [Topologica
       rw [h]
       exact hf1 b hb
   obtain ⟨U, hUc, hAU, hUB⟩ := hXsep _ _ hFA
-  refine ⟨Subtype.val ⁻¹' U, hUc.preimage continuous_subtype_val, ?_, ?_⟩
+  refine ⟨Subtype.val ⁻¹' U, hUc.preimage continuous_subtypeVal, ?_, ?_⟩
   · intro a ha
     exact hAU ⟨a, ha, rfl⟩
   · intro a ha haB

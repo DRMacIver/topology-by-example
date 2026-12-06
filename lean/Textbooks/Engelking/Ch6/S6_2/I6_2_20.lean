@@ -309,7 +309,7 @@ theorem dowker_S_zeroDimensional (Q : Ordinal.{0} → Set unitInterval) (hQ : Is
       obtain ⟨d, hd, hdS⟩ :=
         dowker_no_interval Q hQ α hα (p.1 : ℝ) ((p.1 : ℝ) + ε) (by linarith)
       have hcont : Continuous (fun v : ↥(dowkerS Q α) => ((v.1 : unitInterval) : ℝ)) :=
-        continuous_subtype_val.comp continuous_subtype_val
+        continuous_subtypeVal.comp continuous_subtypeVal
       have hKeq : (fun v : ↥(dowkerS Q α) => ((v.1 : unitInterval) : ℝ)) ⁻¹' Set.Icc c d
           = (fun v : ↥(dowkerS Q α) => ((v.1 : unitInterval) : ℝ)) ⁻¹' Set.Ioo c d := by
         ext v
@@ -350,7 +350,7 @@ theorem dowker_Yalpha_clopen_in_Y (Q : Ordinal.{0} → Set unitInterval) (hQ : I
     simp only [Set.mem_preimage, dowkerYalpha]
     exact ⟨fun h => h.2, fun h => ⟨y.2, h⟩⟩
   rw [hset]
-  exact (dowker_Xalpha_clopen α hα).preimage (continuous_fst.comp continuous_subtype_val)
+  exact (dowker_Xalpha_clopen α hα).preimage (continuous_fst.comp continuous_subtypeVal)
 
 /-- Helper: `S_γ ⊆ S_α` whenever `γ ≤ α`, since removing fewer classes gives a larger set. -/
 private theorem dowkerS_mono (Q : Ordinal.{0} → Set unitInterval) {γ α : Ordinal.{0}} (h : γ ≤ α) :
@@ -509,7 +509,7 @@ private theorem dowkerXsub_secondCountable (α : Ordinal.{0}) (hα : α < Ordina
         dowkerXBase α) := by
     apply TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds
     · rintro _ ⟨N, hN, rfl⟩
-      exact IsOpen.preimage continuous_subtype_val (dowkerXBase_isOpen α N hN)
+      exact IsOpen.preimage continuous_subtypeVal (dowkerXBase_isOpen α N hN)
     · intro a V haV hV
       obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 hV
       have haO : a.1 ∈ O := by
@@ -568,10 +568,10 @@ theorem dowker_Yalpha_zeroDimensional (Q : Ordinal.{0} → Set unitInterval) (hQ
   have hS_mem : ∀ q : ↥(dowkerYalpha Q α), (q : OrdinalW × unitInterval).2 ∈ dowkerS Q α :=
     fun q => dowkerYalpha_snd_mem Q α _ q.2
   have hπ1 : Continuous (fun q : ↥(dowkerYalpha Q α) => (q : OrdinalW × unitInterval).1) :=
-    continuous_fst.comp continuous_subtype_val
+    continuous_fst.comp continuous_subtypeVal
   have hπ2 : Continuous (fun q : ↥(dowkerYalpha Q α) =>
       (⟨(q : OrdinalW × unitInterval).2, hS_mem q⟩ : ↥(dowkerS Q α))) :=
-    Continuous.subtype_mk (continuous_snd.comp continuous_subtype_val) hS_mem
+    Continuous.subtype_mk (continuous_snd.comp continuous_subtypeVal) hS_mem
   refine isZeroDimensional_iff.2 ⟨?_, inferInstance, ?_⟩
   · refine ⟨⟨((⟨α, Set.mem_Iic.2 hα.le⟩ : OrdinalW), x0.1), ?_⟩⟩
     exact ⟨⟨hα, x0.2⟩, le_rfl⟩
@@ -587,7 +587,7 @@ theorem dowker_Yalpha_zeroDimensional (Q : Ordinal.{0} → Set unitInterval) (hQ
       have hpS' : p.1.2 ∈ dowkerS Q α := dowkerS_mono Q hγα hpS
       obtain ⟨C, hCc, hCm, hCu⟩ := dowker_W_clopen_nbhd u hu p.1.1 hpu hγ1
       have hVo : IsOpen (Subtype.val ⁻¹' v : Set ↥(dowkerS Q α)) :=
-        IsOpen.preimage continuous_subtype_val hv
+        IsOpen.preimage continuous_subtypeVal hv
       have hs0V : (⟨p.1.2, hpS'⟩ : ↥(dowkerS Q α)) ∈ (Subtype.val ⁻¹' v : Set ↥(dowkerS Q α)) := hpv
       obtain ⟨K, ⟨hKc, hsK⟩, hKV⟩ := (Filter.HasBasis.mem_iff
         (zeroDimensionalSpace_iff_nhds_hasBasis_isClopen.1 hS_zd ⟨p.1.2, hpS'⟩)).1
@@ -617,9 +617,9 @@ theorem dowker_Y_zeroDimensional (Q : Ordinal.{0} → Set unitInterval) (hQ : Is
   obtain ⟨x0⟩ := hS0.1
   refine isZeroDimensional_iff.2 ⟨⟨(ordinalWZero, x0.1), ⟨Ordinal.omega_pos 1, x0.2⟩⟩, inferInstance, ?_⟩
   have hπ1 : Continuous (fun q : ↥(dowkerY Q) => (q : OrdinalW × unitInterval).1) :=
-    continuous_fst.comp continuous_subtype_val
+    continuous_fst.comp continuous_subtypeVal
   have hπ2 : Continuous (fun q : ↥(dowkerY Q) => (q : OrdinalW × unitInterval).2) :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
   refine zeroDimensionalSpace_iff_nhds_hasBasis_isClopen.2 fun p =>
     Filter.hasBasis_iff.2 fun t => ⟨fun ht => ?_, fun hK => ?_⟩
   · obtain ⟨U, hUt, hUo, hpU⟩ := mem_nhds_iff.1 ht
@@ -639,7 +639,7 @@ theorem dowker_Y_zeroDimensional (Q : Ordinal.{0} → Set unitInterval) (hQ : Is
     -- a clopen neighbourhood of `x` in `S_γ`
     have hSZ := isZeroDimensional_iff.1 (dowker_S_zeroDimensional Q hQ p.1.1.1 hγ1)
     have hVo : IsOpen (Subtype.val ⁻¹' v : Set ↥(dowkerS Q p.1.1.1)) :=
-      IsOpen.preimage continuous_subtype_val hv
+      IsOpen.preimage continuous_subtypeVal hv
     have hs0V : (⟨p.1.2, hpS⟩ : ↥(dowkerS Q p.1.1.1)) ∈
         (Subtype.val ⁻¹' v : Set ↥(dowkerS Q p.1.1.1)) := hpv
     obtain ⟨K, ⟨hKc, hsK⟩, hKV⟩ := (Filter.HasBasis.mem_iff
@@ -998,9 +998,9 @@ private theorem dowker_Ystar_core (Q : Ordinal.{0} → Set unitInterval) (hQ : I
     · exact ⟨h, hqα⟩
   have hYα_Ys : dowkerYalpha Q α ⊆ dowkerYstar Q := fun q hq => Or.inr hq.1
   have hcl1 : IsClosed (Subtype.val ⁻¹' F : Set ↥(dowkerYalpha Q α)) :=
-    hF.preimage continuous_subtype_val
+    hF.preimage continuous_subtypeVal
   have hcl2 : IsClosed (Subtype.val ⁻¹' G : Set ↥(dowkerYalpha Q α)) :=
-    hG.preimage continuous_subtype_val
+    hG.preimage continuous_subtypeVal
   have hdisjY : Disjoint (Subtype.val ⁻¹' F : Set ↥(dowkerYalpha Q α))
       (Subtype.val ⁻¹' G) := by
     rw [Set.disjoint_left]
@@ -1062,8 +1062,8 @@ theorem dowker_Ystar_normal (Q : Ordinal.{0} → Set unitInterval) (hQ : IsDowke
   have hFG : ∀ q ∈ dowkerYstar Q, q ∈ F → q ∈ G → False := fun q hq hqF hqG =>
     (Set.eq_empty_iff_forall_notMem.1 hAB ⟨q, hq⟩) ⟨hqF, hqG⟩
   obtain ⟨W1, W2, hW1, hW2, hP1, hP2, hP3⟩ := dowker_Ystar_core Q hQ F G hF hG hFG
-  refine ⟨Subtype.val ⁻¹' W1, Subtype.val ⁻¹' W2, hW1.preimage continuous_subtype_val,
-    hW2.preimage continuous_subtype_val, fun x hx => hP1 x.1 x.2 hx,
+  refine ⟨Subtype.val ⁻¹' W1, Subtype.val ⁻¹' W2, hW1.preimage continuous_subtypeVal,
+    hW2.preimage continuous_subtypeVal, fun x hx => hP1 x.1 x.2 hx,
     fun x hx => hP2 x.1 x.2 hx, ?_⟩
   exact Set.eq_empty_iff_forall_notMem.2 fun x hx => hP3 x.1 x.2 hx.1 hx.2
 
@@ -1084,8 +1084,8 @@ theorem dowker_Y_normal (Q : Ordinal.{0} → Set unitInterval) (hQ : IsDowkerSeq
     fun q hq h1 h2 => dowker_K Q hQ F G hF hG hFGY q hq h1 h2
   obtain ⟨W1, W2, hW1, hW2, hP1, hP2, hP3⟩ :=
     dowker_Ystar_core Q hQ _ _ isClosed_closure isClosed_closure hFG'
-  refine ⟨Subtype.val ⁻¹' W1, Subtype.val ⁻¹' W2, hW1.preimage continuous_subtype_val,
-    hW2.preimage continuous_subtype_val, ?_, ?_, ?_⟩
+  refine ⟨Subtype.val ⁻¹' W1, Subtype.val ⁻¹' W2, hW1.preimage continuous_subtypeVal,
+    hW2.preimage continuous_subtypeVal, ?_, ?_, ?_⟩
   · intro x hx
     exact hP1 x.1 (hYYs x.2) (subset_closure ⟨hx, x.2⟩)
   · intro x hx
@@ -1166,7 +1166,7 @@ theorem dowker_Y_not_stronglyZeroDimensional (Q : Ordinal.{0} → Set unitInterv
   let A : Set ↥(dowkerY Q) := {y | (y : OrdinalW × unitInterval).2 = 0}
   let B : Set ↥(dowkerY Q) := {y | (y : OrdinalW × unitInterval).2 = 1}
   have hsep : CompletelySeparated A B :=
-    ⟨fun y => (y : OrdinalW × unitInterval).2, continuous_snd.comp continuous_subtype_val,
+    ⟨fun y => (y : OrdinalW × unitInterval).2, continuous_snd.comp continuous_subtypeVal,
       fun y hy => hy, fun y hy => hy⟩
   obtain ⟨U, hUc, hAU, hUB⟩ := (isStronglyZeroDimensional_iff_clopen_between hne hT).1 hSZ A B hsep
   obtain ⟨t, ht, hUt⟩ := isClosed_induced_iff.1 hUc.isClosed
@@ -1335,7 +1335,7 @@ private noncomputable def dowkerQZ (Q : Ordinal.{0} → Set unitInterval) (f : �
 private theorem dowkerPZ_Y (Q : Ordinal.{0} → Set unitInterval) (f : ↥(dowkerY Q) → unitInterval)
     (hf : Continuous f) (r : ℝ) (q : OrdinalW × unitInterval) (hq : q ∈ dowkerY Q)
     (hqP : q ∈ dowkerPZ Q f r) : (f ⟨q, hq⟩ : ℝ) ≤ r := by
-  have hc : Continuous (fun y : ↥(dowkerY Q) => (f y : ℝ)) := continuous_subtype_val.comp hf
+  have hc : Continuous (fun y : ↥(dowkerY Q) => (f y : ℝ)) := continuous_subtypeVal.comp hf
   obtain ⟨T, hT, hTA⟩ := isClosed_induced_iff.1 (isClosed_le hc continuous_const)
   have hsub : Subtype.val '' {y : ↥(dowkerY Q) | (f y : ℝ) ≤ r} ⊆ T := by
     rintro _ ⟨y, hy, rfl⟩
@@ -1352,7 +1352,7 @@ private theorem dowkerPZ_Y (Q : Ordinal.{0} → Set unitInterval) (f : ↥(dowke
 private theorem dowkerQZ_Y (Q : Ordinal.{0} → Set unitInterval) (f : ↥(dowkerY Q) → unitInterval)
     (hf : Continuous f) (r : ℝ) (q : OrdinalW × unitInterval) (hq : q ∈ dowkerY Q)
     (hqP : q ∈ dowkerQZ Q f r) : r ≤ (f ⟨q, hq⟩ : ℝ) := by
-  have hc : Continuous (fun y : ↥(dowkerY Q) => (f y : ℝ)) := continuous_subtype_val.comp hf
+  have hc : Continuous (fun y : ↥(dowkerY Q) => (f y : ℝ)) := continuous_subtypeVal.comp hf
   obtain ⟨T, hT, hTA⟩ := isClosed_induced_iff.1 (isClosed_le continuous_const hc)
   have hsub : Subtype.val '' {y : ↥(dowkerY Q) | r ≤ (f y : ℝ)} ⊆ T := by
     rintro _ ⟨y, hy, rfl⟩
@@ -1419,9 +1419,9 @@ private theorem dowker_interior (Q : Ordinal.{0} → Set unitInterval) (hQ : IsD
   have hrm : r < (r + s) / 2 := by linarith
   have hms : (r + s) / 2 < s := by linarith
   have hAc : IsClosed {p : ↥(dowkerYstar Q) | p.1 ∈ dowkerPZ Q f r} :=
-    isClosed_closure.preimage continuous_subtype_val
+    isClosed_closure.preimage continuous_subtypeVal
   have hBc : IsClosed {p : ↥(dowkerYstar Q) | p.1 ∈ dowkerQZ Q f ((r + s) / 2)} :=
-    isClosed_closure.preimage continuous_subtype_val
+    isClosed_closure.preimage continuous_subtypeVal
   have hdisj : Disjoint {p : ↥(dowkerYstar Q) | p.1 ∈ dowkerPZ Q f r}
       {p : ↥(dowkerYstar Q) | p.1 ∈ dowkerQZ Q f ((r + s) / 2)} :=
     Set.disjoint_left.2 fun p hpA hpB => dowkerPZ_disjoint Q hQ f hf hrm p hpA hpB
@@ -1511,7 +1511,7 @@ private theorem dowkerFn_gt_open (Q : Ordinal.{0} → Set unitInterval) (hQ : Is
       exact hq (dowkerPZ_mono Q f (not_le.1 hlt).le hs')
     have hrq : r ≤ dowkerFn Q f q := le_csInf (dowkerFn_nonempty Q hQ f q) hlow
     exact lt_of_lt_of_le har hrq
-  · exact (isClosed_closure.isOpen_compl).preimage continuous_subtype_val
+  · exact (isClosed_closure.isOpen_compl).preimage continuous_subtypeVal
 
 private theorem dowkerFn_continuous (Q : Ordinal.{0} → Set unitInterval) (hQ : IsDowkerSequence Q)
     (f : ↥(dowkerY Q) → unitInterval) (hf : Continuous f) :
@@ -1541,7 +1541,7 @@ theorem dowker_stoneCech_Ystar_eq_Y (Q : Ordinal.{0} → Set unitInterval) (hQ :
   have : NormalSpace ↥(dowkerYstar Q) := (isNormalSpace_iff.1 (dowker_Ystar_normal Q hQ)).2
   have hj : Continuous (dowkerInclYstar Q) := by
     unfold dowkerInclYstar
-    exact Continuous.subtype_mk continuous_subtype_val _
+    exact Continuous.subtype_mk continuous_subtypeVal _
   have hg : Continuous (fun y : ↥(dowkerY Q) => stoneCechUnit (dowkerInclYstar Q y)) :=
     continuous_stoneCechUnit.comp hj
   -- the extension `φ : βY → βY*` of the unit map of `Y*` restricted to `Y`

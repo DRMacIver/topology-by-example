@@ -126,7 +126,7 @@ private theorem closed_M (R : Set (StoneCech ℝ))
       by_contra hn
       exact x.2 ⟨hx, hn⟩
   rw [hset]
-  exact isClosed_closure.preimage continuous_subtype_val
+  exact isClosed_closure.preimage continuous_subtypeVal
 
 private theorem nat_eq_of_mem_ball (m n : ℕ) (h : (m : ℝ) ∈ Metric.ball (n : ℝ) (1 / 2)) : m = n := by
   rw [Metric.mem_ball, Real.dist_eq] at h
@@ -157,7 +157,7 @@ private theorem discrete_M (R : Set (StoneCech ℝ))
       exact Metric.mem_ball_self (by norm_num)
     exact this
   rw [isOpen_induced_iff]
-  refine ⟨Subtype.val ⁻¹' W, hWo.preimage continuous_subtype_val, ?_⟩
+  refine ⟨Subtype.val ⁻¹' W, hWo.preimage continuous_subtypeVal, ?_⟩
   ext ⟨y, hy⟩
   constructor
   · intro hyW
@@ -338,7 +338,7 @@ private theorem natToBetaReal_injective : Function.Injective natToBetaReal := by
   obtain ⟨φ, hφc, hφp, hφq⟩ := urysohn_unitInterval (isClosed_singleton (x := p))
     (isClosed_singleton (x := q)) (Set.disjoint_singleton.2 hne)
   have hfc : Continuous (fun n : ℕ => ((φ (stoneCechUnit n) : unitInterval) : ℝ)) :=
-    continuous_subtype_val.comp (hφc.comp continuous_stoneCechUnit)
+    continuous_subtypeVal.comp (hφc.comp continuous_stoneCechUnit)
   obtain ⟨g, hg⟩ := ContinuousMap.exists_extension Nat.isClosedEmbedding_coe_real ⟨_, hfc⟩
   have hgn : ∀ n : ℕ, g (n : ℝ) = ((φ (stoneCechUnit n) : unitInterval) : ℝ) :=
     fun n => DFunLike.congr_fun hg n

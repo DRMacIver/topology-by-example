@@ -343,7 +343,7 @@ private lemma sphereMap_mem (n : ℕ) (x : Fin n → unitInterval) : sphereMap n
 private lemma continuous_sphereY {n : ℕ} (j : Fin n) :
     Continuous fun x : Fin n → unitInterval => sphereY x j := by
   unfold sphereY
-  exact ((continuous_const.mul (continuous_subtype_val.comp (continuous_apply j))).sub
+  exact ((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply j))).sub
     continuous_const).div_const _
 
 /-- Helper: continuity of the sum of squares of the coordinates. -/

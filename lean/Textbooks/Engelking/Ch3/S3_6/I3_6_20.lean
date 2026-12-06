@@ -99,7 +99,7 @@ theorem disjoint_closure_image_exampleDiagonal (m : Cardinal.{u}) (hm : Cardinal
   -- the coordinate at f on the closure, and its two closed level sets
   let ev : closure (Set.range (exampleDiagonal m)) → Bool :=
     fun y => (y.1 : ∀ _g : (DiscreteSpace m → Bool), Bool) f
-  have hev : Continuous ev := (continuous_apply f).comp continuous_subtype_val
+  have hev : Continuous ev := (continuous_apply f).comp continuous_subtypeVal
   have hC0 : IsClosed (ev ⁻¹' {false}) := (isClosed_discrete _).preimage hev
   have hC1 : IsClosed (ev ⁻¹' {true}) := (isClosed_discrete _).preimage hev
   have hA0 : closure (exampleDiagonalEmbedding m '' A) ⊆ ev ⁻¹' {false} := by

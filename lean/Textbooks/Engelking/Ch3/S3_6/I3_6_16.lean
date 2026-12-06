@@ -177,7 +177,7 @@ theorem not_isSequentialSpace_of_not_discreteTopology_subspace_betaN (hN : IsTyc
       fun n h => Set.mem_compl_singleton_iff.1 (hx n) (Subtype.ext h)
     exact not_tendsto_of_ne (Subtype.val p : StoneCech ℕ)
       (fun n => (Subtype.val (x n) : StoneCech ℕ)) hv
-      ((continuous_subtype_val.tendsto p).comp hlim)
+      ((continuous_subtypeVal.tendsto p).comp hlim)
   have h := isOpen_compl_iff.2 hcl
   simpa using h
 

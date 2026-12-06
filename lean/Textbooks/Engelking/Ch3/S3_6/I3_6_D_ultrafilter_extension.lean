@@ -77,7 +77,7 @@ private theorem fipSet_of_filter {X : Type u} [TopologicalSpace X] {F : Set (Set
         subst hs'
         simpa using hsub (mem_insert a ∅)
   intro B hBF hB hne
-  refine nonempty_iff_ne_empty.2 fun h0 => hF.empty_notMem ?_
+  refine Set.ne_empty_iff_nonempty.1 fun h0 => hF.empty_notMem ?_
   have := key B hB hBF hne
   rwa [h0] at this
 

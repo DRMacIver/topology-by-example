@@ -327,9 +327,9 @@ private theorem i7120_finite_slices (Q : Ordinal.{0} → Set unitInterval)
   have hFk : IsCompact F := hpre.of_isClosed_subset hF (fun x hx => ⟨hFE x hx, x.2⟩)
   have : CompactSpace ↥F := isCompact_iff_compactSpace.1 hFk
   have hπW : Continuous (fun z : ↥F => z.1.1.1) :=
-    continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)
+    continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)
   have hπ2 : Continuous (fun z : ↥F => z.1.1.2) :=
-    continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)
+    continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)
   have : TotallySeparatedSpace ↥F := by
     rw [totallySeparatedSpace_iff_exists_isClopen]
     intro x y hxy
@@ -391,7 +391,7 @@ private def i7120_e (Q : Ordinal.{0} → Set unitInterval) (α : Ordinal.{0})
 
 private theorem i7120_e_continuous (Q : Ordinal.{0} → Set unitInterval) (α : Ordinal.{0}) :
     Continuous (i7120_e Q α) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 /-- The image of `Y_α ∩ S` in `Y*` is `{x ∈ Y* : x ∈ S, x ≤ α}`. -/
 private theorem i7120_e_image (Q : Ordinal.{0} → Set unitInterval) (α : Ordinal.{0})
@@ -416,8 +416,8 @@ private theorem i7120_e_open (Q : Ordinal.{0} → Set unitInterval) (α : Ordina
     IsOpen (i7120_e Q α '' U) := by
   obtain ⟨O, hO, rfl⟩ := isOpen_induced_iff.1 hU
   rw [i7120_e_image Q α hα]
-  exact (hO.preimage continuous_subtype_val).inter
-    ((dowker_Xalpha_clopen α hα).isOpen.preimage (continuous_fst.comp continuous_subtype_val))
+  exact (hO.preimage continuous_subtypeVal).inter
+    ((dowker_Xalpha_clopen α hα).isOpen.preimage (continuous_fst.comp continuous_subtypeVal))
 
 /-- Images of closed sets of `Y_α` are closed in `Y*`. -/
 private theorem i7120_e_closed (Q : Ordinal.{0} → Set unitInterval) (α : Ordinal.{0})
@@ -425,8 +425,8 @@ private theorem i7120_e_closed (Q : Ordinal.{0} → Set unitInterval) (α : Ordi
     IsClosed (i7120_e Q α '' U) := by
   obtain ⟨C, hC, rfl⟩ := isClosed_induced_iff.1 hU
   rw [i7120_e_image Q α hα]
-  exact (hC.preimage continuous_subtype_val).inter
-    ((dowker_Xalpha_clopen α hα).isClosed.preimage (continuous_fst.comp continuous_subtype_val))
+  exact (hC.preimage continuous_subtypeVal).inter
+    ((dowker_Xalpha_clopen α hα).isClosed.preimage (continuous_fst.comp continuous_subtypeVal))
 
 /-- Every point of `Y*` lying at a level `≤ α` comes from `Y_α`. -/
 private theorem i7120_e_surj (Q : Ordinal.{0} → Set unitInterval) (α : Ordinal.{0})
@@ -585,9 +585,9 @@ theorem dowker_Ystar_Ind_le_one (Q : Ordinal.{0} → Set unitInterval) (hQ : IsD
   set T : Set ↥(dowkerYstar Q) := (fun x : ↥(dowkerYstar Q) => x.1.1) ⁻¹' {w | α < w.1} ∩
     (fun x : ↥(dowkerYstar Q) => x.1.2) ⁻¹' G with hTdef
   have hπ1 : Continuous (fun x : ↥(dowkerYstar Q) => x.1.1) :=
-    continuous_fst.comp continuous_subtype_val
+    continuous_fst.comp continuous_subtypeVal
   have hπ2 : Continuous (fun x : ↥(dowkerYstar Q) => x.1.2) :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
   have hTo : IsOpen T := ((i7120_gt_clopen α hα).isOpen.preimage hπ1).inter (hGo.preimage hπ2)
   refine ⟨H ∪ T, hH.isOpen.union hTo, ?_, ?_, ?_⟩
   · intro x hx
@@ -702,9 +702,9 @@ theorem dowker_Ystar_dim_le_one (Q : Ordinal.{0} → Set unitInterval) (hQ : IsD
        fun i => (hU.2 i).preimage he⟩
   -- the tubes over the intervals
   have hπ1 : Continuous (fun x : ↥(dowkerYstar Q) => x.1.1) :=
-    continuous_fst.comp continuous_subtype_val
+    continuous_fst.comp continuous_subtypeVal
   have hπ2 : Continuous (fun x : ↥(dowkerYstar Q) => x.1.2) :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
   let T : Fin k → Set ↥(dowkerYstar Q) := fun i =>
     (fun x : ↥(dowkerYstar Q) => x.1.1) ⁻¹' {w | α < w.1} ∩
       ⋃ j, ⋃ (_ : ii j = i), (fun x : ↥(dowkerYstar Q) => x.1.2) ⁻¹' Metric.ball (c j) (1 / r)
@@ -763,7 +763,7 @@ theorem dowker_Ystar_dim_le_one (Q : Ordinal.{0} → Set unitInterval) (hQ : IsD
   · -- order `≤ 1`
     intro F hF
     by_contra hne
-    obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.2 hne
+    obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.1 hne
     obtain ⟨a, b, d, ha, hb, hd, hab, had, hbd⟩ :=
       Finset.two_lt_card_iff.1 (by omega : 2 < F.card)
     have hxa := Set.mem_iInter₂.1 hx a ha

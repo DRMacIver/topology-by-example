@@ -79,10 +79,10 @@ theorem nonempty_homeomorph_closed_subspace_prod_RN0_of_isGδ {X : Type u} [Topo
         rw [div_eq_iff hne]
         exact hp.symm
       continuous_toFun := by
-        refine Continuous.subtype_mk (continuous_subtype_val.prodMk
+        refine Continuous.subtype_mk (continuous_subtypeVal.prodMk
           (continuous_pi fun i => ?_)) _
-        exact continuous_const.div ((dposAux_continuous _).comp continuous_subtype_val)
+        exact continuous_const.div ((dposAux_continuous _).comp continuous_subtypeVal)
           fun a => (hpos (a : X) a.2 i).ne'
-      continuous_invFun := (continuous_fst.comp continuous_subtype_val).subtype_mk _ }
+      continuous_invFun := (continuous_fst.comp continuous_subtypeVal).subtype_mk _ }
 
 end Engelking

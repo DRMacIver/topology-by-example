@@ -30,7 +30,7 @@ private def homeoMkImage {X : Type u} [TopologicalSpace X] {A : Set X} (hA : IsC
       left_inv := fun _ => Subtype.ext rfl
       right_inv := fun _ => Subtype.ext rfl }
     (Continuous.subtype_mk (continuous_mk_restrict hA) fun a => Set.mem_image_of_mem KX.mk a.2)
-    (Continuous.subtype_mk (KX.continuous_toX.comp continuous_subtype_val)
+    (Continuous.subtype_mk (KX.continuous_toX.comp continuous_subtypeVal)
       fun y => toX_mem_of_mem_mk_image y.2)
 
 /-- Engelking 3.3.D.kX-properties. The compact subspaces of `kX` are the compact subspaces of `X`:
@@ -131,7 +131,7 @@ theorem KX.continuous_kf {X : Type u} [TopologicalSpace X] [T2Space X]
       isCompact_iff_compactSpace.1 ((isCompact_iff_compactSpace.2 hZ.2).image hf)⟩
   have hcl : IsClosed (Subtype.val ⁻¹' C : Set ↥(f '' Z)) := KX.isClosed_iff.1 hC (f '' Z) hfZ
   have hh : Continuous (fun z : ↥Z => (⟨f z.1, Set.mem_image_of_mem f z.2⟩ : ↥(f '' Z))) :=
-    Continuous.subtype_mk (hf.comp continuous_subtype_val) fun z => Set.mem_image_of_mem f z.2
+    Continuous.subtype_mk (hf.comp continuous_subtypeVal) fun z => Set.mem_image_of_mem f z.2
   exact hcl.preimage hh
 
 /-- Engelking 3.3.D.kX-properties. For Hausdorff `X` and `Y` and a continuous mapping `f : X → Y`, the

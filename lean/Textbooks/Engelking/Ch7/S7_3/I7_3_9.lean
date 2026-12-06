@@ -20,10 +20,10 @@ private def homeoPreimageInter {X : Type u} [TopologicalSpace X] (A B : Set X) :
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal) _
   continuous_invFun :=
     Continuous.subtype_mk
-      (Continuous.subtype_mk continuous_subtype_val (fun y => y.2.1)) (fun y => y.2.2)
+      (Continuous.subtype_mk continuous_subtypeVal (fun y => y.2.1)) (fun y => y.2.2)
 
 /-- Helper: `Ind` is monotone under inclusion of subsets of a metrizable space. -/
 private theorem Ind_le_of_subset {X : Type u} [TopologicalSpace X] (hX : IsMetrizable X)

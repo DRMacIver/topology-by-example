@@ -37,7 +37,7 @@ theorem exists_open_expansion_closure_disjoint_of_discreteFamily
     intro m
     obtain ⟨U, hU, hs⟩ := hdisc' (m : X)
     have hev : ∀ᶠ y : M in 𝓝 m, ((idx (y : X) : ℕ) : ℝ) = ((idx (m : X) : ℕ) : ℝ) := by
-      filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds hU.mem_nhds]
+      filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds hU.mem_nhds]
         with y hy
       have h1 : idx (y : X) = idx (m : X) :=
         hs (show (U ∩ F (idx (y : X))).Nonempty from ⟨y, hy, hidx (y : X) y.2⟩)

@@ -82,9 +82,9 @@ theorem exists_polynomial_seq_isUniformLimit_sqrt_on_unitInterval :
   refine isUniformLimit_of_monotone_of_tendsto_of_isCompactSpace (X := unitInterval)
     ⟨inferInstance, inferInstance⟩
     (fun i (t : unitInterval) => (wSeq i).eval (t : ℝ)) ?_ ?_ (fun t : unitInterval => Real.sqrt (t : ℝ))
-    (Real.continuous_sqrt.comp continuous_subtype_val) ?_
+    (Real.continuous_sqrt.comp continuous_subtypeVal) ?_
   · intro i
-    exact (Polynomial.continuous _).comp continuous_subtype_val
+    exact (Polynomial.continuous _).comp continuous_subtypeVal
   · intro i x
     exact wSeq_mono x.1 x.2.1 x.2.2 i
   · intro x

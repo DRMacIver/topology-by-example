@@ -98,7 +98,7 @@ theorem homeomorphic_real_Ioo_neg_one_one : Homeomorphic ℝ ↥(Ioo (-1 : ℝ) 
 /-- Engelking 3.3.14. The open interval `(-1, 1)` is an open subspace of `[-1, 1]`. -/
 theorem isOpen_Ioo_neg_one_one_in_Icc :
     IsOpen (Subtype.val ⁻¹' Ioo (-1 : ℝ) 1 : Set ↥(Icc (-1 : ℝ) 1)) :=
-  isOpen_Ioo.preimage continuous_subtype_val
+  isOpen_Ioo.preimage continuous_subtypeVal
 
 /-- Engelking 3.3.14. The closed interval `[-1, 1]` is a compact space. -/
 theorem isCompactSpace_Icc_neg_one_one : IsCompactSpace ↥(Icc (-1 : ℝ) 1) :=
@@ -168,9 +168,9 @@ theorem not_isNormalSpace_exampleZ' : ¬ IsNormalSpace ↥exampleZ' := by
     simp [Prod.ext_iff]
   -- the two disjoint closed sets: the points over `y₀`, and the points over `x₀`
   have hAc : IsClosed {z : ↥exampleZ' | z.1.2 = AlexAc.y0} :=
-    isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
   have hBc : IsClosed {z : ↥exampleZ' | z.1.1 = AlexA0.x0} :=
-    isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   have hdisj : {z : ↥exampleZ' | z.1.2 = AlexAc.y0} ∩
       {z : ↥exampleZ' | z.1.1 = AlexA0.x0} = ∅ := by
     ext z

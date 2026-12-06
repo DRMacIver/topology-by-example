@@ -44,8 +44,8 @@ private theorem homeomorphic_preimage_subtype_aux {X : Type u} [TopologicalSpace
     invFun := fun x => ⟨⟨x.1, hF x.2⟩, x.2⟩
     left_inv := fun y => rfl
     right_inv := fun x => rfl
-    continuous_toFun := Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _
-    continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk continuous_subtype_val _) _ }⟩
+    continuous_toFun := Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal) _
+    continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk continuous_subtypeVal _) _ }⟩
 
 /-- Helper: the family of sets `range A` of a locally finite indexed family is locally finite. -/
 private theorem locFinSet_range_aux {X : Type u} [TopologicalSpace X] {S : Type*} {A : S → Set X}
@@ -78,7 +78,7 @@ private theorem locFinSet_preimage_aux {X : Type u} [TopologicalSpace X] (Y : Se
   unfold LocallyFiniteSet LocallyFiniteFamily at h ⊢
   intro y
   obtain ⟨N, hN, hfin⟩ := h y.1
-  refine ⟨Subtype.val ⁻¹' N, ⟨hN.1.preimage continuous_subtype_val, hN.2⟩, ?_⟩
+  refine ⟨Subtype.val ⁻¹' N, ⟨hN.1.preimage continuous_subtypeVal, hN.2⟩, ?_⟩
   refine (hfin.image (fun A : ↥𝓕 =>
     (⟨Subtype.val ⁻¹' A.1, A.1, A.2, rfl⟩ :
       ↥((fun U : Set X => (Subtype.val ⁻¹' U : Set ↥Y)) '' 𝓕)))).subset ?_
@@ -244,7 +244,7 @@ private theorem part_ii_to_iii {X : Type u} [TopologicalSpace X] (hX : IsMetriza
     · have e : (((k + 1 : ℕ) : ℤ) - 1 : ℤ) = (k : ℤ) := by push_cast; ring
       rw [e]
       have hcov : IsClosedCover (fun s : ↥B => (Subtype.val ⁻¹' frontier s.1 : Set ↥Y)) := by
-        refine ⟨?_, fun s => isClosed_frontier.preimage continuous_subtype_val⟩
+        refine ⟨?_, fun s => isClosed_frontier.preimage continuous_subtypeVal⟩
         show (⋃ s : ↥B, (Subtype.val ⁻¹' frontier s.1 : Set ↥Y)) = univ
         ext y
         simp only [mem_iUnion, mem_univ, iff_true, mem_preimage]
@@ -258,7 +258,7 @@ private theorem part_ii_to_iii {X : Type u} [TopologicalSpace X] (hX : IsMetriza
           unfold LocallyFiniteFamily
           intro y
           obtain ⟨N, hN, hfin⟩ := hFm y.1
-          refine ⟨Subtype.val ⁻¹' N, ⟨hN.1.preimage continuous_subtype_val, hN.2⟩, ?_⟩
+          refine ⟨Subtype.val ⁻¹' N, ⟨hN.1.preimage continuous_subtypeVal, hN.2⟩, ?_⟩
           have hinj : Function.Injective
               (fun s : ↥({s : ↥B | s.1 ∈ F m}) => (⟨s.1.1, s.2⟩ : ↥(F m))) := by
             intro s t hst
@@ -293,7 +293,7 @@ private theorem part_ii_to_iii {X : Type u} [TopologicalSpace X] (hX : IsMetriza
       intro W hW
       rw [hB'def] at hW
       obtain ⟨U, hU, rfl⟩ := hW
-      exact (hB.1 U hU).preimage continuous_subtype_val
+      exact (hB.1 U hU).preimage continuous_subtypeVal
     have hB'base : IsBase B' := by
       refine ⟨hB'open, ?_⟩
       intro V hV _
@@ -338,8 +338,8 @@ private theorem part_ii_to_iii {X : Type u} [TopologicalSpace X] (hX : IsMetriza
       refine ⟨?_, ?_⟩
       · show IsClosed (Subtype.val ⁻¹' U : Set ↥Yᶜ)
         rw [heq]
-        exact isClosed_closure.preimage continuous_subtype_val
-      · exact (hB.1 U hU).preimage continuous_subtype_val
+        exact isClosed_closure.preimage continuous_subtypeVal
+      · exact (hB.1 U hU).preimage continuous_subtypeVal
     exact Ind_le_zero_of_isMetrizable_isSigmaLocallyFinite_clopen_base hZM hB'base hB'σ hB'clopen
 
 /-- Helper: from (iii) to (i), using 7.3.7 and the closed subspace theorem 7.1.3. -/
@@ -365,7 +365,7 @@ private theorem part_iii_to_i {X : Type u} [TopologicalSpace X] (hX : IsMetrizab
       exact absurd hmem (Set.eq_empty_iff_forall_notMem.1 hdisj x)
   have hM : Ind ↥(Subtype.val ⁻¹' frontier U : Set ↥Y) ≤ Ind ↥Y :=
     Ind_closed_subspace_le hNY (Subtype.val ⁻¹' frontier U)
-      (isClosed_frontier.preimage continuous_subtype_val)
+      (isClosed_frontier.preimage continuous_subtypeVal)
   have hfrU : Ind ↥(frontier U) ≤ (((n : ℤ) - 1 : ℤ) : WithTop ℤ) := by
     rw [← Ind_eq_of_homeomorphic (homeomorphic_preimage_subtype_aux Y (frontier U) hFY)]
     exact hM.trans hY

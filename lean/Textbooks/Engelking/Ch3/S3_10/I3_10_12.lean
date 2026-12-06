@@ -28,7 +28,7 @@ private theorem isClosed_of_isKSpace_helper {Y : Type u} [TopologicalSpace Y] (h
   have hC : IsOpen (Subtype.val ⁻¹' (g ⁻¹' Fᶜ) : Set ↥(closure U)) := by
     have hL := hA (g '' closure U) (hCc.image hgc)
     have hφ : Continuous (fun c : ↥(closure U) => (⟨g c, mem_image_of_mem g c.2⟩ : ↥(g '' closure U))) :=
-      (hgc.comp continuous_subtype_val).subtype_mk _
+      (hgc.comp continuous_subtypeVal).subtype_mk _
     exact hL.preimage hφ
   obtain ⟨t, ht, htV⟩ := isOpen_induced_iff.1 hC
   have h1 : ∀ w (hw : w ∈ closure U), w ∈ t ↔ w ∈ g ⁻¹' Fᶜ :=
@@ -72,7 +72,7 @@ private theorem locallyFinite_fst_of_compact_helper {S : Type*} {X : Type u} {Y 
     obtain ⟨W, hW, hWfin⟩ := hloc (x, z.1)
     obtain ⟨u, v, hu, hv, hxu, hzv, huv⟩ := isOpen_prod_iff.1 hW.1 x z.1 hW.2
     refine ⟨(Subtype.val ⁻¹' v : Set ↥Z) ×ˢ u,
-      ⟨(hv.preimage continuous_subtype_val).prod hu, hzv, hxu⟩, ?_⟩
+      ⟨(hv.preimage continuous_subtypeVal).prod hu, hzv, hxu⟩, ?_⟩
     refine (hWfin.preimage (fun a _ b _ h => Subtype.ext h)).subset ?_
     rintro s ⟨⟨z', a⟩, ⟨hz'v, hau⟩, hz'cl, haA⟩
     obtain ⟨b, hbv, hbB⟩ := mem_closure_iff.1 hz'cl v hv hz'v
@@ -169,7 +169,7 @@ theorem exists_infinite_locallyFinite_fst_or_snd_of_locallyFinite_prod
           · rintro ⟨s, ⟨hsT, _⟩, hzs⟩
             exact ⟨s, hsT, hzs⟩
         rw [heq]
-        exact hfinS₀.isClosed_biUnion fun s _ => isClosed_closure.preimage continuous_subtype_val
+        exact hfinS₀.isClosed_biUnion fun s _ => isClosed_closure.preimage continuous_subtypeVal
       refine ⟨S₀, hS₀inf, Or.inl ?_⟩
       exact locallyFinite_fst_of_compact_helper A B hloc Z hZc S₀ fun s hs => hs.2
     · -- `S(y)` is infinite: take `Z = {y}` and `S₀ = S(y)`.

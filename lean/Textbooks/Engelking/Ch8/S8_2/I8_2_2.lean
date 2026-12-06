@@ -45,7 +45,7 @@ private lemma exists_pseudo_sub {V : Set (unitInterval × unitInterval)}
 /-- The sets `{t | |a - t| < r}` are open in `I`. -/
 private lemma isOpen_abs_lt (a : unitInterval) (r : ℝ) :
     IsOpen {t : unitInterval | |(a : ℝ) - t| < r} :=
-  isOpen_lt (continuous_const.sub continuous_subtype_val).abs continuous_const
+  isOpen_lt (continuous_const.sub continuous_subtypeVal).abs continuous_const
 
 /-- In `I`, an open set around `a` contains the `1/2^j`-neighbourhood of `a` for some `j ≥ 1`. -/
 private lemma exists_pow_sub_mem {a : unitInterval} {V : Set unitInterval} (hV : IsOpen V)

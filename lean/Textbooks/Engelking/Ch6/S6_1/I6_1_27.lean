@@ -10,9 +10,9 @@ private theorem isContinuum_image_val {X : Type u} [TopologicalSpace X] [T2Space
     {C : Set ↥D} (hC : IsContinuum ↥C) : IsContinuum ↥(Subtype.val '' C) := by
   obtain ⟨_, hCc, hPc⟩ := isContinuum_iff.1 hC
   have hcomp : IsCompact (Subtype.val '' C) :=
-    (isCompact_iff_compactSpace.2 hCc).image continuous_subtype_val
+    (isCompact_iff_compactSpace.2 hCc).image continuous_subtypeVal
   have hconn : IsPreconnected (Subtype.val '' C) :=
-    (isPreconnected_iff_preconnectedSpace.2 hPc).image _ continuous_subtype_val.continuousOn
+    (isPreconnected_iff_preconnectedSpace.2 hPc).image _ continuous_subtypeVal.continuousOn
   exact isContinuum_iff.2 ⟨inferInstance, isCompact_iff_compactSpace.1 hcomp,
     isPreconnected_iff_preconnectedSpace.1 hconn⟩
 
@@ -26,7 +26,7 @@ private theorem exists_step {X : Type u} [TopologicalSpace X] [T2Space X] (A : �
       D' ⊆ D ∧ D' ∩ A i = ∅ := by
   obtain ⟨hZ, j, k, hjk, ⟨p, hpD, hpj⟩, ⟨q, hqD, hqk⟩⟩ := hD
   have hcl' : ∀ n, IsClosed (Subtype.val ⁻¹' A n : Set ↥D) := fun n =>
-    (hclosed n).preimage continuous_subtype_val
+    (hclosed n).preimage continuous_subtypeVal
   have hdisj' : Pairwise fun m n =>
       Disjoint (Subtype.val ⁻¹' A m : Set ↥D) (Subtype.val ⁻¹' A n : Set ↥D) :=
     fun m n hmn => (hdisj m n hmn).preimage Subtype.val

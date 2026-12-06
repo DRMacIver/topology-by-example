@@ -169,7 +169,7 @@ private lemma delta_core : ∀ n : ℕ, ∀ 𝓕 : Set (Finset S × (S → ℕ))
         · obtain ⟨s, hs1⟩ := Finset.card_pos.1 (by rw [hcard p hp]; exact Nat.succ_pos n)
           exact Set.mem_iUnion₂.2 ⟨s, Set.mem_iUnion₂.2 ⟨p, hpM, hs1⟩, hp, hs1⟩
         · obtain ⟨q, hqM, hne⟩ := hMmax p hp hpM
-          obtain ⟨s, hs⟩ := Finset.nonempty_iff_ne_empty.2 hne
+          obtain ⟨s, hs⟩ := Finset.ne_empty_iff_nonempty.1 hne
           obtain ⟨hs1, hs2⟩ := Finset.mem_inter.1 hs
           exact Set.mem_iUnion₂.2 ⟨s, Set.mem_iUnion₂.2 ⟨q, hqM, hs2⟩, hp, hs1⟩
       exact ⟨∅, fun _ => 0, M, hMT, hMu, fun p _ => by simp,
@@ -483,7 +483,7 @@ theorem not_isHereditarilyNormal_pi_of_not_countable {S : Type u} (hS : ¬ Count
       show Ψ (Φ p) i = k ↔ Φ p (e.symm (i, k)) ≠ a (e.symm (i, k))
       rw [hΦU p (e.symm (i, k)), hΦb p i k, hΨΦ p i]
     rw [hset]
-    exact hopen.preimage continuous_subtype_val
+    exact hopen.preimage continuous_subtypeVal
   let H : (S → ℕ) ≃ₜ Set.range Φ :=
     { toFun := fun p => ⟨Φ p, p, rfl⟩
       invFun := fun y => Ψ y.1

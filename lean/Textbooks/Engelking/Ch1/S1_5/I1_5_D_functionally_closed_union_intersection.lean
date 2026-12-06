@@ -26,14 +26,14 @@ pointwise product is continuous. -/
 theorem continuous_mulI {f g : X → unitInterval} (hf : Continuous f) (hg : Continuous g) :
     Continuous (mulI f g) := by
   refine Continuous.subtype_mk ?_ _
-  exact (continuous_subtype_val.comp hf).mul (continuous_subtype_val.comp hg)
+  exact (continuous_subtypeVal.comp hf).mul (continuous_subtypeVal.comp hg)
 
 /-- Engelking 1.5.D.functionally-closed-union-intersection. For continuous `f, g : X → I`, the
 pointwise average is continuous. -/
 theorem continuous_avgI {f g : X → unitInterval} (hf : Continuous f) (hg : Continuous g) :
     Continuous (avgI f g) := by
   refine Continuous.subtype_mk ?_ _
-  exact (((continuous_subtype_val.comp hf).add (continuous_subtype_val.comp hg))).div_const 2
+  exact (((continuous_subtypeVal.comp hf).add (continuous_subtypeVal.comp hg))).div_const 2
 
 omit [TopologicalSpace X] in
 /-- Engelking 1.5.D.functionally-closed-union-intersection. The zero set of the pointwise product

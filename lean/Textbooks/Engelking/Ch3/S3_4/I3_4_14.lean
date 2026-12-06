@@ -38,7 +38,7 @@ private theorem isOpen_lt_supOnSubset {X : Type u} [TopologicalSpace X] (C : Set
     rw [e]
     exact isOpen_univ
   · let A : Set unitInterval := {y | (y : ℝ) ≤ a}
-    have hA : IsClosed A := isClosed_le continuous_subtype_val continuous_const
+    have hA : IsClosed A := isClosed_le continuous_subtypeVal continuous_const
     have e : {f : C(X, unitInterval) | a < ((supOnSubset C f : unitInterval) : ℝ)} =
         (Mset C A)ᶜ := by
       ext f
@@ -75,7 +75,7 @@ private theorem isOpen_supOnSubset_lt {X : Type u} [TopologicalSpace X] {C : Set
     rw [e]
     exact isOpen_empty
   · let U : Set unitInterval := {y | (y : ℝ) < b}
-    have hU : IsOpen U := isOpen_lt continuous_subtype_val continuous_const
+    have hU : IsOpen U := isOpen_lt continuous_subtypeVal continuous_const
     have e : {f : C(X, unitInterval) | ((supOnSubset C f : unitInterval) : ℝ) < b} =
         Mset C U := by
       ext f
@@ -89,7 +89,7 @@ private theorem isOpen_supOnSubset_lt {X : Type u} [TopologicalSpace X] {C : Set
         · rw [image_eq_empty.2 hC0, Real.sSup_empty]
           exact hb
         · have hcont : Continuous (fun x => ((f x : unitInterval) : ℝ)) :=
-            continuous_subtype_val.comp f.continuous
+            continuous_subtypeVal.comp f.continuous
           -- the supremum is attained on the compact set `C`
           obtain ⟨x, hx, hxeq⟩ := (hC.image hcont).sSup_mem (hCne.image _)
           rw [← hxeq]

@@ -56,9 +56,9 @@ theorem not_isNormalSpace_exampleZ : ¬ IsNormalSpace ↥exampleZ := by
   -- The two disjoint closed sets: the points over the accumulation point of `Y`, and those
   -- over the accumulation point of `X`.
   have hAc : IsClosed {z : ↥exampleZ | z.1.2 = OnePoint.infty} :=
-    isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
   have hBc : IsClosed {z : ↥exampleZ | z.1.1 = OnePoint.infty} :=
-    isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   have hdisj : {z : ↥exampleZ | z.1.2 = OnePoint.infty} ∩
       {z : ↥exampleZ | z.1.1 = OnePoint.infty} = ∅ := by
     ext z

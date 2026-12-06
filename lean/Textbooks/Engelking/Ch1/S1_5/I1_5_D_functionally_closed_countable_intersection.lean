@@ -28,7 +28,7 @@ theorem isFunctionallyClosed_iInter_nat (X : Type u) [TopologicalSpace X] (A : �
   -- Continuity of `F` by the Weierstrass M-test (uniform convergence).
   have hFc : Continuous F := by
     refine continuous_tsum (fun i => ?_) hcs (fun i x => ?_)
-    · exact continuous_const.mul (continuous_subtype_val.comp (hf i))
+    · exact continuous_const.mul (continuous_subtypeVal.comp (hf i))
     · rw [Real.norm_eq_abs, abs_of_nonneg (hterm_nonneg i x)]
       exact hterm_le i x
   have hF0 : ∀ x, 0 ≤ F x := fun x => tsum_nonneg (fun i => hterm_nonneg i x)

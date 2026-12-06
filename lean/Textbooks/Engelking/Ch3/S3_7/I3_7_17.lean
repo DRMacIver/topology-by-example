@@ -109,7 +109,7 @@ theorem isPerfectMapping_iff_forall_not_extendable_over_hausdorff
       rw [(betaCompactification Y hY).isEmbedding.continuous_iff]
       have hfun : (betaCompactification Y hY).c ∘ F' = F₀ ∘ Subtype.val := funext hF'
       rw [hfun]
-      exact hF₀.comp continuous_subtype_val
+      exact hF₀.comp continuous_subtypeVal
     have hext' : ∀ x : X, F' (Set.codRestrict (betaCompactification X hX).c S hcS x) = f x := by
       intro x
       apply (betaCompactification Y hY).isEmbedding.injective

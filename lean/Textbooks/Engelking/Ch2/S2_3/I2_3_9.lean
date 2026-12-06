@@ -30,7 +30,7 @@ theorem nonempty_homeomorph_subtype_lastCoordinatesZero (n m : ℕ) (hn : 0 < n)
       simp [Fin.castLE]
     continuous_toFun := by
       refine continuous_pi fun j => ?_
-      exact (continuous_apply _).comp continuous_subtype_val
+      exact (continuous_apply _).comp continuous_subtypeVal
     continuous_invFun := by
       refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
       split_ifs with h

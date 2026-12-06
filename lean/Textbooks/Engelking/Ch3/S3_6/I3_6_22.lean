@@ -126,7 +126,7 @@ private theorem nonempty_inter_of_mem_starClosed {X : Type u} [TopologicalSpace 
   · exact ⟨x, Set.mem_iInter₂.2 fun i hi => mem_starClosed_inl_iff.1 (hq i hi)⟩
   · have hmem : (⋂ i ∈ T, f i) ∈ G.1 :=
       finset_inter_mem G.2.1 f T fun i hi => mem_starClosed_inr_iff.1 (hq i hi)
-    refine Set.nonempty_iff_ne_empty.2 fun h => ?_
+    refine Set.ne_empty_iff_nonempty.1 fun h => ?_
     apply empty_notMem_of_mem_ultrafilterFamily G.2.1
     rw [← h]
     exact hmem

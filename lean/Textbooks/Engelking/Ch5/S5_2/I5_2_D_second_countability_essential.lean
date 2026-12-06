@@ -340,8 +340,8 @@ theorem ordinalW0_isNormalSpace' : IsNormalSpace ↥ordinalW0 := by
     Set.disjoint_iff_inter_eq_empty.2 hcl
   obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ :=
     NormalSpace.normal _ _ isClosed_closure isClosed_closure hd
-  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hU.preimage continuous_subtype_val,
-    hV.preimage continuous_subtype_val, ?_, ?_, ?_⟩
+  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hU.preimage continuous_subtypeVal,
+    hV.preimage continuous_subtypeVal, ?_, ?_, ?_⟩
   · intro a ha
     exact hAU (subset_closure ⟨a, ha, rfl⟩)
   · intro b hb

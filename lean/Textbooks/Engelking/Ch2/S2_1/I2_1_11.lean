@@ -36,6 +36,6 @@ theorem continuous_of_isCombination_of_isOpenCover {S : Type u} {X : Type u} {Y 
       exact hy
   rw [key]
   exact isOpen_iUnion fun s =>
-    (IsOpen.isOpenMap_subtype_val (hU.2 s)) _ ((hf s).isOpen_preimage V hV)
+    (IsOpen.isOpenMap_subtypeVal (hU.2 s)) _ ((hf s).isOpen_preimage V hV)
 
 end Engelking

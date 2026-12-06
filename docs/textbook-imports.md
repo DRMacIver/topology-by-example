@@ -122,15 +122,44 @@ uv run tools/textbook_import.py check lean/Textbooks/<Book>/manifest.yaml
 
 ### Step 4 — Register the isolated Lake library
 
-Add the printed stanza to `lean/Textbooks/lakefile.toml` (never `lean/lakefile.toml`, so adding a book never invalidates the canonical CI build cache):
+Declare the library in `lean/Textbooks/lakefile.toml` (never `lean/lakefile.toml`, so adding a book never invalidates the canonical CI build cache), add it to that file's `defaultTargets`, and build it with `--wfail`:
 
 ```toml
 [[lean_lib]]
 name = "<Book>"
+# only if its files `import Mathlib` (the whole library) without a `module` header:
+allowNonModules = true
 ```
 
+Mathlib at the current pin is designed for Lean's module system, so without
+`allowNonModules = true` Lake warns on every non-`module` file that imports it, and
+`--wfail` turns each warning into a failure. Then
+`(cd lean/Textbooks && lake build <Book> --wfail)` must end with no errors and no warnings.
 This keeps `lake build` and `lake lint` on canonical `TopologyByExample` completely
-unaffected; build the textbook on demand via `(cd lean/Textbooks && lake build <Book>)`.
+unaffected.
+
+### Building the textbook package
+
+The package in `lean/Textbooks/` is built in place, never by CI:
+
+```sh
+(cd lean && lake exe cache get)                 # once: Mathlib's cached build, as for the main library
+(cd lean/Textbooks && lake build --wfail)       # every textbook library (the default targets)
+(cd lean/Textbooks && lake build Engelking --wfail)   # or one library
+(cd lean/Textbooks && lake build Engelking.Bridge --wfail)   # bridge files are not imported by the roots
+```
+
+Its `lakefile.toml` sets `packagesDir = "../.lake/packages"`, so it uses the main
+library's checkouts and builds of Mathlib and the other pinned dependencies, with no
+second copy, and `TopologyByExample` (required by path) is built into `lean/.lake/build`,
+shared with the main build. Its `lake-manifest.json` is written by hand, because
+`lake update` must never be run: it holds every entry of `lean/lake-manifest.json` with
+`"inherited": true`, plus a `path` entry for `TopologyByExample` with `"dir": ".."`. When
+the main pin is bumped, copy the updated entries (`rev`, `inputRev`, and any added or removed
+package) and the top-level `version` from `lean/lake-manifest.json` into it, keeping the path
+entry, `"packagesDir": "../.lake/packages"` and the package `name`, then rebuild every
+library with `--wfail` and repair what the new Mathlib breaks. The package has no lint driver
+of its own: `lake lint` applies to the main library only.
 
 ### Step 5 — Index, search, harvest, and mine
 

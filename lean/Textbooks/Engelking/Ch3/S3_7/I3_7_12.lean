@@ -42,7 +42,7 @@ theorem isPerfectMapping_limitMap_of_forall_isPerfectMapping
         obtain ⟨_, ⟨x, hx, rfl⟩, hxy⟩ := (show y.1 ∈ pm '' (h '' A) from hy)
         exact ⟨x, hx, Subtype.ext ((hg x).trans hxy)⟩
     rw [h2]
-    exact h1.preimage continuous_subtype_val
+    exact h1.preimage continuous_subtypeVal
   -- compact fibres
   have hfib : ∀ y : T.Limit, IsCompact (F.limitMap ⁻¹' {y}) := by
     intro y

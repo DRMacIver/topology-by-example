@@ -325,7 +325,7 @@ private theorem p732W_cover {X : Type u} [TopologicalSpace X] (Cov : ℕ → Set
     obtain ⟨U, hUH, hyU⟩ := Set.mem_sUnion.1 h1
     exact Set.mem_sUnion.2 ⟨Subtype.val ⁻¹' U, ⟨U, hUH.1, hUH.2, rfl⟩, hyU⟩
   · rintro W ⟨U, hU, _, rfl⟩
-    exact (hopen j U hU).preimage continuous_subtype_val
+    exact (hopen j U hU).preimage continuous_subtypeVal
 
 private theorem p732W_count {X : Type u} [TopologicalSpace X] (Cov : ℕ → Set (Set X)) (A B : Set X)
     (L : Set X) (N : ℕ) (hyM : ∀ j, ∀ y : ↥L, y.1 ∉ p732M Cov A B (j + 1))
@@ -526,7 +526,7 @@ private theorem p732_codRestrict {Y X : Type u} [TopologicalSpace Y]
       · rintro ⟨z, hz⟩
         exact ⟨z, Subtype.ext hz⟩
     rw [hrange]
-    exact hf.isClosed_range.preimage continuous_subtype_val
+    exact hf.isClosed_range.preimage continuous_subtypeVal
 
 /-- Level form of 7.1.3, proved by induction on the level `k`. Unlike 7.1.1 the argument needs no
 normality: a closed set `A` of `Y` is sent to a closed set of `X`, the open set `U` given by the

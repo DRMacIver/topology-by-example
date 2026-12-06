@@ -84,9 +84,9 @@ theorem restrictLimit_isHomeomorph {Idx : Type v} [Preorder Idx] {X : Idx → Ty
     exact h.symm
   · unfold restrictLimit
     exact Continuous.subtype_mk
-      (continuous_pi fun σ => (continuous_apply σ.1).comp continuous_subtype_val) _
+      (continuous_pi fun σ => (continuous_apply σ.1).comp continuous_subtypeVal) _
   · exact Continuous.subtype_mk
       (continuous_pi fun σ => (S.continuous_bond (c σ) σ (hcle σ)).comp
-        ((continuous_apply (⟨c σ, hcT σ⟩ : T)).comp continuous_subtype_val)) (fun y => hthr y)
+        ((continuous_apply (⟨c σ, hcT σ⟩ : T)).comp continuous_subtypeVal)) (fun y => hthr y)
 
 end Engelking

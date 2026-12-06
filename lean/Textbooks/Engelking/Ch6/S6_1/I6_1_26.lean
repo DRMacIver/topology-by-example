@@ -49,9 +49,9 @@ theorem exists_continuum_avoiding_piece_meeting_two_pieces {Z : Type u} [Topolog
     -- `C` is a continuum: the component is closed in the compact space `cl V`, and its image is
     -- compact and connected.
     have hCcomp : IsCompact C := (isClosed_connectedComponent (x := xA)).isCompact.image
-      continuous_subtype_val
+      continuous_subtypeVal
     have hCconn : IsPreconnected C := isPreconnected_connectedComponent.image _
-      continuous_subtype_val.continuousOn
+      continuous_subtypeVal.continuousOn
     have hCcont : IsContinuum ↥C := by
       refine isContinuum_iff.2 ⟨inferInstance, isCompact_iff_compactSpace.1 hCcomp,
         isPreconnected_iff_preconnectedSpace.1 hCconn⟩

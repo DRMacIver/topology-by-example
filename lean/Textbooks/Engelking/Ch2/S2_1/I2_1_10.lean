@@ -30,7 +30,7 @@ theorem not_exists_isClosed_discrete_card_eq_continuum {X : Type u} [Topological
   have hinj : Function.Injective (fun f : A → ℝ => C.domRestrict (E f)) := by
     intro f g hfg
     have hEq : E f = E g :=
-      eq_of_continuous_extensions_of_dense_of_t2 hCd ((hEc f).comp continuous_subtype_val)
+      eq_of_continuous_extensions_of_dense_of_t2 hCd ((hEc f).comp continuous_subtypeVal)
         ⟨E f, hEc f, rfl⟩ (E f) (E g) (hEc f) (hEc g) rfl hfg.symm
     funext a
     have h1 : E f a = f a := congrFun (hEA f) a

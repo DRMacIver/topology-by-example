@@ -36,11 +36,11 @@ noncomputable def combH : Circle ⊕ ↥unitOpenHalf → Circle :=
 
 /-- Engelking 2.4.16 (local): `gRestrict` is continuous. -/
 theorem gRestrict_continuous : Continuous gRestrict :=
-  continuous_wrapMapI.comp continuous_subtype_val
+  continuous_wrapMapI.comp continuous_subtypeVal
 
 /-- Engelking 2.4.16. The set `A = (0,1]` is open in the unit interval `I`. -/
 theorem isOpen_unitOpenHalf : IsOpen unitOpenHalf :=
-  isOpen_lt continuous_const continuous_subtype_val
+  isOpen_lt continuous_const continuous_subtypeVal
 
 /-- Engelking 2.4.16. The restriction of `g` to `A = (0,1]` is one-to-one. -/
 theorem injOn_wrapMapI_unitOpenHalf : InjOn wrapMapI' unitOpenHalf := by
@@ -80,7 +80,7 @@ theorem not_isHomeomorphism_gRestrict : ¬ IsHomeomorphism gRestrict := by
   have hT : IsCompact (Ioc (0 : ℝ) 1) := by
     have h1 : IsCompact ((fun a : ↥unitOpenHalf => ((a : unitInterval) : ℝ)) '' univ) :=
       hK.image (f := fun a : ↥unitOpenHalf => ((a : unitInterval) : ℝ))
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
     have h2 : (fun a : ↥unitOpenHalf => ((a : unitInterval) : ℝ)) '' univ = Ioc 0 1 := by
       ext r
       constructor

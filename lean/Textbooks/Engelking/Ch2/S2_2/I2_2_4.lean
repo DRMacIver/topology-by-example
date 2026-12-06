@@ -39,7 +39,7 @@ theorem homeomorph_sigma_subtype_of_isOpen_pairwiseDisjoint_iUnion_eq_univ
   let e : (Σ s, ↥(U s)) ≃ X := Equiv.ofBijective f ⟨hinj, hsurj⟩
   -- Continuity: each summand inclusion is continuous, so the map out of the sum is.
   have hcont : Continuous e :=
-    continuous_sigma fun s => continuous_subtype_val
+    continuous_sigma fun s => continuous_subtypeVal
   -- Openness: the image of an open set `W` of the sum is the union over `s` of the images of
   -- `W ∩ X_s`, each open in `U s` and hence open in `X` since `U s` is open.
   have hopenMap : IsOpenMap e := by
@@ -55,7 +55,7 @@ theorem homeomorph_sigma_subtype_of_isOpen_pairwiseDisjoint_iUnion_eq_univ
         obtain ⟨y, hy, rfl⟩ := hs
         exact ⟨⟨s, y⟩, hy, rfl⟩
     rw [himage]
-    exact isOpen_iUnion fun s => (hopen s).isOpenMap_subtype_val _ (isOpen_sigma_iff.1 hW s)
+    exact isOpen_iUnion fun s => (hopen s).isOpenMap_subtypeVal _ (isOpen_sigma_iff.1 hW s)
   exact ⟨e.toHomeomorphOfContinuousOpen hcont hopenMap, fun _ _ => rfl⟩
 
 end Engelking

@@ -304,7 +304,7 @@ theorem exists_closed_pair_collapse_compact_not_regular :
       ⟨i5140_collapse_t2 hA, isSeqCompact_univ_iff.1 h⟩
   · intro hreg
     obtain ⟨a0, ha0⟩ : A.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       rintro rfl
       exact hsep ⟨∅, Set.univ, isOpen_empty, isOpen_univ, subset_rfl, Set.subset_univ _,
         by simp⟩

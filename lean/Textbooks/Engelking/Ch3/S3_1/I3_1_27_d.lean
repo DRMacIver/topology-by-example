@@ -91,7 +91,7 @@ private theorem eventually_close (f : ↥ordinalW0 → unitInterval) (hf : Conti
   have ht0 : Tendsto y atTop (𝓝 c0) := tendsto_subtype_rng.2 ht
   have hfc : Tendsto (fun n => ((f (y n) : unitInterval) : ℝ)) atTop
       (𝓝 ((f c0 : unitInterval) : ℝ)) :=
-    ((continuous_subtype_val.comp hf).tendsto c0).comp ht0
+    ((continuous_subtypeVal.comp hf).tendsto c0).comp ht0
   -- Hence consecutive values converge to each other, contradicting `ε ≤ |difference|`.
   have hd : Tendsto (fun n => ((f (y (n + 1)) : unitInterval) : ℝ) - ((f (y n) : unitInterval) : ℝ))
       atTop (𝓝 0) := by

@@ -144,7 +144,7 @@ theorem ex217QB_injective : Function.Injective ex217QB := by
 /-- Engelking 2.4.17. The point `1` is an isolated point of the subspace `A`. -/
 theorem ex217_one_isIsolatedPoint : Engelking.IsIsolatedPoint ex217Pt := by
   rw [Engelking.isIsolatedPoint_iff_isOpen_singleton]
-  refine isOpen_induced_iff.2 ⟨Subtype.val ⁻¹' Set.Ioi (3 / 4), isOpen_Ioi.preimage continuous_subtype_val, ?_⟩
+  refine isOpen_induced_iff.2 ⟨Subtype.val ⁻¹' Set.Ioi (3 / 4), isOpen_Ioi.preimage continuous_subtypeVal, ?_⟩
   ext x
   simp only [Set.mem_preimage, Set.mem_Ioi, Set.mem_singleton_iff]
   constructor

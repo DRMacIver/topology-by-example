@@ -23,6 +23,6 @@ theorem subspace_of_subspace_homeomorph {M L : Set X} (hLM : L ⊆ M) :
             left_inv := fun x => rfl
             right_inv := fun y => rfl
             continuous_toFun :=
-              (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+              (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
             continuous_invFun :=
-              (continuous_subtype_val.subtype_mk _).subtype_mk _ }, fun x => rfl⟩
+              (continuous_subtypeVal.subtype_mk _).subtype_mk _ }, fun x => rfl⟩

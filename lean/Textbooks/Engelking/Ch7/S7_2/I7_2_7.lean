@@ -54,10 +54,10 @@ private def c727_homeo {Y : Type u} [TopologicalSpace Y] (S T : Set Y) :
   right_inv _ := rfl
   continuous_toFun := by
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
   continuous_invFun := by
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 /-- The induction behind 7.2.7: on the level `n` of `ind`. -/
 private lemma c727_main : ∀ n : ℕ, ∀ (Y : Type u) [TopologicalSpace Y], IsLindelofSpace Y →
@@ -99,7 +99,7 @@ private lemma c727_main : ∀ n : ℕ, ∀ (Y : Type u) [TopologicalSpace Y], Is
       rw [hcast2]
       let F : ℕ → Set ↥(frontier W) := fun j => {y | y.1 ∈ frontier (U j)}
       have hFc : ∀ j, IsClosed (F j) := fun j =>
-        isClosed_frontier.preimage continuous_subtype_val
+        isClosed_frontier.preimage continuous_subtypeVal
       refine dim_le_of_countable_closed_cover_of_normal (c727_normal hFrW) m F
         ⟨?_, hFc⟩ ?_
       · refine eq_univ_of_forall fun x => ?_

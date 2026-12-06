@@ -198,7 +198,7 @@ private theorem isMetrizable_of_t1_of_isRegularBase [T1Space X] {𝓑 : Set (Set
     · ext A
       constructor
       · intro hA
-        obtain ⟨n, hn⟩ := mem_seq_of_nonempty h𝓑 hBs hA.1 (Set.nonempty_iff_ne_empty.2 hA.2)
+        obtain ⟨n, hn⟩ := mem_seq_of_nonempty h𝓑 hBs hA.1 (Set.ne_empty_iff_nonempty.1 hA.2)
         exact Set.mem_iUnion.2 ⟨n, hn, hA⟩
       · intro hA
         obtain ⟨n, hn⟩ := Set.mem_iUnion.1 hA

@@ -109,7 +109,7 @@ private lemma closureSubspace_extendable {X : Type u} [TopologicalSpace X] (hX :
         ∀ x : M, F ((closureSubspaceCompactification hX M).c x) = f x := by
   intro f hf
   obtain ⟨F0, hF0, hFM⟩ := hM f hf
-  refine ⟨fun z => stoneCechExtend hF0 z.1, (continuous_stoneCechExtend hF0).comp continuous_subtype_val,
+  refine ⟨fun z => stoneCechExtend hF0 z.1, (continuous_stoneCechExtend hF0).comp continuous_subtypeVal,
     fun x => ?_⟩
   have h1 : stoneCechExtend hF0 (stoneCechUnit (x : X)) = F0 x := stoneCechExtend_stoneCechUnit hF0 x
   have h2 : F0 x = f x := congrFun hFM x

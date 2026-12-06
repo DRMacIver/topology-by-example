@@ -104,7 +104,7 @@ theorem exists_sum_homeomorph_of_isOpenPartition {X : Type u} [TopologicalSpace 
     obtain ⟨s, hs⟩ := mem_iUnion.1 hx
     exact ⟨⟨s, ⟨x, hs⟩⟩, rfl⟩
   have hcont : Continuous (Equiv.ofBijective f ⟨hinj, hsurj⟩) :=
-    continuous_sigma fun s => continuous_subtype_val
+    continuous_sigma fun s => continuous_subtypeVal
   have hopenMap : IsOpenMap (Equiv.ofBijective f ⟨hinj, hsurj⟩) := by
     intro W hW
     have himage : (Equiv.ofBijective f ⟨hinj, hsurj⟩) '' W =
@@ -118,7 +118,7 @@ theorem exists_sum_homeomorph_of_isOpenPartition {X : Type u} [TopologicalSpace 
         obtain ⟨y, hy, rfl⟩ := hs
         exact ⟨⟨s, y⟩, hy, rfl⟩
     rw [himage]
-    exact isOpen_iUnion fun s => (hopen s).isOpenMap_subtype_val _ (isOpen_sigma_iff.1 hW s)
+    exact isOpen_iUnion fun s => (hopen s).isOpenMap_subtypeVal _ (isOpen_sigma_iff.1 hW s)
   exact ⟨(Equiv.ofBijective f ⟨hinj, hsurj⟩).toHomeomorphOfContinuousOpen hcont hopenMap,
     fun _ _ => rfl⟩
 

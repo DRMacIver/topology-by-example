@@ -158,7 +158,7 @@ private theorem exists_pasting {Y : Type u} [TopologicalSpace Y] (hY : IsMetriza
     | none => exact continuous_const
     | some A =>
       exact (hedgehogPoint_isEmbedding m hm (ι A.1)).continuous.comp
-        ((hgAc A.1 A.2).comp continuous_subtype_val)
+        ((hgAc A.1 A.2).comp continuous_subtypeVal)
   have hcompat : AreCompatible (pasteSet 𝓖) (pasteMap m ι gA s0 𝓖) := by
     unfold AreCompatible
     intro o₁ o₂ x h₁ h₂

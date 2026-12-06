@@ -28,7 +28,7 @@ private theorem realcompactDiagonal_exists_cont (X : Type u) [TopologicalSpace X
     (hX : IsTychonoff X) {F : Set X} (hF : IsClosed F) {x : X} (hxF : x ∉ F) :
     ∃ g : C(X, ℝ), g x = 0 ∧ ∀ y ∈ F, g y = 1 := by
   obtain ⟨φ, hφ, h0, h1⟩ := hX.2 x F hF hxF
-  exact ⟨⟨fun z => (φ z : ℝ), continuous_subtype_val.comp hφ⟩, by simp [h0],
+  exact ⟨⟨fun z => (φ z : ℝ), continuous_subtypeVal.comp hφ⟩, by simp [h0],
     fun y hy => by simp [h1 y hy]⟩
 
 /-- Private helper: the family of all continuous real functions separates points of a Tychonoff
@@ -112,7 +112,7 @@ theorem realcompactDiagonalEmb_extends (X : Type u) [TopologicalSpace X] :
       ∃ g : ↥(closure (range (realcompactDiagonal X))) → ℝ,
         Continuous g ∧ g ∘ realcompactDiagonalEmb X = f := by
   intro f hf
-  refine ⟨fun y => y.1 ⟨f, hf⟩, (continuous_apply _).comp continuous_subtype_val, ?_⟩
+  refine ⟨fun y => y.1 ⟨f, hf⟩, (continuous_apply _).comp continuous_subtypeVal, ?_⟩
   funext x
   rfl
 

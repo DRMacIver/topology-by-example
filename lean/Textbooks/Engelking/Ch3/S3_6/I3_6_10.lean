@@ -315,7 +315,7 @@ theorem ordinalW_eq_betaCompactification_ordinalW0 :
   have : T2Space OrdinalW := ordinalW_t2Space
   have : CompactSpace OrdinalW := (Engelking.isCompactSpace_iff.1 ordinalW_isCompactSpace).2
   -- the extension `φ : βW₀ → W` of the inclusion `W₀ ⊆ W`
-  have hi : Continuous (Subtype.val : ↥ordinalW0 → OrdinalW) := continuous_subtype_val
+  have hi : Continuous (Subtype.val : ↥ordinalW0 → OrdinalW) := continuous_subtypeVal
   let φ : StoneCech ↥ordinalW0 → OrdinalW := stoneCechExtend hi
   have hφ : ∀ x : ↥ordinalW0, φ (stoneCechUnit x) = (x : OrdinalW) :=
     fun x => stoneCechExtend_stoneCechUnit hi x

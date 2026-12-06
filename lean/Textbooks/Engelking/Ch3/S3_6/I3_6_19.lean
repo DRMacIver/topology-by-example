@@ -93,7 +93,7 @@ private theorem separable_aux {hN : IsTychonoff ℕ} (x : unitInterval → BetaN
 /-- The remainder `X ∖ ℕ` is closed in `X`. -/
 private theorem remainder_closed_aux {hN : IsTychonoff ℕ} (x : unitInterval → BetaNRemainder hN) :
     IsClosed {p : ↥(exampleSpaceSet hN x) | p.1 ∉ Set.range (betaCompactification ℕ hN).c} :=
-  ((range_c_isOpen (betaCompactification ℕ hN)).preimage continuous_subtype_val).isClosed_compl
+  ((range_c_isOpen (betaCompactification ℕ hN)).preimage continuous_subtypeVal).isClosed_compl
 
 /-- The remainder `X ∖ ℕ` has cardinality `𝔠`, via `t ↦ x_t`. -/
 private theorem remainder_card_aux {hN : IsTychonoff ℕ} {U : unitInterval → Set (BetaNRemainder hN)}
@@ -131,7 +131,7 @@ private theorem remainder_discrete_aux {hN : IsTychonoff ℕ} {U : unitInterval 
     exact Iff.rfl
   have hcont : Continuous (fun a : ↥{p : ↥(exampleSpaceSet hN x) |
       p.1 ∉ Set.range (betaCompactification ℕ hN).c} => a.1.1) :=
-    continuous_subtype_val.comp continuous_subtype_val
+    continuous_subtypeVal.comp continuous_subtypeVal
   have hset : ({⟨q, hq⟩} : Set ↥{p : ↥(exampleSpaceSet hN x) |
       p.1 ∉ Set.range (betaCompactification ℕ hN).c}) = (fun a => a.1.1) ⁻¹' W := by
     ext a

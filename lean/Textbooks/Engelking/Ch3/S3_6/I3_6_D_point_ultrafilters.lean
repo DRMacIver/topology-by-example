@@ -74,7 +74,7 @@ theorem sInter_ultrafilter_empty_or_singleton (X : Type u) [TopologicalSpace X] 
   by_cases hempty : ⋂₀ F = ∅
   · exact Or.inl hempty
   · right
-    obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.mpr hempty
+    obtain ⟨y, hy⟩ := Set.ne_empty_iff_nonempty.mp hempty
     refine ⟨y, ?_⟩
     obtain ⟨hFf, hmax⟩ := (hF : IsUltrafilterIn (closedFamily X) F)
     -- Every member of `F` is closed and contains `y`, so `F` is contained in the point family of `y`.

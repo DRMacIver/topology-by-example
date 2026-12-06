@@ -21,9 +21,9 @@ private def sigma_subtypeSubtypeEquiv {X : Type u} [TopologicalSpace X] (M A : S
   invFun x := ⟨⟨x.1, hA x.2⟩, x.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    (Continuous.subtype_mk continuous_subtype_val fun x => hA x.2).subtype_mk fun x => x.2
+    (Continuous.subtype_mk continuous_subtypeVal fun x => hA x.2).subtype_mk fun x => x.2
 
 private theorem sigma_subtypeSubtype_homeomorphic {X : Type u} [TopologicalSpace X] (M A : Set X)
     (hA : A ⊆ M) : Homeomorphic ↥(Subtype.val ⁻¹' A : Set ↥M) ↥A :=
@@ -34,7 +34,7 @@ private theorem sigma_locallyFinite_subtype {X : Type u} [TopologicalSpace X] {S
     (M : Set X) (A : S → Set X) (h : LocallyFiniteFamily A) :
     LocallyFiniteFamily (fun s => Subtype.val ⁻¹' A s : S → Set ↥M) := by
   rw [locallyFiniteFamily_iff] at h ⊢
-  exact h.preimage_continuous continuous_subtype_val
+  exact h.preimage_continuous continuous_subtypeVal
 
 /-- The common core of the two versions of the σ-locally finite sum theorem. Writing
 `S = ⋃ₖ C k` with each `{F s}_{s ∈ C k}` locally finite, the sets `Y k = ⋃_{s ∈ C k} F s` are closed,
@@ -69,7 +69,7 @@ private theorem sigma_core {X : Type u} [TopologicalSpace X]
     have hTY : IsTychonoff ↥(⋃ s : C k, F s) :=
       isTychonoff_subspace_of_isTychonoff hTX _
     have hcovG : IsClosedCover (fun s : C k => (Subtype.val ⁻¹' F s : Set ↥(⋃ t : C k, F t))) := by
-      refine ⟨isCover_iff_forall_exists.2 fun y => ?_, fun s => (hF.2 s).preimage continuous_subtype_val⟩
+      refine ⟨isCover_iff_forall_exists.2 fun y => ?_, fun s => (hF.2 s).preimage continuous_subtypeVal⟩
       obtain ⟨s, hs⟩ := mem_iUnion.1 y.2
       exact ⟨s, hs⟩
     have hlfG := sigma_locallyFinite_subtype (⋃ s : C k, F s) (fun s : C k => F s) (hCloc k)

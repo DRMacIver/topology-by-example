@@ -128,8 +128,8 @@ private def aux618_unitHomeo (P : ℝ → Prop) :
   invFun y := ⟨⟨y.1, y.2.1⟩, y.2.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _
-  continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk continuous_subtype_val _) _
+  continuous_toFun := Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal) _
+  continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk continuous_subtypeVal _) _
 
 /-- The subspace of unit-interval points satisfying `P` is zero-dimensional when the corresponding subspace of
 `ℝ` is. -/
@@ -151,9 +151,9 @@ private theorem aux618_zd_setPi {S : Type} {X : Type} [TopologicalSpace X] (A : 
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
         continuous_toFun := continuous_pi fun s =>
-          Continuous.subtype_mk ((continuous_apply s).comp continuous_subtype_val) _
+          Continuous.subtype_mk ((continuous_apply s).comp continuous_subtypeVal) _
         continuous_invFun := Continuous.subtype_mk
-          (continuous_pi fun s => continuous_subtype_val.comp (continuous_apply s)) _ }
+          (continuous_pi fun s => continuous_subtypeVal.comp (continuous_apply s)) _ }
     exact aux618_zd_of_homeo e.symm
       ((isZeroDimensional_pi_iff hS (fun _ : S => ↥A) (fun _ => hne.to_subtype)).2 (fun _ => hA))
 
@@ -376,7 +376,7 @@ theorem isZeroDimensional_subtype_real_of_no_interval {M : Set ℝ} (hM : M.None
   let B : Set (Set ↥M) := {V | ∃ p q : ℝ, p ∉ M ∧ q ∉ M ∧ V = Subtype.val ⁻¹' Ioo p q}
   have hB_open : ∀ V ∈ B, IsOpen V := by
     rintro V ⟨p, q, -, -, rfl⟩
-    exact isOpen_Ioo.preimage continuous_subtype_val
+    exact isOpen_Ioo.preimage continuous_subtypeVal
   have hB_nhds : ∀ (a : ↥M) (u : Set ↥M), a ∈ u → IsOpen u → ∃ v ∈ B, a ∈ v ∧ v ⊆ u := by
     rintro ⟨x, hx⟩ u hau hu
     obtain ⟨O, hO, rfl⟩ := isOpen_induced_iff.1 hu
@@ -394,9 +394,9 @@ theorem isZeroDimensional_subtype_real_of_no_interval {M : Set ℝ} (hM : M.None
     · intro h
       exact ⟨lt_of_le_of_ne h.1 (fun e => hp (by rw [e]; exact z.2)),
         lt_of_le_of_ne h.2 (fun e => hq (by rw [← e]; exact z.2))⟩
-  refine ⟨?_, isOpen_Ioo.preimage continuous_subtype_val⟩
+  refine ⟨?_, isOpen_Ioo.preimage continuous_subtypeVal⟩
   rw [heq]
-  exact isClosed_Icc.preimage continuous_subtype_val
+  exact isClosed_Icc.preimage continuous_subtypeVal
 
 /-- Engelking 6.2.18. A non-empty subspace of the real line is zero-dimensional if and only if it is strongly
 zero-dimensional. -/

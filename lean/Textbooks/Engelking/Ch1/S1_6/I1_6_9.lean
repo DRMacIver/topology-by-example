@@ -34,7 +34,7 @@ theorem mem_closure_iff_exists_isEFilterBase_subset_isBaseLimit {A : Set X} {x :
     intro U hUo hxU
     obtain ⟨B, hBG, hBU⟩ := isBaseLimit_iff.1 hlim U ⟨hUo, hxU⟩
     have hne : B.Nonempty := by
-      rw [nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       rintro rfl
       exact hG'.empty_notMem hBG
     obtain ⟨y, hyB⟩ := hne

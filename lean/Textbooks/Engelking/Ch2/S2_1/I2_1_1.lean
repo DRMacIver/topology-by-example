@@ -37,7 +37,7 @@ theorem isClosed_preimage_val_iff_exists_isClosed_inter {M A : Set X} (hA : A �
     have : (Subtype.val ⁻¹' (M ∩ F) : Set M) = Subtype.val ⁻¹' F := by
       rw [Set.preimage_inter, Subtype.coe_preimage_self, Set.univ_inter]
     rw [this]
-    exact hF.preimage continuous_subtype_val
+    exact hF.preimage continuous_subtypeVal
 
 /-- Engelking 2.1.1. For a subset `A` of a subspace `M`, the closure of `A` inside `M`, viewed
 as a subset of `X`, is the closure of `A` in `X` intersected with `M`. -/

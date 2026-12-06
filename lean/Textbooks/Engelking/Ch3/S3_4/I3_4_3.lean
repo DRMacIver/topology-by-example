@@ -19,12 +19,12 @@ private theorem exists_compact_nhd_inside {X : Type u} [TopologicalSpace X] {x :
   obtain ⟨_, _⟩ := hK
   let x' : closure U := ⟨x, subset_closure hxU⟩
   have hSopen : IsOpen (Subtype.val ⁻¹' (U ∩ O) : Set (closure U)) :=
-    continuous_subtype_val.isOpen_preimage _ (hU.inter hO)
+    continuous_subtypeVal.isOpen_preimage _ (hU.inter hO)
   have hx'S : x' ∈ (Subtype.val ⁻¹' (U ∩ O) : Set (closure U)) := ⟨hxU, hxO⟩
   obtain ⟨s, hsnhd, hsS, hsc⟩ := local_compact_nhds (hSopen.mem_nhds hx'S)
   obtain ⟨V, hVs, hVo, hx'V⟩ := mem_nhds_iff.1 hsnhd
   obtain ⟨G, hG, rfl⟩ := isOpen_induced_iff.1 hVo
-  refine ⟨Subtype.val '' s, hsc.image continuous_subtype_val, ?_, ?_⟩
+  refine ⟨Subtype.val '' s, hsc.image continuous_subtypeVal, ?_, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩
     exact (hsS hp).2
   · rw [mem_interior]

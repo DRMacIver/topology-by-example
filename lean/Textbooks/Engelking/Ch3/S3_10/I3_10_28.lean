@@ -146,7 +146,7 @@ private lemma not_lfOn_of_pseudocompact {Z : Type*} [TopologicalSpace Z]
   have hg_nonneg : ∀ n w, 0 ≤ 1 - ((φ n w : unitInterval) : ℝ) :=
     fun n w => sub_nonneg.2 (φ n w).2.2
   have hg_cont : ∀ n : ℕ, Continuous fun w : Z => (n : ℝ) * (1 - ((φ n w : unitInterval) : ℝ)) :=
-    fun n => continuous_const.mul (continuous_const.sub (continuous_subtype_val.comp (hφc n)))
+    fun n => continuous_const.mul (continuous_const.sub (continuous_subtypeVal.comp (hφc n)))
   have hlfsupp : LocallyFinite fun n : ℕ =>
       Function.support (fun w : Z => (n : ℝ) * (1 - ((φ n w : unitInterval) : ℝ))) := by
     intro z

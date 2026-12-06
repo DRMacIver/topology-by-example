@@ -21,7 +21,7 @@ theorem isPerfectMapping_restrict_of_isClosed {X Y : Type*}
     exact h2
   refine ⟨inferInstance, ⟨?_, hcl⟩, fun y => ?_⟩
   · -- Continuity: composition of the inclusion of `A` with `f`.
-    exact hf.2.1.1.comp continuous_subtype_val
+    exact hf.2.1.1.comp continuous_subtypeVal
   · -- Fibres are closed subsets of the compact fibres of `f`, hence compact.
     exact hA.isClosedEmbedding_subtypeVal.isProperMap.isCompact_preimage (hf.2.2 y)
 

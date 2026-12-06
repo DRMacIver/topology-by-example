@@ -49,7 +49,7 @@ private lemma isClosed_fiberComponentIn {X : Type u} {Y : Type v} [TopologicalSp
   have hx : x ∈ f ⁻¹' {f x} := Set.mem_singleton (f x)
   rw [connectedComponentIn_eq_image hx]
   exact ((isClosed_connectedComponent (x := (⟨x, hx⟩ : ↥(f ⁻¹' {f x})))).isCompact.image
-    continuous_subtype_val).isClosed
+    continuous_subtypeVal).isClosed
 
 private lemma qmk_isClosedMapping {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} (hf : IsPerfectMapping f) : IsClosedMapping (qmk f) :=

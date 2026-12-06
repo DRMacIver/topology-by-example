@@ -70,14 +70,14 @@ private lemma c27211_clopen_base (n : ℕ) (x : ↥(QmnSet 0 n)) (V : Set ↥(Qm
   obtain ⟨a, b, ha, hb, hxa, hxb, hsub⟩ := c27211_box x.1 hO hxO
   set U : Set ↥(QmnSet 0 n) := Subtype.val ⁻¹' (Set.univ.pi fun i => Set.Ioo (a i) (b i)) with hUdef
   have hUo : IsOpen U :=
-    (isOpen_set_pi Set.finite_univ (fun i _ => isOpen_Ioo)).preimage continuous_subtype_val
+    (isOpen_set_pi Set.finite_univ (fun i _ => isOpen_Ioo)).preimage continuous_subtypeVal
   have hset : U = Subtype.val ⁻¹' (Set.univ.pi fun i => Set.Icc (a i) (b i)) := by
     ext y
     simp only [hUdef, Set.mem_preimage, Set.mem_univ_pi, Set.mem_Ioo, Set.mem_Icc]
     exact c27211_box_iff a b ha hb y.1 y.2
   have hUc : IsClosed U := by
     rw [hset]
-    exact (isClosed_set_pi fun i _ => isClosed_Icc).preimage continuous_subtype_val
+    exact (isClosed_set_pi fun i _ => isClosed_Icc).preimage continuous_subtypeVal
   refine ⟨U, ⟨hUo, ?_⟩, ?_, ⟨hUc, hUo⟩⟩
   · exact Set.mem_univ_pi.2 fun i => ⟨hxa i, hxb i⟩
   · intro y hy
@@ -220,7 +220,7 @@ private lemma c27211_piece_closed {n m : ℕ} (p : {J : Finset (Fin n) // J.card
     simp [c27211_piece]
   rw [this]
   exact isClosed_iInter fun i => isClosed_iInter fun _ =>
-    isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const
+    isClosed_eq ((continuous_apply i).comp continuous_subtypeVal) continuous_const
 
 /-- The clopen-base property gives `ind ≤ 0`, hence for Lindelöf spaces `dim ≤ 0`. -/
 private lemma c27211_indLEShift_of_clopen {Y : Type} [TopologicalSpace Y]

@@ -102,7 +102,7 @@ private theorem finite_preimage_of_compact (x : (KN).Y) (K : Set (KN).Y) (hK : I
 /-- The subspace `ℕ ∪ {x}` of `βℕ` meets every compact set in finitely many points of `ℕ`. -/
 private theorem finite_A0 (x : (KN).Y) (K : Set ↥(Set.range (KN).c ∪ {x})) (hK : IsCompact K) :
     (Subtype.val ⁻¹' Set.range (KN).c ∩ K).Finite := by
-  have hKc : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
+  have hKc : IsCompact (Subtype.val '' K) := hK.image continuous_subtypeVal
   have hfin := finite_preimage_of_compact x (Subtype.val '' K) hKc
     (by rintro _ ⟨w, _, rfl⟩; exact w.2)
   refine Set.Finite.of_finite_image (f := Subtype.val) ?_ Subtype.val_injective.injOn

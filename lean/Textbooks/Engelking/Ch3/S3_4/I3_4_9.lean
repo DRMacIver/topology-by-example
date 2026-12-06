@@ -35,8 +35,8 @@ private lemma curry_surjective_of_isKSpace {Z X Y : Type u} [TopologicalSpace Z]
     have hG := ContinuousMap.continuous_uncurry_of_continuous G
     have h1 : Continuous (fun p : C =>
         ((p.1.1, ⟨p.1.2, mem_image_of_mem Prod.snd p.2⟩) : Z × (Prod.snd '' C : Set X))) :=
-      (continuous_fst.comp continuous_subtype_val).prodMk
-        (Continuous.subtype_mk (continuous_snd.comp continuous_subtype_val)
+      (continuous_fst.comp continuous_subtypeVal).prodMk
+        (Continuous.subtype_mk (continuous_snd.comp continuous_subtypeVal)
           (fun p => mem_image_of_mem Prod.snd p.2))
     exact hG.comp h1
   refine ⟨⟨f, hf⟩, ?_⟩

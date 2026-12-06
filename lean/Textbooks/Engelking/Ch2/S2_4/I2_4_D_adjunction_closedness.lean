@@ -69,7 +69,7 @@ theorem isClosedMapping_quotientMk_adjunction_iff {X : Type u} [TopologicalSpace
     have hA₂ : IsClosed (Sum.inr ⁻¹' A : Set Y) := hA.preimage continuous_inr
     have hBc : IsClosed B := by
       rw [hBdef]
-      exact hA₂.union (hfcl _ (hA₁.preimage continuous_subtype_val))
+      exact hA₂.union (hfcl _ (hA₁.preimage continuous_subtypeVal))
     -- The `k`-preimage of the image of `A` is `B`.
     have hkset : adjunctionK M f ⁻¹'
         (Quotient.mk (Setoid.ker (adjunctionMap M f)) '' A) = B := by

@@ -30,7 +30,7 @@ theorem isRetract_iff_forall_isContinuouslyExtendable {X : Type u} [TopologicalS
     -- Extend the identity of `M` to a retraction of `X` onto `M`.
     obtain ⟨F, hFc, hF⟩ := h M (fun m => m) continuous_id
     have hfix : ∀ m : M, F (m : X) = m := fun m => congrFun hF m
-    refine ⟨fun x => (F x : X), ⟨continuous_subtype_val.comp hFc, ?_⟩, ?_⟩
+    refine ⟨fun x => (F x : X), ⟨continuous_subtypeVal.comp hFc, ?_⟩, ?_⟩
     · intro x
       show ((F ((F x : M) : X)) : X) = ((F x : M) : X)
       rw [hfix (F x)]
@@ -57,7 +57,7 @@ theorem isRetract_iff_exists_continuous_retraction_onto {X : Type u} [Topologica
       exact hgg y
     exact ⟨fun x => ⟨g x, hmem x⟩, hgc.subtype_mk hmem, fun m => Subtype.ext (hfix m m.2)⟩
   · rintro ⟨r, hrc, hr⟩
-    refine ⟨fun x => (r x : X), ⟨continuous_subtype_val.comp hrc, ?_⟩, ?_⟩
+    refine ⟨fun x => (r x : X), ⟨continuous_subtypeVal.comp hrc, ?_⟩, ?_⟩
     · intro x
       show ((r ((r x : M) : X)) : X) = ((r x : M) : X)
       rw [hr (r x)]

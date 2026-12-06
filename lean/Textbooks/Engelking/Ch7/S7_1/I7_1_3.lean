@@ -28,7 +28,7 @@ private theorem ind_closed_isClosedEmbedding_codRestrict {Y X : Type u} [Topolog
       · rintro ⟨z, hz⟩
         exact ⟨z, Subtype.ext hz⟩
     rw [hrange]
-    exact hf.isClosed_range.preimage continuous_subtype_val
+    exact hf.isClosed_range.preimage continuous_subtypeVal
 
 /-- Level form of 7.1.3, proved by induction on the level `k`. Unlike 7.1.1 the argument needs no
 normality: a closed set `A` of `Y` is sent to a closed set of `X`, the open set `U` given by the

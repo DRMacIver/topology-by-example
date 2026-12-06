@@ -29,7 +29,7 @@ theorem component_inter_frontier_nonempty {X : Type u} [TopologicalSpace X] (hX 
     exact hcon ⟨(y : X), ⟨y, hy, rfl⟩, hfr⟩
   -- The frontier, viewed inside `A`, is closed and hence compact.
   have hFc : IsClosed (Subtype.val ⁻¹' frontier A : Set A) :=
-    isClosed_frontier.preimage continuous_subtype_val
+    isClosed_frontier.preimage continuous_subtypeVal
   -- The clopen sets of `A` containing `x` have intersection quasi-component, which misses
   -- the frontier; compactness gives a single clopen set `K ∋ x` missing the frontier.
   have hsub : (⋂ s : {F : Set A // IsClopen F ∧ x ∈ F}, s.1) ⊆
@@ -69,7 +69,7 @@ theorem component_inter_frontier_nonempty {X : Type u} [TopologicalSpace X] (hX 
   -- The image of `K` in `X` is compact, hence closed; it is open by the display above.
   have hWc : IsClopen (Subtype.val '' K : Set X) := by
     constructor
-    · exact (hKc.isClosed.isCompact.image continuous_subtype_val).isClosed
+    · exact (hKc.isClosed.isCompact.image continuous_subtypeVal).isClosed
     · rw [himg]
       exact hO.inter isOpen_interior
   -- `X` is connected and the image is non-empty (it contains `x`), so it is all of `X`.

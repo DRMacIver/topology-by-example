@@ -50,7 +50,7 @@ theorem Ind_eq_Ind_of_normal_stoneCech_subspace {Y : Type u} [TopologicalSpace Y
     have hg : Continuous g := hf.comp (Continuous.subtype_mk continuous_stoneCechUnit _)
     refine ⟨stoneCechExtend hg, continuous_stoneCechExtend hg, ?_⟩
     have hcont1 : Continuous (fun t : ↥T => stoneCechExtend hg t.1) :=
-      (continuous_stoneCechExtend hg).comp continuous_subtype_val
+      (continuous_stoneCechExtend hg).comp continuous_subtypeVal
     have hS : Dense (Set.range (fun y : Y => (⟨stoneCechUnit y, hYT ⟨y, rfl⟩⟩ : ↥T))) := by
       intro t
       rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image]

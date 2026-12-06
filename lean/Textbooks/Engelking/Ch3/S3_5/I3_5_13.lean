@@ -309,7 +309,7 @@ private noncomputable def remHomeo {X : Type u} [TopologicalSpace X] {Y : Type v
   let ρ : K.remainder → ↥(Quotient.mk (remSetoid K f) '' K.remainder) :=
     fun r => ⟨Quotient.mk (remSetoid K f) r.1, r.1, r.2, rfl⟩
   have hρc : Continuous ρ :=
-    Continuous.subtype_mk (continuous_quotient_mk'.comp continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_quotient_mk'.comp continuous_subtypeVal) _
   have hρs : Function.Surjective ρ := by
     rintro ⟨z, r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩

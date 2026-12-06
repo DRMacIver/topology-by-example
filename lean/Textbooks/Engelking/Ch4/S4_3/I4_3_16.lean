@@ -167,7 +167,7 @@ theorem exists_continuous_extension_on_oscillationZeroSet {X : Type u} [Topologi
     obtain ⟨U, hUo, hpU, hd⟩ := hpX (r / 2) (by linarith)
     have hS := pairwise_le_of_diam_lt (by linarith : (0 : ℝ) < r / 2) hd
     have hUB : IsOpen (Subtype.val ⁻¹' U : Set (oscillationZeroSet σ A f)) :=
-      hUo.preimage continuous_subtype_val
+      hUo.preimage continuous_subtypeVal
     filter_upwards [hUB.mem_nhds hpU] with q hq
     apply hball
     have h1 := closure_pair_le hσ hS (hF p U hUo hpU) (hF q U hUo hq)

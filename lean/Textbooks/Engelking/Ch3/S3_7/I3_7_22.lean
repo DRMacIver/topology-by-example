@@ -44,7 +44,7 @@ private theorem sigma_fold_isProperMap {X : Type u} [TopologicalSpace X] {S : Ty
       subst hyz
       rfl
   exact isProperMap_iff_isClosedMap_and_compact_fibers.2
-    ⟨continuous_sigma fun s => continuous_subtype_val, hcl, hfib⟩
+    ⟨continuous_sigma fun s => continuous_subtypeVal, hcl, hfib⟩
 
 /-- Engelking 3.7.22. Let `P` be a finitely additive topological property which is an invariant of
 perfect mappings. If a space `X` is covered by finitely many closed subspaces, each Hausdorff and
@@ -76,7 +76,7 @@ theorem finitelyAdditive_invariant_perfect_of_finite_closed_cover
     exact ⟨⟨s, ⟨x, hs⟩⟩, rfl⟩
   exact hPerf (Σ s, ↥(F s)) X (fun p => p.2.val)
     (isPerfectMapping_iff_isProperMap.2 ⟨inferInstance, hproper⟩)
-    (continuous_sigma fun s => continuous_subtype_val) hsurj hsig
+    (continuous_sigma fun s => continuous_subtypeVal) hsurj hsig
 
 /-- Engelking 3.7.22. Let `P` be an additive topological property which is an invariant of perfect
 mappings. If a space `X` is covered by a locally finite family of closed subspaces, each Hausdorff
@@ -106,6 +106,6 @@ theorem additive_invariant_perfect_of_locallyFinite_closed_cover
     exact ⟨⟨s, ⟨x, hs⟩⟩, rfl⟩
   exact hPerf (Σ s, ↥(F s)) X (fun p => p.2.val)
     (isPerfectMapping_iff_isProperMap.2 ⟨inferInstance, hproper⟩)
-    (continuous_sigma fun s => continuous_subtype_val) hsurj hsig
+    (continuous_sigma fun s => continuous_subtypeVal) hsurj hsig
 
 end Engelking

@@ -48,7 +48,7 @@ private noncomputable def cubeMap {n : ℕ} (f : (Fin n → unitInterval) → (F
 private theorem cubeMap_cont {n : ℕ} (f : (Fin n → unitInterval) → (Fin n → unitInterval))
     (hf : Continuous f) : Continuous (cubeMap f) :=
   continuous_pi fun i =>
-    continuous_subtype_val.comp ((continuous_apply i).comp (hf.comp (clampCube_cont n)))
+    continuous_subtypeVal.comp ((continuous_apply i).comp (hf.comp (clampCube_cont n)))
 
 private theorem cubeMap_mem {n : ℕ} (f : (Fin n → unitInterval) → (Fin n → unitInterval))
     (y : Fin n → ℝ) (i : Fin n) : cubeMap f y i ∈ Icc (0 : ℝ) 1 :=
@@ -143,7 +143,7 @@ theorem exists_fixedPoint_of_continuous_unitCube (n : ℕ)
   have hsub : ∀ i, F i ⊆ simplexSpan (bVert n) := fun i y hy => hy.1
   have hclosed : ∀ i, IsClosed ((fun x : simplexSpan (bVert n) => (x : Fin n → ℝ)) ⁻¹' F i) := by
     intro i
-    apply IsClosed.preimage continuous_subtype_val
+    apply IsClosed.preimage continuous_subtypeVal
     exact hTclosed.inter (isClosed_le ((bCoord_cont i).comp hG) (bCoord_cont i))
   -- The face condition of Theorem 4.
   have hface : ∀ (k : ℕ) (e : Fin (k + 1) → Fin (n + 1)), Function.Injective e →

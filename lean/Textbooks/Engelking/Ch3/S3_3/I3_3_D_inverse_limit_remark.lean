@@ -74,7 +74,7 @@ private def limitHomeo :
     exact congrArg y h
   continuous_toFun :=
     continuous_pi fun s =>
-      (continuous_apply (lastIdx s.down)).comp ((continuous_apply s.down).comp continuous_subtype_val)
+      (continuous_apply (lastIdx s.down)).comp ((continuous_apply s.down).comp continuous_subtypeVal)
   continuous_invFun :=
     Continuous.subtype_mk (continuous_pi fun i => continuous_pi fun k => continuous_apply _) _
 

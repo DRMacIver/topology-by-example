@@ -14,7 +14,7 @@ theorem continuous_iff_forall_exists_isNbhd_continuous_domRestrict
   constructor
   · -- A continuous map restricts continuously to the whole space, which is a neighbourhood.
     intro hf x
-    exact ⟨univ, ⟨isOpen_univ, mem_univ x⟩, hf.comp continuous_subtype_val⟩
+    exact ⟨univ, ⟨isOpen_univ, mem_univ x⟩, hf.comp continuous_subtypeVal⟩
   · -- Continuity at each point follows from continuity on an open neighbourhood of it.
     intro h
     rw [continuous_iff_continuousAt]

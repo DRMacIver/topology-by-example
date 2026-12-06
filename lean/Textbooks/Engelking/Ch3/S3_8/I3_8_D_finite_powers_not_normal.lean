@@ -80,7 +80,7 @@ private noncomputable def finPowHomeo (X : Type u) [TopologicalSpace X] :
     apply Continuous.subtype_mk
     exact continuous_pi fun _ => continuous_pi fun k => continuous_apply (k : ℕ)
   continuous_invFun :=
-    continuous_pi fun n => (continuous_apply _).comp ((continuous_apply _).comp continuous_subtype_val)
+    continuous_pi fun n => (continuous_apply _).comp ((continuous_apply _).comp continuous_subtypeVal)
 
 /-- Engelking 3.8.D.finite-powers-not-normal (consequence stated in the item): the existence of a space
 with Lindelöf finite powers and a non-normal countable power implies that the limit of an inverse sequence of

@@ -70,7 +70,7 @@ theorem exists_locallyFiniteOpenRefinement_of_locallyFiniteClosedRefinement
       intro hmem
       obtain ⟨r, hr⟩ := mem_iUnion.1 hmem
       have hne : (F r ∩ A t).Nonempty := ⟨x, hgt_sub r hr, hx⟩
-      have hgr : gt r = ∅ := by simp [gt, Set.nonempty_iff_ne_empty.1 hne]
+      have hgr : gt r = ∅ := by simp [gt, Set.ne_empty_iff_nonempty.2 hne]
       rw [hgr] at hr
       simp at hr
     · rintro r ⟨y, hyW, hyF⟩

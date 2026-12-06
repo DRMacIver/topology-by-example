@@ -154,7 +154,7 @@ private theorem exists_homeo_closure_range (hN : IsTychonoff ℕ)
     · intro _
       rw [isOpen_induced_iff]
       refine ⟨Subtype.val ⁻¹' (⋃ n ∈ s, V n), ?_, ?_⟩
-      · exact (isOpen_biUnion fun n _ => hVo n).preimage continuous_subtype_val
+      · exact (isOpen_biUnion fun n _ => hVo n).preimage continuous_subtypeVal
       · ext m
         constructor
         · intro hm
@@ -202,7 +202,7 @@ private theorem exists_homeo_closure_range (hN : IsTychonoff ℕ)
         (show Dense (Set.range (betaCompactification ℕ hN).c) from
           (betaCompactification ℕ hN).dense).open_subset_closure_inter (hVo n)
       exact hden.trans (closure_minimal hsub hE)
-    refine ⟨fun y => G y.1, hG.comp continuous_subtype_val, fun x => ?_⟩
+    refine ⟨fun y => G y.1, hG.comp continuous_subtypeVal, fun x => ?_⟩
     exact hfn x (haV x)
   obtain ⟨e, -⟩ := compactificationEquiv_beta_of_unitInterval_extension ℕ hN K hK
   exact ⟨e⟩

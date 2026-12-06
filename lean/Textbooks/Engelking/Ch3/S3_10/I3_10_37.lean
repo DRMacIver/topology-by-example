@@ -28,7 +28,7 @@ private theorem bddAbove_range_of_isPseudocompact_prod {X Y : Type u} [Topologic
   have hKc : IsCompactSpace K := isCompactSpace_iff.2 ⟨inferInstance, isCompact_iff_compactSpace.1 hK⟩
   have hPX := isPseudocompactSpace_prod_of_isPseudocompactSpace_of_isCompactSpace hX hKc
   have hg : Continuous fun p : X × K => f (p.1, p.2.val) :=
-    hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   obtain ⟨C, hC⟩ := (isBoundedFunction_iff.1 (hPX.2 _ hg)).1
   obtain ⟨m, hm⟩ := exists_nat_gt C
   have hmono : m ≤ φ m := hφ.id_le m

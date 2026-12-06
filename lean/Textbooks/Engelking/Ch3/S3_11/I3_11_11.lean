@@ -39,7 +39,7 @@ private theorem continuous_sumI {Y : Type*} [TopologicalSpace Y] {f g : Y → un
     (hf : Continuous f) (hg : Continuous g) : Continuous (sumI f g) := by
   unfold sumI
   exact Continuous.subtype_mk
-    (((continuous_subtype_val.comp hf).add (continuous_subtype_val.comp hg)).min continuous_const) _
+    (((continuous_subtypeVal.comp hf).add (continuous_subtypeVal.comp hg)).min continuous_const) _
 
 private theorem min_sum_eq_zero_iff (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     min (a + b) 1 = 0 ↔ a = 0 ∧ b = 0 := by
@@ -176,12 +176,12 @@ theorem isRealcompactSpace_iff_forall_ultrafilter_functionallyClosed_countableIn
       have hZn_fc : ∀ n : ℕ, IsFunctionallyClosed (Zn n) := by
         intro n
         rw [hZn n]
-        exact isFC_clamp _ ((continuous_subtype_val.comp (hh.comp K.isEmbedding.continuous)).sub
+        exact isFC_clamp _ ((continuous_subtypeVal.comp (hh.comp K.isEmbedding.continuous)).sub
           continuous_const)
       have hZn_meet : ∀ n : ℕ, ∀ Z ∈ 𝓕, (Z ∩ Zn n).Nonempty := by
         intro n Z hZ
         have hUo : IsOpen {y : K.Y | (h y : ℝ) < 1 / ((n : ℝ) + 1)} :=
-          isOpen_lt (continuous_subtype_val.comp hh) continuous_const
+          isOpen_lt (continuous_subtypeVal.comp hh) continuous_const
         have hx0U : x0 ∈ {y : K.Y | (h y : ℝ) < 1 / ((n : ℝ) + 1)} := by
           show (h x0 : ℝ) < 1 / ((n : ℝ) + 1)
           have h0' : (h x0 : ℝ) = 0 := congrArg Subtype.val hh0
@@ -245,7 +245,7 @@ theorem isRealcompactSpace_iff_forall_ultrafilter_functionallyClosed_countableIn
         have hpos0 : (0 : ℝ) < (G x0 : ℝ) := lt_of_le_of_ne hnn (Ne.symm hne')
         have hfc : Continuous (fun y : K.Y => clampI (1 - 2 * (G y : ℝ) / (G x0 : ℝ))) :=
           continuous_clampI.comp (continuous_const.sub
-            ((continuous_const.mul (continuous_subtype_val.comp hGc)).div_const _))
+            ((continuous_const.mul (continuous_subtypeVal.comp hGc)).div_const _))
         have hf0 : clampI (1 - 2 * (G x0 : ℝ) / (G x0 : ℝ)) = 0 := by
           rw [clampI_eq_zero_iff]
           have h2 : 2 * (G x0 : ℝ) / (G x0 : ℝ) = 2 := by field_simp
@@ -325,7 +325,7 @@ theorem isRealcompactSpace_iff_forall_ultrafilter_functionallyClosed_countableIn
               (∑' n : ℕ, (1 / 2 : ℝ) ^ n * ((hn n y : unitInterval) : ℝ)) := funext hH
           rw [hfun]
           refine continuous_clampI.comp (continuous_tsum
-            (fun n => continuous_const.mul (continuous_subtype_val.comp (hcont n)))
+            (fun n => continuous_const.mul (continuous_subtypeVal.comp (hcont n)))
             summable_geometric_two ?_)
           intro n y
           show ‖(1 / 2 : ℝ) ^ n * ((hn n y : unitInterval) : ℝ)‖ ≤ (1 / 2 : ℝ) ^ n

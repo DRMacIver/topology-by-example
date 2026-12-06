@@ -33,7 +33,7 @@ private theorem exists_isOpen_mem_forall_closure_mem {X : Type u} [TopologicalSp
   have hcpt' : IsCompact (closure U') :=
     isCompact_iff_compactSpace.2 (Engelking.isCompactSpace_iff.1 hU'c).2
   set K : Set X := Subtype.val '' closure U' with hKdef
-  have hKc : IsCompact K := hcpt'.image continuous_subtype_val
+  have hKc : IsCompact K := hcpt'.image continuous_subtypeVal
   have hKM : K ⊆ M := by
     rintro _ ⟨c, -, rfl⟩
     exact c.2

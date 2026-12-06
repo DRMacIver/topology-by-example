@@ -11,7 +11,7 @@ universe u
 /-- Engelking 2.6.D.uniform-subspace-I. The inclusion of `I^X` in `ℝ^X`: a continuous map into the
 unit interval is regarded as a continuous real-valued map. -/
 def unitIntervalIncl (X : Type u) [TopologicalSpace X] : C(X, unitInterval) → C(X, ℝ) :=
-  fun f => ⟨fun x => (f x : ℝ), continuous_subtype_val.comp f.continuous⟩
+  fun f => ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp f.continuous⟩
 
 -- LOCAL DEF
 /-- Engelking 2.6.D.uniform-subspace-I. Formula (1) for `I^X`: `f` lies in the closure of `A ⊂ I^X`

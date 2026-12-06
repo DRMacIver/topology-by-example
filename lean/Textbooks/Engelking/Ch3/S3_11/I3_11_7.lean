@@ -42,7 +42,7 @@ theorem isRealcompactSpace_iInter_of_isRealcompactSpace {X : Type u} [Topologica
     let δ : ↥(⋂ s, A s) → (∀ t : ↥(Set.range A), ↥(t.1)) :=
       fun x t => ⟨x.1, hmemT x t⟩
     have hδc : Continuous δ :=
-      continuous_pi fun t => Continuous.subtype_mk continuous_subtype_val (fun x => hmemT x t)
+      continuous_pi fun t => Continuous.subtype_mk continuous_subtypeVal (fun x => hmemT x t)
     -- the diagonal is an embedding, since its composite with one coordinate is an inclusion
     have hδe : IsEmbedding δ := by
       refine Topology.IsEmbedding.of_comp hδc (continuous_apply t0) ?_
@@ -53,8 +53,8 @@ theorem isRealcompactSpace_iInter_of_isRealcompactSpace {X : Type u} [Topologica
           IsClosed {z : (∀ t : ↥(Set.range A), ↥(t.1)) | (z t).1 = (z t').1} :=
         fun t t' => isClosed_eq (f := fun z : (∀ t : ↥(Set.range A), ↥(t.1)) => (z t).1)
           (g := fun z => (z t').1)
-          (continuous_subtype_val.comp (continuous_apply t))
-          (continuous_subtype_val.comp (continuous_apply t'))
+          (continuous_subtypeVal.comp (continuous_apply t))
+          (continuous_subtypeVal.comp (continuous_apply t'))
       have key : Set.range δ =
           ⋂ t : ↥(Set.range A), ⋂ t' : ↥(Set.range A),
             {z : (∀ t : ↥(Set.range A), ↥(t.1)) | (z t).1 = (z t').1} := by

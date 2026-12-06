@@ -68,7 +68,7 @@ private theorem ch7_15_urysohn_fc {C D : Set X} (hC : IsFunctionallyClosed C)
     (hD : IsFunctionallyClosed D) (hCD : C ∩ D = ∅) :
     ∃ f : X → ℝ, Continuous f ∧ (∀ x ∈ C, f x = 0) ∧ (∀ x ∈ D, f x = 1) := by
   obtain ⟨f, hf, hC', hD'⟩ := exists_continuous_zero_set_eq_A_one_set_eq_B hC hD hCD
-  refine ⟨fun x => (f x : ℝ), continuous_subtype_val.comp hf, fun x hx => ?_, fun x hx => ?_⟩
+  refine ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp hf, fun x hx => ?_, fun x hx => ?_⟩
   · rw [hC'] at hx
     simp only [mem_preimage, mem_singleton_iff] at hx
     simp [hx]

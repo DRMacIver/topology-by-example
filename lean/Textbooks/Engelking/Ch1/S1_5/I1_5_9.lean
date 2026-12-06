@@ -368,7 +368,7 @@ neighbourhoods of any zero `z ∈ L`. -/
 theorem ex159_countable_nonzero {f : Example159Space → unitInterval} (hf : Continuous f)
     (z : Example159Space) (hz0 : z.1.2 = 0) (hfz : f z = 0) :
     {w : Example159Space | w ∈ ex159N z.1.1 ∧ f w ≠ 0}.Countable := by
-  have hfR : Continuous fun w : Example159Space => (f w : ℝ) := continuous_subtype_val.comp hf
+  have hfR : Continuous fun w : Example159Space => (f w : ℝ) := continuous_subtypeVal.comp hf
   have hz' : (f z : ℝ) = 0 := by simp [hfz]
   have hfin : ∀ m : ℕ,
       {w : Example159Space | w ∈ ex159N z.1.1 ∧ 1 / ((m : ℝ) + 1) ≤ (f w : ℝ)}.Finite := by
@@ -416,7 +416,7 @@ theorem ex159_low (p : Example159Space) (hp0 : 0 ≤ p.1.2) (c : ℕ)
 theorem ex159_step {f : Example159Space → unitInterval} (hfc : Continuous f) {n : ℕ}
     (hK : (example159Seg n ∩ {z | f z = 0}).Infinite) :
     (example159Seg (n + 1) ∩ {z | f z = 0}).Infinite := by
-  have hfR : Continuous fun w : Example159Space => (f w : ℝ) := continuous_subtype_val.comp hfc
+  have hfR : Continuous fun w : Example159Space => (f w : ℝ) := continuous_subtypeVal.comp hfc
   let e : ℕ ↪ ↥(example159Seg n ∩ {z | f z = 0}) := Set.Infinite.natEmbedding _ hK
   obtain ⟨zs, hzs_def⟩ : ∃ zs : ℕ → Example159Space, ∀ k, zs k = (e k : Example159Space) :=
     ⟨_, fun k => rfl⟩
@@ -715,7 +715,7 @@ theorem example159_continuous_eq_zero_at_z0 {f : Example159Space → unitInterva
   by_contra hne
   have hpos : (0 : ℝ) < (f example159Z0 : ℝ) :=
     lt_of_le_of_ne (f example159Z0).2.1 (fun h => hne (Subtype.ext h.symm))
-  have hfR : Continuous fun w : Example159Space => (f w : ℝ) := continuous_subtype_val.comp hf
+  have hfR : Continuous fun w : Example159Space => (f w : ℝ) := continuous_subtypeVal.comp hf
   have hO : IsOpen {w : Example159Space | (f example159Z0 : ℝ) / 2 < (f w : ℝ)} :=
     isOpen_lt continuous_const hfR
   have hzO : example159Z0 ∈ {w : Example159Space | (f example159Z0 : ℝ) / 2 < (f w : ℝ)} := by

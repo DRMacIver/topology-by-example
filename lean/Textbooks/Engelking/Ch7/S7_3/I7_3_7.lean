@@ -38,8 +38,8 @@ theorem exists_isOpen_subset_closure_subset_disjoint_frontier_of_Ind_subspace_le
   have hIZ : IndLargeLEShift 1 ↥Z := (Ind_le_iff (↥Z) 0).1 (by simpa using hZ)
   obtain ⟨U0, hU0o, hAZU0, hU0VZ, hfr⟩ :=
     hIZ (Subtype.val ⁻¹' closure W1) (Subtype.val ⁻¹' W2)
-      (isClosed_closure.preimage continuous_subtype_val)
-      (hW2o.preimage continuous_subtype_val)
+      (isClosed_closure.preimage continuous_subtypeVal)
+      (hW2o.preimage continuous_subtypeVal)
       (fun z hz => hcW1 hz)
   have hfr' : IsEmpty ↥(frontier U0) := hfr
   have hfr0 : frontier U0 = ∅ := Set.isEmpty_coe_sort.1 hfr'

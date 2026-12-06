@@ -267,9 +267,9 @@ private theorem not_isCountablyCompactSpace_prod {Z : Type} [TopologicalSpace Z]
   rw [accPt_iff_nhds] at ha
   obtain ⟨a1, a2⟩ := a
   have hcont1 : Continuous (fun q : ↥X × ↥Y => (q.1 : Z)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hcont2 : Continuous (fun q : ↥X × ↥Y => (q.2 : Z)) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   rcases eq_or_ne (a1 : Z) (a2 : Z) with heq | hne
   · -- Both coordinates of the accumulation point are the same natural point `c n₀`.
     have hz : (a1 : Z) ∈ range c := by

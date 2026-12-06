@@ -16,7 +16,7 @@ theorem isRegularSpace_of_isTychonoff (h : IsTychonoff X) : IsRegularSpace X := 
   refine ⟨hT1, fun x F hF hx => ?_⟩
   obtain ⟨f, hfc, hfx, hfF⟩ := hf x F hF hx
   -- Compose with the inclusion `I ⊆ ℝ`, so that the two sets are preimages of half-lines.
-  have hg : Continuous fun y => (f y : ℝ) := continuous_subtype_val.comp hfc
+  have hg : Continuous fun y => (f y : ℝ) := continuous_subtypeVal.comp hfc
   refine ⟨{y | (f y : ℝ) < 1 / 2}, {y | 1 / 2 < (f y : ℝ)}, isOpen_lt hg continuous_const,
     isOpen_lt continuous_const hg, ?_, fun y hy => ?_, ?_⟩
   · show (f x : ℝ) < 1 / 2

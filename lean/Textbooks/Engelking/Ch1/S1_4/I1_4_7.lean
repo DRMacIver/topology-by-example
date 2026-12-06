@@ -48,7 +48,7 @@ theorem exists_continuous_unitInterval_of_isUniformLimitI {f : ℕ → X → uni
   have hgc : Continuous g :=
     continuous_of_isUniformLimit_of_continuous
       (f := fun i x => ((f i x : unitInterval) : ℝ))
-      (fun i => continuous_subtype_val.comp (hf i)) hg
+      (fun i => continuous_subtypeVal.comp (hf i)) hg
   -- The limit takes values in `[0, 1]`: approximating terms lie there, and the limit is
   -- within any positive distance of them.
   have hb : ∀ x, g x ∈ Set.Icc (0 : ℝ) 1 := by

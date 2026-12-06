@@ -171,7 +171,7 @@ private lemma i4410_isClosed_F : IsClosed example4410F := by
         rw [h]
         exact i4410_one_div_mem_C hi
   rw [← hpre]
-  exact hG.preimage continuous_subtype_val
+  exact hG.preimage continuous_subtypeVal
 
 /-- The equation `|a - b| < 1` for `a, b ∈ {0, 1}` forces `a = b`. -/
 private lemma i4410_iso_real {i j : ℕ} (hi : 1 ≤ i) (hij : i ≤ j) :
@@ -385,7 +385,7 @@ theorem isOpenMapping_quotient_mk_example4410 :
 theorem t2Space_quotient_example4410 :
     T2Space (Quotient example4410Setoid) := by
   have hcont : Continuous (fun x : ↥example4410Set => x.1.2) :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
   let f : Quotient example4410Setoid → ℝ :=
     Quotient.lift (fun x : ↥example4410Set => x.1.2) (fun a b h => h)
   have hf : Continuous f := hcont.quotient_lift (fun a b h => h)

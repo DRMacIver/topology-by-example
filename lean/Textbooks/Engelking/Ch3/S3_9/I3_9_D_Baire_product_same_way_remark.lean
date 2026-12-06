@@ -89,7 +89,7 @@ private theorem sep_of_tychonoff {Y : Type u} [TopologicalSpace Y] (hY : IsTycho
     ∃ M : Set Y, IsOpen M ∧ y ∈ M ∧ closure M ⊆ N := by
   obtain ⟨_, hT⟩ := hY
   obtain ⟨f, hfc, hf0, hf1⟩ := hT y Nᶜ hN.isClosed_compl (fun h => h hy)
-  have hgc : Continuous (fun z => ((f z : unitInterval) : ℝ)) := continuous_subtype_val.comp hfc
+  have hgc : Continuous (fun z => ((f z : unitInterval) : ℝ)) := continuous_subtypeVal.comp hfc
   have hMo : IsOpen ((fun z => ((f z : unitInterval) : ℝ)) ⁻¹' Iio (1 / 2)) :=
     isOpen_Iio.preimage hgc
   have hcl : closure ((fun z => ((f z : unitInterval) : ℝ)) ⁻¹' Iio (1 / 2)) ⊆
@@ -142,7 +142,7 @@ private theorem nested_of_pseudocompact {Y : Type u} [TopologicalSpace Y] (hY : 
       intro n
       obtain ⟨f, hfc, hf0, hf1⟩ := htyc.2 (a n) (V n)ᶜ (hVo n).isClosed_compl (fun h => h (ha n))
       refine ⟨fun z => 1 - ((f z : unitInterval) : ℝ), continuous_const.sub
-        (continuous_subtype_val.comp hfc), fun z => sub_nonneg.2 (f z).2.2, ?_, fun z hz => ?_⟩
+        (continuous_subtypeVal.comp hfc), fun z => sub_nonneg.2 (f z).2.2, ?_, fun z hz => ?_⟩
       · simp [hf0]
       · simp [hf1 z hz]
     choose g hgc hg0 hg1 hgz using hbump

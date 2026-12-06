@@ -36,7 +36,7 @@ theorem isClosedMapping_of_isClosedMapping_productMap {S : Type*} {X Y : S → T
     intro s
     by_cases h : s = s0
     · rw [h, hD0]
-      exact nonempty_iff_ne_empty.2 hF
+      exact Set.ne_empty_iff_nonempty.1 hF
     · rw [hDdef, Function.update_of_ne h]
       exact ⟨(hX s).some, mem_univ _⟩
   have hDc : ∀ s, IsClosed (D s) := by

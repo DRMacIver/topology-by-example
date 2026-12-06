@@ -45,8 +45,8 @@ private theorem completelyRegular_of_isLocallyCompactSpace {X : Type u} [Topolog
   have := hT2
   have := hcpt
   have hF0 : IsClosed (Subtype.val ⁻¹' F ∪ Subtype.val ⁻¹' Uᶜ : Set (closure U)) :=
-    (hF.preimage continuous_subtype_val).union
-      ((hUo.isClosed_compl).preimage continuous_subtype_val)
+    (hF.preimage continuous_subtypeVal).union
+      ((hUo.isClosed_compl).preimage continuous_subtypeVal)
   have hxF0 : (⟨x, subset_closure hxU⟩ : closure U) ∉
       (Subtype.val ⁻¹' F ∪ Subtype.val ⁻¹' Uᶜ : Set (closure U)) := by
     rintro (h1 | h1)

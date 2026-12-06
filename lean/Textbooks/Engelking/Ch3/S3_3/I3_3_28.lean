@@ -22,9 +22,9 @@ private lemma exists_open_compact_between_28 {X : Type*} [TopologicalSpace X]
   have : T2Space ↥(closure U₀) := hT2
   let x' : ↥(closure U₀) := ⟨x, subset_closure hxU₀⟩
   have hO' : IsOpen (Subtype.val ⁻¹' A : Set ↥(closure U₀)) :=
-    hA.preimage continuous_subtype_val
+    hA.preimage continuous_subtypeVal
   obtain ⟨C', hC'c, hx'C', hC'O⟩ := exists_compact_subset hO' (show x' ∈ Subtype.val ⁻¹' A from hx)
-  have hC : IsCompact (Subtype.val '' C' : Set X) := hC'c.image continuous_subtype_val
+  have hC : IsCompact (Subtype.val '' C' : Set X) := hC'c.image continuous_subtypeVal
   have hnhd : C' ∈ 𝓝 x' := mem_interior_iff_mem_nhds.1 hx'C'
   obtain ⟨u, hu, huC⟩ := (mem_nhds_subtype _ x' C').1 hnhd
   obtain ⟨t, htu, hto, hxt⟩ := mem_nhds_iff.1 hu
@@ -122,7 +122,7 @@ private theorem compactlyCoherentSpace_of_isKSpace_28 {Y : Type*} [TopologicalSp
   have hcl : IsClosed (Subtype.val ⁻¹' B : Set (g '' K)) := hB _ (hKc.image hgc)
   have hcl2 : IsClosed ((fun k : K => (⟨g k.1, mem_image_of_mem g k.2⟩ : g '' K)) ⁻¹'
       (Subtype.val ⁻¹' B : Set (g '' K)) : Set K) :=
-    hcl.preimage ((hgc.comp continuous_subtype_val).subtype_mk _)
+    hcl.preimage ((hgc.comp continuous_subtypeVal).subtype_mk _)
   have hopen : IsOpen ((Subtype.val : K → W) ⁻¹' (g ⁻¹' B)ᶜ) := isOpen_compl_iff.2 hcl2
   obtain ⟨V, hV, hVK⟩ := isOpen_induced_iff.1 hopen
   have hxK : x ∈ K := mem_of_mem_nhds hKn
@@ -180,12 +180,12 @@ private theorem isQuotientMapping_prodMap_id_of_isKSpace_28 {T : Type*} [Topolog
       ext q
       rfl
     rw [this]
-    exact hF.preimage (continuous_id.prodMap continuous_subtype_val)
+    exact hF.preimage (continuous_id.prodMap continuous_subtypeVal)
   -- the map `K → T × S`
   have hφ : Continuous (fun k : ↥K => ((k : T × X).1,
       (⟨(k : T × X).2, ⟨(k : T × X), k.2, rfl⟩⟩ : ↥S))) :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    (continuous_fst.comp continuous_subtypeVal).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
   have hset : (Subtype.val ⁻¹' F : Set ↥K) =
       (fun k : ↥K => ((k : T × X).1,
         (⟨(k : T × X).2, ⟨(k : T × X), k.2, rfl⟩⟩ : ↥S))) ⁻¹'

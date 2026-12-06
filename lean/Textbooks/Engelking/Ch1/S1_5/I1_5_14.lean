@@ -25,8 +25,8 @@ theorem exists_continuous_zero_set_eq_A_one_set_eq_B {X : Type u} [TopologicalSp
         ⟨Subtype.ext h1, Subtype.ext h2⟩
       rw [hAB] at hx
       simp at hx
-  have hgc : Continuous fun x => (g x : ℝ) := continuous_subtype_val.comp hg
-  have hhc : Continuous fun x => (h x : ℝ) := continuous_subtype_val.comp hh
+  have hgc : Continuous fun x => (g x : ℝ) := continuous_subtypeVal.comp hg
+  have hhc : Continuous fun x => (h x : ℝ) := continuous_subtypeVal.comp hh
   -- The quotient `g / (g + h)` is continuous because the denominator never vanishes.
   have hFc : Continuous fun x => (g x : ℝ) / ((g x : ℝ) + (h x : ℝ)) :=
     hgc.div (hgc.add hhc) fun x => (hsum x).ne'

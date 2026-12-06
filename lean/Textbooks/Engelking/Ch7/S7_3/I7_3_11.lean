@@ -51,7 +51,7 @@ theorem exists_isOpen_subset_closure_subset_Ind_inter_frontier_le
     exact isNormalSpace_iff_t4Space.2 inferInstance
   -- `M ∩ Fr U` is a closed subspace of `Y'`, the image of `Y` in `X`.
   have hW : IsClosed (Subtype.val ⁻¹' frontier U : Set ↥(Subtype.val '' Y)) :=
-    isClosed_frontier.preimage continuous_subtype_val
+    isClosed_frontier.preimage continuous_subtypeVal
   have hIW := Ind_closed_subspace_le hYn _ hW
   have hImg : Subtype.val '' (Subtype.val ⁻¹' frontier U : Set ↥(Subtype.val '' Y)) =
       M ∩ frontier U := by

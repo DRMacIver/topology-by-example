@@ -174,7 +174,7 @@ private theorem isNormalSpace_core (hR : ExtremallyDisconnected ↥betaNMinusN)
       ext q
       simp [Subtype.ext_iff, hn]
     rw [hp_eq]
-    exact (isOpen_singleton_stoneCechUnit n).preimage continuous_subtype_val
+    exact (isOpen_singleton_stoneCechUnit n).preimage continuous_subtypeVal
   have hANo : IsOpen AN := by
     rw [isOpen_iff_forall_mem_open]
     intro p hp
@@ -184,9 +184,9 @@ private theorem isNormalSpace_core (hR : ExtremallyDisconnected ↥betaNMinusN)
     intro p hp
     exact ⟨{p}, Set.singleton_subset_iff.2 hp, hsing p ((hBNm p).1 hp).2, Set.mem_singleton p⟩
   have hV1o : IsOpen (((Subtype.val ⁻¹' G) \ B) ∪ AN) :=
-    (((hG.preimage continuous_subtype_val)).sdiff hB).union hANo
+    (((hG.preimage continuous_subtypeVal)).sdiff hB).union hANo
   have hV2o : IsOpen (((Subtype.val ⁻¹' H) \ A) ∪ BN) :=
-    (((hH.preimage continuous_subtype_val)).sdiff hA).union hBNo
+    (((hH.preimage continuous_subtypeVal)).sdiff hA).union hBNo
   refine ⟨((Subtype.val ⁻¹' G) \ B) ∪ AN, ((Subtype.val ⁻¹' H) \ A) ∪ BN, hV1o, hV2o, ?_, ?_, ?_⟩
   · intro p hp
     by_cases hpr : p.1 ∈ Set.range (stoneCechUnit : ℕ → StoneCech ℕ)

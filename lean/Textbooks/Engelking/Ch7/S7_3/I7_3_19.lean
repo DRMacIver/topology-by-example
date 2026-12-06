@@ -161,7 +161,7 @@ private theorem nat_le_Ind_euclidean (n : ℕ) : ((n : ℤ) : WithTop ℤ) ≤ I
       have hZeq : Z = fun y j => ((y j : unitInterval) : ℝ) :=
         funext fun y => funext fun j => hZ y j
       rw [hZeq]
-      exact continuous_pi fun j => continuous_subtype_val.comp (continuous_apply j)
+      exact continuous_pi fun j => continuous_subtypeVal.comp (continuous_apply j)
     obtain ⟨D, hD⟩ : ∃ D : (Fin (m + 1) → unitInterval) → (Fin (m + 1) → ℝ),
         ∀ y j, D y j = F j (Z y) - 1 / 2 := ⟨fun y j => F j (Z y) - 1 / 2, fun _ _ => rfl⟩
     have hDc : Continuous D := by

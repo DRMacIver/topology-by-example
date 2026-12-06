@@ -13,8 +13,8 @@ private lemma exists_max_zero_iff {X : Type u} [TopologicalSpace X] {f g : X →
     (hf : Continuous f) (hg : Continuous g) :
     ∃ h : X → unitInterval, Continuous h ∧ ∀ x, h x = 0 ↔ f x = 0 ∧ g x = 0 := by
   refine ⟨fun x => ⟨max (f x : ℝ) (g x), ⟨le_max_of_le_left (f x).2.1, max_le (f x).2.2 (g x).2.2⟩⟩,
-    Continuous.subtype_mk ((continuous_subtype_val.comp hf).max
-      (continuous_subtype_val.comp hg)) _, fun x => ?_⟩
+    Continuous.subtype_mk ((continuous_subtypeVal.comp hf).max
+      (continuous_subtypeVal.comp hg)) _, fun x => ?_⟩
   have ha : (0 : ℝ) ≤ f x := (f x).2.1
   have hb : (0 : ℝ) ≤ g x := (g x).2.1
   constructor

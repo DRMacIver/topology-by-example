@@ -64,7 +64,7 @@ private lemma cs_of_not_prox {X : Type u} [TopologicalSpace X] {A B : Set X} (hA
 /-- A continuous `g : X → I` vanishing on `S` gives a function that is `1` on `{x | 1/2 ≤ g x}` and `0` on `S`. -/
 private lemma cs_half {X : Type u} [TopologicalSpace X] (S : Set X) (g : X → unitInterval) (hg : Continuous g)
     (h0 : ∀ x ∈ S, g x = 0) : CompletelySeparated S {x | (1 / 2 : ℝ) ≤ (g x : ℝ)} := by
-  have hg' : Continuous fun x => (g x : ℝ) := continuous_subtype_val.comp hg
+  have hg' : Continuous fun x => (g x : ℝ) := continuous_subtypeVal.comp hg
   have hc : Continuous fun x => max (0 : ℝ) (min 1 (2 * (g x : ℝ))) :=
     continuous_const.max (continuous_const.min (continuous_const.mul hg'))
   have hmem : ∀ r : ℝ, max (0 : ℝ) (min 1 (2 * r)) ∈ unitInterval := fun r =>

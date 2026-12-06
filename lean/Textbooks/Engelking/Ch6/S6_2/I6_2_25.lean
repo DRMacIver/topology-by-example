@@ -195,7 +195,7 @@ theorem isStronglyZeroDimensional_of_nonempty_extremallyDisconnected_regular
   obtain ⟨hcovU, hfo⟩ := hU
   have hfo' : ∀ i, ∃ f : X → unitInterval, Continuous f ∧ (U i)ᶜ = f ⁻¹' {0} := fun i => hfo i
   choose f hfc hfeq using hfo'
-  have hgc : ∀ i, Continuous (fun x => (f i x : ℝ)) := fun i => continuous_subtype_val.comp (hfc i)
+  have hgc : ∀ i, Continuous (fun x => (f i x : ℝ)) := fun i => continuous_subtypeVal.comp (hfc i)
   have hgnn : ∀ i x, 0 ≤ (f i x : ℝ) := fun i x => (f i x).2.1
   have hzero : ∀ i x, ((f i x : unitInterval) : ℝ) = 0 ↔ f i x = 0 := fun i x =>
     ⟨fun h => Subtype.ext h, fun h => by rw [h]; rfl⟩

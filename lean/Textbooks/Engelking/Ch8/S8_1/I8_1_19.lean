@@ -113,7 +113,7 @@ private lemma exists_cbrf_of_sep {X : Type u} [TopologicalSpace X] (hX : IsTycho
     {A : Set X} (hAc : IsClosed A) (hxA : x ∉ A) :
     ∃ f ∈ contBoundedRealFuns X, f x = 0 ∧ ∀ a ∈ A, f a = 1 := by
   obtain ⟨f, hfc, hfx, hfA⟩ := hX.2 x A hAc hxA
-  refine ⟨fun z => (f z : ℝ), ⟨continuous_subtype_val.comp hfc, 0, 1, ?_⟩, ?_, fun a ha => ?_⟩
+  refine ⟨fun z => (f z : ℝ), ⟨continuous_subtypeVal.comp hfc, 0, 1, ?_⟩, ?_, fun a ha => ?_⟩
   · rintro _ ⟨z, rfl⟩
     exact (f z).2
   · simp [hfx]

@@ -81,7 +81,7 @@ theorem proximity_iff_forall_deltaUniformCover {X : Type u} {δ : Set X → Set 
     obtain ⟨S, T, hAS, hBT, hST⟩ := (hδ.remote_split_iff_strong A B).1 hnot
     have hAB : A ∩ B = ∅ := by
       by_contra hne
-      exact hnot (hδ.of_inter_nonempty (Set.nonempty_iff_ne_empty.2 hne))
+      exact hnot (hδ.of_inter_nonempty (Set.ne_empty_iff_nonempty.1 hne))
     have hcov : IsDeltaUniformCover δ ![Aᶜ, Bᶜ] := by
       refine ⟨?_, ![Sᶜ, Tᶜ], ?_, ?_⟩
       · apply Set.eq_univ_of_forall

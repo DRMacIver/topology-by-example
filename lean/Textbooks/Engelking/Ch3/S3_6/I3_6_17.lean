@@ -48,7 +48,7 @@ private lemma exists_nat_avoid {S : Set (StoneCech ℕ)} (hS : range stoneCechUn
     ∃ a : ℕ, a ∉ F ∧ ∃ h : stoneCechUnit a ∈ S, (⟨stoneCechUnit a, h⟩ : S) ∈ V := by
   have hclosed : IsClosed (stoneCechUnit '' F) := (hF.image _).isClosed
   have hopen : IsOpen (Subtype.val ⁻¹' (stoneCechUnit '' F)ᶜ : Set S) :=
-    hclosed.isOpen_compl.preimage continuous_subtype_val
+    hclosed.isOpen_compl.preimage continuous_subtypeVal
   have hmem : (⟨x, hxS⟩ : S) ∈ Subtype.val ⁻¹' (stoneCechUnit '' F)ᶜ := by
     rintro ⟨a, -, ha⟩
     exact hx ⟨a, ha⟩
@@ -90,7 +90,7 @@ private lemma not_firstCountable_stoneCech (x : StoneCech ℕ) (hx : x ∉ range
     rw [mem_closure_iff_nhds]
     intro W hW
     have hWS : Subtype.val ⁻¹' W ∈ 𝓝 (⟨x, hxS⟩ : S) :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds hW
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds hW
     obtain ⟨i, -, hi⟩ := (hV.toHasBasis.mem_iff).1 hWS
     obtain ⟨h, hmem⟩ := ha_mem (2 * i + r)
     have hmemi := hV.antitone (show i ≤ 2 * i + r by omega) hmem

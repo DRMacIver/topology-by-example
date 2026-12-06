@@ -37,9 +37,9 @@ private theorem t2Space_of_pi_t2 {S : Type u} {X : S → Type u} [∀ s, Topolog
         exact hp t⟩
   let ψ : ↥(Set.pi univ A) → ↥(A s) := fun z => ⟨z.1 s, z.2 s (mem_univ s)⟩
   have hφ : Continuous φ :=
-    Continuous.subtype_mk (continuous_const.update s continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_const.update s continuous_subtypeVal) _
   have hψ : Continuous ψ :=
-    Continuous.subtype_mk ((continuous_apply s).comp continuous_subtype_val) _
+    Continuous.subtype_mk ((continuous_apply s).comp continuous_subtypeVal) _
   have hLI : Function.LeftInverse ψ φ := fun y => Subtype.ext (by simp [φ, ψ])
   exact (Function.LeftInverse.isEmbedding hLI hψ hφ).t2Space
 
@@ -53,9 +53,9 @@ private theorem isCompactSpace_pi_univ {S : Type u} {X : S → Type u}
     let f : ↥(Set.pi univ C) → (∀ s, ↥(C s)) := fun z s => ⟨z.1 s, z.2 s (mem_univ s)⟩
     let g : (∀ s, ↥(C s)) → ↥(Set.pi univ C) := fun w => ⟨fun s => (w s).1, fun s _ => (w s).2⟩
     have hf : Continuous f :=
-      continuous_pi fun s => Continuous.subtype_mk ((continuous_apply s).comp continuous_subtype_val) _
+      continuous_pi fun s => Continuous.subtype_mk ((continuous_apply s).comp continuous_subtypeVal) _
     have hg : Continuous g :=
-      Continuous.subtype_mk (continuous_pi fun s => continuous_subtype_val.comp (continuous_apply s)) _
+      Continuous.subtype_mk (continuous_pi fun s => continuous_subtypeVal.comp (continuous_apply s)) _
     have hLI : Function.LeftInverse g f := fun z => Subtype.ext rfl
     have : ∀ s, T2Space ↥(C s) := hT
     exact (Function.LeftInverse.isEmbedding hLI hg hf).t2Space

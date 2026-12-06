@@ -330,7 +330,7 @@ private noncomputable def finLimitHomeo (α : Type) : (finSystem α).Limit ≃�
     exact (h2.symm.trans h1).symm
   right_inv _ := rfl
   continuous_toFun :=
-    continuous_pi fun a => (continuous_apply _).comp ((continuous_apply _).comp continuous_subtype_val)
+    continuous_pi fun a => (continuous_apply _).comp ((continuous_apply _).comp continuous_subtypeVal)
   continuous_invFun :=
     Continuous.subtype_mk (continuous_pi fun σ => continuous_pi fun t => continuous_apply t.1) _
 

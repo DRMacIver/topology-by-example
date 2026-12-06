@@ -17,7 +17,7 @@ private theorem noncompactSpace_of_dense_subset_glb {Z : Type u} [TopologicalSpa
     {S T : Set Z} (hTS : T ⊆ S) (hT : Dense T) (hSne : S ≠ univ) : NoncompactSpace S := by
   refine ⟨fun hc => hSne ?_⟩
   have hcS : IsCompact S := by
-    have h := hc.image continuous_subtype_val
+    have h := hc.image continuous_subtypeVal
     simpa using h
   have hcl : IsClosed S := hcS.isClosed
   have hd : Dense S := hT.mono hTS
@@ -80,7 +80,7 @@ private theorem exists_two_points_contra_glb {X : Type u} [TopologicalSpace X] (
   obtain ⟨f, hfc, hfK⟩ := hKA
   -- `f` is the identity on the open set `S`
   have hid : (fun q : S => f (q : OnePoint S)) = fun q : S => q.1 :=
-    Continuous.ext_on hdense (hfc.comp OnePoint.continuous_coe) continuous_subtype_val
+    Continuous.ext_on hdense (hfc.comp OnePoint.continuous_coe) continuous_subtypeVal
       (by rintro _ ⟨x, rfl⟩; exact hfK x)
   have hf_id : ∀ q : S, f (q : OnePoint S) = q.1 := fun q => congrFun hid q
   -- `f` is onto, since its image is closed and contains the dense set `c(X)`

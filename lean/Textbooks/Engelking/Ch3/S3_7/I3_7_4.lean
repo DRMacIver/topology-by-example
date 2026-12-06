@@ -20,7 +20,7 @@ theorem not_exists_continuous_extension_of_isPerfectMapping
     by_contra hzS
     -- The fibre of `f` over `F z` is a compact subset of `S`, hence of `Z`, and misses `z`.
     have hKc : IsCompact (Subtype.val '' (f ⁻¹' {F z})) :=
-      (hf.2.2 (F z)).image continuous_subtype_val
+      (hf.2.2 (F z)).image continuous_subtypeVal
     have hzK : z ∉ Subtype.val '' (f ⁻¹' {F z}) := by
       rintro ⟨s, -, rfl⟩
       exact hzS s.2
@@ -28,7 +28,7 @@ theorem not_exists_continuous_extension_of_isPerfectMapping
     obtain ⟨V, U, hV, hU, hKV, hzU, hd⟩ := hKc.separation_of_notMem hzK
     -- The set of points of `S` outside `V`, viewed in `S`, is closed.
     have hCc : IsClosed (Subtype.val ⁻¹' Vᶜ : Set S) :=
-      hV.isClosed_compl.preimage continuous_subtype_val
+      hV.isClosed_compl.preimage continuous_subtypeVal
     -- Its image under `f` is closed in `Y`, since `f` is a closed mapping.
     have hGc : IsClosed (f '' (Subtype.val ⁻¹' Vᶜ : Set S)) := hf.2.1.2 _ hCc
     -- `F` pulls this closed set back to a closed subset of `Z`.

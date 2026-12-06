@@ -99,7 +99,7 @@ theorem not_convergesTo_dist_oneMinusInvSeqInOpenInterval (p : ↥(Set.Ioo (-1:�
   intro h
   have h1 : Tendsto (fun n => ((oneMinusInvSeqInOpenInterval n : ↥(Set.Ioo (-1:ℝ) 1)) : ℝ)) atTop
       (𝓝 (p : ℝ)) :=
-    (continuous_subtype_val.tendsto p).comp (convergesTo_dist_iff.1 h)
+    (continuous_subtypeVal.tendsto p).comp (convergesTo_dist_iff.1 h)
   have h2 := tendsto_nhds_unique h1 tendsto_oneMinusInvSeq_val
   have h3 := (Set.mem_Ioo.1 p.2).2
   linarith
@@ -130,7 +130,7 @@ theorem not_isCompleteMetric_dist_Ioo (a b : ℝ) (hab : a < b) :
   intro h
   obtain ⟨p, hp⟩ := h (seqInIoo hab) (isCauchySeqMetric_Ioo_of_tendsto _ (tendsto_seqInIoo_val hab))
   have h1 : Tendsto (fun n => ((seqInIoo hab n : ↥(Set.Ioo a b)) : ℝ)) atTop (𝓝 (p : ℝ)) :=
-    (continuous_subtype_val.tendsto p).comp (convergesTo_dist_iff.1 hp)
+    (continuous_subtypeVal.tendsto p).comp (convergesTo_dist_iff.1 hp)
   have h2 := tendsto_nhds_unique h1 (tendsto_seqInIoo_val hab)
   have h3 := (Set.mem_Ioo.1 p.2).1
   linarith

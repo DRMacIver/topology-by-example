@@ -79,7 +79,7 @@ theorem dim_eq_dim_subspace_stoneCech {Y : Type u} [TopologicalSpace Y] (hY : Is
       Continuous.subtype_mk hcont (fun y => ⟨y, rfl⟩)
     have hg : Continuous (fun y : Y => f ⟨liftUnit hT y, ⟨y, rfl⟩⟩) := hf.comp hκ
     refine ⟨fun t => stoneCechExtend hg t.1, ?_, ?_⟩
-    · exact (continuous_stoneCechExtend hg).comp continuous_subtype_val
+    · exact (continuous_stoneCechExtend hg).comp continuous_subtypeVal
     · intro x
       obtain ⟨y, hy⟩ := x.2
       have hx : x = ⟨liftUnit hT y, ⟨y, rfl⟩⟩ := Subtype.ext hy.symm

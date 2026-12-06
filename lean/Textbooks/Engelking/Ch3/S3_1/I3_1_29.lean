@@ -90,7 +90,7 @@ private theorem card_closure_le {X : Type u} [TopologicalSpace X] [T2Space X]
     obtain ⟨hBn, hBb⟩ := hBase x.1
     refine ⟨?_, ?_⟩
     · rintro _ ⟨U, hU, rfl⟩
-      exact ⟨(hBn U hU).1.preimage continuous_subtype_val, (hBn U hU).2⟩
+      exact ⟨(hBn U hU).1.preimage continuous_subtypeVal, (hBn U hU).2⟩
     · rintro V ⟨hVo, hxV⟩
       obtain ⟨V', hV'o, rfl⟩ := isOpen_induced_iff.1 hVo
       obtain ⟨U, hU, hxU, hUV⟩ := hBb V' ⟨hV'o, hxV⟩

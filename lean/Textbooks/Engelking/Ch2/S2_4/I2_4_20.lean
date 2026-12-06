@@ -126,7 +126,7 @@ private lemma isClosed_ex2420F' : IsClosed ex2420F := by
   have hT : IsClosed (⋃ i, ex2420Piece i) :=
     locallyFinite_ex2420Piece.isClosed_iUnion isClosed_ex2420Piece
   rw [ex2420F_eq_preimage_union]
-  exact hT.preimage (continuous_subtype_val.prodMap continuous_id)
+  exact hT.preimage (continuous_subtypeVal.prodMap continuous_id)
 
 /-- The irrationality of `π` gives that `1/i + π/j` never equals some `1/n` with `n ≥ 2`. -/
 private lemma mem_ex2420Set_of (i j : ℕ) (hj : 2 ≤ j) :

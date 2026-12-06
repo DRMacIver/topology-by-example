@@ -29,7 +29,7 @@ private theorem compactlyCoherentSpace_of_isKSpace_lemma {Y : Type u} [Topologic
   have hcl : IsClosed (Subtype.val ⁻¹' B : Set (g '' K)) := hB _ (hKc.image hgc)
   have hcl2 : IsClosed ((fun k : K => (⟨g k.1, mem_image_of_mem g k.2⟩ : g '' K)) ⁻¹'
       (Subtype.val ⁻¹' B) : Set K) :=
-    hcl.preimage ((hgc.comp continuous_subtype_val).subtype_mk _)
+    hcl.preimage ((hgc.comp continuous_subtypeVal).subtype_mk _)
   have hopen : IsOpen ((Subtype.val : K → W) ⁻¹' (g ⁻¹' B)ᶜ) := isOpen_compl_iff.2 hcl2
   obtain ⟨V, hV, hVK⟩ := isOpen_induced_iff.1 hopen
   have hxK : x ∈ K := mem_of_mem_nhds hKn
@@ -87,7 +87,7 @@ theorem isQuotientMapping_prod_map_id_of_isKSpace_prod {X T Y : Type u}
       (isQuotientMapping_iff.1 hq).2
     -- the preimage of `s` under `id_{K₁} × g` is closed
     have hφ : Continuous (Prod.map (Subtype.val : ↥(Prod.fst '' K) → X) (id : Y → Y)) :=
-      continuous_subtype_val.prodMap continuous_id
+      continuous_subtypeVal.prodMap continuous_id
     have hPclosed : IsClosed ((Prod.map (id : ↥(Prod.fst '' K) → ↥(Prod.fst '' K)) g) ⁻¹'
         (Prod.map (Subtype.val : ↥(Prod.fst '' K) → X) (id : T → T) ⁻¹' s)) := by
       have h2 := hs.preimage hφ
@@ -99,6 +99,6 @@ theorem isQuotientMapping_prod_map_id_of_isKSpace_prod {X T Y : Type u}
     -- the trace of `s` on `K` is the preimage of this closed set under a continuous map
     have hmemK : ∀ k : K, k.1.1 ∈ Prod.fst '' K := fun k => ⟨k.1, k.2, rfl⟩
     have hj : Continuous (fun k : K => ((⟨k.1.1, hmemK k⟩ : ↥(Prod.fst '' K)), k.1.2)) :=
-      ((continuous_fst.comp continuous_subtype_val).subtype_mk hmemK).prodMk
-        (continuous_snd.comp continuous_subtype_val)
+      ((continuous_fst.comp continuous_subtypeVal).subtype_mk hmemK).prodMk
+        (continuous_snd.comp continuous_subtypeVal)
     exact hTclosed.preimage hj

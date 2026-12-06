@@ -62,7 +62,7 @@ theorem continuous_bondSys (M : Set (∀ t, Z t)) {σ ρ : Finset T} (h : ρ ≤
     funext x
     exact Subtype.ext (bondSys_val M h x)
   rw [e]
-  exact Continuous.subtype_mk ((continuous_restrictFin h).comp continuous_subtype_val)
+  exact Continuous.subtype_mk ((continuous_restrictFin h).comp continuous_subtypeVal)
     (fun x => restrictFin_mem M h x.2)
 
 open Classical in
@@ -153,7 +153,7 @@ theorem fwdFun_isThread (M : Set (∀ t, Z t)) (m : M) : (finSystem M).IsThread 
 theorem continuous_fwdFun (M : Set (∀ t, Z t)) : Continuous (fwdFun M) := by
   apply continuous_pi
   intro σ
-  exact Continuous.subtype_mk ((continuous_coordsOn σ).comp continuous_subtype_val)
+  exact Continuous.subtype_mk ((continuous_coordsOn σ).comp continuous_subtypeVal)
     (fun m : M => subset_closure (mem_image_of_mem (coordsOn σ) m.2))
 
 noncomputable def fwd (M : Set (∀ t, Z t)) (m : M) : (finSystem M).Limit :=
@@ -166,7 +166,7 @@ theorem continuous_limPoint (M : Set (∀ t, Z t)) : Continuous (limPoint M) := 
   apply continuous_pi
   intro t
   exact (continuous_apply (⟨t, Finset.mem_singleton_self t⟩ : ↥({t} : Finset T))).comp
-    (continuous_subtype_val.comp ((continuous_apply ({t} : Finset T)).comp continuous_subtype_val))
+    (continuous_subtypeVal.comp ((continuous_apply ({t} : Finset T)).comp continuous_subtypeVal))
 
 noncomputable def bwd (M : Set (∀ t, Z t)) (hM : IsClosed M) (y : (finSystem M).Limit) : M :=
   ⟨limPoint M y, limPoint_mem hM y⟩

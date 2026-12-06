@@ -72,7 +72,7 @@ theorem card_isPointRegularBase_le_aleph0_mul_density {X : Type u} [TopologicalS
     by_cases hAe : A = ∅
     · obtain ⟨d, hdD⟩ := hD.nonempty
       exact Set.mem_iUnion₂.2 ⟨d, hdD, ⟨hA, Or.inl hAe⟩⟩
-    · have hne : A.Nonempty := Set.nonempty_iff_ne_empty.2 hAe
+    · have hne : A.Nonempty := Set.ne_empty_iff_nonempty.1 hAe
       obtain ⟨d, hdA, hdD⟩ := hD.inter_open_nonempty A (h.1.1 A hA) hne
       exact Set.mem_iUnion₂.2 ⟨d, hdD, ⟨hA, Or.inr hdA⟩⟩
   have hT : ∀ d : X, {A ∈ 𝓑 | A = ∅ ∨ d ∈ A}.Countable := by

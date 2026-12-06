@@ -34,7 +34,7 @@ theorem exists_continuous_not_isContinuouslyExtendable :
         · intro h
           exact not_lt.2 h.le
       rw [h]
-      exact (isOpen_lt continuous_uliftDown continuous_const).preimage continuous_subtype_val
+      exact (isOpen_lt continuous_uliftDown continuous_const).preimage continuous_subtypeVal
     · have h : (fun x : {x : ULift.{u} ℝ | x.down ≠ 0} =>
           ULift.up (decide (0 < x.1.down))) ⁻¹' {ULift.up true} =
           Subtype.val ⁻¹' {x : ULift.{u} ℝ | 0 < x.down} := by
@@ -42,7 +42,7 @@ theorem exists_continuous_not_isContinuouslyExtendable :
         simp only [mem_preimage, mem_singleton_iff, ULift.up_inj, mem_ofPred_eq,
           decide_eq_true_iff]
       rw [h]
-      exact (isOpen_lt continuous_const continuous_uliftDown).preimage continuous_subtype_val
+      exact (isOpen_lt continuous_const continuous_uliftDown).preimage continuous_subtypeVal
   · rintro ⟨F, hF, hFM⟩
     have hH : Continuous (fun t : ℝ => F (ULift.up t)) := hF.comp continuous_uliftUp
     have hp : (ULift.up (1 : ℝ) : ULift.{u} ℝ) ∈ {x : ULift.{u} ℝ | x.down ≠ 0} := by

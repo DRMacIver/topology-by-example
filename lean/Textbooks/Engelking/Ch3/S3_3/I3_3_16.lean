@@ -165,13 +165,13 @@ private theorem isOpen_exampleZSet : IsOpen exampleZSet := by
 /-- Auxiliary: `A` is closed in `Z`. -/
 private theorem closed_exampleZA_aux : IsClosed exampleZA := by
   have hsing : IsClosed ({none} : Set (ASpace Cardinal.continuum)) := isClosed_singleton
-  exact hsing.preimage (continuous_snd.comp continuous_subtype_val)
+  exact hsing.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- Auxiliary: any point of `Z` outside `A` is separated from `A` by open sets of `Z`. -/
 private theorem sep_of_not_mem_A {z : ↥exampleZSet} (hz : z ∉ exampleZA) :
     ∃ U V : Set ↥exampleZSet, IsOpen U ∧ IsOpen V ∧ exampleZA ⊆ U ∧ z ∈ V ∧ Disjoint U V := by
   have hb : z.1.2 ≠ none := fun h => hz h
-  have hcont : Continuous (fun w : ↥exampleZSet => w.1.2) := continuous_snd.comp continuous_subtype_val
+  have hcont : Continuous (fun w : ↥exampleZSet => w.1.2) := continuous_snd.comp continuous_subtypeVal
   refine ⟨{w | w.1.2 ≠ z.1.2}, {w | w.1.2 = z.1.2},
     (aSpace_isOpen_compl_singleton z.1.2).preimage hcont,
     (aSpace_isOpen_singleton_of_ne hb).preimage hcont, ?_, rfl, ?_⟩
@@ -339,7 +339,7 @@ theorem not_isRegularSpace_collapseSpace_exampleZA :
   have hpA : p ∈ exampleZA := rfl
   have hsing : IsClosed ({none} : Set (ASpace Cardinal.aleph0)) := isClosed_singleton
   have hB : IsClosed {z : ↥exampleZSet | z.1.1 = none} :=
-    hsing.preimage (continuous_fst.comp continuous_subtype_val)
+    hsing.preimage (continuous_fst.comp continuous_subtypeVal)
   have hBsat : ∀ z ∈ {z : ↥exampleZSet | z.1.1 = none}, z ∉ exampleZA :=
     fun z hz hzA => z.2 ⟨hz, hzA⟩
   have hpre : qZ ⁻¹' (qZ '' {z : ↥exampleZSet | z.1.1 = none}) = {z : ↥exampleZSet | z.1.1 = none} :=

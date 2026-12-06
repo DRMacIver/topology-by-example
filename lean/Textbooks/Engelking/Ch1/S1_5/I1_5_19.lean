@@ -54,7 +54,7 @@ theorem vedenissoff_tfae {X : Type u} [TopologicalSpace X] [T1Space X] :
     · -- Normality: separate `A` and `B` by the open sets `{f < 1/2}` and `{f > 1/2}`.
       intro A B hA hB hAB
       obtain ⟨f, hf, hA0, hB1⟩ := h A B hA hB (disjoint_iff_inter_eq_empty.2 hAB)
-      have hfc : Continuous fun x => (f x : ℝ) := continuous_subtype_val.comp hf
+      have hfc : Continuous fun x => (f x : ℝ) := continuous_subtypeVal.comp hf
       refine ⟨{x | (f x : ℝ) < 1 / 2}, {x | 1 / 2 < (f x : ℝ)},
         isOpen_lt hfc continuous_const, isOpen_lt continuous_const hfc, ?_, ?_, ?_⟩
       · intro x hx
@@ -78,7 +78,7 @@ theorem vedenissoff_tfae {X : Type u} [TopologicalSpace X] [T1Space X] :
     · -- Each closed `F` is the zero set of some `f` (take the pair `F`, `∅`), hence a `G_δ`.
       intro F hF
       obtain ⟨g, hg, hg0, -⟩ := h F ∅ hF isClosed_empty (Set.disjoint_empty F)
-      have hgc : Continuous fun x => (g x : ℝ) := continuous_subtype_val.comp hg
+      have hgc : Continuous fun x => (g x : ℝ) := continuous_subtypeVal.comp hg
       have hset : F = ⋂ n : ℕ, {x | (g x : ℝ) < 1 / ((n : ℝ) + 1)} := by
         rw [← hg0]
         ext x

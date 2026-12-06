@@ -123,9 +123,9 @@ theorem nonempty_homeomorph_limit_sInter (F : Set (Set X)) (hF : F.Nonempty)
     exact Subtype.ext (hindep x σ).symm
   · intro v
     exact Subtype.ext rfl
-  · exact Continuous.subtype_mk (continuous_subtype_val.comp (S.continuous_limProj σ₀)) (hmem)
+  · exact Continuous.subtype_mk (continuous_subtypeVal.comp (S.continuous_limProj σ₀)) (hmem)
   · exact Continuous.subtype_mk (p := S.IsThread)
-      (continuous_pi fun σ => Continuous.subtype_mk continuous_subtype_val (fun v => hmemσ v σ))
+      (continuous_pi fun σ => Continuous.subtype_mk continuous_subtypeVal (fun v => hmemσ v σ))
       hthread
 
 /-- Engelking 2.5.4. Every subspace `A` of a `T₁`-space `X` is homeomorphic to the limit of an inverse
@@ -169,7 +169,7 @@ theorem exists_inverseSystem_limit_homeomorph [T1Space X] (A : Set X) (hA : A.No
                 if h : x.1 ∈ OrderDual.ofDual ρ.1 then ⟨x.1, h⟩ else ⟨a, hsupp ρ ha⟩,
               continuous_bond := ?_, bond_comp := ?_, bond_self := ?_, directed := ?_ }, ?_⟩
     · intro σ ρ h
-      refine Continuous.congr (continuous_subtype_val.subtype_mk fun x => hle σ ρ h x.2) fun x => ?_
+      refine Continuous.congr (continuous_subtypeVal.subtype_mk fun x => hle σ ρ h x.2) fun x => ?_
       exact (dite_eq_left (hle σ ρ h x.2)).symm
     · intro σ ρ τ hτρ hρσ
       funext x

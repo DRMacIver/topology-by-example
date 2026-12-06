@@ -46,7 +46,7 @@ private lemma isClosed_preimage_val_of_isClosed {X : Type u} [TopologicalSpace X
   have hpre : (Subtype.val ⁻¹' Aᶜ : Set M) = Subtype.val ⁻¹' U := by
     rw [hW, preimage_union, hKe, union_empty]
   rw [← isOpen_compl_iff, ← preimage_compl, hpre]
-  exact hU.preimage continuous_subtype_val
+  exact hU.preimage continuous_subtypeVal
 
 /-- If `X` is `T₁`, then so is `X_M`. -/
 private lemma t1Space_modified {X : Type u} [TopologicalSpace X] (M : Set X) [T1Space X] :
@@ -112,8 +112,8 @@ theorem isNormalSpace_modifiedSpace_of_isNormalSpace_of_isClosed
   obtain ⟨hT1, hsep⟩ := hX
   refine isNormalSpace_modifiedSpace_of_separated_closed_subsets hT1 ?_
   intro A₁ B₁ hA₁ hB₁ hd
-  have hA₁' : IsClosed (Subtype.val '' A₁ : Set X) := hM.isClosedMap_subtype_val A₁ hA₁
-  have hB₁' : IsClosed (Subtype.val '' B₁ : Set X) := hM.isClosedMap_subtype_val B₁ hB₁
+  have hA₁' : IsClosed (Subtype.val '' A₁ : Set X) := hM.isClosedMap_subtypeVal A₁ hA₁
+  have hB₁' : IsClosed (Subtype.val '' B₁ : Set X) := hM.isClosedMap_subtypeVal B₁ hB₁
   have hdisj : Subtype.val '' A₁ ∩ Subtype.val '' B₁ = ∅ := by
     rw [← Set.image_inter Subtype.val_injective, hd, Set.image_empty]
   exact hsep _ _ hA₁' hB₁' hdisj

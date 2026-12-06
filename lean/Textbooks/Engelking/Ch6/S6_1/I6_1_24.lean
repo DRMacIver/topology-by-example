@@ -93,9 +93,9 @@ private lemma seg_isClopen (S : Set (ℝ × ℝ))
         subst hji
         exact mem_seg.2 ⟨(hcov (r : ℝ × ℝ) r.property).1, hj⟩
   unfold IsClopen
-  refine ⟨(isClosed_seg i).preimage continuous_subtype_val, ?_⟩
+  refine ⟨(isClosed_seg i).preimage continuous_subtypeVal, ?_⟩
   rw [hset]
-  exact IsOpen.preimage continuous_subtype_val (IsOpen.preimage continuous_snd isOpen_Ioo)
+  exact IsOpen.preimage continuous_subtypeVal (IsOpen.preimage continuous_snd isOpen_Ioo)
 
 private lemma seg_preconnected_sub (S : Set (ℝ × ℝ)) (i : ℕ+) (hi : seg i ⊆ S) :
     IsPreconnected (Subtype.val ⁻¹' seg i : Set S) := by
@@ -137,9 +137,9 @@ private lemma sep_of_comp (S : Set (ℝ × ℝ))
     (x : S) (hx : (x : ℝ × ℝ).2 = 0) (q : S) (hq : q ∈ connectedComponent x) :
     ((q : ℝ × ℝ).1 < 1 / 2 ↔ (x : ℝ × ℝ).1 < 1 / 2) := by
   have hU : IsOpen {r : S | (r : ℝ × ℝ).1 < 1 / 2} :=
-    isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const
+    isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const
   have hV : IsOpen {r : S | 1 / 2 < (r : ℝ × ℝ).1} :=
-    isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)
+    isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)
   have hdisj : Disjoint {r : S | (r : ℝ × ℝ).1 < 1 / 2} {r : S | 1 / 2 < (r : ℝ × ℝ).1} := by
     rw [Set.disjoint_left]
     intro r h1 h2

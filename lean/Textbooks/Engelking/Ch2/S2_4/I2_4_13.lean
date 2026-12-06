@@ -60,11 +60,11 @@ theorem isUpperSemicontinuousDecomposition_union_singletons {X : Type u} [Topolo
   intro A hA
   -- The union of members of the new decomposition meeting `A` is `val '' S ∪ A`,
   -- where `S` is the union of members of `𝓔` meeting `A ∩ M`.
-  have hB : IsClosed (Subtype.val ⁻¹' A : Set M) := hA.preimage continuous_subtype_val
+  have hB : IsClosed (Subtype.val ⁻¹' A : Set M) := hA.preimage continuous_subtypeVal
   have hS : IsClosed {m : M | ∃ a ∈ (Subtype.val ⁻¹' A : Set M), ∃ E ∈ 𝓔, a ∈ E ∧ m ∈ E} :=
     isClosedEquivalence_iff_union.1 hcl _ hB
   have hSX : IsClosed (Subtype.val '' {m : M | ∃ a ∈ (Subtype.val ⁻¹' A : Set M),
-      ∃ E ∈ 𝓔, a ∈ E ∧ m ∈ E}) := hM.isClosedMap_subtype_val _ hS
+      ∃ E ∈ 𝓔, a ∈ E ∧ m ∈ E}) := hM.isClosedMap_subtypeVal _ hS
   have hset : {x : X | ∃ a ∈ A, ∃ F ∈ {A : Set X | (∃ E ∈ 𝓔, A = Subtype.val '' E) ∨
       ∃ x : X, x ∉ M ∧ A = {x}}, a ∈ F ∧ x ∈ F} =
       Subtype.val '' {m : M | ∃ a ∈ (Subtype.val ⁻¹' A : Set M), ∃ E ∈ 𝓔, a ∈ E ∧ m ∈ E} ∪ A := by

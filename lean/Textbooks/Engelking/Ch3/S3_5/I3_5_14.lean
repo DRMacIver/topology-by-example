@@ -84,8 +84,8 @@ private lemma stereoInv_continuousOn (n : ℕ) :
     ContinuousOn (stereoInv n) {z : unitSphere n | z.1 (Fin.last n) ≠ 1} := by
   refine continuousOn_pi.2 fun i => ?_
   refine ContinuousOn.div ?_ ?_ ?_
-  · exact (((continuous_apply _).comp continuous_subtype_val).comp continuous_id).continuousOn
-  · exact (continuous_const.sub ((continuous_apply _).comp continuous_subtype_val)).continuousOn
+  · exact (((continuous_apply _).comp continuous_subtypeVal).comp continuous_id).continuousOn
+  · exact (continuous_const.sub ((continuous_apply _).comp continuous_subtypeVal)).continuousOn
   · intro z hz
     exact sub_ne_zero.2 (Ne.symm hz)
 
@@ -109,7 +109,7 @@ private lemma stereoSph_last_ne (n : ℕ) (x : Fin n → ℝ) :
 
 private lemma stereoSph_isEmbedding (n : ℕ) : IsEmbedding (stereoSph n) :=
   isEmbedding_of_leftInverseOn (stereoSph n) (stereoInv n) {z : unitSphere n | z.1 (Fin.last n) ≠ 1}
-    (isOpen_ne_fun ((continuous_apply _).comp continuous_subtype_val) continuous_const)
+    (isOpen_ne_fun ((continuous_apply _).comp continuous_subtypeVal) continuous_const)
     (stereoInv_continuousOn n) (stereoSph_continuous n)
     (fun x => stereoSph_last_ne n x) (stereoInv_stereoSph n)
 
@@ -235,7 +235,7 @@ private noncomputable def unitIntervalInv (s : unitInterval) : ℝ :=
 
 private lemma unitIntervalInv_continuousOn :
     ContinuousOn unitIntervalInv {s : unitInterval | (s : ℝ) ≠ 0 ∧ (s : ℝ) ≠ 1} := by
-  have hc : Continuous fun s : unitInterval => (s : ℝ) := continuous_subtype_val
+  have hc : Continuous fun s : unitInterval => (s : ℝ) := continuous_subtypeVal
   refine ContinuousOn.div ?_ ?_ ?_
   · exact ((hc.const_mul 2).sub continuous_const).continuousOn
   · exact (continuous_const.sub (((hc.const_mul 2).sub continuous_const).abs)).continuousOn
@@ -274,8 +274,8 @@ private lemma halfLine_unitIntervalInv (s : ℝ) (h0 : 0 < s) (h1 : s < 1) :
 private lemma halfUI_isEmbedding : IsEmbedding halfUI :=
   isEmbedding_of_leftInverseOn halfUI unitIntervalInv
     {s : unitInterval | (s : ℝ) ≠ 0 ∧ (s : ℝ) ≠ 1}
-    (IsOpen.inter (isOpen_ne_fun continuous_subtype_val continuous_const)
-      (isOpen_ne_fun continuous_subtype_val continuous_const))
+    (IsOpen.inter (isOpen_ne_fun continuous_subtypeVal continuous_const)
+      (isOpen_ne_fun continuous_subtypeVal continuous_const))
     unitIntervalInv_continuousOn halfUI_continuous
     (fun t => ⟨(halfLine_mem t).2.1, (halfLine_mem t).2.2⟩) unitIntervalInv_halfUI
 

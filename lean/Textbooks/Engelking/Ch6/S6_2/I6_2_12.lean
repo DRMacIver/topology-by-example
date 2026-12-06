@@ -52,7 +52,7 @@ theorem isStronglyZeroDimensional_stoneCech_iff {X : Type u} [TopologicalSpace X
       (isTychonoff_stoneCech X)).2 ?_
     intro A B hAB
     obtain ⟨f, hfc, hf0, hf1⟩ := hAB
-    have hfr : Continuous (fun y : StoneCech X => (f y : ℝ)) := continuous_subtype_val.comp hfc
+    have hfr : Continuous (fun y : StoneCech X => (f y : ℝ)) := continuous_subtypeVal.comp hfc
     have hgr : Continuous (fun x : X => (f (stoneCechUnit x) : ℝ)) := hfr.comp continuous_stoneCechUnit
     -- The sets `A₁`, `B₁` of points of `X` mapped near `A` and `B`.
     set A1 : Set X := {x | (f (stoneCechUnit x) : ℝ) < 1 / 3} with hA1def

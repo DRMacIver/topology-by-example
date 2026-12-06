@@ -99,7 +99,7 @@ private theorem isClosed_of_compact_inter_closed {X : Type u} [TopologicalSpace 
       hA _ ⟨inferInstance, inferInstance⟩
     have h1 : IsCompact (Subtype.val ⁻¹' A : Set ↥(cX.c ⁻¹' L)) := hcl.isCompact
     have h2 : IsCompact ((Subtype.val : ↥(cX.c ⁻¹' L) → X) '' (Subtype.val ⁻¹' A)) :=
-      h1.image continuous_subtype_val
+      h1.image continuous_subtypeVal
     rw [Subtype.image_preimage_coe] at h2
     have h3 : IsCompact (cX.c '' (cX.c ⁻¹' L ∩ A)) := h2.image cX.isEmbedding.continuous
     rw [Set.inter_comm (cX.c ⁻¹' L) A, Set.image_inter_preimage] at h3

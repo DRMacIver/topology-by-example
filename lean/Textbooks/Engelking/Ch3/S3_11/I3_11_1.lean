@@ -89,7 +89,7 @@ theorem isCompactSpace_iff_isPseudocompactSpace_and_isRealcompactSpace {X : Type
     have : CompactSpace (Icc A B) := isCompact_iff_compactSpace.mp isCompact_Icc
     have hF : Continuous fun x => (⟨f x, hmem x⟩ : Icc A B) := hf.subtype_mk (fun x => hmem x)
     have hG := continuous_stoneCechExtend hF
-    exact hnext ⟨fun y => ((stoneCechExtend hF y : Icc A B) : ℝ), continuous_subtype_val.comp hG, by
+    exact hnext ⟨fun y => ((stoneCechExtend hF y : Icc A B) : ℝ), continuous_subtypeVal.comp hG, by
       funext x
       exact congrArg Subtype.val (congrFun (stoneCechExtend_extends hF) x)⟩
 

@@ -17,7 +17,7 @@ private theorem exists_isOpen_closure_subset_compact {Y : Type u} [TopologicalSp
   have := hCS
   have hKcomp : IsCompact (closure U) := isCompact_iff_compactSpace.2 hCS
   have hxK : x ∈ closure U := subset_closure hxU
-  have hV' : IsOpen (Subtype.val ⁻¹' V : Set (closure U)) := hV.preimage continuous_subtype_val
+  have hV' : IsOpen (Subtype.val ⁻¹' V : Set (closure U)) := hV.preimage continuous_subtypeVal
   obtain ⟨t, ht, htc, htV⟩ :=
     exists_mem_nhds_isClosed_subset (hV'.mem_nhds (show (⟨x, hxK⟩ : closure U) ∈ _ from hxV))
   obtain ⟨O, hOt, hOo, hxO⟩ := mem_nhds_iff.1 ht

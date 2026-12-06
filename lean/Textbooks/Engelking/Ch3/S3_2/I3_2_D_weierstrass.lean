@@ -139,7 +139,7 @@ theorem exists_polynomial_seq_tendstoUniformly_closedInterval (a b : ℝ)
     intro g hg
     rw [Set.mem_singleton_iff] at hg
     subst hg
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   have key : ∀ n : ℕ, ∃ q : Polynomial ℝ, ∀ t : Icc a b,
       |f t - q.eval (t : ℝ)| < 1 / ((n : ℝ) + 1) := by
     intro n

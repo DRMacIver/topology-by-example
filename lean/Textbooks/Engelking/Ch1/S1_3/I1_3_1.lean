@@ -13,11 +13,11 @@ theorem mem_frontier_iff_forall_isNbhd_meets {X : Type u} [TopologicalSpace X] {
   constructor
   · intro h U hU
     obtain ⟨h1, h2⟩ := mem_frontier_iff_forall_isNbhd.1 h U hU
-    exact ⟨Set.nonempty_iff_ne_empty.1 h1, Set.nonempty_iff_ne_empty.1 h2⟩
+    exact ⟨Set.ne_empty_iff_nonempty.2 h1, Set.ne_empty_iff_nonempty.2 h2⟩
   · intro h
     refine mem_frontier_iff_forall_isNbhd.2 fun U hU => ?_
     obtain ⟨h1, h2⟩ := h U hU
-    exact ⟨Set.nonempty_iff_ne_empty.2 h1, Set.nonempty_iff_ne_empty.2 h2⟩
+    exact ⟨Set.ne_empty_iff_nonempty.1 h1, Set.ne_empty_iff_nonempty.1 h2⟩
 
 /-- Engelking 1.3.1 (the parenthetical equivalent form). For a base `B` at the point `x`, a point
 `x` lies in the boundary `Fr A` exactly when every member `U` of `B` meets both `A` and its
@@ -36,7 +36,7 @@ theorem mem_frontier_iff_forall_isBaseAt_meets {X : Type u} [TopologicalSpace X]
     obtain ⟨h1, h2⟩ := h U hUB
     have hI : U ∩ A ⊆ V ∩ A := fun y hy => ⟨hUV hy.1, hy.2⟩
     have hD : U \ A ⊆ V \ A := fun y hy => ⟨hUV hy.1, hy.2⟩
-    exact ⟨Set.nonempty_iff_ne_empty.1 ((Set.nonempty_iff_ne_empty.2 h1).mono hI),
-      Set.nonempty_iff_ne_empty.1 ((Set.nonempty_iff_ne_empty.2 h2).mono hD)⟩
+    exact ⟨Set.ne_empty_iff_nonempty.2 ((Set.ne_empty_iff_nonempty.1 h1).mono hI),
+      Set.ne_empty_iff_nonempty.2 ((Set.ne_empty_iff_nonempty.1 h2).mono hD)⟩
 
 end Engelking

@@ -47,7 +47,7 @@ private lemma exists_nbhd_avoid {X : Type u} {Y : Type v} [TopologicalSpace X] [
   have hsub : connectedComponent (⟨x, hxF⟩ : (f ⁻¹' {f x})) ⊆ Subtype.val ⁻¹' Aᶜ := by
     intro w hw
     have hpc : IsPreconnected (Subtype.val '' connectedComponent (⟨x, hxF⟩ : (f ⁻¹' {f x}))) :=
-      isPreconnected_connectedComponent.image _ continuous_subtype_val.continuousOn
+      isPreconnected_connectedComponent.image _ continuous_subtypeVal.continuousOn
     have hsubs : Subtype.val '' connectedComponent (⟨x, hxF⟩ : (f ⁻¹' {f x}))
         ⊆ connectedComponentIn (f ⁻¹' {f x}) x := by
       refine hpc.subset_connectedComponentIn (mem_image_of_mem _ mem_connectedComponent) ?_
@@ -55,11 +55,11 @@ private lemma exists_nbhd_avoid {X : Type u} {Y : Type v} [TopologicalSpace X] [
       exact w'.2
     exact hCU (hsubs (mem_image_of_mem _ hw))
   obtain ⟨K, hK, hxK, hKU⟩ := exists_clopen_between_component (⟨x, hxF⟩ : (f ⁻¹' {f x}))
-    (Subtype.val ⁻¹' Aᶜ) (hA.isOpen_compl.preimage continuous_subtype_val) hsub
+    (Subtype.val ⁻¹' Aᶜ) (hA.isOpen_compl.preimage continuous_subtypeVal) hsub
   -- The two compact pieces of the fibre.
-  have hPc : IsCompact (Subtype.val '' K) := (hK.isClosed.isCompact).image continuous_subtype_val
+  have hPc : IsCompact (Subtype.val '' K) := (hK.isClosed.isCompact).image continuous_subtypeVal
   have hQc : IsCompact (Subtype.val '' Kᶜ) :=
-    (hK.compl.isClosed.isCompact).image continuous_subtype_val
+    (hK.compl.isClosed.isCompact).image continuous_subtypeVal
   have hPQ : Subtype.val '' K ∩ Subtype.val '' Kᶜ = ∅ := by
     refine Set.eq_empty_iff_forall_notMem.2 ?_
     rintro w ⟨⟨k1, hk1, rfl⟩, ⟨k2, hk2, hk⟩⟩

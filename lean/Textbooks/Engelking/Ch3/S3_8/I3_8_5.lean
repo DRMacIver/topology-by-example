@@ -18,7 +18,7 @@ theorem isLindelofSpace_of_countable_cover_by_lindelof_subspaces {X : Type u} [T
   have hsub : ∀ s : S, ∃ T : Set R, T.Countable ∧ ∀ x ∈ A s, ∃ u ∈ T, x ∈ U u := by
     intro s
     have hop : IsOpenCover (fun u : R => (Subtype.val ⁻¹' U u : Set ↥(A s))) := by
-      refine ⟨?_, fun u => (hU.2 u).preimage continuous_subtype_val⟩
+      refine ⟨?_, fun u => (hU.2 u).preimage continuous_subtypeVal⟩
       have h1 : ⋃ u, U u = univ := hU.1
       show ⋃ u, Subtype.val ⁻¹' U u = univ
       rw [← preimage_iUnion, h1, preimage_univ]

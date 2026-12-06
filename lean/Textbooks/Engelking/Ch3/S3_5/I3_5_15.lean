@@ -369,7 +369,7 @@ private lemma continuousOn_psi_S (g : unitInterval → ℝ × ℝ) :
   have hc : ContinuousOn (fun p : ↥(exampleX g \ exampleX1) =>
       Real.log ((p : ℝ × ℝ).1 / (2 / (3 * Real.pi)))) (Subtype.val ⁻¹' (exampleX1 ∪ exampleX2)) := by
     apply ContinuousOn.log
-    · exact ((continuous_fst.comp continuous_subtype_val).div_const _).continuousOn
+    · exact ((continuous_fst.comp continuous_subtypeVal).div_const _).continuousOn
     · intro p hp
       have hX2 : (p : ℝ × ℝ) ∈ exampleX2 :=
         (show (p : ℝ × ℝ) ∈ exampleX1 ∨ (p : ℝ × ℝ) ∈ exampleX2 from hp).resolve_left p.2.2
@@ -400,8 +400,8 @@ private lemma continuousOn_psi_T (g : unitInterval → ℝ × ℝ) (hg : IsExamp
     ContinuousOn (psi g) (Subtype.val ⁻¹' Set.range g) := by
   have hinv : ContinuousOn (fun p : ↥(exampleX g \ exampleX1) =>
       ((Function.invFun g (p : ℝ × ℝ) : unitInterval) : ℝ)) (Subtype.val ⁻¹' Set.range g) :=
-    continuous_subtype_val.comp_continuousOn ((continuousOn_invFun hg).comp
-      continuous_subtype_val.continuousOn (fun p hp => hp))
+    continuous_subtypeVal.comp_continuousOn ((continuousOn_invFun hg).comp
+      continuous_subtypeVal.continuousOn (fun p hp => hp))
   have hne : ∀ p ∈ (Subtype.val ⁻¹' Set.range g : Set ↥(exampleX g \ exampleX1)),
       ((Function.invFun g (p : ℝ × ℝ) : unitInterval) : ℝ) ≠ 0 := by
     intro p hp hzero
@@ -431,9 +431,9 @@ private lemma continuous_psi {g : unitInterval → ℝ × ℝ} (hg : IsExampleAr
     Continuous (psi g) := by
   have hS : IsClosed (Subtype.val ⁻¹' (exampleX1 ∪ exampleX2) :
       Set ↥(exampleX g \ exampleX1)) :=
-    isClosed_X12.preimage continuous_subtype_val
+    isClosed_X12.preimage continuous_subtypeVal
   have hT : IsClosed (Subtype.val ⁻¹' Set.range g : Set ↥(exampleX g \ exampleX1)) :=
-    (isCompact_range hg.1.continuous).isClosed.preimage continuous_subtype_val
+    (isCompact_range hg.1.continuous).isClosed.preimage continuous_subtypeVal
   have hcov : (Subtype.val ⁻¹' (exampleX1 ∪ exampleX2) ∪ Subtype.val ⁻¹' Set.range g :
       Set ↥(exampleX g \ exampleX1)) = Set.univ := by
     apply Set.eq_univ_of_forall
@@ -557,11 +557,11 @@ theorem nonempty_homeomorph_remainder_exampleRealEmbedding_unitInterval
     show (2 * (t : ℝ) - 1 + 1) / 2 = (t : ℝ)
     ring
   · exact continuous_projIcc.comp
-      (((continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).add
+      (((continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)).add
         continuous_const).div_const 2)
   · exact Continuous.subtype_mk
       (Continuous.subtype_mk
-        (continuous_const.prodMk ((continuous_const.mul continuous_subtype_val).sub continuous_const))
+        (continuous_const.prodMk ((continuous_const.mul continuous_subtypeVal).sub continuous_const))
         memX_seg)
       (fun t => hrem2 _ (memSeg1 t))
 
@@ -641,7 +641,7 @@ private lemma discrete_range_ptY (u : ℕ → unitInterval) :
         linarith [half_sep hne]
       rw [hmn]
   rw [hset]
-  exact hU.preimage continuous_subtype_val
+  exact hU.preimage continuous_subtypeVal
 
 private lemma card_range_ptY (u : ℕ → unitInterval) :
     Cardinal.mk ↥(Set.range (ptY u)) = Cardinal.aleph0.{0} := by
@@ -765,9 +765,9 @@ private lemma nonempty_homeomorph_X1_unitInterval : Nonempty (↥exampleX1 ≃�
     show (2 * (t : ℝ) - 1 + 1) / 2 = (t : ℝ)
     ring
   · exact continuous_projIcc.comp
-      (((continuous_snd.comp continuous_subtype_val).add continuous_const).div_const 2)
+      (((continuous_snd.comp continuous_subtypeVal).add continuous_const).div_const 2)
   · exact Continuous.subtype_mk
-      (continuous_const.prodMk ((continuous_const.mul continuous_subtype_val).sub continuous_const))
+      (continuous_const.prodMk ((continuous_const.mul continuous_subtypeVal).sub continuous_const))
       seg_mem
 
 /-- Engelking 3.5.15. Replacing `X \ X₁` by a suitably defined discrete subspace `Y` of cardinality

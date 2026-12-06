@@ -16,7 +16,7 @@ theorem isPreconnected_iff_of_areSeparated_union {X : Type u} [TopologicalSpace 
     intro hC X₁ X₂ hsep hcov
     by_contra hne
     rw [not_or] at hne
-    obtain ⟨⟨x1, hx1⟩, ⟨x2, hx2⟩⟩ := hne.imp Set.nonempty_iff_ne_empty.mpr Set.nonempty_iff_ne_empty.mpr
+    obtain ⟨⟨x1, hx1⟩, ⟨x2, hx2⟩⟩ := hne.imp Set.ne_empty_iff_nonempty.mp Set.ne_empty_iff_nonempty.mp
     obtain ⟨d1, d2⟩ := areSeparated_iff_disjoint.mp hsep
     have hU : IsOpen (closure X₂)ᶜ := isClosed_closure.isOpen_compl
     have hV : IsOpen (closure X₁)ᶜ := isClosed_closure.isOpen_compl

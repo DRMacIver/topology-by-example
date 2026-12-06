@@ -98,7 +98,7 @@ private theorem swellClass_fc {X : Type u} [TopologicalSpace X] :
     intro A B hA hB hd
     obtain ⟨f, hf, hA', hB'⟩ :=
       exists_continuous_zero_set_eq_A_one_set_eq_B hA hB (Set.disjoint_iff_inter_eq_empty.1 hd)
-    refine ⟨fun x => (f x : ℝ), continuous_subtype_val.comp hf, ?_, ?_⟩
+    refine ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp hf, ?_, ?_⟩
     · intro x hx
       rw [hA'] at hx
       simp only [Set.mem_preimage, Set.mem_singleton_iff] at hx

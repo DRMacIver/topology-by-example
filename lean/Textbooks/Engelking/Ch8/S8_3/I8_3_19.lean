@@ -283,7 +283,7 @@ private theorem i8319_inj {X : Type u} [TopologicalSpace X] (hX : IsTychonoff X)
   obtain ⟨φ, hφ, h0, h1⟩ :=
     hX.2 y {x} isClosed_singleton (fun h => hne (Set.mem_singleton_iff.1 h).symm)
   have hx1 : φ x = 1 := h1 x (Set.mem_singleton x)
-  have h := congrFun hxy ⟨fun z => (φ z : ℝ), continuous_subtype_val.comp hφ⟩
+  have h := congrFun hxy ⟨fun z => (φ z : ℝ), continuous_subtypeVal.comp hφ⟩
   have h' : (φ x : ℝ) = (φ y : ℝ) := congrArg ULift.down h
   rw [hx1, h0] at h'
   norm_num at h'

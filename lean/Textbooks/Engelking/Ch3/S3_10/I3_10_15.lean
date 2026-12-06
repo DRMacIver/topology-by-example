@@ -31,7 +31,7 @@ subsets under a quotient map. -/
 private theorem isKSpace_of_isSequentialSpace (Y : Type u) [TopologicalSpace Y] (hT2 : T2Space Y)
     (hYseq : IsSequentialSpace Y) : IsKSpace Y := by
   let f : CompactPiece Y → Y := fun p => p.2.1
-  have hf : Continuous f := continuous_sigma fun K => continuous_subtype_val
+  have hf : Continuous f := continuous_sigma fun K => continuous_subtypeVal
   have hsurj : Function.Surjective f := fun y =>
     ⟨⟨⟨{y}, isCompact_singleton⟩, ⟨y, Set.mem_singleton y⟩⟩, rfl⟩
   have hquot : IsQuotientMap f := by

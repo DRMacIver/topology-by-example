@@ -381,7 +381,7 @@ private noncomputable def rmkHomeo : rmkSys.Limit ≃ₜ (ℝ → ULift.{u} ℕ)
     refine continuous_pi fun s => ?_
     show Continuous fun x : rmkSys.Limit => x.1 (ULift.up.{v} {s}) ⟨s, Finset.mem_singleton_self s⟩
     have h1 : Continuous fun x : rmkSys.Limit => x.1 (ULift.up.{v} {s}) :=
-      (continuous_apply _).comp continuous_subtype_val
+      (continuous_apply _).comp continuous_subtypeVal
     exact (continuous_apply
       (⟨s, Finset.mem_singleton_self s⟩ : ↥(ULift.up.{v} ({s} : Finset ℝ)).down)).comp h1
   continuous_invFun :=

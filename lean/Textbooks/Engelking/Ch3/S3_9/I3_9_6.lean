@@ -176,7 +176,7 @@ theorem isCechComplete_of_isClosed {X : Type u} [TopologicalSpace X] (hX : IsCec
   apply isCechComplete_of_fsigma_remainder hTF
     (closureCompactification (fun z : F => (stoneCechUnit (z : X) : StoneCech X)) hemb)
   unfold IsFsigma
-  refine ⟨fun n => Subtype.val ⁻¹' (C n), fun n => (hCc n).preimage continuous_subtype_val, ?_⟩
+  refine ⟨fun n => Subtype.val ⁻¹' (C n), fun n => (hCc n).preimage continuous_subtypeVal, ?_⟩
   have hkey : ∀ x : X, stoneCechUnit x ∈ closure (stoneCechUnit '' F) → x ∈ F := by
     intro x hx
     have hxc : x ∈ closure F := by
@@ -249,8 +249,8 @@ theorem isCechComplete_of_isGdelta {X : Type u} [TopologicalSpace X] (hX : IsCec
     (closureCompactification (fun z : A => (stoneCechUnit (z : X) : StoneCech X)) hemb)
   unfold IsFsigma
   refine ⟨fun n => (Subtype.val ⁻¹' (W n)ᶜ ∪ Subtype.val ⁻¹' (C n)), fun n => ?_, ?_⟩
-  · exact ((hWo n).isClosed_compl.preimage continuous_subtype_val).union
-      ((hCc n).preimage continuous_subtype_val)
+  · exact ((hWo n).isClosed_compl.preimage continuous_subtypeVal).union
+      ((hCc n).preimage continuous_subtypeVal)
   · ext y
     have hy : y ∈ (closureCompactification (fun z : A => (stoneCechUnit (z : X) : StoneCech X)) hemb).remainder
         ↔ (y : StoneCech X) ∉ (⋂ n, W n) ∩ Set.range stoneCechUnit := by

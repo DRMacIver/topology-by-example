@@ -77,13 +77,13 @@ private noncomputable def i31110_BC : ↥i31110_B.{u} ≃ₜ ↥i31110_C.{u} whe
     rw [one_div_one_div])
   continuous_toFun := by
     refine Continuous.subtype_mk (Homeomorph.ulift.symm.continuous.comp
-      (continuous_const.div (i31110_down_continuous.comp continuous_subtype_val) ?_)) _
+      (continuous_const.div (i31110_down_continuous.comp continuous_subtypeVal) ?_)) _
     intro y
     have h : 0 < y.1.down ∧ y.1.down ≤ 1 := y.2
     exact h.1.ne'
   continuous_invFun := by
     refine Continuous.subtype_mk (Homeomorph.ulift.symm.continuous.comp
-      (continuous_const.div (i31110_down_continuous.comp continuous_subtype_val) ?_)) _
+      (continuous_const.div (i31110_down_continuous.comp continuous_subtypeVal) ?_)) _
     intro z
     have h : 1 ≤ z.1.down := z.2
     exact (lt_of_lt_of_le one_pos h).ne'
@@ -195,7 +195,7 @@ theorem isRealcompactSpace_iff_forall_beta_remainder_exists_zero (X : Type u) [T
           exact hne (Subtype.ext h0)
       refine ⟨fun p => 1 / ((stoneCechExtend hk p.1 : unitInterval) : ℝ), ?_, ?_⟩
       · exact continuous_const.div
-          (continuous_subtype_val.comp (hHc.comp continuous_subtype_val)) hne'
+          (continuous_subtypeVal.comp (hHc.comp continuous_subtypeVal)) hne'
       · funext x
         simp only [Function.comp_apply]
         show 1 / ((stoneCechExtend hk (K.c x) : unitInterval) : ℝ) = K' x
@@ -218,7 +218,7 @@ theorem isRealcompactSpace_iff_forall_beta_remainder_exists_zero (X : Type u) [T
         IsRealcompactSpace ↥((fun p : K.Y => (ULift.up (H z p : ℝ) : ULift.{u} ℝ)) ⁻¹' i31110_B.{u}) := by
       intro z
       have hf : Continuous (fun p : K.Y => (ULift.up (H z p : ℝ) : ULift.{u} ℝ)) :=
-        Homeomorph.ulift.symm.continuous.comp (continuous_subtype_val.comp (hHc z))
+        Homeomorph.ulift.symm.continuous.comp (continuous_subtypeVal.comp (hHc z))
       exact isRealcompactSpace_preimage_of_continuous hKR hf i31110_B_realcompact
     let A : Option {z : K.Y // z ∉ range K.c} → Set K.Y := fun o =>
       Option.elim o univ (fun z => (fun p : K.Y => (ULift.up (H z p : ℝ) : ULift.{u} ℝ)) ⁻¹' i31110_B.{u})

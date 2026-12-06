@@ -24,7 +24,7 @@ theorem isClosedMapping_domRestrict_range_of_comp {X : Type u} {Y : Type v} {Z :
     {f : X → Y} {g : Y → Z} (hf : Continuous f) (hg : Continuous g)
     (hgf : IsClosedMapping (g ∘ f)) :
     IsClosedMapping ((range f).domRestrict g) := by
-  refine ⟨hg.comp continuous_subtype_val, ?_⟩
+  refine ⟨hg.comp continuous_subtypeVal, ?_⟩
   intro A hA
   obtain ⟨B, hB, rfl⟩ := isClosed_induced_iff.mp hA
   rw [image_domRestrict_range_preimage]
@@ -38,7 +38,7 @@ theorem isOpenMapping_domRestrict_range_of_comp {X : Type u} {Y : Type v} {Z : T
     {f : X → Y} {g : Y → Z} (hf : Continuous f) (hg : Continuous g)
     (hgf : IsOpenMapping (g ∘ f)) :
     IsOpenMapping ((range f).domRestrict g) := by
-  refine ⟨hg.comp continuous_subtype_val, ?_⟩
+  refine ⟨hg.comp continuous_subtypeVal, ?_⟩
   intro A hA
   obtain ⟨B, hB, rfl⟩ := isOpen_induced_iff.mp hA
   rw [image_domRestrict_range_preimage]

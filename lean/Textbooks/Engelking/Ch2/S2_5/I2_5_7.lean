@@ -60,7 +60,7 @@ noncomputable def subspaceSystem {Idx : Type v} [Preorder Idx] {X : Idx → Type
   continuous_bond := fun σ ρ h => by
     have e : bondProj S A σ ρ = restrictBond S A h := by simp only [bondProj, h, dite_true]
     rw [e]
-    exact Continuous.subtype_mk ((S.continuous_bond σ ρ h).comp continuous_subtype_val) _
+    exact Continuous.subtype_mk ((S.continuous_bond σ ρ h).comp continuous_subtypeVal) _
   bond_comp := fun σ ρ τ hτ hρ => by
     funext x
     apply Subtype.ext
@@ -135,13 +135,13 @@ private theorem continuous_toSubLimit {Idx : Type v} [Preorder Idx] {X : Idx →
     [∀ σ, TopologicalSpace (X σ)] (S : InverseSystem Idx X) (A : Set S.Limit) :
     Continuous (toSubLimit S A) := by
   refine Continuous.subtype_mk (continuous_pi fun σ => ?_) (isThread_coords S A)
-  exact continuous_subtype_val.comp ((continuous_apply σ).comp continuous_subtype_val)
+  exact continuous_subtypeVal.comp ((continuous_apply σ).comp continuous_subtypeVal)
 
 private theorem continuous_ofSubLimit {Idx : Type v} [Preorder Idx] {X : Idx → Type u}
     [∀ σ, TopologicalSpace (X σ)] (S : InverseSystem Idx X) (A : Set S.Limit) :
     Continuous (ofSubLimit S A) := by
   refine Continuous.subtype_mk (continuous_pi fun σ => ?_) (ofSubLimit_thread S A)
-  exact Continuous.subtype_mk ((S.continuous_limProj σ).comp continuous_subtype_val)
+  exact Continuous.subtype_mk ((S.continuous_limProj σ).comp continuous_subtypeVal)
     (fun x => limProj_mem_projClosure S A x.1 x.2 σ)
 
 /-- Engelking 2.5.7. Closed subspaces are limits: if `A` is a closed subspace of the limit of an inverse system `S`,

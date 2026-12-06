@@ -19,7 +19,7 @@ theorem isClosed_pi_iff_forall_isClosed {S : Type u} {X : S → Type v}
     rw [← closure_subset_iff_isClosed]
     intro z hz
     obtain ⟨y, hy⟩ : (univ.pi A).Nonempty :=
-      Set.univ_pi_nonempty_iff.2 fun t => Set.nonempty_iff_ne_empty.2 (hA t)
+      Set.univ_pi_nonempty_iff.2 fun t => Set.ne_empty_iff_nonempty.1 (hA t)
     -- the point `y` with its `s`-coordinate replaced by `z` lies in the closure of the product
     have hw : Function.update y s z ∈ closure (univ.pi A) := by
       rw [closure_pi_set, mem_univ_pi]

@@ -15,7 +15,7 @@ private theorem foldMap_isPerfectMapping {X : Type u} [TopologicalSpace X] (hT2 
   · rw [isClosedMapping_iff]
     refine ⟨?_, ?_⟩
     · unfold foldMap
-      exact continuous_sumElim.2 ⟨continuous_subtype_val, continuous_id⟩
+      exact continuous_sumElim.2 ⟨continuous_subtypeVal, continuous_id⟩
     · unfold foldMap
       rw [isClosedMap_sum]
       exact ⟨hM.isClosedEmbedding_subtypeVal.isClosedMap, IsClosedMap.id⟩

@@ -212,8 +212,8 @@ private theorem prod_bound_aux (k : ℕ) :
           · exact Set.mem_iUnion.2 ⟨false, h⟩
         · intro s
           cases s
-          · exact (isClosed_frontier.prod isClosed_univ).preimage continuous_subtype_val
-          · exact (isClosed_univ.prod isClosed_frontier).preimage continuous_subtype_val
+          · exact (isClosed_frontier.prod isClosed_univ).preimage continuous_subtypeVal
+          · exact (isClosed_univ.prod isClosed_frontier).preimage continuous_subtypeVal
       have hsig : IsSigmaLocallyFiniteFamily (fun s : Bool => cond s P Q) := by
         unfold IsSigmaLocallyFiniteFamily
         refine ⟨fun _ => univ, fun _ => ?_, fun s => ⟨0, mem_univ s⟩⟩

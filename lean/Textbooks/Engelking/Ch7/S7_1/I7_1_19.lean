@@ -34,8 +34,8 @@ private lemma continuous_rotPt (x : Circle) : Continuous (rotPt x) := by
 
 private lemma cont_cap (x : Circle) :
     Continuous fun p : Circle => p.1 0 * x.1 0 + p.1 1 * x.1 1 := by
-  have h0 : Continuous fun p : Circle => p.1 0 := (continuous_apply 0).comp continuous_subtype_val
-  have h1 : Continuous fun p : Circle => p.1 1 := (continuous_apply 1).comp continuous_subtype_val
+  have h0 : Continuous fun p : Circle => p.1 0 := (continuous_apply 0).comp continuous_subtypeVal
+  have h1 : Continuous fun p : Circle => p.1 1 := (continuous_apply 1).comp continuous_subtypeVal
   exact (h0.mul continuous_const).add (h1.mul continuous_const)
 
 private lemma cap_open (x : Circle) (c : ℝ) :

@@ -14,7 +14,7 @@ private theorem isLocallyClosed_of_locallyCompactSpace_subtype {X : Type u} [Top
   rw [isLocallyClosed_iff_isLocallyClosedAt]
   intro x hx
   obtain ⟨K, hK, hKn⟩ := exists_compact_mem_nhds (⟨x, hx⟩ : ↥M)
-  have hCc : IsCompact (Subtype.val '' K : Set X) := hK.image continuous_subtype_val
+  have hCc : IsCompact (Subtype.val '' K : Set X) := hK.image continuous_subtypeVal
   have hCcl : IsClosed (Subtype.val '' K : Set X) := hCc.isClosed
   have hCM : (Subtype.val '' K : Set X) ⊆ M := by
     rintro _ ⟨y, _, rfl⟩

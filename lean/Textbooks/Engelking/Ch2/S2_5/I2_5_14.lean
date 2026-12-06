@@ -30,7 +30,7 @@ private noncomputable def tailHomeo {Idx : Type v} [Preorder Idx] {X : Idx → T
     funext σ
     exact (y.2 σ ⟨σ₀, le_rfl⟩ σ.2).symm
   right_inv _ := rfl
-  continuous_toFun := (continuous_apply _).comp continuous_subtype_val
+  continuous_toFun := (continuous_apply _).comp continuous_subtypeVal
   continuous_invFun :=
     Continuous.subtype_mk (continuous_pi fun _ => continuous_id) fun _ _ _ _ => rfl
 

@@ -34,7 +34,7 @@ private noncomputable def coeffHomeo {n m : ℕ} (a : Fin (m + 1) → (Fin n →
     ⟨t.1, t.2.2, t.2.1, rfl⟩
   let G : ↥(coeffSimplex m) → ↥(simplexSpan a) := fun t => ⟨∑ i, t.1 i • a i, hmem t⟩
   have hGcont : Continuous G :=
-    Continuous.subtype_mk (hcont.comp continuous_subtype_val) hmem
+    Continuous.subtype_mk (hcont.comp continuous_subtypeVal) hmem
   have hinj : Function.Injective G := by
     intro s t hst
     have h := congrArg Subtype.val hst

@@ -20,7 +20,7 @@ private theorem exists_clopen_between_of_compact_closure {X : Type u} [Topologic
     ⟨⟨x, subset_closure hxU⟩, rfl⟩
   -- The open set `U ∩ V` pulled back to the compact space `closure U`.
   have hW'o : IsOpen (Subtype.val ⁻¹' (U ∩ V) : Set ↥(closure U)) :=
-    hWo.preimage continuous_subtype_val
+    hWo.preimage continuous_subtypeVal
   have hx'W' : x' ∈ (Subtype.val ⁻¹' (U ∩ V) : Set ↥(closure U)) := by
     show x'.1 ∈ U ∩ V
     rw [hx']

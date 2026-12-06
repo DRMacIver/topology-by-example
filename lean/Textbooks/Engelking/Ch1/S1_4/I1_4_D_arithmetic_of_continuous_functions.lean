@@ -70,7 +70,7 @@ theorem continuous_min_unitInterval {X : Type u} [TopologicalSpace X]
       constructor
       · exact le_min (f x).2.1 (g x).2.1
       · exact (min_le_left _ _).trans (f x).2.2⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk ((continuous_subtype_val.comp hf).min (continuous_subtype_val.comp hg)) _
+  exact Continuous.subtype_mk ((continuous_subtypeVal.comp hf).min (continuous_subtypeVal.comp hg)) _
 
 /-- Engelking 1.4.D.arithmetic-of-continuous-functions, for functions into `I`. The pointwise
 maximum of two continuous `I`-valued functions is continuous as an `I`-valued function. -/
@@ -80,7 +80,7 @@ theorem continuous_max_unitInterval {X : Type u} [TopologicalSpace X]
       constructor
       · exact (le_max_left _ _).trans' (f x).2.1
       · exact max_le (f x).2.2 (g x).2.2⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk ((continuous_subtype_val.comp hf).max (continuous_subtype_val.comp hg)) _
+  exact Continuous.subtype_mk ((continuous_subtypeVal.comp hf).max (continuous_subtypeVal.comp hg)) _
 
 /-- Engelking 1.4.D.arithmetic-of-continuous-functions, for functions into `I`. The pointwise
 product of two continuous `I`-valued functions is continuous as an `I`-valued function. -/
@@ -90,7 +90,7 @@ theorem continuous_mul_unitInterval {X : Type u} [TopologicalSpace X]
       constructor
       · exact mul_nonneg (f x).2.1 (g x).2.1
       · nlinarith [(f x).2.1, (f x).2.2, (g x).2.1, (g x).2.2]⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk ((continuous_subtype_val.comp hf).mul (continuous_subtype_val.comp hg)) _
+  exact Continuous.subtype_mk ((continuous_subtypeVal.comp hf).mul (continuous_subtypeVal.comp hg)) _
 
 /-- Engelking 1.4.D.arithmetic-of-continuous-functions, for functions into `I`. If the pointwise
 sum of two continuous `I`-valued functions lies in `I`, the sum is continuous as an `I`-valued
@@ -99,7 +99,7 @@ theorem continuous_add_unitInterval {X : Type u} [TopologicalSpace X]
     (f g : X → unitInterval) (hf : Continuous f) (hg : Continuous g)
     (hperf : ∀ x, (f x : ℝ) + (g x : ℝ) ∈ unitInterval) :
     Continuous (fun x => (⟨(f x : ℝ) + (g x : ℝ), hperf x⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk ((continuous_subtype_val.comp hf).add (continuous_subtype_val.comp hg)) _
+  exact Continuous.subtype_mk ((continuous_subtypeVal.comp hf).add (continuous_subtypeVal.comp hg)) _
 
 /-- Engelking 1.4.D.arithmetic-of-continuous-functions, for functions into `I`. If the pointwise
 difference of two continuous `I`-valued functions lies in `I`, the difference is continuous as an
@@ -108,7 +108,7 @@ theorem continuous_sub_unitInterval {X : Type u} [TopologicalSpace X]
     (f g : X → unitInterval) (hf : Continuous f) (hg : Continuous g)
     (hperf : ∀ x, (f x : ℝ) - (g x : ℝ) ∈ unitInterval) :
     Continuous (fun x => (⟨(f x : ℝ) - (g x : ℝ), hperf x⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk ((continuous_subtype_val.comp hf).sub (continuous_subtype_val.comp hg)) _
+  exact Continuous.subtype_mk ((continuous_subtypeVal.comp hf).sub (continuous_subtypeVal.comp hg)) _
 
 /-- Engelking 1.4.D.arithmetic-of-continuous-functions, for functions into `I`. For a real number
 `t` such that `t * f x ∈ I` for all `x`, the function `x ↦ t * f x` is continuous as an
@@ -117,7 +117,7 @@ theorem continuous_const_mul_unitInterval {X : Type u} [TopologicalSpace X]
     (t : ℝ) (f : X → unitInterval) (hf : Continuous f)
     (hperf : ∀ x, t * (f x : ℝ) ∈ unitInterval) :
     Continuous (fun x => (⟨t * (f x : ℝ), hperf x⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk ((continuous_subtype_val.comp hf).const_mul t) _
+  exact Continuous.subtype_mk ((continuous_subtypeVal.comp hf).const_mul t) _
 
 /-- Engelking 1.4.D.arithmetic-of-continuous-functions, for functions into `I`. If an
 `I`-valued continuous function vanishes at no point and its pointwise reciprocal lies in `I`, the
@@ -126,6 +126,6 @@ theorem continuous_inv_unitInterval {X : Type u} [TopologicalSpace X]
     (f : X → unitInterval) (hf : Continuous f) (hne : ∀ x, (f x : ℝ) ≠ 0)
     (hperf : ∀ x, 1 / (f x : ℝ) ∈ unitInterval) :
     Continuous (fun x => (⟨1 / (f x : ℝ), hperf x⟩ : unitInterval)) := by
-  exact Continuous.subtype_mk (Continuous.div continuous_const (continuous_subtype_val.comp hf) hne) _
+  exact Continuous.subtype_mk (Continuous.div continuous_const (continuous_subtypeVal.comp hf) hne) _
 
 end Engelking

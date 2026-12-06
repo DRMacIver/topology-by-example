@@ -41,7 +41,7 @@ theorem isOpen_and_isFsigma_iff_exists_continuous_preimage_Ioc
     · rw [hset]
       exact isOpen_lt continuous_const hf
     · refine ⟨fun n => f ⁻¹' {x : unitInterval | 1 / ((n : ℝ) + 1) ≤ (x : ℝ)}, fun n => ?_, ?_⟩
-      · exact (isClosed_le continuous_const continuous_subtype_val).preimage hf
+      · exact (isClosed_le continuous_const continuous_subtypeVal).preimage hf
       · ext x
         simp only [mem_preimage, mem_iUnion, mem_ofPred_eq, mem_Ioc]
         constructor

@@ -30,7 +30,7 @@ theorem weight_le_of_isCover_subspace_networkWeight_le {X : Type u} [Topological
     intro x U hU
     obtain ⟨s, hxs⟩ := isCover_iff_forall_exists.1 hA x
     have hV : IsNbhd (⟨x, hxs⟩ : A s) (Subtype.val ⁻¹' U : Set (A s)) :=
-      ⟨hU.1.preimage continuous_subtype_val, hU.2⟩
+      ⟨hU.1.preimage continuous_subtypeVal, hU.2⟩
     obtain ⟨M, hMN, hxM, hsub⟩ := hNnet s ⟨x, hxs⟩ _ hV
     refine ⟨Subtype.val '' M, ⟨⟨s, ⟨M, hMN⟩⟩, rfl⟩, ⟨⟨x, hxs⟩, hxM, rfl⟩, ?_⟩
     rintro _ ⟨y, hy, rfl⟩

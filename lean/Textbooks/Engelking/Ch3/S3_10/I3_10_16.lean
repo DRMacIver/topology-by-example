@@ -118,7 +118,7 @@ theorem not_isClosedMapping_snd_ordinalW0 :
   rintro ⟨_, hcl⟩
   have : T2Space OrdinalW := ordinalW_t2Space
   have hF : IsClosed {p : ↥ordinalW0 × OrdinalW | (p.1 : OrdinalW) = p.2} :=
-    isClosed_eq (continuous_subtype_val.comp continuous_fst) continuous_snd
+    isClosed_eq (continuous_subtypeVal.comp continuous_fst) continuous_snd
   have himg : Prod.snd '' {p : ↥ordinalW0 × OrdinalW | (p.1 : OrdinalW) = p.2} = ordinalW0 := by
     ext y
     constructor

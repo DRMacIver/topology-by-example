@@ -160,7 +160,7 @@ theorem betaN_remainder_exists_continuum_family_pairwise_disjoint_open (hN : IsT
     simp only [Cardinal.lift_id]
     rfl
   · intro b
-    exact (isOpen_closure_image_aux (codeSet b)).preimage continuous_subtype_val
+    exact (isOpen_closure_image_aux (codeSet b)).preimage continuous_subtypeVal
   · intro b
     obtain ⟨p, hp, hpn⟩ := Set.not_subset.1 (not_subset_range_of_infinite (codeSet_infinite b) hemb)
     exact ⟨⟨p, hpn⟩, hp⟩

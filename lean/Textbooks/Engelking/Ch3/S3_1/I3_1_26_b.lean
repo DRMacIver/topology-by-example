@@ -391,7 +391,7 @@ private lemma continuous_F :
   have hx1 : x.1.1 ∈ circleC1 := x.2
   have hnhd : doubleCircleU x.1 k ∈ 𝓝 x.1 :=
     (isOpen_doubleCircleU x.1 hx1 k).mem_nhds (mem_self_doubleCircleU x.1 hx1 k)
-  have hev := (continuous_subtype_val.tendsto x).eventually
+  have hev := (continuous_subtypeVal.tendsto x).eventually
     (p := fun z => z ∈ doubleCircleU x.1 k) hnhd
   filter_upwards [hev] with y hy
   have hyC1 : y.1.1 ∈ circleC1 := y.2
@@ -443,8 +443,8 @@ private lemma continuous_ofCircle :
       · intro h
         exact Or.inl ((mem_arcOfC1_iff x.1 hx1 k _).2 ⟨C1_of_sphere q, h⟩)
     rw [hset]
-    have hc0 : Continuous fun q : Circle => q.1 0 := (continuous_apply 0).comp continuous_subtype_val
-    have hc1 : Continuous fun q : Circle => q.1 1 := (continuous_apply 1).comp continuous_subtype_val
+    have hc0 : Continuous fun q : Circle => q.1 0 := (continuous_apply 0).comp continuous_subtypeVal
+    have hc1 : Continuous fun q : Circle => q.1 1 := (continuous_apply 1).comp continuous_subtypeVal
     exact isOpen_lt continuous_const ((hc0.mul continuous_const).add (hc1.mul continuous_const))
   · have hset : ((fun q : Circle => mkX (q.1 0, q.1 1) (Or.inl (C1_of_sphere q))) ⁻¹' {x}) = ∅ := by
       ext q

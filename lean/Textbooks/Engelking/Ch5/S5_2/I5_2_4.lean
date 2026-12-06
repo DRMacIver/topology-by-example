@@ -139,7 +139,7 @@ private lemma exists_real_indicators {X : Type u} [TopologicalSpace X] (U : ℕ 
     fun j => hU j
   choose G hGc hGeq using hU'
   refine ⟨fun j x => ((G j x : unitInterval) : ℝ), fun j => ?_, fun j x => ?_, fun j x => ?_⟩
-  · exact continuous_subtype_val.comp (hGc j)
+  · exact continuous_subtypeVal.comp (hGc j)
   · exact ⟨(G j x).2.1, (G j x).2.2⟩
   · have h : x ∈ (U j)ᶜ ↔ x ∈ G j ⁻¹' {0} := by rw [hGeq j]
     simp only [mem_compl_iff, mem_preimage, mem_singleton_iff] at h

@@ -96,7 +96,7 @@ theorem dim_subspace_le_dim_of_forall_exists_extension {X : Type u} [Topological
         intro i
         rw [isFunctionallyOpen_iff_exists_real]
         refine ⟨fun x => max ((g i x : ℝ) - 1 / 2) 0, ?_, ?_⟩
-        · exact ((continuous_subtype_val.comp (g i).continuous).sub continuous_const).max
+        · exact ((continuous_subtypeVal.comp (g i).continuous).sub continuous_const).max
             continuous_const
         · ext x
           simp only [mem_ofPred_eq, mem_preimage, mem_compl_iff, mem_singleton_iff]
@@ -106,7 +106,7 @@ theorem dim_subspace_le_dim_of_forall_exists_extension {X : Type u} [Topological
         rw [isFunctionallyOpen_iff_exists_real]
         refine ⟨fun x => ∏ i, max (1 - (g i x : ℝ)) 0, ?_, ?_⟩
         · exact continuous_finsetProd _ fun i _ =>
-            (continuous_const.sub (continuous_subtype_val.comp (g i).continuous)).max continuous_const
+            (continuous_const.sub (continuous_subtypeVal.comp (g i).continuous)).max continuous_const
         · ext x
           simp only [mem_ofPred_eq, mem_preimage, mem_compl_iff, mem_singleton_iff]
           rw [← ne_eq, Finset.prod_ne_zero_iff]
@@ -133,7 +133,7 @@ theorem dim_subspace_le_dim_of_forall_exists_extension {X : Type u} [Topological
       obtain ⟨m, V, hV, href, hord⟩ := hn (k + 1) A hAfo
       have hV1 : ⋃ t, V t = univ := hV.1
       refine ⟨m, fun t => Subtype.val ⁻¹' V t,
-        ⟨?_, fun t => isFunctionallyOpen_preimage_of_continuous continuous_subtype_val (hV.2 t)⟩,
+        ⟨?_, fun t => isFunctionallyOpen_preimage_of_continuous continuous_subtypeVal (hV.2 t)⟩,
         ?_, ?_⟩
       · show ⋃ t, Subtype.val ⁻¹' V t = univ
         rw [← Set.preimage_iUnion, hV1, Set.preimage_univ]
@@ -189,7 +189,7 @@ theorem dim_closedSubspace_le_dim_of_isNormalSpace {X : Type u} [TopologicalSpac
   intro f
   -- Tietze: extend the real-valued map `f` on `M`, then keep its values in `[0, 1]`.
   obtain ⟨g, hg, hgf⟩ := ContinuousMap.exists_restrict_eq_forall_mem_of_closed
-    (⟨fun x => (f x : ℝ), continuous_subtype_val.comp f.continuous⟩ : C(↥M, ℝ))
+    (⟨fun x => (f x : ℝ), continuous_subtypeVal.comp f.continuous⟩ : C(↥M, ℝ))
     (t := Set.Icc (0 : ℝ) 1)
     (fun x => Set.mem_Icc.2 ⟨unitInterval.nonneg (f x), unitInterval.le_one (f x)⟩)
     (Set.nonempty_Icc.2 zero_le_one) hM

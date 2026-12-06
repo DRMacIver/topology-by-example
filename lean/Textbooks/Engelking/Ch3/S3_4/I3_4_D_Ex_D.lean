@@ -277,9 +277,9 @@ private lemma continuous_stoneRho {S : Type} (ι : S ↪ unitInterval) :
       norm_num at hgt
   rw [hset]
   exact isOpen_lt continuous_const
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
       ((continuous_eval_const (stonePeak n)).comp
-        ((continuous_stoneSlice (ι a)).comp continuous_subtype_val)))
+        ((continuous_stoneSlice (ι a)).comp continuous_subtypeVal)))
 
 /-- The bijection between `ℕ^S` and the closed subspace `stoneR ι`. -/
 private noncomputable def stoneEquiv {S : Type} (ι : S ↪ unitInterval) :

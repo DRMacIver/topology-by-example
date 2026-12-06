@@ -28,7 +28,7 @@ theorem isLindelofSpace_of_isParacompact_dense_lindelof_subspace {X : Type u} [T
       (fun s : {s : S // (A ∩ V s).Nonempty} => (Subtype.val ⁻¹' V s.1 : Set ↥A)) := by
     intro x
     obtain ⟨t, ht, hfin⟩ := locallyFiniteFamily_iff.1 hVlf (x : X)
-    refine ⟨Subtype.val ⁻¹' t, continuous_subtype_val.continuousAt.preimage_mem_nhds ht, ?_⟩
+    refine ⟨Subtype.val ⁻¹' t, continuous_subtypeVal.continuousAt.preimage_mem_nhds ht, ?_⟩
     refine (Set.Finite.preimage Subtype.val_injective.injOn hfin).subset ?_
     intro p hp
     obtain ⟨y, hyV, hyt⟩ := hp

@@ -122,7 +122,7 @@ private theorem i726_closed_cover_of_dim {X : Type u} [TopologicalSpace X] (hX :
   have hFn := i726_normal_closed_sub hX hFc
   have hT := tfae_dim_le_of_isNormalSpace hFn (m : ℤ) (by omega)
   have hUc : IsOpenCover (fun i => Subtype.val ⁻¹' U i : Fin k → Set ↥F) := by
-    refine ⟨?_, fun i => (hU.2 i).preimage continuous_subtype_val⟩
+    refine ⟨?_, fun i => (hU.2 i).preimage continuous_subtypeVal⟩
     refine Set.eq_univ_of_forall fun y => ?_
     have hy : (y : X) ∈ ⋃ i, U i := by rw [hU.1]; exact Set.mem_univ _
     obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hy
@@ -161,7 +161,7 @@ private theorem i726_dim_le_of_frontier_union {X : Type u} [TopologicalSpace X] 
     ⟨fun j => ⟨j % k, Nat.mod_lt _ hk⟩, fun _ => rfl⟩
   have hidx : ∀ i : Fin k, idx i = i := fun i => Fin.ext (by rw [hidx_def, Nat.mod_eq_of_lt i.2])
   let G : ℕ → Set ↥(⋃ i, frontier (W i)) := fun j => Subtype.val ⁻¹' frontier (W (idx j))
-  have hGc : ∀ j, IsClosed (G j) := fun j => isClosed_frontier.preimage continuous_subtype_val
+  have hGc : ∀ j, IsClosed (G j) := fun j => isClosed_frontier.preimage continuous_subtypeVal
   have hGcov : IsClosedCover G := by
     refine ⟨?_, hGc⟩
     refine Set.eq_univ_of_forall fun y => ?_
@@ -178,8 +178,8 @@ private theorem i726_dim_le_of_frontier_union {X : Type u} [TopologicalSpace X] 
         invFun := fun q => ⟨⟨q.1, hS q.2⟩, q.2⟩
         left_inv := fun p => rfl
         right_inv := fun q => rfl
-        continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
+        continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _ }
     have heq : dim ↥(G j) = dim ↥(frontier (W (idx j))) :=
       dim_eq_of_homeomorphic (i726_tychonoff_of_normal (i726_normal_closed_sub hFn (hGc j)))
         (i726_tychonoff_of_normal (i726_normal_closed_sub hX isClosed_frontier))

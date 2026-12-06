@@ -743,7 +743,7 @@ private lemma chain_of_flag {m : ℕ} : ∀ (N : ℕ) (C : Finset (Finset (Fin (
         · intro hV; rw [Finset.mem_singleton.1 hV]; exact hM
       rw [this]
       ext V; simp
-    · have hne : (C.erase M).Nonempty := Finset.nonempty_iff_ne_empty.2 hE
+    · have hne : (C.erase M).Nonempty := Finset.ne_empty_iff_nonempty.1 hE
       obtain ⟨k, W, hW, himg⟩ := ih (C.erase M) (by rw [Finset.card_erase_of_mem hM, hCc]; rfl)
         (flag_mono hfl (Finset.erase_subset _ _) hne)
       have hWC : ∀ i, W i ∈ C.erase M := fun i => by

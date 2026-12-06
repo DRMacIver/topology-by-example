@@ -47,7 +47,7 @@ noncomputable def example617Sequence :
       funext x
       simp [example617Bond, h]
     rw [hfun]
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
   bond_comp := fun σ ρ τ hτρ hρσ => by
     funext x
     apply Subtype.ext
@@ -240,7 +240,7 @@ theorem example617Limit_not_preconnectedSpace :
     ¬ PreconnectedSpace (InverseSystem.Limit example617Sequence) := by
   intro hpc
   have h1 : Continuous (fun x : InverseSystem.Limit example617Sequence => (x.1 1).1) :=
-    continuous_subtype_val.comp ((continuous_apply 1).comp continuous_subtype_val)
+    continuous_subtypeVal.comp ((continuous_apply 1).comp continuous_subtypeVal)
   have hf : Continuous (fun x : InverseSystem.Limit example617Sequence => (x.1 1).1.1) :=
     continuous_fst.comp h1
   let x1 := constThread ((-1 : ℝ), (0 : ℝ))

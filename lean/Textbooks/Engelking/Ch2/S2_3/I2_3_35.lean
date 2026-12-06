@@ -16,7 +16,7 @@ private theorem mem_image_family_of_subset {S : Type v} {X : S → Type u}
     B ∈ (fun A : Set (∀ t, X t) => (fun y : ∀ t, X t => y s) '' A) '' F := by
   classical
   have hne : A.Nonempty :=
-    Set.nonempty_iff_ne_empty.2 (fun h => IsFilterIn.empty_notMem hF (h ▸ hA))
+    Set.ne_empty_iff_nonempty.1 (fun h => IsFilterIn.empty_notMem hF (h ▸ hA))
   obtain ⟨y0, hy0⟩ := hne
   refine ⟨A ∪ (fun y : ∀ t, X t => y s) ⁻¹' B,
     IsFilterIn.superset_mem hF A hA _ (mem_univ _) subset_union_left, ?_⟩

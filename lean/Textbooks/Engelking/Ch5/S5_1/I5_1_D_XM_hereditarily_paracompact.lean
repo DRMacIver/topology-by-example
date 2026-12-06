@@ -69,7 +69,7 @@ private theorem paracompactSpace_subtype_modified {X : Type u} [TopologicalSpace
     · exact hK i h haM
   -- Refine the cover of the open set `W` inside the paracompact space `W`.
   have hVo : ∀ i, IsOpen (Subtype.val ⁻¹' U i : Set ↥W) :=
-    fun i => (hU i).preimage continuous_subtype_val
+    fun i => (hU i).preimage continuous_subtypeVal
   have hVc : (⋃ i, (Subtype.val ⁻¹' U i : Set ↥W)) = univ := by
     refine eq_univ_of_forall fun p => ?_
     obtain ⟨i, hi⟩ := (hmemW p.1).1 p.2
@@ -82,9 +82,9 @@ private theorem paracompactSpace_subtype_modified {X : Type u} [TopologicalSpace
       (fun a0 : {a : ↥A // (a.1 : X) ∉ W} => Subtype.val ⁻¹' {(a0.1.1 : X)}), ?_, ?_, ?_, ?_⟩
   · -- openness
     rintro (j | a0)
-    · exact (isOpen_mod' (X := X) (M := M) ((hO j).inter hW)).preimage continuous_subtype_val
+    · exact (isOpen_mod' (X := X) (M := M) ((hO j).inter hW)).preimage continuous_subtypeVal
     · exact (isOpen_mod_of_subset_compl (X := X) (singleton_subset_iff.2 (hnotM a0.1 a0.2))).preimage
-        continuous_subtype_val
+        continuous_subtypeVal
   · -- covering
     refine eq_univ_of_forall fun y => ?_
     by_cases hy : (y.1 : X) ∈ W
@@ -99,7 +99,7 @@ private theorem paracompactSpace_subtype_modified {X : Type u} [TopologicalSpace
       obtain ⟨u, hu, hut⟩ := (mem_nhds_subtype W ⟨y.1, hy⟩ t).1 ht
       obtain ⟨O', hO'u, hO'o, hO'y⟩ := mem_nhds_iff.1 hu
       have hVopen : IsOpen (Subtype.val ⁻¹' (O' ∩ W) : Set ↥A) :=
-        (isOpen_mod' (X := X) (M := M) (hO'o.inter hW)).preimage continuous_subtype_val
+        (isOpen_mod' (X := X) (M := M) (hO'o.inter hW)).preimage continuous_subtypeVal
       refine ⟨Subtype.val ⁻¹' (O' ∩ W), hVopen.mem_nhds ⟨hO'y, hy⟩, ?_⟩
       refine (hfin.image Sum.inl).subset ?_
       rintro (j | a0) ⟨a, ha1, ha2⟩
@@ -114,7 +114,7 @@ private theorem paracompactSpace_subtype_modified {X : Type u} [TopologicalSpace
         exact absurd hW' a0.2
     · have hVopen : IsOpen (Subtype.val ⁻¹' {(y.1 : X)} : Set ↥A) :=
         (isOpen_mod_of_subset_compl (X := X) (singleton_subset_iff.2 (hnotM y hy))).preimage
-          continuous_subtype_val
+          continuous_subtypeVal
       refine ⟨Subtype.val ⁻¹' {(y.1 : X)}, hVopen.mem_nhds (mem_singleton _), ?_⟩
       refine (Set.finite_singleton (Sum.inr ⟨y, hy⟩)).subset ?_
       rintro (j | a0) ⟨a, ha1, ha2⟩

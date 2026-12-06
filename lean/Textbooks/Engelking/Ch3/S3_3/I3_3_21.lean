@@ -13,7 +13,7 @@ theorem continuous_iff_forall_compact_restrict_continuous
       ∀ Z : Set X, IsCompactSpace ↥Z → Continuous (fun z : ↥Z => f z.1) := by
   constructor
   · intro hf Z _
-    exact hf.comp continuous_subtype_val
+    exact hf.comp continuous_subtypeVal
   · intro hres
     -- Unpack the k-space structure: a locally compact `W` and a quotient map `q : W → X`.
     obtain ⟨hT2, W, _, q, hW, hq⟩ := hX
@@ -35,7 +35,7 @@ theorem continuous_iff_forall_compact_restrict_continuous
     have hcont : Continuous (fun k : ↥(closure U) => f (q k.1)) := by
       have h1 : Continuous (fun k : ↥(closure U) =>
           (⟨q k.1, Set.mem_image_of_mem q k.2⟩ : ↥(q '' closure U))) :=
-        Continuous.subtype_mk (hqc.comp continuous_subtype_val) _
+        Continuous.subtype_mk (hqc.comp continuous_subtypeVal) _
       exact (hres (q '' closure U) hZ).comp h1
     -- So the trace of the preimage on `closure U` is closed there, hence closed in `W`.
     have hS : IsClosed (Subtype.val ⁻¹' (q ⁻¹' (f ⁻¹' A)) : Set ↥(closure U)) :=

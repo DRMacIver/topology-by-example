@@ -187,7 +187,7 @@ theorem diagContMap_isUniformIsomorphism_subspace (X : Type u) [TopologicalSpace
     obtain ⟨φ, hφc, hφx, hφx'⟩ := hsep x {x'} isClosed_singleton
       (fun h' => hne (Set.mem_singleton_iff.1 h'))
     have hcont : Continuous (fun y => ((φ y : unitInterval) : ℝ)) :=
-      continuous_subtype_val.comp hφc
+      continuous_subtypeVal.comp hφc
     have h1 : ((φ x : unitInterval) : ℝ) = ((φ x' : unitInterval) : ℝ) :=
       congrFun h ⟨fun y => ((φ y : unitInterval) : ℝ), hcont⟩
     simp [hφx, hφx' x' (Set.mem_singleton x')] at h1

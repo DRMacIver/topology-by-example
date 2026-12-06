@@ -20,7 +20,7 @@ theorem evaluationMap_restrict_continuous_of_isEvenlyContinuous (X : Type u) (Y 
   refine tendsto_nhds.2 fun V hV hmem => ?_
   obtain ⟨U, W, hU, hW, hcond⟩ := hF x0 ((g0 : C(X, Y)) x0) V ⟨hV, hmem⟩
   have hS1 : IsOpen ((fun g : ↥F => (g : C(X, Y)) x0) ⁻¹' W) :=
-    hW.1.preimage (hev.comp continuous_subtype_val)
+    hW.1.preimage (hev.comp continuous_subtypeVal)
   have hS : IsOpen (((fun g : ↥F => (g : C(X, Y)) x0) ⁻¹' W) ×ˢ U) := hS1.prod hU.1
   filter_upwards [hS.mem_nhds ⟨hW.2, hU.2⟩] with q hq
   obtain ⟨hgW, hu⟩ := hq

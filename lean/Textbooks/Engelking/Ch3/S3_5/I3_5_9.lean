@@ -138,7 +138,7 @@ private def limComp (X : Type u) [TopologicalSpace X] (C₀ : Set (Compactificat
         closure (Set.range (diagMap X C₀)))) :=
       Continuous.subtype_mk (continuous_pi fun p => idx_continuous p) _
     have hg : Continuous (fun l : closure (Set.range (diagMap X C₀)) => l.1 p0) :=
-      (continuous_apply p0).comp continuous_subtype_val
+      (continuous_apply p0).comp continuous_subtypeVal
     refine IsEmbedding.of_comp hcont hg ?_
     have hp0 : IsEmbedding p0.1 := by
       obtain ⟨K, _, e, _, he, hfe⟩ := p0.2
@@ -193,7 +193,7 @@ theorem compactificationClass_exists_isLUB_of_nonempty (X : Type u) [Topological
       fun l => hF l.2
     refine ⟨fun l => he.toHomeomorph.symm ⟨l.1 p, hmem l⟩, ?_, ?_⟩
     · exact he.toHomeomorph.symm.continuous.comp
-        (Continuous.subtype_mk ((continuous_apply p).comp continuous_subtype_val) _)
+        (Continuous.subtype_mk ((continuous_apply p).comp continuous_subtypeVal) _)
     · intro x
       exact IsEmbedding.toHomeomorph_symm_apply he (K.c x)
   · intro M hM

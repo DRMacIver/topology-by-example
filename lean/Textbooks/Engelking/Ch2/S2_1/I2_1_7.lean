@@ -22,10 +22,10 @@ private theorem exists_open_of_areSeparated' {X : Type u} [TopologicalSpace X]
   have hBM : B ⊆ M := fun b hb hbK => (Set.eq_empty_iff_forall_notMem.1 hB) b ⟨hbK.1, hb⟩
   have hcA : closure (Subtype.val ⁻¹' A : Set M) ⊆ Subtype.val ⁻¹' closure A :=
     closure_minimal (Set.preimage_mono subset_closure)
-      (isClosed_closure.preimage continuous_subtype_val)
+      (isClosed_closure.preimage continuous_subtypeVal)
   have hcB : closure (Subtype.val ⁻¹' B : Set M) ⊆ Subtype.val ⁻¹' closure B :=
     closure_minimal (Set.preimage_mono subset_closure)
-      (isClosed_closure.preimage continuous_subtype_val)
+      (isClosed_closure.preimage continuous_subtypeVal)
   have hdisj : closure (Subtype.val ⁻¹' A : Set M) ∩ closure (Subtype.val ⁻¹' B : Set M) = ∅ := by
     rw [Set.eq_empty_iff_forall_notMem]
     rintro p ⟨hpA, hpB⟩
@@ -81,8 +81,8 @@ private theorem isNormalSpace_of_areSeparated' {X : Type u} [TopologicalSpace X]
     rw [Set.inter_comm]
     exact image_inter_closure_image_eq_empty' hA₀ (by rw [Set.inter_comm]; exact hdisj)
   obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ := h _ _ ⟨h1, h2⟩
-  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hU.preimage continuous_subtype_val,
-    hV.preimage continuous_subtype_val, ?_, ?_, ?_⟩
+  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hU.preimage continuous_subtypeVal,
+    hV.preimage continuous_subtypeVal, ?_, ?_, ?_⟩
   · intro a ha
     exact hAU ⟨a, ha, rfl⟩
   · intro b hb

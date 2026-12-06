@@ -104,7 +104,7 @@ private noncomputable def homeoOnePointOfMem {m : Cardinal.{u}} (M : Set (AlexD 
     exact ⟨Subtype.val ⁻¹' K, ⟨hfL.isClosed, hfL.isCompact⟩, fun x hx => hx⟩
   have hcont : Continuous (fun p : OnePoint S => (⟨OnePoint.map (Subtype.val : S → DiscreteD m) p,
       hmem p⟩ : M)) :=
-    Continuous.subtype_mk (OnePoint.continuous_map continuous_subtype_val hT) hmem
+    Continuous.subtype_mk (OnePoint.continuous_map continuous_subtypeVal hT) hmem
   have hinj : Function.Injective (fun p : OnePoint S => (⟨OnePoint.map (Subtype.val : S → DiscreteD m) p,
       hmem p⟩ : M)) := by
     intro p q hpq

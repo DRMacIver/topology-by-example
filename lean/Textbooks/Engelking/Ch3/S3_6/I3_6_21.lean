@@ -136,7 +136,7 @@ private theorem w21_nonempty_biInter {X : Type u} [TopologicalSpace X] {ι : Typ
         exact inter_mem_of_mem_ultrafilterFamily hG (h j (Finset.mem_insert_self j S))
           (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
     have hne : (⋂ i ∈ T, A i) ∈ G.1 := hmem T fun i hi => (w21_inr_mem_starClosed G).1 (hq i hi)
-    refine Set.nonempty_iff_ne_empty.2 fun h => ?_
+    refine Set.ne_empty_iff_nonempty.1 fun h => ?_
     rw [h] at hne
     exact empty_notMem_of_mem_ultrafilterFamily hG hne
 
@@ -148,7 +148,7 @@ private theorem w21_singleton_not_mem_free {X : Type u} [TopologicalSpace X] {x 
     intro A hA
     have hmem : A ∩ {x} ∈ G.1 := inter_mem_of_mem_ultrafilterFamily G.2.1 hA h
     have hne : (A ∩ {x}).Nonempty :=
-      Set.nonempty_iff_ne_empty.2 fun h' => empty_notMem_of_mem_ultrafilterFamily G.2.1 (h' ▸ hmem)
+      Set.ne_empty_iff_nonempty.1 fun h' => empty_notMem_of_mem_ultrafilterFamily G.2.1 (h' ▸ hmem)
     obtain ⟨y, hy1, hy2⟩ := hne
     have hyx : y = x := hy2
     exact hyx ▸ hy1
@@ -185,7 +185,7 @@ theorem denseRange_inl_wallmanSpace (X : Type u) [TopologicalSpace X] [T1Space X
   · exact ⟨w21inl x, hUO hpU, ⟨x, rfl⟩⟩
   · obtain ⟨A, hA, hAU⟩ := (w21_inr_mem_starOpen F).1 hpU
     obtain ⟨y, hy⟩ : A.Nonempty :=
-      Set.nonempty_iff_ne_empty.2 fun h => empty_notMem_of_mem_ultrafilterFamily F.2.1 (h ▸ hA)
+      Set.ne_empty_iff_nonempty.1 fun h => empty_notMem_of_mem_ultrafilterFamily F.2.1 (h ▸ hA)
     exact ⟨w21inl y, hUO (w21_inl_mem_starOpen.2 (hAU hy)), ⟨y, rfl⟩⟩
 
 /-- Engelking 3.6.21. For a `T₁`-space `X`, the Wallman extension `wX` is a `T₁`-space. -/

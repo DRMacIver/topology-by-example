@@ -36,7 +36,7 @@ theorem isHomeomorph_graphOf_restrict_fst_of_continuous {X Y : Type*} [Topologic
         subst hy
         rfl
       right_inv := fun x => rfl
-      continuous_toFun := continuous_fst.comp continuous_subtype_val
+      continuous_toFun := continuous_fst.comp continuous_subtypeVal
       continuous_invFun := (continuous_id.prodMk hf).subtype_mk _ }
   exact h.isHomeomorph
 

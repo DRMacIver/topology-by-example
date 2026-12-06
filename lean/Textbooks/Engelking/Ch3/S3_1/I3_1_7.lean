@@ -35,7 +35,7 @@ theorem exists_continuous_zero_one_of_isCompact_of_isClosed {X : Type u} [Topolo
   -- The sets `{F x < 1/2}`, `x ∈ A`, are open and cover `A`; extract a finite subcover.
   let U : A → Set X := fun x => {y | (F x y : ℝ) < 1 / 2}
   have hUo : ∀ x, IsOpen (U x) := fun x =>
-    isOpen_lt (continuous_subtype_val.comp (hFc x x.2)) continuous_const
+    isOpen_lt (continuous_subtypeVal.comp (hFc x x.2)) continuous_const
   have hcov : A ⊆ ⋃ x : A, U x := by
     intro y hy
     simp only [mem_iUnion]
@@ -76,7 +76,7 @@ theorem exists_continuous_zero_one_of_isCompact_of_isClosed {X : Type u} [Topolo
   refine ⟨fun y => ⟨max 0 (2 * (g y : ℝ) - 1), hmem y⟩, ?_, ?_, ?_⟩
   · apply Continuous.subtype_mk
     exact continuous_const.max
-      ((continuous_const.mul (continuous_subtype_val.comp hgc)).sub continuous_const)
+      ((continuous_const.mul (continuous_subtypeVal.comp hgc)).sub continuous_const)
   · intro x hx
     apply Subtype.ext
     have := hlt x hx

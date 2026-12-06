@@ -171,7 +171,7 @@ theorem nonempty_iInter_of_closed_of_faces_subset_union {n m : ℕ} (a : Fin (m 
       · rintro ⟨x, hx, rfl⟩
         exact hx
     rw [hFi]
-    exact (hclosed i).isCompact.image continuous_subtype_val
+    exact (hclosed i).isCompact.image continuous_subtypeVal
   have hφcont : Continuous (thm4_toL (n := n)) := PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)
   have hφinj : Function.Injective (thm4_toL (n := n)) := WithLp.toLp_injective 2
   -- the open cover of the simplex by complements of the (compact) sets `F i`

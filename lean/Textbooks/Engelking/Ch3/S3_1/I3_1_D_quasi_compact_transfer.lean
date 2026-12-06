@@ -548,7 +548,7 @@ theorem wallace_quasiCompact {S : Type v} (X : S → Type u) [∀ s, Topological
   · -- Some factor is empty, so `∏ A` is empty.
     obtain ⟨s0, hs0'⟩ : ∃ s, A s = ∅ := by
       by_contra hc
-      exact hne (fun s => Set.nonempty_iff_ne_empty.2 (fun h => hc ⟨s, h⟩))
+      exact hne (fun s => Set.ne_empty_iff_nonempty.1 (fun h => hc ⟨s, h⟩))
     refine ⟨fun r => (if r = s0 then (∅ : Set (X r)) else univ), ?_, ?_, ?_, ?_⟩
     · intro r
       by_cases hr : r = s0

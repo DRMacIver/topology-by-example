@@ -66,7 +66,7 @@ private lemma isOpen_singleton_W0 (x : ↥ordinalW0) (h : IsOpen ({x.1} : Set Or
     ext y
     simp [Subtype.ext_iff]
   rw [hpre]
-  exact h.preimage continuous_subtype_val
+  exact h.preimage continuous_subtypeVal
 
 /-- Neighbourhood basis at a non-zero point of `W`: an open set containing `s` contains a
 half-open segment `(y, s]` with `y < s`. -/
@@ -124,7 +124,7 @@ theorem not_exists_continuous_zeroSet_ordinalW0CountableLimits :
   have hmem : ∀ x : ↥ordinalW0, f x = 0 ↔ x ∈ ordinalW0CountableLimits := fun x => by
     simpa using Set.ext_iff.1 hpre x
   have hgc : Continuous fun x : ↥ordinalW0 => ((f x : unitInterval) : ℝ) :=
-    continuous_subtype_val.comp hf
+    continuous_subtypeVal.comp hf
   -- Step 1: there is a fixed `ε = 1/(n+1)` such that `f ≥ ε` at successor points above any
   -- given point. Otherwise, the countably many bounds would be dominated by one successor.
   have hA : ∃ n : ℕ, ∀ γ : ↥ordinalW0, ∃ β : ↥ordinalW0,
@@ -236,7 +236,7 @@ theorem not_isPerfectlyNormal_ordinalW : ¬ IsPerfectlyNormal OrdinalW := by
   have hV := (vedenissoff_tfae (X := OrdinalW)).out 1 3
   obtain ⟨g, hg, hC⟩ := hV.1 h C hCc
   apply not_exists_continuous_zeroSet_ordinalW0CountableLimits
-  refine ⟨fun x => g x.1, hg.comp continuous_subtype_val, ?_⟩
+  refine ⟨fun x => g x.1, hg.comp continuous_subtypeVal, ?_⟩
   ext x
   have hx1 : x.1.1 ≠ Ordinal.omega 1 := x.2
   have hiff : x.1 ∈ C ↔ g x.1 = 0 := by

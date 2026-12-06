@@ -58,7 +58,7 @@ theorem isRealcompactSpace_preimage_of_continuous {X Y : Type u} [TopologicalSpa
   have hprod : IsRealcompactSpace (X × B) := i3118_isRealcompactSpace_prod hX hB
   -- the graph of `f` restricted to `B` is closed in `X × B`, since `Y` is Hausdorff
   have hGc : IsClosed {p : X × B | ((p.2 : B) : Y) = f p.1} :=
-    isClosed_eq (continuous_subtype_val.comp continuous_snd) (hf.comp continuous_fst)
+    isClosed_eq (continuous_subtypeVal.comp continuous_snd) (hf.comp continuous_fst)
   -- so the graph is realcompact by 3.11.4
   have hG : IsRealcompactSpace {p : X × B | ((p.2 : B) : Y) = f p.1} :=
     isRealcompactSpace_of_isClosed hprod hGc
@@ -79,11 +79,11 @@ theorem isRealcompactSpace_preimage_of_continuous {X Y : Type u} [TopologicalSpa
         dsimp only
         exact Subtype.ext (Prod.ext rfl (Subtype.ext hxb.symm))
       continuous_toFun := Continuous.subtype_mk
-        (continuous_subtype_val.prodMk
-          (Continuous.subtype_mk (hf.comp continuous_subtype_val) fun x => x.2))
+        (continuous_subtypeVal.prodMk
+          (Continuous.subtype_mk (hf.comp continuous_subtypeVal) fun x => x.2))
         fun _ => rfl
       continuous_invFun := Continuous.subtype_mk
-        (continuous_fst.comp continuous_subtype_val) hmem }
+        (continuous_fst.comp continuous_subtypeVal) hmem }
   exact i3118_realcompact_of_homeomorph e.symm hG
 
 end Engelking

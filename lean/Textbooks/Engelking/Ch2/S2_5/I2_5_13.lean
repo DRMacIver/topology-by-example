@@ -22,7 +22,7 @@ private theorem phi_embedding_aux
   let r : (∀ σ' : Idx', X (F.phi σ')) → (∀ σ : Idx, X σ) :=
     fun z σ => S.bond (F.phi (c σ)) σ (z (c σ))
   have hh : Continuous h :=
-    continuous_pi fun σ' => (continuous_apply (F.phi σ')).comp continuous_subtype_val
+    continuous_pi fun σ' => (continuous_apply (F.phi σ')).comp continuous_subtypeVal
   have hr : Continuous r :=
     continuous_pi fun σ => (S.continuous_bond _ _ (hc σ)).comp (continuous_apply (c σ))
   have hrh : ∀ x : S.Limit, r (h x) = x.1 := fun x =>

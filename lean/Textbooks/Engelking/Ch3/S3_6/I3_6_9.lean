@@ -19,7 +19,7 @@ private theorem stoneCech_subspace_homeo {X : Type u} [TopologicalSpace X] (T : 
     rw [closure_subtype, ← Set.range_comp, h1, denseRange_stoneCechUnit.closure_range]
     exact mem_univ _
   -- extension of the inclusion `T ⊆ βX` to `βT → βX`
-  let φ : StoneCech T → StoneCech X := stoneCechExtend (continuous_subtype_val : Continuous (Subtype.val : T → StoneCech X))
+  let φ : StoneCech T → StoneCech X := stoneCechExtend (continuous_subtypeVal : Continuous (Subtype.val : T → StoneCech X))
   have hφ : ∀ t : T, φ (stoneCechUnit t) = t.1 := fun t => stoneCechExtend_stoneCechUnit _ t
   have hφc : Continuous φ := continuous_stoneCechExtend _
   -- extension of `x ↦ unit of ι x` to `βX → βT`
@@ -30,7 +30,7 @@ private theorem stoneCech_subspace_homeo {X : Type u} [TopologicalSpace X] (T : 
   have hψc : Continuous ψ := continuous_stoneCechExtend hgc
   -- `ψ` restricted to `T` is the unit of `T`
   have hkey : ψ ∘ (Subtype.val : T → StoneCech X) = stoneCechUnit := by
-    apply DenseRange.equalizer hdense ((hψc.comp continuous_subtype_val)) continuous_stoneCechUnit
+    apply DenseRange.equalizer hdense ((hψc.comp continuous_subtypeVal)) continuous_stoneCechUnit
     funext x
     show ψ (stoneCechUnit x) = stoneCechUnit (ι x)
     exact hψ x

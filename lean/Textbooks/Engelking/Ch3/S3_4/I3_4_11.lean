@@ -101,7 +101,7 @@ private theorem i3411_isOpen_preimage_nonempty {X Y : Type u} [TopologicalSpace 
       rw [i3411Glue_eq hX x Zc hp]
       exact h ⟨p, hp⟩ (Set.mem_univ _)
   rw [hpre]
-  exact continuous_subtype_val.isOpen_preimage _ hV
+  exact continuous_subtypeVal.isOpen_preimage _ hV
 
 private theorem i3411_isOpen_preimage {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (hX : IsKSpace X) {C : Set X} {U : Set Y} (hC : IsCompact C) (hU : IsOpen U) :

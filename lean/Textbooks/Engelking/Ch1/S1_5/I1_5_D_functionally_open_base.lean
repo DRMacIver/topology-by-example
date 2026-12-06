@@ -64,7 +64,7 @@ theorem isTychonoff_iff_isBase_isFunctionallyOpen {X : Type u} [TopologicalSpace
     have key : ∀ y, 0 ≤ 1 - min ((h y : ℝ) / (h x : ℝ)) 1 ∧ 1 - min ((h y : ℝ) / (h x : ℝ)) 1 ≤ 1 :=
       fun y => ⟨by linarith [min_le_right ((h y : ℝ) / (h x : ℝ)) 1],
         by linarith [le_min (div_nonneg (h y).2.1 hc.le) zero_le_one]⟩
-    have hc1 : Continuous fun y => (h y : ℝ) := continuous_subtype_val.comp hh
+    have hc1 : Continuous fun y => (h y : ℝ) := continuous_subtypeVal.comp hh
     have hc2 : Continuous fun y => 1 - min ((h y : ℝ) / (h x : ℝ)) 1 :=
       continuous_const.sub ((hc1.div_const _).min continuous_const)
     refine ⟨fun y => ⟨1 - min ((h y : ℝ) / (h x : ℝ)) 1, key y⟩,

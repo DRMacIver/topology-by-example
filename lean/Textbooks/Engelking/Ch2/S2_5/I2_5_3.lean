@@ -75,7 +75,7 @@ private def limitHomeo {S : Type v} {X : S → Type u} [∀ s, TopologicalSpace 
     exact (congrFun (x.2 σ {t.1} (Finset.singleton_subset_iff.mpr t.2)) ⟨t.1, Finset.mem_singleton_self _⟩).symm
   right_inv _ := rfl
   continuous_toFun :=
-    continuous_pi fun s => (continuous_apply _).comp ((continuous_apply _).comp continuous_subtype_val)
+    continuous_pi fun s => (continuous_apply _).comp ((continuous_apply _).comp continuous_subtypeVal)
   continuous_invFun := Continuous.subtype_mk continuous_threadOf _
 
 /-- Engelking 2.5.3. The limit of the restriction system on the finite subsets of `S` is homeomorphic to the

@@ -14,7 +14,7 @@ theorem isClosedMapping_domRestrict_of_isClosedMapping_of_isClosed
   -- The inclusion of a closed subspace is a closed mapping; composing with `f` gives the
   -- restriction, since `M.domRestrict f` is definitionally `f ∘ Subtype.val`.
   have hincl : IsClosedMapping (Subtype.val : M → X) :=
-    isClosedMapping_iff.mpr ⟨continuous_subtype_val, hM.isClosedEmbedding_subtypeVal.isClosedMap⟩
+    isClosedMapping_iff.mpr ⟨continuous_subtypeVal, hM.isClosedEmbedding_subtypeVal.isClosedMap⟩
   exact isClosedMapping_comp hincl hf
 
 /-- Engelking 2.1.D.restriction-of-closed-open-mapping.
@@ -25,7 +25,7 @@ theorem isOpenMapping_domRestrict_of_isOpenMapping_of_isOpen
     IsOpenMapping (M.domRestrict f) := by
   -- Same argument: the inclusion of an open subspace is an open mapping.
   have hincl : IsOpenMapping (Subtype.val : M → X) :=
-    isOpenMapping_iff.mpr ⟨continuous_subtype_val, hM.isOpenEmbedding_subtypeVal.isOpenMap⟩
+    isOpenMapping_iff.mpr ⟨continuous_subtypeVal, hM.isOpenEmbedding_subtypeVal.isOpenMap⟩
   exact isOpenMapping_comp hincl hf
 
 end Engelking

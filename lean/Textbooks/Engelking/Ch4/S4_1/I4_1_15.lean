@@ -222,7 +222,7 @@ private theorem card_discrete_le_of_closed {ρ : X → X → ℝ} (hρ : IsMetri
       · intro h
         exact mem_singleton_iff.2 (Subtype.ext (hVA y (hFA n hy) h))
     rw [hset]
-    exact hV.preimage continuous_subtype_val
+    exact hV.preimage continuous_subtypeVal
   have hFcard : ∀ n, Cardinal.mk (F n) ≤ m := fun n => h4 (F n) (hFcl n) (hFdisc n)
   have hAeq : A = ⋃ n, F n := by
     ext x
@@ -271,7 +271,7 @@ private theorem card_le_of_pairwise_of_discrete {m : Cardinal.{u}}
         · exfalso
           exact Set.disjoint_left.1 (hdisj hts) (show y ∈ A t by rw [← ht]; exact hp t) hys
     rw [hset]
-    exact (hA s).1.preimage continuous_subtype_val
+    exact (hA s).1.preimage continuous_subtypeVal
   calc Cardinal.mk S = Cardinal.mk (Set.range p) := by
         simpa using (Cardinal.mk_range_eq_of_injective hinj).symm
     _ ≤ m := h5 _ hdisc

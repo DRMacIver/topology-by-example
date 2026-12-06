@@ -38,7 +38,7 @@ private lemma isClosed_fiberComponentIn {f : X → Y} (hf : IsPerfectMapping f) 
   have hx : x ∈ f ⁻¹' {f x} := Set.mem_singleton (f x)
   rw [connectedComponentIn_eq_image hx]
   exact ((isClosed_connectedComponent (x := (⟨x, hx⟩ : ↥(f ⁻¹' {f x})))).isCompact.image
-    continuous_subtype_val).isClosed
+    continuous_subtypeVal).isClosed
 
 /-- The quotient map onto the fibre-component space. -/
 private abbrev qmk (f : X → Y) : X → FiberComponentSpace f :=
@@ -107,7 +107,7 @@ private lemma exists_clopen_in_fiber {f : X → Y} (hf : IsPerfectMapping f) {x0
   have := fiber_compactSpace hf (f x0)
   have hx0F : x0 ∈ f ⁻¹' {f x0} := Set.mem_singleton (f x0)
   let x0' : ↥(f ⁻¹' {f x0}) := ⟨x0, hx0F⟩
-  have hU' : IsOpen (Subtype.val ⁻¹' U : Set ↥(f ⁻¹' {f x0})) := hU.preimage continuous_subtype_val
+  have hU' : IsOpen (Subtype.val ⁻¹' U : Set ↥(f ⁻¹' {f x0})) := hU.preimage continuous_subtypeVal
   have hcc' : connectedComponent x0' ⊆ (Subtype.val ⁻¹' U : Set ↥(f ⁻¹' {f x0})) := by
     intro w hw
     have hw' : (w : X) ∈ connectedComponentIn (f ⁻¹' {f x0}) x0 := by
@@ -130,7 +130,7 @@ private lemma exists_clopen_in_fiber {f : X → Y} (hf : IsPerfectMapping f) {x0
     hdisj hdir
   have hsub : i.1 ⊆ (Subtype.val ⁻¹' U : Set ↥(f ⁻¹' {f x0})) := disjoint_compl_left_iff_subset.1 hi
   have hiC : IsClopen i.1 := i.2.1
-  have hKc : IsCompact (Subtype.val '' i.1) := (hiC.isClosed.isCompact).image continuous_subtype_val
+  have hKc : IsCompact (Subtype.val '' i.1) := (hiC.isClosed.isCompact).image continuous_subtypeVal
   have hdiff : f ⁻¹' {f x0} \ Subtype.val '' i.1 = Subtype.val '' i.1ᶜ := by
     ext w
     constructor
@@ -143,7 +143,7 @@ private lemma exists_clopen_in_fiber {f : X → Y} (hf : IsPerfectMapping f) {x0
       exact hw' hk
   have hLc : IsCompact (f ⁻¹' {f x0} \ Subtype.val '' i.1) := by
     rw [hdiff]
-    exact (hiC.compl.isClosed.isCompact).image continuous_subtype_val
+    exact (hiC.compl.isClosed.isCompact).image continuous_subtypeVal
   refine ⟨Subtype.val '' i.1, ?_, ⟨x0', i.2.2, rfl⟩, ?_, hKc, hLc⟩
   · rintro _ ⟨w, -, rfl⟩
     exact w.2
@@ -299,9 +299,9 @@ private lemma zeroDim_of_nonempty {f : X → Y} (hf : IsPerfectMapping f) (y : Y
     have hclosed : IsClosed (Subtype.val ⁻¹' P : Set ↥(qlift f ⁻¹' {y})) := by
       apply isOpen_compl_iff.1
       rw [hcompl]
-      exact hQ.preimage continuous_subtype_val
+      exact hQ.preimage continuous_subtypeVal
     have hclopen : IsClopen (Subtype.val ⁻¹' P : Set ↥(qlift f ⁻¹' {y})) :=
-      ⟨hclosed, hP.preimage continuous_subtype_val⟩
+      ⟨hclosed, hP.preimage continuous_subtypeVal⟩
     refine ⟨Subtype.val ⁻¹' P, hclopen, ?_, fun b hb => hPO b.1 b.2 hb⟩
     show a.1 ∈ P
     rw [← hx0]

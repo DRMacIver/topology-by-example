@@ -181,7 +181,7 @@ theorem not_exists_subspace_homeomorphic_aSpace_aleph0_stoneCech_nat :
     intro a b hab
     exact f.injective (Option.some_injective _ (e.injective (Subtype.ext hab)))
   exact not_exists_injective_tendsto_aux_3_6_15 ⟨fun n => ((e (some (f n))) : StoneCech ℕ),
-    ((e aNone) : StoneCech ℕ), hx, (continuous_subtype_val.tendsto _).comp
+    ((e aNone) : StoneCech ℕ), hx, (continuous_subtypeVal.tendsto _).comp
       ((e.continuous.tendsto aNone).comp hT)⟩
 
 /-- Engelking 3.6.15 (second claim, the reformulation in the book). In `βN` there is no sequence of

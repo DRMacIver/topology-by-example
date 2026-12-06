@@ -79,7 +79,7 @@ private theorem sum79_codRestrict_isClosedEmbedding {Y X : Type u} [TopologicalS
       · rintro ⟨z, hz⟩
         exact ⟨z, Subtype.ext hz⟩
     rw [hrange]
-    exact hf.isClosed_range.preimage continuous_subtype_val
+    exact hf.isClosed_range.preimage continuous_subtypeVal
 
 /-- Level form of the closed-subspace transfer for `ind`: a closed embedding `f : Y → X` carries the
 level condition `IndLEShift k` from `X` down to `Y`. -/
@@ -261,7 +261,7 @@ private theorem sum79_indLargeLEShift_sigma (k : ℕ) :
     -- The frontier of the new open set is the sum of the frontiers of the pieces.
     have hτc : Continuous (sum79_frontierMap hUo) := by
       refine Continuous.subtype_mk ?_ _
-      exact continuous_sigma_iff.2 fun s => continuous_sigmaMk.comp continuous_subtype_val
+      exact continuous_sigma_iff.2 fun s => continuous_sigmaMk.comp continuous_subtypeVal
     have hτi : Function.Injective (sum79_frontierMap hUo) := by
       rintro ⟨s, a⟩ ⟨t, b⟩ hab
       have h1 : (⟨s, a.1⟩ : Σ t, X t) = ⟨t, b.1⟩ := congrArg Subtype.val hab
@@ -298,7 +298,7 @@ private theorem sum79_indLargeLEShift_sigma (k : ℕ) :
           exact hm
       have hVo : IsOpen {p : Σ s, X s | p.2 ∈ N p.1} := isOpen_sigma_iff.2 fun s => hNo s
       rw [hEq]
-      exact hVo.preimage continuous_subtype_val
+      exact hVo.preimage continuous_subtypeVal
     have hopen := IsOpenEmbedding.of_continuous_injective_isOpenMap hτc hτi hτo
     let H := hopen.isEmbedding.toHomeomorphOfSurjective hτs
     have hsum : IndLargeLEShift k (Σ s, ↥(frontier (U s))) :=

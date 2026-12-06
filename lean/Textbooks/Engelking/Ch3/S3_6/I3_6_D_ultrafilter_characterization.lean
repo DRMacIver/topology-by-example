@@ -63,7 +63,7 @@ theorem isUltrafilterIn_closedFamily_iff_properties {X : Type u} [TopologicalSpa
       refine hsat univ ((hcl univ).2 isClosed_univ) ?_
       intro A hA
       rw [univ_inter]
-      exact nonempty_iff_ne_empty.2 (fun he => hempty (he ▸ hA))
+      exact Set.ne_empty_iff_nonempty.1 (fun he => hempty (he ▸ hA))
     have hfil : IsFilterIn (closedFamily X) F :=
       ⟨hF, ⟨univ, hunivF⟩, hempty, hinter, hsup⟩
     refine ⟨hfil, fun F' hF' hsub => ?_⟩

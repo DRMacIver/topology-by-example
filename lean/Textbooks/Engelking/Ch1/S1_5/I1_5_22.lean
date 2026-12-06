@@ -43,7 +43,7 @@ theorem ratIrratMap_isOpenMapping : IsOpenMapping ratIrratMap := by
     · left
       simp
     · right
-      have hne' : A.Nonempty := Set.nonempty_iff_ne_empty.2 hne
+      have hne' : A.Nonempty := Set.ne_empty_iff_nonempty.1 hne
       obtain ⟨q, hqA⟩ :=
         (Rat.denseRange_cast : Dense (Set.range ((↑) : ℚ → ℝ))).exists_mem_open hA hne'
       obtain ⟨y, hyi, hyA⟩ := dense_irrational.exists_mem_open hA hne'

@@ -45,7 +45,7 @@ private lemma ind_normal_U_isClosedEmbedding_codRestrict {Y X : Type u} [Topolog
       · rintro ⟨z, hz⟩
         exact ⟨z, Subtype.ext hz⟩
     rw [hrange]
-    exact hf.isClosed_range.preimage continuous_subtype_val
+    exact hf.isClosed_range.preimage continuous_subtypeVal
 
 /-- Helper (closed subspaces, level form): for every level `k`, if `X` has `IndLargeLEShift k`
 then so does every space admitting a closed embedding into `X`. Proved by induction on `k`, without

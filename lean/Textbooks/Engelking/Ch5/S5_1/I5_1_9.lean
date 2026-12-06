@@ -189,7 +189,7 @@ theorem isParacompact_of_partitionOfUnity {X : Type u} [TopologicalSpace X] [T1S
         hA (show x2 ∈ {x : X | (0 : ℝ) < (f s0 x : ℝ)} from hcon)
       rw [hA2] at hm
       exact hm (Set.mem_singleton x2)
-    have hg : Continuous (fun x => (f s0 x : ℝ)) := continuous_subtype_val.comp (hc s0)
+    have hg : Continuous (fun x => (f s0 x : ℝ)) := continuous_subtypeVal.comp (hc s0)
     refine ⟨{x : X | (f s0 x1 : ℝ) / 2 < (f s0 x : ℝ)}, {x : X | (f s0 x : ℝ) < (f s0 x1 : ℝ) / 2},
       isOpen_lt continuous_const hg, isOpen_lt hg continuous_const, ?_, ?_, ?_⟩
     · show (f s0 x1 : ℝ) / 2 < (f s0 x1 : ℝ)

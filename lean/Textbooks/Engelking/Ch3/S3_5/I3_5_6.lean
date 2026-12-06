@@ -28,7 +28,7 @@ theorem image_compl_inter_image_eq_empty_of_dense_of_isHomeomorphism_restrict
   -- A point of `A` in `U` is never in `V`.
   have hdisj : ∀ a ∈ A, a ∈ U → a ∉ V := fun a _ haU haV => Set.disjoint_left.mp hUV haU haV
   -- The open set `A ∩ V` of `A` is carried by the homeomorphism to an open set of `f '' A`.
-  have hOopen : IsOpen (Subtype.val ⁻¹' V : Set A) := hV.preimage continuous_subtype_val
+  have hOopen : IsOpen (Subtype.val ⁻¹' V : Set A) := hV.preimage continuous_subtypeVal
   obtain ⟨o, ho, hoO⟩ := isOpen_induced_iff.mp (hH.isOpenMap _ hOopen)
   -- Points of `A ∩ V` have their images in `o`.
   have hin : ∀ a (ha : a ∈ A), a ∈ V → f a ∈ o := by

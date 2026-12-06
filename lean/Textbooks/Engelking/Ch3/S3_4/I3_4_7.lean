@@ -13,7 +13,7 @@ private lemma shrink_of_isCompact {E ι : Type u} [TopologicalSpace E] [T2Space 
   classical
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let w : t → Set K := fun i => Subtype.val ⁻¹' u i
-  have hw : ∀ i, IsOpen (w i) := fun i => continuous_subtype_val.isOpen_preimage _ (hu i)
+  have hw : ∀ i, IsOpen (w i) := fun i => continuous_subtypeVal.isOpen_preimage _ (hu i)
   have hcov' : (univ : Set K) ⊆ ⋃ i, w i := by
     rintro x -
     obtain ⟨i, hi, hx⟩ := mem_iUnion₂.1 (hcov x.2)
@@ -24,7 +24,7 @@ private lemma shrink_of_isCompact {E ι : Type u} [TopologicalSpace E] [T2Space 
   · intro i
     by_cases h : i ∈ t
     · simp only [h, ↓reduceDIte]
-      exact ((hvclosed _).isCompact).image continuous_subtype_val
+      exact ((hvclosed _).isCompact).image continuous_subtypeVal
     · simp only [h, ↓reduceDIte]
       exact isCompact_empty
   · intro i

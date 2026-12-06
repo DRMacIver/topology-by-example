@@ -91,7 +91,7 @@ theorem exists_isOpenCover_locallyFinite_refinement_of_subordinated_partitionOfU
   obtain ⟨⟨hc, hsum⟩, href⟩ := hf
   -- Work with the real-valued functions `f s x`.
   let a : S → X → ℝ := fun s x => (f s x : ℝ)
-  have hac : ∀ s, Continuous (a s) := fun s => (hc s).subtype_val
+  have hac : ∀ s, Continuous (a s) := fun s => (hc s).subtypeVal
   have ha0 : ∀ s x, 0 ≤ a s x := fun s x => (f s x).2.1
   have ha1 : ∀ s x, a s x ≤ 1 := fun s x => (f s x).2.2
   have hasum : ∀ x, HasSum (fun s => a s x) 1 := hsum

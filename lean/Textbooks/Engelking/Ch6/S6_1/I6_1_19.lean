@@ -37,7 +37,7 @@ private theorem isPreconnected_iInter_of_compact_t2 {Y : Type u} [TopologicalSpa
     by_contra hne
     have hne' : ∀ n, D n ∩ (U' ∪ V')ᶜ ≠ ∅ := fun n h => hne ⟨n, h⟩
     obtain ⟨z, hz⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
-      (fun i => D i ∩ (U' ∪ V')ᶜ) hKdec (fun i => Set.nonempty_iff_ne_empty.2 (hne' i))
+      (fun i => D i ∩ (U' ∪ V')ᶜ) hKdec (fun i => Set.ne_empty_iff_nonempty.1 (hne' i))
       (hKc 0) hKcl
     rw [mem_iInter] at hz
     have hzA : z ∈ ⋂ i, D i := mem_iInter.2 fun i => (hz i).1
@@ -108,7 +108,7 @@ theorem isContinuum_iInter_of_antitone_isContinuum {X : Type u} [TopologicalSpac
       exact ⟨⟨x, mem_iInter.1 hx 0⟩, mem_iInter.2 fun i => mem_iInter.1 hx i, rfl⟩
   have hXc : IsCompact (⋂ i, C i) := by
     rw [← hSimg]
-    exact hSc.isCompact.image continuous_subtype_val
+    exact hSc.isCompact.image continuous_subtypeVal
   have hXconn : IsPreconnected (⋂ i, C i) := by
     rw [← hSimg]
     exact Topology.IsInducing.subtypeVal.isPreconnected_image.2 hY

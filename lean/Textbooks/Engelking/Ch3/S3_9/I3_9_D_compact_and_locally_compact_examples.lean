@@ -141,7 +141,7 @@ theorem not_isLocallyCompactSpace_irrationals :
   obtain ⟨U, ⟨hUo, hxU⟩, hUc⟩ := h ⟨√2, irrational_sqrt_two⟩
   -- The image of the compact set `closure U` in `ℝ` is compact, hence closed.
   have hcpt : IsCompact (Subtype.val '' closure U) :=
-    (isCompact_iff_compactSpace.2 hUc.2).image continuous_subtype_val
+    (isCompact_iff_compactSpace.2 hUc.2).image continuous_subtypeVal
   have hclosed : IsClosed (Subtype.val '' closure U) := hcpt.isClosed
   -- `U` is the preimage of an open set `V` of `ℝ`.
   obtain ⟨V, hV, hUV⟩ := isOpen_induced_iff.mp hUo

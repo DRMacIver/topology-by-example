@@ -14,7 +14,7 @@ theorem forall_isNbhd_inter_ne_empty_of_mem_closure {x : X} {A : Set X} (hx : x 
     ∀ U, IsNbhd x U → U ∩ A ≠ ∅ := by
   -- Unfold closure membership into the neighbourhood language, then take non-emptiness.
   intro U hU
-  exact Set.nonempty_iff_ne_empty.1 (mem_closure_iff_forall_isNbhd.1 hx U hU)
+  exact Set.ne_empty_iff_nonempty.2 (mem_closure_iff_forall_isNbhd.1 hx U hU)
 
 /-- Engelking 1.1.1. If a point has the property that each of its neighbourhoods meets the set,
 then some base at the point consists of sets that each meet the set. -/
@@ -33,7 +33,7 @@ theorem mem_closure_of_exists_isBaseAt_inter_ne_empty {x : X} {A : Set X}
   obtain ⟨B, hB, hmeet⟩ := h
   refine mem_closure_iff_forall_isNbhd.2 fun U hU => ?_
   obtain ⟨V, hVB, -, hVU⟩ := hB.2 U hU
-  obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.2 (hmeet V hVB)
+  obtain ⟨y, hy⟩ := Set.ne_empty_iff_nonempty.1 (hmeet V hVB)
   exact ⟨y, hVU hy.1, hy.2⟩
 
 end Engelking

@@ -75,7 +75,7 @@ private theorem isAlmostPerfectMapping_of_cover_pieces {X Y : Type*} [Topologica
         obtain ⟨i, a, ha, rfl⟩ := mem_iUnion.1 hy
         exact ⟨a.1, ha, hf i a⟩
     rw [himg]
-    exact isClosed_iUnion_of_finite fun i => (hfi i).1.2 _ (hC.preimage continuous_subtype_val)
+    exact isClosed_iUnion_of_finite fun i => (hfi i).1.2 _ (hC.preimage continuous_subtypeVal)
   · intro y
     have hset : f ⁻¹' {y} = ⋃ i, Subtype.val '' (fi i ⁻¹' {y}) := by
       ext x
@@ -91,7 +91,7 @@ private theorem isAlmostPerfectMapping_of_cover_pieces {X Y : Type*} [Topologica
         rw [hf i p]
         exact hp
     rw [hset]
-    exact isCompact_iUnion fun i => ((hfi i).2 y).image continuous_subtype_val
+    exact isCompact_iUnion fun i => ((hfi i).2 y).image continuous_subtypeVal
 
 /-- Engelking 3.7.D.almost-perfect-validity. Almost perfect mappings are closed with quasi-compact
 fibres. Under the replacements "perfect" to "almost perfect", "compact" to "quasi-compact" and
@@ -129,7 +129,7 @@ theorem isAlmostPerfectMapping_of_comp_of_t2 {X Y Z : Type u} [TopologicalSpace 
   refine ⟨isAlmostPerfectMapping_iff_isProperMap.2 hfp, ?_⟩
   have hr : Continuous (Set.rangeFactorization f) := hf.subtype_mk _
   exact isAlmostPerfectMapping_iff_isProperMap.2
-    (isProperMap_of_comp_of_surj hr (hg.comp continuous_subtype_val) hgf'
+    (isProperMap_of_comp_of_surj hr (hg.comp continuous_subtypeVal) hgf'
       Set.rangeFactorization_surjective)
 
 /-- Engelking 3.7.D.almost-perfect-validity (the essentiality remark for 3.7.5). Without the

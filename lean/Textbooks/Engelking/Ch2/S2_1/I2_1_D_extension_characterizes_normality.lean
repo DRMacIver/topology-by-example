@@ -33,7 +33,7 @@ theorem isNormalSpace_iff_extension_of_t1Space {X : Type u} [TopologicalSpace X]
       (continuousOn_iff_continuous_domRestrict.1 hcont)
     have hval : ∀ x (hx : x ∈ A ∪ B), F x = φ x := fun x hx => congrFun hFdom ⟨x, hx⟩
     have hFv : Continuous fun x => ((F x : unitInterval) : ℝ) :=
-      continuous_subtype_val.comp hF
+      continuous_subtypeVal.comp hF
     refine ⟨{x | ((F x : unitInterval) : ℝ) < 1 / 2}, {x | (1 / 2 : ℝ) < ((F x : unitInterval) : ℝ)},
       isOpen_lt hFv continuous_const, isOpen_lt continuous_const hFv, ?_, ?_, ?_⟩
     · intro a ha

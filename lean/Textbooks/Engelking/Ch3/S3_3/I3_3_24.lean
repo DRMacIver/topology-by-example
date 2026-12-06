@@ -43,7 +43,7 @@ private lemma Y_isOpen_singleton {y : Example1620Y} (h0 : y.1.1 ≠ 0) :
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     exact ⟨fun h => Subtype.ext h, fun h => by rw [h]⟩
   rw [← hpre]
-  exact hU.preimage continuous_subtype_val
+  exact hU.preimage continuous_subtypeVal
 
 private lemma Y_eq_of_zero {y y' : Example1620Y} (h : y.1.1 = 0) (h' : y'.1.1 = 0) : y = y' :=
   Subtype.ext (Subtype.ext (h.trans h'.symm))
@@ -107,7 +107,7 @@ private lemma blk_closed {n : ℕ} (hn : 0 < n) : IsClosed (blk n) := by
     have hyV : y.1 ∈ V19 {n} (fun _ => (∅ : Set ℝ)) :=
       V19_zero_mem h0 hI hP
     refine ⟨Subtype.val ⁻¹' V19 {n} (fun _ => (∅ : Set ℝ)),
-      fun w hw hwB => ?_, (isOpen_of_mem hmem).preimage continuous_subtype_val, hyV⟩
+      fun w hw hwB => ?_, (isOpen_of_mem hmem).preimage continuous_subtypeVal, hyV⟩
     have hw' : w.1 ∈ V19 {n} (fun _ => (∅ : Set ℝ)) := hw
     exact V19_not_col hw' (Set.mem_singleton n) (Y_block_col hn (mem_blk.1 hwB))
   · exact ⟨{y}, Set.singleton_subset_iff.2 hy, Y_isOpen_singleton h0, rfl⟩
@@ -232,7 +232,7 @@ private lemma zero_nbhd (x : ℕ → Example1620Y)
   refine ⟨Subtype.val ⁻¹' V19 ∅ P, ?_, ?_, ?_⟩
   · have hmem : V19 ∅ P ∈ example1619Nbhd ex1620Z0 :=
       nbhd_mem_V19 rfl ∅ Set.finite_empty (fun i hi => by simp at hi) P hP
-    exact (isOpen_of_mem hmem).preimage continuous_subtype_val
+    exact (isOpen_of_mem hmem).preimage continuous_subtypeVal
   · intro y hy
     show y.1 ∈ V19 ∅ P
     exact V19_zero_mem hy (fun i hi => by simp at hi) hP
@@ -325,7 +325,7 @@ private lemma isClosed_of_isKSpace {X : Type} [TopologicalSpace X] (hX : IsKSpac
     Engelking.isCompactSpace_iff.2 ⟨inferInstance, isCompact_iff_compactSpace.1 hfK⟩
   have hAf := hA (f '' K) hfKs
   have hg : Continuous (fun k : K => (⟨f k.1, Set.mem_image_of_mem f k.2⟩ : ↥(f '' K))) :=
-    Continuous.subtype_mk (hf.comp continuous_subtype_val) _
+    Continuous.subtype_mk (hf.comp continuous_subtypeVal) _
   exact hAf.preimage hg
 
 /-! ## The closed set `Y \ {0}` -/
@@ -461,13 +461,13 @@ theorem isClosed_and_homeomorph_range_of_injective_tendsto_zero :
           rw [Set.mem_singleton_iff.1 hs]
           exact hz r.1 h0
       rw [← hpre]
-      exact hO.preimage continuous_subtype_val
+      exact hO.preimage continuous_subtypeVal
     · have hpre : (Subtype.val ⁻¹' ({r.1} : Set Example1620Y) : Set (Set.range x)) = {r} := by
         ext s
         simp only [Set.mem_preimage, Set.mem_singleton_iff]
         exact ⟨fun h => Subtype.ext h, fun h => by rw [h]⟩
       rw [← hpre]
-      exact (Y_isOpen_singleton h0).preimage continuous_subtype_val
+      exact (Y_isOpen_singleton h0).preimage continuous_subtypeVal
   have hdisc : DiscreteTopology ↥(Set.range x) := discreteTopology_iff_isOpen_singleton.2 hsing
   let f : DAleph0 → ↥(Set.range x) := fun n => ⟨x n, n, rfl⟩
   have hbij : Function.Bijective f := by

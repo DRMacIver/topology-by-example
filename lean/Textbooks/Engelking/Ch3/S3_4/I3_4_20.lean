@@ -103,12 +103,12 @@ private theorem exists_compact_nhd_inside_20 {X : Type u} [TopologicalSpace X] {
   obtain ⟨_, _⟩ := hK
   let x' : closure U := ⟨x, subset_closure hxU⟩
   have hSopen : IsOpen (Subtype.val ⁻¹' (U ∩ O) : Set (closure U)) :=
-    continuous_subtype_val.isOpen_preimage _ (hU.inter hO)
+    continuous_subtypeVal.isOpen_preimage _ (hU.inter hO)
   have hx'S : x' ∈ (Subtype.val ⁻¹' (U ∩ O) : Set (closure U)) := ⟨hxU, hxO⟩
   obtain ⟨s, hsnhd, hsS, hsc⟩ := local_compact_nhds (hSopen.mem_nhds hx'S)
   obtain ⟨V, hVs, hVo, hx'V⟩ := mem_nhds_iff.1 hsnhd
   obtain ⟨G, hG, rfl⟩ := isOpen_induced_iff.1 hVo
-  refine ⟨Subtype.val '' s, hsc.image continuous_subtype_val, ?_, ?_⟩
+  refine ⟨Subtype.val '' s, hsc.image continuous_subtypeVal, ?_, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩
     exact (hsS hp).2
   · rw [mem_interior]
@@ -161,10 +161,10 @@ private theorem evenlyContinuous_image_of_isCompact_20 (X : Type u) (Y : Type v)
   obtain ⟨hgc, hgQ⟩ := isQuotientMapping_iff.1 hgq
   have : CompactSpace ↥F := isCompact_iff_compactSpace.1 hc
   have hG : Continuous (fun f : ↥F => ((f : C(X, Y)).comp ⟨g, hgc⟩ : C(Z, Y))) :=
-    (ContinuousMap.continuous_precomp (⟨g, hgc⟩ : C(Z, X))).comp continuous_subtype_val
+    (ContinuousMap.continuous_precomp (⟨g, hgc⟩ : C(Z, X))).comp continuous_subtypeVal
   have hJ := continuous_uncurry_of_isLocallyCompactSpace_20 hZlc _ hG
   let eF : X → C(↥F, Y) := fun x =>
-    ⟨fun f => (f : C(X, Y)) x, (continuous_eval_const x).comp continuous_subtype_val⟩
+    ⟨fun f => (f : C(X, Y)) x, (continuous_eval_const x).comp continuous_subtypeVal⟩
   have hF' : Continuous eF := by
     refine hgQ.continuous_iff.2 ?_
     show Continuous (fun z => eF (g z))
@@ -174,7 +174,7 @@ private theorem evenlyContinuous_image_of_isCompact_20 (X : Type u) (Y : Type v)
   obtain ⟨hVo, hyV⟩ := hV
   obtain ⟨t, htn, htc, htV⟩ := exists_mem_nhds_isClosed_subset (hVo.mem_nhds hyV)
   have hSc : IsCompact {f : ↥F | (f : C(X, Y)) x0 ∈ t} :=
-    (htc.preimage ((continuous_eval_const x0).comp continuous_subtype_val)).isCompact
+    (htc.preimage ((continuous_eval_const x0).comp continuous_subtypeVal)).isCompact
   have hMo : IsOpen {h : C(↥F, Y) | Set.MapsTo h {f : ↥F | (f : C(X, Y)) x0 ∈ t} V} :=
     ContinuousMap.isOpen_setOfPred_mapsTo hSc hVo
   refine ⟨eF ⁻¹' {h : C(↥F, Y) | Set.MapsTo h {f : ↥F | (f : C(X, Y)) x0 ∈ t} V},

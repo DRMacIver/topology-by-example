@@ -34,7 +34,7 @@ private lemma exists_open_compactClosure_sub {X : Type u} [TopologicalSpace X]
   have := hcs
   have hKc : IsCompact (closure U) := isCompact_iff_compactSpace.2 hcs
   let x' : closure U := ⟨x, subset_closure hxU⟩
-  have hO' : IsOpen (Subtype.val ⁻¹' O : Set (closure U)) := hO.preimage continuous_subtype_val
+  have hO' : IsOpen (Subtype.val ⁻¹' O : Set (closure U)) := hO.preimage continuous_subtypeVal
   have hsub : ({x'} : Set (closure U)) ⊆ Subtype.val ⁻¹' O := by
     rw [Set.singleton_subset_iff]
     exact hx
