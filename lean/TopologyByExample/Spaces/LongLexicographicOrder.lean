@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LongRay
+import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderSeqCompact
 
 /-!

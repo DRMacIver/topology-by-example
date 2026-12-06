@@ -1096,16 +1096,44 @@ def main(argv: list[str] | None = None) -> int:
         return _main(ap, args, c)
 
 
+def _overlay_content(src: Path, dst: Path, written_rels: set[Path], copy_conditions: bool) -> None:
+    """Build a symlink overlay of ``src`` at ``dst``, materialising only directories touched by
+    staged records (and copying ``conditions.yaml`` when staged conditions append to it)."""
+    dst.mkdir(parents=True, exist_ok=True)
+    # Relative directory prefixes that will receive new staged files.
+    materialised_dirs: set[Path] = set()
+    for rel in written_rels:
+        parent = rel.parent
+        while parent != Path("."):
+            materialised_dirs.add(parent)
+            parent = parent.parent
+
+    def populate(src_dir: Path, dst_dir: Path, rel_dir: Path) -> None:
+        for entry in src_dir.iterdir():
+            rel = entry.name if rel_dir == Path(".") else rel_dir / entry.name
+            rel_p = Path(rel)
+            target = dst_dir / entry.name
+            if rel_p == Path("conditions.yaml") and copy_conditions and entry.is_file():
+                shutil.copyfile(entry, target)
+            elif entry.is_dir() and rel_p in materialised_dirs:
+                target.mkdir(parents=True, exist_ok=True)
+                populate(entry, target, rel_p)
+            else:
+                target.symlink_to(entry.resolve())
+
+    populate(src, dst, Path("."))
+
+
 def _load_with_staged_theory(content: Path, staging: Path, tmp: Path) -> Content:
     """The content with the staged general theory (``staging/theory/*/``) added, as the staging check
-    sees it: a copy in ``tmp`` when there is any, else the content itself."""
+    sees it: a symlink overlay in ``tmp`` when there is any, else the content itself."""
     from .staging import add_staged_theory, staged_theory
 
     theory = staged_theory(staging, content)
     if not (theory.records or theory.conditions):
         return load_content(content)
     root = tmp / "content"
-    shutil.copytree(content, root)
+    _overlay_content(content, root, {Path(rel) for rel in theory.records}, bool(theory.conditions))
     add_staged_theory(root, theory)
     print(f"note: staged theory from staging/theory/ ({', '.join(theory.parcels)}) loaded on top of the content",
           file=sys.stderr)

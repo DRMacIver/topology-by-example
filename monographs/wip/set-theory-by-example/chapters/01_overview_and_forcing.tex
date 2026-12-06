@@ -1,0 +1,164 @@
+\chapter{Overview and the \texorpdfstring{$M[G]$}{M[G]} Forcing Engine}
+\label{ch:overview}
+
+\section{From Spaces to Models of \texorpdfstring{$\ZFC$}{ZFC}}
+\label{sec:dictionary}
+
+In \emph{Topology by Example}, a classification study starts with a curated
+list of binary topological properties and asks two complementary questions for
+every truth-value assignment: does a topological space realise it, or does a
+general theorem rule it out? \emph{Set Theory by Example} applies the exact
+same blueprint one conceptual layer deeper, replacing topological spaces by
+models of Zermelo--Fraenkel set theory with the Axiom of Choice ($\ZFC$) and
+topological properties by independent set-theoretic axioms.
+
+\begin{table}[htbp]
+\centering
+\caption{The structural parallel between \emph{Topology by Example} and \emph{Set Theory by Example}.}
+\label{tab:dictionary}
+\begin{tabular}{@{}p{6.2cm}p{7.6cm}@{}}
+\toprule
+\textbf{\emph{Topology by Example}} & \textbf{\emph{Set Theory by Example}} \\
+\midrule
+Topological space $X$ & Countable transitive model of $\ZFC$ ($M : \CTM$) \\
+Topological property (e.g.\ metrizable, Lindel\"of) & Set-theoretic axiom (e.g.\ $\CH$, $\Diam$, $\mathfrak{t} = \aleph_1$) \\
+General theorem ($\forall X,\; P(X) \Rightarrow Q(X)$) & $\ZFC$ implication ($\forall M \models \ZFC,\; P^M \Rightarrow Q^M$) \\
+Counterexample space (e.g.\ Sorgenfrey plane) & Inner model or forcing extension ($L$, $M[G]$, iterated forcing) \\
+Separating two properties & Syntactic independence ($\ZFC \nvdash \varphi$ and $\ZFC \nvdash \neg\varphi$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This parallel is more than an analogy: the two subjects feed directly into one
+another. Every conditional topological construction in our compact Hausdorff
+and separation studies---a Souslin continuum, a $\Diam$-built scattered
+compactum, a Good Dowker manifold from $\clubstar$, a Franklin--Rajagopalan
+space from $\mathfrak{t} = \aleph_1$---lives inside any model of $\ZFC$
+satisfying its set-theoretic hypothesis. Conversely, proving that two axioms
+can hold \emph{simultaneously} in a single model of $\ZFC$ certifies that
+topological constructions depending on one axiom and exclusion theorems
+depending on the other genuinely coexist in the same mathematical universe.
+
+\section{Countable Transitive Models and Generic Extensions}
+\label{sec:ctm-forcing}
+
+To prove that a statement $\varphi$ is consistent with $\ZFC$, one exhibits a
+model $M$ satisfying every axiom of $\ZFC$ together with $\varphi$. Following
+Cohen~\cite{cohen-1963}, Kunen~\cite{kunen-1980-independence-proofs}, and
+Halbeisen~\cite{halbeisen-2025-combinatorial-set-theory}, our Lean~4 library
+implements \emph{classic countable transitive model ($M[G]$) forcing} rather
+than Boolean-valued models ($V^{\mathbb{B}}$). Although $M[G]$ forcing carries
+a slightly higher upfront cost to build the truth lemma and check $\ZFC$ in
+$M[G]$, it pays back handsomely on iterated forcing, intermediate models
+$M \subseteq M[G_\alpha] \subseteq M[G]$, and inner models such as G\"odel's
+$L$.
+
+Here is how the six-layer architecture works from the ground up:
+
+\begin{enumerate}
+  \item \textbf{Transitive models as subsets of \texttt{ZFSet}.}
+    Rather than carrying an abstract type $M$ with a custom membership relation
+    $\in_M$, a transitive model in our library is simply a transitive subclass
+    $M \subseteq \mathtt{ZFSet}.\{u\}$ satisfying all axioms of first-order
+    $\ZFC$ (encoded by the typeclass \texttt{TransitiveModel M}). Every set in
+    $M$, in $L^M$, in $M[G]$, and in intermediate extensions $M[G_\alpha]$
+    shares the exact same Lean type \texttt{ZFSet}, with ordinary set
+    membership $\in$ and zero coercion boilerplate. Extensionality and
+    Foundation are inherited automatically; transitive submodels are ordinary
+    set inclusions $M \subseteq N$; and $\Delta_0$ operations (empty set,
+    ordered pairs, union, $\omega$) are literally identical across models.
+
+  \item \textbf{Existence of a starting $\CTM$.}
+    In standard set theory, G\"odel's Second Incompleteness Theorem prevents
+    $\ZFC$ from proving the existence of a model of all of $\ZFC$, so textbooks
+    restrict to arbitrary finite fragments of $\ZFC$ via the Reflection
+    Theorem~\cite{kunen-1980-independence-proofs}. In Lean's type theory,
+    Mathlib's universe-polymorphic \texttt{ZFSet.\{u\}} lives in
+    \texttt{Type (u + 1)} and is already a genuine set-sized model of full
+    $\ZFC$. Applying Mathlib's Downward L\"owenheim--Skolem theorem produces a
+    countable elementary submodel $N \prec \mathtt{ZFSet}.\{u\}$, and the
+    Mostowski Collapse Theorem~\cite{mostowski-1949} collapses $N$ to a
+    concrete countable transitive model $M : \CTM$ satisfying all of $\ZFC$
+    (\texttt{exists\_ctm}). Crucially, every forcing theorem in our library is
+    stated \emph{parametrically} over an arbitrary $M : \CTM$, making no use of
+    how $M$ was obtained.
+
+  \item \textbf{Internal syntax and automated absoluteness.}
+    First-order formulas in the language $\{\in, =\}$ are represented by a
+    slim inductive type \texttt{ZFFormula} with de~Bruijn indices and Tarski
+    satisfaction \texttt{Realize M phi env}. A compositional $\Delta_0$ /
+    $\Sigma_1$ / $\Delta_1$ layer (\texttt{PureDelta0}, \texttt{Definable1})
+    automates both upward/downward absoluteness between transitive models and
+    Separation/Replacement instances inside any \texttt{TransitiveModel M}.
+
+  \item \textbf{Forcing posets, generic filters, and $M[G]$.}
+    A \emph{forcing poset} in $M$ is a triple $\mathbb{P} = (P, \le, \mathbf{1})
+    \in M$ where $\le$ is a preorder on $P$ with largest element $\mathbf{1}$
+    (our convention is the standard set-theoretic one: $q \le p$ means $q$ is
+    \emph{stronger}, i.e.\ carries more information than $p$). A subset
+    $D \subseteq P$ is \emph{dense} if every $p \in P$ has an extension
+    $q \le p$ in $D$. A filter $G \subseteq P$ is \emph{$M$-generic} if $G$
+    meets every dense set $D \in M$. Because $M$ is countable, the
+    Rasiowa--Sikorski Lemma~\cite{rasiowa-sikorski-1950} guarantees that for
+    every $p \in P$ there exists an $M$-generic filter $G \ni p$
+    (\texttt{exists\_generic}).
+
+    Elements of the extension $M[G]$ are built from \emph{$\mathbb{P}$-names}:
+    sets $\tau \in M$ of pairs $(\sigma, p)$ where $\sigma$ is a
+    $\mathbb{P}$-name and $p \in P$. Given $G$, the \emph{valuation} is defined
+    by $\in$-recursion:
+    \[
+      \tau^G \;=\; \{\sigma^G : \exists p \in G,\; (\sigma, p) \in \tau\},
+      \qquad
+      M[G] \;=\; \{\tau^G : \tau \in M^{\mathbb{P}}\}.
+    \]
+    Every $x \in M$ has a canonical \emph{check name} $\check{x} \in M$ with
+    $\check{x}^G = x$, and the generic filter itself is named by
+    $\dot{G} = \{(\check{p}, p) : p \in P\}$ with $\dot{G}^G = G$. Thus
+    $M \subseteq M[G]$ and $G \in M[G]$.
+
+  \item \textbf{Kunen's weak forcing relation, the Truth Lemma, and $\ZFC$ in $M[G]$.}
+    Following Kunen~\cite{kunen-1980-independence-proofs}, we define atomic
+    weak forcing $p \forces^* \sigma = \tau$ and $p \forces^* \sigma \in \tau$
+    by well-founded recursion inside $M$, and lift it syntactically to every
+    $\varphi \in \mathtt{ZFFormula}$. We then establish the two pillars of
+    forcing:
+    \begin{itemize}
+      \item \textbf{Definability Lemma:} for each formula $\varphi$, the
+        relation $p \forces^* \varphi(\vec{\tau})$ is first-order definable
+        inside $M$.
+      \item \textbf{Truth Lemma (\texttt{truth\_lemma}):} for every $M$-generic
+        $G$ and $\mathbb{P}$-names $\vec{\tau}$,
+        \[
+          M[G] \models \varphi(\vec{\tau}^G)
+          \iff
+          \exists p \in G,\; p \forces^* \varphi(\vec{\tau}).
+        \]
+    \end{itemize}
+    From these two lemmas (plus \emph{nice names} for Powerset and the Axiom of
+    Choice), $M[G]$ is verified to be a new countable transitive model of full
+    $\ZFC$ (\texttt{CTM.extend}).
+
+  \item \textbf{Syntactic deduction and Soundness.}
+    On top of the semantic engine sits a lightweight Hilbert-style first-order
+    proof system \texttt{Provable T phi} for the language $\{\in, =\}$,
+    together with the formal first-order theory \texttt{zfcTheory} and the
+    \textbf{Soundness Theorem} (\texttt{Provable.satisfies\_of\_sentences}):
+    if $\ZFC \vdash \varphi$, then every countable transitive model $M$
+    satisfies $\varphi$. Consequently, exhibiting a single $\CTM$ where
+    $\varphi$ fails yields a formal proof of $\ZFC \nvdash \varphi$, and
+    exhibiting one where $\varphi$ holds yields $\ZFC \nvdash \neg\varphi$---no
+    completeness theorem needed.
+\end{enumerate}
+
+\begin{remark}[Reading the metamathematical guarantee honestly]
+Because Lean's \texttt{ZFSet.\{0\}} lives in \texttt{Type 1}, Lean's ambient
+type theory already proves the consistency of $\ZFC$ (which $\ZFC$ itself
+cannot prove by G\"odel's Second Incompleteness Theorem). Within Lean, our
+unconditional theorems $\neg\mathtt{Provable}\;\mathtt{zfcTheory}\;\varphi$
+therefore rely strictly on Lean's standard logical kernel (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}) and its universe hierarchy.
+Moreover, because every forcing construction is proved parametrically over an
+\emph{arbitrary} $M : \CTM$, the relative consistency proofs themselves are
+entirely agnostic to how the starting model was obtained.
+\end{remark}

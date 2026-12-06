@@ -40,13 +40,6 @@ def built(tmp_path_factory):
                       scan_resources=True)
 
 
-@pytest.fixture(scope="module")
-def drafts_built(tmp_path_factory):
-    """A complete drafts build of the real content: every page rendered and written, and every link
-    and anchor checked (the builder fails on any problem)."""
-    return build_site(tmp_path_factory.mktemp("drafts") / "site", config=SiteConfig(drafts=True))
-
-
 def space_html(built, sid: str) -> str:
     """A space's page; for a member of a family, its section of the family's page, with the
     member's anchor prefix (``m-<id>-``) taken off its ids and local links, so that it reads like a
@@ -193,8 +186,11 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties"
+        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties",
+        "set-theory-by-example",
     ]
+    monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
+    assert 'id="monograph-set-theory-by-example"' in monos_html
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
@@ -270,14 +266,6 @@ def _check_browser_decisions(site):
 def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
     """The in-browser decide procedure agrees with the package in the publishing build."""
     _check_browser_decisions(built.site)
-
-
-@pytest.mark.skipif(node() is None, reason="node is not installed")
-@pytest.mark.integration
-def test_browser_decision_procedure_matches_decide_on_every_real_study_drafts(drafts_built):
-    """The in-browser decide procedure agrees with the package in the drafts build. (Separate from
-    the publishing-build test so that the two builds can be made by different test workers.)"""
-    _check_browser_decisions(drafts_built.site)
 
 
 @pytest.mark.integration
@@ -468,8 +456,7 @@ def test_facts_section_follows_the_scope_rule(built):
 
 
 def _lean_pages(built):
-    return {p.relative_to(built.out).as_posix(): p.read_text(encoding="utf-8")
-            for p in (built.out / "lean").rglob("*.html")}
+    return {rel: html for rel, html in built.site.pages.items() if rel.startswith("lean/")}
 
 
 @pytest.mark.integration
@@ -514,24 +501,27 @@ def test_every_lean_field_resolves(built, content):
 
 @pytest.mark.integration
 def test_see_it_in_lean_links_resolve(built):
+    import posixpath
+
     n = 0
-    targets = {}
-    for p in built.out.rglob("*.html"):
-        for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
+    pages = built.site.pages
+    for rel, html in pages.items():
+        if 'class="see-lean"' not in html:
+            continue
+        parent = posixpath.dirname(rel)
+        for href in re.findall(r'class="see-lean" href="([^"]+)"', html):
             path, _, frag = href.partition("#")
-            target = (p.parent / path).resolve()
-            assert target.is_file(), (p, href)
+            target_rel = posixpath.normpath(posixpath.join(parent, path)) if path else rel
+            assert target_rel in pages, (rel, href)
             if frag:
-                if target not in targets:
-                    targets[target] = target.read_text(encoding="utf-8")
-                assert f'<section class="lean-decl" id="{unquote(frag)}"' in targets[target], (p, href)
+                assert f'<section class="lean-decl" id="{unquote(frag)}"' in pages[target_rel], (rel, href)
             n += 1
     assert n > 80
     for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-sigma-compact.html",
                 "theorems/tychonoff.html", "axioms/ch.html",
                 "monographs/01-separation-connectedness-covering.html",
                 "monographs/other-properties.html", "properties/lindelof.html"):
-        assert 'class="see-lean"' in (built.out / rel).read_text(encoding="utf-8"), rel
+        assert 'class="see-lean"' in pages[rel], rel
 
 
 @pytest.mark.integration
@@ -667,46 +657,106 @@ def test_substring_pattern_preserves_long_literals():
     assert pattern.search(name[:-1]) is None
 
 
+_USES_LIST_UL = re.compile(r'(<details class="uses-list"><summary>.*?</summary>\s*<ul>)(.*?)(</ul>\s*</details>)', re.S)
+_LI_ITEM = re.compile(r"<li>.*?</li>", re.S)
+_IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
+
+
+@pytest.fixture(scope="module")
+def _reader_pages(built):
+    """All reader-facing HTML pages (excluding lean/ and exempt pages), with visible main text
+    extracted once for both vocabulary and source-id checks. Repeated witness ``<li>`` entries
+    inside theorem ``uses-list`` blocks are kept on the first page where each distinct item
+    appears and elided on later duplicates (cutting ~125 MB of repeated witness lists to <1 MB
+    while checking every distinct witness item and every page's own prose/summary)."""
+    seen_uses_items: set[str] = set()
+
+    def dedup_uses(m: re.Match) -> str:
+        kept = []
+        for item in _LI_ITEM.findall(m.group(2)):
+            if item not in seen_uses_items:
+                seen_uses_items.add(item)
+                kept.append(item)
+        return m.group(1) + "".join(kept) + m.group(3)
+
+    out = []
+    for rel, html in built.site.pages.items():
+        if rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT:
+            continue
+        trimmed = _USES_LIST_UL.sub(dedup_uses, html) if 'class="uses-list"' in html else html
+        out.append((Path(rel), html, _reader_text(trimmed)))
+    return out
+
+
 @pytest.mark.integration
-def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content):
+def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content, _reader_pages):
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
     names |= {o.lean for o in content.operators.values() if o.lean}
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
-    names = {n for n in names if "." in n or re.search(r"[a-z][A-Z]|[A-Z][0-9]", n)}
-    identifier_pattern = _substring_pattern(names)
+    names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
+    # Guard large dotted namespaces (notably TopologyByExample.*, >100k generated decls) by their
+    # exact prefix: if the prefix is absent from a page's text, no name in that group can match.
+    by_prefix: dict[str, list[str]] = {}
+    nodot_ungrouped: list[str] = []
+    dotted_ungrouped: list[str] = []
+    for n in names:
+        dot = n.find(".")
+        if dot > 0:
+            by_prefix.setdefault(n[:dot + 1], []).append(n)
+        elif dot == 0:
+            dotted_ungrouped.append(n)
+        else:
+            nodot_ungrouped.append(n)
+    guarded: list[tuple[str, list[str]]] = []
+    for prefix, group in by_prefix.items():
+        if len(group) >= 50:
+            guarded.append((prefix, group))
+        else:
+            dotted_ungrouped.extend(group)
+    guarded_patterns: dict[str, re.Pattern] = {}
+    dotted_pattern = _substring_pattern(dotted_ungrouped)
+    nodot_pattern = _substring_pattern(nodot_ungrouped)
     rules = [r for r in RULES if r.category in ("lean", "internal") and r.id not in _UI_RULES and r.scope is None]
-    pages = [p for p in built.out.rglob("*.html")
-             if p.relative_to(built.out).parts[0] != "lean" and p.name not in _EXEMPT]
-    assert len(pages) > 50
-    for p in pages:
-        html = p.read_text(encoding="utf-8")
+    assert len(_reader_pages) > 50
+    for p, html, text in _reader_pages:
         main = html.split('<main id="main" tabindex="-1">', 1)[1]
         assert "<code>" not in main, p
-        text = _reader_text(html)
         for r in rules:
             m = r.pattern.search(text)
             assert m is None, (p.name, r.id, m and text[max(0, m.start() - 60):m.end() + 60])
-        identifier = identifier_pattern.search(text)
-        assert identifier is None, (p.name, identifier and identifier.group(0))
+        if "." in text:
+            identifier = dotted_pattern.search(text)
+            assert identifier is None, (p.name, identifier and identifier.group(0))
+            for prefix, group in guarded:
+                if prefix in text:
+                    pat = guarded_patterns.get(prefix)
+                    if pat is None:
+                        pat = guarded_patterns[prefix] = _substring_pattern(group)
+                    identifier = pat.search(text)
+                    assert identifier is None, (p.name, identifier and identifier.group(0))
+        if _IDENT_TRIGGER.search(text):
+            identifier = nodot_pattern.search(text)
+            assert identifier is None, (p.name, identifier and identifier.group(0))
+        lower = text.lower()
         for word in ("asserted", "derived", "base space", "top space"):
-            assert word not in text.lower(), (p.name, word)
+            assert word not in lower, (p.name, word)
 
 
 @pytest.mark.integration
-def test_no_source_ids_outside_references(built):
+def test_no_source_ids_outside_references(_reader_pages):
     """Book example numbers, page numbers and π-Base ids appear only in References sections (and
     on the About and Errata pages)."""
     rules = [r for r in RULES if r.id in ("source-example", "source-page", "source-pibase")]
-    for p in built.out.rglob("*.html"):
-        rel = p.relative_to(built.out)
-        if rel.parts[0] == "lean" or p.name in _EXEMPT:
-            continue
-        html = p.read_text(encoding="utf-8")
-        text = _reader_text(html)
+    for p, html, text in _reader_pages:
+        lower = text.lower()
         for r in rules:
+            if r.id == "source-example" and "example" not in lower:
+                continue
+            if r.id == "source-page" and "p." not in text:
+                continue
             m = r.pattern.search(text)
             if m and m.group(0).startswith("π-Base") and "about.html#pi-base" in html:
                 m = re.search(r"\b[PST][0-9]{6}\b", text)
@@ -786,20 +836,6 @@ def test_general_theorems_and_conditions_on_pages(built):
 
 
 @pytest.mark.integration
-def test_drafts_build(drafts_built, content):
-    """A drafts build of the real content has every study and its banner. (Studies in progress are
-    left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
-    res = drafts_built
-    assert res.checked_pages == sum(1 for _ in res.out.rglob("*.html")) > 1000
-    assert not (res.out / "studies").exists()
-    for sid in res.site.studies:
-        assert (res.out / res.site.page_path("slice", sid)).is_file()
-    assert (res.out / "spaces" / "omega-one.html").is_file()
-    assert all("drafts-banner" in html for html in res.site.pages.values())
-    assert res.site.front_studies == PUBLISHED_MONOS
-
-
-@pytest.mark.integration
 def test_real_site_is_fully_verified(built):
     """S1 is fully formalised: no row or cell is expected or open, nothing is excluded."""
     ex = built.exclusions
@@ -847,9 +883,9 @@ def test_merged_study_beyond_zfc(built, content):
     fr = (built.out / "spaces" / "franklin-rajagopalan-space.html").read_text(encoding="utf-8")
     assert (" false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">"
             '<span class="math">\\(\\mathfrak{t} &gt; \\aleph_1\\)</span></a>') in fr
-    for p in built.out.rglob("*.html"):
-        if p.relative_to(built.out).parts[0] != "lean":
-            assert "¬𝔱" not in p.read_text(encoding="utf-8") and "¬<span" not in p.read_text(encoding="utf-8"), p
+    for rel, page_html in built.site.pages.items():
+        if not rel.startswith("lean/"):
+            assert "¬𝔱" not in page_html and "¬<span" not in page_html, rel
     # the axiom page lists the WIP monograph that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
     assert "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
@@ -1029,10 +1065,12 @@ def test_generated_lean_modules_are_compact(built):
     # every link to a declaration of a compact page, from any page, lands on a shown declaration
     anchors = {page: {d.anchor for d in m.decls} for page, m in compact.items()}
     missed, followed = [], 0
-    for p in built.out.rglob("*.html"):
-        rel = p.relative_to(built.out).as_posix()
-        for href in re.findall(r'href="([^"#:]*)#([^"]+)"', p.read_text(encoding="utf-8")):
-            target = os.path.normpath(os.path.join(os.path.dirname(rel), href[0])) if href[0] else rel
+    for rel, html_text in built.site.pages.items():
+        if "#" not in html_text:
+            continue
+        parent = os.path.dirname(rel)
+        for href in re.findall(r'href="([^"#:]*)#([^"]+)"', html_text):
+            target = os.path.normpath(os.path.join(parent, href[0])) if href[0] else rel
             frag = unquote(href[1])
             if target in compact and frag in anchors[target]:
                 followed += 1

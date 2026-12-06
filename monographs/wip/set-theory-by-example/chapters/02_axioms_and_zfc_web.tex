@@ -1,0 +1,349 @@
+\chapter{The Twelve Axioms and the \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
+\label{ch:axioms}
+
+Our study tracks twelve independent set-theoretic axioms drawn from
+\texttt{content/axioms/}. Each axiom is formulated in Lean~4 in two equivalent
+ways: as a semantic predicate on any \texttt{TransitiveModel M} (used when
+proving $\ZFC$ implications and forcing theorems), and as a closed first-order
+sentence $\varphi \in \mathtt{ZFFormula}$ proved equivalent to that predicate
+in every transitive model of $\ZFC$ (used for syntactic independence).
+
+The twelve axioms divide naturally into three families: \emph{cardinal
+arithmetic} (six axioms), \emph{cardinal characteristics of the continuum}
+(three axioms), and \emph{combinatorial principles on $\omega_1$} (three
+axioms).
+
+% ============================================================================
+\section{Group A: Cardinal Arithmetic (Six Axioms)}
+\label{sec:group-cardinal}
+% ============================================================================
+
+Cantor's discovery that $\cont = 2^{\aleph_0} = \card{\pow{\omega}} =
+\card{\R}$ is strictly larger than $\aleph_0$ immediately raised the
+\emph{Continuum Problem}: which aleph is $\cont$, and more generally what
+values can the continuum function $\kappa \mapsto 2^\kappa$ take on infinite
+cardinals? In $\ZFC$, the only general constraints on $\kappa \mapsto 2^\kappa$
+at regular cardinals are monotonicity ($\kappa \le \lambda \Rightarrow
+2^\kappa \le 2^\lambda$), Cantor's theorem ($\kappa < 2^\kappa$), and
+K\"onig's cofinality bound ($\cf(2^\kappa) > \kappa$)~\cite{konig-1905,
+easton-1970,jech-2003-set-theory}.
+
+In general topology, cardinal arithmetic controls the size of bases, dense
+subsets, and continuous-function spaces: for example, Jones's
+lemma~\cite{jones-1958-moore-uniform} shows that under the weak continuum
+hypothesis $2^{\aleph_0} < 2^{\aleph_1}$, no separable normal space can contain
+an uncountable closed discrete subspace (ruling out separable normal non-metrizable
+Moore spaces under $2^{\aleph_0} < 2^{\aleph_1}$, whereas $2^{\aleph_1} = \cont$
+removes that obstruction). Likewise, comparing $\cont$ and $2^{\cont}$ against
+the first singular cardinal $\aleph_\omega = \sup_{n < \omega} \aleph_n$
+governs cardinal bounds in box-product and power-space constructions.
+
+\begin{definition}[The six cardinal-arithmetic axioms]
+\label{def:cardinal-axioms}
+In any transitive model $M$ of $\ZFC$, let $\cont = \card{\pow{\omega}^M}$,
+$\omega_1 = \aleph_1^M$, $\omega_2 = \aleph_2^M$, and $\aleph_\omega =
+\sup_{n < \omega} \aleph_n^M$.
+\begin{enumerate}
+  \item \textbf{Continuum Hypothesis ($\CH$, \texttt{CHIn}):}
+    $\pow{\omega}$ injects into $\omega_1$; equivalently $\cont = \aleph_1$.
+  \item \textbf{Continuum equals $\aleph_2$ ($\cont = \aleph_2$,
+    \texttt{ContinuumEqAleph2In}):}
+    $\omega_2$ injects into $\pow{\omega}$ and $\pow{\omega}$ injects into
+    $\omega_2$.
+  \item \textbf{Continuum exceeds $\aleph_2$ ($\aleph_2 < \cont$,
+    \texttt{ContinuumGtAleph2In}):}
+    $\pow{\omega}$ does not inject into $\omega_2$; equivalently $\aleph_3 \le
+    \cont$.
+  \item \textbf{Continuum is at least $\aleph_\omega$ ($\aleph_\omega \le \cont$,
+    \texttt{ContinuumGeAlephOmegaIn}):}
+    $\aleph_\omega$ injects into $\pow{\omega}$. (By K\"onig's theorem,
+    \cref{thm:konig}, this automatically forces $\aleph_{\omega+1} \le \cont$.)
+  \item \textbf{Power set of the continuum is at least $\aleph_\omega$
+    ($\aleph_\omega \le 2^{\cont}$, \texttt{PowerContinuumGeAlephOmegaIn}):}
+    $\aleph_\omega$ injects into $\pow{\pow{\omega}}$.
+  \item \textbf{Power of $\aleph_1$ equals the continuum ($2^{\aleph_1} = \cont$,
+    \texttt{PowerAleph1EqContinuumIn}):}
+    $\pow{\omega_1}$ injects into $\pow{\omega}$ (the reverse inequality
+    $\cont \le 2^{\aleph_1}$ holds unconditionally in $\ZFC$).
+\end{enumerate}
+\end{definition}
+
+% ============================================================================
+\section{Group B: Cardinal Characteristics of the Continuum (Three Axioms)}
+\label{sec:group-characteristics}
+% ============================================================================
+
+When $\CH$ fails, the interval $[\aleph_1, \cont]$ opens up, and a rich
+spectrum of \emph{cardinal characteristics of the continuum}---measuring the
+least cardinality of a combinatorial family on $\omega$ defeating countable
+diagonalization---can take distinct values~\cite{handbook-set-theoretic-topology,
+blass-2003-combinatorial-cardinal}. In general topology, these invariants
+control sequential compactness of products, Franklin--Rajagopalan spaces,
+$\Psi$-spaces, and $\beta\omega \setminus \omega$.
+
+\begin{definition}[Eventual domination, towers, and the three invariant axioms]
+\label{def:characteristic-axioms}
+In any transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item For $f, g \in \omega^\omega$, write $f \le^* g$ if
+    $\{n \in \omega : f(n) > g(n)\}$ is finite. A family $\mathcal{F} \subseteq
+    \omega^\omega$ is \emph{unbounded} if no $g \in \omega^\omega$ satisfies
+    $f \le^* g$ for all $f \in \mathcal{F}$. The \emph{bounding number}
+    $\mathfrak{b}$ is the least cardinality of an unbounded family.
+    \textbf{Axiom~7 ($\mathfrak{b} = \aleph_1$,
+    \texttt{BoundingNumberEqAleph1In}):} there exists an unbounded family
+    $\mathcal{F} \subseteq \omega^\omega$ with $\card{\mathcal{F}} \le
+    \aleph_1$.
+  \item For infinite sets $A, B \subseteq \omega$, write $A \subseteq^* B$ if
+    $A \setminus B$ is finite, and $A \subsetneq^* B$ if $A \subseteq^* B$ and
+    $B \setminus A$ is infinite. A \emph{tower} of ordinal length $\kappa$ is a
+    sequence $(T_\alpha)_{\alpha < \kappa}$ of infinite subsets of $\omega$
+    such that $T_\beta \subsetneq^* T_\alpha$ whenever $\alpha < \beta < \kappa$
+    and there is no infinite \emph{pseudo-intersection} $S \subseteq \omega$
+    satisfying $S \subseteq^* T_\alpha$ for all $\alpha < \kappa$. The
+    \emph{tower number} $\mathfrak{t}$ is the least ordinal length of a tower.
+    \begin{itemize}
+      \item \textbf{Axiom~8 ($\mathfrak{t} = \aleph_1$,
+        \texttt{TowerNumberEqAleph1In}):} there exists a tower of length
+        $\omega_1$.
+      \item \textbf{Axiom~9 ($\mathfrak{t} = \cont$,
+        \texttt{TowerNumberEqContinuumIn}):} every tower of ordinal length
+        $\kappa$ satisfies $\cont \le \card{\kappa}$ (i.e.\ $\pow{\omega}$
+        injects into $\kappa$).
+    \end{itemize}
+\end{enumerate}
+\end{definition}
+
+In $\ZFC$, one always has $\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le
+\cont$~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}
+(and by the celebrated theorem of Malliaris and
+Shelah~\cite{malliaris-shelah-2015-cofinality}, $\mathfrak{p} = \mathfrak{t}$).
+Under $\CH$, all of these collapse to $\aleph_1 = \cont$.
+
+% ============================================================================
+\section{Group C: Combinatorial Principles on \texorpdfstring{$\omega_1$}{omega1} (Three Axioms)}
+\label{sec:group-combinatorics}
+% ============================================================================
+
+A subset $C \subseteq \omega_1$ is \emph{closed unbounded} (\emph{club}) if it
+is unbounded in $\omega_1$ and contains the supremum of every nonempty bounded
+subset; a subset $S \subseteq \omega_1$ is \emph{stationary} if it meets every
+club. Guessing principles on $\omega_1$ and trees of height $\omega_1$ are the
+workhorses behind Ostaszewski spaces, Fedorchuk compacta, Souslin continua, and
+small Dowker spaces~\cite{jensen-1972-fine-structure,todorcevic-1989-partition,
+good-1996-dowker-manifolds}.
+
+\begin{definition}[The three combinatorial axioms on $\omega_1$]
+\label{def:combinatorial-axioms}
+In any transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item \textbf{Jensen's Diamond ($\Diam$, \texttt{DiamondIn}):}
+    there exists a sequence $(D_\alpha)_{\alpha < \omega_1}$ with
+    $D_\alpha \subseteq \alpha$ for each $\alpha < \omega_1$ such that for
+    every $A \subseteq \omega_1$, the set
+    $\{\alpha < \omega_1 : A \cap \alpha = D_\alpha\}$ is stationary in
+    $\omega_1$. (We also use the stronger principle $\Diam^*$,
+    \texttt{DiamondStarIn}, which assigns a countable family $\mathcal{D}_\alpha
+    \subseteq \pow{\alpha}$ to each $\alpha < \omega_1$ so that every
+    $A \subseteq \omega_1$ satisfies $A \cap \alpha \in \mathcal{D}_\alpha$ on
+    a \emph{club} of $\alpha < \omega_1$.)
+  \item \textbf{Existence of a normal binary Souslin tree ($\ST$,
+    \texttt{ExistsBinarySouslinTreeIn}):}
+    there exists a nonempty tree $T \subseteq 2^{<\omega_1}$ (ordered by
+    inclusion) such that: (i)~every initial segment of a node in $T$ lies in
+    $T$; (ii)~every node $t \in T$ has both one-step extensions
+    $t^\frown 0, t^\frown 1 \in T$; (iii)~for every $t \in T$ and every
+    $\beta < \omega_1$ above $\dom(t)$, $t$ has an extension in $T$ of domain
+    $\beta$ (normality); and (iv)~$T$ has \emph{no uncountable antichain}
+    (equivalently, Souslin's Hypothesis $\SH$ fails~\cite{suslin-1920,
+    handbook-set-theoretic-topology}).
+  \item \textbf{Good's club-guessing principle ($\clubstar$,
+    \texttt{ClubGuessingStarIn}):}
+    a \emph{ladder} at a nonzero countable limit ordinal $\alpha \in
+    \Lim(\omega_1)$ is a strictly increasing function $L_\alpha : \omega \to
+    \alpha$ whose range is cofinal in $\alpha$. The principle $\clubstar$
+    asserts that there is a ladder system
+    $(L_\alpha)_{\alpha \in \Lim(\omega_1)}$ such that for every uncountable
+    $A \subseteq \omega_1$, there exists a club $C \subseteq \Lim(\omega_1)$
+    with $\ran(L_\alpha) \cap A$ cofinal in $\alpha$ for every $\alpha \in
+    C$~\cite{good-1996-dowker-manifolds}.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Recent axioms in \texttt{content/axioms/}]
+Four further axioms were recently added to \texttt{content/axioms/} to support
+the compact Hausdorff monograph: Martin's Axiom $\MA(\aleph_1)$,
+$\MA(\sigma\text{-centred})$, $\mathfrak{p} = \cont$, and $\mathfrak{s} =
+\aleph_1$. Notice that $\MA(\aleph_1)$ is already formalised inside our forcing
+engine as \texttt{MartinAxiomAleph1In} (and anchors Model~4 in
+\cref{ch:models}); integrating all four additional axioms into the full
+syntactic matrix is planned for Version~0.2.0.
+\end{remark}
+
+% ============================================================================
+\section{The Lean-Verified \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
+\label{sec:zfc-web}
+% ============================================================================
+
+Before constructing any models, $\ZFC$ itself eliminates a large fraction of
+the $2^{12} = 4{,}096$ formal truth assignments. Every arrow in
+\cref{fig:zfc-implications} is proved in Lean~4 over an arbitrary
+\texttt{TransitiveModel M} (with no forcing needed).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  ax/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\small,
+    inner sep=4pt,
+    align=center
+  },
+  src/.style={
+    draw=accentteal,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\small\bfseries,
+    inner sep=4pt,
+    align=center
+  },
+  arr/.style={->, thick, linknavy}
+]
+  % Top source principles
+  \node[src] (GCH)  at (0.0, 5.2) {$\GCH$ ($L$)};
+  \node[src] (DS)   at (5.2, 5.2) {$\Diam^*$ ($L$)};
+  \node[src] (MA)   at (10.6, 5.2) {$\MA(\aleph_1)$ (Model~4)};
+
+  % Middle tier
+  \node[ax] (CH)    at (1.8, 3.6) {$\CH$};
+  \node[ax] (D)     at (4.2, 3.6) {$\Diam$};
+  \node[ax] (Club)  at (6.4, 3.6) {$\clubstar$};
+  \node[ax] (nPowG) at (-1.4, 3.6) {$\neg(\aleph_\omega \le 2^{\cont})$};
+
+  % Consequences of CH and D
+  \node[ax] (B1)    at (-1.2, 1.8) {$\mathfrak{b}=\aleph_1$};
+  \node[ax] (T1)    at (0.9, 1.8)  {$\mathfrak{t}=\aleph_1$};
+  \node[ax] (TC)    at (2.9, 1.8)  {$\mathfrak{t}=\cont$};
+  \node[ax] (ST)    at (4.8, 1.8)  {$\ST$};
+
+  % Negations from CH
+  \node[ax] (nC2)   at (-1.4, 0.2) {$\neg(\cont=\aleph_2)$};
+  \node[ax] (nGt2)  at (1.4, 0.2)  {$\neg(\aleph_2<\cont)$};
+  \node[ax] (nP1)   at (4.1, 0.2)  {$\neg(2^{\aleph_1}=\cont)$};
+
+  % MA consequences
+  \node[ax] (nB1)   at (8.6, 3.3)  {$\neg(\mathfrak{b}=\aleph_1)$};
+  \node[ax] (nT1)   at (11.5, 3.3) {$\neg(\mathfrak{t}=\aleph_1)$};
+  \node[ax] (nST)   at (8.8, 1.7)  {$\neg\ST$};
+  \node[ax] (nClub) at (11.6, 1.7) {$\neg\clubstar$};
+
+  % Large continuum chain
+  \node[ax] (GeA)   at (7.6, 0.2)  {$\aleph_\omega \le \cont$};
+  \node[ax] (Gt2)   at (10.3, 0.2) {$\aleph_2 < \cont$};
+  \node[ax] (PowG)  at (10.3, -1.0){$\aleph_\omega \le 2^{\cont}$};
+
+  % Arrows
+  \draw[arr] (GCH) -- (CH);
+  \draw[arr] (GCH) -- (nPowG);
+  \draw[arr] (DS) -- (D);
+  \draw[arr] (DS) -- (Club);
+  \draw[arr] (D) -- (CH);
+  \draw[arr] (D) -- (ST);
+  \draw[arr] (CH) -- (B1);
+  \draw[arr] (CH) -- (T1);
+  \draw[arr] (CH) -- (TC);
+  \draw[arr] (CH.south west) to[out=215,in=115] (nC2.north);
+  \draw[arr] (CH.south) to[out=255,in=105] (nGt2.north);
+  \draw[arr] (CH.south east) to[out=295,in=115] (nP1.north);
+  \draw[arr] (MA) -- (nB1);
+  \draw[arr] (MA) -- (nT1);
+  \draw[arr] (MA) -- (nST);
+  \draw[arr] (MA) -- (nClub);
+  \draw[arr] (GeA) -- (Gt2);
+  \draw[arr] (GeA) -- (PowG);
+\end{tikzpicture}
+\caption{Principal Lean-verified $\ZFC$ implications connecting the twelve
+tracked axioms and the model-level principles $\GCH$, $\Diam^*$, and
+$\MA(\aleph_1)$. In addition, $\cont = \aleph_2$, $\aleph_2 < \cont$, and
+$2^{\aleph_1} = \cont$ each imply $\neg\CH$; $\cont = \aleph_2$ and
+$\aleph_2 < \cont$ are mutually exclusive; $\neg\CH \land \mathfrak{t} =
+\aleph_1 \Rightarrow \neg(\mathfrak{t} = \cont)$; and $\neg(\mathfrak{t} =
+\aleph_1) \land \cont \le \aleph_2 \Rightarrow \mathfrak{t} = \cont$.}
+\label{fig:zfc-implications}
+\end{figure}
+
+We highlight two non-trivial $\ZFC$ theorems proved inside
+\texttt{ModelProfiles.lean} that do heavy lifting in our model profiles.
+
+\begin{theorem}[K\"onig's Theorem for the Continuum~\cite{konig-1905}]
+\label{thm:konig}
+In every transitive model $M$ of $\ZFC$, $\cont \ne \aleph_\omega$: if
+$\aleph_\omega$ injects into $\pow{\omega}$, then $\pow{\omega}$ does not
+inject into $\aleph_\omega$
+(\texttt{konig\_not\_hasInjectionIn\_powersetIn\_omega\_alephOmegaIn}), and
+consequently $\aleph_{\omega+1} \le \cont$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\aleph_\omega \hookrightarrow \pow{\omega}$
+and $e : \pow{\omega} \hookrightarrow \aleph_\omega$ both exist in $M$. Fix a
+bijection $\omega \cong \omega \times \omega$, identifying $\pow{\omega}$ with
+$\pow{\omega \times \omega}$, and set
+$A_n = \{X \in \pow{\omega \times \omega} : e(X) \in \aleph_n\}$ for each
+$n < \omega$. Since $\aleph_\omega = \bigcup_{n < \omega} \aleph_n$, we have
+$\pow{\omega \times \omega} = \bigcup_{n < \omega} A_n$. For each $n < \omega$,
+let $\pi_n : \pow{\omega \times \omega} \to \pow{\omega}$ be the $n$-th slice
+map $\pi_n(X) = \{m \in \omega : (n, m) \in X\}$. The image $\pi_n[A_n]$ cannot
+equal all of $\pow{\omega}$: otherwise, using Choice in $M$, $\pow{\omega}$
+would inject into $A_n$ and hence via $e$ into $\aleph_n$, composing with
+$\aleph_{n+1} \subseteq \aleph_\omega \hookrightarrow \pow{\omega}$ to yield an
+injection $\aleph_{n+1} \hookrightarrow \aleph_n$, contradiction. Using Choice
+again, select $B_n \in \pow{\omega} \setminus \pi_n[A_n]$ for every $n < \omega$
+and form $B = \{(n, m) : m \in B_n\} \in \pow{\omega \times \omega}$. By
+construction $\pi_n(B) = B_n \notin \pi_n[A_n]$, so $B \notin A_n$ for every
+$n < \omega$, contradicting $\pow{\omega \times \omega} = \bigcup_{n < \omega}
+A_n$. By cardinal comparability
+(\texttt{hasInjectionIn\_cardSuccIn\_of\_not\_hasInjectionIn}),
+$\neg(\pow{\omega} \hookrightarrow \aleph_\omega)$ yields an injection
+$\aleph_{\omega+1} = (\aleph_\omega)^+ \hookrightarrow \pow{\omega}$.
+\end{proof}
+
+\begin{theorem}[Tower Cofinality and Extraction]
+\label{thm:tower-cofinality}
+In every transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item No tower $(T_\alpha)_{\alpha < \kappa}$ has countable cofinality: there
+    is no cofinal function $c : \omega \to \kappa$ in $M$.
+  \item Every tower of ordinal length $\kappa$ with $\card{\kappa} \le \aleph_1$
+    yields an $\omega_1$-tower (\texttt{exists\_omega1\_tower\_of\_tower\_le\_aleph1}).
+  \item Consequently, $\neg(\mathfrak{t} = \aleph_1) \land \cont \le \aleph_2
+    \implies \mathfrak{t} = \cont$
+    (\texttt{towerNumberEqContinuumIn\_of\_not\_aleph1\_and\_le\_aleph2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), if $c : \omega \to \kappa$ were cofinal, we recursively pick natural
+numbers $x_0 < x_1 < x_2 < \cdots$ with $x_n \in \bigcap_{j \le n} T_{c(j)}$
+(possible since the finite intersection is almost equal to $T_{\max_{j \le n}
+c(j)}$, which is infinite). Then $S = \{x_n : n < \omega\}$ is an infinite
+pseudo-intersection of $\{T_{c(n)} : n < \omega\}$, and by cofinality of $c$ it
+is a pseudo-intersection of the entire tower, contradiction.
+
+For (2), let $e : \kappa \hookrightarrow \omega_1$ be an injection in $M$.
+Define a strictly increasing sequence $g : \omega_1 \to \kappa$ by transfinite
+recursion inside $M$: at stage $\alpha < \omega_1$, the set
+$R_\alpha = \{g(\beta) : \beta < \alpha\} \cup \{e^{-1}(\eta) : \eta < \alpha\}$
+is a countable subset of $\kappa$; by (1) it cannot be cofinal in $\kappa$, so
+we set $g(\alpha)$ to be the least ordinal in $\kappa$ strictly above every
+element of $R_\alpha$. Then $g$ is strictly increasing and cofinal in $\kappa$,
+so $(T_{g(\alpha)})_{\alpha < \omega_1}$ is an $\omega_1$-tower.
+
+For (3), if $\neg(\mathfrak{t} = \aleph_1)$ and $T$ is any tower of ordinal
+length $\kappa$, then (2) prevents $\card{\kappa} \le \aleph_1$, so
+$\aleph_2 \le \card{\kappa}$; combining with $\cont \le \aleph_2$ gives
+$\cont \le \card{\kappa}$, i.e.\ $\mathfrak{t} = \cont$.
+\end{proof}

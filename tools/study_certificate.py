@@ -103,7 +103,7 @@ namespace SparseStudyCertificate
     )
     s += (
         "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
-        f"def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
+        f"noncomputable def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
         + balanced(cls, "i.val")
         + "\n"
     )
@@ -142,7 +142,7 @@ namespace SparseStudyCertificate
             chunks += 1
         commands.append(f"/-- The coverage subtree at node {j}; `checked{j}` gives its partial assignment as masks of\n"
                         "the coordinates fixed true and of those fixed false. -/\n"
-                        f"def cert{j} : Certificate {n} {m} {k} := {body}\n")
+                        f"noncomputable def cert{j} : Certificate {n} {m} {k} := {body}\n")
         commands.append(
             f"theorem checked{j} : Certificate.checkMask projection candidates clauses {pos} {neg} cert{j} = true := by\n  {proof}\n"
         )
@@ -434,21 +434,82 @@ def render_topology(c, d):
             f"else {_satisfies_tree(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
         )
 
-    s += (
-        f"theorem topology_satisfies (X : Type u) [TopologicalSpace X]{amb_binders} : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
-        + _satisfies_tree(0, len(d["clauses"]), None, None, 0)
-        + "\n"
-    )
+    num_clauses = len(d["clauses"])
+    chunk_size = 128
+    if num_clauses <= chunk_size:
+        s += (
+            f"theorem topology_satisfies (X : Type u) [TopologicalSpace X]{amb_binders} : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
+            + _satisfies_tree(0, num_clauses, None, None, 0)
+            + "\n"
+        )
+    else:
+        chunks = [(lo, min(lo + chunk_size, num_clauses)) for lo in range(0, num_clauses, chunk_size)]
+        chunk_amb_args_list = []
+        for idx, (clo, chi) in enumerate(chunks):
+            used_amb = sorted({
+                amb_index[o.split(":", 1)[1]]
+                for o in d["origins"][clo:chi]
+                if o.startswith("ambient:")
+            })
+            c_binders = "".join(f" (h_amb_{k} : {_expr(c, ambient[k], 'X')})" for k in used_amb)
+            c_args = "".join(f" h_amb_{k}" for k in used_amb)
+            chunk_amb_args_list.append(c_args)
+            s += (
+                f"private theorem topology_satisfies_chunk{idx} (X : Type u) [TopologicalSpace X]{c_binders} "
+                f"(i : Fin {num_clauses}) (hlo : {clo} ≤ i.val) (hhi : i.val < {chi}) : "
+                f"Satisfies (clauses i) (topologyRow X) :=\n  "
+                + _satisfies_tree(clo, chi, "hlo", "hhi", 0)
+                + "\n"
+            )
+
+        def _dispatch_satisfies(lo, hi, lower, upper, depth):
+            if hi - lo == 1:
+                return (
+                    f"topology_satisfies_chunk{lo} X{chunk_amb_args_list[lo]} i "
+                    f"{lower or '(Nat.zero_le _)'} {upper or 'i.isLt'}"
+                )
+            mid = lo + (hi - lo) // 2
+            split = chunks[mid][0]
+            h = f"h{depth}"
+            return (
+                f"if {h} : i.val < {split} then {_dispatch_satisfies(lo, mid, lower, h, depth + 1)} "
+                f"else {_dispatch_satisfies(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
+            )
+
+        s += (
+            f"theorem topology_satisfies (X : Type u) [TopologicalSpace X]{amb_binders} : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
+            + _dispatch_satisfies(0, len(chunks), None, None, 0)
+            + "\n"
+        )
     s += f"theorem topology_coverage (X : Type u) [TopologicalSpace X]{amb_binders} : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X{amb_args})\n"
     return s
 
 
-def render_complete_parts(content, data, *, topology=False, minimal_imports=False):
+def render_complete_parts(content, data, *, topology=False, minimal_imports=False, module_visibility=False):
     """Return structured source before imports are joined to generated declarations."""
-    body = _render_body(data, topology_body=render_topology(content, data) if topology else None)
+    topo_body = render_topology(content, data) if topology else None
+    body = _render_body(data, topology_body=topo_body)
     if topology:
         hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()
         modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK]
+        if module_visibility:
+            public_lines = [
+                line for line in topo_body.splitlines()
+                if line.startswith(("def proposition ", "theorem rule", "theorem topology_"))
+            ]
+            public_mods = {
+                *_TOPOLOGY_IMPORTS,
+                *needed_hand_written_modules("\n".join(public_lines), include_core_instances=False),
+                _FRAMEWORK,
+            }
+            return SourceParts(
+                _PREAMBLE,
+                tuple(
+                    ImportSpec("public import" if module in public_mods else "import", module)
+                    for module in modules
+                ),
+                body,
+            )
     else:
         modules = [_FRAMEWORK]
     return SourceParts(

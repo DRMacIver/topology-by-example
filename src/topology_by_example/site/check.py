@@ -35,16 +35,31 @@ class _Page(HTMLParser):
         self.landmarks: list[tuple[str, str | None, str | None, str | None]] = []
 
     def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag in ("nav", "main") or (tag == "a" and a.get("href") == "#main"):
-            self.landmarks.append((tag, a.get("id"), a.get("aria-label"), a.get("class")))
-        if a.get("id"):
-            if a["id"] in self.ids:
-                self.problems.append(f"line {self.getpos()[0]}: duplicate id {a['id']!r}")
-            self.ids.add(a["id"])
-        for k in ("href", "src"):
-            if a.get(k) is not None:
-                self.links.append((a[k], self.getpos()[0]))
+        if attrs:
+            id_val = href_val = src_val = aria_label = cls_val = None
+            for k, v in attrs:
+                if k == "id":
+                    id_val = v
+                elif k == "href":
+                    href_val = v
+                elif k == "src":
+                    src_val = v
+                elif k == "aria-label":
+                    aria_label = v
+                elif k == "class":
+                    cls_val = v
+            if tag in ("nav", "main") or (tag == "a" and href_val == "#main"):
+                self.landmarks.append((tag, id_val, aria_label, cls_val))
+            if id_val:
+                if id_val in self.ids:
+                    self.problems.append(f"line {self.getpos()[0]}: duplicate id {id_val!r}")
+                self.ids.add(id_val)
+            if href_val is not None:
+                self.links.append((href_val, self.getpos()[0]))
+            if src_val is not None:
+                self.links.append((src_val, self.getpos()[0]))
+        elif tag in ("nav", "main"):
+            self.landmarks.append((tag, None, None, None))
         if tag not in VOID:
             self.stack.append((tag, self.getpos()[0]))
         if tag == "script":
@@ -52,12 +67,21 @@ class _Page(HTMLParser):
 
     def handle_startendtag(self, tag, attrs):
         # <x/>: self-closing (MathML may use it); record ids and links but push nothing
-        a = dict(attrs)
-        if a.get("id"):
-            self.ids.add(a["id"])
-        for k in ("href", "src"):
-            if a.get(k) is not None:
-                self.links.append((a[k], self.getpos()[0]))
+        if attrs:
+            id_val = href_val = src_val = None
+            for k, v in attrs:
+                if k == "id":
+                    id_val = v
+                elif k == "href":
+                    href_val = v
+                elif k == "src":
+                    src_val = v
+            if id_val:
+                self.ids.add(id_val)
+            if href_val is not None:
+                self.links.append((href_val, self.getpos()[0]))
+            if src_val is not None:
+                self.links.append((src_val, self.getpos()[0]))
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -293,16 +317,30 @@ class _Resources(HTMLParser):
                 self.local.append(u)
 
     def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        rels = set((a.get("rel") or "").lower().split())
-        for k in _RESOURCE_ATTRS.get(tag, ()):
-            if a.get(k) and not (tag == "link" and rels and rels <= _LINK_RELS_NOT_LOADED):
-                self._url(a[k], f"<{tag} {k}>")
-        if a.get("style"):
-            for m in _CSS_URL.finditer(a["style"]):
-                self._url(m.group(1) or m.group(2), f"<{tag} style>")
+        if attrs:
+            res_keys = _RESOURCE_ATTRS.get(tag)
+            if res_keys is not None or tag == "script":
+                a = dict(attrs)
+                if res_keys is not None:
+                    rels = set((a.get("rel") or "").lower().split()) if tag == "link" else None
+                    for k in res_keys:
+                        if a.get(k) and not (rels and rels <= _LINK_RELS_NOT_LOADED):
+                            self._url(a[k], f"<{tag} {k}>")
+                if a.get("style"):
+                    for m in _CSS_URL.finditer(a["style"]):
+                        self._url(m.group(1) or m.group(2), f"<{tag} style>")
+                self._style = tag == "style"
+                self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+                return
+            style_val = None
+            for k, v in attrs:
+                if k == "style":
+                    style_val = v
+            if style_val:
+                for m in _CSS_URL.finditer(style_val):
+                    self._url(m.group(1) or m.group(2), f"<{tag} style>")
         self._style = tag == "style"
-        self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+        self._script = tag == "script"
 
     handle_startendtag = handle_starttag
 

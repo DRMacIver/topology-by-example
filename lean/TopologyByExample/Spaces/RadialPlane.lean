@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 public import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Order.Interval.Set.Infinite

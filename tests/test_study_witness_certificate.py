@@ -179,7 +179,7 @@ def test_shared_facts_become_terms(named):
         "theorem fact2 : ¬(T0Space (A)) :=\n"
         "  have _h5 : Nonempty (A) := inferInstance\n"
         "  propLogic0 (IndiscreteTopology (A)) (Subsingleton (A)) (T0Space (A)) "
-        f"(fun {binders} ↦ ({proof} : Subsingleton (A))) fact0 fact1"
+        f"(fun {binders} ↦ {proof}) fact0 fact1"
     )
 
 
@@ -194,8 +194,7 @@ def test_rule_without_binders_leaves_schema_propositions_to_unification():
   exact h1"""
     assert module._term_mode(source) == (
         "theorem fact3 : ¬(P (A ⊕ B)) :=\n"
-        "  propLogic2 _ _ _ ((«conditional_rule.sum» (X := (A)) (Y := (B)) : "
-        "(P (A ⊕ B)) ↔ (P A) ∧ (P B))) fact2"
+        "  propLogic2 _ _ _ («conditional_rule.sum» (X := (A)) (Y := (B))) fact2"
     )
 
 
@@ -233,8 +232,8 @@ def test_conditional_facts_become_terms_with_their_axiom_context():
         "  have h3 : ¬SH := by\n"
         "    classical\n"
         "    tauto\n"
-        "  propLogic0 (P (A)) (Q (A)) (fun h1 ↦ («conditional_rule.r» (a1 := branchAxiom1) "
-        "(a2 := h3) (X := (A)) (h1 := h1) : P (A))) (fact1 branchAxiom1)"
+        "  propLogic0 (P (A)) (Q (A)) (fun h1 ↦ «conditional_rule.r» (a1 := branchAxiom1) "
+        "(a2 := h3) (X := (A)) (h1 := h1)) (fact1 branchAxiom1)"
     )
     # Without the matching axiom context the declaration is left alone.
     assert term_mode_declaration(source) == source

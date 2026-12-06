@@ -12,6 +12,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 

@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!

@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # A nonregular dispersion-point refinement

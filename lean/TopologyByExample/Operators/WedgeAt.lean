@@ -15,6 +15,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import Mathlib.Topology.Separation.CompletelyRegular

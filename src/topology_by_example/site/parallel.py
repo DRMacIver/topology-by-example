@@ -143,7 +143,43 @@ def render_pages(site: Site, jobs: int, resources: bool = False, method: str | N
     import multiprocessing
 
     context = multiprocessing.get_context(method)
-    state = site if method == "fork" else pickle.dumps(site, protocol=pickle.HIGHEST_PROTOCOL)
+    if method == "fork":
+        state: Site | bytes = site
+    else:
+        # Workers only render HTML pages and never write certificate .lean downloads or evaluate
+        # constructed study expressions; omit raw_source (~255 MB) and constructed _rows caches
+        # (~180 MB) from the spawn pickle while keeping the parent's Site untouched.
+        raw_sources = [m.raw_source for m in site.lean_modules]
+        saved_rows: list[tuple[Any, bool, Any]] = []
+        seen_contents: set[int] = set()
+        for content_obj in (site.all, site.full, site.pub, site.c):
+            if id(content_obj) in seen_contents:
+                continue
+            seen_contents.add(id(content_obj))
+            has = "_rows" in content_obj.__dict__
+            saved_rows.append((content_obj, has, content_obj.__dict__.get("_rows")))
+        try:
+            for m in site.lean_modules:
+                m.raw_source = None
+            named_c_rows = (
+                {k: v for k, v in site.c._rows.items()
+                 if isinstance(k[0], str) and k[0] in site.c.spaces}
+                if "_rows" in site.c.__dict__ else None
+            )
+            for content_obj, _, _ in saved_rows:
+                if content_obj is site.c and named_c_rows is not None:
+                    content_obj.__dict__["_rows"] = named_c_rows
+                else:
+                    content_obj.__dict__.pop("_rows", None)
+            state = pickle.dumps(site, protocol=pickle.HIGHEST_PROTOCOL)
+        finally:
+            for m, raw in zip(site.lean_modules, raw_sources):
+                m.raw_source = raw
+            for content_obj, has, old in saved_rows:
+                if has:
+                    content_obj.__dict__["_rows"] = old
+                else:
+                    content_obj.__dict__.pop("_rows", None)
     scans: dict[str, PageScan] = {}
     ex = site.exclusions
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,

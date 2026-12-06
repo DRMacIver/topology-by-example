@@ -492,7 +492,9 @@ def test_generated_slice_check_up_to_date(slice_files):
         assert path.read_text(encoding="utf-8") == text, (
             f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
         )
-    actual_cond_paths = set(SLICE_GENERATED.parent.glob("SliceCheckConditional*.lean"))
+    actual_cond_paths = set(SLICE_GENERATED.parent.glob("SliceCheckConditional*.lean")) | set(
+        SLICE_GENERATED.parent.glob("SliceCheckSparse*.lean")
+    )
     assert actual_cond_paths == expected_cond_paths, (
         f"stale conditional slice check files; run `uv run {GENERATOR}`"
     )
