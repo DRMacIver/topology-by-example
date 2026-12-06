@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -113,6 +114,7 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditarilyDecomposableInverseLimits
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.IndecomposableContinua
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
@@ -516,6 +518,10 @@ example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
 example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [LocallyConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_completelyNormal_locallyConnected_scattered
+-- completely-regular-f-space-ccc-implies-extremally-disconnected: Completely regular ccc F-spaces are extremally disconnected
+example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.FSpace X] (h3 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+    ExtremallyDisconnected X :=
+    TopologyByExample.CompactHausdorff.completelyRegular_fSpace_ccc_extremallyDisconnected h3
 -- concentrated-gamma-selection: Gamma selections from concentration
 noncomputable example := @TopologyByExample.ScaleSets.sOne_gamma_open_of_concentrated
 assert_standard_axioms TopologyByExample.ScaleSets.sOne_gamma_open_of_concentrated
@@ -1242,6 +1248,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology Y) → (PerfectlyNormalSpace (X × Y))) :=
     fun _ _ _ _ _ _ _ ↦ TopologyByExample.perfectlyNormalSpace_prod_of_secondCountable_right
+-- product-completely-normal-compact-t1-infinite: If a product with an infinite compact T₁ factor is completely normal, the other factor is perfectly normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CompactSpace Y) → (T1Space Y) → (CompletelyNormalSpace (X × Y)) → (Finite Y) ∨ (PerfectlyNormalSpace X)) ∧ ((CompactSpace X) → (T1Space X) → (CompletelyNormalSpace (X × Y)) → (Finite X) ∨ (PerfectlyNormalSpace Y)) :=
+    ⟨fun h1 h2 h3 ↦ by_cases Or.inl fun hinf ↦ Or.inr (by let := h1; let := h2; let := h3; exact TopologyByExample.CompactHausdorff.product_completelyNormal_compact_t1_infinite_perfectlyNormal hinf), fun h1 h2 h3 ↦ by_cases Or.inl fun hinf ↦ Or.inr (by let := h1; let := h2; let : CompletelyNormalSpace (Y × X) := (TopologyByExample.Homeomorph.completelyNormalSpace_iff (Homeomorph.prodComm X Y)).mp h3; exact TopologyByExample.CompactHausdorff.product_completelyNormal_compact_t1_infinite_perfectlyNormal hinf)⟩
 -- product-completely-normal-second-factor: If a product is completely normal and its first factor is nonempty, its second factor is completely normal
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace Y)) :=

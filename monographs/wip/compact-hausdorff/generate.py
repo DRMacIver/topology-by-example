@@ -322,8 +322,9 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
     ax_counts = Counter(tuple(axs) for _, axs in cond_by_pat.values())
     n_st = ax_counts[("binary-souslin-tree",)]
     n_b1 = ax_counts[("bounding-number-aleph-one",)]
+    n_ch = ax_counts[("ch",)]
     n_diam = ax_counts[("diamond",)]
-    n_other = n_cond - n_st - n_b1 - n_diam
+    n_other = n_cond - n_st - n_b1 - n_ch - n_diam
 
     lines = [
         "% Auto-generated summary and per-property coverage tables",
@@ -337,7 +338,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
         f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
-        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}, $\\ST$: {n_st}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
+        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\ST$: {n_st}, $\\CH$: {n_ch}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
         r"\midrule",
         f"Total resolved profiles & {n_res:,} & {100.0 * n_res / n_cands:.1f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",

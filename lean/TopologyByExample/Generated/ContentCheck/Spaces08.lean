@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.DiscreteNat
@@ -344,6 +345,44 @@ noncomputable example := @TopologyByExample.CompleteErdosInfinity.puncture_no_co
 assert_standard_axioms TopologyByExample.CompleteErdosInfinity.puncture_no_countable_clopen_pi_base
 -- Condition nonempty of complete-erdos-dispersion-space
 example : Nonempty TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- connected-fedorchuk-partial-duplicate
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) := inferInstance
+-- connected-fedorchuk-partial-duplicate: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.not_cardinalityAtMostContinuum
+-- connected-fedorchuk-partial-duplicate: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.compactSpace
+-- connected-fedorchuk-partial-duplicate: completely-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.completelyNormalSpace
+-- connected-fedorchuk-partial-duplicate: connected = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.not_preconnectedSpace
+-- connected-fedorchuk-partial-duplicate: countable-chain-condition = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.not_ccc
+-- connected-fedorchuk-partial-duplicate: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.countablyTightSpace
+-- connected-fedorchuk-partial-duplicate: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.not_hasNontrivialConvergentSequence
+-- connected-fedorchuk-partial-duplicate: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.t2Space
+-- connected-fedorchuk-partial-duplicate: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.weightAtMostContinuum
+-- connected-fedorchuk-partial-duplicate: zero-dimensional = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.ConnectedFedorchukPartialDuplicate.not_zeroDimensionalSpace
+-- Condition nonempty of connected-fedorchuk-partial-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of connected-fedorchuk-partial-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
     inferInstance
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance

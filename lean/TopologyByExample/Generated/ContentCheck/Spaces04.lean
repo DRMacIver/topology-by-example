@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
@@ -349,6 +350,38 @@ assert_standard_axioms TopologyByExample.Butterfly.isPathConnected_insert_wings
 -- Condition nonempty of butterfly-space
 example : Nonempty TopologyByExample.Butterfly :=
     inferInstance
+-- ch-compact-s-space
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch) := inferInstance
+-- ch-compact-s-space: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.compactSpace
+-- ch-compact-s-space: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch)) :=
+    TopologyByExample.CHCompactSSpace.not_completelyNormalSpace
+-- ch-compact-s-space: connected = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PreconnectedSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch)) :=
+    TopologyByExample.CHCompactSSpace.not_preconnectedSpace
+-- ch-compact-s-space: first-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.firstCountableTopology
+-- ch-compact-s-space: hereditarily-separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.hereditarilySeparableSpace
+-- ch-compact-s-space: scattered = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch)) :=
+    TopologyByExample.CHCompactSSpace.not_scatteredSpace
+-- ch-compact-s-space: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.t2Space
+-- ch-compact-s-space: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.zeroDimensionalSpace
+-- Condition nonempty of ch-compact-s-space
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.nonempty
+-- Condition nontrivial of ch-compact-s-space
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
+    TopologyByExample.CHCompactSSpace.nontrivial
 -- fort-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance
 -- fort-two-to-c: eberlein-compact = true
