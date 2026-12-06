@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 import Halbeisen.Glossary.Ch20
 import Halbeisen.Ch20.S_cantor_characterisation
+import Halbeisen.Ch20.I20_3
 
 /-!
 # Halbeisen 20.S.ma_implies_real_line: MA(ω₁) forces every complete ccc dense order to be the real line
@@ -41,6 +42,13 @@ theorem ma_implies_real_line
     (hdense : DenselyOrdered P) (hunb : IsUnboundedLinOrder P) (hcomp : IsCompleteLinOrder P)
     (hccc : LinOrderCCC P) :
     Nonempty (P ≃o ℝ) := by
-  sorry
+  -- Under MA(ℵ₁) there is no Suslin line (Proposition 20.3), so a dense, unbounded, complete ccc
+  -- order is separable; the cited Cantor characterisation then gives the isomorphism with ℝ.
+  have hsep : IsSeparableLinOrder P := by
+    by_contra hns
+    exact not_isSuslinLine_of_maKappa_aleph_one hMA
+      ⟨P, inferInstance, hdense, hunb, hcomp, hccc, hns⟩
+  obtain ⟨-, hiso⟩ := hCantor
+  exact hiso P ‹Nonempty P› hdense hunb hcomp hsep
 
 end Halbeisen
