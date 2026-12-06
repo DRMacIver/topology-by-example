@@ -633,7 +633,7 @@ theorem realize_isSingleton {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     Realize M (isSingleton x s) ρ ↔ ρ s = ({ρ x} : ZFSet.{u}) := by
   rw [isSingleton, realize_isUPair hM hs, ZFSet.pair_eq_singleton]
 
-/-- `v_p = ZFSet.pair v_x v_y = {{v_x}, {v_x, v_y}}`. -/
+/-- `v_p = ZFSet.pair v_x v_y = { {v_x}, {v_x, v_y} }`. -/
 def isPair (x y p : ℕ) : ZFFormula :=
   .and
     (bex p (isSingleton (x + 1) 0))
