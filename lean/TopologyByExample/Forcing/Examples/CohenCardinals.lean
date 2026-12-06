@@ -47,7 +47,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 /-- `ρ x ∈ dom (ρ r)` is `PureDelta0`. -/
-private theorem PureDelta0.mem_dom (x r : ℕ) :
+theorem PureDelta0.mem_dom (x r : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ρ x ∈ dom (ρ r)) :=
   (PureDelta0.bex_pair_mem r (PureDelta0.eq 1 (x + 2))).of_iff fun ρ => by
     rw [TopologyByExample.Forcing.mem_dom]
@@ -58,7 +58,7 @@ private theorem PureDelta0.mem_dom (x r : ℕ) :
     · rintro ⟨y, hp⟩; exact ⟨ρ x, y, hp, rfl⟩
 
 /-- `∃ x ∈ dom (ρ r), P x ρ` is `PureDelta0`. -/
-private theorem PureDelta0.bex_dom (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
+theorem PureDelta0.bex_dom (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
     PureDelta0 (fun ρ => ∃ x ∈ dom (ρ r), P (envCons x ρ)) := by
   have hcomp : ∀ (x y : ZFSet.{u}) (ρ : ℕ → ZFSet.{u}),
       (envCons y (envCons x ρ) ∘ fun | 0 => 1 | n + 1 => n + 2) = envCons x ρ := by
@@ -69,7 +69,7 @@ private theorem PureDelta0.bex_dom (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} 
        ⟨x, y, hp, (hcomp x y ρ).symm ▸ h⟩⟩
 
 /-- `∀ x ∈ dom (ρ r), P x ρ` is `PureDelta0`. -/
-private theorem PureDelta0.ball_dom (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
+theorem PureDelta0.ball_dom (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
     PureDelta0 (fun ρ => ∀ x ∈ dom (ρ r), P (envCons x ρ)) :=
   (PureDelta0.bex_dom r hP.not).not.of_iff fun _ => by simp
 
@@ -1137,7 +1137,7 @@ theorem finSeqs_mem_of_mem {A : ZFSet.{u}} (hAM : A ∈ M) : finSeqs A ∈ M := 
       List.getD_cons_zero, List.getD_cons_succ]) hPowM
 
 /-- An injection `B ↪ κ` in `M` induces an injection `finSeqs B ↪ finSeqs κ` in `M`. -/
-private theorem hasInjectionIn_finSeqs_map {B κ : ZFSet.{u}} (hBM : B ∈ M) (hκM : κ ∈ M)
+theorem hasInjectionIn_finSeqs_map {B κ : ZFSet.{u}} (hBM : B ∈ M) (hκM : κ ∈ M)
     (hBInj : HasInjectionIn M B κ) :
     HasInjectionIn M (finSeqs B) (finSeqs κ) := by
   have hFB := finSeqs_mem_of_mem hBM
@@ -1498,7 +1498,7 @@ theorem hasInjectionIn_funsIn_omega_aleph2_of_gch (hGCH : GCHIn M) :
 
 /-- Helper: every nonempty countable `S ∈ M` with `S ⊆ B` is the range of some
 `f ∈ funsIn M ω B`. -/
-private theorem exists_funsIn_ran_eq_of_isCountableIn {S B : ZFSet.{u}}
+theorem exists_funsIn_ran_eq_of_isCountableIn {S B : ZFSet.{u}}
     (hSM : S ∈ M) (hBM : B ∈ M) (hSB : S ⊆ B) (hCnt : IsCountableIn M S)
     {s₀ : ZFSet.{u}} (hs₀ : s₀ ∈ S) :
     ∃ g ∈ TransitiveModel.funsIn M ZFSet.omega.{u} B, ran g = S := by
