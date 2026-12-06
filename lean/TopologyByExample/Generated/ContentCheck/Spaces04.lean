@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.IndiscretePair
@@ -62,6 +63,8 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -346,6 +349,26 @@ assert_standard_axioms TopologyByExample.Butterfly.isPathConnected_insert_wings
 -- Condition nonempty of butterfly-space
 example : Nonempty TopologyByExample.Butterfly :=
     inferInstance
+-- fort-two-to-c
+noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance
+-- fort-two-to-c: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.FortTwoToC.Space :=
+    TopologyByExample.FortTwoToC.eberleinCompactSpace
+-- fort-two-to-c: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.FortTwoToC.Space :=
+    TopologyByExample.FortTwoToC.hereditarilyParacompactSpace
+-- fort-two-to-c: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.FortTwoToC.Space :=
+    TopologyByExample.FortTwoToC.scatteredSpace
+-- fort-two-to-c: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.FortTwoToC.Space) :=
+    TopologyByExample.FortTwoToC.not_weightAtMostContinuum
+-- Condition nonempty of fort-two-to-c
+example : Nonempty TopologyByExample.FortTwoToC.Space :=
+    TopologyByExample.FortTwoToC.nonempty
+-- Condition nontrivial of fort-two-to-c
+example : Nontrivial TopologyByExample.FortTwoToC.Space :=
+    TopologyByExample.FortTwoToC.nontrivial
 -- free-ultrafilter-topology
 noncomputable example : TopologicalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
 -- free-ultrafilter-topology: anticompact = true
@@ -859,6 +882,9 @@ example : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
 -- sphere: finite = false
 example : ¬(Finite (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.Sphere.not_finite
+-- sphere: linearly-orderable = false
+example : ¬(∃ o : LinearOrder (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), @OrderTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
 -- sphere: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.locallyArcConnectedSpace

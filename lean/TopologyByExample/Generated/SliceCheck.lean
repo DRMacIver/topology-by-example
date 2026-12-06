@@ -12,6 +12,14 @@ public import TopologyByExample.Slices.S5
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S4
 public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff00
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff03
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06
+public import TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07
 public import TopologyByExample.Slices.S2.Complete
 public import TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
 public import TopologyByExample.Generated.SliceCheckConditionalConnectednessSeparationCovering00
@@ -69,6 +77,7 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.Brooms
+public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
@@ -85,6 +94,11 @@ public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CompactUncountableStar
@@ -294,6 +308,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -420,9 +435,9 @@ open Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 
-example : Fin 1687 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Candidates.candidates
-example : Fin 37 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows
-example : (Fin 28 → Bool) → TopologyByExample.Slices.Sparse.Outcome 37 1687 := TopologyByExample.Slices.CompactHausdorff.Classification.classify
+example : Fin 677 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Candidates.candidates
+example : Fin 143 → Fin 28 → Bool := TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows
+example : (Fin 28 → Bool) → TopologyByExample.Slices.Sparse.Outcome 143 677 := TopologyByExample.Slices.CompactHausdorff.Classification.classify
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow X ⟨0, by decide⟩ =
       @decide (Finite X) (Classical.propDecidable _) := rfl
@@ -523,3441 +538,1633 @@ example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨4, 
 example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨5, by decide⟩ =
     (fun j : Fin 28 ↦ (1179648 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨6, by decide⟩ =
-    (fun j : Fin 28 ↦ (196608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨7, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨8, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨9, by decide⟩ =
     (fun j : Fin 28 ↦ (16384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨10, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨7, by decide⟩ =
     (fun j : Fin 28 ↦ (134234112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨11, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨8, by decide⟩ =
     (fun j : Fin 28 ↦ (4210688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨12, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨9, by decide⟩ =
     (fun j : Fin 28 ↦ (138428416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨13, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨10, by decide⟩ =
     (fun j : Fin 28 ↦ (1064960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨14, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨11, by decide⟩ =
     (fun j : Fin 28 ↦ (5259264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨15, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨12, by decide⟩ =
     (fun j : Fin 28 ↦ (7356416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨16, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨13, by decide⟩ =
     (fun j : Fin 28 ↦ (8192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨17, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨14, by decide⟩ =
     (fun j : Fin 28 ↦ (134225920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨18, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨15, by decide⟩ =
     (fun j : Fin 28 ↦ (1056768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨19, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨16, by decide⟩ =
     (fun j : Fin 28 ↦ (139264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨20, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨17, by decide⟩ =
     (fun j : Fin 28 ↦ (134356992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨21, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨18, by decide⟩ =
     (fun j : Fin 28 ↦ (1187840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨22, by decide⟩ =
-    (fun j : Fin 28 ↦ (204800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨23, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨24, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨25, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨19, by decide⟩ =
     (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨26, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨20, by decide⟩ =
     (fun j : Fin 28 ↦ (134242304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨27, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨21, by decide⟩ =
     (fun j : Fin 28 ↦ (1073152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨28, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨22, by decide⟩ =
     (fun j : Fin 28 ↦ (12288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨29, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨23, by decide⟩ =
     (fun j : Fin 28 ↦ (134230016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨30, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨24, by decide⟩ =
     (fun j : Fin 28 ↦ (1060864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨31, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨25, by decide⟩ =
     (fun j : Fin 28 ↦ (1585152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨32, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨26, by decide⟩ =
     (fun j : Fin 28 ↦ (143360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨33, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨27, by decide⟩ =
     (fun j : Fin 28 ↦ (134361088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨34, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨28, by decide⟩ =
     (fun j : Fin 28 ↦ (1191936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨35, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨29, by decide⟩ =
     (fun j : Fin 28 ↦ (1716224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨36, by decide⟩ =
-    (fun j : Fin 28 ↦ (208896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨37, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨38, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨39, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨40, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨30, by decide⟩ =
     (fun j : Fin 28 ↦ (14336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨41, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨31, by decide⟩ =
     (fun j : Fin 28 ↦ (134232064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨42, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨32, by decide⟩ =
     (fun j : Fin 28 ↦ (1062912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨43, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨33, by decide⟩ =
     (fun j : Fin 28 ↦ (1587200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨44, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨34, by decide⟩ =
     (fun j : Fin 28 ↦ (145408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨45, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨35, by decide⟩ =
     (fun j : Fin 28 ↦ (134363136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨46, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨36, by decide⟩ =
     (fun j : Fin 28 ↦ (8534016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨47, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨37, by decide⟩ =
     (fun j : Fin 28 ↦ (142751744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨48, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨38, by decide⟩ =
     (fun j : Fin 28 ↦ (1193984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨49, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨39, by decide⟩ =
     (fun j : Fin 28 ↦ (9582592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨50, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨40, by decide⟩ =
     (fun j : Fin 28 ↦ (1718272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨51, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨41, by decide⟩ =
     (fun j : Fin 28 ↦ (10106880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨52, by decide⟩ =
-    (fun j : Fin 28 ↦ (210944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨53, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨54, by decide⟩ =
-    (fun j : Fin 28 ↦ (8599552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨55, by decide⟩ =
-    (fun j : Fin 28 ↦ (142817280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨56, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨57, by decide⟩ =
-    (fun j : Fin 28 ↦ (9648128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨58, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨59, by decide⟩ =
-    (fun j : Fin 28 ↦ (10172416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨60, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨42, by decide⟩ =
     (fun j : Fin 28 ↦ (1024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨61, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨43, by decide⟩ =
     (fun j : Fin 28 ↦ (134218752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨62, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨44, by decide⟩ =
     (fun j : Fin 28 ↦ (1049600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨63, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨45, by decide⟩ =
     (fun j : Fin 28 ↦ (132096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨64, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨46, by decide⟩ =
     (fun j : Fin 28 ↦ (134349824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨65, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨47, by decide⟩ =
     (fun j : Fin 28 ↦ (1180672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨66, by decide⟩ =
-    (fun j : Fin 28 ↦ (197632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨67, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨68, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨69, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨48, by decide⟩ =
     (fun j : Fin 28 ↦ (9216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨70, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨49, by decide⟩ =
     (fun j : Fin 28 ↦ (134226944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨71, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨50, by decide⟩ =
     (fun j : Fin 28 ↦ (1057792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨72, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨51, by decide⟩ =
     (fun j : Fin 28 ↦ (140288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨73, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨52, by decide⟩ =
     (fun j : Fin 28 ↦ (134358016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨74, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨53, by decide⟩ =
     (fun j : Fin 28 ↦ (1188864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨75, by decide⟩ =
-    (fun j : Fin 28 ↦ (205824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨76, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨77, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨78, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨54, by decide⟩ =
     (fun j : Fin 28 ↦ (13312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨79, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨55, by decide⟩ =
     (fun j : Fin 28 ↦ (134231040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨80, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨56, by decide⟩ =
     (fun j : Fin 28 ↦ (1061888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨81, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨57, by decide⟩ =
     (fun j : Fin 28 ↦ (1586176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨82, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨58, by decide⟩ =
     (fun j : Fin 28 ↦ (144384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨83, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨59, by decide⟩ =
     (fun j : Fin 28 ↦ (134362112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨84, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨60, by decide⟩ =
     (fun j : Fin 28 ↦ (1192960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨85, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨61, by decide⟩ =
     (fun j : Fin 28 ↦ (1717248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨86, by decide⟩ =
-    (fun j : Fin 28 ↦ (209920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨87, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨88, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨89, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨90, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨62, by decide⟩ =
     (fun j : Fin 28 ↦ (13824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨91, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨63, by decide⟩ =
     (fun j : Fin 28 ↦ (134231552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨92, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨64, by decide⟩ =
     (fun j : Fin 28 ↦ (1062400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨93, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨65, by decide⟩ =
     (fun j : Fin 28 ↦ (1586688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨94, by decide⟩ =
-    (fun j : Fin 28 ↦ (144896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨95, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨96, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨97, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨98, by decide⟩ =
-    (fun j : Fin 28 ↦ (210432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨99, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨100, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨101, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨102, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨66, by decide⟩ =
     (fun j : Fin 28 ↦ (16128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨103, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨67, by decide⟩ =
     (fun j : Fin 28 ↦ (134233856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨104, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨68, by decide⟩ =
     (fun j : Fin 28 ↦ (67124992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨105, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨69, by decide⟩ =
     (fun j : Fin 28 ↦ (201342720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨106, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨70, by decide⟩ =
     (fun j : Fin 28 ↦ (100679424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨107, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨71, by decide⟩ =
     (fun j : Fin 28 ↦ (234897152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨108, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨72, by decide⟩ =
     (fun j : Fin 28 ↦ (1064704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨109, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨73, by decide⟩ =
     (fun j : Fin 28 ↦ (68173568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨110, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨74, by decide⟩ =
     (fun j : Fin 28 ↦ (101728000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨111, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨75, by decide⟩ =
     (fun j : Fin 28 ↦ (1588992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨112, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨113, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨76, by decide⟩ =
     (fun j : Fin 28 ↦ (102252288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨114, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨77, by decide⟩ =
     (fun j : Fin 28 ↦ (147200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨115, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨78, by decide⟩ =
     (fun j : Fin 28 ↦ (134364928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨116, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨79, by decide⟩ =
     (fun j : Fin 28 ↦ (67256064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨117, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨80, by decide⟩ =
     (fun j : Fin 28 ↦ (201473792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨118, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨81, by decide⟩ =
     (fun j : Fin 28 ↦ (100810496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨119, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨82, by decide⟩ =
     (fun j : Fin 28 ↦ (235028224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨120, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨83, by decide⟩ =
     (fun j : Fin 28 ↦ (1195776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨121, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨84, by decide⟩ =
     (fun j : Fin 28 ↦ (68304640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨122, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨85, by decide⟩ =
     (fun j : Fin 28 ↦ (101859072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨123, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨86, by decide⟩ =
     (fun j : Fin 28 ↦ (1720064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨124, by decide⟩ =
-    (fun j : Fin 28 ↦ (68828928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨125, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨87, by decide⟩ =
     (fun j : Fin 28 ↦ (102383360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨126, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨88, by decide⟩ =
     (fun j : Fin 28 ↦ (212736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨127, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨89, by decide⟩ =
     (fun j : Fin 28 ↦ (134430464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨128, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨90, by decide⟩ =
     (fun j : Fin 28 ↦ (67321600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨129, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨91, by decide⟩ =
     (fun j : Fin 28 ↦ (201539328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨130, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨92, by decide⟩ =
     (fun j : Fin 28 ↦ (100876032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨131, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨93, by decide⟩ =
     (fun j : Fin 28 ↦ (235093760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨132, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨94, by decide⟩ =
     (fun j : Fin 28 ↦ (1261312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨133, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨95, by decide⟩ =
     (fun j : Fin 28 ↦ (68370176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨134, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨96, by decide⟩ =
     (fun j : Fin 28 ↦ (101924608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨135, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨136, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨137, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨97, by decide⟩ =
     (fun j : Fin 28 ↦ (102448896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨138, by decide⟩ =
-    (fun j : Fin 28 ↦ (16256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨139, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨140, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨141, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨142, by decide⟩ =
-    (fun j : Fin 28 ↦ (100679552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨143, by decide⟩ =
-    (fun j : Fin 28 ↦ (234897280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨144, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨145, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨146, by decide⟩ =
-    (fun j : Fin 28 ↦ (101728128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨147, by decide⟩ =
-    (fun j : Fin 28 ↦ (147328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨148, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨149, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨150, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨151, by decide⟩ =
-    (fun j : Fin 28 ↦ (100810624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨152, by decide⟩ =
-    (fun j : Fin 28 ↦ (235028352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨153, by decide⟩ =
-    (fun j : Fin 28 ↦ (8535936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨154, by decide⟩ =
-    (fun j : Fin 28 ↦ (142753664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨155, by decide⟩ =
-    (fun j : Fin 28 ↦ (75644800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨156, by decide⟩ =
-    (fun j : Fin 28 ↦ (209862528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨157, by decide⟩ =
-    (fun j : Fin 28 ↦ (109199232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨158, by decide⟩ =
-    (fun j : Fin 28 ↦ (243416960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨159, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨160, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨161, by decide⟩ =
-    (fun j : Fin 28 ↦ (101859200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨162, by decide⟩ =
-    (fun j : Fin 28 ↦ (9584512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨163, by decide⟩ =
-    (fun j : Fin 28 ↦ (76693376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨164, by decide⟩ =
-    (fun j : Fin 28 ↦ (110247808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨165, by decide⟩ =
-    (fun j : Fin 28 ↦ (212864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨166, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨167, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨168, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨169, by decide⟩ =
-    (fun j : Fin 28 ↦ (100876160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨170, by decide⟩ =
-    (fun j : Fin 28 ↦ (235093888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨171, by decide⟩ =
-    (fun j : Fin 28 ↦ (8601472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨172, by decide⟩ =
-    (fun j : Fin 28 ↦ (142819200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨173, by decide⟩ =
-    (fun j : Fin 28 ↦ (75710336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨174, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨175, by decide⟩ =
-    (fun j : Fin 28 ↦ (109264768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨176, by decide⟩ =
-    (fun j : Fin 28 ↦ (243482496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨177, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨178, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨179, by decide⟩ =
-    (fun j : Fin 28 ↦ (101924736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨180, by decide⟩ =
-    (fun j : Fin 28 ↦ (9650048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨181, by decide⟩ =
-    (fun j : Fin 28 ↦ (76758912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨182, by decide⟩ =
-    (fun j : Fin 28 ↦ (110313344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨183, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨98, by decide⟩ =
     (fun j : Fin 28 ↦ (64 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨184, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨99, by decide⟩ =
     (fun j : Fin 28 ↦ (134217792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨185, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨100, by decide⟩ =
     (fun j : Fin 28 ↦ (1048640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨186, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨101, by decide⟩ =
     (fun j : Fin 28 ↦ (131136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨187, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨102, by decide⟩ =
     (fun j : Fin 28 ↦ (134348864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨188, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨103, by decide⟩ =
     (fun j : Fin 28 ↦ (1179712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨189, by decide⟩ =
-    (fun j : Fin 28 ↦ (196672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨190, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨191, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨192, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨104, by decide⟩ =
     (fun j : Fin 28 ↦ (16448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨193, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨105, by decide⟩ =
     (fun j : Fin 28 ↦ (134234176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨194, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨106, by decide⟩ =
     (fun j : Fin 28 ↦ (4210752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨195, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨107, by decide⟩ =
     (fun j : Fin 28 ↦ (138428480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨196, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨108, by decide⟩ =
     (fun j : Fin 28 ↦ (1065024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨197, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨109, by decide⟩ =
     (fun j : Fin 28 ↦ (5259328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨198, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨110, by decide⟩ =
     (fun j : Fin 28 ↦ (7356480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨199, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨111, by decide⟩ =
     (fun j : Fin 28 ↦ (8256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨200, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨112, by decide⟩ =
     (fun j : Fin 28 ↦ (134225984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨201, by decide⟩ =
-    (fun j : Fin 28 ↦ (16785472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨202, by decide⟩ =
-    (fun j : Fin 28 ↦ (151003200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨203, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨113, by decide⟩ =
     (fun j : Fin 28 ↦ (1056832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨204, by decide⟩ =
-    (fun j : Fin 28 ↦ (17834048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨205, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨114, by decide⟩ =
     (fun j : Fin 28 ↦ (139328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨206, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨115, by decide⟩ =
     (fun j : Fin 28 ↦ (134357056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨207, by decide⟩ =
-    (fun j : Fin 28 ↦ (16916544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨208, by decide⟩ =
-    (fun j : Fin 28 ↦ (151134272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨209, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨116, by decide⟩ =
     (fun j : Fin 28 ↦ (1187904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨210, by decide⟩ =
-    (fun j : Fin 28 ↦ (17965120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨211, by decide⟩ =
-    (fun j : Fin 28 ↦ (204864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨212, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨213, by decide⟩ =
-    (fun j : Fin 28 ↦ (16982080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨214, by decide⟩ =
-    (fun j : Fin 28 ↦ (151199808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨215, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨216, by decide⟩ =
-    (fun j : Fin 28 ↦ (18030656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨217, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨117, by decide⟩ =
     (fun j : Fin 28 ↦ (24640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨218, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨118, by decide⟩ =
     (fun j : Fin 28 ↦ (134242368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨219, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨119, by decide⟩ =
     (fun j : Fin 28 ↦ (16801856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨220, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨120, by decide⟩ =
     (fun j : Fin 28 ↦ (151019584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨221, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨121, by decide⟩ =
     (fun j : Fin 28 ↦ (1073216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨222, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨122, by decide⟩ =
     (fun j : Fin 28 ↦ (17850432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨223, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨123, by decide⟩ =
     (fun j : Fin 28 ↦ (12352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨224, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨124, by decide⟩ =
     (fun j : Fin 28 ↦ (134230080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨225, by decide⟩ =
-    (fun j : Fin 28 ↦ (16789568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨226, by decide⟩ =
-    (fun j : Fin 28 ↦ (151007296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨227, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨125, by decide⟩ =
     (fun j : Fin 28 ↦ (1060928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨228, by decide⟩ =
-    (fun j : Fin 28 ↦ (17838144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨229, by decide⟩ =
-    (fun j : Fin 28 ↦ (1585216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨230, by decide⟩ =
-    (fun j : Fin 28 ↦ (18362432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨231, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨126, by decide⟩ =
     (fun j : Fin 28 ↦ (143424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨232, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨127, by decide⟩ =
     (fun j : Fin 28 ↦ (134361152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨233, by decide⟩ =
-    (fun j : Fin 28 ↦ (16920640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨234, by decide⟩ =
-    (fun j : Fin 28 ↦ (151138368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨235, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨128, by decide⟩ =
     (fun j : Fin 28 ↦ (1192000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨236, by decide⟩ =
-    (fun j : Fin 28 ↦ (17969216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨237, by decide⟩ =
-    (fun j : Fin 28 ↦ (1716288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨238, by decide⟩ =
-    (fun j : Fin 28 ↦ (18493504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨239, by decide⟩ =
-    (fun j : Fin 28 ↦ (208960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨240, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨241, by decide⟩ =
-    (fun j : Fin 28 ↦ (16986176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨242, by decide⟩ =
-    (fun j : Fin 28 ↦ (151203904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨243, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨244, by decide⟩ =
-    (fun j : Fin 28 ↦ (18034752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨245, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨246, by decide⟩ =
-    (fun j : Fin 28 ↦ (18559040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨247, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨129, by decide⟩ =
     (fun j : Fin 28 ↦ (14400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨248, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨130, by decide⟩ =
     (fun j : Fin 28 ↦ (134232128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨249, by decide⟩ =
-    (fun j : Fin 28 ↦ (16791616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨250, by decide⟩ =
-    (fun j : Fin 28 ↦ (151009344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨251, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨131, by decide⟩ =
     (fun j : Fin 28 ↦ (1062976 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨252, by decide⟩ =
-    (fun j : Fin 28 ↦ (17840192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨253, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨254, by decide⟩ =
-    (fun j : Fin 28 ↦ (18364480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨255, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨132, by decide⟩ =
     (fun j : Fin 28 ↦ (145472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨256, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨133, by decide⟩ =
     (fun j : Fin 28 ↦ (134363200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨257, by decide⟩ =
-    (fun j : Fin 28 ↦ (16922688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨258, by decide⟩ =
-    (fun j : Fin 28 ↦ (151140416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨259, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨134, by decide⟩ =
     (fun j : Fin 28 ↦ (1194048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨260, by decide⟩ =
-    (fun j : Fin 28 ↦ (17971264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨261, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨262, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495552 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨263, by decide⟩ =
-    (fun j : Fin 28 ↦ (211008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨264, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨265, by decide⟩ =
-    (fun j : Fin 28 ↦ (16988224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨266, by decide⟩ =
-    (fun j : Fin 28 ↦ (151205952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨267, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨268, by decide⟩ =
-    (fun j : Fin 28 ↦ (18036800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨269, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨270, by decide⟩ =
-    (fun j : Fin 28 ↦ (18561088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨271, by decide⟩ =
-    (fun j : Fin 28 ↦ (1088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨272, by decide⟩ =
-    (fun j : Fin 28 ↦ (134218816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨273, by decide⟩ =
-    (fun j : Fin 28 ↦ (1049664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨274, by decide⟩ =
-    (fun j : Fin 28 ↦ (132160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨275, by decide⟩ =
-    (fun j : Fin 28 ↦ (134349888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨276, by decide⟩ =
-    (fun j : Fin 28 ↦ (1180736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨277, by decide⟩ =
-    (fun j : Fin 28 ↦ (197696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨278, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨279, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨280, by decide⟩ =
-    (fun j : Fin 28 ↦ (9280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨281, by decide⟩ =
-    (fun j : Fin 28 ↦ (134227008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨282, by decide⟩ =
-    (fun j : Fin 28 ↦ (16786496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨283, by decide⟩ =
-    (fun j : Fin 28 ↦ (151004224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨284, by decide⟩ =
-    (fun j : Fin 28 ↦ (1057856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨285, by decide⟩ =
-    (fun j : Fin 28 ↦ (17835072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨286, by decide⟩ =
-    (fun j : Fin 28 ↦ (140352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨287, by decide⟩ =
-    (fun j : Fin 28 ↦ (134358080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨288, by decide⟩ =
-    (fun j : Fin 28 ↦ (16917568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨289, by decide⟩ =
-    (fun j : Fin 28 ↦ (151135296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨290, by decide⟩ =
-    (fun j : Fin 28 ↦ (1188928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨291, by decide⟩ =
-    (fun j : Fin 28 ↦ (17966144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨292, by decide⟩ =
-    (fun j : Fin 28 ↦ (205888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨293, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨294, by decide⟩ =
-    (fun j : Fin 28 ↦ (16983104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨295, by decide⟩ =
-    (fun j : Fin 28 ↦ (151200832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨296, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨297, by decide⟩ =
-    (fun j : Fin 28 ↦ (18031680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨298, by decide⟩ =
-    (fun j : Fin 28 ↦ (13376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨299, by decide⟩ =
-    (fun j : Fin 28 ↦ (134231104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨300, by decide⟩ =
-    (fun j : Fin 28 ↦ (16790592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨301, by decide⟩ =
-    (fun j : Fin 28 ↦ (151008320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨302, by decide⟩ =
-    (fun j : Fin 28 ↦ (1061952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨303, by decide⟩ =
-    (fun j : Fin 28 ↦ (17839168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨304, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨305, by decide⟩ =
-    (fun j : Fin 28 ↦ (18363456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨306, by decide⟩ =
-    (fun j : Fin 28 ↦ (144448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨307, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨308, by decide⟩ =
-    (fun j : Fin 28 ↦ (16921664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨309, by decide⟩ =
-    (fun j : Fin 28 ↦ (151139392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨310, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨311, by decide⟩ =
-    (fun j : Fin 28 ↦ (17970240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨312, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨313, by decide⟩ =
-    (fun j : Fin 28 ↦ (18494528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨314, by decide⟩ =
-    (fun j : Fin 28 ↦ (209984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨315, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨316, by decide⟩ =
-    (fun j : Fin 28 ↦ (16987200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨317, by decide⟩ =
-    (fun j : Fin 28 ↦ (151204928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨318, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨319, by decide⟩ =
-    (fun j : Fin 28 ↦ (18035776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨320, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨321, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨322, by decide⟩ =
-    (fun j : Fin 28 ↦ (13888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨323, by decide⟩ =
-    (fun j : Fin 28 ↦ (134231616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨324, by decide⟩ =
-    (fun j : Fin 28 ↦ (16791104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨325, by decide⟩ =
-    (fun j : Fin 28 ↦ (151008832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨326, by decide⟩ =
-    (fun j : Fin 28 ↦ (1062464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨327, by decide⟩ =
-    (fun j : Fin 28 ↦ (17839680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨328, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨329, by decide⟩ =
-    (fun j : Fin 28 ↦ (18363968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨330, by decide⟩ =
-    (fun j : Fin 28 ↦ (144960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨331, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨332, by decide⟩ =
-    (fun j : Fin 28 ↦ (16922176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨333, by decide⟩ =
-    (fun j : Fin 28 ↦ (151139904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨334, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨335, by decide⟩ =
-    (fun j : Fin 28 ↦ (17970752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨336, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨337, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨338, by decide⟩ =
-    (fun j : Fin 28 ↦ (210496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨339, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨340, by decide⟩ =
-    (fun j : Fin 28 ↦ (16987712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨341, by decide⟩ =
-    (fun j : Fin 28 ↦ (151205440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨342, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨343, by decide⟩ =
-    (fun j : Fin 28 ↦ (18036288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨344, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨345, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨346, by decide⟩ =
-    (fun j : Fin 28 ↦ (16192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨347, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨348, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨349, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨350, by decide⟩ =
-    (fun j : Fin 28 ↦ (16793408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨351, by decide⟩ =
-    (fun j : Fin 28 ↦ (151011136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨352, by decide⟩ =
-    (fun j : Fin 28 ↦ (83902272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨353, by decide⟩ =
-    (fun j : Fin 28 ↦ (218120000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨354, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨355, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨356, by decide⟩ =
-    (fun j : Fin 28 ↦ (17841984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨357, by decide⟩ =
-    (fun j : Fin 28 ↦ (84950848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨358, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨359, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨360, by decide⟩ =
-    (fun j : Fin 28 ↦ (18366272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨361, by decide⟩ =
-    (fun j : Fin 28 ↦ (85475136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨362, by decide⟩ =
-    (fun j : Fin 28 ↦ (147264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨363, by decide⟩ =
-    (fun j : Fin 28 ↦ (134364992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨364, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨365, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨366, by decide⟩ =
-    (fun j : Fin 28 ↦ (16924480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨367, by decide⟩ =
-    (fun j : Fin 28 ↦ (151142208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨368, by decide⟩ =
-    (fun j : Fin 28 ↦ (84033344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨369, by decide⟩ =
-    (fun j : Fin 28 ↦ (218251072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨370, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨371, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨372, by decide⟩ =
-    (fun j : Fin 28 ↦ (17973056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨373, by decide⟩ =
-    (fun j : Fin 28 ↦ (85081920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨374, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨375, by decide⟩ =
-    (fun j : Fin 28 ↦ (68828992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨376, by decide⟩ =
-    (fun j : Fin 28 ↦ (18497344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨377, by decide⟩ =
-    (fun j : Fin 28 ↦ (85606208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨378, by decide⟩ =
-    (fun j : Fin 28 ↦ (212800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨379, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨380, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨381, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨382, by decide⟩ =
-    (fun j : Fin 28 ↦ (16990016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨383, by decide⟩ =
-    (fun j : Fin 28 ↦ (151207744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨384, by decide⟩ =
-    (fun j : Fin 28 ↦ (84098880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨385, by decide⟩ =
-    (fun j : Fin 28 ↦ (218316608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨386, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨387, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨388, by decide⟩ =
-    (fun j : Fin 28 ↦ (18038592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨389, by decide⟩ =
-    (fun j : Fin 28 ↦ (85147456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨390, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨391, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨392, by decide⟩ =
-    (fun j : Fin 28 ↦ (18562880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨393, by decide⟩ =
-    (fun j : Fin 28 ↦ (85671744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨394, by decide⟩ =
-    (fun j : Fin 28 ↦ (16320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨395, by decide⟩ =
-    (fun j : Fin 28 ↦ (134234048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨396, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨397, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨398, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨399, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨400, by decide⟩ =
-    (fun j : Fin 28 ↦ (147392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨401, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨402, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨403, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨404, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨405, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨406, by decide⟩ =
-    (fun j : Fin 28 ↦ (212928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨407, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨408, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨409, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨410, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨411, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨412, by decide⟩ =
-    (fun j : Fin 28 ↦ (245696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨413, by decide⟩ =
-    (fun j : Fin 28 ↦ (134463424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨414, by decide⟩ =
-    (fun j : Fin 28 ↦ (67354560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨415, by decide⟩ =
-    (fun j : Fin 28 ↦ (201572288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨416, by decide⟩ =
-    (fun j : Fin 28 ↦ (8634304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨417, by decide⟩ =
-    (fun j : Fin 28 ↦ (142852032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨418, by decide⟩ =
-    (fun j : Fin 28 ↦ (75743168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨419, by decide⟩ =
-    (fun j : Fin 28 ↦ (209960896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨420, by decide⟩ =
-    (fun j : Fin 28 ↦ (1294272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨421, by decide⟩ =
-    (fun j : Fin 28 ↦ (68403136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨422, by decide⟩ =
-    (fun j : Fin 28 ↦ (9682880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨423, by decide⟩ =
-    (fun j : Fin 28 ↦ (76791744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨424, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨135, by decide⟩ =
     (fun j : Fin 28 ↦ (8 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨425, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨136, by decide⟩ =
     (fun j : Fin 28 ↦ (134217736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨426, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨137, by decide⟩ =
     (fun j : Fin 28 ↦ (1048584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨427, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨138, by decide⟩ =
     (fun j : Fin 28 ↦ (131080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨428, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨139, by decide⟩ =
     (fun j : Fin 28 ↦ (134348808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨429, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨140, by decide⟩ =
     (fun j : Fin 28 ↦ (1179656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨430, by decide⟩ =
-    (fun j : Fin 28 ↦ (196616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨431, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨432, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨433, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨141, by decide⟩ =
     (fun j : Fin 28 ↦ (16392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨434, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨142, by decide⟩ =
     (fun j : Fin 28 ↦ (134234120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨435, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨143, by decide⟩ =
     (fun j : Fin 28 ↦ (4210696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨436, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨144, by decide⟩ =
     (fun j : Fin 28 ↦ (138428424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨437, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨145, by decide⟩ =
     (fun j : Fin 28 ↦ (1064968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨438, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨146, by decide⟩ =
     (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨439, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨147, by decide⟩ =
     (fun j : Fin 28 ↦ (7356424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨440, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨148, by decide⟩ =
     (fun j : Fin 28 ↦ (8200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨441, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨149, by decide⟩ =
     (fun j : Fin 28 ↦ (134225928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨442, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨150, by decide⟩ =
     (fun j : Fin 28 ↦ (1056776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨443, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨151, by decide⟩ =
     (fun j : Fin 28 ↦ (139272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨444, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨152, by decide⟩ =
     (fun j : Fin 28 ↦ (134357000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨445, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨153, by decide⟩ =
     (fun j : Fin 28 ↦ (1187848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨446, by decide⟩ =
-    (fun j : Fin 28 ↦ (204808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨447, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨448, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨449, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨154, by decide⟩ =
     (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨450, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨155, by decide⟩ =
     (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨451, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨156, by decide⟩ =
     (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨452, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨157, by decide⟩ =
     (fun j : Fin 28 ↦ (12296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨453, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨158, by decide⟩ =
     (fun j : Fin 28 ↦ (134230024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨454, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨159, by decide⟩ =
     (fun j : Fin 28 ↦ (1060872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨455, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨160, by decide⟩ =
     (fun j : Fin 28 ↦ (1585160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨456, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨161, by decide⟩ =
     (fun j : Fin 28 ↦ (143368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨457, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨162, by decide⟩ =
     (fun j : Fin 28 ↦ (134361096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨458, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨163, by decide⟩ =
     (fun j : Fin 28 ↦ (1191944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨459, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨164, by decide⟩ =
     (fun j : Fin 28 ↦ (1716232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨460, by decide⟩ =
-    (fun j : Fin 28 ↦ (208904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨461, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨462, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨463, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨464, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨165, by decide⟩ =
     (fun j : Fin 28 ↦ (14344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨465, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨166, by decide⟩ =
     (fun j : Fin 28 ↦ (134232072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨466, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨167, by decide⟩ =
     (fun j : Fin 28 ↦ (1062920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨467, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨168, by decide⟩ =
     (fun j : Fin 28 ↦ (1587208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨468, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨169, by decide⟩ =
     (fun j : Fin 28 ↦ (145416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨469, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨170, by decide⟩ =
     (fun j : Fin 28 ↦ (134363144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨470, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨171, by decide⟩ =
     (fun j : Fin 28 ↦ (8534024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨471, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨172, by decide⟩ =
     (fun j : Fin 28 ↦ (142751752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨472, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨173, by decide⟩ =
     (fun j : Fin 28 ↦ (1193992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨473, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨174, by decide⟩ =
     (fun j : Fin 28 ↦ (9582600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨474, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨175, by decide⟩ =
     (fun j : Fin 28 ↦ (1718280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨475, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨176, by decide⟩ =
     (fun j : Fin 28 ↦ (10106888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨476, by decide⟩ =
-    (fun j : Fin 28 ↦ (210952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨477, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨478, by decide⟩ =
-    (fun j : Fin 28 ↦ (8599560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨479, by decide⟩ =
-    (fun j : Fin 28 ↦ (142817288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨480, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨481, by decide⟩ =
-    (fun j : Fin 28 ↦ (9648136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨482, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨483, by decide⟩ =
-    (fun j : Fin 28 ↦ (10172424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨484, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨177, by decide⟩ =
     (fun j : Fin 28 ↦ (1032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨485, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨178, by decide⟩ =
     (fun j : Fin 28 ↦ (134218760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨486, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨179, by decide⟩ =
     (fun j : Fin 28 ↦ (1049608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨487, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨180, by decide⟩ =
     (fun j : Fin 28 ↦ (132104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨488, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨181, by decide⟩ =
     (fun j : Fin 28 ↦ (134349832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨489, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨182, by decide⟩ =
     (fun j : Fin 28 ↦ (1180680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨490, by decide⟩ =
-    (fun j : Fin 28 ↦ (197640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨491, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨492, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨493, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨183, by decide⟩ =
     (fun j : Fin 28 ↦ (9224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨494, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨184, by decide⟩ =
     (fun j : Fin 28 ↦ (134226952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨495, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨185, by decide⟩ =
     (fun j : Fin 28 ↦ (1057800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨496, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨186, by decide⟩ =
     (fun j : Fin 28 ↦ (140296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨497, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨187, by decide⟩ =
     (fun j : Fin 28 ↦ (134358024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨498, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨188, by decide⟩ =
     (fun j : Fin 28 ↦ (1188872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨499, by decide⟩ =
-    (fun j : Fin 28 ↦ (205832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨500, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨501, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨502, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨189, by decide⟩ =
     (fun j : Fin 28 ↦ (13320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨503, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨190, by decide⟩ =
     (fun j : Fin 28 ↦ (134231048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨504, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨191, by decide⟩ =
     (fun j : Fin 28 ↦ (1061896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨505, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨192, by decide⟩ =
     (fun j : Fin 28 ↦ (1586184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨506, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨193, by decide⟩ =
     (fun j : Fin 28 ↦ (144392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨507, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨194, by decide⟩ =
     (fun j : Fin 28 ↦ (134362120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨508, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨195, by decide⟩ =
     (fun j : Fin 28 ↦ (1192968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨509, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨196, by decide⟩ =
     (fun j : Fin 28 ↦ (1717256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨510, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨511, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨512, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨513, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨514, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨197, by decide⟩ =
     (fun j : Fin 28 ↦ (13832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨515, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨198, by decide⟩ =
     (fun j : Fin 28 ↦ (134231560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨516, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨199, by decide⟩ =
     (fun j : Fin 28 ↦ (1062408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨517, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨200, by decide⟩ =
     (fun j : Fin 28 ↦ (1586696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨518, by decide⟩ =
-    (fun j : Fin 28 ↦ (144904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨519, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨520, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨521, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨522, by decide⟩ =
-    (fun j : Fin 28 ↦ (210440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨523, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨524, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨525, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨526, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨201, by decide⟩ =
     (fun j : Fin 28 ↦ (16136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨527, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨202, by decide⟩ =
     (fun j : Fin 28 ↦ (134233864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨528, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨529, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨530, by decide⟩ =
-    (fun j : Fin 28 ↦ (100679432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨531, by decide⟩ =
-    (fun j : Fin 28 ↦ (234897160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨532, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨203, by decide⟩ =
     (fun j : Fin 28 ↦ (1064712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨533, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨534, by decide⟩ =
-    (fun j : Fin 28 ↦ (101728008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨535, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨204, by decide⟩ =
     (fun j : Fin 28 ↦ (1589000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨536, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨537, by decide⟩ =
-    (fun j : Fin 28 ↦ (102252296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨538, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨205, by decide⟩ =
     (fun j : Fin 28 ↦ (147208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨539, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨206, by decide⟩ =
     (fun j : Fin 28 ↦ (134364936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨540, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨541, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨542, by decide⟩ =
-    (fun j : Fin 28 ↦ (100810504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨543, by decide⟩ =
-    (fun j : Fin 28 ↦ (235028232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨544, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨207, by decide⟩ =
     (fun j : Fin 28 ↦ (1195784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨545, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨546, by decide⟩ =
-    (fun j : Fin 28 ↦ (101859080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨547, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨208, by decide⟩ =
     (fun j : Fin 28 ↦ (1720072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨548, by decide⟩ =
-    (fun j : Fin 28 ↦ (68828936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨549, by decide⟩ =
-    (fun j : Fin 28 ↦ (102383368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨550, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨209, by decide⟩ =
     (fun j : Fin 28 ↦ (212744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨551, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨210, by decide⟩ =
     (fun j : Fin 28 ↦ (134430472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨552, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨553, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨554, by decide⟩ =
-    (fun j : Fin 28 ↦ (100876040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨555, by decide⟩ =
-    (fun j : Fin 28 ↦ (235093768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨556, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨211, by decide⟩ =
     (fun j : Fin 28 ↦ (1261320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨557, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨558, by decide⟩ =
-    (fun j : Fin 28 ↦ (101924616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨559, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨560, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨561, by decide⟩ =
-    (fun j : Fin 28 ↦ (102448904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨562, by decide⟩ =
-    (fun j : Fin 28 ↦ (16264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨563, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨564, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨565, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨566, by decide⟩ =
-    (fun j : Fin 28 ↦ (100679560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨567, by decide⟩ =
-    (fun j : Fin 28 ↦ (234897288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨568, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨569, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨570, by decide⟩ =
-    (fun j : Fin 28 ↦ (101728136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨571, by decide⟩ =
-    (fun j : Fin 28 ↦ (147336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨572, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨573, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨574, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨575, by decide⟩ =
-    (fun j : Fin 28 ↦ (100810632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨576, by decide⟩ =
-    (fun j : Fin 28 ↦ (235028360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨577, by decide⟩ =
-    (fun j : Fin 28 ↦ (8535944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨578, by decide⟩ =
-    (fun j : Fin 28 ↦ (142753672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨579, by decide⟩ =
-    (fun j : Fin 28 ↦ (75644808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨580, by decide⟩ =
-    (fun j : Fin 28 ↦ (209862536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨581, by decide⟩ =
-    (fun j : Fin 28 ↦ (109199240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨582, by decide⟩ =
-    (fun j : Fin 28 ↦ (243416968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨583, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨584, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨585, by decide⟩ =
-    (fun j : Fin 28 ↦ (101859208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨586, by decide⟩ =
-    (fun j : Fin 28 ↦ (9584520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨587, by decide⟩ =
-    (fun j : Fin 28 ↦ (76693384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨588, by decide⟩ =
-    (fun j : Fin 28 ↦ (110247816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨589, by decide⟩ =
-    (fun j : Fin 28 ↦ (212872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨590, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨591, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨592, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨593, by decide⟩ =
-    (fun j : Fin 28 ↦ (100876168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨594, by decide⟩ =
-    (fun j : Fin 28 ↦ (235093896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨595, by decide⟩ =
-    (fun j : Fin 28 ↦ (8601480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨596, by decide⟩ =
-    (fun j : Fin 28 ↦ (142819208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨597, by decide⟩ =
-    (fun j : Fin 28 ↦ (75710344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨598, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨599, by decide⟩ =
-    (fun j : Fin 28 ↦ (109264776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨600, by decide⟩ =
-    (fun j : Fin 28 ↦ (243482504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨601, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨602, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨603, by decide⟩ =
-    (fun j : Fin 28 ↦ (101924744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨604, by decide⟩ =
-    (fun j : Fin 28 ↦ (9650056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨605, by decide⟩ =
-    (fun j : Fin 28 ↦ (76758920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨606, by decide⟩ =
-    (fun j : Fin 28 ↦ (110313352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨607, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨212, by decide⟩ =
     (fun j : Fin 28 ↦ (72 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨608, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨213, by decide⟩ =
     (fun j : Fin 28 ↦ (134217800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨609, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨214, by decide⟩ =
     (fun j : Fin 28 ↦ (1048648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨610, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨215, by decide⟩ =
     (fun j : Fin 28 ↦ (131144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨611, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨216, by decide⟩ =
     (fun j : Fin 28 ↦ (134348872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨612, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨217, by decide⟩ =
     (fun j : Fin 28 ↦ (1179720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨613, by decide⟩ =
-    (fun j : Fin 28 ↦ (196680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨614, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨615, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨616, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨218, by decide⟩ =
     (fun j : Fin 28 ↦ (16456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨617, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨219, by decide⟩ =
     (fun j : Fin 28 ↦ (134234184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨618, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨220, by decide⟩ =
     (fun j : Fin 28 ↦ (4210760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨619, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨221, by decide⟩ =
     (fun j : Fin 28 ↦ (138428488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨620, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨222, by decide⟩ =
     (fun j : Fin 28 ↦ (1065032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨621, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨223, by decide⟩ =
     (fun j : Fin 28 ↦ (5259336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨622, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨224, by decide⟩ =
     (fun j : Fin 28 ↦ (7356488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨623, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨225, by decide⟩ =
     (fun j : Fin 28 ↦ (8264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨624, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨226, by decide⟩ =
     (fun j : Fin 28 ↦ (134225992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨625, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨227, by decide⟩ =
     (fun j : Fin 28 ↦ (1056840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨626, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨228, by decide⟩ =
     (fun j : Fin 28 ↦ (139336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨627, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨229, by decide⟩ =
     (fun j : Fin 28 ↦ (134357064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨628, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨230, by decide⟩ =
     (fun j : Fin 28 ↦ (1187912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨629, by decide⟩ =
-    (fun j : Fin 28 ↦ (204872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨630, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨631, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨632, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨231, by decide⟩ =
     (fun j : Fin 28 ↦ (24648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨633, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨232, by decide⟩ =
     (fun j : Fin 28 ↦ (134242376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨634, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨233, by decide⟩ =
     (fun j : Fin 28 ↦ (1073224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨635, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨234, by decide⟩ =
     (fun j : Fin 28 ↦ (12360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨636, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨235, by decide⟩ =
     (fun j : Fin 28 ↦ (134230088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨637, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨236, by decide⟩ =
     (fun j : Fin 28 ↦ (1060936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨638, by decide⟩ =
-    (fun j : Fin 28 ↦ (1585224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨639, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨237, by decide⟩ =
     (fun j : Fin 28 ↦ (143432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨640, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨238, by decide⟩ =
     (fun j : Fin 28 ↦ (134361160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨641, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨239, by decide⟩ =
     (fun j : Fin 28 ↦ (1192008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨642, by decide⟩ =
-    (fun j : Fin 28 ↦ (1716296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨643, by decide⟩ =
-    (fun j : Fin 28 ↦ (208968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨644, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨645, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨646, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨647, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨240, by decide⟩ =
     (fun j : Fin 28 ↦ (14408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨648, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨241, by decide⟩ =
     (fun j : Fin 28 ↦ (134232136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨649, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨242, by decide⟩ =
     (fun j : Fin 28 ↦ (1062984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨650, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨651, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨243, by decide⟩ =
     (fun j : Fin 28 ↦ (145480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨652, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨244, by decide⟩ =
     (fun j : Fin 28 ↦ (134363208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨653, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨245, by decide⟩ =
     (fun j : Fin 28 ↦ (1194056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨654, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨655, by decide⟩ =
-    (fun j : Fin 28 ↦ (211016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨656, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨657, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨658, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨659, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨246, by decide⟩ =
     (fun j : Fin 28 ↦ (1096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨660, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨247, by decide⟩ =
     (fun j : Fin 28 ↦ (134218824 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨661, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨248, by decide⟩ =
     (fun j : Fin 28 ↦ (1049672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨662, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨249, by decide⟩ =
     (fun j : Fin 28 ↦ (132168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨663, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨250, by decide⟩ =
     (fun j : Fin 28 ↦ (134349896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨664, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨251, by decide⟩ =
     (fun j : Fin 28 ↦ (1180744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨665, by decide⟩ =
-    (fun j : Fin 28 ↦ (197704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨666, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨667, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨668, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨252, by decide⟩ =
     (fun j : Fin 28 ↦ (9288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨669, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨253, by decide⟩ =
     (fun j : Fin 28 ↦ (134227016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨670, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨254, by decide⟩ =
     (fun j : Fin 28 ↦ (1057864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨671, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨255, by decide⟩ =
     (fun j : Fin 28 ↦ (140360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨672, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨256, by decide⟩ =
     (fun j : Fin 28 ↦ (134358088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨673, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨257, by decide⟩ =
     (fun j : Fin 28 ↦ (1188936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨674, by decide⟩ =
-    (fun j : Fin 28 ↦ (205896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨675, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨676, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨677, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨258, by decide⟩ =
     (fun j : Fin 28 ↦ (13384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨678, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨259, by decide⟩ =
     (fun j : Fin 28 ↦ (134231112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨679, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨260, by decide⟩ =
     (fun j : Fin 28 ↦ (1061960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨680, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨681, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨261, by decide⟩ =
     (fun j : Fin 28 ↦ (144456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨682, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨262, by decide⟩ =
     (fun j : Fin 28 ↦ (134362184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨683, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨263, by decide⟩ =
     (fun j : Fin 28 ↦ (1193032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨684, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨685, by decide⟩ =
-    (fun j : Fin 28 ↦ (209992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨686, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨687, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨688, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨689, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨264, by decide⟩ =
     (fun j : Fin 28 ↦ (13896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨690, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨265, by decide⟩ =
     (fun j : Fin 28 ↦ (134231624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨691, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨266, by decide⟩ =
     (fun j : Fin 28 ↦ (1062472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨692, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨693, by decide⟩ =
-    (fun j : Fin 28 ↦ (144968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨694, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨695, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨696, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨697, by decide⟩ =
-    (fun j : Fin 28 ↦ (210504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨698, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨699, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨700, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨701, by decide⟩ =
-    (fun j : Fin 28 ↦ (16200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨702, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨703, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨704, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨705, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨706, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨707, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨708, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨709, by decide⟩ =
-    (fun j : Fin 28 ↦ (147272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨710, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨711, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨712, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨713, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨714, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨715, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨716, by decide⟩ =
-    (fun j : Fin 28 ↦ (68829000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨717, by decide⟩ =
-    (fun j : Fin 28 ↦ (212808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨718, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨719, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨720, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨721, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨722, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨723, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨724, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨725, by decide⟩ =
-    (fun j : Fin 28 ↦ (16328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨726, by decide⟩ =
-    (fun j : Fin 28 ↦ (134234056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨727, by decide⟩ =
-    (fun j : Fin 28 ↦ (67125192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨728, by decide⟩ =
-    (fun j : Fin 28 ↦ (201342920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨729, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨730, by decide⟩ =
-    (fun j : Fin 28 ↦ (68173768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨731, by decide⟩ =
-    (fun j : Fin 28 ↦ (147400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨732, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨733, by decide⟩ =
-    (fun j : Fin 28 ↦ (67256264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨734, by decide⟩ =
-    (fun j : Fin 28 ↦ (201473992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨735, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195976 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨736, by decide⟩ =
-    (fun j : Fin 28 ↦ (68304840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨737, by decide⟩ =
-    (fun j : Fin 28 ↦ (212936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨738, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨739, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨740, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨741, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨742, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨743, by decide⟩ =
-    (fun j : Fin 28 ↦ (245704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨744, by decide⟩ =
-    (fun j : Fin 28 ↦ (134463432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨745, by decide⟩ =
-    (fun j : Fin 28 ↦ (67354568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨746, by decide⟩ =
-    (fun j : Fin 28 ↦ (201572296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨747, by decide⟩ =
-    (fun j : Fin 28 ↦ (8634312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨748, by decide⟩ =
-    (fun j : Fin 28 ↦ (142852040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨749, by decide⟩ =
-    (fun j : Fin 28 ↦ (75743176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨750, by decide⟩ =
-    (fun j : Fin 28 ↦ (209960904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨751, by decide⟩ =
-    (fun j : Fin 28 ↦ (1294280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨752, by decide⟩ =
-    (fun j : Fin 28 ↦ (68403144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨753, by decide⟩ =
-    (fun j : Fin 28 ↦ (9682888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨754, by decide⟩ =
-    (fun j : Fin 28 ↦ (76791752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨755, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨267, by decide⟩ =
     (fun j : Fin 28 ↦ (104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨756, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨268, by decide⟩ =
     (fun j : Fin 28 ↦ (134217832 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨757, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨269, by decide⟩ =
     (fun j : Fin 28 ↦ (1048680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨758, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨270, by decide⟩ =
     (fun j : Fin 28 ↦ (131176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨759, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨271, by decide⟩ =
     (fun j : Fin 28 ↦ (134348904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨760, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨272, by decide⟩ =
     (fun j : Fin 28 ↦ (1179752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨761, by decide⟩ =
-    (fun j : Fin 28 ↦ (196712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨762, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨763, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨764, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨273, by decide⟩ =
     (fun j : Fin 28 ↦ (16488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨765, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨274, by decide⟩ =
     (fun j : Fin 28 ↦ (134234216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨766, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨275, by decide⟩ =
     (fun j : Fin 28 ↦ (4210792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨767, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨276, by decide⟩ =
     (fun j : Fin 28 ↦ (138428520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨768, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨277, by decide⟩ =
     (fun j : Fin 28 ↦ (1065064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨769, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨278, by decide⟩ =
     (fun j : Fin 28 ↦ (5259368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨770, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨279, by decide⟩ =
     (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨771, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨280, by decide⟩ =
     (fun j : Fin 28 ↦ (8296 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨772, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨281, by decide⟩ =
     (fun j : Fin 28 ↦ (134226024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨773, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨282, by decide⟩ =
     (fun j : Fin 28 ↦ (16785512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨774, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨283, by decide⟩ =
     (fun j : Fin 28 ↦ (151003240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨775, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨284, by decide⟩ =
     (fun j : Fin 28 ↦ (1056872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨776, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨285, by decide⟩ =
     (fun j : Fin 28 ↦ (17834088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨777, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨286, by decide⟩ =
     (fun j : Fin 28 ↦ (139368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨778, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨287, by decide⟩ =
     (fun j : Fin 28 ↦ (134357096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨779, by decide⟩ =
-    (fun j : Fin 28 ↦ (16916584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨780, by decide⟩ =
-    (fun j : Fin 28 ↦ (151134312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨781, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨288, by decide⟩ =
     (fun j : Fin 28 ↦ (1187944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨782, by decide⟩ =
-    (fun j : Fin 28 ↦ (17965160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨783, by decide⟩ =
-    (fun j : Fin 28 ↦ (204904 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨784, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨785, by decide⟩ =
-    (fun j : Fin 28 ↦ (16982120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨786, by decide⟩ =
-    (fun j : Fin 28 ↦ (151199848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨787, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨788, by decide⟩ =
-    (fun j : Fin 28 ↦ (18030696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨789, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨289, by decide⟩ =
     (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨790, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨290, by decide⟩ =
     (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨791, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨291, by decide⟩ =
     (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨792, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨292, by decide⟩ =
     (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨793, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨293, by decide⟩ =
     (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨794, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨294, by decide⟩ =
     (fun j : Fin 28 ↦ (17850472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨795, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨295, by decide⟩ =
     (fun j : Fin 28 ↦ (12392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨796, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨296, by decide⟩ =
     (fun j : Fin 28 ↦ (134230120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨797, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨297, by decide⟩ =
     (fun j : Fin 28 ↦ (16789608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨798, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨298, by decide⟩ =
     (fun j : Fin 28 ↦ (151007336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨799, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨299, by decide⟩ =
     (fun j : Fin 28 ↦ (1060968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨800, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨300, by decide⟩ =
     (fun j : Fin 28 ↦ (17838184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨801, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨301, by decide⟩ =
     (fun j : Fin 28 ↦ (1585256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨802, by decide⟩ =
-    (fun j : Fin 28 ↦ (18362472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨803, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨302, by decide⟩ =
     (fun j : Fin 28 ↦ (143464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨804, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨303, by decide⟩ =
     (fun j : Fin 28 ↦ (134361192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨805, by decide⟩ =
-    (fun j : Fin 28 ↦ (16920680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨806, by decide⟩ =
-    (fun j : Fin 28 ↦ (151138408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨807, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨304, by decide⟩ =
     (fun j : Fin 28 ↦ (1192040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨808, by decide⟩ =
-    (fun j : Fin 28 ↦ (17969256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨809, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨305, by decide⟩ =
     (fun j : Fin 28 ↦ (1716328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨810, by decide⟩ =
-    (fun j : Fin 28 ↦ (18493544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨811, by decide⟩ =
-    (fun j : Fin 28 ↦ (209000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨812, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨813, by decide⟩ =
-    (fun j : Fin 28 ↦ (16986216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨814, by decide⟩ =
-    (fun j : Fin 28 ↦ (151203944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨815, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨816, by decide⟩ =
-    (fun j : Fin 28 ↦ (18034792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨817, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨818, by decide⟩ =
-    (fun j : Fin 28 ↦ (18559080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨819, by decide⟩ =
-    (fun j : Fin 28 ↦ (14440 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨820, by decide⟩ =
-    (fun j : Fin 28 ↦ (134232168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨821, by decide⟩ =
-    (fun j : Fin 28 ↦ (16791656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨822, by decide⟩ =
-    (fun j : Fin 28 ↦ (151009384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨823, by decide⟩ =
-    (fun j : Fin 28 ↦ (1063016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨824, by decide⟩ =
-    (fun j : Fin 28 ↦ (17840232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨825, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨826, by decide⟩ =
-    (fun j : Fin 28 ↦ (18364520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨827, by decide⟩ =
-    (fun j : Fin 28 ↦ (145512 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨828, by decide⟩ =
-    (fun j : Fin 28 ↦ (134363240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨829, by decide⟩ =
-    (fun j : Fin 28 ↦ (16922728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨830, by decide⟩ =
-    (fun j : Fin 28 ↦ (151140456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨831, by decide⟩ =
-    (fun j : Fin 28 ↦ (1194088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨832, by decide⟩ =
-    (fun j : Fin 28 ↦ (17971304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨833, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨834, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨835, by decide⟩ =
-    (fun j : Fin 28 ↦ (211048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨836, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨837, by decide⟩ =
-    (fun j : Fin 28 ↦ (16988264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨838, by decide⟩ =
-    (fun j : Fin 28 ↦ (151205992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨839, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨840, by decide⟩ =
-    (fun j : Fin 28 ↦ (18036840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨841, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783912 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨842, by decide⟩ =
-    (fun j : Fin 28 ↦ (18561128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨843, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨306, by decide⟩ =
     (fun j : Fin 28 ↦ (1128 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨844, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨307, by decide⟩ =
     (fun j : Fin 28 ↦ (134218856 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨845, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨308, by decide⟩ =
     (fun j : Fin 28 ↦ (1049704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨846, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨309, by decide⟩ =
     (fun j : Fin 28 ↦ (263272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨847, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨310, by decide⟩ =
     (fun j : Fin 28 ↦ (134481000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨848, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨311, by decide⟩ =
     (fun j : Fin 28 ↦ (1311848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨849, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨312, by decide⟩ =
     (fun j : Fin 28 ↦ (132200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨850, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨313, by decide⟩ =
     (fun j : Fin 28 ↦ (134349928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨851, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨314, by decide⟩ =
     (fun j : Fin 28 ↦ (1180776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨852, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨315, by decide⟩ =
     (fun j : Fin 28 ↦ (394344 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨853, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨316, by decide⟩ =
     (fun j : Fin 28 ↦ (134612072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨854, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨317, by decide⟩ =
     (fun j : Fin 28 ↦ (1442920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨855, by decide⟩ =
-    (fun j : Fin 28 ↦ (197736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨856, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨857, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨858, by decide⟩ =
-    (fun j : Fin 28 ↦ (459880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨859, by decide⟩ =
-    (fun j : Fin 28 ↦ (134677608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨860, by decide⟩ =
-    (fun j : Fin 28 ↦ (1508456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨861, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨318, by decide⟩ =
     (fun j : Fin 28 ↦ (9320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨862, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨319, by decide⟩ =
     (fun j : Fin 28 ↦ (134227048 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨863, by decide⟩ =
-    (fun j : Fin 28 ↦ (16786536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨864, by decide⟩ =
-    (fun j : Fin 28 ↦ (151004264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨865, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨320, by decide⟩ =
     (fun j : Fin 28 ↦ (1057896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨866, by decide⟩ =
-    (fun j : Fin 28 ↦ (17835112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨867, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨321, by decide⟩ =
     (fun j : Fin 28 ↦ (271464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨868, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨322, by decide⟩ =
     (fun j : Fin 28 ↦ (134489192 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨869, by decide⟩ =
-    (fun j : Fin 28 ↦ (17048680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨870, by decide⟩ =
-    (fun j : Fin 28 ↦ (151266408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨871, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨323, by decide⟩ =
     (fun j : Fin 28 ↦ (1320040 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨872, by decide⟩ =
-    (fun j : Fin 28 ↦ (18097256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨873, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨324, by decide⟩ =
     (fun j : Fin 28 ↦ (140392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨874, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨325, by decide⟩ =
     (fun j : Fin 28 ↦ (134358120 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨875, by decide⟩ =
-    (fun j : Fin 28 ↦ (16917608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨876, by decide⟩ =
-    (fun j : Fin 28 ↦ (151135336 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨877, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨326, by decide⟩ =
     (fun j : Fin 28 ↦ (1188968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨878, by decide⟩ =
-    (fun j : Fin 28 ↦ (17966184 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨879, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨327, by decide⟩ =
     (fun j : Fin 28 ↦ (402536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨880, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨328, by decide⟩ =
     (fun j : Fin 28 ↦ (134620264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨881, by decide⟩ =
-    (fun j : Fin 28 ↦ (17179752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨882, by decide⟩ =
-    (fun j : Fin 28 ↦ (151397480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨883, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨329, by decide⟩ =
     (fun j : Fin 28 ↦ (1451112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨884, by decide⟩ =
-    (fun j : Fin 28 ↦ (18228328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨885, by decide⟩ =
-    (fun j : Fin 28 ↦ (205928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨886, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨887, by decide⟩ =
-    (fun j : Fin 28 ↦ (16983144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨888, by decide⟩ =
-    (fun j : Fin 28 ↦ (151200872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨889, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨890, by decide⟩ =
-    (fun j : Fin 28 ↦ (18031720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨891, by decide⟩ =
-    (fun j : Fin 28 ↦ (468072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨892, by decide⟩ =
-    (fun j : Fin 28 ↦ (134685800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨893, by decide⟩ =
-    (fun j : Fin 28 ↦ (17245288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨894, by decide⟩ =
-    (fun j : Fin 28 ↦ (151463016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨895, by decide⟩ =
-    (fun j : Fin 28 ↦ (1516648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨896, by decide⟩ =
-    (fun j : Fin 28 ↦ (18293864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨897, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨330, by decide⟩ =
     (fun j : Fin 28 ↦ (13416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨898, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨331, by decide⟩ =
     (fun j : Fin 28 ↦ (134231144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨899, by decide⟩ =
-    (fun j : Fin 28 ↦ (16790632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨900, by decide⟩ =
-    (fun j : Fin 28 ↦ (151008360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨901, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨332, by decide⟩ =
     (fun j : Fin 28 ↦ (1061992 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨902, by decide⟩ =
-    (fun j : Fin 28 ↦ (17839208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨903, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨333, by decide⟩ =
     (fun j : Fin 28 ↦ (1586280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨904, by decide⟩ =
-    (fun j : Fin 28 ↦ (18363496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨905, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨334, by decide⟩ =
     (fun j : Fin 28 ↦ (275560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨906, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨335, by decide⟩ =
     (fun j : Fin 28 ↦ (134493288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨907, by decide⟩ =
-    (fun j : Fin 28 ↦ (17052776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨908, by decide⟩ =
-    (fun j : Fin 28 ↦ (151270504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨909, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨336, by decide⟩ =
     (fun j : Fin 28 ↦ (1324136 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨910, by decide⟩ =
-    (fun j : Fin 28 ↦ (18101352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨911, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨337, by decide⟩ =
     (fun j : Fin 28 ↦ (1848424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨912, by decide⟩ =
-    (fun j : Fin 28 ↦ (18625640 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨913, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨338, by decide⟩ =
     (fun j : Fin 28 ↦ (144488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨914, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨339, by decide⟩ =
     (fun j : Fin 28 ↦ (134362216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨915, by decide⟩ =
-    (fun j : Fin 28 ↦ (16921704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨916, by decide⟩ =
-    (fun j : Fin 28 ↦ (151139432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨917, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨340, by decide⟩ =
     (fun j : Fin 28 ↦ (1193064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨918, by decide⟩ =
-    (fun j : Fin 28 ↦ (17970280 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨919, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨341, by decide⟩ =
     (fun j : Fin 28 ↦ (1717352 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨920, by decide⟩ =
-    (fun j : Fin 28 ↦ (18494568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨921, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨342, by decide⟩ =
     (fun j : Fin 28 ↦ (406632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨922, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨343, by decide⟩ =
     (fun j : Fin 28 ↦ (134624360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨923, by decide⟩ =
-    (fun j : Fin 28 ↦ (17183848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨924, by decide⟩ =
-    (fun j : Fin 28 ↦ (151401576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨925, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨344, by decide⟩ =
     (fun j : Fin 28 ↦ (1455208 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨926, by decide⟩ =
-    (fun j : Fin 28 ↦ (18232424 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨927, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨345, by decide⟩ =
     (fun j : Fin 28 ↦ (1979496 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨928, by decide⟩ =
-    (fun j : Fin 28 ↦ (18756712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨929, by decide⟩ =
-    (fun j : Fin 28 ↦ (210024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨930, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨931, by decide⟩ =
-    (fun j : Fin 28 ↦ (16987240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨932, by decide⟩ =
-    (fun j : Fin 28 ↦ (151204968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨933, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258600 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨934, by decide⟩ =
-    (fun j : Fin 28 ↦ (18035816 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨935, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782888 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨936, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨937, by decide⟩ =
-    (fun j : Fin 28 ↦ (472168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨938, by decide⟩ =
-    (fun j : Fin 28 ↦ (134689896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨939, by decide⟩ =
-    (fun j : Fin 28 ↦ (17249384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨940, by decide⟩ =
-    (fun j : Fin 28 ↦ (151467112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨941, by decide⟩ =
-    (fun j : Fin 28 ↦ (1520744 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨942, by decide⟩ =
-    (fun j : Fin 28 ↦ (18297960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨943, by decide⟩ =
-    (fun j : Fin 28 ↦ (2045032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨944, by decide⟩ =
-    (fun j : Fin 28 ↦ (18822248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨945, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨346, by decide⟩ =
     (fun j : Fin 28 ↦ (13928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨946, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨347, by decide⟩ =
     (fun j : Fin 28 ↦ (134231656 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨947, by decide⟩ =
-    (fun j : Fin 28 ↦ (16791144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨948, by decide⟩ =
-    (fun j : Fin 28 ↦ (151008872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨949, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨348, by decide⟩ =
     (fun j : Fin 28 ↦ (1062504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨950, by decide⟩ =
-    (fun j : Fin 28 ↦ (17839720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨951, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨349, by decide⟩ =
     (fun j : Fin 28 ↦ (1586792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨952, by decide⟩ =
-    (fun j : Fin 28 ↦ (18364008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨953, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨350, by decide⟩ =
     (fun j : Fin 28 ↦ (276072 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨954, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨351, by decide⟩ =
     (fun j : Fin 28 ↦ (134493800 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨955, by decide⟩ =
-    (fun j : Fin 28 ↦ (17053288 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨956, by decide⟩ =
-    (fun j : Fin 28 ↦ (151271016 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨957, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨352, by decide⟩ =
     (fun j : Fin 28 ↦ (1324648 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨958, by decide⟩ =
-    (fun j : Fin 28 ↦ (18101864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨959, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨353, by decide⟩ =
     (fun j : Fin 28 ↦ (1848936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨960, by decide⟩ =
-    (fun j : Fin 28 ↦ (18626152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨961, by decide⟩ =
-    (fun j : Fin 28 ↦ (145000 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨962, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362728 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨963, by decide⟩ =
-    (fun j : Fin 28 ↦ (16922216 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨964, by decide⟩ =
-    (fun j : Fin 28 ↦ (151139944 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨965, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨966, by decide⟩ =
-    (fun j : Fin 28 ↦ (17970792 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨967, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717864 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨968, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨969, by decide⟩ =
-    (fun j : Fin 28 ↦ (407144 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨970, by decide⟩ =
-    (fun j : Fin 28 ↦ (134624872 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨971, by decide⟩ =
-    (fun j : Fin 28 ↦ (17184360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨972, by decide⟩ =
-    (fun j : Fin 28 ↦ (151402088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨973, by decide⟩ =
-    (fun j : Fin 28 ↦ (1455720 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨974, by decide⟩ =
-    (fun j : Fin 28 ↦ (18232936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨975, by decide⟩ =
-    (fun j : Fin 28 ↦ (1980008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨976, by decide⟩ =
-    (fun j : Fin 28 ↦ (18757224 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨977, by decide⟩ =
-    (fun j : Fin 28 ↦ (210536 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨978, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428264 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨979, by decide⟩ =
-    (fun j : Fin 28 ↦ (16987752 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨980, by decide⟩ =
-    (fun j : Fin 28 ↦ (151205480 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨981, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨982, by decide⟩ =
-    (fun j : Fin 28 ↦ (18036328 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨983, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783400 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨984, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560616 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨985, by decide⟩ =
-    (fun j : Fin 28 ↦ (472680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨986, by decide⟩ =
-    (fun j : Fin 28 ↦ (134690408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨987, by decide⟩ =
-    (fun j : Fin 28 ↦ (17249896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨988, by decide⟩ =
-    (fun j : Fin 28 ↦ (151467624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨989, by decide⟩ =
-    (fun j : Fin 28 ↦ (1521256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨990, by decide⟩ =
-    (fun j : Fin 28 ↦ (18298472 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨991, by decide⟩ =
-    (fun j : Fin 28 ↦ (2045544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨992, by decide⟩ =
-    (fun j : Fin 28 ↦ (18822760 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨993, by decide⟩ =
-    (fun j : Fin 28 ↦ (16232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨994, by decide⟩ =
-    (fun j : Fin 28 ↦ (134233960 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨995, by decide⟩ =
-    (fun j : Fin 28 ↦ (16793448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨996, by decide⟩ =
-    (fun j : Fin 28 ↦ (151011176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨997, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064808 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨998, by decide⟩ =
-    (fun j : Fin 28 ↦ (17842024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨999, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1000, by decide⟩ =
-    (fun j : Fin 28 ↦ (18366312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1001, by decide⟩ =
-    (fun j : Fin 28 ↦ (278376 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1002, by decide⟩ =
-    (fun j : Fin 28 ↦ (134496104 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1003, by decide⟩ =
-    (fun j : Fin 28 ↦ (17055592 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1004, by decide⟩ =
-    (fun j : Fin 28 ↦ (151273320 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1005, by decide⟩ =
-    (fun j : Fin 28 ↦ (1326952 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1006, by decide⟩ =
-    (fun j : Fin 28 ↦ (18104168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1007, by decide⟩ =
-    (fun j : Fin 28 ↦ (1851240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1008, by decide⟩ =
-    (fun j : Fin 28 ↦ (18628456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1009, by decide⟩ =
-    (fun j : Fin 28 ↦ (147304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1010, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365032 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1011, by decide⟩ =
-    (fun j : Fin 28 ↦ (16924520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1012, by decide⟩ =
-    (fun j : Fin 28 ↦ (151142248 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1013, by decide⟩ =
-    (fun j : Fin 28 ↦ (1195880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1014, by decide⟩ =
-    (fun j : Fin 28 ↦ (17973096 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1015, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720168 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1016, by decide⟩ =
-    (fun j : Fin 28 ↦ (18497384 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1017, by decide⟩ =
-    (fun j : Fin 28 ↦ (409448 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1018, by decide⟩ =
-    (fun j : Fin 28 ↦ (134627176 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1019, by decide⟩ =
-    (fun j : Fin 28 ↦ (17186664 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1020, by decide⟩ =
-    (fun j : Fin 28 ↦ (151404392 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1021, by decide⟩ =
-    (fun j : Fin 28 ↦ (1458024 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1022, by decide⟩ =
-    (fun j : Fin 28 ↦ (18235240 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1023, by decide⟩ =
-    (fun j : Fin 28 ↦ (1982312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1024, by decide⟩ =
-    (fun j : Fin 28 ↦ (18759528 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1025, by decide⟩ =
-    (fun j : Fin 28 ↦ (212840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1026, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430568 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1027, by decide⟩ =
-    (fun j : Fin 28 ↦ (16990056 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1028, by decide⟩ =
-    (fun j : Fin 28 ↦ (151207784 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1029, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261416 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1030, by decide⟩ =
-    (fun j : Fin 28 ↦ (18038632 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1031, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785704 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1032, by decide⟩ =
-    (fun j : Fin 28 ↦ (18562920 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1033, by decide⟩ =
-    (fun j : Fin 28 ↦ (474984 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1034, by decide⟩ =
-    (fun j : Fin 28 ↦ (134692712 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1035, by decide⟩ =
-    (fun j : Fin 28 ↦ (17252200 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1036, by decide⟩ =
-    (fun j : Fin 28 ↦ (151469928 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1037, by decide⟩ =
-    (fun j : Fin 28 ↦ (1523560 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1038, by decide⟩ =
-    (fun j : Fin 28 ↦ (18300776 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1039, by decide⟩ =
-    (fun j : Fin 28 ↦ (2047848 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1040, by decide⟩ =
-    (fun j : Fin 28 ↦ (18825064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1041, by decide⟩ =
-    (fun j : Fin 28 ↦ (16360 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1042, by decide⟩ =
-    (fun j : Fin 28 ↦ (134234088 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1043, by decide⟩ =
-    (fun j : Fin 28 ↦ (1064936 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1044, by decide⟩ =
-    (fun j : Fin 28 ↦ (278504 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1045, by decide⟩ =
-    (fun j : Fin 28 ↦ (134496232 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1046, by decide⟩ =
-    (fun j : Fin 28 ↦ (1327080 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1047, by decide⟩ =
-    (fun j : Fin 28 ↦ (147432 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1048, by decide⟩ =
-    (fun j : Fin 28 ↦ (134365160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1049, by decide⟩ =
-    (fun j : Fin 28 ↦ (1196008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1050, by decide⟩ =
-    (fun j : Fin 28 ↦ (409576 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1051, by decide⟩ =
-    (fun j : Fin 28 ↦ (134627304 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1052, by decide⟩ =
-    (fun j : Fin 28 ↦ (1458152 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1053, by decide⟩ =
-    (fun j : Fin 28 ↦ (212968 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1054, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430696 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1055, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261544 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1056, by decide⟩ =
-    (fun j : Fin 28 ↦ (475112 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1057, by decide⟩ =
-    (fun j : Fin 28 ↦ (134692840 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1058, by decide⟩ =
-    (fun j : Fin 28 ↦ (1523688 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1059, by decide⟩ =
-    (fun j : Fin 28 ↦ (245736 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1060, by decide⟩ =
-    (fun j : Fin 28 ↦ (134463464 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1061, by decide⟩ =
-    (fun j : Fin 28 ↦ (1294312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1062, by decide⟩ =
-    (fun j : Fin 28 ↦ (507880 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1063, by decide⟩ =
-    (fun j : Fin 28 ↦ (134725608 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1064, by decide⟩ =
-    (fun j : Fin 28 ↦ (8896488 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1065, by decide⟩ =
-    (fun j : Fin 28 ↦ (1556456 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1066, by decide⟩ =
-    (fun j : Fin 28 ↦ (9945064 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1067, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨354, by decide⟩ =
     (fun j : Fin 28 ↦ (12 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1068, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨355, by decide⟩ =
     (fun j : Fin 28 ↦ (134217740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1069, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨356, by decide⟩ =
     (fun j : Fin 28 ↦ (1048588 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1070, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨357, by decide⟩ =
     (fun j : Fin 28 ↦ (131084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1071, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨358, by decide⟩ =
     (fun j : Fin 28 ↦ (134348812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1072, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨359, by decide⟩ =
     (fun j : Fin 28 ↦ (1179660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1073, by decide⟩ =
-    (fun j : Fin 28 ↦ (196620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1074, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1075, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1076, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨360, by decide⟩ =
     (fun j : Fin 28 ↦ (8204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1077, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨361, by decide⟩ =
     (fun j : Fin 28 ↦ (134225932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1078, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨362, by decide⟩ =
     (fun j : Fin 28 ↦ (1056780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1079, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨363, by decide⟩ =
     (fun j : Fin 28 ↦ (139276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1080, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨364, by decide⟩ =
     (fun j : Fin 28 ↦ (134357004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1081, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨365, by decide⟩ =
     (fun j : Fin 28 ↦ (1187852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1082, by decide⟩ =
-    (fun j : Fin 28 ↦ (204812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1083, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1084, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1085, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨366, by decide⟩ =
     (fun j : Fin 28 ↦ (12300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1086, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨367, by decide⟩ =
     (fun j : Fin 28 ↦ (134230028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1087, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨368, by decide⟩ =
     (fun j : Fin 28 ↦ (1060876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1088, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨369, by decide⟩ =
     (fun j : Fin 28 ↦ (1585164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1089, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨370, by decide⟩ =
     (fun j : Fin 28 ↦ (143372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1090, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨371, by decide⟩ =
     (fun j : Fin 28 ↦ (134361100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1091, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨372, by decide⟩ =
     (fun j : Fin 28 ↦ (1191948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1092, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨373, by decide⟩ =
     (fun j : Fin 28 ↦ (1716236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1093, by decide⟩ =
-    (fun j : Fin 28 ↦ (208908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1094, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1095, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1096, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1097, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨374, by decide⟩ =
     (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1098, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨375, by decide⟩ =
     (fun j : Fin 28 ↦ (134232076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1099, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨376, by decide⟩ =
     (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1100, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨377, by decide⟩ =
     (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1101, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨378, by decide⟩ =
     (fun j : Fin 28 ↦ (145420 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1102, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨379, by decide⟩ =
     (fun j : Fin 28 ↦ (134363148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1103, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨380, by decide⟩ =
     (fun j : Fin 28 ↦ (8534028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1104, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨381, by decide⟩ =
     (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1105, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨382, by decide⟩ =
     (fun j : Fin 28 ↦ (1193996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1106, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨383, by decide⟩ =
     (fun j : Fin 28 ↦ (9582604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1107, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨384, by decide⟩ =
     (fun j : Fin 28 ↦ (1718284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1108, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨385, by decide⟩ =
     (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1109, by decide⟩ =
-    (fun j : Fin 28 ↦ (210956 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1110, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1111, by decide⟩ =
-    (fun j : Fin 28 ↦ (8599564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1112, by decide⟩ =
-    (fun j : Fin 28 ↦ (142817292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1113, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259532 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1114, by decide⟩ =
-    (fun j : Fin 28 ↦ (9648140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1115, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783820 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1116, by decide⟩ =
-    (fun j : Fin 28 ↦ (10172428 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1117, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨386, by decide⟩ =
     (fun j : Fin 28 ↦ (1036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1118, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨387, by decide⟩ =
     (fun j : Fin 28 ↦ (134218764 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1119, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨388, by decide⟩ =
     (fun j : Fin 28 ↦ (1049612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1120, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨389, by decide⟩ =
     (fun j : Fin 28 ↦ (132108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1121, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨390, by decide⟩ =
     (fun j : Fin 28 ↦ (134349836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1122, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨391, by decide⟩ =
     (fun j : Fin 28 ↦ (1180684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1123, by decide⟩ =
-    (fun j : Fin 28 ↦ (197644 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1124, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1125, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1126, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨392, by decide⟩ =
     (fun j : Fin 28 ↦ (9228 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1127, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨393, by decide⟩ =
     (fun j : Fin 28 ↦ (134226956 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1128, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨394, by decide⟩ =
     (fun j : Fin 28 ↦ (1057804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1129, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨395, by decide⟩ =
     (fun j : Fin 28 ↦ (140300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1130, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨396, by decide⟩ =
     (fun j : Fin 28 ↦ (134358028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1131, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨397, by decide⟩ =
     (fun j : Fin 28 ↦ (1188876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1132, by decide⟩ =
-    (fun j : Fin 28 ↦ (205836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1133, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1134, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1135, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨398, by decide⟩ =
     (fun j : Fin 28 ↦ (13324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1136, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨399, by decide⟩ =
     (fun j : Fin 28 ↦ (134231052 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1137, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨400, by decide⟩ =
     (fun j : Fin 28 ↦ (1061900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1138, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨401, by decide⟩ =
     (fun j : Fin 28 ↦ (1586188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1139, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨402, by decide⟩ =
     (fun j : Fin 28 ↦ (144396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1140, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨403, by decide⟩ =
     (fun j : Fin 28 ↦ (134362124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1141, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨404, by decide⟩ =
     (fun j : Fin 28 ↦ (1192972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1142, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨405, by decide⟩ =
     (fun j : Fin 28 ↦ (1717260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1143, by decide⟩ =
-    (fun j : Fin 28 ↦ (209932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1144, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1145, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1146, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1147, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨406, by decide⟩ =
     (fun j : Fin 28 ↦ (13836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1148, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨407, by decide⟩ =
     (fun j : Fin 28 ↦ (134231564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1149, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨408, by decide⟩ =
     (fun j : Fin 28 ↦ (1062412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1150, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨409, by decide⟩ =
     (fun j : Fin 28 ↦ (1586700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1151, by decide⟩ =
-    (fun j : Fin 28 ↦ (144908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1152, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1153, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1154, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1155, by decide⟩ =
-    (fun j : Fin 28 ↦ (210444 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1156, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1157, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1158, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1159, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨410, by decide⟩ =
     (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1160, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨411, by decide⟩ =
     (fun j : Fin 28 ↦ (134233868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1161, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨412, by decide⟩ =
     (fun j : Fin 28 ↦ (67125004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1162, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨413, by decide⟩ =
     (fun j : Fin 28 ↦ (201342732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1163, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨414, by decide⟩ =
     (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1164, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨415, by decide⟩ =
     (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1165, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨416, by decide⟩ =
     (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1166, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨417, by decide⟩ =
     (fun j : Fin 28 ↦ (68173580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1167, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨418, by decide⟩ =
     (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1168, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨419, by decide⟩ =
     (fun j : Fin 28 ↦ (1589004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1169, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1170, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨420, by decide⟩ =
     (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1171, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨421, by decide⟩ =
     (fun j : Fin 28 ↦ (147212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1172, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨422, by decide⟩ =
     (fun j : Fin 28 ↦ (134364940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1173, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨423, by decide⟩ =
     (fun j : Fin 28 ↦ (67256076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1174, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨424, by decide⟩ =
     (fun j : Fin 28 ↦ (201473804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1175, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨425, by decide⟩ =
     (fun j : Fin 28 ↦ (100810508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1176, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨426, by decide⟩ =
     (fun j : Fin 28 ↦ (235028236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1177, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨427, by decide⟩ =
     (fun j : Fin 28 ↦ (1195788 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1178, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨428, by decide⟩ =
     (fun j : Fin 28 ↦ (68304652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1179, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨429, by decide⟩ =
     (fun j : Fin 28 ↦ (101859084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1180, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨430, by decide⟩ =
     (fun j : Fin 28 ↦ (1720076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1181, by decide⟩ =
-    (fun j : Fin 28 ↦ (68828940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1182, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨431, by decide⟩ =
     (fun j : Fin 28 ↦ (102383372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1183, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨432, by decide⟩ =
     (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1184, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨433, by decide⟩ =
     (fun j : Fin 28 ↦ (134430476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1185, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨434, by decide⟩ =
     (fun j : Fin 28 ↦ (67321612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1186, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨435, by decide⟩ =
     (fun j : Fin 28 ↦ (201539340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1187, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨436, by decide⟩ =
     (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1188, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨437, by decide⟩ =
     (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1189, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨438, by decide⟩ =
     (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1190, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨439, by decide⟩ =
     (fun j : Fin 28 ↦ (68370188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1191, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨440, by decide⟩ =
     (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1192, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1193, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1194, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨441, by decide⟩ =
     (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1195, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨442, by decide⟩ =
     (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1196, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨443, by decide⟩ =
     (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1197, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨444, by decide⟩ =
     (fun j : Fin 28 ↦ (67125132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1198, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨445, by decide⟩ =
     (fun j : Fin 28 ↦ (201342860 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1199, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨446, by decide⟩ =
     (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1200, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨447, by decide⟩ =
     (fun j : Fin 28 ↦ (234897292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1201, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨448, by decide⟩ =
     (fun j : Fin 28 ↦ (1064844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1202, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨449, by decide⟩ =
     (fun j : Fin 28 ↦ (68173708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1203, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨450, by decide⟩ =
     (fun j : Fin 28 ↦ (101728140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1204, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨451, by decide⟩ =
     (fun j : Fin 28 ↦ (147340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1205, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨452, by decide⟩ =
     (fun j : Fin 28 ↦ (134365068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1206, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨453, by decide⟩ =
     (fun j : Fin 28 ↦ (67256204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1207, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨454, by decide⟩ =
     (fun j : Fin 28 ↦ (201473932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1208, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨455, by decide⟩ =
     (fun j : Fin 28 ↦ (100810636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1209, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨456, by decide⟩ =
     (fun j : Fin 28 ↦ (235028364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1210, by decide⟩ =
-    (fun j : Fin 28 ↦ (8535948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1211, by decide⟩ =
-    (fun j : Fin 28 ↦ (142753676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1212, by decide⟩ =
-    (fun j : Fin 28 ↦ (75644812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1213, by decide⟩ =
-    (fun j : Fin 28 ↦ (209862540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1214, by decide⟩ =
-    (fun j : Fin 28 ↦ (109199244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1215, by decide⟩ =
-    (fun j : Fin 28 ↦ (243416972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1216, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨457, by decide⟩ =
     (fun j : Fin 28 ↦ (1195916 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1217, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨458, by decide⟩ =
     (fun j : Fin 28 ↦ (68304780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1218, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨459, by decide⟩ =
     (fun j : Fin 28 ↦ (101859212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1219, by decide⟩ =
-    (fun j : Fin 28 ↦ (9584524 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1220, by decide⟩ =
-    (fun j : Fin 28 ↦ (76693388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1221, by decide⟩ =
-    (fun j : Fin 28 ↦ (110247820 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1222, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨460, by decide⟩ =
     (fun j : Fin 28 ↦ (212876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1223, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨461, by decide⟩ =
     (fun j : Fin 28 ↦ (134430604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1224, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨462, by decide⟩ =
     (fun j : Fin 28 ↦ (67321740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1225, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨463, by decide⟩ =
     (fun j : Fin 28 ↦ (201539468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1226, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨464, by decide⟩ =
     (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1227, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨465, by decide⟩ =
     (fun j : Fin 28 ↦ (235093900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1228, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨466, by decide⟩ =
     (fun j : Fin 28 ↦ (8601484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1229, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨467, by decide⟩ =
     (fun j : Fin 28 ↦ (142819212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1230, by decide⟩ =
-    (fun j : Fin 28 ↦ (75710348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1231, by decide⟩ =
-    (fun j : Fin 28 ↦ (209928076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1232, by decide⟩ =
-    (fun j : Fin 28 ↦ (109264780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1233, by decide⟩ =
-    (fun j : Fin 28 ↦ (243482508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1234, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨468, by decide⟩ =
     (fun j : Fin 28 ↦ (1261452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1235, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨469, by decide⟩ =
     (fun j : Fin 28 ↦ (68370316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1236, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨470, by decide⟩ =
     (fun j : Fin 28 ↦ (101924748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1237, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨471, by decide⟩ =
     (fun j : Fin 28 ↦ (9650060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1238, by decide⟩ =
-    (fun j : Fin 28 ↦ (76758924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1239, by decide⟩ =
-    (fun j : Fin 28 ↦ (110313356 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1240, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨472, by decide⟩ =
     (fun j : Fin 28 ↦ (76 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1241, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨473, by decide⟩ =
     (fun j : Fin 28 ↦ (134217804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1242, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨474, by decide⟩ =
     (fun j : Fin 28 ↦ (1048652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1243, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨475, by decide⟩ =
     (fun j : Fin 28 ↦ (131148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1244, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨476, by decide⟩ =
     (fun j : Fin 28 ↦ (134348876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1245, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨477, by decide⟩ =
     (fun j : Fin 28 ↦ (1179724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1246, by decide⟩ =
-    (fun j : Fin 28 ↦ (196684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1247, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1248, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1249, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨478, by decide⟩ =
     (fun j : Fin 28 ↦ (8268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1250, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨479, by decide⟩ =
     (fun j : Fin 28 ↦ (134225996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1251, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨480, by decide⟩ =
     (fun j : Fin 28 ↦ (1056844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1252, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨481, by decide⟩ =
     (fun j : Fin 28 ↦ (139340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1253, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨482, by decide⟩ =
     (fun j : Fin 28 ↦ (134357068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1254, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨483, by decide⟩ =
     (fun j : Fin 28 ↦ (1187916 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1255, by decide⟩ =
-    (fun j : Fin 28 ↦ (204876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1256, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1257, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1258, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨484, by decide⟩ =
     (fun j : Fin 28 ↦ (12364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1259, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨485, by decide⟩ =
     (fun j : Fin 28 ↦ (134230092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1260, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨486, by decide⟩ =
     (fun j : Fin 28 ↦ (1060940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1261, by decide⟩ =
-    (fun j : Fin 28 ↦ (1585228 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1262, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨487, by decide⟩ =
     (fun j : Fin 28 ↦ (143436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1263, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨488, by decide⟩ =
     (fun j : Fin 28 ↦ (134361164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1264, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨489, by decide⟩ =
     (fun j : Fin 28 ↦ (1192012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1265, by decide⟩ =
-    (fun j : Fin 28 ↦ (1716300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1266, by decide⟩ =
-    (fun j : Fin 28 ↦ (208972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1267, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1268, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1269, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1270, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨490, by decide⟩ =
     (fun j : Fin 28 ↦ (14412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1271, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨491, by decide⟩ =
     (fun j : Fin 28 ↦ (134232140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1272, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨492, by decide⟩ =
     (fun j : Fin 28 ↦ (1062988 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1273, by decide⟩ =
-    (fun j : Fin 28 ↦ (1587276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1274, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨493, by decide⟩ =
     (fun j : Fin 28 ↦ (145484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1275, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨494, by decide⟩ =
     (fun j : Fin 28 ↦ (134363212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1276, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨495, by decide⟩ =
     (fun j : Fin 28 ↦ (1194060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1277, by decide⟩ =
-    (fun j : Fin 28 ↦ (1718348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1278, by decide⟩ =
-    (fun j : Fin 28 ↦ (211020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1279, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1280, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1281, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1282, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨496, by decide⟩ =
     (fun j : Fin 28 ↦ (1100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1283, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨497, by decide⟩ =
     (fun j : Fin 28 ↦ (134218828 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1284, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨498, by decide⟩ =
     (fun j : Fin 28 ↦ (1049676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1285, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨499, by decide⟩ =
     (fun j : Fin 28 ↦ (132172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1286, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨500, by decide⟩ =
     (fun j : Fin 28 ↦ (134349900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1287, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨501, by decide⟩ =
     (fun j : Fin 28 ↦ (1180748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1288, by decide⟩ =
-    (fun j : Fin 28 ↦ (197708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1289, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1290, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1291, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨502, by decide⟩ =
     (fun j : Fin 28 ↦ (9292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1292, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨503, by decide⟩ =
     (fun j : Fin 28 ↦ (134227020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1293, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨504, by decide⟩ =
     (fun j : Fin 28 ↦ (1057868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1294, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨505, by decide⟩ =
     (fun j : Fin 28 ↦ (140364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1295, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨506, by decide⟩ =
     (fun j : Fin 28 ↦ (134358092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1296, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨507, by decide⟩ =
     (fun j : Fin 28 ↦ (1188940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1297, by decide⟩ =
-    (fun j : Fin 28 ↦ (205900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1298, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1299, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1300, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨508, by decide⟩ =
     (fun j : Fin 28 ↦ (13388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1301, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨509, by decide⟩ =
     (fun j : Fin 28 ↦ (134231116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1302, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨510, by decide⟩ =
     (fun j : Fin 28 ↦ (1061964 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1303, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1304, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨511, by decide⟩ =
     (fun j : Fin 28 ↦ (144460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1305, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨512, by decide⟩ =
     (fun j : Fin 28 ↦ (134362188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1306, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨513, by decide⟩ =
     (fun j : Fin 28 ↦ (1193036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1307, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1308, by decide⟩ =
-    (fun j : Fin 28 ↦ (209996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1309, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1310, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1311, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782860 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1312, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨514, by decide⟩ =
     (fun j : Fin 28 ↦ (13900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1313, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨515, by decide⟩ =
     (fun j : Fin 28 ↦ (134231628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1314, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨516, by decide⟩ =
     (fun j : Fin 28 ↦ (1062476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1315, by decide⟩ =
-    (fun j : Fin 28 ↦ (1586764 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1316, by decide⟩ =
-    (fun j : Fin 28 ↦ (144972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1317, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1318, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1319, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1320, by decide⟩ =
-    (fun j : Fin 28 ↦ (210508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1321, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1322, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1323, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1324, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨517, by decide⟩ =
     (fun j : Fin 28 ↦ (16204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1325, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨518, by decide⟩ =
     (fun j : Fin 28 ↦ (134233932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1326, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨519, by decide⟩ =
     (fun j : Fin 28 ↦ (67125068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1327, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨520, by decide⟩ =
     (fun j : Fin 28 ↦ (201342796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1328, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨521, by decide⟩ =
     (fun j : Fin 28 ↦ (1064780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1329, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨522, by decide⟩ =
     (fun j : Fin 28 ↦ (68173644 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1330, by decide⟩ =
-    (fun j : Fin 28 ↦ (1589068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1331, by decide⟩ =
-    (fun j : Fin 28 ↦ (68697932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1332, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨523, by decide⟩ =
     (fun j : Fin 28 ↦ (147276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1333, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨524, by decide⟩ =
     (fun j : Fin 28 ↦ (134365004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1334, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨525, by decide⟩ =
     (fun j : Fin 28 ↦ (67256140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1335, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨526, by decide⟩ =
     (fun j : Fin 28 ↦ (201473868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1336, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨527, by decide⟩ =
     (fun j : Fin 28 ↦ (1195852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1337, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨528, by decide⟩ =
     (fun j : Fin 28 ↦ (68304716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1338, by decide⟩ =
-    (fun j : Fin 28 ↦ (1720140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1339, by decide⟩ =
-    (fun j : Fin 28 ↦ (68829004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1340, by decide⟩ =
-    (fun j : Fin 28 ↦ (212812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1341, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1342, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1343, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539404 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1344, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1345, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1346, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785676 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1347, by decide⟩ =
-    (fun j : Fin 28 ↦ (68894540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1348, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨529, by decide⟩ =
     (fun j : Fin 28 ↦ (16332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1349, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨530, by decide⟩ =
     (fun j : Fin 28 ↦ (134234060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1350, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨531, by decide⟩ =
     (fun j : Fin 28 ↦ (67125196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1351, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨532, by decide⟩ =
     (fun j : Fin 28 ↦ (201342924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1352, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨533, by decide⟩ =
     (fun j : Fin 28 ↦ (1064908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1353, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨534, by decide⟩ =
     (fun j : Fin 28 ↦ (68173772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1354, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨535, by decide⟩ =
     (fun j : Fin 28 ↦ (147404 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1355, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨536, by decide⟩ =
     (fun j : Fin 28 ↦ (134365132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1356, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨537, by decide⟩ =
     (fun j : Fin 28 ↦ (67256268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1357, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨538, by decide⟩ =
     (fun j : Fin 28 ↦ (201473996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1358, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨539, by decide⟩ =
     (fun j : Fin 28 ↦ (1195980 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1359, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨540, by decide⟩ =
     (fun j : Fin 28 ↦ (68304844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1360, by decide⟩ =
-    (fun j : Fin 28 ↦ (212940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1361, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430668 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1362, by decide⟩ =
-    (fun j : Fin 28 ↦ (67321804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1363, by decide⟩ =
-    (fun j : Fin 28 ↦ (201539532 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1364, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261516 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1365, by decide⟩ =
-    (fun j : Fin 28 ↦ (68370380 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1366, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨541, by decide⟩ =
     (fun j : Fin 28 ↦ (245708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1367, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨542, by decide⟩ =
     (fun j : Fin 28 ↦ (134463436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1368, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨543, by decide⟩ =
     (fun j : Fin 28 ↦ (67354572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1369, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨544, by decide⟩ =
     (fun j : Fin 28 ↦ (201572300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1370, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨545, by decide⟩ =
     (fun j : Fin 28 ↦ (8634316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1371, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨546, by decide⟩ =
     (fun j : Fin 28 ↦ (142852044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1372, by decide⟩ =
-    (fun j : Fin 28 ↦ (75743180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1373, by decide⟩ =
-    (fun j : Fin 28 ↦ (209960908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1374, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨547, by decide⟩ =
     (fun j : Fin 28 ↦ (1294284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1375, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨548, by decide⟩ =
     (fun j : Fin 28 ↦ (68403148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1376, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨549, by decide⟩ =
     (fun j : Fin 28 ↦ (9682892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1377, by decide⟩ =
-    (fun j : Fin 28 ↦ (76791756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1378, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨550, by decide⟩ =
     (fun j : Fin 28 ↦ (108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1379, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨551, by decide⟩ =
     (fun j : Fin 28 ↦ (134217836 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1380, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨552, by decide⟩ =
     (fun j : Fin 28 ↦ (1048684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1381, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨553, by decide⟩ =
     (fun j : Fin 28 ↦ (131180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1382, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨554, by decide⟩ =
     (fun j : Fin 28 ↦ (134348908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1383, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨555, by decide⟩ =
     (fun j : Fin 28 ↦ (1179756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1384, by decide⟩ =
-    (fun j : Fin 28 ↦ (196716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1385, by decide⟩ =
-    (fun j : Fin 28 ↦ (134414444 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1386, by decide⟩ =
-    (fun j : Fin 28 ↦ (1245292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1387, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨556, by decide⟩ =
     (fun j : Fin 28 ↦ (8300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1388, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨557, by decide⟩ =
     (fun j : Fin 28 ↦ (134226028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1389, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨558, by decide⟩ =
     (fun j : Fin 28 ↦ (16785516 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1390, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨559, by decide⟩ =
     (fun j : Fin 28 ↦ (151003244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1391, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨560, by decide⟩ =
     (fun j : Fin 28 ↦ (1056876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1392, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨561, by decide⟩ =
     (fun j : Fin 28 ↦ (17834092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1393, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨562, by decide⟩ =
     (fun j : Fin 28 ↦ (139372 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1394, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨563, by decide⟩ =
     (fun j : Fin 28 ↦ (134357100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1395, by decide⟩ =
-    (fun j : Fin 28 ↦ (16916588 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1396, by decide⟩ =
-    (fun j : Fin 28 ↦ (151134316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1397, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨564, by decide⟩ =
     (fun j : Fin 28 ↦ (1187948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1398, by decide⟩ =
-    (fun j : Fin 28 ↦ (17965164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1399, by decide⟩ =
-    (fun j : Fin 28 ↦ (204908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1400, by decide⟩ =
-    (fun j : Fin 28 ↦ (134422636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1401, by decide⟩ =
-    (fun j : Fin 28 ↦ (16982124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1402, by decide⟩ =
-    (fun j : Fin 28 ↦ (151199852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1403, by decide⟩ =
-    (fun j : Fin 28 ↦ (1253484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1404, by decide⟩ =
-    (fun j : Fin 28 ↦ (18030700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1405, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨565, by decide⟩ =
     (fun j : Fin 28 ↦ (12396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1406, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨566, by decide⟩ =
     (fun j : Fin 28 ↦ (134230124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1407, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨567, by decide⟩ =
     (fun j : Fin 28 ↦ (16789612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1408, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨568, by decide⟩ =
     (fun j : Fin 28 ↦ (151007340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1409, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨569, by decide⟩ =
     (fun j : Fin 28 ↦ (1060972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1410, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨570, by decide⟩ =
     (fun j : Fin 28 ↦ (17838188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1411, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨571, by decide⟩ =
     (fun j : Fin 28 ↦ (1585260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1412, by decide⟩ =
-    (fun j : Fin 28 ↦ (18362476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1413, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨572, by decide⟩ =
     (fun j : Fin 28 ↦ (143468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1414, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨573, by decide⟩ =
     (fun j : Fin 28 ↦ (134361196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1415, by decide⟩ =
-    (fun j : Fin 28 ↦ (16920684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1416, by decide⟩ =
-    (fun j : Fin 28 ↦ (151138412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1417, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨574, by decide⟩ =
     (fun j : Fin 28 ↦ (1192044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1418, by decide⟩ =
-    (fun j : Fin 28 ↦ (17969260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1419, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨575, by decide⟩ =
     (fun j : Fin 28 ↦ (1716332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1420, by decide⟩ =
-    (fun j : Fin 28 ↦ (18493548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1421, by decide⟩ =
-    (fun j : Fin 28 ↦ (209004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1422, by decide⟩ =
-    (fun j : Fin 28 ↦ (134426732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1423, by decide⟩ =
-    (fun j : Fin 28 ↦ (16986220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1424, by decide⟩ =
-    (fun j : Fin 28 ↦ (151203948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1425, by decide⟩ =
-    (fun j : Fin 28 ↦ (1257580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1426, by decide⟩ =
-    (fun j : Fin 28 ↦ (18034796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1427, by decide⟩ =
-    (fun j : Fin 28 ↦ (1781868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1428, by decide⟩ =
-    (fun j : Fin 28 ↦ (18559084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1429, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨576, by decide⟩ =
     (fun j : Fin 28 ↦ (14444 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1430, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨577, by decide⟩ =
     (fun j : Fin 28 ↦ (134232172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1431, by decide⟩ =
-    (fun j : Fin 28 ↦ (16791660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1432, by decide⟩ =
-    (fun j : Fin 28 ↦ (151009388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1433, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨578, by decide⟩ =
     (fun j : Fin 28 ↦ (1063020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1434, by decide⟩ =
-    (fun j : Fin 28 ↦ (17840236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1435, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨579, by decide⟩ =
     (fun j : Fin 28 ↦ (1587308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1436, by decide⟩ =
-    (fun j : Fin 28 ↦ (18364524 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1437, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨580, by decide⟩ =
     (fun j : Fin 28 ↦ (145516 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1438, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨581, by decide⟩ =
     (fun j : Fin 28 ↦ (134363244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1439, by decide⟩ =
-    (fun j : Fin 28 ↦ (16922732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1440, by decide⟩ =
-    (fun j : Fin 28 ↦ (151140460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1441, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨582, by decide⟩ =
     (fun j : Fin 28 ↦ (1194092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1442, by decide⟩ =
-    (fun j : Fin 28 ↦ (17971308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1443, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨583, by decide⟩ =
     (fun j : Fin 28 ↦ (1718380 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1444, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1445, by decide⟩ =
-    (fun j : Fin 28 ↦ (211052 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1446, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1447, by decide⟩ =
-    (fun j : Fin 28 ↦ (16988268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1448, by decide⟩ =
-    (fun j : Fin 28 ↦ (151205996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1449, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1450, by decide⟩ =
-    (fun j : Fin 28 ↦ (18036844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1451, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783916 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1452, by decide⟩ =
-    (fun j : Fin 28 ↦ (18561132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1453, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨584, by decide⟩ =
     (fun j : Fin 28 ↦ (1132 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1454, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨585, by decide⟩ =
     (fun j : Fin 28 ↦ (134218860 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1455, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨586, by decide⟩ =
     (fun j : Fin 28 ↦ (1049708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1456, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨587, by decide⟩ =
     (fun j : Fin 28 ↦ (263276 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1457, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨588, by decide⟩ =
     (fun j : Fin 28 ↦ (134481004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1458, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨589, by decide⟩ =
     (fun j : Fin 28 ↦ (1311852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1459, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨590, by decide⟩ =
     (fun j : Fin 28 ↦ (132204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1460, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨591, by decide⟩ =
     (fun j : Fin 28 ↦ (134349932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1461, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨592, by decide⟩ =
     (fun j : Fin 28 ↦ (1180780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1462, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨593, by decide⟩ =
     (fun j : Fin 28 ↦ (394348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1463, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨594, by decide⟩ =
     (fun j : Fin 28 ↦ (134612076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1464, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨595, by decide⟩ =
     (fun j : Fin 28 ↦ (1442924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1465, by decide⟩ =
-    (fun j : Fin 28 ↦ (197740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1466, by decide⟩ =
-    (fun j : Fin 28 ↦ (134415468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1467, by decide⟩ =
-    (fun j : Fin 28 ↦ (1246316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1468, by decide⟩ =
-    (fun j : Fin 28 ↦ (459884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1469, by decide⟩ =
-    (fun j : Fin 28 ↦ (134677612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1470, by decide⟩ =
-    (fun j : Fin 28 ↦ (1508460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1471, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨596, by decide⟩ =
     (fun j : Fin 28 ↦ (9324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1472, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨597, by decide⟩ =
     (fun j : Fin 28 ↦ (134227052 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1473, by decide⟩ =
-    (fun j : Fin 28 ↦ (16786540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1474, by decide⟩ =
-    (fun j : Fin 28 ↦ (151004268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1475, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨598, by decide⟩ =
     (fun j : Fin 28 ↦ (1057900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1476, by decide⟩ =
-    (fun j : Fin 28 ↦ (17835116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1477, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨599, by decide⟩ =
     (fun j : Fin 28 ↦ (271468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1478, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨600, by decide⟩ =
     (fun j : Fin 28 ↦ (134489196 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1479, by decide⟩ =
-    (fun j : Fin 28 ↦ (17048684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1480, by decide⟩ =
-    (fun j : Fin 28 ↦ (151266412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1481, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨601, by decide⟩ =
     (fun j : Fin 28 ↦ (1320044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1482, by decide⟩ =
-    (fun j : Fin 28 ↦ (18097260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1483, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨602, by decide⟩ =
     (fun j : Fin 28 ↦ (140396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1484, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨603, by decide⟩ =
     (fun j : Fin 28 ↦ (134358124 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1485, by decide⟩ =
-    (fun j : Fin 28 ↦ (16917612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1486, by decide⟩ =
-    (fun j : Fin 28 ↦ (151135340 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1487, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨604, by decide⟩ =
     (fun j : Fin 28 ↦ (1188972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1488, by decide⟩ =
-    (fun j : Fin 28 ↦ (17966188 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1489, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨605, by decide⟩ =
     (fun j : Fin 28 ↦ (402540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1490, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨606, by decide⟩ =
     (fun j : Fin 28 ↦ (134620268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1491, by decide⟩ =
-    (fun j : Fin 28 ↦ (17179756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1492, by decide⟩ =
-    (fun j : Fin 28 ↦ (151397484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1493, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨607, by decide⟩ =
     (fun j : Fin 28 ↦ (1451116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1494, by decide⟩ =
-    (fun j : Fin 28 ↦ (18228332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1495, by decide⟩ =
-    (fun j : Fin 28 ↦ (205932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1496, by decide⟩ =
-    (fun j : Fin 28 ↦ (134423660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1497, by decide⟩ =
-    (fun j : Fin 28 ↦ (16983148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1498, by decide⟩ =
-    (fun j : Fin 28 ↦ (151200876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1499, by decide⟩ =
-    (fun j : Fin 28 ↦ (1254508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1500, by decide⟩ =
-    (fun j : Fin 28 ↦ (18031724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1501, by decide⟩ =
-    (fun j : Fin 28 ↦ (468076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1502, by decide⟩ =
-    (fun j : Fin 28 ↦ (134685804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1503, by decide⟩ =
-    (fun j : Fin 28 ↦ (17245292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1504, by decide⟩ =
-    (fun j : Fin 28 ↦ (151463020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1505, by decide⟩ =
-    (fun j : Fin 28 ↦ (1516652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1506, by decide⟩ =
-    (fun j : Fin 28 ↦ (18293868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1507, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨608, by decide⟩ =
     (fun j : Fin 28 ↦ (13420 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1508, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨609, by decide⟩ =
     (fun j : Fin 28 ↦ (134231148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1509, by decide⟩ =
-    (fun j : Fin 28 ↦ (16790636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1510, by decide⟩ =
-    (fun j : Fin 28 ↦ (151008364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1511, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨610, by decide⟩ =
     (fun j : Fin 28 ↦ (1061996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1512, by decide⟩ =
-    (fun j : Fin 28 ↦ (17839212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1513, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨611, by decide⟩ =
     (fun j : Fin 28 ↦ (1586284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1514, by decide⟩ =
-    (fun j : Fin 28 ↦ (18363500 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1515, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨612, by decide⟩ =
     (fun j : Fin 28 ↦ (275564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1516, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨613, by decide⟩ =
     (fun j : Fin 28 ↦ (134493292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1517, by decide⟩ =
-    (fun j : Fin 28 ↦ (17052780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1518, by decide⟩ =
-    (fun j : Fin 28 ↦ (151270508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1519, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨614, by decide⟩ =
     (fun j : Fin 28 ↦ (1324140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1520, by decide⟩ =
-    (fun j : Fin 28 ↦ (18101356 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1521, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨615, by decide⟩ =
     (fun j : Fin 28 ↦ (1848428 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1522, by decide⟩ =
-    (fun j : Fin 28 ↦ (18625644 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1523, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨616, by decide⟩ =
     (fun j : Fin 28 ↦ (144492 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1524, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨617, by decide⟩ =
     (fun j : Fin 28 ↦ (134362220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1525, by decide⟩ =
-    (fun j : Fin 28 ↦ (16921708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1526, by decide⟩ =
-    (fun j : Fin 28 ↦ (151139436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1527, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨618, by decide⟩ =
     (fun j : Fin 28 ↦ (1193068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1528, by decide⟩ =
-    (fun j : Fin 28 ↦ (17970284 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1529, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨619, by decide⟩ =
     (fun j : Fin 28 ↦ (1717356 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1530, by decide⟩ =
-    (fun j : Fin 28 ↦ (18494572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1531, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨620, by decide⟩ =
     (fun j : Fin 28 ↦ (406636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1532, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨621, by decide⟩ =
     (fun j : Fin 28 ↦ (134624364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1533, by decide⟩ =
-    (fun j : Fin 28 ↦ (17183852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1534, by decide⟩ =
-    (fun j : Fin 28 ↦ (151401580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1535, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨622, by decide⟩ =
     (fun j : Fin 28 ↦ (1455212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1536, by decide⟩ =
-    (fun j : Fin 28 ↦ (18232428 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1537, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨623, by decide⟩ =
     (fun j : Fin 28 ↦ (1979500 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1538, by decide⟩ =
-    (fun j : Fin 28 ↦ (18756716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1539, by decide⟩ =
-    (fun j : Fin 28 ↦ (210028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1540, by decide⟩ =
-    (fun j : Fin 28 ↦ (134427756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1541, by decide⟩ =
-    (fun j : Fin 28 ↦ (16987244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1542, by decide⟩ =
-    (fun j : Fin 28 ↦ (151204972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1543, by decide⟩ =
-    (fun j : Fin 28 ↦ (1258604 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1544, by decide⟩ =
-    (fun j : Fin 28 ↦ (18035820 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1545, by decide⟩ =
-    (fun j : Fin 28 ↦ (1782892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1546, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1547, by decide⟩ =
-    (fun j : Fin 28 ↦ (472172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1548, by decide⟩ =
-    (fun j : Fin 28 ↦ (134689900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1549, by decide⟩ =
-    (fun j : Fin 28 ↦ (17249388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1550, by decide⟩ =
-    (fun j : Fin 28 ↦ (151467116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1551, by decide⟩ =
-    (fun j : Fin 28 ↦ (1520748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1552, by decide⟩ =
-    (fun j : Fin 28 ↦ (18297964 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1553, by decide⟩ =
-    (fun j : Fin 28 ↦ (2045036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1554, by decide⟩ =
-    (fun j : Fin 28 ↦ (18822252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1555, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨624, by decide⟩ =
     (fun j : Fin 28 ↦ (13932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1556, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨625, by decide⟩ =
     (fun j : Fin 28 ↦ (134231660 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1557, by decide⟩ =
-    (fun j : Fin 28 ↦ (16791148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1558, by decide⟩ =
-    (fun j : Fin 28 ↦ (151008876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1559, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨626, by decide⟩ =
     (fun j : Fin 28 ↦ (1062508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1560, by decide⟩ =
-    (fun j : Fin 28 ↦ (17839724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1561, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨627, by decide⟩ =
     (fun j : Fin 28 ↦ (1586796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1562, by decide⟩ =
-    (fun j : Fin 28 ↦ (18364012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1563, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨628, by decide⟩ =
     (fun j : Fin 28 ↦ (276076 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1564, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨629, by decide⟩ =
     (fun j : Fin 28 ↦ (134493804 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1565, by decide⟩ =
-    (fun j : Fin 28 ↦ (17053292 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1566, by decide⟩ =
-    (fun j : Fin 28 ↦ (151271020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1567, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨630, by decide⟩ =
     (fun j : Fin 28 ↦ (1324652 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1568, by decide⟩ =
-    (fun j : Fin 28 ↦ (18101868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1569, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨631, by decide⟩ =
     (fun j : Fin 28 ↦ (1848940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1570, by decide⟩ =
-    (fun j : Fin 28 ↦ (18626156 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1571, by decide⟩ =
-    (fun j : Fin 28 ↦ (145004 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1572, by decide⟩ =
-    (fun j : Fin 28 ↦ (134362732 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1573, by decide⟩ =
-    (fun j : Fin 28 ↦ (16922220 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1574, by decide⟩ =
-    (fun j : Fin 28 ↦ (151139948 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1575, by decide⟩ =
-    (fun j : Fin 28 ↦ (1193580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1576, by decide⟩ =
-    (fun j : Fin 28 ↦ (17970796 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1577, by decide⟩ =
-    (fun j : Fin 28 ↦ (1717868 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1578, by decide⟩ =
-    (fun j : Fin 28 ↦ (18495084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1579, by decide⟩ =
-    (fun j : Fin 28 ↦ (407148 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1580, by decide⟩ =
-    (fun j : Fin 28 ↦ (134624876 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1581, by decide⟩ =
-    (fun j : Fin 28 ↦ (17184364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1582, by decide⟩ =
-    (fun j : Fin 28 ↦ (151402092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1583, by decide⟩ =
-    (fun j : Fin 28 ↦ (1455724 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1584, by decide⟩ =
-    (fun j : Fin 28 ↦ (18232940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1585, by decide⟩ =
-    (fun j : Fin 28 ↦ (1980012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1586, by decide⟩ =
-    (fun j : Fin 28 ↦ (18757228 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1587, by decide⟩ =
-    (fun j : Fin 28 ↦ (210540 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1588, by decide⟩ =
-    (fun j : Fin 28 ↦ (134428268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1589, by decide⟩ =
-    (fun j : Fin 28 ↦ (16987756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1590, by decide⟩ =
-    (fun j : Fin 28 ↦ (151205484 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1591, by decide⟩ =
-    (fun j : Fin 28 ↦ (1259116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1592, by decide⟩ =
-    (fun j : Fin 28 ↦ (18036332 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1593, by decide⟩ =
-    (fun j : Fin 28 ↦ (1783404 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1594, by decide⟩ =
-    (fun j : Fin 28 ↦ (18560620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1595, by decide⟩ =
-    (fun j : Fin 28 ↦ (472684 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1596, by decide⟩ =
-    (fun j : Fin 28 ↦ (134690412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1597, by decide⟩ =
-    (fun j : Fin 28 ↦ (17249900 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1598, by decide⟩ =
-    (fun j : Fin 28 ↦ (151467628 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1599, by decide⟩ =
-    (fun j : Fin 28 ↦ (1521260 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1600, by decide⟩ =
-    (fun j : Fin 28 ↦ (18298476 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1601, by decide⟩ =
-    (fun j : Fin 28 ↦ (2045548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1602, by decide⟩ =
-    (fun j : Fin 28 ↦ (18822764 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1603, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨632, by decide⟩ =
     (fun j : Fin 28 ↦ (16236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1604, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨633, by decide⟩ =
     (fun j : Fin 28 ↦ (134233964 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1605, by decide⟩ =
-    (fun j : Fin 28 ↦ (16793452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1606, by decide⟩ =
-    (fun j : Fin 28 ↦ (151011180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1607, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨634, by decide⟩ =
     (fun j : Fin 28 ↦ (1064812 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1608, by decide⟩ =
-    (fun j : Fin 28 ↦ (17842028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1609, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨635, by decide⟩ =
     (fun j : Fin 28 ↦ (1589100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1610, by decide⟩ =
-    (fun j : Fin 28 ↦ (18366316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1611, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨636, by decide⟩ =
     (fun j : Fin 28 ↦ (278380 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1612, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨637, by decide⟩ =
     (fun j : Fin 28 ↦ (134496108 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1613, by decide⟩ =
-    (fun j : Fin 28 ↦ (17055596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1614, by decide⟩ =
-    (fun j : Fin 28 ↦ (151273324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1615, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨638, by decide⟩ =
     (fun j : Fin 28 ↦ (1326956 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1616, by decide⟩ =
-    (fun j : Fin 28 ↦ (18104172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1617, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨639, by decide⟩ =
     (fun j : Fin 28 ↦ (1851244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1618, by decide⟩ =
-    (fun j : Fin 28 ↦ (18628460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1619, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨640, by decide⟩ =
     (fun j : Fin 28 ↦ (147308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1620, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨641, by decide⟩ =
     (fun j : Fin 28 ↦ (134365036 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1621, by decide⟩ =
-    (fun j : Fin 28 ↦ (16924524 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1622, by decide⟩ =
-    (fun j : Fin 28 ↦ (151142252 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1623, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨642, by decide⟩ =
     (fun j : Fin 28 ↦ (1195884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1624, by decide⟩ =
-    (fun j : Fin 28 ↦ (17973100 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1625, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨643, by decide⟩ =
     (fun j : Fin 28 ↦ (1720172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1626, by decide⟩ =
-    (fun j : Fin 28 ↦ (18497388 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1627, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨644, by decide⟩ =
     (fun j : Fin 28 ↦ (409452 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1628, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨645, by decide⟩ =
     (fun j : Fin 28 ↦ (134627180 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1629, by decide⟩ =
-    (fun j : Fin 28 ↦ (17186668 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1630, by decide⟩ =
-    (fun j : Fin 28 ↦ (151404396 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1631, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨646, by decide⟩ =
     (fun j : Fin 28 ↦ (1458028 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1632, by decide⟩ =
-    (fun j : Fin 28 ↦ (18235244 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1633, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨647, by decide⟩ =
     (fun j : Fin 28 ↦ (1982316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1634, by decide⟩ =
-    (fun j : Fin 28 ↦ (18759532 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1635, by decide⟩ =
-    (fun j : Fin 28 ↦ (212844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1636, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430572 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1637, by decide⟩ =
-    (fun j : Fin 28 ↦ (16990060 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1638, by decide⟩ =
-    (fun j : Fin 28 ↦ (151207788 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1639, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261420 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1640, by decide⟩ =
-    (fun j : Fin 28 ↦ (18038636 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1641, by decide⟩ =
-    (fun j : Fin 28 ↦ (1785708 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1642, by decide⟩ =
-    (fun j : Fin 28 ↦ (18562924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1643, by decide⟩ =
-    (fun j : Fin 28 ↦ (474988 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1644, by decide⟩ =
-    (fun j : Fin 28 ↦ (134692716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1645, by decide⟩ =
-    (fun j : Fin 28 ↦ (17252204 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1646, by decide⟩ =
-    (fun j : Fin 28 ↦ (151469932 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1647, by decide⟩ =
-    (fun j : Fin 28 ↦ (1523564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1648, by decide⟩ =
-    (fun j : Fin 28 ↦ (18300780 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1649, by decide⟩ =
-    (fun j : Fin 28 ↦ (2047852 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1650, by decide⟩ =
-    (fun j : Fin 28 ↦ (18825068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1651, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨648, by decide⟩ =
     (fun j : Fin 28 ↦ (16364 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1652, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨649, by decide⟩ =
     (fun j : Fin 28 ↦ (134234092 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1653, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨650, by decide⟩ =
     (fun j : Fin 28 ↦ (1064940 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1654, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨651, by decide⟩ =
     (fun j : Fin 28 ↦ (278508 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1655, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨652, by decide⟩ =
     (fun j : Fin 28 ↦ (134496236 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1656, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨653, by decide⟩ =
     (fun j : Fin 28 ↦ (1327084 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1657, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨654, by decide⟩ =
     (fun j : Fin 28 ↦ (147436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1658, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨655, by decide⟩ =
     (fun j : Fin 28 ↦ (134365164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1659, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨656, by decide⟩ =
     (fun j : Fin 28 ↦ (1196012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1660, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨657, by decide⟩ =
     (fun j : Fin 28 ↦ (409580 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1661, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨658, by decide⟩ =
     (fun j : Fin 28 ↦ (134627308 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1662, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨659, by decide⟩ =
     (fun j : Fin 28 ↦ (1458156 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1663, by decide⟩ =
-    (fun j : Fin 28 ↦ (212972 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1664, by decide⟩ =
-    (fun j : Fin 28 ↦ (134430700 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1665, by decide⟩ =
-    (fun j : Fin 28 ↦ (1261548 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1666, by decide⟩ =
-    (fun j : Fin 28 ↦ (475116 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1667, by decide⟩ =
-    (fun j : Fin 28 ↦ (134692844 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1668, by decide⟩ =
-    (fun j : Fin 28 ↦ (1523692 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1669, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨660, by decide⟩ =
     (fun j : Fin 28 ↦ (245740 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1670, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨661, by decide⟩ =
     (fun j : Fin 28 ↦ (134463468 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1671, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨662, by decide⟩ =
     (fun j : Fin 28 ↦ (1294316 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1672, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨663, by decide⟩ =
     (fun j : Fin 28 ↦ (507884 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1673, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨664, by decide⟩ =
     (fun j : Fin 28 ↦ (134725612 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1674, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨665, by decide⟩ =
     (fun j : Fin 28 ↦ (8896492 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1675, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨666, by decide⟩ =
     (fun j : Fin 28 ↦ (1556460 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1676, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨667, by decide⟩ =
     (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1677, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨668, by decide⟩ =
     (fun j : Fin 28 ↦ (117948412 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1678, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨669, by decide⟩ =
     (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1679, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨670, by decide⟩ =
     (fun j : Fin 28 ↦ (126337020 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1680, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨671, by decide⟩ =
     (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1681, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨672, by decide⟩ =
     (fun j : Fin 28 ↦ (118996988 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1682, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨673, by decide⟩ =
     (fun j : Fin 28 ↦ (127385596 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1683, by decide⟩ =
-    (fun j : Fin 28 ↦ (119521278 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1684, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨674, by decide⟩ =
     (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1685, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨675, by decide⟩ =
     (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨1686, by decide⟩ =
+example : TopologyByExample.Slices.CompactHausdorff.Candidates.candidates ⟨676, by decide⟩ =
     (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨0, by decide⟩ = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises10
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨1, by decide⟩ = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises15
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨2, by decide⟩ = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConcentricCircles) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises27
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨3, by decide⟩ = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((unitInterval) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises1
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨4, by decide⟩ = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises5
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨5, by decide⟩ = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((TopologyByExample.DoubleArrow) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (unitInterval)) = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises21
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨6, by decide⟩ = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises11
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨7, by decide⟩ = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) ⊕ (TopologyByExample.DoubleArrow)) = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises18
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨8, by decide⟩ = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (ℕ)) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises3
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨9, by decide⟩ = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (ℕ)) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises9
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨10, by decide⟩ = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises24
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨11, by decide⟩ = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((OnePoint (ℕ)) × (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises12
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨12, by decide⟩ = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.StoneCechRemainder) = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises0
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨13, by decide⟩ = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Ultrafilter ℕ) = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises4
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨14, by decide⟩ = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.DoubleArrow) = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises31
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨15, by decide⟩ = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.OmegaOne) = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises14
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨16, by decide⟩ = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Unit) ⊕ (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises7
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨17, by decide⟩ = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises16
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨18, by decide⟩ = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) × (TopologyByExample.ConcentricCircles)) = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises29
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨19, by decide⟩ = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Unit) ⊕ (TopologyByExample.CompactUncountableStar)) = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises22
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨20, by decide⟩ = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ConcentricCircles) = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises30
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨21, by decide⟩ = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises19
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨22, by decide⟩ = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises25
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨23, by decide⟩ = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (ℕ)) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises20
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨24, by decide⟩ = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises26
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨25, by decide⟩ = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (ℕ)) = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises34
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨26, by decide⟩ = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Bool) = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises35
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨27, by decide⟩ = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises28
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨28, by decide⟩ = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CompactUncountableStar) × (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises2
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨29, by decide⟩ = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises6
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨30, by decide⟩ = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises13
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨31, by decide⟩ = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ContinuumCube) = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises8
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨32, by decide⟩ = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((unitInterval) × (TopologyByExample.CompactUncountableStar)) = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises17
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨33, by decide⟩ = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CompactUncountableStar) = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises23
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨34, by decide⟩ = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Circle) = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises32
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨35, by decide⟩ = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (unitInterval) = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises33
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨36, by decide⟩ = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Unit) = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises36
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨0, by decide⟩ = (fun j : Fin 28 ↦ (12288 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (12288 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises10
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨1, by decide⟩ = (fun j : Fin 28 ↦ (12300 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (OnePoint TopologyByExample.LongRay)) = (fun j : Fin 28 ↦ (12300 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises67
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨2, by decide⟩ = (fun j : Fin 28 ↦ (12396 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.CompactFranklinRajagopalan)) = (fun j : Fin 28 ↦ (12396 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises119
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨3, by decide⟩ = (fun j : Fin 28 ↦ (13824 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CompactSupercontinuumStar.Space) ⊕ (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (13824 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises25
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨4, by decide⟩ = (fun j : Fin 28 ↦ (13836 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConcentricCircles) × (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (13836 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises83
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨5, by decide⟩ = (fun j : Fin 28 ↦ (13932 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) × (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (13932 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises123
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨6, by decide⟩ = (fun j : Fin 28 ↦ (14336 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ClosedOrdinalCPlus.Space) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (14336 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises14
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨7, by decide⟩ = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.Helly.Space) ⊕ (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (14348 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises71
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨8, by decide⟩ = (fun j : Fin 28 ↦ (16128 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16128 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises27
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨9, by decide⟩ = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises87
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨10, by decide⟩ = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.ConeLexicographicSquare)) = (fun j : Fin 28 ↦ (16268 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises106
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨11, by decide⟩ = (fun j : Fin 28 ↦ (16364 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (16364 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises129
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨12, by decide⟩ = (fun j : Fin 28 ↦ (16384 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineIdentifiedPair.Space) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (16384 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises0
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨13, by decide⟩ = (fun j : Fin 28 ↦ (16392 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineIdentifiedPair.Space) ⊕ (Bool)) = (fun j : Fin 28 ↦ (16392 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises51
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨14, by decide⟩ = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.StoneCechUncountable.Space) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (24576 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises7
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨15, by decide⟩ = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.StoneCechRemainder) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (24584 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises57
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨16, by decide⟩ = (fun j : Fin 28 ↦ (24640 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CantorCubeTwoToC.Space) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (24640 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises46
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨17, by decide⟩ = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (24680 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises62
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨18, by decide⟩ = (fun j : Fin 28 ↦ (145408 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (145408 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises18
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨19, by decide⟩ = (fun j : Fin 28 ↦ (145420 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) ⊕ (OnePoint TopologyByExample.LongRay)) = (fun j : Fin 28 ↦ (145420 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises75
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨20, by decide⟩ = (fun j : Fin 28 ↦ (212736 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (TopologyByExample.LexicographicSquare)) = (fun j : Fin 28 ↦ (212736 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises37
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨21, by decide⟩ = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (TopologyByExample.LexicographicSquare)) = (fun j : Fin 28 ↦ (212748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises97
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨22, by decide⟩ = (fun j : Fin 28 ↦ (212876 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.LexicographicHilbertCube)) = (fun j : Fin 28 ↦ (212876 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises112
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨23, by decide⟩ = (fun j : Fin 28 ↦ (507884 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (((TopologyByExample.DoubleArrow) ⊕ (Circle × Circle)) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (507884 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises131
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨24, by decide⟩ = (fun j : Fin 28 ↦ (1060864 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.ClosedOrdinalCPlus.Space)) = (fun j : Fin 28 ↦ (1060864 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises12
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨25, by decide⟩ = (fun j : Fin 28 ↦ (1060876 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1060876 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises69
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨26, by decide⟩ = (fun j : Fin 28 ↦ (1060972 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.CompactFranklinRajagopalan)) = (fun j : Fin 28 ↦ (1060972 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises121
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨27, by decide⟩ = (fun j : Fin 28 ↦ (1062412 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.AlexandroffDuplicateCantor.Space) × (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (1062412 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises85
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨28, by decide⟩ = (fun j : Fin 28 ↦ (1062508 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (1062508 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises125
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨29, by decide⟩ = (fun j : Fin 28 ↦ (1062912 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) = (fun j : Fin 28 ↦ (1062912 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises16
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨30, by decide⟩ = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) = (fun j : Fin 28 ↦ (1062924 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises73
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨31, by decide⟩ = (fun j : Fin 28 ↦ (1064704 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) = (fun j : Fin 28 ↦ (1064704 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises33
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨32, by decide⟩ = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) = (fun j : Fin 28 ↦ (1064716 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises93
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨33, by decide⟩ = (fun j : Fin 28 ↦ (1064812 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint TopologyByExample.RationalSequence)) = (fun j : Fin 28 ↦ (1064812 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises127
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨34, by decide⟩ = (fun j : Fin 28 ↦ (1064844 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × ((TopologyByExample.AlexandroffDuplicateCantor.Space) ⊕ (TopologyByExample.DoubleArrow))) = (fun j : Fin 28 ↦ (1064844 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises110
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨35, by decide⟩ = (fun j : Fin 28 ↦ (1064960 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaNatIdentifiedPair.Space) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (1064960 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises4
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨36, by decide⟩ = (fun j : Fin 28 ↦ (1064968 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaNatIdentifiedPair.Space) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (1064968 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises55
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨37, by decide⟩ = (fun j : Fin 28 ↦ (1065064 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.BetaNatIdentifiedPair.Space) = (fun j : Fin 28 ↦ (1065064 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises60
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨38, by decide⟩ = (fun j : Fin 28 ↦ (1073152 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (1073152 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises9
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨39, by decide⟩ = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.StoneCechRemainder)) = (fun j : Fin 28 ↦ (1073160 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises59
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨40, by decide⟩ = (fun j : Fin 28 ↦ (1073216 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CantorCubeTwoToC.Space) ⊕ (TopologyByExample.DoubleArrow)) = (fun j : Fin 28 ↦ (1073216 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises49
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨41, by decide⟩ = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (Ultrafilter ℕ)) = (fun j : Fin 28 ↦ (1073256 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises66
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨42, by decide⟩ = (fun j : Fin 28 ↦ (1193984 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ ((TopologyByExample.FortTwoToC.Space) ⊕ (OnePoint TopologyByExample.OmegaOne))) = (fun j : Fin 28 ↦ (1193984 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises21
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨43, by decide⟩ = (fun j : Fin 28 ↦ (1193996 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.AlexandroffDuplicateCantor.Space) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1193996 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises79
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨44, by decide⟩ = (fun j : Fin 28 ↦ (1261312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (1261312 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises42
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨45, by decide⟩ = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (1261324 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises102
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨46, by decide⟩ = (fun j : Fin 28 ↦ (1261452 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.AlexandroffDuplicateCantor.Space) ⊕ (TopologyByExample.DoubleArrow)) = (fun j : Fin 28 ↦ (1261452 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises117
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨47, by decide⟩ = (fun j : Fin 28 ↦ (1585152 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1585152 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises13
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨48, by decide⟩ = (fun j : Fin 28 ↦ (1585164 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FranklinCompact.Space) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1585164 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises70
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨49, by decide⟩ = (fun j : Fin 28 ↦ (1585260 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CompactFranklinRajagopalan) ⊕ (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (1585260 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises122
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨50, by decide⟩ = (fun j : Fin 28 ↦ (1586688 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (1586688 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises26
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨51, by decide⟩ = (fun j : Fin 28 ↦ (1586700 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (1586700 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises86
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨52, by decide⟩ = (fun j : Fin 28 ↦ (1586796 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.FranklinCompact.Space) = (fun j : Fin 28 ↦ (1586796 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises126
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨53, by decide⟩ = (fun j : Fin 28 ↦ (1587200 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ClosedOrdinalCPlus.Space) ⊕ (OnePoint TopologyByExample.RationalSequence)) = (fun j : Fin 28 ↦ (1587200 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises17
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨54, by decide⟩ = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint TopologyByExample.OmegaOne) ⊕ ((OnePoint (WithDiscreteTopology ℝ)) × (OnePoint (WithDiscreteTopology ℝ)))) = (fun j : Fin 28 ↦ (1587212 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises74
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨55, by decide⟩ = (fun j : Fin 28 ↦ (1589100 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.RationalSequence) = (fun j : Fin 28 ↦ (1589100 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises128
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨56, by decide⟩ = (fun j : Fin 28 ↦ (1718272 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1718272 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises23
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨57, by decide⟩ = (fun j : Fin 28 ↦ (1718284 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (1718284 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises81
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨58, by decide⟩ = (fun j : Fin 28 ↦ (4210688 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineRemainder.Space) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (4210688 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises2
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨59, by decide⟩ = (fun j : Fin 28 ↦ (4210696 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineRemainder.Space) ⊕ (Bool)) = (fun j : Fin 28 ↦ (4210696 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises53
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨60, by decide⟩ = (fun j : Fin 28 ↦ (5259264 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.StoneCechRemainder) ⊕ (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (5259264 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises5
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨61, by decide⟩ = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.StoneCechRemainder) = (fun j : Fin 28 ↦ (5259272 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises56
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨62, by decide⟩ = (fun j : Fin 28 ↦ (7356416 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.StoneCechUncountable.Space) = (fun j : Fin 28 ↦ (7356416 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises6
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨63, by decide⟩ = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Ultrafilter ℕ) = (fun j : Fin 28 ↦ (7356520 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises61
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨64, by decide⟩ = (fun j : Fin 28 ↦ (8534016 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ClosedOrdinalCPlus.Space) ⊕ (unitInterval)) = (fun j : Fin 28 ↦ (8534016 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises20
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨65, by decide⟩ = (fun j : Fin 28 ↦ (8534028 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint TopologyByExample.LongRay)) = (fun j : Fin 28 ↦ (8534028 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises77
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨66, by decide⟩ = (fun j : Fin 28 ↦ (8601484 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.LexicographicSquare)) = (fun j : Fin 28 ↦ (8601484 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises115
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨67, by decide⟩ = (fun j : Fin 28 ↦ (8896492 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.DoubleArrow) ⊕ (unitInterval)) = (fun j : Fin 28 ↦ (8896492 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises133
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨68, by decide⟩ = (fun j : Fin 28 ↦ (9582592 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)) = (fun j : Fin 28 ↦ (9582592 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises22
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨69, by decide⟩ = (fun j : Fin 28 ↦ (9582604 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint TopologyByExample.OmegaOne)) = (fun j : Fin 28 ↦ (9582604 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises80
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨70, by decide⟩ = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.DoubleArrow) = (fun j : Fin 28 ↦ (9945068 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises134
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨71, by decide⟩ = (fun j : Fin 28 ↦ (10106880 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedOrdinalCPlus.Space) = (fun j : Fin 28 ↦ (10106880 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises24
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨72, by decide⟩ = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.OmegaOne) = (fun j : Fin 28 ↦ (10106892 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises82
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨73, by decide⟩ = (fun j : Fin 28 ↦ (16801856 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CantorCubeTwoToC.Space) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (16801856 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises47
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨74, by decide⟩ = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.ContinuumCube)) = (fun j : Fin 28 ↦ (16801896 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises64
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨75, by decide⟩ = (fun j : Fin 28 ↦ (17850432 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CantorCubeTwoToC.Space) = (fun j : Fin 28 ↦ (17850432 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises50
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨76, by decide⟩ = (fun j : Fin 28 ↦ (67124992 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CompactSupercontinuumStar.Space) × (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (67124992 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises29
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨77, by decide⟩ = (fun j : Fin 28 ↦ (67125004 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.TodorcevicCorsonCompact.Space) × (Circle × Circle)) = (fun j : Fin 28 ↦ (67125004 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises89
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨78, by decide⟩ = (fun j : Fin 28 ↦ (67321600 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.CompactSupercontinuumStar.Space) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (67321600 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises39
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨79, by decide⟩ = (fun j : Fin 28 ↦ (67321612 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BucketHandle.Space) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (67321612 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises99
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨80, by decide⟩ = (fun j : Fin 28 ↦ (68173568 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (68173568 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises34
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨81, by decide⟩ = (fun j : Fin 28 ↦ (68173580 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (68173580 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises94
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨82, by decide⟩ = (fun j : Fin 28 ↦ (68370176 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (68370176 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises43
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨83, by decide⟩ = (fun j : Fin 28 ↦ (68370188 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.TodorcevicCorsonCompact.Space) = (fun j : Fin 28 ↦ (68370188 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises103
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨84, by decide⟩ = (fun j : Fin 28 ↦ (100679424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (Circle × Circle)) = (fun j : Fin 28 ↦ (100679424 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises31
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨85, by decide⟩ = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.AlexandroffSquare) × (ℕ → Bool)) = (fun j : Fin 28 ↦ (100679436 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises91
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨86, by decide⟩ = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConcentricCircles) × (Circle × Circle)) = (fun j : Fin 28 ↦ (100679564 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises108
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨87, by decide⟩ = (fun j : Fin 28 ↦ (100876032 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (100876032 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises40
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨88, by decide⟩ = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) ⊕ (TopologyByExample.CompactUncountableStar)) = (fun j : Fin 28 ↦ (100876044 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises100
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨89, by decide⟩ = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ConcentricCircles) = (fun j : Fin 28 ↦ (100876172 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises114
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨90, by decide⟩ = (fun j : Fin 28 ↦ (101728000 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (101728000 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises35
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨91, by decide⟩ = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101728012 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises95
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨92, by decide⟩ = (fun j : Fin 28 ↦ (101728140 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.AlexandroffDuplicateCantor.Space) × (ℕ → Bool)) = (fun j : Fin 28 ↦ (101728140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises111
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨93, by decide⟩ = (fun j : Fin 28 ↦ (101924608 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (101924608 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises44
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨94, by decide⟩ = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((ℕ → Bool) ⊕ (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (101924620 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises104
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨95, by decide⟩ = (fun j : Fin 28 ↦ (101924748 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.AlexandroffDuplicateCantor.Space) = (fun j : Fin 28 ↦ (101924748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises118
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨96, by decide⟩ = (fun j : Fin 28 ↦ (102252288 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.FortTwoToC.Space) × (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (102252288 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises36
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨97, by decide⟩ = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((OnePoint (WithDiscreteTopology ℝ)) × (OnePoint (WithDiscreteTopology ℝ))) = (fun j : Fin 28 ↦ (102252300 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises96
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨98, by decide⟩ = (fun j : Fin 28 ↦ (102448896 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.FortTwoToC.Space) = (fun j : Fin 28 ↦ (102448896 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises45
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨99, by decide⟩ = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (WithDiscreteTopology ℝ)) = (fun j : Fin 28 ↦ (102448908 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises105
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨100, by decide⟩ = (fun j : Fin 28 ↦ (117948412 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle × Circle) ⊕ (Circle × Circle)) = (fun j : Fin 28 ↦ (117948412 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises135
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨101, by decide⟩ = (fun j : Fin 28 ↦ (126337020 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (unitInterval ⊕ unitInterval) = (fun j : Fin 28 ↦ (126337020 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises137
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨102, by decide⟩ = (fun j : Fin 28 ↦ (127385596 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (ℕ → Bool) = (fun j : Fin 28 ↦ (127385596 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises139
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨103, by decide⟩ = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint (ℕ)) = (fun j : Fin 28 ↦ (127909886 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises140
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨104, by decide⟩ = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Bool) = (fun j : Fin 28 ↦ (134193151 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises141
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨105, by decide⟩ = (fun j : Fin 28 ↦ (134230016 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.ClosedOrdinalCPlus.Space)) = (fun j : Fin 28 ↦ (134230016 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises11
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨106, by decide⟩ = (fun j : Fin 28 ↦ (134230028 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((Circle) × (OnePoint TopologyByExample.LongRay)) = (fun j : Fin 28 ↦ (134230028 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises68
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨107, by decide⟩ = (fun j : Fin 28 ↦ (134230124 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.Helly.Space) × (TopologyByExample.UniformCone (TopologyByExample.CompactFranklinRajagopalan))) = (fun j : Fin 28 ↦ (134230124 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises120
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨108, by decide⟩ = (fun j : Fin 28 ↦ (134231564 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.UniformCone (TopologyByExample.FranklinCompact.Space))) = (fun j : Fin 28 ↦ (134231564 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises84
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨109, by decide⟩ = (fun j : Fin 28 ↦ (134231660 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.FranklinCompact.Space)) = (fun j : Fin 28 ↦ (134231660 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises124
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨110, by decide⟩ = (fun j : Fin 28 ↦ (134232064 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.OpenLongRay) (TopologyByExample.UniformCone (TopologyByExample.FortTwoToC.Space))) = (fun j : Fin 28 ↦ (134232064 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises15
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨111, by decide⟩ = (fun j : Fin 28 ↦ (134232076 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.Helly.Space) (OnePoint TopologyByExample.OpenLongRay)) = (fun j : Fin 28 ↦ (134232076 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises72
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨112, by decide⟩ = (fun j : Fin 28 ↦ (134233856 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactSupercontinuumStar.Space) (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134233856 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises28
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨113, by decide⟩ = (fun j : Fin 28 ↦ (134233868 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.AlexandroffSquare) (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134233868 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises88
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨114, by decide⟩ = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ConeLexicographicSquare) = (fun j : Fin 28 ↦ (134233996 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises107
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨115, by decide⟩ = (fun j : Fin 28 ↦ (134234092 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.Helly.Space) = (fun j : Fin 28 ↦ (134234092 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises130
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨116, by decide⟩ = (fun j : Fin 28 ↦ (134234112 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.BetaHalfLineHighWeightRemainder.Space) × (TopologyByExample.BetaHalfLineIdentifiedPair.Space)) = (fun j : Fin 28 ↦ (134234112 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises1
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨117, by decide⟩ = (fun j : Fin 28 ↦ (134234120 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.BetaHalfLineIdentifiedPair.Space) = (fun j : Fin 28 ↦ (134234120 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises52
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨118, by decide⟩ = (fun j : Fin 28 ↦ (134242304 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.StoneCechUncountable.Space)) = (fun j : Fin 28 ↦ (134242304 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises8
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨119, by decide⟩ = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (ℕ → (TopologyByExample.BetaHalfLineIdentifiedPair.Space)) = (fun j : Fin 28 ↦ (134242312 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises58
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨120, by decide⟩ = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow ((TopologyByExample.ContinuumCube) × (TopologyByExample.Helly.Space)) = (fun j : Fin 28 ↦ (134242408 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises63
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨121, by decide⟩ = (fun j : Fin 28 ↦ (134363136 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.DoubleArrow)) (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactSupercontinuumStar.Space) (OnePoint TopologyByExample.OpenLongRay))) = (fun j : Fin 28 ↦ (134363136 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises19
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨122, by decide⟩ = (fun j : Fin 28 ↦ (134363148 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.OpenLongRay) = (fun j : Fin 28 ↦ (134363148 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises76
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨123, by decide⟩ = (fun j : Fin 28 ↦ (134430464 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactSupercontinuumStar.Space) (TopologyByExample.LexicographicSquare)) = (fun j : Fin 28 ↦ (134430464 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises38
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨124, by decide⟩ = (fun j : Fin 28 ↦ (134430476 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)) = (fun j : Fin 28 ↦ (134430476 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises98
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨125, by decide⟩ = (fun j : Fin 28 ↦ (134430604 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.SineInsertionConstruction.Space) (TopologyByExample.LexicographicSquare)) = (fun j : Fin 28 ↦ (134430604 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises113
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨126, by decide⟩ = (fun j : Fin 28 ↦ (134725612 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.DoubleArrow)) = (fun j : Fin 28 ↦ (134725612 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises132
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨127, by decide⟩ = (fun j : Fin 28 ↦ (138428416 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.BetaHalfLineHighWeightRemainder.Space) = (fun j : Fin 28 ↦ (138428416 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises3
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨128, by decide⟩ = (fun j : Fin 28 ↦ (138428424 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.BetaHalfLineRemainder.Space) = (fun j : Fin 28 ↦ (138428424 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises54
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨129, by decide⟩ = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (OnePoint TopologyByExample.LongRay) = (fun j : Fin 28 ↦ (142751756 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises78
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨130, by decide⟩ = (fun j : Fin 28 ↦ (142819212 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.LexicographicSquare) = (fun j : Fin 28 ↦ (142819212 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises116
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨131, by decide⟩ = (fun j : Fin 28 ↦ (151019584 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.TychonoffCubeTwoToC.Space) = (fun j : Fin 28 ↦ (151019584 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises48
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨132, by decide⟩ = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.ContinuumCube) = (fun j : Fin 28 ↦ (151019624 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises65
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨133, by decide⟩ = (fun j : Fin 28 ↦ (201342720 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone ((TopologyByExample.FortTwoToC.Space) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) = (fun j : Fin 28 ↦ (201342720 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises30
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨134, by decide⟩ = (fun j : Fin 28 ↦ (201342732 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.TodorcevicCorsonCompact.Space)) = (fun j : Fin 28 ↦ (201342732 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises90
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨135, by decide⟩ = (fun j : Fin 28 ↦ (234897152 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.FortTwoToC.Space)) = (fun j : Fin 28 ↦ (234897152 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises32
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨136, by decide⟩ = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.AlexandroffSquare) = (fun j : Fin 28 ↦ (234897164 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises92
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨137, by decide⟩ = (fun j : Fin 28 ↦ (234897292 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.UniformCone (TopologyByExample.ConcentricCircles)) = (fun j : Fin 28 ↦ (234897292 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises109
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨138, by decide⟩ = (fun j : Fin 28 ↦ (235093760 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CompactSupercontinuumStar.Space) = (fun j : Fin 28 ↦ (235093760 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises41
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨139, by decide⟩ = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (TopologyByExample.CompactUncountableStar) = (fun j : Fin 28 ↦ (235093772 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises101
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨140, by decide⟩ = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Circle) = (fun j : Fin 28 ↦ (252166140 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises136
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨141, by decide⟩ = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (unitInterval) = (fun j : Fin 28 ↦ (260554748 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises138
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows ⟨142, by decide⟩ = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow (Unit) = (fun j : Fin 28 ↦ (268410879 : Nat).testBit j.val) := TopologyByExample.Slices.CompactHausdorff.Witnesses.realises142
 example (r : Fin 28 → Bool) : TopologyByExample.Slices.CompactHausdorff.Classification.classify r =
     TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows TopologyByExample.Slices.CompactHausdorff.Candidates.candidates r := rfl
 example (r : Fin 28 → Bool) :
@@ -3965,10 +2172,222 @@ example (r : Fin 28 → Bool) :
       TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows TopologyByExample.Slices.CompactHausdorff.Candidates.candidates r (TopologyByExample.Slices.CompactHausdorff.Classification.classify r) := TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct r
 example (X : Type u) [TopologicalSpace X] (h_amb_0 : CompactSpace X) (h_amb_1 : T2Space X) :
     ∃ i, TopologyByExample.Slices.CompactHausdorff.Witnesses.studyRow X = TopologyByExample.Slices.CompactHausdorff.Candidates.candidates i := TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover X h_amb_0 h_amb_1
-example : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 37 1687 := TopologyByExample.Slices.CompactHausdorff.Classification.bounds
+example : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 143 677 := TopologyByExample.Slices.CompactHausdorff.Classification.bounds
 assert_standard_axioms TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
 assert_standard_axioms TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover
 assert_standard_axioms TopologyByExample.Slices.CompactHausdorff.Classification.bounds
+theorem conditionalWitness0 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (T2Space (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(Finite (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (Cardinal.mk (TopologyByExample.SuslinProductCone.Interval branchAxiom1) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (∀ S : Set (Set (TopologyByExample.SuslinProductCone.Interval branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (FrechetUrysohnSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SequentialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.RadialSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (SeqCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (CompletelyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) ∧ (PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness0 branchAxiom1
+assert_standard_axioms conditionalWitness0
+
+theorem conditionalWitness1 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(Finite ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(Countable ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (Cardinal.mk ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (FrechetUrysohnSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (SequentialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (SeqCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (∃ o : LinearOrder ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)), @OrderTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)) _ o.toPreorder) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (ℕ → Bool)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness1 branchAxiom1
+assert_standard_axioms conditionalWitness1
+
+theorem conditionalWitness2 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(Finite ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(Countable ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (Cardinal.mk ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (FrechetUrysohnSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (SequentialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)), @OrderTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (ℕ → Bool)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness2 branchAxiom1
+assert_standard_axioms conditionalWitness2
+
+theorem conditionalWitness3 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(Finite ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(Countable ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(Cardinal.mk ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum)) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(SequentialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)), @OrderTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.ContinuumCube)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness3 branchAxiom1
+assert_standard_axioms conditionalWitness3
+
+theorem conditionalWitness4 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(Finite ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(Countable ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (Cardinal.mk ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (SequentialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)), @OrderTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05.conditionalWitness4 branchAxiom1
+assert_standard_axioms conditionalWitness4
+
+theorem conditionalWitness5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (T2Space ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(Finite ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(Countable ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (Cardinal.mk ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (∀ S : Set (Set ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (FrechetUrysohnSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (SequentialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (SeqCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness5 branchAxiom1
+assert_standard_axioms conditionalWitness5
+
+theorem conditionalWitness6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (T2Space (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(Finite (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(Countable (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (Cardinal.mk (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (∀ S : Set (Set (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (FrechetUrysohnSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (SequentialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologyByExample.RadialSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (SeqCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (CompletelyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1), @OrderTopology (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1))) ∧ (PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1)) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness6 branchAxiom1
+assert_standard_axioms conditionalWitness6
+
+theorem conditionalWitness7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (T2Space (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(Finite (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(Countable (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (Cardinal.mk (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (∀ S : Set (Set (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (SequentialSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (SeqCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))), @OrderTopology (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness7 branchAxiom1
+assert_standard_axioms conditionalWitness7
+
+theorem conditionalWitness8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))) ∧ (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)) ≤ Cardinal.continuum)) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))) ∧ (TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.ContinuumCube))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness8 branchAxiom1
+assert_standard_axioms conditionalWitness8
+
+theorem conditionalWitness9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) (TopologyByExample.Helly.Space))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff00.conditionalWitness9 branchAxiom1
+assert_standard_axioms conditionalWitness9
+
+theorem conditionalWitness10 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (T2Space TopologyByExample.OnePointTodorcevicStrongS) ∧ (¬(Finite TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(Countable TopologyByExample.OnePointTodorcevicStrongS)) ∧ (Cardinal.mk TopologyByExample.OnePointTodorcevicStrongS ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.OnePointTodorcevicStrongS) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (∀ S : Set (Set TopologyByExample.OnePointTodorcevicStrongS), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology TopologyByExample.OnePointTodorcevicStrongS)) ∧ (FrechetUrysohnSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (SequentialSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (TopologyByExample.RadialSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (SeqCompactSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.OnePointTodorcevicStrongS) ∧ (¬(TopologyByExample.ContainsBetaNat TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (CompletelyNormalSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (TopologyByExample.HereditarilySeparableSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (ZeroDimensionalSpace TopologyByExample.OnePointTodorcevicStrongS) ∧ (¬(ExtremallyDisconnected TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(TopologyByExample.FSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(∃ o : LinearOrder TopologyByExample.OnePointTodorcevicStrongS, @OrderTopology TopologyByExample.OnePointTodorcevicStrongS _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(TopologyByExample.EberleinCompactSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(TopologyByExample.CorsonCompactSpace TopologyByExample.OnePointTodorcevicStrongS)) ∧ (¬(PreconnectedSpace TopologyByExample.OnePointTodorcevicStrongS)) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05.conditionalWitness10 branchAxiom1
+assert_standard_axioms conditionalWitness10
+
+theorem conditionalWitness11 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05.conditionalWitness11 branchAxiom1
+assert_standard_axioms conditionalWitness11
+
+theorem conditionalWitness12 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness12 branchAxiom1
+assert_standard_axioms conditionalWitness12
+
+theorem conditionalWitness13 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff03.conditionalWitness13 branchAxiom1
+assert_standard_axioms conditionalWitness13
+
+theorem conditionalWitness14 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness14 branchAxiom1
+assert_standard_axioms conditionalWitness14
+
+theorem conditionalWitness15 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness15 branchAxiom1
+assert_standard_axioms conditionalWitness15
+
+theorem conditionalWitness16 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.Helly.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness16 branchAxiom1
+assert_standard_axioms conditionalWitness16
+
+theorem conditionalWitness17 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06.conditionalWitness17 branchAxiom1
+assert_standard_axioms conditionalWitness17
+
+theorem conditionalWitness18 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (T2Space ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (¬(Finite ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(Countable ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (Cardinal.mk ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (∀ S : Set (Set ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (FrechetUrysohnSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (SequentialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (SeqCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (CompletelyNormalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)), @OrderTopology ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (unitInterval)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06.conditionalWitness18 branchAxiom1
+assert_standard_axioms conditionalWitness18
+
+theorem conditionalWitness19 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (FrechetUrysohnSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (SequentialSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.CountablyTightSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.RadialSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (SeqCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (CompletelyNormalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (ZeroDimensionalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)), @OrderTopology (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness19 branchAxiom1
+assert_standard_axioms conditionalWitness19
+
+theorem conditionalWitness20 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (T2Space (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(Finite (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(Countable (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(Cardinal.mk (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (FrechetUrysohnSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (SequentialSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (TopologyByExample.CountablyTightSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (TopologyByExample.RadialSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (SeqCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(CompletelyNormalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (TopologyByExample.ScatteredSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (ZeroDimensionalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)), @OrderTopology (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.FortTwoToC.Space)) ⊕ (OnePoint TopologyByExample.RationalSequence)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness20 branchAxiom1
+assert_standard_axioms conditionalWitness20
+
+theorem conditionalWitness21 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (CompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (T2Space (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(Finite (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(Countable (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (Cardinal.mk (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (FrechetUrysohnSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (SequentialSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (TopologyByExample.CountablyTightSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (TopologyByExample.RadialSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (SeqCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(CompletelyNormalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (TopologyByExample.ScatteredSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (ZeroDimensionalSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)), @OrderTopology (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ⊕ (OnePoint TopologyByExample.RationalSequence)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff00.conditionalWitness21 branchAxiom1
+assert_standard_axioms conditionalWitness21
+
+theorem conditionalWitness22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (T2Space (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (¬(Finite (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(Countable (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (Cardinal.mk (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (TopologicalSpace.SeparableSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (∀ S : Set (Set (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(SequentialSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (SeqCompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (CompletelyNormalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (TopologyByExample.ScatteredSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (ZeroDimensionalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ∧ (¬(ExtremallyDisconnected (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1), @OrderTopology (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(PreconnectedSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05.conditionalWitness22 branchAxiom1
+assert_standard_axioms conditionalWitness22
+
+theorem conditionalWitness23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (ℕ → Bool)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness23 branchAxiom1
+assert_standard_axioms conditionalWitness23
+
+theorem conditionalWitness24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness24 branchAxiom1
+assert_standard_axioms conditionalWitness24
+
+theorem conditionalWitness25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness25 branchAxiom1
+assert_standard_axioms conditionalWitness25
+
+theorem conditionalWitness26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (OnePoint (WithDiscreteTopology ℝ))))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness26 branchAxiom1
+assert_standard_axioms conditionalWitness26
+
+theorem conditionalWitness27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (TopologyByExample.TodorcevicCorsonCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness27 branchAxiom1
+assert_standard_axioms conditionalWitness27
+
+theorem conditionalWitness28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) × (unitInterval)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness28 branchAxiom1
+assert_standard_axioms conditionalWitness28
+
+theorem conditionalWitness29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(SequentialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.CountablyTightSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.RadialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (SeqCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(CompletelyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (ZeroDimensionalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)), @OrderTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) × (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff00.conditionalWitness29 branchAxiom1
+assert_standard_axioms conditionalWitness29
+
+theorem conditionalWitness30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff03.conditionalWitness30 branchAxiom1
+assert_standard_axioms conditionalWitness30
+
+theorem conditionalWitness31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness31 branchAxiom1
+assert_standard_axioms conditionalWitness31
+
+theorem conditionalWitness32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff00.conditionalWitness32 branchAxiom1
+assert_standard_axioms conditionalWitness32
+
+theorem conditionalWitness33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness33 branchAxiom1
+assert_standard_axioms conditionalWitness33
+
+theorem conditionalWitness34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConcentricCircles)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff07.conditionalWitness34 branchAxiom1
+assert_standard_axioms conditionalWitness34
+
+theorem conditionalWitness35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness35 branchAxiom1
+assert_standard_axioms conditionalWitness35
+
+theorem conditionalWitness36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness36 branchAxiom1
+assert_standard_axioms conditionalWitness36
+
+theorem conditionalWitness37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06.conditionalWitness37 branchAxiom1
+assert_standard_axioms conditionalWitness37
+
+theorem conditionalWitness38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06.conditionalWitness38 branchAxiom1
+assert_standard_axioms conditionalWitness38
+
+theorem conditionalWitness39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05.conditionalWitness39 branchAxiom1
+assert_standard_axioms conditionalWitness39
+
+theorem conditionalWitness40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OmegaOne)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff00.conditionalWitness40 branchAxiom1
+assert_standard_axioms conditionalWitness40
+
+theorem conditionalWitness41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.TodorcevicCorsonCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness41 branchAxiom1
+assert_standard_axioms conditionalWitness41
+
+theorem conditionalWitness42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (T2Space ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (¬(Finite ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(Countable ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (Cardinal.mk ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(SequentialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (SeqCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (CompletelyNormalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)), @OrderTopology ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (unitInterval)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness42 branchAxiom1
+assert_standard_axioms conditionalWitness42
+
+theorem conditionalWitness43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (T2Space (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(Finite (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(Countable (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(Cardinal.mk (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(FrechetUrysohnSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(SequentialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.CountablyTightSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.RadialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (SeqCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (CompletelyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (ZeroDimensionalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)), @OrderTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff05.conditionalWitness43 branchAxiom1
+assert_standard_axioms conditionalWitness43
+
+theorem conditionalWitness44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(SequentialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.CountablyTightSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.RadialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (SeqCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (CompletelyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (ZeroDimensionalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)), @OrderTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness44 branchAxiom1
+assert_standard_axioms conditionalWitness44
+
+theorem conditionalWitness45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (T2Space (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(Finite (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(Countable (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (Cardinal.mk (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologicalSpace.SeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (∀ S : Set (Set (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(FrechetUrysohnSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(SequentialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (TopologyByExample.CountablyTightSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologyByExample.RadialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (SeqCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(CompletelyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (ZeroDimensionalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)), @OrderTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (TopologyByExample.FranklinCompact.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness45 branchAxiom1
+assert_standard_axioms conditionalWitness45
+
+theorem conditionalWitness46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (T2Space (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(Finite (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(Countable (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (Cardinal.mk (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(FrechetUrysohnSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(SequentialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.CountablyTightSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.RadialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (SeqCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (CompletelyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (ZeroDimensionalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)), @OrderTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (ℕ → Bool)) ⊕ (OnePoint TopologyByExample.OmegaOne)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness46 branchAxiom1
+assert_standard_axioms conditionalWitness46
+
+theorem conditionalWitness47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(SequentialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CountablyTightSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.RadialSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (SeqCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (CompletelyNormalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(ZeroDimensionalSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(ExtremallyDisconnected (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)), @OrderTopology (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace (((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint TopologyByExample.OpenLongRay)) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff02.conditionalWitness47 branchAxiom1
+assert_standard_axioms conditionalWitness47
+
+theorem conditionalWitness48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (T2Space ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(Finite ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Countable ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Cardinal.mk ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(SequentialSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (SeqCompactSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)), @OrderTopology ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness48 branchAxiom1
+assert_standard_axioms conditionalWitness48
+
+theorem conditionalWitness49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (T2Space (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(Finite (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(Countable (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (∀ S : Set (Set (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(SequentialSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (SeqCompactSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)), @OrderTopology (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06.conditionalWitness49 branchAxiom1
+assert_standard_axioms conditionalWitness49
+
+theorem conditionalWitness50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (T2Space (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(Finite (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(Countable (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(Cardinal.mk (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) ≤ Cardinal.continuum)) ∧ (¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(∀ S : Set (Set (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(SequentialSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (SeqCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))), @OrderTopology (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space))))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.FortTwoToC.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff03.conditionalWitness50 branchAxiom1
+assert_standard_axioms conditionalWitness50
+
+theorem conditionalWitness51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (T2Space (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(Finite (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(Countable (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (Cardinal.mk (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(∀ S : Set (Set (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(SequentialSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (SeqCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))), @OrderTopology (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ)))))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (OnePoint (WithDiscreteTopology ℝ))))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff04.conditionalWitness51 branchAxiom1
+assert_standard_axioms conditionalWitness51
+
+theorem conditionalWitness52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (T2Space (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(Finite (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(Countable (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (Cardinal.mk (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (TopologicalSpace.SeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (∀ S : Set (Set (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(SequentialSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (SeqCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))), @OrderTopology (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space))))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.Helly.Space)))) :=
+  TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff01.conditionalWitness52 branchAxiom1
+assert_standard_axioms conditionalWitness52
+
 end «sparse.compact-hausdorff»
 
 /-! ## Slice `compactness`: Compactness and its variants -/

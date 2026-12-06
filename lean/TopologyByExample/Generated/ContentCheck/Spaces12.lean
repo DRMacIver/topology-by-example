@@ -69,6 +69,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -542,6 +543,9 @@ example : Nontrivial TopologyByExample.DispersionCantorChain :=
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := inferInstance
 -- franklin-rajagopalan-space
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan := inferInstance
+-- franklin-rajagopalan-space: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.FranklinRajagopalan ≤ Cardinal.continuum :=
+    TopologyByExample.franklinRajagopalan_cardinalityAtMostContinuum
 -- Case 1 of franklin-rajagopalan-space/cardinality-c: tower-number-continuum → cardinality-c = true
 example : (TopologyByExample.towerNumber = Cardinal.continuum) → (Cardinal.mk TopologyByExample.FranklinRajagopalan = Cardinal.continuum) :=
     TopologyByExample.TowerCardinalityCases.continuum TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal
@@ -563,6 +567,9 @@ example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (FirstCountable
 -- Case 2 of franklin-rajagopalan-space/first-countable: ~tower-number-aleph-one → first-countable = false
 example : (¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) → (¬(FirstCountableTopology TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+-- franklin-rajagopalan-space: hereditarily-separable = false
+example : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.franklinRajagopalan_not_hereditarilySeparable
 -- franklin-rajagopalan-space: normal = true
 example : NormalSpace TopologyByExample.FranklinRajagopalan :=
     TopologyByExample.FranklinRajagopalan.instNormalSpace
@@ -587,6 +594,9 @@ example : TotallySeparatedSpace TopologyByExample.FranklinRajagopalan :=
 -- franklin-rajagopalan-space: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan :=
     TopologyByExample.FranklinRajagopalan.instWeaklyLocallyCompactSpace
+-- franklin-rajagopalan-space: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.FranklinRajagopalan :=
+    TopologyByExample.franklinRajagopalan_weightAtMostContinuum
 -- Result franklin-rajagopalan-space/naturals-open-dense-discrete: The natural numbers are open, dense and discrete
 noncomputable example := @TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat

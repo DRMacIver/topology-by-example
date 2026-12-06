@@ -18,6 +18,8 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -55,6 +57,7 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -281,6 +284,32 @@ assert_standard_axioms TopologyByExample.OpenExtension.closure_eq_insert_point
 -- Result excluded-point-topologies/sequences: Every sequence converges to the excluded point
 noncomputable example := @TopologyByExample.OpenExtension.tendsto_atTop_nhds_iff
 assert_standard_axioms TopologyByExample.OpenExtension.tendsto_atTop_nhds_iff
+-- beta-half-line-high-weight-remainder
+noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineHighWeightRemainder.Space := inferInstance
+-- beta-half-line-high-weight-remainder: compact = true
+example : CompactSpace TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.compactSpace
+-- beta-half-line-high-weight-remainder: connected = true
+example : PreconnectedSpace TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.preconnectedSpace
+-- beta-half-line-high-weight-remainder: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BetaHalfLineHighWeightRemainder.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.not_countableChainCondition
+-- beta-half-line-high-weight-remainder: f-space = true
+example : TopologyByExample.FSpace TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.fSpace
+-- beta-half-line-high-weight-remainder: t2 = true
+example : T2Space TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.t2Space
+-- beta-half-line-high-weight-remainder: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.BetaHalfLineHighWeightRemainder.Space) :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.not_weightAtMostContinuum
+-- Condition nonempty of beta-half-line-high-weight-remainder
+example : Nonempty TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.nonempty
+-- Condition nontrivial of beta-half-line-high-weight-remainder
+example : Nontrivial TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
+    TopologyByExample.BetaHalfLineHighWeightRemainder.nontrivial
 -- cocountable-reals
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ) := inferInstance
 -- member cocountable-reals of cocountable-topology: hypothesis uncountable; witness X := ℝ
@@ -932,6 +961,29 @@ assert_standard_axioms TopologyByExample.SorgenfreyLine.exists_countable_biUnion
 -- Condition nonempty of sorgenfrey-line
 example : Nonempty TopologyByExample.SorgenfreyLine :=
     inferInstance
+-- stone-cech-uncountable
+noncomputable example : TopologicalSpace TopologyByExample.StoneCechUncountable.Space := inferInstance
+-- stone-cech-uncountable: compact = true
+example : CompactSpace TopologyByExample.StoneCechUncountable.Space :=
+    TopologyByExample.StoneCechUncountable.compactSpace
+-- stone-cech-uncountable: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.StoneCechUncountable.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.StoneCechUncountable.not_countableChainCondition
+-- stone-cech-uncountable: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.StoneCechUncountable.Space :=
+    TopologyByExample.StoneCechUncountable.extremallyDisconnected
+-- stone-cech-uncountable: t2 = true
+example : T2Space TopologyByExample.StoneCechUncountable.Space :=
+    TopologyByExample.StoneCechUncountable.t2Space
+-- stone-cech-uncountable: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.StoneCechUncountable.Space) :=
+    TopologyByExample.StoneCechUncountable.not_weightAtMostContinuum
+-- Condition nonempty of stone-cech-uncountable
+example : Nonempty TopologyByExample.StoneCechUncountable.Space :=
+    TopologyByExample.StoneCechUncountable.nonempty
+-- Condition nontrivial of stone-cech-uncountable
+example : Nontrivial TopologyByExample.StoneCechUncountable.Space :=
+    TopologyByExample.StoneCechUncountable.nontrivial
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
 -- tychonoff-plank: completely-normal = false
@@ -940,6 +992,9 @@ example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.I
 -- tychonoff-plank: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.CompactHausdorff.tychonoffPlank_not_countablyTight
+-- tychonoff-plank: radial = false
+example : ¬(TopologyByExample.RadialSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
+    TopologyByExample.CompactHausdorff.tychonoffPlank_not_radial
 -- Result tychonoff-plank/deleted-plank-not-normal: The deleted plank is an open subspace that is not normal
 noncomputable example := @TopologyByExample.TychonoffPlank.isOpen_deleted_and_not_normalSpace
 assert_standard_axioms TopologyByExample.TychonoffPlank.isOpen_deleted_and_not_normalSpace

@@ -36,6 +36,166 @@ order: 9
 sparse:
   certificate: certificates/compact-hausdorff/manifest.json
   allow_unresolved: true
+  conditional_recipes:
+  - recipe: compact-suslin-interval
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(compact-suslin-interval, cantor-set)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(suslin-cantor-cone, cantor-set)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(suslin-cantor-cone, continuum-cube)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(suslin-cantor-cone, franklin-compact)
+    axioms:
+    - binary-souslin-tree
+  - recipe: sum(suslin-cantor-cone, helly-space)
+    axioms:
+    - binary-souslin-tree
+  - recipe: suslin-cantor-cone
+    axioms:
+    - binary-souslin-tree
+  - recipe: uniform-cone(sum(suslin-cantor-cone, franklin-compact))
+    axioms:
+    - binary-souslin-tree
+  - recipe: wedge(suslin-cantor-cone, continuum-cube)
+    axioms:
+    - binary-souslin-tree
+  - recipe: wedge(suslin-cantor-cone, helly-space)
+    axioms:
+    - binary-souslin-tree
+  - recipe: one-point-todorcevic-strong-s
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, cantor-set)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, compact-supercontinuum-star)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, concentric-circles)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, fort-two-to-c)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, fort-uncountable)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, helly-space)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, todorcevic-corson-compact)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(one-point-todorcevic-strong-s, unit-interval)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(sum(one-point-todorcevic-strong-s, cantor-set), fort-two-to-c)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(sum(one-point-todorcevic-strong-s, fort-two-to-c), rational-sequence-compactification)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: sum(sum(one-point-todorcevic-strong-s, fort-uncountable), rational-sequence-compactification)
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: ostaszewski-compactification
+    axioms:
+    - diamond
+  - recipe: product(ostaszewski-compactification, cantor-set)
+    axioms:
+    - diamond
+  - recipe: product(ostaszewski-compactification, countable-successor-ordinal)
+    axioms:
+    - diamond
+  - recipe: product(ostaszewski-compactification, fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: product(ostaszewski-compactification, fort-uncountable)
+    axioms:
+    - diamond
+  - recipe: product(ostaszewski-compactification, todorcevic-corson-compact)
+    axioms:
+    - diamond
+  - recipe: product(ostaszewski-compactification, unit-interval)
+    axioms:
+    - diamond
+  - recipe: product(sum(ostaszewski-compactification, cantor-set), fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, alexandroff-square)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, cantor-set)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, closed-ordinal-c-plus)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, compact-supercontinuum-star)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, concentric-circles)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, fort-uncountable)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, franklin-compact)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, helly-space)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, long-circle)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, omega-one-plus-one)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, todorcevic-corson-compact)
+    axioms:
+    - diamond
+  - recipe: sum(ostaszewski-compactification, unit-interval)
+    axioms:
+    - diamond
+  - recipe: sum(sum(ostaszewski-compactification, cantor-set), closed-ordinal-c-plus)
+    axioms:
+    - diamond
+  - recipe: sum(sum(ostaszewski-compactification, cantor-set), fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: sum(sum(ostaszewski-compactification, cantor-set), franklin-compact)
+    axioms:
+    - diamond
+  - recipe: sum(sum(ostaszewski-compactification, cantor-set), omega-one-plus-one)
+    axioms:
+    - diamond
+  - recipe: sum(sum(ostaszewski-compactification, long-circle), fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: sum(uniform-cone(ostaszewski-compactification), fort-two-to-c)
+    axioms:
+    - diamond
+  - recipe: uniform-cone(ostaszewski-compactification)
+    axioms:
+    - diamond
+  - recipe: uniform-cone(sum(ostaszewski-compactification, fort-two-to-c))
+    axioms:
+    - diamond
+  - recipe: uniform-cone(sum(ostaszewski-compactification, fort-uncountable))
+    axioms:
+    - diamond
+  - recipe: uniform-cone(sum(ostaszewski-compactification, helly-space))
+    axioms:
+    - diamond
 lean:
   module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
   correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
@@ -76,16 +236,31 @@ groups:
 Every compact Hausdorff space is normal, paracompact, locally compact and Tychonoff; restricting
 to this ambient class focuses attention on the finer cardinal, convergence, hereditary and
 functional-analytic distinctions among compacta. Implications among these twenty-eight properties
-restrict every compact Hausdorff space to a cover of 1,687 candidate combinations.
+restrict every compact Hausdorff space to a cover of 677 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 37 of the 1,687 candidate combinations are currently realised by the examples listed below,
-built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md) and
-[products](../operators/product.md).
+In ZFC, 143 of the 677 candidate combinations are currently realised by the examples listed below,
+built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md),
+[products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
+[uniform-height cones](../operators/uniform-cone.md), [countable powers](../operators/countable-power.md),
+and [one-point compactifications](../operators/one-point-compactification.md).
+
+## Conditional examples
+
+Fifty-three further candidate combinations are realised under additional set-theoretic assumptions:
+
+- ten under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+  built from the [compact Suslin interval](../spaces/compact-suslin-interval/index.md) and the
+  [Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md);
+- twelve under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md), built from
+  the [one-point compactification of Todorčević’s strong S-space](../spaces/one-point-todorcevic-strong-s/index.md);
+- thirty-one under [the diamond principle](../axioms/diamond.md), built from the
+  [one-point compactification of Ostaszewski’s space](../spaces/ostaszewski-compactification/index.md).
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 37 of the 1,687 candidate combinations are
-realised in ZFC, and 1,650 candidate combinations remain unresolved. An unresolved candidate records
-only the absence of an example or refutation here, not an open problem in the literature.
+This is a work-in-progress partial classification: 143 of the 677 candidate combinations are
+realised in ZFC, 53 are realised conditionally under explicit additional set-theoretic assumptions,
+and 481 candidate combinations remain unresolved. An unresolved candidate records only the absence
+of an example or refutation here, not an open problem in the literature.

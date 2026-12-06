@@ -28,6 +28,7 @@ public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
@@ -87,7 +88,10 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -494,6 +498,9 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- compact-suslin-interval: connected = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
+-- compact-suslin-interval: linearly-orderable = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree), @OrderTopology (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) _ o.toPreorder :=
+    by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable required_pos_binary_2d_souslin_2d_tree
 -- compact-suslin-interval: locally-connected = true
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
@@ -651,6 +658,9 @@ example : Nonempty TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_complement
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
+-- hilbert-cube: linearly-orderable = false
+example : ¬(∃ o : LinearOrder (ℕ → unitInterval), @OrderTopology (ℕ → unitInterval) _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.hilbertCube_not_linearlyOrderable
 -- Result hilbert-cube/separable-metrizable-embeds: Every separable metrizable space embeds in it
 noncomputable example := @TopologyByExample.HilbertCube.exists_isEmbedding
 assert_standard_axioms TopologyByExample.HilbertCube.exists_isEmbedding
@@ -884,6 +894,41 @@ example : Countable (OnePoint ℚ × OnePoint ℚ) :=
 -- opc-rationals-square: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationalsSquare.not_semiregularSpace
+-- ostaszewski-compactification
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) := inferInstance
+-- ostaszewski-compactification: cardinality-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) ≤ Cardinal.continuum :=
+    TopologyByExample.Ostaszewski.cardinalityAtMostContinuum_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.compactSpace_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: completely-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.completelyNormalSpace_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: hereditarily-separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.hereditarilySeparableSpace_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: scattered = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.scatteredSpace_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: sequential = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond)) :=
+    TopologyByExample.Ostaszewski.not_sequentialSpace_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: sequentially-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : SeqCompactSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.seqCompactSpace_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.t2Space_ostaszewskiCompact required_pos_diamond
+-- ostaszewski-compactification: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    TopologyByExample.Ostaszewski.weightAtMostContinuum_ostaszewskiCompact required_pos_diamond
+-- Condition nonempty of ostaszewski-compactification
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of ostaszewski-compactification
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) :=
+    inferInstance
 -- overlapping-interval
 noncomputable example : TopologicalSpace TopologyByExample.OverlappingInterval := inferInstance
 -- overlapping-interval: arc-connected = true

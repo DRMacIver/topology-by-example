@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactComplement
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -61,6 +62,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelWithoutHub
@@ -77,6 +79,9 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
@@ -93,6 +98,7 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -300,6 +306,32 @@ assert_standard_axioms TopologyByExample.CofiniteTopology.pathComponent_eq_singl
 -- Result cofinite-topology/open-sets-path-connected: Nonempty open sets are path connected
 noncomputable example := @TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen
 assert_standard_axioms TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen
+-- alexandroff-duplicate-cantor
+noncomputable example : TopologicalSpace TopologyByExample.AlexandroffDuplicateCantor.Space := inferInstance
+-- alexandroff-duplicate-cantor: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.AlexandroffDuplicateCantor.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.AlexandroffDuplicateCantor.not_countableChainCondition
+-- alexandroff-duplicate-cantor: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.eberleinCompactSpace
+-- alexandroff-duplicate-cantor: first-countable = true
+example : FirstCountableTopology TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.firstCountableTopology
+-- alexandroff-duplicate-cantor: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.hereditarilyParacompactSpace
+-- alexandroff-duplicate-cantor: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.AlexandroffDuplicateCantor.Space, @OrderTopology TopologyByExample.AlexandroffDuplicateCantor.Space _ o.toPreorder) :=
+    TopologyByExample.AlexandroffDuplicateCantor.not_linearlyOrderable
+-- alexandroff-duplicate-cantor: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.zeroDimensionalSpace
+-- Condition nonempty of alexandroff-duplicate-cantor
+example : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.nonempty
+-- Condition nontrivial of alexandroff-duplicate-cantor
+example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
+    TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 -- bridge-tree-bing-h
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
 -- bridge-tree-bing-h: biconnected = true
@@ -556,6 +588,26 @@ assert_standard_axioms TopologyByExample.CompactComplement.isPathConnected_of_is
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
     inferInstance
+-- compact-supercontinuum-star
+noncomputable example : TopologicalSpace TopologyByExample.CompactSupercontinuumStar.Space := inferInstance
+-- compact-supercontinuum-star: connected = true
+example : PreconnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.preconnectedSpace
+-- compact-supercontinuum-star: eberlein-compact = true
+example : TopologyByExample.EberleinCompactSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.eberleinCompactSpace
+-- compact-supercontinuum-star: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.hereditarilyParacompactSpace
+-- compact-supercontinuum-star: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.CompactSupercontinuumStar.Space) :=
+    TopologyByExample.CompactSupercontinuumStar.not_weightAtMostContinuum
+-- Condition nonempty of compact-supercontinuum-star
+example : Nonempty TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.nonempty
+-- Condition nontrivial of compact-supercontinuum-star
+example : Nontrivial TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.CompactSupercontinuumStar.nontrivial
 -- deleted-corkscrew-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.DeletedCorkscrewBernsteinSpace := inferInstance
 -- deleted-corkscrew-bernstein-space: completely-regular = false
@@ -867,12 +919,18 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay
 -- long-circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.arcConnectedSpace
+-- long-circle: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.CompactHausdorff.longCircle_not_countablyTight
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
 -- long-circle: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_locallyPathConnectedSpace
+-- long-circle: radial = true
+example : TopologyByExample.RadialSpace (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.CompactHausdorff.longCircle_radial
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace
@@ -977,6 +1035,14 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     inferInstance
 -- Condition nontrivial of nyikos-bernstein-space
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.NyikosBernsteinSpace required_pos_diamond) :=
+    inferInstance
+-- one-point-todorcevic-strong-s
+noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.OnePointTodorcevicStrongS := inferInstance
+-- one-point-todorcevic-strong-s: frechet-urysohn = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : FrechetUrysohnSpace TopologyByExample.OnePointTodorcevicStrongS :=
+    TopologyByExample.onePoint_todorcevicStrongS_frechetUrysohn required_pos_bounding_2d_number_2d_aleph_2d_one
+-- Condition nonempty of one-point-todorcevic-strong-s
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.OnePointTodorcevicStrongS :=
     inferInstance
 -- opc-hewitt-condensed-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.OpcHewittCondensedBernsteinCone := inferInstance

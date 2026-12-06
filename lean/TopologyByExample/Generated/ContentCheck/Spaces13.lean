@@ -72,6 +72,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -881,6 +882,9 @@ example : CompactSpace TopologyByExample.RealProjectivePlane :=
 -- real-projective-plane: finite = false
 example : ¬(Finite TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.RealProjectivePlane.not_finite
+-- real-projective-plane: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.RealProjectivePlane, @OrderTopology TopologyByExample.RealProjectivePlane _ o.toPreorder) :=
+    TopologyByExample.CompactHausdorff.realProjectivePlane_not_linearlyOrderable
 -- real-projective-plane: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.locallyArcConnectedSpace

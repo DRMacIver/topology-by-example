@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
@@ -71,7 +72,9 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -231,6 +234,38 @@ example (α : Ordinal.{0}) :
 example (α : Ordinal.{0}) :
     WeaklyLocallyCompactSpace (Set.Iio α) :=
     TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- beta-half-line-identified-pair
+noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space := inferInstance
+-- beta-half-line-identified-pair: compact = true
+example : CompactSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.compactSpace
+-- beta-half-line-identified-pair: connected = true
+example : PreconnectedSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.preconnectedSpace
+-- beta-half-line-identified-pair: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.containsBetaNat
+-- beta-half-line-identified-pair: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BetaHalfLineIdentifiedPair.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.not_countableChainCondition
+-- beta-half-line-identified-pair: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space) :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.not_fSpace
+-- beta-half-line-identified-pair: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BetaHalfLineIdentifiedPair.Space) :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.not_hasNontrivialConvergentSequence
+-- beta-half-line-identified-pair: t2 = true
+example : T2Space TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.t2Space
+-- beta-half-line-identified-pair: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.weightAtMostContinuum
+-- Condition nonempty of beta-half-line-identified-pair
+example : Nonempty TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.nonempty
+-- Condition nontrivial of beta-half-line-identified-pair
+example : Nontrivial TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
+    TopologyByExample.BetaHalfLineIdentifiedPair.nontrivial
 -- bridge-tree-deleted-plank
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
 -- bridge-tree-deleted-plank: biconnected = true
@@ -679,6 +714,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.Helly.Space) :=
 -- helly-space: first-countable = true
 example : FirstCountableTopology TopologyByExample.Helly.Space :=
     inferInstance
+-- helly-space: hereditarily-separable = false
+example : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.Helly.Space) :=
+    TopologyByExample.CompactHausdorff.helly_not_hereditarilySeparable
 -- helly-space: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Helly.Space :=
     TopologyByExample.Helly.locallyArcConnectedSpace
@@ -1193,6 +1231,9 @@ example : Nonempty TopologyByExample.StrongUltrafilter :=
     inferInstance
 -- todorcevic-strong-s-space
 noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSSpace := inferInstance
+-- todorcevic-strong-s-space: cardinality-at-most-c = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.TodorcevicStrongSSpace ≤ Cardinal.continuum :=
+    TopologyByExample.todorcevicStrongS_cardinalityAtMostContinuum
 -- Case 1 of todorcevic-strong-s-space/cardinality-c: ch → cardinality-c = true
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
@@ -1217,6 +1258,9 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
 -- todorcevic-strong-s-space: fully-t4 = false
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.FullyT4Space TopologyByExample.TodorcevicStrongSSpace) :=
     TopologyByExample.TodorcevicStrongSSpace.not_fullyT4Space required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: hereditarily-separable = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.todorcevicStrongS_hereditarilySeparable required_pos_bounding_2d_number_2d_aleph_2d_one
 -- todorcevic-strong-s-space: lindelof = false
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.TodorcevicStrongSSpace) :=
     TopologyByExample.TodorcevicStrongSSpace.not_lindelofSpace
@@ -1244,6 +1288,9 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
 -- todorcevic-strong-s-space: weakly-locally-compact = true
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : WeaklyLocallyCompactSpace TopologyByExample.TodorcevicStrongSSpace :=
     by let := TopologyByExample.TodorcevicStrongSSpace.locallyCompactSpace required_pos_bounding_2d_number_2d_aleph_2d_one; infer_instance
+-- todorcevic-strong-s-space: weight-at-most-c = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.todorcevicStrongS_weightAtMostContinuum required_pos_bounding_2d_number_2d_aleph_2d_one
 -- todorcevic-strong-s-space: zero-dimensional = true
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.TodorcevicStrongSSpace :=
     TopologyByExample.TodorcevicStrongSSpace.zeroDimensionalSpace required_pos_bounding_2d_number_2d_aleph_2d_one
