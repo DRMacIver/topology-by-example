@@ -1,0 +1,49 @@
+Every claim marked verified in this monograph is backed by a machine-checked
+Lean~4 proof in \texttt{lean/TopologyByExample/Forcing/}, compiled under
+\texttt{lake build --wfail} and \texttt{lake exe runLinter} with standard Lean
+axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begingroup\scriptsize
+\begin{longtable}{@{}p{4.0cm} p{4.6cm} p{5.4cm}@{}}
+\toprule
+\textbf{Topic} & \textbf{Lean~4 Module(s)} & \textbf{Key Declarations} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Topic} & \textbf{Lean~4 Module(s)} & \textbf{Key Declarations} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Core syntax, semantics, absoluteness, and CTM existence
+  & \texttt{Forcing/\{Syntax, Semantics, Absoluteness, Mostowski\}.lean}
+  & \texttt{ZFFormula}, \texttt{Realize}, \texttt{TransitiveModel}, \texttt{CTM}, \texttt{exists\_ctm} \\
+Generic filters, names, forcing relation, and $M[G] \models \ZFC$
+  & \texttt{Forcing/\{Generic, Names, Relation, Theorem, ExtensionZFC, Preservation, Embeddings\}.lean}
+  & \texttt{exists\_generic}, \texttt{truth\_lemma}, \texttt{CTM.extend}, \texttt{ccc\_preserves\_cardinals} \\
+First-order Hilbert calculus and Soundness
+  & \texttt{Forcing/Soundness.lean}
+  & \texttt{Provable}, \texttt{zfcTheory}, \texttt{Provable.satisfies\_of\_sentences}, \texttt{ch\_independent\_of\_zfc} \\
+Internal $\ZFC$ combinatorics
+  & \texttt{Forcing/Internal/\{Basic, Ordinals, Cardinals, Poset, DeltaSystem, Axioms, Combinatorics, SouslinTree\}.lean}
+  & \texttt{delta\_system\_lemma}, \texttt{diamondIn\_implies\_existsBinarySouslinTreeIn}, \texttt{diamondStarIn\_implies\_clubGuessingStarIn} \\
+Model~1: Constructible universe $L$
+  & \texttt{Forcing/Constructible/\{Basic, Condensation, Axioms\}.lean}
+  & \texttt{exists\_ctm\_axL}, \texttt{exists\_ctm\_constructible}, \texttt{gchIn\_of\_satisfies\_axL}, \texttt{diamondStarIn\_of\_satisfies\_axL} \\
+Warm-up forcings (Cohen and L\'evy collapse)
+  & \texttt{Forcing/Examples/\{Cohen, Collapse\}.lean}
+  & \texttt{exists\_cohen\_not\_ch}, \texttt{collapsePoset\_collapses\_aleph1} \\
+Models~2 \& 3: Cohen cardinal arithmetic and tower preservation
+  & \texttt{Forcing/\allowbreak Examples/\allowbreak CohenCardinals.lean}
+  & \texttt{cohenPoset\_aleph2\_cardinal\_axioms}, \texttt{cohenPoset\_alephOmega\_axioms}, \texttt{cohenPoset\_preserves\_omega1\_tower} \\
+Model~4: Solovay--Tennenbaum iteration and $\MA(\aleph_1)$
+  & \texttt{Forcing/\allowbreak Iteration/\allowbreak FiniteSupport.lean}, \texttt{Forcing/\allowbreak Examples/\allowbreak MartinAxiom.lean}
+  & \texttt{fsIter\_hasCCC}, \texttt{fsIter\_satisfies\_MA\_aleph1}, \texttt{martinAxiomAleph1In\_implies\_not\_\{boundingNumberEqAleph1In, towerNumberEqAleph1In, existsBinarySouslinTreeIn\}} \\
+K\"onig's theorem, CCC bounds, Cohen preservation, $\MA(\aleph_1) \Rightarrow \neg\clubstar$, and bundled 4-model profiles
+  & \texttt{Forcing/Examples/ModelProfiles.lean}
+  & \texttt{konig\_not\_hasInjectionIn\_powersetIn\_omega\_alephOmegaIn}, \texttt{ccc\_aleph2\_poset\_cardinal\_bounds}, \texttt{cohenPoset\_preserves\_\{binarySouslinTree, boundingNumberEqAleph1\}}, \texttt{towerNumberEqContinuumIn\_of\_not\_aleph1\_and\_le\_aleph2}, \texttt{martinAxiomAleph1In\_implies\_not\_clubGuessingStarIn}, \texttt{exists\_ctm\_model\{1\_L, 2\_cohen\_aleph2, 3\_cohen\_alephOmega, 4\_ma\_aleph1\}\_profile} \\
+All 12 first-order axiom sentences and 24 unprovability theorems
+  & \texttt{Forcing/AxiomConsistency.lean}
+  & \texttt{ch\_independent\_of\_zfc} through \texttt{clubGuessingStar\_independent\_of\_zfc} (all 12 axioms) \\
+\end{longtable}
+\endgroup

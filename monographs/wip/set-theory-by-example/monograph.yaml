@@ -1,0 +1,16 @@
+id: set-theory-by-example
+series: Topology by Example
+status: wip
+title: Set Theory by Example
+subtitle: Models of ZFC, Simultaneous Satisfiability, and Machine-Checked Independence via Forcing
+version: "0.1.0"
+date: "2026-12-06"
+summary: >-
+  An unnumbered work-in-progress monograph initiating a Set Theory by Example
+  companion study built on our Lean 4 countable transitive model (M[G]) forcing
+  engine: explains twelve set-theoretic axioms used across Topology by Example,
+  develops four flagship models (Godel's constructible universe L, Cohen models
+  L[Add(omega, omega_2)] and L[Add(omega, aleph_omega)], and the
+  Solovay-Tennenbaum MA(aleph_1) iteration), verifies 46 of 48 cells of their
+  simultaneous-satisfiability matrix, and proves full syntactic ZFC independence
+  (24 unprovability theorems) for all twelve axioms.
