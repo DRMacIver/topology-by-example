@@ -9,6 +9,17 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
+**Compact Hausdorff study & WIP Monograph (`v0.3.0`, paused 6 December 2026):**
+The ambient Compact Hausdorff study (`content/slices/compact-hausdorff.md`,
+WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **340 / 610
+resolved candidates (55.7%)** — 176 ZFC + 164 conditional, 0 / 1,568 size-$\le 2$
+frontier, 49 minimal size-3 triples, and 7 complete layers (`Fin`, `Cnt`, `Met`,
+`LO`, `Dy`, `ED`, `F`) — plus the formalized set-theoretic implication graph in
+`SetTheoryFoundation.lean`. Work on this segment is paused at the owner's request;
+see [the v0.3.0 pause & handoff note](compact-hausdorff-study/handoff-v0.3.0.md)
+for the reusable Lean inventory, dead ends/caveats, exact remaining frontier,
+and prioritized next directions.
+
 **Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
 eight additional patterns under a normal binary Souslin-tree hypothesis, and
 seven additional club-guessing-star patterns: **484 checked resolutions and
