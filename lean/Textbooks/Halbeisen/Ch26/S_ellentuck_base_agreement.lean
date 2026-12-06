@@ -31,14 +31,14 @@ exhibited pair. -/
 theorem mathiasPoset_isBasicPair_stem_reservoir {E : Set (Set ℕ)} (hE : IsRamseyFamily E)
     (p : MathiasPoset E) :
     IsBasicPair p.stem p.reservoir := by
-  sorry
+  exact MathiasPoset.isBasicPair hE.1 p
 
 /-- Halbeisen 26.S.ellentuck_base_agreement. For a Mathias condition `(s, x)` over a Ramsey family, the set
 `[s, x]^ω` is a member of the basic family of the Ellentuck topology of Chapter 10. -/
 theorem mathiasPoset_basicOpen_mem_basicFamily {E : Set (Set ℕ)} (hE : IsRamseyFamily E)
     (p : MathiasPoset E) :
     basicOpen p.stem p.reservoir ∈ basicFamily := by
-  sorry
+  exact ⟨p.stem, p.reservoir, MathiasPoset.isBasicPair hE.1 p, rfl⟩
 
 /-- Halbeisen 26.S.ellentuck_base_agreement. For a Mathias condition `(s, x)` over a Ramsey family, the set
 `[s, x]^ω` is the set of infinite `z` with `s ⊆ z ⊆ s ∪ x`, which is the set of Chapter 26 itself. -/
@@ -47,6 +47,10 @@ theorem mathiasPoset_basicOpen_eq_infinite_between {E : Set (Set ℕ)} (hE : IsR
     basicOpen p.stem p.reservoir =
       {z : Set ℕ | z ∈ infSubsets (univ : Set ℕ) ∧ (p.stem : Set ℕ) ⊆ z ∧
         z ⊆ (p.stem : Set ℕ) ∪ p.reservoir} := by
-  sorry
+  -- The equality is a definitional unfolding of `basicOpen` and `mem_basicOpen_iff`, so the
+  -- standing hypothesis is not used; it is kept in the statement and marked as used here.
+  have _hE := hE
+  ext z
+  exact p.mem_basicOpen_iff z
 
 end Halbeisen

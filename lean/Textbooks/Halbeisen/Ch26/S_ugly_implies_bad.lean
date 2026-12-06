@@ -24,12 +24,44 @@ reviews it and is responsible for it.
 
 namespace Halbeisen
 
+/-- Private support lemma: shrinking the reservoir and adding a point `a` of the reservoir to the stem
+keeps the basic open set inside the one of the original condition. -/
+private theorem basicOpen_insert_sdiff_subset (s : Finset ℕ) (y : Set ℕ) (a : ℕ) (ha : a ∈ y)
+    (y' : Set ℕ) (hy' : y' ⊆ y) :
+    basicOpen (insert a s) y' ⊆ basicOpen s y := by
+  rintro z ⟨hz1, hz2, hz3⟩
+  refine ⟨hz1, ?_, ?_⟩
+  · intro n hn
+    apply hz2
+    rw [Finset.coe_insert]
+    exact Set.mem_insert_of_mem _ hn
+  · intro n hn
+    have h := hz3 hn
+    rw [Finset.coe_insert, Set.mem_union, Set.mem_insert_iff] at h
+    rw [Set.mem_union]
+    rcases h with (h | h) | h
+    · exact Or.inr (by rw [h]; exact ha)
+    · exact Or.inl h
+    · exact Or.inr (hy' h)
+
 /-- Halbeisen 26.S.ugly_implies_bad. For an open set `O` of Mathias conditions over a Ramsey family
 `E`, if a Mathias condition `(s, x)` is ugly with respect to `O`, then it is bad with respect to `O`. -/
 theorem mathiasUgly_implies_mathiasBad {E : Set (Set ℕ)} (hE : IsRamseyFamily E)
     {O : Set (MathiasPoset E)} (hO : IsUpperSet O) {s : Finset ℕ} {x : Set ℕ}
     (hcond : MathiasCond E s x) (hugly : MathiasUgly E O s x) :
     MathiasBad E O s x := by
-  sorry
+  -- The argument needs neither the openness of `O` nor the condition `(s, x)` itself; the two
+  -- hypotheses are kept in the statement and are only acknowledged here.
+  have _ := hO
+  have _ := hcond
+  unfold MathiasBad
+  rintro ⟨y, hy, hyx, hsub⟩
+  -- `y` is a member of the free family `E`, hence infinite, hence it has an element `a`.
+  obtain ⟨a, ha⟩ := (IsFreeFamily.infinite_of_mem hE.1 hy.1).nonempty
+  have hbad : ¬ MathiasGood E O (insert a s) (x \ Set.Iio (a + 1)) := hugly a (hyx ha)
+  refine hbad ⟨y \ Set.Iio (a + 1), mathiasCond_insert_sdiff_Iio hE.1 hy a ha, ?_, ?_⟩
+  · intro n hn
+    exact ⟨hyx hn.1, hn.2⟩
+  · exact (basicOpen_insert_sdiff_subset s y a ha _ Set.sdiff_subset).trans hsub
 
 end Halbeisen

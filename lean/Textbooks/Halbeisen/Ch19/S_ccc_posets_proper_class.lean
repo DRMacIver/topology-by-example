@@ -35,6 +35,19 @@ condition are not bounded in size: for every cardinal there is such a poset whos
 large. -/
 theorem ccc_posets_unbounded_in_cardinality (κ : Cardinal.{u}) :
     ∃ (α : Type u) (inst : PartialOrder α), @CCC α inst.toPreorder ∧ κ ≤ Cardinal.mk α := by
-  sorry
+  -- Take a representative `κ.out` of `κ` and order it linearly by a well-ordering. In a linear order
+  -- any two elements are compatible (the larger one is a common extension), so every antichain has at
+  -- most one element and is therefore countable.
+  let : LinearOrder κ.out := IsWellOrder.linearOrder WellOrderingRel
+  refine ⟨κ.out, inferInstance, ?_, (Cardinal.mk_out κ).ge⟩
+  intro A hA
+  have hsub : A.Subsingleton := by
+    intro p hp q hq
+    by_contra hne
+    apply hA p hp q hq hne
+    rcases le_total p q with h | h
+    · exact ⟨q, h, le_refl q⟩
+    · exact ⟨p, le_refl p, h⟩
+  exact hsub.countable
 
 end Halbeisen
