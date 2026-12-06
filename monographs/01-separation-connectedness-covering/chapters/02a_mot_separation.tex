@@ -1,0 +1,437 @@
+\chapter{Separation Axioms: Limits, Spectra, and Function Extension}
+\label{ch:mot-separation}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} $\Tzero$, $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$, $\Tsix$ (Block~1), together with the auxiliary notions $\Rzero$ and $\mathrm{Alex}$ (summarised in Section~\ref{sec:auxiliary-notions}).\\
+\textbf{Central theme:} Point-separation axioms control uniqueness of limits, Zariski spectra, and order-theoretic computation; regularity and complete regularity govern closed neighbourhoods, uniformities, and Hausdorff compactifications; normality, complete normality, and perfect normality characterise function extension, hereditary separation, and zero sets.\\
+\textbf{Scope note:} The definitions in Chapters~\ref{ch:mot-separation}--\ref{ch:mot-covering} match our formal Lean~4 predicates one-for-one, and every result quoted from our classification is backed by the Lean~4 proofs in Parts~\ref{part:obstructions}--\ref{part:beyond-zfc}; broader contextual theorems from analysis, algebra, geometry, and logic (such as Stone duality, Zariski spectra, or domain theory) are cited from the published literature for historical and conceptual orientation.
+\end{summarybox}
+
+The first ten study properties measure how sharply open sets, closures, and
+continuous real-valued functions separate points and closed sets. They divide into two
+sub-families: five point-separation axioms ($\Tzero$ through $\FH$), each forcing
+distinct points to be topologically distinguishable, and five unbundled closed-set
+separation axioms ($\Tthree$ through $\Tsix$), which assume neither $\Tzero$ nor
+$\Tone$ and therefore hold freely of many non-$\Tzero$ spaces (such as indiscrete
+spaces).
+
+% ============================================================================
+\section{Distinguishing Points: \texorpdfstring{$\Tzero$, $\Tone$, and Hausdorff ($\Ttwo$)}{T0, T1, and Hausdorff (T2)}}
+\label{sec:mot-point-separation}
+% ============================================================================
+
+In 1906, Maurice Fr\'echet~\cite{frechet-1906} abstracted convergence away from
+Euclidean space $\R^n$ to general sets of functions and curves, introducing metric
+spaces (\emph{espaces $(D)$}) and abstract limit spaces (\emph{espaces $(L)$}). Eight
+years later, in \emph{Grundz\"uge der Mengenlehre}~\cite{hausdorff-1914}, Felix
+Hausdorff gave point-set topology its modern axiomatic form in terms of
+neighbourhoods. Hausdorff's fourth axiom was the separation condition we now call
+\textbf{Hausdorff} ($\Ttwo$): distinct points admit disjoint open neighbourhoods. To
+Hausdorff, this condition was part of the very definition of a space, because without
+it limits cease to be unique---if every open neighbourhood of $x$ meets every open
+neighbourhood of $y$, a sequence, net, or filter can converge simultaneously to both.
+
+Over the next two decades, mathematicians realised that weakening $\Ttwo$ does not
+merely admit pathologies, but brings important non-metric structures inside topology.
+In 1935, Pavel Alexandroff and Heinz Hopf~\cite{alexandroff-hopf-1935} codified the
+weaker axioms $\Tone$ (Fr\'echet's axiom) and $\Tzero$ (attributed to Andrei
+Kolmogorov). Today these three rungs correspond to three major settings in
+mathematics: analysis and geometry ($\Ttwo$), classical algebraic varieties ($\Tone$),
+and schemes and domain theory ($\Tzero$).
+
+\begin{definition}[Basic point-separation axioms: $\Tzero$, $\Tone$, $\Ttwo$]
+\label{def:point-separation-basic}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{$\Tzero$} (also \emph{Kolmogorov}) if for any two
+        distinct points $x, y \in X$, there exists an open set containing one
+        of them and not the other. Equivalently, distinct points have distinct
+        closures: $\cl{\{x\}} \neq \cl{\{y\}}$ whenever $x \neq y$.
+  \item $X$ is \textbf{$\Tone$} (also \emph{Fr\'echet} or \emph{accessible})
+        if every singleton $\{x\} \subseteq X$ is closed. Equivalently, for
+        any two distinct points $x, y \in X$, there exists an open set
+        containing $x$ and not $y$.
+  \item $X$ is \textbf{Hausdorff} (or \textbf{$\Ttwo$}) if any two distinct
+        points $x, y \in X$ have disjoint open neighbourhoods $U \ni x$ and
+        $V \ni y$ with $U \cap V = \emptyset$. Equivalently, $X$ is $\Tzero$
+        and $R_1$ (where $R_1$ means that any two points distinguished by an
+        open set have disjoint open neighbourhoods).
+\end{enumerate}
+\end{definition}
+
+\subsection{Hausdorff Separation in Analysis and Geometry}
+
+Almost every theorem in classical analysis, differential geometry, and Lie theory
+assumes Hausdorffness, often implicitly. Three closely linked consequences account
+for its central role:
+\begin{enumerate}
+  \item \textbf{Uniqueness of limits.} A space $X$ is Hausdorff if and only if every
+        convergent net (or filter) in $X$ has at most one limit. Uniqueness of
+        \emph{sequential} limits alone is strictly weaker than $\Ttwo$, as shown by
+        the cocountable topology on an uncountable set.
+  \item \textbf{Closedness of the diagonal.} $X$ is Hausdorff if and only if the
+        diagonal $\Delta_X = \{(x, x) : x \in X\}$ is closed in $X \times X$, or
+        equivalently the equaliser $\{y \in Y : f(y) = g(y)\}$ of any two continuous
+        maps $f, g : Y \to X$ is closed in $Y$. In particular, continuous maps into a
+        Hausdorff space are uniquely determined by their values on a dense subset---a
+        principle underlying analytic continuation, extension from $\Q$ to $\R$, and
+        homomorphisms out of dense subgroups.
+  \item \textbf{Rigidity of compact subsets.} In a Hausdorff space, every compact
+        subset is closed, so every continuous bijection from a compact space to a
+        Hausdorff space is a homeomorphism. This drives quotient identifications
+        throughout geometry as well as the Moore--Mazurkiewicz arc theorem
+        (\cref{ch:obstructions-conn-biconn}).
+\end{enumerate}
+
+The cautionary example is the \textbf{line with two origins}
+(\cref{ch:ordinals-classic}, p.~\pageref{sp:line-two-origins}), obtained by gluing
+two copies of $\R$ along $\R \setminus \{0\}$. Every point has an open neighbourhood
+homeomorphic to $\R$, so the space is locally Euclidean, second countable, $\Tone$,
+path connected, and paracompact, yet the sequence $1/n$ converges to both origins
+simultaneously. Differential geometers include Hausdorffness in the definition of a
+manifold specifically to prevent integral curves of ordinary differential equations
+from branching at such doubled points.
+
+\subsection{Non-Hausdorff Spaces in Algebraic Geometry and Computer Science}
+
+Two twentieth-century developments brought $\Tzero$ and $\Tone$ spaces into the core
+of modern mathematics.
+
+First, in algebraic geometry over an algebraically closed field $k$, the
+\textbf{Zariski topology} on affine $n$-space $\mathbb{A}^n(k)$ takes the common zero
+loci $V(I)$ of polynomial ideals $I \subseteq k[x_1, \dots, x_n]$ as closed sets.
+Points correspond to maximal ideals, so singletons are closed ($\Tone$), while on
+$\mathbb{A}^1(k)$ the topology is simply the cofinite topology, in which every two
+nonempty open sets intersect (failing $\Ttwo$). In the 1950s, Alexander Grothendieck
+replaced maximal ideals by \emph{all} prime ideals of a commutative ring $R$, forming
+the prime spectrum $\operatorname{Spec}(R)$. In $\operatorname{Spec}(R)$, the closure
+of $\mathfrak{p}$ is $V(\mathfrak{p}) = \{\mathfrak{q} : \mathfrak{p} \subseteq
+\mathfrak{q}\}$, so $\{\mathfrak{p}\}$ is closed if and only if $\mathfrak{p}$ is
+maximal. A non-maximal prime ideal such as $(0) \in \operatorname{Spec}(\Z)$ is a
+generic point whose closure is the entire space, making $\operatorname{Spec}(\Z)$
+a $\Tzero$ non-$\Tone$ space. Distinct prime ideals still have distinct closures,
+which is precisely $\Tzero$.
+
+Second, every topological space $X$ carries an intrinsic \textbf{specialisation
+preorder} $x \le_\tau y \iff x \in \cl{\{y\}}$. The space $X$ is $\Tzero$ if and only
+if $\le_\tau$ is a partial order, and $\Tone$ if and only if $\le_\tau$ is equality.
+In $\Tzero$ non-$\Tone$ spaces, the topology encodes a nontrivial partial order. This
+correspondence underlies three substantial areas:
+\begin{itemize}
+  \item \textbf{Domain theory:} Dana Scott~\cite{scott-1972} modelled the untyped
+        $\lambda$-calculus by endowing posets of computational approximations with
+        the $\Tzero$ non-$\Tone$ \emph{Scott topology}, in which $x \le_\tau y$ means
+        that $y$ refines the information in $x$ and continuous maps are precisely the
+        monotone maps preserving directed suprema.
+  \item \textbf{Alexandrov spaces and finite homotopy theory:} Pavel
+        Alexandroff~\cite{alexandroff-1937} showed that \textbf{Alexandrov spaces}
+        (auxiliary notion $\mathrm{Alex}$: arbitrary intersections of open sets are
+        open, which includes every finite space) correspond bijectively to preordered
+        sets, and $\Tzero$ Alexandrov spaces correspond to posets. Michael
+        McCord~\cite{mccord-1966} proved that every finite simplicial complex has the
+        same weak homotopy type as a finite $\Tzero$ topological space; McCord's
+        four-point pseudocircle (\cref{ch:elementary-metric},
+        p.~\pageref{sp:pseudocircle}) has the weak homotopy type of $S^1$.
+  \item \textbf{Digital topology:} Khalimsky, Kopperman, and
+        Meyer~\cite{khalimsky-kopperman-meyer-1990} introduced the $\Tzero$
+        non-$\Tone$ \textbf{Khalimsky line} (\cref{ch:ordinals-classic},
+        p.~\pageref{sp:khalimsky-line}) to formulate a digital Jordan curve theorem
+        on discrete pixel grids.
+\end{itemize}
+At the base of this order-theoretic world sits the two-point \textbf{Sierpi\'nski
+space} $\mathbb{S}_2 = \{0, 1\}$ with open sets $\emptyset, \{1\}, \{0, 1\}$:
+continuous maps $X \to \mathbb{S}_2$ correspond bijectively to open subsets of $X$,
+making $\mathbb{S}_2$ the classifying object for open sets in $\mathbf{Top}$.
+
+\subsection{Below \texorpdfstring{$\Tzero$}{T0}: Symmetry (\texorpdfstring{$\Rzero$}{R0}) and Unbundled Axioms}
+
+When $\Tzero$ fails, points with identical closures are topologically
+indistinguishable; quotienting them out yields the $\Tzero$ \emph{Kolmogorov
+quotient}. Because this monograph leaves $\Tthree$--$\Tsix$ unbundled from $\Tzero$
+and $\Tone$, the point-separation ladder ($\Tzero$--$\FH$) and closed-set ladder
+($\Tthree$--$\Tsix$) run in parallel, coupled by the auxiliary symmetry axiom
+$\Rzero$ ($x \in \cl{\{y\}} \Rightarrow y \in \cl{\{x\}}$). Every $\Tone$, regular,
+or perfectly normal space is $\Rzero$, and $\Tzero \land \Rzero \Rightarrow \Tone$
+(\cref{ch:obstructions-sep-cov}). Without $\Tzero$, regular and perfectly normal
+spaces still occur freely, generating $477$ of our $1{,}467$ profiles (notably via
+the indiscrete blow-up operators $\TailB{\cdot}$ and $\LoopB{\cdot}$ of
+\cref{ch:operators}).
+
+% ============================================================================
+\section{Regularity, Cubes, and Functional Separation: \texorpdfstring{$\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$}{T2.5, FH, T3*, T3.5*}}
+\label{sec:mot-regularity}
+% ============================================================================
+
+Hausdorffness separates points by open sets, yet analysis routinely demands two
+stronger capabilities: shrinking an open neighbourhood to a closed neighbourhood (so
+limits taken inside the neighbourhood cannot leak onto its boundary), and constructing
+continuous real-valued functions that separate points or closed sets. Hausdorffness
+guarantees neither. Historically, four axioms emerged in the 1920s to fill this gap:
+Leopold Vietoris~\cite{vietoris-1921} introduced \textbf{regularity} ($\Tthree$) in
+1921; Paul Urysohn~\cite{urysohn-1925} isolated disjoint closed neighbourhoods
+($\Ttwohalf$) in 1925 while investigating countable connected spaces and the existence
+of real-valued continuous functions ($\FH$); and Andrey
+Tychonoff~\cite{tychonoff-1930} introduced \textbf{complete regularity} ($\Tthreehalf$)
+in 1930 to characterise subspaces of compact Hausdorff spaces.
+
+\begin{definition}[Intermediate separation axioms: $\Ttwohalf$, $\FH$, $\Tthree$, $\Tthreehalf$]
+\label{def:intermediate-separation}
+Let $X$ be a topological space. Neither $\Tthree$ nor $\Tthreehalf$ assumes $\Tzero$
+or $\Tone$.
+\begin{enumerate}
+  \item $X$ is \textbf{Urysohn} (or \textbf{$\Ttwohalf$}) if any two distinct
+        points $x, y \in X$ have open neighbourhoods $U \ni x$ and $V \ni y$
+        whose closures are disjoint: $\cl{U} \cap \cl{V} = \emptyset$.
+        Equivalently, any two distinct points have disjoint closed
+        neighbourhoods (if $F$ and $G$ are disjoint closed neighbourhoods of
+        $x$ and $y$, then $\Int(F)$ and $\Int(G)$ are open neighbourhoods with
+        closures contained in $F$ and $G$).
+  \item $X$ is \textbf{functionally Hausdorff} ($\FH$) if for any two distinct
+        points $x, y \in X$, there exists a continuous function $f : X \to \I$
+        with $f(x) = 0$ and $f(y) = 1$. Equivalently, any two distinct points
+        are separated by a continuous map $g : X \to \R$ with $g(x) \neq g(y)$
+        (post-composing $(g(z)-g(x))/(g(y)-g(x))$ with the clamping retraction
+        $t \mapsto \min(\max(t,0),1)$ produces $f : X \to \I$).
+  \item $X$ is \textbf{regular} ($\Tthree$) if for every point $x \in X$ and
+        every closed set $F \subseteq X$ with $x \notin F$, there exist
+        disjoint open sets $U \ni x$ and $V \supseteq F$. Equivalently, every
+        neighbourhood $W$ of a point $x$ contains a closed neighbourhood of
+        $x$ (if $U \ni x$ and $V \supseteq X \setminus \Int(W)$ are disjoint
+        open sets, then $\cl{U}$ is a closed neighbourhood of $x$ inside
+        $X \setminus V \subseteq W$).
+  \item $X$ is \textbf{completely regular} ($\Tthreehalf$) if for every closed
+        set $F \subseteq X$ and every point $x \notin F$, there exists a
+        continuous function $f : X \to \I$ with $f(x) = 0$ and $f(y) = 1$ for
+        all $y \in F$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Terminology alert: Urysohn versus functionally Hausdorff]
+\label{rem:urysohn-terminology}
+Willard~\cite[14F--14G]{willard} and Engelking~\cite[1.7.7]{engelking} follow
+the convention adopted here: \emph{Urysohn} means disjoint closed
+neighbourhoods ($\Ttwohalf$), while separation by continuous maps to $\I$ is
+called \emph{functionally Hausdorff} or \emph{completely Hausdorff}. By
+contrast, Steen and Seebach~\cite[pp.~13, 16]{steen-seebach-2e} swap the names,
+calling $\Ttwohalf$ ``completely Hausdorff'' and calling $\FH$ ``Urysohn''.
+Note that $\FH \Rightarrow \Ttwohalf$: if $f : X \to \I$ satisfies $f(x) = 0$
+and $f(y) = 1$, then $U = f^{-1}([0, 1/3))$ and $V = f^{-1}((2/3, 1])$ are open
+neighbourhoods with disjoint closures contained in $f^{-1}([0, 1/3])$ and
+$f^{-1}([2/3, 1])$.
+\end{remark}
+
+\subsection{Regularity (\texorpdfstring{$\Tthree$}{T3*}) and Countable Connected Spaces}
+
+Regularity became the standard baseline hypothesis in both Urysohn's and
+Bing--Nagata--Smirnov's metrization theorems, and it arises automatically across
+topological algebra: \emph{every topological group is regular} (in fact completely
+regular). If $W$ is a neighbourhood of the identity $e$, continuity of
+$(x, y) \mapsto xy^{-1}$ provides an open neighbourhood $U \ni e$ with
+$U U^{-1} \subseteq W$, which implies $\cl{U} \subseteq W$. Lie groups, Banach
+spaces, topological vector spaces, and profinite groups therefore satisfy $\Tthree$
+automatically.
+
+Without regularity, a topology can be functionally Hausdorff ($\FH$) and still fail
+to separate a point from a closed set: the $K$-topology on $\R$ (refining Euclidean
+$\R$ so that $K = \{1/n : n \ge 1\}$ is closed) inherits all Euclidean continuous
+functions and is therefore $\FH$, yet cannot separate $0$ from $K$ by disjoint open
+sets. Regularity also governs countable connected spaces: every countable regular
+Hausdorff space is Lindel\"of, hence normal and zero-dimensional, so no regular
+Hausdorff space with at least two points can be both countable and connected.
+Likewise, no countable connected space with at least two points can be $\FH$, since a
+non-constant real-valued continuous map on a connected space has an uncountable
+interval in its image. Dropping regularity admits countable connected Hausdorff
+spaces such as Golomb's arithmetic-progression topology~\cite{golomb-1959} and
+Kirch's space~\cite{kirch-1969} (\cref{ch:ordinals-classic},
+p.~\pageref{sp:kirch-space}). Golomb's space is $\Ttwo$ but not $\Ttwohalf$, because
+the closures of any two basic arithmetic progressions meet in common multiples of
+their moduli; Urysohn~\cite{urysohn-1925} introduced $\Ttwohalf$ specifically to ask
+whether a countable connected $\Ttwohalf$ space exists, and constructed one in the
+same paper.
+
+\subsection{Complete Regularity (\texorpdfstring{$\Tthreehalf$}{T3.5*}): Compactifications and \texorpdfstring{$C(X)$}{C(X)}}
+
+Tychonoff's motivation for complete regularity is captured by the embedding theorem
+that bears his name:
+
+\begin{theorem}[Tychonoff~\cite{tychonoff-1930}; Stone~\cite{stone-1937}; \v{C}ech~\cite{cech-1937}]
+\label{thm:mot-tychonoff-embedding}
+For a $\Tone$ space $X$, the following four conditions are equivalent:
+\begin{enumerate}
+  \item $X$ is completely regular ($\Tthreehalf$, i.e.\ a \emph{Tychonoff space});
+  \item $X$ embeds homeomorphically into a compact Hausdorff cube $\I^\kappa$ for
+        some cardinal $\kappa$;
+  \item $X$ embeds homeomorphically as a subspace of some compact Hausdorff space;
+  \item the topology of $X$ is induced by a uniformity (equivalently, by a family of
+        pseudometrics).
+\end{enumerate}
+\end{theorem}
+
+Complete regularity thus characterises simultaneously the spaces that admit Hausdorff
+compactifications---including the universal \textbf{Stone--\v{C}ech compactification}
+$\beta X$~\cite{stone-1937,cech-1937}---the uniformisable spaces of Andr\'e Weil, and
+the spaces whose topology is recoverable from their ring $C(X)$ of continuous
+real-valued functions~\cite{gillman-jerison}. Through Gel'fand--Naimark duality
+between commutative unital $C^*$-algebras and compact Hausdorff spaces, Tychonoff
+spaces form the natural domain of functional-analytic topology.
+
+\subsection{The Gap Between Regular and Completely Regular}
+
+Once Tychonoff defined complete regularity, it was natural to ask whether every
+regular Hausdorff space is completely regular. Tychonoff~\cite{tychonoff-1930} showed
+that it is not, gluing an infinite spiral of copies of the deleted Tychonoff plank
+into a regular Hausdorff space---the \textbf{Tychonoff corkscrew} (later simplified by
+John Thomas~\cite{thomas-1968}, \cref{ch:erdos-dowker-bing},
+p.~\pageref{sp:thomas-corkscrew})---having two ideal points $a^-, a^+$ that every
+continuous real-valued function must map to the same value. The corkscrew is
+$\Tthree \land \Ttwo$, yet fails $\FH$ and therefore $\Tthreehalf$.
+
+In 1981, Adam Mysior~\cite{mysior-1981} (\cref{ch:ordinals-classic},
+p.~\pageref{sp:mysior-space}) gave a two-page planar example separating
+$\Tthree \land \FH$ from $\Tthreehalf$: adjoining a single ideal point $a$ to a
+modified upper half-plane yields a regular Hausdorff space in which any two distinct
+points are separated by a continuous real-valued function ($\FH$), yet every
+continuous function vanishing on the negative half-axis must also vanish at $a$.
+Together with Hewitt's condensation (\cref{ch:mot-extreme-connectedness} and
+\cref{ch:hewitt}), these examples show that the staircase $\Ttwo < \Ttwohalf < \FH$
+alongside $\Tthree < \Tthreehalf$ records the exact thresholds at which continuous
+real-valued functions separate points, and then points from closed sets.
+
+% ============================================================================
+\section{Normality, Complete Normality, and Perfect Normality: \texorpdfstring{$\Tfour$, $\Tfive$, $\Tsix$}{T4*, T5*, T6*}}
+\label{sec:mot-normality}
+% ============================================================================
+
+In 1915, Heinrich Tietze~\cite{tietze-1915} proved that any continuous real-valued
+function defined on a closed subset of a metric space extends continuously to the
+whole space. Seeking the exact topological axiom behind this extension theorem---and
+noting that normality alone fails to pass to subspaces---Tietze~\cite{tietze-1923}
+introduced both \textbf{normality} ($\Tfour$) and \textbf{complete normality}
+($\Tfive$) in 1923. Two years later, Paul Urysohn~\cite{urysohn-1925} proved that
+normality is indeed the exact necessary and sufficient condition for separating
+disjoint closed sets by continuous functions and for extending continuous functions
+from closed subspaces. Finally, capturing the metric property that every closed set
+is the exact zero set of a continuous function led to \textbf{perfect normality}
+($\Tsix$), characterised by Nikolai Vedenissoff~\cite{vedenissoff-1936} in 1936.
+
+\begin{definition}[Normality axioms: $\Tfour$, $\Tfive$, $\Tsix$]
+\label{def:normality-axioms}
+Let $X$ be a topological space. None of the three definitions below assumes
+$\Tzero$ or $\Tone$.
+\begin{enumerate}
+  \item $X$ is \textbf{normal} ($\Tfour$) if for any two disjoint closed sets
+        $A, B \subseteq X$, there exist disjoint open sets $U \supseteq A$ and
+        $V \supseteq B$. Equivalently, for every closed set $A$ and every open
+        set $W \supseteq A$, there exists an open set $U$ with
+        $A \subseteq U \subseteq \cl{U} \subseteq W$.
+  \item Two subsets $A, B \subseteq X$ are \emph{separated} if
+        $\cl{A} \cap B = \emptyset$ and $A \cap \cl{B} = \emptyset$. The space
+        $X$ is \textbf{completely normal} ($\Tfive$, also \emph{hereditarily
+        normal}) if any two separated subsets $A, B \subseteq X$ are contained
+        in disjoint open sets $U \supseteq A$ and $V \supseteq B$.
+        Equivalently, every subspace of $X$ is normal (and indeed it suffices
+        that every open subspace of $X$ be normal: given separated sets $A$
+        and $B$, their closures in the open subspace
+        $S = X \setminus (\cl{A} \cap \cl{B})$ are disjoint closed subsets of
+        $S$, so disjoint open separating sets in $S$ remain open in $X$).
+  \item $X$ is \textbf{perfectly normal} ($\Tsix$) if $X$ is normal and every
+        closed subset of $X$ is a $G_\delta$ set. Equivalently, every closed
+        subset $F \subseteq X$ is the zero set $f^{-1}(\{0\})$ of a continuous
+        function $f : X \to \I$ (given $F = \bigcap_{n=0}^{\infty} U_n$ with
+        $U_n$ open, Urysohn's lemma yields continuous $f_n : X \to \I$
+        vanishing on $F$ and equal to $1$ on $X \setminus U_n$, and
+        $f = \sum_{n=0}^{\infty} 2^{-n-1} f_n$ has $f^{-1}(\{0\}) = F$;
+        conversely, if $A = f^{-1}(\{0\})$ and $B = g^{-1}(\{0\})$ are
+        disjoint closed sets, $\{f < g\}$ and $\{g < f\}$ separate them and
+        $f^{-1}(\{0\}) = \bigcap_{n=0}^{\infty} f^{-1}([0, 1/(n+1)))$ is
+        $G_\delta$).
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Bundled versus unbundled separation axioms]
+\label{rem:unbundled-sep}
+Willard~\cite[14.1, 14.8, 15.1, 15B--15C]{willard} leaves \emph{regular},
+\emph{completely regular}, \emph{normal}, and \emph{completely normal}
+unbundled as we do, and reserves $T_3$, \emph{Tychonoff} ($T_{3\frac{1}{2}}$),
+$T_4$, $T_5$, and $T_6$ for their conjunction with $\Tone$. Engelking
+\cite[Section~1.5]{engelking} bundles $\Tone$ into all five names. Steen and
+Seebach~\cite[pp.~11--16]{steen-seebach-2e} reverse Willard's convention:
+they use $T_3, T_{3\frac{1}{2}}, T_4, T_5$, and \emph{perfectly $T_4$} for the
+unbundled axioms, and attach $\Tzero$ or $\Tone$ to the words ``regular'',
+``completely regular'', ``normal'', ``completely normal'', and ``perfectly
+normal''.
+
+Leaving all five closed-set properties unbundled is essential for a complete
+classification. Any indiscrete space on at least two points satisfies
+$\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$ while failing $\Tzero$, and the
+two-point Sierpi\'nski space is $\Tzero$ and $\Tfive$, yet neither $\Tone$ nor
+$\Tthree$. Once $\Tzero$ is present, regularity already forces $\Tone$ (via
+$\Rzero$, Section~\ref{sec:auxiliary-notions}), so regular $\Tzero$ coincides
+with regular $\Tone$, and likewise for $\Tthreehalf$ and $\Tsix$.
+\end{remark}
+
+\subsection{Urysohn's Lemma, Tietze Extension, and Product Failure}
+
+Normality is characterised by the twin theorems proved in unbundled form in
+\cref{ch:obstructions-sep-cov}:
+
+\begin{theorem}[Urysohn's Lemma~\cite{urysohn-1925} and Tietze Extension~\cite{tietze-1915,urysohn-1925}]
+\label{thm:mot-urysohn-tietze}
+For any topological space $X$ (without assuming $\Tzero$ or $\Tone$), the following
+are equivalent:
+\begin{enumerate}
+  \item $X$ is normal ($\Tfour$);
+  \item any two disjoint closed subsets $A, B \subseteq X$ are separated by a
+        continuous function $f : X \to \I$ with $f(A) \subseteq \{0\}$ and
+        $f(B) \subseteq \{1\}$;
+  \item every continuous map $g : A \to \I$ (or $g : A \to \R$) on a closed subset
+        $A \subseteq X$ extends continuously to $X$.
+\end{enumerate}
+\end{theorem}
+
+Urysohn's lemma and Tietze extension underpin homotopy construction in algebraic
+topology (see \cref{ch:mot-covering}), partitions of unity on paracompact normal
+spaces, and the Riesz Representation Theorem on compact Hausdorff spaces. Every
+compact Hausdorff, paracompact Hausdorff, Lindel\"of regular, and metrizable space is
+normal.
+
+Unlike $\Tzero$--$\Tthreehalf$, however, normality is preserved by neither arbitrary
+subspaces nor finite products. The \textbf{Niemytzki plane}
+(\cref{ch:ordinals-classic}, p.~\pageref{sp:niemytzki-plane}) and the
+\textbf{Sorgenfrey plane} $\mathbb{S} \times \mathbb{S}$~\cite{sorgenfrey-1947} are
+separable Tychonoff spaces containing closed discrete subsets of size $\cont$, and
+therefore fail normality by Jones's cardinality bound (a separable space has at most
+$\cont$ continuous real-valued functions, whereas a closed discrete subset of size
+$\cont$ carries $2^\cont$ real-valued functions).
+
+\subsection{Complete Normality (\texorpdfstring{$\Tfive$}{T5*})}
+
+Normality can even fail after deleting a single point from a compact Hausdorff space:
+the \textbf{Tychonoff plank} $[0, \omega_1] \times [0, \omega]$ is compact Hausdorff
+and hence normal, yet removing the corner point $(\omega_1, \omega)$ leaves disjoint
+closed right and top edges that cannot be separated by open sets. All metrizable
+spaces and all linearly ordered topological spaces (such as $[0, \omega_1]$, the long
+line, and the Sorgenfrey line) satisfy $\Tfive$. Complete normality also marks a deep
+set-theoretic boundary: Zolt\'an Balogh's 1996 $\ZFC$ construction of a hereditarily
+normal Dowker space~\cite{balogh-1996-dowker} (\cref{ch:erdos-dowker-bing},
+p.~\pageref{sp:balogh-dowker}) resolved the $\Tfive$ Dowker frontier unconditionally in
+$\ZFC$.
+
+\subsection{Perfect Normality (\texorpdfstring{$\Tsix$}{T6*})}
+
+In a metric space $(X, d)$, every closed subset $F$ is the exact zero set of
+$x \mapsto d(x, F)$ and therefore $G_\delta$, whereas in the completely normal ordinal
+space $[0, \omega_1]$ the closed singleton $\{\omega_1\}$ is not $G_\delta$. Perfect
+normality implies complete normality ($\Tsix \Rightarrow \Tfive$), countable
+paracompactness ($\Tsix \Rightarrow \mathrm{CP} \Rightarrow \mathrm{CM}$, ruling out
+perfectly normal Dowker spaces), and symmetry ($\Tsix \Rightarrow \Rzero$ even
+without $\Tzero$). It remains strictly weaker than metrizability in $\ZFC$, as shown
+by the Sorgenfrey line, the double arrow space (\cref{ch:ordinals-classic},
+p.~\pageref{sp:double-arrow}), and Bing's Example~H~\cite{bing-1951-metrization}
+(\cref{ch:erdos-dowker-bing}, p.~\pageref{sp:bing-example-h}). Combining perfect
+normality with compactness and local connectedness reaches the $\ZFC$ frontier of
+Part~\ref{part:beyond-zfc}: under $\CH$, Filippov's 1969 blown-up
+disk~\cite{filippov-1969} (\cref{ch:miller-ch-open}, p.~\pageref{sp:filippov-disk},
+alongside the Rudin--Zenor manifold~\cite{rudin-zenor-1976}) provides a compact,
+$\Tsix$, locally arc-connected, non-metrizable space witnessing two of our nineteen
+conditional profiles.

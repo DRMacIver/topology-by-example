@@ -1,0 +1,83 @@
+\chapter{The Implication Web under Compact Hausdorffness}
+\label{ch:implication-web}
+
+With all twenty-eight study properties motivated and defined in
+\cref{ch:mot-size-cardinals,ch:mot-convergence-efimov,ch:mot-hereditary,ch:mot-banach-compacta,ch:mot-stone-fspaces,ch:mot-structure-compacta},
+we close Part~\ref{part:foundations} by displaying how they interlock under the
+ambient compact Hausdorff hypothesis.
+
+\section{Principal Implications Under \texorpdfstring{$\mathrm{Cmp} \land \Ttwo$}{Compact Hausdorff}}
+\label{sec:hasse}
+
+\input{generated/hasse_diagram}
+
+\Cref{fig:ch-hasse} displays the backbone of single-property implications among
+the convergence, hereditary separation, and structural classes under the
+ambient compact Hausdorff hypothesis. Reading the diagram from top to bottom
+and left to right reveals four intersecting hierarchies:
+\begin{enumerate}
+  \item \textbf{The cardinality--convergence spine (top row).} Every finite
+    compact Hausdorff space is countable, every countable compact Hausdorff
+    space is second countable (hence metrizable, by \cref{prop:ambient-ch}(3)
+    and the fact that countable compact Hausdorff spaces are scattered and
+    first countable), and metrizability initiates the classical convergence
+    chain
+    \[
+      \mathrm{Fin} \Longrightarrow \mathrm{Cnt} \Longrightarrow \mathrm{Met}
+      \Longrightarrow \mathrm{C}_1 \Longrightarrow \mathrm{FU}
+      \Longrightarrow \mathrm{Seq} \Longrightarrow t \le \omega.
+    \]
+    The first five arrows are strict in $\ZFC$ inside compact Hausdorff spaces:
+    the convergent sequence $\omega + 1$ separates $\mathrm{Cnt}$ from
+    $\mathrm{Fin}$; the unit interval $\I$ separates $\mathrm{Met}$ from
+    $\mathrm{Cnt}$; the double arrow (split interval) separates $\mathrm{C}_1$
+    from $\mathrm{Met}$; the one-point compactification of an uncountable
+    discrete set separates $\mathrm{FU}$ from $\mathrm{C}_1$; and Franklin's
+    compactum (the one-point compactification of Mr\'owka--Isbell's
+    $\Psi$-space, \cref{ch:atlas}) separates $\mathrm{Seq}$ from $\mathrm{FU}$.
+    By contrast, the sixth arrow ($\mathrm{Seq} \Rightarrow t \le \omega$) is
+    the classical \emph{Moore--Mr\'owka problem}, which is independent of
+    $\ZFC$: it becomes an equivalence under $\mathsf{PFA}$~\cite{balogh-1989}
+    and is separated conditionally under $\Diam$ by Ostaszewski's
+    compactification $O^*$ (\cref{ch:frontier}).
+  \item \textbf{Radiality, sequential compactness, and the avoidance of
+    $\beta\N$ (upper middle).} Every Fr\'echet--Urysohn space is radial, and in
+    compact Hausdorff spaces both $\mathrm{Rad}$ and $\mathrm{Seq}$ imply
+    $\mathrm{SeqC}$ (sequentially compact). Neither $\mathrm{Rad}$ nor
+    $\mathrm{Seq}$ implies the other: $\omega_1 + 1$ is radial (indeed linearly
+    orderable) but not countably tight, whereas Franklin's compactum is
+    sequential but not radial (since $\mathrm{Rad} \land (t \le \omega)
+    \Rightarrow \mathrm{FU}$). Since $\beta\N$ is not sequentially compact,
+    $\mathrm{SeqC}$ excludes $\beta\N$; so too do $t \le \omega$, $\Tfive$,
+    and $\card{X} \le \cont$ (for $\card{\beta\N} = 2^\cont > \cont$).
+  \item \textbf{Hereditary separation and its convergence bridges (lower left).}
+    Metrizability implies $\Tsix \Rightarrow \mathrm{hPar} \Rightarrow \Tfive$.
+    Under $\mathrm{Cmp} \land \Ttwo$, these covering and separation axioms feed
+    directly back into the convergence spine: $\Tsix \Rightarrow \mathrm{C}_1$,
+    and every hereditarily paracompact compact Hausdorff space is
+    Fr\'echet--Urysohn ($\mathrm{hPar} \Rightarrow \mathrm{FU}$,
+    \cref{thm:hpar-fu}).
+  \item \textbf{Banach-space and ordered compacta (bottom row).} Metrizable
+    compacta are Eberlein compact, Eberlein compacta are Corson compact, and
+    every Corson compactum is Fr\'echet--Urysohn ($\mathrm{Met} \Rightarrow
+    \mathrm{Eb} \Rightarrow \mathrm{Cor} \Rightarrow \mathrm{FU}$). Alongside
+    them, every linearly ordered compactum is both radial and completely normal
+    ($\mathrm{LO} \Rightarrow \mathrm{Rad}, \Tfive$).
+\end{enumerate}
+
+Omitted from \cref{fig:ch-hasse} for visual clarity are the cardinality chain
+$\mathrm{Cnt} \Rightarrow \card{X} \le \cont \Rightarrow w \le \cont$ and
+$\mathrm{Met} \Rightarrow \mathrm{hSep} \Rightarrow \mathrm{Sep} \Rightarrow
+\mathrm{ccc}$ (with $\mathrm{hSep} \Rightarrow t \le \omega$ and
+$\mathrm{Sep} \Rightarrow w \le \cont$), the dyadic arrow
+$\mathrm{Met} \Rightarrow \mathrm{Dy} \Rightarrow \mathrm{ccc}$, the scattered
+chain $\mathrm{Cnt} \Rightarrow \mathrm{Sc} \Rightarrow \mathrm{ZD},
+\mathrm{SeqC}$, and the $F$-space chain $\mathrm{ED} \Rightarrow F$ (with
+$\mathrm{ED} \Rightarrow \mathrm{ZD}$ and $F \land \mathrm{ccc} \Rightarrow
+\mathrm{ED}$ under $\mathrm{Cmp} \land \Ttwo$, \cref{thm:f-ccc-ed}, while every
+infinite compact Hausdorff $F$-space contains $\beta\N$ and admits no
+nontrivial convergent sequence). \Cref{app:theorems} lists all $81$ direct
+unconditional Lean-verified implication theorems stated inside these
+twenty-eight properties and the ambient hypotheses (supplemented by auxiliary
+multi-step exclusions such as $\Tthreehalf \land F \land \mathrm{ccc}
+\Rightarrow \mathrm{ED}$ via complete regularity).

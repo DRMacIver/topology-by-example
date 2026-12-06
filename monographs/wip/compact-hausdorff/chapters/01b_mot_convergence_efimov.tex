@@ -1,0 +1,211 @@
+\chapter{Sequential Convergence, Tightness, Radiality, and Efimov's Problem}
+\label{ch:mot-convergence-efimov}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} First countable ($\mathrm{C}_1$), Fr\'echet--Urysohn ($\mathrm{FU}$), Sequential ($\mathrm{Seq}$), Countable tightness ($t \le \omega$), Radial ($\mathrm{Rad}$), Sequentially compact ($\mathrm{SeqC}$), Has a nontrivial convergent sequence ($\mathrm{Conv}$), Contains a copy of $\beta\N$ ($\beta\N$).\\
+\textbf{Central theme:} Beyond metrizable compacta, ordinary sequences no longer govern topology automatically; measuring how much of closure and compactness remains controlled by sequences, countable subsets, or transfinite nets connects functional analysis, Ramsey theory, and the Moore--Mr\'owka and Efimov problems.
+\end{summarybox}
+
+% ============================================================================
+\section{From First Countability to Countable Tightness: \texorpdfstring{$\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, and $t \le \omega$}{C1, FU, Seq, and t <= omega}}
+\label{sec:mot-seq-tightness}
+% ============================================================================
+
+When Maurice Fr\'echet~\cite{frechet-1906} founded abstract topology in 1906,
+he initially tried to axiomatise spaces purely through convergent sequences
+(his \emph{classes $(L)$}). Twenty years later, Paul
+Urysohn~\cite{urysohn-1926-classes-l} showed that even in compact spaces,
+limits of sequences do not always determine topological closure: taking
+sequential limits once may fail to produce a closed set, requiring transfinite
+iteration, and in spaces such as $\beta\N$ or $[0, 1]^{\cont}$ ordinary
+sequences miss almost every limit point entirely. To map out the exact
+hierarchy between metrizable spaces and arbitrary compacta, topologists
+isolated four nested conditions: Hausdorff's first countability ($\mathrm{C}_1$),
+Urysohn's Fr\'echet--Urysohn property ($\mathrm{FU}$), Stanley
+Franklin's~\cite{franklin-1965} sequential spaces ($\mathrm{Seq}$), and A.~V.\
+Arhangel'ski\u{\i}'s~\cite{arhangelskii-1971-bicompacta} countable tightness
+($t \le \omega$).
+
+These distinctions arise directly in functional analysis, where weak topologies
+on infinite-dimensional Banach spaces are almost never first countable:
+\begin{itemize}
+  \item \textbf{Weak topologies and Kaplansky's theorem:} Even on a separable
+        infinite-dimensional Hilbert space, the weak topology is not first
+        countable. Yet Kaplansky's theorem guarantees that the weak topology on
+        any Banach space has \emph{countable tightness} ($t \le \omega$) on
+        norm-bounded sets: whenever $x$ lies in the weak closure of $A$, some
+        countable subset $C \subseteq A$ already has $x$ in its weak closure.
+  \item \textbf{Eberlein--\v{S}mulian and Fr\'echet--Urysohn:} On a weakly
+        compact subset $K$ of a Banach space (an Eberlein compactum,
+        \cref{ch:mot-banach-compacta}), the classical Eberlein--\v{S}mulian
+        theorem~\cite{eberlein-1947} and Amir--Lindenstrauss
+        theory~\cite{amir-lindenstrauss-1968} upgrade countable tightness all
+        the way to the Fr\'echet--Urysohn property: every weak limit point of a
+        subset $A \subseteq K$ is reached by a single weakly convergent
+        sequence in $A$.
+  \item \textbf{Spaces of measurable and Baire-class-1 functions:} Pointwise
+        closures of uniformly bounded families of continuous functions on a
+        Polish space form \emph{Rosenthal compacta} (such as Helly's space of
+        monotone functions $\I \to \I$, \cref{ch:atlas}). By Bourgain, Fremlin,
+        and Talagrand's theorem, every Rosenthal compactum is
+        Fr\'echet--Urysohn even when it is non-metrizable and non-separable.
+\end{itemize}
+
+\begin{definition}[First countability, Fr\'echet--Urysohn, sequentiality, and countable tightness: $\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t \le \omega$]
+\label{def:seq-tightness}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \textbf{first countable} ($\mathrm{C}_1$) if every point $x \in X$ has
+        a countable neighbourhood base;
+  \item \textbf{Fr\'echet--Urysohn} ($\mathrm{FU}$) if for every subset
+        $A \subseteq X$ and every $x \in \cl{A}$ there exists a sequence
+        $(a_n)_{n \in \N}$ in $A$ converging to $x$;
+  \item \textbf{sequential} ($\mathrm{Seq}$) if every sequentially closed
+        subset of $X$ is closed, where $A \subseteq X$ is \emph{sequentially
+        closed} if every limit of a convergent sequence in $A$ belongs to $A$;
+  \item of \textbf{countable tightness} ($t \le \omega$) if for every subset
+        $A \subseteq X$ and every $x \in \cl{A}$ there exists a countable
+        subset $C \subseteq A$ with $x \in \cl{C}$.
+\end{enumerate}
+\end{definition}
+
+These four properties form a descending chain
+\[
+  \mathrm{C}_1 \;\Longrightarrow\; \mathrm{FU} \;\Longrightarrow\; \mathrm{Seq}
+  \;\Longrightarrow\; t \le \omega.
+\]
+Inside compact Hausdorff spaces, the first three implications are strictly
+separated in $\ZFC$: the double arrow (split interval) is first countable and
+non-metrizable; the one-point compactification of an uncountable discrete set
+is Fr\'echet--Urysohn without being first countable; and Franklin's compactum
+(the one-point compactification of Mr\'owka--Isbell's $\Psi$-space,
+\cref{ch:atlas}) is sequential without being Fr\'echet--Urysohn (reaching the
+point at infinity from isolated points requires taking sequential limits twice).
+By contrast, the fourth implication---whether every compact Hausdorff space of
+countable tightness is sequential---is the classical \textbf{Moore--Mr\'owka
+problem}, which is independent of $\ZFC$: Zolt\'an Balogh~\cite{balogh-1989}
+proved that the answer is affirmative under the Proper Forcing Axiom
+$\mathsf{PFA}$, whereas under Jensen's diamond principle $\Diam$,
+Ostaszewski's compactification $O^*$ (\cref{ch:frontier}) is countably tight
+and not sequential (indeed, even Fedorchuk's compactum is countably tight
+without containing any nontrivial convergent sequence at all).
+
+% ============================================================================
+\section{Transfinite Convergence: Radiality (\texorpdfstring{$\mathrm{Rad}$}{Rad})}
+\label{sec:mot-radial}
+% ============================================================================
+
+Ordinary sequences indexed by $\N$ fail in the simplest uncountable compact
+ordinal $\omega_1 + 1$: the top point $\omega_1$ lies in the closure of
+$[0, \omega_1)$, yet no countable sequence of countable ordinals can converge to
+$\omega_1$ because every countable subset of $\omega_1$ is bounded. Still,
+$\omega_1$ is approached directly by a well-ordered transfinite sequence---the
+ordinals $(\alpha)_{\alpha < \omega_1}$ themselves. Horst
+Herrlich~\cite{herrlich-1967} and A.~V.\ Arhangel'ski\u{\i} formalised this
+behaviour as \emph{radiality} (originally \emph{Fr\'echet chain-net} spaces),
+asking that every closure point be witnessed by a well-ordered net of some
+ordinal length rather than an arbitrary directed net.
+
+\begin{definition}[Radiality: $\mathrm{Rad}$]
+\label{def:radial}
+A topological space $X$ is \textbf{radial} ($\mathrm{Rad}$) if for every subset
+$A \subseteq X$ and every $x \in \cl{A}$ there exists an ordinal (equivalently,
+a well-ordered index set) $\kappa$ and a transfinite sequence
+$(x_\alpha)_{\alpha < \kappa}$ of points in $A$ converging to $x$, meaning that
+every neighbourhood of $x$ contains a tail
+$\{x_\alpha : \beta \le \alpha < \kappa\}$ for some $\beta < \kappa$.
+\end{definition}
+
+Radiality sits cleanly beside the countable convergence hierarchy:
+\begin{itemize}
+  \item Every Fr\'echet--Urysohn space is radial (taking $\kappa = \omega$),
+        and every linearly ordered space is radial (taking a cofinal or
+        coinitial well-ordered sequence approaching $x$ from one side).
+  \item Radiality and countable tightness meet precisely at
+        Fr\'echet--Urysohn: $\mathrm{Rad} \land (t \le \omega) \Rightarrow
+        \mathrm{FU}$. Consequently, Franklin's compactum is sequential without
+        being radial, while $\omega_1 + 1$ is radial without being countably
+        tight.
+  \item In compact Hausdorff spaces, every radial space is sequentially compact
+        ($\mathrm{Rad} \Rightarrow \mathrm{SeqC}$), and combining radiality
+        with $\mathrm{ccc}$ forces $\card{X} \le \cont$
+        (\cref{thm:arhangelskii-sapirovskii-rad-ccc}).
+\end{itemize}
+
+% ============================================================================
+\section{Sequential Compactness, Convergent Sequences, and Efimov's Problem: \texorpdfstring{$\mathrm{SeqC}$, $\mathrm{Conv}$, and $\beta\N$}{SeqC, Conv, and beta N}}
+\label{sec:mot-efimov}
+% ============================================================================
+
+In metric spaces, Bolzano--Weierstrass sequential compactness coincides with
+covering compactness. In arbitrary compact Hausdorff spaces, the two diverge
+sharply, and the canonical obstruction is the \textbf{Stone--\v{C}ech
+compactification} $\beta\N$ of the discrete natural numbers, constructed
+independently by Marshall Stone~\cite{stone-1937} and Eduard
+\v{C}ech~\cite{cech-1937} in 1937 as the space of all ultrafilters on $\N$.
+
+Outside point-set topology, $\beta\N$ is a central object in combinatorics,
+number theory, and topological dynamics:
+\begin{itemize}
+  \item \textbf{Ramsey theory and semigroup dynamics:} Extending addition on
+        $\N$ to $(\beta\N, +)$ turns $\beta\N$ into a compact right-topological
+        semigroup. By the Ellis--Numakura lemma, every compact right-topological
+        semigroup contains an idempotent ($p + p = p$). Ultrafilter idempotents
+        in $\beta\N$ yield short proofs of Hindman's finite-sums
+        theorem~\cite{hindman-1974} (every finite colouring of $\N$ has an
+        infinite sequence whose finite distinct sums are monochromatic) and van
+        der Waerden's arithmetic-progression theorem.
+  \item \textbf{Banach spaces and $\ell^\infty$:} Via Gelfand duality,
+        $C(\beta\N)$ is isometrically isomorphic to the Banach space
+        $\ell^\infty(\N)$ of bounded real sequences, while the remainder
+        $\N^* = \beta\N \setminus \N$ corresponds to the quotient algebra
+        $\ell^\infty / c_0$.
+\end{itemize}
+
+Topologically, $\beta\N$ is an extreme anti-sequential space: no injective
+sequence in $\beta\N$ can converge (if $(x_n)$ converged to $x$, separating two
+disjoint infinite subsequences inside $\beta\N$ yields disjoint closures, a
+contradiction), and $\beta\N$ fails sequential compactness (the sequence
+$0, 1, 2, \dots \in \N \subseteq \beta\N$ has no convergent subsequence).
+In 1969, B.~A.\ Efimov~\cite{efimov-1969} asked whether $\beta\N$ is the
+\emph{only} obstruction to convergent sequences in infinite compacta: must
+every infinite compact Hausdorff space contain either a nontrivial convergent
+sequence or a topological copy of $\beta\N$?
+
+\begin{definition}[Sequential compactness, convergent sequences, and copies of $\beta\N$: $\mathrm{SeqC}$, $\mathrm{Conv}$, $\beta\N$]
+\label{def:efimov-props}
+A topological space $X$ is / has:
+\begin{enumerate}
+  \item \textbf{sequentially compact} ($\mathrm{SeqC}$) if every sequence in
+        $X$ admits a convergent subsequence;
+  \item \textbf{has a nontrivial convergent sequence} ($\mathrm{Conv}$) if
+        there exists an injective sequence $(x_n)_{n \in \N}$ in $X$ converging
+        to some point $x \in X$;
+  \item \textbf{contains a copy of $\beta\N$} ($\beta\N$) if there exists a
+        topological embedding of the Stone--\v{C}ech compactification $\beta\N$
+        of the discrete natural numbers into $X$.
+\end{enumerate}
+\end{definition}
+
+An infinite compact Hausdorff counterexample to Efimov's question---failing
+both $\mathrm{Conv}$ and $\beta\N$---is called an \textbf{Efimov space}.
+Efimov's problem remains one of the flagship open problems of general
+topology~\cite{van-mill-reed-1990-open-problems,pearl-2007-open-problems-ii,
+hart-van-mill-2025}: no $\ZFC$ Efimov space is known, nor is it known whether
+one can be ruled out consistently. Consistent Efimov spaces exist under $\Diam$
+(such as Fedorchuk's compactum and its connected variant in \cref{ch:frontier},
+\cite{fedorchuk-1976}), under $\CH$, and under cardinal-characteristic
+hypotheses. Efimov's problem also connects directly to Banach space geometry:
+via Rosenthal's $\ell^1$ theorem, an Efimov space $K$ produces a Banach space
+$C(K)$ whose dual unit ball has subtle weak-$*$ sequential behaviour without
+embedding $\ell^\infty$ via a copy of $\beta\N$.
+
+Sequential compactness itself reveals a sharp set-theoretic threshold on
+uncountable cubes. By a theorem of David Booth~\cite{booth-1970} (formalised in
+\cref{ch:frontier}, \cref{thm:cubes-omega1}), the Cantor cube $\{0,1\}^{\omega_1}$
+and Tychonoff cube $\I^{\omega_1}$ are sequentially compact if and only if
+$\mathfrak{s} > \aleph_1$, where $\mathfrak{s}$ is the \emph{splitting number}
+(\cref{app:set-theory}). Meanwhile, $\mathrm{SeqC}$, $t \le \omega$, $\Tfive$,
+and $\card{X} \le \cont$ each unconditionally forbid a copy of $\beta\N$ (since
+$\beta\N$ is non-sequentially compact, has uncountable tightness, fails
+$\Tfive$, and has cardinality $2^{\cont} > \cont$).

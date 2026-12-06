@@ -1,0 +1,221 @@
+\chapter{Ordered, Dyadic, Scattered, and Connected Compacta}
+\label{ch:mot-structure-compacta}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Linearly orderable ($\mathrm{LO}$), Dyadic ($\mathrm{Dy}$), Scattered ($\mathrm{Sc}$), Connected ($\mathrm{C}$).\\
+\textbf{Central theme:} Four classical structural themes complete the twenty-eight-property landscape: complete linear orders and Suslin's problem, continuous images of Cantor cubes and compact topological groups, Cantor--Bendixson derived sets and Asplund $C(K)$ spaces, and compact continua from geometry and dynamical systems.
+\end{summarybox}
+
+% ============================================================================
+\section{Linearly Orderable Compacta (\texorpdfstring{$\mathrm{LO}$}{LO}) and Suslin's Problem}
+\label{sec:mot-lo}
+% ============================================================================
+
+The unit interval $[0, 1]$, the Cantor set, and compact ordinal spaces
+$[0, \alpha]$ all derive their topology from a total order. Alfred Haar and
+D\'enes K\"onig (1910) characterised compact linearly ordered topological spaces
+(compact LOTS) purely order-theoretically: a linearly ordered space is compact
+if and only if every subset has a supremum and an infimum (a \emph{complete}
+linear order with least and greatest elements, when nonempty).
+
+Linearly orderable compacta play a central role in order theory, set theory,
+and non-metrizable analysis:
+\begin{itemize}
+  \item \textbf{Suslin's Problem (1920):} Mikhail Souslin~\cite{suslin-1920}
+        asked whether a connected $\mathrm{ccc}$ linearly ordered compactum
+        must be separable (and hence homeomorphic to $[0, 1]$). Proving that
+        Suslin's hypothesis is independent of $\ZFC$---refuted by a
+        constructible Souslin tree via Jensen's $\Diam$~\cite{jensen-1972-fine-structure}
+        and proved consistent by iterated forcing and Martin's
+        Axiom~\cite{solovay-tennenbaum-1971}---helped create modern
+        set-theoretic topology.
+  \item \textbf{One-sided limits and spaces of discontinuities:} The
+        \emph{double arrow} (split interval, obtained by doubling each interior
+        point of $[0, 1]$ into left- and right-limit copies) and the
+        \emph{lexicographic square} $\I^2_{\mathrm{lex}}$ (\cref{ch:atlas}) are
+        canonical non-metrizable compact LOTS. The double arrow is the
+        prototype for spaces of functions with left and right limits (such as
+        Helly's space of monotone functions and c\`adl\`ag paths in probability
+        and stochastic processes).
+\end{itemize}
+
+\begin{definition}[Linear orderability: $\mathrm{LO}$]
+\label{def:lo}
+A topological space $X$ is \textbf{linearly orderable} ($\mathrm{LO}$, a
+\emph{LOTS}) if there exists a linear order $<$ on $X$ whose open rays
+$\{x \in X : x < a\}$ and $\{x \in X : x > a\}$ form a subbasis for the
+topology of $X$.
+\end{definition}
+
+Compact linearly orderable spaces sit at a tight crossroads of our other
+properties:
+\begin{itemize}
+  \item Every linearly ordered space is both completely normal ($\Tfive$) and
+        radial ($\mathrm{Rad}$), and every compact LOTS is first countable if
+        and only if it is hereditarily paracompact
+        (\cref{thm:compact-lots-c1-hpar}).
+  \item Every countable compact Hausdorff space is linearly orderable (by the
+        Mazurkiewicz--Sierpi\'nski theorem, \cref{thm:mazurkiewicz-sierpinski}),
+        and every zero-dimensional compact metrizable space is linearly
+        orderable (\cref{thm:zd-met-lo}).
+  \item Linear orderability clashes sharply with Banach-space structure: every
+        linearly orderable Corson compactum is metrizable
+        (\cref{thm:corson-lo-metrizable}).
+\end{itemize}
+
+In this monograph, the $\mathrm{LO}$ layer is $100\%$ classified ($25/25$
+profiles: $22$ in $\ZFC$ and $3$ conditionally from a Souslin tree $\ST$).
+
+% ============================================================================
+\section{Dyadic Compacta (\texorpdfstring{$\mathrm{Dy}$}{Dy}) and Compact Topological Groups}
+\label{sec:mot-dyadic}
+% ============================================================================
+
+In 1927, Pavel Alexandroff~\cite{alexandroff-1927} proved the
+Hausdorff--Alexandroff theorem: every nonempty compact metrizable space is a
+continuous image of the Cantor set $\{0, 1\}^\N$. Seeking a natural class of
+non-metrizable compacta generalising compact metric spaces,
+Alexandroff~\cite{alexandroff-1936} introduced \emph{dyadic compacta} in 1936
+as the continuous images of arbitrary Cantor cubes $\{0, 1\}^I$, and
+conjectured that every compact Hausdorff topological group belongs to this
+class.
+
+Alexandroff's conjecture was proved independently by L.~N.\ Ivanovski\u{\i}
+(1958) and V.~Kuz'minov~\cite{kuzminov-1959} (1959): \textbf{every compact
+Hausdorff topological group is dyadic}. That theorem connects dyadic compacta
+directly to representation theory, harmonic analysis, and algebraic geometry:
+every compact Lie group, every profinite Galois group, every compact abelian
+group (the Pontryagin dual of an arbitrary discrete abelian group), and every
+homogeneous space $G / H$ of a compact group is a dyadic compactum. (More
+generally, every compact retract of a Tychonoff cube---and every Dugundji
+space---is dyadic.)
+
+\begin{definition}[Dyadic compacta: $\mathrm{Dy}$]
+\label{def:dyadic}
+A topological space $X$ is \textbf{dyadic} ($\mathrm{Dy}$) if $X$ is compact
+Hausdorff and either empty or a continuous image of a Cantor cube $\{0, 1\}^I$
+(with the product topology) for some index set $I$.
+\end{definition}
+
+Because Cantor cubes carry the fair-coin product probability measure, every
+dyadic compactum satisfies $\mathrm{ccc}$ ($\mathrm{Dy} \Rightarrow
+\mathrm{ccc}$). Beyond that, dyadic compacta obey a severe embedding law
+established by B.~A.\ Efimov and J\'anos Gerlits~\cite{gerlits-1976}
+(\cref{thm:gerlits-efimov}): every dyadic compactum of weight at least a
+regular uncountable cardinal $\kappa$ embeds the Cantor cube $\{0, 1\}^\kappa$.
+In particular, every non-metrizable dyadic compactum contains a copy of
+$\{0, 1\}^{\omega_1}$---which immediately rules out first countability,
+countable tightness, complete normality, linear orderability, scatteredness,
+and Corson compactness for all non-metrizable dyadic compacta. Consequently,
+every dyadic compactum satisfying any of $\mathrm{C}_1$, $t \le \omega$,
+$\Tfive$, $\mathrm{LO}$, $\mathrm{Sc}$, or $\mathrm{Cor}$ collapses to a
+metrizable space.
+
+In this monograph, all $26$ dyadic profiles are $100\%$ classified ($14$ in
+$\ZFC$ and $12$ conditionally via the $\mathfrak{s}/2^{\aleph_1}$ dichotomy on
+$\{0, 1\}^{\omega_1}$ and $\I^{\omega_1}$, \cref{thm:cubes-omega1}).
+
+% ============================================================================
+\section{Scattered Compacta (\texorpdfstring{$\mathrm{Sc}$}{Sc}), Derived Sets, and Asplund Spaces}
+\label{sec:mot-scattered-ch}
+% ============================================================================
+
+Scatteredness originated in nineteenth-century harmonic analysis. In 1872,
+Georg Cantor studied uniqueness sets for trigonometric series
+$\sum c_n e^{inx} = 0$, introducing the \emph{derived set} $E'$ of limit points
+of $E$ and iterating $E^{(\alpha)}$ into the transfinite~\cite{cantor-1883}---a
+construction that directly motivated his invention of transfinite ordinals. A
+space whose transfinite Cantor--Bendixson sequence eventually reaches
+$\emptyset$ is characterised purely topologically by requiring every nonempty
+subset to have an isolated point.
+
+\begin{definition}[Scattered spaces: $\mathrm{Sc}$]
+\label{def:scattered-ch}
+A topological space $X$ is \textbf{scattered} ($\mathrm{Sc}$) if every
+nonempty subset $A \subseteq X$ contains a point that is isolated in $A$ (with
+the subspace topology).
+\end{definition}
+
+Inside compact Hausdorff spaces, scatteredness acquires sharp functional-analytic
+and algebraic characterisations:
+\begin{enumerate}
+  \item \textbf{Countable compacta (Mazurkiewicz--Sierpi\'nski 1920):} By Baire
+        category, every countable compact Hausdorff space is scattered, and
+        Mazurkiewicz and Sierpi\'nski~\cite{mazurkiewicz-sierpinski-1920}
+        classified all nonempty countable compacta up to homeomorphism as the
+        compact ordinals $[1, \omega^\alpha \cdot n]$
+        (\cref{thm:mazurkiewicz-sierpinski}).
+  \item \textbf{Purely atomic measures and Asplund $C(K)$ spaces
+        (Pe\l{}czy\'nski--Semadeni 1959):} Aleksander Pe\l{}czy\'nski and
+        Zbigniew Semadeni~\cite{pelczynski-semadeni-1959} proved that a compact
+        Hausdorff space $K$ is scattered if and only if every continuous map
+        $K \to \R$ has countable image, if and only if every regular Borel
+        measure on $K$ is purely atomic (so the dual Banach space satisfies
+        $C(K)^* \cong \ell^1(K)$), if and only if $C(K)$ is an \emph{Asplund
+        space} (every separable subspace of $C(K)$ has a separable dual,
+        equivalently every continuous convex function on $C(K)$ is Fr\'echet
+        differentiable on a dense $G_\delta$ set).
+  \item \textbf{Superatomic Boolean algebras:} Under Stone duality, compact
+        Hausdorff scattered spaces correspond bijectively to
+        \emph{superatomic} Boolean algebras---those in which every homomorphic
+        image contains an atom.
+\end{enumerate}
+
+Every compact Hausdorff scattered space is both zero-dimensional
+($\mathrm{Sc} \Rightarrow \mathrm{ZD}$) and sequentially compact
+($\mathrm{Sc} \Rightarrow \mathrm{SeqC}$: any sequence either repeats a value
+infinitely often or has an infinite range whose closure is a countable compact
+scattered space, hence metrizable, yielding a convergent subsequence).
+Scatteredness also interacts tightly with Banach-space compacta: both
+$\mathrm{Sc} \land \mathrm{Cor}$ (\cref{thm:alster-corson-scattered}) and
+$\mathrm{Sc} \land \mathrm{hPar}$ (\cref{thm:hpar-scattered-eberlein}) force
+Eberlein compactness. Standard non-metrizable examples include $\omega_1 + 1$,
+$\alpha(\kappa)$, Franklin's compactum, and the Ostaszewski compactification
+$O^*$ under $\Diam$.
+
+% ============================================================================
+\section{Connectedness (\texorpdfstring{$\mathrm{C}$}{C}) and Compact Continua}
+\label{sec:mot-connected-ch}
+% ============================================================================
+
+A nonempty compact, connected, Hausdorff space is called a \textbf{continuum}.
+Continua originated in nineteenth-century analysis with the Intermediate Value
+Theorem, Cantor's study of point sets, and the Jordan Curve Theorem, and grew
+into continuum theory~\cite{nadler-continuum-theory} through work of
+Hausdorff, Brouwer, Knaster, Kuratowski, Moise, and Bing.
+
+Outside point-set topology, compact continua appear routinely in geometry and
+dynamical systems:
+\begin{itemize}
+  \item \textbf{Attractors and inverse limits in dynamics:} Compact invariant
+        sets and chaotic attractors of smooth flows and diffeomorphisms---such
+        as the dyadic solenoid, Smale's horseshoe attractors (the Knaster
+        buckethandle continuum), and connected Julia sets in complex
+        dynamics---are compact metric continua, often indecomposable or
+        non-locally connected.
+  \item \textbf{Cones and non-metrizable continua:} Taking the uniform-height
+        cone $\UCone{X}$ over any compact Hausdorff space $X$ produces a
+        connected compactum (\cref{ch:operators}), allowing non-metrizable
+        phenomena (such as $F$-spaces, Suslin continua, Eberlein combs, and
+        connected Fedorchuk continua without convergent sequences) to be
+        studied inside connected spaces.
+\end{itemize}
+
+\begin{definition}[Connectedness: $\mathrm{C}$]
+\label{def:connected}
+A topological space $X$ is \textbf{connected} ($\mathrm{C}$) if it cannot be
+partitioned into two disjoint nonempty open subsets.
+\end{definition}
+
+Under ambient $\mathrm{Cmp} \land \Ttwo$, connectedness collides immediately
+with zero-dimensionality and scatteredness: every compact Hausdorff space that
+is both zero-dimensional and connected has at most one point (hence is finite,
+$\mathrm{ZD} \land \mathrm{C} \Rightarrow \mathrm{Fin}$), and because
+$\mathrm{Sc} \Rightarrow \mathrm{ZD}$ and $\mathrm{ED} \Rightarrow \mathrm{ZD}$,
+the same one-point collapse governs $\mathrm{Sc} \land \mathrm{C}$ and
+$\mathrm{ED} \land \mathrm{C}$. By contrast, connected $F$-spaces (such as
+$\beta[0, \infty) \setminus [0, \infty)$), connected non-metrizable Eberlein
+and Corson compacta, connected linearly ordered compacta (such as
+$\I^2_{\mathrm{lex}}$ and Suslin continua), and connected Efimov spaces under
+$\Diam$ all exist and enrich the classification throughout
+Part~\ref{part:atlas-frontier}.

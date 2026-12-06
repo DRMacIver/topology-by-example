@@ -2,7 +2,7 @@
 \label{ch:miller-ch-open}
 
 \begin{summarybox}[Chapter Roadmap]
-This final chapter completes Part~V by constructing three active
+This final chapter completes Part~\ref{part:beyond-zfc} by constructing three active
 conditional seed spaces under $\CH$, accounting for four of the nineteen
 conditional profiles (two in Regime~R1 and one each in Regimes~R5 and~R7)---and by surveying the sharp mathematical open questions along
 the $\ZFC$ frontier:
@@ -10,7 +10,7 @@ the $\ZFC$ frontier:
   \item \textbf{Section~\ref{sec:miller-biconnected}:} Miller's 1937 planar
         dispersion-free biconnected set under $\CH$~\cite{miller-1932} ($1$
         combination in Regime~R1), and its two-limit attachment, which supplies
-        a conditional alternative to the doubled bridge point of Chapter~13.
+        a conditional alternative to the doubled bridge point of Chapter~\ref{ch:dispersion-free-biconnected}.
   \item \textbf{Section~\ref{sec:filippov-disk}:} Filippov's blown-up disk under
         $\CH$~\cite{filippov-1969}, a compact, perfectly normal ($\Tsix$),
         arc-connected, locally arc-connected, non-metrizable space ($1$ space
@@ -20,9 +20,8 @@ the $\ZFC$ frontier:
         combination in Regime~R1), together with its structural properties: its
         gluing core $D$ is a countable dispersion set, and every separable subspace
         is totally disconnected.
-  \item \textbf{Section~\ref{sec:open-questions}:} the collapsed $19$-row
-        conditional frontier ($10$ $\CH$, $9$ $\ST$, $0$ $\Diam$), the $\ZFC$
-        landmarks that eliminated $\Diam$ altogether, and the four sharp remaining
+  \item \textbf{Section~\ref{sec:open-questions}:} the $19$-row
+        conditional frontier ($10$ $\CH$, $9$ $\ST$) and the four sharp remaining
         open questions---including a self-contained proof of the \emph{Countable
         Dispersion Set Theorem} for Polish biconnected spaces.
 \end{itemize}
@@ -32,7 +31,7 @@ the $\ZFC$ frontier:
 \label{sec:miller-biconnected}
 
 Knaster and Kuratowski~\cite{knaster-kuratowski-1921} introduced biconnected spaces
-in 1921 via their celebrated fan (Chapter~12) and immediately asked whether every
+in 1921 via their celebrated fan (Chapter~\ref{ch:dispersion}) and immediately asked whether every
 biconnected space must possess a dispersion point. In 1937, Edwin
 Miller~\cite{miller-1932} answered this question in the negative under the continuum
 hypothesis $\CH$ (later strengthened in the plane by M.~E.~Rudin~\cite{rudin-1958-biconnected})
@@ -263,7 +262,7 @@ such that $\cl{B_M(c_j, 2 r_j)} \subseteq A_j$. Note that the closed balls
 $\cl{B_M(c_j, 2 r_j)}$ are pairwise disjoint, form a locally finite family in
 $M^\circ$, and shrink to $p_0$ as $j \to \infty$.
 
-Let $D$ be the \emph{convergent sequence with two limits} (Chapter~8), which is
+Let $D$ be the \emph{convergent sequence with two limits} (Chapter~\ref{ch:ordinals-classic}), which is
 countable, compact, $\Tone$, totally disconnected, and not Hausdorff. Fix a dense
 sequence $(d_n)_{n \in \N}$ in $D$ (e.g.\ an enumeration of $D$), and index the
 annuli by Cantor pairs $\langle n, k \rangle \in \N$. The \emph{Miller attachment of
@@ -828,29 +827,29 @@ most one point. Therefore $A$ is totally disconnected.
 
 Our global classification of the thirty study properties leaves \emph{zero}
 combinations unresolved: every one of the $1{,}073{,}741{,}824$ truth assignments
-is either ruled out by one of the $104$ $\ZFC$ exclusion theorems (Part~II),
-witnessed unconditionally in $\ZFC$ ($1{,}448$ combinations, Part~IV), or witnessed
+is either ruled out by one of the $104$ $\ZFC$ exclusion theorems (Part~\ref{part:obstructions}),
+witnessed unconditionally in $\ZFC$ ($1{,}448$ combinations, Part~\ref{part:zfc}), or witnessed
 under one of the two consistent extensions $\CH$ or $\ST$ ($19$ combinations,
-Part~V), with \emph{zero} combinations requiring $\Diam$.
+Part~\ref{part:beyond-zfc}), with \emph{zero} combinations unresolved.
 Table~\ref{tab:conditional-frontier} organises those $19$ conditional-only
 combinations by macro-regime and axiom; Regimes~R0, R2, R3, and~R4 are $100\%$
 unconditional in $\ZFC$.
 
 \begin{table}[htbp]
 \centering
-\caption{Distribution of the $19$ conditional-only combinations by macro-regime and axiom (Regimes~R0, R2, R3, and~R4 are $100\%$ $\ZFC$; $\Diam$ accounts for $0$ combinations).}
+\caption{Distribution of the $19$ conditional-only combinations by macro-regime and axiom (Regimes~R0, R2, R3, and~R4 are $100\%$ $\ZFC$).}
 \label{tab:conditional-frontier}
 \small
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Macro-Regime & $\ST$ & $\CH$ & $\Diam$ & Total \\
+Macro-Regime & $\ST$ & $\CH$ & Total \\
 \midrule
-R1. Non-Discrete Metrizable & $0$ & $2$ & $0$ & $2$ \\
-R5. General Connected (Non-Metr., Non-Bic., Non-SC) & $6$ & $1$ & $0$ & $7$ \\
-R6. Non-Metrizable Disconnected Totally Disconnected & $0$ & $6$ & $0$ & $6$ \\
-R7. Disconnected Non-Totally-Disconnected & $3$ & $1$ & $0$ & $4$ \\
+R1. Non-Discrete Metrizable & $0$ & $2$ & $2$ \\
+R5. General Connected (Non-Metr., Non-Bic., Non-SC) & $6$ & $1$ & $7$ \\
+R6. Non-Metrizable Disconnected Totally Disconnected & $0$ & $6$ & $6$ \\
+R7. Disconnected Non-Totally-Disconnected & $3$ & $1$ & $4$ \\
 \midrule
-\textbf{Total} & \textbf{9} & \textbf{10} & \textbf{0} & \textbf{19} \\
+\textbf{Total} & \textbf{9} & \textbf{10} & \textbf{19} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -858,57 +857,17 @@ R7. Disconnected Non-Totally-Disconnected & $3$ & $1$ & $0$ & $4$ \\
 Crucially, having a conditional witness under $\CH$ or $\ST$ does \emph{not} mean
 that the corresponding thirty-property combination is proved to be independent of
 $\ZFC$. Proving independence requires \emph{two} consistency results: one model of
-$\ZFC$ containing a witness (which Part~V supplies) and a second model of $\ZFC$
+$\ZFC$ containing a witness (which Part~\ref{part:beyond-zfc} supplies) and a second model of $\ZFC$
 (typically under forcing axioms such as Martin's axiom $\mathsf{MA} + \neg\CH$ or
 the proper forcing axiom $\mathsf{PFA}$) in which \emph{no} topological space
 satisfies the combination. Distinguishing genuine independence from mere reliance on
 a convenient set-theoretic construction is one of the deepest themes of
 set-theoretic topology~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,nyikos-antidiamond-draft}.
 
-\begin{remark}[Landmarks Resolved Inside $\ZFC$ and Elimination of $\Diam$]
-The history of this classification itself offers a dramatic illustration of how
-conditional frontiers can collapse into $\ZFC$: an earlier stage of the study left
-$105$ conditional combinations ($77$ under $\Diam$, $15$ under $\CH$, and $13$
-under $\ST$). Four $\ZFC$ breakthroughs subsequently resolved $84$ of those rows
-unconditionally and eliminated $\Diam$ altogether:
-\begin{enumerate}
-  \item \emph{The hereditarily normal Dowker frontier:} Balogh's 1996 $\ZFC$
-        hereditarily normal ($\Tfive$) scattered Dowker
-        space~\cite{balogh-1996-dowker,hart-balogh-dowker} (Chapter~9), together
-        with its complete-arc, complete-Bernstein, and Knaster--Kuratowski bouquet
-        constructions (Chapters~9 and~12) and the non-$\Tone$ $\Tfive$
-        non-countably-metacompact real line with a lower-ray positive half
-        (Chapter~7), settled the entire former $\Diam$ Dowker frontier in $\ZFC$
-        and made Regime~R2 $100\%$ unconditional.
-  \item \emph{The normal ($\Tfour$) scattered non-zero-dimensional frontier:}
-        stationary-graph single- and double-fibre quotients (Chapter~8) achieved
-        $\Tfour \wedge \mathrm{Sc} \wedge \mathrm{CM}$ failing $\mathrm{ZD}$ and
-        $\mathrm{TS}$ in $\ZFC$ (complementing Solomon's $\Tthreehalf$ space and
-        its variants), while the Juh\'asz--Kunen--Rudin scattered plane
-        (Section~\ref{sec:ch-scattered-plane}) lowered the remaining $\Tfive/\Tsix$
-        scattered quotients from $\Diam$ to $\CH$.
-  \item \emph{The non-compact $\Tsix$ locally connected TPD frontier:} collapsing
-        an infinite closed discrete subset of Bernstein's connected set
-        (Chapter~7) realised the non-compact $\Tsix$ locally connected totally
-        path-disconnected profile in $\ZFC$, retiring the non-compact Suslin line
-        and leaving only strictly \emph{compact} Suslin and Filippov rows.
-  \item \emph{The entire non-metrizable Hausdorff dispersion-free biconnected
-        frontier:} Swingle dense-filter expansions~\cite{swingle-1931} and
-        ultrafilter punctured-fan bridge trees with Michael paracompactness
-        transfer~\cite{michael-1953} (Chapter~13) resolved every single
-        non-metrizable Hausdorff dispersion-free biconnected combination---across
-        all separation tiers from $\Ttwo$ through $\Tsix$ and all covering tiers
-        ($\neg\mathrm{CM}$, $\mathrm{CM} \wedge \neg\mathrm{Par}$, and
-        $\mathrm{Par}$)---unconditionally in $\ZFC$, eliminating all Hausdorff
-        Miller attachments and all Miller--Nyikos $\Diam$ cone blow-ups.
-\end{enumerate}
-\end{remark}
-
-With those four landmarks resolved in $\ZFC$, the $19$ remaining conditional-only
-combinations cluster into just three sharp mathematical frontiers inside our
-thirty-property grid, together with one compelling structural frontier immediately
-beyond it. None of these problems is new to this monograph; each reflects a
-well-known question from the general-topology literature.
+These $19$ conditional-only combinations cluster into three sharp mathematical
+frontiers inside our thirty-property grid, together with one structural frontier
+immediately beyond it. None of these problems is new to this monograph; each reflects
+a well-known question from the general-topology literature.
 
 \begin{openproblem}[Completely and Perfectly Normal Scattered Non-Zero-Dimensional Spaces: $6$ $\CH$ Combinations]
 \label{oq:scattered-zd}
@@ -919,7 +878,7 @@ separated)?
 
 In $\ZFC$, Solomon's space~\cite{solomon-1976-scattered} achieves
 $\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ (answering
-Semadeni~\cite{semadeni-1959}), and the stationary-graph quotients of Chapter~8
+Semadeni~\cite{semadeni-1959}), and the stationary-graph quotients of Chapter~\ref{ch:ordinals-classic}
 now achieve \emph{normal} ($\Tfour$) Hausdorff scattered spaces failing $\mathrm{ZD}$
 and $\mathrm{TS}$ unconditionally in $\ZFC$, while Telg\'arsky's
 theorem~\cite{telgarsky-1968} forces every paracompact Hausdorff scattered space to
@@ -954,7 +913,7 @@ point? Can such a space be completely metrizable?
 
 Miller's biconnected set~\cite{miller-1932,rudin-1958-biconnected} and the space
 of Section~\ref{sec:complete-metric-biconnected} provide the two witnesses
-under $\CH$. Chapter~13 settles all forty nonmetrizable Regime~R3 profiles
+under $\CH$. Chapter~\ref{ch:dispersion-free-biconnected} settles all forty nonmetrizable Regime~R3 profiles
 in $\ZFC$, including the paracompact non-Hausdorff example.
 
 \begin{openproblem}[Polish Dispersion-Free Biconnected Spaces --- Beyond the Thirty-Property Grid]
@@ -1047,11 +1006,10 @@ Lipham's Polish question~\cite[\S7, Question~1]{lipham-2018} stands as a compell
 boundary just beyond the thirty-property grid.
 
 \begin{remark}[A Complete Map, Not a Closed Subject]
-Taken together, Parts~I--V achieve a complete logical classification of thirty
+Taken together, Parts~\ref{part:foundations}--\ref{part:beyond-zfc} achieve a complete logical classification of thirty
 core properties of general topology: $104$ irredundant theorems restrict every
 space to $1{,}467$ candidate profiles, of which $1{,}448$ are realised
-unconditionally in $\ZFC$ and $19$ under $\CH$ ($10$) or $\ST$ ($9$), with
-$\Diam$ eliminated altogether. Yet as Open
+unconditionally in $\ZFC$ and $19$ under $\CH$ ($10$) or $\ST$ ($9$). Yet as Open
 Questions~\ref{oq:scattered-zd}--\ref{oq:polish-biconnected} make plain, the
 boundary between the $1{,}448$ unconditional rows and the $19$ conditional rows is
 not an artefact of our bookkeeping---it traces out the genuine, living frontier of

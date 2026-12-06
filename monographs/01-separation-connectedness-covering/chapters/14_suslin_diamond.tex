@@ -3,30 +3,28 @@
 
 \begin{summarybox}[Chapter Roadmap]
 Of the $1{,}467$ realisable truth assignments for our thirty topological properties,
-$1{,}448$ are witnessed unconditionally in $\ZFC$ (Part~IV). Only $19$ combinations
-remain outside $\ZFC$, and they require just \emph{two} standard set-theoretic
+$1{,}448$ are witnessed unconditionally in $\ZFC$ (Part~\ref{part:zfc}). The remaining $19$ combinations
+are realised under two standard set-theoretic
 principles consistent with $\ZFC$: the continuum hypothesis ($\CH$, contributing
 $10$ combinations) and the existence of a normal binary Souslin tree ($\ST$,
-contributing $9$ combinations). Jensen's diamond principle $\Diam$ is completely
-eliminated ($0$ combinations), every previously $\Diam$-dependent profile having
-been resolved inside $\ZFC$ in Chapters~7--9 and~12--13 or weakened to $\CH$.
+contributing $9$ combinations).
 
-This chapter introduces $\CH$ and $\ST$ cleanly (noting $\Diam$ only as a
-historical strengthening implying both) and constructs $3$ active conditional seed
+This chapter introduces $\CH$ and $\ST$ (noting $\Diam$ only in connection with
+their joint relative consistency in $L$) and constructs $3$ conditional seed
 spaces accounting for $15$ of the $19$ conditional combinations ($9$ under $\ST$
 and $6$ under $\CH$):
 \begin{itemize}
   \item \textbf{Section~\ref{sec:beyond-zfc-axioms}:} precise statements of $\CH$
-        and $\ST$, their relative consistency with $\ZFC$, and a brief note on
-        Jensen's diamond principle $\Diam$, which implies both $\CH$ and $\ST$ yet
-        is no longer needed anywhere in the classification.
+        and $\ST$ and their relative consistency with $\ZFC$ (including their joint
+        derivation from Jensen's diamond principle $\Diam$ in G\"odel's constructible
+        universe $L$).
   \item \textbf{Section~\ref{sec:suslin-regime}:} normal binary Souslin trees and
         the compact Suslin interval, whose constructions witness all nine
         compact $\ST$ combinations (six in Regime~R5 and three in Regime~R7).
-        (The non-compact nowhere-separable Suslin line appears only as an
-        intermediate step to carve out the compact interval, its non-compact $\Tsix$
-        locally connected TPD profile having been realised in $\ZFC$ by the
-        collapsed Bernstein set of Chapter~7.)
+        (The non-compact nowhere-separable Suslin line appears as an
+        intermediate step to carve out the compact interval; the corresponding
+        non-compact $\Tsix$ locally connected TPD profile is realised in $\ZFC$ by
+        the collapsed Bernstein set of Chapter~\ref{ch:elementary-metric}.)
   \item \textbf{Section~\ref{sec:ch-scattered-plane}:} the Juh\'asz--Kunen--Rudin
         $\CH$ scattered locally compact refinement of $\R^2$~\cite{juhasz-kunen-rudin-1976}
         and its single-line and two-line quotients (\emph{scattered plane with one
@@ -45,7 +43,7 @@ on the $\ZFC$ frontier.
 \section{Set-Theoretic Assumptions Beyond $\ZFC$}
 \label{sec:beyond-zfc-axioms}
 
-Every topological space constructed in Chapters~7--13 exists inside standard
+Every topological space constructed in Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected} exists inside standard
 Zermelo--Fraenkel set theory with the axiom of choice ($\ZFC$). Beyond those
 $1{,}448$ unconditional profiles lie only $19$ remaining combinations, driven by
 three phenomena: compact perfectly normal nonmetrizable profiles,
@@ -66,7 +64,7 @@ $C \subseteq \omega_1$.
 
 \begin{definition}[The Two Conditional Principles]
 \label{def:two-axioms}
-Across Part~V, we use only the following two set-theoretic assumptions beyond
+Across Part~\ref{part:beyond-zfc}, we use only the following two set-theoretic assumptions beyond
 $\ZFC$:
 \begin{enumerate}
   \item \textbf{The Continuum Hypothesis ($\CH$).} Every infinite subset of $\R$ is
@@ -132,18 +130,18 @@ Souslin hypothesis) via iterated forcing; see
 \cite{todorcevic-1989-partition}.
 \end{proof}
 
-\begin{remark}[Complete Elimination of $\Diam$]
-In classical set-theoretic topology, Jensen's diamond principle $\Diam$ has
-frequently been used to construct hereditarily normal Dowker spaces
-(Nyikos~\cite{nyikos-1999-dowker}), perfectly normal countably compact scattered
+\begin{remark}[Relation to Classical $\Diam$ Constructions]
+In the set-theoretic topology literature, Jensen's diamond principle $\Diam$ has
+often been used to construct hereditarily normal Dowker spaces
+(Nyikos~\cite{nyikos-1999-dowker}) and perfectly normal countably compact scattered
 spaces failing strong zero-dimensionality
-(Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered}), and
-non-countably-metacompact Miller-type biconnected spaces. Within our
-thirty-property classification, however, \emph{zero} combinations require $\Diam$:
-Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~9), the $\ZFC$ Swingle
-expansions and ultrafilter punctured-fan bridge trees (Chapter~13), and the
-Juh\'asz--Kunen--Rudin $\CH$ scattered plane below (Section~\ref{sec:ch-scattered-plane})
-eliminate $\Diam$ altogether.
+(Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered}). For our
+thirty-property classification, however, $\ZFC$ and $\CH$ already suffice:
+Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~\ref{ch:erdos-dowker-bing}),
+the $\ZFC$ Swingle expansions and ultrafilter punctured-fan bridge trees
+(Chapter~\ref{ch:dispersion-free-biconnected}), and the Juh\'asz--Kunen--Rudin
+$\CH$ scattered plane below (Section~\ref{sec:ch-scattered-plane}) handle all
+corresponding profiles without $\Diam$.
 \end{remark}
 
 \section{Normal Binary Souslin Trees and the Compact Suslin Regime}
@@ -154,10 +152,9 @@ linear order without endpoints satisfying the \emph{countable chain condition} (
 family of pairwise disjoint nonempty open intervals is countable) must be separable
 (and hence order-isomorphic to $\R$). A counterexample is called a \emph{Suslin
 line}. Within our thirty-property classification, the non-compact perfectly normal
-locally connected totally path-disconnected profile is already realised
-unconditionally in $\ZFC$ by the collapsed Bernstein set (Chapter~7), so the
-non-compact Suslin line is no longer needed as a conditional seed. Its
-compact closed subinterval $I_S=[a,b]$ is the sole conditional seed for the
+locally connected totally path-disconnected profile is realised
+unconditionally in $\ZFC$ by the collapsed Bernstein set (Chapter~\ref{ch:elementary-metric}), so only the
+compact closed subinterval $I_S=[a,b]$ is needed as a conditional seed for the
 nine $\ST$ combinations. Each is compact, locally connected, perfectly normal and
 nonmetrizable. We
 derive the compact Suslin interval from $\ST$ in full detail.
@@ -418,7 +415,7 @@ non-separable space, $X$ is non-separable and hence not metrizable.
 \end{proof}
 
 \begin{remark}[Coverage of the $\ST$ Regime]
-The compact Suslin interval and the operators of Part~III realise all nine
+The compact Suslin interval and the operators of Part~\ref{part:operators} realise all nine
 profiles still witnessed under $\ST$. Regime~R5 contains $I_S$, $I_S\times\I$,
 $\UCone{I_S}$, $\LoopB{I_S}$, $\LoopB{\UCone{I_S}}$, and $\TailB{\UCone{I_S}}$.
 Regime~R7 contains $I_S\oplus I_S$, $I_S\oplus\I$, and $\LoopB{I_S\oplus\I}$.
@@ -430,7 +427,7 @@ split interval (p.~\pageref{sp:split-interval-pseudo-arc}).
 \section{The $\CH$ Scattered Plane and Its Line Quotients}
 \label{sec:ch-scattered-plane}
 
-In Chapter~8, Solomon's space~\cite{solomon-1976-scattered} and its variants achieve
+In Chapter~\ref{ch:ordinals-classic}, Solomon's space~\cite{solomon-1976-scattered} and its variants achieve
 $\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ and $\neg\mathrm{TS}$ in
 $\ZFC$, answering Semadeni's question~\cite{semadeni-1959}, and the stationary-graph
 quotients push that $\ZFC$ barrier all the way up to \emph{normality} ($\Tfour \wedge
@@ -751,10 +748,10 @@ Regime~R6 (all under $\CH$): $Y$ and $Y'$ themselves realise the two
 $\Tsix \wedge \mathrm{Sc} \wedge \mathrm{CM}$ profiles ($\mathrm{TS} \wedge
 \neg\mathrm{ZD}$ and $\neg\mathrm{TS}$); summing each with $\omega_1$ lowers
 separation to $\Tfive \wedge \neg\Tsix$ while preserving $\mathrm{CM}$; and summing
-each with Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~9) yields
+each with Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~\ref{ch:erdos-dowker-bing}) yields
 $\Tfive \wedge \neg\Tsix \wedge \neg\mathrm{CM}$. (Every $\Tthreehalf$ and $\Tfour$
 scattered non-ZD/non-TS combination is already realised unconditionally in $\ZFC$ in
-Chapter~8 via Solomon's space, its variants, and the stationary-graph quotients.)
+Chapter~\ref{ch:ordinals-classic} via Solomon's space, its variants, and the stationary-graph quotients.)
 Together with the compact Suslin interval, the two line quotients supply
 three conditional seeds for fifteen profiles, nine under $\ST$ and six under $\CH$.
 \end{remark}

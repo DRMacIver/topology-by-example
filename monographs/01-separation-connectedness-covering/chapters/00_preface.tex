@@ -25,10 +25,9 @@ every topological space to precisely $1{,}467$ consistent candidate combinations
 Of these, $1{,}448$ ($98.70\%$) are realised unconditionally in $\ZFC$, generated
 from a simplified witness basis of $214$ $\ZFC$ base spaces combined via $11$
 topological operators. The remaining $19$ candidates ($1.30\%$) are realised
-under just two explicit, standard set-theoretic assumptions beyond
-$\ZFC$---specifically, $10$ under the continuum hypothesis $\CH$ and $9$ under
-the existence of a normal binary Souslin tree $\ST$ (Jensen's diamond principle
-$\Diam$ is no longer required anywhere in the classification)---constructed from
+under two standard set-theoretic assumptions beyond
+$\ZFC$---$10$ under the continuum hypothesis $\CH$ and $9$ under
+the existence of a normal binary Souslin tree $\ST$---constructed from
 $6$ conditional seed spaces together with the same eleven operators ($220$ base
 and seed spaces in total). Zero combinations remain unresolved.
 
@@ -81,7 +80,7 @@ $\ZFC$ or under an explicit axiom known to be consistent with $\ZFC$ ($\CH$ or
 $\ST$). It does \emph{not} mean that every set-theoretic question about these
 thirty properties is settled. For the $19$ conditional combinations, these
 witnesses establish consistency of realisation without deciding whether
-$\ZFC$ proves realisation. Part~V separates what is known to be conditional from
+$\ZFC$ proves realisation. Part~\ref{part:beyond-zfc} separates what is known to be conditional from
 what is proved to be independent, and surveys the open questions that lie on
 this frontier without claiming novelty for classical problems from the
 literature.
@@ -91,38 +90,46 @@ literature.
 The book is organised so that it can be read either sequentially as a
 structured course in counterexample design or selectively as a reference manual:
 \begin{itemize}
-  \item \textbf{Part~I (Chapters~\ref{ch:introduction}--\ref{ch:properties})}
-        states the global classification theorem, introduces the thirty study
-        properties and ten auxiliary notions with exact definitions and
-        convention warnings, records the behaviour of the empty space and
-        singletons, and presents the Hasse diagram of direct implications.
-        Every reader should consult Chapter~\ref{ch:properties} before
-        interpreting the tables, especially regarding unbundled separation
-        axioms ($\Tthree$--$\Tsix$) and non-Hausdorff paracompactness.
-  \item \textbf{Part~II (Chapters~3--5)} develops the obstruction theory: the
+  \item \textbf{Chapter~\ref{ch:introduction}} serves as a standalone
+        overview of the monograph, stating the global classification theorem,
+        fixing our general conventions (especially unbundled separation
+        $\Tthree$--$\Tsix$ and non-Hausdorff paracompactness) and master symbol
+        index, mapping out the eight macro-regimes, and explaining the Lean~4
+        certificate.
+  \item \textbf{Part~\ref{part:foundations} (Chapters~\ref{ch:mot-separation}--\ref{ch:auxiliary-hasse})}
+        defines and motivates all thirty study properties and ten auxiliary
+        notions in context: Chapters~\ref{ch:mot-separation}--\ref{ch:mot-covering}
+        walk through the six property blocks in turn---combining exact
+        Lean-matching definitions and textbook convention contrasts with
+        historical origins, landmark theorems, and applications across
+        analysis, geometry, algebra, logic, and set theory---before
+        Chapter~\ref{ch:auxiliary-hasse} consolidates the ten auxiliary
+        notions, $\emptyset$/$\{*\}$ edge cases, and the Hasse diagram of
+        direct implications.
+  \item \textbf{Part~\ref{part:obstructions} (Chapters~\ref{ch:obstructions-sep-cov}--\ref{ch:macro-reductions})} develops the obstruction theory: the
         $104$ irredundant theorems that restrict every topological space to the
         $1{,}467$ candidate combinations, followed by the decomposition of
         those $1{,}467$ combinations into eight disjoint macro-regimes.
-  \item \textbf{Part~III (Chapter~6)} presents the calculus of the eleven
+  \item \textbf{Part~\ref{part:operators} (Chapter~\ref{ch:operators})} presents the calculus of the eleven
         topological operators that amplify a modest basis of base spaces into
         over a thousand distinct profiles.
-  \item \textbf{Part~IV (Chapters~7--13)} constructs and analyses the $214$
+  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs and analyses the $214$
         $\ZFC$ base spaces across seven thematic chapters: elementary and
-        metrizable spaces ($35$ spaces, Chapter~7), ordinals and classical
+        metrizable spaces ($35$ spaces, Chapter~\ref{ch:elementary-metric}), ordinals and classical
         non-metrizable counterexamples including $\ZFC$ scattered quotients
-        ($54$ spaces, Chapter~8), Erd\H{o}s, Dowker, and Bing constructions
+        ($54$ spaces, Chapter~\ref{ch:ordinals-classic}), Erd\H{o}s, Dowker, and Bing constructions
         including Balogh's hereditarily normal Dowker space ($22$ spaces,
-        Chapter~9), tails, loops, and extensions ($29$ spaces, Chapter~10),
-        Hewitt condensations ($17$ spaces, Chapter~11), dispersion-point fans
+        Chapter~\ref{ch:erdos-dowker-bing}), tails, loops, and extensions ($29$ spaces, Chapter~\ref{ch:tails-extensions}),
+        Hewitt condensations ($17$ spaces, Chapter~\ref{ch:hewitt}), dispersion-point fans
         and bouquets resolving $\mathrm{R2}$ completely in $\ZFC$ ($20$ spaces,
-        Chapter~12), and $\ZFC$ dispersion-free biconnected spaces resolving
-        every profile in $\mathrm{R3}$ ($37$ spaces, Chapter~13).
-  \item \textbf{Part~V (Chapters~14--15)} explores the $6$ conditional seed
+        Chapter~\ref{ch:dispersion}), and $\ZFC$ dispersion-free biconnected spaces resolving
+        every profile in $\mathrm{R3}$ ($37$ spaces, Chapter~\ref{ch:dispersion-free-biconnected}).
+  \item \textbf{Part~\ref{part:beyond-zfc} (Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open})} explores the $6$ conditional seed
         spaces constructed under $\ST$ and $\CH$---compact Souslin continua and
         $\CH$ scattered-plane quotients ($3$ seeds generating $15$ combinations
-        in Chapter~14, with $\Diam$ no longer needed), followed by Miller's
+        in Chapter~\ref{ch:suslin-diamond}), followed by Miller's
         biconnected constructions and Filippov's blown-up disk ($3$ seeds
-        generating the remaining $4$ combinations in Chapter~15)---and surveys
+        generating the remaining $4$ combinations in Chapter~\ref{ch:miller-ch-open})---and surveys
         the resulting $19$-row $\ZFC$ frontier through four sharp open
         questions.
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} provide
