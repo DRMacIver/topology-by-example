@@ -496,7 +496,10 @@ def render_topology(c, d, *, expose_interface=False):
 def render_complete_parts(content, data, *, topology=False, minimal_imports=False,
                           module_visibility=False, expose_interface=False):
     """Return structured source before imports are joined to generated declarations."""
-    topo_body = render_topology(content, data, expose_interface=expose_interface) if topology else None
+    topo_body = (
+        (render_topology(content, data, expose_interface=True) if expose_interface else render_topology(content, data))
+        if topology else None
+    )
     body = _render_body(data, topology_body=topo_body, expose_interface=expose_interface)
     if topology:
         hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()

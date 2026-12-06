@@ -335,10 +335,12 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
         },
     }
     if shard_files:
+        from topology_by_example.sparse_studies import partition_witness_shards
         for sf in shard_files:
             expected[prefix + '.' + Path(sf).stem] = set()
+        pattern_to_shard = partition_witness_shards(manifest['witnesses'], len(shard_files))
         for w in manifest['witnesses']:
-            shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % len(shard_files)
+            shard_idx = pattern_to_shard[w['pattern']]
             expected[f"{prefix}.WitnessShard{shard_idx:02d}"].add(
                 f"{prefix}.Witnesses.realises{w['proof_index']}"
             )
