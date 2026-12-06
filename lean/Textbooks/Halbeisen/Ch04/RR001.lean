@@ -39,7 +39,11 @@ def IsRamseyParty (N n m : ℕ) : Prop :=
 -- LOCAL DEF
 /-- Halbeisen, Related Result 1 (the Ramsey number `R(n, m)`). The least number of people `N` for which
 `IsRamseyParty N n m` holds. The set of such `N` is nonempty by the existence claim below, so the value is
-the least such number and not the junk value of `sInf` on an empty set. -/
+the least such number and not the junk value of `sInf` on an empty set. Chapter 12's glossary `ramseyNumber q r p`
+is the diagonal number `R^q_r(p)`, one size `p` for every colour, so it has no counterpart for `n ≠ m` and this
+local definition stays. On the diagonal the two agree for every `n`, degenerate cases included:
+`partyRamseyNumber n n = ramseyNumber 2 2 n`, since both are the least `N` such that every two-colouring of the
+pairs below `N` has an `n`-element set on whose pairs the colouring is constant. -/
 noncomputable def partyRamseyNumber (n m : ℕ) : ℕ :=
   sInf {N : ℕ | IsRamseyParty N n m}
 

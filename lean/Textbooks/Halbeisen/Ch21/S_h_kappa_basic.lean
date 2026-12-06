@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 import Halbeisen.Glossary.Ch21
+import Halbeisen.Glossary.Ch16
 
 /-!
 # Halbeisen 21.S.h_kappa_basic: the sets H_κ and their basic description
@@ -17,6 +18,10 @@ of `κ` is the standing hypothesis of the book's definition of `H_κ`, so each s
 use the regularity of those cardinals, which Mathlib provides, so they carry no hypothesis. The notions
 "hereditarily finite" and "hereditarily countable" are not in the glossary; they are rendered below by the
 cardinality of the transitive closure, which is the form the item uses for hereditary cardinality.
+
+The class `H_κ` also has a second definition, Chapter 16's glossary `hereditarilyLT κ` (the sets whose
+transitive closure has cardinality below `κ`). The last theorem of the file, `mem_hKappa_iff_mem_hereditarilyLT`,
+shows that the two agree for every infinite regular cardinal `κ`.
 
 No part of the item is deferred.
 
@@ -118,5 +123,12 @@ theorem mem_hKappa_aleph_one_iff_isHereditarilyCountable (x : ZFSet.{u}) :
     x ∈ hKappa (Cardinal.aleph 1) ↔ IsHereditarilyCountable x := by
   rw [mem_hKappa_iff_card_transitiveClosure_lt _ Cardinal.isRegular_aleph_one x]
   exact Cardinal.lt_aleph_one_iff
+
+/-- Halbeisen 21.S.h_kappa_basic (bridge between the two definitions of `H_κ`). For an infinite regular
+cardinal `κ`, Chapter 21's `hKappa κ` and Chapter 16's `hereditarilyLT κ` have the same members: both are
+the sets whose transitive closure has cardinality below `κ`. -/
+theorem mem_hKappa_iff_mem_hereditarilyLT (κ : Cardinal.{u}) (hκ : κ.IsRegular) (x : ZFSet.{u}) :
+    x ∈ hKappa κ ↔ x ∈ hereditarilyLT κ :=
+  (mem_hKappa_iff_card_transitiveClosure_lt κ hκ x).trans mem_hereditarilyLT.symm
 
 end Halbeisen

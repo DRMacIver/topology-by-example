@@ -32,7 +32,11 @@ open scoped Cardinal
 -- LOCAL DEF
 /-- Halbeisen, Related Result 66 (local notion). The cofinality of the meagre ideal `𝓜 ⊆ P(ℝ)`: the
 least cardinality of a family of meagre subsets of `ℝ` such that every meagre subset of `ℝ` lies in some
-member of the family. The book defines this notion in Related Result 161; it is used only here. -/
+member of the family. The book defines this notion in Related Result 161, for ideals on the reals, so the
+reading on `ℝ` (with Mathlib's `IsMeagre`) is the book's. No glossary defines `cof(𝓜)`, so it stays local.
+Chapter 22's glossary takes the meagre ideal on the Baire space `ℕ → ℕ` instead (`meagreSets`); the cofinality
+of that ideal is the same cardinal, by the standard correspondence between the meagre ideals of the two spaces,
+but the two definitions are different statements in Lean. -/
 noncomputable def meagreCofinality : Cardinal.{0} :=
   sInf {κ | ∃ C : Set (Set ℝ), (∀ c ∈ C, IsMeagre c) ∧
     (∀ m : Set ℝ, IsMeagre m → ∃ c ∈ C, m ⊆ c) ∧ #C = κ}

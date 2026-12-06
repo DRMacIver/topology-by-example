@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 import Halbeisen.Glossary.Ch15
+import Halbeisen.Glossary.Ch21
 
 /-!
 # Halbeisen, Related Result 114: Separative forcing notions
 
 This file states the claim of Related Result 114 that the modified order `≤*` on a forcing notion `P`
-yields a forcing notion `P*` that is separative. Separativity is defined locally, since the Chapter 15 glossary
-does not contain it. The poset `P*` is a type synonym for `P` with the order `p ≤* q`, which holds when every
+yields a forcing notion `P*` that is separative. Separativity is Chapter 21's glossary notion `IsSeparative`
+(imported), stated for the forcing order of Chapter 14 on (`p ≤ q` when `q` is the stronger condition), which is
+also the order used here. The poset `P*` is a type synonym for `P` with the order `p ≤* q`, which holds when every
 `r` above `q` is compatible with `p`. The statement that `P*` is equivalent to `P` is a statement about
 generic extensions and is not stated here (deferred). The claim is an unproved proposition, and no proof is
 given.
@@ -22,12 +24,6 @@ reviews it and is responsible for it.
 namespace Halbeisen
 
 universe u
-
--- LOCAL DEF
-/-- Halbeisen, Related Result 114 (local definition). A preorder is separative when, for all elements `p`
-and `q` with `p` not below `q`, some element `r` is incompatible with `p` and lies above `q`. -/
-def IsSeparativeOrder (P : Type u) [Preorder P] : Prop :=
-  ∀ p q : P, ¬ p ≤ q → ∃ r : P, Incompatible (· ≤ ·) r p ∧ q ≤ r
 
 -- LOCAL DEF
 /-- Halbeisen, Related Result 114 (local definition). The order `p ≤* q` on a preorder `P`: every element
@@ -68,6 +64,6 @@ a forcing notion, and it is separative. The claim that `P*` is equivalent to `P`
 module docstring. -/
 def RelatedResult.star_poset_separative : Prop :=
   ∀ (P : Type u) [Preorder P], IsForcingNotion P →
-    IsForcingNotion (StarPoset P) ∧ IsSeparativeOrder (StarPoset P)
+    IsForcingNotion (StarPoset P) ∧ IsSeparative (StarPoset P)
 
 end Halbeisen

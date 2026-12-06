@@ -39,7 +39,9 @@ def IsPartitionInto {X : Type u} (P : Set (Set X)) (Good : Set X → Prop) : Pro
   (∀ A ∈ P, Good A ∧ A.Nonempty) ∧ (∀ A ∈ P, ∀ B ∈ P, A ≠ B → Disjoint A B) ∧ ⋃₀ P = univ
 
 -- LOCAL DEF
-/-- A set that is a countable union of closed sets. -/
+/-- A set that is a countable union of closed sets, in an arbitrary topological space. On the Baire space
+`ℕ → ℕ` this is the same notion as Chapter 22's glossary `IsFSigma` (also countable unions of closed sets);
+that one is defined only on `ℕ → ℕ`, so the general form stays local here. -/
 def IsFSigmaSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
   ∃ F : ℕ → Set X, (∀ n, IsClosed (F n)) ∧ A = ⋃ n, F n
 

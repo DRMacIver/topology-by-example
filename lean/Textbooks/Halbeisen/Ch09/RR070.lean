@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 import Halbeisen.Glossary.Ch09
+import Halbeisen.Glossary.Ch22
 
 /-!
 # Halbeisen, Related Result 70: eventually different families and their relatives
@@ -12,8 +13,11 @@ This file records the claims of the Related Result about eventually different fa
 families of permutations and cofinitary groups, and the three cardinal characteristics that are the least sizes
 of their maximal members. The chapter glossary has none of these notions, so they are defined here in local
 definitions. The meagre ideal is taken on the Baire space `ℕ → ℕ`, with the product topology on the discrete
-`ℕ`, which is the space of the book's own meagre ideal in its later chapter; the uniformity number of that ideal
-is `nonMeagreNumber`. Three inequalities `non(𝓜) ≤ 𝔞ₑ, 𝔞ₚ, 𝔞_g` are stated, each as a Related Result claim,
+`ℕ`, which is the space of the book's own meagre ideal in Chapter 22: a meagre set is Chapter 22's glossary
+notion `IsBaireMeagre` (imported). The uniformity number of that ideal is the local `nonMeagreNumber`, since no
+glossary defines it. The book's general definition of the uniformity number (Related Result 161) is phrased
+for ideals on the reals; the reading on `ℕ → ℕ` is kept here, and gives the same cardinal by the standard
+correspondence between the meagre ideals of the two spaces. Three inequalities `non(𝓜) ≤ 𝔞ₑ, 𝔞ₚ, 𝔞_g` are stated, each as a Related Result claim,
 together with the observation that a non-identity element of a cofinitary group has only finitely many fixed
 points. The Related Result's claims about random and template models, its open problems and its pointer to the
 literature on cofinitary groups are not stated here.
@@ -69,16 +73,12 @@ def IsMaximalCofinitaryGroup (G : Set (Equiv.Perm ℕ)) : Prop :=
   IsCofinitaryGroup G ∧ ∀ H : Set (Equiv.Perm ℕ), IsCofinitaryGroup H → G ⊆ H → H = G
 
 -- LOCAL DEF
-/-- A subset of the Baire space is meagre if it is contained in the union of countably many nowhere dense sets.
-This is the book's meagre ideal on `ℕ → ℕ`, using Mathlib's nowhere dense sets for the product topology. -/
-def IsMeagreBaire (A : Set (ℕ → ℕ)) : Prop :=
-  ∃ N : ℕ → Set (ℕ → ℕ), (∀ n, IsNowhereDense (N n)) ∧ A ⊆ ⋃ n, N n
-
--- LOCAL DEF
-/-- The uniformity number of the meagre ideal on the Baire space: the least cardinality of a subset that is not
-meagre. This is the reading on `ℕ → ℕ`; the reading on the reals is a different statement in Lean. -/
+/-- The uniformity number `non(𝓜)` of the meagre ideal on the Baire space: the least cardinality of a subset
+that is not meagre (`IsBaireMeagre`, Chapter 22's glossary). This is the reading on `ℕ → ℕ`; the reading on
+the reals is a different statement in Lean, with the same value by a standard fact. No glossary defines
+`non(𝓜)`, so it stays local. -/
 noncomputable def nonMeagreNumber : Cardinal.{0} :=
-  sInf {κ | ∃ X : Set (ℕ → ℕ), ¬ IsMeagreBaire X ∧ #X = κ}
+  sInf {κ | ∃ X : Set (ℕ → ℕ), ¬ IsBaireMeagre X ∧ #X = κ}
 
 -- LOCAL DEF
 /-- The number `𝔞ₑ`: the least cardinality of a maximal eventually different family of functions. -/
