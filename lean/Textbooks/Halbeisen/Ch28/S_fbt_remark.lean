@@ -15,7 +15,8 @@ coordinates is the whole of `^k 2`; the claim is therefore the restriction claus
 node of `T|_n`. The book's standing hypothesis that `T` is a perfect tree is restored as the
 hypothesis `IsPerfectProductTree T`, and the clause `k ≤ n` of the book's restriction `Θ|_k`, written
 here as `k ≤ η.1 + 1` (the book's `n` for the node `η`), is stated explicitly. The remark has no proof
-in the book and is stated here with a proof stage to follow.
+in the book; the proof here reads the restriction clause off the definition of `fbt_k` and the bridge
+lemma `mem_fbt_iff`, and it does not use the perfectness hypothesis.
 
 Formalized: item 28.S.fbt_remark (an unnumbered remark, proof omitted in the book).
 Not formalized: none.
@@ -33,6 +34,9 @@ first `k` coordinates is the full binary tree `^k 2`. -/
 theorem fbt_full_binary_tree_of_mem (k : ℕ) (T : Set ProductTreeNode) (hT : IsPerfectProductTree T)
     (n : ℕ) (hn : n ∈ fbt k T) :
     ∀ η ∈ treeAtLevel T n, k ≤ η.1 + 1 ∧ binRestrict k (thetaSet T η) = fullBinaryTree k := by
-  sorry
+  have _hperfect := hT
+  intro η hη
+  have hk : IsKTree k (thetaSet T η) := (mem_fbt_iff k T n).1 hn η hη
+  exact ⟨hk.le, hk.2⟩
 
 end Halbeisen

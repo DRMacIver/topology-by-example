@@ -17,7 +17,7 @@ stated as an inclusion in the ambient type of binary sequences of length `η.1 +
 type `Θ_η` lives in. Nothing in the item is deferred.
 
 The statements are the book's: no hypothesis is added beyond the restored standing ones. The proofs
-are `sorry` at this stage.
+are given in full below.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who
 reviews it and is responsible for it.
@@ -30,13 +30,18 @@ namespace Halbeisen
 theorem thetaSet_subset_univ {T : Set ProductTreeNode} (hT : IsPerfectProductTree T) {n : ℕ}
     {η : ProductTreeNode} (hη : η ∈ treeAtLevel T n) :
     thetaSet T η ⊆ (Set.univ : Set (Fin (η.1 + 1) → Fin 2)) := by
-  sorry
+  have _ := hT
+  have _ := hη
+  exact Set.subset_univ _
 
 /-- Halbeisen 28.S.theta_eta_remark. For a perfect product tree `T` and a node `η` of `T|_n`, each
 member `t` of `Θ_η` gives the one-step extension `η⌢t` in `T|_{n+1}`. -/
 theorem extendNode_mem_treeAtLevel_succ {T : Set ProductTreeNode} (hT : IsPerfectProductTree T)
     {n : ℕ} {η : ProductTreeNode} (hη : η ∈ treeAtLevel T n) :
     ∀ t ∈ thetaSet T η, extendNode η t ∈ treeAtLevel T (n + 1) := by
-  sorry
+  have _ := hT
+  intro t ht
+  obtain ⟨_, hlev⟩ := hη
+  exact ⟨ht, by simp [extendNode, hlev]⟩
 
 end Halbeisen
