@@ -1,0 +1,392 @@
+\chapter{The Twenty-Eight Properties and the Ambient Landscape}
+\label{ch:properties}
+
+Every classification in this monograph takes place inside the category of
+compact Hausdorff spaces. Before specifying the twenty-eight properties that
+subdivide this class, we record the elementary consequences of the standing
+ambient hypotheses $\mathrm{Cmp} \land \Ttwo$ that silently govern every
+theorem and construction in subsequent chapters. Throughout, our definitions
+follow standard conventions in general topology~\cite{engelking,willard,
+steen-seebach-2e,encyclopedia-general-topology}, matching our Lean~4
+formalisation against Mathlib word for word.
+
+\section{Ambient Consequences of Compactness and Hausdorffness}
+\label{sec:ambient-ch}
+
+In unrestricted general topology, regularity, complete regularity, normality,
+paracompactness, Lindel\"ofness, $\sigma$-compactness, countable compactness,
+and local compactness are all distinct, delicately separated notions. Under
+$\mathrm{Cmp} \land \Ttwo$, this entire lower scaffolding becomes automatic.
+
+\begin{proposition}[Ambient consequences of $\mathrm{Cmp} \land \Ttwo$]
+\label{prop:ambient-ch}
+Let $X$ be a compact Hausdorff space. Writing $\Tthree$, $\Tthreehalf$,
+$\Tfour$, $\Tfive$, and $\Tsix$ for the non-$T_1$-assuming versions of
+regularity, complete regularity, normality, complete normality, and perfect
+normality (which coincide with $T_3$--$T_6$ under ambient $\Ttwo$), we have:
+\begin{enumerate}
+  \item $X$ is regular ($\Tthree$), completely regular (Tychonoff,
+    $\Tthreehalf$), normal ($\Tfour$), paracompact, Lindel\"of,
+    $\sigma$-compact, countably compact, locally compact, and a Baire space.
+  \item Every closed subset of $X$ is compact, and every compact subset of $X$
+    is closed. In particular, every continuous map $f : X \to Y$ into a
+    Hausdorff space $Y$ is closed, and every continuous bijection onto a
+    Hausdorff space is a homeomorphism.
+  \item $X$ is metrizable if and only if $X$ is second countable.
+  \item $X$ is zero-dimensional if and only if $X$ is totally disconnected.
+  \item Every open subset $U \subseteq X$ is locally compact and Hausdorff.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items~(1) and~(2) are standard foundations of point-set
+topology~\cite{engelking,willard}: compactness plus $\Ttwo$ separates points
+from closed sets (giving regularity) and closed sets from closed sets (giving
+normality, and hence complete regularity via Urysohn's lemma); compactness
+trivially implies paracompactness, Lindel\"ofness, $\sigma$-compactness,
+countable compactness, and local compactness, while local compactness and
+regularity yield the Baire category property. For~(3), compact metrizable
+spaces are separable and therefore second countable, while conversely a second
+countable compact Hausdorff space is regular and hence metrizable by the
+Urysohn metrization theorem. For~(4), every zero-dimensional Hausdorff space
+is totally separated and hence totally disconnected; conversely, in a compact
+Hausdorff space the connected component of a point equals its quasicomponent
+(the intersection of all clopen sets containing it), so total
+disconnectedness forces the clopen neighbourhoods of each point to form a
+neighbourhood base~\cite[Theorem~6.2.9]{engelking}. Item~(5) holds because
+regularity gives every point $x \in U$ an open neighbourhood $V$ with
+$x \in V \subseteq \cl{V} \subseteq U$, and $\cl{V}$ is compact.
+\end{proof}
+
+\Cref{prop:ambient-ch} explains both the economy and the depth of the compact
+Hausdorff setting. Because basic separation and covering axioms hold
+universally, the genuinely interesting distinctions begin one level higher:
+cardinal bounds on size and weight, modes of convergence from first
+countability down to the presence of $\beta\N$, \emph{hereditary} versions of
+normality, paracompactness, and separability, and structural classes of
+compacta defined via order, products, Banach spaces, or rings of continuous
+functions.
+
+\section{Definitions of the Twenty-Eight Properties}
+\label{sec:definitions-28}
+
+We organise the twenty-eight study properties into five thematic groups.
+Throughout, $\cont = 2^{\aleph_0}$ denotes the cardinality of the continuum,
+$\cl{A}$ the closure of $A \subseteq X$, and $\Int(A)$ its interior. As is
+standard in Mathlib and in modern formalisations, finite sets include the
+empty set, countable sets include finite sets (so there is an injection into
+$\N$), and the empty space satisfies every universal property vacuously (it is
+finite, countable, separable, sequentially compact, connected, scattered,
+zero-dimensional, dyadic, Eberlein compact, and Corson compact, and has no
+nontrivial convergent sequence).
+
+\subsection{Group 1: Size and Cardinal Bounds}
+
+\begin{definition}[Size and cardinal-bound properties]
+\label{def:size-cardinal}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \emph{finite} ($\mathrm{Fin}$) if its underlying set is finite;
+  \item \emph{countable} ($\mathrm{Cnt}$) if there is an injection
+    $X \hookrightarrow \N$;
+  \item of \emph{cardinality at most continuum} ($\card{X} \le \cont$) if
+    $\card{X} \le 2^{\aleph_0}$;
+  \item of \emph{weight at most continuum} ($w \le \cont$) if the topology of
+    $X$ admits a basis $\mathcal{B}$ with $\card{\mathcal{B}} \le \cont$;
+  \item \emph{metrizable} ($\mathrm{Met}$) if there exists a metric $d$ on
+    $X$ whose open balls generate the topology of $X$;
+  \item \emph{separable} ($\mathrm{Sep}$) if $X$ contains a countable dense
+    subset;
+  \item satisfies the \emph{countable chain condition} ($\mathrm{ccc}$) if
+    every family of pairwise disjoint nonempty open subsets of $X$ is
+    countable.
+\end{enumerate}
+\end{definition}
+
+For compact Hausdorff spaces, cardinality controls weight: every compact
+Hausdorff space $X$ satisfies $w(X) \le \card{X}$ (indeed, $w(X) \le
+\mathrm{nw}(X) \le \card{X}$ because the continuous diagonal map separates
+points by compact subsets; in particular $\card{X} \le \cont \Rightarrow
+w \le \cont$). Likewise, every separable compact Hausdorff space satisfies
+$w(X) \le 2^{\aleph_0} = \cont$ because regular open sets are uniquely
+determined by their intersection with a countable dense subset, so
+$\mathrm{Sep} \Rightarrow w \le \cont$ holds under $\mathrm{Cmp} \land \Ttwo$
+(and in fact for every regular space).
+
+\subsection{Group 2: Convergence and Efimov-Type Properties}
+
+\begin{definition}[Convergence and Efimov-type properties]
+\label{def:convergence}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \emph{first countable} ($\mathrm{C}_1$) if every point $x \in X$ has a
+    countable neighbourhood base;
+  \item \emph{Fr\'echet--Urysohn} ($\mathrm{FU}$) if for every subset
+    $A \subseteq X$ and every $x \in \cl{A}$ there exists a sequence
+    $(a_n)_{n \in \N}$ in $A$ converging to $x$;
+  \item \emph{sequential} ($\mathrm{Seq}$) if every sequentially closed subset
+    of $X$ is closed, where $A \subseteq X$ is \emph{sequentially closed} if
+    every limit of a convergent sequence in $A$ belongs to $A$;
+  \item of \emph{countable tightness} ($t \le \omega$) if for every subset
+    $A \subseteq X$ and every $x \in \cl{A}$ there exists a countable subset
+    $C \subseteq A$ with $x \in \cl{C}$;
+  \item \emph{radial} ($\mathrm{Rad}$) if for every subset $A \subseteq X$ and
+    every $x \in \cl{A}$ there exists an ordinal (equivalently, a well-ordered
+    index set) $\kappa$ and a transfinite sequence $(x_\alpha)_{\alpha < \kappa}$
+    of points in $A$ converging to $x$, meaning that every neighbourhood of
+    $x$ contains a tail $\{x_\alpha : \beta \le \alpha < \kappa\}$ for some
+    $\beta < \kappa$;
+  \item \emph{sequentially compact} ($\mathrm{SeqC}$) if every sequence in $X$
+    admits a convergent subsequence;
+  \item \emph{has a nontrivial convergent sequence} ($\mathrm{Conv}$) if there
+    exists an injective sequence $(x_n)_{n \in \N}$ in $X$ converging to some
+    point $x \in X$;
+  \item \emph{contains a copy of $\beta\N$} ($\beta\N$) if there exists a
+    topological embedding of the Stone--\v{C}ech compactification $\beta\N$ of
+    the discrete natural numbers into $X$.
+\end{enumerate}
+\end{definition}
+
+The last two properties frame \emph{Efimov's problem}~\cite{van-mill-reed-1990-open-problems,
+pearl-2007-open-problems-ii,hart-van-mill-2025}: does every infinite compact
+Hausdorff space either contain a nontrivial convergent sequence or contain a
+copy of $\beta\N$? An infinite compact Hausdorff counterexample---failing both
+$\mathrm{Conv}$ and $\beta\N$---is called an \emph{Efimov space}. Its
+existence in $\ZFC$ remains one of the flagship open problems of general
+topology, while consistent examples exist under $\CH$, $\Diam$, and various
+cardinal-characteristic assumptions.
+
+\subsection{Group 3: Hereditary Separation and Separability}
+
+\begin{definition}[Hereditary separation and separability properties]
+\label{def:hereditary}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \emph{perfectly normal} ($\Tsix$) if $X$ is normal and every closed
+    subset of $X$ is a $G_\delta$ set (a countable intersection of open sets);
+  \item \emph{hereditarily paracompact} ($\mathrm{hPar}$) if every subspace of
+    $X$ is paracompact;
+  \item \emph{completely normal} ($\Tfive$, equivalently \emph{hereditarily
+    normal}) if whenever $A, B \subseteq X$ are separated sets
+    ($\cl{A} \cap B = \emptyset$ and $A \cap \cl{B} = \emptyset$), there exist
+    disjoint open sets $U \supseteq A$ and $V \supseteq B$;
+  \item \emph{hereditarily separable} ($\mathrm{hSep}$) if every subspace of
+    $X$ is separable.
+\end{enumerate}
+\end{definition}
+
+Under $\mathrm{Cmp} \land \Ttwo$, perfect normality ($\Tsix$) forces every
+open subset to be $\sigma$-compact (since closed sets are $G_\delta$, open
+sets are $F_\sigma$ and hence countable unions of compact sets), so
+$\Tsix$ implies hereditary Lindel\"ofness, which together with regularity
+implies hereditary paracompactness ($\mathrm{hPar}$). Moreover, since
+singletons are closed $G_\delta$ sets in a compact Hausdorff $\Tsix$ space,
+every point has a countable neighbourhood base ($\Tsix \Rightarrow \mathrm{C}_1$).
+Thus hereditary separation interlocks tightly with convergence.
+
+\subsection{Group 4: Structural Classes of Compacta}
+
+\begin{definition}[Structural classes of compacta]
+\label{def:structural}
+A topological space $X$ is:
+\begin{enumerate}
+  \item \emph{scattered} ($\mathrm{Sc}$) if every nonempty subset $A \subseteq
+    X$ contains a point that is isolated in $A$ (with the subspace topology);
+  \item \emph{zero-dimensional} ($\mathrm{ZD}$) if the clopen (simultaneously
+    closed and open) subsets of $X$ form a basis for the topology of $X$;
+  \item \emph{extremally disconnected} ($\mathrm{ED}$) if the closure of every
+    open subset of $X$ is open;
+  \item an \emph{$F$-space} ($F$) if any two disjoint cozero sets of $X$ have
+    disjoint closures, where a \emph{cozero set} is a set of the form
+    $\{x \in X : f(x) \ne 0\}$ for a continuous function $f : X \to \R$;
+  \item \emph{linearly orderable} ($\mathrm{LO}$, a \emph{LOTS}) if there
+    exists a linear order $<$ on $X$ whose open rays $\{x : x < a\}$ and
+    $\{x : x > a\}$ form a subbasis for the topology of $X$;
+  \item \emph{dyadic} ($\mathrm{Dy}$) if $X$ is compact Hausdorff and either
+    empty or a continuous image of a Cantor cube $\{0, 1\}^I$ (with the
+    product topology) for some index set $I$;
+  \item \emph{Eberlein compact} ($\mathrm{Eb}$) if $X$ is compact Hausdorff and
+    embeds topologically into the pointwise-topology subspace
+    \[
+      c_0(\Gamma)
+      = \bigl\{f \in \R^\Gamma :
+        \forall \varepsilon > 0,\;
+        \{\gamma \in \Gamma : \card{f(\gamma)} \ge \varepsilon\}
+        \text{ is finite}\bigr\}
+      \subseteq \R^\Gamma
+    \]
+    for some set $\Gamma$;
+  \item \emph{Corson compact} ($\mathrm{Cor}$) if $X$ is compact Hausdorff and
+    embeds topologically into the $\Sigma$-product
+    \[
+      \Sigma(\R^\Gamma)
+      = \bigl\{f \in \R^\Gamma :
+        \{\gamma \in \Gamma : f(\gamma) \ne 0\}
+        \text{ is countable}\bigr\}
+      \subseteq \R^\Gamma
+    \]
+    with the subspace topology inherited from the product $\R^\Gamma$, for some
+    set $\Gamma$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Equivalent characterisations of $F$-spaces and Eberlein compacta]
+\label{rem:equiv-char}
+In the literature~\cite{gillman-jerison,encyclopedia-general-topology}, an
+$F$-space is frequently defined algebraically by requiring every finitely
+generated ideal of $C(X)$ to be principal, or topologically by requiring every
+cozero set to be $C^*$-embedded in $X$, or requiring disjoint cozero sets to
+be completely separated. For normal---and in particular compact
+Hausdorff---spaces, disjoint closures of disjoint cozero sets are immediately
+completely separated by Urysohn's lemma, so all these definitions coincide.
+Similarly, by the celebrated Amir--Lindenstrauss theorem~\cite{encyclopedia-general-topology},
+a compact Hausdorff space is Eberlein compact in the coordinate sense of
+\cref{def:structural}(7) if and only if it is homeomorphic to a weakly compact
+subset of a Banach space. Our formalisation uses the intrinsic $c_0(\Gamma)$
+embedding definition directly, which avoids importing Banach-space weak
+topologies into the core definition while remaining completely equivalent.
+\end{remark}
+
+\subsection{Group 5: Connectedness}
+
+\begin{definition}[Connectedness]
+\label{def:connected}
+A topological space $X$ is \emph{connected} ($\mathrm{C}$) if it cannot be
+partitioned into two disjoint nonempty open subsets.
+\end{definition}
+
+In a compact Hausdorff space, connectedness interacts strongly with both
+zero-dimensionality and scatteredness: every compact Hausdorff space that is
+both zero-dimensional and connected has at most one point (so it is finite),
+and since every compact Hausdorff scattered space is zero-dimensional (as
+scattered paracompact Hausdorff spaces are zero-dimensional; see
+\cref{prop:ambient-ch}), the same collapse applies to connected scattered
+compacta.
+
+\section{Principal Implications Under \texorpdfstring{$\mathrm{Cmp} \land \Ttwo$}{Compact Hausdorff}}
+\label{sec:hasse}
+
+\input{generated/hasse_diagram}
+
+\Cref{fig:ch-hasse} displays the backbone of single-property implications among
+the convergence, hereditary separation, and structural classes under the
+ambient compact Hausdorff hypothesis. Reading the diagram from top to bottom
+and left to right reveals four intersecting hierarchies:
+\begin{enumerate}
+  \item \textbf{The cardinality--convergence spine (top row).} Every finite
+    compact Hausdorff space is countable, every countable compact Hausdorff
+    space is second countable (hence metrizable, by \cref{prop:ambient-ch}(3)
+    and the fact that countable compact Hausdorff spaces are scattered and
+    first countable), and metrizability initiates the classical convergence
+    chain
+    \[
+      \mathrm{Fin} \Longrightarrow \mathrm{Cnt} \Longrightarrow \mathrm{Met}
+      \Longrightarrow \mathrm{C}_1 \Longrightarrow \mathrm{FU}
+      \Longrightarrow \mathrm{Seq} \Longrightarrow t \le \omega.
+    \]
+    The first five arrows are strict in $\ZFC$ inside compact Hausdorff spaces:
+    the convergent sequence $\omega + 1$ separates $\mathrm{Cnt}$ from
+    $\mathrm{Fin}$; the unit interval $\I$ separates $\mathrm{Met}$ from
+    $\mathrm{Cnt}$; the double arrow (split interval) separates $\mathrm{C}_1$
+    from $\mathrm{Met}$; the one-point compactification of an uncountable
+    discrete set separates $\mathrm{FU}$ from $\mathrm{C}_1$; and Franklin's
+    compactum (the one-point compactification of Mr\'owka--Isbell's
+    $\Psi$-space, \cref{ch:atlas}) separates $\mathrm{Seq}$ from $\mathrm{FU}$.
+    By contrast, the sixth arrow ($\mathrm{Seq} \Rightarrow t \le \omega$) is
+    the classical \emph{Moore--Mr\'owka problem}, which is independent of
+    $\ZFC$: it becomes an equivalence under $\mathsf{PFA}$ (Balogh~1989) and is
+    separated conditionally under $\Diam$ by Ostaszewski's compactification
+    $O^*$ (\cref{ch:frontier}).
+  \item \textbf{Radiality, sequential compactness, and the avoidance of
+    $\beta\N$ (upper middle).} Every Fr\'echet--Urysohn space is radial, and in
+    compact Hausdorff spaces both $\mathrm{Rad}$ and $\mathrm{Seq}$ imply
+    $\mathrm{SeqC}$ (sequentially compact). Neither $\mathrm{Rad}$ nor
+    $\mathrm{Seq}$ implies the other: $\omega_1 + 1$ is radial (indeed linearly
+    orderable) but not countably tight, whereas Franklin's compactum is
+    sequential but not radial (since $\mathrm{Rad} \land (t \le \omega)
+    \Rightarrow \mathrm{FU}$). Since $\beta\N$ is not sequentially compact,
+    $\mathrm{SeqC}$ excludes $\beta\N$; so too do $t \le \omega$, $\Tfive$,
+    and $\card{X} \le \cont$ (for $\card{\beta\N} = 2^\cont > \cont$).
+  \item \textbf{Hereditary separation and its convergence bridges (lower left).}
+    Metrizability implies $\Tsix \Rightarrow \mathrm{hPar} \Rightarrow \Tfive$.
+    Crucially, under $\mathrm{Cmp} \land \Ttwo$, these covering and separation
+    axioms feed directly back into the convergence spine: $\Tsix \Rightarrow
+    \mathrm{C}_1$, and every hereditarily paracompact compact Hausdorff space
+    is Fr\'echet--Urysohn ($\mathrm{hPar} \Rightarrow \mathrm{FU}$,
+    \cref{thm:hpar-fu}).
+  \item \textbf{Banach-space and ordered compacta (bottom row).} Metrizable
+    compacta are Eberlein compact, Eberlein compacta are Corson compact, and
+    every Corson compactum is Fr\'echet--Urysohn ($\mathrm{Met} \Rightarrow
+    \mathrm{Eb} \Rightarrow \mathrm{Cor} \Rightarrow \mathrm{FU}$). Alongside
+    them, every linearly ordered compactum is both radial and completely normal
+    ($\mathrm{LO} \Rightarrow \mathrm{Rad}, \Tfive$).
+\end{enumerate}
+
+Omitted from \cref{fig:ch-hasse} for visual clarity are the cardinality chain
+$\mathrm{Cnt} \Rightarrow \card{X} \le \cont \Rightarrow w \le \cont$ and
+$\mathrm{Met} \Rightarrow \mathrm{hSep} \Rightarrow \mathrm{Sep} \Rightarrow
+\mathrm{ccc}$ (with $\mathrm{hSep} \Rightarrow t \le \omega$ and
+$\mathrm{Sep} \Rightarrow w \le \cont$), the dyadic arrow
+$\mathrm{Met} \Rightarrow \mathrm{Dy} \Rightarrow \mathrm{ccc}$, the scattered
+chain $\mathrm{Cnt} \Rightarrow \mathrm{Sc} \Rightarrow \mathrm{ZD}, \mathrm{SeqC}$,
+and the $F$-space chain $\mathrm{ED} \Rightarrow F$ (with $\mathrm{ED}
+\Rightarrow \mathrm{ZD}$ under $\mathrm{Cmp} \land \Ttwo$, and every infinite
+compact Hausdorff $F$-space containing $\beta\N$ while admitting no nontrivial
+convergent sequence). \Cref{app:theorems} lists all $76$ direct
+unconditional Lean-verified implication theorems stated inside these
+twenty-eight properties and the ambient hypotheses.
+
+\section{Classification Dashboard and Per-Property Balance}
+\label{sec:dashboard}
+
+\input{generated/summary_tables}
+
+\Cref{tab:ch-status,tab:ch-property-coverage} summarise the exact state of the
+Lean-verified classification. From the $2^{28} = 268{,}435{,}456$ formal truth
+assignments, the initial $1{,}687$-candidate baseline is cut by $59.9\%$ down
+to precisely $677$ candidates once the deeper $\ZFC$ theorems proved in
+\cref{ch:theorems} are incorporated. Of these, $143$ ($21.1\%$)
+are witnessed unconditionally in $\ZFC$, $53$ ($7.8\%$) are witnessed
+conditionally under $\ST$ ($10$), $\mathfrak{b}=\aleph_1$ ($12$), or $\Diam$
+($31$), and $481$ ($71.0\%$) remain unresolved.
+
+Inspecting \cref{tab:ch-property-coverage} row by row reveals sharp structural
+contrasts across the five property groups:
+\begin{itemize}
+  \item \textbf{Small and metrizable compacta.} Both finite profiles (empty/singleton
+    connected vs.\ finite disconnected of size $\ge 2$) and all three countable
+    profiles (adding the infinite countable compactum $\omega + 1$, since every
+    infinite countable compact Hausdorff space has the same 28-property profile
+    by the Mazurkiewicz--Sierpi\'nski theorem, \cref{thm:mazurkiewicz-sierpinski})
+    are completely resolved in $\ZFC$. Of the $9$ metrizable candidates, $8$ are
+    realised in $\ZFC$; the sole unresolved metrizable candidate combines
+    $\mathrm{Met} \land \mathrm{ZD} \land \neg\mathrm{Sc} \land \neg\mathrm{LO}$,
+    which is in fact impossible in $\ZFC$ because every zero-dimensional
+    compact metrizable space embeds into the Cantor set and inherits a linear
+    order topology (an implication not yet formalised in our Lean library).
+  \item \textbf{Tight structural classes.} Several structural classes are already
+    heavily constrained and well populated: $\mathrm{hPar}$ has $37$ $\ZFC$ and
+    $4$ conditional witnesses out of $61$ candidates ($67.2\%$ resolved);
+    $\mathrm{Eb}$ has $29$ of $42$ ($69.0\%$); $\mathrm{LO}$ has $17$ $\ZFC$
+    and $2$ conditional of $26$ ($73.1\%$); $\beta\N$ has $31$ $\ZFC$ and $2$
+    conditional of $56$ ($58.9\%$); $\mathrm{Dy}$ has $13$ of $27$ ($48.1\%$);
+    and $\mathrm{ED}$ has $4$ of $7$ ($57.1\%$).
+  \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
+    are far from uniformly distributed. For $\mathrm{hSep}$, $10$ of the $22$
+    resolved profiles require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$
+    or $\Diam$), reflecting the classical $S$-space phenomenon; similarly,
+    $14$ of the $34$ resolved scattered profiles and $45$ of the $122$ resolved
+    countably tight profiles rely on $\ST$, $\mathfrak{b}=\aleph_1$, or
+    $\Diam$. By contrast, $\mathrm{Dy}$, $\mathrm{Eb}$, $\mathrm{Cor}$,
+    $\mathrm{ED}$, and $F$ have zero conditional-only witnesses so far: their
+    resolved profiles are entirely $\ZFC$.
+  \item \textbf{Unresolved bulk.} The largest pools of unresolved candidates
+    sit in non-metrizable, non-structured regions---for example,
+    $w \le \cont$ ($542$ candidates, $131$ resolved), $\mathrm{ccc}$ ($384$
+    candidates, $61$ resolved), $\Tfive$ ($324$ candidates, $80$ resolved),
+    and $\neg\mathrm{SeqC}$ ($266$ candidates, $33$ resolved). As shown in
+    \cref{ch:frontier}, however, every single one of the $1{,}568$ literal
+    combinations of size $\le 2$ ($56$ singletons and $1{,}512$ signed pairs)
+    is already resolved except for $6$ pairs, all of which are governed by
+    independence results or Efimov's problem.
+\end{itemize}

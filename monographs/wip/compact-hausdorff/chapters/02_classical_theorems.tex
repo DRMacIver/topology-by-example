@@ -1,0 +1,1201 @@
+\chapter{Classical \texorpdfstring{$\ZFC$}{ZFC} Implication Architecture}
+\label{ch:theorems}
+
+The reduction of the twenty-eight-property compact Hausdorff universe from
+$2^{28} = 268{,}435{,}456$ truth assignments (and the initial $1{,}687$-candidate
+baseline) down to $677$ candidates rests on a rich body of classical $\ZFC$
+theorems of general topology. This chapter presents the central pillars of
+that implication architecture---all machine-checked in Lean~4 and indexed in
+\cref{app:theorems}---grouped into five thematic sections, with
+self-contained mathematical proofs. Throughout this chapter, unless weaker
+hypotheses are explicitly noted, $X$ denotes a compact Hausdorff space.
+
+\section{Cardinality and Weight Bounds}
+\label{sec:cardinal-bounds}
+
+In general topology, first countability alone places no bound on the
+cardinality of a Hausdorff space (every discrete space is first countable).
+Compactness transforms the situation completely: Arhangel'ski\u{\i}'s 1969
+solution to Alexandroff's half-century-old problem shows that every
+first-countable compact Hausdorff space has cardinality at most $\cont$.
+
+\begin{theorem}[Arhangel'ski\u{\i}'s cardinality theorem~\cite{engelking,juhasz-1980-cardinal}]
+\label{thm:arhangelskii}
+Every first-countable compact Hausdorff space $X$ satisfies
+$\card{X} \le \cont$.
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$ the claim is trivial; otherwise fix $x_0 \in X$. For each
+$x \in X$, choose a countable open neighbourhood base $\mathcal{B}(x)$ at $x$.
+Observe first that for any subset $S \subseteq X$ with $\card{S} \le \cont$,
+its closure satisfies $\card{\cl{S}} \le \cont$: because $X$ is first
+countable, every $y \in \cl{S}$ is the limit of a sequence in $S$, and because
+$X$ is Hausdorff, sequential limits are unique, giving an injection
+$\cl{S} \hookrightarrow S^\N$ and hence
+$\card{\cl{S}} \le \cont^{\aleph_0} = \cont$.
+
+We construct an increasing transfinite chain $\langle F_\alpha : \alpha <
+\omega_1 \rangle$ of closed subsets of $X$, each of cardinality at most
+$\cont$, together with open families $\mathcal{U}_\alpha = \bigcup_{x \in
+F_\alpha} \mathcal{B}(x)$ (so $\card{\mathcal{U}_\alpha} \le \cont \cdot
+\aleph_0 = \cont$). Set $F_0 = \{x_0\}$. At a limit ordinal $\lambda <
+\omega_1$, put $F_\lambda = \cl{\bigcup_{\alpha < \lambda} F_\alpha}$; since
+$\lambda$ is countable, $\card{\bigcup_{\alpha < \lambda} F_\alpha} \le
+\aleph_0 \cdot \cont = \cont$, and hence $\card{F_\lambda} \le \cont$. At a
+successor stage $\alpha + 1$, for each finite subfamily $\mathcal{V} \subseteq
+\mathcal{U}_\alpha$ such that $\bigcup \mathcal{V} \ne X$, choose a witness
+point $p(\mathcal{V}) \in X \setminus \bigcup \mathcal{V}$, and set
+\[
+  F_{\alpha + 1}
+  = \cl{F_\alpha \cup \bigl\{p(\mathcal{V}) :
+    \mathcal{V} \in [\mathcal{U}_\alpha]^{<\omega},\;
+    \bigcup \mathcal{V} \ne X\bigr\}}.
+\]
+Because $\card{[\mathcal{U}_\alpha]^{<\omega}} \le \cont$, we again have
+$\card{F_{\alpha + 1}} \le \cont$.
+
+Let $F = \bigcup_{\alpha < \omega_1} F_\alpha$. Then $\card{F} \le \aleph_1
+\cdot \cont = \cont$. We claim that $F$ is closed in $X$. Indeed, if $y \in
+\cl{F}$, first countability yields a sequence $(y_n)_{n \in \N}$ in $F$
+converging to $y$. Each $y_n$ belongs to some $F_{\alpha_n}$; because
+$\omega_1$ has uncountable cofinality, there is $\alpha < \omega_1$ with
+$\alpha_n \le \alpha$ for all $n$, so $(y_n)$ lies in the closed set
+$F_\alpha$ and therefore $y \in F_\alpha \subseteq F$.
+
+Finally, we claim $F = X$. Suppose for contradiction that there exists
+$z \in X \setminus F$. Since $X$ is Hausdorff, for each $x \in F$ we may pick
+$B_x \in \mathcal{B}(x)$ with $z \notin B_x$. Because $F$ is closed in the
+compact space $X$, $F$ is compact, so finitely many sets $B_{x_1}, \dots,
+B_{x_k}$ cover $F$. Choose $\alpha < \omega_1$ large enough that
+$x_1, \dots, x_k \in F_\alpha$. Then $\mathcal{V} = \{B_{x_1}, \dots,
+B_{x_k}\}$ is a finite subfamily of $\mathcal{U}_\alpha$ whose union misses
+$z$, so $\bigcup \mathcal{V} \ne X$. By construction, $p(\mathcal{V}) \in
+F_{\alpha + 1} \subseteq F \subseteq \bigcup \mathcal{V}$, contradicting
+$p(\mathcal{V}) \notin \bigcup \mathcal{V}$. Hence $X = F$ and
+$\card{X} \le \cont$.
+\end{proof}
+
+Arhangel'ski\u{\i}'s bound cannot be extended directly to countably tight
+compacta without an additional global hypothesis: under $\Diam$, Fedorchuk's
+hereditarily separable compactum has countable tightness and cardinality
+$2^\cont$ (\cref{ch:frontier}). Under the countable chain condition, however,
+\v{S}apirovski\u{\i}'s theorem recovers the weight bound $w(X) \le \cont$
+unconditionally in $\ZFC$, and strengthening countable tightness to
+Fr\'echet--Urysohn recovers the full cardinality bound $\card{X} \le \cont$.
+The key engine is \v{S}apirovski\u{\i}'s local $\pi$-base lemma. Recall that a
+\emph{local $\pi$-base} at $p \in X$ is a family $\mathcal{B}$ of nonempty
+open subsets of $X$ such that every open neighbourhood of $p$ contains some
+$P \in \mathcal{B}$ (not necessarily containing $p$).
+
+\begin{lemma}[\v{S}apirovski\u{\i}'s local $\pi$-base lemma~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
+\label{lem:sapirovskii-pi}
+In every compact Hausdorff space $X$ of countable tightness, every point
+$p \in X$ admits a countable local $\pi$-base.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that some point $p \in X$ has no countable local
+$\pi$-base. We first claim that for every countable family $\mathcal{H}$ of
+nonempty closed $G_\delta$ subsets of $X$, there exists a closed neighbourhood
+$R$ of $p$ containing no member of $\mathcal{H}$. Indeed, each closed
+$G_\delta$ set $H \in \mathcal{H}$ can be written by compactness and
+regularity as $H = \bigcap_{n \in \N} V_{H,n}$ with $V_{H,n}$ open and
+$\cl{V_{H,n+1}} \subseteq V_{H,n}$. By compactness, every open set $U \supseteq
+H$ contains some $V_{H,n}$. Hence if every closed neighbourhood of $p$
+contained some $H \in \mathcal{H}$, then the countable family
+$\{V_{H,n} : H \in \mathcal{H},\, n \in \N\}$ of nonempty open sets would be a
+countable local $\pi$-base at $p$ (given open $U \ni p$, choose a closed
+neighbourhood $R \subseteq U$ of $p$, pick $H \in \mathcal{H}$ with
+$H \subseteq R \subseteq U$, and take $V_{H,n} \subseteq U$), contradicting
+our assumption.
+
+We now construct, by transfinite recursion for $\alpha < \omega_1$, pairs
+$(A_\alpha, B_\alpha)$ of disjoint closed $G_\delta$ subsets of $X$ such that
+$p \in A_\alpha$ and $B_\alpha$ meets every nonempty finite intersection of
+sets from $\{A_\beta, B_\beta : \beta < \alpha\}$. At stage $\alpha$, the
+collection $\mathcal{H}_\alpha$ of all nonempty finite intersections of
+$\{A_\beta, B_\beta : \beta < \alpha\}$ is a countable family of nonempty
+closed $G_\delta$ sets. By the claim above, choose a closed neighbourhood $R$
+of $p$ containing no member of $\mathcal{H}_\alpha$. By Urysohn's lemma on
+the compact Hausdorff space $X$, pick a continuous function $f : X \to \I$
+with $f(p) = 0$ and $f = 1$ on $X \setminus \Int(R)$. Set
+$A_\alpha = f^{-1}(\{0\})$ and $B_\alpha = f^{-1}(\{1\})$; both are disjoint
+closed $G_\delta$ sets, $p \in A_\alpha$, and since $X \setminus R \subseteq
+B_\alpha$, every $H \in \mathcal{H}_\alpha$ meets $X \setminus R$ and
+therefore meets $B_\alpha$.
+
+We verify by finite induction on $\card{F_B}$ that for every $\alpha <
+\omega_1$ and all finite sets $F_A, F_B \subset \omega_1$ with $\beta \le
+\alpha$ for all $\beta \in F_A$ and $\alpha < \gamma$ for all $\gamma \in
+F_B$, the intersection
+\[
+  \Bigl(\bigcap_{\beta \in F_A} A_\beta\Bigr) \cap
+  \Bigl(\bigcap_{\gamma \in F_B} B_\gamma\Bigr)
+\]
+is nonempty. When $F_B = \emptyset$, the point $p$ witnesses nonemptiness.
+Otherwise let $\gamma_m = \max F_B$ and $F_B' = F_B \setminus \{\gamma_m\}$.
+By induction, $H = (\bigcap_{\beta \in F_A} A_\beta) \cap (\bigcap_{\gamma \in
+F_B'} B_\gamma)$ is nonempty; since all indices in $F_A \cup F_B'$ are
+strictly below $\gamma_m$, we have $H \in \mathcal{H}_{\gamma_m}$, so $H \cap
+B_{\gamma_m} \ne \emptyset$ by construction.
+
+By compactness of $X$ and the finite intersection property just verified, for
+each $\alpha < \omega_1$ there exists a point $x_\alpha \in X$ such that
+$x_\alpha \in A_\beta$ for all $\beta \le \alpha$ and $x_\alpha \in B_\gamma$
+for all $\gamma > \alpha$. The decreasing family of nonempty closed tails
+$K_\beta = \cl{\{x_\gamma : \beta \le \gamma < \omega_1\}}$ ($\beta <
+\omega_1$) has nonempty intersection by compactness; pick
+$q \in \bigcap_{\beta < \omega_1} K_\beta$. Then $q \in \cl{\{x_\alpha :
+\alpha < \omega_1\}}$, so countable tightness yields a countable subset
+$C \subseteq \{x_\alpha : \alpha < \omega_1\}$ with $q \in \cl{C}$. Choose
+$\beta < \omega_1$ strictly above all indices $\alpha$ appearing in $C$. Then
+$C \subseteq B_\beta$, so $q \in \cl{C} \subseteq B_\beta$; yet $q \in
+K_\beta \subseteq A_\beta$ because $x_\gamma \in A_\beta$ for all
+$\gamma \ge \beta$ and $A_\beta$ is closed. This contradicts
+$A_\beta \cap B_\beta = \emptyset$.
+\end{proof}
+
+\begin{theorem}[\v{S}apirovski\u{\i}'s weight theorem~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
+\label{thm:sapirovskii}
+Every compact Hausdorff space $X$ with countable tightness and the countable
+chain condition has a dense subset of cardinality at most $\cont$ and satisfies
+$w(X) \le \cont$.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:sapirovskii-pi}, fix for each $p \in X$ a countable local
+$\pi$-base $\mathcal{B}_p$ of nonempty open sets. Observe first that in any
+$\mathrm{ccc}$ space, every family $\mathcal{U}$ of open sets admits a
+countable subfamily $\mathcal{C} \subseteq \mathcal{U}$ with $\bigcup
+\mathcal{U} \subseteq \cl{\bigcup \mathcal{C}}$: by Zorn's lemma, choose a
+maximal pairwise disjoint family $\mathcal{M}$ of nonempty open sets each
+contained in some member of $\mathcal{U}$; by $\mathrm{ccc}$, $\mathcal{M}$ is
+countable, and choosing one $U_V \in \mathcal{U}$ containing each $V \in
+\mathcal{M}$ yields $\mathcal{C} = \{U_V : V \in \mathcal{M}\}$ with
+$\bigcup \mathcal{U} \subseteq \cl{\bigcup \mathcal{M}} \subseteq
+\cl{\bigcup \mathcal{C}}$.
+
+\emph{Step 1: Density at most $\cont$.} Define sets $A_\alpha \subseteq X$ for
+$\alpha < \omega_1$ by transfinite recursion: letting $S_\alpha =
+\bigcup_{\beta < \alpha} A_\beta$ and $\mathcal{V}_\alpha = \bigcup_{p \in
+S_\alpha} \mathcal{B}_p$, form $A_\alpha$ by adjoining to $S_\alpha$ one point
+from $X \setminus \cl{\bigcup \mathcal{C}}$ for each countable subfamily
+$\mathcal{C} \subseteq \mathcal{V}_\alpha$ whose union is not dense in $X$.
+Inductively, $\card{S_\alpha} \le \cont$, $\card{\mathcal{V}_\alpha} \le
+\cont$, and there are at most $\cont^{\aleph_0} = \cont$ countable subfamilies
+$\mathcal{C} \subseteq \mathcal{V}_\alpha$, so $\card{A_\alpha} \le \cont$.
+Set $D = \bigcup_{\alpha < \omega_1} A_\alpha$; then $\card{D} \le \aleph_1
+\cdot \cont = \cont$.
+
+We claim $D$ is dense in $X$. Suppose not, and pick $y \in X \setminus \cl{D}$.
+By regularity, choose an open neighbourhood $R$ of $y$ with $\cl{R} \cap
+\cl{D} = \emptyset$. Consider the open family
+$\mathcal{U} = \{P \in \bigcup_{p \in D} \mathcal{B}_p : P \cap R =
+\emptyset\}$. By the $\mathrm{ccc}$ observation above, there is a countable
+subfamily $\mathcal{C} \subseteq \mathcal{U}$ with $\bigcup \mathcal{U}
+\subseteq \cl{\bigcup \mathcal{C}}$. Each $P \in \mathcal{C}$ belongs to
+$\mathcal{B}_p$ for some $p \in A_{\beta_P}$; by uncountable cofinality of
+$\omega_1$, pick $\alpha < \omega_1$ strictly above every $\beta_P$, so
+$\mathcal{C} \subseteq \mathcal{V}_\alpha$. Because every $P \in \mathcal{C}$
+misses the nonempty open set $R$, we have $\cl{\bigcup \mathcal{C}} \ne X$, so
+at stage $\alpha$ the recursion placed some point $w \in A_\alpha \subseteq D$
+outside $\cl{\bigcup \mathcal{C}}$. Since $w \in D$ and $\cl{R} \cap \cl{D} =
+\emptyset$, the open set $O = (X \setminus \cl{R}) \cap (X \setminus
+\cl{\bigcup \mathcal{C}})$ contains $w$. Choose $P \in \mathcal{B}_w$ with
+$P \subseteq O$. Then $P \cap R = \emptyset$, so $P \in \mathcal{U}$, whence
+$P \subseteq \cl{\bigcup \mathcal{C}}$, contradicting $P \subseteq O$ and
+$P \ne \emptyset$.
+
+\emph{Step 2: Weight at most $\cont$.} Let $\mathcal{B}_{\mathrm{all}} =
+\bigcup_{p \in D} \mathcal{B}_p$; then $\card{\mathcal{B}_{\mathrm{all}}} \le
+\cont \cdot \aleph_0 = \cont$. Consider the family $\mathcal{W}$ of all
+regular open sets of the form $\Int(\cl{\bigcup \mathcal{C}})$ as
+$\mathcal{C}$ ranges over countable subfamilies of
+$\mathcal{B}_{\mathrm{all}}$. Clearly $\card{\mathcal{W}} \le
+\cont^{\aleph_0} = \cont$. To see that $\mathcal{W}$ is a basis for $X$, let
+$x \in U$ with $U$ open, and use regularity to pick open $V \ni x$ with
+$\cl{V} \subseteq U$. Apply the $\mathrm{ccc}$ observation to
+$\mathcal{U}_V = \{P \in \mathcal{B}_{\mathrm{all}} : P \subseteq V\}$ to
+obtain a countable $\mathcal{C} \subseteq \mathcal{U}_V$ with
+$\bigcup \mathcal{U}_V \subseteq \cl{\bigcup \mathcal{C}}$. We claim
+$\cl{\bigcup \mathcal{C}} = \cl{V}$: the inclusion $\subseteq$ is immediate,
+and for any $y \in V$ and open $O \ni y$, density of $D$ gives $d \in D \cap
+O \cap V$, whence some $P \in \mathcal{B}_d$ lies in $O \cap V$, so
+$P \in \mathcal{U}_V$ and $O$ meets $\cl{\bigcup \mathcal{C}}$. Thus
+$x \in V \subseteq \Int(\cl{V}) = \Int(\cl{\bigcup \mathcal{C}}) \subseteq
+\cl{V} \subseteq U$, proving that $\mathcal{W}$ is a basis of size at most
+$\cont$.
+\end{proof}
+
+\begin{corollary}[Fr\'echet--Urysohn $\mathrm{ccc}$ cardinality bound]
+\label{cor:fu-ccc-card}
+Every Fr\'echet--Urysohn compact Hausdorff space $X$ with the countable chain
+condition satisfies $\card{X} \le \cont$.
+\end{corollary}
+
+\begin{proof}
+Since $\mathrm{FU} \Rightarrow (t \le \omega)$, Step~1 of
+\cref{thm:sapirovskii} provides a dense subset $D \subseteq X$ with
+$\card{D} \le \cont$. By the Fr\'echet--Urysohn property, every $x \in X =
+\cl{D}$ is the limit of a sequence in $D$; uniqueness of sequential limits in
+a Hausdorff space gives an injection $X \hookrightarrow D^\N$, whence
+$\card{X} \le \cont^{\aleph_0} = \cont$.
+\end{proof}
+
+Two further cardinality bounds require neither compactness nor $\mathrm{ccc}$
+in full strength: radiality combines cleanly with separability via cofinality
+pigeonhole, while Corson compactness converts a weight bound directly into a
+cardinality bound via active coordinates.
+
+\begin{proposition}[Radial separable cardinality bound]
+\label{prop:radial-sep-card}
+Every radial separable Hausdorff space $X$ satisfies $\card{X} \le \cont$.
+\end{proposition}
+
+\begin{proof}
+Fix a countable dense subset $D \subseteq X$. For any $x \in X \setminus D$,
+radiality supplies a well-ordered transfinite sequence
+$(d_\alpha)_{\alpha < \kappa}$ in $D$ converging to $x$, where we may assume
+$\kappa$ is a regular cardinal (passing to a cofinal subsequence). If $\kappa$
+were uncountable, countability of $D$ would force some fibre
+$\{\alpha < \kappa : d_\alpha = d\}$ to be cofinal in $\kappa$; the net would
+then have $d$ as a cluster point, forcing $x = d \in D$ by Hausdorffness, a
+contradiction. Hence $\kappa = \omega$, so every point of $X$ is the unique
+limit of a sequence in $D$, yielding $\card{X} \le \card{D}^{\aleph_0} \le
+\cont$.
+\end{proof}
+
+\begin{proposition}[Corson weight--cardinality bound]
+\label{prop:corson-weight-card}
+Every Corson compactum $X$ of weight at most $\cont$ satisfies
+$\card{X} \le \cont$.
+\end{proposition}
+
+\begin{proof}
+Fix a Corson embedding $e : X \hookrightarrow \Sigma(\R^\Gamma)$ and a
+topological basis $\mathcal{B}$ of $X$ with $\card{\mathcal{B}} \le \cont$.
+Let $\Gamma_0 = \{\gamma \in \Gamma : \exists x \in X,\; e(x)(\gamma) \ne
+0\}$ be the set of active coordinates. For each $\gamma \in \Gamma_0$, the
+open set $U_\gamma = \{x \in X : e(x)(\gamma) \ne 0\}$ is nonempty, hence
+contains a nonempty basic open set $B_\gamma \in \mathcal{B}$. Choosing one
+witness point $x_B \in B$ for each nonempty $B \in \mathcal{B}$, we have
+$x_{B_\gamma} \in U_\gamma$ and thus $\gamma \in \supp(e(x_{B_\gamma}))$.
+Consequently,
+\[
+  \Gamma_0 \subseteq \bigcup_{\emptyset \ne B \in \mathcal{B}}
+  \supp\bigl(e(x_B)\bigr).
+\]
+Because every point of $\Sigma(\R^\Gamma)$ has countable support and
+$\card{\mathcal{B}} \le \cont$, it follows that $\card{\Gamma_0} \le \cont
+\cdot \aleph_0 = \cont$. Each $x \in X$ is uniquely determined by the pair
+$\bigl(\supp(e(x)),\, e(x)\restriction_{\supp(e(x))}\bigr)$, where
+$\supp(e(x))$ is a countable subset of $\Gamma_0$. Since $\Gamma_0$ has at
+most $\cont^{\aleph_0} = \cont$ countable subsets and each countable set
+admits at most $\cont^{\aleph_0} = \cont$ real-valued functions, we conclude
+that $\card{X} \le \cont \cdot \cont = \cont$.
+\end{proof}
+
+\section{Hereditary Paracompactness and Complete Normality}
+\label{sec:hereditary-paracompact}
+
+Under $\mathrm{Cmp} \land \Ttwo$, global paracompactness and normality hold
+automatically (\cref{prop:ambient-ch}), so the hereditary strengthening of
+these properties carries striking structural force: hereditary paracompactness
+forces Fr\'echet--Urysohn convergence, collapses to perfect normality under
+$\mathrm{ccc}$, and collapses to Eberlein compactness for scattered spaces,
+while complete normality lifts sequentiality all the way to
+Fr\'echet--Urysohn.
+
+\begin{proposition}[Hereditary paracompactness with $\mathrm{ccc}$ implies $\Tsix$]
+\label{prop:hpar-ccc-t6}
+Every hereditarily paracompact compact Hausdorff space $X$ satisfying the
+countable chain condition is perfectly normal.
+\end{proposition}
+
+\begin{proof}
+We first recall that every paracompact $\mathrm{ccc}$ space $Y$ is Lindel\"of:
+given an open cover $\mathcal{U}$ of $Y$, take a locally finite open
+refinement $\mathcal{V}$. By Zorn's lemma, pick a maximal pairwise disjoint
+family $\mathcal{W}$ of nonempty open subsets of $Y$ each meeting only
+finitely many members of $\mathcal{V}$. By $\mathrm{ccc}$, $\mathcal{W}$ is
+countable; by local finiteness of $\mathcal{V}$, every nonempty open set
+contains a nonempty open set meeting only finitely many members of
+$\mathcal{V}$, so $\bigcup \mathcal{W}$ is dense in $Y$. Hence every nonempty
+$V \in \mathcal{V}$ meets some $W \in \mathcal{W}$, and since each $W$ meets
+only finitely many $V \in \mathcal{V}$, the nonempty sets in $\mathcal{V}$
+form a countable family, giving a countable subcover of $\mathcal{U}$.
+
+Now let $U \subseteq X$ be any open subset. Then $U$ inherits $\mathrm{ccc}$
+(pairwise disjoint nonempty open subsets of $U$ are open in $X$) and is
+paracompact by hereditary paracompactness, hence Lindel\"of. By regularity of
+$X$, each $x \in U$ has a closed neighbourhood $K_x \subseteq U$; extracting a
+countable subcover of $U$ from $\{\Int(K_x) : x \in U\}$ writes $U$ as a
+countable union of closed sets ($F_\sigma$). Taking complements, every closed
+subset of $X$ is $G_\delta$. Since $X$ is normal (\cref{prop:ambient-ch}), $X$
+is perfectly normal.
+\end{proof}
+
+The next two theorems rely on a classical structural decomposition of locally
+compact paracompact spaces~\cite[Theorem~5.1.27]{engelking}, which we record
+briefly as a lemma.
+
+\begin{lemma}[Clopen $\sigma$-compact decomposition]
+\label{lem:lc-par-decomp}
+Every locally compact, paracompact Hausdorff space $Y$ decomposes as a
+pairwise disjoint union $Y = \bigsqcup_{\alpha} Y_\alpha$ of clopen
+$\sigma$-compact subspaces.
+\end{lemma}
+
+\begin{proof}
+Cover $Y$ by open sets with compact closures and let $\mathcal{V}$ be a
+locally finite open refinement consisting of nonempty relatively compact sets.
+Define an equivalence relation on $Y$ by declaring $y \sim z$ if there exists
+a finite chain $V_0, V_1, \dots, V_k \in \mathcal{V}$ with $y \in V_0$,
+$z \in V_k$, and $V_i \cap V_{i+1} \ne \emptyset$ for $0 \le i < k$. Each
+equivalence class $Y_\alpha$ is a union of sets from $\mathcal{V}$, hence
+open, and therefore also closed (as the complement of the union of the other
+classes). Moreover, each compact set $\cl{V}$ ($V \in \mathcal{V}$) meets
+only finitely many members of the locally finite family $\mathcal{V}$, so by
+induction on chain length $k$, the sets of $\mathcal{V}$ reachable from a
+fixed $V_0 \subseteq Y_\alpha$ form a countable subfamily. Their closures are
+compact sets inside $Y_\alpha$ covering $Y_\alpha$, so each $Y_\alpha$ is
+$\sigma$-compact.
+\end{proof}
+
+\begin{theorem}[Hereditary paracompactness implies Fr\'echet--Urysohn]
+\label{thm:hpar-fu}
+Every hereditarily paracompact compact Hausdorff space $X$ is
+Fr\'echet--Urysohn.
+\end{theorem}
+
+\begin{proof}
+Let $S \subseteq X$ and $x \in \cl{S}$. If $x \in S$, the constant sequence
+$(x)$ suffices; assume $x \in \cl{S} \setminus S$. By
+\cref{prop:ambient-ch}(5) and hereditary paracompactness, $Y = X \setminus
+\{x\}$ is locally compact, Hausdorff, and paracompact, so
+\cref{lem:lc-par-decomp} yields a decomposition $Y = \bigsqcup_\alpha
+Y_\alpha$ into pairwise disjoint clopen $\sigma$-compact subspaces.
+
+\emph{Case 1:} $S$ meets infinitely many distinct summands
+$Y_{\alpha_0}, Y_{\alpha_1}, \dots$. Pick $s_n \in S \cap Y_{\alpha_n}$ for
+each $n \in \N$. Given any open neighbourhood $U$ of $x$ in $X$, the
+complement $K = X \setminus U$ is a compact subset of $Y$, so the open cover
+$\{Y_\alpha\}$ of $K$ has a finite subcover. Thus $K$ meets only finitely many
+$Y_{\alpha_n}$, whence $s_n \in U$ for all sufficiently large $n$, so
+$s_n \to x$.
+
+\emph{Case 2:} $S$ meets only finitely many summands. Their union $Z$ is
+clopen in $Y$ and $\sigma$-compact, and satisfies $S \subseteq Z$ (since
+$x \notin S$ and $S$ meets no other summands). Using local compactness of $Z$, we can
+write $Z = \bigcup_{n=0}^\infty K_n$ as a countable union of compact subsets
+of $Z$ with $K_n \subseteq \Int_Z(K_{n+1})$ for all $n$ (start from any
+compact exhaustion $Z = \bigcup_n C_n$, set $K_0 = C_0$, and inductively cover
+the compact set $K_n \cup C_{n+1}$ by finitely many relatively compact open
+subsets of $Z$, letting $K_{n+1}$ be the union of their closures). For each
+$n$, $K_n$ is closed in $X$ and $x \notin K_n$, so $x \in \cl{S}$ implies
+$S \setminus K_n \ne \emptyset$; pick $s_n \in S \setminus K_n$. For any open
+neighbourhood $U$ of $x$ in $X$, the set $Z \setminus U = Z \cap (X \setminus
+U)$ is closed in the compact set $X \setminus U$ (because $Z$ is closed in
+$Y$) and is therefore compact. The open sets $\Int_Z(K_n)$ cover $Z \setminus
+U$, so $Z \setminus U \subseteq K_N$ for some $N$. Then for all $n \ge N$,
+$s_n \in Z \setminus K_n \subseteq Z \setminus K_N \subseteq U$, proving
+$s_n \to x$.
+\end{proof}
+
+\begin{theorem}[Hereditarily paracompact scattered compacta are Eberlein]
+\label{thm:hpar-scattered-eberlein}
+Every hereditarily paracompact, scattered, compact Hausdorff space $X$ is
+Eberlein compact.
+\end{theorem}
+
+\begin{proof}
+Since $X$ is compact Hausdorff and scattered, every connected component of $X$
+is compact Hausdorff, connected, and scattered, hence a singleton; by
+\cref{prop:ambient-ch}(4), $X$ is zero-dimensional. Let $E \subseteq X$ be the
+open set of all points admitting a clopen neighbourhood that is Eberlein
+compact, and put $F = X \setminus E$.
+
+Suppose for contradiction that $F \ne \emptyset$. By scatteredness, $F$ has an
+isolated point $x \in F$, and by zero-dimensionality there is a clopen
+neighbourhood $K$ of $x$ with $K \cap F = \{x\}$. Thus $Y = K \setminus \{x\}$
+is a locally compact, paracompact, zero-dimensional subspace contained in $E$.
+Applying \cref{lem:lc-par-decomp}, write $Y = \bigsqcup_\alpha Y_\alpha$ as a
+disjoint union of clopen $\sigma$-compact subspaces. Each $Y_\alpha$ is a
+countable union of compact subsets of $E$, and every point of $E$ has a clopen
+Eberlein compact neighbourhood inside $Y_\alpha$; covering each compact piece
+by finitely many such clopen sets expresses $Y_\alpha$ as a countable union
+$\bigcup_{n=0}^\infty C_{\alpha,n}$ of clopen Eberlein compact subsets.
+Replacing $C_{\alpha,n}$ by the disjoint differences $L_{\alpha,n} =
+C_{\alpha,n} \setminus \bigcup_{k < n} C_{\alpha,k}$ (each still clopen and
+Eberlein compact) writes $Y = \bigsqcup_{\beta \in B} L_\beta$ as a pairwise
+disjoint union of clopen Eberlein compact subsets of $K$.
+
+For each $\beta \in B$, choose an embedding $e_\beta : L_\beta \hookrightarrow
+c_0(\Gamma_\beta)$ and compose coordinatewise with $t \mapsto t / (1 +
+\card{t})$ so that all coordinates lie in $(-1, 1)$ while remaining in
+$c_0(\Gamma_\beta)$. Set $\Gamma = B \sqcup \bigsqcup_{\beta \in B}
+\Gamma_\beta$, and define $\Phi : K \to c_0(\Gamma)$ by $\Phi(x) = 0$, while
+for $y \in L_\beta$ we put $\Phi(y)(\beta) = 1$, $\Phi(y)(\gamma) =
+e_\beta(y)(\gamma)$ for $\gamma \in \Gamma_\beta$, and $\Phi(y)(\delta) = 0$
+for all other coordinates $\delta \in \Gamma$. Then $\Phi(K) \subseteq
+c_0(\Gamma)$ and $\Phi$ is injective (the indicator coordinate $\beta$
+separates $L_\beta$ from $x$ and from all $L_{\beta'}$ with $\beta' \ne
+\beta$, while $e_\beta$ separates points inside $L_\beta$). Moreover, $\Phi$
+is continuous at every $y \in L_\beta$ (as $L_\beta$ is clopen) and at $x$
+(every coordinate $\delta \in \Gamma$ is supported on a single compact set
+$L_\beta$ not containing $x$, so it vanishes identically on the open
+neighbourhood $K \setminus L_\beta$ of $x$). By \cref{prop:ambient-ch}(2),
+$\Phi$ embeds $K$ into $c_0(\Gamma)$, so $K$ is Eberlein compact and hence
+$x \in E$, a contradiction.
+
+Therefore $E = X$. By compactness, $X$ is covered by finitely many clopen
+Eberlein compact sets; passing to their finite disjoint clopen differences
+and taking the coordinatewise disjoint sum of their $c_0$-embeddings embeds
+$X$ into a $c_0$-space.
+\end{proof}
+
+Complete normality is strictly weaker than hereditary paracompactness
+($\omega_1 + 1$ is completely normal and not even countably tight), yet in the
+presence of sequentiality it already forces the Fr\'echet--Urysohn property.
+
+\begin{theorem}[Completely normal sequential compacta are Fr\'echet--Urysohn~\cite{engelking}]
+\label{thm:t5-seq-fu}
+Every completely normal, sequential, compact Hausdorff space $X$ is
+Fr\'echet--Urysohn.
+\end{theorem}
+
+\begin{proof}
+Let $A \subseteq X$, and let $A_1$ be the set of all limits of convergent
+sequences in $A$. Suppose for contradiction that $A_1 \ne \cl{A}$; then $A_1$
+is not closed. Because $X$ is sequential, $A_1$ is not sequentially closed, so
+there exist $y \in X \setminus A_1$ and a sequence $(y_n)_{n \in \N}$ in $A_1$
+converging to $y$. Only finitely many $y_n$ can lie in $A$ (otherwise a
+subsequence in $A$ would converge to $y$, contradicting $y \notin A_1$), and
+no value can repeat infinitely often (as $y_n \to y \notin A_1$). Passing to a
+subsequence, we may assume the points $y_n \in A_1 \setminus A$ are pairwise
+distinct and all different from $y$.
+
+Since the compact subset $\{y_n : n \in \N\} \cup \{y\}$ has each $y_n$ as an
+isolated point, regularity and Hausdorffness permit us to construct
+inductively pairwise disjoint open neighbourhoods $U_n \ni y_n$ with
+$y \notin \cl{U_n}$ for every $n$. Because $y_n \in A_1$, choose for each $n$
+a sequence $(a_{n,k})_{k \in \N}$ in $A \cap U_n$ converging to $y_n$. Put
+\[
+  P = \{y_n : n \in \N\}, \qquad
+  B = \{a_{n,k} : n, k \in \N\}, \qquad
+  F = \cl{B} \setminus (B \cup P \cup \{y\}).
+\]
+We claim that $P$ and $F$ are separated sets. First, $\cl{P} = P \cup \{y\}$
+because $y_n \to y$, so $\cl{P} \cap F = \emptyset$ by definition of $F$.
+Second, for each $n$, the open set $U_n$ misses all $U_m$ ($m \ne n$), so
+$B \cap U_n = \{a_{n,k} : k \in \N\}$; because $a_{n,k} \to y_n$, we have
+$\cl{B} \cap U_n = \cl{B \cap U_n} \cap U_n = (\{a_{n,k} : k \in \N\} \cup
+\{y_n\}) \cap U_n \subseteq B \cup P$, whence $U_n \cap F = \emptyset$. Thus
+$y_n \notin \cl{F}$ for every $n$, proving $P \cap \cl{F} = \emptyset$.
+
+By complete normality ($\Tfive$), there exist disjoint open sets $G \supseteq
+P$ and $H \supseteq F$. For each $n$, since $y_n \in G$ and $a_{n,k} \to y_n$,
+pick an index $f(n)$ such that $x_n := a_{n, f(n)} \in G \cap U_n \subseteq
+A \cap G$. The sequence $(x_n)_{n \in \N}$ lies in $A$ and therefore cannot
+converge to $y \notin A_1$, so there is an open neighbourhood $W$ of $y$ such
+that $x_n \notin W$ for infinitely many $n$. By compactness of $X \setminus W$,
+the infinite set of indices $\{n : x_n \notin W\}$ yields a cluster point
+$z \in X \setminus W$ of the sequence $(x_n)$ (in particular, $z \ne y$). For
+every $m \in \N$, the open set $U_m$ contains only the single term $x_m$ of
+the sequence $(x_n)$, so Hausdorffness implies $z \notin U_m$; since
+$B \cup P \subseteq \bigcup_{m \in \N} U_m$, we deduce $z \notin B \cup P \cup
+\{y\}$. On the other hand, $z \in \cl{\{x_n : n \in \N\}} \subseteq \cl{B}
+\cap \cl{G}$, so $z \in F \cap \cl{G} \subseteq H \cap \cl{G}$. Since $H$ is
+open, this contradicts $G \cap H = \emptyset$.
+\end{proof}
+
+\section{Linearly Ordered Compacta}
+\label{sec:linearly-orderable}
+
+Linearly ordered compact Hausdorff spaces (compact LOTS) satisfy remarkably
+rigid structural laws. Every countable compact Hausdorff space is in fact a
+compact ordinal; inside all compact LOTS, first countability and hereditary
+paracompactness coincide; and every linearly orderable Corson compactum
+collapses to metrizability.
+
+\begin{theorem}[Mazurkiewicz--Sierpi\'nski theorem~\cite{engelking,encyclopedia-general-topology}]
+\label{thm:mazurkiewicz-sierpinski}
+Every nonempty countable compact Hausdorff space $X$ is homeomorphic to the
+compact well-ordered ordinal $[1, \omega^\alpha \cdot n]$ (i.e.\ the finite
+discrete ordinal $n = \omega^0 \cdot n$ when $\alpha = 0$, and the compact
+ordinal $\omega^\alpha \cdot n + 1$ when $\alpha \ge 1$) for a unique countable
+ordinal $\alpha$ and integer $n \ge 1$. In particular, every countable compact
+Hausdorff space is linearly orderable.
+\end{theorem}
+
+\begin{proof}
+Every nonempty closed subset $A \subseteq X$ is a countable compact Hausdorff
+space, hence a Baire space (\cref{prop:ambient-ch}(1)). If $A$ had no isolated
+point, every singleton $\{a\} \subseteq A$ would be closed and nowhere dense
+in $A$, expressing $A$ as a countable union of nowhere dense sets, a
+contradiction. Therefore $X$ is scattered, and hence zero-dimensional.
+
+Define the Cantor--Bendixson derivatives $X^{(\beta)}$ transfinitely by
+$X^{(0)} = X$, $X^{(\beta + 1)} = \{x \in X^{(\beta)} : x \text{ is not
+isolated in } X^{(\beta)}\}$, and $X^{(\lambda)} = \bigcap_{\beta < \lambda}
+X^{(\beta)}$ at limit ordinals. Because $X$ is scattered and countable, this
+strictly decreasing chain of closed subsets must reach $\emptyset$ at some
+countable ordinal. By compactness, the first ordinal $\gamma$ with
+$X^{(\gamma)} = \emptyset$ cannot be a limit ordinal, so $\gamma = \alpha + 1$
+for a countable ordinal $\alpha$. Then $X^{(\alpha)}$ is nonempty, compact,
+and discrete, hence finite of size $n \ge 1$.
+
+Write $\tau(\alpha, n)$ for the ordinal $\omega^0 \cdot n = n$ when
+$\alpha = 0$, and $\omega^\alpha \cdot n + 1$ when $\alpha \ge 1$ (so
+$\tau(\alpha, n)$ is the order type of $[1, \omega^\alpha \cdot n]$). We prove
+$X \cong \tau(\alpha, n)$ by well-founded induction on the lexicographic pair
+$(\alpha, n)$. If $n > 1$, let $X^{(\alpha)} = \{p_1, \dots, p_n\}$. By
+zero-dimensionality and compactness, we can partition $X$ into pairwise
+disjoint clopen subsets $C_1, \dots, C_n$ with $C_i \cap X^{(\alpha)} =
+\{p_i\}$. Each $C_i$ has Cantor--Bendixson invariant $(\alpha, 1)$, so
+$C_i \cong \tau(\alpha, 1)$ by induction; placing these $n$ copies end to end
+yields $X \cong \tau(\alpha, n)$ (explicitly, $n$ singletons give order type
+$n$ when $\alpha = 0$, while for $\alpha \ge 1$ concatenating $n$ copies of
+$\omega^\alpha + 1$ has order type $(\omega^\alpha + 1) \cdot n =
+\omega^\alpha \cdot n + 1$ because $1 + \omega^\alpha = \omega^\alpha$).
+
+Assume now that $n = 1$, with $X^{(\alpha)} = \{p\}$. If $\alpha = 0$, then
+$X = \{p\} \cong 1 = \tau(0, 1)$. If $\alpha > 0$, then since $X$ is
+countable and zero-dimensional, each point $q \in X \setminus \{p\}$ is
+separated from $p$ by a clopen neighbourhood of $p$ missing $q$; taking finite
+intersections yields a strictly decreasing countable clopen neighbourhood base
+$X = U_0 \supsetneq U_1 \supsetneq \cdots$ at $p$ with $\bigcap_{k=0}^\infty
+U_k = \{p\}$. Each shell $S_k = U_k \setminus U_{k+1}$ is a nonempty clopen
+subset of $X \setminus \{p\}$, hence has invariant $(\beta_k, m_k)$ with
+$\beta_k < \alpha$. By induction, $S_k \cong \tau(\beta_k, m_k)$.
+Moreover, because $p \in X^{(\alpha)}$, if $\alpha = \gamma + 1$ then
+infinitely many shells satisfy $\beta_k = \gamma$, while if $\alpha$ is a
+limit ordinal then $\sup_k \beta_k = \alpha$. Concatenating the well-ordered
+shells $S_0, S_1, \dots$ in order and adjoining $p$ as maximum element yields
+an order topology matching the topology of $X$, of order type
+$\bigl(\sum_{k=0}^\infty \tau(\beta_k, m_k)\bigr) + 1 =
+\omega^\alpha + 1 = \tau(\alpha, 1)$.
+\end{proof}
+
+\begin{theorem}[Compact LOTS equivalence of $\mathrm{C}_1$ and $\mathrm{hPar}$]
+\label{thm:compact-lots-c1-hpar}
+A compact linearly orderable space $X$ is first countable if and only if it is
+hereditarily paracompact.
+\end{theorem}
+
+\begin{proof}
+Fix a linear order $<$ on $X$ generating its topology.
+
+($\Rightarrow$) Assume $X$ is first countable. Let $Y \subseteq X$ be any
+subspace and let $\mathcal{U}$ be an open cover of $Y$. Define an equivalence
+relation $\sim$ on $Y$ by declaring $y \sim z$ whenever the closed order
+interval $[\min(y,z), \max(y,z)] \cap Y$ is covered by finitely many members
+of $\mathcal{U}$. Each equivalence class $C$ is convex in $Y$ and open in $Y$
+(for any $y \in C$, pick $U \in \mathcal{U}$ with $y \in U$ and a convex open
+interval $I \ni y$ in $X$ with $I \cap Y \subseteq U$; then $I \cap Y
+\subseteq C$). Thus the classes partition $Y$ into pairwise disjoint clopen
+subspaces, so it suffices to show that each class $C$ is Lindel\"of (and
+hence paracompact, as $Y$ is regular). Fix $c_0 \in C$ and let $s = \sup_X C$
+(which exists by compactness of $X$). If $s \in C$, then $[c_0, s] \cap Y$ is
+covered by finitely many members of $\mathcal{U}$. Otherwise $s \notin C$, so
+$s$ is a strict left limit of $C$; first countability of $X$ at $s$ yields an
+increasing sequence $c_0 < c_1 < c_2 < \cdots$ in $C$ converging to $s$. Since
+each $[c_0, c_n] \cap Y$ is covered by finitely many sets in $\mathcal{U}$,
+the upper half $\{y \in C : y \ge c_0\} = \bigcup_{n=0}^\infty ([c_0, c_n]
+\cap Y)$ is covered by countably many sets in $\mathcal{U}$. Symmetrically,
+using $\inf_X C$, the lower half $\{y \in C : y \le c_0\}$ is covered by
+countably many sets in $\mathcal{U}$. Hence $C$ is Lindel\"of, and $Y$ is
+paracompact.
+
+($\Leftarrow$) Assume $X$ is hereditarily paracompact, and let $x \in X$.
+Consider the open left ray $L = \{y \in X : y < x\}$. If $L$ is empty or has a
+greatest element $a$, then $\{y \in X : y \ge x\}$ is already open from the
+left. Suppose instead that $L$ is nonempty and has no greatest element. We
+claim that $L$ contains a countable cofinal subset. Otherwise, every countable
+subset $C \subseteq L$ has a strict upper bound $b \in L$, so every sequence
+in $L$ lies inside the compact closed interval $[\min X, b] \subseteq L$ and
+therefore has a cluster point in $L$. Thus $L$ is countably compact; since $X$
+is hereditarily paracompact, $L$ is also paracompact, hence compact. A compact
+nonempty linearly ordered space has a greatest element, contradicting our
+assumption on $L$. Hence $L$ has a countable cofinal subset (giving a
+countable left-neighbourhood base at $x$), and symmetrically $\{y \in X :
+y > x\}$ has a countable coinitial subset if nonempty without least element.
+Intersecting the left and right bases produces a countable neighbourhood base
+at $x$, so $X$ is first countable.
+\end{proof}
+
+In particular, combining \cref{thm:compact-lots-c1-hpar} with the elementary
+implication $\mathrm{LO} \land (t \le \omega) \Rightarrow \mathrm{C}_1$ (a
+countably tight LOTS has countable left and right cofinalities at every point)
+and $\mathrm{LO} \land \mathrm{ccc} \Rightarrow \mathrm{C}_1$ (a non-first-countable
+point in a LOTS admits an uncountable monotone well-ordered chain of disjoint
+open intervals) shows that for compact LOTS, the five properties
+$\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t \le \omega$, and
+$\mathrm{hPar}$ all collapse to a single equivalence class!
+
+Even stronger collapse occurs when linear orderability meets Corson
+compactness. We first establish the connected case via a countable-support
+retraction.
+
+\begin{lemma}[Connected linearly orderable Corson compacta are separable]
+\label{lem:corson-connected-lo-sep}
+Every connected, linearly orderable Corson compactum $X$ is separable.
+\end{lemma}
+
+\begin{proof}
+If $X = \emptyset$ it is trivially separable. Otherwise fix a linear order
+generating the topology of $X$ and an embedding $e : X \hookrightarrow
+\Sigma(\R^\Gamma)$. By compactness, $X$ has a least element $\bot$ and a
+greatest element $\top$.
+
+Construct an increasing sequence $S_0 \subseteq S_1 \subseteq \cdots$ of
+countable subsets of $X$ inductively. Put $S_0 = \{\bot, \top\}$. Given $S_n$,
+the coordinate set $J_n = \bigcup_{x \in S_n} \supp(e(x)) \subseteq \Gamma$ is
+countable, so the projection $\pi_n : X \to \R^{J_n}$ maps $X$ into a
+second-countable (hence hereditarily separable) space; choose a countable set
+$S_{n+1} \supseteq S_n$ such that $\pi_n(S_{n+1})$ is dense in $\pi_n(X)$. Let
+$D = \bigcup_{n=0}^\infty S_n$, $J = \bigcup_{n=0}^\infty J_n$, and
+$M = \cl{D} \subseteq X$. Both $D$ and $J$ are countable, and every coordinate
+$\gamma \notin J$ vanishes identically on $D$ and therefore on $M$ by
+continuity.
+
+Consequently, the restriction $\pi_J\restriction_M : M \to \R^J$ is injective
+on the compact Hausdorff space $M$, hence a homeomorphism onto $\pi_J(M)$
+(\cref{prop:ambient-ch}(2)). Moreover, $\pi_J(D)$ is dense in $\pi_J(X)$
+because every basic open neighbourhood of $\pi_J(x)$ depends on finitely many
+coordinates, all contained in some $J_n$, and therefore meets
+$\pi_n(S_{n+1})$. Since $\pi_J(M)$ is compact and contains $\pi_J(D)$, we get
+$\pi_J(M) = \pi_J(X)$. Composing $\pi_J$ with $(\pi_J\restriction_M)^{-1}$
+produces a continuous retraction $r : X \to M$, so $M$ is connected. Because
+$M$ is a connected subset of the linearly ordered space $X$ containing both
+$\bot$ and $\top$, no point $x \in X \setminus M$ can exist (otherwise
+$\{y \in M : y < x\}$ and $\{y \in M : x < y\}$ would disconnect $M$). Thus
+$\cl{D} = M = X$, so $X$ is separable.
+\end{proof}
+
+\begin{theorem}[Linearly orderable Corson compacta are metrizable]
+\label{thm:corson-lo-metrizable}
+Every linearly orderable Corson compactum $X$ is metrizable.
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$ the claim is trivial; otherwise fix a linear order
+generating the topology of $X$ and a Corson embedding $e : X \hookrightarrow
+\Sigma(\R^\Gamma)$. Let $\mathcal{J}$ be the set of all adjacent jumps
+$j = (a_j, b_j)$ in $X$, i.e.\ pairs $a_j < b_j$ in $X$ with no element
+strictly between them. Form a connected compact linearly ordered space
+$\widetilde{X}$ by inserting an open unit interval $(0,1)_j$ between $a_j$ and
+$b_j$ for every $j \in \mathcal{J}$; then $X$ sits inside $\widetilde{X}$ as a
+closed subspace (with its original topology).
+
+Extend $e$ to a map $\widetilde{e} : \widetilde{X} \to
+\Sigma(\R^{\Gamma \sqcup \mathcal{J}})$ by defining $\widetilde{e}(x)(\gamma)
+= e(x)(\gamma)$ and $\widetilde{e}(x)(j) = 0$ for $x \in X$, while for
+$t \in (0,1)_j$ inside a jump $j = (a_j, b_j)$ we set
+\[
+  \widetilde{e}(t)(\gamma) = (1 - t)\,e(a_j)(\gamma) + t\,e(b_j)(\gamma)
+  \quad (\gamma \in \Gamma), \qquad
+  \widetilde{e}(t)(j') =
+  \begin{cases}
+    \min(t, 1 - t) & \text{if } j' = j,\\
+    0 & \text{if } j' \ne j.
+  \end{cases}
+\]
+For every $t \in (0,1)_j$, the support of $\widetilde{e}(t)$ is contained in
+$\supp(e(a_j)) \cup \supp(e(b_j)) \cup \{j\}$ and is therefore countable, so
+$\widetilde{e}$ maps into $\Sigma(\R^{\Gamma \sqcup \mathcal{J}})$. We verify
+that $\widetilde{e}$ is continuous and injective:
+\begin{itemize}
+  \item \emph{Continuity:} Fix $\gamma \in \Gamma$ and $\varepsilon > 0$. On
+    each jump interior $(0, 1)_j$, $\widetilde{e}(\cdot)(\gamma)$ is affine and
+    hence continuous. At a point $x \in X$, continuity of $e(\cdot)(\gamma)$ on
+    $X$ gives an open order-interval neighbourhood $I_X$ of $x$ in $X$ on which
+    $\card{e(y)(\gamma) - e(x)(\gamma)} < \varepsilon$. On any jump $j =
+    (a_j, b_j)$ with both endpoints in $I_X$, the affine interpolation stays
+    within $\varepsilon$ of $e(x)(\gamma)$ by convexity; if $x$ is itself the
+    left endpoint $a_j$ (respectively right endpoint $b_j$) of a jump, shrinking
+    the right side (respectively left side) of the neighbourhood inside
+    $(0, 1)_j$ close enough to $x$ keeps the affine interpolation within
+    $\varepsilon$ of $e(x)(\gamma)$ as well. Thus $\widetilde{e}(\cdot)(\gamma)$
+    is continuous everywhere on $\widetilde{X}$. Each jump coordinate $j \in
+    \mathcal{J}$ vanishes outside the open interval $(a_j, b_j)$ of
+    $\widetilde{X}$ and approaches $0$ at both endpoints $a_j, b_j$, so it is
+    continuous on $\widetilde{X}$.
+  \item \emph{Injectivity:} Points of $X$ are separated from one another by
+    $e$, and from all jump interiors by the jump coordinates $j \in
+    \mathcal{J}$ (which are strictly positive on $(0,1)_j$ and zero
+    elsewhere). Distinct jumps $j \ne j'$ are separated by the coordinate $j$.
+    Finally, for distinct $t, t' \in (0,1)_j$, since $a_j \ne b_j$ there is
+    $\gamma \in \Gamma$ with $e(a_j)(\gamma) \ne e(b_j)(\gamma)$, so linear
+    interpolation at coordinate $\gamma$ separates $t$ from $t'$.
+\end{itemize}
+By \cref{prop:ambient-ch}(2), $\widetilde{e}$ is a topological embedding, so
+$\widetilde{X}$ is a connected linearly orderable Corson compactum. By
+\cref{lem:corson-connected-lo-sep}, $\widetilde{X}$ is separable. Fixing a
+countable dense subset $D \subseteq \widetilde{X}$, the open rays and open
+intervals in $\widetilde{X}$ with endpoints in $D$ form a countable basis for
+$\widetilde{X}$ (because $\widetilde{X}$ is connected, so it has no jumps).
+Hence $\widetilde{X}$ is second countable and therefore metrizable by
+\cref{prop:ambient-ch}(3), and its subspace $X$ is metrizable as well.
+\end{proof}
+
+\section{Dyadic Compacta and the Gerlits--Efimov Collapse}
+\label{sec:dyadic}
+
+Dyadic compacta---continuous Hausdorff images of Cantor cubes $\{0,1\}^I$---are
+simultaneously abundant (every compact metrizable space is a continuous image
+of $\{0,1\}^\omega$ by the Alexandroff--Urysohn theorem) and astonishingly
+rigid once they leave the metrizable realm. The master obstruction is the
+Gerlits--Efimov embedding theorem: any dyadic compactum of weight at least a
+regular uncountable cardinal $\kappa$ must actually contain a topological copy
+of $\{0,1\}^\kappa$.
+
+\begin{theorem}[Gerlits--Efimov embedding theorem~\cite{engelking,handbook-set-theoretic-topology}]
+\label{thm:gerlits-efimov}
+Let $\kappa$ be a regular uncountable cardinal, and let $X$ be a dyadic
+compactum with $w(X) \ge \kappa$. Then $X$ contains a topological copy of the
+Cantor cube $\{0,1\}^\kappa$. In particular:
+\begin{enumerate}
+  \item every non-metrizable dyadic compactum embeds $\{0,1\}^{\omega_1}$;
+  \item every dyadic compactum with $w(X) > \cont$ embeds
+    $\{0,1\}^{\cont^+}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $f : \{0,1\}^I \to X$ be a continuous surjection. Note first that for any
+subset $J \subseteq I$ with $\card{J} < \kappa$, the map $f$ cannot factor
+through the projection $\pi_J : \{0,1\}^I \to \{0,1\}^J$: otherwise $f$ would
+descend to a continuous surjection from the compact space $\{0,1\}^J$ (whose
+weight is $\max(\aleph_0, \card{J}) < \kappa$) onto the Hausdorff space $X$,
+which would force $w(X) \le \max(\aleph_0, \card{J}) < \kappa$ (the
+complements of images of finite unions of basic closed sets form a basis of
+$X$ of size at most $w(\{0,1\}^J)$), contradicting $w(X) \ge \kappa$.
+
+For a finite partial function $p : F \to \{0,1\}$ ($F \subseteq I$ finite),
+write $[p] = \{u \in \{0,1\}^I : u\restriction_F = p\}$ for the corresponding
+basic clopen cylinder. We construct by transfinite recursion for
+$\alpha < \kappa$ a pair of finite partial functions $p_\alpha, q_\alpha$ on a
+common finite domain $F_\alpha \subseteq I$ such that:
+\begin{enumerate}
+  \item $f([p_\alpha]) \cap f([q_\alpha]) = \emptyset$;
+  \item $p_\alpha$ and $q_\alpha$ agree on $F_\alpha \cap J_\alpha$, where
+    $J_\alpha = \bigcup_{\beta < \alpha} F_\beta$.
+\end{enumerate}
+At stage $\alpha < \kappa$, we have $\card{J_\alpha} \le \max(\aleph_0,
+\card{\alpha}) < \kappa$, so $f$ does not factor through $J_\alpha$. Hence
+there exist $u, v \in \{0,1\}^I$ with $u\restriction_{J_\alpha} =
+v\restriction_{J_\alpha}$ and $f(u) \ne f(v)$. By Hausdorffness of $X$, pick
+disjoint open neighbourhoods $U \ni f(u)$ and $V \ni f(v)$; by continuity of
+$f$ and definition of the product topology, there is a finite set $F_\alpha
+\subseteq I$ such that $f([u\restriction_{F_\alpha}]) \subseteq U$ and
+$f([v\restriction_{F_\alpha}]) \subseteq V$. Setting $p_\alpha =
+u\restriction_{F_\alpha}$ and $q_\alpha = v\restriction_{F_\alpha}$
+satisfies~(1) and~(2).
+
+We now apply the $\Delta$-system lemma for finite sets at the regular
+uncountable cardinal $\kappa$: there exist a subset $S \subseteq \kappa$ of
+cardinality $\kappa$ and a finite root $R \subseteq I$ such that
+$F_\alpha \cap F_\beta = R$ for all distinct $\alpha, \beta \in S$. (Indeed,
+by regularity of $\kappa$ we may first pass to a subfamily of size $\kappa$
+where all $F_\alpha$ have the same finite size $n$, and then induct on $n$:
+either some coordinate appears in $\kappa$ sets---reduce $n$ by $1$---or a
+maximal pairwise disjoint subfamily has size $\kappa$, giving $R = \emptyset$.)
+Removing the least element of $S$ if necessary, every $\alpha \in S$ lies
+strictly above some earlier $\beta \in S$, so $R \subseteq F_\beta \subseteq
+J_\alpha$; by condition~(2), $p_\alpha\restriction_R = q_\alpha\restriction_R$
+for every $\alpha \in S$. Because $\{0,1\}^R$ is finite and $\kappa$ is
+regular uncountable, pigeonhole yields a subset $S' \subseteq S$ of size
+$\kappa$ and a single fixed pattern $r : R \to \{0,1\}$ such that
+$p_\alpha\restriction_R = q_\alpha\restriction_R = r$ for all $\alpha \in S'$.
+
+The petals $P_\alpha = F_\alpha \setminus R$ ($\alpha \in S'$) are pairwise
+disjoint. Define $\Phi : \{0,1\}^{S'} \to \{0,1\}^I$ by setting
+\[
+  \Phi(z)(i) =
+  \begin{cases}
+    r(i) & \text{if } i \in R,\\
+    p_\alpha(i) & \text{if } i \in P_\alpha \text{ and } z(\alpha) = 0,\\
+    q_\alpha(i) & \text{if } i \in P_\alpha \text{ and } z(\alpha) = 1,\\
+    0 & \text{if } i \notin R \cup \bigcup_{\alpha \in S'} P_\alpha.
+  \end{cases}
+\]
+Each coordinate of $\Phi(z)$ depends on at most one coordinate of $z$, so
+$\Phi$ is continuous. If $z, z' \in \{0,1\}^{S'}$ are distinct, pick
+$\alpha \in S'$ with $z(\alpha) \ne z'(\alpha)$, say $z(\alpha) = 0$ and
+$z'(\alpha) = 1$. Then $\Phi(z) \in [p_\alpha]$ and $\Phi(z') \in [q_\alpha]$,
+so condition~(1) guarantees $f(\Phi(z)) \ne f(\Phi(z'))$. Therefore
+$f \circ \Phi : \{0,1\}^{S'} \to X$ is a continuous injection from a compact
+space into a Hausdorff space, hence a topological embedding of $\{0,1\}^\kappa$
+into $X$. Setting $\kappa = \omega_1$ (since $X$ is metrizable iff
+$w(X) \le \aleph_0$) and $\kappa = \cont^+$ yields~(1) and~(2).
+\end{proof}
+
+The Gerlits--Efimov theorem immediately triggers a cascade of collapse
+corollaries that eliminate dozens of candidate profiles inside the dyadic
+class.
+
+\begin{corollary}[Four Gerlits--Efimov collapse theorems]
+\label{cor:dyadic-collapse}
+Let $X$ be a dyadic compactum. Then:
+\begin{enumerate}
+  \item if $X$ has countable tightness, then $X$ is metrizable;
+  \item if $X$ is completely normal ($\Tfive$), then $X$ is metrizable;
+  \item if $X$ is radial, then $X$ is metrizable;
+  \item if $X$ is scattered, then $X$ is countable.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose $X$ is non-metrizable; by \cref{thm:gerlits-efimov}(1), $X$ contains a
+copy of $\{0,1\}^{\omega_1}$. All four properties ($t \le \omega$, $\Tfive$,
+$\mathrm{Rad}$, and $\mathrm{Sc}$) are hereditary to subspaces, so it suffices
+to verify that $\{0,1\}^{\omega_1}$ fails each of them.
+
+Let $A \subseteq \{0,1\}^{\omega_1}$ be the subset of functions with finite
+support ($\{\alpha < \omega_1 : x(\alpha) = 1\}$ finite); then the constant
+function $\mathbf{1}$ lies in $\cl{A}$.
+\begin{enumerate}
+  \item Every countable subset $C \subseteq A$ has countable union of supports
+    $J = \bigcup_{x \in C} \supp(x) \subsetneq \omega_1$; choosing
+    $\gamma \in \omega_1 \setminus J$, every point of $\cl{C}$ vanishes at
+    coordinate $\gamma$, so $\mathbf{1} \notin \cl{C}$. Thus
+    $\{0,1\}^{\omega_1}$ fails countable tightness.
+  \item Writing $\{0,1\}^{\omega_1} \cong \{0,1\}^{\omega_1} \times
+    \{0,1\}^\N$, the first factor contains the one-point compactification
+    $\alpha(\omega_1)$ of discrete $\omega_1$ (via indicator functions of
+    singletons plus $\mathbf{0}$), and the second factor contains a nontrivial
+    convergent sequence $\omega + 1$. By Kat\v{e}tov's theorem
+    (see~\cite[Theorem~2.7.16]{engelking}), if a product $Y \times Z$ is
+    completely normal and $Z$ contains a nontrivial convergent sequence, then
+    every closed subset of $Y$ is $G_\delta$; yet the point at infinity of
+    $\alpha(\omega_1)$ is not a $G_\delta$ set. Hence $\{0,1\}^{\omega_1}$ is
+    not completely normal.
+  \item Suppose $(x_\xi)_{\xi < \lambda}$ were a well-ordered transfinite
+    sequence in $A$ converging to $\mathbf{1}$, with $\lambda$ a regular
+    cardinal. By~(1), $\lambda$ cannot be countable, so $\lambda$ is
+    uncountable. For each $n < \omega$, convergence in coordinate $n$ yields
+    $\xi_n < \lambda$ such that $x_\xi(n) = 1$ for all $\xi \ge \xi_n$. Since
+    $\lambda$ is regular uncountable, pick $\xi^* < \lambda$ with
+    $\xi^* \ge \xi_n$ for all $n < \omega$; then $x_{\xi^*}(n) = 1$ for all
+    $n < \omega$, contradicting finite support of $x_{\xi^*} \in A$. Thus
+    $\{0,1\}^{\omega_1}$ is not radial.
+  \item $\{0,1\}^{\omega_1}$ has no isolated points and is therefore not
+    scattered. Hence a scattered dyadic compactum $X$ must be metrizable, and
+    in particular first countable. Every first-countable scattered compact
+    Hausdorff space is countable: letting $E$ be the closed set of points
+    having no countable open neighbourhood, if $E \ne \emptyset$ then
+    scatteredness gives an isolated point $x \in E$ and regularity gives a
+    closed neighbourhood $\cl{V}$ of $x$ with $\cl{V} \cap E = \{x\}$; using a
+    countable neighbourhood base $\{W_n\}$ at $x$, the complement
+    $\cl{V} \setminus \{x\} = \bigcup_n (\cl{V} \setminus W_n)$ is a countable
+    union of compact subsets disjoint from $E$ (each covered by finitely many
+    countable open sets), hence countable, contradicting $x \in E$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Efimov's higher-weight theorem~\cite{handbook-set-theoretic-topology}]
+\label{cor:dyadic-high-weight-beta-nat}
+Every dyadic compactum $X$ with $w(X) > \cont$ contains a copy of $\beta\N$.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:gerlits-efimov}(2), $X$ contains a topological copy of
+$\{0,1\}^{\cont^+}$, which in turn contains $\{0,1\}^{\pow{\N}} \cong
+\{0,1\}^\cont$. The map sending each ultrafilter $p \in \beta\N$ to the
+characteristic function $A \mapsto [A \in p]$ is a continuous injection
+$\beta\N \hookrightarrow \{0,1\}^{\pow{\N}}$, hence an embedding by
+\cref{prop:ambient-ch}(2).
+\end{proof}
+
+\begin{remark}[Additional Lean-verified dyadic laws]
+\label{rem:dyadic-extras}
+Three companion theorems complete the dyadic picture in our formalised
+library (\cref{app:theorems}): every dyadic compactum satisfies
+$\mathrm{ccc}$ (as a continuous image of $\{0,1\}^I$, which is $\mathrm{ccc}$
+by Marczewski's theorem); every dyadic compactum of weight at most $\cont$ is
+separable (via the Hewitt--Marczewski--Pondiczery theorem on $\{0,1\}^\cont$);
+and every infinite dyadic compactum has a nontrivial convergent sequence
+(either $X$ is metrizable and infinite, or $X$ embeds $\{0,1\}^{\omega_1}$
+which contains a convergent sequence).
+\end{remark}
+
+\section{Corson, Eberlein, Scattered, and \texorpdfstring{$F$}{F}-Space Compacta}
+\label{sec:corson-eberlein-f}
+
+We close this chapter with the structure theorems governing the remaining
+functional-analytic and Boolean classes: Corson compacta, Eberlein compacta,
+scattered compacta, and $F$-spaces.
+
+\begin{proposition}[Separable Corson compacta are metrizable]
+\label{prop:corson-sep-met}
+Every separable Corson compactum $X$ is metrizable.
+\end{proposition}
+
+\begin{proof}
+Fix a Corson embedding $e : X \hookrightarrow \Sigma(\R^\Gamma)$ and a
+countable dense subset $D \subseteq X$. The set of coordinates
+$\Gamma_0 = \bigcup_{d \in D} \supp(e(d))$ is countable. Every coordinate
+$\gamma \notin \Gamma_0$ vanishes identically on $D$ and therefore on $X$ by
+continuity. Hence the projection onto $\Gamma_0$ restricts to a continuous
+injection $X \hookrightarrow \R^{\Gamma_0}$, embedding $X$ into a
+second-countable space; by \cref{prop:ambient-ch}(3), $X$ is metrizable.
+\end{proof}
+
+For the smaller class of Eberlein compacta, separability can be weakened all
+the way to $\mathrm{ccc}$: this is Rosenthal's 1974 theorem, which separates
+Eberlein compacta from Corson compacta at the independence level (under $\CH$,
+non-metrizable $\mathrm{ccc}$ Corson compacta exist, whereas under
+$\mathsf{MA}(\omega_1)$ every $\mathrm{ccc}$ Corson compactum is metrizable;
+unconditionally in $\ZFC$, Eberlein and Corson compacta are separated by
+Todor\v{c}evi\'c's non-$\mathrm{ccc}$ Corson compactum in \cref{ch:atlas}).
+
+\begin{theorem}[Rosenthal's theorem~\cite{encyclopedia-general-topology,handbook-set-theoretic-topology}]
+\label{thm:rosenthal-eberlein-ccc}
+Every Eberlein compactum $X$ satisfying the countable chain condition is
+metrizable.
+\end{theorem}
+
+\begin{proof}
+Fix an embedding $e : X \hookrightarrow c_0(\Gamma)$. For each $k \in \N$ and
+$\gamma \in \Gamma$, set
+\[
+  U_{\gamma,k} = \bigl\{x \in X : \card{e(x)(\gamma)} > \tfrac{1}{k+1}\bigr\}.
+\]
+Because $e(X) \subseteq c_0(\Gamma)$, for each fixed $k \in \N$ the open
+family $\{U_{\gamma,k} : \gamma \in \Gamma\}$ is point-finite: every point of
+$X$ lies in only finitely many $U_{\gamma,k}$.
+
+Fix $k \in \N$, and let $F_m = \bigl\{x \in X : \card{\{\gamma \in \Gamma :
+x \in U_{\gamma,k}\}} \le m\bigr\}$ for $m \in \N$. Each $F_m$ is closed in
+$X$ (its complement is the union of all $(m+1)$-fold intersections of distinct
+open sets $U_{\gamma,k}$), and $X = \bigcup_{m=0}^\infty F_m$. Given any
+nonempty open set $W \subseteq X$, Baire category (\cref{prop:ambient-ch}(1))
+ensures that some $F_m \cap W$ has nonempty interior in $W$. Choosing the
+least such $m$, let $V_0 = \Int(F_m \cap W) \ne \emptyset$. By minimality of
+$m$, $V_0$ is not contained in $F_{m-1}$ (for $m \ge 1$), so there exists
+$x_0 \in V_0$ belonging to exactly $m$ sets $U_{\gamma_1,k}, \dots,
+U_{\gamma_m,k}$. Put $V = V_0 \cap \bigcap_{i=1}^m U_{\gamma_i,k}$ (or
+$V = V_0$ if $m = 0$); then $V$ is a nonempty open subset of $W$, and since
+every $y \in V \subseteq F_m$ already belongs to $U_{\gamma_1,k}, \dots,
+U_{\gamma_m,k}$, it cannot belong to any other $U_{\gamma,k}$. Thus $V$ meets
+at most $m$ sets of the family $\{U_{\gamma,k} : \gamma \in \Gamma\}$.
+
+By Zorn's lemma, choose a maximal pairwise disjoint family $\mathcal{W}_k$ of
+nonempty open subsets of $X$, each meeting only finitely many $U_{\gamma,k}$.
+By $\mathrm{ccc}$, $\mathcal{W}_k$ is countable, and by the Baire argument
+above, $\bigcup \mathcal{W}_k$ is dense in $X$. Every nonempty $U_{\gamma,k}$
+must meet $\bigcup \mathcal{W}_k$ and hence meets some $W \in \mathcal{W}_k$;
+since each $W$ meets only finitely many $U_{\gamma,k}$, the set
+$\Gamma_k = \{\gamma \in \Gamma : U_{\gamma,k} \ne \emptyset\}$ is countable.
+Therefore the set of all active coordinates $\Gamma_0 = \bigcup_{k=0}^\infty
+\Gamma_k$ is countable, so $X$ embeds into the second-countable space
+$\R^{\Gamma_0}$ and is metrizable by \cref{prop:ambient-ch}(3).
+\end{proof}
+
+When a Corson compactum is scattered, it also upgrades automatically to an
+Eberlein compactum---a landmark theorem of Alster (1979) whose proof rests on
+a subtle point-countable-to-point-finite clopen refinement lemma for
+non-covering families.
+
+\begin{lemma}[Alster's refinement lemma~\cite{encyclopedia-general-topology}]
+\label{lem:alster-refinement}
+Every point-countable family $\mathcal{U}$ of clopen subsets of a scattered
+compact Hausdorff space $X$ admits a point-finite clopen refinement
+$\mathcal{V}$ with the same union: every $V \in \mathcal{V}$ is clopen and
+contained in some $U \in \mathcal{U}$, every $x \in X$ belongs to only finitely
+many $V \in \mathcal{V}$, and $\bigcup \mathcal{V} = \bigcup \mathcal{U}$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Proceed by transfinite induction on the cardinality $\kappa = \card{\mathcal{U}}$.
+For $\kappa \le \aleph_0$, writing $\mathcal{U} = \{U_0, U_1, \dots\}$ and
+replacing each $U_n$ by $U_n \setminus \bigcup_{k < n} U_k$ yields a pairwise
+disjoint clopen refinement with the same union. For uncountable $\kappa$,
+construct an increasing transfinite chain $\langle \mathcal{U}_\alpha :
+\alpha < \kappa \rangle$ of subfamilies of $\mathcal{U}$ with
+$\bigcup_{\alpha < \kappa} \mathcal{U}_\alpha = \mathcal{U}$ and
+$\card{\mathcal{U}_\alpha} < \kappa$ such that each $\mathcal{U}_\alpha$ is
+closed under \emph{Cantor--Bendixson top absorption}: whenever $K = \bigcap
+\mathcal{F}$ is a nonempty finite intersection of sets in $\mathcal{U}_\alpha$,
+every $W \in \mathcal{U}$ meeting the finite top Cantor--Bendixson derivative
+of $K$ already belongs to $\mathcal{U}_\alpha$. Because every nonempty compact
+scattered set has finite top derivative and $\mathcal{U}$ is point-countable,
+closing any subfamily of size $< \kappa$ under this operation stabilizes in
+$\omega$ steps without increasing cardinality above $\max\{\aleph_0,
+\card{\text{seed}}\} < \kappa$.
+
+Set $\mathcal{S}_\alpha = \mathcal{U}_\alpha \setminus \bigcup_{\beta < \alpha}
+\mathcal{U}_\beta$. Each $\mathcal{S}_\alpha$ has cardinality $< \kappa$, so
+the induction hypothesis produces a point-finite clopen refinement
+$\mathcal{V}_\alpha$ of $\mathcal{S}_\alpha$ with $\bigcup \mathcal{V}_\alpha
+= \bigcup \mathcal{S}_\alpha$. Put $\mathcal{V} = \bigcup_{\alpha < \kappa}
+\mathcal{V}_\alpha$; clearly $\bigcup \mathcal{V} = \bigcup \mathcal{U}$. To
+verify that $\mathcal{V}$ is point-finite, suppose for contradiction that some
+$x \in X$ belongs to sets from $\mathcal{V}_{\alpha_0}, \mathcal{V}_{\alpha_1},
+\dots$ for a strictly increasing sequence $\alpha_0 < \alpha_1 < \cdots$. Pick
+$W_n \in \mathcal{S}_{\alpha_n}$ containing $x$, and let $K_n = \bigcap_{k \le n}
+W_k$. Each $K_n$ is a nonempty compact scattered subset of $X$ (containing $x$)
+with $W_0, \dots, W_n \in \mathcal{U}_{\alpha_n}$. Because $W_{n+1} \in
+\mathcal{S}_{\alpha_{n+1}}$ does not belong to $\mathcal{U}_{\alpha_n}$,
+Cantor--Bendixson top absorption of $\mathcal{U}_{\alpha_n}$ forces $W_{n+1}$
+to be disjoint from the top derivative of $K_n$, so the Cantor--Bendixson
+height of $K_{n+1}$ is strictly less than that of $K_n$ for every $n \in \N$---contradicting
+the well-foundedness of the ordinals.
+\end{proof}
+
+\begin{theorem}[Alster's theorem~\cite{encyclopedia-general-topology}]
+\label{thm:alster-corson-scattered}
+Every scattered Corson compactum $X$ is Eberlein compact.
+\end{theorem}
+
+\begin{proof}
+As in \cref{thm:hpar-scattered-eberlein}, $X$ is zero-dimensional, and it
+suffices by Rosenthal's criterion to exhibit a $\sigma$-point-finite
+$T_0$-separating family of clopen subsets of $X$ (equivalently, as used
+directly in the argument below, a point-finite family $\mathcal{V}$ of clopen
+Eberlein compact subsets of $X$ whose complement $X \setminus \bigcup
+\mathcal{V}$ has at most one point: assigning each $V \in \mathcal{V}$ a
+characteristic coordinate and copying its $c_0$-embedding coordinates, extended
+by $0$ outside $V$, embeds $X$ into $c_0$). Embed $X \hookrightarrow
+\Sigma(\R^\Gamma)$. Let $E \subseteq X$ be the open union of all clopen
+Eberlein compact subsets of $X$, and suppose $F = X \setminus E \ne \emptyset$.
+Pick an isolated point $x \in F$ and a clopen neighbourhood $K$ of $x$ with
+$K \cap F = \{x\}$; translating by $-e(x)$ in $\Sigma(\R^\Gamma)$ (which
+preserves countable supports), we may assume $e(x) = 0$.
+
+For each fixed pair $(\gamma, n) \in \Gamma \times \N$, the set
+\[
+  C_{\gamma,n} = \bigl\{y \in K : \card{e(y)(\gamma)} \ge \tfrac{1}{n+1}\bigr\}
+\]
+is closed (hence compact) in $K$ and contained in the open set
+$O_\gamma = \{y \in K : e(y)(\gamma) \ne 0\} \subseteq K \setminus \{x\}
+\subseteq E$. Each point of $C_{\gamma,n}$ admits a clopen Eberlein compact
+neighbourhood inside $O_\gamma$; by compactness of $C_{\gamma,n}$, finitely
+many such neighbourhoods cover $C_{\gamma,n}$, and their union is a single
+clopen Eberlein compact subset $W_{\gamma,n} \subseteq O_\gamma$ with
+$C_{\gamma,n} \subseteq W_{\gamma,n}$. Because every $y \in K$ has countable
+support $\supp(e(y))$, it belongs to $O_\gamma$ for only countably many
+$\gamma \in \Gamma$, so the family $\mathcal{W} = \{W_{\gamma,n} : (\gamma, n)
+\in \Gamma \times \N\}$ is a point-countable family of clopen subsets of $K$.
+Moreover, every $y \in K \setminus \{x\}$ has $e(y) \ne 0$ and thus lies in
+some $C_{\gamma,n} \subseteq W_{\gamma,n}$, so $\bigcup \mathcal{W} =
+K \setminus \{x\}$.
+
+Applying \cref{lem:alster-refinement} to $\mathcal{W}$ on the scattered compact
+Hausdorff space $K$ produces a point-finite clopen refinement $\mathcal{V}$
+with $\bigcup \mathcal{V} = K \setminus \{x\}$. Every $V \in \mathcal{V}$ is a
+clopen (hence closed) subset of some Eberlein compactum $W_{\gamma,n}$ and is
+therefore Eberlein compact. Since $K \setminus \bigcup \mathcal{V} = \{x\}$ is
+a singleton, gluing the $c_0$-embeddings of all $V \in \mathcal{V}$ with their
+characteristic indicators embeds $K$ into $c_0$, proving that $K$ is Eberlein
+compact---contradicting $x \notin E$. Hence $E = X$, and compactness yields a
+finite clopen Eberlein cover of $X$, showing that $X$ is Eberlein compact.
+\end{proof}
+
+For scattered spaces, the countable chain condition directly forces
+separability (and in combination with \cref{thm:rosenthal-eberlein-ccc} and
+\cref{thm:alster-corson-scattered}, every scattered $\mathrm{ccc}$ Corson
+compactum is metrizable and hence countable).
+
+\begin{proposition}[Scattered $\mathrm{ccc}$ spaces are separable]
+\label{prop:scattered-ccc-sep}
+Every scattered space $X$ satisfying the countable chain condition is
+separable.
+\end{proposition}
+
+\begin{proof}
+Let $D = \{x \in X : \{x\} \text{ is open}\}$ be the set of isolated points of
+$X$. Every nonempty open subset $U \subseteq X$ contains a point $x$ isolated
+in $U$ by scatteredness; because $U$ is open, $\{x\}$ is open in $X$, so
+$x \in D \cap U$. Thus $D$ is dense in $X$. On the other hand,
+$\{\{x\} : x \in D\}$ is a pairwise disjoint family of nonempty open sets, so
+$\mathrm{ccc}$ forces $D$ to be countable.
+\end{proof}
+
+Finally, at the opposite extreme from convergence and Banach-space compacta
+stand the $F$-spaces and extremally disconnected compacta. Their defining
+separation of disjoint cozero sets simultaneously prohibits nontrivial
+convergent sequences and forces copies of $\beta\N$ inside every infinite
+compact Hausdorff $F$-space.
+
+\begin{theorem}[Infinite compact Hausdorff $F$-spaces embed $\beta\N$ and forbid convergent sequences~\cite{gillman-jerison,engelking}]
+\label{thm:f-space-beta-nat}
+Let $X$ be a compact Hausdorff $F$-space. Then:
+\begin{enumerate}
+  \item $X$ has no nontrivial convergent sequence;
+  \item if $X$ is infinite, then $X$ contains a topological copy of $\beta\N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish~(1) and~(2) using the same uniform bump-sum device.
+
+For~(1), suppose for contradiction that $(x_n)_{n \in \N}$ is an injective
+sequence in $X$ converging to $x \in X$. Omitting at most one term, we may
+assume $x_n \ne x$ for all $n$. Because each $x_n$ is isolated in the compact
+set $\{x_n : n \in \N\} \cup \{x\}$, regularity and Hausdorffness allow us to
+choose inductively pairwise disjoint open neighbourhoods $U_n \ni x_n$ with
+$x \notin \cl{U_n}$. By complete regularity (\cref{prop:ambient-ch}(1)), pick
+for each $n$ a continuous function $g_n : X \to \I$ with $g_n(x_n) = 1$ and
+$g_n = 0$ outside $U_n$. Define
+\[
+  F_0(z) = \sum_{k=0}^\infty 2^{-2k} g_{2k}(z), \qquad
+  F_1(z) = \sum_{k=0}^\infty 2^{-(2k+1)} g_{2k+1}(z).
+\]
+Both series converge uniformly on $X$ by the Weierstrass $M$-test, so $F_0$
+and $F_1$ are continuous. Their cozero sets $W_0 = \{F_0 > 0\} \subseteq
+\bigcup_{k=0}^\infty U_{2k}$ and $W_1 = \{F_1 > 0\} \subseteq
+\bigcup_{k=0}^\infty U_{2k+1}$ are disjoint, yet $\{x_{2k} : k \in \N\}
+\subseteq W_0$ and $\{x_{2k+1} : k \in \N\} \subseteq W_1$ both converge to
+$x$, so $x \in \cl{W_0} \cap \cl{W_1}$, contradicting the $F$-space property.
+
+For~(2), suppose $X$ is infinite. Every infinite Hausdorff space contains a
+sequence $(x_n)_{n \in \N}$ separated by pairwise disjoint open sets
+$U_n \ni x_n$ (inductively pick two distinct points $a, b$ inside the current
+infinite open set $V$ with disjoint open neighbourhoods $W_a, W_b \subseteq V$;
+by regularity shrink $W_a, W_b$ so $\cl{W_a} \cap \cl{W_b} = \emptyset$, and
+keep whichever of $V \setminus \cl{W_a}$ or $V \setminus \cl{W_b}$ is
+infinite). Choose continuous $g_n : X \to \I$ with $g_n(x_n) = 1$ and
+$g_n = 0$ outside $U_n$. By the universal property of the Stone--\v{C}ech
+compactification, the map $f : \N \to X$, $f(n) = x_n$, extends to a
+continuous map $\beta f : \beta\N \to X$. We claim $\beta f$ is injective.
+Given distinct ultrafilters $p, q \in \beta\N$, choose $A \in p$ with
+$A^c = \N \setminus A \in q$, and form the uniformly convergent continuous
+functions
+\[
+  F_A(z) = \sum_{n \in A} 2^{-n} g_n(z), \qquad
+  F_{A^c}(z) = \sum_{n \notin A} 2^{-n} g_n(z).
+\]
+Their cozero sets $W_A = \{F_A > 0\} \subseteq \bigcup_{n \in A} U_n$ and
+$W_{A^c} = \{F_{A^c} > 0\} \subseteq \bigcup_{n \notin A} U_n$ are disjoint,
+so the $F$-space property forces $\cl{W_A} \cap \cl{W_{A^c}} = \emptyset$.
+Because $f(A) \subseteq W_A$ and $A \in p$, continuity of $\beta f$ places
+$\beta f(p) \in \cl{f(A)} \subseteq \cl{W_A}$, and symmetrically
+$\beta f(q) \in \cl{W_{A^c}}$. Hence $\beta f(p) \ne \beta f(q)$. By
+\cref{prop:ambient-ch}(2), $\beta f$ is a topological embedding of $\beta\N$
+into $X$.
+\end{proof}
+
+\begin{corollary}[Structural isolation of infinite $F$-spaces]
+\label{cor:f-space-isolation}
+No infinite compact Hausdorff $F$-space (and in particular no infinite
+extremally disconnected compact Hausdorff space) is sequentially compact,
+countably tight, completely normal, of cardinality at most $\cont$, dyadic,
+Corson compact, or linearly orderable.
+\end{corollary}
+
+\begin{proof}
+Every extremally disconnected space is an $F$-space (disjoint open sets have
+disjoint closures since the closure of an open set is open). By
+\cref{thm:f-space-beta-nat}, an infinite compact Hausdorff $F$-space $X$
+contains a copy of $\beta\N$ and has no nontrivial convergent sequence. Since
+$\beta\N$ fails $\mathrm{SeqC}$, $t \le \omega$, $\Tfive$, and
+$\card{X} \le \cont$ (for $\card{\beta\N} = 2^\cont > \cont$), and all four
+properties are hereditary to closed subspaces, $X$ fails all four. Finally,
+every infinite dyadic compactum has a nontrivial convergent sequence
+(\cref{rem:dyadic-extras}), every Corson compactum is Fr\'echet--Urysohn
+(hence countably tight), and every linearly orderable space is completely
+normal, ruling out $\mathrm{Dy}$, $\mathrm{Cor}$, and $\mathrm{LO}$ as well.
+\end{proof}
