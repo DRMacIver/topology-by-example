@@ -1232,10 +1232,10 @@ private theorem locallyFinite_four_blocks {W : Set Space} {ιK ιL ιM ιU : Typ
     (hKL : ∀ k i, Disjoint (VK k) (VL i))
     (hMK : ∀ m k, Disjoint (VM m) (VK k))
     (hML : ∀ m i, Disjoint (VM m) (VL i))
-    (hcov : ∀ x ∈ W, x ∈ (⋃₀ ((if P0 then {{p0}} else ∅) ∪ range VK ∪ range VL ∪
+    (hcov : ∀ x ∈ W, x ∈ (⋃₀ ((if P0 then { {p0} } else ∅) ∪ range VK ∪ range VL ∪
       ⋃ m : ιM, (fun u : ιU ↦ VM m ∩ U u) '' (FM m : Set ιU)))) :
     let 𝒱 : Set (Set Space) :=
-      (if P0 then {{p0}} else ∅) ∪ range VK ∪ range VL ∪
+      (if P0 then { {p0} } else ∅) ∪ range VK ∪ range VL ∪
         ⋃ m : ιM, (fun u : ιU ↦ VM m ∩ U u) '' (FM m : Set ιU)
     ∀ x ∈ W, ∃ N : Set Space, IsOpen N ∧ x ∈ N ∧ {v ∈ 𝒱 | (v ∩ N).Nonempty}.Finite := by
   intro 𝒱 x hxW
@@ -1404,7 +1404,7 @@ private theorem open_subspace_paracompact (W : Set Space) (hWo : IsOpen W) :
   let VK : K₁' → Set Space := fun k ↦ wedge k.val.val (FK k.val)
   let VM : M_min' → Set Space := fun m ↦ cone m.val.val
   let 𝒱 : Set (Set Space) :=
-    (if emptyChain ∈ W then {{emptyChain}} else ∅) ∪ range VK ∪ range pieceL ∪
+    (if emptyChain ∈ W then { {emptyChain} } else ∅) ∪ range VK ∪ range pieceL ∪
       ⋃ m : M_min', (fun u : 𝒰W ↦ VM m ∩ U u) '' (FM m : Set 𝒰W)
   have h𝒱cov : ∀ x ∈ W, x ∈ ⋃₀ 𝒱 := by
     intro x hxW
