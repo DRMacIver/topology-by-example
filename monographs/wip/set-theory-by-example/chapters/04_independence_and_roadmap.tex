@@ -1,0 +1,154 @@
+\chapter{Syntactic Independence, Joint Consistency, and Roadmap}
+\label{ch:independence}
+
+% ============================================================================
+\section{Full Syntactic \texorpdfstring{$\ZFC$}{ZFC} Independence of All Twelve Axioms}
+\label{sec:syntactic-independence}
+% ============================================================================
+
+Combining our four countable transitive models (\cref{tab:model-matrix}) with
+the first-order Soundness Theorem (\texttt{Provable.satisfies\_of\_sentences}
+in \texttt{Soundness.lean}) upgrades every model existence theorem to genuine
+proof-theoretic unprovability from first-order $\ZFC$:
+
+\begin{theorem}[Complete $\ZFC$ Independence of the Twelve Axioms]
+\label{thm:all-12-independent}
+For each of the twelve closed first-order sentences $\varphi \in
+\mathtt{ZFFormula}$ listed in \cref{tab:independence},
+\[
+  \neg\,\mathtt{Provable}\;\mathtt{zfcTheory}\;\varphi
+  \quad\text{and}\quad
+  \neg\,\mathtt{Provable}\;\mathtt{zfcTheory}\;(\neg\varphi).
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{All twelve syntactic $\ZFC$ independence theorems ($24$ unprovability
+theorems) in \texttt{TopologyByExample/Forcing/AxiomConsistency.lean}.}
+\label{tab:independence}
+\begingroup\footnotesize
+\begin{tabular}{@{}r l l l l@{}}
+\toprule
+\textbf{\#} & \textbf{Axiom $\varphi$} & \textbf{Witness ($\ZFC \nvdash \neg\varphi$)} & \textbf{Witness ($\ZFC \nvdash \varphi$)} & \textbf{Lean Theorem} \\
+\midrule
+1  & $\CH$                        & Model~1 ($L$)     & Models~2, 3, 4    & \texttt{ch\_independent\_of\_zfc} \\
+2  & $\cont = \aleph_2$           & Models~2, 4       & Models~1, 3       & \texttt{continuumEqAleph2\_independent\_of\_zfc} \\
+3  & $\aleph_2 < \cont$           & Model~3           & Models~1, 2, 4    & \texttt{continuumGtAleph2\_independent\_of\_zfc} \\
+4  & $\aleph_\omega \le \cont$    & Model~3           & Models~1, 2, 4    & \texttt{continuumGeAlephOmega\_independent\_of\_zfc} \\
+5  & $\aleph_\omega \le 2^{\cont}$& Model~3           & Models~1, 2, 4    & \texttt{powerContinuumGeAlephOmega\_independent\_of\_zfc} \\
+6  & $2^{\aleph_1} = \cont$       & Models~2, 3, 4    & Model~1 ($L$)     & \texttt{powerAleph1EqContinuum\_independent\_of\_zfc} \\
+7  & $\mathfrak{b} = \aleph_1$    & Models~1, 2, 3    & Model~4 ($\MA$)   & \texttt{boundingNumberEqAleph1\_independent\_of\_zfc} \\
+8  & $\mathfrak{t} = \aleph_1$    & Models~1, 2, 3    & Model~4 ($\MA$)   & \texttt{towerNumberEqAleph1\_independent\_of\_zfc} \\
+9  & $\mathfrak{t} = \cont$       & Models~1, 4       & Models~2, 3       & \texttt{towerNumberEqContinuum\_independent\_of\_zfc} \\
+10 & $\Diam$                      & Model~1 ($L$)     & Models~2, 3, 4    & \texttt{diamond\_independent\_of\_zfc} \\
+11 & $\ST$ (Souslin tree)         & Models~1, 2, 3    & Model~4 ($\MA$)   & \texttt{existsBinarySouslinTree\_independent\_of\_zfc} \\
+12 & $\clubstar$                  & Model~1 ($L$)     & Model~4 ($\MA$)   & \texttt{clubGuessingStar\_independent\_of\_zfc} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+% ============================================================================
+\section{Coverage of \texttt{content/consistency.yaml}}
+\label{sec:consistency-yaml}
+% ============================================================================
+
+Across the \emph{Topology by Example} studies, whenever a topological result
+assumes two or more set-theoretic axiom literals simultaneously, their joint
+consistency is recorded in \texttt{content/consistency.yaml}. Our four models
+already supply Lean-verified witnesses for three of the four original
+multi-axiom combinations recorded there:
+\begin{enumerate}
+  \item \texttt{[continuum-at-least-aleph-omega, power-continuum-at-least-aleph-omega]}
+    ($\aleph_\omega \le \cont \land \aleph_\omega \le 2^{\cont}$):
+    witnessed by \textbf{Model~3} ($L[\Add(\omega, \aleph_\omega)]$).
+  \item \texttt{[\textasciitilde continuum-at-least-aleph-omega, \textasciitilde power-continuum-at-least-aleph-omega]}
+    ($\cont < \aleph_\omega \land 2^{\cont} < \aleph_\omega$):
+    witnessed by \textbf{Models~1, 2, and~4}.
+  \item \texttt{[bounding-number-aleph-one, \textasciitilde ch]}
+    ($\mathfrak{b} = \aleph_1 \land \neg\CH$):
+    witnessed by \textbf{Models~2 and~3}.
+  \item \texttt{[\textasciitilde continuum-at-least-aleph-omega, power-continuum-at-least-aleph-omega]}
+    ($\cont < \aleph_\omega \land \aleph_\omega \le 2^{\cont}$):
+    \textbf{not yet realised} by Models~1--4; this motivates Model~5 in
+    \cref{sec:roadmap} below~\cite{easton-1970,friedman-honzik-2008}.
+\end{enumerate}
+
+% ============================================================================
+\section{The Two Open Cells: \texorpdfstring{$\clubstar$}{club*} in Cohen Models}
+\label{sec:open-cells}
+% ============================================================================
+
+Only two of the $48$ entries in \cref{tab:model-matrix} remain unresolved in
+Lean~4: whether Good's club-guessing principle $\clubstar$ holds or fails in
+$L[\Add(\omega, \omega_2)]$ and $L[\Add(\omega, \aleph_\omega)]$.
+
+It is worth noting why $\clubstar$ did not fall out immediately from the same
+techniques that settled $\mathfrak{b} = \aleph_1$, $\mathfrak{t} = \aleph_1$,
+and $\ST$ in \cref{thm:cohen-preservation}:
+\begin{itemize}
+  \item For $\mathfrak{b} = \aleph_1$ and $\mathfrak{t} = \aleph_1$, any
+    purported counterexample ($g \in \omega^\omega$ or $S \subseteq \omega$) is
+    a single real, whose nice name depends on only a \emph{countable} set of
+    Cohen coordinates $I \subseteq \kappa$.
+  \item For a binary Souslin tree $T$, a purported uncountable antichain
+    $\dot{A} \subseteq T$ can depend on $\aleph_1$ Cohen coordinates, but
+    precaliber $\aleph_1$ collapses the problem to pairwise compatibility of
+    conditions forcing individual nodes into $\dot{A}$.
+  \item For $\clubstar$, a purported counterexample $\dot{A} \subseteq \omega_1$
+    can likewise depend on $\aleph_1$ Cohen coordinates, \emph{and} the
+    requirement is not merely hitting $\dot{A}$ once per condition, but hitting
+    $\dot{A}$ \emph{cofinally} inside $\ran(L_\alpha)$ on an entire \emph{club}
+    of limit ordinals $\alpha < \omega_1$. Controlling $\omega_1$-sized
+    supports across a club of countable reflection points is a genuinely
+    subtler preservation question, and a clean standalone target for a future
+    revision.
+\end{itemize}
+
+% ============================================================================
+\section{Roadmap: Future Models and Expanding the Table}
+\label{sec:roadmap}
+% ============================================================================
+
+Version~\MonographVersion\ lays the foundation of \emph{Set Theory by Example}.
+The most rewarding next milestones---both for completing the set-theoretic
+companion to our topology monographs and for exercising higher tiers of the
+forcing engine---are:
+
+\begin{enumerate}
+  \item \textbf{Model~5: Countably closed Cohen subsets of $\omega_1$
+    ($\Add(\omega_1, \aleph_{\omega+1})$ over $L$).}
+    Countably closed forcing adds no new reals, preserving $\CH$ (so
+    $\cont = \aleph_1 < \aleph_\omega$) while pushing $2^{\cont} =
+    2^{\aleph_1}$ to $\aleph_{\omega+1} \ge \aleph_\omega$~\cite{easton-1970,
+    friedman-honzik-2008}. This immediately realises the fourth joint
+    consistency entry of \texttt{content/consistency.yaml} and cleanly
+    separates $\aleph_\omega \le 2^{\cont}$ from $\neg\CH$.
+  \item \textbf{Model~6: $\MA(\aleph_1)$ with $\cont > \aleph_2$
+    (length-$\omega_3$ or length-$\aleph_{\omega+1}$ Solovay--Tennenbaum
+    iteration).}
+    Separates $\MA(\aleph_1)$ from $\cont = \aleph_2$, combines $\MA(\aleph_1)$
+    with $\aleph_\omega \le \cont$, and distinguishes $\mathfrak{t} > \aleph_1$
+    from $\mathfrak{t} = \cont$ when $\cont > \aleph_2$.
+  \item \textbf{Model~7: $\CH + \SH$ and $\CH + \neg\Diam$ (proper forcing /
+    countable-support iterations).}
+    Separates $\CH$ from both $\Diam$ and Souslin trees, exercising the
+    countable-support proper-forcing tier of the forcing engine
+    (\cite{kunen-1980-independence-proofs,jech-2003-set-theory}).
+  \item \textbf{Model~8: Separating $\mathfrak{t}$, $\mathfrak{b}$,
+    $\mathfrak{s}$, and $\mathfrak{d}$ (Hechler, random, and Laver models).}
+    In all four current models, $\mathfrak{t} = \mathfrak{b}$ ($\aleph_1$ in
+    Models~1--3, $\aleph_2$ in Model~4). Iterated Hechler forcing and random
+    real forcing separate $\mathfrak{t} < \mathfrak{b}$ and $\mathfrak{s} <
+    \mathfrak{b}$, opening the door to full van~Douwen and Cicho\'n diagram
+    models~\cite{blass-2003-combinatorial-cardinal,
+    miller-1995-descriptive-set-theory-forcing,zapletal-2008-forcing-idealized}.
+  \item \textbf{Expanding to all sixteen axioms in \texttt{content/axioms/} and
+    adding a slice checker.}
+    Adding syntactic sentences and model evaluations for $\MA(\aleph_1)$,
+    $\MA(\sigma\text{-centred})$, $\mathfrak{p} = \cont$, and $\mathfrak{s} =
+    \aleph_1$, settling the two $\clubstar$ Cohen cells, and building a
+    mechanical truth-table closure checker over the axioms mirroring
+    \texttt{content/slices/}.
+\end{enumerate}
