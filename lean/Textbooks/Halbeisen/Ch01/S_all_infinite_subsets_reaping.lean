@@ -12,8 +12,8 @@ The item says that the family of all infinite subsets of ω is a reaping family 
 monochromatic sense: every two-colouring of ω has a monochromatic member of the family. The statement
 uses Chapter 1's `IsMonochromaticReapingFamily` with the family written out as the set of infinite
 subsets of ℕ. Membership in that family is infiniteness, so the family's members are infinite as the
-definition requires. The book proves nothing here (the item is an example, omitted as obvious), so the
-proof stage needs only the infinite pigeonhole principle for a two-colouring.
+definition requires. The book omits the argument as obvious. It is the infinite pigeonhole principle for a
+two-colouring: one of the two colour classes of ω is infinite, and that class is the monochromatic member.
 
 Not formalized: none.
 
@@ -27,6 +27,8 @@ namespace Halbeisen
 family: for every two-colouring of ω some member of the family is monochromatic. -/
 theorem all_infinite_subsets_isMonochromaticReapingFamily :
     IsMonochromaticReapingFamily {x : Set ℕ | x.Infinite} := by
-  sorry
+  refine ⟨fun x hx => hx, fun c => ?_⟩
+  obtain ⟨i, hi⟩ := Finite.exists_infinite_fiber c
+  exact ⟨c ⁻¹' {i}, Set.infinite_coe_iff.1 hi, i, fun n hn => by simpa using hn⟩
 
 end Halbeisen

@@ -33,6 +33,14 @@ universe u
 finitely many colours, then some colour is given to infinitely many of the objects. -/
 theorem infinite_pigeon_hole_principle {α : Type u} (S : Set α) (hS : S.Infinite) (r : ℕ)
     (f : α → Fin r) : ∃ i : Fin r, (S ∩ f ⁻¹' {i}).Infinite := by
-  sorry
+  by_contra h
+  push Not at h
+  apply hS
+  have hcover : S = ⋃ i : Fin r, (S ∩ f ⁻¹' {i}) := by
+    ext x
+    simp only [mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
+    exact ⟨fun hx => ⟨f x, hx, rfl⟩, fun ⟨_, hx, _⟩ => hx⟩
+  rw [hcover]
+  exact Set.finite_iUnion h
 
 end Halbeisen

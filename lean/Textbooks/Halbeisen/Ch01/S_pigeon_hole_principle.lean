@@ -34,13 +34,14 @@ universe u
 receives one of `n` colours, then two distinct members of `S` receive the same colour. -/
 theorem pigeon_hole_colouring {α : Type u} (S : Finset α) (n : ℕ) (c : α → Fin n)
     (hmn : n < S.card) :
-    ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ c x = c y := by
-  sorry
+    ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ c x = c y :=
+  Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.univ) (by simpa using hmn)
+    (fun _ _ => Finset.mem_univ _)
 
 /-- Halbeisen 1.S.pigeon_hole_principle. If `n + 1` pigeons each occupy one of `n` holes, then two distinct
 pigeons occupy the same hole. -/
 theorem pigeon_hole_pigeons (n : ℕ) (f : Fin (n + 1) → Fin n) :
-    ∃ i j : Fin (n + 1), i ≠ j ∧ f i = f j := by
-  sorry
+    ∃ i j : Fin (n + 1), i ≠ j ∧ f i = f j :=
+  Fintype.exists_ne_map_eq_of_card_lt f (by simp)
 
 end Halbeisen
