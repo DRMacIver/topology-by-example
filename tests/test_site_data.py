@@ -22,8 +22,9 @@ from topology_by_example.slices import (Witness, base_rows, check_slice, decide,
                                         pretty, row_str)
 
 SPARSE_STUDY = "connectedness-separation-covering"
+COMPACT_HAUSDORFF_STUDY = "compact-hausdorff"
 WIP_STUDY = "other-properties"
-PUBLISHED_MONOS = [SPARSE_STUDY, WIP_STUDY]
+PUBLISHED_MONOS = [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY]
 
 
 @pytest.fixture(scope="module")
@@ -155,7 +156,7 @@ def test_properties_index_diagram(built, content):
     lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == [SPARSE_STUDY, WIP_STUDY, "further-separation", "extreme-connectedness", "cardinality"]
+    assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, "further-separation", "cardinality"]
     ov = built.site.property_overview("../")
     main = [p for _, ps in built.site.property_groups for p in ps]
     assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
@@ -192,7 +193,7 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "other-properties"
+        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties"
     ]
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
@@ -207,6 +208,11 @@ def test_front_page_lists(built, content):
             assert "21 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
+        elif sid == COMPACT_HAUSDORFF_STUDY:
+            assert "143 combinations have examples in ZFC" in block
+            assert "53 further combinations have conditional examples" in block
+            assert "481 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
@@ -790,7 +796,7 @@ def test_drafts_build(drafts_built, content):
         assert (res.out / res.site.page_path("slice", sid)).is_file()
     assert (res.out / "spaces" / "omega-one.html").is_file()
     assert all("drafts-banner" in html for html in res.site.pages.values())
-    assert res.site.front_studies == [SPARSE_STUDY, WIP_STUDY]
+    assert res.site.front_studies == PUBLISHED_MONOS
 
 
 @pytest.mark.integration
@@ -899,18 +905,19 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
 
 @pytest.mark.integration
 def test_grid_columns_are_grouped_by_study(built):
-    """The grid's columns come in groups: Volume 1 (30 properties), the 8 additional properties of
-    WIP Other Properties, then the named groups of content/property-groups.yaml."""
+    """The grid's columns come in groups: Volume 1 (30 properties), the additional properties of
+    WIP Compact Hausdorff and WIP Other Properties, then the named groups of content/property-groups.yaml."""
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
-        SPARSE_STUDY, WIP_STUDY, "further-separation",
+        SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, "further-separation",
         "further-countability", "further-compactness", "category-and-completeness",
         "extreme-connectedness", "cardinality"]
     assert len(groups[0][1]) == 30
-    assert len(groups[1][1]) == 8
+    assert len(groups[1][1]) == 6
+    assert len(groups[2][1]) == 5
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "30", "8", "3", "3", "6", "1", "4", "3"]
+        "30", "6", "5", "3", "1", "6", "1", "3", "3"]
 
 
 @pytest.mark.integration
@@ -979,7 +986,11 @@ def test_monograph_series_and_wip_pages(built):
     idx = (built.out / "monographs" / "index.html").read_text(encoding="utf-8")
     assert "Series volumes" in idx and "Work-in-progress monographs" in idx
     assert "Topology by Example 1: Separation, Connectedness, and Covering" in idx
+    assert "Compact Hausdorff" in idx
     assert "Topology by Example WIP: Other Properties" in idx
+    ch = (built.out / "monographs" / "compact-hausdorff.html").read_text(encoding="utf-8")
+    assert "work in progress" in ch
+    assert "Incomplete classification" in ch
     wip = (built.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     assert "work in progress" in wip
     assert "Incomplete classification" in wip

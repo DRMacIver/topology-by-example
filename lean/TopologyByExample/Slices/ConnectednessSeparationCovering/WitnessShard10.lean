@@ -13372,7 +13372,7 @@ private theorem fact3166 : TopologyByExample.HasClosedPoint TopologyByExample.Be
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3167 : TopologyByExample.HasClosedPoint ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ContinuumCube)) :=
-  propLogic229 _ _ _ ((«conditional_rule.sum-has-closed-point» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.ContinuumCube)) : ((TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.HasClosedPoint ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.ContinuumCube) → (TopologyByExample.HasClosedPoint ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ContinuumCube)))))) fact3166
+  propLogic231 _ _ _ ((«conditional_rule.sum-has-closed-point» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.ContinuumCube)) : ((TopologyByExample.HasClosedPoint TopologyByExample.BernsteinPlane.carrier) → (TopologyByExample.HasClosedPoint ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ContinuumCube)))) ∧ ((TopologyByExample.HasClosedPoint TopologyByExample.ContinuumCube) → (TopologyByExample.HasClosedPoint ((TopologyByExample.BernsteinPlane.carrier) ⊕ (TopologyByExample.ContinuumCube)))))) fact3166
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3168 : ¬(T0Space (sp19)) :=
@@ -15154,7 +15154,7 @@ private theorem fact3610 : TopologyByExample.LocallyArcConnectedSpace TopologyBy
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3611 : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly :=
-  propLogic225 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) (fun _ _ _ ↦ («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Butterfly)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)) fact3591 fact3604 fact3610
+  propLogic227 (TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly) (RegularSpace TopologyByExample.Butterfly) (fun _ _ _ ↦ («conditional_rule.regular-path-connected-locally-arc-connected-implies-arc-connected» (X := (TopologyByExample.Butterfly)) : TopologyByExample.ArcConnectedSpace TopologyByExample.Butterfly)) fact3591 fact3604 fact3610
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3612 : LocallyPathConnectedSpace TopologyByExample.Butterfly :=
@@ -15833,7 +15833,7 @@ private theorem fact3782 : SecondCountableTopology (TopologyByExample.UniformCon
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3783 : TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)) :=
-  propLogic219 (TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (RegularSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (SecondCountableTopology (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (T2Space (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (fun _ _ _ ↦ («conditional_rule.regular-t2-second-countable-implies-metrizable» (X := (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) : TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)))) fact3752 fact3743 fact3782
+  propLogic226 (TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (RegularSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (SecondCountableTopology (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (T2Space (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) (fun _ _ _ ↦ («conditional_rule.regular-t2-second-countable-implies-metrizable» (X := (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier))) : TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)))) fact3752 fact3743 fact3782
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3784 : TopologicalSpace.MetrizableSpace (sp18) :=

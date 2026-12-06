@@ -20837,7 +20837,7 @@ private theorem fact4488 : ¬(TopologyByExample.StronglyConnectedSpace TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4489 : ¬(NormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogic232 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4485 fact4487 fact4488
+  propLogic234 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor) (CompactSpace TopologyByExample.CompactDispersionCantor) (NormalSpace TopologyByExample.CompactDispersionCantor) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor) (fun _ _ _ ↦ («conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactDispersionCantor)) fact4485 fact4487 fact4488
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4490 : ¬(T2Space TopologyByExample.CompactDispersionCantor) :=

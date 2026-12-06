@@ -1,0 +1,48 @@
+% Auto-generated implication Hasse diagrams for Compact Hausdorff properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=1.05cm and 1.35cm,
+  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize\sffamily, align=center},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, linknavy!80}
+]
+  \node[prop] (fin) {$\mathrm{Fin}$};
+  \node[prop, right=of fin] (cnt) {$\mathrm{Cnt}$};
+  \node[prop, right=of cnt] (met) {$\mathrm{Met}$};
+  \node[prop, right=of met] (c1) {$\mathrm{C}_1$};
+  \node[prop, right=of c1] (fu) {$\mathrm{FU}$};
+  \node[prop, right=of fu] (seq) {$\mathrm{Seq}$};
+  \node[prop, right=of seq] (ct) {$t\le\omega$};
+  \node[prop, below=0.95cm of fu] (rad) {$\mathrm{Rad}$};
+  \node[prop, below=0.95cm of seq] (seqc) {$\mathrm{SeqC}$};
+  \node[prop, below=0.95cm of ct] (nbn) {$\neg\beta\mathbb{N}$};
+  \node[prop, below=0.95cm of c1] (t6) {$T_6^*$};
+  \node[prop, below=0.95cm of met] (hpar) {$\mathrm{hPar}$};
+  \node[prop, below=0.95cm of cnt] (t5) {$T_5^*$};
+  \node[prop, below=0.95cm of t6] (eb) {$\mathrm{Eb}$};
+  \node[prop, below=0.95cm of rad] (cor) {$\mathrm{Cor}$};
+  \node[prop, below=0.95cm of hpar] (lo) {$\mathrm{LO}$};
+  \draw[arr] (fin) -- (cnt);
+  \draw[arr] (cnt) -- (met);
+  \draw[arr] (met) -- (c1);
+  \draw[arr] (c1) -- (fu);
+  \draw[arr] (fu) -- (seq);
+  \draw[arr] (seq) -- (ct);
+  \draw[arr] (fu) -- (rad);
+  \draw[arr] (rad) -- (seqc);
+  \draw[arr] (seq) -- (seqc);
+  \draw[arr] (seqc) -- (nbn);
+  \draw[arr] (met) -- (t6);
+  \draw[arr] (t6) -- (hpar);
+  \draw[arr] (t6) -- (c1);
+  \draw[arr] (hpar) -- (t5);
+  \draw[arr] (hpar) to[bend left=18] (fu);
+  \draw[arr] (met) to[bend right=25] (eb);
+  \draw[arr] (eb) -- (cor);
+  \draw[arr] (cor) -- (fu);
+  \draw[arr] (lo) to[bend right=15] (rad);
+  \draw[arr] (lo) -- (t5);
+\end{tikzpicture}
+\caption{Selected principal implications among the convergence, hereditary separation, and functional-analytic properties under the ambient compact Hausdorff hypothesis ($\mathrm{Cmp} \land T_2$).}
+\label{fig:ch-hasse}
+\end{figure}

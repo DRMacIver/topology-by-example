@@ -63,6 +63,7 @@ public import TopologyByExample.Theorems.CollapseParovicenko
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactCountablyCompact
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
@@ -72,6 +73,7 @@ public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -492,6 +494,14 @@ assert_standard_axioms TopologyByExample.CardinalArithmeticCases.power_aleph_one
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [PreconnectedSpace X] (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.CompactHausdorff.corsonCompact_preconnected_linearlyOrderable_separable h3
+-- corson-compact-linearly-orderable-implies-metrizable: Linearly orderable Corson compacta are metrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.CompactHausdorff.corsonCompact_linearlyOrderable_metrizable h2
+-- corson-compact-scattered-implies-eberlein-compact: Scattered Corson compacta are Eberlein compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.EberleinCompactSpace X :=
+    TopologyByExample.CompactHausdorff.corsonCompact_scattered_eberleinCompact
 -- corson-compact-separable-implies-metrizable: Separable Corson compact spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -617,6 +627,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [Fir
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] (h2 : ¬(Finite X)) :
     TopologyByExample.HasNontrivialConvergentSequence X :=
     TopologyByExample.CompactHausdorff.dyadic_infinite_hasNontrivialConvergentSequence h2
+-- dyadic-not-weight-at-most-c-implies-contains-beta-nat: Dyadic compacta of weight exceeding continuum contain a copy of βℕ
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] (h2 : ¬(TopologyByExample.WeightAtMostContinuum X)) :
+    TopologyByExample.ContainsBetaNat X :=
+    TopologyByExample.CompactHausdorff.dyadic_not_weightAtMostContinuum_containsBetaNat h2
 -- dyadic-radial-implies-metrizable: Radial dyadic compacta are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [TopologyByExample.RadialSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -1242,6 +1256,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [R0Space X] [R0Space Y] :
     R0Space (X × Y) :=
     inferInstance
+-- product-sequential-compact-t2-first-countable: Product of a sequential space with a compact Hausdorff first-countable space is sequential
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((SequentialSpace X) → (CompactSpace Y) → (T2Space Y) → (FirstCountableTopology Y) → (SequentialSpace (X × Y))) ∧ ((CompactSpace X) → (T2Space X) → (FirstCountableTopology X) → (SequentialSpace Y) → (SequentialSpace (X × Y))) :=
+    ⟨fun _ _ _ _ ↦ TopologyByExample.CompactHausdorff.product_sequential_of_compact_t2_firstCountable_right, fun _ _ _ _ ↦ TopologyByExample.CompactHausdorff.product_sequential_of_compact_t2_firstCountable_left⟩
 -- product-t0: A product of two nonempty spaces is T₀ iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (T0Space (X × Y)) ↔ (T0Space X) ∧ (T0Space Y) :=

@@ -1,0 +1,207 @@
+\chapter{Set-Theoretic Independence, Conditional Compacta, and the Frontier}
+\label{ch:frontier}
+
+\begin{summarybox}[Chapter Roadmap]
+Beyond the $143$ unconditional $\ZFC$ profiles of \cref{ch:atlas}, a further $53$ candidate profiles are realised conditionally under three standard set-theoretic assumptions consistent with $\ZFC$:
+\begin{enumerate}
+  \item \textbf{\Cref{sec:suslin} ($\ST$):} the compact Suslin interval and the Cantor cone with Suslin height yield $10$ conditional-only profiles, realising $\mathrm{ccc} \land \neg\mathrm{Sep}$ inside perfectly normal and linearly orderable compacta.
+  \item \textbf{\Cref{sec:strong-s} ($\mathfrak{b} = \aleph_1$):} the one-point compactification of Todor\v{c}evi\'c's strong S-space yields $12$ conditional-only profiles, realising Fr\'echet--Urysohn, $\Tfive$, hereditarily separable, scattered compacta that fail both first countability and hereditary paracompactness (together with a remark explaining why Filippov's $\CH$ blown-up disk occupies a $\ZFC$ profile in this classification).
+  \item \textbf{\Cref{sec:ostaszewski} ($\Diam$):} the one-point compactification of Ostaszewski's space yields $31$ conditional-only profiles, resolving the Moore--Mr\'owka problem and producing countably tight, $\Tfive$, hereditarily separable, sequentially compact spaces that fail sequentiality and radiality.
+\end{enumerate}
+Together, the $143$ $\ZFC$ and $53$ conditional-only profiles resolve $196$ of the $677$ candidates ($29.0\%$) and settle $1{,}562$ of all $1{,}568$ literal combinations of size $\le 2$. \textbf{\Cref{sec:frontier-size2}} analyses the complete list of $6$ remaining size-$\le 2$ frontier pairs (\cref{tab:ch-frontier-size2})---every one of which reflects set-theoretic independence or Efimov's problem---and \textbf{\Cref{sec:future-directions}} charts the main open horizons for future editions of this monograph.
+\end{summarybox}
+
+\section{Suslin Compacta under \texorpdfstring{$\ST$}{ST}}
+\label{sec:suslin}
+
+Recall that a \emph{Souslin tree} is a tree of height $\omega_1$ with no uncountable chains and no uncountable antichains; the axiom $\ST$ asserts the existence of a \emph{normal binary Souslin tree} $T \subseteq 2^{<\omega_1}$ (a nonempty downward-closed set of countable-length binary sequences in which every node has both immediate extensions $t^\frown 0, t^\frown 1$, every node extends to arbitrarily high countable levels, and every chain and antichain is countable)~\cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology}. The existence of such a tree is independent of $\ZFC$: it follows from Jensen's diamond principle $\Diam$ (and therefore holds in G\"odel's constructible universe $L$~\cite{jensen-1972-fine-structure}), whereas Martin's Axiom $\mathsf{MA}(\omega_1)$ refutes it~\cite{kunen-1980-independence-proofs}.
+
+From a normal binary Souslin tree $T$, ordering the maximal branches lexicographically and passing to the Dedekind completion (removing adjacent jump pairs) yields a \emph{nowhere-separable Suslin line} $L_0$: a densely and conditionally completely linearly ordered topological space satisfying $\mathrm{ccc}$ in which every nonempty open interval is nonseparable~\cite{handbook-set-theoretic-topology}. Two compacta extracted from $L_0$ anchor all $10$ $\ST$-conditional profiles in \cref{app:conditional}.
+
+\begin{construction}[Compact Suslin Interval and Cantor Cone with Suslin Height]
+\label{con:suslin-spaces}
+Assume $\ST$, let $L_0$ be the resulting nowhere-separable Suslin line, and fix two points $a < b$ in $L_0$.
+\begin{enumerate}
+  \item The \emph{compact Suslin interval} is the closed order-convex subspace $S = [a, b] = \{x \in L_0 : a \le x \le b\}$, whose subspace topology coincides with its order topology.
+  \item Let $\Cset = \{0, 1\}^\N$ be the Cantor set. The \emph{Cantor cone with Suslin height} $X_{\mathrm{SC}}$ is the quotient of the product $\Cset \times S$ obtained by collapsing the closed bottom layer $\Cset \times \{a\}$ to a single apex point $v$ and making no other identifications, equipped with the quotient topology. Let $q : \Cset \times S \to X_{\mathrm{SC}}$ be the quotient map and $h : X_{\mathrm{SC}} \to S$ the induced continuous height surjection ($h(q(c, s)) = s$).
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Properties of $S$ and $X_{\mathrm{SC}}$ under $\ST$]
+\label{thm:suslin-spaces}
+Assume $\ST$.
+\begin{enumerate}
+  \item The compact Suslin interval $S$ is compact, Hausdorff, connected, linearly orderable ($\mathrm{LO}$), first countable ($\mathrm{C}_1$), perfectly normal ($\Tsix$), hereditarily paracompact ($\mathrm{hPar}$), completely normal ($\Tfive$), and satisfies $\mathrm{ccc}$ with $|S| = w(S) = \cont$, yet $S$ is \emph{not separable} ($\neg\mathrm{Sep}$) and hence not metrizable, not hereditarily separable, not dyadic, and not Corson compact.
+  \item The Cantor cone with Suslin height $X_{\mathrm{SC}}$ shares every positive property of $S$ listed in~(1)---in particular, it is compact, Hausdorff, connected, $\mathrm{ccc}$, first countable, perfectly normal, hereditarily paracompact, and completely normal, with $|X_{\mathrm{SC}}| = w(X_{\mathrm{SC}}) = \cont$---yet it is \emph{neither separable nor linearly orderable} ($\neg\mathrm{Sep} \land \neg\mathrm{LO}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Because $L_0$ is densely and conditionally completely ordered, $S = [a, b]$ is a complete dense linear order with endpoints, hence compact, Hausdorff, connected, and linearly orderable. Being an open-interval closure inside the $\mathrm{ccc}$ line $L_0$, $S$ satisfies $\mathrm{ccc}$. Every compact $\mathrm{ccc}$ linearly ordered space is first countable, perfectly normal, and hereditarily paracompact (every open subset decomposes into countably many disjoint open intervals, each a countable union of closed intervals via $\mathrm{ccc}$), and by Arhangel'ski\u{\i}'s theorem (\cref{ch:theorems}) satisfies $|S| \le \cont$ and $w(S) \le \cont$. Yet $S$ is not separable because $L_0$ is nowhere separable; consequently $S$ fails $\mathrm{Met}$, $\mathrm{hSep}$, $\mathrm{Dy}$ (every dyadic compactum with $\mathrm{C}_1$ is metrizable; \cref{cor:dyadic-collapse}), and $\mathrm{Cor}$ (every linearly orderable Corson compactum is metrizable; \cref{thm:corson-lo-metrizable}).
+
+(2) Because $\Cset$ is second countable and compact and $S$ is compact, $\Ttwo$, $\mathrm{ccc}$, and perfectly normal, the product $\Cset \times S$ is compact, $\Ttwo$, $\mathrm{ccc}$, first countable, and perfectly normal (\cref{prop:prod-seq-hsep}(3)). Collapsing the compact $G_\delta$ layer $\Cset \times \{a\}$ to a single point $v$ preserves compactness, $\Ttwo$, $\mathrm{ccc}$, first countability (the preimages $h^{-1}([a, s_n))$ for a sequence $s_n \downarrow a$ give a countable neighbourhood base at $v$), and perfect normality (hence $\mathrm{hPar}$ and $\Tfive$). Every radial fibre $q(\{c\} \times S) \cong S$ is connected and meets $v$, so $X_{\mathrm{SC}}$ is connected. Because the continuous surjection $h : X_{\mathrm{SC}} \to S$ maps onto the nonseparable space $S$, $X_{\mathrm{SC}}$ is not separable (hence fails $\mathrm{Met}$, $\mathrm{hSep}$, and $\mathrm{Dy}$); because $X_{\mathrm{SC}}$ contains $S$ as a closed subspace and Corson compactness is closed-hereditary, $X_{\mathrm{SC}}$ also fails $\mathrm{Cor}$. Finally, three distinct radial fibres $q(\{c_i\} \times S)$ ($i = 1, 2, 3$) meet only at $v$, so the triod argument of \cref{thm:cone-transfers}(4) shows that $X_{\mathrm{SC}}$ is not linearly orderable.
+\end{proof}
+
+Combining $S$ and $X_{\mathrm{SC}}$ with $\ZFC$ partner compacta ($\Cset$, $\I^{\cont}$, Franklin's compactum $F(\mathcal{A})$, and Helly space $H$) via $\oplus$, $\vee$, and $\UCone{\cdot}$ generates all $10$ conditional-only profiles under $\ST$ listed in \cref{app:conditional}:
+\[
+  S,\quad S \oplus \Cset,\quad X_{\mathrm{SC}},\quad X_{\mathrm{SC}} \oplus \Cset,\quad X_{\mathrm{SC}} \oplus \I^{\cont},\quad X_{\mathrm{SC}} \oplus F(\mathcal{A}),\quad X_{\mathrm{SC}} \oplus H,
+\]
+together with $\UCone{X_{\mathrm{SC}} \oplus F(\mathcal{A})}$, $X_{\mathrm{SC}} \vee \I^{\cont}$, and $X_{\mathrm{SC}} \vee H$. Notably, these witnesses realise $\mathrm{ccc} \land \neg\mathrm{Sep}$ across perfectly normal linearly orderable compacta, non-orderable perfectly normal continua, connected non-$\Tfive$ first-countable compacta ($X_{\mathrm{SC}} \vee H$), connected sequential non-Fr\'echet compacta ($\UCone{X_{\mathrm{SC}} \oplus F(\mathcal{A})}$), and connected non-sequentially-compact $\beta\N$-containing compacta of weight $\le \cont$ ($X_{\mathrm{SC}} \vee \I^{\cont}$).
+
+\section{Compact S-Spaces under \texorpdfstring{$\mathfrak{b} = \aleph_1$}{b = aleph1} and Filippov's Disk}
+\label{sec:strong-s}
+
+For functions $g, h \in \N^\N$, write $g <^* h$ if $g(n) < h(n)$ for all sufficiently large $n \in \N$. The \emph{bounding number} $\mathfrak{b}$ is the smallest cardinality of a family $\mathcal{F} \subseteq \N^\N$ that is unbounded under $<^*$~\cite{blass-2003-combinatorial-cardinal,handbook-set-theoretic-topology}. In $\ZFC$, $\aleph_1 \le \mathfrak{b} \le \cont$ and $\mathfrak{b}$ is a regular cardinal. The assumption $\mathfrak{b} = \aleph_1$ is strictly weaker than $\CH$: it holds under $\CH$ and also in many models of $\neg\CH$ (such as Cohen extensions), while it fails under $\mathsf{MA}(\omega_1)$ (which implies $\mathfrak{b} = \cont > \aleph_1$).
+
+An \emph{S-space} is a regular, Hausdorff, hereditarily separable space that is not Lindel\"of. Todor\v{c}evi\'c~\cite{todorcevic-1989-partition} proved that the existence of an S-space is independent of $\ZFC$: under $\mathsf{PFA}$ no S-space exists, whereas $\mathfrak{b} = \aleph_1$ yields a locally compact \emph{strong} S-space (one whose every finite power is hereditarily separable).
+
+\begin{construction}[One-Point Compactification of Todor\v{c}evi\'c's Strong S-Space]
+\label{con:strong-s}
+Assume $\mathfrak{b} = \aleph_1$. Give the Baire space $\N^\N$ its product topology, and for $g \ne h$ in $\N^\N$ let $\Delta(g, h)$ be the least $n \in \N$ with $g(n) \ne h(n)$ (with $\Delta(g, g) = \infty$).
+\begin{enumerate}
+  \item Using $\mathfrak{b} = \aleph_1$, fix an unbounded scale $(f_\alpha)_{\alpha < \omega_1}$ in $\N^\N$ consisting of strictly increasing functions with $f_\alpha <^* f_\beta$ whenever $\alpha < \beta$.
+  \item Fix a $\ZFC$ coherent sequence of finite-to-one maps $(e_\beta : [0, \beta) \to \N)_{\beta < \omega_1}$ (Todor\v{c}evi\'c's $\rho_1$-oscillation data~\cite{todorcevic-1989-partition}) and refine each $e_\beta$ to an injective code $q_\beta : [0, \beta) \to \N$ by pairing $e_\beta(\alpha)$ with the rank $|\{\gamma \le \alpha : e_\beta(\gamma) = e_\beta(\alpha)\}|$ via a bijection $\N \times \N \to \N$, preserving that $\{q_\beta \upharpoonright \alpha : \beta < \omega_1\}$ is countable for every $\alpha < \omega_1$.
+  \item For each $\beta < \omega_1$, define the \emph{meeting set}
+  \[
+    H_\beta = \bigl\{\alpha < \beta : q_\beta(\alpha) \le f_\beta(\Delta(f_\alpha, f_\beta))\bigr\},
+  \]
+  and construct $C_\beta \subseteq \omega_1$ by transfinite recursion on $\beta$: put $\beta \in C_\beta$, and for each $\alpha \in H_\beta$ include those $\gamma \in C_\alpha$ for which $f_\alpha$ is uniquely closest to $f_\gamma$ among $\{f_\delta : \delta \in H_\beta \cup \{\beta\}\}$, i.e., $\Delta(f_\gamma, f_\alpha) > \Delta(f_\gamma, f_\delta)$ for all $\delta \in (H_\beta \cup \{\beta\}) \setminus \{\alpha\}$.
+  \item Equip $\omega_1$ with the topology having neighbourhood bases $\{B(\beta, n) : n \in \N\}$ at each $\beta < \omega_1$, where
+  \[
+    B(\beta, n) = \bigl\{\gamma \in C_\beta : f_\gamma \upharpoonright n = f_\beta \upharpoonright n\bigr\}.
+  \]
+  This space $X_{\mathrm{S}}$ is \emph{Todor\v{c}evi\'c's strong S-space}~\cite{todorcevic-1989-partition}. Our compactum is its Alexandroff one-point compactification $X_{\mathrm{S}}^* = \Opc{X_{\mathrm{S}}} = X_{\mathrm{S}} \cup \{\infty\}$.
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Properties of $X_{\mathrm{S}}^*$ under $\mathfrak{b} = \aleph_1$]
+\label{thm:strong-s}
+Assume $\mathfrak{b} = \aleph_1$. Then $X_{\mathrm{S}}^*$ is compact, Hausdorff, scattered, zero-dimensional, completely normal ($\Tfive$), hereditarily separable ($\mathrm{hSep}$), Fr\'echet--Urysohn ($\mathrm{FU}$, hence sequential, countably tight, radial, and sequentially compact), with $|X_{\mathrm{S}}^*| = w(X_{\mathrm{S}}^*) = \aleph_1 \le \cont$. However, $X_{\mathrm{S}}^*$ is \emph{not first countable} ($\neg\mathrm{C}_1$), \emph{not hereditarily paracompact} ($\neg\mathrm{hPar}$), not perfectly normal, not linearly orderable, not dyadic, not Corson compact, and not connected.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Each basic set $B(\beta, n)$ is a countable, compact, clopen subset of $X_{\mathrm{S}}$ contained in $[0, \beta]$; hence $X_{\mathrm{S}}$ is locally compact, Hausdorff, locally countable, first countable, zero-dimensional, and scattered (every nonempty subset $S \subseteq \omega_1$ has a least ordinal $\beta$, which is isolated in $S$ because $B(\beta, 0) \subseteq [0, \beta]$). The coherent codes and unbounded scale ensure that $X_{\mathrm{S}}$ is hereditarily separable and completely normal (indeed every finite power $X_{\mathrm{S}}^r$ is hereditarily separable and perfectly normal~\cite{todorcevic-1989-partition}), while the open cover $\{[0, \alpha) : \alpha < \omega_1\}$ witnesses that $X_{\mathrm{S}}$ is not Lindel\"of (and, being separable and non-Lindel\"of, not paracompact).
+
+Passing to the one-point compactification $X_{\mathrm{S}}^* = \Opc{X_{\mathrm{S}}}$, \cref{thm:opc-transfers} immediately transfers compactness, $\Ttwo$, $|X|\le\cont$, $w\le\cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{hSep}$, $\mathrm{Sc}$, $\mathrm{ZD}$, and $\Tfive$, while the non-Lindel\"of obstruction (\cref{thm:opc-transfers}(4)) forces $\neg\mathrm{C}_1$, and non-paracompactness of the open subspace $X_{\mathrm{S}}$ forces $\neg\mathrm{hPar}$ (hence $\neg\Tsix$ and $\neg\mathrm{Met}$). Failure of $\mathrm{Cor}$ then follows from $\mathrm{Sep} \land \neg\mathrm{Met}$ (\cref{prop:corson-sep-met}), and failure of $\mathrm{Dy}$ follows from $\mathrm{Sc} \land \neg\mathrm{Cnt}$ (\cref{cor:dyadic-collapse}(4)).
+
+Finally, to see that $X_{\mathrm{S}}^*$ is \emph{Fr\'echet--Urysohn}, only the point $\infty$ needs checking, because every $\beta \in X_{\mathrm{S}}$ has the countable base $\{B(\beta, n)\}$. Suppose $\infty \in \cl{A}$ for $A \subseteq X_{\mathrm{S}}$, so $A$ is not contained in any compact subset of $X_{\mathrm{S}}$. Consider the continuous injection $f : X_{\mathrm{S}} \to \N^\N$, $\alpha \mapsto f_\alpha$, into the Baire space $\N^\N$:
+\begin{itemize}
+  \item If $\{f_\alpha(k) : \alpha \in A\}$ is unbounded in $\N$ for some coordinate $k \in \N$, pick a sequence $(\alpha_n)_{n \in \N}$ in $A$ with $f_{\alpha_n}(k) \ge n$. Because every compact $K \subseteq X_{\mathrm{S}}$ has compact (hence coordinatewise bounded) image $f(K) \subseteq \N^\N$, $(\alpha_n)$ eventually leaves every compact $K \subseteq X_{\mathrm{S}}$ and therefore converges to $\infty$ in $X_{\mathrm{S}}^*$.
+  \item Otherwise, $g(k) = \sup_{\alpha \in A} f_\alpha(k) < \infty$ for every $k \in \N$. Since the scale $(f_\alpha)_{\alpha < \omega_1}$ is unbounded under $<^*$, there exists $\gamma < \omega_1$ such that $f_\gamma$ is not dominated by $g$, whence $\operatorname{cl}_{X_{\mathrm{S}}}(A)$ is contained in a countable initial segment $[0, \gamma)$ (every $\beta \ge \gamma$ would have $f_\beta >^* f_\gamma$ violating coordinatewise boundedness along the scale). Covering the countable set $\operatorname{cl}_{X_{\mathrm{S}}}(A)$ by countably many compact clopen sets $B(\beta_m, 0)$ ($m \in \N$) and choosing $\alpha_n \in A \setminus \bigcup_{m \le n} B(\beta_m, 0)$ (nonempty because $\operatorname{cl}_{X_{\mathrm{S}}}(A)$ is not compact) yields a sequence in $A$ eventually outside every compact subset of $X_{\mathrm{S}}$, converging to $\infty$.
+\end{itemize}
+\end{proof}
+
+Notice how sharply $X_{\mathrm{S}}^*$ complements our current $\ZFC$ atlas: every verified compact Fr\'echet--Urysohn $\Tfive$ $\ZFC$ witness is in fact hereditarily paracompact (such as Fort spaces or Todor\v{c}evi\'c's Corson compactum), whereas non-$\mathrm{hPar}$ Fr\'echet--Urysohn $\ZFC$ compacta such as $\Opc{\R_{\mathrm{rs}}}$ fail $\Tfive$. Under $\mathfrak{b} = \aleph_1$, $X_{\mathrm{S}}^*$ decouples $\mathrm{FU} \land \Tfive \land \mathrm{hSep}$ from both $\mathrm{C}_1$ and $\mathrm{hPar}$. Summing $X_{\mathrm{S}}^*$ with $\ZFC$ partners ($\Cset$, $\I$, $\mathrm{Fort}(\cont)$, $\mathrm{Fort}(2^{\cont})$, compact supercontinuum star, concentric circles, Helly space, $X_{\mathrm{Cor}}$, and $\Opc{\R_{\mathrm{rs}}}$) yields all $12$ conditional-only profiles under $\mathfrak{b} = \aleph_1$ in \cref{app:conditional}.
+
+\begin{remark}[Filippov's Blown-Up Disk under $\CH$ vs.\ $\UCone{\mathrm{Double\ Arrow}}$]
+\label{rem:filippov-disk}
+A celebrated classical construction under $\CH$ is \emph{Filippov's blown-up disk} (1969)~\cite{encyclopedia-general-topology}: fix a Luzin subset $L$ of the open unit disk $D = \{z \in \mathbb{C} : |z| < 1\}$ (an uncountable subset meeting every meagre subset of $D$ in a countable set, constructed recursively under $\CH$), and define
+\[
+  F(L) = \bigl\{(q, \omega) \in \cl{D} \times (S^1)^L : (\forall p \in L)\; |q - p|\,\omega(p) = q - p\bigr\} \subseteq \cl{D} \times (S^1)^L.
+\]
+Geometrically, $F(L)$ replaces each point $p \in L$ by a circle $S^1$ of approach directions while leaving $\cl{D} \setminus L$ untouched. Under $\CH$, $F(L)$ is compact, Hausdorff, connected, \emph{locally path connected}, first countable, perfectly normal ($\Tsix$), hereditarily paracompact, hereditarily separable ($\mathrm{hSep}$), and non-metrizable.
+
+Why does $F(L)$ not appear among the $53$ conditional-only witnesses of \cref{app:conditional}? Across our twenty-eight study properties---which do not include local connectedness---$F(L)$ has the \emph{exact same} truth assignment as $\UCone{\mathrm{Double\ Arrow}}$ (\cref{ex:cone-double-arrow,prop:double-arrow}), which exists unconditionally in $\ZFC$! Thus $\UCone{\mathrm{Double\ Arrow}}$ places this profile firmly in the $\ZFC$ column of \cref{tab:ch-status}, whereas $F(L)$ becomes essential only when one refines the study by adding local connectedness or local path connectedness.
+\end{remark}
+
+\section{Ostaszewski's Compactification under \texorpdfstring{$\Diam$}{Diamond}}
+\label{sec:ostaszewski}
+
+\emph{Jensen's diamond principle} $\Diam$ asserts the existence of a sequence $(S_\alpha)_{\alpha < \omega_1}$ with $S_\alpha \subseteq \alpha$ such that for every subset $X \subseteq \omega_1$, the guessing set $\{\alpha < \omega_1 : X \cap \alpha = S_\alpha\}$ is stationary in $\omega_1$ (meets every closed unbounded subset of $\omega_1$)~\cite{jensen-1972-fine-structure,kunen-1980-independence-proofs}. Jensen proved in~1972 that $\Diam$ holds in G\"odel's constructible universe $L$, hence is consistent with $\ZFC$; moreover $\Diam$ implies $\CH$ (hence $\mathfrak{b} = \aleph_1$) as well as $\ST$.
+
+In 1976, Ostaszewski used $\Diam$ to construct a locally compact, countably compact S-space $O$ on $\omega_1$ whose one-point compactification $O^* = \Opc{O}$ simultaneously refuted several major conjectures on compact Hausdorff spaces---most famously the \emph{Moore--Mr\'owka problem} asking whether every compact Hausdorff space of countable tightness is sequential~\cite{handbook-set-theoretic-topology,encyclopedia-general-topology,van-mill-reed-1990-open-problems}.
+
+\begin{construction}[Ostaszewski's Space $O$ and Compactification $O^*$]
+\label{con:ostaszewski}
+Assume $\Diam$, and fix a diamond sequence $(S_\alpha)_{\alpha < \omega_1}$ guessing subsets of $\omega_1$. Construct a topology $\tau$ on $\omega_1$ by transfinite recursion along countable limit ordinals $\lambda < \omega_1$, defining topologies $\tau_\lambda$ on $[0, \lambda)$ so that $\tau_\lambda$ is an open subspace of $\tau_\mu$ for $\lambda < \mu$ and every $([0, \lambda), \tau_\lambda)$ is locally compact, Hausdorff, zero-dimensional, and first countable (with a countable base of compact clopen sets):
+\begin{itemize}
+  \item At successor stages $\alpha + 1$, isolate $\alpha$ (or attach isolated successor ordinals so each $\alpha + 1$ is clopen).
+  \item At a countable limit ordinal $\lambda$, check whether $S_\lambda \subseteq [0, \lambda)$ is closed and discrete (infinite) in $([0, \lambda), \tau_\lambda)$. If so, partition $S_\lambda$ into countably many infinite pieces or select a pairwise disjoint sequence of compact clopen neighbourhoods around points of $S_\lambda$, and adjoin $\lambda + n$ ($n \in \N$) so that every point $\lambda + n$ lies in the closure of $S_\lambda$ (specifically, arrange a countable compact clopen neighbourhood base at each new point converging to $S_\lambda$ so that $\lambda$ and all subsequent ordinals absorb $S_\lambda$ into their closures).
+\end{itemize}
+More precisely, executing the recursion across the countable limit stages ensures that:
+\begin{enumerate}
+  \item every initial segment $[0, \alpha)$ ($\alpha < \omega_1$) is open in $O = (\omega_1, \tau)$;
+  \item every point $\alpha \in O$ has a countable neighbourhood base of compact clopen sets contained in $[0, \alpha]$;
+  \item every uncountable subset $A \subseteq \omega_1$ has a countable initial segment $A \cap \lambda$ whose closure in $O$ contains the tail $[\lambda, \omega_1)$.
+\end{enumerate}
+\emph{Ostaszewski's compactification} is the Alexandroff one-point compactification $O^* = \Opc{O} = O \cup \{\infty\}$.
+\end{construction}
+
+\begin{theorem}[Properties of Ostaszewski's Compactification $O^*$ under $\Diam$]
+\label{thm:ostaszewski}
+Assume $\Diam$. Then:
+\begin{enumerate}
+  \item Every closed subset of Ostaszewski's space $O$ is either countable (hence compact) or cocountable, and $O$ is locally compact, Hausdorff, scattered, zero-dimensional, countably compact, hereditarily separable, and completely normal, yet not Lindel\"of.
+  \item Its one-point compactification $O^* = \Opc{O}$ is compact, Hausdorff, scattered, zero-dimensional, completely normal ($\Tfive$), hereditarily separable ($\mathrm{hSep}$), countably tight ($t\le\omega$), and sequentially compact ($\mathrm{SeqC}$), with $|O^*| = w(O^*) = \aleph_1 = \cont$.
+  \item However, $O^*$ is \emph{not sequential} ($\neg\mathrm{Seq}$), and therefore fails Fr\'echet--Urysohn ($\neg\mathrm{FU}$), first countability ($\neg\mathrm{C}_1$), radiality ($\neg\mathrm{Rad}$), hereditary paracompactness ($\neg\mathrm{hPar}$), perfect normality ($\neg\Tsix$), linear orderability ($\neg\mathrm{LO}$), dyadic compactness ($\neg\mathrm{Dy}$), and Corson compactness ($\neg\mathrm{Cor}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $F \subseteq O$ be closed. If $F$ is uncountable, property~(3) of \cref{con:ostaszewski} produces $\lambda < \omega_1$ with $[\lambda, \omega_1) \subseteq \cl{F \cap \lambda} \subseteq F$, so $O \setminus F \subseteq [0, \lambda)$ is countable. If $F$ is countable, then $F \subseteq [0, \alpha)$ for some $\alpha < \omega_1$; because $O$ is countably compact (any infinite subset $B \subseteq O$ has a cluster point---if $B$ is uncountable its closure contains a tail, while if $B$ is countably infinite the diamond sequence guesses $B$ at a limit stage $\lambda$ where $B$ acquires a limit point) and $[0, \alpha)$ is second countable, $F$ is compact. Hereditary separability follows immediately from property~(3): for any uncountable $A \subseteq O$, $A \cap [0, \lambda)$ is a countable dense subset of $A$. For normality ($\Tfour$), given any two disjoint closed subsets $F_1, F_2 \subseteq O$, at most one can be uncountable (since two cocountable subsets of $\omega_1$ must intersect), so one is countable and therefore compact, and is separated from the other by finitely many compact clopen basic sets. Even better, $O$ is \emph{perfectly normal} ($\Tsix$, hence completely normal $\Tfive$): every closed set $F \subseteq O$ is either countable---in which case it lies in a second-countable open initial segment $[0, \alpha)$, hence is a $G_\delta$ set in $[0, \alpha)$ and therefore in $O$---or cocountable, in which case $O \setminus F$ is a countable union of closed singletons so $F$ is again $G_\delta$. Scatteredness follows because every nonempty subset of $\omega_1$ has a least element $\beta$, whose basic neighbourhood lies inside $[0, \beta]$. Non-Lindel\"ofness is witnessed by the open cover $\{[0, \alpha) : \alpha < \omega_1\}$.
+
+(2) Compactness, $\Ttwo$, $|O^*|\le\cont$, $w(O^*)\le\cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{hSep}$, $\mathrm{Sc}$, $\mathrm{ZD}$, and $\Tfive$ all pass from $O$ to $O^* = \Opc{O}$ by \cref{thm:opc-transfers}. Every hereditarily separable space has countable tightness ($t(O^*) \le \omega$), and because $O$ is countably compact and locally metrizable (hence sequentially compact), $O^*$ is sequentially compact by \cref{thm:opc-transfers}(3).
+
+(3) We show that $O^*$ is \emph{not sequential}: the open subspace $O \subseteq O^*$ is not closed in $O^*$ (since $O$ is not compact, $\infty \in \cl{O}$), yet $O$ is \emph{sequentially closed} in $O^*$. Indeed, suppose $(x_n)_{n \in \N}$ is a sequence in $O$ converging to $\infty$ in $O^*$. Because $O^*$ is Hausdorff, $\{x_n : n \in \N\}$ would have no cluster point in $O$, forming an infinite closed discrete subset of $O$---contradicting the countable compactness of $O$. Hence no sequence in $O$ converges to $\infty$, so $O$ is sequentially closed without being closed, proving $\neg\mathrm{Seq}$ (and therefore $\neg\mathrm{FU}$ and $\neg\mathrm{C}_1$). Since every countably tight radial space is Fr\'echet--Urysohn (a well-ordered net of regular cofinality converging from a countable subset must have cofinality $\omega$), $t(O^*) \le \omega$ together with $\neg\mathrm{FU}$ forces $\neg\mathrm{Rad}$. Failure of $\mathrm{hPar}$ (and hence $\Tsix$, $\mathrm{LO}$, $\mathrm{Dy}$, $\mathrm{Cor}$) follows because $O$ is separable and non-Lindel\"of, hence non-paracompact (and also because compact $\mathrm{hPar}$ or $\mathrm{LO}$ spaces are radial; \cref{ch:theorems}).
+\end{proof}
+
+Ostaszewski's compactification $O^*$ is the single highest-yield conditional seed in the entire study: under $\Diam$, $O^*$ itself ($1$ base profile) together with combinations of $O^*$ and $\ZFC$ partner compacta by top-level $\oplus$ ($19$ profiles, including $\UCone{O^*} \oplus \mathrm{Fort}(2^{\cont})$), $\times$ ($7$ profiles, where Malyhin's \cref{thm:malyhin} preserves $t\le\omega$ while Kat\v{e}tov's \cref{thm:katetov-obstruction} turns off $\Tfive$), and $\UCone{\cdot}$ ($4$ connected profiles, turning $O^*$ and its sums into connected countably tight non-sequential compacta) resolves $31$ distinct profiles (\cref{app:conditional}).
+
+\section{The Six Remaining Size-\texorpdfstring{$\le 2$}{<= 2} Frontier Pairs}
+\label{sec:frontier-size2}
+
+Across the twenty-eight properties there are $28 \times 2 = 56$ single-property literals and $\binom{28}{2} \times 4 = 1{,}512$ pairs of literals, for a total of $1{,}568$ combinations of size $\le 2$. Every single-property literal is realised in $\ZFC$ (56 out of 56), and $1{,}506$ of the $1{,}512$ pairs are already settled---either realised by one of our $196$ verified witnesses or excluded by the Lean-verified theorems of \cref{ch:theorems}. Remarkably, \emph{only six size-$\le 2$ pairs remain unresolved}, and every single one of them is a genuine set-theoretic independence phenomenon or an open problem in $\ZFC$. \Cref{tab:ch-frontier-size2} lists all six pairs alongside the number of unresolved candidates containing each pair.
+
+\input{generated/frontier_table}
+
+We examine each of the six pairs in turn, sharply separating what is known in the set-theoretic topology literature from what is currently formalised in Lean.
+
+\begin{enumerate}
+  \item \textbf{$\neg\mathrm{SeqC} \land \neg\beta\N$ ($210$ candidates).}
+  This pair sits directly adjacent to \emph{Efimov's problem} (1969): does every infinite compact Hausdorff space contain either a nontrivial convergent sequence or a copy of $\beta\N$?~\cite{van-mill-reed-1990-open-problems,pearl-2007-open-problems-ii,hart-van-mill-2025}. An \emph{Efimov space} (an infinite compact Hausdorff space satisfying $\neg\mathrm{Conv} \land \neg\beta\N$) automatically satisfies $\neg\mathrm{SeqC} \land \neg\beta\N$. Under $\Diam$, Fedorchuk~\cite{handbook-set-theoretic-topology,encyclopedia-general-topology} constructed in~1975 a famous hereditarily separable Efimov space (indeed with no nontrivial convergent sequences and hence no $\beta\N$, since $\beta\N$ is not hereditarily separable). Independently of $\Diam$, the pair $\neg\mathrm{SeqC} \land \neg\beta\N$ is also realised without building an Efimov space whenever $\mathfrak{s} = \aleph_1 < \cont$ (where $\mathfrak{s}$ is the splitting number~\cite{blass-2003-combinatorial-cardinal}): the Cantor cube $\{0, 1\}^{\omega_1}$ is sequentially compact if and only if $\omega_1 < \mathfrak{s}$ (Booth's lemma / characterisation of $\mathfrak{s}$~\cite{handbook-set-theoretic-topology}), so $\mathfrak{s} = \aleph_1$ forces $\neg\mathrm{SeqC}$, while $w(\{0, 1\}^{\omega_1}) = \aleph_1 < \cont = w(\beta\N)$ prevents $\{0, 1\}^{\omega_1}$ from containing a copy of $\beta\N$! Whether an Efimov space exists in $\ZFC$ remains one of the flagship open problems in general topology~\cite{pearl-2007-open-problems-ii,hart-van-mill-2025}.
+
+  \item \textbf{$t\le\omega \land \neg\mathrm{SeqC}$ ($108$ candidates).}
+  Strictly independent of $\ZFC$. Under the Proper Forcing Axiom ($\mathsf{PFA}$), Balogh (1989) proved that every compact Hausdorff space of countable tightness is sequential---and therefore sequentially compact (\cref{ch:theorems})---refuting this pair~\cite{van-mill-reed-1990-open-problems,pearl-2007-open-problems-ii}. Conversely, under $\Diam$, Fedorchuk's 1975 compactum is hereditarily separable (hence countably tight) yet has no nontrivial convergent sequences, realising $t\le\omega \land \neg\mathrm{SeqC}$.
+
+  \item \textbf{$\neg\mathrm{SeqC} \land \Tfive$ ($102$ candidates).}
+  Strictly independent of $\ZFC$. Under $\mathsf{PFA}$, Nyikos, Soukup, and Veli\v{c}kovi\'c proved that every countably compact (in particular, compact) completely normal ($\Tfive$) space is sequentially compact~\cite{van-mill-reed-1990-open-problems,pearl-2007-open-problems-ii}, excluding this pair. Conversely, under $\Diam$, Fedorchuk's compactum is completely normal ($\Tfive$) while having no nontrivial convergent sequences, realising $\neg\mathrm{SeqC} \land \Tfive$.
+
+  \item \textbf{$|X|\le\cont \land \neg\mathrm{SeqC}$ ($87$ candidates).}
+  Strictly independent of $\ZFC$. In $\ZFC$, every compact Hausdorff space of cardinality strictly less than $2^{\mathfrak{t}}$ is sequentially compact~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}. Under $\CH$, we have $\mathfrak{t} = \aleph_1 = \cont$, so $|X| \le \cont < 2^{\cont} = 2^{\mathfrak{t}}$ forces every compactum of cardinality at most $\cont$ to be sequentially compact, refuting this pair. Conversely, in forcing models satisfying $\mathfrak{s} = \aleph_1$ and $2^{\aleph_1} = \cont$~\cite{blass-2003-combinatorial-cardinal,kunen-1980-independence-proofs}, the Cantor cube $\{0, 1\}^{\omega_1}$ has cardinality $2^{\aleph_1} = \cont$ yet fails sequential compactness because $\omega_1 = \mathfrak{s}$, realising $|X|\le\cont \land \neg\mathrm{SeqC}$.
+
+  \item \textbf{$\neg\mathrm{SeqC} \land \mathrm{hSep}$ ($24$ candidates).}
+  Strictly independent of $\ZFC$. Every compact hereditarily separable space has countable tightness, so Balogh's theorem under $\mathsf{PFA}$ forces sequentiality and hence sequential compactness (indeed under $\mathsf{PFA}$ there are no S-spaces at all, so every compact $\mathrm{hSep}$ space is hereditarily Lindel\"of, hence $\Tsix$ and first countable~\cite{todorcevic-1989-partition}). Conversely, under $\Diam$, Fedorchuk's compactum is a compact S-space with no nontrivial convergent sequences, realising $\neg\mathrm{SeqC} \land \mathrm{hSep}$.
+
+  \item \textbf{$\neg(|X|\le\cont) \land \mathrm{hSep}$ ($24$ candidates).}
+  Strictly independent of $\ZFC$. Under $\mathsf{PFA}$, there are no S-spaces, so every compact $\mathrm{hSep}$ space is hereditarily Lindel\"of, hence $\Tsix$ and first countable, whence Arhangel'ski\u{\i}'s theorem (\cref{thm:arhangelskii}) forces $|X| \le \cont$, refuting this pair. Conversely, under $\Diam$, Fedorchuk's compactum has cardinality $2^{\cont} > \cont$ while remaining hereditarily separable, realising $\neg(|X|\le\cont) \land \mathrm{hSep}$.
+\end{enumerate}
+
+\section{Future Directions and Open Horizons}
+\label{sec:future-directions}
+
+Because this volume is an actively evolving work-in-progress monograph, its $481$ unresolved candidates point directly to concrete, high-impact formalisation milestones. Four priorities stand out for subsequent versions:
+
+\begin{openproblem}[Full Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} Cardinality Bound for Radial $\mathrm{ccc}$ Compacta]
+\label{oq:radial-ccc-card}
+Formalise the classical theorem that every compact Hausdorff radial space satisfying $\mathrm{ccc}$ has cardinality at most $\cont$~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}. \Cref{ch:theorems} already formalises the separable case (\cref{prop:radial-sep-card}), the Fr\'echet--Urysohn $\mathrm{ccc}$ cardinality bound (\cref{cor:fu-ccc-card}), and \v{S}apirovski\u{\i}'s weight bound for countably tight $\mathrm{ccc}$ compacta (\cref{thm:sapirovskii}); extending the argument to non-countably-tight radial $\mathrm{ccc}$ compacta via free-sequence and radial-chain bounds will eliminate every remaining candidate combining $\mathrm{Rad} \land \mathrm{ccc} \land \neg(|X|\le\cont)$ directly in $\ZFC$.
+\end{openproblem}
+
+\begin{openproblem}[Fedorchuk's Compactum under $\Diam$]
+\label{oq:fedorchuk}
+Formalise Fedorchuk's 1975 inverse-limit construction of a compact, Hausdorff, hereditarily separable, completely normal space of cardinality $2^{\cont}$ with no nontrivial convergent sequences under $\Diam$~\cite{handbook-set-theoretic-topology,encyclopedia-general-topology}. A single base space of this kind will simultaneously resolve \emph{five of the six} remaining size-$2$ frontier pairs in \cref{tab:ch-frontier-size2} ($\neg\mathrm{SeqC} \land \neg\beta\N$, $t\le\omega \land \neg\mathrm{SeqC}$, $\neg\mathrm{SeqC} \land \Tfive$, $\neg\mathrm{SeqC} \land \mathrm{hSep}$, and $\neg(|X|\le\cont) \land \mathrm{hSep}$) conditionally under $\Diam$, and---amplified by the six-operator calculus of \cref{ch:operators}---will resolve dozens of further candidates.
+\end{openproblem}
+
+\begin{openproblem}[The Cantor Cube $\{0, 1\}^{\omega_1}$ under $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$]
+\label{oq:cantor-omega1}
+Formalise the characterisations of sequential compactness and cardinality of $\{0, 1\}^{\omega_1}$ under the consistent axiom $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$~\cite{blass-2003-combinatorial-cardinal,kunen-1980-independence-proofs}. Together with \cref{oq:fedorchuk}, this resolves the sixth remaining size-$2$ pair ($|X|\le\cont \land \neg\mathrm{SeqC}$) and supplies a dyadic, non-$\Diam$ witness for $\neg\mathrm{SeqC} \land \neg\beta\N$---bringing resolution of all $1{,}568$ literal combinations of size $\le 2$ to $100\%$.
+\end{openproblem}
+
+\begin{openproblem}[Exploring the Size-$3$ Frontier]
+\label{oq:size3-frontier}
+With the size-$\le 2$ frontier completely mapped to set-theoretic independence, the next wave of $\ZFC$ discoveries lies in three-property interactions. High-value targets include:
+\begin{itemize}
+  \item \emph{First-countable Corson non-Eberlein compacta} ($\mathrm{C}_1 \land \mathrm{Cor} \land \neg\mathrm{Eb}$), which strengthen \cref{con:todorcevic-corson} by achieving first countability without becoming Eberlein compact;
+  \item \emph{Rosenthal compacta} and pointwise-compact spaces of Baire-class-$1$ functions, refining the neighbourhood of Helly space (\cref{con:helly-alexandroff}) and the Double Arrow space (\cref{con:double-arrow});
+  \item \emph{First-countable, completely normal, non-hereditarily-paracompact compacta} ($\mathrm{C}_1 \land \Tfive \land \neg\mathrm{hPar}$) and sharper structural exclusion theorems cutting down the remaining $481$ unresolved candidates.
+\end{itemize}
+\end{openproblem}

@@ -1,0 +1,289 @@
+\chapter{Operator Calculus on Compact Hausdorff Spaces}
+\label{ch:operators}
+
+\begin{summarybox}[Chapter Roadmap]
+The $143$ verified $\ZFC$ profiles in the twenty-eight-property classification are realised from $40$ $\ZFC$ base spaces---$34$ of which appear directly as standalone witnesses---amplified into $109$ compound profiles by six canonical topological operators:
+\begin{enumerate}
+  \item \emph{Sum-type operators:} disjoint sum ($X \oplus Y$) and closed-point wedge sum ($X \vee Y$).
+  \item \emph{Product-type operators:} binary product ($X \times Y$) and countable power ($X^\omega$).
+  \item \emph{Cone and compactification:} uniform-height cone ($\UCone{X}$) and Alexandroff one-point compactification ($\Opc{X}$).
+\end{enumerate}
+The same operators combine $4$ axiom-dependent base compacta (under $\ST$, $\mathfrak{b}=\aleph_1$, and $\Diam$) with $\ZFC$ partner spaces to generate all $53$ conditional-only profiles. In this chapter we state the exact definition of each operator, display the full $28 \times 6$ transfer matrix (\cref{tab:ch-operator-transfers}), and prove the key preservation, reflection, and obstruction theorems that govern how compact Hausdorff invariants behave under these constructions.
+\end{summarybox}
+
+\section{The Transfer Matrix}
+\label{sec:op-matrix}
+
+Every operator $F$ of arity $k$ considered in this chapter maps compact Hausdorff spaces (or, in the case of $\Opc{\cdot}$, weakly locally compact Hausdorff spaces) into compact Hausdorff spaces. For each of the twenty-eight study properties $P$ introduced in \cref{ch:properties}, the transfer behaviour of $F$ falls into one of six patterns:
+\begin{itemize}
+  \item \emph{Forced true} (\textbf{T}) or \emph{forced false} (\textbf{F}): the output $F(X_1,\dots,X_k)$ always satisfies $P$ (respectively $\neg P$) under mild non-degeneracy hypotheses such as nonemptiness.
+  \item \emph{Preserved} ($\Rightarrow$): if every input satisfies $P$, then $F(X_1,\dots,X_k)$ satisfies $P$ (for the existential property $\beta\N$ on $\times$, the transfer is disjunctive: $X \times Y$ contains $\beta\N$ whenever either nonempty factor does).
+  \item \emph{Reflected} ($\Leftarrow$): if $F(X_1,\dots,X_k)$ satisfies $P$, then every input satisfies $P$.
+  \item \emph{Preserved and reflected} ($\leftrightarrow$): $F(X_1,\dots,X_k)$ satisfies $P$ if and only if every input satisfies $P$ (with the natural disjunctive convention for the existential properties $\mathrm{Conv}$ and $\beta\N$ on $\oplus$, $\vee$, and $\times$, which hold in the output if and only if they hold in at least one nonempty input).
+  \item \emph{Reflected with conditional transfer} ($\Leftarrow^\ast$) or \emph{conditional transfer} ($\ast$): forward preservation or failure depends on auxiliary hypotheses---most prominently compactness, Hausdorffness, weak local compactness, first countability, second countability, or non-finiteness.
+\end{itemize}
+\Cref{tab:ch-operator-transfers} summarises all $28 \times 6 = 168$ cells of \emph{direct} Lean-verified operator transfer laws across our six operators (a dot $\cdot$ denotes that no direct single-property operator theorem is recorded for that cell, even when the value is implied indirectly through another property---for example, $\UCone{X}$ is proved arc connected directly and therefore connected, while finite and countable behaviour under $\oplus$ and $\times$ follows via cardinality laws).
+
+\input{generated/operator_table}
+
+Two elementary observations explain most of the reflection arrows in \cref{tab:ch-operator-transfers}. First, every operator embeds its input(s) homeomorphically: $X$ and $Y$ sit as clopen summands in $X \oplus Y$, as closed subspaces in $X \vee Y$, as closed sections $X \times \{y_0\}$ and $\{x_0\} \times Y$ in $X \times Y$, as the closed base $X \times \{1\}$ in $\UCone{X}$, as the closed diagonal in $X^\omega$, and as an open subspace in $\Opc{X}$. Consequently, every hereditary property ($|X|\le\cont$, $w\le\cont$, $\mathrm{Met}$, $\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\Tsix$, $\mathrm{hPar}$, $\Tfive$, $\mathrm{hSep}$, $\mathrm{Sc}$, $\mathrm{ZD}$) is reflected by all six operators, while closed-hereditary properties ($\mathrm{SeqC}$, $\mathrm{Eb}$, $\mathrm{Cor}$) are reflected by all five operators whose canonical embeddings have closed image. Second, properties preserved by continuous surjections ($\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{Dy}$, $\mathrm{C}$) are reflected whenever the output admits a continuous retraction onto an input, as happens for $X \times Y$, $X^\omega$, and (via collapsing the complementary summand to the glued point) $X \vee Y$.
+
+The real mathematical substance of \cref{tab:ch-operator-transfers} lies in the non-trivial \emph{forward} theorems and \emph{obstructions}---places where compactness either rescues a property that fails for general products (as in Malyhin's theorem) or interacts with a convergent sequence to destroy hereditary separation (as in Kat\v{e}tov's theorem). We analyse each family of operators in turn.
+
+\section{Disjoint Sums and Closed-Point Wedge Sums}
+\label{sec:op-sum-wedge}
+
+Disjoint sums and closed-point wedge sums are the workhorses of profile synthesis: they allow one to superimpose the pathologies of two compacta in a single space while controlling connectedness at will.
+
+\begin{definition}[Disjoint Sum and Closed-Point Wedge Sum]
+\label{def:sum-wedge}
+Let $X$ and $Y$ be nonempty compact Hausdorff spaces.
+\begin{enumerate}
+  \item The \emph{disjoint sum} $X \oplus Y$ is the disjoint union $X \sqcup Y$ in which $W \subseteq X \oplus Y$ is open if and only if $W \cap X$ is open in $X$ and $W \cap Y$ is open in $Y$. Both summands are complementary clopen subspaces of $X \oplus Y$.
+  \item Fix basepoints $x_0 \in X$ and $y_0 \in Y$ (automatically closed singletons because $X$ and $Y$ are $\Ttwo$). The \emph{closed-point wedge sum} $X \vee Y$ is the quotient of $X \oplus Y$ obtained by identifying $x_0$ with $y_0$ to a single glued point $g$, equipped with the quotient topology: $W \subseteq X \vee Y$ is open if and only if its preimages in $X$ and in $Y$ are open.
+\end{enumerate}
+\end{definition}
+
+Because $\{x_0\} \subseteq X$ and $\{y_0\} \subseteq Y$ are closed, both canonical maps $X \hookrightarrow X \vee Y$ and $Y \hookrightarrow X \vee Y$ are closed embeddings meeting at $\{g\}$, while $X \setminus \{x_0\}$ and $Y \setminus \{y_0\}$ sit inside $X \vee Y$ as disjoint open subspaces. Moreover, the quotient map $q : X \oplus Y \to X \vee Y$ is finite-to-one and closed, hence a perfect surjection.
+
+\begin{proposition}[Transfer Laws for Disjoint Sums on Compacta]
+\label{prop:sum-compact}
+Let $X$ and $Y$ be nonempty compact Hausdorff spaces.
+\begin{enumerate}
+  \item $X \oplus Y$ is compact, Hausdorff, and never connected ($\neg\mathrm{C}$).
+  \item $X \oplus Y$ satisfies $\mathrm{Conv}$ (respectively $\beta\N$) if and only if at least one of $X$ or $Y$ does.
+  \item $X \oplus Y$ is linearly orderable ($\mathrm{LO}$) if and only if both $X$ and $Y$ are linearly orderable.
+  \item For every other study property $P$ in \cref{tab:ch-operator-transfers}---including $\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$, $\Tsix$, $\mathrm{hPar}$, $\Tfive$, $\mathrm{hSep}$, $\mathrm{Sc}$, $\mathrm{ZD}$, $\mathrm{ED}$, $F$, $\mathrm{Dy}$, $\mathrm{Eb}$, and $\mathrm{Cor}$---$X \oplus Y$ satisfies $P$ if and only if both $X$ and $Y$ satisfy $P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statements~(1), (2), and~(4) follow immediately from the clopen decomposition $X \oplus Y = X \sqcup Y$ together with the standard stability of $\mathrm{Dy}$, $\mathrm{Eb}$, and $\mathrm{Cor}$ under finite disjoint unions (for $\mathrm{Dy}$, take the disjoint sum of two Cantor cubes of suitable weights; for $\mathrm{Eb}$ and $\mathrm{Cor}$, map $X$ and $Y$ into disjoint coordinate blocks of $c_0(\Gamma)$ or $\Sigma(\R^\Gamma)$).
+
+For~(3), compactness is essential in the forward direction: a general disjoint sum of linearly orderable spaces need not be linearly orderable (for instance, $\R \oplus \{p\}$ is not linearly orderable, because in any compatible linear order the connected subspace $\R$ would be order-convex with no endpoints, forcing every open ray containing $p$ to meet $\R$, contrary to $\{p\}$ being open). When $X$ and $Y$ are \emph{compact} linearly orderable spaces, every nonempty closed subset---in particular $X$ and $Y$ themselves---possesses both a minimum and a maximum. Concatenating the orders by declaring $x < y$ for all $x \in X$ and $y \in Y$ yields a linear order on $X \sqcup Y$ in which $X = \{z : z < \min Y\}$ and $Y = \{z : z > \max X\}$ are complementary clopen intervals, so the order topology coincides with the disjoint-sum topology. Conversely, if $X \oplus Y$ is compact and linearly orderable, each nonempty clopen summand is a compact subspace of a compact linearly ordered space; every compact subspace of a linearly ordered topological space carries the order topology of the restricted order (every cut in the subspace is realised in the ambient compact order, and compactness prevents spurious half-open rays at endpoints), so both $X$ and $Y$ are linearly orderable.
+\end{proof}
+
+\begin{theorem}[Transfer Laws for Closed-Point Wedge Sums on Compacta]
+\label{thm:wedge-compact}
+Let $X$ and $Y$ be nonempty compact Hausdorff spaces.
+\begin{enumerate}
+  \item $X \vee Y$ is compact and Hausdorff, and $X \vee Y$ is connected if and only if both $X$ and $Y$ are connected.
+  \item $X \vee Y$ satisfies $\mathrm{Conv}$ (respectively $\beta\N$) if and only if at least one of $X$ or $Y$ does.
+  \item $X \vee Y$ preserves and reflects $|X|\le\cont$, $w\le\cont$, $\mathrm{Met}$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$, $\Tsix$, $\mathrm{hPar}$, $\Tfive$, $\mathrm{hSep}$, $\mathrm{Sc}$, $\mathrm{ZD}$, $\mathrm{Eb}$, and $\mathrm{Cor}$.
+  \item If $X$ and $Y$ are dyadic, then $X \vee Y$ is dyadic. If $X \vee Y$ is an $F$-space, then both $X$ and $Y$ are $F$-spaces.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $X \vee Y$ is the image of $X \oplus Y$ under a closed quotient map identifying only two points, compactness and $\Ttwo$ follow immediately (disjoint open neighbourhoods of $x_0$ and $x \in X \setminus \{x_0\}$ extend across $Y$ to separate $g$ from $x$). Connectedness is preserved because $X$ and $Y$ meet at $g$, and reflected by the continuous retractions $r_X : X \vee Y \to X$ (sending $Y$ to $x_0$) and $r_Y : X \vee Y \to Y$ (sending $X$ to $y_0$).
+
+Every convergence property in~(3)---$\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, and $\mathrm{Rad}$---is local at each point. Off the glued point $g$, open neighbourhoods in $X \vee Y$ coincide with those in $X \setminus \{x_0\}$ or $Y \setminus \{y_0\}$. At $g$, a neighbourhood has the form $U \cup V$ with $U \ni x_0$ open in $X$ and $V \ni y_0$ open in $Y$; hence if $g \in \cl{A}$ for some $A \subseteq X \vee Y$, then either $x_0 \in \cl{A \cap X}$ in $X$ or $y_0 \in \cl{A \cap Y}$ in $Y$, immediately transferring countable neighbourhood bases, convergent sequences, countable subsets in closures, and convergent well-ordered nets from the summands to $X \vee Y$. The same two-closed-piece decomposition handles $\mathrm{SeqC}$, $\Tsix$, $\mathrm{hPar}$, $\Tfive$, $\mathrm{hSep}$, $\mathrm{Sc}$, and $\mathrm{ZD}$ (for $\mathrm{hPar}$ and $\Tfive$, any subspace $S \subseteq X \vee Y$ is the union of two closed subspaces $S \cap X$ and $S \cap Y$, and normality/paracompactness is finitely additive on closed covers).
+
+For $\mathrm{Dy}$, if $X$ and $Y$ are continuous images of Cantor cubes, so is $X \oplus Y$ and hence its quotient $X \vee Y$. For $\mathrm{Eb}$ and $\mathrm{Cor}$, translate embeddings $f_X : X \hookrightarrow c_0(\Gamma_1)$ (or $\Sigma(\R^{\Gamma_1})$) and $f_Y : Y \hookrightarrow c_0(\Gamma_2)$ (or $\Sigma(\R^{\Gamma_2})$) on disjoint index sets $\Gamma_1 \sqcup \Gamma_2$ so that $f_X(x_0) = 0$ and $f_Y(y_0) = 0$; they glue to a continuous injection on $X \vee Y$, which is an embedding by compactness. Conversely, $F$-spaceness is closed-hereditary on compact Hausdorff spaces, so it reflects to $X$ and $Y$. Note that $X \vee Y$ need \emph{not} preserve $F$-spaceness when $x_0$ and $y_0$ are non-isolated (gluing two copies of $\beta\N$ at free ultrafilters mimics the identified-pair construction of \cref{sec:atlas-stone-cech}), nor need it preserve $\mathrm{LO}$ (gluing two connected compacta at interior points creates a branch point).
+\end{proof}
+
+\begin{remark}[Role of $\oplus$ and $\vee$ in the Classification]
+\label{rem:sum-wedge-role}
+Disjoint sums appear in $61$ of the $143$ $\ZFC$ witnesses (and $40$ of the $53$ conditional witnesses), routinely combining orthogonal features in disconnected spaces---for example, taking $\text{Franklin's compactum} \oplus \text{Todor\v{c}evi\'c's compactum}$ or summing with the Fort space of cardinality $2^\cont$ to lift the weight above $\cont$ while preserving Fr\'echet--Urysohn, $\mathrm{hPar}$, and $\mathrm{Sc}$. Closed-point wedges play the analogous role for \emph{connected} profiles ($8$ $\ZFC$ witnesses and $2$ conditional witnesses): for instance, $\text{Compact supercontinuum star} \vee \text{Lexicographic square}$ produces a connected, Fr\'echet--Urysohn, hereditarily paracompact compactum of weight $> \cont$ that is neither first-countable nor Corson compact, while $\UCone{\text{Double Arrow}} \vee (\text{Compact supercontinuum star} \vee \text{Long circle})$ realises a connected, radial, $\Tfive$ compactum of weight $> \cont$ that fails both countable tightness and hereditary paracompactness.
+\end{remark}
+
+\section{Binary Products: Malyhin's Theorem and Kat\v{e}tov's Obstruction}
+\label{sec:op-product}
+
+Products of compact Hausdorff spaces are compact Hausdorff by Tychonoff's theorem~\cite{engelking,willard}, and preserve and reflect cardinality $\le\cont$, weight $\le\cont$, metrizability, separability, first countability, scatteredness, zero-dimensionality, dyadic, Eberlein, and Corson compactness, and connectedness. Yet products behave with striking subtlety on the convergence hierarchy ($\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$) and on hereditary separation ($\Tfive$, $\Tsix$, $\mathrm{hPar}$, $\mathrm{hSep}$). Four theorems govern this behaviour in our classification.
+
+\subsection{Malyhin's Theorem on Countable Tightness}
+\label{subsec:malyhin}
+
+In general topology, the product of two countably tight---even two Fr\'echet--Urysohn---spaces need not have countable tightness (Arhangel'ski\u{\i}'s classic example of the sequential fan $S_\omega \times S_\omega$, or $S_\omega \times S_2$~\cite{handbook-set-theoretic-topology,encyclopedia-general-topology}). Compactness changes the picture completely: Malyhin~\cite{engelking} proved in~1972 that a single compact Hausdorff factor suffices to preserve countable tightness.
+
+\begin{theorem}[Malyhin, 1972]
+\label{thm:malyhin}
+Let $X$ be a compact Hausdorff space of countable tightness ($t(X) \le \omega$), and let $Y$ be any space of countable tightness ($t(Y) \le \omega$). Then the product $X \times Y$ has countable tightness.
+\end{theorem}
+
+\begin{proof}
+Let $A \subseteq X \times Y$ and $(x_0, y_0) \in \cl{A}$. Define the subset of $X$ reachable along the fibre $X \times \{y_0\}$ from countable subsets of $A$:
+\[
+  T = \bigl\{x \in X : \text{there exists a countable } C \subseteq A \text{ with } (x, y_0) \in \cl{C}\bigr\}.
+\]
+We first show that $T$ is closed in $X$. Let $x \in \cl{T}$. Since $t(X) \le \omega$, there exists a countable subset $D \subseteq T$ with $x \in \cl{D}$. For each $d \in D$, choose a countable subset $C_d \subseteq A$ with $(d, y_0) \in \cl{C_d}$, and put $C = \bigcup_{d \in D} C_d$. Then $C$ is a countable subset of $A$. Given any basic open neighbourhood $U \times V$ of $(x, y_0)$ in $X \times Y$, pick $d \in U \cap D$ (possible since $x \in \cl{D}$); then $(d, y_0) \in (U \times V) \cap \cl{C_d}$, so $(U \times V) \cap C_d \ne \emptyset$, and hence $(U \times V) \cap C \ne \emptyset$. Thus $(x, y_0) \in \cl{C}$, so $x \in T$.
+
+Suppose for contradiction that $x_0 \notin T$. Because $X$ is compact Hausdorff, it is regular, so the open neighbourhood $X \setminus T$ of $x_0$ contains a closed---and hence compact---neighbourhood $K$ of $x_0$ disjoint from $T$. Set $A' = A \cap (K \times Y)$. Since $\Int(K) \times Y$ is an open neighbourhood of $(x_0, y_0)$, we still have $(x_0, y_0) \in \cl{A'}$, and continuity of the second projection $\pi_Y : X \times Y \to Y$ yields $y_0 \in \cl{\pi_Y(A')}$. Because $t(Y) \le \omega$, there is a countable subset $D \subseteq \pi_Y(A')$ with $y_0 \in \cl{D}$. Lifting each $d \in D$ to a point $p(d) \in A'$ with $\pi_Y(p(d)) = d$ yields a countable subset $C = \{p(d) : d \in D\} \subseteq A' \subseteq A$ such that $y_0 \in \cl{\pi_Y(C)}$.
+
+We claim that $(K \times \{y_0\}) \cap \cl{C} \ne \emptyset$. Otherwise, for each $x \in K$ there exist open sets $U_x \subseteq X$ and $V_x \subseteq Y$ with $x \in U_x$, $y_0 \in V_x$, and $(U_x \times V_x) \cap C = \emptyset$. By compactness of $K$, finitely many sets $U_{x_1}, \dots, U_{x_n}$ cover $K$. Setting $V_0 = \bigcap_{i=1}^n V_{x_i}$ gives an open neighbourhood of $y_0$ in $Y$ such that $(K \times V_0) \cap C = \emptyset$. Since $C \subseteq K \times Y$, this forces $V_0 \cap \pi_Y(C) = \emptyset$, contradicting $y_0 \in \cl{\pi_Y(C)}$. Therefore some $x \in K$ satisfies $(x, y_0) \in \cl{C}$, putting $x \in K \cap T$, contrary to $K \subseteq X \setminus T$. Hence $x_0 \in T$, which means precisely that $(x_0, y_0) \in \cl{C}$ for some countable $C \subseteq A$.
+\end{proof}
+
+Notice how cleanly compactness enters Malyhin's proof: both the closed compact neighbourhood $K$ (which also requires regularity) and the finite-subcover tube lemma over $K \times \{y_0\}$ break down without a compact Hausdorff factor. In the classification, \cref{thm:malyhin} is essential whenever one forms products of non-sequential countably tight compacta---most dramatically in the seven $\Diam$-conditional products of Ostaszewski's compactification $O^*$ with compact Hausdorff partners (\cref{sec:ostaszewski}).
+
+\subsection{Products with Sequential, First-Countable, and Second-Countable Factors}
+\label{subsec:prod-seq-hsep}
+
+Although the product of two compact sequential spaces need not be sequential (or even the product of two compact Fr\'echet--Urysohn spaces need not be Fr\'echet--Urysohn---Simon's famous example~\cite{encyclopedia-general-topology}), imposing a metrizability or first-countability hypothesis on one factor restores transfer.
+
+\begin{proposition}[Sequentiality and Hereditary Separability in Products]
+\label{prop:prod-seq-hsep}
+Let $X$ and $Y$ be topological spaces.
+\begin{enumerate}
+  \item \emph{(Sequential $\times$ compact $\Ttwo$ first-countable.)} If $X$ is sequential and $Y$ is compact, Hausdorff, and first countable, then $X \times Y$ is sequential.
+  \item \emph{(Hereditarily separable $\times$ second-countable.)} If $X$ is hereditarily separable and $Y$ is second countable, then $X \times Y$ is hereditarily separable.
+  \item \emph{(Perfectly normal $\times$ second-countable on compacta.)} If $X$ is compact, Hausdorff, and perfectly normal, and $Y$ is compact, Hausdorff, and second countable (equivalently, compact metrizable), then $X \times Y$ is perfectly normal.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $A \subseteq X \times Y$ be sequentially closed, and suppose $(x_0, y_0) \in \cl{A}$; we must show $(x_0, y_0) \in A$. Let $\{V_n\}_{n \in \N}$ be a decreasing countable open neighbourhood base at $y_0$ in $Y$. For each $n \in \N$, set $F_n = \pi_X(A \cap (X \times \cl{V_n}))$. First observe that each $F_n$ is sequentially closed in $X$: if $(x_k)$ is a sequence in $F_n$ converging to $x \in X$, pick $y_k \in \cl{V_n}$ with $(x_k, y_k) \in A$. Because $Y$ is compact Hausdorff and first countable, its closed subspace $\cl{V_n}$ is sequentially compact (\cref{ch:theorems}), so a subsequence $(y_{k_j})$ converges to some $y \in \cl{V_n}$. Then $(x_{k_j}, y_{k_j}) \to (x, y)$ in $X \times Y$; since $A$ is sequentially closed, $(x, y) \in A$, hence $x \in F_n$. Because $X$ is sequential, every $F_n$ is closed in $X$. On the other hand, since $(x_0, y_0) \in \cl{A}$ and $V_n$ is an open neighbourhood of $y_0$, every neighbourhood $U$ of $x_0$ meets $F_n$, so $x_0 \in \cl{F_n} = F_n$ for every $n$. Thus for each $n$ there exists $y_n \in \cl{V_n}$ with $(x_0, y_n) \in A$. Because $Y$ is regular and $\{V_n\}$ is a neighbourhood base at $y_0$, we have $y_n \to y_0$, whence $(x_0, y_n) \to (x_0, y_0)$ and therefore $(x_0, y_0) \in A$.
+
+(2) Let $\{B_n\}_{n \in \N}$ be a countable base of nonempty open sets for $Y$, and let $S \subseteq X \times Y$ be any subspace. For each $n \in \N$, put $S_n = S \cap (X \times B_n)$. Since $X$ is hereditarily separable, $\pi_X(S_n)$ contains a countable dense subset; choosing one preimage in $S_n$ for each point of that countable dense set yields a countable subset $D_n \subseteq S_n$ such that $\pi_X(D_n)$ is dense in $\pi_X(S_n)$. Then $D = \bigcup_{n \in \N} D_n$ is a countable subset of $S$. For any basic open rectangle $U \times V$ meeting $S$ at a point $(x, y) \in S$, choose $n$ with $y \in B_n \subseteq V$; then $x \in U \cap \pi_X(S_n)$, so there exists $(x', y') \in D_n$ with $x' \in U$ and $y' \in B_n \subseteq V$, placing $(x', y') \in (U \times V) \cap D$. Thus $D$ is dense in $S$.
+
+(3) Since $X \times Y$ is compact Hausdorff, it is normal, so it suffices to show that every open set $W \subseteq X \times Y$ is an $F_\sigma$ set. Let $\{B_n\}_{n \in \N}$ be a countable base for $Y$, and for each $n$ write $B_n = \bigcup_{k \in \N} K_{n,k}$ as a countable union of closed (hence compact) subsets of $Y$, using the metrizability of $Y$. For each $n, k \in \N$, set $U_{n,k} = \{x \in X : \{x\} \times K_{n,k} \subseteq W\}$. By the tube lemma, each $U_{n,k}$ is open in $X$, hence an $F_\sigma$ set in $X$ because $X$ is perfectly normal. Since $W = \bigcup_{n,k} (U_{n,k} \times K_{n,k})$ and each product of an $F_\sigma$ set with a closed set is $F_\sigma$, $W$ is $F_\sigma$ in $X \times Y$.
+\end{proof}
+
+\subsection{Kat\v{e}tov's Obstruction and Non-Radial Products}
+\label{subsec:katetov-prod}
+
+The single sharpest negative transfer law for products is Kat\v{e}tov's theorem~\cite{engelking}: complete normality almost never survives a product unless both factors are already perfectly normal.
+
+\begin{theorem}[Kat\v{e}tov's Product Obstruction]
+\label{thm:katetov-obstruction}
+Let $X$ be a space that is not perfectly normal ($\neg\Tsix$), and let $Y$ be a $\Tone$ space containing a nontrivial convergent sequence (in particular, any nondiscrete first-countable or Fr\'echet--Urysohn $\Tone$ space). Then $X \times Y$ is not completely normal ($\neg\Tfive$).
+\end{theorem}
+
+\begin{proof}
+If $X$ is not normal, then $X \times Y$ is not completely normal since complete normality reflects to factors. Assume therefore that $X$ is normal, so failure of perfect normality supplies a closed subset $F \subseteq X$ that is not a $G_\delta$ set. Let $(y_n)_{n \in \N}$ be a sequence of points in $Y \setminus \{y_\infty\}$ converging to $y_\infty \in Y$; because $Y$ is $\Tone$, we may assume the points $y_n$ are pairwise distinct. Consider the two subsets of $X \times Y$:
+\[
+  A = (X \setminus F) \times \{y_\infty\}, \qquad B = F \times \{y_n : n \in \N\}.
+\]
+We check that $A$ and $B$ are separated. Since $F$ is closed in $X$ and $\{y_\infty\}$ is closed in $Y$, we have $\cl{A} \subseteq X \times \{y_\infty\}$, which is disjoint from $B$ because $y_n \ne y_\infty$ for every $n$. Likewise $\cl{B} \subseteq F \times Y$, which is disjoint from $A \subseteq (X \setminus F) \times Y$.
+
+Suppose for contradiction that $X \times Y$ is completely normal, and choose disjoint open sets $U, V \subseteq X \times Y$ with $A \subseteq U$ and $B \subseteq V$. For each $n \in \N$, define
+\[
+  U_n = \{x \in X : (x, y_n) \in V\}.
+\]
+Each $U_n$ is open in $X$ (being the preimage of $V$ under $x \mapsto (x, y_n)$), and $F \subseteq U_n$ because $F \times \{y_n\} \subseteq B \subseteq V$. Conversely, if $x \in X \setminus F$, then $(x, y_\infty) \in A \subseteq U$, so there exist open neighbourhoods $W \ni x$ in $X$ and $O \ni y_\infty$ in $Y$ with $W \times O \subseteq U$. Since $y_n \to y_\infty$, we have $y_n \in O$ for all sufficiently large $n$; for such $n$, $(x, y_n) \in U$ and hence $(x, y_n) \notin V$, so $x \notin U_n$. Consequently $F = \bigcap_{n \in \N} U_n$ is a $G_\delta$ set in $X$, contradicting the choice of $F$.
+\end{proof}
+
+A companion obstruction breaks radiality in products whenever countable tightness fails in one factor while the other carries a convergent sequence.
+
+\begin{proposition}[Non-Radial Product Obstruction]
+\label{prop:prod-not-radial}
+If $X$ does not have countable tightness ($t(X) > \omega$) and $Y$ is a $\Tone$ space containing a nontrivial convergent sequence, then $X \times Y$ is not radial ($\neg\mathrm{Rad}$).
+\end{proposition}
+
+\begin{proof}
+Choose a subset $S \subseteq X$ and a point $x_0 \in \cl{S}$ such that $x_0 \notin \cl{C}$ for every countable $C \subseteq S$, and let $(y_n)_{n \in \N}$ be a sequence of distinct points in $Y \setminus \{y_\infty\}$ converging to $y_\infty$. Consider $A = S \times \{y_n : n \in \N\} \subseteq X \times Y$; then $(x_0, y_\infty) \in \cl{A}$. Suppose for contradiction that a well-ordered net $((s_\alpha, y_{n(\alpha)}))_{\alpha < \kappa}$ in $A$ (indexed by a regular cardinal $\kappa$) converges to $(x_0, y_\infty)$. If $\kappa = \omega$, then $\{s_\alpha : \alpha < \omega\}$ is a countable subset of $S$ whose closure contains $x_0$, a contradiction. If $\kappa > \omega$, then since $\{n(\alpha) : \alpha < \kappa\} \subseteq \N$ is countable and $\kappa$ is regular uncountable, some index $m \in \N$ occurs cofinally often, forcing the subnet to stay inside $X \times \{y_m\}$; because $Y$ is $\Tone$, $Y \setminus \{y_m\}$ is an open neighbourhood of $y_\infty$ missed cofinally by the net, a contradiction.
+\end{proof}
+
+\Cref{prop:prod-not-radial} immediately shows that spaces such as $[0, \omega_1] \times \I$, $[0, \omega_1] \times \Cset$, and $[0, \cont^+] \times \I$ are sequentially compact yet neither countably tight nor radial. Together with \cref{thm:katetov-obstruction}, it accounts for the bulk of the $37$ $\ZFC$ product recipes in \cref{app:zfc}.
+
+\section{Uniform-Height Cones as Connected Profile Generators}
+\label{sec:op-cone}
+
+Many of the sharpest compact Hausdorff counterexamples---the Double Arrow space, Franklin's compactum, Fort spaces, Todor\v{c}evi\'c's Corson non-Eberlein compactum, and Ostaszewski's compactification---are zero-dimensional or even scattered. To realise their connected counterparts without inventing bespoke continua from scratch, we use the uniform-height cone operator.
+
+\begin{definition}[Uniform-Height Cone]
+\label{def:uniform-cone}
+Let $X$ be a nonempty topological space. The \emph{uniform-height cone} over $X$ is the set
+\[
+  \UCone{X} = \{v\} \cup \bigl(X \times (0, 1]\bigr),
+\]
+where $v$ is a new point (the \emph{apex}). A subset $U \subseteq \UCone{X}$ is open if and only if $U \cap (X \times (0, 1])$ is open in the product topology on $X \times (0, 1]$ and, whenever $v \in U$, there exists $\varepsilon \in (0, 1]$ such that
+\[
+  \{v\} \cup \bigl\{(x, t) \in X \times (0, 1] : t < \varepsilon\bigr\} \subseteq U.
+\]
+The \emph{height function} $h : \UCone{X} \to \I$ is defined by $h(v) = 0$ and $h(x, t) = t$.
+\end{definition}
+
+When $X$ is \emph{compact}, the uniform-height cone $\UCone{X}$ is homeomorphic to the standard topological quotient cone $(X \times \I)/(X \times \{0\})$: by the tube lemma, every open neighbourhood of the compact layer $X \times \{0\}$ in $X \times \I$ contains a uniform strip $X \times [0, \varepsilon)$. Using uniform strips directly in \cref{def:uniform-cone} keeps the neighbourhood base at the apex $v$ explicitly countable ($\{v\} \cup (X \times (0, 1/n))$ for $n \ge 1$) for \emph{every} base space $X$.
+
+\begin{theorem}[Transfer and Obstruction Laws for Uniform-Height Cones]
+\label{thm:cone-transfers}
+Let $X$ be a nonempty compact Hausdorff space.
+\begin{enumerate}
+  \item \emph{(Ambient and forcing laws.)} $\UCone{X}$ is compact, Hausdorff, arc connected (hence connected), and possesses a nontrivial convergent sequence ($(x_0, 1/(n+1)) \to v$ for any $x_0 \in X$). It is never scattered ($\neg\mathrm{Sc}$), never zero-dimensional ($\neg\mathrm{ZD}$), and never an $F$-space ($\neg F$).
+  \item \emph{(Exact preservations and reflections.)} $\UCone{X}$ preserves and reflects $|X|\le\cont$, $w\le\cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{C}_1$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{SeqC}$, $\beta\N$, $\Tsix$, $\mathrm{hSep}$, $\mathrm{Eb}$, and $\mathrm{Cor}$; it preserves $\mathrm{Dy}$, and reflects $\mathrm{Met}$, $\mathrm{FU}$, and $\mathrm{Rad}$.
+  \item \emph{(Kat\v{e}tov's cone obstruction.)} $\UCone{X}$ is completely normal ($\Tfive$) if and only if $X$ is perfectly normal ($\Tsix$), in which case $\UCone{X}$ is in fact perfectly normal ($\Tsix$).
+  \item \emph{(Triod obstruction to linear orderability.)} If $X$ has at least three points (in particular, whenever $X$ is infinite), then $\UCone{X}$ is not linearly orderable ($\neg\mathrm{LO}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Compactness and $\Ttwo$ follow because $\UCone{X}$ is the Hausdorff quotient of the compact Hausdorff space $X \times \I$ collapsing the closed layer $X \times \{0\}$ to a point. Every point $(x, t)$ joins to $v$ via the embedded arc $s \mapsto (x, st)$ ($s \in \I$), so $\UCone{X}$ is arc connected and hence connected. Any spoke $\{v\} \cup (\{x_0\} \times (0, 1]) \cong \I$ is a nondegenerate connected metrizable subspace; this simultaneously witnesses $\mathrm{Conv}$, $\neg\mathrm{Sc}$, $\neg\mathrm{ZD}$, and $\neg F$ (an $F$-space contains no nontrivial convergent sequence; \cref{ch:theorems}).
+
+(2) Reflection of all hereditary and closed-hereditary properties follows from the closed embedding $X \cong X \times \{1\} \hookrightarrow \UCone{X}$. For the forward directions, the open cylinder $X \times (0, 1]$ is governed by product transfers (\cref{thm:malyhin,prop:prod-seq-hsep}) because $(0, 1]$ is second countable and locally compact, while the apex $v$ has a \emph{countable} neighbourhood base $\{h^{-1}([0, 1/n))\}_{n \ge 1}$ of open sets. Thus first countability, sequentiality, countable tightness, hereditary separability, and sequential compactness all pass from $X$ to $\UCone{X}$. For $\beta\N$, suppose $e : \beta\N \hookrightarrow \UCone{X}$ is an embedding. Because $v$ has a countable neighbourhood base $\{h^{-1}([0, 1/n))\}$ and $\beta\N$ has no nontrivial convergent sequences, the heights $h(e(n))$ ($n \in \N$) cannot converge to $0$; hence there exist $\delta > 0$ and an infinite $A \subseteq \N$ with $h(e(n)) \ge \delta$ for all $n \in A$. By compactness of $[\delta, 1]$, pass to an infinite $B \subseteq A$ on which $h(e(n))$ converges to some $t_0 \in [\delta, 1]$. By continuity, $h(e(p)) = t_0 \ge \delta$ for every $p$ in the remainder $R = \operatorname{cl}_{\beta\N}(B) \setminus B \cong \N^*$. Because $e(R)$ lies inside the slice $X \times \{t_0\}$, projecting onto the first coordinate embeds $\N^*$ into $X$, and since $\N^*$ itself contains a closed copy of $\beta\N$, $X$ contains $\beta\N$. For $\mathrm{Dy}$, $\UCone{X}$ is a continuous image of $X \times \I$. For $\mathrm{Eb}$ and $\mathrm{Cor}$, if $f : X \hookrightarrow c_0(\Gamma)$ (or $\Sigma(\R^\Gamma)$) is an embedding bounded in norm by $1$, then $(x, t) \mapsto (t, t \cdot f(x))$ and $v \mapsto (0, 0)$ defines a continuous injection of $\UCone{X}$ into $\R \times c_0(\Gamma)$ (respectively $\R \times \Sigma(\R^\Gamma)$), which is an embedding by compactness.
+
+(3) If $X$ is perfectly normal, then $X \times \I$ is compact and perfectly normal by \cref{prop:prod-seq-hsep}(3). For any open $U \subseteq \UCone{X}$, its preimage $q^{-1}(U)$ in $X \times \I$ is an $F_\sigma$ set; since $q$ is a closed surjection and $q^{-1}(U)$ is saturated, writing $q^{-1}(U) = \bigcup_n F_n$ with $F_n$ closed gives $U = \bigcup_n q(F_n)$ as a countable union of closed sets (more precisely, if $v \notin U$ then $q(F_n) \subseteq U$ directly; if $v \in U$ then $U$ contains $h^{-1}([0, \varepsilon))$, so $U = h^{-1}([0, \varepsilon/2]) \cup \bigcup_n q(F_n \cap (X \times [\varepsilon/2, 1]))$, a countable union of closed sets). Hence $\UCone{X}$ is $\Tsix$. Conversely, the closed cylinder $X \times [\tfrac{1}{2}, 1]$ embeds in $\UCone{X}$; if $X$ is not $\Tsix$, then \cref{thm:katetov-obstruction} forces $X \times [\tfrac{1}{2}, 1]$---and hence $\UCone{X}$---to fail $\Tfive$.
+
+(4) Suppose for contradiction that $\UCone{X}$ carries the order topology of a linear order $<$, and choose three distinct points $x_1, x_2, x_3 \in X$. None of the base points $b_i = (x_i, 1)$ equals the apex $v$, so by the pigeonhole principle two of them lie on the same side of $v$; relabelling if necessary, assume $b_1 < b_2 < v$ (the case $v < b_2 < b_1$ is symmetric). The spoke $R_1 = \{v\} \cup (\{x_1\} \times (0, 1])$ is a connected subset of $\UCone{X}$ containing both $b_1$ and $v$. In any linearly ordered topological space, a connected set is order-convex, so $b_1 < b_2 < v$ forces $b_2 \in R_1$, contradicting $x_2 \ne x_1$.
+\end{proof}
+
+\begin{example}[Connected Perfectly Normal Hereditarily Separable Non-Metrizable Compactum in $\ZFC$]
+\label{ex:cone-double-arrow}
+Let $D$ be the Double Arrow space (\cref{sec:atlas-ordered}), which in $\ZFC$ is compact, Hausdorff, zero-dimensional, linearly orderable, perfectly normal, hereditarily separable, and non-metrizable. Applying \cref{thm:cone-transfers} to $D$ shows immediately that $\UCone{D}$ is a \emph{connected}, compact, Hausdorff, first-countable, perfectly normal, hereditarily paracompact, hereditarily separable, non-metrizable space constructed entirely in $\ZFC$. Notice that in the twenty-eight-property classification, $\UCone{D}$ achieves the exact same truth assignment as Filippov's classical $\CH$ blown-up disk (\cref{rem:filippov-disk}), eliminating $\CH$ from that profile in $\ZFC$!
+\end{example}
+
+Similarly, applying $\UCone{\cdot}$ to Franklin's compactum, Todor\v{c}evi\'c's Corson non-Eberlein compactum, the Fort space of cardinality $2^\cont$, and $\beta D(\cont)$ produces connected witnesses for sequential non-Fr\'echet, Corson non-Eberlein, high-weight Eberlein non-$\Tfive$, and high-weight $\beta\N$-containing spaces with convergent sequences ($12$ $\ZFC$ recipes and $6$ conditional recipes in total).
+
+\section{Countable Powers and One-Point Compactifications}
+\label{sec:op-power-opc}
+
+The remaining two unary operators serve focused, surgical roles in the classification.
+
+\subsection{Countable Powers (\texorpdfstring{$X^\omega$}{X\textasciicircum omega})}
+\label{subsec:op-power}
+
+\begin{definition}[Countable Power]
+\label{def:countable-power}
+The \emph{countable power} of a topological space $X$ is $X^\omega = \prod_{n \in \N} X$ equipped with the Tychonoff product topology.
+\end{definition}
+
+On compact Hausdorff spaces, $X^\omega$ preserves and reflects $\mathrm{Met}$, $\mathrm{Sep}$, $\mathrm{C}_1$, $\mathrm{SeqC}$, $\mathrm{ZD}$, and $\mathrm{C}$; preserves $|X|\le\cont$, $w\le\cont$, $\beta\N$, $\mathrm{Dy}$, $\mathrm{Eb}$, and $\mathrm{Cor}$; and reflects $\mathrm{ccc}$, $\Tsix$, and $\Tfive$. Whenever $|X| \ge 2$, the space $X^\omega$ embeds a Cantor set $\{a, b\}^\omega$ as a closed subspace (choosing distinct $a, b \in X$), and therefore \emph{forces} $\mathrm{Conv}$ and $\neg\mathrm{Sc}$ (as well as $\neg F$ and $\neg\mathrm{ED}$).
+
+In the verified $\ZFC$ atlas (\cref{app:zfc}), countable powers appear in one striking recipe:
+\[
+  \bigl((\beta[0,\infty) \setminus [0,\infty))/{\sim}\bigr)^\omega.
+\]
+The base space $Q = (\beta[0,\infty) \setminus [0,\infty))/{\sim}$ (\cref{sec:atlas-stone-cech}) is connected, has weight $\le\cont$, fails $\mathrm{ccc}$, contains $\beta\N$, is not an $F$-space, and has \emph{no} nontrivial convergent sequences. Taking its countable power $Q^\omega$ preserves connectedness, $w\le\cont$, $\neg\mathrm{ccc}$, $\beta\N$, $\neg\mathrm{SeqC}$, and $\neg F$, while injecting a nontrivial convergent sequence---resolving the exact connected non-ccc high-cardinality non-$F$-space profile with $\mathrm{Conv}$!
+
+\subsection{Alexandroff One-Point Compactification (\texorpdfstring{$\Opc{X}$}{alpha(X)})}
+\label{subsec:op-opc}
+
+\begin{definition}[Alexandroff One-Point Compactification]
+\label{def:opc}
+For any topological space $X$, the \emph{Alexandroff one-point compactification} $\Opc{X} = X \cup \{\infty\}$ (with $\infty \notin X$) carries the topology whose open sets are the open subsets of $X$ together with all sets of the form $\{\infty\} \cup (X \setminus K)$ where $K \subseteq X$ is closed and compact in $X$.
+\end{definition}
+
+As a formal operator in the compound witness table, $\Opc{\cdot}$ acts once---on the countably infinite discrete space $\N$, producing the convergent sequence $\Opc{\N} \cong \omega + 1$, the unique countable infinite compact Hausdorff profile in our twenty-eight-property grid. Far more broadly, however, $\Opc{\cdot}$ is the engine behind over a dozen of our base compacta in \cref{ch:atlas,ch:frontier} (Fort spaces, compact uncountable and supercontinuum stars, Franklin's compactum, the rational sequence compactification, the Franklin--Rajagopalan compactification, the closed long ray, the long circle, the compactified Todor\v{c}evi\'c strong S-space, and Ostaszewski's compactification). Its transfer laws therefore merit explicit statement.
+
+\begin{theorem}[Transfer Laws for One-Point Compactifications]
+\label{thm:opc-transfers}
+Let $X$ be a weakly locally compact Hausdorff space.
+\begin{enumerate}
+  \item $\Opc{X}$ is compact and Hausdorff, and $X$ sits inside $\Opc{X}$ as an open subspace.
+  \item $\Opc{X}$ preserves and reflects $\mathrm{Cnt}$, $|X|\le\cont$, $w\le\cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{hPar}$, $\Tfive$, $\mathrm{hSep}$, $\mathrm{Sc}$, and $\mathrm{ZD}$.
+  \item $\Opc{X}$ reflects $\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\Tsix$, and $\mathrm{ED}$, and preserves $\mathrm{SeqC}$, $\mathrm{Conv}$, and $\beta\N$.
+  \item \emph{(Non-Lindel\"of obstruction to first countability.)} If $X$ is $\Tone$ and not Lindel\"of, then $\Opc{X}$ is not first countable ($\neg\mathrm{C}_1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is classical~\cite{willard,engelking}: weak local compactness gives each $x \in X$ a compact neighbourhood $K$, so $\Int(K)$ and $\{\infty\} \cup (X \setminus K)$ separate $x$ from $\infty$.
+
+In~(2), preservation and reflection of $\mathrm{Cnt}$, $|X|\le\cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{hSep}$, and $\mathrm{Sc}$ follow directly from adjoining a single point to an open subspace (if $S \subseteq \Opc{X}$ is any subspace, adding $\{\infty\}$ to a countable dense set of $S \cap X$ yields a countable dense set of $S$). For $w\le\cont$, let $\mathcal{B}$ be a base of $X$ of size $\le\cont$; refine $\mathcal{B}$ to the subfamily $\mathcal{B}_c$ of basic open sets with compact closure (still a base by weak local compactness and $\Ttwo$). Every compact $K \subseteq X$ is covered by finitely many members of $\mathcal{B}_c$, so the complements of finite unions of closures of sets in $\mathcal{B}_c$ form a neighbourhood base at $\infty$ of cardinality $\le\cont$. For $\Tfive$, let $A, B \subseteq \Opc{X}$ be separated. If $\infty \notin A \cup B$, separate $A$ and $B$ inside $X$. If $\infty \in A$, then $\infty \notin \cl{B}$, so there exists a compact $K \subseteq X$ with $B \subseteq K$; choose a compact neighbourhood $L$ of $K$ in $X$ (by weak local compactness), separate the separated sets $A \cap L$ and $B$ inside $X$ by disjoint open sets $U', V' \subseteq X$, and then $U' \cup (\Opc{X} \setminus L)$ and $V' \cap \Int(L)$ separate $A$ and $B$ in $\Opc{X}$. A completely analogous excision of a compact neighbourhood of the complement of the open set containing $\infty$ transfers $\mathrm{hPar}$ and $\mathrm{ZD}$.
+
+Part~(3) follows from the open embedding $X \hookrightarrow \Opc{X}$ (for reflection) and standard sequence extraction (for $\mathrm{SeqC}$).
+
+For~(4), suppose for contradiction that $\Opc{X}$ is first countable at $\infty$, and let $\{W_n\}_{n \in \N}$ be a countable open neighbourhood base at $\infty$. For each $n$, the complement $K_n = X \setminus W_n$ is compact in $X$. Because $X$ is $\Tone$, every $x \in X$ has the open neighbourhood $\Opc{X} \setminus \{x\}$ of $\infty$ containing some $W_n$, whence $x \in K_n$. Thus $X = \bigcup_{n \in \N} K_n$ is $\sigma$-compact and hence Lindel\"of, a contradiction.
+\end{proof}
+
+\Cref{thm:opc-transfers}(4) is one of the most frequently triggered obstructions in the entire monograph: every non-Lindel\"of locally compact Hausdorff space---whether an uncountable discrete set, the rational sequence topology, Todor\v{c}evi\'c's strong S-space, or Ostaszewski's space---automatically produces a \emph{non-first-countable} compactification.
+
+\section{Quantitative Summary of Operator Amplification}
+\label{sec:op-quant}
+
+To gauge the leverage provided by this six-operator calculus, compare the base-space inventory (\cref{app:spaces}) with the full tables of verified $\ZFC$ witnesses (\cref{app:zfc}) and conditional-only witnesses (\cref{app:conditional}):
+\begin{itemize}
+  \item In $\ZFC$, $40$ distinct base spaces enter the witness recipes ($34$ realising distinct profiles on their own), and the six operators expand them to $143$ distinct verified profiles---an amplification factor of more than $3.5\times$. Disjoint sums appear in $61$ recipes, binary products in $37$, uniform-height cones in $12$, closed-point wedges in $8$, one-point compactification in $1$, and countable power in $1$ (some nested recipes use two operators).
+  \item Conditionally, just $4$ axiom-dependent base compacta---two under $\ST$, one under $\mathfrak{b}=\aleph_1$, and one under $\Diam$---combine with $\ZFC$ partners via $\oplus$ ($40$ recipes), $\times$ ($7$), $\UCone{\cdot}$ ($6$), and $\vee$ ($2$) to resolve $53$ further profiles ($10$ under $\ST$, $12$ under $\mathfrak{b}=\aleph_1$, and $31$ under $\Diam$), an amplification factor exceeding $13\times$.
+\end{itemize}
+In \cref{ch:atlas,ch:frontier} we present the base compacta themselves---first the $\ZFC$ atlas, then the conditional constructions and the set-theoretic frontier.

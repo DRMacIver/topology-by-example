@@ -89,6 +89,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -1005,6 +1006,12 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.RationalSeq
 -- rational-sequence-compactification: first-countable = false
 example : ¬(FirstCountableTopology (OnePoint TopologyByExample.RationalSequence)) :=
     TopologyByExample.RationalSequence.not_firstCountableTopology_onePoint
+-- rational-sequence-compactification: frechet-urysohn = true
+example : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) :=
+    TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+-- rational-sequence-compactification: hereditarily-separable = false
+example : ¬(TopologyByExample.HereditarilySeparableSpace (OnePoint TopologyByExample.RationalSequence)) :=
+    TopologyByExample.rationalSequenceCompactification_not_hereditarilySeparable
 -- rational-sequence-compactification: sequentially-compact = true
 example : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
     TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint

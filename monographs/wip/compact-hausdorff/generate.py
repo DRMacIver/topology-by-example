@@ -1,0 +1,927 @@
+"""Deterministic generator for data-backed LaTeX tables, diagrams, and appendices
+of Topology by Example WIP: Compact Hausdorff Spaces.
+
+Reads canonical data from content/, data/sources/index.yaml, and
+content/certificates/compact-hausdorff/manifest.json.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+MONOGRAPH_DIR = Path(__file__).resolve().parent
+ROOT = MONOGRAPH_DIR.parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+from topology_by_example.content import load_content, parse_expr, space_requirements
+from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.slices import row_str
+from topology_by_example.sparse_studies import recipe_pattern
+from topology_by_example.yaml_load import safe_load_yaml
+
+STUDY_ID = "compact-hausdorff"
+GEN_DIR = MONOGRAPH_DIR / "generated"
+
+PROP_SHORT = {
+    "finite": r"$\mathrm{Fin}$",
+    "countable": r"$\mathrm{Cnt}$",
+    "cardinality-at-most-c": r"$|X|\le\mathfrak{c}$",
+    "weight-at-most-c": r"$w\le\mathfrak{c}$",
+    "metrizable": r"$\mathrm{Met}$",
+    "separable": r"$\mathrm{Sep}$",
+    "countable-chain-condition": r"$\mathrm{ccc}$",
+    "first-countable": r"$\mathrm{C}_1$",
+    "frechet-urysohn": r"$\mathrm{FU}$",
+    "sequential": r"$\mathrm{Seq}$",
+    "countable-tightness": r"$t\le\omega$",
+    "radial": r"$\mathrm{Rad}$",
+    "sequentially-compact": r"$\mathrm{SeqC}$",
+    "has-nontrivial-convergent-sequence": r"$\mathrm{Conv}$",
+    "contains-beta-nat": r"$\beta\mathbb{N}$",
+    "perfectly-normal": r"$T_6^*$",
+    "hereditarily-paracompact": r"$\mathrm{hPar}$",
+    "completely-normal": r"$T_5^*$",
+    "hereditarily-separable": r"$\mathrm{hSep}$",
+    "scattered": r"$\mathrm{Sc}$",
+    "zero-dimensional": r"$\mathrm{ZD}$",
+    "extremally-disconnected": r"$\mathrm{ED}$",
+    "f-space": r"$F$",
+    "linearly-orderable": r"$\mathrm{LO}$",
+    "dyadic": r"$\mathrm{Dy}$",
+    "eberlein-compact": r"$\mathrm{Eb}$",
+    "corson-compact": r"$\mathrm{Cor}$",
+    "connected": r"$\mathrm{C}$",
+    # Ambient / auxiliary
+    "compact": r"$\mathrm{Cmp}$",
+    "t2": r"$T_2$",
+    "t1": r"$T_1$",
+    "normal": r"$T_4^*$",
+    "second-countable": r"$\mathrm{C}_2$",
+    "lindelof": r"$\mathrm{Lin}$",
+    "paracompact": r"$\mathrm{Par}$",
+    "weakly-locally-compact": r"$\mathrm{WLC}$",
+    "locally-compact": r"$\mathrm{LCmp}$",
+    "has-closed-point": r"$\mathrm{cp}$",
+    "discrete": r"$\mathrm{Disc}$",
+}
+
+PROP_GROUPS = [
+    ("Size and cardinal bounds", [
+        "finite", "countable", "cardinality-at-most-c", "weight-at-most-c",
+        "metrizable", "separable", "countable-chain-condition",
+    ]),
+    ("Convergence and Efimov-type", [
+        "first-countable", "frechet-urysohn", "sequential", "countable-tightness",
+        "radial", "sequentially-compact", "has-nontrivial-convergent-sequence",
+        "contains-beta-nat",
+    ]),
+    ("Hereditary separation and separability", [
+        "perfectly-normal", "hereditarily-paracompact", "completely-normal",
+        "hereditarily-separable",
+    ]),
+    ("Structural classes of compacta", [
+        "scattered", "zero-dimensional", "extremally-disconnected", "f-space",
+        "linearly-orderable", "dyadic", "eberlein-compact", "corson-compact",
+    ]),
+    ("Connectedness", [
+        "connected",
+    ]),
+]
+
+OP_DISPLAY = {
+    "sum": r"\oplus",
+    "product": r"\times",
+    "wedge": r"\vee",
+    "uniform-cone": r"\mathrm{Cone}",
+    "countable-power": r"(-)^{\omega}",
+    "one-point-compactification": r"\alpha",
+}
+
+AXIOM_SHORT = {
+    "binary-souslin-tree": r"$\mathsf{ST}$",
+    "diamond": r"$\diamondsuit$",
+    "bounding-number-aleph-one": r"$\mathfrak{b}=\aleph_1$",
+    "tower-number-aleph-one": r"$\mathfrak{t}=\aleph_1$",
+    "ch": r"$\mathsf{CH}$",
+}
+
+
+def tex_escape(text: str) -> str:
+    parts = re.split(r"(\$[^$]+\$)", text)
+    out = []
+    unicode_map = {
+        "\u2013": "--",
+        "\u2014": "---",
+        "\u2019": "'",
+        "\u2018": "`",
+        "\u201c": "``",
+        "\u201d": "''",
+        "\u00e9": r"\'e",
+        "\u00e8": r"\`e",
+        "\u00e1": r"\'a",
+        "\u00ed": r"\'\i{}",
+        "\u00f3": r"\'o",
+        "\u00fa": r"\'u",
+        "\u00fd": r"\'y",
+        "\u00f6": r'\"o',
+        "\u0151": r"\H{o}",
+        "\u00fc": r'\"u',
+        "\u00e4": r'\"a',
+        "\u010d": r"\v{c}",
+        "\u010c": r"\v{C}",
+        "\u0107": r"\'c",
+        "\u0142": r"\l{}",
+        "\u015b": r"\'s",
+        "\u0144": r"\'n",
+        "\u017c": r"\.z",
+        "\u00e3": r"\~a",
+        "\u0161": r"\v{s}",
+        "\u0160": r"\v{S}",
+        "\u017e": r"\v{z}",
+        "\u017d": r"\v{Z}",
+        "\u0159": r"\v{r}",
+        "\u011b": r"\v{e}",
+        "\u016f": r"\r{u}",
+        "\u00df": r"\ss{}",
+        "\u00f8": r"\o{}",
+        "\u00e5": r"\aa{}",
+        "\u00f1": r"\~n",
+        "\u00e7": r"\c{c}",
+        "\u012d": r"\u{\i}",
+        "\u012c": r"\u{I}",
+        "\u03c0": r"$\pi$",
+        "\u03b2": r"$\beta$",
+        "\u03c9": r"$\omega$",
+        "\u03ba": r"$\kappa$",
+        "\u03b4": r"$\delta$",
+        "\u03b1": r"$\alpha$",
+        "\u03b3": r"$\gamma$",
+        "\u03bb": r"$\lambda$",
+        "\u03a9": r"$\Omega$",
+        "\u03c3": r"$\sigma$",
+        "\u00a7": r"\S",
+        "\u2212": r"$-$",
+        "\u2135": r"$\aleph$",
+        "\u2115": r"$\mathbb{N}$",
+        "\u211d": r"$\mathbb{R}$",
+        "\u211a": r"$\mathbb{Q}$",
+        "\u2124": r"$\mathbb{Z}$",
+        "\u00d7": r"$\times$",
+        "\u2216": r"$\setminus$",
+        "\u2080": r"$_0$",
+        "\u2081": r"$_1$",
+        "\u2082": r"$_2$",
+        "\u2083": r"$_3$",
+        "\u2084": r"$_4$",
+        "\u2085": r"$_5$",
+        "\u2086": r"$_6$",
+        "\u00bd": r"$_{\frac{1}{2}}$",
+        "\u2264": r"$\le$",
+        "\u2265": r"$\ge$",
+        "\u2260": r"$\ne$",
+        "\u2208": r"$\in$",
+        "\u2282": r"$\subset$",
+        "\u2286": r"$\subseteq$",
+        "\u2205": r"$\emptyset$",
+        "\u221e": r"$\infty$",
+        "\u2192": r"$\to$",
+        "\u2194": r"$\leftrightarrow$",
+        "\u21a6": r"$\mapsto$",
+        "\u2295": r"$\oplus$",
+        "\u2227": r"$\land$",
+        "\u2228": r"$\lor$",
+        "\u00ac": r"$\neg$",
+        "\u2200": r"$\forall$",
+        "\u2203": r"$\exists$",
+        "\u2209": r"$\notin$",
+        "\u2229": r"$\cap$",
+        "\u222a": r"$\cup$",
+        "\u02e2": r"$^s$",
+        "\u2070": r"$^0$",
+        "\u00b9": r"$^1$",
+        "\u00b2": r"$^2$",
+        "\u00b3": r"$^3$",
+        "\u1d48": r"$^d$",
+        "\u1d9c": r"$^c$",
+        "\u27e8": r"$\langle$",
+        "\u27e9": r"$\rangle$",
+        "\U0001d520": r"$\mathfrak{c}$",
+        "\U0001d51f": r"$\mathfrak{b}$",
+        "\U0001d531": r"$\mathfrak{t}$",
+        "\u25c7": r"$\diamondsuit$",
+    }
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            for u, rep in unicode_map.items():
+                if u in part:
+                    part = part.replace(u, rep.strip("$"))
+            out.append(part)
+        else:
+            s = part
+            s = s.replace("\\", r"\textbackslash{}")
+            s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")
+            s = s.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
+            s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
+            for u, rep in unicode_map.items():
+                s = s.replace(u, rep)
+            out.append(s)
+    res = "".join(out)
+    assert res.isascii(), f"Non-ASCII remained in tex_escape: {res!r}"
+    return res
+
+
+def lean_code_tex(text: str) -> str:
+    s = tex_escape(text)
+    s = s.replace(".", r".\allowbreak{}")
+    s = s.replace(r"\_", r"\_\allowbreak{}")
+    s = re.sub(r"([a-z])([A-Z])", r"\1\\allowbreak{}\2", s)
+    return r"\texttt{" + s + "}"
+
+
+def extract_spaces(expr) -> set[str]:
+    if isinstance(expr, str):
+        return {expr}
+    _, args = expr
+    out: set[str] = set()
+    for a in args:
+        out.update(extract_spaces(a))
+    return out
+
+
+def format_expr_tex(expr, space_names: dict[str, str], top: bool = True) -> str:
+    if isinstance(expr, str):
+        return tex_escape(space_names.get(expr, expr))
+    op, args = expr
+    if op == "sum":
+        inner = format_expr_tex(args[0], space_names, False) + r" $\oplus$ " + format_expr_tex(args[1], space_names, False)
+        return inner if top else "(" + inner + ")"
+    if op == "product":
+        inner = format_expr_tex(args[0], space_names, False) + r" $\times$ " + format_expr_tex(args[1], space_names, False)
+        return inner if top else "(" + inner + ")"
+    if op == "wedge":
+        inner = format_expr_tex(args[0], space_names, False) + r" $\vee$ " + format_expr_tex(args[1], space_names, False)
+        return inner if top else "(" + inner + ")"
+    if op == "uniform-cone":
+        return r"$\mathrm{Cone}$(" + format_expr_tex(args[0], space_names, True) + ")"
+    if op == "one-point-compactification":
+        return r"$\alpha$(" + format_expr_tex(args[0], space_names, True) + ")"
+    if op == "countable-power":
+        return "(" + format_expr_tex(args[0], space_names, True) + r")$^{\omega}$"
+    sym = OP_DISPLAY.get(op, tex_escape(op))
+    inner = ", ".join(format_expr_tex(a, space_names, True) for a in args)
+    return f"${sym}$({inner})"
+
+
+def generate_meta() -> str:
+    meta = safe_load_yaml((MONOGRAPH_DIR / "monograph.yaml").read_text(encoding="utf-8"))
+    date_obj = dt.date.fromisoformat(str(meta["date"]))
+    date_fmt = date_obj.strftime("%d %B %Y").lstrip("0")
+    series = tex_escape(str(meta["series"]))
+    title = tex_escape(str(meta["title"]))
+    subtitle = tex_escape(str(meta["subtitle"]))
+    version = tex_escape(str(meta["version"]))
+    return "\n".join([
+        "% Auto-generated from monograph.yaml",
+        f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
+        f"\\newcommand{{\\MonographFullTitle}}{{{series} (WIP): {title}}}",
+        f"\\newcommand{{\\MonographTitle}}{{{title}}}",
+        f"\\newcommand{{\\MonographSubtitle}}{{{subtitle}}}",
+        f"\\newcommand{{\\MonographVersion}}{{{version}}}",
+        f"\\newcommand{{\\MonographDate}}{{{date_fmt}}}",
+        f"\\newcommand{{\\MonographYear}}{{{date_obj.year}}}",
+        "",
+    ])
+
+
+def generate_summary_tables(c, m, cond_by_pat) -> str:
+    props = m["properties"]
+    cands = m["candidate_patterns"]
+    zfc_set = {w["pattern"] for w in m["witnesses"]}
+    cond_set = set(cond_by_pat)
+    all_w = zfc_set | cond_set
+    n_cands = len(cands)
+    n_zfc = len(zfc_set)
+    n_cond = len(cond_set)
+    n_res = len(all_w)
+    n_unres = n_cands - n_res
+    ax_counts = Counter(axs[0] for _, axs in cond_by_pat.values())
+
+    lines = [
+        "% Auto-generated summary and per-property coverage tables",
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Current status of the 28-property Compact Hausdorff classification (ambient hypotheses $\mathrm{Cmp} \land T_2$, total space $2^{28} = 268{,}435{,}456$ truth assignments).}",
+        r"\label{tab:ch-status}",
+        r"\begin{tabular}{@{}lrr@{}}",
+        r"\toprule",
+        r"Category & Profiles & Share of candidates \\",
+        r"\midrule",
+        f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
+        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
+        f"Realised conditionally only ($\\ST$: {ax_counts['binary-souslin-tree']}, $\\mathfrak{{b}}=\\aleph_1$: {ax_counts['bounding-number-aleph-one']}, $\\diamondsuit$: {ax_counts['diamond']}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
+        r"\midrule",
+        f"Total resolved profiles & {n_res:,} & {100.0 * n_res / n_cands:.1f}\\% \\\\",
+        f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+        "",
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Per-property distribution across the " + f"{n_cands:,}" + r" candidates, " + f"{n_zfc:,}" + r" $\ZFC$ witnesses, and " + f"{n_cond:,}" + r" conditional-only witnesses.}",
+        r"\label{tab:ch-property-coverage}",
+        r"\scriptsize",
+        r"\begin{tabular}{@{}l c r r r r r r@{}}",
+        r"\toprule",
+        r"Property & Sym. & Cand.\ T & Cand.\ F & $\ZFC$ T & $\ZFC$ F & Cond.\ T & Cond.\ F \\",
+        r"\midrule",
+    ]
+    idx = {p: i for i, p in enumerate(props)}
+    for gi, (gname, plist) in enumerate(PROP_GROUPS):
+        if gi > 0:
+            lines.append(r"\midrule")
+        for p in plist:
+            i = idx[p]
+            ct = sum(1 for pat in cands if pat[i] == "1")
+            cf = n_cands - ct
+            zt = sum(1 for pat in zfc_set if pat[i] == "1")
+            zf = n_zfc - zt
+            kt = sum(1 for pat in cond_set if pat[i] == "1")
+            kf = n_cond - kt
+            pname = tex_escape(c.properties[p].name)
+            lines.append(
+                f"{pname} & {PROP_SHORT[p]} & {ct} & {cf} & {zt} & {zf} & {kt} & {kf} \\\\"
+            )
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def generate_hasse_diagram() -> str:
+    return "\n".join([
+        "% Auto-generated implication Hasse diagrams for Compact Hausdorff properties",
+        r"\begin{figure}[htbp]",
+        r"\centering",
+        r"\begin{tikzpicture}[",
+        r"  node distance=1.05cm and 1.35cm,",
+        r"  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize\sffamily, align=center},",
+        r"  arr/.style={-{Stealth[length=2.2mm]}, thick, linknavy!80}",
+        r"]",
+        r"  \node[prop] (fin) {$\mathrm{Fin}$};",
+        r"  \node[prop, right=of fin] (cnt) {$\mathrm{Cnt}$};",
+        r"  \node[prop, right=of cnt] (met) {$\mathrm{Met}$};",
+        r"  \node[prop, right=of met] (c1) {$\mathrm{C}_1$};",
+        r"  \node[prop, right=of c1] (fu) {$\mathrm{FU}$};",
+        r"  \node[prop, right=of fu] (seq) {$\mathrm{Seq}$};",
+        r"  \node[prop, right=of seq] (ct) {$t\le\omega$};",
+        r"  \node[prop, below=0.95cm of fu] (rad) {$\mathrm{Rad}$};",
+        r"  \node[prop, below=0.95cm of seq] (seqc) {$\mathrm{SeqC}$};",
+        r"  \node[prop, below=0.95cm of ct] (nbn) {$\neg\beta\mathbb{N}$};",
+        r"  \node[prop, below=0.95cm of c1] (t6) {$T_6^*$};",
+        r"  \node[prop, below=0.95cm of met] (hpar) {$\mathrm{hPar}$};",
+        r"  \node[prop, below=0.95cm of cnt] (t5) {$T_5^*$};",
+        r"  \node[prop, below=0.95cm of t6] (eb) {$\mathrm{Eb}$};",
+        r"  \node[prop, below=0.95cm of rad] (cor) {$\mathrm{Cor}$};",
+        r"  \node[prop, below=0.95cm of hpar] (lo) {$\mathrm{LO}$};",
+        r"  \draw[arr] (fin) -- (cnt);",
+        r"  \draw[arr] (cnt) -- (met);",
+        r"  \draw[arr] (met) -- (c1);",
+        r"  \draw[arr] (c1) -- (fu);",
+        r"  \draw[arr] (fu) -- (seq);",
+        r"  \draw[arr] (seq) -- (ct);",
+        r"  \draw[arr] (fu) -- (rad);",
+        r"  \draw[arr] (rad) -- (seqc);",
+        r"  \draw[arr] (seq) -- (seqc);",
+        r"  \draw[arr] (seqc) -- (nbn);",
+        r"  \draw[arr] (met) -- (t6);",
+        r"  \draw[arr] (t6) -- (hpar);",
+        r"  \draw[arr] (t6) -- (c1);",
+        r"  \draw[arr] (hpar) -- (t5);",
+        r"  \draw[arr] (hpar) to[bend left=18] (fu);",
+        r"  \draw[arr] (met) to[bend right=25] (eb);",
+        r"  \draw[arr] (eb) -- (cor);",
+        r"  \draw[arr] (cor) -- (fu);",
+        r"  \draw[arr] (lo) to[bend right=15] (rad);",
+        r"  \draw[arr] (lo) -- (t5);",
+        r"\end{tikzpicture}",
+        r"\caption{Selected principal implications among the convergence, hereditary separation, and functional-analytic properties under the ambient compact Hausdorff hypothesis ($\mathrm{Cmp} \land T_2$).}",
+        r"\label{fig:ch-hasse}",
+        r"\end{figure}",
+        "",
+    ])
+
+
+def generate_operator_table(c, m) -> str:
+    props = m["properties"]
+    ops = [
+        ("sum", r"$\oplus$"),
+        ("product", r"$\times$"),
+        ("wedge", r"$\vee$"),
+        ("uniform-cone", r"$\mathrm{Cone}$"),
+        ("countable-power", r"$(-)^\omega$"),
+        ("one-point-compactification", r"$\alpha$"),
+    ]
+    clauses_by: dict[tuple[str, str], list] = defaultdict(list)
+    for t in c.theorems.values():
+        if not t.operator or t.status != "lean":
+            continue
+        has_nontriv = any(cond == "nontrivial" for _, cond in (t.conditions or ()))
+        for cl in t.clauses:
+            res_lits = [(prop, pol) for role, prop, pol in cl if role == "result"]
+            if len(res_lits) == 1:
+                clauses_by[(res_lits[0][0], t.operator)].append((cl, res_lits[0][1], has_nontriv))
+
+    def summarize_cell(prop: str, op_id: str) -> str:
+        items = clauses_by.get((prop, op_id), [])
+        if not items:
+            return r"$\cdot$"
+        has_force_t = has_force_f = has_pres = has_refl = has_cond = False
+        for cl, res_pol, has_nontriv in items:
+            arg_lits = [(role, p, pol) for role, p, pol in cl if role != "result"]
+            non_cp = [(r, p, pol) for r, p, pol in arg_lits if p != "has-closed-point"]
+            if has_nontriv:
+                has_cond = True
+                continue
+            if not non_cp:
+                if res_pol:
+                    has_force_t = True
+                else:
+                    has_force_f = True
+            elif all(p == prop for _, p, _ in non_cp):
+                if res_pol and all(not pol for _, _, pol in non_cp):
+                    has_pres = True
+                elif (not res_pol) and all(pol for _, _, pol in non_cp):
+                    has_refl = True
+                else:
+                    has_cond = True
+            else:
+                has_cond = True
+        if has_force_t:
+            return r"\textbf{T}"
+        if has_force_f:
+            return r"\textbf{F}"
+        if has_pres and has_refl:
+            return r"$\leftrightarrow$"
+        if has_pres:
+            return r"$\Rightarrow$"
+        if has_refl and has_cond:
+            return r"$\Leftarrow^\ast$"
+        if has_refl:
+            return r"$\Leftarrow$"
+        return r"$\ast$"
+
+    lines = [
+        "% Auto-generated 28-property x 6-operator transfer table",
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Direct Lean-verified operator transfer laws across the twenty-eight study properties for our six compact-preserving and compactifying operators. \textbf{T}/\textbf{F}: forced true/false; $\leftrightarrow$: preserved and reflected (disjunctive on $\oplus$, $\vee$, and $\times$ for $\mathrm{Conv}$ and $\beta\mathbb{N}$); $\Rightarrow$: preserved (disjunctive on $\times$ for $\beta\mathbb{N}$); $\Leftarrow$: reflected; $\Leftarrow^\ast$: reflected with conditional transfer; $\ast$: conditional transfer depending on auxiliary hypotheses (such as compactness, Hausdorffness, local compactness, or nontriviality); $\cdot$: no direct single-property transfer theorem recorded (even when implied via another property, e.g.\ $\mathrm{Cone}$ is directly proved arc connected and hence connected).}",
+        r"\label{tab:ch-operator-transfers}",
+        r"\scriptsize",
+        r"\begin{tabular}{@{}lcccccc@{}}",
+        r"\toprule",
+        "Property & " + " & ".join(sym for _, sym in ops) + r" \\",
+        r"\midrule",
+    ]
+    for gi, (_, plist) in enumerate(PROP_GROUPS):
+        if gi > 0:
+            lines.append(r"\midrule")
+        for p in plist:
+            pname = f"{tex_escape(c.properties[p].name)} ({PROP_SHORT[p]})"
+            cells = [summarize_cell(p, op_id) for op_id, _ in ops]
+            lines.append(f"{pname} & " + " & ".join(cells) + r" \\")
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def generate_frontier_table(c, m, cond_by_pat) -> str:
+    props = m["properties"]
+    cands = m["candidate_patterns"]
+    all_w = {w["pattern"] for w in m["witnesses"]} | set(cond_by_pat)
+
+    def lit_tex(p: str, val: str) -> str:
+        return PROP_SHORT[p] if val == "1" else r"$\neg$" + PROP_SHORT[p]
+
+    f2 = []
+    for i in range(len(props)):
+        for j in range(i + 1, len(props)):
+            for vi in ("0", "1"):
+                for vj in ("0", "1"):
+                    cnt = sum(1 for pat in cands if pat[i] == vi and pat[j] == vj)
+                    if cnt > 0 and not any(pat[i] == vi and pat[j] == vj for pat in all_w):
+                        f2.append((cnt, props[i], vi, props[j], vj))
+    f2.sort(reverse=True)
+
+    notes = {
+        ("sequentially-compact", "0", "contains-beta-nat", "0"):
+            r"Related to Efimov's problem and the splitting number $\mathfrak{s}$ (realised by $2^{\omega_1}$ when $\mathfrak{s}=\aleph_1 < \mathfrak{c}$ or by Fedorchuk's compactum under $\diamondsuit$).",
+        ("countable-tightness", "1", "sequentially-compact", "0"):
+            r"Independent of $\ZFC$: refuted under $\mathsf{PFA}$ (Balogh~1989); realised under $\diamondsuit$ by Fedorchuk's compactum.",
+        ("sequentially-compact", "0", "completely-normal", "1"):
+            r"Independent of $\ZFC$: refuted under $\mathsf{PFA}$ (Nyikos--Soukup--Veli\v{c}kovi\'c); realised under $\diamondsuit$ by Fedorchuk's $T_5^*$ compactum.",
+        ("cardinality-at-most-c", "1", "sequentially-compact", "0"):
+            r"Independent of $\ZFC$: refuted under $\CH$ since $|X| < 2^{\mathfrak{t}}$ forces sequential compactness; realised by $2^{\omega_1}$ when $\mathfrak{s}=\aleph_1$ and $2^{\aleph_1}=\mathfrak{c}$.",
+        ("sequentially-compact", "0", "hereditarily-separable", "1"):
+            r"Independent of $\ZFC$: refuted under $\mathsf{PFA}$; realised under $\diamondsuit$ by Fedorchuk's compact S-space.",
+        ("cardinality-at-most-c", "0", "hereditarily-separable", "1"):
+            r"Independent of $\ZFC$: refuted under $\mathsf{PFA}$ (no S-spaces, so compact $\mathrm{hSep}$ implies first countable and $|X|\le\mathfrak{c}$); realised under $\diamondsuit$ by Fedorchuk's compactum of cardinality $2^{\mathfrak{c}}$.",
+    }
+
+    lines = [
+        "% Auto-generated size-<=2 frontier table",
+        r"\begin{table}[htbp]",
+        r"\centering",
+        f"\\caption{{The complete list of {len(f2)} remaining size-$\\le 2$ unresolved frontier pairs (out of all 1,568 literal combinations of size $\\le 2$: 56 singletons and 1,512 signed pairs across the 28 properties). Every remaining pair reflects set-theoretic independence or an open problem in $\\ZFC$.}}",
+        r"\label{tab:ch-frontier-size2}",
+        r"\scriptsize",
+        r"\begin{tabular}{@{}r l r p{7.6cm}@{}}",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Unresolved pair} & \textbf{Cands.} & \textbf{Set-theoretic status (literature)} \\",
+        r"\midrule",
+    ]
+    for k, (cnt, pi, vi, pj, vj) in enumerate(f2, 1):
+        pair_tex = f"{lit_tex(pi, vi)} $\\land$ {lit_tex(pj, vj)}"
+        note = notes.get((pi, vi, pj, vj), r"Unresolved in the current library.")
+        lines.append(f"{k} & {pair_tex} & {cnt} & {note} \\\\")
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def summarize_profile(props: list[str], pat: str) -> str:
+    idx = {p: i for i, p in enumerate(props)}
+    def has(p: str) -> bool:
+        return pat[idx[p]] == "1"
+    tags = []
+    if has("finite"):
+        tags.append(r"$\mathrm{Fin}$")
+    elif has("countable"):
+        tags.append(r"$\mathrm{Cnt}$")
+    elif has("metrizable"):
+        tags.append(r"$\mathrm{Met}$")
+    elif has("first-countable"):
+        tags.append(r"$\mathrm{C}_1$")
+    elif has("frechet-urysohn"):
+        tags.append(r"$\mathrm{FU}$")
+    elif has("sequential"):
+        tags.append(r"$\mathrm{Seq}$")
+    elif has("countable-tightness"):
+        tags.append(r"$t\le\omega$")
+    elif has("radial"):
+        tags.append(r"$\mathrm{Rad}$")
+    elif has("sequentially-compact"):
+        tags.append(r"$\mathrm{SeqC}$")
+    elif has("has-nontrivial-convergent-sequence"):
+        tags.append(r"$\mathrm{Conv}$")
+    else:
+        tags.append(r"$\neg\mathrm{Conv}$")
+
+    if has("eberlein-compact"):
+        tags.append(r"$\mathrm{Eb}$")
+    elif has("corson-compact"):
+        tags.append(r"$\mathrm{Cor}$")
+    if has("dyadic"):
+        tags.append(r"$\mathrm{Dy}$")
+    if has("linearly-orderable"):
+        tags.append(r"$\mathrm{LO}$")
+    if has("extremally-disconnected"):
+        tags.append(r"$\mathrm{ED}$")
+    elif has("f-space"):
+        tags.append(r"$F$")
+    if has("scattered"):
+        tags.append(r"$\mathrm{Sc}$")
+    elif has("zero-dimensional"):
+        tags.append(r"$\mathrm{ZD}$")
+    if has("connected"):
+        tags.append(r"$\mathrm{C}$")
+    if has("perfectly-normal"):
+        tags.append(r"$T_6^*$")
+    elif has("hereditarily-paracompact"):
+        tags.append(r"$\mathrm{hPar}$")
+    elif has("completely-normal"):
+        tags.append(r"$T_5^*$")
+    if has("hereditarily-separable"):
+        tags.append(r"$\mathrm{hSep}$")
+    elif has("separable"):
+        tags.append(r"$\mathrm{Sep}$")
+    elif has("countable-chain-condition"):
+        tags.append(r"$\mathrm{ccc}$")
+    if not has("weight-at-most-c"):
+        tags.append(r"$w>\mathfrak{c}$")
+    return ", ".join(tags)
+
+
+def generate_zfc_appendix(c, m, space_names) -> str:
+    props = m["properties"]
+    rows = []
+    for w in m["witnesses"]:
+        rec = w["recipe"]
+        pat = w["pattern"]
+        rows.append((rec, pat, summarize_profile(props, pat)))
+    rows.sort(key=lambda item: (0 if "(" not in item[0] else 1, item[0]))
+
+    lines = [
+        "% Auto-generated table of all verified ZFC Compact Hausdorff witnesses",
+        f"This appendix lists all {len(rows)} distinct 28-property profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, ordered with base spaces first followed by compound recipes.",
+        "",
+        r"\begingroup\scriptsize",
+        r"\begin{longtable}{@{}r p{7.4cm} p{6.2cm}@{}}",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Verified $\ZFC$ witness construction} & \textbf{Key structural signature} \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Verified $\ZFC$ witness construction} & \textbf{Key structural signature} \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    for i, (rec, _, sig) in enumerate(rows, 1):
+        rec_s = format_expr_tex(parse_expr(rec), space_names)
+        lines.append(f"{i} & {rec_s} & {sig} \\\\")
+    lines += [r"\end{longtable}", r"\endgroup", ""]
+    return "\n".join(lines)
+
+
+def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
+    props = m["properties"]
+    rows = []
+    for pat, (rec, axs) in cond_by_pat.items():
+        ax_s = ", ".join(AXIOM_SHORT.get(a, tex_escape(a)) for a in axs)
+        rec_s = format_expr_tex(parse_expr(rec), space_names)
+        sig = summarize_profile(props, pat)
+        rows.append((axs, rec, ax_s, rec_s, sig))
+    rows.sort(key=lambda r: (r[0], r[1]))
+
+    lines = [
+        "% Auto-generated table of all conditional-only Compact Hausdorff witnesses",
+        f"This appendix lists all {len(rows)} candidate profiles not yet realised in $\\ZFC$ that are realised under an explicit additional set-theoretic assumption, grouped by axiom.",
+        "",
+        r"\begingroup\scriptsize",
+        r"\begin{longtable}{@{}r l p{6.6cm} p{5.4cm}@{}}",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Axiom} & \textbf{Witness construction} & \textbf{Key structural signature} \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Axiom} & \textbf{Witness construction} & \textbf{Key structural signature} \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    for i, (_, _, ax_s, rec_s, sig) in enumerate(rows, 1):
+        lines.append(f"{i} & {ax_s} & {rec_s} & {sig} \\\\")
+    lines += [r"\end{longtable}", r"\endgroup", ""]
+    return "\n".join(lines)
+
+
+def generate_spaces_appendix(c, m, cond_by_pat, space_names) -> str:
+    zfc_spaces: set[str] = set()
+    for w in m["witnesses"]:
+        zfc_spaces.update(extract_spaces(parse_expr(w["recipe"])))
+    cond_spaces: set[str] = set()
+    for rec, _ in cond_by_pat.values():
+        cond_spaces.update(extract_spaces(parse_expr(rec)))
+    extra_only = cond_spaces - zfc_spaces
+    n_cond_ax = sum(1 for sid in extra_only if space_requirements(c, sid))
+    n_cond_zfc = len(extra_only) - n_cond_ax
+    all_spaces = sorted(
+        zfc_spaces | cond_spaces,
+        key=lambda sid: (0 if sid in zfc_spaces else 1, space_names[sid].lower(), sid),
+    )
+
+    partner_phrase = (
+        f"{n_cond_zfc} $\\ZFC$ space used as a partner"
+        if n_cond_zfc == 1
+        else f"{n_cond_zfc} $\\ZFC$ spaces used as partners"
+    )
+    lines = [
+        "% Auto-generated base-space inventory",
+        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses'])} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat)} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {partner_phrase} in conditional constructions), together with their canonical Lean~4 declarations.",
+        "",
+        r"\begingroup\scriptsize",
+        r"\begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    for i, sid in enumerate(all_spaces, 1):
+        sp = c.spaces[sid]
+        req = space_requirements(c, sid)
+        ax_s = r"$\ZFC$" if not req else ", ".join(AXIOM_SHORT.get(a, tex_escape(a)) for a in sorted(req))
+        if isinstance(sp.lean, dict):
+            lean_raw = str(sp.lean.get("carrier") or sp.lean.get("type") or sid)
+        else:
+            lean_raw = str(sp.lean or sid)
+        lines.append(f"{i} & {tex_escape(space_names[sid])} & {ax_s} & {lean_code_tex(lean_raw)} \\\\")
+    lines += [r"\end{longtable}", r"\endgroup", ""]
+    return "\n".join(lines)
+
+
+def generate_theorems_appendix(c, m) -> str:
+    props = m["properties"]
+    ambient = set(m.get("ambient") or ())
+    allowed = set(props) | ambient
+
+    direct = []
+    for tid, t in sorted(c.theorems.items()):
+        if not t.zfc or t.status != "lean" or t.kind != "implication":
+            continue
+        lits = list(t.hypotheses) + ([t.conclusion] if t.conclusion is not None else [])
+        if all(p in allowed for p, _ in lits) and any(p in props for p, _ in lits):
+            # Exclude theorems requiring ~compact or ~t2 since ambient forces compact & t2
+            if any(p in ambient and not v for p, v in t.hypotheses):
+                continue
+            direct.append(t)
+
+    def lit_tex(p: str, v: bool) -> str:
+        sym = PROP_SHORT.get(p, tex_escape(p))
+        return sym if v else r"$\neg$" + sym
+
+    def thm_formula(t) -> str:
+        non_amb = [(p, v) for p, v in t.hypotheses if p not in ambient]
+        if not non_amb:
+            hyps = r"$\mathrm{Cmp} \land T_2$"
+        else:
+            hyps = " $\\land$ ".join(lit_tex(p, v) for p, v in non_amb)
+        if t.conclusion is None:
+            return f"{hyps} $\\Rightarrow \\bot$"
+        return f"{hyps} $\\Rightarrow$ {lit_tex(*t.conclusion)}"
+
+    lines = [
+        "% Auto-generated exclusion theorem list",
+        f"Under the ambient hypotheses $\\mathrm{{Cmp}} \\land T_2$, the canonical Lean~4 implication library restricts all compact Hausdorff spaces to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.CompactHausdorff.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 28 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as normality, paracompactness, second countability, and Lindel\\\"ofness).",
+        "",
+        r"\begingroup\scriptsize",
+        r"\begin{longtable}{@{}r p{5.0cm} p{5.6cm} p{3.0cm}@{}}",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Implication (under $\mathrm{Cmp} \land T_2$)} & \textbf{Theorem name} & \textbf{ID} \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"\textbf{\#} & \textbf{Implication (under $\mathrm{Cmp} \land T_2$)} & \textbf{Theorem name} & \textbf{ID} \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    for i, t in enumerate(direct, 1):
+        tid_s = tex_escape(t.id).replace("-", r"-\allowbreak{}")
+        lines.append(f"{i} & {thm_formula(t)} & {tex_escape(t.name)} & \\texttt{{{tid_s}}} \\\\")
+    lines += [r"\end{longtable}", r"\endgroup", ""]
+    return "\n".join(lines)
+
+
+def bib_ascii(text: str) -> str:
+    rep_map = {
+        "\u2013": "--", "\u2014": "---", "\u2019": "'", "\u2018": "`", "\u201c": "``", "\u201d": "''",
+        "\u00e9": r"{\'e}", "\u00e8": r"{\`e}", "\u00e1": r"{\'a}", "\u00ed": r"{\'\i}", "\u00f3": r"{\'o}",
+        "\u00fa": r"{\'u}", "\u00fd": r"{\'y}", "\u00f6": r'{\"o}', "\u0151": r"{\H{o}}", "\u00fc": r'{\"u}',
+        "\u00e4": r'{\"a}', "\u010d": r"{\v{c}}", "\u010c": r"{\v{C}}", "\u0107": r"{\'c}", "\u0142": r"{\l}",
+        "\u015b": r"{\'s}", "\u0144": r"{\'n}", "\u017c": r"{\.z}", "\u00e3": r"{\~a}", "\u0161": r"{\v{s}}",
+        "\u0160": r"{\v{S}}", "\u017e": r"{\v{z}}", "\u017d": r"{\v{Z}}", "\u0159": r"{\v{r}}",
+        "\u011b": r"{\v{e}}", "\u016f": r"{\r{u}}", "\u00df": r"{\ss}", "\u00f8": r"{\o}", "\u00e5": r"{\aa}",
+        "\u00f1": r"{\~n}", "\u00e7": r"{\c{c}}", "\u0141": r"{\L}", "\u00c1": r"{\'A}", "\u00c9": r"{\'E}",
+        "\u00d6": r'{\"O}', "\u00dc": r'{\"U}', "\u00c4": r'{\"A}', "\u012d": r"{\u{\i}}",
+        "\u03c0": r"$\pi$", "\u03b2": r"$\beta$", "\u03c9": r"$\omega$", "\u03ba": r"$\kappa$",
+        "\u03b4": r"$\delta$", "\u03b1": r"$\alpha$", "\u03b3": r"$\gamma$", "\u03bb": r"$\lambda$",
+        "\u03a9": r"$\Omega$", "\u00a7": r"\S", "\u2212": r"$-$",
+        "\u2135": r"$\aleph$", "\u2115": r"$\mathbb{N}$", "\u211d": r"$\mathbb{R}$",
+        "\u211a": r"$\mathbb{Q}$", "\u2124": r"$\mathbb{Z}$", "\u00d7": r"$\times$", "\u2216": r"$\setminus$",
+        "\u2080": r"$_0$", "\u2081": r"$_1$", "\u2082": r"$_2$", "\u2083": r"$_3$", "\u00bd": r"$_{1/2}$",
+        "\u03c3": r"$\sigma$", "\u039b": r"$\Lambda$", "\u03a8": r"$\Psi$", "\u25c7": r"$\diamondsuit$",
+        "\u2264": r"$\le$", "\u2265": r"$\ge$", "\u2260": r"$\ne$", "\u2208": r"$\in$", "\u2282": r"$\subset$",
+        "\u2286": r"$\subseteq$", "\u2205": r"$\emptyset$", "\u221e": r"$\infty$",
+    }
+    for u, rep in rep_map.items():
+        text = text.replace(u, rep)
+    assert text.isascii(), f"Non-ASCII remained in bib_ascii: {text!r}"
+    return text
+
+
+def load_source_index() -> list[dict]:
+    return safe_load_yaml((ROOT / "data" / "sources" / "index.yaml").read_text(encoding="utf-8")) or []
+
+
+def generate_bib(bib_entries: list[dict]) -> str:
+    out = ["% Auto-generated from data/sources/index.yaml"]
+    for e in bib_entries:
+        eid = e["id"]
+        authors = " and ".join(e.get("authors", [])) if isinstance(e.get("authors"), list) else str(e.get("authors", ""))
+        title = bib_ascii(str(e.get("title", "")))
+        authors = bib_ascii(authors)
+        year = str(e.get("year", ""))
+        if e.get("publisher"):
+            entry_type = "book"
+        elif e.get("journal"):
+            entry_type = "article"
+        else:
+            entry_type = "misc"
+        fields = [
+            f"  author = {{{authors}}}",
+            f"  title = {{{{{title}}}}}",
+            f"  year = {{{year}}}",
+        ]
+        if e.get("publisher"):
+            fields.append(f"  publisher = {{{bib_ascii(str(e['publisher']))}}}")
+        if e.get("journal"):
+            fields.append(f"  journal = {{{bib_ascii(str(e['journal']))}}}")
+        if e.get("volume"):
+            fields.append(f"  volume = {{{bib_ascii(str(e['volume']))}}}")
+        if e.get("pages"):
+            fields.append(f"  pages = {{{bib_ascii(str(e['pages']))}}}")
+        if e.get("edition"):
+            fields.append(f"  edition = {{{bib_ascii(str(e['edition']))}}}")
+        if e.get("url") and entry_type == "misc":
+            fields.append(f"  howpublished = {{\\url{{{e['url']}}}}}")
+        out.append(f"@{entry_type}{{{eid},\n" + ",\n".join(fields) + "\n}\n")
+    return "\n".join(out)
+
+
+def build_all() -> dict[str, str]:
+    c = load_content()
+    sl = c.slices[STUDY_ID]
+    m = json.loads((ROOT / "content" / "certificates" / STUDY_ID / "manifest.json").read_text(encoding="utf-8"))
+    props = m["properties"]
+    ambient = tuple(m.get("ambient") or ())
+    space_names = {sid: sp.name for sid, sp in c.spaces.items()}
+
+    cond_by_pat: dict[str, tuple[str, tuple[str, ...]]] = {}
+    for cr in sl.sparse.conditional_recipes:
+        word, _ = recipe_pattern(c, props, cr.recipe, cr.axioms, ambient=ambient)
+        pat = row_str(word, len(props))
+        cond_by_pat[pat] = (cr.recipe, cr.axioms)
+
+    outputs = {
+        "meta.tex": generate_meta(),
+        "summary_tables.tex": generate_summary_tables(c, m, cond_by_pat),
+        "hasse_diagram.tex": generate_hasse_diagram(),
+        "operator_table.tex": generate_operator_table(c, m),
+        "frontier_table.tex": generate_frontier_table(c, m, cond_by_pat),
+        "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
+        "appendix_conditional.tex": generate_conditional_appendix(c, m, cond_by_pat, space_names),
+        "appendix_spaces.tex": generate_spaces_appendix(c, m, cond_by_pat, space_names),
+        "appendix_theorems.tex": generate_theorems_appendix(c, m),
+    }
+    outputs["references.bib"] = generate_bib(cited_entries(
+        MONOGRAPH_DIR.name, MONOGRAPH_DIR, ROOT / "monographs" / "preamble.tex", outputs, load_source_index()
+    ))
+    return outputs
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify generated files are up to date")
+    args = parser.parse_args()
+
+    try:
+        outputs = build_all()
+    except BibliographyError as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
+
+    if args.check:
+        stale = []
+        for name, content in outputs.items():
+            p = GEN_DIR / name
+            if not p.is_file() or p.read_text(encoding="utf-8") != content:
+                stale.append(name)
+        if stale:
+            print(f"Stale generated files in {GEN_DIR}: {', '.join(stale)}", file=sys.stderr)
+            sys.exit(1)
+        return
+
+    GEN_DIR.mkdir(parents=True, exist_ok=True)
+    for name, content in outputs.items():
+        (GEN_DIR / name).write_text(content, encoding="utf-8")
+    print(f"Generated {len(outputs)} files in {GEN_DIR}")
+
+
+if __name__ == "__main__":
+    main()
