@@ -1,13 +1,13 @@
 \chapter{Separation, Covering, Metrizability, and Scatteredness}
 \label{ch:obstructions-sep-cov}
 
-\begin{summarybox}[Scope of Part~II and Chapter~3]
+\begin{summarybox}[Scope of Part~\ref{part:obstructions} and Chapter~\ref{ch:obstructions-sep-cov}]
 Of all combinations of the thirty binary topological properties investigated in this monograph, only $1{,}467$ are realised by topological spaces; every other combination violates one or more general theorems of point-set topology. Together, Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn} establish an exact irredundant core of $104$ unconditional obstruction theorems---$65$ stated purely in terms of the thirty properties and $39$ passing through ten elementary auxiliary notions (being a subsingleton $\card{X} \le 1$, indiscreteness, finiteness, hyperconnectedness, ultraconnectedness, countable compactness, countable paracompactness, $\Rzero$, weak local compactness, and the Alexandrov property)---whose deductive closure eliminates every impossible combination (see Appendix~\ref{app:theorems}).
 
 This chapter proves the $40$ obstructions governing separation axioms, covering properties, metrizability, complete metrizability, and scatteredness. Because we do not build $\Tzero$ or $\Tone$ into regularity, normality, or paracompactness, the separation hierarchy splits into two parallel ladders---point separation ($\Tzero$ through $\FH$) and closed-set separation ($\Tthree$ through $\Tsix$)---linked by the symmetry axiom $\Rzero$ and by covering conditions.
 \end{summarybox}
 
-\noindent Throughout Part~II, all spaces are arbitrary topological spaces unless a hypothesis (such as nonemptiness) is stated explicitly. Following our convention, regularity ($\Tthree$), complete regularity ($\Tthreehalf$), normality ($\Tfour$), complete normality ($\Tfive$), perfect normality ($\Tsix$), paracompactness, compactness, weak local compactness, and zero-dimensionality do \emph{not} include $\Tzero$ or $\Tone$.
+\noindent Throughout Part~\ref{part:obstructions}, all spaces are arbitrary topological spaces unless a hypothesis (such as nonemptiness) is stated explicitly. Following our convention, regularity ($\Tthree$), complete regularity ($\Tthreehalf$), normality ($\Tfour$), complete normality ($\Tfive$), perfect normality ($\Tsix$), paracompactness, compactness, weak local compactness, and zero-dimensionality do \emph{not} include $\Tzero$ or $\Tone$.
 
 % ============================================================================
 \section{The Separation Hierarchy and Symmetry}
@@ -426,7 +426,7 @@ For every topological space $X$:
 (v) Let $X$ be finite and $\Tzero$, and let $S \subseteq X$ be nonempty. Define a strict relation on $X$ by writing $y \prec x$ if $y \ne x$ and $x \in \cl{\{y\}}$. Clearly $\prec$ is irreflexive. It is also transitive: if $y \prec x$ and $x \prec w$, then $w \in \cl{\{x\}} \subseteq \cl{\{y\}}$, and we cannot have $w = y$ because then $\cl{\{x\}} = \cl{\{y\}}$, contradicting $\Tzero$ (since $x \ne y$). Because $S$ is finite, $S$ cannot contain an infinite descending chain $\cdots \prec s_2 \prec s_1 \prec s_0$ (a repetition $s_i = s_j$ with $i < j$ would give $s_j \prec s_j$ by transitivity). Thus some $x \in S$ has no $y \in S$ with $y \prec x$. For every $y \in S \setminus \{x\}$ we therefore have $x \notin \cl{\{y\}}$, so there exists an open set $W_y$ containing $x$ and not $y$. The finite intersection $W = \bigcap_{y \in S \setminus \{x\}} W_y$ (taking $W = X$ if $S = \{x\}$) is open and satisfies $W \cap S = \{x\}$, isolating $x$ in $S$.
 \end{proof}
 
-Two general tools govern scattered spaces across the remainder of Part~II: the pullback of scatteredness along continuous injections, and the transfinite Cantor--Bendixson hierarchy.
+Two general tools govern scattered spaces across the remainder of Part~\ref{part:obstructions}: the pullback of scatteredness along continuous injections, and the transfinite Cantor--Bendixson hierarchy.
 
 \begin{lemma}[Pullback of scatteredness and Cantor--Bendixson derivatives]
 \label{lem:cb-derivatives}

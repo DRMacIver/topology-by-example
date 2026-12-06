@@ -1,0 +1,171 @@
+\chapter{Metrizability and Complete Metrizability}
+\label{ch:mot-metrizability}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Metrizable ($\mathrm{Met}$), Completely metrizable ($\mathrm{CMet}$) (Block~5).\\
+\textbf{Central theme:} The Metrization Problem asked when an abstract topology arises from a distance function, driving the theory of locally finite families; complete metrizability turns metric completeness into a topological invariant underlying functional analysis, differential equations, and probability theory.
+\end{summarybox}
+
+% ============================================================================
+\section{Metrizability (\texorpdfstring{$\mathrm{Met}$}{Met}) and the Metrization Problem}
+\label{sec:mot-metrization-problem}
+% ============================================================================
+
+Maurice Fr\'echet~\cite{frechet-1906} introduced metric spaces in 1906 to
+unify convergence across Euclidean spaces, function spaces, and spaces of
+curves. Eight years later, Felix Hausdorff~\cite{hausdorff-1914} abstracted
+topology further away from numerical distance functions $d(x, y)$ to systems
+of open neighbourhoods. That abstraction immediately raised the
+\textbf{Metrization Problem}, which occupied general topology for nearly half
+a century: given an abstract topological space $(X, \tau)$, under what purely
+topological conditions does there exist a distance function generating $\tau$?
+
+\begin{definition}[Metrizability: $\mathrm{Met}$]
+\label{def:metrizable}
+A topological space $(X, \tau)$ is \textbf{metrizable} ($\mathrm{Met}$) if
+there exists a metric $d : X \times X \to [0, \infty)$ on $X$ whose open balls
+$B_d(x, r) = \{y \in X : d(x, y) < r\}$ ($x \in X$, $r > 0$) form a base for
+$\tau$.
+\end{definition}
+
+We distinguish metrizable from \emph{pseudometrizable} (where distinct points
+may have distance $0$; a space is metrizable if and only if it is
+pseudometrizable and $\Tzero$). Metrizable spaces carry a rich combination of
+properties automatically: continuity is tested by sequences, every closed set
+is a zero set ($\Tsix$), every open cover has a locally finite open refinement
+($\mathrm{Par}$, proved by A.~H.\ Stone~\cite{stone-1948-products} in 1948 and
+incorporated into \cref{ch:obstructions-sep-cov}), and quantitative tools such
+as Lipschitz maps and uniform convergence become available. Characterising
+metrizability therefore identifies the exact structural gap between metric
+geometry and general topology.
+
+Two landmark theorems solved the Metrization Problem:
+\begin{enumerate}
+  \item \textbf{Urysohn's Metrization Theorem (1925)~\cite{urysohn-1925-metrization}:}
+        Every regular, Hausdorff, \emph{second-countable} space is metrizable
+        (and embeds in the Hilbert cube $\I^\omega$). This immediately metrizes
+        every second-countable manifold and every compact Hausdorff space with
+        a countable base.
+  \item \textbf{The Bing--Nagata--Smirnov Metrization Theorem
+        (1950--1951)~\cite{nagata-1950,smirnov-1951,bing-1951-metrization}:}
+        Removing second countability required the concept of local finiteness.
+        Independently, Jun-iti Nagata, Yu.~M.\ Smirnov, and R.~H.\ Bing proved
+        that a regular $\Tone$ space is metrizable if and only if it has a
+        $\sigma$-locally finite (or $\sigma$-discrete) base. The Metrization
+        Problem thus directly accelerated the development of paracompactness
+        (\cref{ch:mot-covering}).
+\end{enumerate}
+
+Standard non-metrizable spaces show how close a space can come to metrizability
+without achieving it: the Sorgenfrey line $\mathbb{S}$ is perfectly normal
+($\Tsix$), paracompact, first countable, and separable, yet has no countable
+base; the long line (\cref{ch:ordinals-classic}, p.~\pageref{sp:long-line}) is
+a connected Hausdorff $1$-manifold failing paracompactness; and Bing's
+Example~H~\cite{bing-1951-metrization} (\cref{ch:erdos-dowker-bing},
+p.~\pageref{sp:bing-example-h}) is perfectly normal ($\Tsix$) yet not
+collectionwise normal, hence neither paracompact nor metrizable.
+
+% ============================================================================
+\section{Complete Metrizability (\texorpdfstring{$\mathrm{CMet}$}{CMet}) as a Topological Invariant}
+\label{sec:mot-cmet}
+% ============================================================================
+
+Completeness of a fixed metric (every $d$-Cauchy sequence converges) is
+indispensable in analysis, yet it is not preserved by homeomorphisms: the open
+interval $(0, 1)$ is incomplete in the Euclidean metric, yet homeomorphic to
+the complete real line $\R$ via $x \mapsto \tan(\pi(x - \frac12))$. Pulling
+back the metric of $\R$ produces a complete metric inducing the same topology
+on $(0, 1)$. Quantifying over all compatible metrics turns completeness into a
+purely topological invariant.
+
+\begin{definition}[Complete metrizability: $\mathrm{CMet}$]
+\label{def:completely-metrizable}
+A topological space $(X, \tau)$ is \textbf{completely metrizable}
+($\mathrm{CMet}$) if there exists a \emph{complete} metric $d$ on $X$ (one in
+which every $d$-Cauchy sequence converges in $X$) whose open balls form a base
+for $\tau$.
+\end{definition}
+
+\begin{remark}[Topologically complete versus completely metrizable]
+\label{rem:topologically-complete}
+Steen and Seebach~\cite[p.~37]{steen-seebach-2e} call completely metrizable
+spaces ``topologically complete'', whereas Willard~\cite[24.2, 24F]{willard}
+uses ``completely metrizable'' as we do and reserves ``topologically complete''
+for \v{C}ech-completeness (being a $G_\delta$ subset of the Stone--\v{C}ech
+compactification).
+\end{remark}
+
+Felix Hausdorff and Pavel Alexandroff~\cite{alexandroff-1924} characterised
+completely metrizable subspaces in purely topological terms:
+
+\begin{theorem}[Alexandroff--Hausdorff~\cite{alexandroff-1924,willard}]
+\label{thm:mot-alexandroff-hausdorff}
+A subspace $Y$ of a completely metrizable space $X$ is completely metrizable if
+and only if $Y$ is a $G_\delta$ subset of $X$ (a countable intersection of open
+subsets).
+\end{theorem}
+
+This theorem immediately separates the two standard dense subspaces of $\R$:
+\begin{itemize}
+  \item \textbf{The irrationals $\R \setminus \Q$ are completely metrizable,}
+        since $\R \setminus \Q = \bigcap_{q \in \Q} (\R \setminus \{q\})$ is
+        $G_\delta$ in $\R$ (and homeomorphic to Baire space $\N^\omega$ with
+        its complete product ultrametric).
+  \item \textbf{The rationals $\Q$ are not completely metrizable,} because $\Q$
+        is a countable union of closed singletons with empty interior, ruling
+        out any complete compatible metric by the Baire Category Theorem.
+\end{itemize}
+
+% ============================================================================
+\section{Analysis, Differential Equations, and Probability Theory}
+\label{sec:mot-cmet-outside}
+% ============================================================================
+
+Complete metrizability provides the standard topological setting for
+infinite-dimensional analysis, differential equations, and probability:
+\begin{enumerate}
+  \item \textbf{The Baire Category Theorem~\cite{baire-1899} and functional
+        analysis:} In any completely metrizable space, countable intersections
+        of dense open sets remain dense. This property drives the Uniform
+        Boundedness Principle, the Open Mapping Theorem, and the Closed Graph
+        Theorem, not only on Banach and Hilbert spaces ($L^2$, $\ell^2$,
+        Sobolev spaces) but also on \textbf{Fr\'echet spaces} such as
+        $C^\infty(\R^n)$ and the Schwartz space $\mathcal{S}(\R^n)$ of test
+        functions in distribution theory (completely metrizable without being
+        normable). It also produces generic existence theorems, such as the
+        density of nowhere-differentiable functions in $C[0,1]$.
+  \item \textbf{Differential equations and fixed points:} Banach's Contraction
+        Mapping Theorem---behind local existence and uniqueness of solutions to
+        ordinary differential equations (Picard--Lindel\"of) and integral
+        equations---depends directly on completeness of a metric on a function
+        space.
+  \item \textbf{Probability theory and Polish spaces:} Modern probability takes
+        \textbf{Polish spaces} (separable completely metrizable spaces) as its
+        canonical state spaces, ensuring tightness of finite Borel measures
+        (Ulam's theorem), regular conditional probabilities (disintegration),
+        and Prokhorov's characterisation of weak convergence. Both Wiener space
+        $C[0, 1]$ of Brownian motion paths and Skorokhod space $D[0, 1]$ of
+        c\`adl\`ag jump processes (in queueing theory, L\'evy processes, and
+        mathematical finance) are Polish spaces, even though their initial
+        metrics must be replaced by equivalent complete ones.
+  \item \textbf{Descriptive set theory:} Borel hierarchies, analytic sets, and
+        Borel equivalence relations are formulated in the Polish
+        universe~\cite{srivastava-1998-borel-sets,gao-2009-invariant-descriptive-set-theory}.
+\end{enumerate}
+
+% ============================================================================
+\section{Role in This Monograph: The 43-Row Metrizable Miniature}
+\label{sec:mot-met-vol1}
+% ============================================================================
+
+In our thirty-property classification, metrizability fixes $13$ properties at
+once ($\Tzero$ through $\Tsix$, $\mathrm{CM}$, and $\mathrm{Par}$), collapsing
+all metrizable spaces to just $43$ realisable profiles ($4$ discrete in
+Regime~R0 and $39$ non-discrete in Regime~R1, classified completely in
+\cref{ch:macro-reductions} and \cref{ch:elementary-metric}). Within those $43$
+profiles, complete metrizability separates $\mathrm{LC}$ from $\mathrm{LP}$ via
+Mazurkiewicz--Moore--Menger (\cref{ch:obstructions-conn-biconn}), is forced by
+$\mathrm{Cmp}$, $\mathrm{WLC}$, or $\mathrm{Sc}$
+(\cref{ch:obstructions-sep-cov}), and isolates the two $\CH$ rows of Regime~R1
+(Miller's planar biconnected set and our non-separable completely metrizable
+biconnected amalgam in \cref{ch:miller-ch-open}).

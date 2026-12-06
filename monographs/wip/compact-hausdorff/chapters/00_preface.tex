@@ -13,31 +13,29 @@ hierarchy governing cardinality and weight, sequential and transfinite
 convergence, hereditary normality and hereditary paracompactness, Banach-space
 compacta, dyadic compacta, $F$-spaces, and linearly ordered compacta.
 
-This document is Version~0.3.0 of an unnumbered \emph{work-in-progress
-monograph} in the \emph{Topology by Example} series devoted to a systematic,
-Lean-verified classification of twenty-eight properties within the compact
-Hausdorff realm. Whereas general classifications over unrestricted topological
-spaces expend most of their combinatorial complexity on separation and covering
-pathologies, fixing $\mathrm{Cmp} \land \Ttwo$ directs our attention to the
-structure theory of compacta pioneered by Alexandroff, Urysohn, Mazurkiewicz,
-Sierpi\'nski, Kat\v{e}tov, Parovi\v{c}enko, Arhangel'ski\u{\i}, Efimov,
-Gerlits, \v{S}apirovski\u{\i}, Rosenthal, Alster, Yakovlev, Fedorchuk,
-Ostaszewski, Kunen, Szentmikl\'ossy, and
+This document is Version~\MonographVersion\ of an unnumbered
+\emph{work-in-progress monograph} in the \emph{Topology by Example} series
+devoted to a systematic, Lean-verified classification of twenty-eight
+properties within the compact Hausdorff realm. Whereas general classifications
+over unrestricted topological spaces expend most of their combinatorial
+complexity on separation and covering pathologies, fixing
+$\mathrm{Cmp} \land \Ttwo$ directs our attention to the structure theory of
+compacta pioneered by Alexandroff, Urysohn, Mazurkiewicz, Sierpi\'nski,
+Kat\v{e}tov, Parovi\v{c}enko, Arhangel'ski\u{\i}, Efimov, Gerlits,
+\v{S}apirovski\u{\i}, Rosenthal, Alster, Yakovlev, Fedorchuk, Ostaszewski,
+Kunen, Szentmikl\'ossy, and
 Todor\v{c}evi\'c~\cite{engelking,handbook-set-theoretic-topology,
 encyclopedia-general-topology}.
 
-\begin{summarybox}[Current Status of the Compact Hausdorff Classification (Version~0.3.0)]
+\begin{summarybox}[Current Status of the Compact Hausdorff Classification (Version~\MonographVersion)]
 Over the twenty-eight study properties (spanning $2^{28} = 268{,}435{,}456$
 formal truth assignments), our unconditional Lean~4 implication library under
 $\mathrm{Cmp} \land \Ttwo$ ($81$ direct implication theorems in
 \cref{app:theorems}, together with auxiliary-property multi-step exclusions
-including $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow
-\mathrm{ED}$) reduces the universe of possible profiles to a certified cover of
-\textbf{$610$ candidate combinations}---a $63.8\%$ reduction from the initial
-$1{,}687$-candidate baseline, achieved by formalising deep $\ZFC$ theorems on
-cardinal and weight bounds, hereditary paracompactness, ordered compacta,
-dyadic compacta, Corson and Eberlein compacta, and $F$-spaces. Within this
-$610$-element candidate cover:
+including $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$)
+reduces the universe of possible profiles to a certified cover of
+\textbf{$610$ candidate combinations}. Within this $610$-element candidate
+cover:
 \begin{itemize}
   \item \textbf{$176$ distinct profiles ($28.9\%$)} are realised
     unconditionally in $\ZFC$ by Lean-verified compact Hausdorff spaces and
@@ -51,14 +49,13 @@ $610$-element candidate cover:
     Hypothesis ($\CH$), and $9$ under $\mathfrak{b} = \aleph_1$, drawing on
     $18$ additional base spaces ($15$ requiring axioms beyond $\ZFC$ and $3$
     $\ZFC$ partner spaces; $67$ base spaces in total, \cref{app:spaces});
-  \item \textbf{$340$ of $610$ candidates ($55.7\%$)}---over half of the entire
-    classification---are thus currently resolved, leaving \textbf{$270$
-    unresolved candidates ($44.3\%$)};
+  \item \textbf{$340$ of $610$ candidates ($55.7\%$)} are currently resolved,
+    leaving \textbf{$270$ unresolved candidates ($44.3\%$)};
   \item across all $1{,}568$ literal combinations of size $\le 2$ ($56$
     single-property literals and $1{,}512$ signed pairs), \textbf{$0$ remain
-    unresolved ($100.0\%$ resolved)}, pushing the unresolved frontier entirely
-    to \textbf{$49$ minimal size-$3$ triples} (\cref{tab:ch-frontier-size2});
-  \item seven structural layers are now $100\%$ classified---$\mathrm{Fin}$
+    unresolved ($100.0\%$ resolved)}, leaving a minimal unresolved frontier of
+    \textbf{$49$ size-$3$ triples} (\cref{tab:ch-frontier-size2});
+  \item seven structural layers are $100\%$ classified---$\mathrm{Fin}$
     ($2/2$), $\mathrm{Cnt}$ ($3/3$), $\mathrm{Met}$ ($8/8$, all in $\ZFC$),
     $\mathrm{LO}$ ($25/25$: $22$ $\ZFC$ and $3$ conditional),
     $\mathrm{Dy}$ ($26/26$: $14$ $\ZFC$ and $12$ conditional),
@@ -76,18 +73,18 @@ $610$-element candidate cover:
 \section*{Work-in-Progress Status and Honest Scope}
 
 Unlike a numbered volume in the \emph{Topology by Example} series, this WIP
-monograph (Version~0.3.0) makes no claim of classification completeness. Its
-$270$ unresolved candidates represent the boundary of what has been formalised
-in Lean~4 so far, not a catalogue of open problems in general topology: many
-remaining candidates can be settled in $\ZFC$ by additional classical theorems
-(for instance, on non-metrizable Corson compacta, scattered compacta, or
-non-radial completely normal compacta) or by constructing further compacta in
-Lean. Conversely, crossing the halfway mark ($340/610$, $55.7\%$) together with
-the complete closure of all $1{,}568$ size-$\le 2$ literal combinations---leaving
-only $49$ minimal size-$3$ frontier triples---and the full classification of
-finite, countable, metrizable, linearly orderable, dyadic, extremally
-disconnected, and $F$-space compacta shows that the macro-architecture of the
-twenty-eight properties is now tightly constrained.
+monograph (Version~\MonographVersion) makes no claim of classification
+completeness. Its $270$ unresolved candidates represent the boundary of what
+has been formalised in Lean~4 so far, not a catalogue of open problems in
+general topology: many remaining candidates can be settled in $\ZFC$ by
+additional classical theorems (for instance, on non-metrizable Corson compacta,
+scattered compacta, or non-radial completely normal compacta) or by
+constructing further compacta in Lean. At the same time, the resolution of over
+half the candidate cover ($340/610$, $55.7\%$), all $1{,}568$ size-$\le 2$
+literal combinations, and seven full structural layers ($\mathrm{Fin}$,
+$\mathrm{Cnt}$, $\mathrm{Met}$, $\mathrm{LO}$, $\mathrm{Dy}$, $\mathrm{ED}$,
+and $F$) tightly constrains the macro-architecture of the twenty-eight
+properties.
 
 \section*{Formal Verification and Set-Theoretic Discipline}
 
@@ -99,7 +96,7 @@ assumptions are not an afterthought: Souslin continua, compact $S$- and
 $L$-spaces, Kunen's $\mathrm{ccc}$ Corson compactum, Ostaszewski's
 compactification, Fedorchuk's hereditarily separable compacta without
 convergent sequences, and splitting-number dichotomies on Cantor and Tychonoff
-cubes lie at the very heart of the
+cubes lie at the heart of the
 subject~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,
 pearl-2007-open-problems-ii}. Accordingly, we draw a strict boundary
 throughout: $\ZFC$ theorems and $\ZFC$ witnesses are separated from conditional
@@ -111,55 +108,40 @@ clearly marked as outside the Lean-verified core.
 
 \section*{How to Read This Monograph}
 
-The monograph is organised into five chapters and five reference appendices
-(four machine-generated data tables plus a dedicated set-theoretic foundations
-appendix):
+The monograph opens with a standalone overview chapter, followed by three parts
+and five reference appendices (four machine-generated data tables plus a
+dedicated set-theoretic foundations appendix):
 \begin{itemize}
-  \item \textbf{\Cref{ch:properties}} recalls the immediate ambient
-    consequences of $\mathrm{Cmp} \land \Ttwo$, gives precise definitions of
-    all twenty-eight properties organised into five thematic groups, and
-    presents the principal implication diagram (\cref{fig:ch-hasse}) alongside
-    the Version~0.3.0 classification dashboard
-    (\cref{tab:ch-status,tab:ch-property-coverage}).
-  \item \textbf{\Cref{ch:theorems}} develops the core $\ZFC$ implication
-    architecture with self-contained mathematical proofs, covering cardinality
-    and weight bounds (Arhangel'ski\u{\i}, \v{S}apirovski\u{\i}'s weight
-    theorems for countably tight and sequentially compact $\mathrm{ccc}$
-    compacta, the Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} radial
-    $\mathrm{ccc}$ cardinality bound, and the Corson, sequential, and scattered
-    weight--cardinality bounds), hereditary paracompactness and complete
-    normality (including the general cluster-point Kat\v{e}tov product
-    theorem), linearly ordered compacta (Mazurkiewicz--Sierpi\'nski, linear
-    orderability of zero-dimensional compact metrizable spaces, and the
-    metrizability of ordered Corson compacta), dyadic compacta and the
-    Gerlits--Efimov collapse, and the structure of Corson, Eberlein (including
-    Yakovlev's covering theorem), scattered, and $F$-space compacta (including
-    $T_{3\frac{1}{2}}^* \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$ and
-    Parovi\v{c}enko's $1963$ $\ZFC$ $\N^*$-surjection theorem).
-  \item \textbf{\Cref{ch:operators}} studies the six compact-preserving and
-    compactifying operators---disjoint sums, finite products, closed-point
-    wedges, uniform-height cones, countable powers, and one-point
-    compactifications---and tabulates their exact transfer laws across all
-    twenty-eight properties (\cref{tab:ch-operator-transfers}).
-  \item \textbf{\Cref{ch:atlas}} surveys the landmark $\ZFC$ compact Hausdorff
-    spaces that anchor the $176$ realised $\ZFC$ profiles, from ordered
-    continua and Alexandroff duplicates to Helly's space, Franklin's compactum,
-    Todor\v{c}evi\'c's Corson compacta, the connected Eberlein comb,
-    measure-algebra Stone spaces, and Stone--\v{C}ech remainders.
-  \item \textbf{\Cref{ch:frontier}} turns to set-theoretic independence,
-    proving Ostaszewski's compactification, Fedorchuk's compactum, its
-    connected variant and Alexandroff duplicates ($\Diam$), Kunen's $\CH$
-    $\mathrm{ccc}$ Corson compactum and a first-countable compact $S$-space
-    ($\CH$), Todor\v{c}evi\'c's strong $S$-space compactification
-    ($\mathfrak{b}=\aleph_1$), the Suslin interval, cone, double arrow, and
-    Parovi\v{c}enko compactifications $\N \cup K_T$ and $\N \cup S$ ($\ST$),
-    the $\{0,1\}^{\omega_1}$ and $[0,1]^{\omega_1}$ splitting-number dichotomy
-    and $\beta D(\omega_1)$ ($\mathfrak{s}/2^{\aleph_1}$), and five
-    Lean-verified conditional exclusion theorems (including Szentmikl\'ossy's
-    $\mathsf{MA}(\aleph_1)$ elimination of compact $L$-spaces)---together
-    generating all $164$ conditional-only profiles---before analysing the $49$
-    minimal size-$3$ frontier triples (\cref{tab:ch-frontier-size2}) and the
-    road ahead.
+  \item \textbf{\Cref{ch:overview}} recalls the immediate ambient consequences
+    of $\mathrm{Cmp} \land \Ttwo$ (\cref{prop:ambient-ch}), states our
+    conventions, indexes all twenty-eight properties
+    (\cref{tab:ch-property-index}), and presents the Version~\MonographVersion\
+    classification dashboard (\cref{tab:ch-status,tab:ch-property-coverage}).
+  \item \textbf{Part~\ref{part:foundations}}
+    (\cref{ch:mot-size-cardinals,ch:mot-convergence-efimov,ch:mot-hereditary,ch:mot-banach-compacta,ch:mot-stone-fspaces,ch:mot-structure-compacta,ch:implication-web})
+    introduces all twenty-eight study properties in their historical and
+    mathematical context---from $C(K)$ spaces, measure algebras, weak
+    compactness in Banach spaces (Eberlein and Corson compacta), and Stone
+    duality to rings of continuous functions ($F$-spaces), compact groups
+    (dyadic compacta), and Suslin's problem---gives their exact formal
+    definitions, and synthesises the principal implication web
+    (\cref{fig:ch-hasse}).
+  \item \textbf{Part~\ref{part:theorems-operators}}
+    (\cref{ch:theorems,ch:operators}) develops the core $\ZFC$ implication
+    architecture with self-contained mathematical proofs (cardinal and weight
+    bounds, hereditary paracompactness and the cluster-point Kat\v{e}tov
+    theorem, linearly ordered compacta, the Gerlits--Efimov dyadic collapse,
+    and the structure of Corson, Eberlein, scattered, and $F$-space compacta)
+    together with the six compact-preserving and compactifying operators and
+    their transfer table (\cref{tab:ch-operator-transfers}).
+  \item \textbf{Part~\ref{part:atlas-frontier}}
+    (\cref{ch:atlas,ch:frontier}) surveys the landmark $\ZFC$ compact Hausdorff
+    spaces anchoring the $176$ realised $\ZFC$ profiles, then turns to
+    set-theoretic independence---proving the conditional constructions under
+    $\Diam$, $\CH$, $\mathfrak{b}=\aleph_1$, $\ST$, and
+    $\mathfrak{s}/2^{\aleph_1}$ alongside five Lean-verified conditional
+    exclusion theorems---before analysing the $49$ minimal size-$3$ frontier
+    triples (\cref{tab:ch-frontier-size2}).
   \item \textbf{\Cref{app:zfc,app:conditional,app:spaces,app:theorems}} provide
     complete, auto-generated tables of all $176$ $\ZFC$ witnesses, all $164$
     conditional-only witnesses, the full $67$-space base inventory with Lean~4

@@ -1,0 +1,258 @@
+\chapter{Compactness, Paracompactness, and Countable Metacompactness}
+\label{ch:mot-covering}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Countably metacompact ($\mathrm{CM}$), Compact ($\mathrm{Cmp}$, unbundled), Paracompact ($\mathrm{Par}$, unbundled) (Block~6), together with the auxiliary notions $\mathrm{CC}$, $\mathrm{CP}$, $\mathrm{WLC}$, $\mathrm{Fin}$, and $|X| \le 1$ (summarised in Section~\ref{sec:auxiliary-notions}).\\
+\textbf{Central theme:} Compactness is the universal finiteness principle of mathematics via Tychonoff's product theorem; paracompactness isolates the exact hypothesis for partitions of unity on non-compact manifolds and bundle classification; and countable metacompactness enters via Dowker's 1951 theorem on normality of the cylinder $X \times \I$ and strict semicontinuous insertion.
+\end{summarybox}
+
+% ============================================================================
+\section{Compactness (\texorpdfstring{$\mathrm{Cmp}$}{Cmp}) and Its Countable and Local Shadows}
+\label{sec:mot-compactness}
+% ============================================================================
+
+Compactness evolved gradually out of nineteenth-century analysis. Eduard Heine
+used finite subcovers to prove uniform continuity on $[a, b]$, \'Emile Borel
+and Henri Lebesgue abstracted the covering lemma, and Maurice
+Fr\'echet~\cite{frechet-1906} coined the term \emph{compact} for sequential
+compactness (which coincides with the covering property on metric spaces). Once
+topology moved to uncountable products and function spaces such as $\I^A$,
+sequential compactness broke down; Pavel Alexandroff and Paul
+Urysohn~\cite{alexandroff-urysohn-1929} isolated the arbitrary finite-subcover
+property under the name \emph{bicompactness}, which Bourbaki later renamed
+\emph{compactness}.
+
+To state the covering properties precisely, recall that an \emph{open cover} of
+a topological space $X$ is a family $\mathcal{U}$ of open subsets of $X$ whose
+union is $X$, and that a family of subsets has the \emph{finite intersection
+property} if every finite subfamily has nonempty intersection (taking the empty
+intersection to be $X$).
+
+\begin{definition}[Compactness: $\mathrm{Cmp}$]
+\label{def:compact}
+A topological space $X$ is \textbf{compact} ($\mathrm{Cmp}$) if every open
+cover of $X$ has a finite subcover. Equivalently, every family of closed
+subsets of $X$ with the finite intersection property has nonempty intersection.
+Hausdorffness is not assumed.
+\end{definition}
+
+The decisive reason the open-cover definition prevailed is \textbf{Tychonoff's
+Product Theorem}~\cite{tychonoff-1930}: an arbitrary product
+$\prod_{i \in I} X_i$ of compact spaces is compact regardless of the size of
+$I$ (proved by John Kelley~\cite{kelley-1950} to be equivalent over
+$\mathsf{ZF}$ to the Axiom of Choice). By contrast, the cube $\I^{\I}$ is
+compact yet not sequentially compact.
+
+\subsection{Applications Across Analysis, Economics, Logic, and Geometry}
+
+Compactness serves as a core existence principle across mathematics:
+\begin{itemize}
+  \item \textbf{Optimization, game theory, and economics:} The Extreme Value
+        Theorem yields existence of optimal controls and minimisers; paired
+        with convexity, Brouwer's and Kakutani's fixed-point theorems on
+        compact convex sets establish existence of Nash equilibria and
+        Arrow--Debreu general equilibria.
+  \item \textbf{Functional analysis and PDEs:} Although the closed unit ball of
+        an infinite-dimensional Banach space is never norm compact, the
+        \textbf{Banach--Alaoglu Theorem} (a direct corollary of Tychonoff's
+        theorem) makes the dual unit ball weak-$*$ compact, powering the Direct
+        Method in the Calculus of Variations for nonlinear PDEs, minimal
+        surfaces, and optimal transport.
+  \item \textbf{Mathematical logic and combinatorics:} The Compactness Theorem
+        of first-order logic is compactness of Stone spaces, and the De
+        Bruijn--Erd\H{o}s graph-colouring theorem follows directly from
+        Tychonoff compactness of $\{1, \dots, k\}^V$.
+  \item \textbf{Algebraic geometry and unbundled compactness:} For every
+        commutative ring $R$ with unity, the prime spectrum
+        $\operatorname{Spec}(R)$ is \emph{quasi-compact} (compact without
+        Hausdorffness). Leaving compactness unbundled in this monograph keeps
+        affine schemes within the compact class.
+\end{itemize}
+
+\subsection{Countable Compactness (\texorpdfstring{$\mathrm{CC}$}{CC}) and Weak Local Compactness (\texorpdfstring{$\mathrm{WLC}$}{WLC})}
+
+Two of our auxiliary notions capture standard weakenings of compactness.
+\textbf{Countable compactness} ($\mathrm{CC}$: countable open covers have
+finite subcovers) agrees with compactness in metrizable and paracompact spaces
+($\mathrm{Par} \land \mathrm{CC} \Rightarrow \mathrm{Cmp}$,
+\cref{ch:obstructions-sep-cov}), yet separates sharply in the first uncountable
+ordinal $[0, \omega_1)$ (\cref{ch:ordinals-classic}, p.~\pageref{sp:omega-one}),
+where every countable subset is bounded so every sequence has a cluster point,
+yet the cover $\{[0, \alpha) : \alpha < \omega_1\}$ has no finite subcover.
+
+\textbf{Weak local compactness} ($\mathrm{WLC}$: every point has a compact
+neighbourhood) includes $\R^n$, non-compact Lie groups, $\Q_p$, and the adele
+ring $\mathbb{A}_\Q$. Locally compact Hausdorff groups form the exact domain of
+\textbf{Haar measure}, \textbf{Pontryagin duality}, and abstract harmonic
+analysis. In this monograph, $\mathrm{WLC}$ governs the Hausdorffness of
+Alexandroff's one-point compactification $\Opc{X}$ (\cref{ch:operators}) and
+bridges both $\mathrm{Met} \land \mathrm{WLC} \Rightarrow \mathrm{CMet}$ and
+$\Ttwo \land \mathrm{TD} \land \mathrm{WLC} \Rightarrow \mathrm{ZD}$
+(Part~\ref{part:obstructions}).
+
+% ============================================================================
+\section{Paracompactness (\texorpdfstring{$\mathrm{Par}$}{Par})}
+\label{sec:mot-paracompactness}
+% ============================================================================
+
+Differential geometry, algebraic topology, and global analysis rely routinely
+on gluing local constructions across an open cover $\mathcal{U}$ via a
+\textbf{partition of unity}---continuous functions $\varphi_\alpha : X \to \I$
+supported in $U_\alpha$ summing to $1$, with only finitely many nonzero near
+each point. On non-compact spaces such as $\R^n$, non-compact manifolds, Banach
+spaces, and CW complexes, finite subcovers are unavailable. In 1944, Jean
+Dieudonn\'e~\cite{dieudonne-1944} isolated the exact weakening of compactness
+needed for locally finite covers and partitions of unity, naming it
+\emph{paracompactness}.
+
+Say that a family $\mathcal{V}$ of subsets of $X$ \emph{refines} a family
+$\mathcal{U}$ if every $V \in \mathcal{V}$ is contained in some
+$U \in \mathcal{U}$, and that $\mathcal{V}$ is \emph{locally finite} if every
+point $x \in X$ has a neighbourhood meeting only finitely many members of
+$\mathcal{V}$.
+
+\begin{definition}[Paracompactness: $\mathrm{Par}$]
+\label{def:paracompact}
+A topological space $X$ is \textbf{paracompact} ($\mathrm{Par}$) if every open
+cover of $X$ is refined by a locally finite open cover of $X$. Hausdorffness is
+not assumed.
+\end{definition}
+
+\begin{remark}[Non-Hausdorff compactness and paracompactness]
+\label{rem:covering-conventions}
+Willard~\cite[20.6]{willard}, Engelking~\cite[Sections~3.1, 5.1]{engelking},
+and the \emph{Encyclopedia of General
+Topology}~\cite[Article~d-12]{encyclopedia-general-topology} all build the
+Hausdorff axiom $\Ttwo$ into \emph{paracompact} (and Engelking also builds
+$\Ttwo$ into \emph{compact}, calling the unbundled notion ``quasi-compact'').
+Following Steen and Seebach~\cite[pp.~18, 23]{steen-seebach-2e},
+$\pi$-Base~\cite{pi-base}, and Mathlib, we leave both $\mathrm{Cmp}$ and
+$\mathrm{Par}$ unbundled. Consequently, every compact space is automatically
+paracompact ($\mathrm{Cmp} \Rightarrow \mathrm{Par}$, taking a finite
+subcover as its own locally finite refinement), even without $\Ttwo$; on the
+other hand, paracompactness implies normality only in the presence of an
+additional separation hypothesis ($\mathrm{Par} \wedge \Ttwo \Rightarrow
+\Tfour$ and $\mathrm{Par} \wedge \Tthree \Rightarrow \Tfour$).
+\end{remark}
+
+Dieudonn\'e proved that paracompact Hausdorff spaces are normal (extended in
+\cref{ch:obstructions-sep-cov} to $\mathrm{Par} \land \Ttwo \Rightarrow \Tfour$
+and $\mathrm{Par} \land \Tthree \Rightarrow \Tfour$), and Ernest
+Michael~\cite{michael-1953} proved that for Hausdorff spaces paracompactness is
+equivalent to the existence of partitions of unity subordinate to every open
+cover. Paracompactness is a foundational hypothesis across four domains:
+\begin{enumerate}
+  \item \textbf{Differential geometry and relativity:} Smooth paracompact
+        manifolds admit smooth partitions of unity, and hence global Riemannian
+        metrics, integration of differential forms, and Whitney embeddings. By
+        contrast, the non-paracompact \textbf{long line}
+        (\cref{ch:ordinals-classic}, p.~\pageref{sp:long-line}) admits no
+        Riemannian metric. In general relativity, a theorem of Geroch shows
+        that any connected Hausdorff Lorentzian spacetime manifold is
+        automatically paracompact.
+  \item \textbf{Algebraic topology and gauge theory:} The classification of
+        vector bundles and principal $G$-bundles over $X$ by homotopy classes
+        $[X, BG]$ holds precisely for paracompact spaces, using partitions of
+        unity to build classifying maps and establish homotopy invariance of
+        pullbacks.
+  \item \textbf{Control theory and economics (Michael's Selection Theorem,
+        1956):} Ernest Michael~\cite{michael-1956} proved that a $\Tone$ space
+        $X$ is paracompact if and only if every lower semicontinuous set-valued
+        map from $X$ to nonempty closed convex subsets of a Banach space admits
+        a continuous selection.
+  \item \textbf{Metrizable spaces:} A.~H.\ Stone~\cite{stone-1948-products}
+        proved in 1948 that every metrizable space is paracompact (with a
+        celebrated two-page proof by Mary Ellen
+        Rudin~\cite{rudin-1969-paracompact}), bringing every Banach, Hilbert,
+        and Fr\'echet space automatically into the paracompact class.
+\end{enumerate}
+
+Unlike compactness, paracompactness fails to pass to finite products: Robert
+Sorgenfrey~\cite{sorgenfrey-1947} proved that the Sorgenfrey line $\mathbb{S}$
+is paracompact (and Lindel\"of) while $\mathbb{S} \times \mathbb{S}$ fails
+normality and paracompactness, and Ernest Michael~\cite{michael-1963} showed
+that the product of a paracompact Hausdorff space with the irrationals
+$\R \setminus \Q$ need not be normal. Under our unbundled convention, the line
+with two origins is paracompact, whereas the line with countably many origins
+(\cref{ch:ordinals-classic}, p.~\pageref{sp:line-countably-many-origins}) is
+countably metacompact yet not paracompact.
+
+% ============================================================================
+\section{Countable Metacompactness (\texorpdfstring{$\mathrm{CM}$}{CM}) and Dowker's Problem}
+\label{sec:mot-countable-metacompactness}
+% ============================================================================
+
+At first sight, replacing ``locally finite'' with ``point finite'' and
+restricting to countable covers looks technical beside compactness and
+paracompactness. Its place in general topology stems from a 1951 theorem proved
+independently by C.~H.\ Dowker~\cite{dowker-1951} (from homotopy and dimension
+theory) and Miroslav Kat\v{e}tov~\cite{katetov-1951} (from real analysis). To
+apply Borsuk's Homotopy Extension Theorem on a normal space $X$ by extending a
+homotopy from $(X \times \{0\}) \cup (A \times \I)$ to the cylinder
+$X \times \I$, one needs the product $X \times \I$ to be normal; in analysis,
+one similarly asks when a strict continuous function can be inserted between an
+upper semicontinuous function and a strictly larger lower semicontinuous
+function. Both problems lead to the following covering condition.
+
+A family $\mathcal{V}$ of subsets of $X$ is \emph{point finite} if every point
+$x \in X$ belongs to only finitely many members of $\mathcal{V}$.
+
+\begin{definition}[Countable metacompactness: $\mathrm{CM}$]
+\label{def:countably-metacompact}
+A topological space $X$ is \textbf{countably metacompact} ($\mathrm{CM}$) if
+every countable open cover of $X$ is refined by a point-finite open cover of
+$X$. Hausdorffness is not assumed.
+\end{definition}
+
+Dowker and Kat\v{e}tov proved that over normal spaces, countable
+metacompactness is equivalent to normality of the cylinder $X \times \I$ and to
+three further covering and analytic properties:
+
+\begin{theorem}[Dowker~\cite{dowker-1951}; Kat\v{e}tov~\cite{katetov-1951}]
+\label{thm:mot-dowker-equiv}
+For any normal ($\Tfour$) space $X$, the following five conditions are equivalent:
+\begin{enumerate}
+  \item the cylinder $X \times \I$ is normal;
+  \item $X$ is countably paracompact ($\mathrm{CP}$: every countable open cover
+        has a locally finite open refinement);
+  \item $X$ is countably metacompact ($\mathrm{CM}$: every countable open cover
+        has a point-finite open refinement);
+  \item for every decreasing sequence of closed sets
+        $F_1 \supseteq F_2 \supseteq \cdots$ with
+        $\bigcap_{n=1}^{\infty} F_n = \emptyset$, there exist open sets
+        $U_n \supseteq F_n$ with $\bigcap_{n=1}^{\infty} U_n = \emptyset$;
+  \item \textbf{(Strict semicontinuous insertion)} whenever $g : X \to \R$ is
+        upper semicontinuous, $f : X \to \R$ is lower semicontinuous, and
+        $g(x) < f(x)$ for all $x \in X$, there exists a continuous function
+        $h : X \to \R$ with $g(x) < h(x) < f(x)$ for all $x \in X$.
+\end{enumerate}
+\end{theorem}
+
+Condition~(5) links countable metacompactness to variational analysis and
+potential theory: while normality alone guarantees a non-strict continuous
+sandwich $g \le h \le f$ whenever $g \le f$, upgrading to a \emph{strict}
+continuous approximation between semicontinuous envelopes is equivalent to
+$\mathrm{CM}$.
+
+Dowker immediately asked whether every normal Hausdorff space satisfies these
+equivalent conditions, or whether a \textbf{Dowker space} (normal Hausdorff,
+failing $\mathrm{CM}$) exists. Compact, countably compact, paracompact,
+metrizable, and perfectly normal spaces all satisfy $\mathrm{CM}$
+(\cref{ch:obstructions-sep-cov}). Mary Ellen Rudin~\cite{rudin-1955-dowker}
+constructed a Dowker space from a Souslin line in 1955, and then in 1971
+constructed a Dowker space unconditionally in $\ZFC$~\cite{rudin-1971-dowker}
+inside the box product $\prod_{n=1}^\infty (\omega_n + 1)$
+(\cref{ch:erdos-dowker-bing}, p.~\pageref{sp:rudin-dowker-space}). In 1996,
+Zolt\'an Balogh~\cite{balogh-1996-dowker} constructed in $\ZFC$ a
+continuum-sized, hereditarily normal ($\Tfive$), scattered, zero-dimensional
+Dowker space (\cref{ch:erdos-dowker-bing}, p.~\pageref{sp:balogh-dowker});
+Chris Good~\cite{good-1996-dowker-manifolds} built Dowker manifolds under extra
+set-theoretic axioms.
+
+In this monograph, $\mathrm{CM}$ is chosen as the study property with
+$\mathrm{CP}$ as an auxiliary notion because they coincide on normal spaces
+while separating on non-normal spaces. Rudin's and Balogh's Dowker spaces serve
+as load-bearing bases across Part~\ref{part:zfc} (with Balogh's space resolving
+the $\Tfive \land \neg\mathrm{CM}$ tier unconditionally in $\ZFC$), and
+Dowker's Theorem~\ref{thm:mot-dowker-equiv} explains why taking cones over
+Dowker spaces (\cref{ch:operators}) destroys normality.

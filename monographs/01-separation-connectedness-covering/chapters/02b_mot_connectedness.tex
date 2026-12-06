@@ -1,0 +1,255 @@
+\chapter{Connectedness, Curves, and Local Connectedness}
+\label{ch:mot-connectedness}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Connected ($\mathrm{C}$), Path connected ($\mathrm{P}$), Arc connected ($\mathrm{A}$), Locally connected ($\mathrm{LC}$), Locally path connected ($\mathrm{LP}$), Locally arc connected ($\mathrm{LA}$) (Block~2).\\
+\textbf{Central theme:} Connectedness abstracts the Intermediate Value Theorem; path and arc connectedness separate continuous trajectories from non-self-intersecting curves; local connectedness was invented to characterise Peano space-filling curves; local path connectedness governs covering space theory; and complete metrizability bridges the local hierarchy.
+\end{summarybox}
+
+% ============================================================================
+\section{Connectedness, Paths, and Arcs (\texorpdfstring{$\mathrm{C}$, $\mathrm{P}$, $\mathrm{A}$}{C, P, A})}
+\label{sec:mot-connectedness}
+% ============================================================================
+
+Connectedness entered analysis through the \textbf{Intermediate Value Theorem}: a
+continuous real-valued function on $[a, b]$ cannot change sign without vanishing.
+Bernard Bolzano proved this for $\R$ in 1817, and Georg Cantor~\cite{cantor-1883}
+proposed an early metric definition of connectedness in 1883 using finite
+$\varepsilon$-chains (calling a set well-chained if any two points can be linked by
+steps of length $<\varepsilon$ for all $\varepsilon > 0$). Cantor's condition works on
+compact subsets of $\R^n$, but fails on unbounded sets: the hyperbola
+$\{(x, 1/x) : x \neq 0\}$ is well-chained even though it consists of two separate
+branches.
+
+The modern topological definition---the absence of a clopen bipartition---was
+formulated independently by N.~J.\ Lennes~\cite{lennes-1911} in 1911, in work on the
+calculus of variations, and by Felix Hausdorff~\cite{hausdorff-1914} in 1914. Because
+connectedness is a negative condition asserting only that no separation exists,
+geometry, mechanics, and algebraic topology routinely strengthen it to \textbf{path
+connectedness} ($\mathrm{P}$), requiring continuous trajectories $\gamma : \I \to X$
+between points. Finally, Giuseppe Peano's 1890 space-filling
+curve~\cite{peano-1890}---a continuous surjection $\I \to \I^2$ crossing itself
+infinitely often---made clear that a continuous path need not resemble a simple curve,
+motivating \textbf{arc connectedness} ($\mathrm{A}$), where paths between distinct
+points are required to be injective.
+
+\begin{definition}[Global connectedness: $\mathrm{C}$, $\mathrm{P}$, $\mathrm{A}$]
+\label{def:global-connectedness}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{connected} ($\mathrm{C}$) if it cannot be written as
+        the union of two disjoint nonempty open subsets. Equivalently, the
+        only clopen subsets of $X$ are $\emptyset$ and $X$; equivalently,
+        every continuous map from $X$ to the two-point discrete space
+        $\{0, 1\}$ is constant. A subset $A \subseteq X$ is \emph{connected}
+        if it is connected in its subspace topology. In particular, the empty
+        space $\emptyset$ is connected.
+  \item A \emph{path} in $X$ from $x$ to $y$ is a continuous map
+        $\gamma : \I \to X$ with $\gamma(0) = x$ and $\gamma(1) = y$. The
+        space $X$ is \textbf{path connected} ($\mathrm{P}$, also
+        \emph{pathwise connected}) if any two points $x, y \in X$ are joined
+        by a path. In particular, $\emptyset$ is vacuously path connected.
+        When $X \neq \emptyset$, this is equivalent to requiring a single
+        basepoint $x_0 \in X$ to be joined by a path to every point of $X$
+        (by path reversal and concatenation).
+  \item $X$ is \textbf{arc connected} ($\mathrm{A}$) if for any two
+        \emph{distinct} points $x, y \in X$, there exists an \emph{injective}
+        continuous map $\gamma : \I \to X$ with $\gamma(0) = x$ and
+        $\gamma(1) = y$. In particular, both $\emptyset$ and every singleton
+        $\{*\}$ are vacuously arc connected.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Injective paths versus embeddings in arc connectedness]
+\label{rem:arc-convention}
+Following Steen and Seebach~\cite[p.~29]{steen-seebach-2e} and
+$\pi$-Base~\cite{pi-base}, an \emph{arc} here is an injective continuous map
+$\gamma : \I \to X$, not necessarily a topological embedding (a homeomorphism
+onto its image). In every Hausdorff space the two definitions coincide: any
+closed subset of the compact interval $\I$ is compact, so its image under a
+continuous injection $\gamma$ is compact and hence closed in the Hausdorff
+subspace $\gamma(\I)$, making $\gamma$ a closed bijection and therefore an
+embedding. In non-Hausdorff spaces, however, the distinction is genuine: the
+indiscrete topology on $\R$ admits continuous bijections from $\I$ onto subsets
+of size $\cont$ and is therefore arc connected in our sense, even though no
+subspace of an indiscrete space is homeomorphic to $\I$. Note also that the
+two-point Sierpi\'nski space $\{0,1\}$ is path connected (via $\gamma(t) = 1$
+for $t < 1$ and $\gamma(1) = 0$) yet not arc connected, since no injection
+exists from $\I$ into a two-point set.
+\end{remark}
+
+\subsection{Connectedness Across Analysis, Algebra, and Geometry}
+
+Because Definition~\ref{def:global-connectedness}(1) depends only on open sets, every
+continuous image of a connected space is connected, and the Intermediate Value Theorem
+follows immediately since the connected subsets of $\R$ are precisely the intervals.
+Beyond calculus, connectedness and path connectedness appear across several fields:
+\begin{itemize}
+  \item \textbf{Complex analysis and differential equations:} A differentiable
+        function with zero derivative on an open subset $\Omega \subseteq \R^n$ is
+        constant if and only if $\Omega$ is connected, and the identity theorem for
+        holomorphic functions requires a connected domain $\Omega \subseteq
+        \mathbb{C}$.
+  \item \textbf{Lie groups and physics:} The group $\mathrm{GL}_n(\R)$ splits into
+        two connected components by the sign of the determinant, whereas
+        $\mathrm{GL}_n(\mathbb{C})$ and $\mathrm{SO}(n)$ are connected. Continuous
+        deformations preserve components, so components label conserved topological
+        sectors such as orientation or winding number.
+  \item \textbf{Commutative algebra:} A commutative ring $R$ has no nontrivial
+        idempotents ($e^2 = e$) if and only if $\operatorname{Spec}(R)$ is connected.
+  \item \textbf{Robotics and algebraic topology:} In motion planning, two poses of a
+        mechanism can be transformed into one another continuously if and only if
+        they lie in the same path component of its configuration space. In algebraic
+        topology, the isomorphism class of Poincar\'e's fundamental group
+        $\pi_1(X, x_0)$ is independent of $x_0$ precisely when $X$ is path connected.
+\end{itemize}
+
+\subsection{Separating Connectedness, Paths, and Arcs}
+
+Every path-connected space is connected, but the converse fails even for compact
+subsets of $\R^2$. The \textbf{topologist's sine curve} and the \textbf{Warsaw
+circle} (\cref{ch:elementary-metric}, p.~\pageref{sp:warsaw-circle}) are compact,
+metrizable, and connected, yet no continuous path can leave the vertical limiting
+segment without oscillating infinitely often. Even more starkly, the
+\textbf{pseudo-arc}~\cite{bing-1948-pseudoarc,moise-1948,bing-1951-continua}
+(\cref{ch:elementary-metric}, p.~\pageref{sp:pseudo-arc}) is a nondegenerate planar
+continuum that admits no non-constant continuous paths at all.
+
+For paths versus arcs, Stefan Mazurkiewicz~\cite{mazurkiewicz-1920} and R.~L.\
+Moore~\cite{moore-1920} (see also Whyburn~\cite{whyburn-1942}) proved that in every
+Hausdorff space, self-intersections can always be pruned away: every path between
+distinct points contains an embedded arc between the same endpoints
+(\cref{thm:hausdorff-path-connected-implies-arc-connected}). Once Hausdorffness is
+dropped, $\mathrm{P}$ and $\mathrm{A}$ separate cleanly:
+\begin{itemize}
+  \item The \textbf{line with two origins} (\cref{ch:ordinals-classic},
+        p.~\pageref{sp:line-two-origins}) is $\Tone$ and path connected, yet not arc
+        connected: projecting any injective path from $0_0$ to $0_1$ onto $\R$ would
+        yield a continuous map $g : \I \to \R$ injective on $(0, 1)$ with
+        $g(0) = g(1) = 0$, contradicting monotonicity. By contrast, the
+        \textbf{circle with two origins} (p.~\pageref{sp:circle-two-origins}) is arc
+        connected, because a path can traverse $S^1 \setminus \{1\}$ once around in a
+        single direction.
+  \item In the non-$\Tzero$ regime, our indiscrete tail and loop blow-ups
+        ($\TailB{\cdot}$ and $\LoopB{\cdot}$, \cref{ch:operators}) separate
+        $\mathrm{P} \land \neg\mathrm{A}$ from $\mathrm{A}$ systematically across
+        Regime~R5, while Kolmogorov-quotient lifts in \cref{ch:obstructions-conn-biconn}
+        establish $\Tthree \land \mathrm{P} \land \mathrm{LA} \Rightarrow \mathrm{A}$
+        and $\Tfour \land \mathrm{C} \land \mathrm{LA} \Rightarrow \mathrm{A}$.
+\end{itemize}
+
+% ============================================================================
+\section{Local Connectedness (\texorpdfstring{$\mathrm{LC}$, $\mathrm{LP}$, $\mathrm{LA}$}{LC, LP, LA})}
+\label{sec:mot-local-connectedness}
+% ============================================================================
+
+Peano's 1890 space-filling curve~\cite{peano-1890} (followed in 1891 by Hilbert's
+curve; discrete versions of both are widely used today in spatial databases,
+geographic indexing, and cache-oblivious algorithms to preserve spatial locality
+when mapping multidimensional grids to one-dimensional memory) disrupted Camille
+Jordan's definition of a continuous curve as a continuous image of $\I$. Since
+squares and cubes are continuous images of $\I$ while compact connected metric spaces
+like the topologist's sine curve are not, topologists sought an exact topological
+characterisation of the continuous images of $\I$. In 1914, Hans
+Hahn~\cite{hahn-1914} and Stefan Mazurkiewicz~\cite{mazurkiewicz-1920} supplied the
+missing local condition: \textbf{local connectedness} ($\mathrm{LC}$), together with
+its path and arc strengthenings ($\mathrm{LP}$ and $\mathrm{LA}$).
+
+For any subset $W \subseteq X$ and $x \in W$, the \emph{connected component}
+(respectively \emph{path component}) of $x$ in $W$ is the union of all
+connected (respectively path-connected) subsets of $W$ containing $x$.
+
+\begin{definition}[Local connectedness: $\mathrm{LC}$, $\mathrm{LP}$, $\mathrm{LA}$]
+\label{def:local-connectedness}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{locally connected} ($\mathrm{LC}$) if every point
+        $x \in X$ has a neighbourhood base of open connected sets: for every
+        neighbourhood $N$ of $x$, there exists an open connected set $U$ with
+        $x \in U \subseteq N$. Equivalently, the connected components of every
+        open subset of $X$ are open; equivalently, every point has a
+        neighbourhood base of (not necessarily open) connected neighbourhoods.
+  \item $X$ is \textbf{locally path connected} ($\mathrm{LP}$, also
+        \emph{locally pathwise connected}) if every point $x \in X$ has a
+        neighbourhood base of open path-connected sets: for every
+        neighbourhood $N$ of $x$, there exists an open path-connected set $U$
+        with $x \in U \subseteq N$. Equivalently, every point has a
+        neighbourhood base of (not necessarily open) path-connected
+        neighbourhoods; equivalently, the path components of every open subset
+        of $X$ are open.
+  \item $X$ is \textbf{locally arc connected} ($\mathrm{LA}$) if every point
+        $x \in X$ has a neighbourhood base of \emph{open} arc-connected sets:
+        for every point $x \in X$ and every open set $U \ni x$, there exists
+        an open set $V$ with $x \in V \subseteq U$ that is arc connected in
+        its subspace topology. Equivalently, the topology of $X$ has a base
+        consisting of open arc-connected sets.
+\end{enumerate}
+\end{definition}
+
+Observe that for $\mathrm{LC}$ and $\mathrm{LP}$, requiring the basic
+connected (or path-connected) neighbourhoods to be open yields the same
+property as allowing arbitrary connected (or path-connected) neighbourhoods,
+because passing to the component (or path component) inside $\Int(N)$ recovers
+an open set. For $\mathrm{LA}$, we state the definition directly in terms of a
+neighbourhood base of open arc-connected sets, matching~\cite[p.~30]{steen-seebach-2e}.
+
+\subsection{Peano Continua, Conformal Mapping, and Covering Spaces}
+
+\begin{theorem}[Hahn--Mazurkiewicz~\cite{hahn-1914,mazurkiewicz-1920,willard}]
+\label{thm:mot-hahn-mazurkiewicz}
+A nonempty Hausdorff space $X$ is a continuous image of $\I$ (a \emph{Peano
+continuum}) if and only if $X$ is compact, connected, metrizable, and locally
+connected.
+\end{theorem}
+
+Local connectedness and local path connectedness also govern key theorems in complex
+analysis, dynamics, and algebraic topology:
+\begin{itemize}
+  \item \textbf{Conformal mapping and complex dynamics:} By Carath\'eodory's theorem,
+        a Riemann mapping $\varphi : \mathbb{D} \to \Omega$ onto a bounded simply
+        connected planar domain extends continuously to the closed disk
+        $\cl{\mathbb{D}}$ if and only if $\partial\Omega$ is locally connected. In
+        complex dynamics, the MLC conjecture asks whether the boundary of the
+        Mandelbrot set is locally connected, which would yield a complete
+        combinatorial model of quadratic polynomials.
+  \item \textbf{Covering spaces and analytic continuation:} In a locally
+        path-connected space, path components are open and hence closed, giving
+        $\mathrm{C} \land \mathrm{LP} \Rightarrow \mathrm{P}$
+        (\cref{prop:elem-conn-hierarchy}). In algebraic topology and Riemann surface
+        theory, $\mathrm{LP}$ is the exact hypothesis required for covering space
+        lifting theorems, universal covers, analytic continuation of multi-valued
+        holomorphic functions such as $\log z$, and the Galois correspondence between
+        covering spaces and subgroups of $\pi_1(X)$.
+\end{itemize}
+
+Global and local connectedness are logically independent: discrete spaces with at
+least two points are $\mathrm{LA}$ yet disconnected, whereas the compact metrizable
+\textbf{comb space} is arc connected yet fails $\mathrm{LC}$ along its limiting
+vertical segment, where small balls slice across infinitely many teeth.
+
+\subsection{Completeness and the Mazurkiewicz--Moore--Menger Bridge}
+
+A central theorem of \cref{ch:obstructions-conn-biconn} shows when local
+connectedness upgrades automatically to local path connectedness: by the
+\textbf{Mazurkiewicz--Moore--Menger Theorem}~\cite{mazurkiewicz-1920,moore-1920,fremlin-1992-finite-length},
+every \emph{completely metrizable}, locally connected space is locally path connected
+and therefore locally arc connected ($\mathrm{CMet} \land \mathrm{LC} \Rightarrow
+\mathrm{LP} \land \mathrm{LA}$). Both hypotheses are sharp and shape two major
+regions of our classification:
+\begin{itemize}
+  \item \textbf{Dropping completeness:} \textbf{Bernstein's connected
+        set}~\cite{bernstein-1908} (\cref{ch:elementary-metric},
+        p.~\pageref{sp:bernstein-connected-set}) is metrizable, connected, and
+        locally connected, yet totally path disconnected ($\mathrm{TPD}$, hence not
+        $\mathrm{LP}$).
+  \item \textbf{Dropping metrizability:} Under the existence of a normal binary
+        Souslin tree ($\ST$), the \textbf{compact Souslin interval}
+        (\cref{ch:suslin-diamond}, p.~\pageref{sp:compact-suslin-interval}) is
+        compact, Hausdorff, linearly ordered, connected, and locally connected, yet
+        totally path disconnected---generating all nine $\ST$-conditional profiles of
+        this monograph.
+\end{itemize}
+Finally, while $\Ttwo \land \mathrm{LP} \Rightarrow \mathrm{LA}$, every Alexandrov
+space (including every finite space) is $\mathrm{LP}$ without being $\mathrm{LA}$ once
+it has at least two non-isolated points, and the indiscrete blow-ups of
+\cref{ch:operators} preserve $\mathrm{LP}$ while destroying $\mathrm{LA}$.

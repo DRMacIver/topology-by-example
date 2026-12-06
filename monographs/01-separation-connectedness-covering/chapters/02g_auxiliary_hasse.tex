@@ -1,0 +1,223 @@
+\chapter{Auxiliary Notions, Edge Cases, and the Implication Diagram}
+\label{ch:auxiliary-hasse}
+
+Having defined and motivated all thirty study properties across
+Chapters~\ref{ch:mot-separation}--\ref{ch:mot-covering}, we close
+Part~\ref{part:foundations} by gathering the ten elementary auxiliary notions
+through which $39$ of our $104$ exclusion theorems factor, evaluating all
+forty properties on the empty space $\emptyset$ and on singletons $\{*\}$, and
+assembling the complete Hasse diagram of direct single-property implications.
+
+% ============================================================================
+\section{The Ten Elementary Auxiliary Notions}
+\label{sec:auxiliary-notions}
+% ============================================================================
+
+Although our classification theorem partitions $\{0,1\}^{30}$, the $104$
+irredundant exclusion theorems of Appendix~\ref{app:theorems} are far cleaner
+and more conceptual when $39$ of them are factored through ten elementary
+auxiliary properties. For example, regularity, $\Tone$, and perfect normality
+all imply the symmetry axiom $\Rzero$, which in turn combines with $\Tzero$ to
+give $\Tone$ and with $\Tfour$ to give $\Tthreehalf$; similarly, both
+paracompactness and perfect normality imply countable paracompactness
+$\mathrm{CP}$, which implies $\mathrm{CM}$ and combines with hyperconnectedness
+to give countable compactness $\mathrm{CC}$. Rather than inflating the
+exclusion core with redundant direct combinations, we define these ten
+auxiliary notions explicitly here.
+
+\begin{definition}[The ten auxiliary notions]
+\label{def:auxiliary-notions}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item \textbf{Subsingleton} ($|X| \le 1$, \emph{at most one point}): any two
+        points $x, y \in X$ are equal; that is, $X$ is either empty or a
+        singleton.
+  \item \textbf{Indiscrete} ($\mathrm{Ind}$, also \emph{trivial topology}):
+        the only open subsets of $X$ are $\emptyset$ and $X$. Equivalently,
+        any two points of $X$ belong to the exact same open sets.
+  \item \textbf{Finite} ($\mathrm{Fin}$): the underlying set of $X$ is finite.
+  \item \textbf{Hyperconnected} ($\mathrm{Hyp}$, also \emph{irreducible} or
+        \emph{anti-Hausdorff}): any two nonempty open subsets of $X$ have
+        nonempty intersection. Equivalently, every nonempty open subset of $X$
+        is dense in $X$; equivalently, $X$ is not the union of two proper
+        closed subsets. In particular, $\emptyset$ is vacuously
+        hyperconnected.
+  \item \textbf{Ultraconnected} ($\mathrm{Ult}$): for any two points
+        $x, y \in X$, the closures $\cl{\{x\}}$ and $\cl{\{y\}}$ intersect.
+        Equivalently, any two nonempty closed subsets of $X$ intersect. In
+        particular, $\emptyset$ is vacuously ultraconnected.
+  \item \textbf{Countably compact} ($\mathrm{CC}$): every countable open cover
+        of $X$ has a finite subcover (Hausdorffness is \emph{not} assumed).
+        Equivalently, every sequence $(x_n)_{n=0}^{\infty}$ in $X$ has a
+        \emph{cluster point} $y \in X$ (a point whose every neighbourhood
+        contains $x_n$ for infinitely many $n$); equivalently, every countable
+        family of closed subsets with the finite intersection property has
+        nonempty intersection.
+  \item \textbf{Countably paracompact} ($\mathrm{CP}$): every countable open
+        cover of $X$ is refined by a locally finite open cover of $X$
+        (Hausdorffness is \emph{not} assumed).
+  \item \textbf{$\Rzero$} ($\Rzero$, also \emph{symmetric}): for all
+        $x, y \in X$, whenever $x \in \cl{\{y\}}$, also $y \in \cl{\{x\}}$.
+        Equivalently, every open set $U$ containing a point $x$ contains
+        $\cl{\{x\}}$.
+  \item \textbf{Weakly locally compact} ($\mathrm{WLC}$): every point
+        $x \in X$ has a compact neighbourhood---that is, a compact subset
+        $K \subseteq X$ containing an open set $U$ with $x \in U \subseteq K$
+        (Hausdorffness is \emph{not} assumed).
+  \item \textbf{Alexandrov} ($\mathrm{Alex}$, also \emph{Alexandrov-discrete}
+        or \emph{finitely generated}~\cite{alexandroff-1937}): the
+        intersection of every family of open subsets of $X$ is open.
+        Equivalently, every point $x \in X$ has a smallest open neighbourhood
+        $U_x$ (the intersection of all open sets containing $x$);
+        equivalently, the union of every family of closed subsets of $X$ is
+        closed. Every finite space and every discrete space is Alexandrov.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Convention notes on $\mathrm{CC}$ and $\mathrm{WLC}$]
+\label{rem:cc-wlc-conventions}
+Two cautions apply to the auxiliary notions. First, countable compactness
+$\mathrm{CC}$ coincides with \emph{limit point compactness} (every infinite
+subset has an accumulation point) in every $\Tone$ space, but is strictly
+stronger in general: the product $\N \times \{0,1\}$ (where $\N$ is discrete
+and $\{0,1\}$ is indiscrete) is limit point compact, since $(n, 1-i)$ is an
+accumulation point of any set containing $(n, i)$, yet the countable open cover
+$\{\{n\} \times \{0,1\} : n \in \N\}$ has no finite subcover. Second, Steen and
+Seebach~\cite[p.~20]{steen-seebach-2e} call $\mathrm{WLC}$ simply ``locally
+compact'', whereas many texts reserve ``locally compact'' for having a
+neighbourhood base of compact sets at every point (the two agree for Hausdorff
+and for regular spaces, and $\mathrm{WLC}$ suffices for all our bridge theorems
+such as $\mathrm{Met} \wedge \mathrm{WLC} \Rightarrow \mathrm{CMet}$ and
+$\Ttwo \wedge \mathrm{TD} \wedge \mathrm{WLC} \Rightarrow \mathrm{ZD}$).
+\end{remark}
+
+% ============================================================================
+\section{Edge Cases: The Empty Space and Singletons}
+\label{sec:empty-singleton}
+% ============================================================================
+
+Because vacuous quantifiers behave differently from existential ones, the empty
+space $\emptyset$ and the one-point space $\{*\}$ are the sharpest stress-test
+of any set of topological conventions. In our framework:
+\begin{itemize}
+  \item Every universal quantification over points, distinct pairs of points,
+        nonempty subsets, or open covers holds vacuously on $\emptyset$. Thus
+        $\emptyset$ is connected, path connected, arc connected, locally
+        connected, locally path connected, locally arc connected, biconnected,
+        strongly connected, totally path disconnected, totally disconnected,
+        totally separated, zero-dimensional, scattered, discrete, completely
+        metrizable, compact, and paracompact, and satisfies all ten separation
+        axioms and all ten auxiliary notions.
+  \item Only one of the forty definitions contains an unguarded existential
+        quantifier over points of $X$: \emph{has a dispersion point}
+        ($\mathrm{DP}$) demands a point $p \in X$ such that $X \setminus \{p\}$
+        is totally disconnected. No such $p$ exists in $\emptyset$, so
+        $\emptyset$ fails $\mathrm{DP}$.
+  \item On a one-point space $\{p\}$, the unique point $p$ witnesses
+        $\mathrm{DP}$ (since $\{p\} \setminus \{p\} = \emptyset$ is totally
+        disconnected), and every other property holds either vacuously or
+        trivially.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact evaluation of all $30$ study properties and $10$ auxiliary notions on the empty space $\emptyset$, the one-point space $\{*\}$, a finite discrete space $D_n$ ($n \ge 2$), and the countably infinite discrete space $\N$.}
+\label{tab:empty-singleton}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Property group & $\emptyset$ & $\{*\}$ & $D_n$ ($n \ge 2$) & $\N$ (discrete) \\
+\midrule
+Separation ($\Tzero, \Tone, \Ttwo, \Ttwohalf, \FH, \Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Global connectedness ($\mathrm{C}, \mathrm{P}, \mathrm{A}$) & all \textbf{T} & all \textbf{T} & all \textbf{F} & all \textbf{F} \\
+Local connectedness ($\mathrm{LC}, \mathrm{LP}, \mathrm{LA}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Biconnected ($\mathrm{Bic}$), Strongly connected ($\mathrm{SC}$) & \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T} & \textbf{F}, \textbf{F} & \textbf{F}, \textbf{F} \\
+Has a dispersion point ($\mathrm{DP}$) & \textbf{F} & \textbf{T} & \textbf{F} & \textbf{F} \\
+Disconnectedness ($\mathrm{TPD}, \mathrm{TD}, \mathrm{TS}, \mathrm{ZD}, \mathrm{Sc}, \mathrm{Disc}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Metrizability ($\mathrm{Met}, \mathrm{CMet}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+Covering ($\mathrm{CM}, \mathrm{Cmp}, \mathrm{Par}$) & \textbf{T}, \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T}, \textbf{T} & \textbf{T}, \textbf{F}, \textbf{T} \\
+\midrule
+Auxiliary ($|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Hyp}$, $\mathrm{Ult}$) & all \textbf{T} & all \textbf{T} & all \textbf{F} & all \textbf{F} \\
+Auxiliary ($\mathrm{Fin}$, $\mathrm{CC}$) & \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T} & \textbf{T}, \textbf{T} & \textbf{F}, \textbf{F} \\
+Auxiliary ($\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, $\mathrm{Alex}$) & all \textbf{T} & all \textbf{T} & all \textbf{T} & all \textbf{T} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:empty-singleton} also accounts for all four combinations of Regime~R0
+(discrete spaces): because every discrete space is automatically $\Tsix$,
+$\mathrm{LA}$, $\mathrm{Sc}$, $\mathrm{CMet}$, and $\mathrm{Par}$, the only
+remaining degrees of freedom among discrete spaces are cardinality ($0$, $1$,
+finite $\ge 2$, or infinite). Notice in particular why our auxiliary bridge
+theorem relating subsingletons to dispersion points requires nonemptiness:
+every nonempty space with $|X| \le 1$ has a dispersion point, whereas
+$\emptyset$ does not.
+
+% ============================================================================
+\section{Direct Implications: The Hasse Diagram}
+\label{sec:hasse-diagram}
+% ============================================================================
+
+\Cref{fig:hasse-diagram} displays the complete Hasse diagram of the
+single-property positive implications among the thirty study properties. Each
+node is colour-coded by its thematic block, and an arrow $P \to Q$ denotes an
+unconditional $\ZFC$ theorem ``every $P$ space is $Q$'' (with redundant
+transitive arrows omitted). Solid arrows denote direct single-premise theorems
+in our exclusion core; dashed arrows denote the five cover implications that
+factor through our auxiliary notions or multi-premise separation bridges.
+
+\begin{figure}[htbp]
+\centering
+\input{generated/hasse_diagram}
+\caption{Hasse diagram of all $33$ cover implications among the thirty study
+properties ($28$ direct single-premise implications drawn solid; $5$
+auxiliary-factored or derived cover implications drawn dashed), colour-coded by
+thematic block (blue: separation; teal: covering; violet: metrizability; amber:
+disconnectedness and scatteredness; green: connectedness and local
+connectedness; red: extreme connectedness).}
+\label{fig:hasse-diagram}
+\end{figure}
+
+Reading \Cref{fig:hasse-diagram} carefully highlights three structural features
+of our unbundled conventions:
+\begin{enumerate}
+  \item \textbf{Decoupling of the two separation columns.} On the far left,
+        the point-separation ladder $\FH \to \Ttwohalf \to \Ttwo \to \Tone \to
+        \Tzero$ stands alongside the closed-set separation ladder
+        $\Tsix \to \Tfive \to \Tfour$ and $\Tthreehalf \to \Tthree$, with no
+        single-premise arrow linking the two columns in either direction.
+        Bridging between them requires either a second hypothesis (for
+        instance, $\Tzero \wedge \Tthree \Rightarrow \Ttwohalf$ and
+        $\Tzero \wedge \Tthreehalf \Rightarrow \FH$) or passage through the
+        auxiliary property $\Rzero$.
+  \item \textbf{The five dashed cover arrows.} Five cover relations in the
+        $30$-property implication poset hold unconditionally in $\ZFC$ yet are
+        not primitive single-premise axioms in our exclusion core because they
+        factor cleanly through the auxiliary notions of
+        Section~\ref{sec:auxiliary-notions} or multi-premise bridges:
+        \begin{align*}
+          \Tsix \Rightarrow \Rzero \text{ and } \Tfour \wedge \Rzero \Rightarrow \Tthreehalf
+          &\quad (\text{hence } \Tsix \Rightarrow \Tthreehalf),\\
+          \mathrm{Par} \Rightarrow \mathrm{CP} \Rightarrow \mathrm{CM},
+          \qquad
+          \Tsix \Rightarrow \mathrm{CP} \Rightarrow \mathrm{CM},
+          &\qquad
+          \mathrm{Met} \Rightarrow \Tzero \wedge \Tthreehalf \Rightarrow \FH,
+        \end{align*}
+        together with $\mathrm{Disc} \Rightarrow \mathrm{ZD} \wedge \Tzero
+        \Rightarrow \mathrm{TS}$. Drawing these five cover edges dashed displays
+        the exact $30$-property implication poset while keeping the
+        factorisations of Part~\ref{part:obstructions} visible.
+  \item \textbf{Why the Hasse diagram is only the beginning.} Single-property
+        arrows capture only the linear ladders within each block and leave many
+        impossible combinations untouched. The real power of the exclusion core
+        lies in \emph{multi-premise} interactions across blocks---such as
+        $\mathrm{Par} \wedge \Ttwo \Rightarrow \Tfour$,
+        $\mathrm{C} \wedge \mathrm{LP} \Rightarrow \mathrm{P}$,
+        $\Ttwo \wedge \mathrm{P} \Rightarrow \mathrm{A}$,
+        $\mathrm{LC} \wedge \mathrm{ZD} \Rightarrow \mathrm{Par} \wedge \Tsix
+        \wedge \mathrm{LP}$, and
+        $\mathrm{Bic} \wedge \mathrm{LA} \Rightarrow \mathrm{Disc}$.
+        Proving and organising all $104$ irredundant theorems is the task of
+        Part~\ref{part:obstructions}.
+\end{enumerate}

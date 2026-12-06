@@ -59,7 +59,7 @@ disconnectedness, metrizability, and covering.
 Before stating the main result, we recall in one line each the handful of
 set-theoretic notions that recur in parts of the classification (all standard
 in~\cite{handbook-set-theoretic-topology}, and explained in full where used in
-Parts~IV and~V):
+Parts~\ref{part:zfc} and~\ref{part:beyond-zfc}):
 \begin{itemize}
   \item $\omega$ denotes the first infinite ordinal, identified with the
         natural numbers $\N = \{0, 1, 2, \dots\}$, and $\omega_1$ denotes the
@@ -74,9 +74,8 @@ Parts~IV and~V):
         subsets of $S$ closed under finite intersections and supersets; it is
         \emph{free} (or \emph{non-principal}) if it contains no finite set.
   \item Beyond the standard Zermelo--Fraenkel axioms with Choice ($\ZFC$),
-        only two classical consistent principles appear in our conditional
-        constructions (stronger combinatorial principles such as Jensen's
-        diamond $\Diam$ are not required anywhere in the classification):
+        two classical consistent principles appear in our conditional
+        constructions:
         \begin{itemize}
           \item $\CH$, the \emph{Continuum Hypothesis} ($\cont = \aleph_1$,
                 proved consistent by G\"odel~\cite{godel-1940} and independent
@@ -91,13 +90,13 @@ Parts~IV and~V):
 \end{itemize}
 
 With the thirty study properties and ten elementary auxiliary notions defined
-precisely in Chapter~\ref{ch:properties}, our main result is the following
+precisely in Part~\ref{part:foundations}, our main result is the following
 exhaustive classification.
 
 \begin{theorem}[Complete $30$-Property Classification]
 \thmlabel{main-classification}
 Let $\mathcal{P}_{30}$ be the ordered list of thirty binary topological
-properties defined in Chapter~\ref{ch:properties} (ten separation, six
+properties defined in Part~\ref{part:foundations} (ten separation, six
 connectedness and local connectedness, three extreme connectedness, six
 disconnectedness and scatteredness, two metrizability, and three covering
 properties). Among all truth assignments in $\{0,1\}^{30}$:
@@ -107,23 +106,22 @@ properties). Among all truth assignments in $\{0,1\}^{30}$:
         $\{0,1\}^{30}$ is impossible in $\ZFC$, refuted by the irredundant
         core of $104$ unconditional theorems ($65$ stated purely in terms of
         $\mathcal{P}_{30}$ and $39$ bridging through the $10$ auxiliary
-        notions of Section~\ref{sec:auxiliary-notions}) proved in Part~II and
+        notions of Section~\ref{sec:auxiliary-notions}) proved in Part~\ref{part:obstructions} and
         tabulated in Appendix~\ref{app:theorems}.
   \item \textbf{Unconditional $\ZFC$ realisation.} Of the remaining $1{,}467$
         consistent candidates, $1{,}448$ ($98.70\%$) have explicit witnesses
         unconditionally in $\ZFC$. Every one of these $1{,}448$ profiles is
         witnessed by an explicit expression built from a simplified basis of
-        $214$ $\ZFC$ base spaces (Part~IV) using the $11$ topological operators
-        of Part~III.
+        $214$ $\ZFC$ base spaces (Part~\ref{part:zfc}) using the $11$ topological operators
+        of Part~\ref{part:operators}.
   \item \textbf{Conditional realisation.} The remaining $19$ candidates
-        ($1.30\%$) are realised under just two explicit set-theoretic
-        assumptions beyond $\ZFC$ (with Jensen's diamond principle $\Diam$
-        completely eliminated):
+        ($1.30\%$) are realised under two explicit set-theoretic
+        assumptions beyond $\ZFC$:
         \begin{itemize}
           \item $10$ under the continuum hypothesis $\CH$, and
           \item $9$ under the existence of a normal binary Souslin tree $\ST$,
         \end{itemize}
-        all built from $6$ conditional seed spaces (Part~V, giving $220$ base
+        all built from $6$ conditional seed spaces (Part~\ref{part:beyond-zfc}, giving $220$ base
         and seed spaces in total) together with the same eleven operators.
   \item \textbf{Global exhaustion.} Exactly $0$ truth assignments remain
         unresolved.
@@ -153,28 +151,98 @@ conditional seed spaces, the transfer laws of the $11$ operators, and the
 logical completeness check partitioning $\{0,1\}^{30}$---is backed by a
 machine-checked proof in Lean~4.
 
-\section{Anatomy of the 1,467 Combinations}
+\section{Conventions, Notation, and Anatomy of the 1,467 Combinations}
 \label{sec:anatomy}
 
-To make $1{,}467$ profiles readable at a glance, we order the thirty properties
-canonically into six thematic blocks of lengths $(10, 6, 3, 6, 2, 3)$:
+Throughout this monograph, a \emph{topological space} $(X, \tau)$ is a set $X$
+equipped with a topology $\tau \subseteq \pow{X}$; unless explicitly stated
+otherwise, $X$ may be empty or a singleton. A \emph{neighbourhood} of $x \in X$
+is any subset containing an open set $U \ni x$; a subset is \emph{clopen} if it
+is both open and closed; $\cl{A}$, $\Int(A)$, and $\bd A = \cl{A} \setminus
+\Int(A)$ denote closure, interior, and boundary; a \emph{$G_\delta$ set} is a
+countable intersection of open sets; and $\I$ and $\R$ carry their standard
+Euclidean topologies. Two overarching conventions govern every definition and
+table in the book:
+
+\begin{summarybox}[Two Guiding Conventions]
 \begin{enumerate}
-  \item \textbf{Separation ($10$):}
-        $\Tzero$, $\Tone$, $\Ttwo$, $\Ttwohalf$, $\FH$,
-        $\Tthree$, $\Tthreehalf$, $\Tfour$, $\Tfive$, $\Tsix$.
-  \item \textbf{Connectedness and Local Connectedness ($6$):}
-        $\mathrm{C}$, $\mathrm{P}$, $\mathrm{A}$,
-        $\mathrm{LC}$, $\mathrm{LP}$, $\mathrm{LA}$.
-  \item \textbf{Extreme and Strong Connectedness ($3$):}
-        $\mathrm{Bic}$, $\mathrm{DP}$, $\mathrm{SC}$.
-  \item \textbf{Disconnectedness and Scatteredness ($6$):}
-        $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$,
-        $\mathrm{ZD}$, $\mathrm{Sc}$, $\mathrm{Disc}$.
-  \item \textbf{Metrizability ($2$):}
-        $\mathrm{Met}$, $\mathrm{CMet}$.
-  \item \textbf{Covering and Compactness ($3$):}
-        $\mathrm{CM}$, $\mathrm{Cmp}$, $\mathrm{Par}$.
+  \item \textbf{Unbundled axioms.} Regular ($\Tthree$), completely regular
+        ($\Tthreehalf$), normal ($\Tfour$), completely normal ($\Tfive$),
+        perfectly normal ($\Tsix$), compact ($\mathrm{Cmp}$), paracompact
+        ($\mathrm{Par}$), countably compact ($\mathrm{CC}$), countably
+        paracompact ($\mathrm{CP}$), weakly locally compact ($\mathrm{WLC}$),
+        and zero-dimensional ($\mathrm{ZD}$) do \emph{not} assume $\Tzero$,
+        $\Tone$, or $\Ttwo$. In tables and formulas, the asterisk on
+        $\Tthree, \Tthreehalf, \Tfour, \Tfive, \Tsix$ serves as a visual
+        reminder that $\Tzero$/$\Tone$ is not bundled.
+  \item \textbf{Uniform inclusion of $\emptyset$ and $\{*\}$.} Every property
+        is evaluated literally on the empty space $\emptyset$ and on a
+        one-point space $\{*\}$, with no artificial nonemptiness or
+        nontriviality guard added. As recorded in
+        Section~\ref{sec:empty-singleton}, $\emptyset$ satisfies $39$ of the
+        $40$ properties (failing only $\mathrm{DP}$), while $\{*\}$ satisfies
+        all $40$.
 \end{enumerate}
+\end{summarybox}
+
+To make $1{,}467$ profiles readable at a glance, we order the thirty properties
+canonically into six thematic blocks of lengths $(10, 6, 3, 6, 2, 3)$, indexed
+with their table symbols and key convention notes in
+\Cref{tab:property-index}:
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical ordering and table symbols of the thirty study properties.}
+\label{tab:property-index}
+\scriptsize
+\begin{tabular}{@{}rllp{6.6cm}@{}}
+\toprule
+\# & Property & Symbol & Key convention note \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 1: Separation (10) --- Chapter~\ref{ch:mot-separation}}} \\
+ 1 & $\Tzero$ (Kolmogorov) & $\Tzero$ & Distinct points distinguished by an open set \\
+ 2 & $\Tone$ (Fr\'echet) & $\Tone$ & Singletons are closed \\
+ 3 & Hausdorff & $\Ttwo$ & Distinct points have disjoint open neighbourhoods \\
+ 4 & Urysohn & $\Ttwohalf$ & Distinct points have open nbds with disjoint closures \\
+ 5 & Functionally Hausdorff & $\FH$ & Distinct points separated by continuous $X \to \I$ \\
+ 6 & Regular & $\Tthree$ & Unbundled (does \emph{not} include $\Tzero$/$\Tone$) \\
+ 7 & Completely regular & $\Tthreehalf$ & Unbundled (does \emph{not} include $\Tzero$/$\Tone$) \\
+ 8 & Normal & $\Tfour$ & Unbundled (does \emph{not} include $\Tzero$/$\Tone$) \\
+ 9 & Completely normal & $\Tfive$ & Hereditarily normal; unbundled (no $\Tzero$/$\Tone$) \\
+10 & Perfectly normal & $\Tsix$ & Normal and every closed set is $G_\delta$; unbundled \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 2: Connectedness and Local Connectedness (6) --- Chapter~\ref{ch:mot-connectedness}}} \\
+11 & Connected & $\mathrm{C}$ & No clopen bipartition ($\emptyset$ is connected) \\
+12 & Path connected & $\mathrm{P}$ & Any two points joined by a path ($\emptyset$ included) \\
+13 & Arc connected & $\mathrm{A}$ & Distinct points joined by an \emph{injective} path \\
+14 & Locally connected & $\mathrm{LC}$ & Nbd base of open connected sets at every point \\
+15 & Locally path connected & $\mathrm{LP}$ & Nbd base of open path-connected sets at every point \\
+16 & Locally arc connected & $\mathrm{LA}$ & Nbd base of open arc-connected sets at every point \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 3: Extreme and Strong Connectedness (3) --- Chapter~\ref{ch:mot-extreme-connectedness}}} \\
+17 & Biconnected & $\mathrm{Bic}$ & Connected; no partition into two connected sets of size $\ge 2$ \\
+18 & Has a dispersion point & $\mathrm{DP}$ & Connected; $\exists p \in X$ with $X \setminus \{p\}$ $\mathrm{TD}$ ($\emptyset$ fails) \\
+19 & Strongly connected & $\mathrm{SC}$ & Every continuous $f : X \to \R$ is constant \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 4: Disconnectedness and Scatteredness (6) --- Chapter~\ref{ch:mot-disconnectedness-scattered}}} \\
+20 & Totally path disconnected & $\mathrm{TPD}$ & Every path $\I \to X$ is constant \\
+21 & Totally disconnected & $\mathrm{TD}$ & Every connected subset has at most one point \\
+22 & Totally separated & $\mathrm{TS}$ & Distinct points separated by a clopen set \\
+23 & Zero-dimensional & $\mathrm{ZD}$ & Clopen sets form a base (no $\Tone$ or nonemptiness) \\
+24 & Scattered & $\mathrm{Sc}$ & Every nonempty subset has an isolated point in itself \\
+25 & Discrete & $\mathrm{Disc}$ & Every subset is open \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 5: Metrizability (2) --- Chapter~\ref{ch:mot-metrizability}}} \\
+26 & Metrizable & $\mathrm{Met}$ & Topology induced by some metric \\
+27 & Completely metrizable & $\mathrm{CMet}$ & Topology induced by some complete metric \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Block 6: Covering and Compactness (3) --- Chapter~\ref{ch:mot-covering}}} \\
+28 & Countably metacompact & $\mathrm{CM}$ & Countable open covers have point-finite open refinements \\
+29 & Compact & $\mathrm{Cmp}$ & Open covers have finite subcovers (no $\Ttwo$) \\
+30 & Paracompact & $\mathrm{Par}$ & Open covers have locally finite open refinements (no $\Ttwo$) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 In the reference tables of Appendices~\ref{app:combinations}
 and~\ref{app:spaces}, each profile is written as a grouped $30$-bit string
@@ -216,7 +284,7 @@ classification: because we keep separation axioms unbundled, $990$ of the
 $1{,}467$ realisable profiles are $\Tzero$ and $477$ are non-$\Tzero$. Rather
 than being an unruly tangle of ad hoc cases, the $1{,}467$ profiles partition
 cleanly into eight disjoint \emph{macro-regimes}, developed in detail in
-Chapter~5:
+Chapter~\ref{ch:macro-reductions}:
 \begin{itemize}
   \item \textbf{R0. Discrete spaces} ($4$ combinations; $4$ $\ZFC$, $0$ conditional):
         $\emptyset$, $\{*\}$, finite discrete spaces with at least two points,
@@ -224,17 +292,17 @@ Chapter~5:
   \item \textbf{R1. Non-discrete metrizable spaces} ($39$ combinations; $37$ $\ZFC$, $2$ $\CH$):
         all automatically $\Tsix$, countably metacompact, and paracompact,
         making the combined $43$-row metrizable slice an illuminating miniature
-        of the entire monograph (Chapter~7).
+        of the entire monograph (Chapter~\ref{ch:elementary-metric}).
   \item \textbf{R2. Non-metrizable dispersion-point spaces} ($63$ combinations; $63$ $\ZFC$, $0$ conditional---$100\%$ in $\ZFC$):
         the Knaster--Kuratowski bouquets (including the Knaster--Balogh
         bouquet), Tychonoff corkscrew dispersion trees, and non-Hausdorff
-        dispersion tails (Chapter~12).
+        dispersion tails (Chapter~\ref{ch:dispersion}).
   \item \textbf{R3. Non-metrizable dispersion-free biconnected spaces} ($40$ combinations; $40$ $\ZFC$):
         the bridge tree with a doubled point supplies the non-Hausdorff,
-        paracompact example (Chapter~13).
+        paracompact example (Chapter~\ref{ch:dispersion-free-biconnected}).
   \item \textbf{R4. Strongly connected non-biconnected spaces} ($309$ combinations; $309$ $\ZFC$, $0$ conditional):
         dominated by Hewitt condensations, cofinite and ultraconnected spaces,
-        and indiscrete blow-ups (Chapters~10 and~11).
+        and indiscrete blow-ups (Chapters~\ref{ch:tails-extensions} and~\ref{ch:hewitt}).
   \item \textbf{R5. General connected spaces} ($573$ combinations; $566$ $\ZFC$, $7$ conditional: $6$ $\ST$, $1$ $\CH$):
         the largest regime, spanning non-metrizable connected spaces that are
         neither biconnected nor strongly connected, heavily populated by wedges,
@@ -244,7 +312,7 @@ Chapter~5:
         Sorgenfrey and Michael spaces, Bing's Example~H, Rudin's and Balogh's
         $\ZFC$ Dowker spaces, Solomon's scattered space and its $\ZFC$
         quotients, and six $\Tfive$/$\Tsix$ scattered-plane quotients under
-        $\CH$ (Chapters~8, 9, and~14).
+        $\CH$ (Chapters~\ref{ch:ordinals-classic}, \ref{ch:erdos-dowker-bing}, and~\ref{ch:suslin-diamond}).
   \item \textbf{R7. Non-metrizable disconnected non-totally-disconnected spaces} ($344$ combinations; $340$ $\ZFC$, $4$ conditional: $3$ $\ST$, $1$ $\CH$):
         largely generated by disjoint unions $\oplus$ combining connected
         components with disconnected or non-$\Tzero$ components.
@@ -290,7 +358,7 @@ Concretely, the formal certificate rests on five machine-checked layers:
         axioms beyond Lean's standard classical foundations (plus an explicit
         hypothesis parameter for $\CH$ or $\ST$ in the conditional cases).
   \item \textbf{Operator transfer theorems.} Every entry of the
-        $30 \times 11$ operator transfer calculus (Chapter~6) is backed by a
+        $30 \times 11$ operator transfer calculus (Chapter~\ref{ch:operators}) is backed by a
         formal Lean theorem proving preservation, reflection, forcing, or
         conditional transfer under the stated auxiliary hypotheses.
   \item \textbf{Exhaustion certificate.} A generated Lean module verifies that
@@ -312,43 +380,46 @@ the machine-checked proof directly.
 The remainder of this monograph unfolds in five parts plus four reference
 appendices:
 \begin{itemize}
-  \item \textbf{Chapter~\ref{ch:properties}} establishes the exact
-        mathematical definitions, equivalent characterisations, and textbook
-        convention contrasts for all $30$ study properties and $10$ auxiliary
-        notions, documents $\emptyset$ and $\{*\}$, and presents the Hasse
-        diagram of direct single-premise implications.
-  \item \textbf{Part~II (Chapters~3--5)} proves the $104$ exclusion theorems,
-        grouped first by separation and covering (Chapter~3) and then by
+  \item \textbf{Part~\ref{part:foundations} (Chapters~\ref{ch:mot-separation}--\ref{ch:auxiliary-hasse})}
+        defines and motivates all thirty study properties and ten auxiliary
+        notions: Chapters~\ref{ch:mot-separation}--\ref{ch:mot-covering}
+        develop each of the six property blocks in context (exact Lean-matching
+        definitions, textbook convention contrasts, historical origins,
+        landmark theorems inside and outside point-set topology, and benchmark
+        examples), and Chapter~\ref{ch:auxiliary-hasse} collects the ten
+        auxiliary notions, $\emptyset$/$\{*\}$ edge cases, and the Hasse
+        diagram of direct implications.
+  \item \textbf{Part~\ref{part:obstructions} (Chapters~\ref{ch:obstructions-sep-cov}--\ref{ch:macro-reductions})} proves the $104$ exclusion theorems,
+        grouped first by separation and covering (Chapter~\ref{ch:obstructions-sep-cov}) and then by
         connectedness, biconnectedness, dispersion points, and scatteredness
-        (Chapter~4), before assembling the global completeness proof and the
-        eight macro-regimes in Chapter~5.
-  \item \textbf{Part~III (Chapter~6)} develops the calculus of the eleven
+        (Chapter~\ref{ch:obstructions-conn-biconn}), before assembling the global completeness proof and the
+        eight macro-regimes in Chapter~\ref{ch:macro-reductions}.
+  \item \textbf{Part~\ref{part:operators} (Chapter~\ref{ch:operators})} develops the calculus of the eleven
         topological operators, explaining both their algebraic transfer laws
         and how they collapse $1{,}467$ combinations down to a compact basis
         of base spaces.
-  \item \textbf{Part~IV (Chapters~7--13)} constructs the $214$ $\ZFC$ base
+  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs the $214$ $\ZFC$ base
         spaces in thematic families: elementary and metrizable spaces
-        including the $43$-row metrizable study ($35$ spaces, Chapter~7);
+        including the $43$-row metrizable study ($35$ spaces, Chapter~\ref{ch:elementary-metric});
         ordinal spaces and classical counterexamples including five $\ZFC$
         scattered non-$\mathrm{ZD}$/non-$\mathrm{TS}$ spaces ($54$ spaces,
-        Chapter~8); Erd\H{o}s spaces, Rudin's and Balogh's $\ZFC$ Dowker
-        spaces, and Bing's Example~H ($22$ spaces, Chapter~9); tails, loops,
-        and extensions ($29$ spaces, Chapter~10); Hewitt condensations ($17$
-        spaces, Chapter~11); dispersion-point constructions including the
+        Chapter~\ref{ch:ordinals-classic}); Erd\H{o}s spaces, Rudin's and Balogh's $\ZFC$ Dowker
+        spaces, and Bing's Example~H ($22$ spaces, Chapter~\ref{ch:erdos-dowker-bing}); tails, loops,
+        and extensions ($29$ spaces, Chapter~\ref{ch:tails-extensions}); Hewitt condensations ($17$
+        spaces, Chapter~\ref{ch:hewitt}); dispersion-point constructions including the
         Knaster--Balogh bouquet, resolving $\mathrm{R2}$ $100\%$ in $\ZFC$
-        ($20$ spaces, Chapter~12); and $\ZFC$ dispersion-free biconnected
+        ($20$ spaces, Chapter~\ref{ch:dispersion}); and $\ZFC$ dispersion-free biconnected
         spaces, adding six Swingle radial-graph dense-filter expansions and
         fourteen ultrafilter punctured-fan bridge trees and the doubled-point construction
         to resolve all $40$ profiles in $\mathrm{R3}$ ($37$ spaces,
-        Chapter~13).
-  \item \textbf{Part~V (Chapters~14--15)} presents the $6$ conditional seed
+        Chapter~\ref{ch:dispersion-free-biconnected}).
+  \item \textbf{Part~\ref{part:beyond-zfc} (Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open})} presents the $6$ conditional seed
         spaces---compact Souslin continua under $\ST$ and $\CH$
         scattered-plane line quotients ($3$ seeds generating $15$ combinations
-        in Chapter~14, \emph{Souslin Trees and the $\CH$ Scattered Plane}, with
-        $\Diam$ no longer needed), followed by Miller's $\CH$ biconnected
+        in Chapter~\ref{ch:suslin-diamond}, \emph{Souslin Trees and the $\CH$ Scattered Plane}), followed by Miller's $\CH$ biconnected
         spaces, Filippov's blown-up disk, and a sharp four-question survey of
         the $19$-row $\ZFC$ frontier ($3$ seeds generating the last $4$
-        combinations in Chapter~15, \emph{Miller's Biconnected Set, Continuum
+        combinations in Chapter~\ref{ch:miller-ch-open}, \emph{Miller's Biconnected Set, Continuum
         Hypothesis Constructions, and Open Questions}).
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} house
         the complete master index of all $1{,}467$ combinations, the

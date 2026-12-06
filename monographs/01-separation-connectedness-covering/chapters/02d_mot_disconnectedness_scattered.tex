@@ -1,0 +1,269 @@
+\chapter{Disconnectedness, Dimension Zero, and Scattered Spaces}
+\label{ch:mot-disconnectedness-scattered}
+
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated:} Totally path disconnected ($\mathrm{TPD}$), Totally disconnected ($\mathrm{TD}$), Totally separated ($\mathrm{TS}$), Zero-dimensional ($\mathrm{ZD}$, unbundled), Scattered ($\mathrm{Sc}$), Discrete ($\mathrm{Disc}$) (Block~4).\\
+\textbf{Central theme:} Five graded forms of disconnectedness unify Stone duality, $p$-adic number theory, profinite Galois groups, computability, and dimension theory; scatteredness grew out of Cantor's Fourier-series work and characterises purely atomic measures and Asplund $C(K)$ spaces in functional analysis.
+\end{summarybox}
+
+% ============================================================================
+\section{The Disconnectedness Ladder: \texorpdfstring{$\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{ZD}$, and $\mathrm{Disc}$}{TPD, TD, TS, ZD, and Disc}}
+\label{sec:mot-disconnectedness-ladder}
+% ============================================================================
+
+Connected spaces represent continua; at the opposite extreme lie spaces that
+break apart completely. In finite spaces, every failure of connectedness
+reduces to discreteness, but in infinite spaces several genuinely distinct
+notions emerge from different parts of mathematics. Early dimension theory
+(Brouwer, Menger, and Urysohn) isolated spaces whose small inductive dimension
+is at most $0$, meaning every point has arbitrarily small neighbourhoods with
+empty boundary---that is, clopen neighbourhoods. Marshall
+Stone~\cite{stone-1937} showed that compact Hausdorff spaces with a base of
+clopen sets are dual to Boolean algebras, while Krull's topology on infinite
+Galois groups and Hensel's $p$-adic numbers produced compact Hausdorff spaces
+with no nontrivial connected subsets. Meanwhile, investigations of continua
+and infinite-dimensional Hilbert spaces (by Knaster and
+Kuratowski~\cite{knaster-kuratowski-1921}, Erd\H{o}s~\cite{erdos-1940}, and
+Bing~\cite{bing-1948-pseudoarc}) revealed spaces where connected components
+are singletons yet clopen separations fail, as well as connected continua
+containing no non-constant paths at all.
+
+Capturing these distinctions requires five graded properties running from
+discreteness down to the absence of non-constant paths.
+
+\begin{definition}[Disconnectedness properties: $\mathrm{TPD}$, $\mathrm{TD}$, $\mathrm{TS}$, $\mathrm{ZD}$, $\mathrm{Disc}$]
+\label{def:disconnectedness}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{totally path disconnected} ($\mathrm{TPD}$, also
+        \emph{totally pathwise disconnected}) if any two points of $X$ joined
+        by a path are equal. Equivalently, every continuous path
+        $\gamma : \I \to X$ is constant (for any $t \in \I$, the sub-path
+        $s \mapsto \gamma(st)$ joins $\gamma(0)$ to $\gamma(t)$, forcing
+        $\gamma(t) = \gamma(0)$).
+  \item $X$ is \textbf{totally disconnected} ($\mathrm{TD}$) if every
+        connected subset of $X$ has at most one point. Equivalently, the
+        connected component of every point $x \in X$ is $\{x\}$.
+  \item $X$ is \textbf{totally separated} ($\mathrm{TS}$) if for any two
+        distinct points $x, y \in X$, there exist disjoint open sets $U \ni x$
+        and $V \ni y$ with $U \cup V = X$. Equivalently, any two distinct
+        points are separated by a clopen set (some clopen $U$ satisfies
+        $x \in U$ and $y \notin U$); equivalently, the \emph{quasi-component}
+        of every point $x \in X$---the intersection of all clopen subsets
+        containing $x$---is $\{x\}$.
+  \item $X$ is \textbf{zero-dimensional} ($\mathrm{ZD}$) if the clopen subsets
+        of $X$ form a base for the topology of $X$ (every open set is a union
+        of clopen sets). Equivalently, every point has a neighbourhood base of
+        clopen sets; equivalently, for every closed set $F \subseteq X$ and
+        every $x \notin F$, there exists a clopen set $U$ with
+        $x \in U \subseteq X \setminus F$. Neither nonemptiness nor $\Tone$ is
+        assumed.
+  \item $X$ is \textbf{discrete} ($\mathrm{Disc}$) if every subset of $X$ is
+        open. Equivalently, every singleton $\{x\} \subseteq X$ is open.
+\end{enumerate}
+\end{definition}
+
+Among $\Tzero$ spaces, these five properties form a strict descending chain:
+\[
+  \mathrm{Disc} \;\Longrightarrow\; \mathrm{ZD} \;\Longrightarrow\; \mathrm{TS}
+  \;\Longrightarrow\; \mathrm{TD} \;\Longrightarrow\; \mathrm{TPD}.
+\]
+Two quick deductions connect this chain directly to the separation axioms:
+\begin{itemize}
+  \item $\mathrm{TPD} \Rightarrow \Tone$: if $\{y\}$ were not closed, picking
+        $x \in \cl{\{y\}} \setminus \{y\}$ would give a non-constant
+        continuous path $\gamma : \I \to X$ defined by $\gamma(t) = y$ for
+        $t < 1$ and $\gamma(1) = x$ (since any open set containing $x$ must
+        also contain $y$, its preimage is $\I$, while any open set containing
+        $y$ and not $x$ has preimage $[0,1)$).
+  \item $\mathrm{TS} \Rightarrow \FH$ and $\mathrm{ZD} \Rightarrow \Tthreehalf$:
+        the characteristic function of a clopen set $U$ (taking $0$ on $U$ and
+        $1$ on $X \setminus U$) is continuous into $\I$.
+\end{itemize}
+
+\begin{remark}[Terminology alert: totally disconnected, totally separated, and zero-dimensional]
+\label{rem:td-terminology}
+Willard~\cite[29.1, 29.4]{willard} and Steen and
+Seebach~\cite[pp.~31--32]{steen-seebach-2e} match our definitions of
+\emph{totally disconnected}, \emph{totally separated}, and
+\emph{zero-dimensional}. By contrast, Engelking~\cite[Section~6.2]{engelking}
+and the \emph{Encyclopedia of General
+Topology}~\cite[Article~f-6]{encyclopedia-general-topology} call our
+\emph{totally disconnected} spaces ``hereditarily disconnected'', use
+``totally disconnected'' to mean our \emph{totally separated}, and additionally
+require \emph{zero-dimensional} spaces to be nonempty and $\Tone$. Under our
+unbundled convention, $\emptyset$ and every indiscrete space are
+zero-dimensional (their open sets are already clopen), so $\mathrm{ZD}$ does
+not imply $\mathrm{TS}$ without $\Tzero$. Note also the connection to
+dimension theory: a set is clopen precisely when its boundary is empty, so
+having a base of clopen sets is equivalent to having small inductive dimension
+$\mathrm{ind}(X) \le 0$.
+\end{remark}
+
+\subsection{Logic, Number Theory, and Computability}
+
+Zero-dimensional and totally disconnected spaces are foundational outside
+point-set topology:
+\begin{enumerate}
+  \item \textbf{Stone duality and mathematical logic:} Marshall
+        Stone~\cite{stone-1937} proved that the category of Boolean algebras is
+        contravariantly equivalent to the category of compact, Hausdorff,
+        zero-dimensional spaces (\emph{Stone spaces}), assigning to each space
+        its algebra of clopen sets and to each Boolean algebra its ultrafilter
+        space. For a logical theory $T$, the Stone space of its
+        Lindenbaum--Tarski algebra is the space of complete consistent
+        extensions (and $n$-types in model theory), and the Compactness Theorem
+        of logic is equivalent to topological compactness of this
+        zero-dimensional space.
+  \item \textbf{$p$-Adic numbers and profinite Galois groups:} Completing $\Q$
+        with respect to the $p$-adic ultrametric $|x|_p = p^{-v_p(x)}$ yields
+        $\Q_p$ and the ring of $p$-adic integers $\Z_p$; because the strong
+        triangle inequality makes every open ball closed, both are
+        zero-dimensional. More generally, a topological group is
+        \emph{profinite} (an inverse limit of finite discrete groups, such as
+        $\Z_p$ or the absolute Galois group
+        $\operatorname{Gal}(\overline{\Q}/\Q)$ in the Krull topology) if and
+        only if it is compact, Hausdorff, and totally disconnected.
+  \item \textbf{Computability and descriptive set theory:} \textbf{Cantor
+        space} $\Cset \cong \{0, 1\}^\N$ models infinite binary streams and
+        oracle tapes in computability theory and algorithmic randomness (and by
+        Brouwer's theorem is homeomorphic to every nonempty compact metrizable
+        zero-dimensional space without isolated points, including $\Z_p$ and
+        Fatou-dust Julia sets). \textbf{Baire space}
+        $\N^\N \cong \R \setminus \Q$ is the standard ambient space of
+        descriptive set theory, infinite games, and higher recursion theory.
+\end{enumerate}
+
+\subsection{Separating the Five Rungs}
+
+In locally compact Hausdorff spaces, the middle three properties coincide
+($\Ttwo \land \mathrm{TD} \land \mathrm{WLC} \Rightarrow \mathrm{ZD}$,
+\cref{ch:obstructions-conn-biconn}), which is why profinite group theory and
+Stone duality treat compact Hausdorff totally disconnected and
+zero-dimensional spaces interchangeably. Without local compactness, all five
+rungs separate even inside separable metric spaces:
+\begin{itemize}
+  \item \textbf{$\mathrm{TS}$ without $\mathrm{ZD}$:} Paul
+        Erd\H{o}s~\cite{erdos-1940} introduced the rational points of $\ell^2$
+        together with \textbf{complete Erd\H{o}s space}
+        $E_c = \{x \in \ell^2 : x_n \in \{0\} \cup \{1/k : k \ge 1\}\}$
+        (\cref{ch:erdos-dowker-bing}, p.~\pageref{sp:complete-erdos-space}).
+        Irrational coordinate cuts separate any two points by clopen sets
+        ($\mathrm{TS}$), yet every nonempty clopen subset is norm-unbounded, so
+        $\mathrm{ind}(E_c) = 1$ and $\mathrm{ZD}$
+        fails~\cite{erdos-1940,dijkstra-2005}. Dijkstra and van
+        Mill~\cite{dijkstra-van-mill-2010} showed that $E_c$ arises as the set
+        of escaping endpoints of exponential Julia sets and in homeomorphism
+        groups of manifolds.
+  \item \textbf{$\mathrm{TD}$ without $\mathrm{TS}$:} The \textbf{punctured
+        Knaster--Kuratowski fan} $K^*$ (\cref{ch:erdos-dowker-bing},
+        p.~\pageref{sp:punctured-knaster-kuratowski-fan}) has singleton
+        connected components ($\mathrm{TD}$), yet its quasi-components are
+        entire punctured rays rather than singletons.
+  \item \textbf{$\mathrm{TPD}$ without $\mathrm{TD}$:} The
+        \textbf{pseudo-arc}~\cite{bing-1948-pseudoarc,moise-1948,bing-1951-continua}
+        (\cref{ch:elementary-metric}, p.~\pageref{sp:pseudo-arc}) is a compact,
+        connected, metrizable space that contains no non-constant paths at all;
+        by Bing~\cite{bing-1951-continua}, homeomorphic copies of the
+        pseudo-arc form a dense $G_\delta$ subset of the hyperspace of
+        subcontinua of $\I^n$ ($n \ge 2$).
+\end{itemize}
+
+At the top of the ladder, \textbf{discreteness} ($\mathrm{Disc}$) forms
+Macro-Regime~R0 ($4$ profiles) and is forced by $\mathrm{LC} \land \mathrm{TD}$
+and by $\mathrm{LA} \land \mathrm{Sc}$ (\cref{ch:obstructions-conn-biconn}).
+Without $\Tzero$, indiscrete spaces are vacuously $\mathrm{ZD}$, and
+$\mathrm{LC} \land \mathrm{ZD}$ spaces collapse to disjoint sums of indiscrete
+components (forcing $\mathrm{LP}$, $\mathrm{Par}$, and $\Tsix$).
+
+% ============================================================================
+\section{Scattered Spaces (\texorpdfstring{$\mathrm{Sc}$}{Sc})}
+\label{sec:mot-scattered}
+% ============================================================================
+
+\subsection{Cantor's Fourier Series and Transfinite Ordinals}
+
+Scatteredness originated in nineteenth-century harmonic analysis and directly
+prompted the invention of transfinite ordinals. In 1872, Georg Cantor studied
+uniqueness of trigonometric series $\sum c_n e^{inx} = 0$ outside an
+exceptional set $E$. Extending Riemann and Heine's results for finite $E$,
+Cantor defined the \textbf{derived set} $E'$ (the set of limit points of $E$),
+proving uniqueness when $E^{(n)} = \emptyset$ for finite $n$, and then
+iterating into the transfinite
+($E^{(\omega)}, E^{(\omega+1)}, \dots, E^{(\alpha)}$)~\cite{cantor-1883}.
+Spaces whose transfinite derived-set process eventually annihilates the entire
+space are characterised cleanly without mentioning ordinals at all.
+
+\begin{definition}[Scattered spaces: $\mathrm{Sc}$]
+\label{def:scattered}
+Let $X$ be a topological space. A point $a$ of a subset $A \subseteq X$ is
+\emph{isolated in $A$} if there exists a neighbourhood $U$ of $a$ in $X$ such
+that $U \cap A = \{a\}$ (that is, $\{a\}$ is open in the subspace topology on
+$A$). The space $X$ is \textbf{scattered} ($\mathrm{Sc}$, also
+\emph{dispersed}) if every nonempty subset $A \subseteq X$ contains a point
+isolated in $A$. Equivalently, $\emptyset$ is the only \emph{dense-in-itself}
+subset of $X$ (a subset $A$ is dense-in-itself if every $a \in A$ is an
+accumulation point of $A$, meaning every neighbourhood of $a$ meets
+$A \setminus \{a\}$).
+\end{definition}
+
+Equivalently, a space is scattered if and only if its transfinite
+Cantor--Bendixson sequence of derived sets eventually reaches $\emptyset$.
+Scatteredness automatically implies $\Tzero$: for any two distinct points
+$x, y \in X$, the nonempty two-point subset $\{x, y\}$ has an isolated point,
+yielding an open set containing one of $x, y$ and not the other. In Polish
+spaces, the Cantor--Bendixson theorem (1883) decomposes every closed subset
+uniquely into a closed perfect set (dense-in-itself) and a countable scattered
+set.
+
+\subsection{Banach Spaces, Measures, and Superatomic Boolean Algebras}
+
+Because scattered spaces support transfinite induction on Cantor--Bendixson
+rank, they play a central role in functional analysis and logic:
+\begin{enumerate}
+  \item \textbf{Countable compacta (Mazurkiewicz--Sierpi\'nski 1920):} Every
+        countable compact Hausdorff space is scattered by Baire category, and
+        Mazurkiewicz and Sierpi\'nski~\cite{mazurkiewicz-sierpinski-1920}
+        proved that every nonempty countable compact Hausdorff space is
+        homeomorphic to a compact ordinal space $[0, \omega^\alpha \cdot n]$
+        for a unique countable ordinal $\alpha$ and integer $n \ge 1$.
+  \item \textbf{Banach spaces $C(K)$ and measures (Pe\l{}czy\'nski--Semadeni
+        1959):} Aleksander Pe\l{}czy\'nski and Zbigniew
+        Semadeni~\cite{pelczynski-semadeni-1959} proved that a compact
+        Hausdorff space $K$ is scattered if and only if every continuous map
+        $K \to \R$ has countable image, if and only if every regular Borel
+        measure on $K$ is purely atomic ($C(K)^* \cong \ell^1(K)$), if and only
+        if $C(K)$ contains no isomorphic copy of $\ell^1$ (making $C(K)$ an
+        \emph{Asplund space}).
+  \item \textbf{Superatomic Boolean algebras:} Under Stone duality, compact
+        Hausdorff zero-dimensional scattered spaces correspond bijectively to
+        superatomic Boolean algebras (those in which every homomorphic image
+        has an atom).
+\end{enumerate}
+
+\subsection{Scatteredness and Zero-Dimensionality}
+
+Standard examples of scattered spaces include discrete spaces, convergent
+sequences $\omega + 1$, ordinal spaces $[0, \alpha]$, and Mr\'owka's
+$\Psi$-space~\cite{mrowka-1954} (\cref{ch:ordinals-classic},
+p.~\pageref{sp:mad-psi-space}); the rationals $\Q$ form the prototypical
+non-scattered countable space.
+
+Since every locally compact Hausdorff scattered space is zero-dimensional,
+Semadeni~\cite{semadeni-1959} asked whether every Tychonoff or normal scattered
+space is zero-dimensional. Rastislav Telg\'arsky~\cite{telgarsky-1968} proved
+that every paracompact Hausdorff scattered space is zero-dimensional
+(\cref{ch:obstructions-sep-cov}). Without paracompactness, however, R.~C.\
+Solomon~\cite{solomon-1976-scattered} constructed a Tychonoff scattered
+non-$\mathrm{ZD}$ space in $\ZFC$ (\cref{ch:ordinals-classic},
+p.~\pageref{sp:solomon-scattered}), and Juh\'asz, Kunen, and
+Rudin~\cite{juhasz-kunen-rudin-1976} (alongside
+Ostaszewski~\cite{ostaszewski-1976} under $\Diam$) used $\CH$ to construct a
+locally compact scattered refinement of $\R^2$. In this monograph,
+scatteredness implies $\Tzero$ automatically, combines with metrizability to
+force $\mathrm{CMet}$, combines with $\mathrm{Cmp} \land \Tsix$ to force
+$\mathrm{Met}$, triggers six unbundled strong-connectedness collapses
+(\cref{ch:obstructions-conn-biconn}), and anchors six $\CH$ profiles in
+\cref{ch:suslin-diamond} via line quotients of the Juh\'asz--Kunen--Rudin
+scattered plane (while stationary-graph quotients resolve the $\Tfour$
+scattered non-$\mathrm{ZD}$ profiles in $\ZFC$, \cref{ch:ordinals-classic}).
