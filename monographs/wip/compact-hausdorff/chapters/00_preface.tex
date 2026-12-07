@@ -30,43 +30,70 @@ encyclopedia-general-topology}.
 \begin{summarybox}[Current Status of the Compact Hausdorff Classification (Version~\MonographVersion)]
 Over the twenty-eight study properties (spanning $2^{28} = 268{,}435{,}456$
 formal truth assignments), our unconditional Lean~4 implication library under
-$\mathrm{Cmp} \land \Ttwo$ ($81$ direct implication theorems in
-\cref{app:theorems}, together with auxiliary-property multi-step exclusions
-including $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$)
+$\mathrm{Cmp} \land \Ttwo$ ($82$ direct implication theorems in
+\cref{app:theorems}, now including \v{S}apirovski\u{\i}'s weight bound
+$\mathrm{ccc} \land \neg\beta\N \Rightarrow w\le\cont$, together with
+auxiliary-property multi-step exclusions including
+$\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$)
 reduces the universe of possible profiles to a certified cover of
-\textbf{$610$ candidate combinations}. Within this $610$-element candidate
+\textbf{$598$ candidate combinations}. Within this $598$-element candidate
 cover:
 \begin{itemize}
-  \item \textbf{$176$ distinct profiles ($28.9\%$)} are realised
+  \item \textbf{$179$ distinct profiles ($29.9\%$)} are realised
     unconditionally in $\ZFC$ by Lean-verified compact Hausdorff spaces and
-    compact-preserving operator constructions built from $49$ $\ZFC$ base spaces;
-  \item \textbf{$164$ further profiles ($26.9\%$)} are realised conditionally
-    only under explicit set-theoretic axioms beyond $\ZFC$: $97$ under Jensen's
-    diamond principle ($\Diam$), $29$ under splitting-number and cardinal
-    exponentiation hypotheses ($\mathfrak{s}/2^{\aleph_1}$, namely
-    $\mathfrak{s} = \aleph_1$ and $2^{\aleph_1} = \cont$), $19$ under the
-    existence of a normal binary Souslin tree ($\ST$), $10$ under the Continuum
-    Hypothesis ($\CH$), and $9$ under $\mathfrak{b} = \aleph_1$, drawing on
-    $18$ additional base spaces ($15$ requiring axioms beyond $\ZFC$ and $3$
-    $\ZFC$ partner spaces; $67$ base spaces in total, \cref{app:spaces});
-  \item \textbf{$340$ of $610$ candidates ($55.7\%$)} are currently resolved,
-    leaving \textbf{$270$ unresolved candidates ($44.3\%$)};
+    compact-preserving operator constructions built from $50$ $\ZFC$ base spaces;
+  \item \textbf{$247$ further profiles ($41.3\%$)} are realised conditionally
+    only under explicit set-theoretic axioms beyond $\ZFC$: $135$ under Jensen's
+    diamond principle ($\Diam$), $43$ under splitting-number and cardinal
+    exponentiation hypotheses ($\mathfrak{s}/2^{\aleph_1}$, including $9$
+    combined with $\ST$), $29$ under the Continuum Hypothesis ($\CH$), $19$
+    under the existence of a normal binary Souslin tree ($\ST$), $11$ under
+    $\mathfrak{b} = \aleph_1$, $7$ under
+    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ (including $2$ combined with
+    $\ST$), and $3$ under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ (built from
+    the Nyikos--Soukup--Veli\v{c}kovi\'c $\Tfive$ $\gamma\N$ compactification
+    and certified jointly consistent inside Lean~4 by Model~6 of our own CTM
+    forcing engine), drawing on $55$ additional base spaces ($52$ requiring
+    axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces; $105$ base spaces in
+    total, \cref{app:spaces});
+  \item \textbf{$426$ of $598$ candidates ($71.2\%$)} are currently resolved,
+    leaving \textbf{$172$ unresolved candidates ($28.8\%$)}, of which
+    \textbf{$111$ ($64.5\%$)} are already formally refuted in Lean~4 by our
+    conditional exclusion theorems; in Version~\MonographVersion, we further add
+    $26$ Lean-verified locally compact paracompactness structure theorems toward
+    the Arkhangel'ski\u{\i}--Tall and Gruenhage--Koszmider programme
+    (\cref{subsec:locally-compact-paracompact}) and complete \textbf{$100\%$
+    ($14/14$)} Lean-verified forcing certification of every multi-axiom
+    consistency regime together with full syntactic $\ZFC$ independence for all
+    $19$ tracked set-theoretic axioms (including both $\mathsf{NSV}$ and
+    $\mathsf{OCA}(\aleph_1)$ via Model~8, and random-real Model~9);
   \item across all $1{,}568$ literal combinations of size $\le 2$ ($56$
     single-property literals and $1{,}512$ signed pairs), \textbf{$0$ remain
     unresolved ($100.0\%$ resolved)}, leaving a minimal unresolved frontier of
-    \textbf{$49$ size-$3$ triples} (\cref{tab:ch-frontier-size2});
-  \item seven structural layers are $100\%$ classified---$\mathrm{Fin}$
+    just \textbf{$7$ size-$3$ triples} (\cref{tab:ch-frontier-size2}) after the
+    forcing-backed NSV $\gamma\N$ compactification eliminated \emph{both}
+    $\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ and
+    $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$;
+  \item \textbf{ten} structural layers are $100\%$ classified---$\mathrm{Fin}$
     ($2/2$), $\mathrm{Cnt}$ ($3/3$), $\mathrm{Met}$ ($8/8$, all in $\ZFC$),
+    $\beta\N$ ($47/47$: $40$ $\ZFC$ and $7$ conditional),
+    $\Tsix$ ($25/25$: $13$ $\ZFC$ and $12$ conditional),
+    $\mathrm{hPar}$ ($57/57$: $42$ $\ZFC$ and $15$ conditional),
     $\mathrm{LO}$ ($25/25$: $22$ $\ZFC$ and $3$ conditional),
     $\mathrm{Dy}$ ($26/26$: $14$ $\ZFC$ and $12$ conditional),
     $\mathrm{ED}$ ($7/7$: $6$ $\ZFC$ and $1$ conditional), and
-    $F$ ($13/13$: $12$ $\ZFC$ and $1$ conditional)---while $\mathrm{hPar}$
-    stands at $56/57$ ($98.2\%$), $\Tsix$ at $24/25$ ($96.0\%$), $\mathrm{Sc}$
-    at $34/43$ ($79.1\%$), and $\mathrm{Eb}$ at $30/41$ ($73.2\%$, with all
-    $11$ remaining candidates in $\mathrm{Eb} \land \Tfive \land
-    \neg\mathrm{hPar}$, which is consistently empty under
-    $\mathsf{MA}(\aleph_1)$ by Gruenhage--Koszmider and Yakovlev's covering
-    theorem).
+    $F$ ($13/13$: $12$ $\ZFC$ and $1$ conditional)---while $\mathrm{Sc}$ now
+    reaches $39/43$ ($90.7\%$, with both remaining non-Corson rows excluded
+    under $2^{\aleph_1} > \cont$ by Jones's lemma), $\mathrm{C}_1$ stands at
+    $66/79$ ($83.5\%$), $\mathrm{Rad}$ at $179/218$ ($82.1\%$), $\mathrm{Seq}$
+    at $155/190$ ($81.6\%$), $\mathrm{FU}$ at $136/171$ ($79.5\%$),
+    $\mathrm{SeqC}$ at $276/353$ ($78.2\%$), $\mathrm{Eb}$ at $30/41$ ($73.2\%$,
+    with all $11$ remaining candidates in $\mathrm{Eb} \land \Tfive \land
+    \neg\mathrm{hPar}$), $\mathrm{hSep}$ at $49/69$ ($71.0\%$, with every
+    remaining unresolved row excluded under $\mathsf{MA}(\aleph_1)$ by
+    Szentmikl\'ossy's theorem), and $\mathrm{Cor}$ at $57/83$ ($68.7\%$, with
+    all $6$ remaining $\mathrm{ccc}$ rows excluded in Lean~4 under both
+    $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$).
 \end{itemize}
 \end{summarybox}
 
@@ -74,37 +101,53 @@ cover:
 
 Unlike a numbered volume in the \emph{Topology by Example} series, this WIP
 monograph (Version~\MonographVersion) makes no claim of classification
-completeness. Its $270$ unresolved candidates represent the boundary of what
-has been formalised in Lean~4 so far, not a catalogue of open problems in
-general topology: many remaining candidates can be settled in $\ZFC$ by
-additional classical theorems (for instance, on non-metrizable Corson compacta,
-scattered compacta, or non-radial completely normal compacta) or by
-constructing further compacta in Lean. At the same time, the resolution of over
-half the candidate cover ($340/610$, $55.7\%$), all $1{,}568$ size-$\le 2$
-literal combinations, and seven full structural layers ($\mathrm{Fin}$,
-$\mathrm{Cnt}$, $\mathrm{Met}$, $\mathrm{LO}$, $\mathrm{Dy}$, $\mathrm{ED}$,
-and $F$) tightly constrains the macro-architecture of the twenty-eight
-properties.
+completeness. With $71.2\%$ of the candidate cover formally resolved
+($426/598$), all $1{,}568$ size-$\le 2$ literal combinations closed, ten full
+structural layers complete, scattered compacta past $90\%$ ($39/43$), and the
+minimal size-$3$ frontier reduced from $36$ triples down to just $7$, the
+remaining $172$ unresolved candidates no longer reflect unharvested textbook
+examples: $111$ of the $172$ ($64.5\%$) are already refuted in Lean~4 by our
+conditional exclusion theorems, and all $61$ remaining non-Lean-refuted rows
+lie in sectors governed by deep proper/random forcing axioms (Dow--Fremlin
+random-real forcing, $\mathsf{PFA}$, $\mathsf{PFA}(S)[S]$, Gruenhage--Koszmider
+$\mathsf{MA}(\aleph_1)$/$V=L$) or genuinely open problems (Dow--Juh\'asz large
+hereditarily separable sequentially compact spaces, $\Tfive$ non-countably-tight
+Efimov compacta, and connected $\mathrm{C}_1/\mathrm{FU} \land \Tfive \land
+\neg\mathrm{hPar}$ compacta).
 
-\section*{Formal Verification and Set-Theoretic Discipline}
+\section*{Formal Verification, Forcing Models, and Set-Theoretic Discipline}
 
 Every theorem stated as verified, every property evaluation on base spaces,
 every operator transfer law, every set-theoretic axiom implication, and the
-global $610$-candidate exhaustion bound are machine-checked in Lean~4 against a
+global $598$-candidate exhaustion bound are machine-checked in Lean~4 against a
 pinned snapshot of Mathlib. In the compact Hausdorff world, set-theoretic
 assumptions are not an afterthought: Souslin continua, compact $S$- and
 $L$-spaces, Kunen's $\mathrm{ccc}$ Corson compactum, Ostaszewski's
 compactification, Fedorchuk's hereditarily separable compacta without
-convergent sequences, and splitting-number dichotomies on Cantor and Tychonoff
-cubes lie at the heart of the
-subject~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,
-pearl-2007-open-problems-ii}. Accordingly, we draw a strict boundary
-throughout: $\ZFC$ theorems and $\ZFC$ witnesses are separated from conditional
-constructions and conditional exclusion theorems (which carry explicit axiom
-hypotheses such as $\ST$, $\mathfrak{b}=\aleph_1$, $\mathfrak{s}=\aleph_1$,
-$2^{\aleph_1}=\cont$, $\CH$, $\mathsf{MA}(\aleph_1)$, or $\Diam$ in both prose
-and Lean signatures), and external forcing-based independence remarks are
-clearly marked as outside the Lean-verified core.
+convergent sequences, splitting-number dichotomies on Cantor and Tychonoff
+cubes, and Nyikos--Soukup--Veli\v{c}kovi\'c $\Tfive$ $\gamma\N$ compacta lie at
+the heart of the subject~\cite{handbook-set-theoretic-topology,
+todorcevic-1989-partition,nyikos-soukup-velickovic-1995,
+pearl-2007-open-problems-ii}. Accordingly, we maintain a strict separation
+between $\ZFC$ theorems/witnesses and conditional constructions/exclusions
+(which carry explicit axiom hypotheses such as $\ST$, $\mathfrak{b}=\aleph_1$,
+$\mathfrak{s}=\aleph_1$, $2^{\aleph_1}=\cont$, $2^{\aleph_1}>\cont$,
+$\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\CH$, $\neg\CH$,
+$\mathsf{MA}(\sigma\text{-centred})$, $\mathsf{MA}(\aleph_1)$, $\mathsf{NSV}$,
+$\mathsf{OCA}$, or $\Diam$ in both prose and Lean signatures). Moreover,
+in Version~\MonographVersion, the relative and joint consistency of \emph{every
+single one} of these axiom regimes---\textbf{$14$ of $14$ ($100\%$)} of the
+entries in \texttt{content/consistency.yaml}, including
+$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ (Model~6), $\ST +
+\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ (Model~7a), $\ST +
+\mathfrak{s} > \aleph_1 + 2^{\aleph_1} > \cont$ (Model~7b),
+$\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$ (Model~8),
+and random-real forcing $L[\mathrm{Random}(\omega_2)]$ (Model~9), together with
+full syntactic $\ZFC$ independence of all \textbf{$19$} tracked axioms ($38$
+unprovability theorems)---is \emph{itself machine-checked inside Lean~4} via
+our countable transitive model ($M[G]$) forcing library
+(\texttt{TopologyByExample/Forcing/}, documented in the companion WIP monograph
+\emph{Set Theory by Example}, Version~0.3.0).
 
 \section*{How to Read This Monograph}
 
@@ -136,21 +179,28 @@ dedicated set-theoretic foundations appendix):
     their transfer table (\cref{tab:ch-operator-transfers}).
   \item \textbf{Part~\ref{part:atlas-frontier}}
     (\cref{ch:atlas,ch:frontier}) surveys the landmark $\ZFC$ compact Hausdorff
-    spaces anchoring the $176$ realised $\ZFC$ profiles, then turns to
+    spaces anchoring the $179$ realised $\ZFC$ profiles, then turns to
     set-theoretic independence---proving the conditional constructions under
-    $\Diam$, $\CH$, $\mathfrak{b}=\aleph_1$, $\ST$, and
-    $\mathfrak{s}/2^{\aleph_1}$ alongside five Lean-verified conditional
-    exclusion theorems---before analysing the $49$ minimal size-$3$ frontier
-    triples (\cref{tab:ch-frontier-size2}).
+    $\Diam$, $\CH$, $\mathfrak{b}=\aleph_1$, $\ST$, $\mathfrak{s}/2^{\aleph_1}$,
+    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$, and $\mathsf{MA}(\aleph_1) +
+    \mathsf{NSV}$ alongside our Lean-verified conditional exclusion theorems
+    (under $\CH$, $2^{\aleph_1}>\cont$, $\mathfrak{t}=\cont$,
+    $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$,
+    $\mathsf{MA}(\aleph_1)$, and $\mathsf{OCA}$) and our $26$ locally compact
+    paracompactness structure theorems---before analysing the $7$ minimal
+    size-$3$ frontier triples (\cref{tab:ch-frontier-size2}) and auditing all
+    $172$ remaining unresolved candidates.
   \item \textbf{\Cref{app:zfc,app:conditional,app:spaces,app:theorems}} provide
-    complete, auto-generated tables of all $176$ $\ZFC$ witnesses, all $164$
-    conditional-only witnesses, the full $67$-space base inventory with Lean~4
-    declarations, and all $81$ direct unconditional implication theorems under
+    complete, auto-generated tables of all $179$ $\ZFC$ witnesses, all $247$
+    conditional-only witnesses, the full $105$-space base inventory with Lean~4
+    declarations, and all $82$ direct unconditional implication theorems under
     $\mathrm{Cmp} \land \Ttwo$.
   \item \textbf{\Cref{app:set-theory}} (\emph{Set-Theoretic Foundations and
     Implication Graph}) pins down the combinatorial set theory used throughout
     the monograph---cardinal characteristics of the continuum, van Douwen's
     diagram, Jensen's diamond principle $\Diam$, normal binary Souslin trees
     $\ST$, Martin's Axiom $\mathsf{MA}$, and the Lean-verified $\ZFC$ axiom
-    implication graph---while intentionally omitting forcing metatheory.
+    implication graph---together with a complete cross-reference to the $12$
+    machine-checked CTM forcing models of \emph{Set Theory by Example}
+    (Version~0.3.0) certifying $14/14$ ($100\%$) of our consistency regimes.
 \end{itemize}

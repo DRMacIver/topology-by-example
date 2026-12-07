@@ -27,6 +27,7 @@ public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -112,6 +113,7 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -1355,6 +1357,44 @@ example : WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank :=
 -- Condition nonempty of thomas-plank
 example : Nonempty TopologyByExample.ThomasPlank :=
     inferInstance
+-- todorcevic-strong-s-cone
+noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSCone.Space := inferInstance
+-- todorcevic-strong-s-cone: cardinality-at-most-c = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.TodorcevicStrongSCone.Space ≤ Cardinal.continuum :=
+    TopologyByExample.TodorcevicStrongSCone.cardinalityAtMostContinuum
+-- todorcevic-strong-s-cone: compact = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : CompactSpace TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.compactSpace
+-- todorcevic-strong-s-cone: completely-normal = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(CompletelyNormalSpace TopologyByExample.TodorcevicStrongSCone.Space) :=
+    TopologyByExample.TodorcevicStrongSCone.not_completelyNormalSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-cone: connected = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : PreconnectedSpace TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.preconnectedSpace
+-- todorcevic-strong-s-cone: first-countable = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(FirstCountableTopology TopologyByExample.TodorcevicStrongSCone.Space) :=
+    TopologyByExample.TodorcevicStrongSCone.not_firstCountableTopology required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-cone: frechet-urysohn = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : FrechetUrysohnSpace TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.frechetUrysohnSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-cone: hereditarily-separable = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.hereditarilySeparableSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-cone: separable = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.separableSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-cone: t2 = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : T2Space TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.t2Space required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-cone: weight-at-most-c = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.weightAtMostContinuum required_pos_bounding_2d_number_2d_aleph_2d_one
+-- Condition nonempty of todorcevic-strong-s-cone
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.nonempty
+-- Condition nontrivial of todorcevic-strong-s-cone
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSCone.Space :=
+    TopologyByExample.TodorcevicStrongSCone.nontrivial
 -- two-closed-rays-and-two-intervals
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval) := inferInstance
 -- Result two-closed-rays-and-two-intervals/real-subset: Identification of the complementary real subset

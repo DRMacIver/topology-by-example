@@ -9,16 +9,45 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
-**Compact Hausdorff study & WIP Monograph (`v0.3.0`, paused 6 December 2026):**
-The ambient Compact Hausdorff study (`content/slices/compact-hausdorff.md`,
-WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **340 / 610
-resolved candidates (55.7%)** — 176 ZFC + 164 conditional, 0 / 1,568 size-$\le 2$
-frontier, 49 minimal size-3 triples, and 7 complete layers (`Fin`, `Cnt`, `Met`,
-`LO`, `Dy`, `ED`, `F`) — plus the formalized set-theoretic implication graph in
-`SetTheoryFoundation.lean`. Work on this segment is paused at the owner's request;
-see [the v0.3.0 pause & handoff note](compact-hausdorff-study/handoff-v0.3.0.md)
-for the reusable Lean inventory, dead ends/caveats, exact remaining frontier,
-and prioritized next directions.
+**Compact Hausdorff study & WIP Monograph (`v0.8.0`, updated 7 December 2026) and
+Set Theory by Example WIP Monograph (`v0.3.0`, updated 7 December 2026):**
+- The **Lean 4 CTM forcing library** (`lean/TopologyByExample/Forcing/`, WIP
+  Monograph at `monographs/wip/set-theory-by-example/` `v0.3.0`) now covers
+  **19 set-theoretic axioms** (adding `OCAAleph1In` and `DominatingNumberEqAleph1In`)
+  across **12 machine-checked countable transitive models** (Model 1 $L$,
+  Model 2 $L[\mathrm{Add}(\omega, \omega_2)]$, Model 3
+  $L[\mathrm{Add}(\omega, \aleph_\omega)]$, Model 4 Solovay–Tennenbaum
+  $\mathsf{MA}(\aleph_1)$, countably closed Models 5a
+  $L[\mathrm{Add}(\omega_1, \aleph_{\omega+1})]$ and 5b
+  $L[\mathrm{Add}(\omega_1, \aleph_3)][\mathrm{Add}(\omega, \omega_2)]$,
+  Model 6 NSV $L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$,
+  $\sigma$-centred Souslin-preserving Models 7a ($\mathsf{ST} + \mathsf{MA}(\sigma\text{-centred}) + \neg\mathsf{CH}$)
+  and 7b ($L[\mathrm{Add}(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$),
+  Model 8 ($\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$),
+  Model 9 ($L[\mathrm{Random}(\omega_2)]$, $\omega^\omega$-bounding with $\mathfrak{d} = \aleph_1 < \mathfrak{c} = \aleph_2$),
+  and Model 10 (length-$\aleph_{\omega+1}$ $\mathsf{MA}(\aleph_1) + \aleph_\omega \le \mathfrak{c}$)),
+  verifies **199 / 228** cells of their simultaneous-satisfiability matrix
+  (**68 / 68 = 100%** on Models 1–4 across all 17 non-`NSV`/`OCA` axioms;
+  **19 / 19 = 100%** on Models 6 and 8), proves full syntactic $\mathrm{ZFC}$
+  independence (**19 / 19**, 38 unprovability theorems, including `ExistsNSVTower`,
+  `OCAAleph1In`, and `DominatingNumberEqAleph1In`), verifies van Douwen diagram
+  separations across Models 1, 9, 2, 7b, and 4, and directly certifies
+  **14 / 14 (100%)** of the joint consistency entries in `content/consistency.yaml`.
+- The **Compact Hausdorff study** (`content/slices/compact-hausdorff.md`, WIP
+  Monograph at `monographs/wip/compact-hausdorff/` `v0.8.0`) stands at
+  **426 / 598 resolved candidates (71.2%)** — 179 ZFC + 247 conditional,
+  0 / 1,568 size-$\le 2$ frontier, only **7** minimal size-3 triples (down from
+  36 in `v0.5.0` and 9 in `v0.6.0`), **111 / 172 (64.5%)** remaining unresolved
+  rows already refuted by Lean-verified conditional exclusion theorems, **10
+  complete layers** (`Fin`, `Cnt`, `Met`, `βℕ`, `T₆*`, `hPar`, `LO`, `Dy`,
+  `ED`, `F`), `Sc` at **39 / 43 (90.7%)**, **100% Lean forcing certification**
+  of all 14 consistency regimes, and **26 additional Lean-verified locally
+  compact paracompactness theorems** in
+  `Theorems/CompactHausdorffBatch11LocallyCompactParacompact.lean` toward the
+  Arkhangel'skiĭ–Tall / Gruenhage–Koszmider programme. See
+  [the v0.8.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.8.0.md)
+  (updating [the v0.6.0 audit](compact-hausdorff-study/frontier-audit-v0.6.0.md))
+  and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md).
 
 **Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
 eight additional patterns under a normal binary Souslin-tree hypothesis, and

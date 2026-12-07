@@ -26,6 +26,8 @@ public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompleteErdos
@@ -935,6 +937,41 @@ example : Nonempty TopologyByExample.KnasterTychonoffPlankBouquet :=
 -- Condition nontrivial of knaster-tychonoff-plank-bouquet
 example : Nontrivial TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.nontrivial
+-- kunen-ch-corson-diag-quot-prod-seq
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) := inferInstance
+-- kunen-ch-corson-diag-quot-prod-seq: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.compactSpace
+-- kunen-ch-corson-diag-quot-prod-seq: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.not_completelyNormalSpace
+-- kunen-ch-corson-diag-quot-prod-seq: corson-compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.corsonCompactSpace
+-- kunen-ch-corson-diag-quot-prod-seq: countable-chain-condition = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ∀ S : Set (Set (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.ccc
+-- kunen-ch-corson-diag-quot-prod-seq: first-countable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(FirstCountableTopology (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.not_firstCountableTopology
+-- kunen-ch-corson-diag-quot-prod-seq: separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.not_separableSpace
+-- kunen-ch-corson-diag-quot-prod-seq: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.t2Space
+-- kunen-ch-corson-diag-quot-prod-seq: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.weightAtMostContinuum
+-- kunen-ch-corson-diag-quot-prod-seq: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.zeroDimensionalSpace
+-- Condition nonempty of kunen-ch-corson-diag-quot-prod-seq
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.nonempty
+-- Condition nontrivial of kunen-ch-corson-diag-quot-prod-seq
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.nontrivial
 -- measure-algebra-stone-space
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraStoneSpace.Space := inferInstance
 -- measure-algebra-stone-space: compact = true
@@ -1042,6 +1079,47 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of miller-power-sorgenfrey-blowup
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
     TopologyByExample.MillerPowerSorgenfreyBlowUp.nontrivial required_pos_ch
+-- nyikos-bella-ch-radial
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) := inferInstance
+-- nyikos-bella-ch-radial: cardinality-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.NyikosBellaChRadial.cardinalityAtMostContinuum required_pos_ch
+-- nyikos-bella-ch-radial: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.compactSpace required_pos_ch
+-- nyikos-bella-ch-radial: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch)) :=
+    TopologyByExample.NyikosBellaChRadial.not_completelyNormalSpace required_pos_ch
+-- nyikos-bella-ch-radial: countable-tightness = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch)) :=
+    TopologyByExample.NyikosBellaChRadial.not_countablyTightSpace required_pos_ch
+-- nyikos-bella-ch-radial: hereditarily-separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch)) :=
+    TopologyByExample.NyikosBellaChRadial.not_hereditarilySeparableSpace required_pos_ch
+-- nyikos-bella-ch-radial: radial = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.RadialSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.radialSpace required_pos_ch
+-- nyikos-bella-ch-radial: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.scatteredSpace required_pos_ch
+-- nyikos-bella-ch-radial: separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.separableSpace required_pos_ch
+-- nyikos-bella-ch-radial: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.t2Space required_pos_ch
+-- nyikos-bella-ch-radial: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.weightAtMostContinuum required_pos_ch
+-- nyikos-bella-ch-radial: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.zeroDimensionalSpace required_pos_ch
+-- Condition nonempty of nyikos-bella-ch-radial
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.nonempty required_pos_ch
+-- Condition nontrivial of nyikos-bella-ch-radial
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.nontrivial required_pos_ch
 -- omega-one-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) := inferInstance
 -- omega-one-tail-circle-plus-point
