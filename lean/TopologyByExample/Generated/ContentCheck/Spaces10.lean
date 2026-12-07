@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -22,6 +23,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
@@ -401,6 +403,47 @@ example : Nonempty TopologyByExample.CompactUncountableStar :=
 -- Condition nontrivial of compact-uncountable-star
 example : Nontrivial TopologyByExample.CompactUncountableStar :=
     TopologyByExample.CompactUncountableStar.nontrivial
+-- cone-mrowka-qset
+noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
+-- cone-mrowka-qset: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.ConeMrowkaQSet.cardinalityAtMostContinuum
+-- cone-mrowka-qset: compact = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompactSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.compactSpace
+-- cone-mrowka-qset: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompletelyNormalSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.completelyNormalSpace
+-- cone-mrowka-qset: connected = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : PreconnectedSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.preconnectedSpace
+-- cone-mrowka-qset: first-countable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(FirstCountableTopology (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.ConeMrowkaQSet.not_firstCountableTopology
+-- cone-mrowka-qset: frechet-urysohn = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : FrechetUrysohnSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.frechetUrysohnSpace
+-- cone-mrowka-qset: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.ConeMrowkaQSet.not_hereditarilyParacompactSpace
+-- cone-mrowka-qset: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.ConeMrowkaQSet.not_hereditarilySeparableSpace
+-- cone-mrowka-qset: separable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace.SeparableSpace (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.separableSpace
+-- cone-mrowka-qset: t2 = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : T2Space (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.t2Space
+-- cone-mrowka-qset: weight-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.weightAtMostContinuum
+-- Condition nonempty of cone-mrowka-qset
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nonempty (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.nonempty
+-- Condition nontrivial of cone-mrowka-qset
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.ConeMrowkaQSet.nontrivial
 -- continuum-cube
 noncomputable example : TopologicalSpace TopologyByExample.ContinuumCube := inferInstance
 -- continuum-cube: arc-connected = true

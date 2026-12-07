@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
@@ -382,6 +383,44 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of ch-compact-s-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
     TopologyByExample.CHCompactSSpace.nontrivial
+-- cone-kunen-line
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) := inferInstance
+-- cone-kunen-line: cardinality-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ConeKunenLine.Space required_pos_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.ConeKunenLine.cardinalityAtMostContinuum
+-- cone-kunen-line: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.compactSpace
+-- cone-kunen-line: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.completelyNormalSpace
+-- cone-kunen-line: connected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.preconnectedSpace
+-- cone-kunen-line: first-countable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(FirstCountableTopology (TopologyByExample.ConeKunenLine.Space required_pos_ch)) :=
+    TopologyByExample.ConeKunenLine.not_firstCountableTopology
+-- cone-kunen-line: frechet-urysohn = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : FrechetUrysohnSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.frechetUrysohnSpace
+-- cone-kunen-line: hereditarily-paracompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch)) :=
+    TopologyByExample.ConeKunenLine.not_hereditarilyParacompactSpace
+-- cone-kunen-line: hereditarily-separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.hereditarilySeparableSpace
+-- cone-kunen-line: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.t2Space
+-- cone-kunen-line: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.weightAtMostContinuum
+-- Condition nonempty of cone-kunen-line
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.nonempty
+-- Condition nontrivial of cone-kunen-line
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.nontrivial
 -- fort-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance
 -- fort-two-to-c: eberlein-compact = true
