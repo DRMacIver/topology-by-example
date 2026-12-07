@@ -118,6 +118,8 @@ AXIOM_SHORT = {
     "martins-axiom-aleph-one": r"$\mathsf{MA}(\aleph_1)$",
     "martins-axiom-sigma-centred": r"$\mathsf{MA}(\sigma\text{-centred})$",
     "pseudo-intersection-number-continuum": r"$\mathfrak{p}=\mathfrak{c}$",
+    "nsv-tower": r"$\mathsf{NSV}$",
+    "oca": r"$\mathsf{OCA}$",
 }
 
 
@@ -330,7 +332,11 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         cnt for axs, cnt in ax_counts.items()
         if "martins-axiom-sigma-centred" in axs
     )
-    n_other = n_cond - n_st - n_b1 - n_ch - n_diam - n_ma
+    n_nsv = sum(
+        cnt for axs, cnt in ax_counts.items()
+        if "nsv-tower" in axs
+    )
+    n_other = n_cond - n_st - n_b1 - n_ch - n_diam - n_ma - n_nsv
 
     lines = [
         "% Auto-generated summary and per-property coverage tables",
@@ -344,7 +350,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
         f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
-        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\CH$: {n_ch}, $\\ST$: {n_st}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}, $\\mathsf{{MA}}(\\sigma\\text{{-centred}})+\\neg\\CH$: {n_ma}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
+        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\CH$: {n_ch}, $\\ST$: {n_st}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}, $\\mathsf{{MA}}(\\sigma\\text{{-centred}})+\\neg\\CH$: {n_ma}, $\\mathsf{{MA}}(\\aleph_1)+\\mathsf{{NSV}}$: {n_nsv}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
         r"\midrule",
         f"Total resolved profiles & {n_res:,} & {100.0 * n_res / n_cands:.1f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",

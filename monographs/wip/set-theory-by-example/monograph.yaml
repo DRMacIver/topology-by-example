@@ -3,14 +3,20 @@ series: Topology by Example
 status: wip
 title: Set Theory by Example
 subtitle: Models of ZFC, Simultaneous Satisfiability, and Machine-Checked Independence via Forcing
-version: "0.1.0"
-date: "2026-12-06"
+version: "0.2.0"
+date: "2026-12-07"
 summary: >-
-  An unnumbered work-in-progress monograph initiating a Set Theory by Example
-  companion study built on our Lean 4 countable transitive model (M[G]) forcing
-  engine: explains twelve set-theoretic axioms used across Topology by Example,
-  develops four flagship models (Godel's constructible universe L, Cohen models
-  L[Add(omega, omega_2)] and L[Add(omega, aleph_omega)], and the
-  Solovay-Tennenbaum MA(aleph_1) iteration), verifies 46 of 48 cells of their
-  simultaneous-satisfiability matrix, and proves full syntactic ZFC independence
-  (24 unprovability theorems) for all twelve axioms.
+  An unnumbered work-in-progress monograph expanding Set Theory by Example on
+  our countable transitive model (M[G]) forcing engine: analyses seventeen
+  set-theoretic axioms (cardinal arithmetic, cardinal characteristics of the
+  continuum, forcing axioms, and combinatorial principles on omega_1 including
+  the Nyikos-Soukup-Velickovic ccc tower principle), develops seven verified
+  models (Godel's L, Cohen models L[Add(omega, omega_2)] and
+  L[Add(omega, aleph_omega)], Solovay-Tennenbaum MA(aleph_1), countably closed
+  Models 5a L[Add(omega_1, aleph_{omega+1})] and 5b
+  L[Add(omega_1, aleph_3)][Add(omega, omega_2)], and the three-step NSV model
+  L[Add(omega, 1)][P_NSV][MA(aleph_1)]), verifies 106 of 119 cells of their
+  simultaneous-satisfiability matrix, proves full syntactic ZFC independence
+  (32 unprovability theorems) for all sixteen original axioms plus relative
+  consistency of the NSV ccc tower principle, and directly certifies 11 of 14
+  joint consistency regimes used across our topological studies.

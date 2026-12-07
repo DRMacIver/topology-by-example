@@ -9,26 +9,38 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
-**Compact Hausdorff study & WIP Monograph (`v0.6.0`, updated 7 December 2026):**
-The ambient Compact Hausdorff study (`content/slices/compact-hausdorff.md`,
-WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **423 / 598
-resolved candidates (70.7%)** — 179 ZFC + 244 conditional, 0 / 1,568 size-$\le 2$
-frontier, only **9** minimal size-3 triples (down from 36), **114 / 175 (65.1%)**
-remaining unresolved rows already refuted by Lean-verified conditional exclusion
-theorems, and **10 complete layers** (`Fin`, `Cnt`, `Met`, `βℕ`, `T₆*`, `hPar`,
-`LO`, `Dy`, `ED`, `F`) — via Batches 8 and 9: ZFC `HellyModDoubleArrow` (+1 ZFC),
-`b = ℵ₁` `TodorcevicStrongSCone`, `MA(σ-centred) + ¬CH` `MrowkaQSetCompact`,
-$\CH$ `LuzinCompactS` + `ChSequentialScatteredS` + `NyikosBellaChRadialConnected`,
-$\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \mathfrak{c}$ Fedorchuk (1977)
-small-cardinality Efimov compacta, $\diamondsuit$ `ConnectedOstaszewski`,
-`StalkDuplicate`, `FedorchukConeDuplicate`, `ParovicenkoEfimov`,
-`EfimovNonTightOrd` + separable non-tight Efimov, Ivanov (1978) strong-S
-Fedorchuk squares, `MeasureFedorchuk` non-separable `ccc` Efimov, plus Batch 9A
-ZFC Šapirovskiĭ $|RO(X)| \le \mathfrak{c}$ and $2^{\aleph_1} > \mathfrak{c}
-\vdash \mathrm{Cor} \land \mathrm{ccc} \land T_5^* \Rightarrow T_6^* \land
-\mathrm{hPar}$. See [the v0.6.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.6.0.md)
-for the complete 175-row classification and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md)
-for earlier historical context.
+**Compact Hausdorff study & WIP Monograph (`v0.7.0`, updated 7 December 2026) and
+Set Theory by Example WIP Monograph (`v0.2.0`, updated 7 December 2026):**
+- The **Lean 4 CTM forcing library** (`lean/TopologyByExample/Forcing/`, WIP
+  Monograph at `monographs/wip/set-theory-by-example/` `v0.2.0`) now covers
+  **17 set-theoretic axioms** across **7 machine-checked countable transitive
+  models** (Model 1 $L$, Model 2 $L[\mathrm{Add}(\omega, \omega_2)]$, Model 3
+  $L[\mathrm{Add}(\omega, \aleph_\omega)]$, Model 4 Solovay–Tennenbaum
+  $\mathsf{MA}(\aleph_1)$, countably closed Models 5a
+  $L[\mathrm{Add}(\omega_1, \aleph_{\omega+1})]$ and 5b
+  $L[\mathrm{Add}(\omega_1, \aleph_3)][\mathrm{Add}(\omega, \omega_2)]$, and
+  Model 6 Nyikos–Soukup–Veličković $L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$),
+  verifies **106 / 119** cells of their simultaneous-satisfiability matrix,
+  proves full syntactic $\mathrm{ZFC}$ independence (**16 / 16**, 32 unprovability
+  theorems) for all sixteen original axioms plus relative consistency of
+  `ExistsNSVTower`, and directly certifies **11 / 14** joint consistency entries
+  in `content/consistency.yaml`.
+- The **Compact Hausdorff study** (`content/slices/compact-hausdorff.md`, WIP
+  Monograph at `monographs/wip/compact-hausdorff/` `v0.7.0`) reached
+  **426 / 598 resolved candidates (71.2%)** — 179 ZFC + 247 conditional,
+  0 / 1,568 size-$\le 2$ frontier, only **7** minimal size-3 triples (down from
+  36 in `v0.5.0` and 9 in `v0.6.0`, after the Model-6 forcing-backed
+  Nyikos–Soukup–Veličković $T_5^*$ $\gamma\mathbb{N}$ compactification
+  `NsvGammaNCompact.Space` under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$
+  eliminated both $\mathrm{ccc} \land \neg(t\le\omega) \land T_5^*$ and
+  $\mathrm{Sep} \land \neg(t\le\omega) \land T_5^*$, paired with our Lean-verified
+  $\mathsf{OCA}$ refutation `oca_not_completelyNormal_gammaN`), **111 / 172 (64.5%)**
+  remaining unresolved rows already refuted by Lean-verified conditional exclusion
+  theorems, **10 complete layers** (`Fin`, `Cnt`, `Met`, `βℕ`, `T₆*`, `hPar`,
+  `LO`, `Dy`, `ED`, `F`), and `Sc` at **39 / 43 (90.7%)**. See
+  [the v0.6.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.6.0.md)
+  (of whose 175 rows, Bucket 03 #3 and Bucket 11 #2/#4 are now resolved by
+  `nsv-gamma-n-compact`) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md).
 
 **Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
 eight additional patterns under a normal binary Souslin-tree hypothesis, and

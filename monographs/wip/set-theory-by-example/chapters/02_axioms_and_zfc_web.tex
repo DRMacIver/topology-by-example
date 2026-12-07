@@ -1,17 +1,19 @@
-\chapter{The Twelve Axioms and the \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
+\chapter{Seventeen Set-Theoretic Axioms and the \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
 \label{ch:axioms}
 
-Our study tracks twelve independent set-theoretic axioms drawn from
-\texttt{content/axioms/}. Each axiom is formulated in Lean~4 in two equivalent
-ways: as a semantic predicate on any \texttt{TransitiveModel M} (used when
-proving $\ZFC$ implications and forcing theorems), and as a closed first-order
-sentence $\varphi \in \mathtt{ZFFormula}$ proved equivalent to that predicate
-in every transitive model of $\ZFC$ (used for syntactic independence).
+Our study tracks seventeen independent or forcing-consistent set-theoretic
+axioms drawn from \texttt{content/axioms/}: all sixteen original axioms plus
+the Nyikos--Soukup--Veli\v{c}kovi\'c ccc tower principle $\NSV$. Each axiom is
+formulated in Lean~4 in two equivalent ways: as a semantic predicate on any
+\texttt{TransitiveModel M} (used when proving $\ZFC$ implications and forcing
+theorems), and as a closed first-order sentence $\varphi \in \mathtt{ZFFormula}$
+proved equivalent to that predicate in every transitive model of $\ZFC$ (used
+for syntactic independence and relative consistency).
 
-The twelve axioms divide naturally into three families: \emph{cardinal
+The seventeen axioms divide naturally into four families: \emph{cardinal
 arithmetic} (six axioms), \emph{cardinal characteristics of the continuum}
-(three axioms), and \emph{combinatorial principles on $\omega_1$} (three
-axioms).
+(five axioms), \emph{forcing axioms} (two axioms), and \emph{combinatorial
+principles on $\omega_1$} (four axioms).
 
 % ============================================================================
 \section{Group A: Cardinal Arithmetic (Six Axioms)}
@@ -69,7 +71,7 @@ $\omega_1 = \aleph_1^M$, $\omega_2 = \aleph_2^M$, and $\aleph_\omega =
 \end{definition}
 
 % ============================================================================
-\section{Group B: Cardinal Characteristics of the Continuum (Three Axioms)}
+\section{Group B: Cardinal Characteristics of the Continuum (Five Axioms)}
 \label{sec:group-characteristics}
 % ============================================================================
 
@@ -79,9 +81,10 @@ least cardinality of a combinatorial family on $\omega$ defeating countable
 diagonalization---can take distinct values~\cite{handbook-set-theoretic-topology,
 blass-2003-combinatorial-cardinal}. In general topology, these invariants
 control sequential compactness of products, Franklin--Rajagopalan spaces,
-$\Psi$-spaces, and $\beta\omega \setminus \omega$.
+$\Psi$-spaces, Fedorchuk's $1977$ small-cardinality Efimov compacta, and
+$\beta\omega \setminus \omega$.
 
-\begin{definition}[Eventual domination, towers, and the three invariant axioms]
+\begin{definition}[Bounding, tower, splitting, and pseudo-intersection axioms]
 \label{def:characteristic-axioms}
 In any transitive model $M$ of $\ZFC$:
 \begin{enumerate}
@@ -111,33 +114,93 @@ In any transitive model $M$ of $\ZFC$:
         $\kappa$ satisfies $\cont \le \card{\kappa}$ (i.e.\ $\pow{\omega}$
         injects into $\kappa$).
     \end{itemize}
+  \item A subset $X \subseteq \omega$ \emph{splits} $Y \subseteq \omega$ if
+    both $Y \cap X$ and $Y \setminus X$ are infinite. A family $\mathcal{S}
+    \subseteq \pow{\omega}$ is \emph{splitting} if every infinite $Y \subseteq
+    \omega$ is split by some $X \in \mathcal{S}$; the \emph{splitting number}
+    $\mathfrak{s}$ is the least cardinality of a splitting family.
+    \textbf{Axiom~10 ($\mathfrak{s} = \aleph_1$,
+    \texttt{SplittingNumberEqAleph1In}):} there exists a splitting family
+    $\mathcal{S} \subseteq \pow{\omega}$ with $\card{\mathcal{S}} \le \aleph_1$.
+  \item A family $\mathcal{F} \subseteq \pow{\omega}$ has the \emph{strong
+    finite intersection property} (\emph{SFIP}, \texttt{HasSFIPIn}) if
+    $\bigcap \mathcal{G}$ is infinite for every finite $\mathcal{G} \subseteq
+    \mathcal{F}$. The \emph{pseudo-intersection number} $\mathfrak{p}$ is the
+    least cardinality of an SFIP family admitting no infinite
+    pseudo-intersection.
+    \textbf{Axiom~11 ($\mathfrak{p} = \cont$,
+    \texttt{PseudoIntersectionNumberEqContinuumIn}):} every SFIP family
+    $\mathcal{F} \subseteq \pow{\omega}$ with $\card{\mathcal{F}} < \cont$
+    (i.e.\ $\neg(\pow{\omega} \hookrightarrow \mathcal{F})$) admits an infinite
+    pseudo-intersection.
 \end{enumerate}
 \end{definition}
 
-In $\ZFC$, one always has $\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le
-\cont$~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}
-(and by the celebrated theorem of Malliaris and
+In $\ZFC$, one always has $\aleph_1 \le \mathfrak{p} \le \mathfrak{t} \le
+\min(\mathfrak{b}, \mathfrak{s}) \le \cont$~\cite{handbook-set-theoretic-topology,
+blass-2003-combinatorial-cardinal} (and by Malliaris and
 Shelah~\cite{malliaris-shelah-2015-cofinality}, $\mathfrak{p} = \mathfrak{t}$).
 Under $\CH$, all of these collapse to $\aleph_1 = \cont$.
 
 % ============================================================================
-\section{Group C: Combinatorial Principles on \texorpdfstring{$\omega_1$}{omega1} (Three Axioms)}
+\section{Group C: Forcing Axioms (Two Axioms)}
+\label{sec:group-forcing}
+% ============================================================================
+
+Forcing axioms abstract the Rasiowa--Sikorski lemma from countable collections
+of dense sets to uncountable ones inside the universe itself, turning specific
+classes of forcing posets into internal existence principles~\cite{martin-solovay-1970,
+solovay-tennenbaum-1971,kunen-1980-independence-proofs}.
+
+\begin{definition}[Martin's Axiom for $\sigma$-centred posets and at $\aleph_1$]
+\label{def:forcing-axioms}
+In any transitive model $M$ of $\ZFC$, a forcing poset $\mathbb{P} = (P, \le,
+\mathbf{1}) \in M$ is \emph{$\sigma$-centred} (\texttt{IsSigmaCentredIn}) if
+there is a function $f : P \to \omega$ in $M$ such that every finite subset of
+each fibre $f^{-1}(n)$ has a common lower bound in $\mathbb{P}$ (in particular,
+every $\sigma$-centred poset satisfies the ccc,
+\texttt{isSigmaCentredIn\_implies\_hasCCC}).
+\begin{enumerate}
+  \item \textbf{Axiom~12 ($\MA(\sigma\text{-centred})$,
+    \texttt{MartinAxiomSigmaCentredIn}):} for every $\sigma$-centred forcing
+    poset $\mathbb{P} \in M$ and every family $\mathcal{D} \in M$ of dense
+    subsets of $\mathbb{P}$ with $\card{\mathcal{D}} < \cont$ (i.e.\
+    $\neg(\pow{\omega} \hookrightarrow \mathcal{D})$), there exists a filter
+    $H \in M$ on $\mathbb{P}$ meeting every $D \in \mathcal{D}$.
+  \item \textbf{Axiom~13 ($\MA(\aleph_1)$,
+    \texttt{MartinAxiomAleph1In}):} for every ccc forcing poset $\mathbb{P}
+    \in M$ with $\card{P} \le \aleph_1$ and every family $\mathcal{D} \in M$ of
+    at most $\aleph_1$ dense subsets of $\mathbb{P}$, there exists a filter
+    $H \in M$ on $\mathbb{P}$ meeting every $D \in \mathcal{D}$.
+\end{enumerate}
+\end{definition}
+
+Note the subtle contrast between Axioms~12 and~13 under $\CH$: because $\CH$
+makes every family of size $< \cont$ countable, $\CH$ implies
+$\MA(\sigma\text{-centred})$ vacuously via Rasiowa--Sikorski
+(\texttt{chIn\_implies\_martinAxiomSigmaCentredIn}), whereas $\MA(\aleph_1)$
+requires meeting $\aleph_1$ dense sets and therefore \emph{refutes} $\CH$
+(\texttt{chIn\_implies\_not\_martinAxiomAleph1In}).
+
+% ============================================================================
+\section{Group D: Combinatorial Principles on \texorpdfstring{$\omega_1$}{omega1} (Four Axioms)}
 \label{sec:group-combinatorics}
 % ============================================================================
 
 A subset $C \subseteq \omega_1$ is \emph{closed unbounded} (\emph{club}) if it
 is unbounded in $\omega_1$ and contains the supremum of every nonempty bounded
 subset; a subset $S \subseteq \omega_1$ is \emph{stationary} if it meets every
-club. Guessing principles on $\omega_1$ and trees of height $\omega_1$ are the
-workhorses behind Ostaszewski spaces, Fedorchuk compacta, Souslin continua, and
-small Dowker spaces~\cite{jensen-1972-fine-structure,todorcevic-1989-partition,
-good-1996-dowker-manifolds}.
+club. Guessing principles on $\omega_1$, Souslin trees, and ccc tower posets
+are the workhorses behind Ostaszewski spaces, Fedorchuk compacta, Souslin
+continua, small Dowker spaces, and completely normal $\gamma\N$
+compactifications~\cite{jensen-1972-fine-structure,todorcevic-1989-partition,
+good-1996-dowker-manifolds,nyikos-soukup-velickovic-1995}.
 
-\begin{definition}[The three combinatorial axioms on $\omega_1$]
+\begin{definition}[The four combinatorial axioms on $\omega_1$]
 \label{def:combinatorial-axioms}
 In any transitive model $M$ of $\ZFC$:
 \begin{enumerate}
-  \item \textbf{Jensen's Diamond ($\Diam$, \texttt{DiamondIn}):}
+  \item \textbf{Axiom~14: Jensen's Diamond ($\Diam$, \texttt{DiamondIn}):}
     there exists a sequence $(D_\alpha)_{\alpha < \omega_1}$ with
     $D_\alpha \subseteq \alpha$ for each $\alpha < \omega_1$ such that for
     every $A \subseteq \omega_1$, the set
@@ -147,7 +210,7 @@ In any transitive model $M$ of $\ZFC$:
     \subseteq \pow{\alpha}$ to each $\alpha < \omega_1$ so that every
     $A \subseteq \omega_1$ satisfies $A \cap \alpha \in \mathcal{D}_\alpha$ on
     a \emph{club} of $\alpha < \omega_1$.)
-  \item \textbf{Existence of a normal binary Souslin tree ($\ST$,
+  \item \textbf{Axiom~15: Existence of a normal binary Souslin tree ($\ST$,
     \texttt{ExistsBinarySouslinTreeIn}):}
     there exists a nonempty tree $T \subseteq 2^{<\omega_1}$ (ordered by
     inclusion) such that: (i)~every initial segment of a node in $T$ lies in
@@ -157,7 +220,7 @@ In any transitive model $M$ of $\ZFC$:
     $\beta$ (normality); and (iv)~$T$ has \emph{no uncountable antichain}
     (equivalently, Souslin's Hypothesis $\SH$ fails~\cite{suslin-1920,
     handbook-set-theoretic-topology}).
-  \item \textbf{Good's club-guessing principle ($\clubstar$,
+  \item \textbf{Axiom~16: Good's club-guessing principle ($\clubstar$,
     \texttt{ClubGuessingStarIn}):}
     a \emph{ladder} at a nonzero countable limit ordinal $\alpha \in
     \Lim(\omega_1)$ is a strictly increasing function $L_\alpha : \omega \to
@@ -167,17 +230,31 @@ In any transitive model $M$ of $\ZFC$:
     $A \subseteq \omega_1$, there exists a club $C \subseteq \Lim(\omega_1)$
     with $\ran(L_\alpha) \cap A$ cofinal in $\alpha$ for every $\alpha \in
     C$~\cite{good-1996-dowker-manifolds}.
+  \item \textbf{Axiom~17: Existence of an NSV ccc tower ($\NSV$,
+    \texttt{ExistsNSVTowerIn}):}
+    an \emph{increasing $\omega_1$-tower} (\texttt{IsIncOmega1TowerIn}) is a
+    family $(A_\alpha)_{\alpha < \omega_1}$ of infinite subsets of $\omega$
+    such that $A_\alpha \subseteq^* A_\beta$ and $A_\beta \setminus A_\alpha$
+    is infinite whenever $\alpha < \beta < \omega_1$. For each club
+    $C \subseteq \omega_1$, let $P(A, C)$ (\texttt{nsvPoset}) be the partial
+    order of pairs $(F_0, F_1)$ of finite sets of triples $(\xi, \alpha, k)$
+    with $\xi < \alpha$ in $C \cup \{0\}$ and $k < \omega$ whose basic sets
+    $B_A(\xi, \alpha, k) = (A_\alpha \setminus A_\xi) \setminus k$ (taking
+    $A_\bot = \emptyset$ at the bottom tag) are pairwise disjoint between $F_0$
+    and $F_1$, ordered by reverse coordinatewise inclusion. The principle
+    $\NSV$ asserts that there exists an increasing $\omega_1$-tower $A$ such
+    that $P(A, C)$ satisfies the ccc for \emph{every} club
+    $C \subseteq \omega_1$~\cite{nyikos-soukup-velickovic-1995}.
 \end{enumerate}
 \end{definition}
 
-\begin{remark}[Recent axioms in \texttt{content/axioms/}]
-Four further axioms were recently added to \texttt{content/axioms/} to support
-the compact Hausdorff monograph: Martin's Axiom $\MA(\aleph_1)$,
-$\MA(\sigma\text{-centred})$, $\mathfrak{p} = \cont$, and $\mathfrak{s} =
-\aleph_1$. Notice that $\MA(\aleph_1)$ is already formalised inside our forcing
-engine as \texttt{MartinAxiomAleph1In} (and anchors Model~4 in
-\cref{ch:models}); integrating all four additional axioms into the full
-syntactic matrix is planned for Version~0.2.0.
+\begin{remark}[Link to $\OCA$ in \texttt{content/axioms/}]
+Alongside $\NSV$, \texttt{content/axioms/} also records Todor\v{c}evi\'c's Open
+Coloring Axiom ($\OCA$~\cite{todorcevic-1989-partition}), which is proved in
+\texttt{CompactHausdorffBatch10NSVGammaN.lean} to refute $\NSV$ in the presence
+of $\MA(\aleph_1)$ (\texttt{oca\_and\_maAlephOne\_implies\_not\_existsNSVTower}).
+Building a proper-forcing countable-support model of $\OCA + \MA(\aleph_1)$
+inside the forcing engine is planned for Version~0.3.0 (\cref{sec:roadmap}).
 \end{remark}
 
 % ============================================================================
@@ -185,10 +262,11 @@ syntactic matrix is planned for Version~0.2.0.
 \label{sec:zfc-web}
 % ============================================================================
 
-Before constructing any models, $\ZFC$ itself eliminates a large fraction of
-the $2^{12} = 4{,}096$ formal truth assignments. Every arrow in
+Before constructing any models, $\ZFC$ itself eliminates the vast majority of
+the $2^{17} = 131{,}072$ formal truth assignments. Every arrow in
 \cref{fig:zfc-implications} is proved in Lean~4 over an arbitrary
-\texttt{TransitiveModel M} (with no forcing needed).
+\texttt{TransitiveModel M} (across \texttt{ModelProfiles.lean} and
+\texttt{CountablyClosedAndCardinals.lean}, with no forcing needed).
 
 \begin{figure}[htbp]
 \centering
@@ -265,18 +343,26 @@ the $2^{12} = 4{,}096$ formal truth assignments. Every arrow in
   \draw[arr] (GeA) -- (Gt2);
   \draw[arr] (GeA) -- (PowG);
 \end{tikzpicture}
-\caption{Principal Lean-verified $\ZFC$ implications connecting the twelve
-tracked axioms and the model-level principles $\GCH$, $\Diam^*$, and
-$\MA(\aleph_1)$. In addition, $\cont = \aleph_2$, $\aleph_2 < \cont$, and
-$2^{\aleph_1} = \cont$ each imply $\neg\CH$; $\cont = \aleph_2$ and
-$\aleph_2 < \cont$ are mutually exclusive; $\neg\CH \land \mathfrak{t} =
-\aleph_1 \Rightarrow \neg(\mathfrak{t} = \cont)$; and $\neg(\mathfrak{t} =
-\aleph_1) \land \cont \le \aleph_2 \Rightarrow \mathfrak{t} = \cont$.}
+\caption{Principal Lean-verified $\ZFC$ implications connecting the tracked
+axioms and the model-level principles $\GCH$, $\Diam^*$, and $\MA(\aleph_1)$.
+In addition, \texttt{CountablyClosedAndCardinals.lean} proves inside every
+\texttt{TransitiveModel M}: $\CH \Rightarrow \mathfrak{s} = \aleph_1$,
+$\CH \Rightarrow \MA(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont
+\Rightarrow \mathfrak{t} = \cont$, $\CH \Rightarrow \neg\MA(\aleph_1)$,
+$\MA(\aleph_1) \land \cont = \aleph_2 \Rightarrow \MA(\sigma\text{-centred})$,
+$\mathfrak{s} = \aleph_1 \Rightarrow \mathfrak{t} = \aleph_1$, and
+$\MA(\aleph_1) \Rightarrow \neg(\mathfrak{s} = \aleph_1)$; moreover
+$\cont = \aleph_2$, $\aleph_2 < \cont$, and $2^{\aleph_1} = \cont$ each imply
+$\neg\CH$, $\neg\CH \land \mathfrak{t} = \aleph_1 \Rightarrow
+\neg(\mathfrak{t} = \cont)$, and $\neg(\mathfrak{t} = \aleph_1) \land
+\cont \le \aleph_2 \Rightarrow \mathfrak{t} = \cont$.}
 \label{fig:zfc-implications}
 \end{figure}
 
-We highlight two non-trivial $\ZFC$ theorems proved inside
-\texttt{ModelProfiles.lean} that do heavy lifting in our model profiles.
+We highlight three non-trivial $\ZFC$ theorems proved inside
+\texttt{ModelProfiles.lean} and
+\texttt{Countably\allowbreak{}Closed\allowbreak{}And\allowbreak{}Cardinals.lean}
+that do heavy lifting in our model profiles.
 
 \begin{theorem}[K\"onig's Theorem for the Continuum~\cite{konig-1905}]
 \label{thm:konig}
@@ -346,4 +432,55 @@ For (3), if $\neg(\mathfrak{t} = \aleph_1)$ and $T$ is any tower of ordinal
 length $\kappa$, then (2) prevents $\card{\kappa} \le \aleph_1$, so
 $\aleph_2 \le \card{\kappa}$; combining with $\cont \le \aleph_2$ gives
 $\cont \le \card{\kappa}$, i.e.\ $\mathfrak{t} = \cont$.
+\end{proof}
+
+\begin{theorem}[Internal Bell--Mathias--Splitting Chain in $\ZFC$]
+\label{thm:bell-splitting}
+In every transitive model $M$ of $\ZFC$ (\texttt{CountablyClosedAndCardinals.lean}):
+\begin{enumerate}
+  \item $\MA(\sigma\text{-centred}) \implies \mathfrak{p} = \cont \implies
+    \mathfrak{t} = \cont$
+    (\texttt{martin\allowbreak{}Axiom\allowbreak{}Sigma\allowbreak{}CentredIn\_\allowbreak{}implies\_\allowbreak{}pseudo\allowbreak{}Intersection\allowbreak{}Number\allowbreak{}Eq\allowbreak{}ContinuumIn},
+    \texttt{pseudo\allowbreak{}Intersection\allowbreak{}Number\allowbreak{}Eq\allowbreak{}ContinuumIn\_\allowbreak{}implies\_\allowbreak{}tower\allowbreak{}Number\allowbreak{}Eq\allowbreak{}ContinuumIn}).
+  \item $\MA(\aleph_1) \land \cont = \aleph_2 \implies
+    \MA(\sigma\text{-centred})$
+    (\texttt{martin\allowbreak{}Axiom\allowbreak{}Aleph1In\_\allowbreak{}and\_\allowbreak{}continuum\allowbreak{}Eq\allowbreak{}Aleph2In\_\allowbreak{}implies\_\allowbreak{}martin\allowbreak{}Axiom\allowbreak{}Sigma\allowbreak{}CentredIn}).
+  \item $\mathfrak{s} = \aleph_1 \implies \mathfrak{t} = \aleph_1$, and
+    consequently $\MA(\aleph_1) \implies \neg(\mathfrak{s} = \aleph_1)$
+    (\texttt{splitting\allowbreak{}Number\allowbreak{}Eq\allowbreak{}Aleph1In\_\allowbreak{}implies\_\allowbreak{}tower\allowbreak{}Number\allowbreak{}Eq\allowbreak{}Aleph1In},
+    \texttt{martin\allowbreak{}Axiom\allowbreak{}Aleph1In\_\allowbreak{}implies\_\allowbreak{}not\_\allowbreak{}splitting\allowbreak{}Number\allowbreak{}Eq\allowbreak{}Aleph1In}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), given any SFIP family $\mathcal{F} \subseteq \pow{\omega}$ with
+$\card{\mathcal{F}} < \cont$, form the Mathias--Prikry poset of pairs $(s, F)$
+with $s \subseteq \omega$ and $F \subseteq \mathcal{F}$ finite, ordered by
+$(s', F') \le (s, F)$ iff $s \subseteq s'$, $F \subseteq F'$, and every
+$n \in s' \setminus s$ lies in $\bigcap F$ above $\max(s)$. Conditions sharing
+the same finite stem $s$ are centred, so the poset is $\sigma$-centred;
+applying $\MA(\sigma\text{-centred})$ to the $\card{\mathcal{F}} + \aleph_0 <
+\cont$ dense sets $D_A = \{(s, F) : A \in F\}$ ($A \in \mathcal{F}$) and
+$E_k = \{(s, F) : \exists n \ge k,\; n \in s\}$ ($k < \omega$) yields an
+infinite pseudo-intersection. Since every tower has the SFIP, $\mathfrak{p} =
+\cont$ immediately implies $\mathfrak{t} = \cont$.
+
+For (2), if $\mathbb{P}$ is $\sigma$-centred and $\mathcal{D}$ is a family of
+$< \cont = \aleph_2$ dense sets (so $\card{\mathcal{D}} \le \aleph_1$), a
+downward Skolem closure of size $\le \aleph_1$ inside $\mathbb{P}$ extracts a
+$\sigma$-centred (hence ccc) subposet $\mathbb{P}_0 \subseteq \mathbb{P}$ of
+cardinality $\le \aleph_1$ on which every $D \in \mathcal{D}$ remains dense,
+where $\MA(\aleph_1)$ directly supplies a generic filter.
+
+For (3), if $\mathcal{S} = \{S_\alpha : \alpha < \omega_1\}$ is a splitting
+family and $\neg(\mathfrak{t} = \aleph_1)$, transfinite recursion along
+$\omega_1$ builds a strictly $\subseteq^*$-decreasing sequence
+$(T_\alpha)_{\alpha < \omega_1}$ of infinite sets such that at each successor
+step $T_{\alpha+1}$ is chosen inside either $T_\alpha \cap S_\alpha$ or
+$T_\alpha \setminus S_\alpha$ (whichever is infinite), while at limit stages
+$\neg(\mathfrak{t} = \aleph_1)$ supplies an infinite pseudo-intersection. Any
+infinite pseudo-intersection $Y$ of $(T_\alpha)_{\alpha < \omega_1}$ would
+never be split by any $S_\alpha$, contradicting that $\mathcal{S}$ is
+splitting. Combining with $\MA(\aleph_1) \Rightarrow \neg(\mathfrak{t} =
+\aleph_1)$ yields $\MA(\aleph_1) \Rightarrow \neg(\mathfrak{s} = \aleph_1)$.
 \end{proof}

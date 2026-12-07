@@ -10,28 +10,36 @@ inequality, combinatorial lemma, and implication theorem in
 inside $\ZFC$ and is machine-checked in Lean~4 (indexed in
 \cref{sec:st-lean-index}).
 
-\begin{summarybox}[Architectural Boundary: Verified $\ZFC$ Core vs.\ External Consistency Metatheory]
-This appendix deliberately enforces a sharp boundary between \emph{internal
-$\ZFC$ theorems} and \emph{metamathematical consistency results}:
+\begin{summarybox}[Two Complementary Layers Verified Inside Lean~4]
+Both the internal combinatorial $\ZFC$ core and the forcing/inner-model
+metatheory now live inside Lean~4 in the \emph{Topology by Example} library:
 \begin{enumerate}
-  \item \textbf{Inside Lean~4 (verified $\ZFC$ core):} every cardinal invariant
-  definition, every inequality of van Douwen's diagram (\cref{thm:van-douwen}),
-  the $\Delta$-system lemma (\cref{thm:delta-system}), the Rasiowa--Sikorski
-  lemma (\cref{prop:rasiowa-sikorski}), and every implication in
-  \cref{fig:axiom-graph}---including Jensen's $\Diam \Rightarrow \ST$, Bell's
-  $\mathsf{MA}(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont$,
-  almost-disjoint coding $\mathsf{MA}(\sigma\text{-centred}) \Rightarrow
-  (\forall \kappa < \cont,\; 2^\kappa = \cont)$, $\mathsf{MA}(\aleph_1)
-  \Rightarrow \neg\ST$, Ketonen's $\mathfrak{d} = \cont \Rightarrow
-  \exists\text{P-point}$, and $\CH \Rightarrow \exists\text{Luzin}$---is proved
-  purely in $\ZFC$ and formally verified in Lean~4. Forcing posets enter only as
-  combinatorial preorders; no forcing extensions or generic models are built.
-  \item \textbf{External to Lean~4 (forcing and inner-model metatheory):}
-  relative consistency and joint consistency assertions (showing that specific
-  combinations of axioms hold in G\"odel's constructible universe $L$ or in
-  forcing extensions) require metatheory outside the Lean~4 library and are
-  explicitly segregated into the literature reference table of
-  \cref{sec:st-consistency}.
+  \item \textbf{Internal $\ZFC$ combinatorial core (this appendix):} every
+  cardinal invariant definition, every inequality of van Douwen's diagram
+  (\cref{thm:van-douwen}), the $\Delta$-system lemma (\cref{thm:delta-system}),
+  the Rasiowa--Sikorski lemma (\cref{prop:rasiowa-sikorski}), and every
+  implication in \cref{fig:axiom-graph}---including Jensen's $\Diam \Rightarrow
+  \ST$, Bell's $\mathsf{MA}(\sigma\text{-centred}) \Rightarrow \mathfrak{p} =
+  \cont$, almost-disjoint coding $\mathsf{MA}(\sigma\text{-centred})
+  \Rightarrow (\forall \kappa < \cont,\; 2^\kappa = \cont)$,
+  $\mathsf{MA}(\aleph_1) \Rightarrow \neg\ST$, Ketonen's $\mathfrak{d} = \cont
+  \Rightarrow \exists\text{P-point}$, $\CH \Rightarrow \exists\text{Luzin}$,
+  and $\mathsf{OCA} \land \mathsf{MA}(\aleph_1) \Rightarrow \neg\mathsf{NSV}$---is
+  proved purely in $\ZFC$ and formally verified in Lean~4.
+  \item \textbf{Machine-checked CTM forcing and inner-model metatheory
+  (\texttt{TopologyByExample/Forcing/}):} our countable transitive model
+  ($M[G]$) forcing library---documented in the companion WIP monograph
+  \emph{Set Theory by Example} (Version~0.2.0)---now directly verifies seven
+  flagship models of $\ZFC$ (G\"odel's $L$, Cohen models $L[\mathrm{Add}(\omega,
+  \omega_2)]$ and $L[\mathrm{Add}(\omega, \aleph_\omega)]$, the
+  Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$ model, countably closed Models~5a
+  and~5b, and the three-step Nyikos--Soukup--Veli\v{c}kovi\'c model of
+  $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$), proving full syntactic $\ZFC$
+  independence for all sixteen original axioms and directly certifying $11$ of
+  the $14$ joint consistency entries in \texttt{content/consistency.yaml}
+  (\cref{sec:st-consistency}). Only the remaining three $\sigma$-centred
+  Hechler/Mathias iteration entries (and a proper-forcing model of $\mathsf{OCA}$)
+  still rely on external literature citations.
 \end{enumerate}
 \end{summarybox}
 
@@ -1250,79 +1258,85 @@ theorem and witness entering the Version~\MonographVersion\ compact Hausdorff st
   (\cref{sec:st-lean-index}).
 \end{itemize}
 
-\subsection{External Joint Consistency Reference Table}
+\subsection{Joint Consistency and Machine-Checked Forcing Models}
 \label{sec:st-consistency}
 
-\begin{remark}[Scope of external consistency citations]
+\begin{remark}[Lean-verified forcing certification vs.\ remaining external citations]
 \label{rem:consistency-boundary}
 While every implication arrow in \cref{fig:axiom-graph} is proved inside $\ZFC$
-and verified in Lean~4, proving that any non-$\ZFC$ axiom (or combination of
-axioms) is \emph{consistent relative to $\ZFC$} requires inner-model or forcing
-metatheory, which lies outside the Lean~4 formalization. \Cref{tab:joint-consistency}
-records the standard literature provenance (matching the repository's
-\texttt{content/\allowbreak{}consistency.yaml} and axiom records) for every axiom combination
-used in this monograph.
+in this appendix, the relative and joint consistency of nearly all axiom
+regimes used in \cref{ch:frontier} is now \emph{also} machine-checked inside
+Lean~4 via our countable transitive model ($M[G]$) forcing library
+(\texttt{TopologyByExample/Forcing/}, documented in the companion WIP monograph
+\emph{Set Theory by Example}, Version~0.2.0). \Cref{tab:joint-consistency}
+records both the Lean-verified CTM model (when available) and the classical
+literature provenance matching \texttt{content/\allowbreak{}consistency.yaml}.
 \end{remark}
 
 \begin{table}[htbp]
 \centering
 \scriptsize
-\begin{tabular}{@{}p{3.2cm} p{4.1cm} p{5.0cm} p{2.2cm}@{}}
+\begin{tabular}{@{}p{3.1cm} p{3.9cm} p{5.3cm} p{2.2cm}@{}}
 \toprule
-\textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Standard model / forcing construction (external to Lean~4)} & \textbf{References} \\
+\textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Model / forcing construction (Lean~4 status)} & \textbf{References} \\
 \midrule
 $\Diam$ &
 $\CH$, $\ST$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
-Holds in G\"odel's constructible universe $L$ (Jensen, 1972). &
+\textbf{Lean-verified (Model~1):} G\"odel's constructible universe $L$ (\texttt{exists\_ctm\_model1\_L\_profile}). &
 \cite{jensen-1972-fine-structure,kunen-1980-independence-proofs} \\[4pt]
 
 $\CH$ &
 $\mathsf{MA}$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{t}=\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
-Holds in G\"odel's constructible universe $L$ (G\"odel, 1938); also consistent with $\neg\ST$. &
+\textbf{Lean-verified (Models~1, 5a):} $L$ and $L[\mathrm{Add}(\omega_1, \aleph_{\omega+1})]$. &
 \cite{kunen-1980-independence-proofs} \\[4pt]
 
 $\ST$ &
 $\neg\mathsf{MA}(\aleph_1)$ &
-Follows from $\Diam$ in $L$; also consistent with $\neg\CH$ (e.g.\ persists under Cohen forcing). &
+\textbf{Lean-verified (Models~1--3, 5a, 5b):} holds in $L$ and persists under Cohen and countably closed forcing. &
 \cite{jensen-1972-fine-structure,handbook-set-theoretic-topology,kunen-1980-independence-proofs} \\[4pt]
 
 $\mathfrak{b} = \aleph_1 \land \neg\CH$ &
 $\mathfrak{p} = \mathfrak{t} = \mathfrak{b} = \aleph_1 < \cont$ &
-Adding $\aleph_2$ Cohen reals to a model of $\mathsf{GCH}$ (or van Douwen's model with $\kappa = \aleph_1 < \lambda = \aleph_2$). &
+\textbf{Lean-verified (Models~2, 3, 5b):} $L[\mathrm{Add}(\omega, \omega_2)]$, $L[\mathrm{Add}(\omega, \aleph_\omega)]$, and Model~5b. &
 \cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal} \\[4pt]
 
-$\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ &
+$(\ST \land)\;\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ &
 $\neg\CH$, $\mathfrak{p} = \mathfrak{t} = \mathfrak{s} = \aleph_1 < \cont$ &
-Adding $\aleph_2$ Cohen reals to a model of $\mathsf{GCH}$ yields $\mathfrak{s} = \aleph_1$ and $2^{\aleph_1} = \cont = \aleph_2$. &
+\textbf{Lean-verified (Models~2, 3):} $L[\mathrm{Add}(\omega, \omega_2)]$ gives $\ST$, $\mathfrak{s} = \aleph_1$, and $2^{\aleph_1} = \cont = \aleph_2$. &
 \cite{kunen-1980-independence-proofs,blass-2003-combinatorial-cardinal} \\[4pt]
 
 $\mathfrak{s} > \aleph_1 \land 2^{\aleph_1} = \cont$ &
 $\neg\CH$ &
-Holds in any Solovay--Tennenbaum model of $\mathsf{MA} + \neg\CH$, where $\mathfrak{s} = \cont > \aleph_1$ and $2^{\aleph_1} = \cont$. &
+\textbf{Lean-verified (Models~4, 6):} Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$ and NSV Model~6. &
 \cite{kunen-1980-independence-proofs} \\[4pt]
 
-$\mathfrak{s} = \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
+$(\ST \land)\;\mathfrak{s} = \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
 $\mathfrak{p} = \mathfrak{t} = \mathfrak{s} = \aleph_1 < \cont < 2^{\aleph_1}$ &
-Adding $\aleph_2$ Cohen reals over a ground model with $2^{\aleph_1} > \aleph_2$ yields $\mathfrak{s} = \aleph_1 < \cont = \aleph_2 < 2^{\aleph_1}$. &
+\textbf{Lean-verified (Model~5b):} $L[\mathrm{Add}(\omega_1, \aleph_3)][\mathrm{Add}(\omega, \omega_2)]$ (\texttt{exists\_ctm\_model5b\_st\_s1\_large\_2aleph1}). &
 \cite{kunen-1980-independence-proofs} \\[4pt]
 
-$\mathfrak{s} > \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
+$(\ST \land)\;\mathfrak{s} > \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
 $\aleph_1 < \mathfrak{s} \le \cont < 2^{\aleph_1}$ &
-Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1} > \aleph_2$ yields $\mathfrak{s} = \cont = \aleph_2 > \aleph_1$ and $2^{\aleph_1} > \cont$. &
+\emph{External (planned v0.3.0):} $\mathrm{Add}(\omega_1, \aleph_3)$ + length-$\omega_2$ $\sigma$-centred Hechler/Mathias iteration. &
 \cite{blass-2003-combinatorial-cardinal} \\[4pt]
 
-$\mathsf{MA}(\aleph_1)$ &
-$\neg\ST$ (and excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$, $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, and $\Tsix\land\neg\mathrm{hSep}$) &
-Holds in any model of $\mathsf{MA} + \neg\CH$ (or under $\mathsf{PFA}$). &
+$\mathsf{MA}(\sigma\text{-centred}) \land \neg\CH$ &
+$\mathfrak{p} = \dots = \mathfrak{a} = \cont > \aleph_1$, $2^{\aleph_1} = \cont$ &
+\textbf{Lean-verified (Models~4, 6):} Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$ with $\cont = \aleph_2$ (with $\ST$ planned v0.3.0). &
 \cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology} \\[4pt]
 
-$\mathsf{MA} + \neg\CH$ &
-$\mathsf{MA}(\aleph_1)$, $\neg\ST$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathfrak{p}=\dots=\mathfrak{a}=\cont > \aleph_1$, $2^{\aleph_1}=\cont$, $\cf(\cont)=\cont$, $\exists\text{P-point}$ &
-Finite-support iterated ccc forcing of length $\omega_2$ (or any regular $\kappa > \aleph_1$) over a model of $\mathsf{GCH}$ (Solovay--Tennenbaum, 1971). &
-\cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology} \\
+$\mathsf{MA}(\aleph_1) \land \mathsf{NSV}$ &
+$\neg\ST$, $\neg\clubsuit^*$, $\mathfrak{b},\mathfrak{t},\mathfrak{s} > \aleph_1$, $\neg\mathsf{OCA}$ &
+\textbf{Lean-verified (Model~6):} three-step ccc forcing $L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$ (\texttt{exists\_ctm\_model6\_nsv\_ma\_aleph1}). &
+\cite{nyikos-soukup-velickovic-1995} \\[4pt]
+
+$\mathsf{OCA} \land \mathsf{MA}(\aleph_1)$ &
+$\neg\mathsf{NSV}$ (and no $\Tfive$ $\gamma\N$-space) &
+\emph{External (planned v0.3.0):} countable-support proper-forcing iteration of length $\omega_2$ (Todor\v{c}evi\'c, 1989). &
+\cite{todorcevic-1989-partition,nyikos-soukup-velickovic-1995} \\
 \bottomrule
 \end{tabular}
-\caption{External joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$). Forcing and inner-model metatheory are cited from the literature and are not formalized in Lean~4.}
+\caption{Joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$), indicating which regimes are directly machine-checked in our Lean~4 CTM forcing library (\texttt{TopologyByExample/Forcing/}, \emph{Set Theory by Example}, Version~0.2.0) and which remain external citations planned for Version~0.3.0.}
 \label{tab:joint-consistency}
 \end{table}
 
@@ -1565,5 +1579,13 @@ $\mathsf{MA}(\aleph_1) \vdash \mathrm{Cor} \land \mathrm{ccc} \Rightarrow \mathr
 $\mathsf{MA}(\aleph_1) \vdash \Tsix \Rightarrow \mathrm{hSep}$ (Szentmikl\'ossy; \cref{thm:ma-szentmiklossy}) &
 \texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch6\allowbreak{}SLSpaces} &
 \texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}perfectly\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Separable}, \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}hereditarily\allowbreak{}Lindelof\_\allowbreak{}hereditarily\allowbreak{}Separable} \\
+
+$\mathsf{NSV}$ tower, $\mathsf{OCA}$, NSV Lemma~2.1, and $\mathsf{OCA} + \mathsf{MA}(\aleph_1) \Rightarrow \neg\mathsf{NSV}$ (\cref{thm:nsv-gamma-n,thm:oca-gamma-n}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch10\allowbreak{}NSV\allowbreak{}GammaN} &
+\texttt{Ordinal\allowbreak{}Combinatorics.\allowbreak{}Exists\allowbreak{}NSV\allowbreak{}Tower}, \texttt{Set\allowbreak{}Theory.\allowbreak{}OCA}, \texttt{Gamma\allowbreak{}NSpace.\allowbreak{}completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}gammaN\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}ccc}, \texttt{Compact\allowbreak{}Hausdorff.\allowbreak{}oca\_\allowbreak{}not\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}gammaN}, \texttt{oca\_\allowbreak{}and\_\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}implies\_\allowbreak{}not\_\allowbreak{}exists\allowbreak{}NSV\allowbreak{}Tower} \\
+
+Machine-checked CTM forcing models (Models~1--4, 5a, 5b, and~6) &
+\texttt{Forcing.\allowbreak{}Examples.\allowbreak{}\{Model\allowbreak{}Profiles, Countably\allowbreak{}Closed\allowbreak{}And\allowbreak{}Cardinals, NSV\allowbreak{}GammaN\allowbreak{}Model\}} &
+\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model\{1\_L, 2\_cohen\_aleph2, 3\_cohen\_alephOmega, 4\_ma\_aleph1\}\_\allowbreak{}profile}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model5a\_\allowbreak{}ch\_\allowbreak{}large\_\allowbreak{}power}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model5b\_\allowbreak{}st\_\allowbreak{}s1\_\allowbreak{}large\_\allowbreak{}2aleph1}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6\_\allowbreak{}nsv\_\allowbreak{}ma\_\allowbreak{}aleph1} \\
 \end{longtable}
 \endgroup

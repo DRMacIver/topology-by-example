@@ -42,27 +42,31 @@ cover:
   \item \textbf{$179$ distinct profiles ($29.9\%$)} are realised
     unconditionally in $\ZFC$ by Lean-verified compact Hausdorff spaces and
     compact-preserving operator constructions built from $50$ $\ZFC$ base spaces;
-  \item \textbf{$244$ further profiles ($40.8\%$)} are realised conditionally
+  \item \textbf{$247$ further profiles ($41.3\%$)} are realised conditionally
     only under explicit set-theoretic axioms beyond $\ZFC$: $135$ under Jensen's
     diamond principle ($\Diam$), $43$ under splitting-number and cardinal
     exponentiation hypotheses ($\mathfrak{s}/2^{\aleph_1}$, including $9$
     combined with $\ST$), $29$ under the Continuum Hypothesis ($\CH$), $19$
     under the existence of a normal binary Souslin tree ($\ST$), $11$ under
-    $\mathfrak{b} = \aleph_1$, and $7$ under
+    $\mathfrak{b} = \aleph_1$, $7$ under
     $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ (including $2$ combined with
-    $\ST$), drawing on $54$ additional base spaces ($51$ requiring axioms
-    beyond $\ZFC$ and $3$ $\ZFC$ partner spaces; $104$ base spaces in total,
-    \cref{app:spaces});
-  \item \textbf{$423$ of $598$ candidates ($70.7\%$)} are currently resolved,
-    leaving \textbf{$175$ unresolved candidates ($29.3\%$)}, of which
-    \textbf{$114$ ($65.1\%$)} are already formally refuted in Lean~4 by our
+    $\ST$), and $3$ under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ (built from
+    the Nyikos--Soukup--Veli\v{c}kovi\'c $\Tfive$ $\gamma\N$ compactification
+    and certified jointly consistent inside Lean~4 by Model~6 of our own CTM
+    forcing engine), drawing on $55$ additional base spaces ($52$ requiring
+    axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces; $105$ base spaces in
+    total, \cref{app:spaces});
+  \item \textbf{$426$ of $598$ candidates ($71.2\%$)} are currently resolved,
+    leaving \textbf{$172$ unresolved candidates ($28.8\%$)}, of which
+    \textbf{$111$ ($64.5\%$)} are already formally refuted in Lean~4 by our
     conditional exclusion theorems;
   \item across all $1{,}568$ literal combinations of size $\le 2$ ($56$
     single-property literals and $1{,}512$ signed pairs), \textbf{$0$ remain
     unresolved ($100.0\%$ resolved)}, leaving a minimal unresolved frontier of
-    just \textbf{$9$ size-$3$ triples} (\cref{tab:ch-frontier-size2}), every
-    one of which corresponds to a deep forcing-axiom theorem or an active open
-    problem in set-theoretic topology;
+    just \textbf{$7$ size-$3$ triples} (\cref{tab:ch-frontier-size2}) after the
+    forcing-backed NSV $\gamma\N$ compactification eliminated \emph{both}
+    $\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ and
+    $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$;
   \item \textbf{ten} structural layers are $100\%$ classified---$\mathrm{Fin}$
     ($2/2$), $\mathrm{Cnt}$ ($3/3$), $\mathrm{Met}$ ($8/8$, all in $\ZFC$),
     $\beta\N$ ($47/47$: $40$ $\ZFC$ and $7$ conditional),
@@ -71,17 +75,17 @@ cover:
     $\mathrm{LO}$ ($25/25$: $22$ $\ZFC$ and $3$ conditional),
     $\mathrm{Dy}$ ($26/26$: $14$ $\ZFC$ and $12$ conditional),
     $\mathrm{ED}$ ($7/7$: $6$ $\ZFC$ and $1$ conditional), and
-    $F$ ($13/13$: $12$ $\ZFC$ and $1$ conditional)---while $\mathrm{Sc}$ stands
-    at $38/43$ ($88.4\%$, with all $3$ non-Corson remaining rows excluded under
-    $2^{\aleph_1} > \cont$ by Jones's lemma), $\mathrm{C}_1$ at $66/79$
-    ($83.5\%$), $\mathrm{Seq}$ at $155/190$ ($81.6\%$), $\mathrm{Rad}$ at
-    $176/218$ ($80.7\%$), $\mathrm{FU}$ at $136/171$ ($79.5\%$),
-    $\mathrm{SeqC}$ at $273/353$ ($77.3\%$), $\mathrm{Eb}$ at $30/41$ ($73.2\%$,
+    $F$ ($13/13$: $12$ $\ZFC$ and $1$ conditional)---while $\mathrm{Sc}$ now
+    reaches $39/43$ ($90.7\%$, with both remaining non-Corson rows excluded
+    under $2^{\aleph_1} > \cont$ by Jones's lemma), $\mathrm{C}_1$ stands at
+    $66/79$ ($83.5\%$), $\mathrm{Rad}$ at $179/218$ ($82.1\%$), $\mathrm{Seq}$
+    at $155/190$ ($81.6\%$), $\mathrm{FU}$ at $136/171$ ($79.5\%$),
+    $\mathrm{SeqC}$ at $276/353$ ($78.2\%$), $\mathrm{Eb}$ at $30/41$ ($73.2\%$,
     with all $11$ remaining candidates in $\mathrm{Eb} \land \Tfive \land
     \neg\mathrm{hPar}$), $\mathrm{hSep}$ at $49/69$ ($71.0\%$, with every
     remaining unresolved row excluded under $\mathsf{MA}(\aleph_1)$ by
     Szentmikl\'ossy's theorem), and $\mathrm{Cor}$ at $57/83$ ($68.7\%$, with
-    all $6$ remaining $\mathrm{ccc}$ rows now excluded in Lean~4 under both
+    all $6$ remaining $\mathrm{ccc}$ rows excluded in Lean~4 under both
     $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$).
 \end{itemize}
 \end{summarybox}
@@ -90,20 +94,21 @@ cover:
 
 Unlike a numbered volume in the \emph{Topology by Example} series, this WIP
 monograph (Version~\MonographVersion) makes no claim of classification
-completeness. With over $70\%$ of the candidate cover formally resolved
-($423/598$, $70.7\%$), all $1{,}568$ size-$\le 2$ literal combinations closed,
-ten full structural layers complete, and the minimal size-$3$ frontier reduced
-from $36$ triples down to just $9$, the remaining $175$ unresolved candidates
-no longer reflect unharvested textbook examples: $114$ of the $175$ ($65.1\%$)
-are already refuted in Lean~4 by our conditional exclusion theorems, and all
-$61$ remaining rows lie in sectors governed by deep forcing axioms
-($\mathsf{PFA}$, $\mathsf{OCA}$, $\mathsf{PFA}(S)[S]$, non-$\mathrm{ccc}$
-$\mathsf{MA}(\aleph_1)$ / $V = L$ Gruenhage--Koszmider) or genuinely open
-problems (Dow--Juh\'asz large hereditarily separable sequentially compact
-spaces, $\Tfive$ non-countably-tight Efimov compacta, and connected
-$\mathrm{C}_1/\mathrm{FU} \land \Tfive \land \neg\mathrm{hPar}$ compacta).
+completeness. With $71.2\%$ of the candidate cover formally resolved
+($426/598$), all $1{,}568$ size-$\le 2$ literal combinations closed, ten full
+structural layers complete, scattered compacta past $90\%$ ($39/43$), and the
+minimal size-$3$ frontier reduced from $36$ triples down to just $7$, the
+remaining $172$ unresolved candidates no longer reflect unharvested textbook
+examples: $111$ of the $172$ ($64.5\%$) are already refuted in Lean~4 by our
+conditional exclusion theorems, and all $61$ remaining non-Lean-refuted rows
+lie in sectors governed by deep proper/random forcing axioms (Dow--Fremlin
+random-real forcing, $\mathsf{PFA}$, $\mathsf{PFA}(S)[S]$, Gruenhage--Koszmider
+$\mathsf{MA}(\aleph_1)$/$V=L$) or genuinely open problems (Dow--Juh\'asz large
+hereditarily separable sequentially compact spaces, $\Tfive$ non-countably-tight
+Efimov compacta, and connected $\mathrm{C}_1/\mathrm{FU} \land \Tfive \land
+\neg\mathrm{hPar}$ compacta).
 
-\section*{Formal Verification and Set-Theoretic Discipline}
+\section*{Formal Verification, Forcing Models, and Set-Theoretic Discipline}
 
 Every theorem stated as verified, every property evaluation on base spaces,
 every operator transfer law, every set-theoretic axiom implication, and the
@@ -112,18 +117,25 @@ pinned snapshot of Mathlib. In the compact Hausdorff world, set-theoretic
 assumptions are not an afterthought: Souslin continua, compact $S$- and
 $L$-spaces, Kunen's $\mathrm{ccc}$ Corson compactum, Ostaszewski's
 compactification, Fedorchuk's hereditarily separable compacta without
-convergent sequences, and splitting-number dichotomies on Cantor and Tychonoff
-cubes lie at the heart of the
-subject~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,
-pearl-2007-open-problems-ii}. Accordingly, we draw a strict boundary
-throughout: $\ZFC$ theorems and $\ZFC$ witnesses are separated from conditional
-constructions and conditional exclusion theorems (which carry explicit axiom
-hypotheses such as $\ST$, $\mathfrak{b}=\aleph_1$, $\mathfrak{s}=\aleph_1$,
-$2^{\aleph_1}=\cont$, $2^{\aleph_1}>\cont$, $\mathfrak{t}=\cont$,
-$\mathfrak{p}=\cont$, $\CH$, $\neg\CH$, $\mathsf{MA}(\sigma\text{-centred})$,
-$\mathsf{MA}(\aleph_1)$, or $\Diam$ in both prose
-and Lean signatures), and external forcing-based independence remarks are
-clearly marked as outside the Lean-verified core.
+convergent sequences, splitting-number dichotomies on Cantor and Tychonoff
+cubes, and Nyikos--Soukup--Veli\v{c}kovi\'c $\Tfive$ $\gamma\N$ compacta lie at
+the heart of the subject~\cite{handbook-set-theoretic-topology,
+todorcevic-1989-partition,nyikos-soukup-velickovic-1995,
+pearl-2007-open-problems-ii}. Accordingly, we maintain a strict separation
+between $\ZFC$ theorems/witnesses and conditional constructions/exclusions
+(which carry explicit axiom hypotheses such as $\ST$, $\mathfrak{b}=\aleph_1$,
+$\mathfrak{s}=\aleph_1$, $2^{\aleph_1}=\cont$, $2^{\aleph_1}>\cont$,
+$\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\CH$, $\neg\CH$,
+$\mathsf{MA}(\sigma\text{-centred})$, $\mathsf{MA}(\aleph_1)$, $\mathsf{NSV}$,
+$\mathsf{OCA}$, or $\Diam$ in both prose and Lean signatures). Moreover,
+starting in Version~0.7.0, the relative and joint consistency of nearly all of
+these axiom regimes---$11$ of the $14$ entries in
+\texttt{content/consistency.yaml}, including $\mathsf{MA}(\aleph_1) +
+\mathsf{NSV}$, $\ST + \mathfrak{s}=\aleph_1 + 2^{\aleph_1}>\cont$, and full
+syntactic $\ZFC$ independence of all sixteen original axioms---is now
+\emph{itself machine-checked inside Lean~4} via our countable transitive model
+($M[G]$) forcing library (\texttt{TopologyByExample/Forcing/}, documented in
+the companion WIP monograph \emph{Set Theory by Example}, Version~0.2.0).
 
 \section*{How to Read This Monograph}
 
