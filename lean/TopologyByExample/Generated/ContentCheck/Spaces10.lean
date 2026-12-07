@@ -26,6 +26,8 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
@@ -142,6 +144,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -653,6 +656,82 @@ example : Nonempty TopologyByExample.DispersionTailRudinDowker :=
 -- Condition nontrivial of dispersion-tail-rudin-dowker
 example : Nontrivial TopologyByExample.DispersionTailRudinDowker :=
     inferInstance
+-- efimov-non-tight-ord-ad-prod-conn
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) := inferInstance
+-- efimov-non-tight-ord-ad-prod-conn: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.compactSpace
+-- efimov-non-tight-ord-ad-prod-conn: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_completelyNormalSpace
+-- efimov-non-tight-ord-ad-prod-conn: connected = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PreconnectedSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_preconnectedSpace
+-- efimov-non-tight-ord-ad-prod-conn: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_containsBetaNat
+-- efimov-non-tight-ord-ad-prod-conn: countable-chain-condition = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_ccc
+-- efimov-non-tight-ord-ad-prod-conn: countable-tightness = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_countablyTightSpace
+-- efimov-non-tight-ord-ad-prod-conn: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_hasNontrivialConvergentSequence
+-- efimov-non-tight-ord-ad-prod-conn: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.t2Space
+-- efimov-non-tight-ord-ad-prod-conn: weight-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_weightAtMostContinuum
+-- efimov-non-tight-ord-ad-prod-conn: zero-dimensional = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.not_zeroDimensionalSpace
+-- Condition nonempty of efimov-non-tight-ord-ad-prod-conn
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.nonempty
+-- Condition nontrivial of efimov-non-tight-ord-ad-prod-conn
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdADProdConn.nontrivial
+-- efimov-non-tight-ord-cone
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) := inferInstance
+-- efimov-non-tight-ord-cone: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.EfimovNonTightOrdCone.not_cardinalityAtMostContinuum
+-- efimov-non-tight-ord-cone: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdCone.compactSpace
+-- efimov-non-tight-ord-cone: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdCone.not_completelyNormalSpace
+-- efimov-non-tight-ord-cone: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdCone.preconnectedSpace
+-- efimov-non-tight-ord-cone: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdCone.not_containsBetaNat
+-- efimov-non-tight-ord-cone: countable-chain-condition = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.EfimovNonTightOrdCone.not_ccc
+-- efimov-non-tight-ord-cone: countable-tightness = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdCone.not_countablyTightSpace
+-- efimov-non-tight-ord-cone: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightOrdCone.not_hasNontrivialConvergentSequence
+-- efimov-non-tight-ord-cone: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdCone.t2Space
+-- efimov-non-tight-ord-cone: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdCone.weightAtMostContinuum
+-- Condition nonempty of efimov-non-tight-ord-cone
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdCone.nonempty
+-- Condition nontrivial of efimov-non-tight-ord-cone
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.EfimovNonTightOrdCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightOrdCone.nontrivial
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
 -- empty-space: has-dispersion-point = false
@@ -664,6 +743,41 @@ example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
 -- empty-space: subsingleton = true
 example : Subsingleton Empty :=
     inferInstance
+-- fedorchuk-77-zd
+noncomputable example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance
+-- fedorchuk-77-zd: cardinality-at-most-c = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) ≤ Cardinal.continuum :=
+    TopologyByExample.Fedorchuk77Zd.cardinalityAtMostContinuum required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: compact = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : CompactSpace (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77Zd.compactSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: contains-beta-nat = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)) :=
+    TopologyByExample.Fedorchuk77Zd.not_containsBetaNat required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: countable-chain-condition = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(∀ S : Set (Set (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Fedorchuk77Zd.not_ccc required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: countable-tightness = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)) :=
+    TopologyByExample.Fedorchuk77Zd.not_countablyTightSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: has-nontrivial-convergent-sequence = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)) :=
+    TopologyByExample.Fedorchuk77Zd.not_hasNontrivialConvergentSequence required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: t2 = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : T2Space (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77Zd.t2Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: weight-at-most-c = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77Zd.weightAtMostContinuum required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-zd: zero-dimensional = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77Zd.zeroDimensionalSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- Condition nonempty of fedorchuk-77-zd
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nonempty (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77Zd.nonempty required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- Condition nontrivial of fedorchuk-77-zd
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nontrivial (TopologyByExample.Fedorchuk77Zd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77Zd.nontrivial required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
 -- fedorchuk-cone-beta-nat
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConeBetaNat.Space required_pos_diamond) := inferInstance
 -- fedorchuk-cone-beta-nat: compact = true

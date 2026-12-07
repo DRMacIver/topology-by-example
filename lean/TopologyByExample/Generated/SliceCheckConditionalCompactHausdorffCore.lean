@@ -534,76 +534,106 @@ theorem propLogic122 (P1 P2 P3 : Prop) : ((((P1) → (P3)) ∧ ((P1) → (P2))))
 theorem propLogic123 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (P1) → (¬(P4)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic124 (P1 P2 P3 P4 P5 : Prop) : ((P2) → (P5) → (P4) → (P3) → (P1)) → (P2) → (P5) → (P4) → (P3) → (P1) := by
+theorem propLogic124 (P1 P2 P3 P4 : Prop) : ((P2) → (P1) → (P4) → (P3)) → (P2) → (P1) → (P4) → (P3) := by
   classical
   tauto
-theorem propLogic125 (P1 P2 P3 P4 P5 : Prop) : ((P1) → (P5) → (P4) → (P3) → (P2)) → (P1) → (P5) → (P4) → (¬(P2)) → (¬(P3)) := by
+theorem propLogic125 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4) ∨ (P5)))) → (P1) → (P2) → (P4) → (P3) := by
   classical
   tauto
-theorem propLogic126 (P1 P2 P3 : Prop) : ((P3) → (P1) → (P2)) → (P3) → (P1) → (P2) := by
+theorem propLogic126 (P1 P2 P3 P4 : Prop) : ((P1) → (P3) → (P2) → (P4)) → (P1) → (P3) → (¬(P4)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic127 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P3)) → (¬(P1)) := by
+theorem propLogic127 (P1 P2 P3 P4 P5 : Prop) : ((((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P4) → (P5) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic128 (P1 P2 P3 P4 : Prop) : ((P1) → (P3) → (P2) → (P4)) → (P1) → (P3) → (¬(P4)) → (¬(P2)) := by
+theorem propLogic128 (P1 P2 P3 P4 P5 : Prop) : ((P2) → (P5) → (P4) → (P3) → (P1)) → (P2) → (P5) → (P3) → (¬(P1)) → (¬(P4)) := by
   classical
   tauto
-theorem propLogic129 (P1 P2 P3 : Prop) : ((P3) → (P1) → (¬(P2))) → (P3) → (P1) → (¬(P2)) := by
+theorem propLogic129 (P1 P2 P3 P4 P5 : Prop) : ((P2) → (P5) → (P4) → (P3) → (P1)) → (P2) → (P5) → (P4) → (P3) → (P1) := by
   classical
   tauto
-theorem propLogic130 (P1 P2 : Prop) : ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
+theorem propLogic130 (P1 P2 P3 P4 P5 : Prop) : ((P1) → (P5) → (P4) → (P3) → (P2)) → (P1) → (P5) → (P4) → (¬(P2)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic131 (P1 P2 P3 P4 : Prop) : ((P1) → (P4) → (P2) → (P3)) → (P4) → (P2) → (¬(P3)) → (¬(P1)) := by
+theorem propLogic131 (P1 P2 P3 : Prop) : ((P3) → (P1) → (P2)) → (P3) → (P1) → (P2) := by
   classical
   tauto
-theorem propLogic132 (P1 P2 P3 P4 P5 : Prop) : ((P2) → (P5) → (P4) → (P3) → (P1)) → (P2) → (P5) → (P3) → (¬(P1)) → (¬(P4)) := by
+theorem propLogic132 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P3) → (P2) → (P1)) ∧ ((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P3)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic133 (P1 P2 P3 : Prop) : ((P1) → (P3) → (¬(P2))) → (P1) → (P3) → (¬(P2)) := by
+theorem propLogic133 (P1 P2 P3 : Prop) : ((P1) → (¬(P2)) → (P3)) → (¬(P2)) → (¬(P3)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic134 (P1 P2 P3 P4 P5 : Prop) : ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (P3) → (P1) → (P5) → (¬(P4)) → (P2) := by
+theorem propLogic134 (P1 P2 P3 : Prop) : ((P3) → (P1) → (¬(P2))) → (P3) → (P1) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic135 (P1 P2 P3 P4 : Prop) : ((P2) → (P1) → (P4) → (P3)) → (P2) → (P1) → (P4) → (P3) := by
+theorem propLogic135 (P1 P2 : Prop) : ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic136 (P1 P2 P3 : Prop) : ((P1) → (¬(P2)) → (P3)) → (¬(P2)) → (¬(P3)) → (¬(P1)) := by
+theorem propLogic136 (P1 P2 P3 P4 : Prop) : ((P1) → (P4) → (P2) → (P3)) → (P4) → (P2) → (¬(P3)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic137 (P1 P2 P3 P4 P5 P6 P7 : Prop) : ((((P1) → (P6) → (P4) → (P5) → (P3)) ∧ ((P2) → (P7) → (P4) → (P5) → (P3)))) → (P1) → (P6) → (P4) → (P5) → (P3) := by
+theorem propLogic137 (P1 P2 P3 : Prop) : ((P1) → (P3) → (¬(P2))) → (P1) → (P3) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic138 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : ((((P2) → (P9) → (P3) → (P5) ∨ (P6)) ∧ ((P1) → (P8) → (P3) → (P4) ∨ (P7)))) → (P1) → (P8) → (¬(P4)) → (¬(P7)) → (¬(P3)) := by
+theorem propLogic138 (P1 P2 P3 P4 P5 : Prop) : ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (P3) → (P1) → (P5) → (¬(P4)) → (P2) := by
   classical
   tauto
-theorem propLogic139 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P3)) ∧ ((P2) → (P1) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5) ∨ (P4)))) → (P2) → (P1) → (P5) → (P3) := by
+theorem propLogic139 (P1 P2 P3 P4 P5 P6 P7 : Prop) : ((((P1) → (P6) → (P4) → (P5) → (P3)) ∧ ((P2) → (P7) → (P4) → (P5) → (P3)))) → (P1) → (P6) → (P4) → (P5) → (P3) := by
   classical
   tauto
-theorem propLogic140 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P5) → (P1)) ∧ ((P4) → (P3) → (P1)))) → (P2) → (P5) → (P1) := by
+theorem propLogic140 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : ((((P2) → (P9) → (P3) → (P5) ∨ (P6)) ∧ ((P1) → (P8) → (P3) → (P4) ∨ (P7)))) → (P1) → (P8) → (¬(P4)) → (¬(P7)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic141 (P1 P2 P3 P4 P5 P6 P7 : Prop) : ((((P2) → (P7) → (P5) → (P4) → (P3)) ∧ ((P1) → (P6) → (P5) → (P4) → (P3)))) → (P1) → (P6) → (P5) → (P4) → (P3) := by
+theorem propLogic141 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P1) → (P5) → (P3)) ∧ ((P2) → (P1) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5) ∨ (P4)))) → (P2) → (P1) → (P5) → (P3) := by
   classical
   tauto
-theorem propLogic142 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : ((((P8) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P9) → (P5) → (P1) → (P6) ∨ (P3)))) → (¬(P7)) → (P8) → (P4) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic142 (P1 P2 : Prop) : ((P2) → (P2) → (P1)) → (P2) → (P2) → (P1) := by
   classical
   tauto
-theorem propLogic143 (P1 P2 P3 P4 P5 : Prop) : ((((P3) → (P4) → (P1)) ∧ ((P5) → (P2) → (P1)))) → (P3) → (P4) → (P1) := by
+theorem propLogic143 (P1 P2 : Prop) : (((P1) ↔ (P2) ∧ (P2))) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic144 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (P2) → (¬(P5)) → (¬(P3)) := by
+theorem propLogic144 (P1 P2 : Prop) : ((((P1) → (P2)) ∧ ((P1) → (P2)))) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic145 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : ((((P1) → (P8) → (P3) → (P4) ∨ (P7)) ∧ ((P2) → (P9) → (P3) → (P5) ∨ (P6)))) → (P1) → (P8) → (¬(P4)) → (¬(P7)) → (¬(P3)) := by
+theorem propLogic145 (P1 P2 : Prop) : ((((P2) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P2) ∨ (P2)))) → (¬(P2)) → (¬(P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic146 (P1 P2 P3 P4 P5 : Prop) : ((P1) → (P5) → (P4) → (P3) → (P2)) → (P5) → (P4) → (P3) → (¬(P2)) → (¬(P1)) := by
+theorem propLogic146 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P5) → (P2) → (P3) ∨ (P4)) ∧ ((P1) → (P5) → (P2) → (P3) ∨ (P4)))) → (P1) → (P5) → (¬(P3)) → (¬(P4)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic147 (P1 P2 P3 : Prop) : ((((P3) → (P1) ∨ (P2)))) → (¬(P1)) → (P3) → (P2) := by
+theorem propLogic147 (P1 P2 P3 : Prop) : ((((P1) → (P2) → (P3)) ∧ ((P1) → (P2) → (P3)))) → (P1) → (¬(P3)) → (¬(P2)) := by
+  classical
+  tauto
+theorem propLogic148 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P5) → (P1)) ∧ ((P4) → (P3) → (P1)))) → (P2) → (P5) → (P1) := by
+  classical
+  tauto
+theorem propLogic149 (P1 P2 P3 P4 P5 P6 P7 : Prop) : ((((P2) → (P7) → (P5) → (P4) → (P3)) ∧ ((P1) → (P6) → (P5) → (P4) → (P3)))) → (P1) → (P6) → (P5) → (P4) → (P3) := by
+  classical
+  tauto
+theorem propLogic150 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : ((((P8) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P9) → (P5) → (P1) → (P6) ∨ (P3)))) → (¬(P7)) → (P8) → (P4) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+theorem propLogic151 (P1 P2 P3 P4 P5 : Prop) : ((((P3) → (P4) → (P1)) ∧ ((P5) → (P2) → (P1)))) → (P3) → (P4) → (P1) := by
+  classical
+  tauto
+theorem propLogic152 (P1 P2 P3 P4 P5 : Prop) : ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (P2) → (¬(P5)) → (¬(P3)) := by
+  classical
+  tauto
+theorem propLogic153 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : ((((P1) → (P8) → (P3) → (P4) ∨ (P7)) ∧ ((P2) → (P9) → (P3) → (P5) ∨ (P6)))) → (P1) → (P8) → (¬(P4)) → (¬(P7)) → (¬(P3)) := by
+  classical
+  tauto
+theorem propLogic154 (P1 P2 P3 P4 P5 : Prop) : ((P1) → (P5) → (P4) → (P3) → (P2)) → (P5) → (P4) → (P3) → (¬(P2)) → (¬(P1)) := by
+  classical
+  tauto
+theorem propLogic155 (P1 P2 P3 P4 P5 : Prop) : ((((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (P5) → (P4) → (¬(P3)) → (¬(P1)) := by
+  classical
+  tauto
+theorem propLogic156 (P1 P2 P3 : Prop) : ((((P3) → (P1) ∨ (P2)))) → (¬(P1)) → (P3) → (P2) := by
+  classical
+  tauto
+theorem propLogic157 (P1 P2 P3 P4 P5 : Prop) : ((((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4) ∨ (P5)))) → (P1) → (P2) → (¬(P4)) → (¬(P5)) → (¬(P3)) := by
   classical
   tauto
 

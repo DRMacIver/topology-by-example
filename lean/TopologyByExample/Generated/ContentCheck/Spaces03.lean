@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -23,6 +25,9 @@ public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ChCorson
+public import TopologyByExample.Spaces.CompactHausdorffBatch8ChSequentialS
+public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.ComplementClosureIntervals
@@ -315,6 +320,50 @@ example : Nonempty TopologyByExample.BetaNatIdentifiedPair.Space :=
 -- Condition nontrivial of beta-nat-identified-pair
 example : Nontrivial TopologyByExample.BetaNatIdentifiedPair.Space :=
     TopologyByExample.BetaNatIdentifiedPair.nontrivial
+-- ch-sequential-scattered-s
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) := inferInstance
+-- ch-sequential-scattered-s: cardinality-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.ChSequentialScatteredS.cardinalityAtMostContinuum required_pos_ch
+-- ch-sequential-scattered-s: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.compactSpace required_pos_ch
+-- ch-sequential-scattered-s: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch)) :=
+    TopologyByExample.ChSequentialScatteredS.not_completelyNormalSpace required_pos_ch
+-- ch-sequential-scattered-s: frechet-urysohn = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(FrechetUrysohnSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch)) :=
+    TopologyByExample.ChSequentialScatteredS.not_frechetUrysohnSpace required_pos_ch
+-- ch-sequential-scattered-s: hereditarily-separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.hereditarilySeparableSpace required_pos_ch
+-- ch-sequential-scattered-s: radial = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.RadialSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch)) :=
+    TopologyByExample.ChSequentialScatteredS.not_radialSpace required_pos_ch
+-- ch-sequential-scattered-s: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.scatteredSpace required_pos_ch
+-- ch-sequential-scattered-s: separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.separableSpace required_pos_ch
+-- ch-sequential-scattered-s: sequential = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SequentialSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.sequentialSpace required_pos_ch
+-- ch-sequential-scattered-s: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.t2Space required_pos_ch
+-- ch-sequential-scattered-s: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.weightAtMostContinuum required_pos_ch
+-- ch-sequential-scattered-s: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.zeroDimensionalSpace required_pos_ch
+-- Condition nonempty of ch-sequential-scattered-s
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.nonempty required_pos_ch
+-- Condition nontrivial of ch-sequential-scattered-s
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
+    TopologyByExample.ChSequentialScatteredS.nontrivial required_pos_ch
 -- circle-doubled-sequence
 noncomputable example : TopologicalSpace TopologyByExample.CircleDoubledSequence := inferInstance
 -- circle-doubled-sequence: arc-connected = true
@@ -523,6 +572,47 @@ example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
 -- double-pointed-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+-- fedorchuk-parovicenko-zd
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) := inferInstance
+-- fedorchuk-parovicenko-zd: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.FedorchukParovicenkoZd.not_cardinalityAtMostContinuum
+-- fedorchuk-parovicenko-zd: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.compactSpace
+-- fedorchuk-parovicenko-zd: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoZd.not_completelyNormalSpace
+-- fedorchuk-parovicenko-zd: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoZd.not_containsBetaNat
+-- fedorchuk-parovicenko-zd: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.countablyTightSpace
+-- fedorchuk-parovicenko-zd: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoZd.not_hasNontrivialConvergentSequence
+-- fedorchuk-parovicenko-zd: hereditarily-separable = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoZd.not_hereditarilySeparableSpace
+-- fedorchuk-parovicenko-zd: separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.separableSpace
+-- fedorchuk-parovicenko-zd: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.t2Space
+-- fedorchuk-parovicenko-zd: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.weightAtMostContinuum
+-- fedorchuk-parovicenko-zd: zero-dimensional = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.zeroDimensionalSpace
+-- Condition nonempty of fedorchuk-parovicenko-zd
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.nonempty
+-- Condition nontrivial of fedorchuk-parovicenko-zd
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoZd.nontrivial
 -- filippov-disk
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.FilippovDisk required_pos_ch) := inferInstance
 -- filippov-disk: compact = true
@@ -987,6 +1077,53 @@ example : Nonempty TopologyByExample.LexicographicHilbertCube :=
 -- Condition nontrivial of lexicographic-hilbert-cube
 example : Nontrivial TopologyByExample.LexicographicHilbertCube :=
     inferInstance
+-- mrowka-qset-compact
+noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
+-- mrowka-qset-compact: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.MrowkaQSetCompact.cardinalityAtMostContinuum
+-- mrowka-qset-compact: compact = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompactSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instCompactSpace
+-- mrowka-qset-compact: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompletelyNormalSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instCompletelyNormalSpace
+-- mrowka-qset-compact: first-countable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(FirstCountableTopology (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.MrowkaQSetCompact.not_firstCountableTopology
+-- mrowka-qset-compact: frechet-urysohn = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : FrechetUrysohnSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instFrechetUrysohnSpace
+-- mrowka-qset-compact: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.MrowkaQSetCompact.not_hereditarilyParacompactSpace
+-- mrowka-qset-compact: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.MrowkaQSetCompact.not_hereditarilySeparableSpace
+-- mrowka-qset-compact: perfectly-normal = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(PerfectlyNormalSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.MrowkaQSetCompact.not_perfectlyNormalSpace
+-- mrowka-qset-compact: scattered = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologyByExample.ScatteredSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instScatteredSpace
+-- mrowka-qset-compact: separable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace.SeparableSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instSeparableSpace
+-- mrowka-qset-compact: t2 = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : T2Space (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instT2Space
+-- mrowka-qset-compact: weight-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instWeightAtMostContinuum
+-- mrowka-qset-compact: zero-dimensional = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ZeroDimensionalSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.instZeroDimensionalSpace
+-- Condition nonempty of mrowka-qset-compact
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nonempty (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.nonempty
+-- Condition nontrivial of mrowka-qset-compact
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.MrowkaQSetCompact.nontrivial
 -- omega-one-tail-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCircle := inferInstance
 -- omega-one-tail-circle: arc-connected = true

@@ -67,3 +67,41 @@
   - source: kunen-1980-independence-proofs
     locator: Chapter II, §2 and Chapter VIII, §6
   note: Martin's axiom together with the negation of CH implies $\mathsf{MA}(\sigma\text{-centred})$ and $\neg\mathrm{CH}$ simultaneously.
+- axioms:
+  - binary-souslin-tree
+  - splitting-number-aleph-one
+  - continuum-power-aleph-one
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter VII, §5–§6 and Exercise H10
+  - source: blass-2003-combinatorial-cardinal
+    locator: §11
+  note: Adding $\aleph_2$ Cohen reals to $L$ preserves a ground-model binary Souslin tree while yielding $\mathfrak s=\aleph_1$ and $2^{\aleph_1}=\mathfrak c=\aleph_2$.
+- axioms:
+  - binary-souslin-tree
+  - splitting-number-aleph-one
+  - ~ch
+  - ~continuum-power-aleph-one
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter V, Lemma 7.12 and Chapter VII, §5–§6
+  note: Forcing over $L$ first with $\mathrm{Add}(\omega_1,\aleph_3)$ (countably closed, preserving CH and a ground-model Souslin tree while setting $2^{\aleph_1}=\aleph_3$) and then adding $\aleph_2$ Cohen reals preserves the Souslin tree and yields $\mathfrak s=\aleph_1<\mathfrak c=\aleph_2<2^{\aleph_1}$.
+- axioms:
+  - binary-souslin-tree
+  - ~splitting-number-aleph-one
+  - ~ch
+  - ~continuum-power-aleph-one
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter V, Lemma 7.12 and Chapter VII, Exercise H10
+  - source: blass-2003-combinatorial-cardinal
+    locator: §11
+  note: Forcing over $L$ first with $\mathrm{Add}(\omega_1,\aleph_3)$ and then with a length-$\omega_2$ finite-support iteration of $\sigma$-centred Mathias–Prikry or Hechler forcings preserves a ground-model Souslin tree while yielding $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ and $2^{\aleph_1}=\aleph_3>\mathfrak c$.
+- axioms:
+  - binary-souslin-tree
+  - martins-axiom-sigma-centred
+  - ~ch
+  references:
+  - source: kunen-1980-independence-proofs
+    locator: Chapter VII, Exercise H10 and Chapter VIII, §6
+  note: A length-$\omega_2$ finite-support iteration of $\sigma$-centred forcings over $L$ preserves a ground-model binary Souslin tree while forcing $\mathsf{MA}(\sigma\text{-centred})$ and $\mathfrak c=\aleph_2>\aleph_1$.

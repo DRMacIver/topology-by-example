@@ -54,13 +54,13 @@ theorem upper_bound : TopologyByExample.Slices.CompactHausdorff.Witnesses.realis
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 178 598 :=
+theorem bounds : TopologyByExample.Slices.CompactHausdorff.Witnesses.realisedRows.ncard ∈ Set.Icc 179 598 :=
   ⟨TopologyByExample.Slices.CompactHausdorff.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 28 → Bool) : TopologyByExample.Slices.Sparse.Outcome 178 598 :=
+def classify (r : Fin 28 → Bool) : TopologyByExample.Slices.Sparse.Outcome 179 598 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.CompactHausdorff.Witnesses.witnessRows TopologyByExample.Slices.CompactHausdorff.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

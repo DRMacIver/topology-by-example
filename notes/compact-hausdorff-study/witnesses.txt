@@ -25,6 +25,7 @@ first-countable-corson-non-eberlein
 fort-two-to-c
 fort-uncountable
 franklin-compact
+helly-mod-double-arrow
 helly-space
 lexicographic-cube-kappa
 lexicographic-interval-cantor

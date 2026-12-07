@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.OtherProperties",
-  "input_sha256": "9b5e859d877c1bbef303303438020a1b06842b0f6674514f2f5a758ebdce115e",
+  "input_sha256": "831a85ca774d98976a56629fe612dcad2a854ae2a0b29dba580ba0a36f4926d9",
   "properties": [
     "t0",
     "t1",
