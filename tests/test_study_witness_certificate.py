@@ -198,6 +198,26 @@ def test_rule_without_binders_leaves_schema_propositions_to_unification():
     )
 
 
+def test_premises_before_rule_leaves_binder_schema_propositions_to_unification():
+    source = """theorem fact2 : ¬(T0Space (A)) := by
+  have h5 : Nonempty (A) := inferInstance
+  have h6 : (IndiscreteTopology (A)) → (T0Space (A)) → (Subsingleton (A)) := by
+    clear * - h5
+    let X : Type _ := A
+    let : Nonempty (A) := h5
+    intro h1 h2
+    let : IndiscreteTopology (A) := h1
+    let : T0Space (A) := h2
+    exact («conditional_rule.r» (X := X) : Subsingleton (A))
+  have h2 : ¬(T0Space (A)) := propLogic0 (IndiscreteTopology (A)) (Subsingleton (A)) (T0Space (A)) fact0 fact1 h6
+  exact h2"""
+    assert module._term_mode(source) == (
+        "theorem fact2 : ¬(T0Space (A)) :=\n"
+        "  have _h5 : Nonempty (A) := inferInstance\n"
+        "  propLogic0 _ _ _ fact0 fact1 (fun _ _ ↦ «conditional_rule.r» (X := (A)))"
+    )
+
+
 @pytest.mark.parametrize("source", [
     # An unrecognised tactic keeps the tactic proof.
     "theorem fact4 : T2Space (A) := by\n  first\n  | infer_instance\n  |\n    exact fact3",

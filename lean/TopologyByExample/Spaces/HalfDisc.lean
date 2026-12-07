@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Topology.Baire.CompleteMetrizable
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

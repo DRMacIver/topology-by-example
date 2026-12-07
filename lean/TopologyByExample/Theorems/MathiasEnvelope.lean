@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.MathiasSigma
 public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+import Mathlib.MeasureTheory.MeasurableSpace.Basic
 
 /-!
 # Ramsey envelopes and countable trees

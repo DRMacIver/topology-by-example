@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.NowhereSeparable
+import TopologyByExample.Theorems.NowhereSeparable
 public import TopologyByExample.Theorems.OrderedPaths
 public import TopologyByExample.Theorems.OrderedPerfectNormal
-public import Mathlib.Order.CompleteLatticeIntervals
+import Mathlib.Order.CompleteLatticeIntervals
 
 /-!
 # A nowhere-separable interval of a standard Suslin line

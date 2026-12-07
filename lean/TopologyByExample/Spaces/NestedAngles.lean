@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 

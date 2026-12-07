@@ -4,8 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
+import Mathlib.Topology.Order
+import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.Sierpinski
+import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Attaching an open point above a specified point

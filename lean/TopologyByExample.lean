@@ -39,6 +39,7 @@ public import TopologyByExample.Forcing.Syntax
 public import TopologyByExample.Forcing.Theorem
 public import TopologyByExample.Generated.ContentCheck
 public import TopologyByExample.Generated.SliceCheck
+public import TopologyByExample.Generated.SliceCheckSparse
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint

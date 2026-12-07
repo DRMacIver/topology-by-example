@@ -9,8 +9,8 @@ public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-public import TopologyByExample.Theorems.DenseSubspaces
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+import TopologyByExample.Theorems.DenseSubspaces
+import TopologyByExample.Theorems.NormalCountablyMetacompact
 
 /-!
 # Rudin's Dowker and related spaces (part 4)

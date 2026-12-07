@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Bases
+import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sequences
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.Compactness.LocallyCompact
+import Mathlib.Topology.Compactness.SigmaCompact
+import Mathlib.Topology.Constructions.SumProd
+import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Topology.Sequences
 
 /-!
 # Compactness properties: disjoint sums, products and a few implications

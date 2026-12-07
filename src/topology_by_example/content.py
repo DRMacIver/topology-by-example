@@ -2245,29 +2245,53 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
         def consider(j: int) -> None:
             """Clause ``j`` has one literal without a value and is not blocked: record its step."""
             tid, status, lits = clauses[j]
+            target_s = ""
+            target_p = ""
+            target_v = False
+            max_dp = 0
+            n_sec = 0
             for s, p, v in lits:
-                if (s, p) not in known:
-                    break
-            k = (s, p)
+                lk = (s, p)
+                if lk not in known:
+                    target_s, target_p, target_v = s, p, v
+                else:
+                    d_lk = depth[lk]
+                    if d_lk > max_dp:
+                        max_dp = d_lk
+                    if p in secondary:
+                        n_sec += 1
+            k = (target_s, target_p)
             t = target.get(k)
-            if t is None or t.value != v:
+            if t is None or t.value != target_v:
                 return
             if k not in first or j < first[k]:
                 first[k] = j
-            raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
-            dp = 1 + max((depth[(a, b)] for a, b, _ in raw_premises), default=0)
+            dp = 1 + max_dp
             old = best.get(k)
-            if old is not None and dp > old[0][0]:
-                return  # a shallower step is known: this key is greater
+            is_def = tid in deferred
+            n_prem = len(lits) - 1
+            if old is not None:
+                old_key = old[0]
+                if dp > old_key[0]:
+                    return  # a shallower step is known: this key is greater
+                if dp == old_key[0]:
+                    if is_def > old_key[1]:
+                        return
+                    if is_def == old_key[1]:
+                        if n_sec > old_key[2]:
+                            return
+                        if n_sec == old_key[2] and n_prem > old_key[3]:
+                            return
+            raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v))
             premises = (
                 tuple((subj_of[a], b, w) for a, b, w in raw_premises)
                 if subj_of is not None else raw_premises
             )
-            key = (dp, tid in deferred, sum(b in secondary for _, b, _ in raw_premises), len(raw_premises),
+            key = (dp, is_def, n_sec, n_prem,
                    tuple(sorted(pos_get(b, n_pos) for _, b, _ in raw_premises)), tid, premises)
             if old is None or key < old[0] or (key == old[0] and j < old[1]):
                 st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
-                best[k] = (key, j, Derivation(v, st, tid, premises))
+                best[k] = (key, j, Derivation(target_v, st, tid, premises))
 
         for j, u in enumerate(unknown):
             if u == 1 and not blocked[j]:
@@ -2306,6 +2330,7 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                     *,
                     clause_lens: Sequence[int] | None = None,
                     subj_of: Mapping[str, str] | None = None,
+                    packed_lits: Sequence[tuple[tuple[tuple[str, str], bool], ...]] | None = None,
                     ) -> tuple[dict, list[str]]:
     """Plain unit propagation in clause order: the derived values and the violated clauses.
 
@@ -2321,9 +2346,11 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
     problems: list[str] = []
     unknown = list(clause_lens) if clause_lens is not None else [len(cl[2]) for cl in clauses]
     satisfied = [False] * len(clauses)
+    occurs_get = occurs.get
     for k, d in known.items():
-        for j, v in occurs.get(k, ()):
-            if d.value == v:
+        dv = d.value
+        for j, v in occurs_get(k, ()):
+            if dv == v:
                 satisfied[j] = True
             else:
                 unknown[j] -= 1
@@ -2331,18 +2358,72 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
     pending = [j for j, u in enumerate(unknown) if u <= 1 and not satisfied[j]]
     queued = set(pending)
     later: set[int] = set()
+    known_get = known.get
+    heappop = heapq.heappop
+    heappush = heapq.heappush
     while pending:
         while pending:
-            j = heapq.heappop(pending)
+            j = heappop(pending)
+            if satisfied[j]:
+                continue
+            if packed_lits is not None:
+                open_k = None
+                open_v = False
+                n_open = 0
+                for lk, lv in packed_lits[j]:
+                    d = known_get(lk)
+                    if d is None:
+                        n_open += 1
+                        open_k = lk
+                        open_v = lv
+                    elif d.value == lv:
+                        satisfied[j] = True
+                        break
+                else:
+                    if n_open == 0:
+                        tid, _, lits = clauses[j]
+                        premises = (
+                            tuple((subj_of[s], p, not v) for s, p, v in lits)
+                            if subj_of is not None else tuple((s, p, not v) for s, p, v in lits)
+                        )
+                        msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
+                        if msg not in problems:
+                            problems.append(msg)
+                    elif n_open == 1:
+                        satisfied[j] = True
+                        tid, status, lits = clauses[j]
+                        s, p = open_k
+                        raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, open_v))
+                        premises = (
+                            tuple((subj_of[a], b, w) for a, b, w in raw_premises)
+                            if subj_of is not None else raw_premises
+                        )
+                        st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
+                        known[open_k] = Derivation(open_v, st, tid, premises)
+                        for q, w in occurs[open_k]:
+                            if satisfied[q]:
+                                continue
+                            if w == open_v:
+                                satisfied[q] = True
+                                continue
+                            unknown[q] -= 1
+                            if unknown[q] <= 1:
+                                if q <= j:
+                                    later.add(q)
+                                elif q not in queued:
+                                    queued.add(q)
+                                    heappush(pending, q)
+                continue
             tid, status, lits = clauses[j]
             open_lit = None
             n_open = 0
             for lit in lits:
-                d = known.get((lit[0], lit[1]))
+                d = known_get((lit[0], lit[1]))
                 if d is None:
                     n_open += 1
                     open_lit = lit
                 elif d.value == lit[2]:
+                    satisfied[j] = True
                     break
             else:
                 if n_open == 0:
@@ -2354,6 +2435,7 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                     if msg not in problems:
                         problems.append(msg)
                 elif n_open == 1:
+                    satisfied[j] = True
                     s, p, v = open_lit
                     raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
                     premises = (
@@ -2374,7 +2456,7 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                                 later.add(q)
                             elif q not in queued:
                                 queued.add(q)
-                                heapq.heappush(pending, q)
+                                heappush(pending, q)
         pending = sorted(later)
         queued = set(pending)
         later = set()
@@ -2662,6 +2744,7 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
             clauses += _transfer_ground_with_est(c.transfers(operator, axioms), "_r", arg_roles, est_by_role)
         occurs = _occurrences(clauses)
         clause_lens = [len(cl[2]) for cl in clauses]
+        packed_lits = [tuple(((s, p), v) for s, p, v in cl[2]) for cl in clauses]
         secondary = frozenset(c.secondary_properties)
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
         position = {p: i for i, p in enumerate(c.property_order)}
@@ -2674,10 +2757,12 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                          and (phase or cl[0] not in deferred))
                     for cl in clauses
                 ]
-        entry = (clauses, occurs, clause_lens, phase_blocked, secondary, deferred, position)
+        entry = (clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position)
         c._combine_cache[cache_key] = entry
-    clauses, occurs, clause_lens, phase_blocked, secondary, deferred, position = entry
-    known, problems = _unit_propagate(facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of)
+    clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
+    known, problems = _unit_propagate(
+        facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
+    )
     best = _preferred_derivations(
         facts, clauses, known, secondary, (), deferred, occurs,
         clause_lens=clause_lens, phase_blocked=phase_blocked, position=position, subj_of=subj_of,

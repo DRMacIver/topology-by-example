@@ -164,7 +164,7 @@ def _classify_lean_path(rel_path: Path, *, full_path: Path | None = None) -> tup
         if len(parts) >= 2 and parts[1] == "Generated":
             return module, "generated", None
         stem = parts[-1]
-        if stem in _GENERATED_BASENAMES or stem.startswith("WitnessShard"):
+        if stem in _GENERATED_BASENAMES or stem.startswith(("WitnessShard", "WitnessShared")):
             return module, "generated", None
         if full_path is not None and (full_path.parent / "manifest.json").is_file():
             return module, "generated", None

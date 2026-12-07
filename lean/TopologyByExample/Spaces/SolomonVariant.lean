@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.SolomonVariantLevels
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # A countably metacompact variant of Solomon's space

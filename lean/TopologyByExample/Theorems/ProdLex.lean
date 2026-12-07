@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Basic.Countable.Defs
-public import Mathlib.Data.Set.Countable
+import Mathlib.Basic.Countable.Defs
+import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.CompleteLattice.Basic
-public import Mathlib.Order.Heyting.Basic
+import Mathlib.Order.CompleteLattice.Basic
+import Mathlib.Order.Heyting.Basic
 public import Mathlib.Topology.Defs.Basic
 public import Mathlib.Topology.Order.Basic
 import TopologyByExample.Theorems.CountableChainCondition

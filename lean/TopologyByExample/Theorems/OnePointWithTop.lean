@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
+import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.WithTop
 
 /-!

@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcSubspaceTools
+import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.WellFoundedCoherentChoice

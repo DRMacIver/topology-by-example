@@ -5,15 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-public import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Normed.Group.Continuity
-public import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.Interval.Set.Infinite
+import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Sequences
+import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PlaneBaire

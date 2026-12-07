@@ -5,21 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.Nat
-public import TopologyByExample.Operators.Sum
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Topology.Instances.Nat
+import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.WellOrder
 
 /-!
 # The first `ω₁` levels of the Franklin–Rajagopalan space

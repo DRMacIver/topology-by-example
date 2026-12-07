@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Theorems.ArcPathTools
-public import Mathlib.Analysis.Convex.Star
+import Mathlib.Analysis.Convex.Star
 
 /-!
 # Arcs in the overlapping interval topology

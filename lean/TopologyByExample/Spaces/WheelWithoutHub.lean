@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Cardinality
-public import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Cardinality
+import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Spaces.Circle
 public import Mathlib.Topology.DiscreteSubset
 public import TopologyByExample.Theorems.Submetrizable
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import TopologyByExample.Spaces.RadialMetric
 

@@ -7,22 +7,22 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Product
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.FranklinRajagopalan
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PlankNotNormal
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SeqCompactProduct
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PlankNotNormal
+import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # The product of the Franklin–Rajagopalan space with its one-point compactification

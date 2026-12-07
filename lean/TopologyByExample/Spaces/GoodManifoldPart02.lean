@@ -11,6 +11,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.GoodManifoldPart01
 public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.ClosedImageNormality
+import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 
 /-!

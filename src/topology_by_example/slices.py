@@ -313,6 +313,76 @@ def witness_of(s: Slice, spaces: Sequence[str]) -> Expr:
     return combination_of(spaces, s.combine)
 
 
+def _decide_with_context(
+    c: Content,
+    s: Slice,
+    row: int,
+    *,
+    zfc_clauses: Sequence[StudyClause],
+    cond_clauses: Sequence[StudyClause],
+    rows: dict[str, int | None],
+    reqs: dict[str, tuple[str, ...]],
+    problems: Sequence[tuple[str, tuple[tuple[str, bool], ...]]],
+    prop_idx: dict[str, int],
+) -> Result:
+    n = len(s.properties)
+    top = (1 << n) - 1
+    t = _minimal(x for x in zfc_clauses if violates(x, s, row))
+    if t is not None:
+        return Refuted(t.id)
+    if row == top:
+        return Witness(s.top_space, reqs[s.top_space])
+
+    def witness(spaces: Iterable[str]) -> Witness | None:
+        above = [b for b in spaces if b != s.top_space and rows[b] is not None and rows[b] & row == row]
+        meet = top
+        for b in above:
+            meet &= rows[b]
+        if not above or meet != row:
+            return None
+        req = tuple(sorted({a for b in above for a in reqs[b]}))
+        return Witness(witness_of(s, above), req)
+
+    w = witness(b for b in s.base_spaces if not reqs[b])
+    if w is not None:
+        return w
+    cond_t = _minimal(x for x in cond_clauses if violates(x, s, row))
+    cond_w = witness(s.base_spaces)
+    if cond_t is not None and cond_w is not None:
+        return Independent(cond_w, Refuted(cond_t.id, cond_t.axioms))
+    probs = [
+        (pid, cl)
+        for pid, cl in problems
+        if all(bool((row >> prop_idx[p]) & 1) == v for p, v in cl)
+    ]
+    if probs:
+        return Open(probs[0][0])
+    return Unresolved("no implication refutes the row and no sum of base spaces realises it")
+
+
+def decide_all(c: Content, s: Slice) -> list[Result]:
+    """Decide every row of a dense slice, precomputing clauses, base rows, requirements and open problems once."""
+    n = len(s.properties)
+    zfc_clauses = study_clauses(c, s, zfc=True)
+    cond_clauses = study_clauses(c, s, zfc=False)
+    rows = base_rows(c, s)
+    reqs = {b: tuple(space_requirements(c, b)) for b in (*s.base_spaces, s.top_space)}
+    problems = slice_problems(c, s)
+    prop_idx = {p: i for i, p in enumerate(s.properties)}
+    return [
+        _decide_with_context(
+            c, s, r,
+            zfc_clauses=zfc_clauses,
+            cond_clauses=cond_clauses,
+            rows=rows,
+            reqs=reqs,
+            problems=problems,
+            prop_idx=prop_idx,
+        )
+        for r in range(1 << n)
+    ]
+
+
 def decide(c: Content, s: Slice, row: int) -> Result:
     if s.sparse is not None:
         from .sparse_studies import decide_sparse
@@ -602,8 +672,7 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
         rep.problems.append(f"top space {s.top_space} does not have the all-true row")
     rep.problems += _combine_problems(c, s)
     clauses ={x.id: x for zfc in (True, False) for x in study_clauses(c, s, zfc)}
-    for r in range(1 << n):
-        res = decide(c, s, r)
+    for r, res in enumerate(decide_all(c, s)):
         rep.results[r] = res
         rs = row_str(r, n)
         if isinstance(res, Unresolved):

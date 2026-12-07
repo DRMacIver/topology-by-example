@@ -5,27 +5,27 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Spaces.CantorSet
-public import TopologyByExample.Spaces.Circle
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.TietzeExtension
+import TopologyByExample.Spaces.CantorSet
+import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.LongRay
+import TopologyByExample.Spaces.LongCircle
+import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.OmegaOnePlusOne
+import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Spaces.StoneCechRemainder
+import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UncountablePetalBouquet
-public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
+import TopologyByExample.Spaces.UnitInterval
+import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.FortSpaces
+import TopologyByExample.Theorems.FortSpaces
 
 /-!
 # Evaluations of Compact Hausdorff spaces on the study properties

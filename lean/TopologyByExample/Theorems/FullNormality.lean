@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.ShrinkingLemma
+import TopologyByExample.Theorems.HomeomorphInvariance
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.Compactness.Paracompact
 
 /-!

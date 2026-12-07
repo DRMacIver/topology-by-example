@@ -5,24 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Instances.Int
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Separation.NotNormal
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableExtent
-public import TopologyByExample.Theorems.Disconnectedness
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Topology.Instances.Int
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Separation.NotNormal
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.CountableExtent
+import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The rational sequence topology

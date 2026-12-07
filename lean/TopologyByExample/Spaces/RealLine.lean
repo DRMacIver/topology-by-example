@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Baire.Lemmas
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.Connectedness
 
 /-!

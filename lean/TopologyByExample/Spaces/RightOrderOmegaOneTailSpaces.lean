@@ -6,28 +6,28 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.PointBlowUp
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.Sum
+import TopologyByExample.Operators.Product
+import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.Circle
+import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
-public import TopologyByExample.Spaces.IndiscretePair
+import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.NovakNotNormal
-public import TopologyByExample.Spaces.OmegaOne
+import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OpenNatHewittStar
-public import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.SierpinskiCircle
-public import TopologyByExample.Theorems.HalfDiscArcs
+import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.OnePointCompletelyNormal
-public import TopologyByExample.Theorems.PathToArc
+import TopologyByExample.Theorems.Indiscrete
+import TopologyByExample.Theorems.OnePointCompletelyNormal
+import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 
 /-!

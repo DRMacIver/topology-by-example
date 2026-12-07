@@ -941,12 +941,43 @@ def _classify_token(t) -> str | None:
     return None
 
 
+# Fast single-pass regex equivalent of Pygments' Lean4Lexer for the common case (~96% of blocks)
+# without attributes (@[...]), block comments (/- ... -/), strings ("..."), or keyword-prefixed
+# identifiers; anything else delegates to `_LEXER` so the highlighted HTML is byte-for-byte identical.
+_FAST_NAME_FIRST_NO_US = "a-zA-Zα-κμ-ωΑ-ΟΡΤ-Ωϊ-ϻἀ-῾℀-⅏𝒜-𝖟"
+_FAST_NAME_FIRST = "_" + _FAST_NAME_FIRST_NO_US
+_FAST_NAME_REST = _FAST_NAME_FIRST + "0-9'ⁿ-₉ₐ-ₜᵢ-ᵪ!?"
+_FAST_WORD_KWS = frozenset(
+    w for w in (*_LEXER.keywords1, *_LEXER.keywords2, *_LEXER.keywords3) if not w.startswith("#")
+)
+_FAST_ERR_KWS = frozenset(("sorry", "admit"))
+_FAST_KW_HTML = {w: f'<span class="lk">{w}</span>' for w in _FAST_WORD_KWS}
+_FAST_LO_HTML = {w: f'<span class="lo">{_escape_token(w)}</span>' for w in (*_LEXER.operators, *_LEXER.punctuation)}
+_FAST_ALL_OPS = sorted(set((*_LEXER.operators, *_LEXER.punctuation)), key=len, reverse=True)
+_FAST_PREFIX_CHARS = {w[0] for w in _FAST_ALL_OPS if len(w) > 1}
+_FAST_SIMPLE_OPS = "".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) == 1 and w not in _FAST_PREFIX_CHARS)
+_FAST_COMPLEX_OPS = "|".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) > 1 or w in _FAST_PREFIX_CHARS)
+_FAST_DOTTED_NAME = f"[{_FAST_NAME_FIRST_NO_US}][{_FAST_NAME_REST}]*(?:\\.[{_FAST_NAME_FIRST_NO_US}][{_FAST_NAME_REST}]*)*"
+_FAST_SYM_NAME = f"[{_FAST_NAME_FIRST}][{_FAST_NAME_REST}]*(?:\\.[{_FAST_NAME_FIRST}][{_FAST_NAME_REST}]*)*"
+_FAST_TOKEN_RE = re.compile(
+    rf"({_FAST_DOTTED_NAME})"
+    rf"|([{_FAST_SIMPLE_OPS}])"
+    rf"|(--[^\n]*)"
+    rf"|({_FAST_COMPLEX_OPS})"
+    rf"|((?<=\.)\d+|\d+\.\d*(?:[eE][+-]?\d+)?|\d+)"
+    rf"|(``?{_FAST_SYM_NAME})"
+    rf"|(\?[a-z][\w']*?:)"
+    rf"|(\S)"
+)
+_FAST_FALLBACK_RE = re.compile(r'@\[|/-|"|\w#|\?[a-z][\w\']*:\.|\.\?[a-z][\w\']*:')
+_FAST_KW_PREFIX_RE = re.compile(r"^([a-zA-Z_]+)")
+
+
 Resolver = Callable[[str, str, tuple[str, ...]], "str | None"]
 
 
-def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
-    """Code as highlighted HTML (the inside of a ``<pre>``): identifiers that ``resolve`` maps to a
-    URL become links; ``self_href`` (the declaration's own anchor) is not linked."""
+def _highlight_pygments(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ...],
+                        self_href: str | None = None) -> Markup:
     toks = list(_LEXER.get_tokens(code))
     out: list[str] = []
     append = out.append
@@ -989,6 +1020,82 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     # Every token and URL above is escaped; avoid a Markup formatter and an additional
     # escaping join for each of the library's hundreds of thousands of tokens.
     return Markup("".join(out).rstrip("\n"))
+
+
+def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
+    """Code as highlighted HTML (the inside of a ``<pre>``): identifiers that ``resolve`` maps to a
+    URL become links; ``self_href`` (the declaration's own anchor) is not linked."""
+    if _FAST_FALLBACK_RE.search(code):
+        return _highlight_pygments(code, resolve, namespace, opens, self_href)
+    if "\r" in code:
+        code = code.replace("\r\n", "\n").replace("\r", "\n")
+    word_kws = _FAST_WORD_KWS
+    err_kws = _FAST_ERR_KWS
+    kw_html = _FAST_KW_HTML
+    lo_html = _FAST_LO_HTML
+    esc = _escape_token
+    fallback_needed = False
+
+    def _repl(m: re.Match[str]) -> str:
+        nonlocal fallback_needed
+        idx = m.lastindex
+        v = m.group()
+        if idx == 1:
+            if "." not in v:
+                h = kw_html.get(v)
+                if h is not None:
+                    return h
+                if v in err_kws:
+                    return v
+                if not v.isidentifier():
+                    km = _FAST_KW_PREFIX_RE.match(v)
+                    if km and (km.group(1) in word_kws or km.group(1) in err_kws):
+                        fallback_needed = True
+                        return ""
+                href = resolve(v, namespace, opens)
+                ev = esc(v) if "'" in v else v
+                return f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+            segs = v.split(".")
+            for seg in segs:
+                if seg in word_kws or seg in err_kws:
+                    fallback_needed = True
+                    return ""
+                if not seg.isidentifier():
+                    km = _FAST_KW_PREFIX_RE.match(seg)
+                    if km and (km.group(1) in word_kws or km.group(1) in err_kws):
+                        fallback_needed = True
+                        return ""
+            href = None
+            head = v
+            for k in range(len(segs), 0, -1):
+                head = ".".join(segs[:k])
+                href = resolve(head, namespace, opens)
+                if href:
+                    break
+            if href and href != self_href:
+                rest = v[len(head):]
+                ehead = esc(head) if "'" in head else head
+                erest = esc(rest) if "'" in rest else rest
+                return f'<a href="{esc(href)}">{ehead}</a>{erest}'
+            return esc(v) if "'" in v else v
+        if idx == 2 or idx == 4:
+            return lo_html[v]
+        if idx == 5:
+            return f'<span class="ln">{v}</span>'
+        if idx == 3:
+            return f'<span class="lc">{esc(v)}</span>'
+        if idx == 6:
+            return f'<span class="ls">{esc(v)}</span>'
+        if idx == 7:
+            href = resolve(v, namespace, opens)
+            ev = esc(v) if "'" in v else v
+            return f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+        return f'<span class="lo">{esc(v)}</span>'
+
+    rendered = _FAST_TOKEN_RE.sub(_repl, code)
+    if fallback_needed:
+        return _highlight_pygments(code, resolve, namespace, opens, self_href)
+    return Markup(rendered.rstrip("\n"))
 
 
 def fragment(anchor: str) -> str:

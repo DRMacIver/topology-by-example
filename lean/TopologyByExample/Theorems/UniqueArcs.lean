@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArcCircleGluing
 public import TopologyByExample.Theorems.IntervalGaps
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 
 /-!
 # Uniqueness of arcs in a space without simple closed curves

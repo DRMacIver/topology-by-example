@@ -7,6 +7,8 @@ module
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
 
 /-!
 # An open point attached to the Knaster–Kuratowski apex

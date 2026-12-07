@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Irreducible
+import Mathlib.Topology.Irreducible
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Separation.Basic
+import Mathlib.Topology.Separation.Basic
 
 /-!
 # The lower set topology

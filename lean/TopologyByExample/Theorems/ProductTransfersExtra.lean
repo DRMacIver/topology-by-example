@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.DowkerCompactProduct
+import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Additional product transfer theorems

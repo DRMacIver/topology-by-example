@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.StoneCechRemainder
+import TopologyByExample.Theorems.Disconnectedness
 public import Mathlib.Topology.NatEmbedding
 
 /-!

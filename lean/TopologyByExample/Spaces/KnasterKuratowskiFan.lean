@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
