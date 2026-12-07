@@ -245,16 +245,19 @@ class ConditionalProof:
             premise_types = [literal(abstract,p,v,c.spaces[subj].lean['type']) for subj,p,v in d.premises]
             abstract_statement, _ = statement_parts(abstract)
             abstract_target = literal(abstract,pid,d.value,sp.lean['type'])
-            logical_type = ' → '.join(f'({e})' for e in [abstract_statement]+premise_types+[abstract_target])
             if self.logic_pool is not None:
+                # Place premises before the rule so Lean solves proposition metavariables from
+                # concrete premise types and the target before elaborating `fun _ ↦ «rule»`.
+                logical_type = ' → '.join(f'({e})' for e in premise_types + [abstract_statement, abstract_target])
                 logic_key = (len(exprs), logical_type)
                 logic_name = self.logic_pool.get(logic_key)
                 if logic_name is None:
                     logic_name = f'propLogic{len(self.logic_pool)}'
                     self.logic_pool[logic_key] = logic_name
                 self.lines.append(f'have {name} : {target} := {logic_name} ' +
-                                  ' '.join(f'({e})' for e in exprs) + ' ' + ' '.join([rule] + premises))
+                                  ' '.join(f'({e})' for e in exprs) + ' ' + ' '.join(premises + [rule]))
             else:
+                logical_type = ' → '.join(f'({e})' for e in [abstract_statement]+premise_types+[abstract_target])
                 logic = self.fresh()
                 self.lines.append(f'have {logic} : ∀ ('+' '.join(f'P{i}' for i in range(1,len(exprs)+1))+
                                   f' : Prop), {logical_type} := by')

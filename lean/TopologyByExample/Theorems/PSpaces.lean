@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Theorems.Disconnectedness
+import Mathlib.Topology.Separation.GDelta
+import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 
 /-!

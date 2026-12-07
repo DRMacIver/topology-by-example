@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Maps.Basic
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Maps.Basic
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # The uniform-height cone

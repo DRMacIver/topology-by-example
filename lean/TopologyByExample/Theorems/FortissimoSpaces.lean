@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
+import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.DiscreteSubset
+import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Theorems.SmallClasses
 

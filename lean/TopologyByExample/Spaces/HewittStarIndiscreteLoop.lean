@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Theorems.ArcPathTools
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import TopologyByExample.Spaces.Circle
+import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittBaseCondensation
 

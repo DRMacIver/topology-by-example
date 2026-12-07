@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.CompleteLattice.PiLex
+import Mathlib.Order.CompleteLattice.PiLex
 public import TopologyByExample.Spaces.AlexandroffSquare
-public import TopologyByExample.Spaces.CantorSet
+import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.LexicographicHilbertCube
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Spaces.LexicographicSquare
+import TopologyByExample.Spaces.LongCircle
+import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 
 /-!

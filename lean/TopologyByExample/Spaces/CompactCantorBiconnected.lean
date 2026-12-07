@@ -13,6 +13,7 @@ public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PointAttachment

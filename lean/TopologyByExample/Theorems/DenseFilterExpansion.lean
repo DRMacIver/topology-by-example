@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Topology.LocallyConstant.Basic
 public import TopologyByExample.Theorems.DenseFilterData
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Analysis.Convex.Segment
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Complex.Circle
+import Mathlib.Analysis.Convex.Segment
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.LuzinSets

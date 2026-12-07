@@ -17,6 +17,7 @@ public import TopologyByExample.Theorems.NormalRealProduct
 public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.SeparatedRealSubsets
+import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Good's manifold and Prüfer-attached spaces (part 4)

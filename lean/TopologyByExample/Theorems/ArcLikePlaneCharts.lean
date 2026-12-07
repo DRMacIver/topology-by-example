@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PlaneChainCharts
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum

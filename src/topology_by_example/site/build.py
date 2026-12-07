@@ -476,6 +476,8 @@ class Site:
         #: what this build starts from: everything with drafts; otherwise without the slices in
         #: progress (``publish.publishable``)
         self.full = c if config.drafts else publishable(c)
+        if self.full is not c and "_rows" in c.__dict__:
+            self.full.__dict__["_rows"] = c._rows
         self.out = out_dir.resolve()
         self.config = config
         self.monographs: list[MonographEntry] = []
@@ -538,10 +540,13 @@ class Site:
             if self.monograph_by_slice:
                 # Archived non-monograph slices stay in content/slices/ and Lean, but only
                 # monograph-backed slices are published on the site.
+                prev_rows = self.full.__dict__.get("_rows")
                 self.full = dataclasses.replace(
                     self.full,
                     slices={sid: sl for sid, sl in self.full.slices.items() if sid in self.monograph_by_slice},
                 )
+                if prev_rows is not None:
+                    self.full.__dict__["_rows"] = prev_rows
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -2236,13 +2241,15 @@ class Site:
             certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
             shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
             if shard_files:
+                from ..sparse_studies import partition_witness_shards
                 certificates[base + 'AllWitnessRows.lean'] = {
                     d['row'], d['realised'], d['witness_rows']}
                 shard_count = len(shard_files)
                 for sf in shard_files:
                     certificates[base + sf] = set()
+                pattern_to_shard = partition_witness_shards(m['witnesses'], shard_count)
                 for w in m['witnesses']:
-                    shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % shard_count
+                    shard_idx = pattern_to_shard[w['pattern']]
                     certificates[base + f'WitnessShard{shard_idx:02d}.lean'].add(
                         f"{prefix}.Witnesses.realises{w['proof_index']}")
             else:

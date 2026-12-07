@@ -5,23 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Inseparable
-public import Mathlib.Topology.Maps.Basic
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Topology.AlexandrovDiscrete
+import Mathlib.Topology.Baire.BaireMeasurable
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Inseparable
+import Mathlib.Topology.Maps.Basic
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

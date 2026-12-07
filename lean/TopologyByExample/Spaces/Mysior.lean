@@ -5,24 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Basic.NNReal.Basic
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Topology.Algebra.Indicator
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableExtent
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Basic.NNReal.Basic
+import Mathlib.Order.Interval.Set.Infinite
+import Mathlib.Topology.Algebra.Indicator
+import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Topology.DiscreteSubset
+import Mathlib.Topology.Metrizable.Uniformity
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Separation.GDelta
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.CountableExtent
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
 
 /-!

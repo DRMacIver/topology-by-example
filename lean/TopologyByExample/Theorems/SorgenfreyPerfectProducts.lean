@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Theorems.SorgenfreyResidual
 public import TopologyByExample.Theorems.PerfectCountableProducts
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!

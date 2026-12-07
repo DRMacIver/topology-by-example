@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.GDelta.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Topology.Bases
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

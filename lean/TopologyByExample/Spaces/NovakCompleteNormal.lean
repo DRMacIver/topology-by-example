@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NovakScattered
+import TopologyByExample.Theorems.Separation
 
 /-!
 # A continuum-sized discrete subspace of Novak's space

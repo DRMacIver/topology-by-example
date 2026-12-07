@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.MetricSpace.Gluing
-public import Mathlib.Topology.MetricSpace.Cauchy
+import Mathlib.Topology.MetricSpace.Gluing
+import Mathlib.Topology.MetricSpace.Cauchy
 public import TopologyByExample.Theorems.DispersionPoint
 
 /-!+# Metric identification of a closed set

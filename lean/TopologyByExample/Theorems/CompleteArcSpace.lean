@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Metacompactness

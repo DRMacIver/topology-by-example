@@ -11,6 +11,7 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Perfect
 public import TopologyByExample.Spaces.BaireSpace

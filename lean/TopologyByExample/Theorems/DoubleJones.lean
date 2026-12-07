@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Int.Interval
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Data.Int.Interval
+import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!

@@ -9,6 +9,7 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # The open-natural extension of Bernstein's connected set times the two-point indiscrete space

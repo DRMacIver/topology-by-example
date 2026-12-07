@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.SuccPred.Nat
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.SuccPred.Nat
 public import Mathlib.SetTheory.Ordinal.Topology
-public import Mathlib.Topology.Instances.Discrete
+import Mathlib.Topology.Instances.Discrete
 public import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Theorems.OnePointCompactification
-public import TopologyByExample.Theorems.OnePointWithTop
+import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

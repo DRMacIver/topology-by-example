@@ -192,10 +192,53 @@ def term_mode_declaration(declaration, binders=''):
                             break
                     if matched_tok is not None:
                         after = nxt_line[matched_tok.end():]
+                        before = nxt_line[head_m.end():matched_tok.start()]
+                        if before.endswith(" "):
+                            before = before[:-1]
+                        # Support both `propLogic (P1).. rule prem..` and `propLogic (P1).. prem.. rule`.
+                        if after == "":
+                            # Rule is last: split `before` into explicit `(P1)..` groups + trailing premises.
+                            # Scan balanced parenthesised groups from the start; premises may also be
+                            # parenthesised `(factN branchAxiom1)`, so split off matching `_PREMISE` tail.
+                            props_part = before
+                            prems_part = ""
+                            # Find the longest prefix of `before` made of `(P)` groups whose remainder
+                            # is a space-separated sequence of `_PREMISE` tokens.
+                            idx_end = 0
+                            depth = 0
+                            group_ends = []
+                            for pos, ch in enumerate(before):
+                                if ch == "(":
+                                    depth += 1
+                                elif ch == ")":
+                                    depth -= 1
+                                    if depth == 0:
+                                        group_ends.append(pos + 1)
+                            # Try shortest premise tail that matches `_PREMISE_TAIL` and leaves valid `_groups`.
+                            # Actually we want the split where premises are the trailing `_PREMISE` tokens
+                            # (note: `factN` is bare identifier, `(factN branchAxiom1)` has `fact\d+ ` inside).
+                            best_split = None
+                            for g_end in reversed(group_ends):
+                                rem = before[g_end:]
+                                if _PREMISE_TAIL.fullmatch(rem) is not None:
+                                    # Check if the group ending at g_end itself is a premise `(factN branchAxiom...)`
+                                    cand_props = _groups(before[:g_end])
+                                    if cand_props is not None:
+                                        if cand_props and re.fullmatch(r"\(fact\d+(?: branchAxiom\d+)+\)", cand_props[-1]):
+                                            continue
+                                        best_split = (cand_props, rem)
+                                        break
+                            if best_split is None:
+                                return declaration
+                            props, prem_tail = best_split
+                            # Premises precede the rule, so Lean solves every proposition metavariable
+                            # from concrete premises and the target before elaborating `(fun ... ↦ rule)`.
+                            props = ["_"] * len(props)
+                            new_line = head_m[1] + " ".join(props) + prem_tail + f" ({term})"
+                            steps[i + 1] = (steps[i + 1][0], [new_line], None)
+                            step_counts[i + 1] = Counter(_H_TOKEN.findall(new_line))
+                            continue
                         if _PREMISE_TAIL.fullmatch(after) is not None:
-                            before = nxt_line[head_m.end():matched_tok.start()]
-                            if before.endswith(" "):
-                                before = before[:-1]
                             props = _groups(before)
                             if props is None:
                                 return declaration

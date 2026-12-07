@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.Disconnectedness
+import Mathlib.Topology.WithTopology
+import TopologyByExample.Operators.Product
+import TopologyByExample.Operators.Sum
+import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.HomeomorphInvariance
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Products with an indiscrete or a discrete factor, and the factors of a product

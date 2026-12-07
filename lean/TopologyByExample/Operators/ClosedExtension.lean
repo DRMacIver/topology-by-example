@@ -5,24 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Topology.AlexandrovDiscrete
+import Mathlib.Topology.Bases
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.Compactness.LocallyCompact
+import Mathlib.Topology.Compactness.SigmaCompact
+import Mathlib.Topology.Sequences
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.LocallyClosed
-public import Mathlib.Topology.Order.DenselyOrdered
-public import Mathlib.Topology.Order.IntermediateValue
-public import TopologyByExample.Spaces.RealLine
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.LocallyClosed
+import Mathlib.Topology.Order.DenselyOrdered
+import Mathlib.Topology.Order.IntermediateValue
+import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Theorems.Connectedness
 
 /-!

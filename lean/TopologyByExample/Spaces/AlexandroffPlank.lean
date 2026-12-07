@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.Category

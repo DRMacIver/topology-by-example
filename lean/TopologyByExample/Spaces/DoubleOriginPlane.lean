@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Separation.Regular

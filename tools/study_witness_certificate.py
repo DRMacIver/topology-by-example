@@ -36,7 +36,11 @@ from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 
 
-from topology_by_example.sparse_studies import register_recipe, recipe_type
+from topology_by_example.sparse_studies import (
+    partition_witness_shards,
+    recipe_type,
+    register_recipe,
+)
 
 
 # The term-mode rewriting of shared facts lives in the proof engine; this name is kept for
@@ -85,18 +89,48 @@ def counting_declarations(witnesses, n, *, ambient=()):
                 f"else {realised(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}")
 
     index_name = "_i" if m == 1 else "i"
-    lines += [
-        "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
-        f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup([w for w, _ in words])}",
-        "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
-        f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
-        f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
-        "theorem witnessWord_strictMono : StrictMono witnessWord :=",
-        "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
-        "theorem witnessRows_injective : Function.Injective witnessRows :=",
-        "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
-    ]
     chunk_size = 128
+    word_values = [w for w, _ in words]
+    if m <= chunk_size:
+        lines += [
+            "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
+            f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup(word_values)}",
+            "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
+            f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
+            f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
+            "theorem witnessWord_strictMono : StrictMono witnessWord :=",
+            "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
+            "theorem witnessRows_injective : Function.Injective witnessRows :=",
+            "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
+        ]
+    else:
+        word_chunks = [(lo, min(lo + chunk_size, m)) for lo in range(0, m, chunk_size)]
+        for idx, (clo, chi) in enumerate(word_chunks):
+            c_idx_name = "_i" if chi - clo == 1 else "i"
+            lines += [
+                f"/-- Chunk {idx} of `witnessWord` covering witness indices `{clo}` to `{chi - 1}`. -/",
+                f"def witnessWordChunk{idx} ({c_idx_name} : Fin {m}) : Nat := {lookup(word_values[clo:chi], clo)}",
+            ]
+
+        def dispatch_word(lo, hi):
+            if hi - lo == 1:
+                return f"witnessWordChunk{lo} i"
+            mid = lo + (hi - lo) // 2
+            split = word_chunks[mid][0]
+            return f"(if i.val < {split} then {dispatch_word(lo, mid)} else {dispatch_word(mid, hi)})"
+
+        lines += [
+            "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
+            f"def witnessWord (i : Fin {m}) : Nat := {dispatch_word(0, len(word_chunks))}",
+            "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
+            f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
+            "theorem witnessWord_strictMono : StrictMono witnessWord :=",
+            "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
+            f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := fun i ↦",
+            f"  Nat.lt_of_le_of_lt (witnessWord_strictMono.monotone (show i ≤ ⟨{m - 1}, of_decide_eq_true rfl⟩ from Nat.le_of_lt_succ i.isLt)) (by decide +kernel)",
+            "theorem witnessRows_injective : Function.Injective witnessRows :=",
+            "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
+        ]
     if m <= chunk_size:
         lines += [
             "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",
@@ -347,28 +381,139 @@ def _shard_for_pattern(pattern: str, shard_count: int) -> int:
     return int(hashlib.sha256(pattern.encode("utf-8")).hexdigest(), 16) % shard_count
 
 
+SHARED_SHARD_COUNT = 4
+
+
 def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=()):
-    """Reconstruct witnesses across parallel, stably partitioned shard modules.
+    """Reconstruct witnesses across parallel, recipe-clustered shard modules.
 
     ``WitnessCore.lean`` holds the shared study definitions, deduplicated propositional
-    schemas, and theorem templates; ``WitnessShardNN.lean`` holds each bucket's witness
-    proofs with minimal per-shard imports; ``AllWitnessRows.lean`` re-exports the exact
-    public declarations and proves the cardinality lower bound.
+    schemas, and theorem templates; ``WitnessSharedNN.lean`` holds base-space facts
+    shared across multiple witness shards; ``WitnessShardNN.lean`` holds each clustered
+    bucket's witness proofs with minimal per-shard imports; ``AllWitnessRows.lean``
+    proves the cardinality lower bound while keeping shard imports private.
     """
     ambient = tuple(ambient)
     scratch, properties, selected = _select_witnesses(content, inventory, ambient=ambient)
+    pattern_to_shard = partition_witness_shards(
+        [(pattern, recipe) for _, pattern, recipe, _, _ in selected], shard_count
+    )
     buckets: dict[int, list] = {}
     for item in selected:
         _, pattern, _, _, _ = item
-        buckets.setdefault(_shard_for_pattern(pattern, shard_count), []).append(item)
+        buckets.setdefault(pattern_to_shard[pattern], []).append(item)
+
+    # Identify leaf base-space facts needed by >= 2 shards so each is proved once in WitnessSharedNN.
+    leaf_base_sids = {
+        sid for sid, sp in content.spaces.items() if not sp.args
+    }
+    fact_shard_count: dict[tuple[str, str], int] = {}
+    for shard_idx, items in buckets.items():
+        seen_in_shard: set[tuple[str, str]] = set()
+        stack = [
+            (sid, pid)
+            for _, _, _, _, sid in items
+            for pid in (*properties, *ambient)
+        ]
+        while stack:
+            key = stack.pop()
+            if key in seen_in_shard:
+                continue
+            seen_in_shard.add(key)
+            sid, pid = key
+            d = space_row(scratch, sid).derivations[pid]
+            if not d.asserted:
+                for subj, p, _ in d.premises:
+                    stack.append((subj, p))
+        for key in seen_in_shard:
+            if key[0] in leaf_base_sids:
+                fact_shard_count[key] = fact_shard_count.get(key, 0) + 1
+
+    shared_facts_by_sid: dict[str, list[str]] = {}
+    for (sid, pid), cnt in sorted(fact_shard_count.items()):
+        if cnt >= 2:
+            shared_facts_by_sid.setdefault(sid, []).append(pid)
 
     shared_logic_pool: dict[tuple[int, str], str] = {}
     shared_rules: set[str] = set()
+    shared_parts: dict[str, SourceParts] = {}
+    shared_fact_refs: dict[tuple[str, str], tuple[str, str]] = {}  # (sid, pid) -> (mod_stem, qual_name)
+
+    if shared_facts_by_sid:
+        n_shared = min(SHARED_SHARD_COUNT, len(shared_facts_by_sid))
+        shared_buckets: list[list[str]] = [[] for _ in range(n_shared)]
+        shared_loads = [0] * n_shared
+        for sid, pids in sorted(shared_facts_by_sid.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            b = min(range(n_shared), key=lambda i: (shared_loads[i], i))
+            shared_buckets[b].append(sid)
+            shared_loads[b] += len(pids)
+        for s_idx, sids in enumerate(shared_buckets):
+            if not sids:
+                continue
+            prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True)
+            extra_space_mods: set[str] = set()
+            for sid in sorted(sids):
+                sp = scratch.spaces[sid]
+                if sp.lean and sp.lean.get("module"):
+                    extra_space_mods.add(sp.lean["module"])
+                for pid in shared_facts_by_sid[sid]:
+                    prover.prove(sid, pid)
+            shared_rules.update(prover.rules)
+            mod_stem = f"WitnessShared{s_idx:02d}"
+            ns_short = f"Shared{s_idx:02d}"
+            for key, fact_name in prover.done.items():
+                shared_fact_refs[key] = (mod_stem, f"{ns_short}.{fact_name}")
+            sig_lines = [
+                line for d in prover.declarations
+                for line in d.splitlines()[:1]
+                if line.startswith("theorem ")
+            ]
+            shared_body = (
+                f"/-!\nGenerated shared base-space witness facts (shard {s_idx:02d}).\n\n"
+                "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
+                "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
+                "and is responsible for it.\n"
+                "-/\n"
+                + GENERATED_STYLE
+                + "open Set Filter Topology Cardinal\n"
+                + "set_option maxRecDepth 20000\n"
+                + "-- The shared proof engine clears local hypotheses also in cases where none remain.\n"
+                + "set_option linter.unusedTactic false\n"
+                + "set_option linter.unreachableTactic false\n"
+                + _GENERATED_LINTERS
+                + f"namespace StudyWitnessCertificate.{ns_short}\n"
+                + "open StudyWitnessCertificate.Core\n"
+                + "\n".join(prover.declarations)
+                + f"\nend StudyWitnessCertificate.{ns_short}\n"
+            )
+            s_mods = [
+                "TopologyByExample.Prelude",
+                "WitnessCore",
+                *needed_hand_written_modules(shared_body, extra_modules=extra_space_mods),
+            ]
+            s_public_mods = {
+                "TopologyByExample.Prelude",
+                "WitnessCore",
+                *needed_hand_written_modules(
+                    "\n".join(sig_lines), extra_modules=extra_space_mods, include_core_instances=False,
+                ),
+            }
+            shared_parts[f"{mod_stem}.lean"] = SourceParts(
+                _PREAMBLE,
+                tuple(
+                    ImportSpec("public import" if m in s_public_mods else "import", m)
+                    for m in dict.fromkeys(s_mods)
+                ),
+                scoped_heartbeats(shared_body, skip_term_theorems=True),
+            )
+
     shard_parts: dict[str, SourceParts] = {}
     witness_shard: dict[int, int] = {}
 
     for shard_idx in sorted(buckets):
         prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True)
+        for key, (_, qual_name) in shared_fact_refs.items():
+            prover.done[key] = qual_name
         shard_bodies = []
         extra_space_mods: set[str] = set()
         for index, pattern, recipe, expression, sid in buckets[shard_idx]:
@@ -458,9 +603,15 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
             + "\n".join(abbrev_decls + ([private_text] if private_text else []) + shard_bodies)
             + "\nend StudyWitnessCertificate\n"
         )
+        used_shared_mods = [
+            Path(name).stem
+            for name in sorted(shared_parts)
+            if f"Shared{Path(name).stem.removeprefix('WitnessShared')}." in shard_body
+        ]
         shard_mods = [
             "TopologyByExample.Prelude",
             "WitnessCore",
+            *used_shared_mods,
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
         ]
         shard_public_mods = {
@@ -476,7 +627,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 ImportSpec("public import" if m in shard_public_mods else "import", m)
                 for m in dict.fromkeys(shard_mods)
             ),
-            scoped_heartbeats(shard_body),
+            scoped_heartbeats(shard_body, skip_private_terms=True),
         )
 
     core_defs = _study_row_defs(scratch, properties, ambient=ambient)
@@ -549,14 +700,19 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         + "\nend StudyWitnessCertificate\n"
     )
     shard_module_names = [Path(name).stem for name in sorted(shard_parts)]
+    facade_public_mods = {*_REQUIRED_IMPORTS, "WitnessCore"}
     facade_mods = [*_REQUIRED_IMPORTS, "WitnessCore", *shard_module_names]
     facade_part = SourceParts(
         _PREAMBLE,
-        tuple(ImportSpec("import", m) for m in dict.fromkeys(facade_mods)),
+        tuple(
+            ImportSpec("public import" if m in facade_public_mods else "import", m)
+            for m in dict.fromkeys(facade_mods)
+        ),
         scoped_heartbeats(facade_body),
     )
 
     parts_by_name: dict[str, SourceParts] = {"WitnessCore.lean": core_part}
+    parts_by_name.update(shared_parts)
     parts_by_name.update(shard_parts)
     parts_by_name["AllWitnessRows.lean"] = facade_part
     return parts_by_name, witnesses

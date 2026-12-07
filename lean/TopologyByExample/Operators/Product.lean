@@ -6,8 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Separation
 
 /-!
 # Separation axioms and connectedness properties of binary products

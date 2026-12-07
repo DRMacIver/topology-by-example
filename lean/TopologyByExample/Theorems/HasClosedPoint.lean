@@ -9,7 +9,7 @@ public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.PathlessConeTransfers
-public import Mathlib.Order.Zorn
+import Mathlib.Order.Zorn
 
 /-!
 # Spaces with a closed point

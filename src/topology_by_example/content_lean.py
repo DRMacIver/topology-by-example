@@ -140,13 +140,42 @@ namespace TopologyByExample.Generated.ContentCheck
 ARG_VARS = ("X", "Y", "Z", "W")
 
 
+_HW_MODULES_CACHE: dict[Path, tuple[tuple[tuple[str, int], ...], tuple[str, ...]]] = {}
+
+
 def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
-    out = []
+    import os
+
+    root = lean_dir.resolve()
+    tbe = root / "TopologyByExample"
+    dir_mtimes: list[tuple[str, int]] = []
+    scan_dirs: list[tuple[str, Path]] = []
     for d in HAND_WRITTEN_DIRS:
-        base = lean_dir / "TopologyByExample" / d
+        base = tbe / d
         if base.is_dir():
-            for f in sorted(base.rglob("*.lean")):
-                out.append(".".join(f.relative_to(lean_dir).with_suffix("").parts))
+            # Track directory mtimes (including nested subdirectories) so added/removed files invalidate immediately.
+            for dirpath, dirnames, _ in os.walk(base):
+                dirnames.sort()
+                st = os.stat(dirpath)
+                dir_mtimes.append((dirpath, st.st_mtime_ns))
+            scan_dirs.append((d, base))
+    sig = tuple(dir_mtimes)
+    cached = _HW_MODULES_CACHE.get(root)
+    if cached is not None and cached[0] == sig:
+        return list(cached[1])
+    out = []
+    for d, base in scan_dirs:
+        files: list[str] = []
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames.sort()
+            rel_dir = os.path.relpath(dirpath, root)
+            prefix = rel_dir.replace(os.sep, ".")
+            for fn in filenames:
+                if fn.endswith(".lean"):
+                    files.append(f"{prefix}.{fn[:-5]}")
+        files.sort()
+        out.extend(files)
+    _HW_MODULES_CACHE[root] = (sig, tuple(out))
     return out
 
 
@@ -1362,7 +1391,7 @@ def _render_conditional(c: Content, s, ns: str, n: int, total: int, opened=None)
 
 
 def _render_slice(c: Content, s) -> list[str]:
-    from .slices import Open, Refuted, Witness, base_rows, decide, row_str
+    from .slices import Open, Refuted, Witness, base_rows, decide_all, row_str
 
     ns = f"TopologyByExample.Slices.{slice_lean_name(s)}"
     n, m = len(s.properties), len(s.base_spaces)
@@ -1394,7 +1423,7 @@ def _render_slice(c: Content, s) -> list[str]:
         lines.append(f"example : ({ns}.data.baseRow {k}).toList = {_lean_bools(r >> i & 1 for i in range(n))} := by decide")
     lines.append(f"-- top space: {s.top_space}")
     lines.append(f"example : {ns}.data.top = {index[s.top_space]} := rfl")
-    results = [decide(c, s, r) for r in range(1 << n)]
+    results = decide_all(c, s)
     for r, res in enumerate(results):
         if not isinstance(res, (Refuted, Witness, Open)):
             raise ValueError(f"slice {s.id}: row {row_str(r, n)} is {res.kind}; not supported in Lean")
@@ -1426,7 +1455,7 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index,
     table = f"{slice_lean_name(s).lower()}Table"
     lines = ["", "/-! ### The Python algorithm's result on every row -/", ""]
     lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in Python's row order. -/")
-    lines.append(f"def {table} : List (Row {n} × Outcome {n} {m}) := [")
+    lines.append(f"noncomputable def {table} : List (Row {n} × Outcome {n} {m}) := [")
     for r, res in enumerate(results):
         if isinstance(res, Refuted):
             out = f".refuted {_lean_clause(*clause_index[res.theorem][1:])}"
@@ -1468,7 +1497,7 @@ def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index,
     lines += ["", "/-! ### The Python algorithm's result on every row -/", ""]
     lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in the order of `Row.all`: the")
     lines.append("index of the refuting clause, the base spaces of the witness from left to right, or `open`. -/")
-    lines.append(f"def {table} : List OutcomeCode := [")
+    lines.append(f"noncomputable def {table} : List OutcomeCode := [")
     for r, res in enumerate(results):
         if isinstance(res, Refuted):
             out, note = f".refuted {clause_index[res.theorem][0]}", f"refuted by {res.theorem}"
@@ -1535,14 +1564,61 @@ def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False,
     return lines
 
 
+def _render_dense_slice_module(c: Content, s, lean_dir: Path) -> tuple[str, str]:
+    """Render one formalised dense slice into its own parallel check module."""
+    name = slice_lean_name(s)
+    mod_name = f"TopologyByExample.Generated.SliceCheckDense{name}"
+    body_lines = ["", *_render_slice(c, s), f"end {mod_name}", ""]
+    body_text = "\n".join(body_lines)
+    imports = [f"public import TopologyByExample.Slices.{name}", "import TopologyByExample.Slices.Open"]
+    if s.lean is not None and f"public import {s.lean['module']}" not in imports:
+        imports.append(f"import {s.lean['module']}")
+    sub = slice_module_path(s, lean_dir).with_suffix("")
+    if sub.is_dir():
+        for f in sorted(sub.rglob("*.lean")):
+            sub_mod = '.'.join(f.relative_to(lean_dir).with_suffix('').parts)
+            if f"public import {sub_mod}" not in imports and f"import {sub_mod}" not in imports:
+                imports.append(f"import {sub_mod}")
+    if "assert_standard_axioms" in body_text:
+        imports.append("meta import TopologyByExample.Crosswalk.AssertDecl")
+    for m in needed_hand_written_modules(body_text, lean_dir):
+        if f"public import {m}" not in imports and f"import {m}" not in imports:
+            imports.append(f"import {m}")
+    header = (
+        f"/-\nCopyright (c) 2026 David R. MacIver. All rights reserved.\n"
+        f"Released under Apache 2.0 license as described in the file LICENSE.\n"
+        f"Authors: David R. MacIver\n-/\nmodule\n\n"
+        + "\n".join(imports)
+        + f"\n\n/-!\n# Machine check of dense slice `{s.id}`\n\n"
+        f"GENERATED by `{GENERATOR}` from `content/`. Do not edit by hand.\n\n"
+        "The generator was written by Claude (Anthropic's AI model) and Gemini (Google's AI model)\n"
+        "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n-/\n\n"
+        "-- Generated lines are not wrapped, and the per-row tables are long.\n"
+        "set_option linter.style.longLine false\n"
+        "set_option linter.longDeclaration false\n"
+        + generated_linter_options(
+            "Per-command style linters for hand-written source are a large share of this module's cost."
+        )
+        + "\npublic section\n\nuniverse u\n\nopen TopologyByExample.Slices\n\n"
+        f"namespace {mod_name}\n"
+    )
+    return mod_name, header + body_text
+
+
 def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict[str, str]]:
-    """The Lean check of the slices plus any sharded sparse modules. Deterministic."""
+    """The Lean check of the slices plus any sharded dense/sparse/conditional modules. Deterministic."""
     formalised = [s for s in c.slices.values() if
                   (s.lean is not None if s.sparse is not None else slice_module_path(s, lean_dir).is_file())]
-    imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in formalised if s.sparse is None]
+    dense_formalised = [s for s in formalised if s.sparse is None]
+    shard_dense = len(dense_formalised) >= 2
+    imports: list[str] = []
+    if not shard_dense:
+        imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in dense_formalised]
     conditional_sources: dict[str, str] = {}
     conditional_maps: dict[str, dict[int, tuple[str, str]]] = {}
     sharded_sparse: set[str] = set()
+    sharded_sparse_mods: list[str] = []
+    sharded_dense: set[str] = set()
     for s in formalised:
         if s.sparse is not None:
             from .sparse_studies import render_conditional_shards, render_sparse_check_modules
@@ -1551,8 +1627,8 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                 conditional_sources.update(sparse_mods)
                 sharded_sparse.add(s.id)
                 for sparse_mod in sorted(sparse_mods):
-                    if f"import {sparse_mod}" not in imports:
-                        imports.append(f"import {sparse_mod}")
+                    if sparse_mod not in sharded_sparse_mods:
+                        sharded_sparse_mods.append(sparse_mod)
             elif s.lean is not None and f"public import {s.lean['module']}" not in imports:
                 imports.append(f"public import {s.lean['module']}")
             shard_sources, shard_map = render_conditional_shards(c, s)
@@ -1563,6 +1639,13 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                     if not mod.endswith("Core") and f"public import {mod}" not in imports:
                         imports.append(f"public import {mod}")
             continue
+        if shard_dense:
+            dense_mod, dense_text = _render_dense_slice_module(c, s, lean_dir)
+            conditional_sources[dense_mod] = dense_text
+            sharded_dense.add(s.id)
+            if f"import {dense_mod}" not in imports:
+                imports.append(f"import {dense_mod}")
+            continue
         if s.lean is not None and f"public import {s.lean['module']}" not in imports:
             imports.append(f"public import {s.lean['module']}")
         sub = slice_module_path(s, lean_dir).with_suffix("")
@@ -1571,6 +1654,33 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                 mod = f"public import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
                 if mod not in imports:
                     imports.append(mod)
+    if sharded_sparse_mods:
+        # Aggregate sharded sparse slice checks in a separate root module imported by
+        # `TopologyByExample.lean`, so `Generated/SliceCheck.lean` (conditional witnesses +
+        # open problems) compiles in parallel with the sparse witness shards instead of waiting
+        # on the final `SliceCheckSparse*` tail.
+        sparse_root_lines = [
+            "/-",
+            "Copyright (c) 2026 David R. MacIver. All rights reserved.",
+            "Released under Apache 2.0 license as described in the file LICENSE.",
+            "Authors: David R. MacIver",
+            "-/",
+            "module",
+            "",
+            *[f"import {m}" for m in sharded_sparse_mods],
+            "",
+            "/-!",
+            "# Sparse study slice-check aggregator",
+            "",
+            f"GENERATED by `{GENERATOR}` from `content/`. Do not edit by hand.",
+            "",
+            "The generator was written by Claude (Anthropic's AI model) working under the direction of",
+            "David R. MacIver, who reviews it and is responsible for it.",
+            "-/",
+            "",
+        ]
+        conditional_sources["TopologyByExample.Generated.SliceCheckSparse"] = "\n".join(sparse_root_lines)
+
     problem_decls = [(pid, x) for pid, pr in c.open_problems.items() for x in pr.lean]
     body_lines: list[str] = [""]
     for s in c.slices.values():
@@ -1586,7 +1696,7 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                     body_lines += render_check(c, s)
             else:
                 body_lines += render_check(c, s, conditional_shard_map=conditional_maps.get(s.id))
-        else:
+        elif s.id not in sharded_dense:
             body_lines += _render_slice(c, s)
     if problem_decls:
         body_lines += ["/-! ## Open problems: the Lean results each problem's page relies on exist and use only the "
@@ -1602,6 +1712,19 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
         body_text = "\n".join(body_lines)
         if "assert_standard_axioms" in body_text and "public meta import TopologyByExample.Crosswalk.AssertDecl" not in imports:
             imports.append("public meta import TopologyByExample.Crosswalk.AssertDecl")
+        if shard_dense:
+            for s in dense_formalised:
+                name = slice_lean_name(s)
+                if f"TopologyByExample.Slices.{name}." not in body_text:
+                    continue
+                if f"import TopologyByExample.Slices.{name}" not in imports:
+                    imports.append(f"import TopologyByExample.Slices.{name}")
+                sub = slice_module_path(s, lean_dir).with_suffix("")
+                if sub.is_dir():
+                    for f in sorted(sub.rglob("*.lean")):
+                        sub_mod = f"import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
+                        if sub_mod not in imports:
+                            imports.append(sub_mod)
         for m in needed_hand_written_modules(body_text, lean_dir):
             if f"public import {m}" not in imports:
                 imports.append(f"public import {m}")
@@ -1679,7 +1802,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.slice_output is not None and args.slice_output.parent.is_dir():
         stale_candidates = sorted(
             [*args.slice_output.parent.glob("SliceCheckConditional*.lean"),
-             *args.slice_output.parent.glob("SliceCheckSparse*.lean")]
+             *args.slice_output.parent.glob("SliceCheckSparse*.lean"),
+             *args.slice_output.parent.glob("SliceCheckDense*.lean")]
         )
         for stale in stale_candidates:
             if stale not in expected_cond_paths:

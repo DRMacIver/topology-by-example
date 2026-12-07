@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.AlmostDisjointFamily
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # The Stone–Čech remainder of the natural numbers
