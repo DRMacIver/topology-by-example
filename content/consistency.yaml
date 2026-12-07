@@ -105,3 +105,10 @@
   - source: kunen-1980-independence-proofs
     locator: Chapter VII, Exercise H10 and Chapter VIII, §6
   note: A length-$\omega_2$ finite-support iteration of $\sigma$-centred forcings over $L$ preserves a ground-model binary Souslin tree while forcing $\mathsf{MA}(\sigma\text{-centred})$ and $\mathfrak c=\aleph_2>\aleph_1$.
+- axioms:
+  - martins-axiom-aleph-one
+  - nsv-tower
+  references:
+  - source: nyikos-soukup-velickovic-1995
+    locator: Theorem 0.6 and Section 2, pp. 14–16
+  note: Adding one Cohen real over $L$, forcing with the finite-support ccc product of $\omega$-many copies of $P(A,C)$ over ground-model clubs $C$, and following with a length-$\omega_2$ finite-support ccc iteration yields $\mathsf{MA}(\aleph_1)$, $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$, and an NSV ccc tower simultaneously.

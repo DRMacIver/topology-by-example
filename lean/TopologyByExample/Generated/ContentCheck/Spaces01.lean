@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
@@ -823,6 +824,50 @@ example : Nonempty TopologyByExample.NaturalsSupercontinuumPower :=
 -- Condition nontrivial of naturals-supercontinuum-power
 example : Nontrivial TopologyByExample.NaturalsSupercontinuumPower :=
     inferInstance
+-- nsv-gamma-n-compact
+noncomputable example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) := inferInstance
+-- nsv-gamma-n-compact: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Cardinal.mk (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) ≤ Cardinal.continuum :=
+    TopologyByExample.NsvGammaNCompact.cardinalityAtMostContinuum required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: compact = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompactSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.compactSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyNormalSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.completelyNormalSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: countable-tightness = false
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompact.not_countablyTightSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompact.not_hereditarilyParacompactSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompact.not_hereditarilySeparableSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: radial = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.RadialSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.radialSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: scattered = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.ScatteredSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.scatteredSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: separable = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.separableSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: t2 = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T2Space (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.t2Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: weight-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.weightAtMostContinuum required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: zero-dimensional = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ZeroDimensionalSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.zeroDimensionalSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- Condition nonempty of nsv-gamma-n-compact
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Nonempty (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.nonempty required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- Condition nontrivial of nsv-gamma-n-compact
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Nontrivial (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.nontrivial required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
 -- odd-even
 noncomputable example : TopologicalSpace (ℕ × WithTopology Bool ⊤) := inferInstance
 -- odd-even: countable = true

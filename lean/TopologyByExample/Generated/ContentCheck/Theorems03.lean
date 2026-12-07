@@ -18,6 +18,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.ErdosNormTopology
@@ -872,6 +873,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_
 -- not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight: Under $2^{\aleph_1} > \mathfrak{c}$, separable completely normal compact Hausdorff spaces are countably tight
 noncomputable example := @TopologyByExample.CompactHausdorff.compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum
 assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum
+-- oca-ma-refutes-nsv-tower: $\mathsf{OCA}$ and $\mathsf{MA}(\aleph_1)$ refute the existence of an NSV ccc tower
+noncomputable example := @TopologyByExample.CompactHausdorff.oca_and_maAlephOne_implies_not_existsNSVTower
+assert_standard_axioms TopologyByExample.CompactHausdorff.oca_and_maAlephOne_implies_not_existsNSVTower
 -- one-point-compactification-cardinality-at-most-c: One-point compactification preserves and reflects cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] :
     (Cardinal.mk (OnePoint X) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) :=

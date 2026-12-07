@@ -16,8 +16,10 @@ public import TopologyByExample.Forcing.Embeddings
 public import TopologyByExample.Forcing.Examples.Cohen
 public import TopologyByExample.Forcing.Examples.CohenCardinals
 public import TopologyByExample.Forcing.Examples.Collapse
+public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 public import TopologyByExample.Forcing.ExtensionZFC
 public import TopologyByExample.Forcing.Generic
 public import TopologyByExample.Forcing.Internal.Axioms
@@ -151,6 +153,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
 public import TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk

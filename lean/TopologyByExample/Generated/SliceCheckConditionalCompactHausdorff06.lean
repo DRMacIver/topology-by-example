@@ -22,6 +22,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlexandroffSquare
 public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -7239,5 +7240,332 @@ end conditionalProof243
 open conditionalProof243 in
 theorem conditionalWitness243 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1))) ∧ (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)) ≤ Cardinal.continuum)) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.EfimovNonTightSepCone.Space branchAxiom1) (TopologyByExample.MeasureFedorchukCone.Space branchAxiom1))) :=
   ⟨(fact8 branchAxiom1), (fact9 branchAxiom1), (fact14 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact21 branchAxiom1), (fact25 branchAxiom1), (fact16 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact33 branchAxiom1), (fact36 branchAxiom1), (fact37 branchAxiom1), (fact38 branchAxiom1), (fact43 branchAxiom1), (fact45 branchAxiom1), (fact48 branchAxiom1), (fact49 branchAxiom1), (fact51 branchAxiom1), (fact52 branchAxiom1), (fact54 branchAxiom1), (fact56 branchAxiom1), (fact60 branchAxiom1), (fact65 branchAxiom1), (fact67 branchAxiom1), (fact68 branchAxiom1), (fact69 branchAxiom1), (fact72 branchAxiom1), (fact73 branchAxiom1), (fact75 branchAxiom1)⟩
+
+namespace conditionalProof245
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.compactSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact1 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Finite Bool :=
+  have h5 : Finite Bool := inferInstance
+  let : Finite Bool := h5
+  (by
+    let X := Bool
+    let h_finite := h5
+    exact (inferInstance))
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompactSpace Bool :=
+  propLogic3 (CompactSpace Bool) (Finite Bool) (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (Bool))) (fact1 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompactSpace (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-compact» (X := (Bool))) (fact2 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact0 branchAxiom1 branchAxiom2) (fact3 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T2Space (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.t2Space branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : DiscreteTopology Bool :=
+  (by
+    let X := Bool
+    exact (inferInstance))
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.MetrizableSpace Bool :=
+  propLogic4 (DiscreteTopology Bool) (TopologicalSpace.MetrizableSpace Bool) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Bool))) (fact6 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T2Space Bool :=
+  propLogic4 (TopologicalSpace.MetrizableSpace Bool) (T2Space Bool) (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Bool))) (fact7 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T2Space (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-t2» (X := (Bool))) (fact8 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T2Space ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-t2» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact5 branchAxiom1 branchAxiom2) (fact9 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(Countable (ℕ → Bool)) := TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(Finite (ℕ → Bool)) :=
+  propLogic8 (Countable (ℕ → Bool)) (Finite (ℕ → Bool)) (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (ℕ → Bool))) (fact11 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(Finite ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic11 _ _ _ («conditional_rule.sum-finite» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact12 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T1Space (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) :=
+  propLogic3 (T1Space (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (T2Space (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact5 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T1Space Bool :=
+  propLogic3 (T1Space Bool) (T2Space Bool) (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool))) (fact8 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T1Space (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-t1» (X := (Bool))) (fact15 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T1Space ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-t1» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact14 branchAxiom1 branchAxiom2) (fact16 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.completelyNormalSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : NormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) :=
+  propLogic4 (CompletelyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (NormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact18 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder := TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyNormalSpace (ℕ → Bool) := by
+  first
+  | infer_instance
+  |
+    have h36 : (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (CompletelyNormalSpace (ℕ → Bool)) := by
+      clear * -
+      let X : Type _ := ℕ → Bool
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace (ℕ → Bool))
+      | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace (ℕ → Bool))
+    have h35 : CompletelyNormalSpace (ℕ → Bool) := propLogic3 (CompletelyNormalSpace (ℕ → Bool)) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) h36 (fact20 branchAxiom1 branchAxiom2)
+    exact h35
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : NormalSpace (ℕ → Bool) :=
+  propLogic4 (CompletelyNormalSpace (ℕ → Bool)) (NormalSpace (ℕ → Bool)) (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (ℕ → Bool))) (fact21 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : NormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-normal» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact19 branchAxiom1 branchAxiom2) (fact22 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CountablyCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) :=
+  propLogic4 (CompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (CountablyCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact0 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.ScatteredSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.scatteredSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) := TopologyByExample.NsvGammaNCompact.not_hereditarilySeparableSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(Countable (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic10 (Countable (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.countable-implies-hereditarily-separable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact26 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(FirstCountableTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic130 (CompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Countable (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (FirstCountableTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologyByExample.ScatteredSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (T2Space (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact0 branchAxiom1 branchAxiom2) (fact5 branchAxiom1 branchAxiom2) (fact25 branchAxiom1 branchAxiom2) (fact27 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(PerfectlyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic30 (CountablyCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (FirstCountableTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (PerfectlyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact24 branchAxiom1 branchAxiom2) (fact28 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(PerfectlyNormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact29 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact31 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(Countable ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic136 (Countable ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) (NormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) (PerfectlyNormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) (T1Space ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) (fun _ _ _ ↦ «conditional_rule.countable-t1-normal-implies-perfectly-normal» (X := ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) (fact17 branchAxiom1 branchAxiom2) (fact23 branchAxiom1 branchAxiom2) (fact30 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact32 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Cardinal.mk (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ≤ Cardinal.continuum := TopologyByExample.NsvGammaNCompact.cardinalityAtMostContinuum branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact33 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Cardinal.mk (ℕ → Bool) = Cardinal.continuum := TopologyByExample.PowerCardinalities.cantor
+@[nolint unusedArguments]
+theorem fact34 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Cardinal.mk (ℕ → Bool) ≤ Cardinal.continuum :=
+  propLogic3 (Cardinal.mk (ℕ → Bool) ≤ Cardinal.continuum) (Cardinal.mk (ℕ → Bool) = Cardinal.continuum) (fun h1 ↦ «conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := (ℕ → Bool)) (h1 := h1)) (fact33 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact35 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Cardinal.mk ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) ≤ Cardinal.continuum :=
+  propLogic2 _ _ _ («conditional_rule.sum-cardinality-at-most-c» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact32 branchAxiom1 branchAxiom2) (fact34 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact36 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.weightAtMostContinuum branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact37 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : SecondCountableTopology Bool :=
+  propLogic4 (Finite Bool) (SecondCountableTopology Bool) (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (Bool))) (fact1 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact38 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.WeightAtMostContinuum Bool :=
+  propLogic4 (SecondCountableTopology Bool) (TopologyByExample.WeightAtMostContinuum Bool) (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (Bool))) (fact37 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact39 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.WeightAtMostContinuum (ℕ → Bool) :=
+  propLogic4 (TopologyByExample.WeightAtMostContinuum Bool) (TopologyByExample.WeightAtMostContinuum (ℕ → Bool)) (fun _ ↦ «conditional_rule.countable-power-weight-at-most-c» (X := (Bool))) (fact38 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact40 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact36 branchAxiom1 branchAxiom2) (fact39 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact41 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) := TopologyByExample.NsvGammaNCompact.not_hereditarilyParacompactSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact42 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic8 (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologicalSpace.MetrizableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact41 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact43 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-metrizable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact42 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact44 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.separableSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact45 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.SeparableSpace Bool :=
+  propLogic4 (SecondCountableTopology Bool) (TopologicalSpace.SeparableSpace Bool) (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Bool))) (fact37 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact46 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.SeparableSpace (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-separable» (X := (Bool))) (fact45 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact47 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.SeparableSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-separable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact44 branchAxiom1 branchAxiom2) (fact46 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact48 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ∀ S : Set (Set (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic3 (∀ S : Set (Set (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact44 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact49 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ∀ S : Set (Set (ℕ → Bool)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic3 (∀ S : Set (Set (ℕ → Bool)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologicalSpace.SeparableSpace (ℕ → Bool)) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (ℕ → Bool))) (fact46 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact50 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ∀ S : Set (Set ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic2 _ _ _ («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact48 branchAxiom1 branchAxiom2) (fact49 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact51 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(FirstCountableTopology ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-first-countable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact28 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact52 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) := TopologyByExample.NsvGammaNCompact.not_countablyTightSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact53 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(SequentialSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic8 (TopologyByExample.CountablyTightSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (SequentialSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact52 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact54 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(FrechetUrysohnSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic10 (FrechetUrysohnSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (SequentialSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact53 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact55 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(FrechetUrysohnSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact54 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact56 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(SequentialSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-sequential» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact53 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact57 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact52 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact58 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.RadialSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.radialSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact59 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.RadialSpace (ℕ → Bool) := by
+  first
+  | infer_instance
+  |
+    have h92 : (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (TopologyByExample.RadialSpace (ℕ → Bool)) := by
+      clear * -
+      let X : Type _ := ℕ → Bool
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := h1) : TopologyByExample.RadialSpace (ℕ → Bool))
+      | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace (ℕ → Bool))
+    have h91 : TopologyByExample.RadialSpace (ℕ → Bool) := propLogic4 (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) (TopologyByExample.RadialSpace (ℕ → Bool)) h92 (fact20 branchAxiom1 branchAxiom2)
+    exact h91
+@[nolint unusedArguments]
+theorem fact60 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.RadialSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-radial» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact58 branchAxiom1 branchAxiom2) (fact59 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact61 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : SeqCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) :=
+  propLogic6 (CompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologyByExample.ScatteredSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (SeqCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (T2Space (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ _ _ ↦ «conditional_rule.compact-t2-scattered-implies-sequentially-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact0 branchAxiom1 branchAxiom2) (fact5 branchAxiom1 branchAxiom2) (fact25 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact62 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Countable Bool :=
+  propLogic3 (Countable Bool) (Finite Bool) (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (Bool))) (fact1 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact63 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : SeqCompactSpace Bool :=
+  propLogic60 (CompactSpace Bool) (Countable Bool) (SeqCompactSpace Bool) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (Bool))) (fact2 branchAxiom1 branchAxiom2) (fact62 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact64 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : SeqCompactSpace (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-sequentially-compact» (X := (Bool))) (fact63 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact65 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : SeqCompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact61 branchAxiom1 branchAxiom2) (fact64 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact66 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.HasNontrivialConvergentSequence (ℕ → Bool) :=
+  propLogic23 (Finite (ℕ → Bool)) (TopologyByExample.HasNontrivialConvergentSequence (ℕ → Bool)) (SeqCompactSpace (ℕ → Bool)) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (h2 := h2)) (fact64 branchAxiom1 branchAxiom2) (fact12 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact67 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic24 _ _ _ («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact66 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact68 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic25 (CompletelyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologyByExample.ContainsBetaNat (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact18 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact69 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.ContainsBetaNat (ℕ → Bool)) :=
+  propLogic25 (CompletelyNormalSpace (ℕ → Bool)) (TopologyByExample.ContainsBetaNat (ℕ → Bool)) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (ℕ → Bool))) (fact21 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact70 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic28 _ _ _ («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact68 branchAxiom1 branchAxiom2) (fact69 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact71 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact41 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact72 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyNormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-completely-normal» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact18 branchAxiom1 branchAxiom2) (fact21 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact73 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact26 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact74 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(Subsingleton Bool) :=
+  have h123 : Nontrivial Bool := inferInstance
+  let : Nontrivial Bool := h123
+  (by
+    let X := Bool
+    let h_nontrivial := h123
+    exact (not_subsingleton X))
+@[nolint unusedArguments]
+theorem fact75 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
+  propLogic63 _ _ («conditional_rule.countable-power-scattered» (X := (Bool))) (fact74 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact76 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic11 _ _ _ («conditional_rule.sum-scattered» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact75 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact77 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ZeroDimensionalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.zeroDimensionalSpace branchAxiom1 branchAxiom2
+@[nolint unusedArguments]
+theorem fact78 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ZeroDimensionalSpace Bool :=
+  propLogic4 (DiscreteTopology Bool) (ZeroDimensionalSpace Bool) (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (Bool))) (fact6 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact79 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ZeroDimensionalSpace (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-zero-dimensional» (X := (Bool))) (fact78 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact80 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ZeroDimensionalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) :=
+  propLogic2 _ _ _ («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact77 branchAxiom1 branchAxiom2) (fact79 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact81 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.SequentiallyDiscreteSpace (ℕ → Bool)) :=
+  propLogic21 (Finite (ℕ → Bool)) (SeqCompactSpace (ℕ → Bool)) (TopologyByExample.SequentiallyDiscreteSpace (ℕ → Bool)) (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (ℕ → Bool))) (fact64 branchAxiom1 branchAxiom2) (fact12 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact82 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(ExtremallyDisconnected (ℕ → Bool)) :=
+  propLogic32 (ExtremallyDisconnected (ℕ → Bool)) (TopologyByExample.SequentiallyDiscreteSpace (ℕ → Bool)) (T2Space (ℕ → Bool)) (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (ℕ → Bool))) (fact9 branchAxiom1 branchAxiom2) (fact81 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact83 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(ExtremallyDisconnected ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic11 _ _ _ («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact82 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact84 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyRegularSpace Bool :=
+  propLogic3 (CompletelyRegularSpace Bool) (ZeroDimensionalSpace Bool) (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (Bool))) (fact78 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact85 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyRegularSpace (ℕ → Bool) :=
+  propLogic52 _ _ («conditional_rule.countable-power-completely-regular» (X := (Bool))) (fact84 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact86 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.FSpace (ℕ → Bool)) :=
+  propLogic66 (CompletelyRegularSpace (ℕ → Bool)) (TopologyByExample.FSpace (ℕ → Bool)) (TopologyByExample.HasNontrivialConvergentSequence (ℕ → Bool)) (T2Space (ℕ → Bool)) (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (ℕ → Bool))) (fact85 branchAxiom1 branchAxiom2) (fact9 branchAxiom1 branchAxiom2) (fact66 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact87 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.FSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic11 _ _ _ («conditional_rule.sum-f-space» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact86 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact88 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(∃ o : LinearOrder (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2), @OrderTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) _ o.toPreorder) := by
+  have h148 : (∃ o : LinearOrder (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2), @OrderTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) _ o.toPreorder) → (TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) → (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2
+    intro h1 h2
+    let : TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := h2
+    first
+    | exact («conditional_rule.linearly-orderable-separable-implies-hereditarily-separable» (X := X) (h1 := h1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))
+    | exact («conditional_rule.linearly-orderable-separable-implies-hereditarily-separable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))
+  have h147 : ¬(∃ o : LinearOrder (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2), @OrderTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) _ o.toPreorder) := propLogic37 (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (∃ o : LinearOrder (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2), @OrderTopology (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) _ o.toPreorder) (TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) h148 (fact44 branchAxiom1 branchAxiom2) (fact26 branchAxiom1 branchAxiom2)
+  exact h147
+@[nolint unusedArguments]
+theorem fact89 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(∃ o : LinearOrder ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)), @OrderTopology ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) _ o.toPreorder) :=
+  propLogic56 _ _ _ _ _ («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact0 branchAxiom1 branchAxiom2) (fact3 branchAxiom1 branchAxiom2) (fact88 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact90 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic38 (CompletelyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologyByExample.DyadicSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologicalSpace.MetrizableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ _ ↦ «conditional_rule.dyadic-completely-normal-implies-metrizable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact18 branchAxiom1 branchAxiom2) (fact42 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact91 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-dyadic» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact90 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact92 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic38 (∀ S : Set (Set (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (TopologyByExample.EberleinCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologicalSpace.MetrizableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ h2 ↦ «conditional_rule.eberlein-compact-ccc-implies-metrizable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (h2 := h2)) (fact48 branchAxiom1 branchAxiom2) (fact42 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact93 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact92 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact94 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
+  propLogic32 (TopologyByExample.CorsonCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologicalSpace.MetrizableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (fun _ _ ↦ «conditional_rule.corson-compact-separable-implies-metrizable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2))) (fact44 branchAxiom1 branchAxiom2) (fact42 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact95 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  propLogic13 _ _ _ («conditional_rule.sum-corson-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool))) (fact94 branchAxiom1 branchAxiom2)
+@[nolint unusedArguments]
+theorem fact96 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(PreconnectedSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) :=
+  have _h163 : Nonempty (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) := TopologyByExample.NsvGammaNCompact.nonempty branchAxiom1 branchAxiom2
+  have _h164 : Nonempty (ℕ → Bool) := inferInstance
+  propLogic39 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (ℕ → Bool)))
+end conditionalProof245
+open conditionalProof245 in
+theorem conditionalWitness245 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : (CompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (T2Space ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (¬(Finite ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(Countable ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (Cardinal.mk ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (∀ S : Set (Set ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(SequentialSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (SeqCompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (CompletelyNormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)), @OrderTopology ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (ℕ → Bool)))) :=
+  ⟨(fact4 branchAxiom1 branchAxiom2), (fact10 branchAxiom1 branchAxiom2), (fact13 branchAxiom1 branchAxiom2), (fact31 branchAxiom1 branchAxiom2), (fact35 branchAxiom1 branchAxiom2), (fact40 branchAxiom1 branchAxiom2), (fact43 branchAxiom1 branchAxiom2), (fact47 branchAxiom1 branchAxiom2), (fact50 branchAxiom1 branchAxiom2), (fact51 branchAxiom1 branchAxiom2), (fact55 branchAxiom1 branchAxiom2), (fact56 branchAxiom1 branchAxiom2), (fact57 branchAxiom1 branchAxiom2), (fact60 branchAxiom1 branchAxiom2), (fact65 branchAxiom1 branchAxiom2), (fact67 branchAxiom1 branchAxiom2), (fact70 branchAxiom1 branchAxiom2), (fact30 branchAxiom1 branchAxiom2), (fact71 branchAxiom1 branchAxiom2), (fact72 branchAxiom1 branchAxiom2), (fact73 branchAxiom1 branchAxiom2), (fact76 branchAxiom1 branchAxiom2), (fact80 branchAxiom1 branchAxiom2), (fact83 branchAxiom1 branchAxiom2), (fact87 branchAxiom1 branchAxiom2), (fact89 branchAxiom1 branchAxiom2), (fact91 branchAxiom1 branchAxiom2), (fact93 branchAxiom1 branchAxiom2), (fact95 branchAxiom1 branchAxiom2), (fact96 branchAxiom1 branchAxiom2)⟩
 
 end TopologyByExample.Generated.SliceCheckConditionalCompactHausdorff06
