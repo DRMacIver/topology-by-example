@@ -59,7 +59,14 @@ cover:
   \item \textbf{$426$ of $598$ candidates ($71.2\%$)} are currently resolved,
     leaving \textbf{$172$ unresolved candidates ($28.8\%$)}, of which
     \textbf{$111$ ($64.5\%$)} are already formally refuted in Lean~4 by our
-    conditional exclusion theorems;
+    conditional exclusion theorems; in Version~\MonographVersion, we further add
+    $26$ Lean-verified locally compact paracompactness structure theorems toward
+    the Arkhangel'ski\u{\i}--Tall and Gruenhage--Koszmider programme
+    (\cref{subsec:locally-compact-paracompact}) and complete \textbf{$100\%$
+    ($14/14$)} Lean-verified forcing certification of every multi-axiom
+    consistency regime together with full syntactic $\ZFC$ independence for all
+    $19$ tracked set-theoretic axioms (including both $\mathsf{NSV}$ and
+    $\mathsf{OCA}(\aleph_1)$ via Model~8, and random-real Model~9);
   \item across all $1{,}568$ literal combinations of size $\le 2$ ($56$
     single-property literals and $1{,}512$ signed pairs), \textbf{$0$ remain
     unresolved ($100.0\%$ resolved)}, leaving a minimal unresolved frontier of
@@ -128,14 +135,19 @@ $\mathfrak{s}=\aleph_1$, $2^{\aleph_1}=\cont$, $2^{\aleph_1}>\cont$,
 $\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\CH$, $\neg\CH$,
 $\mathsf{MA}(\sigma\text{-centred})$, $\mathsf{MA}(\aleph_1)$, $\mathsf{NSV}$,
 $\mathsf{OCA}$, or $\Diam$ in both prose and Lean signatures). Moreover,
-starting in Version~0.7.0, the relative and joint consistency of nearly all of
-these axiom regimes---$11$ of the $14$ entries in
-\texttt{content/consistency.yaml}, including $\mathsf{MA}(\aleph_1) +
-\mathsf{NSV}$, $\ST + \mathfrak{s}=\aleph_1 + 2^{\aleph_1}>\cont$, and full
-syntactic $\ZFC$ independence of all sixteen original axioms---is now
-\emph{itself machine-checked inside Lean~4} via our countable transitive model
-($M[G]$) forcing library (\texttt{TopologyByExample/Forcing/}, documented in
-the companion WIP monograph \emph{Set Theory by Example}, Version~0.2.0).
+in Version~\MonographVersion, the relative and joint consistency of \emph{every
+single one} of these axiom regimes---\textbf{$14$ of $14$ ($100\%$)} of the
+entries in \texttt{content/consistency.yaml}, including
+$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ (Model~6), $\ST +
+\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ (Model~7a), $\ST +
+\mathfrak{s} > \aleph_1 + 2^{\aleph_1} > \cont$ (Model~7b),
+$\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$ (Model~8),
+and random-real forcing $L[\mathrm{Random}(\omega_2)]$ (Model~9), together with
+full syntactic $\ZFC$ independence of all \textbf{$19$} tracked axioms ($38$
+unprovability theorems)---is \emph{itself machine-checked inside Lean~4} via
+our countable transitive model ($M[G]$) forcing library
+(\texttt{TopologyByExample/Forcing/}, documented in the companion WIP monograph
+\emph{Set Theory by Example}, Version~0.3.0).
 
 \section*{How to Read This Monograph}
 
@@ -170,16 +182,17 @@ dedicated set-theoretic foundations appendix):
     spaces anchoring the $179$ realised $\ZFC$ profiles, then turns to
     set-theoretic independence---proving the conditional constructions under
     $\Diam$, $\CH$, $\mathfrak{b}=\aleph_1$, $\ST$, $\mathfrak{s}/2^{\aleph_1}$,
-    and $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ alongside our
-    Lean-verified conditional exclusion theorems (under $\CH$,
-    $2^{\aleph_1}>\cont$, $\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$,
-    $\mathsf{MA}(\sigma\text{-centred})$, and $\mathsf{MA}(\aleph_1)$)---before
-    analysing the $9$ minimal size-$3$ frontier triples
-    (\cref{tab:ch-frontier-size2}) and auditing all $175$ remaining unresolved
-    candidates.
+    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$, and $\mathsf{MA}(\aleph_1) +
+    \mathsf{NSV}$ alongside our Lean-verified conditional exclusion theorems
+    (under $\CH$, $2^{\aleph_1}>\cont$, $\mathfrak{t}=\cont$,
+    $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$,
+    $\mathsf{MA}(\aleph_1)$, and $\mathsf{OCA}$) and our $26$ locally compact
+    paracompactness structure theorems---before analysing the $7$ minimal
+    size-$3$ frontier triples (\cref{tab:ch-frontier-size2}) and auditing all
+    $172$ remaining unresolved candidates.
   \item \textbf{\Cref{app:zfc,app:conditional,app:spaces,app:theorems}} provide
-    complete, auto-generated tables of all $179$ $\ZFC$ witnesses, all $244$
-    conditional-only witnesses, the full $104$-space base inventory with Lean~4
+    complete, auto-generated tables of all $179$ $\ZFC$ witnesses, all $247$
+    conditional-only witnesses, the full $105$-space base inventory with Lean~4
     declarations, and all $82$ direct unconditional implication theorems under
     $\mathrm{Cmp} \land \Ttwo$.
   \item \textbf{\Cref{app:set-theory}} (\emph{Set-Theoretic Foundations and
@@ -187,5 +200,7 @@ dedicated set-theoretic foundations appendix):
     the monograph---cardinal characteristics of the continuum, van Douwen's
     diagram, Jensen's diamond principle $\Diam$, normal binary Souslin trees
     $\ST$, Martin's Axiom $\mathsf{MA}$, and the Lean-verified $\ZFC$ axiom
-    implication graph---while intentionally omitting forcing metatheory.
+    implication graph---together with a complete cross-reference to the $12$
+    machine-checked CTM forcing models of \emph{Set Theory by Example}
+    (Version~0.3.0) certifying $14/14$ ($100\%$) of our consistency regimes.
 \end{itemize}

@@ -24,65 +24,66 @@ that exclude impossible combinations, and deducing genuine syntactic
 independence from first-order $\ZFC$.
 
 \begin{summarybox}[Current Status of \emph{Set Theory by Example} (Version~\MonographVersion)]
-Version~\MonographVersion\ expands the study from twelve axioms and four models
-to \textbf{seventeen set-theoretic axioms} (all sixteen original axioms of
-\texttt{content/axioms/} plus the Nyikos--Soukup--Veli\v{c}kovi\'c ccc tower
-principle $\NSV$) across \textbf{seven machine-checked countable transitive
-models of $\ZFC$}:
+Version~\MonographVersion\ completes the first full forcing atlas of the
+programme, analysing \textbf{nineteen set-theoretic axioms} (all sixteen
+original axioms of \texttt{content/axioms/}, the dominating number
+$\mathfrak{d} = \aleph_1$, the Nyikos--Soukup--Veli\v{c}kovi\'c ccc tower
+principle $\NSV$, and the Open Coloring Axiom $\OCAa$) across \textbf{twelve
+machine-checked countable transitive models of $\ZFC$}:
 \begin{itemize}
-  \item \textbf{Seven flagship models:} G\"odel's constructible universe $L$
+  \item \textbf{Twelve flagship models:} G\"odel's constructible universe $L$
     (Model~1), the Cohen models $L[\Add(\omega, \omega_2)]$ (Model~2) and
     $L[\Add(\omega, \aleph_\omega)]$ (Model~3), the Solovay--Tennenbaum
-    finite-support ccc iteration model of $\MA(\aleph_1)$ (Model~4), two
-    countably closed forcing models---$L[\Add(\omega_1, \aleph_{\omega+1})]$
-    (Model~5a) and the two-step extension
-    $L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$ (Model~5b)---and the
-    three-step Nyikos--Soukup--Veli\v{c}kovi\'c model
-    $L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$ (Model~6), alongside
-    our two pedagogical warm-up forcings ($\Add(\omega, \omega_2)$ over an
-    arbitrary CTM and the L\'evy collapse $\Col(\omega, \omega_1)$).
-  \item \textbf{$106$ of $119$ simultaneous-satisfiability cells Lean-verified:}
-    Models~1, 4, and~6 are $16/17$ resolved, Models~2 and~3 are $15/17$
-    resolved, and Models~5a and~5b are $14/17$ resolved
-    (\cref{tab:model-matrix-a,tab:model-matrix-b}); across the sixteen original
-    axioms in Models~1--4, $62$ of $64$ cells are proved, leaving only
-    $\clubstar$ in the two Cohen models open.
-  \item \textbf{$16/16$ syntactic $\ZFC$ independence theorems plus $\NSV$
-    consistency:} every one of the sixteen original axioms is proved formally
+    $\MA(\aleph_1)$ model (Model~4), countably closed Models~5a
+    ($L[\Add(\omega_1, \aleph_{\omega+1})]$) and~5b
+    ($L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$), the three-step NSV
+    model $L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$ (Model~6),
+    Souslin-preserving $\sigma$-centred Models~7a ($\ST +
+    \MA(\sigma\text{-centred}) + \neg\CH$) and~7b
+    ($L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$ with $\ST +
+    \mathfrak{s}, \mathfrak{b} > \aleph_1 + 2^{\aleph_1} > \cont$), the
+    $\OCAa + \MA(\aleph_1) + \neg\NSV$ model (Model~8), the random-real model
+    $L[\Random(\omega_2)]$ (Model~9), and the length-$\aleph_{\omega+1}$
+    Solovay--Tennenbaum model of $\MA(\aleph_1) + \aleph_\omega \le \cont$
+    (Model~10).
+  \item \textbf{$199$ of $228$ simultaneous-satisfiability cells Lean-verified
+    ($87.3\%$):} Models~6 and~8 are $100\%$ resolved ($19/19$ each), Models~2
+    and~3 are $18/19$ resolved (settling Good's $\clubstar$ in Cohen models
+    via a $\Delta$-system preservation theorem!), and across Models~1--4 all
+    $68$ of $68$ cells on the seventeen non-$\NSV$/$\OCA$ axioms ($100\%$) are
+    proved (\cref{tab:model-matrix-a,tab:model-matrix-b}).
+  \item \textbf{$19/19$ full syntactic $\ZFC$ independence ($38$ unprovability
+    theorems):} every single one of the nineteen tracked axioms---including
+    $\mathfrak{d} = \aleph_1$, $\NSV$, and $\OCAa$---is proved formally
     independent of first-order $\ZFC$ ($\ZFC \nvdash \varphi$ and
-    $\ZFC \nvdash \neg\varphi$, $32$ syntactic unprovability theorems in total),
-    and Model~6 proves $\ZFC \nvdash \neg\NSV$ together with the joint
-    consistency of $\MA(\aleph_1) + \cont = 2^{\aleph_1} = \aleph_2 + \NSV$
-    (\cref{tab:independence}).
-  \item \textbf{Direct Lean certification of \texttt{content/consistency.yaml}:}
-    $11$ of the $14$ multi-axiom joint consistency entries required across our
-    topology studies---including all four original entries and the exact
-    $[\MA(\aleph_1), \NSV]$ regime powering the completely normal $\gamma\N$
-    compactum of \emph{Compact Hausdorff Spaces} (Version~0.7.0)---are now
-    witnessed directly by our Lean-verified models
+    $\ZFC \nvdash \neg\varphi$; \cref{tab:independence}).
+  \item \textbf{$14/14$ ($100\%$) direct Lean certification of
+    \texttt{content/consistency.yaml}:} every multi-axiom joint consistency
+    combination required across our entire topology repository is now witnessed
+    directly by a machine-checked CTM forcing model in Lean~4
     (\cref{sec:consistency-yaml}).
+  \item \textbf{van Douwen diagram separations:} Models~1, 9, 2, 7b, and~4
+    explicitly separate $\mathfrak{d} < \cont$ (Model~9),
+    $\mathfrak{b} = \mathfrak{s} < \mathfrak{d}$ (Model~2), and
+    $\mathfrak{p} < \mathfrak{b}, \mathfrak{s}$ alongside $\cont < 2^{\aleph_1}$
+    (Model~7b).
 \end{itemize}
 \end{summarybox}
 
 \section*{Work-in-Progress Status and Honest Scope}
 
 Like the other unnumbered monographs in \texttt{monographs/wip/},
-Version~\MonographVersion\ of \emph{Set Theory by Example} does \emph{not}
-attempt to exhaust all $2^{17} = 131{,}072$ formal truth assignments. Its focus
-is concrete and demand-driven: to equip the \emph{Topology by Example}
-programme with a reusable, self-contained $M[G]$ forcing engine supporting
-constructible inner models, Cohen forcing, countably closed forcing
-$\Add(\omega_1, \kappa)$ (with Kunen's Souslin-tree preservation), finite-support
-ccc iterations, and specialised topological forcing models such as Model~6.
-
-One eighteenth axiom---Todor\v{c}evi\'c's Open Coloring Axiom $\OCA$---was also
-added to \texttt{content/axioms/} alongside $\NSV$, where we prove in Lean~4
-that $\OCA + \MA(\aleph_1) \Rightarrow \neg\NSV$ (refuting completely normal
-$\gamma\N$-spaces). Constructing a proper-forcing countable-support model of
-$\OCA + \MA(\aleph_1)$ (which will upgrade $\NSV$ from relative consistency to
-full syntactic independence) and adding $\sigma$-centred Hechler/Mathias
-iterations to cover the remaining three entries of
-\texttt{content/consistency.yaml} are the headline targets for Version~0.3.0.
+Version~\MonographVersion\ of \emph{Set Theory by Example} does not attempt to
+exhaust all $2^{19} = 524{,}288$ formal truth assignments. Rather, it delivers
+a complete, self-contained $M[G]$ forcing engine covering constructible inner
+models, Cohen forcing, countably closed forcing $\Add(\omega_1, \kappa)$ (with
+Kunen's Souslin-tree preservation and $\Diam$ forcing), finite-support ccc and
+$\sigma$-centred iterations (with Kunen~VII Ex.~H10 Souslin-tree preservation),
+pure-$\CH$ ccc open-coloring forcing ($\OCAa$), positive-measure closed-cylinder
+random-real forcing ($\Random(\kappa)$ with $\omega^\omega$-bounding), and
+large-continuum Solovay--Tennenbaum iterations. The natural next frontier for
+Version~0.4.0 is countable-support proper forcing (Jensen's $\CH + \SH$ and
+full $\OCA$ on spaces of size $\cont$).
 
 \section*{How to Read This Monograph}
 
@@ -95,24 +96,24 @@ prior familiarity with Lean~4 or formal proof assistants.
     self-contained tour of our countable transitive model ($M[G]$) forcing
     engine and first-order soundness framework.
   \item \textbf{Part~\ref{part:axioms} (\cref{ch:axioms})} motivates and
-    defines all seventeen axioms across four thematic groups, presents the
+    defines all nineteen axioms across four thematic groups, presents the
     Lean-verified $\ZFC$ implication diagram (\cref{fig:zfc-implications}),
-    and proves the key multi-premise $\ZFC$ theorems---including K\"onig's
-    theorem, tower cofinality, Bell's $\MA(\sigma\text{-centred}) \Rightarrow
-    \mathfrak{p} = \cont$, and $\MA(\aleph_1) \Rightarrow \neg(\mathfrak{s} =
-    \aleph_1)$.
+    and proves the key $\ZFC$ theorems---including K\"onig's theorem, tower
+    cofinality, Bell's $\MA(\sigma\text{-centred}) \Rightarrow \mathfrak{p} =
+    \cont$, Fichtenholz--Kantorovich $\mathfrak{p} = \cont \land \neg\CH
+    \Rightarrow 2^{\aleph_1} = \cont$, van~Douwen's $\mathfrak{s} \le
+    \mathfrak{d}$, and internal NSV Theorem~1.1 ($\OCAa \land \MA(\aleph_1)
+    \Rightarrow \neg\NSV$).
   \item \textbf{Part~\ref{part:models} (\cref{ch:models})} presents the
-    $7 \times 17$ simultaneous-satisfiability matrix
-    (\cref{tab:model-matrix-a,tab:model-matrix-b}) and develops all seven
-    flagship models in detail: $L$, $L[\Add(\omega, \omega_2)]$,
-    $L[\Add(\omega, \aleph_\omega)]$, Solovay--Tennenbaum $\MA(\aleph_1)$, the
-    countably closed forcing engine and Models~5a and~5b, and the three-step
-    Nyikos--Soukup--Veli\v{c}kovi\'c model (Model~6).
+    $12 \times 19$ simultaneous-satisfiability matrix
+    (\cref{tab:model-matrix-a,tab:model-matrix-b}) and develops all twelve
+    flagship models in detail.
   \item \textbf{Part~\ref{part:independence} (\cref{ch:independence})} derives
-    all sixteen syntactic $\ZFC$ independence theorems plus the relative
-    consistency of $\NSV$ (\cref{tab:independence}), audits all fourteen
-    entries of \texttt{content/consistency.yaml}, analyses the remaining open
-    cells, and lays out the Version~0.3.0 roadmap.
+    all nineteen syntactic $\ZFC$ independence theorems ($38$ unprovability
+    theorems; \cref{tab:independence}), certifies all $14/14$ entries of
+    \texttt{content/consistency.yaml} (\cref{tab:consistency-yaml}), summarises
+    our van~Douwen diagram separations, and outlines the Version~0.4.0 proper
+    forcing horizon.
   \item \textbf{\Cref{app:lean-index}} indexes every Lean~4 module and theorem
     backing the claims of this monograph.
 \end{itemize}

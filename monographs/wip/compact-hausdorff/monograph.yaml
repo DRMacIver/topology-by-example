@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Compact Hausdorff Spaces
 subtitle: A Work-in-Progress Partial Classification of Twenty-Eight Properties of Compacta
-version: "0.7.0"
+version: "0.8.0"
 date: "2026-12-07"
 slice: compact-hausdorff
 summary: >-
@@ -11,12 +11,12 @@ summary: >-
   convergence, hereditary, functional-analytic, and structural properties under
   the ambient compact Hausdorff hypothesis: Lean 4-verified implication theorems
   leave 598 candidate profiles (179 realised in ZFC, 247 conditional under
-  explicit set-theoretic axioms -- including the Nyikos-Soukup-Velickovic T5*
-  gamma-N compactification under MA(aleph_1) + NSV, directly certified by
-  Model 6 of our own Lean 4 CTM forcing library -- and 172 unresolved: 71.2%
-  resolved, with all 1,568 size-<=2 combinations resolved, only 7 minimal
-  size-3 frontier triples after eliminating both ccc/Sep & ~(t<=omega) & T5*
-  triples, 111 of the 172 unresolved candidates refuted by Lean-verified
-  conditional exclusion theorems, and ten complete structural layers), together
-  with a Lean-verified appendix of combinatorial set-theoretic foundations and
-  cross-references to our Lean-verified CTM forcing models.
+  explicit set-theoretic axioms, and 172 unresolved: 71.2% resolved, with all
+  1,568 size-<=2 combinations resolved, only 7 minimal size-3 frontier triples,
+  111 of the 172 unresolved candidates refuted by Lean-verified conditional
+  exclusion theorems, ten complete structural layers, and 26 additional locally
+  compact paracompactness theorems toward the Arkhangel'skii-Tall and
+  Gruenhage-Koszmider programme), backed by 100% Lean-verified forcing
+  certification of all fourteen multi-axiom consistency regimes and full
+  syntactic independence across nineteen set-theoretic axioms via twelve
+  machine-checked countable transitive models.
