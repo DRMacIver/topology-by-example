@@ -161,15 +161,16 @@ implication theorems (\cref{app:theorems}) together with their
 auxiliary-property chains proved in \cref{ch:theorems} (including the collapse
 $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$ of
 \cref{thm:f-ccc-ed}) reduce the universe of possible profiles to a certified
-cover of $598$ candidates. Of these $598$ candidates, $178$ ($29.8\%$) are
-witnessed unconditionally in $\ZFC$ and $185$ ($30.9\%$) are witnessed
-conditionally only under $\Diam$ ($102$), $\mathfrak{s}/2^{\aleph_1}$ ($29$),
-$\CH$ ($21$), $\ST$ ($19$), $\mathfrak{b}=\aleph_1$ ($10$), or
-$\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ ($4$), giving $363$ resolved
-profiles ($60.7\%$) and leaving $235$ unresolved candidates ($39.3\%$). Across
-all witness recipes, \cref{app:spaces} indexes $76$ base spaces in total ($49$
-$\ZFC$ base spaces plus $27$ additional spaces appearing only in conditional
-recipes: $24$ requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
+cover of $598$ candidates. Of these $598$ candidates, $179$ ($29.9\%$) are
+witnessed unconditionally in $\ZFC$ and $244$ ($40.8\%$) are witnessed
+conditionally only under $\Diam$ ($135$), $\mathfrak{s}/2^{\aleph_1}$ ($43$,
+including $9$ combined with $\ST$), $\CH$ ($29$), $\ST$ ($19$),
+$\mathfrak{b}=\aleph_1$ ($11$), or $\mathsf{MA}(\sigma\text{-centred}) +
+\neg\CH$ ($7$, including $2$ combined with $\ST$), giving $423$ resolved profiles
+($70.7\%$) and leaving $175$ unresolved candidates ($29.3\%$). Across all
+witness recipes, \cref{app:spaces} indexes $104$ base spaces in total ($50$
+$\ZFC$ base spaces plus $54$ additional spaces appearing only in conditional
+recipes: $51$ requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
 
 Inspecting \cref{tab:ch-property-coverage} row by row highlights the structure
 of the current classification:
@@ -186,7 +187,7 @@ of the current classification:
     $\mathrm{Met} \land \mathrm{ZD} \land \neg\mathrm{Sc} \land \neg\mathrm{LO}$
     and closes the metrizable layer unconditionally.
   \item \textbf{Ten completely resolved layers and near-complete structural
-    classes.} Seven non-metrizable structural layers are now $100\%$ resolved
+    classes.} Seven non-metrizable structural layers are $100\%$ resolved
     alongside $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$: spaces
     containing $\beta\N$ ($47/47$: $40$ $\ZFC$ and $7$ conditional);
     perfectly normal compacta $\Tsix$ ($25/25$: $13$ $\ZFC$ and $12$
@@ -197,46 +198,53 @@ of the current classification:
     disconnected compacta $\mathrm{ED}$ ($7/7$: $6$ $\ZFC$ and $1$
     conditional); and $F$-spaces ($13/13$: $12$ $\ZFC$ and $1$ conditional).
     Neighbouring classes stand close behind: scattered compacta $\mathrm{Sc}$
-    at $36/43$ ($83.7\%$: $22$ $\ZFC$ and $14$ conditional, with all $5$
-    remaining separable rows refuted under $2^{\aleph_1} > \cont$ by
-    \cref{thm:jones-scattered-hsep}); Eberlein compacta $\mathrm{Eb}$ at
-    $30/41$ ($73.2\%$, all $\ZFC$, with all $11$ remaining candidates lying in
-    $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$, which is consistently
-    empty under $\mathsf{MA}(\aleph_1)$, \cref{rem:yakovlev-eb-11}); Corson
+    at $38/43$ ($88.4\%$: $22$ $\ZFC$ and $16$ conditional, with all $3$
+    remaining non-Corson rows refuted under $2^{\aleph_1} > \cont$ by
+    \cref{thm:jones-scattered-hsep}); first-countable compacta $\mathrm{C}_1$
+    at $66/79$ ($83.5\%$); sequential compacta $\mathrm{Seq}$ at $155/190$
+    ($81.6\%$); radial compacta $\mathrm{Rad}$ at $176/218$ ($80.7\%$);
+    Fr\'echet--Urysohn compacta $\mathrm{FU}$ at $136/171$ ($79.5\%$);
+    Eberlein compacta $\mathrm{Eb}$ at $30/41$ ($73.2\%$, all $\ZFC$, with all
+    $11$ remaining candidates lying in $\mathrm{Eb} \land \Tfive \land
+    \neg\mathrm{hPar}$, which is consistently empty under
+    $\mathsf{MA}(\aleph_1)$, \cref{rem:eb-yakovlev}); hereditarily separable
+    compacta $\mathrm{hSep}$ at $49/69$ ($71.0\%$: $13$ $\ZFC$ and $36$
+    conditional, with all $20$ remaining rows excluded under
+    $\mathsf{MA}(\aleph_1)$ by \cref{thm:ma-szentmiklossy-s}); and Corson
     compacta $\mathrm{Cor}$ at $57/83$ ($68.7\%$: $45$ $\ZFC$ and $12$
-    conditional); and hereditarily separable compacta $\mathrm{hSep}$ at
-    $38/69$ ($55.1\%$: $13$ $\ZFC$ and $25$ conditional, with every remaining
-    $\mathrm{hSep} \land \neg\Tsix$ row excluded under $\mathsf{MA}(\aleph_1)$
-    by \cref{thm:ma-szentmiklossy-s}).
+    conditional, with all $6$ remaining $\mathrm{ccc}$ rows now excluded in
+    Lean~4 under both $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$,
+    \cref{thm:not-two-pow-corson-ccc-t5}).
   \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
-    are far from uniformly distributed. For $\mathrm{hSep}$, $25$ of the $38$
-    resolved profiles ($13$ $\ZFC$, $25$ conditional, out of $69$ candidates)
+    are far from uniformly distributed. For $\mathrm{hSep}$, $36$ of the $49$
+    resolved profiles ($13$ $\ZFC$, $36$ conditional, out of $69$ candidates)
     require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$, $\CH$, or
-    $\Diam$), reflecting compact $S$-spaces and Fedorchuk's compacta;
-    similarly, $127$ of the $217$ resolved countably tight profiles ($90$
-    $\ZFC$, $127$ conditional, out of $360$ candidates) and $14$ of the $36$
-    resolved scattered profiles ($22$ $\ZFC$, $14$ conditional, out of $43$
-    candidates) rely on axioms beyond $\ZFC$. Inside dyadic compacta, $12$ of
-    the $26$ resolved profiles arise from the $\mathfrak{s}/2^{\aleph_1}$
-    splitting-number dichotomy on $\{0,1\}^{\omega_1}$ and $[0,1]^{\omega_1}$;
-    $\mathrm{ED}$ ($1$ of $7$) and $F$ ($1$ of $13$) each gain their lone
-    conditional-only witness via $\beta D(\omega_1)$ under $2^{\aleph_1} =
-    \cont$; $\mathrm{Cor}$ includes $12$ conditional-only profiles ($45$
-    $\ZFC$, $12$ conditional) generated by Kunen's $\CH$ $\mathrm{ccc}$ Corson
-    compactum, its cube, and its diagonal quotient; and
-    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ supplies $4$ first-countable
-    completely normal non-$\mathrm{hPar}$ profiles via Gruenhage--Nyikos
-    squares $D(Q)^2$. By contrast, all $30$ resolved Eberlein profiles---alongside
-    the completely $\ZFC$-resolved classes $\mathrm{Fin}$, $\mathrm{Cnt}$, and
-    $\mathrm{Met}$---are witnessed unconditionally in $\ZFC$.
-  \item \textbf{Unresolved bulk and the size-$3$ frontier.} The largest pools
-    of unresolved candidates sit in non-metrizable, less structured regions---for
-    example, $w \le \cont$ ($490$ candidates, $273$ resolved), $\mathrm{ccc}$
-    ($327$ candidates, $163$ resolved), $\Tfive$ ($294$ candidates, $145$
-    resolved), and $\neg\mathrm{SeqC}$ ($245$ candidates, $114$ resolved). As
-    shown in \cref{ch:frontier}, every one of the $1{,}568$ literal
-    combinations of size $\le 2$ ($56$ singletons and $1{,}512$ signed pairs)
-    is resolved ($0$ remaining), leaving a minimal unresolved frontier of $36$
-    size-$3$ triples (\cref{tab:ch-frontier-size2}) across the $235$ remaining
-    candidates.
+    $\Diam$), reflecting compact $S$-spaces, Luzin compacta, Ivanov squares,
+    and Fedorchuk's compacta; similarly, $155$ of the $246$ resolved countably
+    tight profiles ($91$ $\ZFC$, $155$ conditional, out of $360$ candidates)
+    and $16$ of the $38$ resolved scattered profiles ($22$ $\ZFC$, $16$
+    conditional, out of $43$ candidates) rely on axioms beyond $\ZFC$. Inside
+    $\mathfrak{s}/2^{\aleph_1}$ regimes, the weight-$\aleph_1$ cubes and
+    Fedorchuk's~$1977$ small-cardinality Efimov compacta (together with their
+    Suslin-tree combinations and $\beta D(\omega_1)$) supply $43$ conditional
+    profiles; $\CH$ supplies $29$ profiles (Kunen's Corson family, compact
+    $S$-spaces including a $\Tfive$ Luzin compactum and sequential scattered
+    $S$-space, and Nyikos--Bella's radial compacta); and
+    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ supplies $7$ profiles via
+    Gruenhage--Nyikos squares $D(Q)^2$, the Mr\'owka $Q$-set compactum
+    $\Opc{\Psi(\mathcal{A}_Q)}$, and their $\ST$ products. By contrast, all
+    $30$ resolved Eberlein profiles---alongside the completely $\ZFC$-resolved
+    classes $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$---are witnessed
+    unconditionally in $\ZFC$.
+  \item \textbf{Unresolved bulk and the $9$-triple size-$3$ frontier.} The
+    remaining $175$ unresolved candidates concentrate inside non-metrizable
+    regions such as $w \le \cont$ ($490$ candidates, $326$ resolved),
+    $\mathrm{ccc}$ ($327$ candidates, $205$ resolved), $\Tfive$ ($294$
+    candidates, $160$ resolved), and $\neg\mathrm{SeqC}$ ($245$ candidates,
+    $150$ resolved). Crucially, $114$ of these $175$ unresolved candidates
+    ($65.1\%$) are already refuted in Lean~4 by conditional exclusion theorems,
+    every one of the $1{,}568$ literal combinations of size $\le 2$ is resolved
+    ($0$ remaining), and the minimal unresolved frontier has collapsed from
+    $36$ triples to just $9$ size-$3$ triples (\cref{tab:ch-frontier-size2}),
+    each matching a deep forcing-axiom theorem or an active open problem.
 \end{itemize}

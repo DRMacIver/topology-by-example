@@ -3,17 +3,19 @@ series: Topology by Example
 status: wip
 title: Compact Hausdorff Spaces
 subtitle: A Work-in-Progress Partial Classification of Twenty-Eight Properties of Compacta
-version: "0.5.0"
-date: "2026-12-06"
+version: "0.6.0"
+date: "2026-12-07"
 slice: compact-hausdorff
 summary: >-
   An unnumbered work-in-progress monograph classifying twenty-eight cardinal,
   convergence, hereditary, functional-analytic, and structural properties under
   the ambient compact Hausdorff hypothesis: Lean 4-verified implication theorems
-  leave 598 candidate profiles (178 realised in ZFC, 185 conditional under
-  explicit set-theoretic axioms, and 235 unresolved -- 60.7% resolved, with all
-  1,568 size-<=2 combinations resolved, 36 minimal size-3 frontier triples, and
-  ten complete structural layers: finite, countable, metrizable, beta-N,
-  perfectly normal, hereditarily paracompact, linearly orderable, dyadic,
-  extremally disconnected, and F-space compacta), together with a Lean-verified
-  appendix of combinatorial set-theoretic foundations and axiom implications.
+  leave 598 candidate profiles (179 realised in ZFC, 244 conditional under
+  explicit set-theoretic axioms, and 175 unresolved -- 70.7% resolved, with all
+  1,568 size-<=2 combinations resolved, only 9 minimal size-3 frontier triples,
+  114 of the 175 unresolved candidates already refuted by Lean-verified
+  conditional exclusion theorems, and ten complete structural layers: finite,
+  countable, metrizable, beta-N, perfectly normal, hereditarily paracompact,
+  linearly orderable, dyadic, extremally disconnected, and F-space compacta),
+  together with a Lean-verified appendix of combinatorial set-theoretic
+  foundations and axiom implications.

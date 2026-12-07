@@ -326,9 +326,9 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
     n_b1 = ax_counts[("bounding-number-aleph-one",)]
     n_ch = ax_counts[("ch",)]
     n_diam = ax_counts[("diamond",)]
-    n_ma = (
-        ax_counts[("martins-axiom-sigma-centred", "~ch")]
-        + ax_counts[("~ch", "martins-axiom-sigma-centred")]
+    n_ma = sum(
+        cnt for axs, cnt in ax_counts.items()
+        if "martins-axiom-sigma-centred" in axs
     )
     n_other = n_cond - n_st - n_b1 - n_ch - n_diam - n_ma
 
@@ -580,11 +580,14 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
                                 ):
                                     f3.append((cnt, props[i], vi, props[j], vj, props[k], vk))
         f3.sort(reverse=True)
+        shown_phrase = (
+            f"all {len(f3)}" if len(f3) <= 15 else f"the top 15 of {len(f3)}"
+        )
         lines = [
             "% Auto-generated size-3 frontier table (0 remaining size-<=2 frontier pairs!)",
             r"\begin{table}[htbp]",
             r"\centering",
-            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are the top 15 of {len(f3)} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
+            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are {shown_phrase} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
             r"\label{tab:ch-frontier-size2}",
             r"\scriptsize",
             r"\begin{tabular}{@{}r l r@{}}",

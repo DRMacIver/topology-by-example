@@ -23,7 +23,7 @@ forms:
 ---
 ## Definition
 
-Assume [the continuum hypothesis](../../axioms/ch.md), which yields $\mathfrak{b} = \aleph_1$ and an enumeration of all infinite subsets of $\mathbb{N}$ of length $\omega_1$. By transfinite recursion on $\omega_1$, extend the locally compact scattered topology of [Todorčević’s strong S-space](../todorcevic-strong-s/index.md) to $\mathbb{N} \sqcup \omega_1$ with $\mathbb{N}$ open discrete so that no infinite subset of $\mathbb{N}$ remains closed discrete while $\mathbb{N}$ fails to be relatively compact in any initial stage. The space is the one-point compactification of this locally compact extension.
+Assume [the continuum hypothesis](../../axioms/ch.md), which yields $\mathfrak{b} = \aleph_1$ and an enumeration of all infinite subsets of $\mathbb{N}$ of length $\omega_1$. By transfinite recursion on $\omega_1$, extend the locally compact scattered topology of [Todorčević’s strong S-space](../todorcevic-strong-s-space/index.md) to $\mathbb{N} \sqcup \omega_1$ with $\mathbb{N}$ open discrete so that no infinite subset of $\mathbb{N}$ remains closed discrete while $\mathbb{N}$ fails to be relatively compact in any initial stage. The space is the one-point compactification of this locally compact extension.
 
 ## Description
 
