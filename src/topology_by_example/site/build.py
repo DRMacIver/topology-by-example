@@ -476,6 +476,8 @@ class Site:
         #: what this build starts from: everything with drafts; otherwise without the slices in
         #: progress (``publish.publishable``)
         self.full = c if config.drafts else publishable(c)
+        if self.full is not c and "_rows" in c.__dict__:
+            self.full.__dict__["_rows"] = c._rows
         self.out = out_dir.resolve()
         self.config = config
         self.monographs: list[MonographEntry] = []
@@ -538,10 +540,13 @@ class Site:
             if self.monograph_by_slice:
                 # Archived non-monograph slices stay in content/slices/ and Lean, but only
                 # monograph-backed slices are published on the site.
+                prev_rows = self.full.__dict__.get("_rows")
                 self.full = dataclasses.replace(
                     self.full,
                     slices={sid: sl for sid, sl in self.full.slices.items() if sid in self.monograph_by_slice},
                 )
+                if prev_rows is not None:
+                    self.full.__dict__["_rows"] = prev_rows
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir

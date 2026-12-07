@@ -476,6 +476,7 @@ def test_lean_root_imports_generated_check():
     root = (LEAN_DIR / "TopologyByExample.lean").read_text(encoding="utf-8")
     assert f"import {GENERATED_MODULE}" in root
     assert f"import {SLICE_GENERATED_MODULE}" in root
+    assert f"import {SLICE_GENERATED_MODULE}Sparse" in root
 
 
 def test_generated_slice_check_up_to_date(slice_files):

@@ -662,6 +662,7 @@ def test_substring_pattern_preserves_long_literals():
 _USES_LIST_UL = re.compile(r'(<details class="uses-list"><summary>.*?</summary>\s*<ul>)(.*?)(</ul>\s*</details>)', re.S)
 _LI_ITEM = re.compile(r"<li>.*?</li>", re.S)
 _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
+_IDENT_TRIGGER_ALL = re.compile(r"(?=[a-z][A-Z]|[A-Z][0-9])")
 
 
 @pytest.fixture(scope="module")
@@ -699,50 +700,85 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
     names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
-    # Guard large dotted namespaces (notably TopologyByExample.*, >100k generated decls) by their
-    # exact prefix: if the prefix is absent from a page's text, no name in that group can match.
-    by_prefix: dict[str, list[str]] = {}
-    nodot_ungrouped: list[str] = []
-    dotted_ungrouped: list[str] = []
+    # Index every name by a mandatory 3-character anchor around its first '.' (for qualified names)
+    # or its first camel-case / uppercase-digit transition (for unqualified names). Checking every
+    # '.' and every overlapping trigger position in each page's text preserves exact substring
+    # semantics while avoiding thousands of trie matches per page.
+    dotted_by_3gram: dict[str, list[str]] = {}
+    dotted_edge: list[str] = []
+    nodot_len2: set[str] = set()
+    nodot_by_right3: dict[str, list[str]] = {}
+    nodot_by_left3: dict[str, list[str]] = {}
     for n in names:
         dot = n.find(".")
-        if dot > 0:
-            by_prefix.setdefault(n[:dot + 1], []).append(n)
-        elif dot == 0:
-            dotted_ungrouped.append(n)
+        if dot >= 0:
+            if 0 < dot < len(n) - 1:
+                dotted_by_3gram.setdefault(n[dot - 1:dot + 2], []).append(n)
+            else:
+                dotted_edge.append(n)
         else:
-            nodot_ungrouped.append(n)
-    guarded: list[tuple[str, list[str]]] = []
-    for prefix, group in by_prefix.items():
-        if len(group) >= 50:
-            guarded.append((prefix, group))
-        else:
-            dotted_ungrouped.extend(group)
-    guarded_patterns: dict[str, re.Pattern] = {}
-    dotted_pattern = _substring_pattern(dotted_ungrouped)
-    nodot_pattern = _substring_pattern(nodot_ungrouped)
+            m = _IDENT_TRIGGER.search(n)
+            start = m.start()
+            if start + 3 <= len(n):
+                nodot_by_right3.setdefault(n[start:start + 3], []).append(n)
+            elif start > 0:
+                nodot_by_left3.setdefault(n[start - 1:start + 2], []).append(n)
+            else:
+                nodot_len2.add(n)
+    dotted_edge_pattern = _substring_pattern(dotted_edge) if dotted_edge else None
     rules = [r for r in RULES if r.category in ("lean", "internal") and r.id not in _UI_RULES and r.scope is None]
     assert len(_reader_pages) > 50
     for p, html, text in _reader_pages:
         main = html.split('<main id="main" tabindex="-1">', 1)[1]
         assert "<code>" not in main, p
+        lower = text.lower()
         for r in rules:
+            if not r.could_match(text, lower):
+                continue
             m = r.pattern.search(text)
             assert m is None, (p.name, r.id, m and text[max(0, m.start() - 60):m.end() + 60])
         if "." in text:
-            identifier = dotted_pattern.search(text)
-            assert identifier is None, (p.name, identifier and identifier.group(0))
-            for prefix, group in guarded:
-                if prefix in text:
-                    pat = guarded_patterns.get(prefix)
-                    if pat is None:
-                        pat = guarded_patterns[prefix] = _substring_pattern(group)
-                    identifier = pat.search(text)
-                    assert identifier is None, (p.name, identifier and identifier.group(0))
+            if dotted_edge_pattern is not None:
+                identifier = dotted_edge_pattern.search(text)
+                assert identifier is None, (p.name, identifier and identifier.group(0))
+            pos = text.find(".")
+            end = len(text) - 1
+            seen_3: set[str] = set()
+            while pos >= 0:
+                if 0 < pos < end:
+                    key = text[pos - 1:pos + 2]
+                    if key not in seen_3:
+                        seen_3.add(key)
+                        bucket = dotted_by_3gram.get(key)
+                        if bucket is not None:
+                            for cand in bucket:
+                                assert cand not in text, (p.name, cand)
+                pos = text.find(".", pos + 1)
         if _IDENT_TRIGGER.search(text):
-            identifier = nodot_pattern.search(text)
-            assert identifier is None, (p.name, identifier and identifier.group(0))
-        lower = text.lower()
+            seen_r: set[str] = set()
+            seen_l: set[str] = set()
+            tlen = len(text)
+            for m in _IDENT_TRIGGER_ALL.finditer(text):
+                s = m.start()
+                if nodot_len2:
+                    two = text[s:s + 2]
+                    assert two not in nodot_len2, (p.name, two)
+                if s + 3 <= tlen:
+                    rkey = text[s:s + 3]
+                    if rkey not in seen_r:
+                        seen_r.add(rkey)
+                        bucket = nodot_by_right3.get(rkey)
+                        if bucket is not None:
+                            for cand in bucket:
+                                assert cand not in text, (p.name, cand)
+                if s > 0:
+                    lkey = text[s - 1:s + 2]
+                    if lkey not in seen_l:
+                        seen_l.add(lkey)
+                        bucket = nodot_by_left3.get(lkey)
+                        if bucket is not None:
+                            for cand in bucket:
+                                assert cand not in text, (p.name, cand)
         for word in ("asserted", "derived", "base space", "top space"):
             assert word not in lower, (p.name, word)
 
