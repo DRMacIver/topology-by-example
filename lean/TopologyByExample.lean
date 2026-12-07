@@ -20,6 +20,9 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
+public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
+public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 public import TopologyByExample.Forcing.ExtensionZFC
 public import TopologyByExample.Forcing.Generic
 public import TopologyByExample.Forcing.Internal.Axioms
@@ -634,6 +637,7 @@ public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
 public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
+public import TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
