@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.NovakSpace
 
 /-!
 # Dataset-Mined Conjectures and Research Frontier Open Problems
@@ -1302,5 +1305,24 @@ tests ZFC boundary.) -/
 def PolytopeChNonseparablePerfectlyNormalCompact : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompactSpace X ∧ T2Space X ∧ PerfectlyNormalSpace X ∧ ¬ SeparableSpace X
+
+/-- Is Duncan's space zero-dimensional? [steen-seebach-2e, Problem 145, p. 212; Type A (ZFC)].
+Does Duncan's space have a base of clopen sets? (Disproved in ZFC by
+`TopologyByExample.DuncanSpace.not_zeroDimensionalSpace`.) -/
+def DuncanSpaceZeroDimensional : Prop :=
+  ZeroDimensionalSpace TopologyByExample.DuncanSpace
+
+/-- Is Novak's space normal in ZFC? [van-douwen-1993-normal-products, Section 3, p. 512;
+Type A (ZFC)]. Is Novak's subspace of `βℕ` normal? (Disproved in ZFC by
+`TopologyByExample.NovakSpace.not_normalSpace`.) -/
+def NovakSpaceNormal : Prop :=
+  NormalSpace TopologyByExample.NovakSpace.Carrier
+
+/-- Is the countable power of the Franklin–Rajagopalan space normal?
+[handbook-set-theoretic-topology, ch. 3 (van Douwen), Example 7.1, pp. 133–134; Type A (ZFC)].
+Is the countable product `ℕ → FranklinRajagopalan` normal? (Proved in ZFC by
+`TopologyByExample.FranklinRajagopalanPower.instNormalSpace`.) -/
+def FranklinRajagopalanPowerNormal : Prop :=
+  NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)
 
 end TopologyByExample.OpenProblems.FrontierMined

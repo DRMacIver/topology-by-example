@@ -3266,8 +3266,10 @@ class Site:
     def catalogue_neighbours(self, entry: OpenProblemEntry) -> tuple[OpenProblemEntry | None, OpenProblemEntry | None]:
         if self.catalogue is None:
             return (None, None)
-        idx = entry.rank - 1
         probs = self.catalogue.problems
+        idx = self.catalogue.index_by_id.get(entry.id)
+        if idx is None:
+            return (None, None)
         prev_e = probs[idx - 1] if idx > 0 else None
         next_e = probs[idx + 1] if idx + 1 < len(probs) else None
         return (prev_e, next_e)

@@ -3,18 +3,18 @@
   "generated": "2026-12-08",
   "project": "Topology by Example",
   "description": "Exhaustively mined, audited, deduplicated, and ranked catalogue of 4874 open problems in pure topology and project-frontier conjectures, each paired with a Lean 4 formalization in TopologyByExample.OpenProblems.* and verified bibliographic provenance.",
-  "total_problems": 4874,
+  "total_problems": 4877,
   "total_modules": 33,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 94,
       "A": 857,
-      "B": 3554,
+      "B": 3557,
       "C": 369
     },
     "by_logical_type": {
-      "Type A (ZFC)": 4338,
+      "Type A (ZFC)": 4341,
       "Type C (Consistency)": 403,
       "Type B (Conditional)": 133
     },
@@ -33,11 +33,11 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 510
+        "count": 511
       },
       "beta-nat-ultrafilters": {
         "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
-        "count": 169
+        "count": 170
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
@@ -49,7 +49,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 660
+        "count": 661
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -121,7 +121,7 @@
       "FrontierMined": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-        "count": 119
+        "count": 122
       },
       "Opit1SetTheoretic": {
         "wave": "Wave 1 (OPIT I & II)",
@@ -139141,6 +139141,87 @@
       "status_notes": "Completely unresolved in WIP Other Properties study; may be a missing classical theorem, construction, or set-theoretic boundary.",
       "rank": 4874,
       "id": "TBE-OP-4874"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.DuncanSpaceZeroDimensional",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1312,
+      "wave": "Core",
+      "title": "Is Duncan’s space zero-dimensional?",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does Duncan’s space (Steen & Seebach Example 136) have a base of clopen sets (i.e. is it zero-dimensional)?",
+      "standing_assumptions": [
+        "Duncan’s space"
+      ],
+      "origin_authors": [
+        "L. A. Steen",
+        "J. A. Seebach Jr."
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Problem 145, p. 212; Example 136, pp. 153–154",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Disproved in ZFC in this repository (PR #1, 2026-12-03): every nonempty clopen subset contains a point of density 1, so Duncan’s space is not zero-dimensional.",
+      "rank": 4875,
+      "id": "TBE-OP-4875"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NovakSpaceNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1318,
+      "wave": "Core",
+      "title": "Normality of Novak’s space in ZFC",
+      "domain": "beta-nat-ultrafilters",
+      "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is Novak’s countably compact subspace of βℕ normal in ZFC (without assuming CH)?",
+      "standing_assumptions": [
+        "Novak’s subspace of βℕ"
+      ],
+      "origin_authors": [
+        "J. Novák",
+        "E. K. van Douwen"
+      ],
+      "source_id": "van-douwen-1993-normal-products",
+      "locator": "Section 3, p. 512",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Disproved in ZFC in this repository (PR #1, 2026-12-03): Novak’s space is provably not normal in ZFC, removing the CH assumption of van Douwen (1993).",
+      "rank": 4876,
+      "id": "TBE-OP-4876"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FranklinRajagopalanPowerNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1325,
+      "wave": "Core",
+      "title": "Normality of the countable power of the Franklin–Rajagopalan space",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is the countable product X^ℕ of the Franklin–Rajagopalan space X normal in ZFC?",
+      "standing_assumptions": [
+        "Countable power of the Franklin–Rajagopalan space"
+      ],
+      "origin_authors": [],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 3 (van Douwen), Example 7.1, pp. 133–134; grid normality frontier",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Proved normal in ZFC in this repository (PR #1, 2026-12-03) via Fodor’s pressing-down lemma on closures in the countable power of the one-point compactification.",
+      "rank": 4877,
+      "id": "TBE-OP-4877"
     }
   ]
 }

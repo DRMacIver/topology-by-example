@@ -21,4 +21,31 @@
 #     pr_url: "https://github.com/..." # optional
 #     notes: "Short description of the proof or formalization."
 
-solutions: []
+solutions:
+  - problem_id: TBE-OP-4875
+    resolution: disproved
+    date: "2026-12-03"
+    contributor: "deklanw"
+    github: "deklanw"
+    model: "Fable 5.2 / Astra 6.2 / Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.DuncanSpace.not_zeroDimensionalSpace"
+    pr_url: "https://github.com/DRMacIver/topology-by-example/pull/1"
+    notes: "Proved in ZFC that every nonempty clopen subset of Duncan's space contains a point of density 1, whereas points of density < 1 form an open neighborhood of a density-0 point; hence Duncan's space is not zero-dimensional."
+  - problem_id: TBE-OP-4876
+    resolution: disproved
+    date: "2026-12-03"
+    contributor: "deklanw"
+    github: "deklanw"
+    model: "Fable 5.2 / Astra 6.2 / Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.NovakSpace.not_normalSpace"
+    pr_url: "https://github.com/DRMacIver/topology-by-example/pull/1"
+    notes: "Removed the CH assumption from van Douwen's non-normality argument, proving in ZFC that Novak's subspace of beta N is not normal."
+  - problem_id: TBE-OP-4877
+    resolution: proved
+    date: "2026-12-03"
+    contributor: "deklanw"
+    github: "deklanw"
+    model: "Fable 5.2 / Astra 6.2 / Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.FranklinRajagopalanPower.instNormalSpace"
+    pr_url: "https://github.com/DRMacIver/topology-by-example/pull/1"
+    notes: "Proved in ZFC via Fodor's pressing-down lemma that disjoint closed subsets of the countable power of the Franklin–Rajagopalan space have disjoint closures in the countable power of its one-point compactification."

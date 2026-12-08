@@ -197,6 +197,7 @@ class OpenProblemsCatalogue:
 
     problems: tuple[OpenProblemEntry, ...]
     by_id: dict[str, OpenProblemEntry]
+    index_by_id: dict[str, int]
     by_slug: dict[str, OpenProblemEntry]
     by_domain: dict[str, tuple[OpenProblemEntry, ...]]
     domain_labels: dict[str, str]
@@ -528,6 +529,7 @@ def load_open_problems_catalogue(
     return OpenProblemsCatalogue(
         problems=tuple(entries),
         by_id=by_id,
+        index_by_id={e.id: i for i, e in enumerate(entries)},
         by_slug=by_slug,
         by_domain=by_domain,
         domain_labels=domain_labels,
