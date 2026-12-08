@@ -169,6 +169,7 @@ public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesCore
@@ -178,7 +179,9 @@ public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
+public import TopologyByExample.Theorems.PolishSpacesZeroDimClose
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
@@ -426,6 +429,14 @@ assert_standard_axioms TopologyByExample.Collapse.baireSpace
 -- collapse-closed-metrizable: Collapsing a closed subset of a metrizable space gives a T₁, perfectly normal, paracompact space
 noncomputable example := @TopologyByExample.Collapse.metrizable_collapse
 assert_standard_axioms TopologyByExample.Collapse.metrizable_collapse
+-- compact-embeddable-in-real-line-cdh-implies-zero-dim: Compact countable dense homogeneous subspaces of the real line are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.compact_embeddableInRealLine_cdh_zeroDimensional
+-- compact-embeddable-in-real-line-implies-linearly-orderable: Compact subspaces of the real line are linearly orderable
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.compact_embeddableInRealLine_linearlyOrderable
 -- compact-metric-no-separated-sequence: Compact metric sets contain no infinite uniformly separated sequence
 noncomputable example := @TopologyByExample.CompleteErdos.no_compact_separated_sequence
 assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequence
@@ -473,6 +484,10 @@ assert_standard_axioms TopologyByExample.dense_composant
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [Countable X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_preconnectedSpace_of_countable
+-- connected-discrete-isolated-implies-group: Connected discrete spaces with an isolated point admit a topological group structure
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [DiscreteTopology X] [TopologyByExample.HasIsolatedPoint X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.PolishSpaces.connected_discrete_isolated_group
 -- connected-embeddable-in-real-line-implies-locally-connected: Connected subspaces of the real line are locally connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     LocallyConnectedSpace X :=
@@ -738,6 +753,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [Top
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] :
     TopologyByExample.CorsonCompactSpace X :=
     TopologyByExample.CompactHausdorff.eberleinCompact_corsonCompact
+-- embeddable-in-real-line-homogeneous-not-td-implies-linearly-orderable: Homogeneous non-totally-disconnected subspaces of the real line are linearly orderable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_homogeneous_not_totallyDisconnected_linearlyOrderable h3
 -- embeddable-in-real-line-homogeneous-not-td-implies-locally-connected: Homogeneous non-totally-disconnected subspaces of the real line are locally connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
     LocallyConnectedSpace X :=
@@ -1052,6 +1071,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace (OnePoint X)) → (NormalSpace X)) :=
     fun h ↦ by_contra fun hn ↦ TopologyByExample.not_completelyNormalSpace_onePoint hn h
+-- one-point-compactification-punctiform-and-emb: One-point compactifications reflect punctiformity and real-line embeddability
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PunctiformSpace (OnePoint X)) → (TopologyByExample.PunctiformSpace X)) ∧ ((TopologyByExample.EmbeddableInRealLine (OnePoint X)) → (TopologyByExample.EmbeddableInRealLine X)) :=
+    ⟨fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_punctiform_of_onePoint, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_embeddableInRealLine_of_onePoint⟩
 -- one-point-compactification-radial-reflection: One-point compactification reflects radiality
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.RadialSpace (OnePoint X)) → (TopologyByExample.RadialSpace X)) :=
@@ -1079,6 +1102,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.TotallyPathDisconnectedSpace (OnePoint X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
     fun _ ↦ TopologyByExample.totallyPathDisconnectedSpace_of_onePoint
+-- one-point-compactification-weakly-infinite-dimensional: One-point compactifications preserve weak infinite-dimensionality
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space X) → (WeaklyLocallyCompactSpace X) → (TopologyByExample.WeaklyInfiniteDimensionalSpace X) → (TopologyByExample.WeaklyInfiniteDimensionalSpace (OnePoint X))) :=
+    fun ht2 hlc hwid ↦ by let := ht2; let := hlc; let := hwid; exact TopologyByExample.PolishSpaces.onePoint_weaklyInfiniteDimensional
 -- one-point-compactification-well-order: The one-point compactification of a well-ordered space is the order with a greatest element added
 noncomputable example := @TopologyByExample.exists_onePoint_homeomorph_withTop_of_wellFoundedLT
 assert_standard_axioms TopologyByExample.exists_onePoint_homeomorph_withTop_of_wellFoundedLT
@@ -1493,6 +1520,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [Topo
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
+-- scattered-no-isolated-implies-not-dispersion-point: Scattered spaces without isolated points have no dispersion point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    ¬(TopologyByExample.HasDispersionPoint X) :=
+    TopologyByExample.PolishSpaces.scattered_no_isolated_not_hasDispersionPoint h2
 -- scattered-second-countable-cdh-implies-discrete: Second countable scattered countable dense homogeneous spaces are discrete
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     DiscreteTopology X :=
@@ -1869,6 +1900,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.EberleinCompactSpace X) → (TopologyByExample.EberleinCompactSpace Y) → (TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.EberleinCompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.EberleinCompactSpace Y)) :=
     ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; exact (TopologyByExample.CompactHausdorff.wedge_eberleinCompact_iff).mpr ⟨h1, h2⟩, fun hX hY h ↦ by let := hX; let := hY; exact ((TopologyByExample.CompactHausdorff.wedge_eberleinCompact_iff).mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact ((TopologyByExample.CompactHausdorff.wedge_eberleinCompact_iff).mp h).2⟩
+-- wedge-finite-dimensional: Closed-point wedges and finite dimensionality
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.FiniteDimensionalSpace X) → (TopologyByExample.FiniteDimensionalSpace Y) → (TopologyByExample.FiniteDimensionalSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.FiniteDimensionalSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.FiniteDimensionalSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.FiniteDimensionalSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.FiniteDimensionalSpace Y)) :=
+    ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.PolishSpaces.wedge_finiteDimensional_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.PolishSpaces.wedge_finiteDimensional_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.PolishSpaces.wedge_finiteDimensional_iff.mp h).2⟩
 -- wedge-lindelof: Closed-point wedges and the Lindelöf property
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (LindelofSpace X) → (LindelofSpace Y) → (LindelofSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (LindelofSpace (TopologyByExample.ClosedPointWedge X Y)) → (LindelofSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (LindelofSpace (TopologyByExample.ClosedPointWedge X Y)) → (LindelofSpace Y)) :=
@@ -1881,10 +1916,30 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (PreconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.HasDispersionPoint Y)) :=
     fun hX hY hc1 hc2 hb ↦ by by_contra hnd; let := hX; let := hY; let := hc1; let := hc2; exact TopologyByExample.ClosedPointWedge.not_biconnectedSpace_of_not_hasDispersionPoint_right hnd hb
+-- wedge-not-cdh-lc-crowded-nlc: Closed-point wedges mixing a crowded locally compact Hausdorff summand with a nowhere locally compact summand are not countable dense homogeneous
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (T2Space X) → (SecondCountableTopology (TopologyByExample.ClosedPointWedge X Y)) → (LocallyCompactSpace X) → (TopologyByExample.NowhereLocallyCompactSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.HasIsolatedPoint X)) :=
+    fun hX hY ht2 hsc hlc hnlc hcdh ↦ by let := hX; let := hY; let := ht2; let := hsc; let := hlc; let := hnlc; exact Classical.byContradiction fun hno ↦ TopologyByExample.PolishSpaces.wedge_not_cdh_of_lc_crowded_nlc hno hcdh
+-- wedge-not-homogeneous-nlc-lc: Closed-point wedges mixing nowhere locally compact and locally compact summands are not homogeneous
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.NowhereLocallyCompactSpace X) → (T2Space Y) → (LocallyCompactSpace Y) → (TopologyByExample.HomogeneousSpace (TopologyByExample.ClosedPointWedge X Y)) → False) :=
+    fun hX hY hnlc ht2 hlc ↦ by let := hX; let := hY; let := hnlc; let := ht2; let := hlc; exact TopologyByExample.PolishSpaces.wedge_not_homogeneous_of_nowhereLocallyCompact_locallyCompact
+-- wedge-not-homogeneous-td-conn: Closed-point wedges mixing totally disconnected and connected nontrivial summands are not homogeneous
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nontrivial Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.HomogeneousSpace (TopologyByExample.ClosedPointWedge X Y)) → False) :=
+    fun hX hY htd hc ↦ by let := hX; let := hY; let := htd; let := hc; exact TopologyByExample.PolishSpaces.wedge_not_homogeneous_of_totallyDisconnected_connected
 -- wedge-not-hyperconnected: Closed-point wedges of spaces with at least two points are not hyperconnected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nontrivial Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (PreirreducibleSpace (TopologyByExample.ClosedPointWedge X Y)) → False) :=
     fun hX hY h ↦ by let := hX; let := hY; exact TopologyByExample.ClosedPointWedge.not_preirreducibleSpace h
+-- wedge-not-nowhere-locally-compact-right: Closed-point wedges with a nontrivial locally compact Hausdorff right summand are not nowhere locally compact
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (T2Space Y) → (LocallyCompactSpace Y) → (TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → False) :=
+    fun hX hY ht2 hlc ↦ by let := hX; let := hY; let := ht2; let := hlc; exact TopologyByExample.PolishSpaces.wedge_not_nowhereLocallyCompact_of_locallyCompact_right
+-- wedge-not-nowhere-locally-compact: Closed-point wedges with a nontrivial locally compact Hausdorff summand are not nowhere locally compact
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (T2Space X) → (LocallyCompactSpace X) → (TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → False) :=
+    fun hX hY ht2 hlc ↦ by let := hX; let := hY; let := ht2; let := hlc; exact TopologyByExample.PolishSpaces.wedge_not_nowhereLocallyCompact_of_locallyCompact_left
 -- wedge-radial: Closed-point wedges and radiality
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.RadialSpace X) → (TopologyByExample.RadialSpace Y) → (TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.RadialSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.RadialSpace Y)) :=

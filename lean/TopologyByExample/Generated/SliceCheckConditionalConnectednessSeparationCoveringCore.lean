@@ -3111,6 +3111,12 @@ theorem «conditional_rule.t2-weakly-locally-compact-implies-regular» (X : Type
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.totally-disconnected-implies-punctiform» (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.PunctiformSpace X :=
   TopologyByExample.PolishSpaces.totallyDisconnected_punctiform

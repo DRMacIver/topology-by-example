@@ -117,9 +117,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -337,6 +339,9 @@ example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continu
 -- complete-erdos-dispersion-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity :=
     inferInstance
+-- complete-erdos-dispersion-space: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CompleteErdosInfinity :=
+    TopologyByExample.PolishSpaces.completeErdosDispersion_dimAtMostOne
 -- complete-erdos-dispersion-space: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompleteErdosInfinity) :=
     TopologyByExample.PolishSpaces.completeErdosDispersion_not_embeddableInRealLine
@@ -980,6 +985,12 @@ example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.PseudoArcC
 -- pseudo-arc: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty TopologyByExample.PseudoArcConstruction.Space :=
     TopologyByExample.PolishSpaces.pseudoArc_fixedPointProperty
+-- pseudo-arc: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.PseudoArcConstruction.Space) :=
+    TopologyByExample.PolishSpaces.pseudoArc_not_hasCountableDispersionSet
+-- pseudo-arc: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.PseudoArcConstruction.Space :=
+    TopologyByExample.PolishSpaces.pseudoArc_homogeneous
 -- pseudo-arc: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.PseudoArcConstruction.Space) :=
     TopologyByExample.PseudoArcConstruction.not_locallyConnectedSpace

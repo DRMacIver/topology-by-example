@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
@@ -1978,6 +1979,41 @@ example : Cardinal.mk (Topology.WithUpper (Icc (0 : ℝ) 1)) = Cardinal.continuu
 -- right-order-unit-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
     TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
+-- rigid-square
+noncomputable example : TopologicalSpace TopologyByExample.RigidSquare := inferInstance
+-- rigid-square: compact = true
+example : CompactSpace TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.compactSpace
+-- rigid-square: contractible = true
+example : ContractibleSpace TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.contractibleSpace
+-- rigid-square: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RigidSquare) :=
+    TopologyByExample.RigidSquare.not_dimAtMostOneSpace
+-- rigid-square: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.finiteDimensionalSpace
+-- rigid-square: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.fixedPointProperty
+-- rigid-square: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RigidSquare) :=
+    TopologyByExample.RigidSquare.not_hasCountableDispersionSet
+-- rigid-square: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.locallyConnectedSpace
+-- rigid-square: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.metrizableSpace
+-- rigid-square: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.rigidSpace
+-- Condition nonempty of rigid-square
+example : Nonempty TopologyByExample.RigidSquare :=
+    @Nontrivial.to_nonempty _ TopologyByExample.RigidSquare.nontrivial
+-- Condition nontrivial of rigid-square
+example : Nontrivial TopologyByExample.RigidSquare :=
+    TopologyByExample.RigidSquare.nontrivial
 -- roy-lattice-space
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Space := inferInstance
 -- roy-lattice-space: countable = true

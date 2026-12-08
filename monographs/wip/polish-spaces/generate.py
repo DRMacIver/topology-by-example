@@ -495,6 +495,104 @@ def generate_bucket_tables(c, m) -> str:
     return "\n".join(lines)
 
 
+def generate_frontier_triage(m) -> str:
+    props = m["properties"]
+    idx = {p: i for i, p in enumerate(props)}
+    wit_set = {w["pattern"] for w in m["witnesses"]}
+    unres = [p for p in m["candidate_patterns"] if p not in wit_set]
+    n_unres = len(unres)
+
+    buckets = [
+        (
+            r"Homogeneous, non-bihomogeneous ($\mathrm{Hom} \land \neg\mathrm{BiH}$)",
+            r"Kuperberg continuum frontier",
+            lambda p: p[idx["homogeneous"]] == "1" and p[idx["bihomogeneous"]] == "0",
+        ),
+        (
+            r"Weakly inf.-dim., non-$\mathrm{CD}$ ($\mathrm{WID} \land \neg\mathrm{CD}$)",
+            r"Pol compactum combinations",
+            lambda p: p[idx["weakly-infinite-dimensional"]] == "1" and p[idx["countable-dimensional"]] == "0",
+        ),
+        (
+            r"Connected non-$\mathrm{LCmp}$ $\mathrm{CDH}$, $\neg\mathrm{LC}$",
+            r"Fitzpatrick--Zhou problem",
+            lambda p: p[idx["connected"]] == "1" and p[idx["countable-dense-homogeneous"]] == "1" and p[idx["locally-connected"]] == "0",
+        ),
+        (
+            r"Bihomogeneous, non-group ($\mathrm{BiH} \land \neg\mathrm{Grp}$)",
+            r"Manifolds, continua, Lie obstructions",
+            lambda p: p[idx["bihomogeneous"]] == "1" and p[idx["admits-topological-group-structure"]] == "0",
+        ),
+        (
+            r"Biconnected, dispersion-free ($\mathrm{BiC} \land \neg\mathrm{Disp}$)",
+            r"Separable Conjecture~5",
+            lambda p: p[idx["biconnected"]] == "1" and p[idx["has-dispersion-point"]] == "0",
+        ),
+        (
+            r"Non-compact fixed-point ($\mathrm{FPP} \land \neg\mathrm{Cmp}$)",
+            r"Non-$\mathrm{LCmp}$ or non-$\mathrm{LC}$ $\mathrm{FPP}$",
+            lambda p: p[idx["fixed-point-property"]] == "1" and p[idx["compact"]] == "0",
+        ),
+        (
+            r"Totally disconnected, $\dim > 0$ ($\mathrm{TD} \land \neg\mathrm{ZD}$)",
+            r"Erd\H{o}s and RSW combinations",
+            lambda p: p[idx["totally-disconnected"]] == "1" and p[idx["zero-dimensional"]] == "0",
+        ),
+        (
+            r"Nontrivial rigid ($\mathrm{Rig} \land \neg\mathrm{Disc}$)",
+            r"Rigid continua and non-$\mathrm{LC}$ spaces",
+            lambda p: p[idx["rigid"]] == "1" and p[idx["discrete"]] == "0",
+        ),
+        (
+            r"Residual $\mathrm{NLC}$, non-$\mathrm{ZD}$",
+            r"Infinite-dim.\ and Erd\H{o}s-type products",
+            lambda p: p[idx["nowhere-locally-compact"]] == "1" and p[idx["zero-dimensional"]] == "0",
+        ),
+        (
+            r"Residual compact and locally compact",
+            r"Non-$\mathrm{LC}$ continua and Lie groups",
+            lambda p: p[idx["locally-compact"]] == "1",
+        ),
+        (
+            r"Residual mixed non-$\mathrm{LCmp}$, non-$\mathrm{NLC}$",
+            r"Operator sums, wedges, and cones",
+            lambda p: True,
+        ),
+    ]
+
+    lines = [
+        "% Auto-generated disjoint frontier triage of all unresolved candidates",
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Disjoint priority triage partitioning all " + f"{n_unres:,}" + r" remaining unresolved Polish profiles (each profile is assigned to the first matching row).}",
+        r"\label{tab:polish-frontier-triage}",
+        r"\scriptsize",
+        r"\begin{tabular}{@{}l l r r@{}}",
+        r"\toprule",
+        r"Priority sector & Mathematical frontier & Unresolved & Share \\",
+        r"\midrule",
+    ]
+    rem = list(unres)
+    tot = 0
+    for label, frontier, fn in buckets:
+        matched = [p for p in rem if fn(p)]
+        rem = [p for p in rem if not fn(p)]
+        cnt = len(matched)
+        tot += cnt
+        pct = f"{100.0 * cnt / n_unres:.1f}\\%" if n_unres else "---"
+        lines.append(f"{label} & {frontier} & {cnt:,} & {pct} \\\\")
+    assert tot == n_unres and not rem, f"Triage partition mismatch: {tot} != {n_unres}"
+    lines += [
+        r"\midrule",
+        f"Total unresolved candidates & Disjoint cover of frontier & {tot:,} & 100.0\\% \\\\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def generate_zfc_appendix(c, m, space_names) -> str:
     props = m["properties"]
     witnesses = m["witnesses"]
@@ -687,6 +785,7 @@ def build_all() -> dict[str, str]:
         "meta.tex": generate_meta(m),
         "summary_tables.tex": generate_summary_tables(c, m),
         "bucket_tables.tex": generate_bucket_tables(c, m),
+        "frontier_triage.tex": generate_frontier_triage(m),
         "hasse_diagram.tex": generate_hasse_diagram(),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
         "appendix_spaces.tex": generate_spaces_appendix(c, m, space_names),

@@ -49,18 +49,18 @@ theorem cover (r : Fin 31 → Bool) (hr : r ∈ TopologyByExample.Slices.PolishS
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem upper_bound : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRows.ncard ≤ 3847 :=
+theorem upper_bound : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRows.ncard ≤ 3420 :=
   TopologyByExample.Slices.Sparse.ncard_le_of_cover _ TopologyByExample.Slices.PolishSpaces.Candidates.candidates cover
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 119 3847 :=
+theorem bounds : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 191 3420 :=
   ⟨TopologyByExample.Slices.PolishSpaces.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 31 → Bool) : TopologyByExample.Slices.Sparse.Outcome 119 3847 :=
+def classify (r : Fin 31 → Bool) : TopologyByExample.Slices.Sparse.Outcome 191 3420 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.PolishSpaces.Witnesses.witnessRows TopologyByExample.Slices.PolishSpaces.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

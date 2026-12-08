@@ -118,11 +118,13 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -446,6 +448,9 @@ example : CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace :
 -- closure-fourteen-set-example: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_preconnected_closure
+-- closure-fourteen-set-example: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
+    TopologyByExample.PolishSpaces.closureFourteenSet_hasIsolatedPoint
 -- closure-fourteen-set-example: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.closureFourteenSetExample_linearlyOrderable
@@ -762,9 +767,15 @@ example : CompactSpace TopologyByExample.ExtendedTopologistsSineCurve :=
 -- extended-topologists-sine-curve: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.isCompletelyMetrizableSpace
+-- extended-topologists-sine-curve: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_contractible
 -- extended-topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_embeddableInRealLine
+-- extended-topologists-sine-curve: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_fixedPointProperty
 -- extended-topologists-sine-curve: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.PolishSpaces.extendedSineCurve_hasCountableDispersionSet
@@ -2014,9 +2025,27 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.UniversalDendr
 -- wazewski-universal-dendrite: compact = true
 example : CompactSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     inferInstance
+-- wazewski-universal-dendrite: contractible = true
+example : ContractibleSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.PolishSpaces.universalDendrite_contractible
+-- wazewski-universal-dendrite: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.PolishSpaces.universalDendrite_not_countableDenseHomogeneous
+-- wazewski-universal-dendrite: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.PolishSpaces.universalDendrite_dimAtMostOne
 -- wazewski-universal-dendrite: finite = false
 example : ¬(Finite TopologyByExample.UniversalDendriteConstruction.Space) :=
     @Infinite.not_finite _ TopologyByExample.UniversalDendriteConstruction.infinite
+-- wazewski-universal-dendrite: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.PolishSpaces.universalDendrite_fixedPointProperty
+-- wazewski-universal-dendrite: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.PolishSpaces.universalDendrite_hasCountableDispersionSet
+-- wazewski-universal-dendrite: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.PolishSpaces.universalDendrite_not_homogeneous
 -- wazewski-universal-dendrite: linearly-orderable = false
 example : ¬(∃ o : LinearOrder TopologyByExample.UniversalDendriteConstruction.Space, @OrderTopology TopologyByExample.UniversalDendriteConstruction.Space _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.wazewskiUniversalDendrite_not_linearlyOrderable

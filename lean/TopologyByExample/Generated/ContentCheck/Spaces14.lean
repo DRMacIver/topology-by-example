@@ -127,6 +127,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -519,6 +520,9 @@ example : CompactSpace TopologyByExample.DyadicSolenoid.Space :=
 -- dyadic-solenoid: connected = true
 example : PreconnectedSpace TopologyByExample.DyadicSolenoid.Space :=
     inferInstance
+-- dyadic-solenoid: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.DyadicSolenoid.Space :=
+    TopologyByExample.PolishSpaces.dyadicSolenoid_dimAtMostOne
 -- dyadic-solenoid: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DyadicSolenoid.Space) :=
     TopologyByExample.PolishSpaces.dyadicSolenoid_not_embeddableInRealLine

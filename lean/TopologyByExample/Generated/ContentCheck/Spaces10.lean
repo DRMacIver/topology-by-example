@@ -131,6 +131,7 @@ public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -1687,12 +1688,30 @@ example : ¬(CompactSpace TopologyByExample.ClosedRealRaySums.Space) :=
 -- two-closed-rays-and-interval: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.ClosedRealRaySums.Space) :=
     TopologyByExample.ClosedRealRaySums.not_preconnected_space
+-- two-closed-rays-and-interval: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_not_countableDenseHomogeneous
+-- two-closed-rays-and-interval: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedRealRaySums.Space :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_embeddableInRealLine
+-- two-closed-rays-and-interval: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_not_hasIsolatedPoint
+-- two-closed-rays-and-interval: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_not_homogeneous
+-- two-closed-rays-and-interval: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.ClosedRealRaySums.Space, @OrderTopology TopologyByExample.ClosedRealRaySums.Space _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_linearlyOrderable
 -- two-closed-rays-and-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ClosedRealRaySums.Space :=
     TopologyByExample.ClosedRealRaySums.locallyArcConnected_space
 -- two-closed-rays-and-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosedRealRaySums.Space :=
     TopologyByExample.ClosedRealRaySums.metrizable_space
+-- two-closed-rays-and-interval: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_not_rigid
 -- two-closed-rays-and-interval: sigma-locally-compact = true
 example : SigmaCompactSpace TopologyByExample.ClosedRealRaySums.Space ∧ WeaklyLocallyCompactSpace TopologyByExample.ClosedRealRaySums.Space :=
     TopologyByExample.ClosedRealRaySums.sigmaLocallyCompact_space

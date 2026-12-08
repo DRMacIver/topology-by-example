@@ -62,6 +62,7 @@ public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
@@ -129,6 +130,8 @@ public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
+public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -240,6 +243,9 @@ noncomputable example : TopologicalSpace (ℝ × Set.Ico (0 : ℝ) 1) := inferIn
 -- closed-half-plane: contractible = true
 example : ContractibleSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.PolishSpaces.closedHalfPlane_contractible
+-- closed-half-plane: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_countableDenseHomogeneous
 -- closed-half-plane: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_closedHalfPlane
@@ -255,6 +261,9 @@ example : ¬(TopologyByExample.FixedPointProperty (ℝ × Set.Ico (0 : ℝ) 1)) 
 -- closed-half-plane: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.closedHalfPlane_not_hasCountableDispersionSet
+-- closed-half-plane: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_homogeneous
 -- Result closed-half-plane/homeomorphic-to-half-plane: Homeomorphic to a closed half-plane
 noncomputable example := @TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
 assert_standard_axioms TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
@@ -1157,12 +1166,33 @@ example : Nonempty TopologyByExample.PosetTwoZeros :=
     inferInstance
 -- real-projective-plane
 noncomputable example : TopologicalSpace TopologyByExample.RealProjectivePlane := inferInstance
+-- real-projective-plane: bihomogeneous = true
+example : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_bihomogeneous
 -- real-projective-plane: compact = true
 example : CompactSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.compactSpace
+-- real-projective-plane: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_not_contractible
+-- real-projective-plane: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_countableDenseHomogeneous
+-- real-projective-plane: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_not_dimAtMostOne
+-- real-projective-plane: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_finiteDimensional
 -- real-projective-plane: finite = false
 example : ¬(Finite TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.RealProjectivePlane.not_finite
+-- real-projective-plane: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_fixedPointProperty
+-- real-projective-plane: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.PolishSpaces.realProjectivePlane_not_hasCountableDispersionSet
 -- real-projective-plane: linearly-orderable = false
 example : ¬(∃ o : LinearOrder TopologyByExample.RealProjectivePlane, @OrderTopology TopologyByExample.RealProjectivePlane _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.realProjectivePlane_not_linearlyOrderable
@@ -1184,6 +1214,44 @@ example : Nonempty TopologyByExample.RealProjectivePlane :=
 -- Condition nontrivial of real-projective-plane
 example : Nontrivial TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.nontrivial
+-- rigid-real-power
+noncomputable example : TopologicalSpace TopologyByExample.RigidRealPower := inferInstance
+-- rigid-real-power: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RigidRealPower :=
+    TopologyByExample.RigidRealPower.isCompletelyMetrizableSpace
+-- rigid-real-power: contractible = true
+example : ContractibleSpace TopologyByExample.RigidRealPower :=
+    TopologyByExample.RigidRealPower.contractibleSpace
+-- rigid-real-power: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RigidRealPower) :=
+    TopologyByExample.RigidRealPower.not_fixedPointProperty
+-- rigid-real-power: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RigidRealPower) :=
+    TopologyByExample.RigidRealPower.not_hasCountableDispersionSet
+-- rigid-real-power: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.RigidRealPower :=
+    TopologyByExample.RigidRealPower.locallyConnectedSpace
+-- rigid-real-power: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.RigidRealPower) :=
+    TopologyByExample.RigidRealPower.not_nowhereLocallyCompactSpace
+-- rigid-real-power: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidRealPower :=
+    TopologyByExample.RigidRealPower.rigidSpace
+-- rigid-real-power: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RigidRealPower :=
+    TopologyByExample.RigidRealPower.separableSpace
+-- rigid-real-power: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.RigidRealPower) :=
+    TopologyByExample.RigidRealPower.not_sigmaCompactSpace
+-- rigid-real-power: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.RigidRealPower) :=
+    TopologyByExample.RigidRealPower.not_weaklyInfiniteDimensionalSpace
+-- Condition nonempty of rigid-real-power
+example : Nonempty TopologyByExample.RigidRealPower :=
+    @Nontrivial.to_nonempty _ TopologyByExample.RigidRealPower.nontrivial
+-- Condition nontrivial of rigid-real-power
+example : Nontrivial TopologyByExample.RigidRealPower :=
+    TopologyByExample.RigidRealPower.nontrivial
 -- scattered-double-interval
 noncomputable example : TopologicalSpace TopologyByExample.ScatteredDoubleInterval := inferInstance
 -- scattered-double-interval: biconnected = false

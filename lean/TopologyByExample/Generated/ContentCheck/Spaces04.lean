@@ -114,6 +114,8 @@ public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
+public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -954,15 +956,33 @@ noncomputable example := @TopologyByExample.RationalSequence.exists_finite_subse
 assert_standard_axioms TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
+-- sphere: admits-topological-group-structure = false
+example : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_admitsTopologicalGroupStructure
+-- sphere: bihomogeneous = true
+example : TopologyByExample.BihomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.PolishSpaces.sphere_bihomogeneous
 -- sphere: compact = true
 example : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.compactSpace
+-- sphere: contractible = false
+example : ¬(ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_contractible
+-- sphere: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.PolishSpaces.sphere_countableDenseHomogeneous
 -- sphere: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_sphere
+-- sphere: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.PolishSpaces.sphere_finiteDimensional
 -- sphere: finite = false
 example : ¬(Finite (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.Sphere.not_finite
+-- sphere: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_fixedPointProperty
 -- sphere: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), @OrderTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
@@ -975,6 +995,9 @@ example : TopologicalSpace.MetrizableSpace (Metric.sphere (0 : EuclideanSpace �
 -- sphere: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.pathPreconnectedSpace
+-- sphere: rigid = false
+example : ¬(TopologyByExample.RigidSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_rigid
 -- Result sphere/one-point-compactification: The one-point compactification of the plane
 noncomputable example := @TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
 assert_standard_axioms TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
@@ -1038,6 +1061,12 @@ example : Nontrivial TopologyByExample.SwinglePowerGlobal :=
     TopologyByExample.SwinglePowerGlobal.nontrivial
 -- two-closed-rays-interval-and-point
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) := inferInstance
+-- two-closed-rays-interval-and-point: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit)) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysIntervalAndPoint_not_countableDenseHomogeneous
+-- two-closed-rays-interval-and-point: linearly-orderable = true
+example : ∃ o : LinearOrder (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit), @OrderTopology (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.twoClosedRaysIntervalAndPoint_linearlyOrderable
 -- Result two-closed-rays-interval-and-point/real-subset: Identification of the complementary real subset
 noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorHomeomorph
 assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorHomeomorph
