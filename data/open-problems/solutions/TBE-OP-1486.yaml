@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1486
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1486.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'No. The cube (ℤ/2)^ℝ is a compact, zero-dimensional Hausdorff group whose punctured space is not
+  homeomorphic to a topological group: the punctured cube is separable and locally compact, so a group
+  homeomorphic to it would be σ-compact, hence Lindelöf, but the cover by the sets {x : xᵢ ≠ 1} has no
+  countable subcover. The negative answer is Theorem 2.7 of H. Wang and W. He, Bull. Aust. Math. Soc.
+  87 (2013), with (ℤ/2)^ω₁ and a paracompactness argument, and M. Tkachenko''s report on the book''s problems
+  (Questions Answers Gen. Topology 37 (2019), item 3, read) credits the cube example to M. Choban. Wang
+  and He''s paper was read only by an OpenAI Codex literature check; the Lean proof uses a different index
+  set and Mathlib''s σ-compactness of separable locally compact groups. This formalizes a published result
+  and is not claimed as new.'

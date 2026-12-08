@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1917
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1917.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: Yes. Such a group is separable (TBE-OP-1916), and a separable space has countable cellularity.
+  The book states Open Problem 3.4.2 without a separation axiom; the catalogue adds T₂, which the proof
+  does not use, and the file also proves the version without it. Tkachenko's 2019 report (item 18, read)
+  records the problem as answered affirmatively, even for semitopological groups. This formalizes a known
+  result and is not claimed as new.
