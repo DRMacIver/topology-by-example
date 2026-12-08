@@ -207,8 +207,8 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" not in block
         elif sid == COMPACT_HAUSDORFF_STUDY:
             assert "179 combinations have examples in ZFC" in block
-            assert "257 further combinations have conditional examples" in block
-            assert "162 candidates remain unresolved" in block
+            assert "259 further combinations have conditional examples" in block
+            assert "160 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == POLISH_SPACES_STUDY:
             assert "191 combinations have examples in ZFC" in block

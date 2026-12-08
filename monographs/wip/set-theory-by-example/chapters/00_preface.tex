@@ -15,105 +15,116 @@ axioms entered strictly as \emph{external hypotheses}: we proved $\ZFC$
 implications between axioms and conditional topological theorems under them,
 while citing the classical set-theory literature for their consistency and
 independence. \emph{Set Theory by Example} brings the \emph{metatheory itself}
-inside Lean~4. Using a classic countable transitive model ($M[G]$) forcing
-library built directly on Mathlib's \texttt{ZFSet}, we treat models of $\ZFC$
-the way \emph{Topology by Example} treats topological spaces: constructing
-concrete inner models and multi-step forcing extensions, evaluating which
-axioms hold or fail simultaneously in each model, proving $\ZFC$ implications
-that exclude impossible combinations, and deducing genuine syntactic
-independence from first-order $\ZFC$.
+inside Lean~4. Using a countable transitive model ($M[G]$) forcing library
+built over set-theoretic universes, we treat models of $\ZFC$ the way
+\emph{Topology by Example} treats topological spaces: constructing concrete
+inner models and iterated forcing extensions, evaluating which axioms hold or
+fail simultaneously in each model, proving $\ZFC$ implications that exclude
+impossible combinations, and deducing genuine syntactic independence and
+relative consistency over first-order $\ZFC$.
 
-\begin{summarybox}[Current Status of \emph{Set Theory by Example} (Version~\MonographVersion)]
-Version~\MonographVersion\ completes the first full forcing atlas of the
-programme, analysing \textbf{nineteen set-theoretic axioms} (all sixteen
-original axioms of \texttt{content/axioms/}, the dominating number
-$\mathfrak{d} = \aleph_1$, the Nyikos--Soukup--Veli\v{c}kovi\'c ccc tower
-principle $\NSV$, and the Open Coloring Axiom $\OCAa$) across \textbf{twelve
-machine-checked countable transitive models of $\ZFC$}:
+\begin{summarybox}[Current Scope of \emph{Set Theory by Example} (Version~\MonographVersion)]
+This edition expands the forcing atlas from finite-support ccc and countably
+closed forcing to \textbf{proper forcing, countable-support iterations, and
+supercompact cardinals}, analysing \textbf{twenty-two set-theoretic axioms}
+(together with the large-cardinal hypothesis asserting the existence of a
+supercompact cardinal) across \textbf{fifteen machine-checked countable
+transitive models of $\ZFC$}:
 \begin{itemize}
-  \item \textbf{Twelve flagship models:} G\"odel's constructible universe $L$
-    (Model~1), the Cohen models $L[\Add(\omega, \omega_2)]$ (Model~2) and
+  \item \textbf{Proper forcing and large-cardinal engines:} internal
+    $H(\theta)$ and internal Downward L\"owenheim--Skolem without $V = L$;
+    $N$-generic conditions, properness, Baumgartner's Axiom~A, and
+    $\omega_1$-preservation; Laver forcing $\Laver$ as the first concrete
+    proper forcing that is neither ccc nor countably closed; countable-support
+    iterated proper forcing with Shelah's Fundamental Properness Preservation
+    Theorem, $\kappa$-cc for strongly inaccessible $\kappa$, and Shelah's
+    $\aleph_2$-p.i.c.\ under $\CH$; and supercompact cardinals via normal fine
+    $\kappa$-complete ultrafilters on $\Pkl{\kappa}{\lambda}$, internal
+    ultrapowers with Mostowski collapse, and Laver's 1978 Diamond Theorem.
+  \item \textbf{Fifteen flagship models:} fourteen pure-$\ZFC$ models---G\"odel's
+    constructible universe $L$ (Model~1, now also verified to satisfy
+    Fleissner's $\DiamStat$ at every regular uncountable cardinal), the Cohen
+    models $L[\Add(\omega, \omega_2)]$ (Model~2) and
     $L[\Add(\omega, \aleph_\omega)]$ (Model~3), the Solovay--Tennenbaum
-    $\MA(\aleph_1)$ model (Model~4), countably closed Models~5a
-    ($L[\Add(\omega_1, \aleph_{\omega+1})]$) and~5b
-    ($L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$), the three-step NSV
-    model $L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$ (Model~6),
-    Souslin-preserving $\sigma$-centred Models~7a ($\ST +
-    \MA(\sigma\text{-centred}) + \neg\CH$) and~7b
-    ($L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$ with $\ST +
-    \mathfrak{s}, \mathfrak{b} > \aleph_1 + 2^{\aleph_1} > \cont$), the
+    $\MA(\aleph_1)$ model (Model~4), countably closed Models~5a and~5b, the
+    three-step NSV model (Model~6), the Souslin-preserving $\sigma$-centred
+    NSV model (Model~6b), $\sigma$-centred Models~7a and~7b, the
     $\OCAa + \MA(\aleph_1) + \neg\NSV$ model (Model~8), the random-real model
-    $L[\Random(\omega_2)]$ (Model~9), and the length-$\aleph_{\omega+1}$
-    Solovay--Tennenbaum model of $\MA(\aleph_1) + \aleph_\omega \le \cont$
-    (Model~10).
-  \item \textbf{$199$ of $228$ simultaneous-satisfiability cells Lean-verified
-    ($87.3\%$):} Models~6 and~8 are $100\%$ resolved ($19/19$ each), Models~2
-    and~3 are $18/19$ resolved (settling Good's $\clubstar$ in Cohen models
-    via a $\Delta$-system preservation theorem!), and across Models~1--4 all
-    $68$ of $68$ cells on the seventeen non-$\NSV$/$\OCA$ axioms ($100\%$) are
-    proved (\cref{tab:model-matrix-a,tab:model-matrix-b}).
-  \item \textbf{$19/19$ full syntactic $\ZFC$ independence ($38$ unprovability
-    theorems):} every single one of the nineteen tracked axioms---including
-    $\mathfrak{d} = \aleph_1$, $\NSV$, and $\OCAa$---is proved formally
-    independent of first-order $\ZFC$ ($\ZFC \nvdash \varphi$ and
-    $\ZFC \nvdash \neg\varphi$; \cref{tab:independence}).
-  \item \textbf{$14/14$ ($100\%$) direct Lean certification of
-    \texttt{content/consistency.yaml}:} every multi-axiom joint consistency
-    combination required across our entire topology repository is now witnessed
-    directly by a machine-checked CTM forcing model in Lean~4
-    (\cref{sec:consistency-yaml}).
-  \item \textbf{van Douwen diagram separations:} Models~1, 9, 2, 7b, and~4
-    explicitly separate $\mathfrak{d} < \cont$ (Model~9),
-    $\mathfrak{b} = \mathfrak{s} < \mathfrak{d}$ (Model~2), and
-    $\mathfrak{p} < \mathfrak{b}, \mathfrak{s}$ alongside $\cont < 2^{\aleph_1}$
-    (Model~7b).
+    $L[\Random(\omega_2)]$ (Model~9), the length-$\aleph_{\omega+1}$
+    $\MA(\aleph_1)$ model (Model~10), and the Laver model (Model~11)---together
+    with Baumgartner's full $\PFA$ model from a supercompact cardinal
+    (Model~12).
+  \item \textbf{$257$ of $330$ simultaneous-satisfiability cells machine-checked
+    ($77.9\%$):} including $21/22$ on Model~12 (with $2^\kappa = \kappa^+$ in
+    the ground model), $20/22$ on Models~6 and~8, $19/22$ on Models~1--3, and
+    $242/285$ ($84.9\%$) across all fifteen models on the original nineteen
+    axioms (\cref{tab:model-matrix-a,tab:model-matrix-b}).
+  \item \textbf{Syntactic independence and relative consistency:} full
+    syntactic $\ZFC$ independence ($38$ unprovability theorems) for all
+    nineteen core axioms, pure-$\ZFC$ syntactic consistency of $\NSVs$ and
+    $\DiamStat$, and syntactic relative consistency of full $\PFA$ together
+    with its entire Model~12 profile from a supercompact cardinal
+    (\cref{tab:independence}).
+  \item \textbf{$15/15$ ($100\%$) direct certification of multi-axiom joint
+    consistency regimes:} every simultaneous set-theoretic hypothesis used
+    across our topological studies is witnessed directly by a machine-checked
+    pure-$\ZFC$ forcing model (\cref{sec:consistency-yaml}).
 \end{itemize}
 \end{summarybox}
 
 \section*{Work-in-Progress Status and Honest Scope}
 
-Like the other unnumbered monographs in \texttt{monographs/wip/},
-Version~\MonographVersion\ of \emph{Set Theory by Example} does not attempt to
-exhaust all $2^{19} = 524{,}288$ formal truth assignments. Rather, it delivers
-a complete, self-contained $M[G]$ forcing engine covering constructible inner
-models, Cohen forcing, countably closed forcing $\Add(\omega_1, \kappa)$ (with
-Kunen's Souslin-tree preservation and $\Diam$ forcing), finite-support ccc and
-$\sigma$-centred iterations (with Kunen~VII Ex.~H10 Souslin-tree preservation),
-pure-$\CH$ ccc open-coloring forcing ($\OCAa$), positive-measure closed-cylinder
-random-real forcing ($\Random(\kappa)$ with $\omega^\omega$-bounding), and
-large-continuum Solovay--Tennenbaum iterations. The natural next frontier for
-Version~0.4.0 is countable-support proper forcing (Jensen's $\CH + \SH$ and
-full $\OCA$ on spaces of size $\cont$).
+Like the other unnumbered monographs in our work-in-progress series,
+\emph{Set Theory by Example} does not attempt to exhaust all $2^{22}$ formal
+truth assignments. Rather, it delivers a self-contained $M[G]$ forcing library
+spanning constructible inner models, Cohen forcing, countably closed forcing,
+finite-support ccc and $\sigma$-centred iterations, pure-$\CH$ ccc
+open-coloring forcing, positive-measure random-real forcing, Axiom~A and Laver
+forcing, countable-support iterated proper forcing, and supercompact-cardinal
+ultrapowers. Where a model's profile leaves cells undecided in Lean~4 (such as
+$\mathfrak{t} = \aleph_1$ in the Laver model, or $\DiamStat \Rightarrow \Diam$
+in $\neg\CH$ models), those entries are marked honestly with \textbf{?} in the
+verified matrix while the known set-theoretic facts are noted separately in the
+exposition.
 
 \section*{How to Read This Monograph}
 
 This monograph is written for a mathematician (at roughly master's level) who
-wants clear mathematical proofs of how forcing models behave, without needing
-prior familiarity with Lean~4 or formal proof assistants.
+wants clear mathematical proofs of how forcing models and large-cardinal
+constructions behave, without needing prior familiarity with Lean~4 or formal
+proof assistants. Exact Lean module paths and declaration names are collected
+separately in \cref{app:lean-index}.
 \begin{itemize}
   \item \textbf{\Cref{ch:overview}} introduces the dictionary between
-    \emph{Topology by Example} and \emph{Set Theory by Example}, and gives a
-    self-contained tour of our countable transitive model ($M[G]$) forcing
+    \emph{Topology by Example} and \emph{Set Theory by Example}, and presents a
+    self-contained tour of the countable transitive model ($M[G]$) forcing
     engine and first-order soundness framework.
   \item \textbf{Part~\ref{part:axioms} (\cref{ch:axioms})} motivates and
-    defines all nineteen axioms across four thematic groups, presents the
-    Lean-verified $\ZFC$ implication diagram (\cref{fig:zfc-implications}),
-    and proves the key $\ZFC$ theorems---including K\"onig's theorem, tower
-    cofinality, Bell's $\MA(\sigma\text{-centred}) \Rightarrow \mathfrak{p} =
-    \cont$, Fichtenholz--Kantorovich $\mathfrak{p} = \cont \land \neg\CH
-    \Rightarrow 2^{\aleph_1} = \cont$, van~Douwen's $\mathfrak{s} \le
-    \mathfrak{d}$, and internal NSV Theorem~1.1 ($\OCAa \land \MA(\aleph_1)
-    \Rightarrow \neg\NSV$).
+    defines all twenty-two set-theoretic axioms across four thematic groups
+    together with supercompact cardinals, displays the verified $\ZFC$
+    implication web (\cref{fig:zfc-implications}), and proves the key $\ZFC$
+    theorems---including K\"onig's theorem, tower cofinality, Bell's
+    $\MA(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont$,
+    Fichtenholz--Kantorovich $\mathfrak{p} = \cont \land \neg\CH \Rightarrow
+    2^{\aleph_1} = \cont$, van~Douwen's $\mathfrak{s} \le \mathfrak{d}$,
+    internal NSV Theorem~1.1 ($\OCAa \land \MA(\aleph_1) \Rightarrow \neg\NSV$),
+    and $\PFA \Rightarrow \MA(\aleph_1) \land \OCAa \land \neg\NSV$.
+  \item \textbf{Part~\ref{part:proper} (\cref{ch:proper})} develops the entire
+    proper-forcing, countable-support iteration, and supercompact-cardinal
+    machinery: internal $H(\theta)$ and Downward L\"owenheim--Skolem,
+    $N$-generic conditions, Axiom~A, Laver forcing $\Laver$, Shelah's
+    Fundamental Properness Preservation Theorem, $\kappa$-cc and
+    $\aleph_2$-p.i.c.\ chain conditions, internal ultrapowers with Mostowski
+    collapse, and Laver's 1978 Diamond Theorem.
   \item \textbf{Part~\ref{part:models} (\cref{ch:models})} presents the
-    $12 \times 19$ simultaneous-satisfiability matrix
-    (\cref{tab:model-matrix-a,tab:model-matrix-b}) and develops all twelve
+    $15 \times 22$ simultaneous-satisfiability matrix
+    (\cref{tab:model-matrix-a,tab:model-matrix-b}) and develops all fifteen
     flagship models in detail.
   \item \textbf{Part~\ref{part:independence} (\cref{ch:independence})} derives
-    all nineteen syntactic $\ZFC$ independence theorems ($38$ unprovability
-    theorems; \cref{tab:independence}), certifies all $14/14$ entries of
-    \texttt{content/consistency.yaml} (\cref{tab:consistency-yaml}), summarises
-    our van~Douwen diagram separations, and outlines the Version~0.4.0 proper
-    forcing horizon.
-  \item \textbf{\Cref{app:lean-index}} indexes every Lean~4 module and theorem
-    backing the claims of this monograph.
+    the syntactic independence and relative consistency theorems
+    (\cref{tab:independence}), certifies all $15/15$ joint consistency regimes
+    (\cref{tab:consistency-yaml}), summarises our van~Douwen diagram
+    separations (\cref{tab:van-douwen-models}), and outlines open frontiers.
+  \item \textbf{\Cref{app:lean-index}} indexes every Lean~4 module and
+    declaration backing the claims of this monograph.
 \end{itemize}

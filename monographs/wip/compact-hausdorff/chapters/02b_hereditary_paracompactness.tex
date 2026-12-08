@@ -574,11 +574,16 @@ $\aleph_1$.
 \end{proof}
 
 \Cref{thm:bfs-zfc-paracompact} completely eliminates the arbitrary-cardinality
-reflection gap above $\aleph_1$ inside pure $\ZFC$. It isolates a single
-remaining set-theoretic lemma separating our Lean~4 library from a full
-$\mathsf{MA}(\aleph_1)$ (or $V = L$) refutation of all $20$ remaining
-non-$\mathrm{ccc}$ candidates in $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land
-\neg\mathrm{hPar}$: proving collectionwise Hausdorffness of normal, locally
-compact, metalindel\"of spaces under $\mathsf{MA}(\aleph_1)$
-(Gruenhage--Koszmider~\cite{gruenhage-koszmider-1996b}) or under $V = L$
-(Fleissner).
+reflection gap above $\aleph_1$ inside pure $\ZFC$, isolating collectionwise
+Hausdorffness of open subspaces as the exact set-theoretic input governing
+hereditary paracompactness of completely normal Corson and Eberlein compacta.
+In \cref{ch:exclusions-frontier}, we supply that set-theoretic input in full
+inside Lean~4 via Fleissner's diamond for stationary systems
+$\diamondsuit_{\mathrm{stat}}$ (proved to hold in G\"odel's constructible
+universe $L$ in \cref{app:set-theory}): our Lean-verified Fleissner--Watson
+theorem (\cref{thm:watson-fleissner-corson}) proves that under
+$\diamondsuit_{\mathrm{stat}}$, every normal, locally compact, Hausdorff,
+countably tight, metalindel\"of space is paracompact, formally refuting all
+$26$ remaining $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$
+candidates (both the $6$ $\mathrm{ccc}$ rows and all $20$ non-$\mathrm{ccc}$
+rows)~\cite{fleissner-1974,watson-1982,balogh-1991}.
