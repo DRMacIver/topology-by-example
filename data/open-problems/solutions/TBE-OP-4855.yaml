@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4855
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4855.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The counterexample is the lexicographic order ω₁ × ℤ with a top point adjoined, in its order topology:
+  every point other than the top is isolated, so the space and all its subspaces are paracompact, but
+  the top point has no countable neighbourhood base because every countable set of countable ordinals
+  is bounded. A standard construction; not claimed as new.'
