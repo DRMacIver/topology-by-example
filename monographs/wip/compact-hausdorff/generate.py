@@ -118,6 +118,8 @@ AXIOM_SHORT = {
     "martins-axiom-aleph-one": r"$\mathsf{MA}(\aleph_1)$",
     "martins-axiom-sigma-centred": r"$\mathsf{MA}(\sigma\text{-centred})$",
     "pseudo-intersection-number-continuum": r"$\mathfrak{p}=\mathfrak{c}$",
+    "nsv-tower": r"$\mathsf{NSV}$",
+    "oca": r"$\mathsf{OCA}$",
 }
 
 
@@ -222,6 +224,8 @@ def tex_escape(text: str) -> str:
         "\u27e9": r"$\rangle$",
         "\U0001d520": r"$\mathfrak{c}$",
         "\U0001d51f": r"$\mathfrak{b}$",
+        "\U0001d52d": r"$\mathfrak{p}$",
+        "\U0001d530": r"$\mathfrak{s}$",
         "\U0001d531": r"$\mathfrak{t}$",
         "\u25c7": r"$\diamondsuit$",
     }
@@ -324,7 +328,15 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
     n_b1 = ax_counts[("bounding-number-aleph-one",)]
     n_ch = ax_counts[("ch",)]
     n_diam = ax_counts[("diamond",)]
-    n_other = n_cond - n_st - n_b1 - n_ch - n_diam
+    n_ma = sum(
+        cnt for axs, cnt in ax_counts.items()
+        if "martins-axiom-sigma-centred" in axs
+    )
+    n_nsv = sum(
+        cnt for axs, cnt in ax_counts.items()
+        if "nsv-tower" in axs
+    )
+    n_other = n_cond - n_st - n_b1 - n_ch - n_diam - n_ma - n_nsv
 
     lines = [
         "% Auto-generated summary and per-property coverage tables",
@@ -332,13 +344,13 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         r"\centering",
         r"\caption{Current status of the 28-property Compact Hausdorff classification (ambient hypotheses $\mathrm{Cmp} \land T_2$, total space $2^{28} = 268{,}435{,}456$ truth assignments).}",
         r"\label{tab:ch-status}",
-        r"\begin{tabular}{@{}lrr@{}}",
+        r"\begin{tabular}{@{}p{9.6cm}rr@{}}",
         r"\toprule",
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
         f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
-        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\ST$: {n_st}, $\\CH$: {n_ch}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
+        f"Realised conditionally only ($\\diamondsuit$: {n_diam}, $\\mathfrak{{s}}/2^{{\\aleph_1}}$: {n_other}, $\\CH$: {n_ch}, $\\ST$: {n_st}, $\\mathfrak{{b}}=\\aleph_1$: {n_b1}, $\\mathsf{{MA}}(\\sigma\\text{{-centred}})+\\neg\\CH$: {n_ma}, $\\mathsf{{MA}}(\\aleph_1)+\\mathsf{{NSV}}$: {n_nsv}) & {n_cond:,} & {100.0 * n_cond / n_cands:.1f}\\% \\\\",
         r"\midrule",
         f"Total resolved profiles & {n_res:,} & {100.0 * n_res / n_cands:.1f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",
@@ -574,11 +586,14 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
                                 ):
                                     f3.append((cnt, props[i], vi, props[j], vj, props[k], vk))
         f3.sort(reverse=True)
+        shown_phrase = (
+            f"all {len(f3)}" if len(f3) <= 15 else f"the top 15 of {len(f3)}"
+        )
         lines = [
             "% Auto-generated size-3 frontier table (0 remaining size-<=2 frontier pairs!)",
             r"\begin{table}[htbp]",
             r"\centering",
-            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are the top 15 of {len(f3)} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
+            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are {shown_phrase} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
             r"\label{tab:ch-frontier-size2}",
             r"\scriptsize",
             r"\begin{tabular}{@{}r l r@{}}",

@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
@@ -113,6 +114,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
+public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -200,6 +206,9 @@ example : CompactSpace TopologyByExample.SineInsertionConstruction.Space :=
 -- arcless-hereditarily-decomposable-continuum: connected = true
 example : PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space :=
     inferInstance
+-- arcless-hereditarily-decomposable-continuum: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.SineInsertionConstruction.Space) :=
+    TopologyByExample.PolishSpaces.sineInsertion_not_embeddableInRealLine
 -- arcless-hereditarily-decomposable-continuum: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space) :=
     TopologyByExample.SineInsertionConstruction.not_locallyConnectedSpace
@@ -385,6 +394,44 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of ch-compact-s-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
     TopologyByExample.CHCompactSSpace.nontrivial
+-- cone-kunen-line
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) := inferInstance
+-- cone-kunen-line: cardinality-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ConeKunenLine.Space required_pos_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.ConeKunenLine.cardinalityAtMostContinuum
+-- cone-kunen-line: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.compactSpace
+-- cone-kunen-line: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.completelyNormalSpace
+-- cone-kunen-line: connected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.preconnectedSpace
+-- cone-kunen-line: first-countable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(FirstCountableTopology (TopologyByExample.ConeKunenLine.Space required_pos_ch)) :=
+    TopologyByExample.ConeKunenLine.not_firstCountableTopology
+-- cone-kunen-line: frechet-urysohn = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : FrechetUrysohnSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.frechetUrysohnSpace
+-- cone-kunen-line: hereditarily-paracompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch)) :=
+    TopologyByExample.ConeKunenLine.not_hereditarilyParacompactSpace
+-- cone-kunen-line: hereditarily-separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.hereditarilySeparableSpace
+-- cone-kunen-line: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.t2Space
+-- cone-kunen-line: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.weightAtMostContinuum
+-- Condition nonempty of cone-kunen-line
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.nonempty
+-- Condition nontrivial of cone-kunen-line
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.ConeKunenLine.nontrivial
 -- fort-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance
 -- fort-two-to-c: eberlein-compact = true
@@ -939,12 +986,33 @@ noncomputable example := @TopologyByExample.RationalSequence.exists_finite_subse
 assert_standard_axioms TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
+-- sphere: admits-topological-group-structure = false
+example : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_admitsTopologicalGroupStructure
+-- sphere: bihomogeneous = true
+example : TopologyByExample.BihomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.PolishSpaces.sphere_bihomogeneous
 -- sphere: compact = true
 example : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.compactSpace
+-- sphere: contractible = false
+example : ¬(ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_contractible
+-- sphere: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.PolishSpaces.sphere_countableDenseHomogeneous
+-- sphere: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_sphere
+-- sphere: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.PolishSpaces.sphere_finiteDimensional
 -- sphere: finite = false
 example : ¬(Finite (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.Sphere.not_finite
+-- sphere: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_fixedPointProperty
 -- sphere: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), @OrderTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
@@ -957,6 +1025,9 @@ example : TopologicalSpace.MetrizableSpace (Metric.sphere (0 : EuclideanSpace �
 -- sphere: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.pathPreconnectedSpace
+-- sphere: rigid = false
+example : ¬(TopologyByExample.RigidSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.sphere_not_rigid
 -- Result sphere/one-point-compactification: The one-point compactification of the plane
 noncomputable example := @TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
 assert_standard_axioms TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
@@ -1020,6 +1091,12 @@ example : Nontrivial TopologyByExample.SwinglePowerGlobal :=
     TopologyByExample.SwinglePowerGlobal.nontrivial
 -- two-closed-rays-interval-and-point
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) := inferInstance
+-- two-closed-rays-interval-and-point: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit)) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysIntervalAndPoint_not_countableDenseHomogeneous
+-- two-closed-rays-interval-and-point: linearly-orderable = true
+example : ∃ o : LinearOrder (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit), @OrderTopology (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.twoClosedRaysIntervalAndPoint_linearlyOrderable
 -- Result two-closed-rays-interval-and-point/real-subset: Identification of the complementary real subset
 noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorHomeomorph
 assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorHomeomorph

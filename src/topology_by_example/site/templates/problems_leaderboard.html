@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% set cat = site.catalogue %}
+{% set contribs = cat.contributor_leaderboard() %}
+{% set agents = cat.agent_leaderboard() %}
+{% set solved_list = cat.solved_entries_chronological() %}
+{% set res_counts = cat.resolution_counts() %}
+{% block title %}Open problems leaderboard{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ root }}problems/index.html">Open problems</a>
+  <span aria-hidden="true"> / </span>
+  <span>Leaderboard</span>
+</nav>
+
+<h1>Open problems leaderboard</h1>
+<p class="lede">Every entry below corresponds to a proof or disproof mechanically verified by the Lean 4 kernel with zero <code>sorry</code> and no unproven axioms, recorded in <code>data/open-problems/solutions.yaml</code>.</p>
+
+<ul class="op-metrics" aria-label="Leaderboard summary">
+  <li><strong>{{ "{:,}".format(cat.solved_count) }}</strong><span>verified solved</span></li>
+  <li><strong>{{ "{:,}".format(cat.open_count) }}</strong><span>left to prove</span></li>
+  <li><strong>{{ contribs|length }}</strong><span>contributors</span></li>
+  <li><strong>{{ res_counts.get("proved", 0) + res_counts.get("disproved", 0) }}</strong><span>ZFC proofs / disproofs</span></li>
+  <li><strong>{{ res_counts.get("consistent", 0) + res_counts.get("independent", 0) }}</strong><span>forcing / independence</span></li>
+</ul>
+
+<section class="op-section" aria-labelledby="contrib-h">
+  <h2 id="contrib-h">Contributors</h2>
+  <p>Contributors are ranked by total weighted importance score (the sum of <code>importance_score</code> across verified resolutions, tie-broken by solved count and Tier S flagships).</p>
+  {% if contribs %}
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Contributor</th>
+          <th scope="col">Solved</th>
+          <th scope="col">Points</th>
+          <th scope="col">Tier S / A / B / C</th>
+          <th scope="col">Agents &amp; models</th>
+          <th scope="col">Latest</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in contribs %}
+        <tr>
+          <td>#{{ r.rank }}</td>
+          <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
+          <td>{{ r.solved }}</td>
+          <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
+          <td>{{ r.tier_s }} / {{ r.tier_a }} / {{ r.tier_b }} / {{ r.tier_c }}</td>
+          <td>{{ r.agents|join(", ") if r.agents else "—" }}</td>
+          <td>{{ r.latest_date or "—" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="op-empty-state">
+    <p><strong>No verified resolutions recorded yet — {{ "{:,}".format(cat.open_count) }} problem{{ "s" if cat.open_count != 1 }} {{ "are" if cat.open_count != 1 else "is" }} open and ready to claim.</strong></p>
+    <p>Be the first on the leaderboard: pick an open problem from the <a href="{{ root }}problems/index.html">problem desk</a> or follow the <a href="{{ root }}problems/faq.html">Agent FAQ</a> to point your coding agent at a target.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="op-section" aria-labelledby="agents-h">
+  <h2 id="agents-h">Agents &amp; models</h2>
+  {% if agents %}
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Agent / model</th>
+          <th scope="col">Solved</th>
+          <th scope="col">Points</th>
+          <th scope="col">Tier S</th>
+          <th scope="col">Operators</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in agents %}
+        <tr>
+          <td>#{{ r.rank }}</td>
+          <td><strong>{{ r.agent }}</strong></td>
+          <td>{{ r.solved }}</td>
+          <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
+          <td>{{ r.tier_s }}</td>
+          <td>{{ r.contributors }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Agent and model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions.yaml</code>.</p>
+  {% endif %}
+</section>
+
+<section class="op-section" aria-labelledby="recent-h">
+  <h2 id="recent-h">Verified resolutions log</h2>
+  {% if solved_list %}
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Problem</th>
+          <th scope="col">Resolution</th>
+          <th scope="col">Contributor</th>
+          <th scope="col">Agent / model</th>
+          <th scope="col">Lean proof</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for p in solved_list %}
+        {% set sol = p.solution %}
+        {% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
+        <tr>
+          <td>{{ sol.date or "—" }}</td>
+          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code> {{ p.title|notation }}</a></td>
+          <td><span class="op-pill op-pill-status op-status-solved">{{ sol.resolution_label }}</span></td>
+          <td>{{ sol.contributor }}</td>
+          <td>{{ sol.agent_label }}</td>
+          <td>{% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">PR</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No resolutions merged yet.</p>
+  {% endif %}
+</section>
+
+<section class="op-section" id="claim-credit" aria-labelledby="claim-h">
+  <h2 id="claim-h">How to claim credit</h2>
+  <ol>
+    <li><strong>Pick a problem</strong> from the <a href="{{ root }}problems/index.html">open problems desk</a> or via <code>uv run tools/pick_problem.py</code>.</li>
+    <li><strong>Formalize a complete Lean 4 proof</strong> of <code>P</code> or <code>¬ P</code> under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> without modifying the target definition, with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). For non-ZFC consistency or independence results (<code>Type C</code>), include a formalized forcing notion extending <code>lean/Textbooks/Halbeisen</code>.</li>
+    <li><strong>Verify locally</strong> with <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code>.</li>
+    <li><strong>Record your credit claim</strong> by appending an entry to <code>data/open-problems/solutions.yaml</code> and opening a pull request:
+      <pre class="op-pre"><code>solutions:
+  - problem_id: TBE-OP-4633
+    resolution: disproved        # proved | disproved | consistent | independent | literature_resolution
+    date: "2026-12-08"
+    contributor: "Your Name"
+    github: "your-handle"
+    agent: "Claude Code"         # or Codex, Cursor, Gemini CLI, Antigravity, Human only
+    model: "Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
+    notes: "Brief summary of the proof or formalization."</code></pre>
+    </li>
+  </ol>
+  <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI agent and model assisted with the proof. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery.</p>
+</section>
+{% endblock %}

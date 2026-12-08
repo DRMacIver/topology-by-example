@@ -1,0 +1,57 @@
+% Auto-generated implication Hasse diagrams for Polish space properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 1.05cm,
+  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.2pt, font=\scriptsize\sffamily, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, thick, linknavy!80}
+]
+  % Row 1: Dimension & order chain
+  \node[prop] (disc) {$\mathrm{Disc}$};
+  \node[prop, right=of disc] (sc) {$\mathrm{Sc}$};
+  \node[prop, right=of sc] (zd) {$\mathrm{ZD}$};
+  \node[prop, right=of zd] (d1) {$\dim{\le}1$};
+  \node[prop, right=of d1] (fd) {$\mathrm{FD}$};
+  \node[prop, right=of fd] (cd) {$\mathrm{CD}$};
+  \node[prop, right=of cd] (wid) {$\mathrm{WID}$};
+  \node[prop, above=0.75cm of d1] (emb) {$\hookrightarrow\mathbb{R}$};
+  \node[prop, left=of emb] (lo) {$\mathrm{LO}$};
+  % Row 2: Connectedness & homotopy
+  \node[prop, below=1.0cm of disc] (ctr) {$\mathrm{Ctr}$};
+  \node[prop, right=of ctr] (pc) {$\mathrm{PC}$};
+  \node[prop, right=of pc] (conn) {$\mathrm{C}$};
+  \node[prop, right=of conn] (bic) {$\mathrm{BiC}$};
+  \node[prop, right=of bic] (disp) {$\mathrm{Disp}$};
+  \node[prop, above=0.75cm of disp] (cds) {$\mathrm{CDS}$};
+  \node[prop, below=0.75cm of conn] (fpp) {$\mathrm{FPP}$};
+  % Row 3: Compactness & Homogeneity
+  \node[prop, below=0.85cm of ctr] (cmp) {$\mathrm{Cmp}$};
+  \node[prop, right=of cmp] (lcmp) {$\mathrm{LCmp}$};
+  \node[prop, right=of lcmp] (sigc) {$\sigma\mathrm{C}$};
+  \node[prop, right=of sigc] (grp) {$\mathrm{Grp}$};
+  \node[prop, right=of grp] (bih) {$\mathrm{BiH}$};
+  \node[prop, right=of bih] (hom) {$\mathrm{Hom}$};
+  \draw[arr] (disc) -- (sc);
+  \draw[arr] (sc) -- (zd);
+  \draw[arr] (zd) -- (d1);
+  \draw[arr] (d1) -- (fd);
+  \draw[arr] (fd) -- (cd);
+  \draw[arr] (cd) -- (wid);
+  \draw[arr] (zd) -- (lo);
+  \draw[arr] (lo) -- (emb);
+  \draw[arr] (emb) -- (d1);
+  \draw[arr] (emb) to[bend left=18] (cds);
+  \draw[arr] (ctr) -- (pc);
+  \draw[arr] (pc) -- (conn);
+  \draw[arr] (disp) -- (bic);
+  \draw[arr] (bic) -- (conn);
+  \draw[arr] (disp) -- (cds);
+  \draw[arr] (fpp) -- (conn);
+  \draw[arr] (cmp) -- (lcmp);
+  \draw[arr] (lcmp) -- (sigc);
+  \draw[arr] (grp) -- (bih);
+  \draw[arr] (bih) -- (hom);
+\end{tikzpicture}
+\caption{Selected principal implications among the dimension, connectedness, compactness, and homogeneity properties under the ambient Polish hypothesis ($\mathrm{CMet} \land \mathrm{Sep}$).}
+\label{fig:polish-hasse}
+\end{figure}

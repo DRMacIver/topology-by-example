@@ -64,6 +64,8 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidAttachments
+public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
@@ -147,6 +149,13 @@ public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesKeller
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
@@ -467,6 +476,21 @@ example : CompactSpace TopologyByExample.BucketHandle.Space :=
 -- bucket-handle: connected = true
 example : PreconnectedSpace TopologyByExample.BucketHandle.Space :=
     inferInstance
+-- bucket-handle: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.BucketHandle.Space :=
+    TopologyByExample.PolishSpaces.bucketHandle_dimAtMostOne
+-- bucket-handle: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.BucketHandle.Space) :=
+    TopologyByExample.PolishSpaces.bucketHandle_not_embeddableInRealLine
+-- bucket-handle: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.BucketHandle.Space :=
+    TopologyByExample.BucketHandle.fixedPointProperty
+-- bucket-handle: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.BucketHandle.Space) :=
+    TopologyByExample.PolishSpaces.bucketHandle_not_hasCountableDispersionSet
+-- bucket-handle: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BucketHandle.Space) :=
+    TopologyByExample.PolishSpaces.bucketHandle_not_homogeneous
 -- bucket-handle: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.BucketHandle.Space) :=
     TopologyByExample.BucketHandle.not_locallyConnectedSpace
@@ -476,6 +500,9 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.BucketHandle.Space 
 -- bucket-handle: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.BucketHandle.Space) :=
     TopologyByExample.BucketHandle.not_pathPreconnectedSpace
+-- bucket-handle: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.BucketHandle.Space) :=
+    TopologyByExample.PolishSpaces.bucketHandle_not_rigid
 -- bucket-handle: second-countable = true
 example : SecondCountableTopology TopologyByExample.BucketHandle.Space :=
     inferInstance
@@ -697,9 +724,33 @@ example : Nonempty TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_complement
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
+-- hilbert-cube: bihomogeneous = true
+example : TopologyByExample.BihomogeneousSpace (ℕ → unitInterval) :=
+    TopologyByExample.PolishSpaces.hilbertCube_bihomogeneous
+-- hilbert-cube: contractible = true
+example : ContractibleSpace (ℕ → unitInterval) :=
+    TopologyByExample.PolishSpaces.hilbertCube_contractible
+-- hilbert-cube: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → unitInterval) :=
+    TopologyByExample.PolishSpaces.hilbertCube_countableDenseHomogeneous
+-- hilbert-cube: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine (ℕ → unitInterval)) :=
+    TopologyByExample.PolishSpaces.hilbertCube_not_embeddableInRealLine
+-- hilbert-cube: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty (ℕ → unitInterval) :=
+    TopologyByExample.PolishSpaces.fixedPointProperty_hilbertCube
+-- hilbert-cube: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (ℕ → unitInterval)) :=
+    TopologyByExample.PolishSpaces.hilbertCube_not_hasCountableDispersionSet
 -- hilbert-cube: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (ℕ → unitInterval), @OrderTopology (ℕ → unitInterval) _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.hilbertCube_not_linearlyOrderable
+-- hilbert-cube: rigid = false
+example : ¬(TopologyByExample.RigidSpace (ℕ → unitInterval)) :=
+    TopologyByExample.PolishSpaces.hilbertCube_not_rigid
+-- hilbert-cube: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → unitInterval)) :=
+    TopologyByExample.PolishSpaces.not_weaklyInfiniteDimensionalSpace_hilbertCube
 -- Result hilbert-cube/separable-metrizable-embeds: Every separable metrizable space embeds in it
 noncomputable example := @TopologyByExample.HilbertCube.exists_isEmbedding
 assert_standard_axioms TopologyByExample.HilbertCube.exists_isEmbedding
@@ -1281,6 +1332,44 @@ noncomputable example : TopologicalSpace (ℚ × WithDiscreteTopology ℝ) := in
 -- rationals-times-discrete-reals: countable-extent = false
 example : ¬(∀ s : Set (ℚ × WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.not_countableExtent_rationals_discrete_reals
+-- rigid-dendrite
+noncomputable example : TopologicalSpace TopologyByExample.RigidDendrite := inferInstance
+-- rigid-dendrite: compact = true
+example : CompactSpace TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.compactSpace
+-- rigid-dendrite: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.isCompletelyMetrizableSpace
+-- rigid-dendrite: contractible = true
+example : ContractibleSpace TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.contractibleSpace
+-- rigid-dendrite: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) :=
+    TopologyByExample.RigidDendrite.not_embeddableInRealLine
+-- rigid-dendrite: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.fixedPointProperty
+-- rigid-dendrite: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.hasCountableDispersionSet
+-- rigid-dendrite: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.locallyConnectedSpace
+-- rigid-dendrite: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.rigidSpace
+-- rigid-dendrite: second-countable = true
+example : SecondCountableTopology TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.secondCountableTopology
+-- rigid-dendrite: t2 = true
+example : T2Space TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.t2Space
+-- Condition nonempty of rigid-dendrite
+example : Nonempty TopologyByExample.RigidDendrite :=
+    (let _ := TopologyByExample.RigidDendrite.nontrivial; inferInstance)
+-- Condition nontrivial of rigid-dendrite
+example : Nontrivial TopologyByExample.RigidDendrite :=
+    TopologyByExample.RigidDendrite.nontrivial
 -- rudin-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinBernsteinSpace := inferInstance
 -- rudin-bernstein-space: completely-normal = false
@@ -1495,9 +1584,27 @@ example : TopologyByExample.ArcConnectedSpace unitInterval :=
 -- unit-interval: compact = true
 example : CompactSpace unitInterval :=
     TopologyByExample.UnitInterval.compactSpace
+-- unit-interval: contractible = true
+example : ContractibleSpace unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_contractible
+-- unit-interval: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) :=
+    TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
+-- unit-interval: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
+-- unit-interval: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_embeddableInRealLine
 -- unit-interval: finite = false
 example : ¬(Finite unitInterval) :=
     @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
+-- unit-interval: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
+-- unit-interval: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace unitInterval) :=
+    TopologyByExample.PolishSpaces.unitInterval_not_homogeneous
 -- unit-interval: linearly-orderable = true
 example : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.unitInterval_linearlyOrderable
@@ -1507,6 +1614,9 @@ example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
 -- unit-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace unitInterval :=
     TopologyByExample.UnitInterval.metrizableSpace
+-- unit-interval: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace unitInterval) :=
+    TopologyByExample.PolishSpaces.unitInterval_not_punctiform
 -- Result unit-interval/fixed-point: Every continuous self-map has a fixed point
 noncomputable example := @TopologyByExample.UnitInterval.exists_isFixedPt
 assert_standard_axioms TopologyByExample.UnitInterval.exists_isFixedPt

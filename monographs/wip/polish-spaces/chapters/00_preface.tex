@@ -1,0 +1,63 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+Polish spaces---the separable, completely metrizable topological spaces---form the central setting
+of descriptive set theory, geometric topology, and infinite-dimensional topology
+\cite{kechris-1995,engelking}. Restricting attention to this ambient class collapses almost the
+entire classical separation, countability, and covering hierarchy of general topology: every Polish
+space is second countable, paracompact, perfectly normal, hereditarily Lindel\"of, and Baire.
+Yet within the Polish universe the topological landscape remains remarkably rich. Subtle
+distinctions survive in connectedness, homotopy, local compactness, homogeneity, topological group
+structure, linear orderability, and dimension theory, and several of their intersections push
+directly up against long-standing open problems in $\ZFC$.
+
+This work-in-progress monograph develops a systematic, Lean~4-verified classification of thirty-one
+properties of Polish spaces. It serves as an unnumbered companion to Volume~1
+(\emph{Separation, Connectedness, and Covering}) and to the work-in-progress monograph on
+\emph{Compact Hausdorff Spaces}. Whereas the compact Hausdorff study explores a universe in which
+non-metrizable cardinal invariants and set-theoretic independence ($\CH$, $\Diam$, $\ST$,
+$\mathfrak{b}$, $\mathfrak{s}$) dominate, the Polish study stays strictly inside the separable
+completely metrizable realm and deliberately chooses a thirty-one-property menu that brings the
+classification into contact with the major $\ZFC$ research frontiers of Polish topology:
+Separable Conjecture~5 (biconnected Polish spaces), countable dense homogeneity, the Bing--Borsuk
+conjecture, bihomogeneity, Polish topological groups, the fixed-point property on homogeneous or
+non-compact spaces, and the gap between countable-dimensional and weakly infinite-dimensional
+spaces.
+
+\begin{summarybox}[Scope of Version \MonographVersion]
+Version~\MonographVersion\ advances the classification from Version~0.2.0 ($3{,}847$ candidates,
+$119$ witnesses)---and from the initial Version~0.1.0 seed baseline ($13{,}566$ candidates, $7$
+witnesses)---to a deep structural classification closing the entire zero-dimensional sector and
+populating every dimension stratum:
+\begin{itemize}
+  \item \textbf{Exclusion theory ($13{,}566 \to \PolishCandCount$ candidates):} the canonical
+    Lean~4 implication library eliminates $10{,}146$ candidates ($74.8\%$ reduction from
+    Version~0.1.0), restricting $2^{31} = 2{,}147{,}483{,}648$ assignments to \PolishCandCount\
+    $\ZFC$-consistent candidate profiles. New Version~\MonographVersion\ theorems include the
+    complete closure of the discrete ($4/4$), scattered ($7/7$), and zero-dimensional ($20/20$)
+    strata, rigid zero-dimensional discreteness, real-line orderability refinements, the sharp
+    non-compact locally compact locally connected fixed-point obstruction, Whyburn's cut-point
+    orderability theorem, the $\mathrm{CDH}$ isolated-point clopen theorem, and Effros--Ungar
+    local connectedness and bihomogeneity for connected locally compact Polish $\mathrm{CDH}$
+    spaces.
+  \item \textbf{Witness library ($7 \to \PolishZfcCount$ verified $\ZFC$ profiles):} expanded
+    operator transfer calculus across disjoint sums, products, closed-point wedges, countable
+    powers, one-point compactifications, and uniform cones, combined with fifty-three base Polish
+    spaces appearing in verified witnesses---now featuring Milnor's hairy-ball theorem on $S^2$
+    and covering-lift $\mathrm{FPP}$ on $\R P^2$, Keller's homogeneity and $\mathrm{CDH}$ theorem
+    for $[0,1]^{\N}$, Bing's homogeneity theorem for the pseudo-arc, Rubin--Schori--Walsh
+    strongly infinite-dimensional totally separated Polish spaces, Roman Pol's weakly
+    infinite-dimensional non-countable-dimensional compactum, dense rigid attachments on
+    $[0,1]^2$, $[0,1]^{\N}$, and $\R^{\N}$, and completed profiles for solenoids, Erd\H{o}s
+    spaces, and classical continua---populate \PolishZfcCount\ distinct verified $\ZFC$ profiles
+    spanning all six dimension strata.
+  \item \textbf{Descriptive-set-theoretic frontier map:} stratum-by-stratum tables, an exact
+    disjoint triage of all \PolishUnresCount\ remaining unresolved profiles, and a projective
+    complexity and Shoenfield-absoluteness analysis pinpoint where $\ZFC$ independence can enter.
+\end{itemize}
+\end{summarybox}
+
+Every implication theorem, base-space evaluation, witness construction, and candidate cover bound
+presented as verified in this monograph is machine-checked in Lean~4 against a pinned snapshot of
+Mathlib. External literature results and open problems discussed in \Cref{chap:frontier} are
+marked explicitly as unformalised background rather than Lean-verified claims.

@@ -1,0 +1,103 @@
+\chapter{Overview of the Thirty-One-Property Classification}
+\label{chap:overview}
+
+\section{Ambient Hypotheses and Collapses from General Topology}
+
+A topological space $X$ is \emph{Polish} if it is separable and completely metrizable
+\cite{kechris-1995,engelking}. In the canonical Lean~4 study certificate, this ambient condition is
+enforced as the conjunction $\mathrm{CMet} \land \mathrm{Sep}$ on every space $X$ in the
+classification.
+
+Imposing the Polish ambient hypothesis immediately collapses every separation, countability, and
+covering property from Volume~1: every Polish space is $\Tsix$, paracompact, second countable,
+hereditarily Lindel\"of, countably metacompact, and Baire. Even among the fifteen connectedness
+properties of Volume~1, four collapse completely inside the Polish universe:
+\begin{itemize}
+  \item \emph{Arc connectedness} coincides with \emph{path connectedness} in every Hausdorff space
+    (by the Hahn--Mazurkiewicz / path-to-arc reduction).
+  \item \emph{Local path connectedness} and \emph{local arc connectedness} both coincide with
+    \emph{local connectedness} in every completely metrizable space (by the Mazurkiewicz--Moore
+    theorem, already formalised in the repository).
+  \item \emph{Strong connectedness} (having no nonconstant continuous real-valued function)
+    collapses to having at most one point, since every Polish space is functionally Hausdorff.
+\end{itemize}
+The remaining eleven connectedness properties survive as genuinely distinct invariants of Polish
+spaces, and form the first of our five property groups.
+
+\section{The Five Property Groups}
+
+To capture the characteristic geometry, symmetry, compactness, and dimension theory of Polish
+spaces, we adjoin twenty further properties to the eleven surviving Volume~1 connectedness
+invariants, yielding thirty-one properties organised into five groups:
+\begin{enumerate}
+  \item \textbf{Connectedness and disconnectedness (11 properties):} connected ($\mathrm{C}$),
+    path connected ($\mathrm{PC}$), locally connected ($\mathrm{LC}$), biconnected
+    ($\mathrm{BiC}$), has a dispersion point ($\mathrm{Disp}$), totally path disconnected
+    ($\mathrm{TPD}$), totally disconnected ($\mathrm{TD}$), totally separated ($\mathrm{TS}$),
+    zero-dimensional ($\mathrm{ZD}$), scattered ($\mathrm{Sc}$), and discrete ($\mathrm{Disc}$).
+  \item \textbf{Polish connectedness and homotopy (4 properties):} punctiform ($\mathrm{Pct}$),
+    has a countable dispersion set ($\mathrm{CDS}$), contractible ($\mathrm{Ctr}$), and
+    fixed-point property ($\mathrm{FPP}$).
+  \item \textbf{Compactness and local structure (5 properties):} compact ($\mathrm{Cmp}$),
+    locally compact ($\mathrm{LCmp}$), $\sigma$-compact ($\sigma\mathrm{C}$), nowhere locally
+    compact ($\mathrm{NLC}$), and has an isolated point ($\mathrm{Iso}$).
+  \item \textbf{Homogeneity and group structure (5 properties):} homogeneous ($\mathrm{Hom}$),
+    bihomogeneous ($\mathrm{BiH}$), countable dense homogeneous ($\mathrm{CDH}$), admits a
+    topological group structure ($\mathrm{Grp}$), and rigid ($\mathrm{Rig}$).
+  \item \textbf{Order and dimension (6 properties):} linearly orderable ($\mathrm{LO}$),
+    embeddable in the real line ($\hookrightarrow\R$), covering dimension at most one
+    ($\dim{\le}1$), finite-dimensional ($\mathrm{FD}$), countable-dimensional ($\mathrm{CD}$),
+    and weakly infinite-dimensional ($\mathrm{WID}$).
+\end{enumerate}
+
+\section{Current Status of the Classification}
+
+\Cref{tab:polish-status} and \Cref{tab:polish-property-coverage} summarise the machine-checked
+state of the classification in Version~\MonographVersion. From $2^{31} = 2{,}147{,}483{,}648$
+combinatorial assignments, the canonical $\ZFC$ implication library eliminates $99.99984\%$ of the
+cube, leaving a tight cover of \PolishCandCount\ candidate profiles. Of these, \PolishZfcCount\
+are realised by Lean-verified $\ZFC$ constructions, and \PolishUnresCount\ remain unresolved.
+
+\input{generated/summary_tables}
+
+\Cref{fig:polish-hasse} displays the backbone of principal implications linking the five groups
+under the ambient Polish hypothesis.
+
+\input{generated/hasse_diagram}
+
+\section{Structural Strata of the Candidate Cover}
+
+To understand where the \PolishCandCount\ candidates live---and where our \PolishZfcCount\
+witnesses already provide dense coverage versus where deep gaps remain---Tables
+\ref{tab:polish-compact-strata}, \ref{tab:polish-dim-strata}, and \ref{tab:polish-sym-strata}
+partition the exact candidate cover and witness inventory along three orthogonal axes:
+compactness and local structure, covering and transfinite dimension, and autohomeomorphism
+symmetry.
+
+\input{generated/bucket_tables}
+
+Three structural features stand out immediately from these tables:
+\begin{itemize}
+  \item \textbf{Complete closure of the zero-dimensional, scattered, and discrete strata.}
+    Every single discrete ($4/4$), scattered ($7/7$), and zero-dimensional ($20/20$) Polish
+    profile is now completely classified in $\ZFC$ with zero unresolved candidates! Nearby in
+    low dimension and orderability, linearly orderable Polish spaces are down to $41$ candidates
+    ($32$ realised, $78.0\%$) and real-line embeddable spaces to $52$ ($33$ realised, $63.5\%$).
+    Every classical theorem in those regimes (Herrlich, Brouwer, Alexandroff--Urysohn, rigid
+    zero-dimensional discreteness, and the $\mathrm{CDH}$ isolated-point clopen theorem) is active
+    in Lean~4.
+  \item \textbf{Complete population of all six dimension strata.} Beyond $\dim{\le}1$, the four
+    higher-dimensional strata ($\mathrm{FD} \land \dim > 1$, $\mathrm{CD} \land \neg\mathrm{FD}$,
+    $\mathrm{WID} \land \neg\mathrm{CD}$, and $\neg\mathrm{WID}$) each carry an identical count
+    of $630$ candidates (reflecting the uniformity of higher-dimensional implications), and for
+    the first time all six dimension strata are populated by Lean-verified $\ZFC$ witnesses:
+    $20$, $69$, $32$, $13$, $4$ (via Pol's compactum), and $53$ respectively.
+  \item \textbf{Concentration of unresolved candidates.} Among the six symmetry strata, only
+    Kuperberg's $\mathrm{Hom} \land \neg\mathrm{BiH}$ stratum ($604$ candidates) still lacks a
+    formalised witness. Together with $\mathrm{WID} \land \neg\mathrm{CD}$ ($626$ unresolved),
+    $\mathrm{BiH} \land \neg\mathrm{Grp}$ ($637$ unresolved, now populated by $S^2$, $\R P^2$,
+    and $[0,1]^{\N}$), nontrivial $\mathrm{Rig}$ ($732$ unresolved, now populated by $10$
+    witnesses), and non-zero-dimensional $\mathrm{NLC}$ spaces ($1{,}515$ unresolved), these
+    sectors account for the bulk of the remaining \PolishUnresCount\ unresolved profiles
+    (\Cref{chap:frontier}).
+\end{itemize}

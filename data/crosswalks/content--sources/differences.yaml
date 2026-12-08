@@ -2305,3 +2305,15 @@
     study (such as d-space, well-filtered, scott, b-space, c-space, core-compact, compact-open-basis,
     and coherent) have no corresponding property in the pinned pi-Base snapshot, so a full
     column-by-column comparison against pi-Base is not defined for this slice.
+- slice: polish-spaces
+  source: pi-base
+  kind: columns
+  subject: polish-spaces
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Fourteen of the thirty-one properties of the polish-spaces study (punctiform, contractible,
+    fixed-point-property, nowhere-locally-compact, homogeneous, bihomogeneous,
+    countable-dense-homogeneous, admits-topological-group-structure, rigid,
+    embeddable-in-real-line, dim-at-most-one, finite-dimensional, countable-dimensional, and
+    weakly-infinite-dimensional) have no pi-Base cross-id recorded here, so a full column-by-column
+    comparison against pi-Base is not defined for this slice.

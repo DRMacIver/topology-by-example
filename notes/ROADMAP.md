@@ -9,16 +9,36 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
-**Compact Hausdorff study & WIP Monograph (`v0.3.0`, paused 6 December 2026):**
-The ambient Compact Hausdorff study (`content/slices/compact-hausdorff.md`,
-WIP Monograph at `monographs/wip/compact-hausdorff/`) reached **340 / 610
-resolved candidates (55.7%)** — 176 ZFC + 164 conditional, 0 / 1,568 size-$\le 2$
-frontier, 49 minimal size-3 triples, and 7 complete layers (`Fin`, `Cnt`, `Met`,
-`LO`, `Dy`, `ED`, `F`) — plus the formalized set-theoretic implication graph in
-`SetTheoryFoundation.lean`. Work on this segment is paused at the owner's request;
-see [the v0.3.0 pause & handoff note](compact-hausdorff-study/handoff-v0.3.0.md)
-for the reusable Lean inventory, dead ends/caveats, exact remaining frontier,
-and prioritized next directions.
+**Compact Hausdorff study & WIP Monograph (`v0.9.0`, updated 7 December 2026) and
+Set Theory by Example WIP Monograph (`v0.3.0`, updated 7 December 2026):**
+- The **Lean 4 CTM forcing library** (`lean/TopologyByExample/Forcing/`, WIP
+  Monograph at `monographs/wip/set-theory-by-example/` `v0.3.0`) covers
+  **19 set-theoretic axioms** across **12 machine-checked countable transitive
+  models**, verifies **199 / 228** matrix cells (**68 / 68 = 100%** on Models
+  1–4 across the 17 non-`NSV`/`OCA` axioms; **19 / 19 = 100%** on Models 6 and
+  8), proves full syntactic $\mathrm{ZFC}$ independence (**19 / 19**, 38
+  unprovability theorems), verifies van Douwen diagram separations, and directly
+  certifies **14 / 14 (100%)** of the joint consistency entries in
+  `content/consistency.yaml`.
+- The **Compact Hausdorff study** (`content/slices/compact-hausdorff.md`, WIP
+  Monograph at `monographs/wip/compact-hausdorff/` `v0.9.0`) reached
+  **436 / 598 resolved candidates (72.9%)** — 179 ZFC + 257 conditional (+10
+  in Batch 12), 0 / 1,568 size-$\le 2$ frontier, **7** minimal size-3 triples,
+  **106 / 162 (65.4%)** remaining unresolved rows formally refuted in Lean 4
+  (only **56** non-Lean-refuted rows remaining!), **10 complete layers** (`Fin`,
+  `Cnt`, `Met`, `βℕ`, `T₆*`, `hPar`, `LO`, `Dy`, `ED`, `F`), **100% resolution
+  of all non-Corson `C₁` (`70/79 = 88.6%`) and `FU` (`145/171 = 84.8%`)
+  profiles** (clearing all 9 connected `C₁/FU ∧ T₅* ∧ ¬hPar` rows via
+  `ConeMrowkaQSet`, `ConeKunenLine`, and `LuzinCombCompact`), `Sc` at
+  **39 / 43 (90.7%)**, `IrredSuslinFedorchuk77` resolving Bucket 04a Row 1
+  under Model 2, and **41 Lean-verified locally compact paracompactness
+  theorems** across `CompactHausdorffBatch11LocallyCompactParacompact.lean`
+  and `CompactHausdorffBatch12GruenhageKoszmider.lean` (including the full ZFC
+  Balogh–Fleissner–Shelah theorem `normal_locallyCompact_t2_metalindelof_paracompact_of_cwh`
+  for arbitrary cardinality). See
+  [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md)
+  (superseding [the v0.8.0 audit](compact-hausdorff-study/frontier-audit-v0.8.0.md))
+  and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md).
 
 **Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
 eight additional patterns under a normal binary Souslin-tree hypothesis, and

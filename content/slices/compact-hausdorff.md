@@ -121,10 +121,22 @@ sparse:
   - recipe: sum(sum(one-point-todorcevic-strong-s, cantor-set), fort-two-to-c)
     axioms:
     - bounding-number-aleph-one
+  - recipe: todorcevic-strong-s-prod-seq
+    axioms:
+    - bounding-number-aleph-one
   - recipe: ch-compact-s-space
     axioms:
     - ch
   - recipe: kunen-ch-corson-compactum
+    axioms:
+    - ch
+  - recipe: kunen-ch-corson-cube
+    axioms:
+    - ch
+  - recipe: kunen-ch-corson-diag-quot-prod-seq
+    axioms:
+    - ch
+  - recipe: nyikos-bella-ch-radial
     axioms:
     - ch
   - recipe: sum(ch-compact-s-space, circle)
@@ -136,10 +148,25 @@ sparse:
   - recipe: sum(kunen-ch-corson-compactum, circle)
     axioms:
     - ch
+  - recipe: sum(kunen-ch-corson-cube, nyikos-bella-ch-radial)
+    axioms:
+    - ch
+  - recipe: sum(nyikos-bella-ch-radial, cantor-set)
+    axioms:
+    - ch
+  - recipe: sum(nyikos-bella-ch-radial, circle)
+    axioms:
+    - ch
   - recipe: uniform-cone(ch-compact-s-space)
     axioms:
     - ch
   - recipe: uniform-cone(kunen-ch-corson-compactum)
+    axioms:
+    - ch
+  - recipe: uniform-cone(kunen-ch-corson-cube)
+    axioms:
+    - ch
+  - recipe: uniform-cone(kunen-ch-corson-diag-quot-prod-seq)
     axioms:
     - ch
   - recipe: wedge(uniform-cone(kunen-ch-corson-compactum), compact-supercontinuum-star)
@@ -149,6 +176,15 @@ sparse:
     axioms:
     - ch
   - recipe: wedge(uniform-cone(kunen-ch-corson-compactum), connected-eberlein-comb)
+    axioms:
+    - ch
+  - recipe: wedge(uniform-cone(kunen-ch-corson-cube), cantor-set)
+    axioms:
+    - ch
+  - recipe: wedge(uniform-cone(kunen-ch-corson-diag-quot-prod-seq), cantor-set)
+    axioms:
+    - ch
+  - recipe: wedge(uniform-cone(kunen-ch-corson-diag-quot-prod-seq), helly-space)
     axioms:
     - ch
   - recipe: stone-cech-omega-one
@@ -164,6 +200,15 @@ sparse:
     axioms:
     - diamond
   - recipe: fedorchuk-compactum
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-beta-nat
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-measure-algebra
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-measure-algebra-two-to-c
     axioms:
     - diamond
   - recipe: fedorchuk-duplicate
@@ -286,6 +331,9 @@ sparse:
   - recipe: sum(kunen-ch-corson-compactum, one-point-todorcevic-strong-s)
     axioms:
     - diamond
+  - recipe: sum(nyikos-bella-ch-radial, compact-suslin-interval)
+    axioms:
+    - diamond
   - recipe: sum(ostaszewski-compactification, alexandroff-square)
     axioms:
     - diamond
@@ -400,6 +448,9 @@ sparse:
   - recipe: uniform-cone(ostaszewski-compactification)
     axioms:
     - diamond
+  - recipe: uniform-cone(sum(fedorchuk-compactum, compact-franklin-rajagopalan))
+    axioms:
+    - diamond
   - recipe: uniform-cone(sum(ostaszewski-compactification, fort-two-to-c))
     axioms:
     - diamond
@@ -445,6 +496,22 @@ sparse:
   - recipe: wedge(uniform-cone(suslin-parovicenko-zero-dim), connected-fedorchuk-compactum)
     axioms:
     - diamond
+  - recipe: gruenhage-nyikos-non-zd
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: gruenhage-nyikos-zd
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: sum(gruenhage-nyikos-zd, connected-eberlein-comb)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: sum(gruenhage-nyikos-zd, first-countable-corson-non-eberlein)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
   - recipe: cantor-cube-omega-one
     axioms:
     - splitting-number-aleph-one
@@ -568,6 +635,266 @@ sparse:
     - ~splitting-number-aleph-one
     - ~ch
     - ~continuum-power-aleph-one
+  - recipe: todorcevic-strong-s-cone
+    axioms:
+    - bounding-number-aleph-one
+  - recipe: mrowka-qset-compact
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: sum(compact-suslin-interval, gruenhage-nyikos-non-zd)
+    axioms:
+    - binary-souslin-tree
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: sum(gruenhage-nyikos-zd, suslin-double-arrow)
+    axioms:
+    - binary-souslin-tree
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: product(fedorchuk-77-conn, fedorchuk-77-conn)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: product(fedorchuk-77-sep-zd, fedorchuk-77-sep-zd)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: product(fedorchuk-77-zd, fedorchuk-77-conn)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: product(fedorchuk-77-zd, fedorchuk-77-zd)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: uniform-cone(fedorchuk-77-sep-zd)
+    axioms:
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, suslin-double-arrow)
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: uniform-cone(sum(cantor-cube-omega-one, compact-suslin-interval))
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, suslin-double-arrow)
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: uniform-cone(sum(cantor-cube-omega-one, compact-suslin-interval))
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: sum(cantor-cube-omega-one, suslin-double-arrow)
+    axioms:
+    - binary-souslin-tree
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: uniform-cone(sum(cantor-cube-omega-one, compact-suslin-interval))
+    axioms:
+    - binary-souslin-tree
+    - ~splitting-number-aleph-one
+    - ~ch
+    - ~continuum-power-aleph-one
+  - recipe: ch-sequential-scattered-s
+    axioms:
+    - ch
+  - recipe: luzin-compact-s-space
+    axioms:
+    - ch
+  - recipe: nyikos-bella-ch-radial-connected
+    axioms:
+    - ch
+  - recipe: sum(cantor-set, ch-sequential-scattered-s)
+    axioms:
+    - ch
+  - recipe: sum(cantor-set, uniform-cone(ch-sequential-scattered-s))
+    axioms:
+    - ch
+  - recipe: sum(luzin-compact-s-space, unit-interval)
+    axioms:
+    - ch
+  - recipe: uniform-cone(ch-sequential-scattered-s)
+    axioms:
+    - ch
+  - recipe: wedge(nyikos-bella-ch-radial-connected, uniform-cone(kunen-ch-corson-compactum))
+    axioms:
+    - ch
+  - recipe: connected-ostaszewski-compactum
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-ord-ad-cone
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-ord-ad-prod-conn
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-ord-ad-prod-zd
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-ord-cone
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-ord-prod-conn
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-ord-prod-zd
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-sep-cone
+    axioms:
+    - diamond
+  - recipe: efimov-non-tight-sep-zd
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-duplicate
+    axioms:
+    - diamond
+  - recipe: fedorchuk-cone-partial-duplicate
+    axioms:
+    - diamond
+  - recipe: fedorchuk-parovicenko-cone
+    axioms:
+    - diamond
+  - recipe: fedorchuk-parovicenko-zd
+    axioms:
+    - diamond
+  - recipe: fedorchuk-stalk-dup-full
+    axioms:
+    - diamond
+  - recipe: fedorchuk-stalk-dup-part
+    axioms:
+    - diamond
+  - recipe: ivanov-conn-square
+    axioms:
+    - diamond
+  - recipe: ivanov-zd-square
+    axioms:
+    - diamond
+  - recipe: measure-fedorchuk-cone
+    axioms:
+    - diamond
+  - recipe: measure-fedorchuk-zd-prod
+    axioms:
+    - diamond
+  - recipe: sum(connected-fedorchuk-compactum, efimov-non-tight-sep-cone)
+    axioms:
+    - diamond
+  - recipe: sum(connected-fedorchuk-compactum, fedorchuk-parovicenko-cone)
+    axioms:
+    - diamond
+  - recipe: sum(connected-fedorchuk-compactum, ivanov-conn-square)
+    axioms:
+    - diamond
+  - recipe: sum(connected-fedorchuk-compactum, measure-fedorchuk-cone)
+    axioms:
+    - diamond
+  - recipe: sum(efimov-non-tight-sep-cone, measure-fedorchuk-cone)
+    axioms:
+    - diamond
+  - recipe: sum(efimov-non-tight-sep-zd, measure-fedorchuk-zd-prod)
+    axioms:
+    - diamond
+  - recipe: wedge(compact-supercontinuum-star, connected-ostaszewski-compactum)
+    axioms:
+    - diamond
+  - recipe: wedge(compact-suslin-interval, connected-ostaszewski-compactum)
+    axioms:
+    - diamond
+  - recipe: wedge(compact-uncountable-star, connected-ostaszewski-compactum)
+    axioms:
+    - diamond
+  - recipe: wedge(connected-ostaszewski-compactum, closed-long-ray)
+    axioms:
+    - diamond
+  - recipe: wedge(connected-ostaszewski-compactum, closed-long-ray-c-plus)
+    axioms:
+    - diamond
+  - recipe: wedge(connected-ostaszewski-compactum, connected-lexicographic-cube-kappa)
+    axioms:
+    - diamond
+  - recipe: wedge(connected-ostaszewski-compactum, uniform-cone(suslin-parovicenko-interval))
+    axioms:
+    - diamond
+  - recipe: wedge(efimov-non-tight-sep-cone, measure-fedorchuk-cone)
+    axioms:
+    - diamond
+  - recipe: nsv-gamma-n-compact
+    axioms:
+    - martins-axiom-aleph-one
+    - nsv-tower
+  - recipe: sum(nsv-gamma-n-compact, cantor-set)
+    axioms:
+    - martins-axiom-aleph-one
+    - nsv-tower
+  - recipe: sum(nsv-gamma-n-compact, unit-interval)
+    axioms:
+    - martins-axiom-aleph-one
+    - nsv-tower
+  - recipe: cone-mrowka-qset
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: wedge(cone-mrowka-qset, compact-uncountable-star)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: wedge(cone-mrowka-qset, compact-supercontinuum-star)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: wedge(cone-mrowka-qset, compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: cone-kunen-line
+    axioms:
+    - ch
+  - recipe: luzin-comb-compact
+    axioms:
+    - ch
+  - recipe: wedge(luzin-comb-compact, lexicographic-square)
+    axioms:
+    - ch
+  - recipe: wedge(luzin-comb-compact, compact-suslin-interval)
+    axioms:
+    - diamond
+  - recipe: wedge(luzin-comb-compact, uniform-cone(suslin-parovicenko-zero-dim))
+    axioms:
+    - diamond
+  - recipe: irred-suslin-fedorchuk-77
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
 lean:
   module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
   correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
@@ -608,11 +935,11 @@ groups:
 Every compact Hausdorff space is normal, paracompact, locally compact and Tychonoff; restricting
 to this ambient class focuses attention on the finer cardinal, convergence, hereditary and
 functional-analytic distinctions among compacta. Implications among these twenty-eight properties
-restrict every compact Hausdorff space to a cover of 610 candidate combinations.
+restrict every compact Hausdorff space to a cover of 598 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 176 of the 610 candidate combinations are currently realised by the examples listed below,
+In ZFC, 179 of the 598 candidate combinations are currently realised by the examples listed below,
 built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md), [countable powers](../operators/countable-power.md),
@@ -620,8 +947,13 @@ and [one-point compactifications](../operators/one-point-compactification.md).
 
 ## Conditional examples
 
-One hundred and sixty-four further candidate combinations are realised under additional
+Two hundred and fifty-seven further candidate combinations are realised under additional
 set-theoretic assumptions:
+
+- three under [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md) together with the
+  [NSV ccc tower principle](../axioms/nsv-tower.md), built from the
+  [Nyikos–Soukup–Veličković $\gamma\mathbb{N}$ compactification](../spaces/nsv-gamma-n-compact/index.md)
+  and its disjoint sums with the Cantor set and the unit interval;
 
 - nineteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   including the [compact Suslin interval](../spaces/compact-suslin-interval/index.md), the
@@ -629,24 +961,52 @@ set-theoretic assumptions:
   Parovičenko compactifications
   [$\mathbb{N} \cup K_T$](../spaces/suslin-parovicenko-zero-dim/index.md) and
   [$\mathbb{N} \cup S$](../spaces/suslin-parovicenko-interval/index.md);
-- nine under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md), built from
-  the [one-point compactification of Todorčević’s strong S-space](../spaces/one-point-todorcevic-strong-s/index.md);
-- ten under [the continuum hypothesis](../axioms/ch.md), built from the
-  [ccc Corson compactum under CH](../spaces/kunen-ch-corson-compactum/index.md) and the
-  [first-countable compact S-space under CH](../spaces/ch-compact-s-space/index.md);
-- twenty-nine under [$\mathfrak{s} = \aleph_1$](../axioms/splitting-number-aleph-one.md) and
-  [$2^{\aleph_1} = \mathfrak{c}$](../axioms/continuum-power-aleph-one.md), arising from the
-  splitting-number and weight dichotomies on cubes of weight $\aleph_1$ and Stone–Čech
-  compactifications of discrete spaces;
-- ninety-seven under [the diamond principle](../axioms/diamond.md), built from the
+- eleven under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md), built from
+  the [one-point compactification of Todorčević’s strong S-space](../spaces/one-point-todorcevic-strong-s/index.md),
+  its [product with $\omega + 1$](../spaces/todorcevic-strong-s-prod-seq/index.md), and its
+  [uniform cone](../spaces/todorcevic-strong-s-cone/index.md);
+- eleven under [Martin’s axiom for $\sigma$-centred posets](../axioms/martins-axiom-sigma-centred.md)
+  and the negation of [the continuum hypothesis](../axioms/ch.md) (three together with a
+  [binary Souslin tree](../axioms/binary-souslin-tree.md)), built from the
+  [zero-dimensional](../spaces/gruenhage-nyikos-zd/index.md) and
+  [non-zero-dimensional](../spaces/gruenhage-nyikos-non-zd/index.md) Gruenhage–Nyikos squares $D(Q)^2$,
+  the [Cantor-tree Mrówka compactification on a $Q$-set](../spaces/mrowka-qset-compact/index.md),
+  and the [connected one-point compactification of the Cantor-tree Mrówka space on a $Q$-set](../spaces/cone-mrowka-qset/index.md);
+- thirty-two under [the continuum hypothesis](../axioms/ch.md), built from the
+  [ccc Corson compactum under CH](../spaces/kunen-ch-corson-compactum/index.md),
+  its [cube](../spaces/kunen-ch-corson-cube/index.md) and
+  [diagonal quotient product](../spaces/kunen-ch-corson-diag-quot-prod-seq/index.md), the
+  [first-countable compact S-space under CH](../spaces/ch-compact-s-space/index.md), the
+  [completely normal first-countable compact S-space under CH](../spaces/luzin-compact-s-space/index.md),
+  the [connected completely normal Fréchet–Urysohn compact S-space under CH](../spaces/cone-kunen-line/index.md),
+  the [connected completely normal first-countable compact S-space under CH](../spaces/luzin-comb-compact/index.md),
+  the [sequential non-Fréchet scattered compact S-space under CH](../spaces/ch-sequential-scattered-s/index.md),
+  and the [Nyikos–Bella radial scattered compactum](../spaces/nyikos-bella-ch-radial/index.md) and its
+  [reduced cone](../spaces/nyikos-bella-ch-radial-connected/index.md);
+- forty-four under splitting-number and cardinal-exponentiation regimes
+  ([$\mathfrak{s} = \aleph_1$](../axioms/splitting-number-aleph-one.md) or its negation,
+  [$2^{\aleph_1} = \mathfrak{c}$](../axioms/continuum-power-aleph-one.md) or its negation, and
+  ten in combination with a [binary Souslin tree](../axioms/binary-souslin-tree.md)), arising from
+  cubes of weight $\aleph_1$, Stone–Čech compactifications of discrete spaces, the
+  Fedorchuk 1977 [zero-dimensional](../spaces/fedorchuk-77-zd/index.md),
+  [separable](../spaces/fedorchuk-77-sep-zd/index.md), and
+  [connected](../spaces/fedorchuk-77-conn/index.md) pullback-resolution compacta, and the
+  [irreducible Suslin–Fedorchuk 1977 zero-dimensional compactum](../spaces/irred-suslin-fedorchuk-77/index.md);
+- one hundred and thirty-seven under [the diamond principle](../axioms/diamond.md), built from the
   [one-point compactification of Ostaszewski’s space](../spaces/ostaszewski-compactification/index.md),
+  the [connected Ostaszewski compactum](../spaces/connected-ostaszewski-compactum/index.md),
   [Fedorchuk’s compactum](../spaces/fedorchuk-compactum/index.md), the
-  [connected Fedorchuk compactum](../spaces/connected-fedorchuk-compactum/index.md), and their
-  full and partial Alexandroff duplicates.
+  [connected Fedorchuk compactum](../spaces/connected-fedorchuk-compactum/index.md), their
+  Alexandroff duplicates, stalk duplicates, Fedorchuk cones, Parovičenko compactifications,
+  $\omega_1$-resolution non-tight Efimov compacta,
+  [Ivanov’s squares](../spaces/ivanov-zd-square/index.md), the
+  [measure-carrying non-separable Efimov compacta](../spaces/measure-fedorchuk-zd-prod/index.md),
+  and wedges of the [connected completely normal first-countable compact S-space under CH](../spaces/luzin-comb-compact/index.md)
+  with Suslin compacta.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 176 of the 610 candidate combinations are
-realised in ZFC, 164 are realised conditionally under explicit additional set-theoretic assumptions,
-and 270 candidate combinations remain unresolved. An unresolved candidate records only the absence
+This is a work-in-progress partial classification: 179 of the 598 candidate combinations are
+realised in ZFC, 257 are realised conditionally under explicit additional set-theoretic assumptions,
+and 162 candidate combinations remain unresolved. An unresolved candidate records only the absence
 of an example or refutation here, not an open problem in the literature.

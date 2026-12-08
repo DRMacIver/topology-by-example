@@ -1,0 +1,61 @@
+\chapter{Compactness, Local Structure, and Homogeneity}
+\label{chap:compact-homog}
+
+\section{Compactness, Local Compactness, and Isolated Points}
+
+For Polish spaces, compactness properties govern both the Baire category behaviour and the collapse
+of disconnectedness and biconnectedness phenomena \cite{willard,engelking}:
+\begin{itemize}
+  \item \textbf{Compact} ($\mathrm{Cmp}$) implies \textbf{locally compact} ($\mathrm{LCmp}$),
+    which in a second-countable space implies \textbf{$\sigma$-compact} ($\sigma\mathrm{C}$).
+  \item A space is \textbf{nowhere locally compact} ($\mathrm{NLC}$) if no point possesses a
+    compact neighbourhood. Every nonempty locally compact space fails $\mathrm{NLC}$, and by the
+    Baire category theorem no nonempty $\sigma$-compact Hausdorff Baire space can be nowhere
+    locally compact (since at least one compact piece in a countable closed cover must have
+    nonempty interior).
+  \item A space \textbf{has an isolated point} ($\mathrm{Iso}$) if some singleton $\{x\}$ is open.
+    Any isolated point provides a compact neighbourhood $\{x\}$, so $\mathrm{Iso} \implies
+    \neg\mathrm{NLC}$. Moreover, in a connected $T_1$ space any isolated point is clopen and forces
+    the space to be a singleton; in a homogeneous space an isolated point propagates to every point
+    and forces the space to be discrete.
+\end{itemize}
+
+\section{Homogeneity, Bihomogeneity, and Countable Dense Homogeneity}
+
+Symmetry of the autohomeomorphism group $\mathrm{Homeo}(X)$ gives a fine hierarchy of five
+invariants:
+
+\begin{definition}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \emph{homogeneous} ($\mathrm{Hom}$) if for all $x, y \in X$ there exists a
+    homeomorphism $h : X \to X$ with $h(x) = y$.
+  \item $X$ is \emph{bihomogeneous} ($\mathrm{BiH}$) if for all $x, y \in X$ there exists a
+    homeomorphism $h : X \to X$ with $h(x) = y$ and $h(y) = x$.
+  \item $X$ is \emph{countable dense homogeneous} ($\mathrm{CDH}$) if for every pair of countable
+    dense subsets $D_1, D_2 \subseteq X$ there exists a homeomorphism $h : X \to X$ with
+    $h(D_1) = D_2$.
+  \item $X$ \emph{admits a topological group structure} ($\mathrm{Grp}$) if there exists a group
+    structure on $X$ whose multiplication and inversion are continuous for the given topology.
+  \item $X$ is \emph{rigid} ($\mathrm{Rig}$) if the identity map is the only autohomeomorphism of
+    $X$.
+\end{enumerate}
+\end{definition}
+
+Every topological group is bihomogeneous via the continuous involution $a \mapsto y a^{-1} x$
+exchanging $x$ and $y$, and every bihomogeneous space is homogeneous:
+\[
+  \mathrm{Grp} \implies \mathrm{BiH} \implies \mathrm{Hom}.
+\]
+Homogeneity interacts strongly with local structure: a non-locally-compact homogeneous Hausdorff
+space is automatically nowhere locally compact, and a homogeneous $\sigma$-compact Polish space is
+locally compact. Similarly, a homogeneous space with a dispersion point or a homogeneous rigid
+space must have at most one point.
+
+Countable dense homogeneity behaves more subtly \cite{bennett-1972,fitzpatrick-zhou-1992}. On a
+disconnected Polish space such as $\R \oplus \{p\}$, every countable dense set contains the
+isolated point $p$ together with a countable dense subset of $\R$, so the space is $\mathrm{CDH}$
+without being homogeneous. Under connectedness, however, a Baire-category orbit argument (proved in
+Lean~4 in our core library) shows that every connected Polish $\mathrm{CDH}$ space is homogeneous.
+Conversely, every discrete space is trivially $\mathrm{CDH}$ (its sole dense subset is the whole
+space), and Cantor's back-and-forth theorem makes $\R$ countable dense homogeneous.

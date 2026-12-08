@@ -1,0 +1,2183 @@
+{
+  "generated": "2026-12-07",
+  "description": "Bibliographic metadata for free open-problem serials and preprints acquired into the untracked reference library (not yet content-indexed by tools/reference_index.py). File-to-id mappings live in the untracked references/ directory.",
+  "collections": {
+    "arxiv-open-problems": 26,
+    "spm-bulletin": 39,
+    "qagt-part-q": 62
+  },
+  "total_sources": 127,
+  "total_pages": 1788,
+  "sources": [
+    {
+      "source_id": "pearl-2003-topology-proceedings-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Problems from Topology Proceedings",
+      "authors": [
+        "Elliott Pearl"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 222,
+      "canonical_url": "https://arxiv.org/abs/math/0312456",
+      "note": "Compilation of Topology Proceedings Problem Sections (1976-2003) and classic problem lists",
+      "arxiv_id": "math/0312456"
+    },
+    {
+      "source_id": "tsaban-2003-selection-milestone",
+      "collection": "arxiv-open-problems",
+      "title": "Selection principles in mathematics: A milestone of open problems",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "survey",
+      "pages": 24,
+      "canonical_url": "https://arxiv.org/abs/math/0312182",
+      "note": "Milestone survey of open problems in selection principles",
+      "arxiv_id": "math/0312182",
+      "journal": "Note di Matematica 22 (2003), 179--208"
+    },
+    {
+      "source_id": "tsaban-2006-selection-open-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Selection Principles and special sets of reals: Open problems",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2006,
+      "kind": "survey",
+      "pages": 24,
+      "canonical_url": "https://arxiv.org/abs/math/0609601",
+      "note": "Selection principles and special sets of reals: open problems",
+      "arxiv_id": "math/0609601",
+      "journal": "Open Problems in Topology II (E. Pearl, ed.), Elsevier B.V., 2007, 91--108"
+    },
+    {
+      "source_id": "tsaban-2023-selection-book-proofs",
+      "collection": "arxiv-open-problems",
+      "title": "Selection principles and proofs from the Book",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2023,
+      "kind": "survey",
+      "pages": 14,
+      "canonical_url": "https://arxiv.org/abs/2301.13158",
+      "note": "Selection principles and simplified proofs from the Book",
+      "arxiv_id": "2301.13158",
+      "journal": "Can. Math. Bull. 67 (2024) 478-492"
+    },
+    {
+      "source_id": "tsaban-2026-d-space-solution",
+      "collection": "arxiv-open-problems",
+      "title": "A solution of the D-space Problem",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/2609.08039",
+      "note": "Preprint announcing resolution of the D-space problem (Hrusak-Moore Problem 14)",
+      "arxiv_id": "2609.08039"
+    },
+    {
+      "source_id": "carlson-2020-homogeneous-cardinality-survey",
+      "collection": "arxiv-open-problems",
+      "title": "A survey of cardinality bounds on homogeneous topological spaces",
+      "authors": [
+        "Nathan Carlson"
+      ],
+      "year": 2020,
+      "kind": "survey",
+      "pages": 18,
+      "canonical_url": "https://arxiv.org/abs/2007.14326",
+      "note": "Survey of cardinality bounds and open questions on homogeneous topological spaces",
+      "arxiv_id": "2007.14326"
+    },
+    {
+      "source_id": "xu-zhao-2020-well-filtered-sober-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Some open problems on well-filtered spaces and sober spaces",
+      "authors": [
+        "Xiaoquan Xu",
+        "Dongsheng Zhao"
+      ],
+      "year": 2020,
+      "kind": "survey",
+      "pages": 17,
+      "canonical_url": "https://arxiv.org/abs/2005.00539",
+      "note": "Open problems on well-filtered spaces and sober spaces",
+      "arxiv_id": "2005.00539"
+    },
+    {
+      "source_id": "banakh-choban-2012-topological-algebra-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Some Open Problems in Topological Algebra",
+      "authors": [
+        "Taras Banakh",
+        "Mitrofan Choban",
+        "Igor Guran",
+        "Igor Protasov"
+      ],
+      "year": 2012,
+      "kind": "problem-collection",
+      "pages": 4,
+      "canonical_url": "https://arxiv.org/abs/1202.1619",
+      "note": "Open problems in topological algebra and topological groups",
+      "arxiv_id": "1202.1619",
+      "journal": "Visnyk Lviv Univ. 61 (2003), 13-20"
+    },
+    {
+      "source_id": "lin-zhang-2015-point-countable-questions",
+      "collection": "arxiv-open-problems",
+      "title": "Some New Questions on Point-countable Covers and Sequence-covering Mappings",
+      "authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "year": 2015,
+      "kind": "paper",
+      "pages": 17,
+      "canonical_url": "https://arxiv.org/abs/1512.08686",
+      "note": "Open questions on point-countable covers and sequence-covering mappings",
+      "arxiv_id": "1512.08686"
+    },
+    {
+      "source_id": "cao-2016-wijsman-open-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Three open problems on the Wijsman topology",
+      "authors": [
+        "Jiling Cao"
+      ],
+      "year": 2016,
+      "kind": "paper",
+      "pages": 9,
+      "canonical_url": "https://arxiv.org/abs/1609.03119",
+      "note": "Three open problems on the Wijsman hyperspace topology",
+      "arxiv_id": "1609.03119"
+    },
+    {
+      "source_id": "leiderman-morris-2017-separable-quotient-groups",
+      "collection": "arxiv-open-problems",
+      "title": "The Separable Quotient Problem for Topological Groups",
+      "authors": [
+        "Arkady G. Leiderman",
+        "Sidney A. Morris",
+        "Mikhail G. Tkachenko"
+      ],
+      "year": 2017,
+      "kind": "survey",
+      "pages": 26,
+      "canonical_url": "https://arxiv.org/abs/1707.09546",
+      "note": "The separable quotient problem for topological groups",
+      "arxiv_id": "1707.09546"
+    },
+    {
+      "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
+      "collection": "arxiv-open-problems",
+      "title": "Questions on the Borel Complexity of Characterized Subgroups",
+      "authors": [
+        "Dikran Dikranjan",
+        "Daniele Impieri"
+      ],
+      "year": 2013,
+      "kind": "paper",
+      "pages": 14,
+      "canonical_url": "https://arxiv.org/abs/1309.6228",
+      "note": "Questions on the Borel complexity of characterized subgroups",
+      "arxiv_id": "1309.6228"
+    },
+    {
+      "source_id": "ongay-valverde-2021-kens-colorful-questions",
+      "collection": "arxiv-open-problems",
+      "title": "Ken's colorful questions",
+      "authors": [
+        "Ivan Ongay-Valverde"
+      ],
+      "year": 2021,
+      "kind": "problem-collection",
+      "pages": 18,
+      "canonical_url": "https://arxiv.org/abs/2111.00632",
+      "note": "Kenneth Kunen's open questions in set-theoretic topology",
+      "arxiv_id": "2111.00632"
+    },
+    {
+      "source_id": "wojciechowski-2021-convergence-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Three problems in convergence theory",
+      "authors": [
+        "Jerzy Wojciechowski"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/2110.03538",
+      "note": "Three open problems in convergence theory",
+      "arxiv_id": "2110.03538"
+    },
+    {
+      "source_id": "zhao-xu-2026-irreducible-determined-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Four problems about the irreducible determined $T_0$-topologies",
+      "authors": [
+        "Chongyun Zhao",
+        "Xiaoquan Xu"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 16,
+      "canonical_url": "https://arxiv.org/abs/2611.04808",
+      "note": "Four problems about irreducible determined T0-topologies",
+      "arxiv_id": "2611.04808"
+    },
+    {
+      "source_id": "xie-yang-2026-precompact-abelian-problems",
+      "collection": "arxiv-open-problems",
+      "title": "Three Problems on Separable Quotients of Precompact Abelian Groups",
+      "authors": [
+        "Li-Hong Xie",
+        "Jiang Yang"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 29,
+      "canonical_url": "https://arxiv.org/abs/2609.26049",
+      "note": "Three problems on separable quotients of precompact abelian groups",
+      "arxiv_id": "2609.26049"
+    },
+    {
+      "source_id": "fraga-rodrigues-2026-wallace-problem",
+      "collection": "arxiv-open-problems",
+      "title": "The Wallace problem and countably compact torsion-free Abelian groups in ZFC",
+      "authors": [
+        "Juliane Trianon Fraga",
+        "Vinicius de Oliveira Rodrigues"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 29,
+      "canonical_url": "https://arxiv.org/abs/2608.17317",
+      "note": "The Wallace problem and countably compact torsion-free abelian groups in ZFC",
+      "arxiv_id": "2608.17317"
+    },
+    {
+      "source_id": "peng-xie-2026-itzkowitz-problems",
+      "collection": "arxiv-open-problems",
+      "title": "The answer about Itzkowitz's Problems on FSIN groups",
+      "authors": [
+        "Dekui Peng",
+        "Li-Hong Xie",
+        "Jiang Yang"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 11,
+      "canonical_url": "https://arxiv.org/abs/2609.07438",
+      "note": "Status/answer to Itzkowitz's problems on FSIN topological groups (OPIT II Ch. 38)",
+      "arxiv_id": "2609.07438"
+    },
+    {
+      "source_id": "dikranjan-shakhmatov-2015-markov-connected-groups",
+      "collection": "arxiv-open-problems",
+      "title": "A complete solution of Markov's problem on connected group topologies",
+      "authors": [
+        "Dikran Dikranjan",
+        "Dmitri Shakhmatov"
+      ],
+      "year": 2015,
+      "kind": "paper",
+      "pages": 16,
+      "canonical_url": "https://arxiv.org/abs/1509.06660",
+      "note": "Complete solution of Markov's problem on connected group topologies (status hygiene)",
+      "arxiv_id": "1509.06660",
+      "journal": "Advances in Mathematics, 286 (2016), 286-307"
+    },
+    {
+      "source_id": "dikranjan-shakhmatov-2014-protasov-comfort-problem",
+      "collection": "arxiv-open-problems",
+      "title": "Final solution of Protasov-Comfort's problem on minimally almost periodic group topologies",
+      "authors": [
+        "Dikran Dikranjan",
+        "Dmitri Shakhmatov"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 17,
+      "canonical_url": "https://arxiv.org/abs/1410.3313",
+      "note": "Solution of Protasov-Comfort problem on minimally almost periodic group topologies",
+      "arxiv_id": "1410.3313"
+    },
+    {
+      "source_id": "dow-eisworth-2014-ch-moore-mrowka",
+      "collection": "arxiv-open-problems",
+      "title": "CH and the Moore-Mrowka Problem",
+      "authors": [
+        "Alan Dow",
+        "Todd Eisworth"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 12,
+      "canonical_url": "https://arxiv.org/abs/1409.0579",
+      "note": "CH and the Moore-Mrowka problem",
+      "arxiv_id": "1409.0579"
+    },
+    {
+      "source_id": "chodounsky-dow-2013-katowice-problem",
+      "collection": "arxiv-open-problems",
+      "title": "The Katowice problem and autohomeomorphisms of $ω^*$",
+      "authors": [
+        "David Chodounsky",
+        "Alan Dow",
+        "Klaas Pieter Hart",
+        "Harm de Vries"
+      ],
+      "year": 2013,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/1307.3930",
+      "note": "The Katowice problem and autohomeomorphisms of omega*",
+      "arxiv_id": "1307.3930",
+      "journal": "Topology and its Applications, 213 (2016) 230-237"
+    },
+    {
+      "source_id": "koszmider-2015-compact-td-reflection",
+      "collection": "arxiv-open-problems",
+      "title": "On the problem of compact totally disconnected reflection of nonmetrizability",
+      "authors": [
+        "Piotr Koszmider"
+      ],
+      "year": 2015,
+      "kind": "paper",
+      "pages": 14,
+      "canonical_url": "https://arxiv.org/abs/1509.05282",
+      "note": "Compact totally disconnected reflection of nonmetrizability",
+      "arxiv_id": "1509.05282"
+    },
+    {
+      "source_id": "borodulin-nadzieja-sobota-2021-efimov-measure",
+      "collection": "arxiv-open-problems",
+      "title": "On sequences of homomorphisms into measure algebras and the Efimov Problem",
+      "authors": [
+        "Piotr Borodulin-Nadzieja",
+        "Damian Sobota"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 27,
+      "canonical_url": "https://arxiv.org/abs/2101.00513",
+      "note": "Sequences of homomorphisms into measure algebras and the Efimov problem",
+      "arxiv_id": "2101.00513"
+    },
+    {
+      "source_id": "marciszewski-2021-eberlein-problems",
+      "collection": "arxiv-open-problems",
+      "title": "On two problems concerning Eberlein compacta",
+      "authors": [
+        "Witold Marciszewski"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 19,
+      "canonical_url": "https://arxiv.org/abs/2103.03153",
+      "note": "Two problems concerning Eberlein compacta",
+      "arxiv_id": "2103.03153"
+    },
+    {
+      "source_id": "chang-gao-2019-continua-classification-complexity",
+      "collection": "arxiv-open-problems",
+      "title": "The Complexity of the Classification Problems of Finite-Dimensional Continua",
+      "authors": [
+        "Cheng Chang",
+        "Su Gao"
+      ],
+      "year": 2019,
+      "kind": "paper",
+      "pages": 18,
+      "canonical_url": "https://arxiv.org/abs/1904.09634",
+      "note": "Descriptive complexity of classification problems of finite-dimensional continua",
+      "arxiv_id": "1904.09634"
+    },
+    {
+      "source_id": "spm-bulletin-01",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 1",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/math/0301011",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0301011",
+      "journal": "SPM Bulletin",
+      "volume": "1"
+    },
+    {
+      "source_id": "spm-bulletin-02",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 2",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/math/0302062",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0302062",
+      "journal": "SPM Bulletin",
+      "volume": "2"
+    },
+    {
+      "source_id": "spm-bulletin-03",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 3",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0303057",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0303057",
+      "journal": "SPM Bulletin",
+      "volume": "3"
+    },
+    {
+      "source_id": "spm-bulletin-04",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 4",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/math/0304087",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0304087",
+      "journal": "SPM Bulletin",
+      "volume": "4"
+    },
+    {
+      "source_id": "spm-bulletin-05",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 5 (Special issue)",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 5,
+      "canonical_url": "https://arxiv.org/abs/math/0305367",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0305367",
+      "journal": "SPM Bulletin",
+      "volume": "5"
+    },
+    {
+      "source_id": "spm-bulletin-06",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 6 (November 2003)",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2003,
+      "kind": "problem-collection",
+      "pages": 5,
+      "canonical_url": "https://arxiv.org/abs/math/0312140",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0312140",
+      "journal": "SPM Bulletin",
+      "volume": "6"
+    },
+    {
+      "source_id": "spm-bulletin-07",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 7",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2004,
+      "kind": "problem-collection",
+      "pages": 5,
+      "canonical_url": "https://arxiv.org/abs/math/0401155",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0401155",
+      "journal": "SPM Bulletin",
+      "volume": "7"
+    },
+    {
+      "source_id": "spm-bulletin-08",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 8",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2004,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0403369",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0403369",
+      "journal": "SPM Bulletin",
+      "volume": "8"
+    },
+    {
+      "source_id": "spm-bulletin-09",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 9",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2004,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0406411",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0406411",
+      "journal": "SPM Bulletin",
+      "volume": "9"
+    },
+    {
+      "source_id": "spm-bulletin-10",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 10",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2004,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0409072",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0409072",
+      "journal": "SPM Bulletin",
+      "volume": "10"
+    },
+    {
+      "source_id": "spm-bulletin-11",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 11",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2004,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/math/0412305",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0412305",
+      "journal": "SPM Bulletin",
+      "volume": "11"
+    },
+    {
+      "source_id": "spm-bulletin-12",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 12",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2005,
+      "kind": "problem-collection",
+      "pages": 10,
+      "canonical_url": "https://arxiv.org/abs/math/0503631",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0503631",
+      "journal": "SPM Bulletin",
+      "volume": "12"
+    },
+    {
+      "source_id": "spm-bulletin-13",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 13",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2005,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/math/0508563",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0508563",
+      "journal": "SPM Bulletin",
+      "volume": "13"
+    },
+    {
+      "source_id": "spm-bulletin-14",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 14",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2005,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/math/0509432",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0509432",
+      "journal": "SPM Bulletin",
+      "volume": "14"
+    },
+    {
+      "source_id": "spm-bulletin-15",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 15",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2005,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0512275",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0512275",
+      "journal": "SPM Bulletin",
+      "volume": "15"
+    },
+    {
+      "source_id": "spm-bulletin-16",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 16",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2006,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/math/0603290",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0603290",
+      "journal": "SPM Bulletin",
+      "volume": "16"
+    },
+    {
+      "source_id": "spm-bulletin-18",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 18",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2006,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0609401",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0609401",
+      "journal": "SPM Bulletin",
+      "volume": "18"
+    },
+    {
+      "source_id": "spm-bulletin-19",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 19",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2006,
+      "kind": "problem-collection",
+      "pages": 10,
+      "canonical_url": "https://arxiv.org/abs/math/0612753",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0612753",
+      "journal": "SPM Bulletin",
+      "volume": "19"
+    },
+    {
+      "source_id": "spm-bulletin-20",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 20",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2007,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/math/0703894",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "math/0703894",
+      "journal": "SPM Bulletin",
+      "volume": "20"
+    },
+    {
+      "source_id": "spm-bulletin-21",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 21",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2007,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/0706.1954",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0706.1954",
+      "journal": "SPM Bulletin",
+      "volume": "21"
+    },
+    {
+      "source_id": "spm-bulletin-22",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 22",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2007,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/0709.0420",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0709.0420",
+      "journal": "SPM Bulletin",
+      "volume": "22"
+    },
+    {
+      "source_id": "spm-bulletin-23",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 23",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2008,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/0801.3181",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0801.3181",
+      "journal": "SPM Bulletin",
+      "volume": "23"
+    },
+    {
+      "source_id": "spm-bulletin-24",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 24",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2008,
+      "kind": "problem-collection",
+      "pages": 4,
+      "canonical_url": "https://arxiv.org/abs/0803.1947",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0803.1947",
+      "journal": "SPM Bulletin",
+      "volume": "24"
+    },
+    {
+      "source_id": "spm-bulletin-25",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 25",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2008,
+      "kind": "problem-collection",
+      "pages": 8,
+      "canonical_url": "https://arxiv.org/abs/0808.2803",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0808.2803",
+      "journal": "SPM Bulletin",
+      "volume": "25"
+    },
+    {
+      "source_id": "spm-bulletin-26",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 26",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2008,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/0812.5092",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0812.5092",
+      "journal": "SPM Bulletin",
+      "volume": "26"
+    },
+    {
+      "source_id": "spm-bulletin-27",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 27",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2009,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/0904.3470",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0904.3470",
+      "journal": "SPM Bulletin",
+      "volume": "27"
+    },
+    {
+      "source_id": "spm-bulletin-28",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 28",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2009,
+      "kind": "problem-collection",
+      "pages": 9,
+      "canonical_url": "https://arxiv.org/abs/0908.0141",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0908.0141",
+      "journal": "SPM Bulletin",
+      "volume": "28"
+    },
+    {
+      "source_id": "spm-bulletin-29",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 29",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2009,
+      "kind": "problem-collection",
+      "pages": 12,
+      "canonical_url": "https://arxiv.org/abs/0912.3564",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "0912.3564",
+      "journal": "SPM Bulletin",
+      "volume": "29"
+    },
+    {
+      "source_id": "spm-bulletin-30",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 30",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2010,
+      "kind": "problem-collection",
+      "pages": 10,
+      "canonical_url": "https://arxiv.org/abs/1006.3023",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1006.3023",
+      "journal": "SPM Bulletin",
+      "volume": "30"
+    },
+    {
+      "source_id": "spm-bulletin-31",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 31",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2011,
+      "kind": "problem-collection",
+      "pages": 12,
+      "canonical_url": "https://arxiv.org/abs/1104.4110",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1104.4110",
+      "journal": "SPM Bulletin",
+      "volume": "31"
+    },
+    {
+      "source_id": "spm-bulletin-32",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 32",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2011,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/1109.5868",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1109.5868",
+      "journal": "SPM Bulletin",
+      "volume": "32"
+    },
+    {
+      "source_id": "spm-bulletin-33",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 33",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2012,
+      "kind": "problem-collection",
+      "pages": 4,
+      "canonical_url": "https://arxiv.org/abs/1202.2052",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1202.2052",
+      "journal": "SPM Bulletin",
+      "volume": "33"
+    },
+    {
+      "source_id": "spm-bulletin-34",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 34",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2012,
+      "kind": "problem-collection",
+      "pages": 5,
+      "canonical_url": "https://arxiv.org/abs/1208.5631",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1208.5631",
+      "journal": "SPM Bulletin",
+      "volume": "34"
+    },
+    {
+      "source_id": "spm-bulletin-35",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 35",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2013,
+      "kind": "problem-collection",
+      "pages": 6,
+      "canonical_url": "https://arxiv.org/abs/1303.4217",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1303.4217",
+      "journal": "SPM Bulletin",
+      "volume": "35"
+    },
+    {
+      "source_id": "spm-bulletin-36",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 36",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2013,
+      "kind": "problem-collection",
+      "pages": 5,
+      "canonical_url": "https://arxiv.org/abs/1311.2437",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1311.2437",
+      "journal": "SPM Bulletin",
+      "volume": "36"
+    },
+    {
+      "source_id": "spm-bulletin-37",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 37",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2014,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/1412.7013",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1412.7013",
+      "journal": "SPM Bulletin",
+      "volume": "37"
+    },
+    {
+      "source_id": "spm-bulletin-38",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 38",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2015,
+      "kind": "problem-collection",
+      "pages": 7,
+      "canonical_url": "https://arxiv.org/abs/1511.07804",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1511.07804",
+      "journal": "SPM Bulletin",
+      "volume": "38"
+    },
+    {
+      "source_id": "spm-bulletin-39",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 39",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2016,
+      "kind": "problem-collection",
+      "pages": 5,
+      "canonical_url": "https://arxiv.org/abs/1608.03146",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1608.03146",
+      "journal": "SPM Bulletin",
+      "volume": "39"
+    },
+    {
+      "source_id": "spm-bulletin-40",
+      "collection": "spm-bulletin",
+      "title": "SPM Bulletin 40",
+      "authors": [
+        "Boaz Tsaban"
+      ],
+      "year": 2016,
+      "kind": "problem-collection",
+      "pages": 4,
+      "canonical_url": "https://arxiv.org/abs/1612.07354",
+      "note": "Selection Principles in Mathematics Bulletin issue (open problems, announcements, solutions)",
+      "arxiv_id": "1612.07354",
+      "journal": "SPM Bulletin",
+      "volume": "40"
+    },
+    {
+      "source_id": "qagt-v28n1-p1-fedorchuk",
+      "collection": "qagt-part-q",
+      "title": "Questions on dimensions modulo simplicial complexes. I. Finite-dimensional spaces",
+      "authors": [
+        "Vitaly V. Fedorchuk"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 25,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "1",
+      "journal_pages": "1-25"
+    },
+    {
+      "source_id": "qagt-v28n1-p27-fedorchuk",
+      "collection": "qagt-part-q",
+      "title": "Questions on dimensions modulo simplicial complexes. II. Infinite-dimensional spaces",
+      "authors": [
+        "Vitaly V. Fedorchuk"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 27,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.1_27",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.1_27",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "1",
+      "journal_pages": "27-53"
+    },
+    {
+      "source_id": "qagt-v28n1-p55-dorsett",
+      "collection": "qagt-part-q",
+      "title": "From observations and questions in introductory topology to some answers",
+      "authors": [
+        "Charles Dorsett"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.1_55",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.1_55",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "1",
+      "journal_pages": "55-64"
+    },
+    {
+      "source_id": "qagt-v28n1-p65-sanchis",
+      "collection": "qagt-part-q",
+      "title": "Problems on bounded subsets",
+      "authors": [
+        "M. Sanchis"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 15,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.1_65",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.1_65",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "1",
+      "journal_pages": "65-79"
+    },
+    {
+      "source_id": "qagt-v28n1-p81-al-zoubi",
+      "collection": "qagt-part-q",
+      "title": "On α-local finiteness and b-local finiteness",
+      "authors": [
+        "Khalid AL-Zoubi",
+        "Jamal Mustafa",
+        "Samer AL-Ghour"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 11,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.1_81",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.1_81",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "1",
+      "journal_pages": "81-91"
+    },
+    {
+      "source_id": "qagt-v28n2-p109-fedorchuk",
+      "collection": "qagt-part-q",
+      "title": "Questions on dimensions modulo simplicial complexes. III. Transfinite dimensions",
+      "authors": [
+        "Vitaly V. Fedorchuk"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 24,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.2_109",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.2_109",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "2",
+      "journal_pages": "109-132"
+    },
+    {
+      "source_id": "qagt-v28n2-p133-arhangelskii",
+      "collection": "qagt-part-q",
+      "title": "The cleavability approach to comparing topological spaces",
+      "authors": [
+        "A.V. Arhangelʹskiĭ",
+        "Scotty L. Thompson"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 13,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.2_133",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.2_133",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "2",
+      "journal_pages": "133-145"
+    },
+    {
+      "source_id": "qagt-v28n2-p147-lin",
+      "collection": "qagt-part-q",
+      "title": "Open uniform (G) at non-isolated points and maps",
+      "authors": [
+        "Fucai Lin",
+        "Shou Lin"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.2_147",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.2_147",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "2",
+      "journal_pages": "147-156"
+    },
+    {
+      "source_id": "qagt-v28n2-p157-matveev",
+      "collection": "qagt-part-q",
+      "title": "Rothberger property and purely atomic measures",
+      "authors": [
+        "Mikhail Matveev"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 4,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.2_157",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.2_157",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "2",
+      "journal_pages": "157-160"
+    },
+    {
+      "source_id": "qagt-v28n2-p161-porter",
+      "collection": "qagt-part-q",
+      "title": "Monotone properties defined by open neighborhood assignments",
+      "authors": [
+        "John E. Porter"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 6,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.2_161",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.2_161",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "2",
+      "journal_pages": "161-166"
+    },
+    {
+      "source_id": "qagt-v28n2-p167-arhangel-skii",
+      "collection": "qagt-part-q",
+      "title": "Some open questions on homogeneity of products of zero-dimensional compacta",
+      "authors": [
+        "A.V. Arhangel'skii"
+      ],
+      "year": 2010,
+      "kind": "paper",
+      "pages": 6,
+      "canonical_url": "https://doi.org/10.82665/qagt.28.2_167",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.28.2_167",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "28",
+      "issue": "2",
+      "journal_pages": "167-172"
+    },
+    {
+      "source_id": "qagt-v29n1-p1-georgiou",
+      "collection": "qagt-part-q",
+      "title": "On the relative dimensions dim∗ and dim I",
+      "authors": [
+        "D.N. Georgiou",
+        "A.C. Megaritis"
+      ],
+      "year": 2011,
+      "kind": "paper",
+      "pages": 16,
+      "canonical_url": "https://doi.org/10.82665/qagt.29.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.29.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "29",
+      "issue": "1",
+      "journal_pages": "1-16"
+    },
+    {
+      "source_id": "qagt-v29n1-p17-georgiou",
+      "collection": "qagt-part-q",
+      "title": "On the relative dimensions dim∗ and dim II",
+      "authors": [
+        "D.N. Georgiou",
+        "A.C. Megaritis"
+      ],
+      "year": 2011,
+      "kind": "paper",
+      "pages": 13,
+      "canonical_url": "https://doi.org/10.82665/qagt.29.1_17",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.29.1_17",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "29",
+      "issue": "1",
+      "journal_pages": "17-29"
+    },
+    {
+      "source_id": "qagt-v29n2-p91-tall",
+      "collection": "qagt-part-q",
+      "title": "Set-theoretic problems concerning Lindelöf spaces",
+      "authors": [
+        "Franklin D. Tall"
+      ],
+      "year": 2011,
+      "kind": "paper",
+      "pages": 13,
+      "canonical_url": "https://doi.org/10.82665/qagt.29.2_91",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.29.2_91",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "29",
+      "issue": "2",
+      "journal_pages": "91-103"
+    },
+    {
+      "source_id": "qagt-v29n2-p105-ghour",
+      "collection": "qagt-part-q",
+      "title": "Minimal open sets in bitopological spaces",
+      "authors": [
+        "Samer Al Ghour",
+        "Almothana Azaizeh"
+      ],
+      "year": 2011,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://doi.org/10.82665/qagt.29.2_105",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.29.2_105",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "29",
+      "issue": "2",
+      "journal_pages": "105-112"
+    },
+    {
+      "source_id": "qagt-v30n1-p1-silva",
+      "collection": "qagt-part-q",
+      "title": "A topological statement and its relation to certain weak choice principles",
+      "authors": [
+        "Samuel G. da Silva"
+      ],
+      "year": 2012,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://doi.org/10.82665/qagt.30.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.30.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "30",
+      "issue": "1",
+      "journal_pages": "1-8"
+    },
+    {
+      "source_id": "qagt-v30n1-p9-buhagiar",
+      "collection": "qagt-part-q",
+      "title": "HN-ultracomplete spaces",
+      "authors": [
+        "D. Buhagiar",
+        "E. Chetcuti"
+      ],
+      "year": 2012,
+      "kind": "paper",
+      "pages": 12,
+      "canonical_url": "https://doi.org/10.82665/qagt.30.1_9",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.30.1_9",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "30",
+      "issue": "1",
+      "journal_pages": "9-20"
+    },
+    {
+      "source_id": "qagt-v30n1-p21-illanes",
+      "collection": "qagt-part-q",
+      "title": "Uniqueness of hyperspaces",
+      "authors": [
+        "Alejandro Illanes"
+      ],
+      "year": 2012,
+      "kind": "paper",
+      "pages": 24,
+      "canonical_url": "https://doi.org/10.82665/qagt.30.1_21",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.30.1_21",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "30",
+      "issue": "1",
+      "journal_pages": "21-44"
+    },
+    {
+      "source_id": "qagt-v30n1-p45-coso",
+      "collection": "qagt-part-q",
+      "title": "Pretopological properties",
+      "authors": [
+        "Nicholas Coso",
+        "David Rose"
+      ],
+      "year": 2012,
+      "kind": "paper",
+      "pages": 7,
+      "canonical_url": "https://doi.org/10.82665/qagt.30.1_45",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.30.1_45",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "30",
+      "issue": "1",
+      "journal_pages": "45-51"
+    },
+    {
+      "source_id": "qagt-v30n2-p93-todorov",
+      "collection": "qagt-part-q",
+      "title": "Generalized Cantor manifolds and indecomposable continua",
+      "authors": [
+        "V. Todorov",
+        "V. Valov"
+      ],
+      "year": 2012,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.30.2_93",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.30.2_93",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "30",
+      "issue": "2",
+      "journal_pages": "93-102"
+    },
+    {
+      "source_id": "qagt-v30n2-p103-juhasz",
+      "collection": "qagt-part-q",
+      "title": "Can a free ultrafilter be connectedly generated?",
+      "authors": [
+        "István Juhász",
+        "Jan van Mill"
+      ],
+      "year": 2012,
+      "kind": "paper",
+      "pages": 2,
+      "canonical_url": "https://doi.org/10.82665/qagt.30.2_103",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.30.2_103",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "30",
+      "issue": "2",
+      "journal_pages": "103-104"
+    },
+    {
+      "source_id": "qagt-v31n2-p65-hrusak",
+      "collection": "qagt-part-q",
+      "title": "Universal submeasures and ideals",
+      "authors": [
+        "M. Hrušák",
+        "D. Meza-Alcántara"
+      ],
+      "year": 2013,
+      "kind": "paper",
+      "pages": 5,
+      "canonical_url": "https://doi.org/10.82665/qagt.31.2_65",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.31.2_65",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "31",
+      "issue": "2",
+      "journal_pages": "65-69"
+    },
+    {
+      "source_id": "qagt-v31n2-p71-ben-el-mechaiekh",
+      "collection": "qagt-part-q",
+      "title": "On the continuous approximation of upper semicontinuous set-valued maps",
+      "authors": [
+        "Hichem Ben-El-Mechaiekh",
+        "Fathi B. Saidi"
+      ],
+      "year": 2013,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://doi.org/10.82665/qagt.31.2_71",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.31.2_71",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "31",
+      "issue": "2",
+      "journal_pages": "71-78"
+    },
+    {
+      "source_id": "qagt-v31n2-p79-kalapodi",
+      "collection": "qagt-part-q",
+      "title": "A question on Hausdorff irresolvable Baire spaces",
+      "authors": [
+        "A. Kalapodi",
+        "V. Tzannes"
+      ],
+      "year": 2013,
+      "kind": "paper",
+      "pages": 5,
+      "canonical_url": "https://doi.org/10.82665/qagt.31.2_79",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.31.2_79",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "31",
+      "issue": "2",
+      "journal_pages": "79-83"
+    },
+    {
+      "source_id": "qagt-v32n1-p1-martinez",
+      "collection": "qagt-part-q",
+      "title": "Is every ω1-Lindelöf P-space a D-space?",
+      "authors": [
+        "Juan Carlos Martínez"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 4,
+      "canonical_url": "https://doi.org/10.82665/qagt.32.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.32.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "32",
+      "issue": "1",
+      "journal_pages": "1-4"
+    },
+    {
+      "source_id": "qagt-v32n1-p5-arhangelskii",
+      "collection": "qagt-part-q",
+      "title": "Paracompactness and remainders: around Henriksen-Isbell’s Theorem",
+      "authors": [
+        "A.V. Arhangel’skii",
+        "S. Tokgoz"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 11,
+      "canonical_url": "https://doi.org/10.82665/qagt.32.1_5",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.32.1_5",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "32",
+      "issue": "1",
+      "journal_pages": "5-15"
+    },
+    {
+      "source_id": "qagt-v32n1-p17-georgiou",
+      "collection": "qagt-part-q",
+      "title": "Admissible topologies on C(Y,Z) and OZ(Y)",
+      "authors": [
+        "Dimitris Georgiou",
+        "Athanasios Megaritis",
+        "Kyriakos Papadopoulos"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 17,
+      "canonical_url": "https://doi.org/10.82665/qagt.32.1_17",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.32.1_17",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "32",
+      "issue": "1",
+      "journal_pages": "17-33"
+    },
+    {
+      "source_id": "qagt-v32n2-p79-nyikos",
+      "collection": "qagt-part-q",
+      "title": "Proximal and semi-proximal spaces",
+      "authors": [
+        "Peter Nyikos"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 13,
+      "canonical_url": "https://doi.org/10.82665/qagt.32.2_79",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.32.2_79",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "32",
+      "issue": "2",
+      "journal_pages": "79-91"
+    },
+    {
+      "source_id": "qagt-v32n2-p93-tartir",
+      "collection": "qagt-part-q",
+      "title": "On nearly metacompact spaces and relative compactness",
+      "authors": [
+        "Jamal K. Tartir"
+      ],
+      "year": 2014,
+      "kind": "paper",
+      "pages": 4,
+      "canonical_url": "https://doi.org/10.82665/qagt.32.2_93",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.32.2_93",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "32",
+      "issue": "2",
+      "journal_pages": "93-96"
+    },
+    {
+      "source_id": "qagt-v33n2-p61-protasov",
+      "collection": "qagt-part-q",
+      "title": "A note on partitions of groups",
+      "authors": [
+        "Igor Protasov",
+        "Sergii Slobodianiuk"
+      ],
+      "year": 2015,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.33.2_61",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.33.2_61",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "33",
+      "issue": "2",
+      "journal_pages": "61-70"
+    },
+    {
+      "source_id": "qagt-v33n2-p71-papadopoulos",
+      "collection": "qagt-part-q",
+      "title": "On properties of nests: some answers and questions",
+      "authors": [
+        "Kyriakos Papadopoulos"
+      ],
+      "year": 2015,
+      "kind": "paper",
+      "pages": 21,
+      "canonical_url": "https://doi.org/10.82665/qagt.33.2_71",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.33.2_71",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "33",
+      "issue": "2",
+      "journal_pages": "71-91"
+    },
+    {
+      "source_id": "qagt-v33n2-p93-chatyrko",
+      "collection": "qagt-part-q",
+      "title": "Vitali selectors in topological groups and related semigroups of sets",
+      "authors": [
+        "Vitalij A. Chatyrko",
+        "Venuste Nyagahakwa"
+      ],
+      "year": 2015,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.33.2_93",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.33.2_93",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "33",
+      "issue": "2",
+      "journal_pages": "93-102"
+    },
+    {
+      "source_id": "qagt-v34n1-p1-clontz",
+      "collection": "qagt-part-q",
+      "title": "On k-tactics in Gruenhage's compact-point game",
+      "authors": [
+        "Steven Clontz"
+      ],
+      "year": 2016,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.34.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.34.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "34",
+      "issue": "1",
+      "journal_pages": "1-10"
+    },
+    {
+      "source_id": "qagt-v35n1-p1-tkachuk",
+      "collection": "qagt-part-q",
+      "title": "Sixteen years of Cp-theory",
+      "authors": [
+        "V.V. Tkachuk"
+      ],
+      "year": 2017,
+      "kind": "paper",
+      "pages": 48,
+      "canonical_url": "https://doi.org/10.82665/qagt.35.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.35.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "35",
+      "issue": "1",
+      "journal_pages": "1-48"
+    },
+    {
+      "source_id": "qagt-v35n1-p49-cao",
+      "collection": "qagt-part-q",
+      "title": "Three open problems on the Wijsman topology",
+      "authors": [
+        "Jiling Cao"
+      ],
+      "year": 2017,
+      "kind": "paper",
+      "pages": 10,
+      "canonical_url": "https://doi.org/10.82665/qagt.35.1_49",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.35.1_49",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "35",
+      "issue": "1",
+      "journal_pages": "49-58"
+    },
+    {
+      "source_id": "qagt-v35n2-p77-megaritis",
+      "collection": "qagt-part-q",
+      "title": "On the dimensional kernel of a topological space",
+      "authors": [
+        "A. C. Megaritis"
+      ],
+      "year": 2017,
+      "kind": "paper",
+      "pages": 12,
+      "canonical_url": "https://doi.org/10.82665/qagt.35.2_77",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.35.2_77",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "35",
+      "issue": "2",
+      "journal_pages": "77-88"
+    },
+    {
+      "source_id": "qagt-v35n2-p89-a-v",
+      "collection": "qagt-part-q",
+      "title": "Coset spaces, algebraically structured mappings, and problems on homogeneity, 1",
+      "authors": [
+        "Arhangel'skii A.V."
+      ],
+      "year": 2017,
+      "kind": "paper",
+      "pages": 13,
+      "canonical_url": "https://doi.org/10.82665/qagt.35.2_89",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.35.2_89",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "35",
+      "issue": "2",
+      "journal_pages": "89-101"
+    },
+    {
+      "source_id": "qagt-v36n1-p1-buzyakova",
+      "collection": "qagt-part-q",
+      "title": "Three questions on special homeomorphisms on subgroups of R and R∞",
+      "authors": [
+        "Raushan Buzyakova",
+        "James West"
+      ],
+      "year": 2018,
+      "kind": "paper",
+      "pages": 8,
+      "canonical_url": "https://doi.org/10.82665/qagt.36.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.36.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "36",
+      "issue": "1",
+      "journal_pages": "1-8"
+    },
+    {
+      "source_id": "qagt-v36n2-p69-bella",
+      "collection": "qagt-part-q",
+      "title": "Several reasonable cardinality bounds for Hausdorff (non-regular) spaces",
+      "authors": [
+        "Angelo Bella"
+      ],
+      "year": 2018,
+      "kind": "paper",
+      "pages": 9,
+      "canonical_url": "https://doi.org/10.82665/qagt.36.2_69",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.36.2_69",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "36",
+      "issue": "2",
+      "journal_pages": "69-77"
+    },
+    {
+      "source_id": "qagt-v38n1-p1-gutev",
+      "collection": "qagt-part-q",
+      "title": "Selections and higher separation axioms",
+      "authors": [
+        "Valentin Gutev"
+      ],
+      "year": 2020,
+      "kind": "paper",
+      "pages": 42,
+      "canonical_url": "https://doi.org/10.82665/qagt.38.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.38.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "38",
+      "issue": "1",
+      "journal_pages": "1-42"
+    },
+    {
+      "source_id": "qagt-v38n2-p87-i-l-reilly",
+      "collection": "qagt-part-q",
+      "title": "An elusive example in non-symmetric topology",
+      "authors": [
+        "I.L.Reilly"
+      ],
+      "year": 2020,
+      "kind": "paper",
+      "pages": 3,
+      "canonical_url": "https://doi.org/10.82665/qagt.38.2_87",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.38.2_87",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "38",
+      "issue": "2",
+      "journal_pages": "87-89"
+    },
+    {
+      "source_id": "qagt-v39n1-p1-kashimoto",
+      "collection": "qagt-part-q",
+      "title": "On the approximation of locally Lipschitz functions by delta-convex functions",
+      "authors": [
+        "M. S. Kashimoto"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 3,
+      "canonical_url": "https://doi.org/10.82665/qagt.39.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.39.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "39",
+      "issue": "1",
+      "journal_pages": "1-3"
+    },
+    {
+      "source_id": "qagt-v39n2-p73-chatyrko",
+      "collection": "qagt-part-q",
+      "title": "Countable dense homogeneity and Hattori spaces",
+      "authors": [
+        "Vitalij A. Chatyrko",
+        "Alexandre Karassev"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 15,
+      "canonical_url": "https://doi.org/10.82665/qagt.39.2_73",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.39.2_73",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "39",
+      "issue": "2",
+      "journal_pages": "73-87"
+    },
+    {
+      "source_id": "qagt-v39n2-p89-ganster",
+      "collection": "qagt-part-q",
+      "title": "Some questions concerning θ-open sets and the related notions",
+      "authors": [
+        "M. Ganster",
+        "S. Jafari"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 9,
+      "canonical_url": "https://doi.org/10.82665/qagt.39.2_89",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.39.2_89",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "39",
+      "issue": "2",
+      "journal_pages": "89-97"
+    },
+    {
+      "source_id": "qagt-v39n2-p99-bella",
+      "collection": "qagt-part-q",
+      "title": "On sequential implying Fréchet",
+      "authors": [
+        "Angelo Bella"
+      ],
+      "year": 2021,
+      "kind": "paper",
+      "pages": 4,
+      "canonical_url": "https://doi.org/10.82665/qagt.39.2_99",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.39.2_99",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "39",
+      "issue": "2",
+      "journal_pages": "99-102"
+    },
+    {
+      "source_id": "qagt-v40n1-p1-chatyrko",
+      "collection": "qagt-part-q",
+      "title": "Some questions about dimension Dind",
+      "authors": [
+        "Vitalij A. Chatyrko"
+      ],
+      "year": 2022,
+      "kind": "paper",
+      "pages": 9,
+      "canonical_url": "https://doi.org/10.82665/qagt.40.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.40.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "40",
+      "issue": "1",
+      "journal_pages": "1-9"
+    },
+    {
+      "source_id": "qagt-v40n1-p11-hart",
+      "collection": "qagt-part-q",
+      "title": "Conjugacy classes of autohomeomorphisms of N*",
+      "authors": [
+        "Klaas Pieter Hart",
+        "Jan van Mill"
+      ],
+      "year": 2022,
+      "kind": "paper",
+      "pages": 7,
+      "canonical_url": "https://doi.org/10.82665/qagt.40.1_11",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.40.1_11",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "40",
+      "issue": "1",
+      "journal_pages": "11-17"
+    },
+    {
+      "source_id": "qagt-v40n2-p67-banakh",
+      "collection": "qagt-part-q",
+      "title": "Set-theoretical problems in asymptology",
+      "authors": [
+        "Taras Banakh",
+        "Igor Protasov"
+      ],
+      "year": 2022,
+      "kind": "paper",
+      "pages": 23,
+      "canonical_url": "https://doi.org/10.82665/qagt.40.2_67",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.40.2_67",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "40",
+      "issue": "2",
+      "journal_pages": "67-89"
+    },
+    {
+      "source_id": "qagt-v40n2-p91-dongsheng",
+      "collection": "qagt-part-q",
+      "title": "Directed complete posets determined by Scott closed set lattices and related work",
+      "authors": [
+        "Zhao Dongsheng"
+      ],
+      "year": 2022,
+      "kind": "paper",
+      "pages": 16,
+      "canonical_url": "https://doi.org/10.82665/qagt.40.2_91",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.40.2_91",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "40",
+      "issue": "2",
+      "journal_pages": "91-106"
+    },
+    {
+      "source_id": "qagt-v40n2-p107-arhangel-skii",
+      "collection": "qagt-part-q",
+      "title": "Groupwise embedded subspaces of Tychonoff cubes",
+      "authors": [
+        "A. V. Arhangel'skii",
+        "J. van Mill"
+      ],
+      "year": 2022,
+      "kind": "paper",
+      "pages": 6,
+      "canonical_url": "https://doi.org/10.82665/qagt.40.2_107",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.40.2_107",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "40",
+      "issue": "2",
+      "journal_pages": "107-112"
+    },
+    {
+      "source_id": "qagt-v41n1-p1-han",
+      "collection": "qagt-part-q",
+      "title": "Covering spaces in a digital topological setting",
+      "authors": [
+        "Sang-Eon Han"
+      ],
+      "year": 2023,
+      "kind": "paper",
+      "pages": 19,
+      "canonical_url": "https://doi.org/10.82665/qagt.41.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.41.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "41",
+      "issue": "1",
+      "journal_pages": "1-19"
+    },
+    {
+      "source_id": "qagt-v41n1-p21-yao",
+      "collection": "qagt-part-q",
+      "title": "The specialization preorder of convergence spaces",
+      "authors": [
+        "Wei Yao"
+      ],
+      "year": 2023,
+      "kind": "paper",
+      "pages": 7,
+      "canonical_url": "https://doi.org/10.82665/qagt.41.1_21",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.41.1_21",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "41",
+      "issue": "1",
+      "journal_pages": "21-27"
+    },
+    {
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "collection": "qagt-part-q",
+      "title": "Convergent sequences in groups and ideals",
+      "authors": [
+        "Michael Hrušák",
+        "Alexander Shibakov"
+      ],
+      "year": 2023,
+      "kind": "paper",
+      "pages": 18,
+      "canonical_url": "https://doi.org/10.82665/qagt.41.1_29",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.41.1_29",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "41",
+      "issue": "1",
+      "journal_pages": "29-46"
+    },
+    {
+      "source_id": "qagt-v41n2-p75-tkachuk",
+      "collection": "qagt-part-q",
+      "title": "Cp-theory in 2022",
+      "authors": [
+        "Vladimir V. Tkachuk"
+      ],
+      "year": 2023,
+      "kind": "paper",
+      "pages": 59,
+      "canonical_url": "https://doi.org/10.82665/qagt.41.2_75",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.41.2_75",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "41",
+      "issue": "2",
+      "journal_pages": "75-133"
+    },
+    {
+      "source_id": "qagt-v42n1-p1-georgiou",
+      "collection": "qagt-part-q",
+      "title": "Dimension theory and Alexandroff topological spaces",
+      "authors": [
+        "D. N. Georgiou",
+        "Y. Hattori",
+        "A. C. Megaritis",
+        "F. Sereti"
+      ],
+      "year": 2024,
+      "kind": "paper",
+      "pages": 43,
+      "canonical_url": "https://doi.org/10.82665/qagt.42.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.42.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "42",
+      "issue": "1",
+      "journal_pages": "1-43"
+    },
+    {
+      "source_id": "qagt-v42n2-p65-bella",
+      "collection": "qagt-part-q",
+      "title": "A proper strengthening of De Groot's inequality",
+      "authors": [
+        "Angelo Bella"
+      ],
+      "year": 2024,
+      "kind": "paper",
+      "pages": 3,
+      "canonical_url": "https://doi.org/10.82665/qagt.42.2_65",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.42.2_65",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "42",
+      "issue": "2",
+      "journal_pages": "65-67"
+    },
+    {
+      "source_id": "qagt-v42n2-p69-jafari",
+      "collection": "qagt-part-q",
+      "title": "On pre-R* topological spaces",
+      "authors": [
+        "S. Jafari",
+        "T. Noiri",
+        "M. A. Al Shumrani",
+        "C. Özel"
+      ],
+      "year": 2024,
+      "kind": "paper",
+      "pages": 6,
+      "canonical_url": "https://doi.org/10.82665/qagt.42.2_69",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.42.2_69",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "42",
+      "issue": "2",
+      "journal_pages": "69-74"
+    },
+    {
+      "source_id": "qagt-v42n2-p75-dikranjan",
+      "collection": "qagt-part-q",
+      "title": "Open questions on products of minimal groups",
+      "authors": [
+        "Dikran Dikranjan",
+        "Wei He",
+        "Dekui Peng"
+      ],
+      "year": 2024,
+      "kind": "paper",
+      "pages": 38,
+      "canonical_url": "https://doi.org/10.82665/qagt.42.2_75",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.42.2_75",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "42",
+      "issue": "2",
+      "journal_pages": "75-112"
+    },
+    {
+      "source_id": "qagt-v44n1-p1-b",
+      "collection": "qagt-part-q",
+      "title": "Cardinal invariants and the space of semiadditive functionals of finite support",
+      "authors": [
+        "Beshimov R. B.",
+        "Georgiou D. N.",
+        "Mamadaliev N. K.",
+        "Sereti F."
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 16,
+      "canonical_url": "https://doi.org/10.82665/qagt.44.1_1",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.44.1_1",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "44",
+      "issue": "1",
+      "journal_pages": "1-16"
+    },
+    {
+      "source_id": "qagt-v44n1-p17-jafari",
+      "collection": "qagt-part-q",
+      "title": "On some questions concerning ideal topological groups",
+      "authors": [
+        "S. Jafari",
+        "N. Rajesh"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 3,
+      "canonical_url": "https://doi.org/10.82665/qagt.44.1_17",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.44.1_17",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "44",
+      "issue": "1",
+      "journal_pages": "17-19"
+    },
+    {
+      "source_id": "qagt-v44n2-p63-arhangel-skii",
+      "collection": "qagt-part-q",
+      "title": "Better subtopologies",
+      "authors": [
+        "Alexander Arhangel'skii",
+        "Raushan Buzyakova"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 6,
+      "canonical_url": "https://doi.org/10.82665/qagt.44.2_63",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.44.2_63",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "44",
+      "issue": "2",
+      "journal_pages": "63-68"
+    },
+    {
+      "source_id": "qagt-v44n2-p69-dikranjan",
+      "collection": "qagt-part-q",
+      "title": "The work of Ivan Prodanov in topological groups",
+      "authors": [
+        "Dikran Dikranjan"
+      ],
+      "year": 2026,
+      "kind": "paper",
+      "pages": 38,
+      "canonical_url": "https://doi.org/10.82665/qagt.44.2_69",
+      "note": "QAGT Part Q (Questions) article",
+      "doi": "10.82665/qagt.44.2_69",
+      "journal": "Questions and Answers in General Topology",
+      "volume": "44",
+      "issue": "2",
+      "journal_pages": "69-106"
+    }
+  ]
+}

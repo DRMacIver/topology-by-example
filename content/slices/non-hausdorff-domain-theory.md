@@ -26,7 +26,7 @@ properties:
 - first-countable
 - second-countable
 - baire
-order: 10
+order: 11
 sparse:
   certificate: certificates/non-hausdorff-domain-theory/manifest.json
   allow_unresolved: true

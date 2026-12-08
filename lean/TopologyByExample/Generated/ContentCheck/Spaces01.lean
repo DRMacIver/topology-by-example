@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -24,6 +25,8 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
+public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -120,6 +123,13 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -391,9 +401,24 @@ noncomputable example : TopologicalSpace TopologyByExample.DispersionDouble.Spac
 -- dispersion-point-double: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DispersionDouble.Space :=
     inferInstance
+-- dispersion-point-double: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.DispersionDouble.Space :=
+    TopologyByExample.PolishSpaces.dispersionDouble_dimAtMostOne
+-- dispersion-point-double: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.PolishSpaces.dispersionDouble_not_embeddableInRealLine
 -- dispersion-point-double: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionDouble.Space :=
     inferInstance
+-- dispersion-point-double: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.PolishSpaces.dispersionDouble_not_homogeneous
+-- dispersion-point-double: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.DispersionDouble.Space :=
+    TopologyByExample.PolishSpaces.dispersionDouble_nowhereLocallyCompact
+-- dispersion-point-double: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.PolishSpaces.dispersionDouble_not_rigid
 -- dispersion-point-double: second-countable = true
 example : SecondCountableTopology TopologyByExample.DispersionDouble.Space :=
     inferInstance
@@ -432,6 +457,91 @@ example : Nonempty TopologyByExample.SolomonVariantDouble.Space :=
 -- Condition nontrivial of double-solomon-repeated-isolated-levels
 example : Nontrivial TopologyByExample.SolomonVariantDouble.Space :=
     inferInstance
+-- gruenhage-nyikos-zd
+noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
+-- gruenhage-nyikos-zd: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.GruenhageNyikosZd.cardinalityAtMostContinuum
+-- gruenhage-nyikos-zd: compact = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompactSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.instCompactSpace
+-- gruenhage-nyikos-zd: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompletelyNormalSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.instCompletelyNormalSpace
+-- gruenhage-nyikos-zd: first-countable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : FirstCountableTopology (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.instFirstCountableTopology
+-- gruenhage-nyikos-zd: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosZd.not_hereditarilyParacompactSpace
+-- gruenhage-nyikos-zd: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosZd.not_hereditarilySeparableSpace
+-- gruenhage-nyikos-zd: scattered = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch)) :=
+    TopologyByExample.GruenhageNyikosZd.not_scatteredSpace
+-- gruenhage-nyikos-zd: separable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace.SeparableSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.instSeparableSpace
+-- gruenhage-nyikos-zd: t2 = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : T2Space (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.instT2Space
+-- gruenhage-nyikos-zd: zero-dimensional = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ZeroDimensionalSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.instZeroDimensionalSpace
+-- Condition nonempty of gruenhage-nyikos-zd
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nonempty (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.nonempty
+-- Condition nontrivial of gruenhage-nyikos-zd
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
+    TopologyByExample.GruenhageNyikosZd.nontrivial
+-- hilbert-cube-with-tail
+noncomputable example : TopologicalSpace TopologyByExample.HilbertCubeWithTail := inferInstance
+-- hilbert-cube-with-tail: compact = true
+example : CompactSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.compactSpace
+-- hilbert-cube-with-tail: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.isCompletelyMetrizableSpace
+-- hilbert-cube-with-tail: contractible = true
+example : ContractibleSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.contractibleSpace
+-- hilbert-cube-with-tail: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_countableDenseHomogeneousSpace
+-- hilbert-cube-with-tail: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_embeddableInRealLine
+-- hilbert-cube-with-tail: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.fixedPointProperty
+-- hilbert-cube-with-tail: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_hasCountableDispersionSet
+-- hilbert-cube-with-tail: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_homogeneousSpace
+-- hilbert-cube-with-tail: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.locallyConnectedSpace
+-- hilbert-cube-with-tail: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_rigidSpace
+-- hilbert-cube-with-tail: second-countable = true
+example : SecondCountableTopology TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.secondCountableTopology
+-- hilbert-cube-with-tail: t2 = true
+example : T2Space TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.t2Space
+-- hilbert-cube-with-tail: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_weaklyInfiniteDimensionalSpace
+-- Condition nonempty of hilbert-cube-with-tail
+example : Nonempty TopologyByExample.HilbertCubeWithTail :=
+    (let _ := TopologyByExample.HilbertCubeWithTail.nontrivial; inferInstance)
+-- Condition nontrivial of hilbert-cube-with-tail
+example : Nontrivial TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.nontrivial
 -- indiscrete-pair-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) := inferInstance
 -- indiscrete-pair-closed-extension: biconnected = true
@@ -786,6 +896,50 @@ example : Nonempty TopologyByExample.NaturalsSupercontinuumPower :=
 -- Condition nontrivial of naturals-supercontinuum-power
 example : Nontrivial TopologyByExample.NaturalsSupercontinuumPower :=
     inferInstance
+-- nsv-gamma-n-compact
+noncomputable example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) := inferInstance
+-- nsv-gamma-n-compact: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Cardinal.mk (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) ≤ Cardinal.continuum :=
+    TopologyByExample.NsvGammaNCompact.cardinalityAtMostContinuum required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: compact = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompactSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.compactSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CompletelyNormalSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.completelyNormalSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: countable-tightness = false
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompact.not_countablyTightSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompact.not_hereditarilyParacompactSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompact.not_hereditarilySeparableSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: radial = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.RadialSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.radialSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: scattered = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.ScatteredSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.scatteredSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: separable = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.separableSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: t2 = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : T2Space (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.t2Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: weight-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.weightAtMostContinuum required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- nsv-gamma-n-compact: zero-dimensional = true
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ZeroDimensionalSpace (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.zeroDimensionalSpace required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- Condition nonempty of nsv-gamma-n-compact
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Nonempty (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.nonempty required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
+-- Condition nontrivial of nsv-gamma-n-compact
+example (required_pos_martins_2d_axiom_2d_aleph_2d_one : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (required_pos_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : Nontrivial (TopologyByExample.NsvGammaNCompact.Space required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompact.nontrivial required_pos_martins_2d_axiom_2d_aleph_2d_one required_pos_nsv_2d_tower
 -- odd-even
 noncomputable example : TopologicalSpace (ℕ × WithTopology Bool ⊤) := inferInstance
 -- odd-even: countable = true
@@ -1031,6 +1185,15 @@ example : Nontrivial TopologyByExample.OpcHewittTelophase :=
     TopologyByExample.OpcHewittTelophase.nontrivial
 -- punctured-open-interval
 noncomputable example : TopologicalSpace (ℝ ⊕ ℝ) := inferInstance
+-- punctured-open-interval: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℝ ⊕ ℝ) :=
+    TopologyByExample.PolishSpaces.puncturedOpenInterval_admitsTopologicalGroupStructure
+-- punctured-open-interval: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℝ ⊕ ℝ) :=
+    TopologyByExample.PolishSpaces.puncturedOpenInterval_countableDenseHomogeneous
+-- punctured-open-interval: linearly-orderable = true
+example : ∃ o : LinearOrder (ℝ ⊕ ℝ), @OrderTopology (ℝ ⊕ ℝ) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.puncturedOpenInterval_linearlyOrderable
 -- Result punctured-open-interval/ambient-operations: Interior and closure in the real line
 noncomputable example := @TopologyByExample.BookIntervals.punctured_operation_table
 assert_standard_axioms TopologyByExample.BookIntervals.punctured_operation_table
@@ -1226,9 +1389,27 @@ example : CompactSpace TopologyByExample.WarsawCircle :=
 -- warsaw-circle: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.WarsawCircle.isCompletelyMetrizableSpace
+-- warsaw-circle: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_contractible
+-- warsaw-circle: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_embeddableInRealLine
+-- warsaw-circle: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle :=
+    TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty
+-- warsaw-circle: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.WarsawCircle :=
+    TopologyByExample.PolishSpaces.warsawCircle_hasCountableDispersionSet
+-- warsaw-circle: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_homogeneous
 -- warsaw-circle: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) :=
     TopologyByExample.WarsawCircle.not_locallyConnectedSpace
+-- warsaw-circle: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_rigid
 -- Condition nonempty of warsaw-circle
 example : Nonempty TopologyByExample.WarsawCircle :=
     inferInstance

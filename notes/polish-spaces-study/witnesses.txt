@@ -1,0 +1,191 @@
+baire-space
+bucket-handle
+cantor-set
+circle
+closed-half-plane
+closed-infinite-broom
+closed-interval-two-points
+closed-topologists-sine-curve
+closure-fourteen-set-example
+compact-cubes
+countable-power(dyadic-solenoid)
+discrete-naturals
+discrete-rational-extension
+disjoint-cubes
+dyadic-solenoid
+empty-space
+extended-topologists-sine-curve
+finite-discrete
+four-real-lines
+half-open-interval
+hawaiian-earring
+hilbert-cube
+hilbert-cube-with-tail
+hyperbolic-region
+infinite-broom
+metric-fan
+one-point-compactification(discrete-naturals)
+one-point-space
+open-rigid-dendrite
+plane
+pol-compactum
+product(baire-space, hilbert-cube-with-tail)
+product(bucket-handle, rigid-real-power)
+product(cantor-set, comb-space)
+product(cantor-set, discrete-naturals)
+product(cantor-set, metric-fan)
+product(cantor-set, rigid-square)
+product(circle, discrete-naturals)
+product(circle, finite-discrete)
+product(circle, metric-fan)
+product(circle, rigid-real-power)
+product(closed-half-plane, rigid-real-power)
+product(closed-infinite-broom, rigid-real-power)
+product(complete-erdos-dispersion-space, product(baire-space, rsw-space))
+product(discrete-naturals, complete-erdos-dispersion-space)
+product(discrete-naturals, hilbert-cube-with-tail)
+product(discrete-naturals, rational-tangent-disc)
+product(extended-topologists-sine-curve, rigid-real-power)
+product(finite-discrete, hilbert-cube-with-tail)
+product(finite-discrete, plane)
+product(finite-discrete, rigid-square)
+product(finite-discrete, torus)
+product(hilbert-cube, rational-tangent-disc)
+product(metric-fan, compact-cubes)
+product(product(hilbert-cube, rational-tangent-disc), comb-space)
+product(product(hilbert-cube, rational-tangent-disc), pseudo-arc)
+product(product(hilbert-cube, rational-tangent-disc), torus)
+product(product(product(hilbert-cube, rational-tangent-disc), torus), comb-space)
+product(rigid-dendrite, discrete-naturals)
+product(rigid-dendrite, finite-discrete)
+product(sum(cantor-set, discrete-naturals), hilbert-cube-with-tail)
+rational-tangent-disc
+real-line
+real-line-plus-point
+real-power
+real-projective-plane
+reciprocal-sequence-and-interval
+rigid-dendrite
+rigid-hilbert-cube
+rigid-real-power
+rigid-square
+rsw-space
+sphere
+sum(baire-space, closed-half-plane)
+sum(baire-space, compact-cubes)
+sum(baire-space, finite-discrete)
+sum(baire-space, four-real-lines)
+sum(baire-space, pol-compactum)
+sum(baire-space, pseudo-arc)
+sum(baire-space, real-line-plus-point)
+sum(bucket-handle, product(cantor-set, discrete-naturals))
+sum(cantor-set, baire-space)
+sum(cantor-set, complete-erdos-dispersion-space)
+sum(cantor-set, discrete-naturals)
+sum(cantor-set, finite-discrete)
+sum(cantor-set, hilbert-cube)
+sum(cantor-set, hilbert-cube-with-tail)
+sum(cantor-set, metric-fan)
+sum(cantor-set, one-point-compactification(discrete-naturals))
+sum(cantor-set, open-rigid-dendrite)
+sum(cantor-set, product(complete-erdos-dispersion-space, product(baire-space, rsw-space)))
+sum(cantor-set, pseudo-arc)
+sum(cantor-set, real-power)
+sum(cantor-set, rigid-dendrite)
+sum(cantor-set, sum(one-point-compactification(discrete-naturals), discrete-naturals))
+sum(cantor-set, three-closed-intervals)
+sum(circle, baire-space)
+sum(circle, cantor-set)
+sum(circle, discrete-naturals)
+sum(circle, discrete-rational-extension)
+sum(circle, finite-discrete)
+sum(circle, metric-fan)
+sum(circle, rsw-space)
+sum(closed-half-plane, discrete-naturals)
+sum(closed-interval-two-points, rational-tangent-disc)
+sum(comb-space, baire-space)
+sum(comb-space, discrete-naturals)
+sum(comb-space, finite-discrete)
+sum(comb-space, real-power)
+sum(compact-cubes, discrete-naturals)
+sum(compact-cubes, finite-discrete)
+sum(complete-erdos-dispersion-space, sum(one-point-compactification(discrete-naturals), discrete-naturals))
+sum(complete-erdos-space, sum(one-point-compactification(discrete-naturals), discrete-naturals))
+sum(discrete-naturals, hilbert-cube)
+sum(discrete-naturals, hilbert-cube-with-tail)
+sum(discrete-rational-extension, pseudo-arc)
+sum(discrete-rational-extension, real-projective-plane)
+sum(disjoint-cubes, finite-discrete)
+sum(disjoint-cubes, irrational-coordinate-plane)
+sum(disjoint-cubes, rational-tangent-disc)
+sum(finite-discrete, hilbert-cube)
+sum(finite-discrete, hilbert-cube-with-tail)
+sum(finite-discrete, rigid-square)
+sum(hilbert-cube, infinite-cage)
+sum(hilbert-cube, product(cantor-set, discrete-naturals))
+sum(hilbert-cube, rational-tangent-disc)
+sum(hilbert-cube, sum(cantor-set, discrete-naturals))
+sum(hilbert-cube, sum(cantor-set, finite-discrete))
+sum(infinite-broom, pol-compactum)
+sum(metric-fan, compact-cubes)
+sum(metric-fan, hilbert-cube)
+sum(metric-fan, pseudo-arc)
+sum(one-point-compactification(discrete-naturals), discrete-naturals)
+sum(one-point-compactification(discrete-naturals), hilbert-cube)
+sum(one-point-compactification(discrete-naturals), pseudo-arc)
+sum(one-point-compactification(discrete-naturals), real-projective-plane)
+sum(one-point-space, open-rigid-dendrite)
+sum(one-point-space, rigid-hilbert-cube)
+sum(one-point-space, rigid-real-power)
+sum(one-point-space, rigid-square)
+sum(plane, baire-space)
+sum(plane, cantor-set)
+sum(plane, finite-discrete)
+sum(plane, infinite-broom)
+sum(plane, metric-fan)
+sum(plane, real-power)
+sum(product(cantor-set, comb-space), baire-space)
+sum(product(cantor-set, comb-space), discrete-naturals)
+sum(product(cantor-set, comb-space), finite-discrete)
+sum(product(cantor-set, comb-space), infinite-broom)
+sum(product(cantor-set, comb-space), metric-fan)
+sum(product(cantor-set, discrete-naturals), pseudo-arc)
+sum(product(cantor-set, discrete-naturals), rigid-square)
+sum(product(cantor-set, metric-fan), pseudo-arc)
+sum(product(complete-erdos-dispersion-space, product(baire-space, rsw-space)), sum(cantor-set, pseudo-arc))
+sum(pseudo-arc, rsw-space)
+sum(real-power, baire-space)
+sum(real-power, closed-interval-two-points)
+sum(real-power, finite-discrete)
+sum(real-power, unit-interval)
+sum(rigid-dendrite, discrete-naturals)
+sum(rigid-dendrite, finite-discrete)
+sum(rigid-dendrite, one-point-space)
+sum(sum(baire-space, compact-cubes), finite-discrete)
+sum(sum(cantor-set, discrete-naturals), hilbert-cube-with-tail)
+sum(sum(cantor-set, real-power), finite-discrete)
+sum(sum(circle, baire-space), finite-discrete)
+sum(sum(circle, cantor-set), discrete-naturals)
+sum(sum(circle, cantor-set), finite-discrete)
+sum(sum(circle, cantor-set), real-line)
+sum(sum(comb-space, real-power), finite-discrete)
+sum(sum(disjoint-cubes, finite-discrete), irrational-coordinate-plane)
+sum(sum(disjoint-cubes, finite-discrete), rational-tangent-disc)
+sum(sum(hilbert-cube, rational-tangent-disc), finite-discrete)
+sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), pol-compactum)
+sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), product(complete-erdos-dispersion-space, product(baire-space, rsw-space)))
+sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), pseudo-arc)
+sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), real-projective-plane)
+sum(sum(plane, baire-space), finite-discrete)
+sum(sum(plane, cantor-set), finite-discrete)
+sum(sum(product(cantor-set, comb-space), baire-space), finite-discrete)
+sum(sum(torus, cantor-set), finite-discrete)
+sum(torus, cantor-set)
+sum(torus, finite-discrete)
+three-closed-intervals
+topologists-sine-curve
+torus
+two-closed-rays-and-interval
+unit-interval
+warsaw-circle
+wedge(cantor-set, baire-space)

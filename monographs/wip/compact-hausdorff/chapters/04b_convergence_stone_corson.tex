@@ -1,0 +1,693 @@
+\chapter{Convergence, Measure-Algebra, Stone--\v{C}ech, and Corson Compacta}
+\label{ch:atlas-convergence-corson}
+
+\begin{summarybox}[Chapter Roadmap]
+This chapter completes the $\ZFC$ atlas of Part~\ref{part:zfc-atlas} by
+constructing the landmark non-ordered, non-dyadic compacta that separate the
+finer convergence, Stone-duality, and Banach-space hierarchies:
+\begin{enumerate}
+  \item \textbf{\Cref{sec:atlas-convergence}:} convergence, sequential, and
+    scattered compacta---Franklin's compactum (via Mr\'owka--Isbell's
+    $\Psi$-space), the rational sequence compactification, the
+    Franklin--Rajagopalan compactification, Helly space and its double-arrow
+    quotient, Alexandroff duplicates, and the Alexandroff square.
+  \item \textbf{\Cref{sec:atlas-stone-cech}:} Stone--\v{C}ech
+    compactifications, remainders, the Stone spaces of the measure algebras on
+    $\I$ and $\{0, 1\}^{2^{\cont}}$, and identified-pair quotients---completing
+    both the extremally disconnected layer ($7/7$, $6$ in $\ZFC$ plus $1$
+    conditional) and the $F$-space layer ($13/13$, $12$ in $\ZFC$ plus $1$
+    conditional).
+  \item \textbf{\Cref{sec:atlas-corson}:} Todor\v{c}evi\'c's $\ZFC$ Corson
+    non-Eberlein compacta---both his non-first-countable $\R$-chain tree
+    compactum and his first-countable stationary-set tree compactum $Y(A)$.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Convergence, Sequential, and Scattered Compacta}
+\label{sec:atlas-convergence}
+% ============================================================================
+
+The fine hierarchy between metrizability and countable tightness emerged over
+fifty years of counterexample construction: Helly's selection theorem (1912)
+introduced the compact space of monotone functions on $\I$,
+Mr\'owka~\cite{mrowka-1954} (1954) built maximal-almost-disjoint
+$\Psi$-spaces, Franklin~\cite{franklin-1965} (1965) compactified $\Psi(\mathcal{A})$
+to separate sequentiality from the Fr\'echet--Urysohn property, and Franklin
+and Rajagopalan~\cite{franklin-rajagopalan-1971} (1971) used a maximal tower
+on $\N$ to construct a separable, scattered, sequentially compact space failing
+countable tightness. This section gathers eight classical $\ZFC$ compacta that
+carve out every unconditional distinction among $\mathrm{C}_1$, $\mathrm{FU}$,
+$\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$,
+$\mathrm{hPar}$, $\Tfive$, and $\mathrm{Eb}$.
+
+\begin{construction}[Franklin's Compactum]
+\label{con:franklin}
+Let $\mathcal{A}$ be a maximal almost disjoint (MAD) family of infinite subsets
+of $\N$ extending the continuum-sized almost disjoint family of infinite
+branches in the binary tree $2^{<\omega}$, so $|\mathcal{A}| = \cont$. Form the
+locally compact Mr\'owka--Isbell space $\Psi(\mathcal{A}) = \N \sqcup
+\mathcal{A}$~\cite{mrowka-1954} in which every $n \in \N$ is isolated and basic
+open neighbourhoods of $A \in \mathcal{A}$ have the form
+$\{A\} \cup (A \setminus F)$ for finite $F \subseteq \N$. \emph{Franklin's
+compactum} is the one-point compactification
+$F(\mathcal{A}) = \Opc{\Psi(\mathcal{A})} = \Psi(\mathcal{A}) \cup
+\{\infty\}$~\cite{franklin-1965,engelking,encyclopedia-general-topology}.
+\end{construction}
+
+\begin{proposition}[Sharp Convergence Separation of Franklin's Compactum]
+\label{prop:franklin}
+Franklin's compactum $F(\mathcal{A})$ is compact, Hausdorff, separable,
+scattered, zero-dimensional, sequential, countably tight, and sequentially
+compact, with $|F(\mathcal{A})| = w(F(\mathcal{A})) = \cont$, yet it is neither
+Fr\'echet--Urysohn ($\neg\mathrm{FU}$) nor radial ($\neg\mathrm{Rad}$), and
+fails complete normality ($\neg\Tfive$) and Corson compactness
+($\neg\mathrm{Cor}$).
+\end{proposition}
+
+\begin{proof}
+Each $n \in \N$ is isolated, $\mathcal{A}$ is discrete in $\Psi(\mathcal{A})$
+with Cantor--Bendixson rank~$1$, and $\infty$ has rank~$2$, so $F(\mathcal{A})$
+is scattered (of height~$3$) and hence zero-dimensional. It is separable
+because $\N$ is dense. To see that $F(\mathcal{A})$ is sequential, let
+$S \subseteq F(\mathcal{A})$ be sequentially closed and suppose
+$\infty \in \cl{S}$. If $S \cap \mathcal{A}$ is infinite, any sequence of
+distinct points of $S \cap \mathcal{A}$ converges to $\infty$ (every compact
+subset of $\Psi(\mathcal{A})$ meets $\mathcal{A}$ in only finitely many
+points), so $\infty \in S$. Otherwise $S \cap \mathcal{A}$ is finite, so
+$\infty \in \cl{S \cap \N}$; in particular $S \cap \N$ cannot be covered by
+finitely many members of $\mathcal{A}$ up to a finite set, so inductively
+$S \cap \N$ meets infinitely many distinct $A_k \in \mathcal{A}$ in infinite
+sets. Since $S$ is sequentially closed, each $A_k$ belongs to $S$,
+contradicting finiteness of $S \cap \mathcal{A}$. Thus $F(\mathcal{A})$ is
+sequential.
+
+On the other hand, $\infty \in \cl{\N}$, yet no sequence in $\N$ converges to
+$\infty$: by maximality of $\mathcal{A}$, any infinite subset $B \subseteq \N$
+has infinite intersection with some $A \in \mathcal{A}$, so a sequence
+enumerating $B$ accumulates at $A \ne \infty$. Moreover, because $\N$ is
+countable, any well-ordered net in $\N$ indexed by a regular uncountable
+cardinal is cofinally constant and cannot converge to $\infty$; hence
+$F(\mathcal{A})$ is neither Fr\'echet--Urysohn nor radial. Finally,
+$\Psi(\mathcal{A})$ is separable with the closed discrete subset $\mathcal{A}$
+of cardinality $\cont$, so $\Psi(\mathcal{A})$ is not normal by Jones's
+lemma~\cite{jones-1937,engelking}, forcing $F(\mathcal{A})$ to fail $\Tfive$
+(\cref{thm:opc-transfers}).
+\end{proof}
+
+\begin{construction}[Rational Sequence Compactification]
+\label{con:rational-seq}
+On $\R$, assign to each irrational $x \in \R \setminus \Q$ the sequence of its
+lower dyadic rational approximations $s_x(k) = \lfloor 2^k x \rfloor / 2^k$
+($k \in \N$). In the \emph{rational sequence topology}
+$\R_{\mathrm{rs}}$~\cite{steen-seebach-2e}, every rational is isolated and
+basic open neighbourhoods of an irrational $x$ are
+$B(x, n) = \{x\} \cup \{s_x(k) : k \ge n\}$. The \emph{rational sequence
+compactification} is its Alexandroff one-point compactification
+$\Opc{\R_{\mathrm{rs}}}$.
+\end{construction}
+
+Compare $\Opc{\R_{\mathrm{rs}}}$ directly with Franklin's compactum
+$F(\mathcal{A})$: both are compact, $\Ttwo$, separable, scattered,
+zero-dimensional, non-first-countable, non-$\Tfive$, non-Corson spaces of
+cardinality and weight $\cont$. Yet $\Opc{\R_{\mathrm{rs}}}$ \emph{is
+Fr\'echet--Urysohn} (and hence radial and sequential). Every point of
+$\R_{\mathrm{rs}}$ is first countable; if $\infty \in \cl{B}$ for
+$B \subseteq \R_{\mathrm{rs}}$, then either $B$ contains infinitely many
+irrationals (which form a closed discrete sequence in $\R_{\mathrm{rs}}$
+converging to $\infty$, as every compact subset of $\R_{\mathrm{rs}}$ contains
+only finitely many irrationals), or $B \cap \Q$ is unbounded in $\R$, or the
+Euclidean closure of $B \cap \Q$ yields a sequence of rationals hitting each
+$s_x$ only finitely often and hence converging to $\infty$. Meanwhile,
+$\R_{\mathrm{rs}}$ is not Lindel\"of and not normal (by Jones's lemma, as $\Q$
+is countable dense and $\R \setminus \Q$ is closed discrete of size $\cont$), so
+$\Opc{\R_{\mathrm{rs}}}$ fails both $\mathrm{C}_1$ (\cref{thm:opc-transfers}(4))
+and $\Tfive$. Thus $F(\mathcal{A})$ and $\Opc{\R_{\mathrm{rs}}}$ isolate the
+exact gap between $\mathrm{Seq}$ and $\mathrm{FU}$ among separable scattered
+compacta.
+
+\begin{construction}[Franklin--Rajagopalan Compactification]
+\label{con:franklin-rajagopalan}
+Let $\tau$ be the initial ordinal of the tower number $\mathfrak{t}$ (so
+$|\tau| = \mathfrak{t}$ is an uncountable regular cardinal $\le \cont$), and
+fix a tower $(T_\alpha)_{\alpha < \tau}$ of infinite subsets of $\N$ (meaning
+$T_\beta \subseteq^* T_\alpha$ with $T_\alpha \setminus T_\beta$ infinite for
+$\alpha < \beta < \tau$, and no infinite $S \subseteq \N$ satisfies
+$S \subseteq^* T_\alpha$ for all $\alpha < \tau$). Putting
+$C_\alpha = \N \setminus T_{\alpha+1}$ and $C_{-1} = \emptyset$, the
+\emph{Franklin--Rajagopalan space} $\mathrm{FR} = \N \sqcup \tau$ isolates each
+$n \in \N$ and takes basic compact clopen neighbourhoods of $\alpha < \tau$ of
+the form
+\[
+  B(\gamma, \alpha, F) = \{\beta < \tau : \gamma < \beta \le \alpha\} \cup \bigl((C_\alpha \setminus C_\gamma) \setminus F\bigr)
+  \qquad (\gamma \in \{-1\} \cup \alpha,\; F \subseteq \N \text{ finite})
+\]
+\cite{franklin-rajagopalan-1971,handbook-set-theoretic-topology}. Its one-point
+compactification $\Opc{\mathrm{FR}} = \mathrm{FR} \cup \{\infty\}$ is compact,
+$\Ttwo$, scattered, zero-dimensional, separable, sequentially compact, and of
+cardinality and weight $\le \cont$.
+\end{construction}
+
+In $\Opc{\mathrm{FR}}$, every countable subset of the ordinal index set $\tau$
+is bounded below some $\alpha < \tau$ and therefore lies inside the compact
+basic set $D_\alpha = B(-1, \alpha, \emptyset)$, whereas $\tau$ itself is
+closed and non-compact in $\mathrm{FR}$; hence $\infty \in \cl{\tau}$ is
+witnessed by no countable subset of $\tau$, so $\Opc{\mathrm{FR}}$ fails
+countable tightness ($\neg(t\le\omega)$). Equally, $\infty \in \cl{\N}$, yet by
+maximality of the tower every infinite subset of $\N$ meets some $C_\alpha$
+infinitely often and thus accumulates inside the compact set $D_\alpha$, so no
+sequence in $\N$ converges to $\infty$; because $\N$ is countable, no
+well-ordered net in $\N$ can converge to $\infty$ either, proving
+$\neg\mathrm{Rad}$ in $\ZFC$.
+
+\begin{remark}[Complete Normality of $\Opc{\mathrm{FR}}$ and Its Sum with $F(\mathcal{A})$]
+\label{rem:fr-sum}
+Whether $\mathrm{FR}$ (and hence $\Opc{\mathrm{FR}}$) is completely normal is
+open in $\ZFC$ (it fails whenever $\cont < 2^{\mathfrak{t}}$, in particular
+under $\CH$). Consequently, $\Opc{\mathrm{FR}}$ does not appear alone as a
+completely determined $\ZFC$ witness in \cref{app:zfc}; instead, forming the
+disjoint sum $\Opc{\mathrm{FR}} \oplus F(\mathcal{A})$ with Franklin's
+compactum forces $\neg\Tfive$ unconditionally in $\ZFC$ while preserving
+scatteredness, zero-dimensionality, separability, sequential compactness,
+$\neg(t\le\omega)$, and $\neg\mathrm{Rad}$. Products of $\Opc{\mathrm{FR}}$
+with $\Cset$, the bucket-handle continuum, and $\UCone{\Opc{\mathrm{FR}}} \times
+H$ similarly settle the non-scattered, zero-dimensional, and connected
+counterparts in \cref{app:zfc}. (By contrast, under $\mathsf{MA}(\aleph_1) +
+\mathsf{NSV}$, the closely related $\gamma\N$ compactification of
+\cref{sec:nsv-gamma-n} achieves $\Tfive$ alongside $\mathrm{Sep}$,
+$\mathrm{Sc}$, and $\neg(t\le\omega)$.)
+\end{remark}
+
+\begin{construction}[Helly Space, Its Double-Arrow Quotient, and Alexandroff Spaces]
+\label{con:helly-alexandroff}
+\begin{enumerate}
+  \item \emph{Helly space} $H = \{f \in \I^\I : f \text{ is nondecreasing}\}$,
+    with the subspace topology inherited from $\I^\I$~\cite{steen-seebach-2e}.
+    It is compact, $\Ttwo$, connected (even arc connected via convex
+    combinations in $\I^\I$), separable (step functions with rational jump
+    points and rational values are dense), and first countable (at any
+    $f \in H$, the at most countably many jump points together with
+    $\Q \cap \I$ determine a countable neighbourhood base), with
+    $|H| = w(H) = \cont$. Yet $H$ is not metrizable, not Corson compact, not
+    hereditarily separable, and not completely normal: the family of functions
+    $f_t$ ($t \in (0, 1)$) jumping from $0$ on $[0, t)$ to $1$ on $(t, 1]$ with
+    $f_t(t) = \tfrac{1}{2}$ forms a discrete subspace of cardinality $\cont$
+    (so $H$ fails $\mathrm{hSep}$, and in fact $\Tfive$ fails by a classic
+    separation argument on this subspace).
+  \item \emph{Helly space modulo its embedded double arrow} $H / F$: let
+    $F = H \cap \{0, 1\}^{\I}$ be the closed copy of the double arrow inside
+    $H$, and collapse $F$ to a single point $p_F$. Because the quotient map
+    $q : H \to H / F$ is closed and $H$ is first countable, $H / F$ remains
+    compact, $\Ttwo$, connected, separable, and \emph{Fr\'echet--Urysohn}
+    ($\mathrm{FU}$), with $|H/F| = w(H/F) = \cont$. Because $F$ is
+    non-metrizable and fails to be a $G_\delta$ subset of $H$, $p_F$ has no
+    countable neighbourhood base ($\neg\mathrm{C}_1$), while the open
+    complement $H \setminus F$ retains the uncountable discrete family
+    $\{f_t : t \in (0, 1)\}$ and the separated non-$\Tfive$ pair from $H$
+    ($\neg\mathrm{hSep} \land \neg\Tfive$). This resolves the connected
+    $\mathrm{FU} \land \neg\mathrm{C}_1 \land \mathrm{Sep} \land
+    \neg\mathrm{hSep} \land \neg\Tfive$ profile unconditionally in $\ZFC$.
+  \item \emph{Alexandroff duplicate of the Cantor set}
+    $\mathrm{AD}(\Cset) = \Cset \times \{0, 1\}$ and \emph{concentric circles}
+    $\mathrm{AD}(S^1) = S^1 \times \{0, 1\}$~\cite{alexandroff-urysohn-1929,
+    steen-seebach-2e,engelking}: in each case $K \times \{1\}$ is isolated,
+    while a basic open neighbourhood of $(x, 0)$ is
+    $(U \times \{0, 1\}) \setminus \{(x, 1)\}$ for $U \ni x$ open in $K$. Both
+    are first-countable, hereditarily paracompact, completely normal, Eberlein
+    compacta of weight and cardinality $\cont$ failing $\mathrm{ccc}$ (the
+    isolated layer has size $\cont$), $\Tsix$, $\mathrm{LO}$, and $\mathrm{C}$.
+    They differ cleanly in zero-dimensionality: $\mathrm{AD}(\Cset)$ is
+    zero-dimensional, whereas $\mathrm{AD}(S^1)$ is not.
+  \item The \emph{Alexandroff square} $A_{\mathrm{sq}}$ is $\I \times \I$ with
+    the topology generated by horizontal strips $\I \times U$ ($U \subseteq \I$
+    open), complements of vertical lines $\{x\} \times \I$, and punctured
+    vertical lines $(\{x\} \times \I) \setminus \{(x, x)\}$~\cite{steen-seebach-2e,
+    engelking}. It is connected, Fr\'echet--Urysohn, and Eberlein compact of
+    weight and cardinality $\cont$, yet fails first countability (along the
+    diagonal) and fails complete normality ($\neg\Tfive$), cleanly separating
+    connected Eberlein compacta with $\neg\Tfive$ from the hereditarily
+    paracompact compact uncountable star of \cref{con:fort-stars}.
+\end{enumerate}
+\end{construction}
+
+% ============================================================================
+\section{Stone--\v{C}ech Compactifications, Measure Algebras, and \texorpdfstring{$F$}{F}-Space Quotients}
+\label{sec:atlas-stone-cech}
+% ============================================================================
+
+At the non-convergent pole of the compact Hausdorff landscape sit the spaces
+containing copies of $\beta\N$ and lacking nontrivial convergent
+sequences---originating with Stone~\cite{stone-1937,stone-1949} and
+\v{C}ech~\cite{cech-1937}, developed algebraically by Gillman, Henriksen, and
+Jerison~\cite{gillman-henriksen-1956,gillman-jerison}, and linked to ergodic
+theory and von Neumann algebras through the Stone spaces of measure algebras
+(hyperstonean spaces)~\cite{handbook-set-theoretic-topology,hart-van-mill-2025}.
+Nine $\ZFC$ base spaces systematically separate the three-tier hierarchy
+\[
+  \mathrm{ED} \implies F \implies \neg\mathrm{Conv}
+\]
+across zero-dimensional and connected compacta, across $\mathrm{Sep}$,
+$\mathrm{ccc} \land \neg\mathrm{Sep}$, and $\neg\mathrm{ccc}$, and across both
+$w \le \cont$ and $w > \cont$.
+
+\begin{construction}[Zero-Dimensional Stone--\v{C}ech Compacta and Quotient]
+\label{con:beta-zd}
+\begin{enumerate}
+  \item $\beta\N$: the space of all ultrafilters on $\N$ with basic clopen sets
+    $\widehat{A} = \{u : A \in u\}$ ($A \subseteq \N$). It is compact, $\Ttwo$,
+    separable, $\mathrm{ccc}$, zero-dimensional, extremally disconnected
+    ($\mathrm{ED}$), an $F$-space, of weight $\cont$ and cardinality
+    $2^{\cont} > \cont$, with $\beta\N$ and $\neg\mathrm{Conv}$.
+  \item $\N^* = \beta\N \setminus \N$: the closed subspace of free ultrafilters
+    on $\N$. It remains zero-dimensional, $F$, $w \le \cont$, $|X| = 2^{\cont}$,
+    $\beta\N$, $\neg\mathrm{Conv}$, but loses separability, $\mathrm{ccc}$ (an
+    almost disjoint family of size $\cont$ on $\N$ yields $\cont$ pairwise
+    disjoint nonempty clopen sets in $\N^*$), and extremal disconnectedness
+    ($\neg\mathrm{ED}$: the closures of two disjoint countable unions of clopen
+    sets can meet in $\N^*$ whenever the corresponding sets in $\N$ are not
+    separated by a single subset)~\cite{gillman-jerison,parovicenko-1963}.
+  \item $\beta D(\cont)$: the space of all ultrafilters on discrete $\R$. It is
+    zero-dimensional, extremally disconnected ($\mathrm{ED}$), and an $F$-space,
+    while failing $\mathrm{ccc}$ (the $\cont$ principal ultrafilters are
+    isolated) and having weight $2^{\cont} > \cont$ (it has $2^{\cont}$ clopen
+    sets).
+  \item $\beta\N / \{p, q\}$: fix two distinct free ultrafilters
+    $p, q \in \N^*$ containing the disjoint residue classes $4\N$ and
+    $4\N + 1$, respectively, and identify $\{p, q\}$ to a single point in
+    $\beta\N$. This quotient remains compact, $\Ttwo$, separable, $\mathrm{ccc}$,
+    zero-dimensional, of weight $\cont$, containing $\beta\N$ (via the disjoint
+    residue class $4\N + 2$), and still has \emph{no nontrivial convergent
+    sequences} ($\neg\mathrm{Conv}$, because any injective sequence in the
+    quotient lifts to an injective sequence in $\beta\N$ with at most one term
+    at $\{p, q\}$). Yet identifying $p$ and $q$ destroys the $F$-space property:
+    letting $\hat{n}$ denote the principal ultrafilter at $n \in \N$, the sets
+    $U_0 = \{\hat{n} : n \in 4\N\}$ and $U_1 = \{\hat{n} : n \in 4\N + 1\}$ are
+    countable unions of clopen singletons---hence disjoint cozero
+    sets---disjoint from $\{p, q\}$ whose closures in $\beta\N$ are
+    $\widehat{4\N} \ni p$ and $\widehat{4\N+1} \ni q$; their images in the
+    quotient therefore remain disjoint cozero sets whose closures intersect at
+    the identified point. Thus $\beta\N / \{p, q\}$ is \emph{not an $F$-space}
+    ($\neg F$).
+\end{enumerate}
+\end{construction}
+
+\begin{construction}[Stone Space of the Lebesgue Measure Algebra]
+\label{con:measure-algebra}
+Let $\mu$ denote Lebesgue measure restricted to $\I$, and let $\mathcal{M}$ be
+the \emph{Lebesgue measure algebra} of $\I$: the Boolean algebra of Lebesgue
+measurable subsets of $\R$ modulo $\mu$-almost-everywhere equality
+($s \sim t \iff \mu(s \triangle t) = 0$). The \emph{Stone space of the Lebesgue
+measure algebra} $S(\mathcal{M})$ is the closed subspace of
+$\{0, 1\}^{\mathcal{M}}$ consisting of all Boolean homomorphisms
+$\varphi : \mathcal{M} \to \{0, 1\}$, equipped with the subspace topology and
+basic clopen sets $[a] = \{\varphi \in S(\mathcal{M}) : \varphi(a) = 1\}$
+($a \in \mathcal{M}$).
+\end{construction}
+
+\begin{proposition}[Properties of $S(\mathcal{M})$ in $\ZFC$]
+\label{prop:measure-algebra}
+In $\ZFC$, the Stone space $S(\mathcal{M})$ is compact, Hausdorff,
+zero-dimensional ($\mathrm{ZD}$), extremally disconnected ($\mathrm{ED}$), an
+$F$-space ($F$), satisfies $\mathrm{ccc}$, has weight $\le \cont$
+($w \le \cont$), and contains a copy of $\beta\N$, yet it is \emph{not
+separable} ($\neg\mathrm{Sep}$), has cardinality strictly greater than $\cont$
+($\neg(|X|\le\cont)$), and has no nontrivial convergent sequences
+($\neg\mathrm{Conv}$), failing $\mathrm{SeqC}$, $t\le\omega$, $\mathrm{Rad}$,
+$\Tfive$, $\mathrm{Sc}$, $\mathrm{LO}$, $\mathrm{Dy}$, $\mathrm{Cor}$, and
+$\mathrm{C}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Because Boolean homomorphism conditions are pointwise closed in the compact
+Hausdorff zero-dimensional cube $\{0, 1\}^{\mathcal{M}}$, $S(\mathcal{M})$ is
+compact, $\Ttwo$, and zero-dimensional, and the clopen sets $[a]$
+($a \in \mathcal{M}$) form a topological basis. Whenever $a \ne 0$ in
+$\mathcal{M}$, the filter on $\R$ generated by a measurable representative
+$\mathrm{rep}(a)$ together with all $\mu$-co-null subsets of $\R$ is proper and
+extends to an ultrafilter $u$ on $\R$ respecting $\mu$-a.e.\ equality, yielding
+$\varphi \in [a]$; hence $[a] \ne \emptyset$ iff $a \ne 0$.
+
+\emph{Extremal disconnectedness ($\mathrm{ED}$).} The measure algebra
+$\mathcal{M}$ is a \emph{complete} Boolean algebra: for any subset
+$A \subseteq \mathcal{M}$, put
+$M = \sup\{\mu(\bigcup_{a \in T} \mathrm{rep}(a)) : T \subseteq A \text{ countable}\}$.
+Picking countable $T_n \subseteq A$ with measure exceeding $M - 1/(n+1)$ yields
+a countable union $E = \bigcup_{a \in \bigcup_n T_n} \mathrm{rep}(a)$ whose
+class $s = [E]$ attains measure $M$ and is therefore the least upper bound of
+$A$ in $\mathcal{M}$. For any open set $U \subseteq S(\mathcal{M})$, letting
+$s = \sup\{a \in \mathcal{M} : [a] \subseteq U\}$ gives $\cl{U} = [s]$, which
+is clopen. Thus $S(\mathcal{M})$ is extremally disconnected, hence an
+$F$-space, infinite (via the disjoint intervals $[1/(n+2), 1/(n+1)]$), contains
+$\beta\N$ (\cref{thm:f-space-beta-nat}), has cardinality $\ge 2^{\cont} > \cont$,
+and has no nontrivial convergent sequences.
+
+\emph{Countable chain condition ($\mathrm{ccc}$).} Every nonempty open set
+contains a nonempty basic clopen set $[a]$ with $\mu(a) > 0$. For each
+$n \in \N$, at most $n + 1$ pairwise disjoint elements of $\mathcal{M}$ can
+have measure $\ge 1/(n+1)$ (since $\mu(\I) = 1$), so any family of pairwise
+disjoint nonempty open sets is a countable union of finite families, hence
+countable.
+
+\emph{Weight at most $\cont$ ($w \le \cont$).} By outer regularity of Lebesgue
+measure, every measurable set $s \subseteq \I$ agrees $\mu$-a.e.\ with a
+countable intersection $\bigcap_{n \in \N} U_n$ of open subsets of $\R$. Each
+open set $U_n$ is determined by the members of a fixed countable basis
+$\mathcal{B}$ of $\R$ contained in $U_n$, giving an injection
+$\mathcal{M} \hookrightarrow \pow{\mathcal{B}}^{\N}$ and hence
+$|\mathcal{M}| \le (2^{\aleph_0})^{\aleph_0} = \cont$. Since
+$\{[a] : a \in \mathcal{M}\}$ is a basis of $S(\mathcal{M})$, we obtain
+$w(S(\mathcal{M})) \le \cont$.
+
+\emph{Non-separability ($\neg\mathrm{Sep}$).} Let $(\varphi_n)_{n \in \N}$ be
+any countable sequence in $S(\mathcal{M})$. Repeated dyadic bisection of $\I$
+selects for each $n$ a closed interval $I_n \subseteq \I$ of length
+$2^{-(n+2)}$ such that $\varphi_n \in [I_n]$. The measurable union
+$E = \bigcup_{n \in \N} I_n$ has measure
+$\mu(E) \le \sum_{n=0}^{\infty} 2^{-(n+2)} = \tfrac{1}{2}$, so
+$\mu(E^c) \ge \tfrac{1}{2} > 0$. Thus $[E^c]$ is a nonempty open subset of
+$S(\mathcal{M})$ disjoint from every $[I_n]$ and therefore missing
+$\{\varphi_n : n \in \N\}$. Because every scattered $\mathrm{ccc}$ space is
+separable (\cref{prop:scattered-ccc-sep}), $S(\mathcal{M})$ is also not
+scattered.
+\end{proof}
+
+\begin{construction}[Stone Space of the Measure Algebra on $\{0, 1\}^{2^{\cont}}$]
+\label{con:measure-algebra-two-to-c}
+Let $I = \pow{\R}$ (cardinality $2^{\cont}$) and $\Omega = \{0, 1\}^I$,
+equipped with the fair-coin product probability measure
+$\mu = \bigotimes_{i \in I} \bigl(\tfrac{1}{2}\delta_0 + \tfrac{1}{2}\delta_1\bigr)$.
+Let $\mathcal{M}_{2^{\cont}}$ be the measure algebra of measurable subsets of
+$\Omega$ modulo $\mu$-almost-everywhere equality. The \emph{Stone space of the
+measure algebra on $\{0, 1\}^{2^{\cont}}$}, denoted $S(\mathcal{M}_{2^{\cont}})$,
+is the closed subspace of $\{0, 1\}^{\mathcal{M}_{2^{\cont}}}$ consisting of
+all Boolean homomorphisms $\varphi : \mathcal{M}_{2^{\cont}} \to \{0, 1\}$,
+with basic clopen sets $[a] = \{\varphi : \varphi(a) = 1\}$
+($a \in \mathcal{M}_{2^{\cont}}$).
+\end{construction}
+
+\begin{proposition}[Properties of $S(\mathcal{M}_{2^{\cont}})$ in $\ZFC$]
+\label{prop:measure-algebra-two-to-c}
+In $\ZFC$, the Stone space $S(\mathcal{M}_{2^{\cont}})$ is compact, Hausdorff,
+zero-dimensional ($\mathrm{ZD}$), extremally disconnected ($\mathrm{ED}$), an
+$F$-space ($F$), satisfies $\mathrm{ccc}$, and contains a copy of $\beta\N$,
+yet it has \emph{weight strictly greater than $\cont$} ($\neg(w \le \cont)$),
+cardinality strictly greater than $\cont$, is \emph{not separable}
+($\neg\mathrm{Sep}$), and has no nontrivial convergent sequences
+($\neg\mathrm{Conv}$), failing $\mathrm{SeqC}$, $t\le\omega$, $\mathrm{Rad}$,
+$\Tfive$, $\mathrm{Sc}$, $\mathrm{LO}$, $\mathrm{Dy}$, $\mathrm{Cor}$, and
+$\mathrm{C}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Compactness, $\Ttwo$, zero-dimensionality, extremal disconnectedness
+(completeness of $\mathcal{M}_{2^{\cont}}$ via countable suprema of measurable
+representatives), $F$-spaceness, $\beta\N$, $\neg\mathrm{Conv}$, $|X| > \cont$,
+and $\mathrm{ccc}$ (at most $n + 1$ pairwise disjoint elements can have
+probability $\ge 1/(n+1)$) follow by the exact same measure-theoretic mechanism
+as in \cref{prop:measure-algebra}.
+
+To prove $w(S(\mathcal{M}_{2^{\cont}})) > \cont$, associate to each index
+$i \in I = \pow{\R}$ the measurable coordinate cylinder
+$C_i = \{\omega \in \Omega : \omega(i) = 1\}$ and its basic clopen set
+$[C_i] \subseteq S(\mathcal{M}_{2^{\cont}})$. For any $i \ne j$ in $I$,
+coordinate independence of the fair-coin product measure gives
+$\mu(C_i \setminus C_j) = \tfrac{1}{2} \cdot \tfrac{1}{2} = \tfrac{1}{4} > 0$,
+so $C_i \setminus C_j$ represents a nonzero element of $\mathcal{M}_{2^{\cont}}$
+and therefore $[C_i] \ne [C_j]$. Hence $S(\mathcal{M}_{2^{\cont}})$ has at
+least $|I| = 2^{\cont}$ distinct clopen sets. If $S(\mathcal{M}_{2^{\cont}})$
+admitted a topological basis $\mathcal{B}$ of cardinality at most $\cont$, then
+every clopen set (being compact and open) would be a finite union of members of
+$\mathcal{B}$, forcing
+$2^{\cont} \le |\mathrm{Finset}(\mathcal{B})| \le \max(\aleph_0, |\mathcal{B}|)
+\le \cont$, contradicting Cantor's theorem. Since every separable regular space
+has weight at most $\cont$, $S(\mathcal{M}_{2^{\cont}})$ is also not separable
+(and hence not scattered by \cref{prop:scattered-ccc-sep}).
+\end{proof}
+
+\begin{remark}[Completion of Both the $\mathrm{ED}$ Layer ($7/7$) and the $F$-Space Layer ($13/13$)]
+\label{rem:ed-f-complete}
+With $S(\mathcal{M}_{2^{\cont}})$ alongside $S(\mathcal{M})$ and our
+Stone--\v{C}ech compacta, both the extremally disconnected layer and the
+$F$-space layer are $100\%$ resolved:
+\begin{itemize}
+  \item \emph{Extremally disconnected layer ($\mathrm{ED}$, $7/7$):} six $\ZFC$
+    profiles ($\{0\}$, $D_2$, $\beta\N$, $\beta D(\cont)$, $S(\mathcal{M})$,
+    and $S(\mathcal{M}_{2^{\cont}})$) together with the single conditional
+    profile $\beta D(\omega_1)$ under $2^{\aleph_1} = \cont$
+    (\cref{sec:omega1-cubes}, strictly independent of $\ZFC$ by
+    \cref{thm:ch-ed-weight-ccc}) exhaust all $7$ candidates.
+  \item \emph{$F$-space layer ($F$, $13/13$):} by \cref{thm:f-ccc-ed}, every
+    compact Hausdorff $\mathrm{ccc}$ $F$-space is extremally disconnected,
+    eliminating all compact Hausdorff $F \land \mathrm{ccc} \land \neg\mathrm{ED}$
+    combinations in $\ZFC$ and leaving exactly $13$ $F$-space candidates---all
+    $13$ resolved ($12$ in $\ZFC$ plus $\beta D(\omega_1)$ under
+    $2^{\aleph_1} = \cont$).
+\end{itemize}
+Combining $S(\mathcal{M})$ and $S(\mathcal{M}_{2^{\cont}})$ with $\ZFC$
+partners also yields further $\mathrm{ccc}$ non-separable profiles in
+\cref{app:zfc} without any Souslin-tree assumption---including
+$S(\mathcal{M}) \oplus \{0, 1\}^{\cont}$,
+$S(\mathcal{M}) \oplus (\beta\N / \{p, q\})$, $\UCone{S(\mathcal{M})}$,
+$\UCone{S(\mathcal{M}_{2^{\cont}})}$ (non-dyadic by
+\cref{thm:cone-transfers}(2)), and
+$(\beta\N / \{p, q\}) \oplus S(\mathcal{M}_{2^{\cont}})$.
+\end{remark}
+
+\begin{construction}[Connected Stone--\v{C}ech Remainders and Quotient]
+\label{con:beta-conn}
+\begin{enumerate}
+  \item $R = \beta[0, \infty) \setminus [0, \infty)$: because $[0, \infty)$ is
+    locally compact, $\sigma$-compact, and connected at infinity, its
+    Stone--\v{C}ech remainder $R$ is a \emph{connected} compact Hausdorff
+    $F$-space of weight $\cont$~\cite{gillman-jerison,
+    handbook-set-theoretic-topology}. It fails $\mathrm{ccc}$, $\mathrm{ZD}$,
+    and $\mathrm{ED}$, contains $\beta\N$ (via the closed $C^*$-embedded
+    discrete copy $\N \subseteq [0, \infty)$), and has no nontrivial convergent
+    sequences.
+  \item $R_{\mathrm{hi}} = \beta\bigl([0, \infty) \times \I^{\pow{\R}}\bigr)
+    \setminus \bigl([0, \infty) \times \I^{\pow{\R}}\bigr)$: replacing
+    $[0, \infty)$ by its product with the supercontinuum Tychonoff cube
+    produces a connected compact Hausdorff $F$-space of \emph{weight exceeding
+    $\cont$} (still $\neg\mathrm{ccc}$, $\beta\N$, $\neg\mathrm{Conv}$).
+  \item $R / \{p, q\}$: pick two distinct points $p, q \in R$ lying in the
+    remainders of disjoint $C^*$-embedded copies of $\N$ inside $[0, \infty)$,
+    and identify $\{p, q\}$ to a single point. Just as for $\beta\N / \{p, q\}$,
+    the quotient $R / \{p, q\}$ is a \emph{connected} compact Hausdorff space
+    of weight $\cont$ with $\beta\N$ and \emph{no nontrivial convergent
+    sequences} ($\neg\mathrm{Conv}$), yet it is \emph{not an $F$-space}
+    ($\neg F$). As noted in \cref{subsec:op-power}, its countable power
+    $(R / \{p, q\})^\omega$ injects a nontrivial convergent sequence while
+    preserving connectedness, $w \le \cont$, $\neg\mathrm{ccc}$, $\beta\N$, and
+    $\neg F$.
+\end{enumerate}
+\end{construction}
+
+% ============================================================================
+\section{Corson Non-Eberlein Compacta}
+\label{sec:atlas-corson}
+% ============================================================================
+
+Among functional-analytic compacta, every metrizable compactum is Eberlein
+compact and every Eberlein compactum is Corson compact
+(\cref{ch:mot-banach-compacta,ch:structural-classes}). After
+Rosenthal~\cite{rosenthal-1974} proved that closed subspaces of WCG Banach
+spaces need not be WCG, Alster and Pol and later Stevo
+Todor\v{c}evi\'c~\cite{todorcevic-1989-partition,encyclopedia-general-topology}
+showed that the gap between Eberlein and Corson compacta is unconditional in
+$\ZFC$---using the combinatorics of non-special trees to obstruct Rosenthal's
+$\sigma$-point-finite separation criterion. Two $\ZFC$ tree compacta of
+Todor\v{c}evi\'c separate the non-first-countable and first-countable regimes.
+
+\begin{construction}[Todor\v{c}evi\'c's Corson Non-Eberlein Compactum]
+\label{con:todorcevic-corson}
+Let $T$ be the tree of all subsets $s \subseteq \R \times \R$ such that the
+first projection $\pi_1 : \R \times \R \to \R$ is injective on $s$ and
+$\pi_1(s)$ is a well-ordered, bounded-above subset of $\R$, partially ordered
+by end-extension on the first coordinate: $s \le t$ if and only if
+$s \subseteq t$ and $\pi_1(p) < \pi_1(q)$ whenever $p \in s$ and
+$q \in t \setminus s$. Define $X_{\mathrm{Cor}} \subseteq \{0, 1\}^T$ to be the
+closed subspace consisting of all characteristic functions $\mathbf{1}_C$ of
+downward-closed chains $C \subseteq T$ (subsets in which every two elements are
+comparable and $s \le t \in C$ implies $s \in C$).
+\end{construction}
+
+\begin{theorem}[Properties of Todor\v{c}evi\'c's Compactum $X_{\mathrm{Cor}}$]
+\label{thm:todorcevic-corson}
+In $\ZFC$, the space $X_{\mathrm{Cor}}$ is compact, Hausdorff, zero-dimensional,
+Corson compact, Fr\'echet--Urysohn, radial, sequentially compact, hereditarily
+paracompact ($\mathrm{hPar}$), and completely normal ($\Tfive$), with
+$|X_{\mathrm{Cor}}| = w(X_{\mathrm{Cor}}) = \cont$. However, $X_{\mathrm{Cor}}$
+is \emph{not Eberlein compact} ($\neg\mathrm{Eb}$), and it fails $\mathrm{ccc}$,
+first countability ($\neg\mathrm{C}_1$), scatteredness ($\neg\mathrm{Sc}$),
+perfect normality ($\neg\Tsix$), linear orderability ($\neg\mathrm{LO}$),
+dyadic compactness ($\neg\mathrm{Dy}$), and connectedness ($\neg\mathrm{C}$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Because $X_{\mathrm{Cor}}$ is defined by pointwise closed conditions inside the
+zero-dimensional compact Hausdorff cube $\{0, 1\}^T$, it is compact, Hausdorff,
+and zero-dimensional.
+
+\emph{Corson compactness.} Every chain $C \subseteq T$ is well-ordered under
+strict end-extension; mapping each nonempty $s \in C$ to the strict supremum of
+$\pi_1(s)$ embeds $C \setminus \{\emptyset\}$ order-preservingly into $\R$.
+Because every well-ordered subset of $\R$ is countable, every downward-closed
+chain $C \subseteq T$ is countable. Thus every point of $X_{\mathrm{Cor}}$ has
+countable support in $\{0, 1\}^T$, directly embedding $X_{\mathrm{Cor}}$ into
+the $\Sigma$-product $\Sigma(\R^T)$. Since every Corson compactum is
+Fr\'echet--Urysohn (hence radial and sequentially compact), those convergence
+properties follow automatically.
+
+\emph{Failure of Eberlein compactness.} By Rosenthal's characterisation of
+Eberlein compacta~\cite{rosenthal-1974,encyclopedia-general-topology}, an
+Eberlein compactum admits a $\sigma$-point-finite $\Tzero$-separating family of
+open sets. For a tree space of downward-closed chains, such a family induces a
+decomposition of the tree $T$ into countably many antichains---making $T$ a
+\emph{special} tree. However, Todor\v{c}evi\'c's $\ZFC$ tree
+theorem~\cite{todorcevic-1989-partition} shows that this $\R$-chain tree $T$ is
+\emph{non-special}: any colouring $c : T \to \N$ admits two comparable nodes
+$s < t$ of the same colour (by a pressing-down / elementary-submodel argument
+over the real coordinate). Hence $X_{\mathrm{Cor}}$ is not Eberlein compact.
+
+\emph{Hereditary paracompactness and failure of $\mathrm{C}_1$, $\mathrm{Sc}$,
+and $\mathrm{ccc}$.} Every open subspace of $X_{\mathrm{Cor}}$ admits a locally
+finite open refinement of any open cover by decomposing the cover across the
+empty chain, canonical wedges at principal nodes, disjointified countable
+components at limit nodes, and minimal full cones; hence $X_{\mathrm{Cor}}$ is
+$\mathrm{hPar}$ and therefore $\Tfive$. The principal chains
+$p_t = \mathbf{1}_{\{s : s \le t\}}$ form a nonempty subspace with no isolated
+points (every basic cylinder around $p_t$ fixes finitely many nodes outside
+$\{s \le t\}$, which can be avoided by appending a new point $(x, y)$ with $x$
+above $\pi_1(t)$ and $y$ avoiding finitely many second coordinates), so
+$X_{\mathrm{Cor}}$ is not scattered. Similarly, the principal chain
+$p_\emptyset$ of the empty node is not first countable: any countable family of
+basic cylinders around $p_\emptyset$ fixes only countably many nodes in $T$,
+missing some singleton node $s_r = \{(0, r)\}$ ($r \in \R$), so the open set
+$\{f : f(s_r) = 0\}$ contains no member of the family. Finally, the continuum
+of singleton nodes $s_r = \{(0, r)\}$ defines $\cont$ pairwise disjoint
+nonempty clopen sets $\{f \in X_{\mathrm{Cor}} : f(s_r) = 1\}$, violating
+$\mathrm{ccc}$.
+\end{proof}
+
+Applying our operator calculus (\cref{ch:operators}) to $X_{\mathrm{Cor}}$
+immediately populates the non-first-countable Corson non-Eberlein sector of
+\cref{app:zfc}: $\UCone{X_{\mathrm{Cor}}}$ yields a connected Corson
+non-Eberlein compactum of weight $\cont$, while
+$\mathrm{Fort}(2^{\cont}) \oplus X_{\mathrm{Cor}}$ and
+$\UCone{\mathrm{Fort}(2^{\cont}) \oplus X_{\mathrm{Cor}}}$ produce disconnected
+and connected Corson non-Eberlein compacta of weight $> \cont$.
+
+Notice that $X_{\mathrm{Cor}}$ fails first countability at its empty chain
+because every node of the $\R$-chain tree admits $\cont$ immediate extensions.
+A refined stationary-set tree construction of
+Todor\v{c}evi\'c~\cite{todorcevic-1989-partition,encyclopedia-general-topology}
+eliminates this obstruction and yields a \emph{first-countable} Corson
+non-Eberlein compactum unconditionally in $\ZFC$.
+
+\begin{construction}[Todor\v{c}evi\'c's First-Countable Corson Non-Eberlein Compactum $Y(A)$]
+\label{con:todorcevic-c1-corson}
+\begin{enumerate}
+  \item \emph{(Ulam partition and dense binary coding.)} Using an Ulam matrix
+    on $\omega_1$, extract pairwise disjoint stationary subsets $B$ and $A_k$
+    ($k \in \N$) of $\omega_1$, and set $A = \bigcup_{k \in \N} A_k$ (so both
+    $A$ and $\omega_1 \setminus A$ are stationary). Fixing a surjection
+    $k \mapsto w_k$ from $\N$ onto the finite binary words $2^{<\omega}$,
+    construct by transfinite recursion an injective map
+    $\mathrm{code} : \omega_1 \to \{0, 1\}^{\N}$ such that $\mathrm{code}(\alpha)$
+    extends $w_k$ whenever $\alpha \in A_k$. Thus $\mathrm{code} \upharpoonright
+    A$ realises every finite binary prefix cofinally in $\omega_1$.
+  \item \emph{(The tree $T$.)} Let $T$ consist of all pairs $(s, w)$ where
+    $s \subseteq A$ is closed in $\omega_1$ (hence bounded above and countable,
+    because $\omega_1 \setminus A$ is stationary) and $w \in 2^{<\omega}$.
+    Partially order $T$ by declaring $(s_1, w_1) \le (s_2, w_2)$ if either:
+    \begin{itemize}
+      \item $s_1 = s_2$ and $w_1$ is a prefix of $w_2$; or
+      \item $s_1$ is a proper initial segment of $s_2$ ($s_1 \subsetneq s_2$
+        with $\alpha < \beta$ for all $\alpha \in s_1$ and
+        $\beta \in s_2 \setminus s_1$) and $w_1$ is a prefix of
+        $\mathrm{code}(\min(s_2 \setminus s_1))$.
+    \end{itemize}
+    Every node $t = (s, w)$ has exactly two immediate children
+    $t_{\mathrm{L}} = (s, w^\frown 0)$ and $t_{\mathrm{R}} = (s, w^\frown 1)$,
+    the predecessors of any node are well-ordered, and every chain in $T$ is
+    countable.
+  \item \emph{(The path space $Y(A)$.)} Define $Y(A) \subseteq \{0, 1\}^T$ as
+    the closed subspace of characteristic functions $\mathbf{1}_C$ of nonempty
+    downward-closed chains $C \subseteq T$ with no top element: containing the
+    root $(\emptyset, \langle\rangle)$ and satisfying that whenever $t \in C$,
+    either $t_{\mathrm{L}} \in C$ or $t_{\mathrm{R}} \in C$.
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Properties of $Y(A)$ in $\ZFC$]
+\label{thm:todorcevic-c1-corson}
+In $\ZFC$, the space $Y(A)$ is compact, Hausdorff, zero-dimensional
+($\mathrm{ZD}$), \emph{first countable} ($\mathrm{C}_1$, hence $\mathrm{FU}$,
+$\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$, and
+$\mathrm{Conv}$), Corson compact ($\mathrm{Cor}$), hereditarily paracompact
+($\mathrm{hPar}$), and completely normal ($\Tfive$), with
+$|Y(A)| = w(Y(A)) = \cont$. However, $Y(A)$ is \emph{not Eberlein compact}
+($\neg\mathrm{Eb}$) and fails $\mathrm{ccc}$ (hence fails $\mathrm{Sep}$,
+$\Tsix$, $\mathrm{hSep}$, $\mathrm{Met}$, $\mathrm{Sc}$, $\mathrm{LO}$,
+$\mathrm{Dy}$, and $\mathrm{C}$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Closedness of the path equations inside $\{0, 1\}^T$ gives compactness, $\Ttwo$,
+and $\mathrm{ZD}$. Every chain $C \subseteq T$ is countable: its ordinal union
+$S = \bigcup_{(s, w) \in C} s \subseteq A$ must be bounded above in $\omega_1$
+(hence countable), for if $S$ were unbounded then its closure $\cl{S}$ in
+$\omega_1$ would be a closed unbounded set meeting the stationary set
+$\omega_1 \setminus A$ at some $\lambda$, whereas picking $(s, w) \in C$ with
+an element above $\lambda$ forces
+$S \cap [0, \lambda] = s \cap [0, \lambda]$ and hence
+$\lambda \in \cl{s} = s \subseteq A$, a contradiction; and each node of $C$ is
+determined by its least added ordinal above it (or its final $s$-component) and
+the length of $w$. This embeds $Y(A) \hookrightarrow \Sigma(\R^T)$, proving
+$\mathrm{Cor}$ as well as $|Y(A)| \le \cont$ and $w(Y(A)) \le \cont$.
+
+\emph{First countability ($\mathrm{C}_1$).} Let $x \in Y(A)$ represent a path
+$C_x = \{t \in T : x(t) = 1\}$. If $C_x$ has no upper bound in $T$, then the
+countable family of clopen cones $\{y : y(t) = 1\}$ ($t \in C_x$) forms a
+neighbourhood base at $x$. If $C_x$ has an upper bound $u_0 \in T$, then
+because $\mathrm{code}$ is \emph{injective}, $C_x$ possesses a \emph{unique
+least upper bound} $w \in T$ (either $(S \cup \{\beta\}, \langle\rangle)$ where
+$S = \bigcup_{t \in C_x} t_1$ is attained and $\mathrm{code}(\beta)$ equals the
+infinite binary branch of $x$ on $S$, or $(\cl{S}, \langle\rangle)$ when $S$ is
+strictly increasing with $\sup S \in A$). In that case, the countable family of
+clopen slices $\{y : y(t) = 1 \land y(w) = 0\}$ ($t \in C_x$) forms a
+neighbourhood base at $x$.
+
+\emph{Failure of Eberlein compactness ($\neg\mathrm{Eb}$).} Any embedding
+$Y(A) \hookrightarrow c_0(\Gamma)$ induces a $\sigma$-point-finite
+$\Tzero$-separating family $\bigcup_{n \in \N} \mathcal{U}_n$ of clopen sets.
+Using compactness of cones, for each $n$ the set $D_n$ of closed subsets
+$s \subseteq A$ whose cone is settled by $\mathcal{U}_n$ is dense in the
+end-extension poset of closed subsets of $A$. By stationarity of $A$ and
+density of $\mathrm{code} \upharpoonright A$, an $\omega$-chain of extensions
+converges to a single closed limit set $s_\omega \in \bigcap_{n \in \N} D_n$
+whose cone contains two distinct paths separated by no member of
+$\bigcup_n \mathcal{U}_n$, a contradiction.
+
+\emph{Hereditary paracompactness and remaining failures.} Every open subspace
+of $Y(A)$ admits a two-block locally finite clopen refinement (disjointified
+slice components plus minimal cones), proving $\mathrm{hPar}$ and hence
+$\Tfive$. The cones at singleton nodes $(\{\beta\}, \langle\rangle)$
+($\beta \in A$) form an uncountable family of pairwise disjoint nonempty clopen
+sets, refuting $\mathrm{ccc}$ (hence $\neg\mathrm{Sep}$, $\neg\Tsix$,
+$\neg\mathrm{hSep}$, $\neg\mathrm{Met}$, $\neg\mathrm{Dy}$). Finally,
+$\neg\mathrm{Eb}$ rules out $\mathrm{Sc}$ (\cref{thm:alster-corson-scattered}),
+$\neg\mathrm{Met}$ rules out $\mathrm{LO}$ (\cref{thm:corson-lo-metrizable}),
+and the clopen cone at the left child of the root refutes $\mathrm{C}$.
+\end{proof}
+
+Operator amplification of $Y(A)$ immediately opens the first-countable Corson
+non-Eberlein sector of \cref{app:zfc}: alongside $Y(A)$ itself, its
+uniform-height cone $\UCone{Y(A)}$ realises connected
+$\mathrm{C}_1 \land \mathrm{Cor} \land \neg\mathrm{Eb} \land \neg\Tfive$, its
+sum $S^1 \oplus Y(A)$ realises disconnected non-$\mathrm{ZD}$
+$\mathrm{C}_1 \land \mathrm{Cor} \land \mathrm{hPar}$, and its products
+$\mathrm{AD}(\Cset) \times Y(A)$ and $S^1 \times Y(A)$ break complete normality
+via Kat\v{e}tov's obstruction (\cref{thm:katetov-obstruction}) while preserving
+$\mathrm{C}_1 \land \mathrm{Cor} \land \neg\mathrm{Eb}$ (in both
+$\mathrm{ZD}$ and $\neg\mathrm{ZD}$ regimes).

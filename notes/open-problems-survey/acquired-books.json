@@ -1,0 +1,209 @@
+{
+  "generated": "2026-12-07",
+  "description": "Bibliographic metadata for newly acquired topology and set-theory reference books in the untracked reference library (not yet content-indexed by tools/reference_index.py). Local file-to-id mappings are stored exclusively outside git.",
+  "total_books": 13,
+  "total_pages": 7808,
+  "books": [
+    {
+      "source_id": "tkachuk-2011-cp-theory-vol1",
+      "title": "A Cp-Theory Problem Book: Topological and Function Spaces",
+      "authors": [
+        "Vladimir V. Tkachuk"
+      ],
+      "year": 2011,
+      "kind": "book",
+      "publisher": "Springer",
+      "series": "Problem Books in Mathematics",
+      "isbn": "978-1-4419-7441-9",
+      "note": "Volume 1 of A Cp-Theory Problem Book; includes dedicated open-problem lists on Cp(X)",
+      "format": "pdf",
+      "pages": 502
+    },
+    {
+      "source_id": "tkachuk-2014-cp-theory-vol2",
+      "title": "A Cp-Theory Problem Book: Special Features of Function Spaces",
+      "authors": [
+        "Vladimir V. Tkachuk"
+      ],
+      "year": 2014,
+      "kind": "book",
+      "publisher": "Springer",
+      "series": "Problem Books in Mathematics",
+      "isbn": "978-3-319-04746-1",
+      "note": "Volume 2 of A Cp-Theory Problem Book; includes open problems on special features of Cp(X)",
+      "format": "pdf",
+      "pages": 595
+    },
+    {
+      "source_id": "tkachuk-2016-cp-theory-vol4",
+      "title": "A Cp-Theory Problem Book: Functional Equivalencies",
+      "authors": [
+        "Vladimir V. Tkachuk"
+      ],
+      "year": 2016,
+      "kind": "book",
+      "publisher": "Springer",
+      "series": "Problem Books in Mathematics",
+      "isbn": "978-3-319-24383-2",
+      "note": "Volume 4 of A Cp-Theory Problem Book; includes open problems on t-, l-, and u-equivalence",
+      "format": "pdf",
+      "pages": 740
+    },
+    {
+      "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
+      "title": "Continua: With the Houston Problem Book",
+      "authors": [
+        "Howard Cook",
+        "William T. Ingram",
+        "Krystyna Kuperberg",
+        "Andrew Lelek",
+        "Piotr Minc"
+      ],
+      "year": 1995,
+      "kind": "problem-collection",
+      "publisher": "Marcel Dekker",
+      "series": "Lecture Notes in Pure and Applied Mathematics, Vol. 170",
+      "isbn": "978-0-8247-9650-1",
+      "note": "Proceedings volume containing the 200-problem Houston Problem Book in continuum theory",
+      "format": "djvu",
+      "pages": 412
+    },
+    {
+      "source_id": "porter-woods-1988-extensions-absolutes",
+      "title": "Extensions and Absolutes of Hausdorff Spaces",
+      "authors": [
+        "Jack R. Porter",
+        "R. Grant Woods"
+      ],
+      "year": 1988,
+      "kind": "book",
+      "publisher": "Springer",
+      "isbn": "978-0-387-96212-2",
+      "note": "Comprehensive treatise on H-closed spaces, Stone-Cech/Katetov extensions, and Gleason absolutes",
+      "format": "djvu",
+      "pages": 868
+    },
+    {
+      "source_id": "monk-1989-handbook-boolean-algebras-vol1",
+      "title": "Handbook of Boolean Algebras, Vol. 1: General Theory",
+      "authors": [
+        "J. Donald Monk",
+        "Robert Bonnet"
+      ],
+      "year": 1989,
+      "kind": "handbook",
+      "publisher": "Elsevier / North-Holland",
+      "isbn": "978-0-444-70261-6",
+      "note": "Foundational reference on Boolean algebras, Stone duality, and cardinal invariants",
+      "format": "djvu",
+      "pages": 673
+    },
+    {
+      "source_id": "husek-van-mill-1992-recent-progress-i",
+      "title": "Recent Progress in General Topology",
+      "authors": [
+        "Miroslav Hušek",
+        "Jan van Mill"
+      ],
+      "year": 1992,
+      "kind": "handbook",
+      "publisher": "North-Holland",
+      "isbn": "978-0-08-093443-3",
+      "note": "Survey volume updating progress and open problems across general and set-theoretic topology",
+      "format": "pdf",
+      "pages": 775
+    },
+    {
+      "source_id": "husek-van-mill-2002-recent-progress-ii",
+      "title": "Recent Progress in General Topology II",
+      "authors": [
+        "Miroslav Hušek",
+        "Jan van Mill"
+      ],
+      "year": 2002,
+      "kind": "handbook",
+      "publisher": "North-Holland / Elsevier",
+      "isbn": "978-0-08-092995-8",
+      "note": "Second survey volume tracking progress and open problems in general topology (1992-2002)",
+      "format": "pdf",
+      "pages": 651
+    },
+    {
+      "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
+      "title": "Recent Progress in General Topology III",
+      "authors": [
+        "Klaas Pieter Hart",
+        "Jan van Mill",
+        "Petr Simon"
+      ],
+      "year": 2014,
+      "kind": "handbook",
+      "publisher": "Atlantis Press / Springer",
+      "isbn": "978-94-6239-023-2",
+      "note": "Third survey volume covering post-OPIT-II progress and updated open problem lists (2002-2013)",
+      "format": "pdf",
+      "pages": 898
+    },
+    {
+      "source_id": "kunen-2011-set-theory",
+      "title": "Set Theory",
+      "authors": [
+        "Kenneth Kunen"
+      ],
+      "year": 2011,
+      "kind": "book",
+      "publisher": "College Publications",
+      "series": "Studies in Logic: Mathematical Logic and Foundations, Vol. 34",
+      "isbn": "978-1-031-97947-3",
+      "note": "Revised modern edition of Kunen's Set Theory (forcing, Martin's Axiom, combinatorial set theory)",
+      "format": "djvu",
+      "pages": 412
+    },
+    {
+      "source_id": "todorcevic-1997-topics-in-topology",
+      "title": "Topics in Topology",
+      "authors": [
+        "Stevo Todorčević"
+      ],
+      "year": 1997,
+      "kind": "monograph",
+      "publisher": "Springer",
+      "series": "Lecture Notes in Mathematics, Vol. 1652",
+      "isbn": "978-3-540-62611-4",
+      "note": "Monograph on compact spaces of Baire class 1 functions, Rosenthal compacta, and Ramsey methods",
+      "format": "pdf",
+      "pages": 160
+    },
+    {
+      "source_id": "arhangelskii-tkachenko-2008-topological-groups",
+      "title": "Topological Groups and Related Structures",
+      "authors": [
+        "Alexander V. Arhangel'skii",
+        "Mikhail Tkachenko"
+      ],
+      "year": 2008,
+      "kind": "book",
+      "publisher": "Atlantis Press / World Scientific",
+      "series": "Atlantis Studies in Mathematics, Vol. 1",
+      "isbn": "978-90-78677-06-2",
+      "note": "Major treatise on topological groups with 100+ numbered open problems",
+      "format": "djvu",
+      "pages": 795
+    },
+    {
+      "source_id": "todorcevic-2007-walks-on-ordinals",
+      "title": "Walks on Ordinals and Their Characteristics",
+      "authors": [
+        "Stevo Todorčević"
+      ],
+      "year": 2007,
+      "kind": "monograph",
+      "publisher": "Birkhäuser",
+      "series": "Progress in Mathematics, Vol. 263",
+      "isbn": "978-3-7643-8528-6",
+      "note": "Definitive monograph on minimal walks, rho-functions, S/L spaces, and Aronszajn trees",
+      "format": "pdf",
+      "pages": 327
+    }
+  ]
+}

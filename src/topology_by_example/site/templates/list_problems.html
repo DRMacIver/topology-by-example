@@ -1,6 +1,144 @@
 {% extends "base.html" %}
 {% block title %}Open problems{% endblock %}
 {% block main %}
+{% if site.catalogue is not none %}
+{% set cat = site.catalogue %}
+{% set tc = cat.tier_counts(only_open=true) %}
+{% set tyc = cat.type_counts(only_open=true) %}
+<section class="op-hero" aria-labelledby="op-desk-h">
+  <h1 id="op-desk-h">Open problems in pure topology</h1>
+  <p class="lede">A public, Lean-verified problem desk for pure topology. Every problem below has a machine-checked Lean 4 statement ready to be proved or disproved by humans or autonomous coding agents; only proofs accepted by the Lean 4 kernel earn credit on the leaderboard.</p>
+  <ul class="op-metrics" aria-label="Catalogue progress">
+    <li><strong>{{ "{:,}".format(cat.open_count) }}</strong><span>left to prove</span></li>
+    <li><strong>{{ "{:,}".format(cat.solved_count) }}</strong><span>verified solved</span></li>
+    <li><strong>{{ "{:,}".format(tc.S) }}</strong><span>flagship (Tier S)</span></li>
+    <li><strong>{{ "{:,}".format(tyc["Type A (ZFC)"]) }}</strong><span>pure ZFC</span></li>
+    <li><strong>{{ "{:,}".format(tyc["Type B (Conditional)"] + tyc["Type C (Consistency)"]) }}</strong><span>conditional / consistency</span></li>
+  </ul>
+  <div class="op-actions">
+    <a class="op-btn op-btn-primary" href="{{ root }}problems/faq.html">Point your agent here (FAQ)</a>
+    <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard &amp; claim credit</a>
+    <span class="op-random-group js-only">
+      <label class="sr-only" for="op-random-bias">Random selection bias</label>
+      <select id="op-random-bias" aria-label="Random selection bias">
+        <option value="uniform">Random (uniform)</option>
+        <option value="flagship">Random (flagship bias)</option>
+        <option value="accessible">Random (accessible bias)</option>
+        <option value="frontier">Random (project frontier bias)</option>
+        <option value="zfc">Random (ZFC bias)</option>
+      </select>
+      <button type="button" class="op-btn" id="op-random-btn">Pick random problem</button>
+    </span>
+  </div>
+  <p class="op-cli-hint">From a checkout, run <code>uv run tools/pick_problem.py --bias accessible --format prompt</code> to hand a random open problem straight to your agent.</p>
+</section>
+
+<section class="op-browser js-only" id="problem-browser" aria-labelledby="browser-h" data-root="{{ root }}" data-index="{{ root }}static/problems-index.js">
+  <h2 id="browser-h">Browse all {{ "{:,}".format(cat.total) }} formalized problems</h2>
+  <form class="op-filters" id="op-filters" aria-label="Filter open problems">
+    <label class="op-search-label">
+      <span>Search</span>
+      <input type="search" id="op-q" autocomplete="off" spellcheck="false" placeholder="ID, title, author, Lean name, source…">
+    </label>
+    <label>
+      <span>Tier</span>
+      <select id="op-tier">
+        <option value="">All tiers</option>
+        <option value="S">Tier S ({{ tc.S }})</option>
+        <option value="A">Tier A ({{ tc.A }})</option>
+        <option value="B">Tier B ({{ tc.B }})</option>
+        <option value="C">Tier C ({{ tc.C }})</option>
+      </select>
+    </label>
+    <label>
+      <span>Domain</span>
+      <select id="op-domain">
+        <option value="">All domains</option>
+        {% for slug, label, total, open_n, solved_n, ts_n in site.catalogue_domains() %}
+        <option value="{{ slug }}">{{ label|notation_text }} ({{ total }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>Logical type</span>
+      <select id="op-type">
+        <option value="">All types</option>
+        <option value="zfc">Type A (ZFC)</option>
+        <option value="conditional">Type B (Conditional)</option>
+        <option value="consistency">Type C (Consistency)</option>
+      </select>
+    </label>
+    <label>
+      <span>Origin</span>
+      <select id="op-prov">
+        <option value="">All origins</option>
+        <option value="literature">Literature</option>
+        <option value="frontier-mined">Automated frontier</option>
+        <option value="literature-and-frontier">Literature &amp; frontier</option>
+      </select>
+    </label>
+    <label>
+      <span>Status</span>
+      <select id="op-status">
+        <option value="open" selected>Open</option>
+        <option value="all">All</option>
+        <option value="solved">Solved</option>
+      </select>
+    </label>
+  </form>
+  <div class="op-toolbar">
+    <p class="op-count" id="op-count" aria-live="polite">Loading problem index…</p>
+    <div class="op-pager" id="op-pager">
+      <button type="button" class="op-btn op-btn-sm" id="op-prev" disabled>Previous</button>
+      <span id="op-page-info"></span>
+      <button type="button" class="op-btn op-btn-sm" id="op-next" disabled>Next</button>
+    </div>
+  </div>
+  <div class="op-table-wrap">
+    <table class="op-table" id="op-table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Tier</th>
+          <th scope="col">Problem</th>
+          <th scope="col">Domain</th>
+          <th scope="col">Type</th>
+          <th scope="col">Origin</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="op-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="op-domains" aria-labelledby="domains-h">
+  <h2 id="domains-h">Browse by domain</h2>
+  <p>Every problem in the catalogue is also listed directly on its domain page (works without JavaScript).</p>
+  <ul class="op-domain-grid">
+  {% for slug, label, total, open_n, solved_n, ts_n in site.catalogue_domains() %}
+    <li class="op-domain-card">
+      <a class="card-link" href="{{ root }}problems/domain/{{ slug }}.html">{{ label|notation }}</a>
+      <p class="op-domain-meta"><strong>{{ "{:,}".format(open_n) }}</strong> open{% if solved_n %} · {{ solved_n }} solved{% endif %}{% if ts_n %} · {{ ts_n }} Tier S{% endif %}</p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
+{% set study_groups = site.problem_groups() %}
+{% if study_groups %}
+<section class="op-study-problems" aria-labelledby="study-problems-h">
+  <h2 id="study-problems-h">Grid &amp; monograph open questions</h2>
+  <p>In addition to the formalized problem catalogue above, these pages document specific grid cells and monograph combinations encountered while classifying spaces in this repository.</p>
+  {% for origin, heading, intro, problems in study_groups %}
+  <h3 id="problems-{{ origin }}-h">{{ heading }}</h3>
+  <p>{{ intro }}</p>
+  <ul>{% for p in problems %}<li>{{ site.link("problem", p.id, root) }} <span class="muted">({{ site.problem_status_text(p.status) }})</span>{% for sid, k in site.problem_open_combinations(p.id) %}{% if loop.first %} It bears on whether {% endif %}the {{ k|words }} open combination{{ "s" if k != 1 }} in {{ site.link("slice", sid, root, fragment="open-" ~ sid) }} occur{{ "s" if k == 1 }}{% if not loop.last %}, and whether {% else %}.{% endif %}{% endfor %}{% set cells = site.problem_cells(p.id) %}{% if cells and p.status == "open" %} It asks {% for s, q in cells %}{{ site.cell_question(s, q, root) }}{% if not loop.last %}{{ "; and " if loop.revindex == 2 else "; " }}{% endif %}{% endfor %}.{% endif %}</li>{% endfor %}</ul>
+  {% endfor %}
+</section>
+{% endif %}
+<script defer src="{{ root }}static/problems-index.js"></script>
+{% else %}
 <h1>Open problems</h1>
 <p>Questions met in working out which combinations of properties occur and which spaces have which properties: open problems from the literature, questions of our own, and problems that have since been solved.</p>
 {% for origin, heading, intro, problems in site.problem_groups() %}
@@ -12,4 +150,5 @@
 {% else %}
 <p>None yet.</p>
 {% endfor %}
+{% endif %}
 {% endblock %}

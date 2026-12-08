@@ -435,3 +435,139 @@ class Renderer:
         html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
         out = cache[text] = Markup(restore_math(html, spans, where))
         return out
+
+
+# ----- informal notation (the open-problems catalogue)
+#
+# The catalogue's text (titles, statements, assumptions, notes) is plain text with informal TeX-like
+# notation and no math delimiters: ``∏_{i ∈ I} X_i``, ``2^{aleph_0}``, ``C_p(X)``, ``omega_1``,
+# ``e(X^2) <= aleph_0``, sometimes inside backticks (``\`2^{ℵ₀} = 2^{ℵ₁}\```). It is rendered
+# here, not by MathJax: subscripts and superscripts become ``<sub>``/``<sup>``, spelled-out Greek
+# letters and a few ASCII operators become their symbols, and backticks are dropped. Text that does
+# use ``$...$`` is typeset by MathJax like the content bodies. URLs, dotted (Lean) names and
+# snake_case identifiers are copied through unchanged.
+
+_NOTATION_WORDS: dict[str, str] = {
+    **{k: v for k, v in _GREEK.items() if k != "omicron"},
+    "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ",
+    "Upsilon": "Υ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω",
+    "aleph": "ℵ", "beth": "ℶ", "infinity": "∞", "infty": "∞",
+}
+_NOTATION_OPS = (("|->", "↦"), ("<=", "≤"), (">=", "≥"), ("->", "→"), ("=>", "⇒"), ("!=", "≠"))
+_NOTATION_SINGLE = set("*+•∞#∘′'")
+#: copied through untouched: URLs, dotted names (``TopologyByExample.Foo.bar_baz``), and
+#: snake_case identifiers of lower-case words none of which is a notation word
+_NOTATION_PROTECT = re.compile(
+    r"https?://\S+|[A-Za-z]\w*(?:\.[A-Za-z_]\w*)+\b|(?<![^\W_])[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)+(?![^\W_])")
+_NOTATION_WORD = re.compile(r"[A-Za-z]+")
+
+
+def _protected(token: str) -> bool:
+    if token.startswith(("http://", "https://")):
+        return True
+    if "." in token:
+        return "_" in token or token.count(".") >= 2
+    parts = token.split("_")
+    return all(len(p) >= 2 and p not in _NOTATION_WORDS for p in parts)
+
+
+def _notation_arg(s: str, i: int) -> tuple[str, int] | None:
+    """The argument of a ``_`` or ``^`` whose argument starts at ``s[i]``: a braced group (without
+    its braces), a parenthesised or ``|…|`` group (with them), a run of letters and digits (with an
+    optional sign), or one symbol such as ``*``. ``None`` if there is none."""
+    if i >= len(s):
+        return None
+    ch = s[i]
+    if ch in "{(":
+        close = "}" if ch == "{" else ")"
+        depth = 0
+        for j in range(i, len(s)):
+            depth += (s[j] == ch) - (s[j] == close)
+            if depth == 0:
+                return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
+        return None
+    if ch == "|":
+        j = s.find("|", i + 1)
+        return (s[i:j + 1], j + 1) if j > i + 1 and " " not in s[i:j] else None
+    m = re.match(r"[-+−]?[^\W_]+", s[i:])
+    if m:
+        return m.group(0), i + m.end()
+    if ch in _NOTATION_SINGLE:
+        return ch, i + 1
+    return None
+
+
+def _notation(s: str, html: bool) -> str:
+    out: list[str] = []
+    i, n = 0, len(s)
+    esc = (lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")) \
+        if html else (lambda t: t)
+    while i < n:
+        ch = s[i]
+        prev = s[i - 1] if i else " "
+        if ch == "`":
+            j = s.find("`", i + 1)
+            if j > i + 1:
+                out.append(_notation(s[i + 1:j], html))
+                i = j + 1
+                continue
+        if ch in "_^" and not prev.isspace():
+            arg = _notation_arg(s, i + 1)
+            if arg is not None:
+                inner = _notation(arg[0], html)
+                if html:
+                    tag = "sub" if ch == "_" else "sup"
+                    out.append(f"<{tag}>{inner}</{tag}>")
+                else:
+                    table = _SUB if ch == "_" else _SUP
+                    if inner and all(c in table for c in inner):
+                        out.append("".join(table[c] for c in inner))
+                    elif ch == "_" and (len(inner) == 1 or inner.isalnum()):
+                        out.append(inner)
+                    elif ch == "_":
+                        out.append(f"_({inner})")
+                    elif len(inner) == 1 or (inner[0] + inner[-1]) in ("()", "||"):
+                        out.append("^" + inner)
+                    else:
+                        out.append(f"^({inner})")
+                i = arg[1]
+                continue
+        if not (prev.isalnum() or prev in "_."):
+            m = _NOTATION_PROTECT.match(s, i)
+            if m and _protected(m.group(0)):
+                out.append(esc(m.group(0)))
+                i = m.end()
+                continue
+        op = next((o for o in _NOTATION_OPS if s.startswith(o[0], i)), None)
+        if op is not None:
+            out.append(op[1])
+            i += len(op[0])
+            continue
+        if ch.isalpha() and not prev.isalnum():
+            m = _NOTATION_WORD.match(s, i)
+            if m:
+                word = m.group(0)
+                nxt = s[m.end()] if m.end() < n else " "
+                out.append(_NOTATION_WORDS[word] if word in _NOTATION_WORDS and not nxt.isalnum() else esc(word))
+                i = m.end()
+                continue
+        out.append(esc(ch))
+        i += 1
+    return "".join(out)
+
+
+def notation_html(text: str, where: str = "text") -> Markup:
+    """HTML for a catalogue string (see above); ``$...$`` spans are typeset by MathJax."""
+    stripped, spans = extract_math(text, where) if "$" in text else (text, [])
+    html = _notation(stripped, html=True)
+    return Markup(restore_math(html, spans, where) if spans else html)
+
+
+def notation_text(text: str, where: str = "text") -> str:
+    """The same as plain text (Unicode sub/superscripts where they exist), for ``<title>``, the
+    search index and other places that cannot hold markup."""
+    stripped, spans = extract_math(text, where) if "$" in text else (text, [])
+    out = _notation(stripped, html=False)
+    if spans:
+        out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), out)
+    return re.sub(r"[ \t]+", " ", out).strip()

@@ -3,73 +3,87 @@
 
 Modern general topology cannot live on $\ZFC$ alone. Across the \emph{Topology
 by Example} studies---from Dowker manifolds, Franklin--Rajagopalan spaces, and
-Souslin continua to normal Moore spaces, compact $S$- and $L$-spaces, and
-splitting-number dichotomies on Cantor and Tychonoff cubes---critical
-constructions and exclusion theorems turn on set-theoretic hypotheses that
-$\ZFC$ can neither prove nor refute~\cite{handbook-set-theoretic-topology,
-kunen-1980-independence-proofs,halbeisen-2025-combinatorial-set-theory}.
+Souslin continua to normal Moore spaces, compact $S$- and $L$-spaces,
+splitting-number dichotomies on Cantor and Tychonoff cubes, and completely
+normal $\gamma\N$ compactifications---critical constructions and exclusion
+theorems turn on set-theoretic hypotheses that $\ZFC$ can neither prove nor
+refute~\cite{handbook-set-theoretic-topology,kunen-1980-independence-proofs,
+halbeisen-2025-combinatorial-set-theory,nyikos-soukup-velickovic-1995}.
 
 In the earlier topological monographs of this series, those set-theoretic
 axioms entered strictly as \emph{external hypotheses}: we proved $\ZFC$
 implications between axioms and conditional topological theorems under them,
 while citing the classical set-theory literature for their consistency and
-independence. This document initiates a companion work-in-progress study,
-\emph{Set Theory by Example}, that brings the \emph{metatheory itself} inside
-Lean~4. Using a classic countable transitive model ($M[G]$) forcing library
-built directly on Mathlib's \texttt{ZFSet}, we treat models of $\ZFC$ the way
-\emph{Topology by Example} treats topological spaces: constructing concrete
-models, evaluating which axioms hold or fail simultaneously in each model,
-proving $\ZFC$ implications that exclude impossible combinations, and deducing
-genuine syntactic independence from first-order $\ZFC$.
+independence. \emph{Set Theory by Example} brings the \emph{metatheory itself}
+inside Lean~4. Using a classic countable transitive model ($M[G]$) forcing
+library built directly on Mathlib's \texttt{ZFSet}, we treat models of $\ZFC$
+the way \emph{Topology by Example} treats topological spaces: constructing
+concrete inner models and multi-step forcing extensions, evaluating which
+axioms hold or fail simultaneously in each model, proving $\ZFC$ implications
+that exclude impossible combinations, and deducing genuine syntactic
+independence from first-order $\ZFC$.
 
 \begin{summarybox}[Current Status of \emph{Set Theory by Example} (Version~\MonographVersion)]
-This first draft analyses twelve set-theoretic axioms used across the
-\emph{Topology by Example} repository (six cardinal-arithmetic axioms, three
-cardinal characteristics of the continuum, and three combinatorial principles
-on $\omega_1$) across four flagship countable transitive models of $\ZFC$:
+Version~\MonographVersion\ completes the first full forcing atlas of the
+programme, analysing \textbf{nineteen set-theoretic axioms} (all sixteen
+original axioms of \texttt{content/axioms/}, the dominating number
+$\mathfrak{d} = \aleph_1$, the Nyikos--Soukup--Veli\v{c}kovi\'c ccc tower
+principle $\NSV$, and the Open Coloring Axiom $\OCAa$) across \textbf{twelve
+machine-checked countable transitive models of $\ZFC$}:
 \begin{itemize}
-  \item \textbf{Four flagship models:} G\"odel's constructible universe $L$
+  \item \textbf{Twelve flagship models:} G\"odel's constructible universe $L$
     (Model~1), the Cohen models $L[\Add(\omega, \omega_2)]$ (Model~2) and
-    $L[\Add(\omega, \aleph_\omega)]$ (Model~3), and the Solovay--Tennenbaum
-    finite-support ccc iteration model of $\MA(\aleph_1)$ (Model~4), together
-    with two foundational warm-up forcings ($\Add(\omega, \omega_2)$ over an
-    arbitrary CTM and the L\'evy collapse $\Col(\omega, \omega_1)$).
-  \item \textbf{46 of 48 simultaneous-satisfiability cells Lean-verified:}
-    Model~1 ($L$) and Model~4 ($\MA(\aleph_1)$) are $100\%$ resolved ($12/12$
-    axioms each); Model~2 and Model~3 are $11/12$ resolved, leaving only
-    Good's club-guessing principle $\clubstar$ open (\textbf{?}) in the two
-    Cohen models (\cref{tab:model-matrix}).
-  \item \textbf{12 of 12 syntactic $\ZFC$ independence theorems:} every one of
-    the twelve axioms is proved formally independent of first-order $\ZFC$
-    ($\ZFC \nvdash \varphi$ and $\ZFC \nvdash \neg\varphi$, $24$ syntactic
-    unprovability theorems in total; \cref{tab:independence}).
-  \item \textbf{Joint consistency coverage:} three of the four multi-axiom
-    joint consistency combinations currently required by our topology studies
-    (\texttt{content/consistency.yaml}) are directly witnessed by our
-    Lean-verified models; the fourth ($\CH \land \aleph_\omega \le 2^{\cont}$)
-    motivates our next planned Easton-style forcing (\cref{sec:roadmap}).
+    $L[\Add(\omega, \aleph_\omega)]$ (Model~3), the Solovay--Tennenbaum
+    $\MA(\aleph_1)$ model (Model~4), countably closed Models~5a
+    ($L[\Add(\omega_1, \aleph_{\omega+1})]$) and~5b
+    ($L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$), the three-step NSV
+    model $L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$ (Model~6),
+    Souslin-preserving $\sigma$-centred Models~7a ($\ST +
+    \MA(\sigma\text{-centred}) + \neg\CH$) and~7b
+    ($L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$ with $\ST +
+    \mathfrak{s}, \mathfrak{b} > \aleph_1 + 2^{\aleph_1} > \cont$), the
+    $\OCAa + \MA(\aleph_1) + \neg\NSV$ model (Model~8), the random-real model
+    $L[\Random(\omega_2)]$ (Model~9), and the length-$\aleph_{\omega+1}$
+    Solovay--Tennenbaum model of $\MA(\aleph_1) + \aleph_\omega \le \cont$
+    (Model~10).
+  \item \textbf{$199$ of $228$ simultaneous-satisfiability cells Lean-verified
+    ($87.3\%$):} Models~6 and~8 are $100\%$ resolved ($19/19$ each), Models~2
+    and~3 are $18/19$ resolved (settling Good's $\clubstar$ in Cohen models
+    via a $\Delta$-system preservation theorem!), and across Models~1--4 all
+    $68$ of $68$ cells on the seventeen non-$\NSV$/$\OCA$ axioms ($100\%$) are
+    proved (\cref{tab:model-matrix-a,tab:model-matrix-b}).
+  \item \textbf{$19/19$ full syntactic $\ZFC$ independence ($38$ unprovability
+    theorems):} every single one of the nineteen tracked axioms---including
+    $\mathfrak{d} = \aleph_1$, $\NSV$, and $\OCAa$---is proved formally
+    independent of first-order $\ZFC$ ($\ZFC \nvdash \varphi$ and
+    $\ZFC \nvdash \neg\varphi$; \cref{tab:independence}).
+  \item \textbf{$14/14$ ($100\%$) direct Lean certification of
+    \texttt{content/consistency.yaml}:} every multi-axiom joint consistency
+    combination required across our entire topology repository is now witnessed
+    directly by a machine-checked CTM forcing model in Lean~4
+    (\cref{sec:consistency-yaml}).
+  \item \textbf{van Douwen diagram separations:} Models~1, 9, 2, 7b, and~4
+    explicitly separate $\mathfrak{d} < \cont$ (Model~9),
+    $\mathfrak{b} = \mathfrak{s} < \mathfrak{d}$ (Model~2), and
+    $\mathfrak{p} < \mathfrak{b}, \mathfrak{s}$ alongside $\cont < 2^{\aleph_1}$
+    (Model~7b).
 \end{itemize}
 \end{summarybox}
 
 \section*{Work-in-Progress Status and Honest Scope}
 
-Like the other unnumbered monographs in \texttt{monographs/wip/}, Version~\MonographVersion\
-of \emph{Set Theory by Example} does \emph{not} attempt to exhaust all $2^{12}
-= 4{,}096$ truth-value combinations of the twelve axioms. Our aim in this first
-draft is more focused: to establish a clean, reusable $M[G]$ forcing engine in
-Lean~4, verify full syntactic independence for all twelve axioms, and extract
-as much simultaneous-satisfiability information as we reasonably can from the
-four flagship models already built---leaving only the two $\clubstar$ Cohen
-cells unresolved while laying out a concrete roadmap for Easton, proper,
-Hechler, and random forcings.
-
-Four additional axioms---$\MA(\aleph_1)$, $\MA(\sigma\text{-centred})$,
-$\mathfrak{p} = \cont$, and $\mathfrak{s} = \aleph_1$---were recently added to
-\texttt{content/axioms/} for the compact Hausdorff study. Notice that
-$\MA(\aleph_1)$ is already the defining principle of Model~4 (so its
-consistency and failure are already Lean-verified in our engine); expanding the
-full matrix and syntactic-sentence suite to cover all sixteen axioms is a
-natural target for Version~0.2.0.
+Like the other unnumbered monographs in \texttt{monographs/wip/},
+Version~\MonographVersion\ of \emph{Set Theory by Example} does not attempt to
+exhaust all $2^{19} = 524{,}288$ formal truth assignments. Rather, it delivers
+a complete, self-contained $M[G]$ forcing engine covering constructible inner
+models, Cohen forcing, countably closed forcing $\Add(\omega_1, \kappa)$ (with
+Kunen's Souslin-tree preservation and $\Diam$ forcing), finite-support ccc and
+$\sigma$-centred iterations (with Kunen~VII Ex.~H10 Souslin-tree preservation),
+pure-$\CH$ ccc open-coloring forcing ($\OCAa$), positive-measure closed-cylinder
+random-real forcing ($\Random(\kappa)$ with $\omega^\omega$-bounding), and
+large-continuum Solovay--Tennenbaum iterations. The natural next frontier for
+Version~0.4.0 is countable-support proper forcing (Jensen's $\CH + \SH$ and
+full $\OCA$ on spaces of size $\cont$).
 
 \section*{How to Read This Monograph}
 
@@ -82,22 +96,24 @@ prior familiarity with Lean~4 or formal proof assistants.
     self-contained tour of our countable transitive model ($M[G]$) forcing
     engine and first-order soundness framework.
   \item \textbf{Part~\ref{part:axioms} (\cref{ch:axioms})} motivates and
-    defines all twelve axioms across three thematic groups, presents the
+    defines all nineteen axioms across four thematic groups, presents the
     Lean-verified $\ZFC$ implication diagram (\cref{fig:zfc-implications}),
-    and proves the key multi-premise $\ZFC$ theorems---including K\"onig's
-    theorem ($\cont \ne \aleph_\omega$) and tower cofinality
-    ($\neg(\mathfrak{t} = \aleph_1) \land \cont \le \aleph_2 \Rightarrow
-    \mathfrak{t} = \cont$).
+    and proves the key $\ZFC$ theorems---including K\"onig's theorem, tower
+    cofinality, Bell's $\MA(\sigma\text{-centred}) \Rightarrow \mathfrak{p} =
+    \cont$, Fichtenholz--Kantorovich $\mathfrak{p} = \cont \land \neg\CH
+    \Rightarrow 2^{\aleph_1} = \cont$, van~Douwen's $\mathfrak{s} \le
+    \mathfrak{d}$, and internal NSV Theorem~1.1 ($\OCAa \land \MA(\aleph_1)
+    \Rightarrow \neg\NSV$).
   \item \textbf{Part~\ref{part:models} (\cref{ch:models})} presents the
-    $4 \times 12$ simultaneous-satisfiability matrix (\cref{tab:model-matrix})
-    and develops each of the four flagship models in detail, explaining why
-    every resolved axiom holds or fails in $L$, $L[\Add(\omega, \omega_2)]$,
-    $L[\Add(\omega, \aleph_\omega)]$, and the Solovay--Tennenbaum
-    $\MA(\aleph_1)$ model.
+    $12 \times 19$ simultaneous-satisfiability matrix
+    (\cref{tab:model-matrix-a,tab:model-matrix-b}) and develops all twelve
+    flagship models in detail.
   \item \textbf{Part~\ref{part:independence} (\cref{ch:independence})} derives
-    all twelve syntactic $\ZFC$ independence theorems (\cref{tab:independence}),
-    cross-checks our models against \texttt{content/consistency.yaml}, analyses
-    the two open $\clubstar$ cells, and sketches the roadmap of future models.
+    all nineteen syntactic $\ZFC$ independence theorems ($38$ unprovability
+    theorems; \cref{tab:independence}), certifies all $14/14$ entries of
+    \texttt{content/consistency.yaml} (\cref{tab:consistency-yaml}), summarises
+    our van~Douwen diagram separations, and outlines the Version~0.4.0 proper
+    forcing horizon.
   \item \textbf{\Cref{app:lean-index}} indexes every Lean~4 module and theorem
     backing the claims of this monograph.
 \end{itemize}
