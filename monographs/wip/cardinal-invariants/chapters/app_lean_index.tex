@@ -1,9 +1,9 @@
 % Appendix C: Lean 4 Module and Theorem Index
 
-This appendix indexes the seven Lean~4 modules under
+This appendix indexes the eight Lean~4 modules under
 \texttt{lean/TopologyByExample/Cardinals/} that back every definition,
 inequality, space construction, and classification count in this monograph. All
-modules compile with \texttt{lake build --wfail}, pass \texttt{lake lint}, and
+modules compile with \texttt{lake build -{}-wfail}, pass \texttt{lake lint}, and
 contain zero \texttt{sorry} placeholders. Every main classification theorem in
 \texttt{ClassicSixWitnesses.lean} is explicitly audited by
 \texttt{assert\_standard\_axioms} to depend solely on Lean's three standard
@@ -12,12 +12,15 @@ axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
 \section{Module Architecture}
 \label{sec:lean-architecture}
 
-\begin{table}[ht]
+\Cref{tab:lean-modules} summarizes the eight modules in dependency order, their
+exact line counts, and their roles in the library.
+
+\begin{table}[ht!]
 \centering
 \caption{Overview of the \texttt{TopologyByExample.Cardinals} Lean~4 library.}
 \label{tab:lean-modules}
-\small
-\begin{tabular}{@{}l r p{0.52\textwidth}@{}}
+\footnotesize
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
 \toprule
 Module & Lines & Role \\
 \midrule
@@ -41,15 +44,21 @@ Module & Lines & Role \\
   Seven advanced constructions (filter spaces, Kat\v{e}tov extensions,
   Alexandroff doubles, Pixley--Roy hyperspaces, Sorgenfrey and Niemytzki
   subspaces, separable filter spaces) and exact composite Classic Six vectors. \\
+\texttt{SpacesFrontier.lean} & 2{,}814 &
+  First-countability of Pixley--Roy, sequential star-fan operator,
+  Kat\v{e}tov-on-dense and higher separable-filter refinements, K\"onig's
+  diagonalization $\beth_\omega < \beth_\omega^{\aleph_0}$, and the
+  singular-cofinality $\beth_\omega$ Baire, tree, and Sorgenfrey--Baire family. \\
 \texttt{ClassicSix.lean} & 1{,}057 &
   40-property binary encoding, dense-rank framework, injectivity on valid
   profiles, and $\ZFC$/$\CH$/$\GCH$ cover theorems ($2{,}862$, $703$, $306$). \\
-\texttt{ClassicSixWitnesses.lean} & 1{,}703 &
-  Beth and $\aleph_n$ chains, $114$ $\ZFC$ sum-of-atoms recipes, $630$
-  conditional gap recipes under $\aleph_\omega \le \cont$, $630$ strict
-  $\ZFC$-independence pairs, and \texttt{assert\_standard\_axioms} checks. \\
+\texttt{ClassicSixWitnesses.lean} & 2{,}329 &
+  Beth, singular-$\omega$, and $\aleph_n$ chains, $174$ $\ZFC$ sum-of-atoms
+  recipes ($158$ Beth + $16$ singular-$\omega$), $677$ conditional gap recipes
+  under $\aleph_\omega \le \cont$ ($672$ Beth + $5$ singular-$\omega$), $677$
+  strict $\ZFC$-independence pairs, and \texttt{assert\_standard\_axioms} checks. \\
 \midrule
-Total & 9{,}159 & Self-contained topological cardinal-functions library. \\
+Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -168,6 +177,26 @@ Total & 9{,}159 & Self-contained topological cardinal-functions library. \\
     \texttt{classicSixVec\_pixleyRoy\_subspaceCantor}.
 \end{itemize}
 
+\subsection{\texttt{TopologyByExample.Cardinals.SpacesFrontier}}
+
+\begin{itemize}
+  \item \emph{Pixley--Roy and non-regular frontier refinements:}
+    \texttt{PixleyRoy.character\_eq\_aleph0}, \texttt{StarFan},
+    \texttt{classicSixVec\_starFan\_sigmaZero\_prod\_cantor},
+    \texttt{sigCantDenseSet}, \texttt{KatetovDenseSig},
+    \texttt{classicSixVec\_katetovDenseSig}, \texttt{SepFilterSig},
+    \texttt{classicSixVec\_sepFilterSig}.
+  \item \emph{Singular-cofinality $\beth_\omega$ arithmetic and Baire family:}
+    \texttt{bethSeq}, \texttt{bethOmega}, \texttt{bethOmega\_lt\_pow\_aleph0},
+    \texttt{BaireSpace}, \texttt{classicSixVec\_baireSpace},
+    \texttt{classicSixVec\_alexandroffDup\_baireSpace},
+    \texttt{classicSixVec\_pixleyRoy\_baireSpace\_sum\_discrete},
+    \texttt{TreeSpace}, \texttt{classicSixVec\_treeSpace},
+    \texttt{SorgCoord}, \texttt{SorgenfreyBaire},
+    \texttt{exists\_countable\_coinitial},
+    \texttt{classicSixVec\_sorgenfreyBaire}.
+\end{itemize}
+
 \subsection{\texttt{TopologyByExample.Cardinals.ClassicSix} and \texttt{ClassicSixWitnesses}}
 
 \begin{itemize}
@@ -190,12 +219,14 @@ Total & 9{,}159 & Self-contained topological cardinal-functions library. \\
     \texttt{realisedRows\_ncard\_le\_ch},
     \texttt{realisedRows\_ncard\_le\_gch}.
   \item \emph{Witness catalogues and independence (\texttt{ClassicSixWitnesses.lean}):}
-    \texttt{bethChain}, \texttt{condChain}, \texttt{ZfcAtom},
-    \texttt{evalZfcSpace}, \texttt{zfcRecipes}, \texttt{zfcWitnessRanks\_summary},
-    \texttt{realisedRows\_ncard\_ge\_zfc} ($114$), \texttt{CondAtom},
-    \texttt{evalCondSpace}, \texttt{condRecipes},
+    \texttt{bethChain}, \texttt{singChain}, \texttt{condChain},
+    \texttt{condSingChain}, \texttt{ZfcAtom}, \texttt{evalZfcSpace},
+    \texttt{SingAtom}, \texttt{evalSingSpace}, \texttt{zfcRecipes},
+    \texttt{zfcWitnessRanks\_summary}, \texttt{realisedRows\_ncard\_ge\_zfc}
+    ($174$), \texttt{CondAtom}, \texttt{evalCondSpace}, \texttt{CondSingAtom},
+    \texttt{evalCondSingSpace}, \texttt{condRecipes},
     \texttt{condWitnessRanks\_summary}, \texttt{condWitnessRanks\_realised},
-    \texttt{strict\_independence\_630\_profiles},
-    \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} ($744$).
+    \texttt{strict\_independence\_677\_profiles},
+    \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} ($851$).
 \end{itemize}
 \endgroup

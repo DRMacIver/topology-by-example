@@ -10,7 +10,9 @@ upper bounds, lower bounds, and strict $\ZFC$-independence results of
 \label{sec:dense-ranks}
 
 Given any infinite Hausdorff space $X$, let
-$v(X) = (\aleph_0, \cont, c(X), d(X), w(X), L(X), \chi(X), \card{X})$
+\[
+  v(X) = \bigl(\aleph_0,\; \cont,\; c(X),\; d(X),\; w(X),\; L(X),\; \chi(X),\; \card{X}\bigr)
+\]
 (\texttt{classicEightVec}).  Its \emph{dense weak-order rank} is the $8$-tuple
 $\rho(X) \in \{0, \dots, 7\}^8$ (\texttt{denseRank8}) whose $i$-th coordinate
 counts the number of distinct values of $v(X)$ strictly below $v_i(X)$:
@@ -76,55 +78,84 @@ For every infinite Hausdorff space $X$:
 \end{enumerate}
 \end{theorem}
 
-\section{Tropical Lower Bounds and \texorpdfstring{$630$}{630} Strict Independence Theorems}
+\section{Tropical Lower Bounds and \texorpdfstring{$677$}{677} Strict Independence Theorems}
 \label{sec:lower-bounds}
 
 To prove machine-checked lower bounds matching the upper bounds of
 \cref{thm:upper-bounds}, the Lean module \texttt{ClassicSixWitnesses.lean}
-builds two tropical evaluators:
+combines four tropical evaluators---two on the Beth chain and two on the
+singular-cofinality $\beth_\omega$ chain:
 \begin{enumerate}
-  \item \textbf{The $\ZFC$ Beth-chain evaluator} (\texttt{ZfcAtom},
-  \texttt{evalZfcSpace}): instantiates $17$ atomic constructors on the strict
-  $\ZFC$ Beth chain
-  $\beth_0 = \aleph_0 < \beth_1 = \cont < \beth_2 = 2^\cont < \dots < \beth_6$.
-  Every recipe $(a, l)$ evaluates to an explicit finite disjoint sum of at most
-  five infinite Hausdorff spaces whose dense rank is computed directly from the
-  coordinatewise maximum of integer level vectors via
-  \texttt{denseRank8\_comp\_strictMono}.  Evaluating the $114$ sorted recipes
-  \texttt{zfcRecipes} proves that all $114$ profiles are pairwise distinct and
-  lie inside \texttt{gchCandidates} (\texttt{zfcWitnessRanks\_summary}).
-  \item \textbf{The conditional $\aleph_\omega \le \cont$ evaluator}
-  (\texttt{CondAtom}, \texttt{evalCondSpace}): assuming the cardinal-arithmetic
-  axiom $\aleph_\omega \le \cont$ (\cite{cohen-1963,kunen-1980-independence-proofs};
+  \item \textbf{The $\ZFC$ evaluators} (\texttt{ZfcAtom} / \texttt{evalZfcSpace}
+  and \texttt{SingAtom} / \texttt{evalSingSpace}):
+  \begin{itemize}
+    \item \texttt{ZfcAtom} instantiates $21$ atomic constructors (including
+    \texttt{StarFan}, \texttt{KatetovDenseSig}, and \texttt{SepFilterSig}) on
+    the strict $\ZFC$ Beth chain
+    $\beth_0 = \aleph_0 < \beth_1 = \cont < \beth_2 = 2^\cont < \dots < \beth_6$.
+    Each of its $158$ recipes evaluates to a disjoint sum of at most five
+    infinite Hausdorff spaces.
+    \item \texttt{SingAtom} instantiates $6$ atomic constructors (the five
+    $\beth_\omega$ Baire-family spaces of \cref{con:baire-family} together with
+    \texttt{FortCard}) on the strict $\ZFC$ singular-cofinality chain
+    (\texttt{singChain})
+    \[
+      \aleph_0 < \cont < \beth_2 < \beth_\omega < \beth_\omega^{\aleph_0},
+    \]
+    strictly monotone in $\ZFC$ by \cref{thm:konig-and-pr}(1).  Its $16$
+    recipes (each using at most two atoms, tabulated in full in
+    \cref{sec:app-singular}) witness first-countable and low-character profiles
+    with $\card{X} = \beth_\omega^{\aleph_0} > \beth_\omega$ that are
+    inaccessible to regular Beth-chain powers alone.
+  \end{itemize}
+  All $174 = 158 + 16$ recipes are interleaved into a single tagged list
+  \texttt{zfcRecipes} sorted by \texttt{Rank8.key}; a linear-time kernel check
+  verifies that all $174$ profiles are pairwise distinct and lie inside
+  \texttt{gchCandidates} (\texttt{zfcWitnessRanks\_summary}).
+
+  \item \textbf{The conditional $\aleph_\omega \le \cont$ evaluators}
+  (\texttt{CondAtom} and \texttt{CondSingAtom}, with evaluators
+  \texttt{evalCondSpace} and \texttt{evalCondSingSpace}): assuming the
+  cardinal-arithmetic axiom
+  $\aleph_\omega \le \cont$ (\cite{cohen-1963,kunen-1980-independence-proofs};
   verified consistent relative to $\ZFC$ in our companion monograph
   \emph{Set Theory by Example} via the Cohen model
-  $L[\mathrm{Add}(\omega, \aleph_\omega)]$), we obtain a $12$-level strict
-  cardinal chain
+  $L[\mathrm{Add}(\omega, \aleph_\omega)]$), we obtain both a $12$-level strict
+  cardinal chain (\texttt{condChain})
   \[
-    \aleph_0 < \aleph_1 < \aleph_2 < \aleph_3 < \aleph_4 < \aleph_5 < \aleph_6 < \cont < 2^\cont < 2^{2^\cont} < \beth_4 < \beth_5.
+    \aleph_0 < \aleph_1 < \aleph_2 < \aleph_3 < \aleph_4 < \aleph_5 < \aleph_6 < \cont < 2^\cont < 2^{2^\cont} < \beth_4 < \beth_5
   \]
-  Crucially, on the six intermediate cardinals $\aleph_1, \dots, \aleph_6$ we
-  instantiate \emph{only} exponent-free families (\texttt{DiscreteCard},
-  \texttt{FortCard}, \texttt{SigmaZero}, \texttt{SubspaceCantor},
-  \texttt{CountableDenseCube}, \texttt{SorgenfreySub}, \texttt{NiemytzkiSub},
-  \texttt{AlexandroffDup}, \texttt{PixleyRoy}), so that no auxiliary hypothesis
-  about $2^{\aleph_k}$ is needed beyond $\aleph_\omega \le \cont$ itself.
-  Evaluating the $630$ sorted recipes \texttt{condRecipes} produces $630$
-  pairwise distinct gap profiles ($\rho_1 > 1$) (\texttt{condWitnessRanks\_summary}).
+  and a $5$-level singular-cofinality gap chain (\texttt{condSingChain})
+  \[
+    \aleph_0 < \aleph_1 < \cont < \beth_\omega < \beth_\omega^{\aleph_0}.
+  \]
+  On the six intermediate cardinals $\aleph_1, \dots, \aleph_6$ we instantiate
+  \emph{only} exponent-free families (\texttt{DiscreteCard}, \texttt{FortCard},
+  \texttt{SigmaZero}, \texttt{SubspaceCantor}, \texttt{CountableDenseCube},
+  \texttt{SorgenfreySub}, \texttt{NiemytzkiSub}, \texttt{AlexandroffDup},
+  \texttt{PixleyRoy}), so that no auxiliary hypothesis about $2^{\aleph_k}$ is
+  needed beyond $\aleph_\omega \le \cont$ itself.  Interleaving $672$ recipes
+  from \texttt{CondAtom} (17 constructors, at most six summands per recipe) and
+  $5$ gap-$1$ recipes from \texttt{CondSingAtom} (adjoining
+  \texttt{FortCard $\aleph_1$} to each of the five $\beth_\omega$ Baire-family
+  spaces) into \texttt{condRecipes} produces $677$ pairwise distinct gap
+  profiles ($\rho_1 > 1$) (\texttt{condWitnessRanks\_summary}).
 \end{enumerate}
 
 \begin{theorem}[Verified lower bounds and strict $\ZFC$ independence]
 \label{thm:lower-bounds-independence}
+\mbox{}
 \begin{enumerate}
   \item \emph{($\ZFC$ lower bound)}
-  $114 \le \card{\mathcal{R}}$ (\texttt{realisedRows\_ncard\_ge\_zfc}), with all
-  $114$ witnesses belonging to the $306$-element $\GCH$ core.
+  $174 \le \card{\mathcal{R}}$ (\texttt{realisedRows\_ncard\_ge\_zfc}), with all
+  $174$ witnesses ($158$ Beth-chain plus $16$ singular-$\omega$) belonging to
+  the $306$-element $\GCH$ core ($56.9\%$ verified coverage).
   \item \emph{(Conditional lower bound)}
-  Under $\aleph_\omega \le \cont$, $744 \le \card{\mathcal{R}}$
+  Under $\aleph_\omega \le \cont$, $851 \le \card{\mathcal{R}}$
   (\texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum}), comprising
-  the $114$ $\ZFC$ zero-gap witnesses and $630$ additional gap-profile witnesses.
-  \item \emph{($630$ strict $\ZFC$-independence pairs)}
-  For every profile $r \in \mathtt{condWitnessRanks}$ (all $630$ distinct gap
+  the $174$ $\ZFC$ zero-gap witnesses and $677$ additional gap-profile witnesses.
+  \item \emph{($677$ strict $\ZFC$-independence pairs)}
+  For every profile $r \in \mathtt{condWitnessRanks}$ (all $677$ distinct gap
   profiles):
   \begin{itemize}
     \item if $\aleph_\omega \le \cont$, then there exists an infinite Hausdorff
@@ -132,7 +163,7 @@ builds two tropical evaluators:
     \item if $\CH$ ($\cont = \aleph_1$) holds, then no infinite Hausdorff space
     $X$ satisfies $\rho(X) = r$
   \end{itemize}
-  (\texttt{strict\_independence\_630\_profiles}).
+  (\texttt{strict\_independence\_677\_profiles}).
 \end{enumerate}
 \end{theorem}
 
@@ -148,15 +179,15 @@ across every gap count $g = 0, 1, \dots, 6$.
 \toprule
 Gap count $g$ & $\ZFC$-valid & $\ZFC$ realised & $\aleph_\omega \le \cont$ realised & Total realised & Open & Refuted by $\CH$ \\
 \midrule
-$0$ & $703$ & $114$ & $0$ & $114$ & $589$ & $0$ \\
-$1$ & $690$ & $0$ & $124$ & $124$ & $566$ & $690$ \\
-$2$ & $632$ & $0$ & $164$ & $164$ & $468$ & $632$ \\
-$3$ & $481$ & $0$ & $176$ & $176$ & $305$ & $481$ \\
+$0$ & $703$ & $174$ & $0$ & $174$ & $529$ & $0$ \\
+$1$ & $690$ & $0$ & $157$ & $157$ & $533$ & $690$ \\
+$2$ & $632$ & $0$ & $175$ & $175$ & $457$ & $632$ \\
+$3$ & $481$ & $0$ & $179$ & $179$ & $302$ & $481$ \\
 $4$ & $260$ & $0$ & $118$ & $118$ & $142$ & $260$ \\
 $5$ & $84$ & $0$ & $42$ & $42$ & $42$ & $84$ \\
 $6$ & $12$ & $0$ & $6$ & $6$ & $6$ & $12$ \\
 \midrule
-\textbf{Total} & $\mathbf{2{,}862}$ & $\mathbf{114}$ & $\mathbf{630}$ & $\mathbf{744}$ & $\mathbf{2{,}118}$ & $\mathbf{2{,}159}$ \\
+\textbf{Total} & $\mathbf{2{,}862}$ & $\mathbf{174}$ & $\mathbf{677}$ & $\mathbf{851}$ & $\mathbf{2{,}011}$ & $\mathbf{2{,}159}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -164,48 +195,55 @@ $6$ & $12$ & $0$ & $6$ & $6$ & $6$ & $12$ \\
 \section{Anatomy of the Open Frontier and Roadmap to Version 0.2.0}
 \label{sec:frontier}
 
-Within the $306$-element $\GCH$ core, $114$ profiles ($37.3\%$) are realised in
-$\ZFC$ by our version~0.1.0 toolkit, leaving a sharp, structured frontier of
-$192$ open $\GCH$-core profiles (plus the $397$ $\CH$-only non-$\GCH$ profiles
-and $1{,}529$ remaining gap profiles).  Inspecting the $192$ open $\GCH$-core
-profiles reveals four concrete mathematical phenomena that explain virtually
-the entire gap:
+Within the $306$-element $\GCH$ core, $174$ profiles ($56.9\%$) are now
+realised in $\ZFC$ by our version~0.1.0 toolkit, leaving a sharper, finely
+structured frontier of $132$ open $\GCH$-core profiles (plus the $397$
+$\CH$-only non-$\GCH$ profiles and $1{,}482$ remaining gap profiles).
+Partitioning the $132$ open $\GCH$-core profiles by their primary structural
+obstruction yields an exact six-bucket anatomy:
 
 \begin{enumerate}
-  \item \textbf{The higher Souslin / L-space obstruction ($\max(c, L, \chi) < d$):}
-  accounts for $27$ of the $192$ open $\GCH$-core profiles and \emph{all $6$
+  \item \textbf{Non-regular spaces with low Lindel\"of degree or low character ($62$ profiles):}
+  our single largest remaining bucket, consisting of profiles where $w > 2^d$
+  (or $L < w$ together with a double-exponential jump) while $L$ or $\chi$
+  remains strictly below the higher tiers.  Although \texttt{KatetovDenseSig}
+  and \texttt{SepFilterSig} closed a major slice of the high-character
+  non-regular region, further non-regular extensions (for example, separating
+  $\chi$ strictly between $d$ and $2^d$ on a non-regular space with $L \le \kappa$,
+  or keeping $L = \aleph_0$ while breaking $w \le 2^d$) are needed here.
+
+  \item \textbf{The higher Souslin / L-space obstruction ($\max(c, L, \chi) < d$; $27$ profiles):}
+  accounts for $27$ of the $132$ open $\GCH$-core profiles and \emph{all $6$
   open profiles in the gap-6 stratum} (\cref{tab:gap6-complete}).  In every
   atom of our version~0.1.0 toolkit, whenever $d(X) > c(X)$ we have either
   $d(X) \le L(X)$ (as in \texttt{PixleyRoy}) or $d(X) \le \chi(X)$ (as in
   \texttt{SigmaZero}).  Realising $c(X) = L(X) = \chi(X) = \aleph_0 < d(X) = \aleph_1$
   requires an \emph{L-space} (a regular hereditarily Lindel\"of non-separable
-  space; constructed in $\ZFC$ by Moore~\cite{moore-2006}, or under $\SH$
-  failure from a Souslin line, or under $\CH$ by Juh\'asz--Kunen--Rudin~\cite{juhasz-kunen-rudin-1976});
+  space; constructed in $\ZFC$ by Moore~\cite{moore-2006}, or from a Souslin
+  line, or under $\CH$ by Juh\'asz--Kunen--Rudin~\cite{juhasz-kunen-rudin-1976});
   higher-cardinal analogues $\max(c, L, \chi) < d$ require higher L-spaces or
   higher Souslin trees \cite{todorcevic-1989}.
 
-  \item \textbf{Low cellularity and Lindel\"of degree with high density and character ($c, L < d \le \chi$):}
-  accounts for $60$ open $\GCH$-core profiles.  Here \texttt{SigmaZero $\kappa$}
-  already achieves $c = L = \aleph_0 < d = \chi = \kappa$, so what is missing
-  are atoms with $c = L = \kappa < d = \chi = \mu$ for $\kappa > \aleph_0$, or
-  with $d < \chi$ while keeping $L < d$ (for instance, compact subspaces or
-  $\Sigma$-products of higher-character spaces where $L$ stays strictly below
-  $d$).
+  \item \textbf{Low cellularity and Lindel\"of degree with high density and character ($c, L < d \le \chi$; $24$ profiles):}
+  down from $60$ before \texttt{StarFan} and \texttt{SpacesFrontier.lean}, this
+  bucket now contains $24$ profiles requiring $c = L = \kappa < d \le \chi$
+  with $\kappa > \aleph_0$ (or separating $c < L < d \le \chi$), where compact
+  or Lindel\"of spaces with controlled intermediate cellularity and density are
+  needed.
 
-  \item \textbf{Non-regular high-character spaces ($\chi = w > \max(d, L)$ with $w > 2^d$ or $L < w$):}
-  accounts for $49$ open $\GCH$-core profiles (including $4$ separable Lindel\"of
-  profiles with $w > \cont$ and $2$ non-regular separable high-weight profiles).
-  While \texttt{SeparableFilterSpace} breaks regularity to achieve
-  $(c, d, w, L, \chi, \card{X}) = (\aleph_0, \aleph_0, 2^\cont, \cont, 2^\cont, \cont)$,
-  building higher-cardinal analogues (separable or density-$\kappa$ Hausdorff
-  spaces with $L < \card{X}$ and $\chi = 2^{\card{X}}$) will close a large
-  portion of this region.
+  \item \textbf{Large cardinality with low character ($9$ profiles):}
+  profiles where $\card{X}$ strictly exceeds $\max(c, d, L, \chi)$ under low
+  $\chi$ in ways not yet covered by the $\beth_\omega$ Baire family (such as
+  separating $c < d$ or $L < d$ beneath a singular-cofinality cardinality jump).
 
-  \item \textbf{Large cardinality above $\max(d, L, \chi)$ ($\max(d, L, \chi) < \card{X}$):}
-  accounts for $33$ open $\GCH$-core profiles, requiring compact or Lindel\"of
-  spaces of cardinality $2^\kappa$ with density strictly between $c$ and $w$,
-  or non-regular spaces separating $\card{X}$ from both $L$ and $\chi$ within
-  Posp\'{\i}\v{s}il's bound $\card{X} \le 2^{2^d}$.
+  \item \textbf{Character strictly exceeding cardinality ($\chi > \card{X}$; $4$ profiles):}
+  only $4$ profiles remain with $\chi = w > \card{X}$, where \texttt{FilterSpace}
+  and \texttt{CountableDenseCube} already cover almost the entire region and
+  only fine separations of $c < d < L$ below $\card{X}$ remain.
+
+  \item \textbf{Remaining mixed profiles ($6$ profiles):}
+  six residual combinations mixing non-trivial $c < d < L$ chains with
+  exponential jumps above $\cont$.
 \end{enumerate}
 
 \begin{openproblem}[Priority targets for Version 0.2.0]
@@ -215,11 +253,12 @@ Four focused additions will drive the next major jump in verified coverage:
   \item \textbf{Moore's $\ZFC$ L-space (or a $\CH$/Souslin L-space) and higher
   analogues:} unlocks the $\max(c, L, \chi) < d$ region across both the $\GCH$
   core ($27$ profiles) and the remaining $6/12$ gap-6 profiles.
-  \item \textbf{Generalized non-regular filter extensions at arbitrary $\kappa$:}
-  generalising \texttt{SeparableFilterSpace} to density $\kappa$ and Lindel\"of
-  degree $\le \kappa$ closes the high-character non-regular frontier.
-  \item \textbf{Higher-cardinal $\Sigma$-products and Stone--{\v{C}}ech /
-  ultrafilter spaces:} separating $c < L < d < \chi < \card{X}$ above $\cont$.
+  \item \textbf{Lindel\"of non-regular refinements ($L < w$ with $w > 2^d$):}
+  combining dense-set refinements with star-fan or cofinite compactification
+  filters to attack the $62$-profile non-regular low-$L$/low-$\chi$ bucket.
+  \item \textbf{Higher-cardinal $\Sigma$-products and singular-cofinality
+  products:} separating $c < L < d \le \chi$ above $\aleph_0$ ($24$ profiles)
+  and combining singular-cofinality jumps with $c < d$ ($9$ profiles).
   \item \textbf{Easton-forcing models for the $397$ $\CH$-only non-$\GCH$
   profiles:} extending our \emph{Set Theory by Example} forcing engine to
   models with $\CH$ and $2^{\aleph_1} > \aleph_2$ will produce strict

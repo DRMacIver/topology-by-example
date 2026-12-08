@@ -14,5 +14,6 @@ summary: >-
   Arhangelskii, and Hajnal-Juhasz, and classifies the Classic Six invariants
   (c, d, w, L, chi, |X|) against {aleph_0, 2^{aleph_0}} across 40 binary order
   properties on infinite Hausdorff spaces (2,862 ZFC-valid weak orders, 703
-  under CH, 306 under GCH; 114 ZFC witnesses, 630 additional gap witnesses
-  under aleph_omega <= c, and 630 machine-checked strict ZFC-independence pairs).
+  under CH, 306 under GCH; 174 ZFC witnesses (56.9% of the GCH core), 677
+  additional gap witnesses under aleph_omega <= c (851 total), and 677
+  machine-checked strict ZFC-independence pairs).

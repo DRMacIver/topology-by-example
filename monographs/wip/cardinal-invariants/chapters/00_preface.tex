@@ -37,15 +37,19 @@ In this version~0.1.0 work-in-progress draft, we bridge both viewpoints cleanly:
   \item \textbf{Exact stratification, tropical witnesses, and independence.}
   We prove in Lean~4 that the $2^{40}$ formal bit-vectors collapse to at most
   $2{,}862$ $\ZFC$-valid weak orders, $703$ under $\CH$, and $306$ under $\GCH$.
-  Using a tropical (max-additive) disjoint-sum calculus over thirteen
-  parameterized infinite Hausdorff families, we machine-verify $114$ distinct
-  $\ZFC$ witnesses (all inside the $306$-element $\GCH$ core) and $630$
-  additional gap-profile witnesses under the continuum axiom
-  $\aleph_\omega \le \cont$ (which holds in the Cohen model
+  Using a tropical (max-additive) disjoint-sum calculus over nineteen
+  parameterized infinite Hausdorff families---spanning the Beth chain,
+  sequential star-fan and non-regular filter/Kat\v{e}tov refinements, and the
+  singular-cofinality $\beth_\omega$ Baire family exploiting K\"onig's
+  inequality $\beth_\omega < \beth_\omega^{\aleph_0}$---we machine-verify
+  $174$ distinct $\ZFC$ witnesses ($158$ Beth-chain and $16$ singular-$\omega$,
+  covering $56.9\%$ of the $306$-element $\GCH$ core) and $677$ additional
+  gap-profile witnesses ($672$ Beth-chain and $5$ singular-$\omega$) under the
+  continuum axiom $\aleph_\omega \le \cont$ (which holds in the Cohen model
   $L[\mathrm{Add}(\omega, \aleph_\omega)]$ formalised in our companion
-  monograph \emph{Set Theory by Example}).  Since every gap profile is refuted
-  under $\CH$, this yields $630$ machine-checked strict $\ZFC$-independence
-  pairs.
+  monograph \emph{Set Theory by Example}), for a total of $851$ realised
+  profiles.  Since every gap profile is refuted under $\CH$, this yields $677$
+  machine-checked strict $\ZFC$-independence pairs.
 \end{enumerate}
 
 \section*{Conventions}
