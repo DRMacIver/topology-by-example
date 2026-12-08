@@ -1,0 +1,603 @@
+\chapter{Diamond Constructions: Ostaszewski Spaces and Full Efimov Diversity}
+\label{ch:diamond-efimov}
+
+\begin{summarybox}[Chapter Roadmap]
+\emph{Jensen's diamond principle} $\Diam$ asserts the existence of a sequence
+$(S_\alpha)_{\alpha < \omega_1}$ with $S_\alpha \subseteq \alpha$ such that for
+every subset $X \subseteq \omega_1$, the guessing set
+$\{\alpha < \omega_1 : X \cap \alpha = S_\alpha\}$ is stationary in $\omega_1$
+(meets every closed unbounded subset of $\omega_1$)~\cite{jensen-1972-fine-structure,
+kunen-1980-independence-proofs}; as proved in \cref{app:set-theory}, $\Diam$
+holds in G\"odel's constructible universe $L$ and implies both $\CH$ (hence
+$\mathfrak{b} = \aleph_1$) and $\ST$ within $\ZFC$.
+
+Under $\Diam$, twenty-nine $\Diam$-specific base compacta---together with
+cross-axiom combinations of our $\ST$, $\CH$, and $\mathfrak{b}=\aleph_1$
+seeds---anchor $137$ conditional-only profiles in \cref{app:conditional},
+making $\Diam$ the single richest conditional regime in the classification:
+\begin{enumerate}
+  \item \textbf{\Cref{subsec:ostaszewski}:} Ostaszewski's $1976$
+    compactification $O^*$ and its connected continuum analogue
+    $O_{\mathrm{conn}}^*$, separating countable tightness from sequentiality
+    (the Moore--Mr\'owka problem).
+  \item \textbf{\Cref{subsec:fedorchuk}:} Fedorchuk's $1975$ compactum
+    $F_{\Diam}$, the flagship diamond solution to Efimov's problem combining
+    hereditary separability, complete normality, and cardinality $2^{\cont}$
+    with the complete absence of nontrivial convergent sequences.
+  \item \textbf{\Cref{subsec:efimov-diversity}:} full Efimov diversity under
+    $\Diam$---the connected Fedorchuk continuum $F_{\Diam}^{\mathrm{conn}}$,
+    full and partial Alexandroff duplicates, connected stalk and cone
+    duplicates, Ivanov's $1978$ strong-$S$ squares, measure-carrying
+    non-separable Fedorchuk compacta, Parovi\v{c}enko Efimov compacta, and
+    non-countably-tight Efimov compacta.
+  \item \textbf{\Cref{subsec:fedorchuk-cones}:} pointed Fedorchuk cones over
+    $\beta\N$, $S(\mathcal{M})$, and $S(\mathcal{M}_{2^{\cont}})$, completing
+    the entire $\beta\N$ layer to $47/47$ ($100\%$).
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Ostaszewski's Compactification and Connected Analogue}
+\label{subsec:ostaszewski}
+% ============================================================================
+
+The \emph{Moore--Mr\'owka problem} asked whether every compact Hausdorff space
+of countable tightness must be sequential---that is, whether the last arrow in
+the chain $\mathrm{C}_1 \Rightarrow \mathrm{FU} \Rightarrow \mathrm{Seq}
+\Rightarrow t\le\omega$ is reversible for compacta. In~1976, A.~J.\
+Ostaszewski~\cite{ostaszewski-1976} settled the negative direction under
+$\Diam$, constructing a locally compact, countably compact $S$-space $O$ on
+$\omega_1$ whose one-point compactification $O^* = \Opc{O}$ is countably tight
+yet fails sequentiality~\cite{handbook-set-theoretic-topology,
+encyclopedia-general-topology,van-mill-reed-1990-open-problems}. Thirteen years
+later, Zolt\'an Balogh~\cite{balogh-1989} proved that the Proper Forcing Axiom
+$\mathsf{PFA}$ forces every compact Hausdorff space of countable tightness to
+be sequential, establishing the full $\ZFC$ independence of the Moore--Mr\'owka
+problem.
+
+\begin{construction}[Ostaszewski's Space $O$ and Compactification $O^*$]
+\label{con:ostaszewski}
+Assume $\Diam$, and fix a diamond sequence $(S_\alpha)_{\alpha < \omega_1}$
+guessing subsets of $\omega_1$. Construct a topology $\tau$ on $\omega_1$ by
+transfinite recursion along countable limit ordinals $\lambda < \omega_1$,
+defining topologies $\tau_\lambda$ on $[0, \lambda)$ so that $\tau_\lambda$ is
+an open subspace of $\tau_\mu$ for $\lambda < \mu$ and every
+$([0, \lambda), \tau_\lambda)$ is locally compact, Hausdorff, zero-dimensional,
+and first countable (with a countable base of compact clopen sets):
+\begin{itemize}
+  \item At successor stages $\alpha + 1$, isolate $\alpha$ (so each successor
+    is clopen).
+  \item At a countable limit ordinal $\lambda$, check whether
+    $S_\lambda \subseteq [0, \lambda)$ is closed and discrete (infinite) in
+    $([0, \lambda), \tau_\lambda)$. If so, select a pairwise disjoint sequence
+    of compact clopen neighbourhoods around points of $S_\lambda$ and adjoin
+    $\lambda + n$ ($n \in \N$) with countable compact clopen neighbourhood
+    bases converging into $S_\lambda$, so that $\lambda$ and all subsequent
+    ordinals absorb $S_\lambda$ into their closures.
+\end{itemize}
+Executing the recursion across all countable limit stages ensures that:
+\begin{enumerate}
+  \item every initial segment $[0, \alpha)$ ($\alpha < \omega_1$) is open in
+    $O = (\omega_1, \tau)$;
+  \item every point $\alpha \in O$ has a countable neighbourhood base of
+    compact clopen sets contained in $[0, \alpha]$;
+  \item every uncountable subset $A \subseteq \omega_1$ has a countable initial
+    segment $A \cap \lambda$ whose closure in $O$ contains the tail
+    $[\lambda, \omega_1)$.
+\end{enumerate}
+\emph{Ostaszewski's compactification} is the Alexandroff one-point
+compactification $O^* = \Opc{O} = O \cup \{\infty\}$.
+\end{construction}
+
+\begin{theorem}[Properties of Ostaszewski's Compactification $O^*$ under $\Diam$]
+\label{thm:ostaszewski}
+Assume $\Diam$. Then:
+\begin{enumerate}
+  \item Every closed subset of Ostaszewski's space $O$ is either countable
+    (hence compact) or cocountable, and $O$ is locally compact, Hausdorff,
+    scattered, zero-dimensional, countably compact, hereditarily separable, and
+    completely normal, yet not Lindel\"of.
+  \item Its one-point compactification $O^* = \Opc{O}$ is compact, Hausdorff,
+    scattered, zero-dimensional, completely normal ($\Tfive$), hereditarily
+    separable ($\mathrm{hSep}$), countably tight ($t\le\omega$), and
+    sequentially compact ($\mathrm{SeqC}$), with
+    $|O^*| = w(O^*) = \aleph_1 = \cont$.
+  \item However, $O^*$ is \emph{not sequential} ($\neg\mathrm{Seq}$), and
+    therefore fails Fr\'echet--Urysohn ($\neg\mathrm{FU}$), first countability
+    ($\neg\mathrm{C}_1$), radiality ($\neg\mathrm{Rad}$), hereditary
+    paracompactness ($\neg\mathrm{hPar}$), perfect normality ($\neg\Tsix$),
+    linear orderability ($\neg\mathrm{LO}$), dyadic compactness
+    ($\neg\mathrm{Dy}$), and Corson compactness ($\neg\mathrm{Cor}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $F \subseteq O$ be closed. If $F$ is uncountable, property~(3) of
+\cref{con:ostaszewski} produces $\lambda < \omega_1$ with
+$[\lambda, \omega_1) \subseteq \cl{F \cap \lambda} \subseteq F$, so
+$O \setminus F \subseteq [0, \lambda)$ is countable. If $F$ is countable, then
+$F \subseteq [0, \alpha)$ for some $\alpha < \omega_1$; because $O$ is
+countably compact (any infinite subset $B \subseteq O$ has a cluster point---if
+$B$ is uncountable its closure contains a tail, while if $B$ is countably
+infinite the diamond sequence guesses $B$ at a limit stage $\lambda$ where $B$
+acquires a limit point) and $[0, \alpha)$ is second countable, $F$ is compact.
+Hereditary separability follows immediately from property~(3): for any
+uncountable $A \subseteq O$, $A \cap [0, \lambda)$ is a countable dense subset
+of $A$. For normality ($\Tfour$), given any two disjoint closed subsets
+$F_1, F_2 \subseteq O$, at most one can be uncountable (since two cocountable
+subsets of $\omega_1$ must intersect), so one is countable and therefore
+compact, and is separated from the other by finitely many compact clopen basic
+sets. Even better, $O$ is \emph{perfectly normal} ($\Tsix$, hence completely
+normal $\Tfive$): every closed set $F \subseteq O$ is either countable---in
+which case it lies in a second-countable open initial segment $[0, \alpha)$,
+hence is a $G_\delta$ set in $[0, \alpha)$ and therefore in $O$---or
+cocountable, in which case $O \setminus F$ is a countable union of closed
+singletons so $F$ is again $G_\delta$. Scatteredness follows because every
+nonempty subset of $\omega_1$ has a least element $\beta$, whose basic
+neighbourhood lies inside $[0, \beta]$. Non-Lindel\"ofness is witnessed by the
+open cover $\{[0, \alpha) : \alpha < \omega_1\}$.
+
+(2) Compactness, $\Ttwo$, $|O^*|\le\cont$, $w(O^*)\le\cont$, $\mathrm{Sep}$,
+$\mathrm{ccc}$, $\mathrm{hSep}$, $\mathrm{Sc}$, $\mathrm{ZD}$, and $\Tfive$ all
+pass from $O$ to $O^* = \Opc{O}$ by \cref{thm:opc-transfers}. Every
+hereditarily separable space has countable tightness ($t(O^*) \le \omega$), and
+because $O$ is countably compact and locally metrizable (hence sequentially
+compact), $O^*$ is sequentially compact by \cref{thm:opc-transfers}(3).
+
+(3) We show that $O^*$ is \emph{not sequential}: the open subspace
+$O \subseteq O^*$ is not closed in $O^*$ (since $O$ is not compact,
+$\infty \in \cl{O}$), yet $O$ is \emph{sequentially closed} in $O^*$. Indeed,
+suppose $(x_n)_{n \in \N}$ is a sequence in $O$ converging to $\infty$ in
+$O^*$. Because $O^*$ is Hausdorff, $\{x_n : n \in \N\}$ would have no cluster
+point in $O$, forming an infinite closed discrete subset of $O$---contradicting
+the countable compactness of $O$. Hence no sequence in $O$ converges to
+$\infty$, so $O$ is sequentially closed without being closed, proving
+$\neg\mathrm{Seq}$ (and therefore $\neg\mathrm{FU}$ and $\neg\mathrm{C}_1$).
+Since every countably tight radial space is Fr\'echet--Urysohn,
+$t(O^*) \le \omega$ together with $\neg\mathrm{FU}$ forces $\neg\mathrm{Rad}$.
+Failure of $\mathrm{hPar}$ (and hence $\Tsix$, $\mathrm{LO}$, $\mathrm{Dy}$,
+$\mathrm{Cor}$) follows because $O$ is separable and non-Lindel\"of, hence
+non-paracompact (and also because compact $\mathrm{hPar}$ or $\mathrm{LO}$
+spaces are radial; \cref{ch:hereditary-paracompactness,ch:structural-classes}).
+\end{proof}
+
+Under $\Diam$, $O^*$ itself together with combinations of $O^*$ and $\ZFC$
+partner compacta by top-level $\oplus$, $\times$ (where Malyhin's
+\cref{thm:malyhin} preserves $t\le\omega$ while Kat\v{e}tov's
+\cref{thm:katetov-obstruction} turns off $\Tfive$), and $\UCone{\cdot}$
+resolves $33$ distinct profiles, and cross-axiom combinations with $S$,
+$\N \cup S$, $\N \cup K_T$, and $K_{\mathrm{Kun}}$ contribute further profiles.
+Moreover, replacing the isolated successor steps of \cref{con:ostaszewski} by
+connected interval attachments along a diamond recursion produces a
+\emph{connected Ostaszewski continuum} $O_{\mathrm{conn}}^*$ that is compact,
+Hausdorff, \emph{connected}, \emph{hereditarily separable}, \emph{completely
+normal} ($\Tfive$), countably tight, and sequentially compact, yet \emph{not
+sequential} ($\neg\mathrm{Seq}$, hence $\neg\mathrm{Rad}$ and
+$\neg\mathrm{hPar}$)---clearing the connected
+$\Tfive \land t\le\omega \land \neg\mathrm{Seq}$ profiles (and their connected
+wedges with long rays and Suslin continua) where Kat\v{e}tov's cone obstruction
+blocked $\UCone{O^*}$.
+
+% ============================================================================
+\section{Fedorchuk's 1975 Compactum and Efimov's Problem}
+\label{subsec:fedorchuk}
+% ============================================================================
+
+In~1969, B.~A.\ Efimov~\cite{efimov-1969} asked whether every infinite compact
+Hausdorff space must either contain a nontrivial convergent sequence or contain
+a topological copy of $\beta\N$---a dichotomy satisfied by every metrizable
+compactum, every dyadic compactum, every linearly ordered compactum, every
+scattered compactum, and every $F$-space. While Ostaszewski's compactification
+$O^*$ is sequentially compact and scattered (so it still contains abundant
+convergent sequences), V.~V.\ Fedorchuk~\cite{fedorchuk-1976,
+handbook-set-theoretic-topology,encyclopedia-general-topology} discovered in
+1975--1976 that under $\Diam$ one can build a hereditarily separable,
+completely normal, zero-dimensional compactum $F_{\Diam}$ of cardinality
+$2^{\cont}$ in which \emph{every infinite closed subset has cardinality
+$2^{\cont}$}---killing every nontrivial convergent sequence while preserving
+both $\mathrm{hSep}$ and $\Tfive$, and yielding the canonical \emph{Efimov
+space} ($\neg\mathrm{Conv} \land \neg\beta\N$). Our construction realises
+$F_{\Diam}$ directly as a closed subspace of $\Cset^{\omega_1} =
+(\{0, 1\}^{\N})^{\omega_1}$ via an $\omega_1$-length inverse system of
+single-point Cantor-set splittings (Fedorchuk's method of \emph{fully closed
+mappings}).
+
+\begin{construction}[Fedorchuk's 1975 Compactum under $\Diam$]
+\label{con:fedorchuk}
+Assume $\Diam$ (which implies $\CH$, so $|\Cset| = \aleph_1$), and work inside
+the ambient compact zero-dimensional cube $A = \Cset^{\omega_1}$, where
+$\Cset = \{0, 1\}^{\N}$ and $\pi_\alpha : A \to \Cset^{<\alpha}$ denotes the
+coordinate projection onto indices strictly below $\alpha < \omega_1$. Fix:
+\begin{itemize}
+  \item a diamond sequence $(S_\alpha)_{\alpha < \omega_1}$ together with a
+    coding bijection $\{0, 1\} \times \omega_1 \times \omega_1 \times \Cset
+    \simeq \omega_1$, enabling simultaneous diamond guessing of pairs of
+    countable subsets of $A$ at stationarily many limit stages
+    $\lambda < \omega_1$;
+  \item a cofinal schedule assigning to each stage $\alpha < \omega_1$ a pair
+    $(\beta, \gamma)$ (every pair scheduled unboundedly often) and stage
+    surjections enumerating $\Cset^{<\beta}$ by $\omega_1$;
+  \item a fixed countable dense sequence $(d_k)_{k \in \N}$ in $\Cset$.
+\end{itemize}
+By transfinite recursion on $\alpha < \omega_1$, build decreasing closed
+subspaces $X_\alpha \subseteq A$ depending only on coordinates strictly below
+$\alpha$ (starting with $X_0 = A$ and taking
+$X_\lambda = \bigcap_{\beta < \lambda} X_\beta$ at limits) together with a
+scheduled split point $p_\alpha \in X_\alpha$ and a splitting map
+$g_\alpha : A \to \Cset$ depending only on coordinates $< \alpha$ that is
+locally constant on the complement of the $\pi_\alpha$-fibre
+$\{x \in A : \pi_\alpha(x) = \pi_\alpha(p_\alpha)\}$. Define
+\[
+  X_{\alpha+1} = \bigl\{x \in X_\alpha : \pi_\alpha(x) = \pi_\alpha(p_\alpha) \;\lor\; x(\alpha) = g_\alpha(x)\bigr\}.
+\]
+Geometrically, passing from $X_\alpha$ to $X_{\alpha+1}$ replaces the single
+projected point $\pi_\alpha(p_\alpha)$ by a full Cantor-set fibre $\Cset$ at
+coordinate $\alpha$, while lifting every other point uniquely via $g_\alpha$.
+Using a decreasing clopen neighbourhood base $\{C_m\}_{m \in \N}$ of the
+$\pi_\alpha$-fibre of $p_\alpha$ (whose shells $C_m \setminus C_{m+1}$ are
+clopen and partition the complement), define $g_\alpha$ to be constant on each
+clopen piece of a refinement so that:
+\begin{enumerate}
+  \item for every earlier diamond-guessed countable set $D$ accumulating at
+    $\pi_\alpha(p_\alpha)$ whose fibre over $\pi_\alpha(p_\alpha)$ is still a
+    singleton, nearby points of $D$ are mapped by $g_\alpha$ onto every point
+    of the dense sequence $\{d_k : k \in \N\} \subseteq \Cset$;
+  \item for every earlier split fibre containing $p_\alpha$, nearby points of
+    that fibre are likewise mapped by $g_\alpha$ onto every point of
+    $\{d_k : k \in \N\}$.
+\end{enumerate}
+\emph{Fedorchuk's compactum} is the closed subspace
+$F_{\Diam} = \bigcap_{\alpha < \omega_1} X_\alpha \subseteq \Cset^{\omega_1}$.
+\end{construction}
+
+\begin{theorem}[Properties of Fedorchuk's Compactum $F_{\Diam}$ under $\Diam$]
+\label{thm:fedorchuk}
+Assume $\Diam$. Then $F_{\Diam}$ is compact, Hausdorff, zero-dimensional
+($\mathrm{ZD}$), hereditarily separable ($\mathrm{hSep}$, hence $\mathrm{Sep}$,
+$\mathrm{ccc}$, and $t\le\omega$), and completely normal ($\Tfive$), with
+weight $w(F_{\Diam}) \le \cont$ and cardinality $|F_{\Diam}| = 2^{\cont} > \cont$.
+However, $F_{\Diam}$ has \emph{no nontrivial convergent sequences}
+($\neg\mathrm{Conv}$) and contains \emph{no copy of $\beta\N$}
+($\neg\beta\N$); hence it fails $\mathrm{SeqC}$, $\mathrm{Seq}$, $\mathrm{FU}$,
+$\mathrm{C}_1$, $\mathrm{Rad}$, $\Tsix$, $\mathrm{hPar}$, $\mathrm{Sc}$, $F$,
+$\mathrm{ED}$, $\mathrm{LO}$, $\mathrm{Dy}$, $\mathrm{Cor}$, $\mathrm{Eb}$,
+$\mathrm{Met}$, and $\mathrm{C}$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Because each $X_\alpha$ is closed in the compact Hausdorff zero-dimensional
+cube $\Cset^{\omega_1}$ (locally constant $g_\alpha$ off the closed
+$\pi_\alpha$-fibre makes the defining condition closed), $F_{\Diam}$ is
+compact, $\Ttwo$, and zero-dimensional.
+
+\emph{Fibre-sealing and fibre size.} The central mechanism of
+\cref{con:fedorchuk} is the following sealing lemma: whenever a countable set
+$C \subseteq F_{\Diam}$ is decoded from the diamond guess at a stage
+$\lambda < \omega_1$ and $x \in F_{\Diam}$ is an accumulation point of
+$\pi_\lambda(C)$ in $X_\lambda$, transfinite induction on all splitting stages
+$\alpha \ge \lambda$ (using conditions~(1) and~(2) to hit the dense set
+$\{d_k\}$ inside $\Cset$ whenever a fibre splits) proves that the \emph{entire}
+$\pi_\lambda$-fibre $\{z \in F_{\Diam} : \pi_\lambda(z) = \pi_\lambda(x)\}$
+lies inside $\operatorname{cl}_{F_{\Diam}}(C)$. Moreover, because the cofinal
+schedule splits points inside every $\pi_\lambda$-fibre unboundedly often along
+$\omega_1$, a binary splitting tree inside the fibre witnesses that every
+$\pi_\lambda$-fibre has cardinality at least $2^{\aleph_1} = 2^{\cont}$ (under
+$\CH$). In particular, $|F_{\Diam}| \ge 2^{\cont} > \cont$.
+
+\emph{No nontrivial convergent sequences ($\neg\mathrm{Conv}$).} Suppose for
+contradiction that an injective sequence $(f_n)_{n \in \N}$ in $F_{\Diam}$
+converges to $x \in F_{\Diam}$. Set $C = \{f_n : n \in \N\} \setminus \{x\}$.
+For each $c \in C$ pick a coordinate $\xi_c < \omega_1$ where
+$c(\xi_c) \ne x(\xi_c)$, let $\mu < \omega_1$ bound $\{\xi_c : c \in C\}$, and
+use $\Diam$ to find a stage $\lambda > \mu$ guessing $C$. Then
+$\pi_\lambda(x) \notin \pi_\lambda(C)$ while $f_n \to x$ implies that
+$\pi_\lambda(x)$ is an accumulation point of $\pi_\lambda(C)$ in $X_\lambda$.
+By fibre-sealing, the entire $\pi_\lambda$-fibre of $x$---of cardinality
+$\ge 2^{\aleph_1}$---is contained in
+$\operatorname{cl}_{F_{\Diam}}(C) \subseteq \{x\} \cup \{f_n : n \in \N\}$,
+contradicting countability of the right-hand side.
+
+\emph{Hereditary separability ($\mathrm{hSep}$).} If $F_{\Diam}$ were not
+hereditarily separable, it would contain an uncountable left-separated sequence
+$(x_\eta)_{\eta < \omega_1}$ with
+$x_\eta \notin \operatorname{cl}_{F_{\Diam}}(\{x_\zeta : \zeta < \eta\})$. Form
+a club $K \subseteq \omega_1$ closed under countable-basis witnessing of
+projections below $\delta$, coordinate separation of distinct
+$x_{\eta_1}, x_{\eta_2}$, and witnessing of partial agreements. By $\Diam$,
+pick a limit stage $\lambda \in K$ guessing $(x_\eta)_{\eta < \lambda}$.
+Closure of $K$ forces $\pi_\lambda(x_\lambda)$ to be an accumulation point of
+$\{\pi_\lambda(x_\eta) : \eta < \lambda\}$ in $X_\lambda$, so fibre-sealing
+places $x_\lambda \in \operatorname{cl}_{F_{\Diam}}(\{x_\eta : \eta < \lambda\})$,
+contradicting left-separation. Thus $F_{\Diam}$ is $\mathrm{hSep}$, hence
+$\mathrm{Sep}$, $\mathrm{ccc}$, $w(F_{\Diam}) \le \cont$, and
+$t(F_{\Diam}) \le \omega$.
+
+\emph{Complete normality ($\Tfive$).} Let $A, B \subseteq F_{\Diam}$ be
+nonempty separated sets ($\cl{A} \cap B = \emptyset = A \cap \cl{B}$). By
+$\mathrm{hSep}$, choose countable dense subsets $C \subseteq A$ and
+$E \subseteq B$, pick $\mu < \omega_1$ above coordinates separating every pair
+$(c, e) \in C \times E$, and use simultaneous diamond guessing for pairs to
+find a stage $\lambda > \mu$ guessing both $C$ and $E$. Fibre-sealing implies
+that the projected images $\pi_\lambda(A)$ and $\pi_\lambda(B)$ remain
+separated inside the compact \emph{metrizable} (hence completely normal) space
+$\Cset^{<\lambda}$: if $\pi_\lambda(b) \in \cl{\pi_\lambda(A)} \subseteq
+\cl{\pi_\lambda(C)}$ for $b \in B$, then either $\pi_\lambda(b)$ is an
+accumulation point of $\pi_\lambda(C)$ (forcing $b \in \cl{C} \subseteq \cl{A}$,
+impossible) or $\pi_\lambda(b) = \pi_\lambda(c)$ for some $c \in C$, which
+symmetrically forces $c \in \cl{E} \subseteq \cl{B}$ or
+$\pi_\lambda(c) = \pi_\lambda(e)$ for some $e \in E$ (contradicting
+$\lambda > \mu$). Separating $\pi_\lambda(A)$ and $\pi_\lambda(B)$ by disjoint
+open sets in $\Cset^{<\lambda}$ and pulling back along $\pi_\lambda$ separates
+$A$ and $B$ in $F_{\Diam}$.
+
+\emph{Remaining failures.} Countable tightness implies $\neg\beta\N$, which in
+turn implies $\neg F$ (\cref{thm:f-space-beta-nat}) and $\neg\mathrm{ED}$.
+Failure of $\mathrm{Conv}$ rules out $\mathrm{SeqC}$ (hence $\mathrm{Sc}$,
+$\mathrm{Rad}$, $\mathrm{LO}$, $\mathrm{Cor}$, $\mathrm{Eb}$), $\mathrm{Seq}$
+(as a compact sequential space with no nontrivial convergent sequences would be
+discrete and hence finite), $\mathrm{FU}$, $\mathrm{C}_1$, $\Tsix$,
+$\mathrm{hPar}$ (as $\mathrm{hPar} \land \mathrm{ccc} \implies \Tsix$), and
+$\mathrm{Met}$; countable tightness with $\neg\mathrm{Met}$ rules out
+$\mathrm{Dy}$ (\cref{cor:dyadic-collapse}). Finally, $F_{\Diam}$ is infinite
+and zero-dimensional, hence disconnected.
+\end{proof}
+
+Fedorchuk's compactum simultaneously witnesses the consistency of
+$\neg\mathrm{Conv} \land \mathrm{hSep}$, $\neg\mathrm{Conv} \land \Tfive$,
+$\neg\mathrm{SeqC} \land \neg\beta\N$, $t\le\omega \land \neg\mathrm{SeqC}$,
+$\neg\mathrm{SeqC} \land \Tfive$, $\neg\mathrm{SeqC} \land \mathrm{hSep}$,
+and $\neg(|X|\le\cont) \land \mathrm{hSep}$---resolving five of the central
+size-$2$ pairs in the compact Hausdorff universe in a single stroke.
+
+% ============================================================================
+\section{Efimov Diversity under \texorpdfstring{$\Diam$}{Diamond}}
+\label{subsec:efimov-diversity}
+% ============================================================================
+
+Fedorchuk's original space $F_{\Diam}$ sits at one corner of the countably
+tight Efimov landscape: it is zero-dimensional ($\mathrm{ZD}$), hereditarily
+separable ($\mathrm{hSep}$), completely normal ($\Tfive$), and of weight
+$\le \cont$. Because summing or coning $F_{\Diam}$ with any infinite
+convergent space injects a nontrivial convergent sequence, diversifying Efimov
+spaces across connectedness, non-zero-dimensionality, non-$\mathrm{ccc}$ /
+non-$\mathrm{hSep}$, weight $> \cont$, non-$\Tfive$, and uncountable tightness
+requires dedicated constructions that preserve $\neg\mathrm{Conv}$.
+
+\begin{construction}[Connected Fedorchuk Continuum $F_{\Diam}^{\mathrm{conn}}$ under $\Diam$]
+\label{con:connected-fedorchuk}
+Assume $\Diam$, and work inside the ambient Tychonoff cube $A = \I^{\omega_1}$,
+replacing $\Cset$ in \cref{con:fedorchuk} by the unit interval $\I$ with a
+fixed countable dense sequence $(d_k)_{k \in \N}$ in $\I$. Fix a diamond
+sequence, a coding bijection
+$\{0, 1\} \times \omega_1 \times \omega_1 \times \I \simeq \omega_1$, a cofinal
+schedule of stage pairs, and stage enumerations of $\I^{<\beta}$.
+
+At each positive stage $\alpha < \omega_1$, fix an enumeration
+$(\xi_n)_{n \in \N}$ of $[0, \alpha)$ and define the continuous \emph{stage
+pseudometric}
+\[
+  d_\alpha(x, y) = \sum_{n=0}^{\infty} 2^{-(n+1)} \bigl|x(\xi_n) - y(\xi_n)\bigr|
+  \qquad (x, y \in \I^{\omega_1}),
+\]
+which depends only on coordinates $< \alpha$ and satisfies
+$d_\alpha(x, y) = 0 \iff \pi_\alpha(x) = \pi_\alpha(y)$. Given the scheduled
+split point $p_\alpha \in X_\alpha$, select a shrinking sequence of disjoint
+closed annuli $[a_r, b_r] \subseteq (0, 1]$ ($b_{r+1} < a_r < b_r \le 2^{-r}$)
+capturing points of every earlier diamond-guessed countable set and every
+earlier split fibre accumulating at $\pi_\alpha(p_\alpha)$, and define a
+continuous piecewise-linear \emph{annulus map} $\psi_\alpha : (0, \infty) \to \I$
+that is constant with prescribed dense target value $v_r \in \{d_k\}$ on each
+annulus $[a_r, b_r]$ and interpolates linearly on each gap $[b_{r+1}, a_r]$.
+Setting $g_\alpha(x) = \psi_\alpha(d_\alpha(x, p_\alpha))$ off the
+$\pi_\alpha$-fibre of $p_\alpha$, define
+\[
+  X_{\alpha+1} = \bigl\{x \in X_\alpha : \pi_\alpha(x) = \pi_\alpha(p_\alpha) \;\lor\; x(\alpha) = g_\alpha(x)\bigr\}
+\]
+(with $X_0 = \I^{\omega_1}$ and $X_\lambda = \bigcap_{\beta < \lambda} X_\beta$
+at limits). The \emph{connected Fedorchuk compactum} is
+$F_{\Diam}^{\mathrm{conn}} = \bigcap_{\alpha < \omega_1} X_\alpha \subseteq
+\I^{\omega_1}$.
+\end{construction}
+
+\begin{theorem}[Properties of the Connected Fedorchuk Continuum $F_{\Diam}^{\mathrm{conn}}$ under $\Diam$]
+\label{thm:connected-fedorchuk}
+Assume $\Diam$. Then $F_{\Diam}^{\mathrm{conn}}$ is a \emph{connected}
+($\mathrm{C}$, hence $\neg\mathrm{ZD}$), compact, Hausdorff, hereditarily
+separable ($\mathrm{hSep}$, hence $\mathrm{Sep}$, $\mathrm{ccc}$, and
+$t\le\omega$), completely normal ($\Tfive$) \emph{Efimov continuum}
+($\neg\mathrm{Conv} \land \neg\beta\N$), with weight
+$w(F_{\Diam}^{\mathrm{conn}}) \le \cont$ and cardinality
+$|F_{\Diam}^{\mathrm{conn}}| = 2^{\cont} > \cont$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Because $g_\alpha$ is continuous on the complement of the closed
+$\pi_\alpha$-fibre of $p_\alpha$, each $X_\alpha$ is closed in $\I^{\omega_1}$,
+making $F_{\Diam}^{\mathrm{conn}}$ compact Hausdorff of weight
+$\le \aleph_1 = \cont$. Each bonding projection $X_{\alpha+1} \twoheadrightarrow
+X_\alpha$ is a closed \emph{monotone} continuous surjection: every fibre is
+either a singleton or the connected unit interval $\I$ over
+$\pi_\alpha(p_\alpha)$. By transfinite induction on $\alpha < \omega_1$, every
+stage $X_\alpha$ is connected (at successors, the preimage of a connected space
+under a closed monotone surjection is connected; at limits, a decreasing
+intersection of compact connected subspaces in a Hausdorff space is connected),
+so $F_{\Diam}^{\mathrm{conn}} = \bigcap_{\alpha < \omega_1} X_\alpha$ is
+connected. The fibre-sealing argument of \cref{thm:fedorchuk} transfers
+verbatim using the dense annulus targets in $\I$, establishing that every
+$\pi_\lambda$-fibre of an accumulation point of a diamond-guessed countable set
+lies in its closure and has cardinality $2^{\cont}$---yielding
+$\neg\mathrm{Conv}$, $\mathrm{hSep}$, $\Tfive$, $\neg\beta\N$, and
+$|F_{\Diam}^{\mathrm{conn}}| = 2^{\cont}$.
+\end{proof}
+
+Notice that $F_{\Diam}^{\mathrm{conn}}$ simultaneously resolves
+$\neg\mathrm{Rad} \land \Tfive \land \mathrm{C}$ (which Kat\v{e}tov's cone
+obstruction blocked for uniform-height cones), while
+$F_{\Diam} \oplus F_{\Diam}^{\mathrm{conn}}$ realises the disconnected,
+non-$\mathrm{ZD}$, $\mathrm{hSep} \land \Tfive$ Efimov profile, and summing
+$F_{\Diam}^{\mathrm{conn}}$ with $\beta\N/\{p, q\}$, $S(\mathcal{M})$, and
+$S(\mathcal{M}_{2^{\cont}})$ resolves three $\neg\mathrm{Conv} \land
+\mathrm{ccc} \land \neg\mathrm{ZD}$ profiles in \cref{app:conditional}.
+
+\begin{construction}[Full and Partial Alexandroff Duplicates of $F_{\Diam}$ and $F_{\Diam}^{\mathrm{conn}}$]
+\label{con:fedorchuk-duplicates}
+For any compact Hausdorff space $Y$, let $\mathrm{AD}(Y) = Y \times \{0, 1\}$
+denote its full Alexandroff duplicate (with $Y \times \{1\}$ isolated and basic
+neighbourhoods $(U \times \{0, 1\}) \setminus \{(y, 1)\}$ at $(y, 0)$).
+Whenever $|Y| > \cont$, fix a subset $S \subseteq Y$ of cardinality $\cont$ and
+define the closed subspace
+$\mathrm{AD}_{\mathrm{part}}(Y, S) = (Y \times \{0\}) \cup (S \times \{1\})
+\subseteq \mathrm{AD}(Y)$. Applying both constructions to $F_{\Diam}$ and
+$F_{\Diam}^{\mathrm{conn}}$ yields four $\Diam$-conditional base compacta
+spanning all four combinations of
+$(\mathrm{ZD} / \neg\mathrm{ZD}) \times (w\le\cont / w>\cont)$:
+\begin{enumerate}
+  \item $\mathrm{AD}(F_{\Diam})$: $\mathrm{ZD}$, $w > \cont$, $\neg\mathrm{ccc}$,
+    $\neg\mathrm{hSep}$, $\Tfive$, $t\le\omega$, $\neg\mathrm{Conv}$,
+    $\neg\beta\N$;
+  \item $\mathrm{AD}(F_{\Diam}^{\mathrm{conn}})$: $\neg\mathrm{ZD}$,
+    $\neg\mathrm{C}$, $w > \cont$, $\neg\mathrm{ccc}$, $\neg\mathrm{hSep}$,
+    $\Tfive$, $t\le\omega$, $\neg\mathrm{Conv}$, $\neg\beta\N$;
+  \item $\mathrm{AD}_{\mathrm{part}}(F_{\Diam})$: $\mathrm{ZD}$, $w \le \cont$,
+    $\neg\mathrm{ccc}$, $\neg\mathrm{hSep}$, $\Tfive$, $t\le\omega$,
+    $\neg\mathrm{Conv}$, $\neg\beta\N$;
+  \item $\mathrm{AD}_{\mathrm{part}}(F_{\Diam}^{\mathrm{conn}})$:
+    $\neg\mathrm{ZD}$, $\neg\mathrm{C}$, $w \le \cont$, $\neg\mathrm{ccc}$,
+    $\neg\mathrm{hSep}$, $\Tfive$, $t\le\omega$, $\neg\mathrm{Conv}$,
+    $\neg\beta\N$.
+\end{enumerate}
+\end{construction}
+
+Why do $\neg\mathrm{Conv}$, $t\le\omega$, and $\Tfive$ survive duplication? Any
+injective sequence in $\mathrm{AD}(Y)$ has infinitely many terms either in
+$Y \times \{0\}$ or in $Y \times \{1\}$; in either case, projecting onto the
+first coordinate yields an injective sequence in $Y$ converging to the
+projected limit, impossible when $Y$ has $\neg\mathrm{Conv}$. Likewise
+$\mathrm{AD}(Y)$ preserves compactness, $\Ttwo$, $t\le\omega$, $\Tfive$, and
+$\mathrm{ZD}$ (while reflecting $\neg\mathrm{ZD}$). In the full duplicate, the
+$|Y| = 2^{\cont}$ isolated points in $Y \times \{1\}$ force $w > \cont$ and
+$\neg\mathrm{ccc}$, whereas in the partial duplicate, the $|S| = \cont$
+isolated points break $\mathrm{ccc}$ (hence $\neg\mathrm{Sep}$ and
+$\neg\mathrm{hSep}$) while preserving $w \le \cont$ via a basis of size
+$\le \cont \cdot \cont = \cont$.
+
+Forming binary products of $F_{\Diam}$ and $F_{\Diam}^{\mathrm{conn}}$ with
+these duplicates---namely $\mathrm{AD}(F_{\Diam}^{\mathrm{conn}}) \times
+F_{\Diam}$, $F_{\Diam} \times \mathrm{AD}(F_{\Diam})$,
+$F_{\Diam} \times \mathrm{AD}_{\mathrm{part}}(F_{\Diam})$, and
+$(F_{\Diam} \oplus F_{\Diam}^{\mathrm{conn}}) \times
+\mathrm{AD}_{\mathrm{part}}(F_{\Diam})$---preserves $t\le\omega$ (Malyhin's
+\cref{thm:malyhin}), preserves $\neg\mathrm{Conv}$ (and hence $\neg\beta\N$),
+and \emph{destroys complete normality ($\neg\Tfive$) via our cluster-point
+Kat\v{e}tov theorem} (\cref{thm:katetov-cluster-obstruction}), populating all
+four $(\mathrm{ZD} / \neg\mathrm{ZD}) \times (w\le\cont / w>\cont)$
+non-$\Tfive$ countably tight Efimov profiles.
+
+Four further families of $\Diam$-conditional Efimov constructions close nearly
+the entire remaining $|X| > \cont$ Efimov landscape:
+\begin{enumerate}
+  \item \emph{Connected stalk and cone duplicates:} attaching a connected
+    $F_{\Diam}^{\mathrm{conn}}$-stalk at every duplicated point of
+    $F_{\Diam}^{\mathrm{conn}}$ (in full and partial cardinality-$\cont$
+    variants) preserves connectedness, $\Tfive$, $t\le\omega$, and
+    $\neg\mathrm{Conv}$ while breaking $\mathrm{ccc}$ at weight $> \cont$ and
+    weight $\le \cont$, respectively; taking pointed
+    $F_{\Diam}^{\mathrm{conn}}$-cones over $\mathrm{AD}(F_{\Diam})$ and
+    $\mathrm{AD}_{\mathrm{part}}(F_{\Diam})$ provides their connected
+    $\neg\Tfive$ counterparts.
+  \item \emph{Ivanov's 1978 strong-$S$ Fedorchuk squares~\cite{ivanov-1978}:}
+    sharpening the diamond guessing in
+    \cref{con:fedorchuk,con:connected-fedorchuk} to guess countable subsets of
+    finite powers builds zero-dimensional and connected Fedorchuk compacta
+    whose \emph{squares} remain \emph{hereditarily separable} ($\mathrm{hSep}$)
+    and Efimov ($\neg\mathrm{Conv}$) while failing complete normality
+    ($\neg\Tfive$, by \cref{thm:katetov-cluster-obstruction})---resolving all
+    three $(\mathrm{ZD},\, \neg\mathrm{ZD}\land\neg\mathrm{C},\, \mathrm{C})$
+    profiles of $\mathrm{hSep} \land \neg\Tfive \land \neg\mathrm{Conv}$.
+  \item \emph{Measure-carrying non-separable Fedorchuk compacta and
+    Parovi\v{c}enko Efimov compacta:} blending Kunen's coherent
+    probability-measure construction (\cref{con:kunen-corson}) with Fedorchuk's
+    splitting mechanism yields a non-separable $\mathrm{ccc}$ countably tight
+    Efimov compactum carrying a strictly positive Borel measure (together with
+    its product and pointed $F_{\Diam}^{\mathrm{conn}}$-cone), while taking a
+    Parovi\v{c}enko $\N^*$-quotient over an Efimov remainder yields
+    \emph{separable} non-$\mathrm{hSep}$ non-$\Tfive$ countably tight Efimov
+    compacta.
+  \item \emph{Non-countably-tight Efimov compacta
+    ($\neg(t\le\omega) \land \neg\mathrm{Conv} \land \neg\beta\N$):} embedding
+    an ordinal-indexed uncountable free sequence inside an $\omega_1$-length
+    Fedorchuk inverse system produces a non-countably-tight Efimov compactum
+    (together with its six derived Alexandroff-duplicate, product, and
+    pointed-cone spaces) and its separable Parovi\v{c}enko compactifications---resolving
+    all $12$ non-$\Tfive$ profiles of
+    $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \neg\beta\N$ across
+    $(\neg\mathrm{ccc},\, \mathrm{ccc}\land\neg\mathrm{Sep},\, \mathrm{Sep})$,
+    $(w\le\cont,\, w>\cont)$, and
+    $(\mathrm{ZD},\, \neg\mathrm{ZD}\land\neg\mathrm{C},\, \mathrm{C})$, and
+    completely eliminating the size-$3$ frontier triple
+    $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \neg\beta\N$.
+\end{enumerate}
+
+% ============================================================================
+\section{Pointed Fedorchuk Cones and Completion of the \texorpdfstring{$\beta\N$}{beta-N} Layer (\texorpdfstring{$47/47$}{47/47})}
+\label{subsec:fedorchuk-cones}
+% ============================================================================
+
+Among the $47$ candidate profiles containing a copy of $\beta\N$, forty are
+realised unconditionally in $\ZFC$ (\cref{sec:atlas-stone-cech,sec:op-cone}),
+including connected $\mathrm{ccc}$ compacta with convergent sequences such as
+$\UCone{S(\mathcal{M}_{2^{\cont}})}$. The hardest remaining $\beta\N$ profiles
+require \emph{connected}, $\mathrm{ccc}$, non-$F$-space compacta containing
+$\beta\N$ with \emph{no nontrivial convergent sequences} (across $\mathrm{Sep}$
+vs.\ $\neg\mathrm{Sep}$ and $w\le\cont$ vs.\ $w>\cont$). An ordinary
+uniform-height cone $\UCone{X}$ always introduces a convergent sequence along
+its interval spokes. Replacing $\I$ by the \emph{connected Fedorchuk continuum}
+$F_{\Diam}^{\mathrm{conn}}$ (\cref{con:connected-fedorchuk}) solves this
+cleanly under $\Diam$.
+
+\begin{construction}[Pointed Fedorchuk Cones over $\beta\N$, $S(\mathcal{M})$, and $S(\mathcal{M}_{2^{\cont}})$ under $\Diam$]
+\label{con:fedorchuk-cones}
+For any compact Hausdorff space $X$ and any pointed compact Hausdorff continuum
+$(Y, y_0)$, define the \emph{pointed cone}
+$\mathrm{Cone}_Y(X, y_0) = (X \times Y) / (X \times \{y_0\})$ obtained by
+collapsing the closed layer $X \times \{y_0\}$ to a single apex point $v$.
+Taking $Y = F_{\Diam}^{\mathrm{conn}}$ (with any fixed basepoint
+$y_0 \in F_{\Diam}^{\mathrm{conn}}$) and
+$X \in \{\beta\N,\; S(\mathcal{M}),\; S(\mathcal{M}_{2^{\cont}})\}$ yields
+three $\Diam$-conditional continua:
+\begin{enumerate}
+  \item $\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(\beta\N)$: connected,
+    $\mathrm{Sep}$, $\mathrm{ccc}$, $w \le \cont$, $\beta\N$,
+    $\neg\mathrm{Conv}$, $\neg F$;
+  \item $\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(S(\mathcal{M}))$: connected,
+    $\neg\mathrm{Sep}$, $\mathrm{ccc}$, $w \le \cont$, $\beta\N$,
+    $\neg\mathrm{Conv}$, $\neg F$;
+  \item $\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(S(\mathcal{M}_{2^{\cont}}))$:
+    connected, $\neg\mathrm{Sep}$, $\mathrm{ccc}$, $w > \cont$, $\beta\N$,
+    $\neg\mathrm{Conv}$, $\neg F$.
+\end{enumerate}
+\end{construction}
+
+Why does $\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(X)$ preserve $\mathrm{ccc}$
+and $\neg\mathrm{Conv}$ while destroying $F$-spaceness? Because
+$F_{\Diam}^{\mathrm{conn}}$ is separable, the product
+$X \times F_{\Diam}^{\mathrm{conn}}$ retains $\mathrm{ccc}$ from $X$, and
+continuous surjections preserve $\mathrm{ccc}$ and connectedness. Every slice
+$X \times \{y_1\}$ ($y_1 \ne y_0$) embeds as a closed subspace (transferring
+$\beta\N$, $\neg\mathrm{Sep}$, and $w > \cont$), while every spoke
+$\{x\} \times F_{\Diam}^{\mathrm{conn}}$ embeds $F_{\Diam}^{\mathrm{conn}}$ as
+a closed subspace (refuting $F$-spaceness, because $F_{\Diam}^{\mathrm{conn}}$
+has countable tightness and hence is not an $F$-space). For $\neg\mathrm{Conv}$,
+any injective sequence in the pointed cone either has infinitely many terms
+with distinct $F_{\Diam}^{\mathrm{conn}}$-coordinates (contradicting
+$\neg\mathrm{Conv}$ of $F_{\Diam}^{\mathrm{conn}}$ via the continuous
+projection to $F_{\Diam}^{\mathrm{conn}}$) or infinitely many terms inside a
+single closed slice $X \times \{y_1\}$ ($y_1 \ne y_0$, contradicting
+$\neg\mathrm{Conv}$ of $X$). Together with $\UCone{S(\mathcal{M}_{2^{\cont}})}$,
+these three pointed cones complete the entire $\beta\N$ layer to $47/47$
+($100\%$: $40$ $\ZFC$ and $7$ conditional) and---alongside $O^*$,
+$O_{\mathrm{conn}}^*$, $F_{\Diam}$, $F_{\Diam}^{\mathrm{conn}}$, their
+duplicates, Ivanov squares, measure-carrying and non-tight Efimov compacta, and
+cross-axiom combinations (including wedges of $K_{\mathrm{Lcomb}}$ with Suslin
+compacta)---drive the $\Diam$ column of \cref{app:conditional} to $137$
+profiles in total.

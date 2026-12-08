@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
@@ -1002,6 +1003,41 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of kunen-ch-corson-diag-quot-prod-seq
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
     TopologyByExample.KunenChCorsonDiagQuotProdSeq.nontrivial
+-- luzin-comb-compact
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) := inferInstance
+-- luzin-comb-compact: cardinality-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.LuzinCombCompact.Space required_pos_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.LuzinCombCompact.cardinalityAtMostContinuum
+-- luzin-comb-compact: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.compactSpace
+-- luzin-comb-compact: completely-normal = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyNormalSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.completelyNormalSpace
+-- luzin-comb-compact: connected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.preconnectedSpace
+-- luzin-comb-compact: first-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.firstCountableTopology
+-- luzin-comb-compact: hereditarily-paracompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch)) :=
+    TopologyByExample.LuzinCombCompact.not_hereditarilyParacompactSpace
+-- luzin-comb-compact: hereditarily-separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.hereditarilySeparableSpace
+-- luzin-comb-compact: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.t2Space
+-- luzin-comb-compact: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.weightAtMostContinuum
+-- Condition nonempty of luzin-comb-compact
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.nonempty
+-- Condition nontrivial of luzin-comb-compact
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.LuzinCombCompact.nontrivial
 -- measure-algebra-stone-space
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraStoneSpace.Space := inferInstance
 -- measure-algebra-stone-space: compact = true
