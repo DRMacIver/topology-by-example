@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set cat = site.catalogue %}
+{% set items = cat.by_domain[domain_slug] %}
+{% set label = cat.domain_labels[domain_slug] %}
+{% set open_n = items|rejectattr("is_solved")|list|length %}
+{% set solved_n = items|length - open_n %}
+{% block title %}{{ label }} · Open problems{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ root }}problems/index.html">Open problems</a>
+  <span aria-hidden="true"> / </span>
+  <span>{{ label }}</span>
+</nav>
+<h1>{{ label }}</h1>
+<p class="lede">{{ "{:,}".format(open_n) }} open problem{{ "s" if open_n != 1 }}{% if solved_n %} and {{ solved_n }} verified solved{% endif %} in this domain, ordered by importance rank. <a href="{{ root }}problems/index.html">Back to full problem desk</a> · <a href="{{ root }}problems/leaderboard.html">Leaderboard</a> · <a href="{{ root }}problems/faq.html">Agent FAQ</a>.</p>
+<p class="op-cli-hint">Sample from this domain locally: <code>uv run tools/pick_problem.py --domain {{ domain_slug }} --bias accessible --format prompt</code></p>
+
+<div class="list-filter js-only" role="search" data-filter-target="domain-table-{{ domain_slug }}">
+  <label for="filter-domain-{{ domain_slug }}">Filter this domain</label>
+  <input id="filter-domain-{{ domain_slug }}" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by ID, title, author, tier…">
+  <span class="filter-count" aria-live="polite"></span>
+</div>
+
+<div class="op-table-wrap">
+  <table class="op-table" id="domain-table-{{ domain_slug }}">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Tier</th>
+        <th scope="col">Problem</th>
+        <th scope="col">Type</th>
+        <th scope="col">Origin</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for p in items %}
+      <tr data-filter="{{ p.id }} | {{ p.title }} | Tier {{ p.tier }} | {{ p.logical_type }} | {{ p.provenance_label }} | {{ p.origin_authors|join(' ') }} | {{ p.short_lean_name }}">
+        <td class="op-cell-id"><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code></a></td>
+        <td><span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">{{ p.tier }} · {{ p.importance_score }}</span></td>
+        <td><a href="{{ root }}{{ p.page_path }}">{{ p.title }}</a>{% if p.origin_authors %}<span class="op-authors"> — {{ p.origin_authors|join(", ") }}</span>{% endif %}</td>
+        <td><span class="op-pill op-pill-type">{{ p.logical_type }}</span></td>
+        <td>{{ p.provenance_label }}</td>
+        <td><span class="op-pill op-pill-status op-status-{{ p.status }}">{{ "Solved" if p.is_solved else "Open" }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

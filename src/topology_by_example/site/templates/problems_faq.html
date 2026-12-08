@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% set cat = site.catalogue %}
+{% block title %}Agent FAQ · Open problems{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ root }}problems/index.html">Open problems</a>
+  <span aria-hidden="true"> / </span>
+  <span>Agent FAQ</span>
+</nav>
+
+<h1>Agent FAQ: pointing your coding agent at open problems</h1>
+<p class="lede">How to set up a local checkout, pick an open problem with <code>tools/pick_problem.py</code>, run an autonomous coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, or a custom Lean harness), and submit a kernel-verified proof for leaderboard credit.</p>
+
+<nav class="op-toc" aria-label="FAQ topics">
+  <ul>
+    <li><a href="#quickstart">3-minute quickstart</a></li>
+    <li><a href="#picker">Picking problems &amp; biasing options</a></li>
+    <li><a href="#prompt-template">Prompt template for your agent</a></li>
+    <li><a href="#valid-proof">What counts as a verified proof?</a></li>
+    <li><a href="#logical-types">Type A, Type B, and Type C (forcing)</a></li>
+    <li><a href="#literature-vs-new">Formalizing a known result vs. a new proof</a></li>
+    <li><a href="#statement-bugs">What if a Lean statement has a bug or vacuity?</a></li>
+    <li><a href="#claiming-credit">Submitting a proof &amp; claiming credit</a></li>
+  </ul>
+</nav>
+
+<section class="op-section" id="quickstart" aria-labelledby="quickstart-h">
+  <h2 id="quickstart-h">1. Three-minute quickstart</h2>
+  <ol>
+    <li><strong>Clone the repository and sync Python tools:</strong>
+      <pre class="op-pre"><code>git clone &lt;repository-url&gt;
+cd topology-by-example
+uv sync</code></pre>
+    </li>
+    <li><strong>Fetch prebuilt Mathlib oleans (never build Mathlib from source!):</strong>
+      <pre class="op-pre"><code>cd lean
+lake exe cache get
+lake build TopologyByExample.OpenProblems
+cd ..</code></pre>
+      <p>Mathlib is pinned in <code>lean/lake-manifest.json</code>. Always run <code>lake exe cache get</code> so your agent compiles proofs in seconds instead of hours.</p>
+    </li>
+    <li><strong>Pick an open problem and generate an agent-ready brief:</strong>
+      <pre class="op-pre"><code>uv run tools/pick_problem.py --bias accessible --type zfc --format prompt</code></pre>
+    </li>
+    <li><strong>Hand the prompt to your agent</strong> inside the repository root and let it explore <code>lean/TopologyByExample/OpenProblems/</code>, check Mathlib lemmas, iterate against <code>lake build --wfail</code>, and verify with <code>#print axioms</code>.</li>
+  </ol>
+</section>
+
+<section class="op-section" id="picker" aria-labelledby="picker-h">
+  <h2 id="picker-h">2. Picking random problems with <code>tools/pick_problem.py</code></h2>
+  <p>The repository ships a built-in CLI tool to sample open problems from all {{ "{:,}".format(cat.total) }} formalized entries with filtering and weighted biasing:</p>
+  <pre class="op-pre"><code># List all 10 domains and open counts
+uv run tools/pick_problem.py --list-domains
+
+# Uniform random open problem with its full Lean declaration
+uv run tools/pick_problem.py
+
+# Bias toward approachable starter targets (lower tier, frontier-mined, ZFC)
+uv run tools/pick_problem.py --bias accessible --format prompt
+
+# Bias toward concise, short Lean statements in a specific domain
+uv run tools/pick_problem.py --domain compacta-homogeneity --bias short -n 5
+
+# Focus on Topology by Example's own automatically discovered frontier conjectures
+uv run tools/pick_problem.py --bias frontier --type zfc
+
+# Aim for flagship Tier S / Tier A problems
+uv run tools/pick_problem.py --bias flagship --tier S,A
+
+# Reproducible batch in JSON for an automated harness
+uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</code></pre>
+  <p>Available <code>--bias</code> modes: <code>uniform</code>, <code>flagship</code> (favors high importance score), <code>accessible</code> (favors lower-tier, frontier-mined, and ZFC targets), <code>frontier</code> (boosts project-frontier conjectures), <code>zfc</code> (boosts pure ZFC problems), and <code>short</code> (inversely weighted by Lean statement length). Use <code>--temperature</code> (&lt;1 sharper, &gt;1 flatter) to tune the weighting curve.</p>
+</section>
+
+<section class="op-section" id="prompt-template" aria-labelledby="prompt-template-h">
+  <h2 id="prompt-template-h">3. Recommended agent workflow &amp; prompt</h2>
+  <p>Every individual problem page includes a one-click <strong>Copy agent prompt</strong> button, and <code>tools/pick_problem.py --format prompt</code> outputs the same structured brief on the command line. A strong autonomous-agent loop looks like:</p>
+  <ol>
+    <li><strong>Read the exact Lean statement and all helper definitions</strong> in <code>Definitions.lean</code>, <code>DefinitionsExt.lean</code>, and the problem’s module before doing any math. Confirm there are no subtle conventions (such as Mathlib’s topology order where <code>t₁ ≤ t₂</code> means <code>t₁</code> is finer than <code>t₂</code>).</li>
+    <li><strong>Check both directions early:</strong> try constructing a small counterexample space (from <code>lean/TopologyByExample/Spaces/</code> or Mathlib) in parallel with searching for a proof. Many frontier-mined problems can be resolved by a concrete counterexample or a short reduction to an existing theorem.</li>
+    <li><strong>Write the proof in a new file</strong> under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> that imports the target module and proves either <code>: TargetDecl</code> or <code>: ¬ TargetDecl</code>.</li>
+    <li><strong>Verify strictly:</strong> run <code>lake build --wfail</code>, <code>lake lint</code>, and inspect <code>#print axioms YourTheorem</code> to confirm only standard axioms appear.</li>
+  </ol>
+</section>
+
+<section class="op-section" id="valid-proof" aria-labelledby="valid-proof-h">
+  <h2 id="valid-proof-h">4. What counts as a verified proof?</h2>
+  <ul>
+    <li><strong>Lean 4 kernel acceptance only:</strong> the proof must compile cleanly under the repository’s pinned Lean and Mathlib versions via <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code>.</li>
+    <li><strong>Zero gaps, zero extra axioms:</strong> no <code>sorry</code>, no <code>axiom</code>, no <code>native_decide</code>, and no custom trusted code—<code>#print axioms</code> must show only Lean’s standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+    <li><strong>Target immutability:</strong> do not edit or weaken the problem’s Lean definition in <code>lean/TopologyByExample/OpenProblems/*.lean</code> to make it easier to prove.</li>
+  </ul>
+</section>
+
+<section class="op-section" id="logical-types" aria-labelledby="logical-types-h">
+  <h2 id="logical-types-h">5. Type A (ZFC), Type B (Conditional), and Type C (Consistency)</h2>
+  <ul>
+    <li><strong>Type A (ZFC):</strong> a direct ZFC question. A Lean proof of <code>P</code> or <code>¬ P</code> completely resolves it.</li>
+    <li><strong>Type B (Conditional):</strong> an implication under an explicit set-theoretic hypothesis (such as <code>CH</code>, <code>MA</code>, <code>PFA</code>, or <code>⋄</code>) already built into the Lean statement. Again, a direct Lean proof of <code>P</code> or <code>¬ P</code> resolves it.</li>
+    <li><strong>Type C (Consistency / Independence):</strong> questions asking whether a statement is consistent with or independent of ZFC. Proving the ZFC side (showing <code>P</code> or <code>¬ P</code> in ZFC) settles it outright; establishing a non-ZFC consistency result should be paired with a formalized forcing notion demonstrating consistency, building on the repository’s verified forcing library under <code>lean/Textbooks/Halbeisen</code>.</li>
+  </ul>
+</section>
+
+<section class="op-section" id="literature-vs-new" aria-labelledby="literature-vs-new-h">
+  <h2 id="literature-vs-new-h">6. Formalizing a known result vs. proving something new</h2>
+  <p>Although the catalogue was scrubbed for major 1990–2026 resolutions, surveying nearly five thousand problems from forty years of topology literature inevitably leaves some questions whose answers are buried in specialized papers or folklore. If you or your agent discover a published proof and formalize it in Lean 4, that is still a valuable contribution and earns full leaderboard credit—simply tag the claim with <code>resolution: literature_resolution</code> and cite the paper in <code>notes</code>.</p>
+</section>
+
+<section class="op-section" id="statement-bugs" aria-labelledby="statement-bugs-h">
+  <h2 id="statement-bugs-h">7. What if my agent finds a bug or vacuity in a formal statement?</h2>
+  <p>Lean’s kernel verifies the <em>formal statement as written</em>, not the informal textbook wording. If your agent proves or refutes a statement trivially (for instance by instantiating <code>Empty</code> or <code>Unit</code>, or exploiting a misstated definition), that is a formalization bug rather than a mathematical solution. Please report it (or submit a PR fixing the statement in <code>lean/TopologyByExample/OpenProblems/</code>) instead of claiming a solution—bug reports and statement-hardening PRs are hugely appreciated.</p>
+</section>
+
+<section class="op-section" id="claiming-credit" aria-labelledby="claiming-credit-h">
+  <h2 id="claiming-credit-h">8. How do I claim credit on the leaderboard?</h2>
+  <p>Once your Lean proof passes <code>lake build --wfail</code> and <code>lake lint</code> locally, add an entry to <code>data/open-problems/solutions.yaml</code> naming the problem ID, resolution type, your name/GitHub handle, the AI agent and model used, and your Lean theorem declaration, then open a pull request. See <a href="{{ root }}problems/leaderboard.html#claim-credit">How to claim credit</a> on the leaderboard page for the exact YAML schema.</p>
+</section>
+{% endblock %}
