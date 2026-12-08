@@ -1,0 +1,616 @@
+\chapter{Open Problems and Their Mathematical Lineage}
+\label{ch:open-problems-lineage}
+
+\begin{summarybox}[Chapter Roadmap]
+Volume~2 makes no claim of completeness where genuine open problems remain. Of
+the $598$ candidate profiles surviving our unconditional $\ZFC$ exclusion
+theorems, $438$ ($73.2\%$) are formally realised ($179$ in $\ZFC$ and $259$
+conditionally), leaving $160$ unresolved candidates ($26.8\%$). Of these $160$
+candidates, $141$ ($88.1\%$) are formally refuted in Lean~4 by the conditional
+exclusion theorems of \cref{ch:exclusions-frontier}---including all $15$
+remaining large countably tight non-sequential candidates under $\mathsf{PFA}$
+via Dow and Juh\'asz~(2023)~\cite{dow-juhasz-2023}---while $19$ candidates
+($11.9\%$), every one a non-separable completely normal profile of uncountable
+tightness, currently stand without Lean refutation. This closing chapter traces
+every remaining open problem in Volume~2 across six sections:
+\begin{enumerate}
+  \item \textbf{\Cref{sec:anatomy-160}:} exact quantitative anatomy of the
+    $160$ unresolved candidates ($141$ Lean-refuted versus $19$ unrefuted).
+  \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
+    structured subfrontiers (Triples~1, 2, 4, and~5).
+  \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
+    problem~(1964/1971) and large countably tight compacta.
+  \item \textbf{\Cref{sec:lineage-dow-juhasz}:} large hereditarily separable
+    sequentially compact spaces (Triple~7).
+  \item \textbf{\Cref{sec:lineage-arkhangelskii-tall}:} the
+    Arkhangel'ski\u{\i}--Tall problem for completely normal Corson and Eberlein
+    compacta (Triples~3 and~6).
+  \item \textbf{\Cref{sec:nineteen-unrefuted}:} complete itemised walkthrough
+    of all $19$ non-Lean-refuted non-separable $\Tfive \land \neg(t\le\omega)$
+    profiles across their four exact structural groups.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Anatomy of the 160 Unresolved Candidates}
+\label{sec:anatomy-160}
+% ============================================================================
+
+Across the twenty-eight study properties, ten structural layers are $100\%$
+resolved---finite ($2/2$), countable ($3/3$), metrizable ($8/8$ in $\ZFC$),
+$\beta\N$ ($47/47$), perfectly normal ($25/25$), hereditarily paracompact
+($57/57$), linearly orderable ($25/25$), dyadic ($26/26$), extremally
+disconnected ($7/7$), and $F$-space ($13/13$)---all $1{,}568$ literal
+combinations of size at most~$2$ are settled ($0$ remaining), every
+first-countable or Fr\'echet--Urysohn profile outside $\mathrm{Cor} \land
+\Tfive \land \neg\mathrm{hPar}$ is resolved, and $438$ of the $598$ candidates
+($73.2\%$) carry Lean-verified witnesses.
+
+What remains is a compact, sharply structured core of $160$ unresolved
+candidates. \Cref{tab:anatomy-160} decomposes all $160$ candidates by our
+Lean-verified conditional exclusion theorems from
+\cref{ch:exclusions-frontier}. Because several candidates violate more than one
+conditional exclusion simultaneously, the individual exclusion counts overlap;
+their union covers exactly $141$ of the $160$ unresolved candidates ($88.1\%$),
+leaving precisely $19$ unrefuted candidates ($11.9\%$).
+
+\begin{table}[htbp]
+\centering
+\caption{Decomposition of all $160$ remaining unresolved candidates by Lean-verified conditional exclusion theorems (\cref{ch:exclusions-frontier}). Individual exclusion rows overlap; their union formally refutes $141/160$ ($88.1\%$) of the unresolved universe in Lean~4, leaving $19$ non-separable $\Tfive \land \neg(t\le\omega)$ profiles.}
+\label{tab:anatomy-160}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.3cm}r>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Conditional exclusion (Lean~4) & Axiom regime (certified model) & Unres.\ hit & Frontier role \\
+\midrule
+$|X|\le\cont \implies \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) & $\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$ (Models~1, 4, 5a, 7a, 12) & $70$ & Closes Triples~1, 2, 5 (small non-$\mathrm{SeqC}$ / Efimov sector) \\
+$t\le\omega \land w\le\cont \implies |X|\le\cont$ (\cref{thm:pfa-dow-juhasz}) & $\mathsf{PFA}$ via Dow--Juh\'asz~$2023$ (Model~12, from supercompact) & $30$ ($15$ new) & Closes all $15$ remaining large countably tight non-$\mathrm{Seq}$ rows; also hits Triple~7 \\
+$\mathrm{ccc} \land t\le\omega \implies \mathrm{Sep}$ (\cref{thm:ma-sapirovskii-sep}) & $\mathsf{MA}(\aleph_1)$ (\v{S}apirovski\u{\i}, Model~4) & $27$ & Non-separable $\mathrm{ccc}$ countably tight compacta \\
+$\mathrm{Cor}/\mathrm{Eb} \land \Tfive \implies \mathrm{hPar}$ (\cref{thm:watson-fleissner-corson}) & $\diamondsuit_{\mathrm{stat}}$ in $L$ (Fleissner--Watson, Model~1) & $26$ & Closes all $26$ rows of Triples~3 and~6 (Corson/Eberlein $\Tfive$) \\
+$\mathrm{Sep} \land \Tfive \implies t\le\omega$ (\cref{thm:arhangelskii-jones-t5,thm:oca-sep-t5-tight}) & Pure $\mathsf{OCA}$ (Model~8) and $2^{\aleph_1}>\cont$ / $\CH$ (Models~1, 5a) & $20$ & All separable $\Tfive$ non-countably-tight compacta \\
+$\mathrm{hSep} \implies \Tsix$ (\cref{thm:ma-szentmiklossy-s}) & $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, Model~4) & $18$ & All remaining compact $S$-spaces, including Triple~7 ($6$) and Triple~5 ($12$) \\
+$\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \implies \mathrm{hSep}$ (\cref{thm:jones-scattered-hsep}) & $2^{\aleph_1}>\cont$ / $\CH$ (Jones, Models~1, 5a) & $2$ & Both remaining non-Corson scattered candidates \\
+\midrule
+\textbf{Union of Lean-verified refutations} & \textbf{Six consistent regimes above} & \textbf{$141$} ($88.1\%$) & \textbf{No $\ZFC$ witness can exist for any of these $141$ profiles} \\
+\textbf{Non-Lean-refuted unresolved rows} & \textbf{All in $\neg\mathrm{Sep} \land \Tfive \land \neg(t\le\omega)$} & \textbf{$19$} ($11.9\%$) & \textbf{Itemised across four groups in \cref{sec:nineteen-unrefuted}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A striking structural message emerges from \cref{tab:anatomy-160}: \emph{none}
+of the $141$ Lean-refuted candidates can possibly admit an unconditional $\ZFC$
+construction, because each is already refuted in a machine-checked consistent
+extension of $\ZFC$ (relative to $\mathrm{Con}(\ZFC)$ for the $126$ rows
+covered by $\mathfrak{t}=\cont$, $2^{\aleph_1}>\cont$, $\mathsf{MA}(\aleph_1)$,
+$\diamondsuit_{\mathrm{stat}}$, and pure $\mathsf{OCA}$, and relative to
+$\mathrm{Con}(\ZFC + \exists\text{ supercompact cardinal})$ for the $15$
+additional rows covered by Dow--Juh\'asz under $\mathsf{PFA}$). For these $141$
+candidates, the only remaining mathematical question is \emph{consistent
+existence} under suitable set-theoretic hypotheses; for the $19$ unrefuted
+candidates, both consistent existence and conditional refutation remain open
+within our Lean library, and in most cases within the published literature as
+well.
+
+The five sections that follow trace the historical origins, landmark partial
+results, forcing-axiom boundaries, and exact candidate footprints of every
+open problem underlying these $160$ profiles.
+
+% ============================================================================
+\section{Efimov's Problem (1969) and Its Structured Subfrontiers}
+\label{sec:lineage-efimov}
+% ============================================================================
+
+\subsection*{Historical Lineage}
+
+In~1969, B.~A.\ Efimov~\cite{efimov-1969} proved that every infinite dyadic
+compactum contains either a nontrivial convergent sequence or a homeomorphic
+copy of $\beta\N$, and asked whether the same dichotomy holds for \emph{every}
+infinite compact Hausdorff space. An infinite compact Hausdorff space
+containing neither a nontrivial convergent sequence ($\neg\mathrm{Conv}$) nor
+a copy of $\beta\N$ ($\neg\beta\N$) is now called an \emph{Efimov space}.
+
+Six landmarks define the half-century trajectory of Efimov's problem:
+\begin{enumerate}
+  \item \textbf{Fedorchuk~(1975, 1976)~\cite{fedorchuk-1975,fedorchuk-1976}:}
+    under Jensen's diamond principle $\Diam$, Fedorchuk constructed a compact
+    Hausdorff, hereditarily separable, completely normal, countably tight
+    Efimov space of cardinality $2^{\cont}$ (formalised in
+    \cref{ch:diamond-efimov}, where $\Diam$ also powers connected, duplicated,
+    measure-carrying, non-countably-tight, and pointed-cone Efimov compacta).
+  \item \textbf{Fedorchuk~(1977)~\cite{fedorchuk-1977}:} weakening $\Diam$ to
+    $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ (consistent in the
+    Cohen model $L[\mathrm{Add}(\omega, \omega_2)]$), Fedorchuk built a
+    zero-dimensional Efimov space of cardinality $\cont$ (formalised in
+    \cref{subsec:fedorchuk-77}, together with its connected cone and
+    irreducible Suslin--Fedorchuk variant).
+  \item \textbf{Dow~(2005)~\cite{dow-2005}:} constructing an Efimov space
+    from $\mathrm{cf}([\mathfrak{s}]^{\aleph_0}) = \mathfrak{s}$ together with
+    $\mathfrak{b} = \mathfrak{c}$ or related cardinal-characteristic hypotheses
+    demonstrated that Efimov spaces persist far beyond $\CH$ and $\Diam$.
+  \item \textbf{Dow and Fremlin~(2007)~\cite{dow-fremlin-2007}:} in the
+    random-real model $L[\mathrm{Random}(\omega_2)]$ (Model~9 of our forcing
+    library, where $\mathfrak{d} = \aleph_1 < \cont = \aleph_2$), the Stone
+    space of the ground-model Boolean algebra $(\pow{\omega}/\mathrm{fin})^V$
+    is an Efimov space of weight $\cont$ and cardinality $\cont$. However, as
+    a Stone space of a $\sigma$-complete ground-model algebra, it maps
+    continuously onto $2^{\omega_1}$ and therefore fails countable tightness.
+  \item \textbf{Dow and Shelah~(2013)~\cite{dow-shelah-2013}:} under
+    Martin's Axiom ($\mathsf{MA}$, with $\cont = \aleph_2$ or suitable
+    cardinal arithmetic), an Efimov space still exists---showing that
+    $\mathsf{MA}(\aleph_1)$ alone does not rule out all Efimov compacta,
+    even though $\mathfrak{t} = \cont$ rules out every Efimov space of
+    cardinality $\le \cont$ (\cref{cor:ch-card-seqc}).
+  \item \textbf{Hart and van Mill~(2025)~\cite{hart-van-mill-2025}:} in a
+    comprehensive survey of Efimov's problem, Hart and van Mill summarise all
+    known consistent constructions (inverse limits, $T$-algebras, random-real
+    and $\mathsf{MA}$ constructions) and emphasise that the existence of an
+    Efimov space in $\ZFC$---equivalently, the consistency of ``no Efimov
+    space exists''---remains completely open.
+\end{enumerate}
+
+\subsection*{Exact Footprint in Volume~2: Triples~1, 2, 4, and~5}
+
+Inside our $28$-property classification, broad Efimov diversity is already
+realised conditionally under $\Diam$ and $\mathfrak{s} = \aleph_1 \land
+2^{\aleph_1} = \cont$ (including $\neg\mathrm{Conv} \land \neg\beta\N$ across
+both $t\le\omega$ and $\neg(t\le\omega)$, both $|X| \le \cont$ and $|X| > \cont$,
+both $w \le \cont$ and $w > \cont$, and $\mathrm{ZD}$, $\mathrm{C}$, and
+mixed). Four of the seven minimal unresolved size-$3$ triples in
+\cref{tab:ch-frontier-size2} capture the exact structured Efimov subfrontiers
+that remain open:
+
+\begin{openproblem}[Efimov's Problem and Its Four Structured Subfrontiers (Triples~1, 2, 4, 5)]
+\label{oq:efimov-frontier}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Small-cardinality countably tight, $\Tfive$, or $\mathrm{hSep}$
+    non-$\mathrm{SeqC}$ compacta (Triples~1, 2, and~5):}
+    $|X|\le\cont \land t\le\omega \land \neg\mathrm{SeqC}$ ($48$ unresolved
+    candidates), $|X|\le\cont \land \neg\mathrm{SeqC} \land \Tfive$ ($42$
+    candidates), and $|X|\le\cont \land \neg\mathrm{SeqC} \land \mathrm{hSep}$
+    ($12$ candidates). \textbf{Lean-verified boundary:} every single candidate
+    in Triples~1, 2, and~5 is formally refuted in Lean~4 under all five
+    hypotheses $\mathfrak{t} = \cont$, $\mathfrak{p} = \cont$,
+    $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1} > \cont$, and $\CH$
+    (\cref{cor:ch-card-seqc}), and Triple~5 is additionally refuted under
+    $\mathsf{MA}(\aleph_1)$ (\cref{thm:ma-szentmiklossy-s}). Because
+    $2^{\mathfrak{t}} \le |X|$ for every non-sequentially-compact compactum,
+    any consistent witness requires a model with $\mathfrak{t} < \cont$ and
+    $2^{\aleph_1} = \cont$ (such as a random-real or $T$-algebra model), while
+    avoiding the $\sigma$-completeness obstruction that forces
+    Dow--Fremlin's space onto $2^{\omega_1}$~\cite{dow-fremlin-2007,
+    hart-van-mill-2025}. Under $\mathsf{PFA}$, Balogh~\cite{balogh-1989} and
+    Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}
+    refute all three.
+  \item \emph{Completely normal non-countably-tight Efimov compacta
+    (Triple~4):} $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \Tfive$ ($21$
+    unresolved candidates: $9$ small candidates refuted in Lean~4 under
+    $\mathfrak{t} = \cont$ and $2^{\aleph_1} > \cont$; $3$ large separable
+    candidates refuted in Lean~4 under pure $\mathsf{OCA}$ and
+    $2^{\aleph_1} > \cont$; and $9$ large non-separable candidates sitting
+    among the $19$ unrefuted rows of \cref{sec:nineteen-unrefuted}). Preserving
+    $\Tfive$ alongside both an uncountable free sequence and $\neg\mathrm{Conv}$
+    confronts the Juh\'asz--Szentmikl\'ossy theorem on convergent free
+    sequences~\cite{juhasz-szentmiklossy-1992}, which shows that under
+    $\mathfrak{b} = \aleph_1$ or suitable cardinal hypotheses, free sequences
+    in compact spaces often acquire convergent subfamilies unless carefully
+    obstructed.
+  \item \emph{Completely normal $\mathrm{ccc}$ countably tight non-$\mathrm{hSep}$
+    Efimov compacta ($12$ candidates):} $6$ small candidates (refuted in Lean~4
+    under $\mathfrak{t}=\cont$ and $2^{\aleph_1}>\cont$, with the $3$
+    non-separable ones also refuted under $\mathsf{MA}(\aleph_1)$) and $6$
+    large candidates ($3$ non-separable $\mathrm{ccc}$ refuted under both
+    $\mathsf{MA}(\aleph_1)$ and $\mathsf{PFA}$, and $3$ separable candidates
+    newly refuted in Lean~4 under $\mathsf{PFA}$ by
+    \cref{thm:pfa-dow-juhasz}). Standard Fedorchuk-style $\Diam$ constructions
+    that maintain $\Tfive$ automatically force hereditary separability, leaving
+    consistent realisation of $\mathrm{ccc} \land t\le\omega \land \Tfive \land
+    \neg\mathrm{hSep} \land \neg\mathrm{Conv}$ open.
+  \item \emph{Overarching $\ZFC$ question:} whether \emph{any} Efimov space
+    exists in $\ZFC$ remains open~\cite{hart-van-mill-2025}; in our
+    classification, every realised Efimov witness uses either $\Diam$ or
+    $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$.
+\end{enumerate}
+\end{openproblem}
+
+% ============================================================================
+\section{The Moore--Mr\'owka Problem (1964/1971) and Large Countably Tight Compacta}
+\label{sec:lineage-moore-mrowka}
+% ============================================================================
+
+\subsection*{Historical Lineage}
+
+In~1964, R.~C.\ Moore and S.\ Mr\'owka~\cite{moore-mrowka-1964} introduced
+spaces whose topology is determined by countable subsets (countable tightness),
+and A.~V.\ Arhangel'ski\u{\i}~\cite{arhangelskii-1971-bicompacta} sharpened the
+question into what became known as the \emph{Moore--Mr\'owka problem}: is every
+compact Hausdorff space of countable tightness sequential?
+
+The problem's sixty-year lineage runs directly through the heart of set-theoretic
+topology:
+\begin{enumerate}
+  \item \textbf{Arhangel'ski\u{\i}~(1971)~\cite{arhangelskii-1971-bicompacta}:}
+    characterised countable tightness in compact Hausdorff spaces via the
+    absence of $\omega_1$-free sequences ($t(X) = F(X)$), establishing the
+    combinatorial criterion used throughout this monograph.
+  \item \textbf{Ostaszewski~(1976)~\cite{ostaszewski-1976} and
+    Fedorchuk~(1976)~\cite{fedorchuk-1976}:} under $\clubsuit + \CH$ (in
+    particular under $\Diam$), Ostaszewski's compactification $O^*$ is
+    compact, Hausdorff, hereditarily separable, scattered, sequentially compact,
+    and countably tight yet \emph{not} sequential (the non-isolated point
+    $\infty$ lies in the closure of the open countable-closure subspace $O$
+    without being the limit of any sequence from $O$). Fedorchuk's compactum
+    $F_{\Diam}$ fails even sequential compactness while remaining countably
+    tight and hereditarily separable. Both are formalised in
+    \cref{ch:diamond-efimov}.
+  \item \textbf{Ismail and Nyikos~(1980)~\cite{ismail-nyikos-1980}:} isolated
+    \emph{$C$-closed} spaces (every countably compact subset is closed), proved
+    that compact $C$-closed spaces satisfy $|\cl{D}| \le \cont$ for countable
+    $D$, and connected $C$-closedness to sequentiality via Booth's
+    lemma~\cite{booth-1970} (all formalised in Lean~4 in
+    \cref{thm:ismail-nyikos-booth-bridges}).
+  \item \textbf{Balogh~(1989)~\cite{balogh-1989}:} proved under the Proper
+    Forcing Axiom $\mathsf{PFA}$ that every compact Hausdorff space of
+    countable tightness is sequential (indeed $C$-closed and even of countable
+    character at some point of every closed subspace), establishing the
+    independence of the Moore--Mr\'owka problem from $\ZFC$ (relative to a
+    supercompact cardinal).
+  \item \textbf{Dow and Eisworth~(2015)~\cite{dow-eisworth-2015}:} proved
+    that $\CH$ alone is \emph{consistent} with the Moore--Mr\'owka property:
+    starting from a supercompact cardinal, one can force $\CH$ together with
+    ``every compact Hausdorff space of countable tightness is sequential,''
+    showing that $\CH$ by itself does not produce an Ostaszewski or Fedorchuk
+    counterexample.
+  \item \textbf{Dow and Juh\'asz~(2023)~\cite{dow-juhasz-2023}:} proved via a
+    single-step side-condition proper poset under $\mathsf{PFA}$ that every
+    regular Hausdorff space without an $\omega_1$-free sequence satisfies
+    $|X| \le \max(w(X), \aleph_0)^{\aleph_0}$, and in particular every compact
+    Hausdorff countably tight space of weight $\le \cont$ has cardinality
+    $\le \cont$ (\cref{thm:pfa-dow-juhasz}).
+\end{enumerate}
+
+\subsection*{Exact Footprint in Volume~2 and Honest Boundary}
+
+In Volume~2, all \emph{small-cardinality} ($|X| \le \cont$) countably tight
+sequentially compact non-sequential profiles are already resolved under $\Diam$
+(anchored by Ostaszewski's $O^*$ and its sums, cones, and wedges). Across the
+$160$ unresolved candidates, exactly $30$ candidates lie in the large countably
+tight non-sequential sector
+$|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq}$:
+\begin{itemize}
+  \item $6$ candidates in $\mathrm{hSep} \land \mathrm{SeqC}$ (Triple~7,
+    discussed in \cref{sec:lineage-dow-juhasz});
+  \item $3$ candidates in $\mathrm{ccc} \land \neg\mathrm{Sep} \land \Tfive
+    \land \neg\mathrm{SeqC}$ (also refuted under $\mathsf{MA}(\aleph_1)$ by
+    \cref{thm:ma-sapirovskii-sep});
+  \item $6$ candidates in $\mathrm{ccc} \land \neg\mathrm{Sep} \land
+    \neg\mathrm{hSep} \land \mathrm{SeqC}$ (also refuted under
+    $\mathsf{MA}(\aleph_1)$ by \cref{thm:ma-sapirovskii-sep});
+  \item \textbf{$15$ candidates newly refuted exclusively by Dow--Juh\'asz~(2023)
+    under $\mathsf{PFA}$ (\cref{thm:pfa-dow-juhasz}):} $6$ non-$\mathrm{ccc}$
+    $\mathrm{SeqC}$ candidates ($3$ non-$\Tfive$, $3$ $\Tfive$), $3$ separable
+    $\Tfive$ non-$\mathrm{SeqC}$ Efimov candidates, and $6$ separable
+    $\neg\mathrm{hSep}$ $\mathrm{SeqC}$ candidates ($3$ non-$\Tfive$, $3$
+    $\Tfive$).
+\end{itemize}
+
+\begin{openproblem}[Consistent Existence of Large Countably Tight Non-Sequential Sequentially Compact Spaces]
+\label{oq:moore-mrowka-large}
+By \cref{thm:pfa-dow-juhasz}, all $30$ unresolved candidates in
+$|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq}$ are
+now formally refuted in Lean~4 under $\mathsf{PFA}$ (consistent relative to a
+supercompact cardinal, Model~12), matching the exact set of $15$ previously
+unrefuted candidates that Balogh's~$1989$ sequentiality theorem would cover.
+(As recorded in \cref{rem:dj-vs-balogh}, full Balogh sequentiality is not
+formalised in Lean~4; our Lean library formalises Dow--Juh\'asz~$2023$ together
+with the $\ZFC$ Ismail--Nyikos and Booth bridges of
+\cref{thm:ismail-nyikos-booth-bridges}.) On the consistency side, however,
+realising the $18$ non-$\mathrm{hSep}$ sequentially compact rows in
+$|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq} \land
+\mathrm{SeqC}$ remains open: taking a disjoint sum of Ostaszewski's $O^*$ with
+a large compactum fails unless the partner is itself countably tight,
+sequentially compact, and of cardinality $> \cont$ with weight $\le \cont$,
+bringing the question into direct contact with the large hereditarily separable
+sequentially compact problem below.
+\end{openproblem}
+
+% ============================================================================
+\section{Large Hereditarily Separable Sequentially Compact Spaces}
+\label{sec:lineage-dow-juhasz}
+% ============================================================================
+
+\subsection*{Historical Lineage}
+
+In~1967, A.\ Hajnal and I.\ Juh\'asz~\cite{hajnal-juhasz-1967} proved in $\ZFC$
+that every Hausdorff hereditarily separable space has cardinality at most
+$2^{\cont}$ (in fact, even every regular hereditarily separable space has
+weight at most $\cont$, hence cardinality at most $2^{\cont}$). Eight years
+later, V.~V.\ Fedorchuk~\cite{fedorchuk-1975,fedorchuk-1976} showed under
+$\Diam$ that the Hajnal--Juh\'asz bound is sharp even for compact Hausdorff
+spaces: $F_{\Diam}$ is compact, Hausdorff, and hereditarily separable of
+cardinality $2^{\cont}$, with no nontrivial convergent sequences.
+
+In~1980, Z.\ Szentmikl\'ossy~\cite{szentmiklossy-1980} proved under
+$\mathsf{MA}(\aleph_1)$ that no compact $S$-space exists
+(\cref{thm:ma-szentmiklossy-s}): every compact Hausdorff hereditarily separable
+space is perfectly normal, hence first countable, and therefore has cardinality
+at most $\cont$ by Arhangel'ski\u{\i}'s theorem
+(\cref{thm:arhangelskii}).
+
+This left a striking middle question at the interface of $S$-space theory and
+cardinality bounds for convergence classes (compare also the related work of
+Dow and Juh\'asz~\cite{dow-juhasz-2021} on the cardinality of separable
+pseudoradial spaces): is it consistent with $\ZFC$ that there exists a compact
+Hausdorff, hereditarily separable, \emph{sequentially compact} space of
+cardinality strictly exceeding $\cont$? Notice the exact gap between our
+existing witnesses: Fedorchuk's~$1975$ space $F_{\Diam}$ has cardinality
+$2^{\cont}$ and is hereditarily separable, but is anti-sequentially-compact,
+whereas Ostaszewski's~$O^*$ is sequentially compact and hereditarily separable,
+but has cardinality $\aleph_1 \le \cont$.
+
+\subsection*{Exact Footprint in Volume~2: Triple~7}
+
+\begin{openproblem}[Large Hereditarily Separable Sequentially Compact Spaces (Triple~7)]
+\label{oq:dow-juhasz}
+Triple~7 ($\neg(|X|\le\cont) \land \mathrm{SeqC} \land \mathrm{hSep}$) of
+\cref{tab:ch-frontier-size2} consists of exactly $6$ unresolved
+candidates, all sharing $w \le \cont$, $\mathrm{Sep}$, $\mathrm{ccc}$,
+$t \le \omega$, $\mathrm{SeqC}$, $\mathrm{Conv}$, $\mathrm{hSep}$, and
+$|X| > \cont$, stratified by $\Tfive \in \{\mathrm{T}, \mathrm{F}\}$ and the
+three connectedness/zero-dimensionality flavours ($\mathrm{ZD}$, $\mathrm{C}$,
+and $\neg\mathrm{ZD} \land \neg\mathrm{C}$). \textbf{Lean-verified boundary:}
+all $6$ candidates are formally refuted in Lean~4 under \emph{both}
+$\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, \cref{thm:ma-szentmiklossy-s}) and
+$\mathsf{PFA}$ (Dow--Juh\'asz~$2023$, \cref{thm:pfa-dow-juhasz}), so none can
+exist in $\ZFC$. Whether any model of $\ZFC$ admits a space realising Triple~7
+remains open.
+\end{openproblem}
+
+% ============================================================================
+\section{The Arkhangel'ski\u{\i}--Tall Problem for Completely Normal Corson and Eberlein Compacta}
+\label{sec:lineage-arkhangelskii-tall}
+% ============================================================================
+
+\subsection*{Historical Lineage}
+
+Every Eberlein compactum is Corson compact, and every Corson compactum is
+Fr\'echet--Urysohn. In~1980, K.\ Alster and R.\ Pol~\cite{alster-pol-1980} and
+N.~N.\ Yakovlev~\cite{yakovlev-1980} (\cref{thm:yakovlev-corson}) established
+the fundamental covering structure of these classes: every open subspace of an
+Eberlein compactum is $\sigma$-metacompact, and every open subspace of a Corson
+compactum is metalindel\"of. Combined with the classical Michael--Nagami
+equivalence between paracompactness and collectionwise normality plus
+metacompactness, this led directly to the \emph{Arkhangel'ski\u{\i}--Tall
+problem} (surveyed in \emph{Open Problems in Topology~II}~\cite{pearl-2007-open-problems-ii}):
+must every normal, locally compact, metacompact (or metalindel\"of) Hausdorff
+space be paracompact---and, specialised to open subspaces of compacta, must
+every completely normal ($\Tfive$) Corson or Eberlein compactum be hereditarily
+paracompact?
+
+Five milestones trace the history of this problem:
+\begin{enumerate}
+  \item \textbf{Fleissner~(1974)~\cite{fleissner-1974},
+    Watson~(1982)~\cite{watson-1982}, and Balogh~(1991)~\cite{balogh-1991}:}
+    under $\diamondsuit_{\mathrm{stat}}$ in G\"odel's constructible universe
+    $V = L$, every normal, locally compact, Hausdorff, countably tight,
+    metalindel\"of space is paracompact; consequently, in $L$, every
+    completely normal Corson (hence Eberlein) compactum is hereditarily
+    paracompact (formalised end-to-end in Lean~4 as
+    \cref{thm:watson-fleissner-corson}, together with $L \models
+    \diamondsuit_{\mathrm{stat}}$ in Model~1).
+  \item \textbf{Balogh--Fleissner--Shelah ($\ZFC$):} unconditionally in $\ZFC$,
+    every normal, locally compact, metalindel\"of, collectionwise Hausdorff
+    space is paracompact (\cref{thm:bfs-zfc-paracompact}), reducing
+    $\mathrm{Cor} \land \Tfive \implies \mathrm{hPar}$ purely to
+    collectionwise Hausdorffness of open subspaces.
+  \item \textbf{Gruenhage and Koszmider~(1996)~\cite{gruenhage-koszmider-1996}:}
+    constructed a consistent counterexample to the general
+    Arkhangel'ski\u{\i}--Tall problem---a normal, locally compact, metacompact
+    space that is not paracompact---using a forcing construction. However,
+    their space is normal rather than hereditarily normal, so its one-point
+    compactification fails $\Tfive$.
+  \item \textbf{Gruenhage and Koszmider~(1996b)~\cite{gruenhage-koszmider-1996b}:}
+    proved under $\mathsf{MA}(\aleph_1)$ that every normal, locally compact,
+    metalindel\"of space is paracompact; combined with Yakovlev's covering
+    theorem (\cref{thm:yakovlev-corson}), every completely normal Corson
+    compactum is therefore hereditarily paracompact under $\mathsf{MA}(\aleph_1)$.
+  \item \textbf{Larson and Tall~(2010)~\cite{larson-tall-2010}:} proved that
+    even in the forcing model $\mathsf{PFA}(S)[S]$ (where coherent Souslin
+    trees survive), every locally compact perfectly normal---and more broadly
+    every normal locally compact countably tight metalindel\"of---space is
+    paracompact, closing yet another natural avenue toward a counterexample.
+\end{enumerate}
+
+\subsection*{Exact Footprint in Volume~2: Triples~3 and~6}
+
+\begin{openproblem}[Completely Normal Non-Hereditarily-Paracompact Corson and Eberlein Compacta (Triples~3 and~6)]
+\label{oq:t6-hpar-eb-boundary}
+With every non-Corson first-countable and Fr\'echet--Urysohn profile completely
+resolved, the entire $\mathrm{C}_1$ and $\mathrm{FU}$ frontier of Volume~2
+collapses to Triple~3 ($\neg\mathrm{hPar} \land \Tfive \land \mathrm{Cor}$,
+$26$ candidates: $9$ first-countable, $17$ Fr\'echet--Urysohn
+non-first-countable; $2$ scattered; $6$ $\mathrm{ccc}$ and $20$
+non-$\mathrm{ccc}$) and its Eberlein subcase Triple~6
+($\neg\mathrm{hPar} \land \Tfive \land \mathrm{Eb}$, $11$ candidates, all
+non-$\mathrm{ccc}$ by Rosenthal's theorem). \textbf{Lean-verified boundary:}
+all $26$ candidates are formally refuted inside Lean~4 under
+$\diamondsuit_{\mathrm{stat}}$ in $L$ (\cref{thm:watson-fleissner-corson}), and
+all $6$ $\mathrm{ccc}$ candidates are additionally refuted in Lean~4 under both
+$\mathsf{MA}(\aleph_1)$ (\cref{thm:ma-corson-ccc}) and $2^{\aleph_1} > \cont$
+(\cref{thm:not-two-pow-corson-ccc-t5}). No $\ZFC$ example can exist, and
+whether \emph{any} completely normal non-hereditarily-paracompact Corson or
+Eberlein compactum is consistent with $\ZFC$ remains an open forcing
+problem~\cite{pearl-2007-open-problems-ii}.
+\end{openproblem}
+
+% ============================================================================
+\section{The Nineteen Unrefuted Non-Separable \texorpdfstring{$\Tfive$}{T5*} Compacta of Uncountable Tightness}
+\label{sec:nineteen-unrefuted}
+% ============================================================================
+
+\subsection*{Historical Lineage}
+
+After our sixteen Lean-verified conditional exclusion theorems formally refute
+$141$ of the $160$ unresolved candidates ($88.1\%$), every single one of the
+remaining $19$ non-Lean-refuted candidates shares the conjunction
+\[
+  \neg\mathrm{Sep} \;\land\; \Tfive \;\land\; \neg(t \le \omega) \;\land\; \neg\beta\N \;\land\; \neg\mathrm{Sc} \;\land\; \neg\mathrm{LO} \;\land\; \neg\mathrm{Dy} \;\land\; \neg\mathrm{Cor} \;\land\; \neg F.
+\]
+Why does this exact conjunction evade every conditional exclusion currently
+known? Three classical lines of work explain the exact obstruction:
+\begin{enumerate}
+  \item \textbf{Jones~(1937)~\cite{jones-1937} and
+    Arhangel'ski\u{\i}~(1971)~\cite{arhangelskii-1971-bicompacta}:} Jones's
+    counting argument (\cref{thm:arhangelskii-jones-t5}) kills $\Tfive \land
+    \neg(t\le\omega)$ under $2^{\aleph_1} > \cont$ whenever $X$ is
+    \emph{separable}, by injecting $\pow{F}$ for an $\omega_1$-free sequence
+    $F$ into $\pow{D}$ for a countable dense set $D$. Once separability fails
+    ($\neg\mathrm{Sep}$), this injection collapses---even under $\mathrm{ccc}$,
+    since \v{S}apirovski\u{\i}'s regular-open bound
+    $\card{\mathrm{RO}(X)} \le \cont$ (\cref{thm:sapirovskii-ro-bound}) does
+    not prevent $2^{\aleph_1} \le \cont$, while under $2^{\aleph_1} > \cont$
+    the non-separable $\mathrm{ccc}$ case still requires controlling
+    regular-open separation of an uncountable free sequence without
+    separability.
+  \item \textbf{Juh\'asz and Szentmikl\'ossy~(1992)~\cite{juhasz-szentmiklossy-1992}:}
+    studied convergent free sequences in compact Hausdorff spaces and showed
+    that uncountable free sequences in compact spaces of small tightness or
+    under cardinal bounds frequently contain convergent $\omega_1$-sequences
+    or nontrivial $\omega$-sequences---creating a delicate tension between
+    $\Tfive$, $\neg(t\le\omega)$, and $\neg\mathrm{Conv}$ (affecting $9$ of
+    our $19$ unrefuted rows, namely the $9$ large non-separable rows of
+    Triple~4).
+  \item \textbf{Nyikos, Soukup, and Veli\v{c}kovi\'c~(1995)~\cite{nyikos-soukup-velickovic-1995}:}
+    on the consistency side, constructed completely normal compactifications of
+    uncountable tightness ($\gamma\N$ spaces under $\mathsf{MA}(\aleph_1) +
+    \mathsf{NSV}$ and $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH +
+    \mathsf{NSV}_\sigma$, formalised in \cref{sec:nsv-gamma-n}), resolving
+    all \emph{separable} $\Tfive \land \neg(t\le\omega)$ profiles and (via
+    disjoint sums with Suslin compacta in Model~6b) the zero-dimensional and
+    mixed radial $\mathrm{ccc}$ non-separable $\Tfive$ profiles. On the
+    exclusion side, their pure-$\mathsf{OCA}$ theorem
+    (\cref{thm:oca-sep-t5-tight}) refutes all $20$ separable
+    $\Tfive \land \neg(t\le\omega)$ unresolved rows, and their
+    $\mathsf{OCA} + \text{Moore--Mr\'owka}$ bridge forces
+    $\Tfive \implies \mathrm{SeqC}$ under $\mathsf{PFA}$---which in the
+    literature would exclude the $12$ non-$\mathrm{SeqC}$ rows among our $19$
+    under $\mathsf{PFA}$, while leaving the $7$ $\mathrm{SeqC}$ rows untouched
+    even under $\mathsf{PFA}$.
+\end{enumerate}
+
+\subsection*{Explicit Walkthrough of All Nineteen Unrefuted Profiles}
+
+The $19$ non-Lean-refuted unresolved candidates partition cleanly into four
+exact structural groups, catalogued completely in \cref{tab:nineteen-unrefuted}:
+
+\begin{enumerate}
+  \item \textbf{Group~A: Three huge ($w > \cont$) completely normal Efimov
+    profiles (rows~1--3).} These satisfy $|X| > \cont$, $w > \cont$,
+    $\neg\mathrm{ccc}$, $\neg\mathrm{Sep}$, $\neg(t\le\omega)$,
+    $\neg\mathrm{SeqC}$, $\neg\mathrm{Conv}$, $\neg\beta\N$, and $\Tfive$,
+    varying over the three connectedness/zero-dimensionality flavours
+    ($\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and $\mathrm{ZD}$).
+    All three belong to Triple~4 ($\neg(t\le\omega) \land \neg\mathrm{Conv}
+    \land \Tfive$). Because $w > \cont$, they sit outside Dow--Juh\'asz's
+    $w \le \cont$ hypothesis and require both uncountable tightness failure and
+    $\Tfive$ without any nontrivial convergent sequence.
+  \item \textbf{Group~B: Three non-$\mathrm{ccc}$, weight-$\le\cont$ completely
+    normal Efimov profiles (rows~4--6).} Identical to Group~A except that
+    $w \le \cont$ holds while $|X| > \cont$ and $\neg\mathrm{ccc}$ remain
+    (again spanning $\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and
+    $\mathrm{ZD}$, and all three in Triple~4). Note that once a nontrivial
+    convergent sequence is allowed ($\mathrm{Conv}$), every corresponding
+    non-$\mathrm{ccc}$ $\Tfive \land \neg(t\le\omega)$ profile is already
+    resolved in $\ZFC$ or under $\Diam$ (via $[0, \omega_1]$ and its sums and
+    wedges with Fedorchuk compacta).
+  \item \textbf{Group~C: Nine large ($|X| > \cont$) $\mathrm{ccc}$
+    non-separable completely normal profiles (rows~7--15).} Every row in
+    Group~C has $|X| > \cont$, $w \le \cont$, $\mathrm{ccc}$,
+    $\neg\mathrm{Sep}$, $\neg(t\le\omega)$, $\neg\mathrm{Rad}$, and $\Tfive$,
+    splitting into three convergence triads (each across
+    $\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and $\mathrm{ZD}$):
+    \begin{itemize}
+      \item \emph{Rows~7--9 (Efimov, $\neg\mathrm{Conv} \land \neg\mathrm{SeqC}$):}
+        the final three rows of Triple~4, combining $\mathrm{ccc}$, $\Tfive$,
+        $\neg(t\le\omega)$, and no convergent sequences;
+      \item \emph{Rows~10--12 ($\mathrm{Conv} \land \neg\mathrm{SeqC}$):}
+        large $\mathrm{ccc}$ non-separable $\Tfive$ compacta with a convergent
+        sequence but failing sequential compactness;
+      \item \emph{Rows~13--15 ($\mathrm{SeqC} \land \mathrm{Conv}$):}
+        large $\mathrm{ccc}$ non-separable $\Tfive$ sequentially compact spaces
+        of uncountable tightness and cardinality $> \cont$ (for which even
+        $\mathsf{PFA}$ does not directly apply via $\Tfive \implies \mathrm{SeqC}$).
+    \end{itemize}
+  \item \textbf{Group~D: Four small ($|X| \le \cont$) $\mathrm{ccc}$
+    non-separable completely normal sequentially compact profiles (rows~16--19).}
+    All four satisfy $|X| \le \cont$, $w \le \cont$, $\mathrm{ccc}$,
+    $\neg\mathrm{Sep}$, $\neg(t\le\omega)$, $\mathrm{SeqC}$, $\mathrm{Conv}$,
+    and $\Tfive$:
+    \begin{itemize}
+      \item \emph{Rows~16--18 (non-radial, $\neg\mathrm{Rad}$):} across
+        $\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and
+        $\mathrm{ZD}$. By \cref{thm:sapirovskii-ro-bound} and
+        \cref{sec:nsv-gamma-n}, combining a non-separable $\mathrm{ccc}$
+        $\Tfive$ space with a non-radial $\Tfive$ space of uncountable
+        tightness without breaking $\mathrm{ccc}$ or $\Tfive$ requires a
+        non-radial $\gamma\N$-type construction compatible with a Suslin
+        continuum;
+      \item \emph{Row~19 (connected radial, $\mathrm{Rad} \land \mathrm{C}$):}
+        the single remaining radial profile among all $19$ unrefuted rows.
+        Whereas the zero-dimensional and disconnected mixed counterparts are
+        realised in Model~6b by $D_S \oplus \Opc{\gamma\N_\sigma}$ and
+        $S \oplus \Opc{\gamma\N_\sigma}$ (\cref{thm:suslin-nsv}), connecting
+        the Suslin continuum $S$ and $\Opc{\gamma\N_\sigma}$ into a single
+        \emph{connected} space while preserving all of $\mathrm{ccc}$,
+        $\neg\mathrm{Sep}$, $\mathrm{Rad}$, $\neg(t\le\omega)$, and $\Tfive$
+        fails under a naive wedge $S \vee \Opc{\gamma\N_\sigma}$ (because
+        $\Opc{\gamma\N_\sigma}$ is zero-dimensional, not connected) and fails
+        under a uniform cone $\UCone{\cdot}$ (which breaks $\Tfive$ by
+        Kat\v{e}tov's obstruction, \cref{thm:katetov-obstruction}), leaving this
+        single connected radial profile open.
+    \end{itemize}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete itemised inventory of all $19$ non-Lean-refuted unresolved candidates. Every row satisfies $\neg\mathrm{Sep} \land \Tfive \land \neg(t\le\omega) \land \neg\beta\N \land \neg\mathrm{Sc} \land \neg\mathrm{LO} \land \neg\mathrm{Dy} \land \neg\mathrm{Cor} \land \neg F$. The column ``Flavour'' records the $(\mathrm{ZD}, \mathrm{C})$ triad: $\mathrm{M} = \neg\mathrm{ZD} \land \neg\mathrm{C}$ (mixed disconnected), $\mathrm{C}$ (connected), $\mathrm{ZD}$ (zero-dimensional).}
+\label{tab:nineteen-unrefuted}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}r l c c c c c c >{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\# & Group & $|X|\le\cont$ & $w\le\cont$ & $\mathrm{ccc}$ & $\mathrm{Rad}$ & $\mathrm{SeqC}$ & $\mathrm{Conv}$ & Flavour and status \\
+\midrule
+1--3 & A (huge $w>\cont$) & F & F & F & F & F & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (Triple~4, Efimov; $\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
+4--6 & B (non-$\mathrm{ccc}$, $w\le\cont$) & F & T & F & F & F & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (Triple~4, Efimov; $\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
+7--9 & C1 (large $\mathrm{ccc}$ Efimov) & F & T & T & F & F & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (Triple~4, Efimov; $\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
+10--12 & C2 (large $\mathrm{ccc}$ $\mathrm{Conv}\land\neg\mathrm{SeqC}$) & F & T & T & F & F & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ ($\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
+13--15 & C3 (large $\mathrm{ccc}$ $\mathrm{SeqC}$) & F & T & T & F & T & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (open in both existence and $\mathsf{PFA}$ refutation) \\
+16--18 & D1 (small $\mathrm{ccc}$ non-$\mathrm{Rad}$) & T & T & T & F & T & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (non-radial $\mathrm{ccc}$ $\Tfive$ $\neg\mathrm{Sep}$ $\neg(t\le\omega)$) \\
+19 & D2 (small $\mathrm{ccc}$ connected $\mathrm{Rad}$) & T & T & T & T & T & T & $\mathrm{C}$ only (connected counterpart of $S \oplus \Opc{\gamma\N_\sigma}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{openproblem}[The Nineteen Unrefuted Non-Separable $\Tfive \land \neg(t\le\omega)$ Profiles]
+\label{oq:nineteen-unrefuted}
+Settle the remaining $19$ non-Lean-refuted candidates of
+\cref{tab:nineteen-unrefuted}:
+\begin{enumerate}
+  \item On the \emph{formal refutation} side, formalising Balogh's~$1989$
+    Moore--Mr\'owka theorem under $\mathsf{PFA}$ and combining it with our
+    already-verified pure-$\mathsf{OCA}$ bridge
+    (\cref{thm:oca-sep-t5-tight}(2), $\mathsf{OCA} + \text{Moore--Mr\'owka}
+    \vdash \Tfive \implies \mathrm{SeqC}$) would formally refute rows~1--12
+    ($12$ of the $19$ rows), pushing Lean-verified conditional refutations to
+    $153/160$ ($95.6\%$).
+  \item On the \emph{consistent existence} side, constructing a connected
+    $\mathrm{ccc}$, non-separable, radial, completely normal compactum of
+    uncountable tightness (row~19, perhaps by a connected $\gamma\N$-like
+    modification over a Suslin continuum in Model~6b), or any non-radial or
+    large $\mathrm{ccc}$ $\Tfive$ compactum of uncountable tightness
+    (rows~13--18), remains an attractive open research problem in
+    set-theoretic compact topology.
+\end{enumerate}
+\end{openproblem}

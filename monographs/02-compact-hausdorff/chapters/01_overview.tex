@@ -1,0 +1,279 @@
+\chapter{The Compact Hausdorff Landscape and Classification Overview}
+\label{ch:overview}
+
+Every classification in this monograph takes place inside the category of
+compact Hausdorff spaces. Before Part~\ref{part:foundations} motivates and
+defines the twenty-eight properties that subdivide this class, we record the
+elementary consequences of the standing ambient hypotheses
+$\mathrm{Cmp} \land \Ttwo$, establish our notational conventions, index all
+twenty-eight properties, and summarise the global state of the Lean-verified
+classification. Throughout, our definitions follow standard conventions in
+general topology~\cite{engelking,willard,steen-seebach-2e,
+encyclopedia-general-topology}, matching our Lean~4 formalisation against
+Mathlib word for word.
+
+% ============================================================================
+\section{Ambient Consequences of Compactness and Hausdorffness}
+\label{sec:ambient-ch}
+% ============================================================================
+
+When Felix Hausdorff~\cite{hausdorff-1914} axiomatised neighbourhood spaces in
+1914 and Pavel Alexandroff and Paul Urysohn~\cite{alexandroff-urysohn-1929}
+developed the systematic theory of bicompact spaces in the 1920s (completed by
+Andrey Tychonoff's product theorem in~1930~\cite{tychonoff-1930}), they
+discovered that compactness and Hausdorff separation reinforce one another with
+extraordinary rigidity. In unrestricted general topology, regularity, complete
+regularity, normality, paracompactness, Lindel\"ofness, $\sigma$-compactness,
+countable compactness, and local compactness are all distinct, delicately
+separated notions. Under $\mathrm{Cmp} \land \Ttwo$, this entire lower
+scaffolding becomes automatic.
+
+\begin{proposition}[Ambient consequences of $\mathrm{Cmp} \land \Ttwo$]
+\label{prop:ambient-ch}
+Let $X$ be a compact Hausdorff space. Writing $\Tthree$, $\Tthreehalf$,
+$\Tfour$, $\Tfive$, and $\Tsix$ for the non-$T_1$-assuming versions of
+regularity, complete regularity, normality, complete normality, and perfect
+normality (which coincide with $T_3$--$T_6$ under ambient $\Ttwo$), we have:
+\begin{enumerate}
+  \item $X$ is regular ($\Tthree$), completely regular (Tychonoff,
+    $\Tthreehalf$), normal ($\Tfour$), paracompact, Lindel\"of,
+    $\sigma$-compact, countably compact, locally compact, and a Baire space.
+  \item Every closed subset of $X$ is compact, and every compact subset of $X$
+    is closed. In particular, every continuous map $f : X \to Y$ into a
+    Hausdorff space $Y$ is closed, and every continuous bijection onto a
+    Hausdorff space is a homeomorphism.
+  \item $X$ is metrizable if and only if $X$ is second countable.
+  \item $X$ is zero-dimensional if and only if $X$ is totally disconnected.
+  \item Every open subset $U \subseteq X$ is locally compact and Hausdorff.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items~(1) and~(2) are standard foundations of point-set
+topology~\cite{engelking,willard}: compactness plus $\Ttwo$ separates points
+from closed sets (giving regularity) and closed sets from closed sets (giving
+normality, and hence complete regularity via Urysohn's lemma); compactness
+immediately implies paracompactness, Lindel\"ofness, $\sigma$-compactness,
+countable compactness, and local compactness, while local compactness and
+regularity yield the Baire category property. For~(3), compact metrizable
+spaces are separable and therefore second countable, while conversely a second
+countable compact Hausdorff space is regular and hence metrizable by the
+Urysohn metrization theorem~\cite{urysohn-1925-metrization}. For~(4), every
+zero-dimensional Hausdorff space is totally separated and hence totally
+disconnected; conversely, in a compact Hausdorff space the connected component
+of a point equals its quasicomponent (the intersection of all clopen sets
+containing it), so total disconnectedness forces the clopen neighbourhoods of
+each point to form a neighbourhood base~\cite[Theorem~6.2.9]{engelking}.
+Item~(5) holds because regularity gives every point $x \in U$ an open
+neighbourhood $V$ with $x \in V \subseteq \cl{V} \subseteq U$, and $\cl{V}$ is
+compact.
+\end{proof}
+
+\Cref{prop:ambient-ch} explains both the economy and the depth of the compact
+Hausdorff setting. Because basic separation and covering axioms hold
+universally, the nontrivial distinctions begin one level higher: cardinal
+bounds on size and weight, modes of convergence from first countability down to
+the presence of $\beta\N$, \emph{hereditary} versions of normality,
+paracompactness, and separability, weakly compact sets in Banach spaces, Stone
+duality and rings of continuous functions, and classical structural classes
+defined via order, products, and derived sets.
+
+\subsection{General Conventions}
+\label{sec:conventions}
+
+Throughout this monograph, $\cont = 2^{\aleph_0}$ denotes the cardinality of
+the continuum, $\cl{A}$ the closure of $A \subseteq X$, and $\Int(A)$ its
+interior. Following Mathlib and modern formalisations, finite sets include the
+empty set, countable sets include finite sets (meaning there is an injection
+into $\N$), and the empty space satisfies every universal property vacuously
+(it is finite, countable, separable, sequentially compact, connected,
+scattered, zero-dimensional, extremally disconnected, an $F$-space, linearly
+orderable, dyadic, Eberlein compact, and Corson compact, while failing
+$\mathrm{Conv}$ and $\beta\N$).
+
+% ============================================================================
+\section{Index of the Twenty-Eight Study Properties}
+\label{sec:property-index}
+% ============================================================================
+
+Part~\ref{part:foundations} motivates and defines all twenty-eight study
+properties across six thematic chapters, closing with the global implication
+diagram in \cref{ch:implication-web}. \Cref{tab:ch-property-index} serves as a
+quick lookup map from symbols and names to the chapter where each property is
+introduced.
+
+\begin{table}[ht]
+\centering
+\caption{The twenty-eight study properties under ambient $\mathrm{Cmp} \land \Ttwo$, grouped by their chapter in Part~\ref{part:foundations}.}
+\label{tab:ch-property-index}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Property & Chapter \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Cardinality, Weight, Metrizability, and Chain Conditions (\cref{ch:mot-size-cardinals})}} \\
+$\mathrm{Fin}$ & Finite & \cref{ch:mot-size-cardinals} \\
+$\mathrm{Cnt}$ & Countable & \cref{ch:mot-size-cardinals} \\
+$\card{X} \le \cont$ & Cardinality at most continuum & \cref{ch:mot-size-cardinals} \\
+$w \le \cont$ & Weight at most continuum & \cref{ch:mot-size-cardinals} \\
+$\mathrm{Met}$ & Metrizable & \cref{ch:mot-size-cardinals} \\
+$\mathrm{Sep}$ & Separable & \cref{ch:mot-size-cardinals} \\
+$\mathrm{ccc}$ & Countable chain condition & \cref{ch:mot-size-cardinals} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Sequential Convergence, Tightness, Radiality, and Efimov's Problem (\cref{ch:mot-convergence-efimov})}} \\
+$\mathrm{C}_1$ & First countable & \cref{ch:mot-convergence-efimov} \\
+$\mathrm{FU}$ & Fr\'echet--Urysohn & \cref{ch:mot-convergence-efimov} \\
+$\mathrm{Seq}$ & Sequential & \cref{ch:mot-convergence-efimov} \\
+$t \le \omega$ & Countable tightness & \cref{ch:mot-convergence-efimov} \\
+$\mathrm{Rad}$ & Radial & \cref{ch:mot-convergence-efimov} \\
+$\mathrm{SeqC}$ & Sequentially compact & \cref{ch:mot-convergence-efimov} \\
+$\mathrm{Conv}$ & Has a nontrivial convergent sequence & \cref{ch:mot-convergence-efimov} \\
+$\beta\N$ & Contains a copy of $\beta\N$ & \cref{ch:mot-convergence-efimov} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Hereditary Normality, Paracompactness, and Separability (\cref{ch:mot-hereditary})}} \\
+$\Tsix$ & Perfectly normal & \cref{ch:mot-hereditary} \\
+$\mathrm{hPar}$ & Hereditarily paracompact & \cref{ch:mot-hereditary} \\
+$\Tfive$ & Completely normal (hereditarily normal) & \cref{ch:mot-hereditary} \\
+$\mathrm{hSep}$ & Hereditarily separable & \cref{ch:mot-hereditary} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Weakly Compact Sets in Banach Spaces (\cref{ch:mot-banach-compacta})}} \\
+$\mathrm{Eb}$ & Eberlein compact & \cref{ch:mot-banach-compacta} \\
+$\mathrm{Cor}$ & Corson compact & \cref{ch:mot-banach-compacta} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Stone Duality, Extremally Disconnected Spaces, and $F$-Spaces (\cref{ch:mot-stone-fspaces})}} \\
+$\mathrm{ZD}$ & Zero-dimensional & \cref{ch:mot-stone-fspaces} \\
+$\mathrm{ED}$ & Extremally disconnected (Stonean) & \cref{ch:mot-stone-fspaces} \\
+$F$ & $F$-space & \cref{ch:mot-stone-fspaces} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Ordered, Dyadic, Scattered, and Connected Compacta (\cref{ch:mot-structure-compacta})}} \\
+$\mathrm{LO}$ & Linearly orderable (LOTS) & \cref{ch:mot-structure-compacta} \\
+$\mathrm{Dy}$ & Dyadic & \cref{ch:mot-structure-compacta} \\
+$\mathrm{Sc}$ & Scattered & \cref{ch:mot-structure-compacta} \\
+$\mathrm{C}$ & Connected & \cref{ch:mot-structure-compacta} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Classification Dashboard and Per-Property Balance}
+\label{sec:dashboard}
+% ============================================================================
+
+\input{generated/summary_tables}
+
+\Cref{tab:ch-status,tab:ch-property-coverage} summarise the exact state of the
+Lean-verified classification. Our $82$ direct unconditional $\ZFC$ implication
+theorems (\cref{app:theorems}) together with their auxiliary-property chains
+proved in Part~\ref{part:theorems} (including the collapse
+$\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$ of
+\cref{thm:f-ccc-ed}) reduce the universe of possible profiles to a certified
+cover of $598$ candidates. Of these $598$ candidates, $179$ ($29.9\%$) are
+witnessed unconditionally in $\ZFC$ and $259$ ($43.3\%$) are witnessed
+conditionally only under $\Diam$ ($137$), $\mathfrak{s}/2^{\aleph_1}$ ($44$,
+including $10$ combined with $\ST$), $\CH$ ($32$), $\ST$ ($19$),
+$\mathfrak{b}=\aleph_1$ ($11$), $\mathsf{MA}(\sigma\text{-centred}) +
+\neg\CH$ ($11$, including $3$ combined with $\ST$), or
+$\mathsf{NSV}/\mathsf{NSV}_\sigma$ ($5$: $3$ under $\mathsf{MA}(\aleph_1) +
+\mathsf{NSV}$ via Model~6 and $2$ under $\ST +
+\mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$ via
+Model~6b of our forcing library), giving $438$ resolved profiles ($73.2\%$) and
+leaving $160$ unresolved candidates ($26.8\%$). Across all witness recipes,
+\cref{app:spaces} indexes $110$ base spaces in total ($50$ $\ZFC$ base spaces
+plus $60$ additional spaces appearing only in conditional recipes: $57$
+requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
+
+Inspecting \cref{tab:ch-property-coverage} row by row reveals the geometry of
+the compact Hausdorff universe:
+\begin{itemize}
+  \item \textbf{Small and metrizable compacta ($100\%$ $\ZFC$).} Both finite
+    profiles (empty/singleton connected versus finite disconnected of size
+    $\ge 2$), all three countable profiles (adding the countably infinite
+    compactum $\omega + 1$, since every countably infinite compact Hausdorff
+    space shares the same $28$-property profile by the Mazurkiewicz--Sierpi\'nski
+    theorem, \cref{thm:mazurkiewicz-sierpinski}), and all $8$ metrizable
+    profiles ($8/8$) are completely resolved in $\ZFC$. In particular, every
+    zero-dimensional compact metrizable space is linearly orderable
+    (\cref{thm:zd-met-lo}), excluding
+    $\mathrm{Met} \land \mathrm{ZD} \land \neg\mathrm{Sc} \land \neg\mathrm{LO}$
+    unconditionally.
+  \item \textbf{Ten completely resolved structural layers and near-complete
+    classes.} Seven non-metrizable layers stand at $100\%$ alongside
+    $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$: spaces containing
+    $\beta\N$ ($47/47$: $40$ $\ZFC$, $7$ conditional); perfectly normal
+    compacta $\Tsix$ ($25/25$: $13$ $\ZFC$, $12$ conditional); hereditarily
+    paracompact compacta $\mathrm{hPar}$ ($57/57$: $42$ $\ZFC$, $15$
+    conditional); linearly orderable compacta $\mathrm{LO}$ ($25/25$: $22$
+    $\ZFC$, $3$ conditional); dyadic compacta $\mathrm{Dy}$ ($26/26$: $14$
+    $\ZFC$, $12$ conditional); extremally disconnected compacta $\mathrm{ED}$
+    ($7/7$: $6$ $\ZFC$, $1$ conditional); and $F$-spaces ($13/13$: $12$ $\ZFC$,
+    $1$ conditional). Close behind stand scattered compacta $\mathrm{Sc}$
+    ($39/43$, $90.7\%$: $22$ $\ZFC$ and $17$ conditional, with both remaining
+    non-Corson rows excluded under $2^{\aleph_1} > \cont$ by
+    \cref{thm:jones-scattered-hsep}), first-countable compacta $\mathrm{C}_1$
+    ($70/79$, $88.6\%$, with all $9$ remaining rows inside
+    $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$), sequential
+    compacta $\mathrm{Seq}$ ($164/190$, $86.3\%$), radial compacta
+    $\mathrm{Rad}$ ($190/218$, $87.2\%$), Fr\'echet--Urysohn compacta
+    $\mathrm{FU}$ ($145/171$, $84.8\%$, with all $26$ remaining rows inside
+    $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$),
+    sequentially compact spaces $\mathrm{SeqC}$ ($287/353$, $81.3\%$),
+    hereditarily separable compacta $\mathrm{hSep}$ ($51/69$, $73.9\%$, with
+    every remaining row excluded under $\mathsf{MA}(\aleph_1)$ by
+    \cref{thm:ma-szentmiklossy-s}), Eberlein compacta $\mathrm{Eb}$ ($30/41$,
+    $73.2\%$, all $\ZFC$, with all $11$ remaining candidates in
+    $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$ formally refuted in
+    Lean~4 under $\diamondsuit_{\mathrm{stat}}$ in $L$ by
+    \cref{thm:watson-fleissner-corson}), countably tight compacta $t\le\omega$
+    ($255/360$, $70.8\%$), connected compacta $\mathrm{C}$ ($130/184$,
+    $70.7\%$), and Corson compacta $\mathrm{Cor}$ ($57/83$, $68.7\%$, with all
+    $26$ remaining rows formally refuted in Lean~4 under
+    $\diamondsuit_{\mathrm{stat}}$ in $L$ by \cref{thm:watson-fleissner-corson},
+    and all $6$ remaining $\mathrm{ccc}$ rows additionally excluded under both
+    $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$,
+    \cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}).
+  \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
+    are strongly concentrated in specific structural regimes. For $\mathrm{hSep}$,
+    $38$ of the $51$ resolved profiles ($13$ $\ZFC$, $38$ conditional, out of
+    $69$ candidates) require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$,
+    $\CH$, or $\Diam$), reflecting compact $S$-spaces, Luzin compacta, Ivanov
+    squares, and Fedorchuk's compacta; similarly, $164$ of the $255$ resolved
+    countably tight profiles and $17$ of the $39$ resolved scattered profiles
+    rely on axioms beyond $\ZFC$. By axiom family: $\Diam$ supplies $137$
+    profiles (Ostaszewski compacta, Fedorchuk's $1975$ compactum and its
+    connected, duplicated, measure-carrying, non-tight, and pointed-cone
+    variants, plus cross-axiom combinations); $\mathfrak{s}/2^{\aleph_1}$
+    supplies $44$ profiles (the weight-$\aleph_1$ cubes, $\beta D(\omega_1)$,
+    Fedorchuk's $1977$ small-cardinality Efimov spaces, and the irreducible
+    Suslin--Fedorchuk product); $\CH$ supplies $32$ profiles (Kunen's Corson
+    family, compact $S$-spaces including connected completely normal
+    constructions, and Nyikos--Bella's radial compacta); $\ST$ supplies $19$
+    profiles (Suslin continua and Parovi\v{c}enko--Suslin compactifications);
+    $\mathfrak{b}=\aleph_1$ supplies $11$ profiles (Todor\v{c}evi\'c's strong
+    $S$-space compactification and its products and cones);
+    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ supplies $11$ profiles
+    (Gruenhage--Nyikos squares, the Mr\'owka $Q$-set compactum and its
+    connected cone, and their $\ST$ combinations); and
+    $\mathsf{NSV}/\mathsf{NSV}_\sigma$ supplies $5$ profiles
+    ($3$ Nyikos--Soukup--Veli\v{c}kovi\'c completely normal $\gamma\N$
+    compactifications under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ and $2$
+    Souslin--$\gamma\N_\sigma$ sums under $\ST +
+    \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$). By
+    contrast, all $30$ resolved Eberlein profiles---along with $\mathrm{Fin}$,
+    $\mathrm{Cnt}$, and $\mathrm{Met}$---are witnessed unconditionally in
+    $\ZFC$.
+  \item \textbf{Unresolved bulk and the seven-triple size-$3$ frontier.} The
+    $160$ remaining unresolved candidates concentrate inside broad
+    non-metrizable regions such as $w \le \cont$ ($490$ candidates, $340$
+    resolved), $\mathrm{ccc}$ ($327$ candidates, $217$ resolved), $\Tfive$
+    ($294$ candidates, $174$ resolved), and $\neg\mathrm{SeqC}$ ($245$
+    candidates, $151$ resolved). Crucially, $141$ of these $160$ candidates
+    ($88.1\%$) are formally refuted in Lean~4 by conditional exclusion theorems
+    (\cref{ch:exclusions-frontier})---including all $15$ remaining large
+    countably tight non-sequential candidates via the $2023$ $\mathsf{PFA}$
+    theorem of Dow and Juh\'asz~\cite{dow-juhasz-2023}---every one of the
+    $1{,}568$ literal combinations of size $\le 2$ is resolved ($0$ remaining),
+    the minimal unresolved frontier consists of just $7$ size-$3$ triples
+    (\cref{tab:ch-frontier-size2}), and all $19$ non-Lean-refuted unresolved
+    candidates lie inside the genuinely open non-separable
+    $\Tfive \land \neg(t\le\omega)$ sector (\cref{ch:open-problems-lineage}).
+\end{itemize}

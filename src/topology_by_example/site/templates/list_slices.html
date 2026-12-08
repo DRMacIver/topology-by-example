@@ -24,6 +24,26 @@
 </ol>
 </section>
 {% endif %}
+{% if site.companion_monographs %}
+<section aria-labelledby="companion-h">
+<h2 id="companion-h">Companion works</h2>
+<p>Standalone monographs providing shared foundations—such as machine-checked set-theoretic forcing and independence—that underpin the numbered series volumes.</p>
+<ol class="study-overview">
+{% for mono in site.companion_monographs %}
+  <li class="study-card" id="monograph-{{ mono.id }}">
+    <h3 id="monograph-{{ mono.id }}-h">{% if mono.page_href %}<a href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }}</a>{% else %}{{ mono.full_title }}{% endif %}</h3>
+    <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}">Download PDF</a>{% endif %}</p>
+    {% if mono.summary %}<p>{{ mono.summary }}</p>{% endif %}
+    {% if mono.slice and mono.slice in site.c.slices %}{% set sid = mono.slice %}{% set s = site.c.slices[sid] %}
+    <p class="study-props">{% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <p class="study-count">{{ m.study_line(sid) }}</p>
+    <p class="study-links"><a href="{{ root }}{{ site.href('slice', sid, 'imp-' ~ sid) }}">{{ "The candidate cover" if s.sparse else "The impossible combinations" }}<span class="sr-only"> in {{ mono.full_title }}</span></a> · <a href="{{ root }}{{ site.href('slice', sid, 'decide-' ~ sid) }}">Decide a combination<span class="sr-only"> in {{ mono.full_title }}</span></a> · <a href="{{ root }}{{ site.href('slice', sid, 'occ-' ~ sid) }}">{{ "Examples in ZFC" if s.sparse else "The combinations that occur" }}<span class="sr-only"> in {{ mono.full_title }}</span></a>{% if (site.sparse_unresolved_rows(sid) if s.sparse else site.studies[sid].open) %} · <a href="{{ root }}{{ site.href('slice', sid, 'open-' ~ sid) }}">{{ "Unresolved combinations" if s.sparse else "Open combinations" }}<span class="sr-only"> in {{ mono.full_title }}</span></a>{% endif %}</p>
+    {% endif %}
+  </li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
 {% if site.wip_monographs %}
 <section aria-labelledby="wip-h">
 <h2 id="wip-h">Work-in-progress monographs</h2>

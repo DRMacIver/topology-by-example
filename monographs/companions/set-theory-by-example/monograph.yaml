@@ -1,0 +1,27 @@
+id: set-theory-by-example
+series: Topology by Example
+status: companion
+title: Set Theory by Example
+subtitle: Cardinal Characteristics, Combinatorial Principles, Forcing Models, and Machine-Checked Independence
+version: "0.5.0"
+date: "2026-12-08"
+summary: >-
+  The inaugural companion work of the Topology by Example series, providing
+  the shared set-theoretic, combinatorial, and machine-checked forcing
+  foundations used across its topological volumes (including Volume 1 and
+  Volume 2, Compact Hausdorff Spaces). Develops cardinal characteristics of
+  the continuum and van Douwen's diagram (p, t, b, d, s, r, a), the
+  Delta-system lemma, Jensen's diamond-to-Souslin construction, combinatorial
+  forcing preorders, Martin's Axiom, Ketonen's P-point theorem, and Luzin
+  sets; analyses twenty-two set-theoretic axioms together with supercompact
+  cardinals; develops internal H(theta), Axiom A, Laver forcing,
+  countable-support iterated proper forcing with Shelah's preservation theorem
+  and aleph_2-p.i.c., and internal ultrapowers with Laver's diamond theorem;
+  constructs fifteen flagship countable transitive models of ZFC (including
+  Godel's L with diamond for stationary systems, the Souslin-preserving
+  sigma-centred NSV model, the Laver model, and Baumgartner's full PFA model
+  from a supercompact cardinal); verifies 257 of 330 cells of their
+  simultaneous-satisfiability matrix; proves full syntactic ZFC independence
+  for nineteen core axioms together with syntactic relative consistency of PFA
+  from a supercompact cardinal; and directly certifies all 15 of 15
+  multi-axiom joint consistency regimes required across the series.
