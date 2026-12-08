@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3222
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3222.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'Yes. This is Proposition 5 of A. Ravsky, arXiv:1003.5343v1 (read, with its definition of 2-pseudocompactness),
+  restated as Proposition 3.24 of the later version by T. Banakh and A. Ravsky (not read); it answers
+  Question B of Alas and Sanchis, which is Open Problem 2.3.2 of Arhangel''skii–Tkachenko, and Tkachenko''s
+  2019 report (item 6, read) records Ravsky''s solution. The Lean proof follows Ravsky: open neighbourhoods
+  Vₙ of 1 with Vₙ₊₁² ⊆ Vₙ meeting in {1}, closure(V⁻¹) ⊆ (V²)⁻¹, and 2-pseudocompactness applied to the
+  open sets Vₙ minus closure(W⁻¹) if inversion were discontinuous at 1. Only one of the catalogue''s two
+  (equivalent) clauses of 2-pseudocompactness is used. This formalizes a published result and is not claimed
+  as new.'

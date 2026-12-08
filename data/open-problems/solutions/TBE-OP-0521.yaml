@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0521
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0521.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'Every Hausdorff space satisfies |X| ≤ 2^(L(X)·t(X)·ψ(X)). This is a theorem, not an open question:
+  I. Juhász, Cardinal Functions in Topology — Ten Years Later, Math. Centre Tracts 123 (1980), 2.27 (statement
+  and proof read, printed pp. 30–31, not the pages given in the catalogue), credited there to Šapirovskiĭ
+  (1974), with Arhangel''skiĭ''s earlier regular case; the catalogue''s description of it as open is a
+  cataloguing error. The Lean proof does not follow Juhász''s route through his lemma 2.26 but the standard
+  closed-pseudocharacter and closing-off argument (as presented in Hodel''s 2006 survey in Topology Appl.
+  153, which could not be retrieved; the outline came from an OpenAI Codex literature check that read
+  it): ψ_c ≤ ψ·L for Hausdorff spaces, |cl A| ≤ 2^κ for |A| ≤ 2^κ by tightness, and a closing-off of length
+  κ⁺. The catalogue''s cardinal functions carry no ''+ℵ₀''; finite Hausdorff spaces satisfy |X| ≤ L(X),
+  and infinite ones have L(X) ≥ ℵ₀. This formalizes a published theorem and is not claimed as new.'

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1315
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1315.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'No. J. J. Dijkstra and J. van Mill, "Two point set extensions — a counterexample", Proc. Amer.
+  Math. Soc. 125 (1997) 2501–2502 (read in full), give a compact zero-dimensional subset of a conic that
+  meets every line in at most two points and lies in no two-point set: every point of a fixed line missing
+  the conic lies on a line through two of its points, so a two-point superset would meet a line in three
+  points. The Lean proof uses a projective image of their picture (an ellipse, with the fixed line y =
+  0 sent to infinity so that the measure count needs only translations and reflections) and a compact
+  set without rational points in place of a Cantor set. Mauldin''s printed question (Open Problems in
+  Topology, 1990, Problem 1070) has no compactness hypothesis; its wording was checked only through an
+  OpenAI Codex literature check. This formalizes a published result and is not claimed as new.'
