@@ -122,7 +122,6 @@ theorem not_frontier19_of_maAlephOne :
   have := compactSpace_of_countablyCompact_perfectlyNormal_of_maAlephOne (X := X) hMA
   exact hS (separableSpace_of_compact_perfectlyNormal_of_maAlephOne hMA)
 
-
 /-- TBE-OP-4829 fails under `MA(ℵ₁)`: every compact perfectly normal space is separable. -/
 theorem not_frontier23_of_maAlephOne : ¬ OtherPropsFrontier23T6AndNotSeparableAndCompact := by
   rintro ⟨X, _, _, hS, _⟩

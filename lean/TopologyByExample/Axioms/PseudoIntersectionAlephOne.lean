@@ -12,9 +12,10 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 
 A family of subsets of `ℕ` with the strong finite intersection property (every finite
 subfamily has infinite intersection) has an infinite pseudo-intersection as soon as Martin's
-axiom for `σ`-centred posets holds at a cardinal bounding the size of the family. The forcing is
-the usual one: a condition is a finite set of natural numbers together with a finite subfamily,
-and a stronger condition may add only numbers that lie in every member of the subfamily.
+axiom for `σ`-centred posets holds at an infinite cardinal bounding the size of the family. The
+forcing is the usual one: a condition is a finite set of natural numbers together with a finite
+subfamily, and a stronger condition may add only numbers that lie in every member of the
+subfamily.
 
 In terms of the pseudo-intersection number `𝔭`, this says that `MA(ℵ₁)` gives `ℵ₁ < 𝔭`: every
 family of at most `ℵ₁` sets with the strong finite intersection property has an infinite

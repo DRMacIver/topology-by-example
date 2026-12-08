@@ -138,7 +138,8 @@ theorem separableSpace_of_sigmaCompactSpace {Y : Type*} [TopologicalSpace Y] [Si
   exact isSeparable_univ_iff.1 this
 
 /-- Under `MA(ℵ₁)`, every σ-compact perfectly normal space is separable: it is a countable union
-of compact subspaces, each perfectly normal (being closed) and hence separable. -/
+of compact subspaces, each perfectly normal (perfect normality passes to every subspace) and
+hence separable. -/
 theorem separableSpace_of_sigmaCompact_perfectlyNormal_of_maAlephOne [SigmaCompactSpace X]
     [PerfectlyNormalSpace X] (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph.{0} 1)) :
     SeparableSpace X :=

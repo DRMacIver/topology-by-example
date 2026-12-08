@@ -20,6 +20,11 @@ in which every closed set is a `G_δ` is Lindelöf, and hence compact. Since `MA
 `ℵ₁ < 𝔭`, under `MA(ℵ₁)` every countably compact perfectly normal space is compact. No `T₁`
 assumption is needed: a perfectly normal space is regular.
 
+Weiss states the theorem for `T₁` spaces, assuming that every family of fewer than `2^ℵ₀`
+subsets of `ℕ` with the strong finite intersection property has an infinite pseudo-intersection,
+together with `2^ℵ₀ > ℵ₁`. The argument below restructures his proof; it uses pseudo-intersections
+only of families of size `ℵ₁`, and no separation axiom other than regularity.
+
 ## The argument
 
 Suppose such a space `X` is not Lindelöf.
