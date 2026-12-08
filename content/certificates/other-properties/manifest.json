@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.OtherProperties",
-  "input_sha256": "1b0ec1c3d33cfd6f436e791955da0973b987ad5d7532fbcf9caeffab229d1526",
+  "input_sha256": "55a152eeeb0fa220e868d8a417d25dd2f89e55ccd0c9d64e3e5c60498010f927",
   "properties": [
     "t0",
     "t1",
@@ -20650,7 +20650,7 @@
     "classify": "TopologyByExample.Slices.OtherProperties.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "4ae65cb4eeb6492c7924fad1f90c701cf72cc915c32ed782d65051196f2f3869",
+    "CandidateCoverage.lean": "ae99a573fb1df353504a6eaaad667447d36f0b7976ab41e1cada27311940dba8",
     "WitnessCore.lean": "1f0ce059979b4589bbd4e48d39243ac987327b1451cc44aa274044947155c38f",
     "WitnessShared00.lean": "62edf2443f9091e153c91d9fa198f14556de87dfdabe622a5033fbe136b08e13",
     "WitnessShared01.lean": "5cd1a250d62d792abd990409e03366263b6057c753b469b8d0a224944bc579fd",
@@ -20681,7 +20681,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "d6be082bbca5331d62bb038d5ceb840ede98c7df979f0d97c80bb87539cd9a4d",
+        "body_sha256": "28e96fad07d22acb9a055b9f7003da392988dc23fe2e299cdab681ee708e4014",
         "imports": [
           {
             "kind": "public import",

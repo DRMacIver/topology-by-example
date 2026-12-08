@@ -64,6 +64,7 @@ public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfer
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
@@ -369,6 +370,9 @@ assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_eq_ale
 -- ch-p-point-homogeneity: P-point homogeneity under CH
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints
+-- ch-separable-scattered-completely-normal-implies-hereditarily-separable: Under CH, separable scattered completely normal spaces are hereditarily separable
+noncomputable example := @TopologyByExample.CompactHausdorff.ch_separable_scattered_completelyNormal_hereditarilySeparable
+assert_standard_axioms TopologyByExample.CompactHausdorff.ch_separable_scattered_completelyNormal_hereditarilySeparable
 -- character-small-closure-witness: Small subsets witnessing closure
 noncomputable example := @TopologyByExample.CardinalFunctions.exists_small_closure_witness
 assert_standard_axioms TopologyByExample.CardinalFunctions.exists_small_closure_witness
@@ -1742,6 +1746,9 @@ example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
 -- tower-countable-sets-bounded: Every countable set of indices of a tower is bounded
 noncomputable example := @TopologyByExample.IsTower.exists_forall_lt_of_countable
 assert_standard_axioms TopologyByExample.IsTower.exists_forall_lt_of_countable
+-- tower-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{t} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
+noncomputable example := @TopologyByExample.CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+assert_standard_axioms TopologyByExample.CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 -- tower-number-le-splitting-number: The tower number is at most the splitting number
 noncomputable example := @TopologyByExample.CardinalCharacteristics.towerNumber_le_splittingNumber
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.towerNumber_le_splittingNumber

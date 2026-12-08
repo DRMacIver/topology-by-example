@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -56,6 +57,9 @@ public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfer
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
+public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
@@ -501,6 +505,9 @@ assert_standard_axioms TopologyByExample.ScaleSets.exists_bound_of_compact_disjo
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_compactSpace_of_t2Space_of_biconnectedSpace
+-- compact-t2-completely-normal-ccc-weight-at-most-c: Completely normal compact Hausdorff ccc spaces have weight at most continuum
+noncomputable example := @TopologyByExample.CompactHausdorff.compact_t2_completelyNormal_ccc_weightAtMostContinuum
+assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_completelyNormal_ccc_weightAtMostContinuum
 -- compact-t2-component-quasi-component: In a compact Hausdorff space the component of a point is the intersection of the clopen sets containing it
 noncomputable example := @connectedComponent_eq_iInter_isClopen
 assert_standard_axioms connectedComponent_eq_iInter_isClopen
@@ -995,6 +1002,9 @@ assert_standard_axioms Topology.IsLowerSet.irreducibleSpace
 -- lower-set-sequentially-compact: A lower set topology in which every sequence is bounded above is sequentially compact
 noncomputable example := @Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 assert_standard_axioms Topology.IsLowerSet.seqCompactSpace_of_bddAbove
+-- ma-aleph-one-compact-t2-ccc-countably-tight-implies-separable: Under $\mathsf{MA}(\aleph_1)$, compact Hausdorff ccc countably tight spaces are separable
+noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable
+assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable
 -- ma-aleph-one-corson-compact-ccc-implies-metrizable: Under $\mathsf{MA}(\aleph_1)$, ccc Corson compacta are metrizable
 noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
 assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
@@ -1057,6 +1067,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExampl
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) [TopologyByExample.PathPreconnectedSpace X] :
     CompletelyNormalSpace X :=
     TopologyByExample.completelyNormalSpace_of_not_t1_biconnected_not_dispersion_pathConnected h1 h3
+-- not-two-pow-aleph-one-eq-c-corson-ccc-completely-normal-implies-hereditarily-paracompact: Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc Corson compacta are hereditarily paracompact
+noncomputable example := @TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact
+assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact
 -- one-point-compactification-completely-normal-of-t2: The one-point compactification of a completely normal, Hausdorff, weakly locally compact space is completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace X) → (T2Space X) → (WeaklyLocallyCompactSpace X) → (CompletelyNormalSpace (OnePoint X))) :=
@@ -1440,6 +1453,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [LocallyConnect
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((NormalSpace (X × Y)) → (NormalSpace Y)) :=
     fun _ ↦ TopologyByExample.normalSpace_of_normalSpace_prod_right (X := X)
+-- product-not-linearly-orderable: Products of non-metrizable separable compacta with infinite countable compacta are not linearly orderable
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CompactSpace X) → (T2Space X) → (TopologicalSpace.SeparableSpace X) → (CompactSpace Y) → (T2Space Y) → (Countable Y) → (∃ o : LinearOrder (X × Y), @OrderTopology (X × Y) _ o.toPreorder) → (TopologicalSpace.MetrizableSpace X) ∨ (Finite Y)) ∧ ((CompactSpace X) → (T2Space X) → (Countable X) → (CompactSpace Y) → (T2Space Y) → (TopologicalSpace.SeparableSpace Y) → (∃ o : LinearOrder (X × Y), @OrderTopology (X × Y) _ o.toPreorder) → (Finite X) ∨ (TopologicalSpace.MetrizableSpace Y)) :=
+    ⟨fun h1 _ h3 h4 h5 h6 hlo ↦ Classical.byContradiction fun h ↦ @TopologyByExample.CompactHausdorff.product_not_linearlyOrderable_left _ _ _ _ h1 h3 (fun hm ↦ h (Or.inl hm)) h4 h5 h6 (fun hf ↦ h (Or.inr hf)) hlo, fun h1 h2 h3 h4 _ h6 hlo ↦ Classical.byContradiction fun h ↦ @TopologyByExample.CompactHausdorff.product_not_linearlyOrderable_right _ _ _ _ h1 h2 h3 (fun hf ↦ h (Or.inl hf)) h4 h6 (fun hm ↦ h (Or.inr hm)) hlo⟩
 -- product-perfectly-normal-first-factor: If a product is perfectly normal and its second factor is nonempty, its first factor is perfectly normal
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace X)) :=
@@ -1528,6 +1545,9 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.1⟩
+-- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
+noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 -- realcompactification-evaluation-criterion: Identifying a realcompactification by real functions
 noncomputable example := @TopologyByExample.HewittRealcompactification.homeomorph
 assert_standard_axioms TopologyByExample.HewittRealcompactification.homeomorph
@@ -1882,6 +1902,9 @@ assert_standard_axioms TopologyByExample.scatteredSpace_of_wellFoundedLT_of_isOp
 -- well-order-totally-separated: A well-ordered set with its order topology is totally separated
 noncomputable example := @TopologyByExample.totallySeparatedSpace_of_wellFoundedLT
 assert_standard_axioms TopologyByExample.totallySeparatedSpace_of_wellFoundedLT
+-- yakovlev-corson-compact-hereditarily-meta-lindelof: Corson compact spaces are hereditarily meta-Lindelöf (Yakovlev’s theorem)
+noncomputable example := @TopologyByExample.CompactHausdorff.corsonCompact_hereditarilyMetaLindelof
+assert_standard_axioms TopologyByExample.CompactHausdorff.corsonCompact_hereditarilyMetaLindelof
 -- zero-dimensional-lindelof-implies-dim-at-most-one: Lindelöf zero-dimensional spaces have dimension at most one
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [ZeroDimensionalSpace X] :
     TopologyByExample.DimAtMostOneSpace X :=

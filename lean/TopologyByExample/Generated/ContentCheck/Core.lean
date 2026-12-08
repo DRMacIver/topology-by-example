@@ -46,6 +46,7 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -1144,6 +1145,12 @@ example : Prop :=
 -- martins-axiom-sigma-centred
 example : Prop :=
     TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull
+-- nsv-tower
+example : Prop :=
+    TopologyByExample.OrdinalCombinatorics.ExistsNSVTower
+-- oca
+example : Prop :=
+    TopologyByExample.SetTheory.OCA
 -- power-continuum-at-least-aleph-omega
 example : Prop :=
     Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum

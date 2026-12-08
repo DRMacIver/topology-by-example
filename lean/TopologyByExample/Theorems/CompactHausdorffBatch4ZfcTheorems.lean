@@ -9,7 +9,9 @@ public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Zorn
 public import Mathlib.Topology.CantorBendixson
+public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.SuccessorCardinalStages
@@ -555,17 +557,16 @@ private theorem ccc_exists_countable_dense_subfamily
   have hx𝒞 : x ∈ ⋃₀ 𝒞 := mem_sUnion.2 ⟨Uof ⟨V, hVM⟩, ⟨⟨V, hVM⟩, rfl⟩, hVsubU ⟨V, hVM⟩ ⟨hxO, hxU⟩⟩
   exact hno ⟨x, hxO, hx𝒞⟩
 
-/-- No compact sequentially compact space admits an independent family of pairs of disjoint closed
-sets indexed by `Set ℕ`. -/
-private theorem not_seqCompact_of_independent_closed_pairs [CompactSpace X]
+/-- Every compact Hausdorff space admitting an independent family of pairs of disjoint closed
+sets indexed by `Set ℕ` contains a topological copy of `βℕ`. -/
+private theorem containsBetaNat_of_independent_closed_pairs [CompactSpace X] [T2Space X]
     {A B : Set ℕ → Set X}
     (hAc : ∀ S, IsClosed (A S)) (hBc : ∀ S, IsClosed (B S))
     (hdisj : ∀ S, Disjoint (A S) (B S))
     (hind : ∀ (F G : Finset (Set ℕ)), Disjoint F G →
       ((⋂ S ∈ F, A S) ∩ (⋂ S ∈ G, B S)).Nonempty) :
-    ¬ SeqCompactSpace X := by
+    ContainsBetaNat X := by
   classical
-  intro hseq
   have hx_ex : ∀ n : ℕ, ∃ x : X, ∀ S : Set ℕ, x ∈ (if n ∈ S then A S else B S) := by
     intro n
     let C : Set ℕ → Set X := fun S ↦ if n ∈ S then A S else B S
@@ -595,24 +596,48 @@ private theorem not_seqCompact_of_independent_closed_pairs [CompactSpace X]
     refine ⟨x, fun S ↦ ?_⟩
     exact mem_iInter₂.1 (mem_iInter.1 hx {S}) S (Finset.mem_singleton_self S)
   choose x hx using hx_ex
-  obtain ⟨y, -, φ, hφ, hy⟩ := hseq.isSeqCompact_univ (x := x) (fun _ ↦ mem_univ _)
-  let S : Set ℕ := range fun m : ℕ ↦ φ (2 * m)
-  have hyA : y ∈ A S := by
-    have hsub : Tendsto (fun m : ℕ ↦ x (φ (2 * m))) atTop (𝓝 y) :=
-      hy.comp (strictMono_nat_of_lt_succ fun m ↦ by omega).tendsto_atTop
-    refine (hAc S).mem_of_tendsto hsub (Eventually.of_forall fun m ↦ ?_)
-    have hmem : φ (2 * m) ∈ S := ⟨m, rfl⟩
-    simpa only [hmem, ↓reduceIte] using hx (φ (2 * m)) S
-  have hyB : y ∈ B S := by
-    have hsub : Tendsto (fun m : ℕ ↦ x (φ (2 * m + 1))) atTop (𝓝 y) :=
-      hy.comp (strictMono_nat_of_lt_succ fun m ↦ by omega).tendsto_atTop
-    refine (hBc S).mem_of_tendsto hsub (Eventually.of_forall fun m ↦ ?_)
-    have hnot : φ (2 * m + 1) ∉ S := by
-      rintro ⟨k, hk⟩
-      have heq : 2 * k = 2 * m + 1 := hφ.injective hk
-      omega
-    simpa only [hnot, ↓reduceIte] using hx (φ (2 * m + 1)) S
-  exact (disjoint_left.1 (hdisj S)) hyA hyB
+  let g : Ultrafilter ℕ → X := Ultrafilter.extend x
+  have hg_cont : Continuous g := continuous_ultrafilter_extend x
+  have hmem_closure_pure : ∀ (w : Ultrafilter ℕ) (T : Set ℕ),
+      T ∈ w → w ∈ closure ((pure : ℕ → Ultrafilter ℕ) '' T) := by
+    intro w T hTw
+    rw [mem_closure_iff]
+    intro O hOo hwO
+    obtain ⟨U, ⟨s, rfl⟩, hws, hsO⟩ := ultrafilterBasis_is_basis.isOpen_iff.1 hOo w hwO
+    have hst : (s ∩ T).Nonempty := w.nonempty_of_mem (Filter.inter_mem hws hTw)
+    obtain ⟨n, hns, hnT⟩ := hst
+    exact ⟨pure n, hsO (by simpa [ultrafilterBasis] using hns), ⟨n, hnT, rfl⟩⟩
+  have hg_inj : Injective g := by
+    intro u v huv
+    by_contra hne
+    have hex : ∃ S : Set ℕ, S ∈ u ∧ S ∉ v := by
+      by_contra hall
+      push Not at hall
+      exact hne (Ultrafilter.ext fun S ↦ ⟨fun h ↦ hall S h, fun h ↦ by
+        by_contra hnot
+        have hc : Sᶜ ∈ u := Ultrafilter.compl_mem_iff_notMem.2 hnot
+        exact Ultrafilter.compl_notMem_iff.2 h (hall Sᶜ hc)⟩)
+    obtain ⟨S, hSu, hSv⟩ := hex
+    have hSvc : Sᶜ ∈ v := Ultrafilter.compl_mem_iff_notMem.2 hSv
+    have hgu : g u ∈ A S := by
+      have h1 : g u ∈ closure (g '' ((pure : ℕ → Ultrafilter ℕ) '' S)) :=
+        image_closure_subset_closure_image hg_cont ⟨u, hmem_closure_pure u S hSu, rfl⟩
+      refine closure_minimal ?_ (hAc S) h1
+      rintro _ ⟨_, ⟨n, hnS, rfl⟩, rfl⟩
+      have hext : g (pure n) = x n := congrFun (ultrafilter_extend_extends x) n
+      rw [hext]
+      simpa only [hnS, ↓reduceIte] using hx n S
+    have hgv : g v ∈ B S := by
+      have h1 : g v ∈ closure (g '' ((pure : ℕ → Ultrafilter ℕ) '' Sᶜ)) :=
+        image_closure_subset_closure_image hg_cont ⟨v, hmem_closure_pure v Sᶜ hSvc, rfl⟩
+      refine closure_minimal ?_ (hBc S) h1
+      rintro _ ⟨_, ⟨n, hnSc, rfl⟩, rfl⟩
+      have hext : g (pure n) = x n := congrFun (ultrafilter_extend_extends x) n
+      rw [hext]
+      have hnot : n ∉ S := hnSc
+      simpa only [hnot, ↓reduceIte] using hx n S
+    exact (disjoint_left.1 (hdisj S)) hgu (huv ▸ hgv)
+  exact ⟨⟨g, (hg_cont.isClosedEmbedding hg_inj).isEmbedding⟩⟩
 
 /-- Single-stage Šapirovskiĭ finite cover: if no point of a nonempty compact Hausdorff space `X`
 has `𝒱` as a local `π`-base, then `X` admits a finite open cover `U i` with disjoint-closure open
@@ -1009,9 +1034,11 @@ private theorem shapirovskii_build_independent_sel
     exact (Classical.choose_spec (hnext Fimg Gimg hFGimg hFJimg hGJimg hPimg))
       (sel ξ).val (sel ξ).property hlt
 
-/-- An unblocked cofinal family of disjoint-closure open pairs in a compact sequentially compact
-space yields an independent family indexed by `Set ℕ`, contradicting sequential compactness. -/
-private theorem shapirovskii_independent_of_unblocked [CompactSpace X] [hseq : SeqCompactSpace X]
+/-- An unblocked cofinal family of disjoint-closure open pairs in a compact Hausdorff space not
+containing `βℕ` yields an independent family indexed by `Set ℕ`, contradicting
+`¬ContainsBetaNat`. -/
+private theorem shapirovskii_independent_of_unblocked [CompactSpace X] [T2Space X]
+    (hnoβ : ¬ContainsBetaNat X)
     {J : Set (Stage (𝔠 : Cardinal.{u}))}
     (hJcof : ∀ α : Stage (𝔠 : Cardinal.{u}), ∃ β ∈ J, α < β)
     {V₀ : Set X} (hV₀ne : V₀.Nonempty)
@@ -1071,13 +1098,13 @@ private theorem shapirovskii_independent_of_unblocked [CompactSpace X] [hseq : S
       have hmemG' : (⟨ι (ULift.up S), htop ⟨_, Finset.mem_union_right _ hξ⟩⟩ : Iio top) ∈ G' :=
         Finset.mem_image.2 ⟨⟨_, hξ⟩, Finset.mem_attach _ _, rfl⟩
       exact mem_iInter₂.1 hx.1.2 _ (Finset.mem_image.2 ⟨_, hmemG', rfl⟩)
-  exact not_seqCompact_of_independent_closed_pairs (fun _ ↦ isClosed_closure)
-    (fun _ ↦ isClosed_closure) hdisjAB hind hseq
+  exact hnoβ (containsBetaNat_of_independent_closed_pairs (fun _ ↦ isClosed_closure)
+    (fun _ ↦ isClosed_closure) hdisjAB hind)
 
-/-- **Šapirovskiĭ's splitting theorem (sequentially compact form)**: every nonempty compact
-Hausdorff sequentially compact space contains a point with a local `π`-base of size at most `𝔠`. -/
-private theorem compact_t2_seqCompact_exists_point_piBase_le_continuum [CompactSpace X] [T2Space X]
-    [hseq : SeqCompactSpace X] [Nonempty X] :
+/-- **Šapirovskiĭ's splitting theorem (`¬βℕ` form)**: every nonempty compact Hausdorff space not
+containing a copy of `βℕ` has a point with a local `π`-base of size at most `𝔠`. -/
+private theorem compact_t2_not_containsBetaNat_exists_point_piBase_le_continuum
+    [CompactSpace X] [T2Space X] (hnoβ : ¬ContainsBetaNat X) [Nonempty X] :
     ∃ x : X, ∃ ℬ : Set (Set X), #ℬ ≤ 𝔠 ∧ (∀ P ∈ ℬ, IsOpen P ∧ P.Nonempty) ∧
       ∀ U : Set X, IsOpen U → x ∈ U → ∃ P ∈ ℬ, P ⊆ U := by
   classical
@@ -1228,7 +1255,7 @@ private theorem compact_t2_seqCompact_exists_point_piBase_le_continuum [CompactS
             rw [hFatom]
             exact (hrec_props β).2.2.2.2 Fatom (hFatom ▸ hPne') (i₀.cast hβn.symm)
           simpa only [W', Weq, dite_eq_left_of_eq_true (eq_true hβn)] using hW
-        exact shapirovskii_independent_of_unblocked hJcof hV₀.1 hdisjJ hnext
+        exact shapirovskii_independent_of_unblocked hnoβ hJcof hV₀.1 hdisjJ hnext
   obtain ⟨α₀⟩ := nonempty_stage hκ_inf
   have huniv_in : (Set.univ : Set X) ∈ 𝒱 α₀ := ⟨univ_nonempty, ∅, by simp⟩
   let J₀ : Set Idx := {β | α₀ < β ∧ nOf β = n}
@@ -1248,10 +1275,10 @@ private theorem compact_t2_seqCompact_exists_point_piBase_le_continuum [CompactS
   exact hMain n Finset.univ (Finset.card_fin n) α₀ Set.univ huniv_in J₀
     (fun _ hβ ↦ hβ.2) hJ₀cof hJ₀cov
 
-/-- In a compact Hausdorff sequentially compact space, the points with a local `π`-base of
+/-- In a compact Hausdorff space not containing `βℕ`, the points with a local `π`-base of
 cardinality at most `𝔠` form a dense subset. -/
-private theorem compact_t2_seqCompact_dense_piBase_le_continuum [CompactSpace X] [T2Space X]
-    [SeqCompactSpace X] :
+private theorem compact_t2_not_containsBetaNat_dense_piBase_le_continuum
+    [CompactSpace X] [T2Space X] (hnoβ : ¬ContainsBetaNat X) :
     ∃ Y : Set X, Dense Y ∧
       ∀ p : Y, ∃ ℬ : Set (Set X), #ℬ ≤ 𝔠 ∧ (∀ P ∈ ℬ, IsOpen P ∧ P.Nonempty) ∧
         ∀ U : Set X, IsOpen U → p.val ∈ U → ∃ P ∈ ℬ, P ⊆ U := by
@@ -1268,16 +1295,11 @@ private theorem compact_t2_seqCompact_dense_piBase_le_continuum [CompactSpace X]
   have hFc : IsClosed F := isClosed_closure
   have hFU : F ⊆ U := (closure_minimal hVK hKc).trans hKU
   have : CompactSpace F := isCompact_iff_compactSpace.1 hFc.isCompact
-  have : SeqCompactSpace F := by
-    rw [seqCompactSpace_iff]
-    intro u _
-    obtain ⟨z, -, φ, hφ, hz⟩ :=
-      SeqCompactSpace.isSeqCompact_univ (x := fun n ↦ (u n).val) (fun _ ↦ mem_univ _)
-    have hzF : z ∈ F := hFc.mem_of_tendsto hz (Eventually.of_forall fun k ↦ (u (φ k)).property)
-    exact ⟨⟨z, hzF⟩, mem_univ _, φ, hφ, tendsto_subtype_rng.2 hz⟩
+  have hnoβF : ¬ContainsBetaNat F := fun ⟨f, hf⟩ ↦
+    hnoβ ⟨⟨Subtype.val ∘ f, IsEmbedding.subtypeVal.comp hf⟩⟩
   have : Nonempty F := ⟨⟨x₀, subset_closure hx₀V⟩⟩
   obtain ⟨p, ℬF, hℬFcard, hℬFo, hℬFbase⟩ :=
-    compact_t2_seqCompact_exists_point_piBase_le_continuum (X := F)
+    compact_t2_not_containsBetaNat_exists_point_piBase_le_continuum (X := F) hnoβF
   have hopenF : ∀ P : ℬF, ∃ O : Set X, IsOpen O ∧ Subtype.val ⁻¹' O = P.val := fun P ↦
     isOpen_induced_iff.1 (hℬFo P.val P.property).1
   choose Oof hOof hPeq using hopenF
@@ -1468,14 +1490,14 @@ private theorem regular_ccc_densePiBase_exists_dense [RegularSpace X]
   have hzcl : z ∈ closure (⋃₀ 𝒞) := h𝒞dense (mem_sUnion.2 ⟨P, hP𝒰, hzP⟩)
   exact (hPO hzP).2 hzcl
 
-/-- **Šapirovskiĭ's theorem for sequentially compact ccc spaces**: every compact Hausdorff
-sequentially compact space with the countable chain condition has weight at most `𝔠`. -/
-theorem compact_t2_seqCompact_ccc_weightAtMostContinuum [CompactSpace X] [T2Space X]
-    [SeqCompactSpace X]
+/-- **Šapirovskiĭ's theorem (`¬βℕ` form)**: every compact Hausdorff ccc space not containing a
+topological copy of `βℕ` has weight at most `𝔠`. -/
+theorem compact_t2_ccc_not_containsBetaNat_weightAtMostContinuum [CompactSpace X] [T2Space X]
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
-      S.Countable) : WeightAtMostContinuum X := by
+      S.Countable)
+    (hnoβ : ¬ContainsBetaNat X) : WeightAtMostContinuum X := by
   classical
-  obtain ⟨Y, hYd, hpi⟩ := compact_t2_seqCompact_dense_piBase_le_continuum (X := X)
+  obtain ⟨Y, hYd, hpi⟩ := compact_t2_not_containsBetaNat_dense_piBase_le_continuum (X := X) hnoβ
   obtain ⟨D, hDY, hDcard, hDd⟩ := regular_ccc_densePiBase_exists_dense hccc hYd hpi
   choose ℬ hℬcard hℬo hℬbase using hpi
   have hnat : #(ULift.{u} ℕ) = (ℵ₀ : Cardinal.{u}) := by
@@ -1562,13 +1584,24 @@ theorem compact_t2_seqCompact_ccc_weightAtMostContinuum [CompactSpace X] [T2Spac
       rw [hfEq, hclEq]
       exact interior_subset.trans hclV
 
+/-- **Šapirovskiĭ's theorem for sequentially compact ccc spaces**: every compact Hausdorff
+sequentially compact space with the countable chain condition has weight at most `𝔠`. -/
+theorem compact_t2_seqCompact_ccc_weightAtMostContinuum [CompactSpace X] [T2Space X]
+    [SeqCompactSpace X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) : WeightAtMostContinuum X :=
+  compact_t2_ccc_not_containsBetaNat_weightAtMostContinuum hccc
+    (fun hβ ↦ containsBetaNat_t2_not_seqCompact (X := X) (h := hβ) inferInstance)
+
 /-- **Arhangel'skiĭ–Šapirovskiĭ theorem**: every compact Hausdorff radial space with the countable
 chain condition has cardinality at most `𝔠`. -/
 theorem compact_t2_radial_ccc_cardAtMostContinuum [CompactSpace X] [T2Space X] [RadialSpace X]
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
       S.Countable) : #X ≤ 𝔠 := by
   have : SeqCompactSpace X := radial_compact_t2_seqCompact
-  obtain ⟨Y, hYd, hpi⟩ := compact_t2_seqCompact_dense_piBase_le_continuum (X := X)
+  have hnoβ : ¬ContainsBetaNat X := fun hβ ↦
+    containsBetaNat_t2_not_seqCompact (X := X) (h := hβ) inferInstance
+  obtain ⟨Y, hYd, hpi⟩ := compact_t2_not_containsBetaNat_dense_piBase_le_continuum (X := X) hnoβ
   obtain ⟨D, _, hDcard, hDd⟩ := regular_ccc_densePiBase_exists_dense hccc hYd hpi
   calc
     #X ≤ (max (ℵ₀ : Cardinal.{u}) #D) ^ (ℵ₀ : Cardinal.{u}) :=
