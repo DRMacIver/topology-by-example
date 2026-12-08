@@ -49,3 +49,138 @@ solutions:
     lean_declaration: "TopologyByExample.FranklinRajagopalanPower.instNormalSpace"
     pr_url: "https://github.com/DRMacIver/topology-by-example/pull/1"
     notes: "Proved in ZFC via Fodor's pressing-down lemma that disjoint closed subsets of the countable power of the Franklin–Rajagopalan space have disjoint closures in the countable power of its one-point compactification."
+  - problem_id: TBE-OP-4831
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4831.proved"
+    notes: "The witness is the space of ordinals α ≤ ω₁·ω of countable cofinality (ω₁·ω + 1 with the points ω₁·(n+1) deleted): it is Hausdorff and completely normal as a subspace of an ordinal space, sequentially (hence countably) compact because a strictly increasing sequence converges to its supremum, which has countable cofinality, and not weakly locally compact because a compact neighbourhood of ω₁·ω would be closed in the ordinals and so contain a deleted point. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4833
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4833.proved"
+    notes: "The witness is the space of ordinals α ≤ ω₁·ω of countable cofinality (ω₁·ω + 1 with the points ω₁·(n+1) deleted): it is Hausdorff and completely normal as a subspace of an ordinal space, sequentially compact because every sequence of ordinals has a nonincreasing subsequence (eventually constant) or a strictly increasing one (converging to its supremum, which has countable cofinality), and not weakly locally compact because a compact neighbourhood of ω₁·ω would be closed in the ordinals and so contain a deleted point. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4834
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4834.proved"
+    notes: "The witness is a variant of the Tychonoff corkscrew: integer-indexed copies of the deleted square [0, ω₁]² minus (ω₁, ω₁), glued alternately along the top and right edges, with two ideal ends. It is regular and T₁, sequentially (hence countably) compact, and not completely regular, because every continuous real function on the deleted square is eventually constant on both edges with the same value, so every continuous real function on the corkscrew agrees at the two ends. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4851
+    resolution: literature_resolution
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4851.proved"
+    notes: "A special case of Gryzlov's theorem (1980) that a compact T₁ space of countable pseudocharacter has at most 𝔠 points; the statement of Gryzlov's theorem was confirmed by search, but the 1980 paper itself was not consulted. The formal proof adapts Usuba's elementary-submodel argument (Notes on G_κ-subsets of compact-like spaces, RIMS Kôkyûroku 2110) to a closing-off recursion of length ω₁: a set of at most 𝔠 points closed under adding a point outside each non-covering finite union of basic open sets and a cluster point of each sequence must be the whole space, by a maximal-closed-family argument using compactness, first countability and T₁."
+  - problem_id: TBE-OP-4852
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4852.disproved"
+    notes: "The counterexample is the σ-product of the Cantor cube indexed by the subsets of ℝ (the points with finitely many true coordinates): it is Hausdorff, ccc because it is dense in the Cantor cube, and Fréchet–Urysohn (hence radial), yet the points with a single true coordinate give it 2^𝔠 points. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4854
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4854.disproved"
+    notes: "The counterexample is the irrational slope space, a countable (hence ccc) Hausdorff space in which the closures of any two nonempty open sets meet: every continuous real function on it is therefore constant, so it is an F-space trivially, while the Hausdorff property gives disjoint nonempty open sets whose closures meet, so it is not extremally disconnected. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4855
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4855.disproved"
+    notes: "The counterexample is the lexicographic order ω₁ × ℤ with a top point adjoined, in its order topology: every point other than the top is isolated, so the space and all its subspaces are paracompact, but the top point has no countable neighbourhood base because every countable set of countable ordinals is bounded. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4857
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4857.disproved"
+    notes: "The counterexample is Mysior's space, which is regular and T₁ but not completely regular, hence not zero-dimensional; its points off the base line are isolated and each base-line point has a clopen wedge neighbourhood meeting the base line only in that point and missing the extra point, so its third Cantor–Bendixson derived set is empty. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4859
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4859.disproved"
+    notes: "The counterexample is the σ-product of the Cantor cube indexed by the subsets of ℝ (the points with finitely many true coordinates): it is Hausdorff, ccc because it is dense in the Cantor cube, and Fréchet–Urysohn (hence countably tight), yet every base has at least 2^𝔠 members, since a basic neighbourhood of the point whose only true coordinate is i, inside the set where coordinate i is true, determines i. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4860
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4860.disproved"
+    notes: "The counterexample is the σ-product of the Cantor cube indexed by the subsets of ℝ (the points with finitely many true coordinates): it is Hausdorff, ccc because it is dense in the Cantor cube, and Fréchet–Urysohn, yet the points with a single true coordinate give it 2^𝔠 points. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4861
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4861.proved"
+    notes: "The witness is the library's deleted rational Bernstein–Niemytzki corkscrew (integer-indexed copies of the Niemytzki plane's axis plus its rational upper points, glued alternately along a Bernstein set and its complement, with the lower ideal end removed): it is regular and Hausdorff, separable because the rational points of all levels are dense, and not completely regular because every continuous real function agrees at the two ends of the undeleted corkscrew. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4868
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4868.proved"
+    notes: "The witness is the library's deleted rational Bernstein–Niemytzki corkscrew, which is regular and Hausdorff but not completely regular; it is first countable because the Niemytzki plane and the two-ended sum of its copies are, and the gluing map is closed with finite fibres. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4869
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4869.proved"
+    notes: "The witness is a variant of the Tychonoff corkscrew: integer-indexed copies of the deleted square [0, ω₁]² minus (ω₁, ω₁), glued alternately along the top and right edges, with two ideal ends. It is regular and T₁; sequentially compact because the deleted square is (a sequence of countable ordinals cannot converge to ω₁) and a sequence of the corkscrew either meets one level infinitely often or runs off to an end; and not completely regular because every continuous real function agrees at the two ends. A standard construction; not claimed as new."
+  - problem_id: TBE-OP-4873
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4873.proved"
+    notes: "The witness is ω₁ × (ℕ ∪ {∞}) with two poles adjoined, whose neighbourhoods contain the tails beyond some countable ordinal of the even, respectively odd, columns: it is Hausdorff, sequentially (hence countably) compact as the continuous image of a sequentially compact space plus two points, and not Urysohn because for any neighbourhoods of the poles a point (α, ∞) with α beyond both tails lies in both closures. A variant of the classical non-Urysohn constructions; not claimed as new."
+  - problem_id: TBE-OP-4874
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4874.proved"
+    notes: "The witness is ω₁ × (ℕ ∪ {∞}) with two poles adjoined, whose neighbourhoods contain the tails beyond some countable ordinal of the even, respectively odd, columns: it is Hausdorff, sequentially compact as the continuous image of a sequentially compact space plus two points, and not Urysohn because for any neighbourhoods of the poles a point (α, ∞) with α beyond both tails lies in both closures. A variant of the classical non-Urysohn constructions; not claimed as new."
