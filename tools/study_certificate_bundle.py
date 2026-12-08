@@ -683,6 +683,8 @@ def main():
     small_copies = True
     if plan is not None and "import_plan" in plan:
         # A recorded manifest also fixes the existence-proof rendering.
+        if plan.get("small_copies", True) is not True:
+            raise ValueError("sparse certificate small_copies must be true when present")
         small_copies = plan.get("small_copies", False)
         plan = plan["import_plan"]
     sources, manifest = generate(
