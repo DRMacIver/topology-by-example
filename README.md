@@ -27,7 +27,7 @@ been decided.
   Repository-name placeholder. The links below are the only place the repository name appears in
   this file: replace every topology-by-example in this block with the repository's name.
 -->
-[site]: https://drmaciver.github.io/topology-by-example/
+[site]: https://topologybyexample.com/
 [checks]: https://github.com/DRMacIver/topology-by-example/actions/workflows/checks.yml
 [checks-badge]: https://github.com/DRMacIver/topology-by-example/actions/workflows/checks.yml/badge.svg
 [pages]: https://github.com/DRMacIver/topology-by-example/actions/workflows/pages.yml
