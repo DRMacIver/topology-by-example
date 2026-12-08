@@ -40,6 +40,7 @@ public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
+public import TopologyByExample.OpenProblems.Solutions.CompactHausdorffResolutions
 
 /-!
 # Open Problems in Topology
