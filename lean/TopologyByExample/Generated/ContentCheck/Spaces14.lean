@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -25,6 +26,7 @@ public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
@@ -1036,6 +1038,50 @@ assert_standard_axioms TopologyByExample.ModifiedFort.exists_homeomorph_onePoint
 -- Condition nonempty of modified-fort
 example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=
     inferInstance
+-- nsv-gamma-n-compact-sigma-centred
+noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) := inferInstance
+-- nsv-gamma-n-compact-sigma-centred: cardinality-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) ≤ Cardinal.continuum :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.cardinalityAtMostContinuum required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: compact = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompactSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.compactSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: completely-normal = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompletelyNormalSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.completelyNormalSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: countable-tightness = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.not_countablyTightSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: hereditarily-paracompact = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.not_hereditarilyParacompactSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: hereditarily-separable = false
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower)) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.not_hereditarilySeparableSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: radial = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologyByExample.RadialSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.radialSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: scattered = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologyByExample.ScatteredSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.scatteredSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: separable = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace.SeparableSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.separableSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: t2 = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : T2Space (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.t2Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: weight-at-most-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.weightAtMostContinuum required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- nsv-gamma-n-compact-sigma-centred: zero-dimensional = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ZeroDimensionalSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.zeroDimensionalSpace required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- Condition nonempty of nsv-gamma-n-compact-sigma-centred
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nonempty (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.nonempty required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
+-- Condition nontrivial of nsv-gamma-n-compact-sigma-centred
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) :=
+    TopologyByExample.NsvGammaNCompactSigmaCentred.nontrivial required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
 -- omega-one-tail-sierpinski-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailSierpinskiCircle := inferInstance
 -- omega-one-tail-sierpinski-circle: arc-connected = true

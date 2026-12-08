@@ -3,7 +3,7 @@
 
 \begin{summarybox}[Scope of Part~\ref{part:beyond-zfc} and \Cref{ch:suslin-b-ch}]
 Beyond the $179$ unconditional $\ZFC$ profiles of Part~\ref{part:zfc-atlas}, a
-further $257$ candidate profiles are realised conditionally under standard
+further $259$ candidate profiles are realised conditionally under standard
 set-theoretic principles consistent with $\ZFC$. Part~\ref{part:beyond-zfc}
 develops all seven conditional families alongside our conditional exclusion
 theorems and frontier audit across four chapters:
@@ -23,18 +23,23 @@ theorems and frontier audit across four chapters:
     profiles), Gruenhage--Nyikos and Mr\'owka $Q$-set compacta under
     $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ ($11$ profiles), and
     forcing-backed Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$ compactifications
-    under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ ($3$ profiles) paired with
-    $\mathsf{OCA}$ obstructions.
+    under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ and $\ST +
+    \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$ ($5$
+    profiles) paired with pure-$\mathsf{OCA}$ tightness and sequential
+    compactness obstructions.
   \item \textbf{\Cref{ch:exclusions-frontier}} proves our Lean-verified
-    conditional exclusion theorems, synthesises the resulting strict $\ZFC$
-    independences, analyses the seven remaining minimal size-$3$ triples, and
-    audits all $162$ unresolved candidates.
+    conditional exclusion theorems (including Fleissner--Watson paracompactness
+    under $\diamondsuit_{\mathrm{stat}}$ in $L$, pure $\mathsf{OCA}$, and
+    $\mathsf{PFA}$ with Ismail--Nyikos and Booth bridges), synthesises the
+    resulting strict $\ZFC$ independences, analyses the seven remaining minimal
+    size-$3$ triples, and audits all $160$ unresolved candidates.
 \end{itemize}
 For formal definitions of every set-theoretic principle, the Lean-verified
-$\ZFC$ axiom implication graph, and cross-references to our twelve
-machine-checked countable transitive model forcing constructions certifying
-$14/14$ ($100\%$) of our multi-axiom consistency regimes, see
-\cref{app:set-theory}.
+$\ZFC$ axiom implication graph, and cross-references to our machine-checked
+countable transitive model forcing constructions (including G\"odel's $L \models
+\diamondsuit_{\mathrm{stat}}$, the Souslin-compatible $\mathsf{NSV}_\sigma$
+Model~6b, the pure-$\ZFC$ Laver Model~11, and Baumgartner's supercompact
+$\mathsf{PFA}$ Model~12), see \cref{app:set-theory}.
 \end{summarybox}
 
 % ============================================================================
@@ -440,7 +445,7 @@ $F(L)$ is compact, Hausdorff, connected, \emph{locally path connected}, first
 countable, perfectly normal ($\Tsix$), hereditarily paracompact, hereditarily
 separable ($\mathrm{hSep}$), and non-metrizable.
 
-Why does $F(L)$ not appear among the $257$ conditional-only witnesses of
+Why does $F(L)$ not appear among the $259$ conditional-only witnesses of
 \cref{app:conditional}? Across our twenty-eight study properties---which do not
 include local connectedness---$F(L)$ has the exact same truth assignment as
 $\UCone{\mathrm{Double\ Arrow}}$ (\cref{ex:cone-double-arrow,prop:double-arrow}),

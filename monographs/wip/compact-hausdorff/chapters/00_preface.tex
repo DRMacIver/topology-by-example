@@ -31,20 +31,24 @@ of $82$ direct $\ZFC$ implication theorems (together with multi-step exclusions
 through auxiliary properties) restricts every compact Hausdorff space to a
 certified cover of $598$ candidate profiles. Within this $598$-element cover,
 $179$ profiles ($29.9\%$) are realised unconditionally in $\ZFC$ from $50$ base
-spaces and six compact-preserving or compactifying operators, and $257$ further
-profiles ($43.0\%$) are realised conditionally under explicit set-theoretic
+spaces and six compact-preserving or compactifying operators, and $259$ further
+profiles ($43.3\%$) are realised conditionally under explicit set-theoretic
 axioms beyond $\ZFC$ ($\Diam$, $\mathfrak{s}/2^{\aleph_1}$, $\CH$, $\ST$,
-$\mathfrak{b}=\aleph_1$, $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$, and
-$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$), drawing on $59$ additional base and
-partner spaces ($109$ base spaces in total). Together, $436$ of the $598$
-candidates ($72.9\%$) are formally resolved: all $1{,}568$ literal combinations
-of size at most~$2$ are settled, ten structural layers are $100\%$ classified,
-and every first-countable or Fr\'echet--Urysohn profile outside the
-Corson/Eberlein sector is resolved. Of the $162$ remaining unresolved
-candidates ($27.1\%$), $106$ ($65.4\%$) are already refuted in Lean~4 by
-conditional exclusion theorems, and the minimal unresolved frontier consists of
-just seven size-$3$ triples sitting directly on deep forcing-axiom theorems and
-active open problems.
+$\mathfrak{b}=\aleph_1$, $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$,
+$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$, and $\ST +
+\mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$), drawing
+on $60$ additional base and partner spaces ($110$ base spaces in total).
+Together, $438$ of the $598$ candidates ($73.2\%$) are formally resolved: all
+$1{,}568$ literal combinations of size at most~$2$ are settled, ten structural
+layers are $100\%$ classified, and every first-countable or Fr\'echet--Urysohn
+profile outside the Corson/Eberlein sector is resolved. Of the $160$ remaining
+unresolved candidates ($26.8\%$), $126$ ($78.8\%$) are formally refuted in
+Lean~4 by conditional exclusion theorems---including all $26$ remaining Corson
+and Eberlein rows via the Fleissner--Watson theorem under
+$\diamondsuit_{\mathrm{stat}}$ in $L$ and all $20$ separable completely normal
+non-countably-tight rows under the pure Open Coloring Axiom $\mathsf{OCA}$---and
+the minimal unresolved frontier consists of just seven size-$3$ triples sitting
+directly on deep forcing-axiom theorems and active open problems.
 
 \section*{Work-in-Progress Status and Honest Scope}
 
@@ -52,15 +56,16 @@ Unlike a numbered volume in the \emph{Topology by Example} series, this
 work-in-progress monograph (Version~\MonographVersion) makes no claim of
 classification completeness. Unresolved candidates record the absence of a
 formalised witness or $\ZFC$ refutation here, not necessarily an open question
-in the mathematical literature. At the same time, the remaining $162$ candidates
-no longer reflect unharvested textbook examples: $106$ are formally refuted
-under consistent axioms in Lean~4, and the remaining $56$ concentrate in three
-well-known research frontiers---the Arkhangel'ski\u{\i}--Tall /
-Gruenhage--Koszmider boundary for completely normal Corson and Eberlein
-compacta, the Dow--Juh\'asz large hereditarily separable sequentially compact
-problem and its countably tight companions, and completely normal or
-small-cardinality Efimov compacta. \Cref{ch:exclusions-frontier} documents this
-frontier candidly without claiming novelty for classical open problems.
+in the mathematical literature. At the same time, the remaining $160$ candidates
+no longer reflect unharvested textbook examples: $126$ ($78.8\%$) are formally
+refuted under consistent axioms in Lean~4, and the remaining $34$ concentrate
+in two well-known research frontiers---large countably tight non-sequential
+compacta (governed by Balogh's $\mathsf{PFA}$ theorem and the Dow--Juh\'asz
+problem) and non-separable completely normal non-countably-tight compacta
+(including completely normal non-tight Efimov compacta and the single remaining
+connected radial $\mathrm{ccc}$ completely normal profile).
+\Cref{ch:exclusions-frontier} documents this frontier candidly without claiming
+novelty for classical open problems.
 
 \section*{Authorship, Formal Verification, and Forcing Certification}
 
@@ -86,14 +91,16 @@ of the subject~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,
 nyikos-soukup-velickovic-1995,pearl-2007-open-problems-ii}. We therefore
 maintain a strict separation between $\ZFC$ results and conditional results,
 displaying every additional axiom explicitly in both prose and formal
-signatures. Moreover, the relative and joint consistency of all fourteen
-multi-axiom regimes used across our conditional constructions---together with
-full syntactic $\ZFC$ independence for all nineteen tracked set-theoretic
-axioms---is itself machine-checked inside Lean~4 via twelve countable
-transitive model forcing constructions documented in the companion monograph
-\emph{Set Theory by Example} (Version~0.3.0) and summarised in
-\cref{app:set-theory}. Every claim in the prose is auditable directly against
-the Lean modules indexed in \cref{app:spaces,app:theorems,app:set-theory}.
+signatures. Moreover, the relative and joint consistency of every multi-axiom
+regime used across our conditional constructions and exclusions---building on
+the twelve countable transitive model forcing constructions documented in
+\emph{Set Theory by Example} (Version~0.3.0) and extended with G\"odel's
+$L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-compatible
+$\mathsf{NSV}_\sigma$ Model~6b, the pure-$\ZFC$ Laver Model~11, and
+Baumgartner's supercompact-cardinal $\mathsf{PFA}$ Model~12---is itself
+machine-checked inside Lean~4 and summarised in \cref{app:set-theory}. Every
+claim in the prose is auditable directly against the Lean modules indexed in
+\cref{app:spaces,app:theorems,app:set-theory,app:provenance}.
 
 \section*{Audience and Prerequisites}
 
@@ -161,11 +168,11 @@ the structure theory of compacta or selectively as a reference manual:
     Mr\'owka $Q$-set compacta, and forcing-backed Nyikos--Soukup--Veli\v{c}kovi\'c
     $\gamma\N$ compactifications (\cref{ch:cardinals-ma-forcing}); and our
     Lean-verified conditional exclusion theorems, strict-independence synthesis,
-    seven-triple size-$3$ frontier, and audit of the $162$ unresolved
+    seven-triple size-$3$ frontier, and audit of the $160$ unresolved
     candidates (\cref{ch:exclusions-frontier}).
   \item \textbf{Appendices~\ref{app:zfc}--\ref{app:provenance}} provide the
     complete auto-generated lookup tables for all $179$ $\ZFC$ profiles, all
-    $257$ conditional-only profiles, all $109$ base spaces with Lean~4
+    $259$ conditional-only profiles, all $110$ base spaces with Lean~4
     cross-references, and all $82$ direct unconditional exclusion theorems,
     followed by \cref{app:set-theory} (\emph{Set-Theoretic Foundations and
     Implication Graph}) and \cref{app:provenance} (\emph{Provenance, Literature
