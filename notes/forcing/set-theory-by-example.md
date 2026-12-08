@@ -626,6 +626,7 @@ models to formalize:
 | Model 4 ($\mathrm{MA}(\aleph_1)$) | [`Forcing/Iteration/FiniteSupport.lean`](../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport.lean), [`Forcing/Examples/MartinAxiom.lean`](../../lean/TopologyByExample/Forcing/Examples/MartinAxiom.lean) | `fsIter_hasCCC`, `fsIter_satisfies_MA_aleph1`, `martinAxiomAleph1In_implies_not_{boundingNumberEqAleph1In,towerNumberEqAleph1In,existsBinarySouslinTreeIn}` |
 | Full model profiles & extended theorems | [`Forcing/Examples/ModelProfiles.lean`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) | `konig_not_hasInjectionIn_powersetIn_omega_alephOmegaIn`, `ccc_aleph2_poset_cardinal_bounds`, `cohenPoset_preserves_{binarySouslinTree,boundingNumberEqAleph1}`, `towerNumberEqContinuumIn_of_not_aleph1_and_le_aleph2`, `martinAxiomAleph1In_implies_not_clubGuessingStarIn`, `exists_ctm_model{1_L,2_cohen_aleph2,3_cohen_alephOmega,4_ma_aleph1}_profile` |
 | 12 / 12 syntactic independence | [`Forcing/AxiomConsistency.lean`](../../lean/TopologyByExample/Forcing/AxiomConsistency.lean) | All 12 `<axiom>_independent_of_zfc` theorems (24 unprovability theorems) |
+| Faithfulness to the Lean propositions | `Forcing/Bridge/{Universe,Order,Basic}.lean`, `Axioms/Independence/{CH,Club,Diamond,ClubGuessingStar,Joint}.lean` | `chIn_univ_iff`, `diamondIn_univ_iff`, `clubGuessingStarIn_univ_iff`, `chIndependentOfZFC`, `diamondIndependentOfZFC`, `clubGuessingStarIndependentOfZFC` |
 
 ---
 

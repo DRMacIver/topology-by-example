@@ -47,7 +47,11 @@ open OrdinalCombinatorics
 unfolding of abbreviations. -/
 abbrev omegaOneOrd : Ordinal.{0} := Ordinal.omega (((0 : ℕ) : Ordinal.{0}) + 1)
 
-example : OmegaOne = omegaOneOrd.ToType := rfl
+/-- `OrdinalCombinatorics.OmegaOne`, the type on which diamond and club-guessing-star are stated,
+is `omegaOneOrd.ToType` by definition. (It is a different constant from `TopologyByExample.OmegaOne`
+of `TopologyByExample.Spaces.OmegaOne`, which is not used here.) -/
+theorem omegaOne_eq_toType_omegaOneOrd : OmegaOne = omegaOneOrd.ToType :=
+  rfl
 
 /-- `ω₁` computed in the universe `ZFSet.{0}` is the von Neumann ordinal of `omegaOneOrd`. -/
 theorem aleph1In_univ_eq_omegaOneOrd :

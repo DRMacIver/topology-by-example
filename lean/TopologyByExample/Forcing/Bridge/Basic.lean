@@ -34,10 +34,16 @@ a sentence expressing `P` from ZFC together with `σ`. So `ConsistentWithZFC H` 
 `SplitByConsistentHypotheses P` is not a proof that any sentence expressing `P` is independent of
 ZFC.
 
+Faithfulness also does not transfer between models: a sentence can hold in a countable transitive
+model and fail in `ZFSet.{0}`. So a `ConsistentWithZFC H` bundle by itself does not show that Lean
+cannot refute `H`, and a `SplitByConsistentHypotheses P` does not by itself show that Lean leaves
+`P` undecided.
+
 Unprovability statements (`ConsistentWithZFC.not_provable_not`, `IndependentOfZFC.independent`)
-refer to the library's proof calculus `Provable zfcTheory`; the primary content of each bundle is
-the existence of the countable transitive models, from which unprovability in any sound calculus
-follows.
+refer to the library's Hilbert-style calculus `Provable zfcTheory`, which is proved sound for
+transitive models; the library has no completeness theorem for it. The primary content of each
+bundle is the existence of the countable transitive models, from which unprovability follows in
+any calculus that is sound for transitive models.
 
 ## Main definitions
 
@@ -102,7 +108,9 @@ structure SplitByConsistentHypotheses (P : Prop) where
 /-! ### Soundness corollaries -/
 
 /-- A sentence satisfied by some countable transitive model is not refuted by the library's
-calculus from `zfcTheory`. -/
+calculus from `zfcTheory`. This is `not_provable_zfc_not_of_ctm` of
+`TopologyByExample.Forcing.AxiomConsistency`, restated so that this file need not import that
+module. -/
 theorem not_provable_not_of_exists_ctm {φ : ZFFormula}
     (h : ∃ M : CTM.{0}, Satisfies M.carrier φ) : ¬ Provable zfcTheory (.not φ) := by
   intro hprov
@@ -111,7 +119,9 @@ theorem not_provable_not_of_exists_ctm {φ : ZFFormula}
     ¬ Satisfies M.carrier φ) hM
 
 /-- A sentence refuted by some countable transitive model is not proved by the library's
-calculus from `zfcTheory`. -/
+calculus from `zfcTheory`. This is `not_provable_zfc_of_ctm` of
+`TopologyByExample.Forcing.AxiomConsistency`, restated so that this file need not import that
+module. -/
 theorem not_provable_of_exists_ctm_not {φ : ZFFormula}
     (h : ∃ M : CTM.{0}, ¬ Satisfies M.carrier φ) : ¬ Provable zfcTheory φ := by
   intro hprov
