@@ -1,0 +1,566 @@
+\chapter{Cardinal-Sensitive Compacta, \texorpdfstring{$Q$}{Q}-Sets, and Forcing-Backed \texorpdfstring{$\gamma\N$}{gamma N} Spaces}
+\label{ch:cardinals-ma-forcing}
+
+\begin{summarybox}[Chapter Roadmap]
+Whereas \cref{ch:suslin-b-ch,ch:diamond-efimov} build compacta under
+constructible-style principles ($\ST$, $\mathfrak{b}=\aleph_1$, $\CH$, $\Diam$),
+many of the sharpest independence phenomena in compact topology live in models
+of $\neg\CH$---governed by the splitting number $\mathfrak{s}$, cardinal
+exponentiation $2^{\aleph_1} = \cont$, Martin's Axiom for $\sigma$-centred
+posets, or bespoke iterated forcing axioms. This chapter develops all three
+$\neg\CH$ conditional regimes ($58$ conditional-only profiles in total):
+\begin{enumerate}
+  \item \textbf{\Cref{sec:omega1-cubes} ($\mathfrak{s}$ and $2^{\aleph_1}$,
+    $44$ profiles):} the weight-$\aleph_1$ cubes $\{0, 1\}^{\omega_1}$ and
+    $\I^{\omega_1}$ (completing $\mathrm{Dy}$ to $26/26$), $\beta D(\omega_1)$
+    (completing $\mathrm{ED}$ to $7/7$ and $F$ to $13/13$), Fedorchuk's $1977$
+    small-cardinality Efimov pullback-resolutions, and the irreducible
+    Suslin--Fedorchuk compactum under $\ST \land \mathfrak{s} = \aleph_1 \land
+    2^{\aleph_1} = \cont$.
+  \item \textbf{\Cref{sec:gruenhage-nyikos}
+    ($\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$, $11$ profiles):}
+    Gruenhage--Nyikos squares $D(Q)^2$, the Mr\'owka $Q$-set compactum
+    $\Opc{\Psi(\mathcal{A}_Q)}$, and the connected Mr\'owka $Q$-set compactum
+    $\Opc{\Psi(\mathcal{A}_Q) \times (0, 1]}$, leaving zero unresolved
+    first-countable or Fr\'echet--Urysohn profiles outside the Corson/Eberlein
+    sector.
+  \item \textbf{\Cref{sec:nsv-gamma-n} ($\mathsf{MA}(\aleph_1) + \mathsf{NSV}$
+    and $\mathsf{OCA}$, $3$ profiles):} the forcing-backed
+    Nyikos--Soukup--Veli\v{c}kovi\'c completely normal $\gamma\N$
+    compactification $\Opc{\gamma\N(A)}$ (certified inside Lean~4 by Model~6 of
+    our forcing library), eliminating both $\mathrm{ccc} \land \neg(t\le\omega)
+    \land \Tfive$ and $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$,
+    paired with the $\mathsf{OCA}$ refutation of every completely normal
+    $\gamma\N$-space (certified by Model~8).
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Cardinal-Sensitive Compacta and Fedorchuk's 1977 Small Efimov Spaces}
+\label{sec:omega1-cubes}
+% ============================================================================
+
+Unlike Suslin spaces, Todor\v{c}evi\'c's strong $S$-space, Ostaszewski's space,
+and Fedorchuk's $\Diam$-compacta, several foundational compacta have fixed
+$\ZFC$ definitions whose twenty-eight-property profiles vary directly with
+cardinal characteristics---chiefly the splitting number $\mathfrak{s}$ and the
+cardinal $2^{\aleph_1}$ (\cref{app:set-theory}). Combining the
+weight-$\aleph_1$ cubes $\{0, 1\}^{\omega_1}$ and $\I^{\omega_1}$,
+$\beta D(\omega_1)$, Fedorchuk's $1977$ small-cardinality Efimov
+pullback-resolutions, and joint $\ST$ combinations contributes $44$
+conditional-only profiles to \cref{app:conditional}.
+
+\subsection{The Weight-\texorpdfstring{$\aleph_1$}{aleph1} Cubes \texorpdfstring{$\{0, 1\}^{\omega_1}$}{\{0, 1\}\textasciicircum omega1} and \texorpdfstring{$\I^{\omega_1}$}{[0, 1]\textasciicircum omega1}}
+\label{subsec:cubes-omega1}
+
+In~1970, David Booth~\cite{booth-1970} (followed by van Douwen and
+Kunen~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal})
+discovered that sequential compactness of the Cantor cube $\{0, 1\}^{\omega_1}$
+is equivalent to the combinatorial inequality $\mathfrak{s} > \aleph_1$. This
+characterisation links sequential compactness, cardinality, and $\beta\N$
+embeddings on the single pair of spaces $\{0, 1\}^{\omega_1}$ and
+$\I^{\omega_1}$ directly to cardinal invariants of the continuum.
+
+\begin{construction}[Weight-$\aleph_1$ Cantor and Tychonoff Cubes]
+\label{con:cubes-omega1}
+Let $\omega_1$ denote the first uncountable ordinal equipped as an index set of
+cardinality $\aleph_1$.
+\begin{enumerate}
+  \item The \emph{Cantor cube of weight $\aleph_1$} is the Tychonoff product
+    $\{0, 1\}^{\omega_1}$.
+  \item The \emph{Tychonoff cube of weight $\aleph_1$} is the Tychonoff product
+    $\I^{\omega_1}$.
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Exact Axiom Characterisations for $\{0, 1\}^{\omega_1}$ and $\I^{\omega_1}$~\cite{booth-1970,handbook-set-theoretic-topology}]
+\label{thm:cubes-omega1}
+Let $X$ be either $\{0, 1\}^{\omega_1}$ or $\I^{\omega_1}$.
+\begin{enumerate}
+  \item \emph{(Unconditional $\ZFC$ profile.)} $X$ is compact, Hausdorff,
+    dyadic ($\mathrm{Dy}$), separable ($\mathrm{Sep}$), satisfies
+    $\mathrm{ccc}$, has a topological basis of cardinality $\aleph_1$ (hence
+    $w(X) \le \cont$), and has a nontrivial convergent sequence
+    ($\mathrm{Conv}$), while failing $\mathrm{Met}$, $t\le\omega$,
+    $\mathrm{Rad}$, $\Tfive$, $\mathrm{Sc}$, $F$, $\mathrm{ED}$,
+    $\mathrm{LO}$, and $\mathrm{Cor}$. Moreover, $\{0, 1\}^{\omega_1}$ is
+    zero-dimensional and disconnected, whereas $\I^{\omega_1}$ is connected and
+    non-zero-dimensional.
+  \item \emph{(Sequential compactness; Booth--van Douwen--Kunen.)}
+    \[
+      \mathrm{SeqC}\bigl(\{0, 1\}^{\omega_1}\bigr) \;\iff\; \mathrm{SeqC}\bigl(\I^{\omega_1}\bigr) \;\iff\; \aleph_1 < \mathfrak{s}.
+    \]
+    In particular, both cubes fail sequential compactness when
+    $\mathfrak{s} = \aleph_1$ and are sequentially compact when
+    $\mathfrak{s} > \aleph_1$ (hence whenever $\aleph_1 < \mathfrak{t}$, since
+    $\mathfrak{t} \le \mathfrak{s}$).
+  \item \emph{(Cardinality bound.)} $|X| = 2^{\aleph_1}$; hence
+    $|X| \le \cont \iff 2^{\aleph_1} = \cont$.
+  \item \emph{(Embedding of $\beta\N$.)} $X$ contains a copy of $\beta\N$ if
+    and only if $\CH$ holds ($\cont = \aleph_1$). In particular, under
+    $\neg\CH$ (and hence under $2^{\aleph_1} = \cont$, which implies $\neg\CH$
+    by Cantor's theorem), neither $\{0, 1\}^{\omega_1}$ nor $\I^{\omega_1}$
+    contains $\beta\N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Compactness, $\Ttwo$, dyadic compactness (via
+$\{0, 1\}^{\omega_1} \cong (\{0, 1\}^{\N})^{\omega_1} \twoheadrightarrow
+\I^{\omega_1}$), basis size $\aleph_1$ (finite cylinders for
+$\{0, 1\}^{\omega_1}$, and finite products of open rational intervals for
+$\I^{\omega_1}$), separability (by \cref{ch:structural-classes}, as dyadic of
+weight $\le \cont$), $\mathrm{Conv}$ (indicator functions of countably many
+coordinates converging to $0$), and failure of $t\le\omega$, $\Tfive$,
+$\mathrm{Rad}$, $\mathrm{Sc}$, and $\mathrm{Met}$ are standard.
+
+(2) For $\{0, 1\}^{\omega_1}$, suppose first that $\mathfrak{s} \le \aleph_1$
+and pick a splitting family $\mathcal{S} \subseteq \pow{\N}$ of cardinality
+$\le \aleph_1$. Choose a surjection $g : \omega_1 \twoheadrightarrow
+\mathcal{S}$ and define a sequence $(x_n)_{n \in \N}$ in $\{0, 1\}^{\omega_1}$
+by $x_n(\alpha) = \mathbf{1}_{n \in g(\alpha)}$. If a subsequence
+$(x_{\varphi(k)})_{k \in \N}$ converged to some $y \in \{0, 1\}^{\omega_1}$,
+then $A = \{\varphi(k) : k \in \N\}$ would be an infinite subset of $\N$, so
+some $g(\alpha) \in \mathcal{S}$ splits $A$---meaning both $A \cap g(\alpha)$
+and $A \setminus g(\alpha)$ are infinite, contradicting that
+$x_{\varphi(k)}(\alpha)$ must eventually equal $y(\alpha)$. Conversely, suppose
+$(x_n)_{n \in \N}$ in $\{0, 1\}^{\omega_1}$ has no convergent subsequence. Let
+$T_\alpha = \{n \in \N : x_n(\alpha) = 1\}$ and
+$\mathcal{S} = \{T_\alpha : \alpha < \omega_1,\; T_\alpha \text{ infinite}\}$.
+Then $|\mathcal{S}| \le \aleph_1$. For any infinite $A \subseteq \N$, if no
+$T_\alpha \in \mathcal{S}$ split $A$, then enumerating $A$ strictly
+increasingly as $(\varphi(k))_{k \in \N}$ would make $x_{\varphi(k)}(\alpha)$
+eventually constant for every $\alpha < \omega_1$, so $(x_{\varphi(k)})$ would
+converge in $\{0, 1\}^{\omega_1}$, a contradiction. Thus $\mathcal{S}$ is a
+splitting family, proving $\mathfrak{s} \le \aleph_1$. Finally, the closed
+embedding $\{0, 1\}^{\omega_1} \hookrightarrow \I^{\omega_1}$ and continuous
+surjection $\{0, 1\}^{\omega_1} \twoheadrightarrow \I^{\omega_1}$ transfer
+sequential compactness in both directions, proving the equivalence for
+$\I^{\omega_1}$ as well.
+
+(3) $|\{0, 1\}^{\omega_1}| = 2^{\aleph_1}$ and
+$|\I^{\omega_1}| = \cont^{\aleph_1} = (2^{\aleph_0})^{\aleph_1} =
+2^{\aleph_0 \cdot \aleph_1} = 2^{\aleph_1}$; since
+$\cont = 2^{\aleph_0} \le 2^{\aleph_1}$, we have
+$2^{\aleph_1} \le \cont \iff 2^{\aleph_1} = \cont$.
+
+(4) If $\CH$ holds ($\cont = \aleph_1$), a bijection
+$e : \pow{\N} \simeq \omega_1$ embeds $\beta\N$ into $\{0, 1\}^{\omega_1}$
+(and hence into $\I^{\omega_1}$) via
+$u \mapsto (\alpha \mapsto \mathbf{1}_{e^{-1}(\alpha) \in u})$. Conversely,
+suppose $\neg\CH$ ($\aleph_1 < \cont$) and $X$ has a topological basis
+$\mathcal{B}$ of cardinality $\le \aleph_1 < \cont$. If
+$e : \beta\N \hookrightarrow X$ were an embedding, pulling $\mathcal{B}$ back
+gives a basis $\mathcal{B}'$ of $\beta\N$ with
+$|\mathcal{B}'| \le |\mathcal{B}| < \cont$. Every basic clopen set
+$\widehat{S} \subseteq \beta\N$ ($S \subseteq \N$) is compact and open, hence a
+finite union of members of $\mathcal{B}'$. Since distinct subsets $S_1 \ne S_2$
+of $\N$ define distinct clopen sets $\widehat{S}_1 \ne \widehat{S}_2$, this
+injects $\pow{\N}$ into the set of finite subsets of $\mathcal{B}'$, yielding
+$\cont = |\pow{\N}| \le |\mathrm{Finset}(\mathcal{B}')| \le
+\max(\aleph_0, |\mathcal{B}'|) < \cont$, a contradiction.
+\end{proof}
+
+Across the four consistent forcing regimes of $(\mathfrak{s}, 2^{\aleph_1},
+\CH)$ (all machine-checked in our forcing library,
+\cref{app:set-theory}~\cite{blass-2003-combinatorial-cardinal,
+kunen-1980-independence-proofs}):
+\begin{enumerate}
+  \item $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ (which implies
+    $\neg\CH$): $\{0, 1\}^{\omega_1}$ realises
+    $|X| \le \cont \land \neg\mathrm{SeqC} \land \neg\beta\N$;
+  \item $\mathfrak{s} = \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$:
+    $\{0, 1\}^{\omega_1}$ realises
+    $|X| > \cont \land \neg\mathrm{SeqC} \land \neg\beta\N$;
+  \item $\mathfrak{s} > \aleph_1 \land 2^{\aleph_1} = \cont$:
+    $\{0, 1\}^{\omega_1}$ realises
+    $|X| \le \cont \land \mathrm{SeqC} \land \neg\beta\N$;
+  \item $\mathfrak{s} > \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$:
+    $\{0, 1\}^{\omega_1}$ realises
+    $|X| > \cont \land \mathrm{SeqC} \land \neg\beta\N$.
+\end{enumerate}
+In each of the four regimes, $\UCone{\{0, 1\}^{\omega_1}}$ shares the exact
+twenty-eight-property profile of $\I^{\omega_1}$ (connected dyadic), and
+$\{0, 1\}^{\omega_1} \oplus \text{Arcless continuum}$ realises the disconnected
+non-zero-dimensional dyadic profile. Together these supply all $12$ conditional
+dyadic profiles ($3$ per regime), bringing the entire dyadic layer
+$\mathrm{Dy}$ to $26/26$ ($100\%$ resolved: $14$ $\ZFC$ plus $12$ conditional),
+and contributing $28$ conditional-only profiles to \cref{app:conditional} ($14$,
+$5$, $3$, and $6$ across the four regimes).
+
+\subsection{The Stone--\v{C}ech Compactification \texorpdfstring{$\beta D(\omega_1)$}{beta D(omega1)} under \texorpdfstring{$2^{\aleph_1} = \cont$}{2\textasciicircum aleph1 = c}}
+\label{subsec:beta-omega1}
+
+\begin{construction}[Stone--\v{C}ech Compactification of Discrete $\omega_1$]
+\label{con:beta-omega1}
+The space $\beta D(\omega_1)$ is the space of all ultrafilters on the discrete
+space $\omega_1$, with basic clopen sets $\widehat{S} = \{u : S \in u\}$ for
+$S \subseteq \omega_1$.
+\end{construction}
+
+\begin{proposition}[Properties and Weight Equivalence for $\beta D(\omega_1)$]
+\label{prop:beta-omega1}
+In $\ZFC$, $\beta D(\omega_1)$ is compact, Hausdorff, zero-dimensional
+($\mathrm{ZD}$), extremally disconnected ($\mathrm{ED}$), an $F$-space ($F$),
+contains a copy of $\beta\N$, and has no nontrivial convergent sequences
+($\neg\mathrm{Conv}$), while failing $\mathrm{ccc}$ (its $\omega_1$ principal
+ultrafilters are isolated), $\mathrm{Sep}$, $\mathrm{Sc}$, $|X| \le \cont$,
+$\mathrm{SeqC}$, $t\le\omega$, $\mathrm{Rad}$, $\Tfive$, $\mathrm{LO}$,
+$\mathrm{Dy}$, $\mathrm{Cor}$, and $\mathrm{C}$. Moreover,
+\[
+  w\bigl(\beta D(\omega_1)\bigr) \le \cont \;\iff\; 2^{\aleph_1} = \cont.
+\]
+\end{proposition}
+
+\begin{proof}
+The $\ZFC$ properties match $\beta D(\cont)$ (\cref{con:beta-zd}): embedding
+$\N \hookrightarrow \omega_1$ maps $\beta\N$ homeomorphically into
+$\beta D(\omega_1)$, while the $\omega_1$ isolated principal ultrafilters
+refute $\mathrm{ccc}$. For the weight equivalence, the clopen basis
+$\{\widehat{S} : S \subseteq \omega_1\}$ has cardinality $2^{\aleph_1}$, so
+$2^{\aleph_1} = \cont$ immediately gives $w(\beta D(\omega_1)) \le \cont$.
+Conversely, if $\mathcal{B}$ is any topological basis of $\beta D(\omega_1)$ of
+cardinality $\le \cont$, every clopen set $\widehat{S}$ ($S \subseteq \omega_1$)
+is compact and open, hence a finite union of members of $\mathcal{B}$;
+injectivity of $S \mapsto \widehat{S}$ forces
+$2^{\aleph_1} = |\pow{\omega_1}| \le |\mathrm{Finset}(\mathcal{B})| \le
+\max(\aleph_0, |\mathcal{B}|) \le \cont$, whence $2^{\aleph_1} = \cont$.
+\end{proof}
+
+Thus under $2^{\aleph_1} = \cont$ (consistent with $\ZFC$, for instance under
+$\mathsf{MA} + \neg\CH$ or in Cohen extensions~\cite{kunen-1980-independence-proofs}),
+$\beta D(\omega_1)$ realises the seventh and final extremally disconnected
+profile $\mathrm{ED} \land w \le \cont \land \neg\mathrm{ccc}$---completing,
+together with the six $\ZFC$ profiles of \cref{sec:atlas-stone-cech}, both the
+$\mathrm{ED}$ layer ($7/7$) and the $F$-space layer ($13/13$) to $100\%$. By
+\cref{thm:ch-ed-weight-ccc}, $\CH$ refutes this exact profile, proving its
+strict $\ZFC$ independence.
+
+\subsection{Fedorchuk's 1977 Small-Cardinality Efimov Compacta}
+\label{subsec:fedorchuk-77}
+
+By our sharp $\ZFC$ tower-number lower bound (\cref{thm:zfc-nonseqc-card}), any
+compact Hausdorff space of cardinality at most $\cont$ failing sequential
+compactness---in particular, any small-cardinality Efimov space---requires
+\emph{both} $\mathfrak{t} < \cont$ and $2^{\aleph_1} = \cont$. In~1977, V.~V.\
+Fedorchuk~\cite{fedorchuk-1977} proved that the hypothesis
+$\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ (consistent with $\ZFC$,
+for instance in the Cohen-real model $L[\mathrm{Add}(\omega, \omega_2)]$ or
+random-real model $L[\mathrm{Random}(\omega_2)]$) already suffices to construct
+a compact Hausdorff space of cardinality $\cont$ with \emph{no nontrivial
+convergent sequences} and \emph{no copy of $\beta\N$}.
+
+Using $\omega_1$-length inverse systems of pullback-resolutions driven by a
+splitting family of size $\aleph_1$ together with an independent family of size
+$\aleph_1$, three base spaces---zero-dimensional non-$\mathrm{ccc}$
+($F_{77}^{\mathrm{zd}}$), separable zero-dimensional ($F_{77}^{\mathrm{sep}}$),
+and connected non-$\mathrm{ccc}$ ($F_{77}^{\mathrm{conn}}$)---each satisfy
+$|X| \le \cont$, $w \le \cont$, $\neg(t\le\omega)$, $\neg\mathrm{Conv}$, and
+$\neg\beta\N$. Taking their squares and binary products preserves
+$|X| \le \cont$, $\neg\mathrm{Conv}$, and $\neg\beta\N$ while forcing
+$\neg\Tfive$ via our cluster-point Kat\v{e}tov theorem
+(\cref{thm:katetov-cluster-obstruction}), yielding small-cardinality Efimov
+profiles across $(\mathrm{ZD},\, \neg\mathrm{ZD}\land\neg\mathrm{C},\,
+\mathrm{C})$ and $\mathrm{Sep}\land\mathrm{ZD}$, while the uniform cone
+$\UCone{F_{77}^{\mathrm{sep}}}$ resolves connected
+$|X|\le\cont \land \mathrm{Sep} \land \neg\mathrm{SeqC} \land \mathrm{Conv}
+\land \neg\mathrm{Dy}$.
+
+Under the jointly consistent regime
+$\ST \land \mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$ (certified
+directly inside Lean~4 by Model~2, $L[\mathrm{Add}(\omega, \omega_2)]$),
+running the same $\omega_1$-stage zero-dimensional pullback-resolution over the
+first-countable partial Suslin double arrow $K_T$ (\cref{con:suslin-parovicenko}),
+extracting a minimal closed irreducible preimage $K$ via Zorn's lemma (which
+preserves $\mathrm{ccc}$ and $\neg\mathrm{Sep}$), and forming the product
+$K \times F_{77}^{\mathrm{sep}}$ yields a compactum realising
+$|X|\le\cont \land w\le\cont \land \mathrm{ccc} \land \neg\mathrm{Sep} \land
+\mathrm{ZD} \land \neg\mathrm{Conv} \land \neg\beta\N$ (with $\neg\Tfive$
+enforced by \cref{thm:katetov-cluster-obstruction}). Together with the
+weight-$\aleph_1$ cubes ($28$ profiles), $\beta D(\omega_1)$ ($1$ profile),
+and joint $\ST$-cube combinations ($10$ profiles in total with $\ST$), this
+yields all $44$ profiles in the $\mathfrak{s}/2^{\aleph_1}$ column of
+\cref{app:conditional}. (By contrast, a connected separable small-cardinality
+Efimov compactum does not arise directly from the same pullback-resolution
+mechanism, because Zorn's minimal closed preimages over $\I$ need not remain
+connected while minimal connected preimages need not preserve $\mathrm{ccc}$.)
+
+% ============================================================================
+\section{Gruenhage--Nyikos Squares and Mr\'owka \texorpdfstring{$Q$}{Q}-Set Compacta under \texorpdfstring{$\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$}{MA(sigma-centred) + not CH}}
+\label{sec:gruenhage-nyikos}
+% ============================================================================
+
+By Kat\v{e}tov's theorem (\cref{thm:katetov-obstruction}) and \v{S}neider's
+theorem (\cref{thm:sneider-gdelta-diag}), the square $X^2$ of any
+non-metrizable compactum fails perfect normality ($\neg\Tsix$). Consequently,
+if $X$ is separable and non-metrizable while its square $X^2$ is
+\emph{completely normal} ($\Tfive$), then $X^2$ is separable (hence
+$\mathrm{ccc}$) and must fail hereditary paracompactness ($\neg\mathrm{hPar}$)
+by \cref{prop:hpar-ccc-t6}. In~1993, Gary Gruenhage and Peter
+Nyikos~\cite{gruenhage-nyikos-1993} discovered that when $Q \subseteq (0, 1)$
+is an uncountable \emph{$Q$-set}---meaning every subset of $Q$ is a relative
+$G_\delta$ in $Q$, which holds for every subset of $\R$ of cardinality
+$\aleph_1$ under $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ by the
+Martin--Solovay / Silver theorem~\cite{martin-solovay-1970,
+handbook-set-theoretic-topology}---the square $D(Q)^2$ of the \emph{partial
+double arrow} split only at $Q$ is completely normal.
+
+\begin{construction}[Partial Double Arrow $D(Q)$ and Gruenhage--Nyikos Squares]
+\label{con:gruenhage-nyikos}
+Assume $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$. Because
+$\mathsf{MA}(\sigma\text{-centred})$ implies $\mathfrak{p} = \cont$ (hence
+$\mathfrak{b} = \cont > \aleph_1$), every subset $Q \subseteq (0, 1)$ of
+cardinality $\aleph_1$ is a $Q$-set (via Martin--Solovay's $\sigma$-centred
+almost-disjoint coding poset) and satisfies countable avoidance for sequences
+of functions $\N \to \N$. For any subset $Q \subseteq (0, 1)$, define the
+\emph{partial double arrow}
+\[
+  D(Q) = \bigl(\I \times \{0\}\bigr) \cup \bigl(Q \times \{1\}\bigr)
+\]
+with the lexicographic order
+$(x, i) < (y, j) \iff x < y \lor (x = y \land i < j)$ and its order topology.
+\begin{enumerate}
+  \item \emph{Zero-dimensional Gruenhage--Nyikos square} $D(Q_{\mathrm{zd}})^2$:
+    choose $Q_{\mathrm{zd}} \subseteq (0, 1)$ of cardinality $\aleph_1$ that is
+    \emph{dense} in $\I$ (for instance, $\Q \cap (0, 1)$ adjoined to an
+    arbitrary $\aleph_1$-sized subset of $(0, 1)$), so that jumps occur densely
+    in $D(Q_{\mathrm{zd}})$ and make $D(Q_{\mathrm{zd}})$ zero-dimensional.
+  \item \emph{Non-zero-dimensional Gruenhage--Nyikos square}
+    $D(Q_{\mathrm{nzd}})^2$: choose $Q_{\mathrm{nzd}} \subseteq (\tfrac{1}{2}, 1)$
+    of cardinality $\aleph_1$, leaving the unsplit interval
+    $[0, \tfrac{1}{2}] \times \{0\} \cong [0, \tfrac{1}{2}]$ embedded inside
+    $D(Q_{\mathrm{nzd}})$ (breaking $\mathrm{ZD}$) while the jump at any
+    $q \in Q_{\mathrm{nzd}}$ disconnects $D(Q_{\mathrm{nzd}})$ (giving
+    $\neg\mathrm{C}$).
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Properties of the Gruenhage--Nyikos Squares under $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$~\cite{gruenhage-nyikos-1993}]
+\label{thm:gruenhage-nyikos}
+Assume $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$. Both
+$D(Q_{\mathrm{zd}})^2$ and $D(Q_{\mathrm{nzd}})^2$ are compact, Hausdorff,
+\emph{first countable} ($\mathrm{C}_1$, hence $\mathrm{FU}$, $\mathrm{Seq}$,
+$t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$, and $\mathrm{Conv}$),
+\emph{separable} ($\mathrm{Sep}$, hence $\mathrm{ccc}$), and \emph{completely
+normal} ($\Tfive$), with $|X| = w(X) = \cont$. However, neither is metrizable,
+neither is perfectly normal ($\neg\Tsix$), neither is \emph{hereditarily
+paracompact} ($\neg\mathrm{hPar}$), and neither is \emph{hereditarily
+separable} ($\neg\mathrm{hSep}$); both also fail $\mathrm{LO}$,
+$\mathrm{Sc}$, $\mathrm{Dy}$, $\mathrm{Cor}$, $\mathrm{Eb}$, and $\mathrm{C}$.
+Moreover, $D(Q_{\mathrm{zd}})^2$ is zero-dimensional ($\mathrm{ZD}$), whereas
+$D(Q_{\mathrm{nzd}})^2$ is not ($\neg\mathrm{ZD}$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Each $D(Q)$ is a complete linear order with endpoints, hence compact,
+Hausdorff, first countable, and hereditarily separable (its two copies of $\I$
+sit inside the Sorgenfrey and reversed-Sorgenfrey lines), with weight
+$\le \cont$ and cardinality $\cont$. Because $Q$ is uncountable, $D(Q)$ has
+uncountably many jumps and is therefore non-metrizable; by \v{S}neider's
+theorem (\cref{thm:sneider-gdelta-diag}), $D(Q)^2$ fails $\Tsix$, and since
+$D(Q)^2$ is separable (hence $\mathrm{ccc}$), \cref{prop:hpar-ccc-t6} forces
+$\neg\mathrm{hPar}$. Furthermore, $D(Q)^2$ fails hereditary separability
+($\neg\mathrm{hSep}$): the reversed-parity diagonal
+$\{((q, 0), (q, 1)) : q \in Q\}$ is an uncountable discrete subspace of
+$D(Q)^2$ (for each $q \in Q$, the open product neighbourhood
+$(-\infty, (q, 0)] \times [(q, 1), \infty)$ meets this set solely at
+$((q, 0), (q, 1))$).
+
+The heart of the theorem is proving \emph{complete normality} ($\Tfive$) of
+$D(Q)^2$. Given separated sets $A, B \subseteq D(Q)^2$, decompose $A$ and $B$
+into the four parity quadrants $I_{i,j} = \{(x, i), (y, j)\}$
+($i, j \in \{0, 1\}$). Because the projection $\pi : D(Q)^2 \to \I^2$ is at
+most $4$-to-$1$ and continuous, every point $(x, y) \in \I^2$ outside the
+$Q$-grid $(Q \times \I) \cup (\I \times Q)$ has a single preimage where
+$D(Q)^2$ agrees with the Euclidean topology. Around points of the $Q$-grid,
+every separated pair splits into pieces lying on finitely many vertical or
+horizontal lines and \emph{monotone graphs} (order-preserving or
+order-reversing curves where the Sorgenfrey quadrant neighbourhoods are
+controlled by $\mathfrak{b} > \aleph_1$ shrinking radii and the $Q$-set
+relative $F_\sigma$ representation of every subset of $Q$), producing countable
+covers of $A$ by open sets whose closures miss $B$ and vice versa---which
+immediately yields disjoint separating open sets by standard Urysohn/normality
+interleaving.
+\end{proof}
+
+Two companion $Q$-set constructions under $\mathsf{MA}(\sigma\text{-centred}) +
+\neg\CH$ resolve the scattered and connected non-first-countable
+Fr\'echet--Urysohn completely normal sectors:
+\begin{enumerate}
+  \item \emph{The Mr\'owka $Q$-set compactum $\Opc{\Psi(\mathcal{A}_Q)}$:}
+    applying Silver's $Q$-set theorem on $2^\omega$ yields an uncountable
+    almost-disjoint family $\mathcal{A}_Q$ of branches of $2^{<\omega}$ whose
+    Mr\'owka space $\Psi(\mathcal{A}_Q)$ is perfectly normal ($\Tsix$: every
+    open subset is the union of a closed subset of $\mathcal{A}_Q$ and a
+    countable subset of $2^{<\omega}$, and every subset of $\mathcal{A}_Q$ is a
+    relative $G_\delta$). Passing to its Alexandroff one-point compactification
+    via \cref{thm:opc-transfers} yields a compact, Hausdorff, \emph{scattered},
+    zero-dimensional, separable, Fr\'echet--Urysohn ($\mathrm{FU}$), and
+    \emph{completely normal} ($\Tfive$) compactum that fails $\mathrm{C}_1$,
+    $\mathrm{hPar}$, and $\mathrm{hSep}$---realising
+    $\mathrm{Sc} \land \mathrm{FU} \land \neg\mathrm{C}_1 \land \Tfive \land
+    \neg\mathrm{hSep}$ (a profile formally refuted under $2^{\aleph_1} > \cont$
+    by \cref{thm:jones-scattered-hsep}).
+  \item \emph{The connected Mr\'owka $Q$-set compactum
+    $\Opc{\Psi(\mathcal{A}_Q) \times (0, 1]}$:} applying the one-point cone
+    bypass (\cref{thm:onepoint-cone-bypass}) directly to the locally compact
+    $\Tsix$ space $\Psi(\mathcal{A}_Q)$ yields a \emph{connected}, separable,
+    Fr\'echet--Urysohn, completely normal compactum failing $\mathrm{C}_1$,
+    $\mathrm{hPar}$, and $\mathrm{hSep}$. Wedging it with the compact
+    uncountable star, compact supercontinuum star, and compact Suslin interval
+    (under $\ST \land \mathsf{MA}(\sigma\text{-centred}) \land \neg\CH$,
+    certified inside Lean~4 by Model~7a) resolves all four connected
+    $\mathrm{FU} \land \neg\mathrm{C}_1 \land \neg\mathrm{hSep} \land \Tfive
+    \land \neg\mathrm{hPar}$ profiles.
+\end{enumerate}
+Combined with $D(Q_{\mathrm{zd}})^2$, $D(Q_{\mathrm{nzd}})^2$, their sums with
+$K_{\mathrm{comb}}$ and $Y(A)$, and three joint $\ST$ combinations, these yield
+all $11$ profiles in the $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ group
+of \cref{app:conditional}. Together with the connected $\CH$ Luzin constructions
+of \cref{subsec:ch-luzin-seq-s}, \emph{zero} unresolved first-countable or
+Fr\'echet--Urysohn profiles remain anywhere outside the Corson/Eberlein sector.
+
+% ============================================================================
+\section{Forcing-Backed Completely Normal \texorpdfstring{$\gamma\N$}{gamma N} Compacta under \texorpdfstring{$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$}{MA(aleph1) + NSV} and \texorpdfstring{$\mathsf{OCA}$}{OCA} Obstructions}
+\label{sec:nsv-gamma-n}
+% ============================================================================
+
+By the Arhangel'ski\u{\i}--Jones theorem (\cref{thm:arhangelskii-jones-t5}),
+every separable completely normal compactum has countable tightness under
+$2^{\aleph_1} > \cont$ (and hence under $\CH$ and $\Diam$). Conversely, in~1995
+Peter Nyikos, Lajos Soukup, and Boban
+Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995} proved a landmark
+independence theorem: a separable, scattered, completely normal compactum of
+uncountable tightness---built as the one-point compactification of a
+$\gamma\N$-space---is consistent with $\ZFC + \mathsf{MA}(\aleph_1)$ via a
+three-step $\mathrm{ccc}$ forcing construction, while being refuted by
+Todor\v{c}evi\'c's Open Coloring Axiom $\mathsf{OCA}$~\cite{todorcevic-1989-partition}.
+
+Our Lean~4 library formalises \emph{both} sides of this theorem together with
+machine-checked countable transitive model forcing proofs of both consistency
+directions (Models~6 and~8 in \cref{app:set-theory}).
+
+\begin{construction}[The NSV $\gamma\N$ Space and Its One-Point Compactification $\Opc{\gamma\N(A)}$]
+\label{con:nsv-gamma-n}
+Assume $\mathsf{MA}(\aleph_1)$ together with the combinatorial NSV
+$\mathrm{ccc}$ tower principle $\mathsf{NSV}$: there exists an increasing
+$\omega_1$-tower $A = (A_\alpha)_{\alpha < \omega_1}$ of infinite subsets of
+$\N$ ($A_\alpha \subseteq^* A_\beta$ and $A_\beta \setminus A_\alpha$ infinite
+whenever $\alpha < \beta < \omega_1$) such that for every club
+$C \subseteq \omega_1$, the finite-separation partial order $P(A, C)$ of pairs
+$(F_0, F_1)$ of finite sets of triples $(\xi, \alpha, k)$ ($\xi < \alpha$ in
+$C \cup \{\bot\}$, $k \in \N$) with pairwise disjoint basic sets
+$A_\alpha \setminus (A_\xi \cup \{0,\dots,k-1\})$ between $F_0$ and $F_1$
+satisfies the countable chain condition.
+
+Equip $\gamma\N(A) = \N \sqcup \omega_1$ with the locally compact Hausdorff
+topology in which every $n \in \N$ is isolated and a basic compact clopen
+neighbourhood of $\alpha < \omega_1$ has the form
+\[
+  U(\gamma, \alpha, F) \;=\; \{\beta < \omega_1 : \gamma < \beta \le \alpha\} \;\sqcup\; \bigl(A_\alpha \setminus (A_\gamma \cup F)\bigr)
+\]
+for $\gamma < \alpha$ (or $\gamma = \bot$ with $A_\bot = \emptyset$) and finite
+$F \subseteq \N$. Define the \emph{Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$
+compactification} to be the Alexandroff one-point compactification
+\[
+  K_{\mathrm{NSV}} \;=\; \Opc{\gamma\N(A)} \;=\; \gamma\N(A) \cup \{\infty\}.
+\]
+\end{construction}
+
+\begin{theorem}[Properties of $K_{\mathrm{NSV}}$ under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$~\cite{nyikos-soukup-velickovic-1995}]
+\label{thm:nsv-gamma-n}
+Assume $\mathsf{MA}(\aleph_1)$ and $\mathsf{NSV}$. Then
+$K_{\mathrm{NSV}} = \Opc{\gamma\N(A)}$ is compact, Hausdorff, \emph{separable}
+($\mathrm{Sep}$, hence $\mathrm{ccc}$), \emph{scattered} ($\mathrm{Sc}$),
+zero-dimensional ($\mathrm{ZD}$), \emph{completely normal} ($\Tfive$), and
+\emph{radial} ($\mathrm{Rad}$, hence $\mathrm{SeqC}$ and $\mathrm{Conv}$), with
+$|K_{\mathrm{NSV}}| = w(K_{\mathrm{NSV}}) = \aleph_1 \le \cont$, yet \emph{not
+countably tight} ($\neg(t\le\omega)$), not hereditarily separable
+($\neg\mathrm{hSep}$), and not hereditarily paracompact ($\neg\mathrm{hPar}$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Every basic set $U(\gamma, \alpha, F)$ is countable, compact, and clopen in
+$\gamma\N(A)$, making $\gamma\N(A)$ locally compact, Hausdorff, first
+countable, scattered (every nonempty subset meets $\N$ or has a least ordinal
+in $\omega_1$), and separable (dense discrete open $\N$), with $\omega_1$
+embedded as a closed order-topology copy (refuting $\mathrm{hSep}$ and
+$\mathrm{hPar}$). In the compactification $K_{\mathrm{NSV}} = \Opc{\gamma\N(A)}$,
+every compact subset of $\gamma\N(A)$ is bounded below some $\alpha < \omega_1$,
+so $\infty \in \cl{\omega_1}$ while no countable subset of $\omega_1$
+accumulates at $\infty$, proving $\neg(t\le\omega)$.
+
+\emph{Complete normality ($\Tfive$, NSV Lemma~2.1).} Let
+$H_0, H_1 \subseteq \gamma\N(A)$ be separated sets. Because $\omega_1$ is
+normal with the pressing-down property, a club-thinning step extracts a club
+$C \subseteq \omega_1$ separating the $\omega_1$-closures of $H_0$ and $H_1$
+into disjoint basic intervals bounded by points of $C \cup \{\bot\}$ (with at
+most one side meeting each inter-club interval). By $\mathsf{NSV}$, the poset
+$P(A, C)$ is $\mathrm{ccc}$; applying $\mathsf{MA}(\aleph_1)$ to the $\aleph_1$
+dense sets that assign every point of $H_0$ and $H_1$ a basic neighbourhood
+inside $F_0$ or $F_1$ yields disjoint open subsets of $\gamma\N(A)$ separating
+$H_0$ and $H_1$. Complete normality then passes to the one-point
+compactification $K_{\mathrm{NSV}}$ by \cref{thm:opc-transfers}(2).
+
+\emph{Radiality ($\mathrm{Rad}$).} Every point of $\gamma\N(A)$ is first
+countable, so only $\infty$ needs checking. Suppose $\infty \in \cl{S}$ for
+$S \subseteq \gamma\N(A)$. If $S \cap \omega_1$ is unbounded in $\omega_1$,
+then $S \cap \omega_1$ itself yields a strictly increasing $\omega_1$-sequence
+converging to $\infty$. Otherwise $S \cap \omega_1$ is bounded, so
+$S \cap \N$ is not contained in any $A_\alpha \cup F$, meaning the
+$\omega_1$-indexed family $\{(S \cap \N) \setminus A_\alpha : \alpha < \omega_1\}$
+has the SFIP. Because $\mathsf{MA}(\aleph_1)$ implies $\mathfrak{p} > \aleph_1$
+(via Mathias--Prikry $\sigma$-centred forcing, \cref{app:set-theory}), there
+exists an infinite pseudo-intersection $T \subseteq S \cap \N$ almost disjoint
+from every $A_\alpha$ ($\alpha < \omega_1$). Enumerating $T$ produces an
+ordinary $\omega$-sequence in $S$ converging to $\infty$.
+\end{proof}
+
+Forming $K_{\mathrm{NSV}}$, $K_{\mathrm{NSV}} \oplus \Cset$, and
+$K_{\mathrm{NSV}} \oplus \I$ yields $3$ conditional-only profiles across
+$(\mathrm{Sc}\land\mathrm{ZD},\; \neg\mathrm{Sc}\land\mathrm{ZD},\;
+\neg\mathrm{Sc}\land\neg\mathrm{ZD}\land\neg\mathrm{C})$, pushing the
+scattered layer $\mathrm{Sc}$ past $90\%$ ($39/43$) and eliminating both
+size-$3$ triples $\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ and
+$\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$. Joint consistency of
+$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ is certified directly inside Lean~4 by
+Model~6 ($L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$,
+\cref{app:set-theory}).
+
+Conversely, Nyikos, Soukup, and Veli\v{c}kovi\'c's Theorem~1.1 shows sharply
+why Todor\v{c}evi\'c's Open Coloring Axiom $\mathsf{OCA}$ obstructs every
+completely normal $\gamma\N$-space:
+
+\begin{theorem}[$\mathsf{OCA}$ Refutes Completely Normal $\gamma\N$-Spaces and $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$~\cite{nyikos-soukup-velickovic-1995}]
+\label{thm:oca-gamma-n}
+\begin{enumerate}
+  \item Under $\mathsf{OCA}$, for \emph{every} increasing $\omega_1$-tower $A$
+    on $\N$, the space $\gamma\N(A)$ is \emph{not} completely normal
+    ($\neg\Tfive$).
+  \item Consequently, $\mathsf{OCA} \land \mathsf{MA}(\aleph_1) \implies
+    \neg\mathsf{NSV}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Coding each $\alpha < \omega_1$ together with a finite-difference witness for
+its tower step into a separable metric code space $S \subseteq (\N^\N)^2 \times
+\N$ and defining the symmetric open edge relation $K_0 \subseteq S \times S$
+capturing pairwise incompatibility of the associated basic neighbourhoods,
+$\mathsf{OCA}$ yields either an uncountable $K_0$-homogeneous subset
+$H \subseteq S$ or a countable cover $S = \bigcup_{n \in \N} C_n$ by
+$K_0$-independent sets. The first alternative partitions $H$ into two cofinal
+separated subsets of $\omega_1$ whose open neighbourhoods in $\gamma\N(A)$ must
+intersect inside $\N$ (refuting $\Tfive$), while the second forces each $C_n$
+to have bounded ordinal projections (contradicting uncountability of
+$\omega_1$). Combining~(1) with NSV Lemma~2.1 immediately yields~(2).
+\end{proof}
+
+Paired with \cref{thm:arhangelskii-jones-t5} ($2^{\aleph_1} > \cont \vdash
+\mathrm{Sep} \land \Tfive \Rightarrow t\le\omega$) and Models~6 and~8
+(\cref{app:set-theory}), \cref{thm:nsv-gamma-n,thm:oca-gamma-n} establish the
+strict $\ZFC$ independence of $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$
+(and $\mathrm{Sep} \land \mathrm{Sc} \land \neg(t\le\omega) \land \Tfive$),
+with both $\mathrm{Con}(\ZFC + \mathsf{MA}(\aleph_1) + \mathsf{NSV})$ and
+$\mathrm{Con}(\ZFC + \mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) +
+\neg\mathsf{NSV})$ machine-checked inside Lean~4.

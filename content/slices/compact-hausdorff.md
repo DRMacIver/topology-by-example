@@ -858,6 +858,43 @@ sparse:
     axioms:
     - martins-axiom-aleph-one
     - nsv-tower
+  - recipe: cone-mrowka-qset
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: wedge(cone-mrowka-qset, compact-uncountable-star)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: wedge(cone-mrowka-qset, compact-supercontinuum-star)
+    axioms:
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: wedge(cone-mrowka-qset, compact-suslin-interval)
+    axioms:
+    - binary-souslin-tree
+    - martins-axiom-sigma-centred
+    - ~ch
+  - recipe: cone-kunen-line
+    axioms:
+    - ch
+  - recipe: luzin-comb-compact
+    axioms:
+    - ch
+  - recipe: wedge(luzin-comb-compact, lexicographic-square)
+    axioms:
+    - ch
+  - recipe: wedge(luzin-comb-compact, compact-suslin-interval)
+    axioms:
+    - diamond
+  - recipe: wedge(luzin-comb-compact, uniform-cone(suslin-parovicenko-zero-dim))
+    axioms:
+    - diamond
+  - recipe: irred-suslin-fedorchuk-77
+    axioms:
+    - binary-souslin-tree
+    - splitting-number-aleph-one
+    - continuum-power-aleph-one
 lean:
   module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
   correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
@@ -910,7 +947,7 @@ and [one-point compactifications](../operators/one-point-compactification.md).
 
 ## Conditional examples
 
-Two hundred and forty-seven further candidate combinations are realised under additional
+Two hundred and fifty-seven further candidate combinations are realised under additional
 set-theoretic assumptions:
 
 - three under [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md) together with the
@@ -928,42 +965,48 @@ set-theoretic assumptions:
   the [one-point compactification of Todorčević’s strong S-space](../spaces/one-point-todorcevic-strong-s/index.md),
   its [product with $\omega + 1$](../spaces/todorcevic-strong-s-prod-seq/index.md), and its
   [uniform cone](../spaces/todorcevic-strong-s-cone/index.md);
-- seven under [Martin’s axiom for $\sigma$-centred posets](../axioms/martins-axiom-sigma-centred.md)
-  and the negation of [the continuum hypothesis](../axioms/ch.md) (two together with a
+- eleven under [Martin’s axiom for $\sigma$-centred posets](../axioms/martins-axiom-sigma-centred.md)
+  and the negation of [the continuum hypothesis](../axioms/ch.md) (three together with a
   [binary Souslin tree](../axioms/binary-souslin-tree.md)), built from the
   [zero-dimensional](../spaces/gruenhage-nyikos-zd/index.md) and
-  [non-zero-dimensional](../spaces/gruenhage-nyikos-non-zd/index.md) Gruenhage–Nyikos squares $D(Q)^2$
-  and the [Cantor-tree Mrówka compactification on a $Q$-set](../spaces/mrowka-qset-compact/index.md);
-- twenty-nine under [the continuum hypothesis](../axioms/ch.md), built from the
+  [non-zero-dimensional](../spaces/gruenhage-nyikos-non-zd/index.md) Gruenhage–Nyikos squares $D(Q)^2$,
+  the [Cantor-tree Mrówka compactification on a $Q$-set](../spaces/mrowka-qset-compact/index.md),
+  and the [connected one-point compactification of the Cantor-tree Mrówka space on a $Q$-set](../spaces/cone-mrowka-qset/index.md);
+- thirty-two under [the continuum hypothesis](../axioms/ch.md), built from the
   [ccc Corson compactum under CH](../spaces/kunen-ch-corson-compactum/index.md),
   its [cube](../spaces/kunen-ch-corson-cube/index.md) and
   [diagonal quotient product](../spaces/kunen-ch-corson-diag-quot-prod-seq/index.md), the
   [first-countable compact S-space under CH](../spaces/ch-compact-s-space/index.md), the
   [completely normal first-countable compact S-space under CH](../spaces/luzin-compact-s-space/index.md),
+  the [connected completely normal Fréchet–Urysohn compact S-space under CH](../spaces/cone-kunen-line/index.md),
+  the [connected completely normal first-countable compact S-space under CH](../spaces/luzin-comb-compact/index.md),
   the [sequential non-Fréchet scattered compact S-space under CH](../spaces/ch-sequential-scattered-s/index.md),
   and the [Nyikos–Bella radial scattered compactum](../spaces/nyikos-bella-ch-radial/index.md) and its
   [reduced cone](../spaces/nyikos-bella-ch-radial-connected/index.md);
-- forty-three under splitting-number and cardinal-exponentiation regimes
+- forty-four under splitting-number and cardinal-exponentiation regimes
   ([$\mathfrak{s} = \aleph_1$](../axioms/splitting-number-aleph-one.md) or its negation,
   [$2^{\aleph_1} = \mathfrak{c}$](../axioms/continuum-power-aleph-one.md) or its negation, and
-  nine in combination with a [binary Souslin tree](../axioms/binary-souslin-tree.md)), arising from
-  cubes of weight $\aleph_1$, Stone–Čech compactifications of discrete spaces, and the
+  ten in combination with a [binary Souslin tree](../axioms/binary-souslin-tree.md)), arising from
+  cubes of weight $\aleph_1$, Stone–Čech compactifications of discrete spaces, the
   Fedorchuk 1977 [zero-dimensional](../spaces/fedorchuk-77-zd/index.md),
   [separable](../spaces/fedorchuk-77-sep-zd/index.md), and
-  [connected](../spaces/fedorchuk-77-conn/index.md) pullback-resolution compacta;
-- one hundred and thirty-five under [the diamond principle](../axioms/diamond.md), built from the
+  [connected](../spaces/fedorchuk-77-conn/index.md) pullback-resolution compacta, and the
+  [irreducible Suslin–Fedorchuk 1977 zero-dimensional compactum](../spaces/irred-suslin-fedorchuk-77/index.md);
+- one hundred and thirty-seven under [the diamond principle](../axioms/diamond.md), built from the
   [one-point compactification of Ostaszewski’s space](../spaces/ostaszewski-compactification/index.md),
   the [connected Ostaszewski compactum](../spaces/connected-ostaszewski-compactum/index.md),
   [Fedorchuk’s compactum](../spaces/fedorchuk-compactum/index.md), the
   [connected Fedorchuk compactum](../spaces/connected-fedorchuk-compactum/index.md), their
   Alexandroff duplicates, stalk duplicates, Fedorchuk cones, Parovičenko compactifications,
   $\omega_1$-resolution non-tight Efimov compacta,
-  [Ivanov’s squares](../spaces/ivanov-zd-square/index.md), and the
-  [measure-carrying non-separable Efimov compacta](../spaces/measure-fedorchuk-zd-prod/index.md).
+  [Ivanov’s squares](../spaces/ivanov-zd-square/index.md), the
+  [measure-carrying non-separable Efimov compacta](../spaces/measure-fedorchuk-zd-prod/index.md),
+  and wedges of the [connected completely normal first-countable compact S-space under CH](../spaces/luzin-comb-compact/index.md)
+  with Suslin compacta.
 
 ## Status of the classification
 
 This is a work-in-progress partial classification: 179 of the 598 candidate combinations are
-realised in ZFC, 247 are realised conditionally under explicit additional set-theoretic assumptions,
-and 172 candidate combinations remain unresolved. An unresolved candidate records only the absence
+realised in ZFC, 257 are realised conditionally under explicit additional set-theoretic assumptions,
+and 162 candidate combinations remain unresolved. An unresolved candidate records only the absence
 of an example or refutation here, not an open problem in the literature.

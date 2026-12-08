@@ -32,7 +32,7 @@ and non-metrizable analysis:
   \item \textbf{One-sided limits and spaces of discontinuities:} The
         \emph{double arrow} (split interval, obtained by doubling each interior
         point of $[0, 1]$ into left- and right-limit copies) and the
-        \emph{lexicographic square} $\I^2_{\mathrm{lex}}$ (\cref{ch:atlas}) are
+        \emph{lexicographic square} $\I^2_{\mathrm{lex}}$ (\cref{ch:atlas-ordered-cubes}) are
         canonical non-metrizable compact LOTS. The double arrow is the
         prototype for spaces of functions with left and right limits (such as
         Helly's space of monotone functions and c\`adl\`ag paths in probability
@@ -164,8 +164,11 @@ and algebraic characterisations:
 Every compact Hausdorff scattered space is both zero-dimensional
 ($\mathrm{Sc} \Rightarrow \mathrm{ZD}$) and sequentially compact
 ($\mathrm{Sc} \Rightarrow \mathrm{SeqC}$: any sequence either repeats a value
-infinitely often or has an infinite range whose closure is a countable compact
-scattered space, hence metrizable, yielding a convergent subsequence).
+infinitely often or has an infinite range $R$, in which case the nonempty
+compact scattered set $\cl{R} \setminus R$ of limit points contains an isolated
+point $p$; choosing a clopen neighbourhood $U$ of $p$ meeting $\cl{R} \setminus R$
+only at $p$, every infinite subset of $U \cap R$ has $p$ as its unique cluster
+point, yielding a subsequence converging to $p$).
 Scatteredness also interacts tightly with Banach-space compacta: both
 $\mathrm{Sc} \land \mathrm{Cor}$ (\cref{thm:alster-corson-scattered}) and
 $\mathrm{Sc} \land \mathrm{hPar}$ (\cref{thm:hpar-scattered-eberlein}) force
@@ -218,4 +221,4 @@ $\beta[0, \infty) \setminus [0, \infty)$), connected non-metrizable Eberlein
 and Corson compacta, connected linearly ordered compacta (such as
 $\I^2_{\mathrm{lex}}$ and Suslin continua), and connected Efimov spaces under
 $\Diam$ all exist and enrich the classification throughout
-Part~\ref{part:atlas-frontier}.
+Parts~\ref{part:zfc-atlas} and~\ref{part:beyond-zfc}.
