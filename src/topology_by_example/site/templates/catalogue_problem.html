@@ -3,12 +3,12 @@
 {% set hist = site.catalogue_history(p) %}
 {% set lean_href = site.catalogue_lean_href(p, root) %}
 {% set prev_e, next_e = site.catalogue_neighbours(p) %}
-{% block title %}{{ p.id }} · {{ p.title }}{% endblock %}
+{% block title %}{{ p.id }} · {{ p.title|notation_text }}{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
   <a href="{{ root }}problems/index.html">Open problems</a>
   <span aria-hidden="true"> / </span>
-  <a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label }}</a>
+  <a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label|notation }}</a>
   <span aria-hidden="true"> / </span>
   <span>{{ p.id }}</span>
 </nav>
@@ -21,7 +21,7 @@
     <span class="op-pill op-pill-type">{{ p.logical_type }}</span>
     <span class="op-pill op-pill-prov">{{ p.provenance_label }}</span>
   </div>
-  <h1>{{ p.title }}</h1>
+  <h1>{{ p.title|notation }}</h1>
 </header>
 
 {% if p.solution is not none %}
@@ -31,33 +31,33 @@
   <h2 id="solved-h">Verified resolution: {{ sol.resolution_label }}</h2>
   <p>Resolved on <strong>{{ sol.date }}</strong> by <strong>{{ sol.contributor }}</strong>{% if sol.github %} (<code>@{{ sol.github }}</code>){% endif %}{% if sol.agent or sol.model %} using <strong>{{ sol.agent_label }}</strong>{% endif %}.</p>
   <p>Lean theorem: {% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.forcing_declaration %} · Forcing notion: <code>{{ sol.forcing_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">Pull request</a>{% endif %}</p>
-  {% if sol.notes %}<p>{{ sol.notes }}</p>{% endif %}
+  {% if sol.notes %}<p>{{ sol.notes|notation }}</p>{% endif %}
 </section>
 {% endif %}
 
 <section class="op-section" aria-labelledby="statement-h">
   <h2 id="statement-h">Mathematical statement</h2>
-  <p class="op-statement-prose">{{ p.statement_prose }}</p>
+  <p class="op-statement-prose">{{ p.statement_prose|notation }}</p>
   <dl class="facts">
     <div><dt>Rank</dt><dd>#{{ "{:,}".format(p.rank) }} of {{ "{:,}".format(site.catalogue.total) }} (Tier {{ p.tier }}, score {{ p.importance_score }}/100)</dd></div>
-    <div><dt>Domain</dt><dd><a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label }}</a></dd></div>
-    <div><dt>Logical type</dt><dd>{{ p.logical_type }}{% if p.axioms_or_forcing_note %} — {{ p.axioms_or_forcing_note }}{% endif %}</dd></div>
+    <div><dt>Domain</dt><dd><a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label|notation }}</a></dd></div>
+    <div><dt>Logical type</dt><dd>{{ p.logical_type }}{% if p.axioms_or_forcing_note %} — {{ p.axioms_or_forcing_note|notation }}{% endif %}</dd></div>
     {% if p.standing_assumptions %}
-    <div><dt>Standing assumptions</dt><dd>{{ p.standing_assumptions|join("; ") }}</dd></div>
+    <div><dt>Standing assumptions</dt><dd>{% for a in p.standing_assumptions %}{{ a|notation }}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>
     {% endif %}
     {% if p.origin_authors %}
     <div><dt>Origin</dt><dd>{{ p.origin_authors|join(", ") }}</dd></div>
     {% endif %}
-    <div><dt>Reference</dt><dd>{{ site.catalogue_citation(p) }}</dd></div>
+    <div><dt>Reference</dt><dd>{{ site.catalogue_citation(p)|notation }}</dd></div>
   </dl>
 </section>
 
 <section class="op-section" aria-labelledby="history-h">
   <h2 id="history-h">History and significance</h2>
-  <p>{{ hist.origin_summary }}</p>
-  <p>{{ hist.significance }}</p>
+  <p>{{ hist.origin_summary|notation }}</p>
+  <p>{{ hist.significance|notation }}</p>
   {% if hist.status_notes %}
-  <p class="op-status-notes"><strong>Status notes:</strong> {{ hist.status_notes }}</p>
+  <p class="op-status-notes"><strong>Status notes:</strong> {{ hist.status_notes|notation }}</p>
   {% endif %}
   {% if p.type_slug == "consistency" %}
   <p class="op-forcing-note"><strong>Forcing policy:</strong> Because this is a consistency or independence problem, a non-ZFC resolution should be accompanied by a formalized forcing notion establishing consistency (extending <code>lean/Textbooks/Halbeisen</code>).</p>
@@ -104,7 +104,7 @@ theorem {{ p.short_lean_name }}_disproved :
 </section>
 
 <nav class="op-pager-nav" aria-label="Adjacent problems by rank">
-  <div>{% if prev_e %}<a href="{{ root }}{{ prev_e.page_path }}">← #{{ prev_e.rank }} {{ prev_e.id }}: {{ prev_e.title }}</a>{% endif %}</div>
-  <div>{% if next_e %}<a href="{{ root }}{{ next_e.page_path }}">#{{ next_e.rank }} {{ next_e.id }}: {{ next_e.title }} →</a>{% endif %}</div>
+  <div>{% if prev_e %}<a href="{{ root }}{{ prev_e.page_path }}">← #{{ prev_e.rank }} {{ prev_e.id }}: {{ prev_e.title|notation }}</a>{% endif %}</div>
+  <div>{% if next_e %}<a href="{{ root }}{{ next_e.page_path }}">#{{ next_e.rank }} {{ next_e.id }}: {{ next_e.title|notation }} →</a>{% endif %}</div>
 </nav>
 {% endblock %}

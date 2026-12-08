@@ -197,7 +197,9 @@ implications between properties of different diagrams after them (`hierarchy.pro
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
-time, `lean_pages.py` the textual Lean parser and highlighter, `check.py` HTML/link/anchor checker); Jinja2 templates in
+time; open-problem catalogue text, which has no TeX delimiters but informal notation (`X_i`, `2^{aleph_0}`, `<=`,
+backticks), goes through `render.notation_html`/`notation_text` (Jinja filters `notation`, `notation_text`), which
+render it server-side as `<sub>`/`<sup>` and Unicode symbols; `lean_pages.py` the textual Lean parser and highlighter, `check.py` HTML/link/anchor checker); Jinja2 templates in
 `site/templates/`, hand-written CSS/JS in `site/static/`. MathJax 4.1.3 and its font are vendored in
 `site/static/vendor/` (see LICENSING.md; never edit them) and loaded, on pages with mathematics, from the
 site itself: **a page loads nothing from another host** (`check.external_resources`, tested) and works

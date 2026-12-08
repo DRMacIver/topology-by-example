@@ -662,8 +662,8 @@
             "<tr>" +
             '<td class="op-cell-id"><a href="' + href + '"><code>' + esc(x.i) + "</code></a></td>" +
             '<td><span class="op-pill op-pill-tier op-tier-' + esc(x.g.toLowerCase()) + '">' + esc(x.g) + " · " + esc(x.sc) + "</span></td>" +
-            '<td><a href="' + href + '">' + esc(x.t) + "</a>" + au + "</td>" +
-            '<td><a href="' + domHref + '">' + esc(x.dl) + "</a></td>" +
+            '<td><a href="' + href + '">' + (x.th || esc(x.t)) + "</a>" + au + "</td>" +
+            '<td><a href="' + domHref + '">' + (x.dlh || esc(x.dl)) + "</a></td>" +
             '<td><span class="op-pill op-pill-type">' + esc(x.tyl) + "</span></td>" +
             "<td>" + esc(x.pl) + "</td>" +
             '<td><span class="op-pill op-pill-status op-status-' + esc(x.st) + '">' + stLabel + "</span></td>" +

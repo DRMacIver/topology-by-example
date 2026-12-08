@@ -20,6 +20,7 @@ from topology_by_example.open_problems import (
     sample_problems,
 )
 from topology_by_example.site import SiteConfig, build_site
+from topology_by_example.site.render import notation_html, notation_text
 from topology_by_example.site.jscheck import node
 
 _PICK_SCRIPT = Path(__file__).parents[1] / "tools" / "pick_problem.py"
@@ -27,6 +28,53 @@ _pick_spec = importlib.util.spec_from_file_location("pick_problem", _PICK_SCRIPT
 pick_problem = importlib.util.module_from_spec(_pick_spec)
 sys.modules["pick_problem"] = pick_problem
 _pick_spec.loader.exec_module(pick_problem)
+
+
+def _visible_text(page: str) -> str:
+    """The text a reader sees as prose: no markup, attributes, scripts, or code/preformatted blocks
+    (the Lean source and the agent prompt keep the catalogue's text verbatim)."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.skip = 0
+            self.out: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "pre", "code", "style", "title", "option"):
+                self.skip += 1
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "pre", "code", "style", "title", "option"):
+                self.skip -= 1
+
+        def handle_data(self, data):
+            if not self.skip:
+                self.out.append(data)
+
+    parser = P()
+    parser.feed(page)
+    return "".join(parser.out)
+
+
+def test_notation_rendering():
+    """The catalogue's informal notation (no math delimiters) is rendered; prose, identifiers and
+    URLs are not touched; ``$...$`` is still typeset by MathJax."""
+    s = "Can a product ∏_{i ∈ I} X_i admit two base points a, b such that the Σ-product around a is normal?"
+    assert str(notation_html(s)) == (
+        "Can a product ∏<sub>i ∈ I</sub> X<sub>i</sub> admit two base points a, b such that the Σ-product "
+        "around a is normal?")
+    assert str(notation_html("e(X^2) <= aleph_0 < 2^{omega_1}, G_delta-diagonal, Z(2)^(omega), pi-chi(X)")) == (
+        "e(X<sup>2</sup>) ≤ ℵ<sub>0</sub> &lt; 2<sup>ω<sub>1</sub></sup>, G<sub>δ</sub>-diagonal, "
+        "Z(2)<sup>(ω)</sup>, π-χ(X)")
+    assert str(notation_html("Is `2^{ℵ₀} = 2^{ℵ₁}`?")) == "Is 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup>?"
+    for kept in ("short_lean_name", "TopologyByExample.OpenProblems.Foo_bar", "https://example.org/a_b^c",
+                 "Theorem 2.1 of the paper", "the alphabet and Betamax"):
+        assert str(notation_html(kept)) == kept
+    assert str(notation_html("A < B & C")) == "A &lt; B &amp; C"
+    assert '<span class="math">\\(\\omega_1\\)</span>' in str(notation_html("size $\\omega_1$"))
+    assert notation_text("C_p^*(X) and 2^{aleph_0} and X_i") == "Cₚ*(X) and 2^(ℵ₀) and Xᵢ"
 
 
 def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
@@ -51,7 +99,12 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "logical_type": "Type C (Consistency)",
                 "importance_score": 99,
                 "tier": "S",
-                "statement_prose": "Does every infinite compact Hausdorff space contain a convergent sequence or beta N?",
+                # the catalogue's informal notation, with no math delimiters (rendered by render.notation_html)
+                "title": "Efimov's problem on ∏_{i ∈ I} X_i and 2^{aleph_0}",
+                "statement_prose": (
+                    "Does every infinite compact Hausdorff space contain a convergent sequence or beta N, "
+                    "given ∏_{i ∈ I} X_i with w(X) <= 2^{aleph_0} and `C_p^*(X)`?"
+                ),
                 "standing_assumptions": ["Infinite compact Hausdorff space"],
                 "origin_authors": ["B. A. Efimov"],
                 "source_id": "pearl-2007-open-problems-ii",
@@ -291,6 +344,20 @@ def test_open_problems_site_fixture_build(tmp_path):
     p1 = (out_dir / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
     assert "Forcing policy" in p1
     assert "TopologyByExample.OpenProblems.SetTheoreticFlagship.EfimovProblem" in p1
+
+    # The catalogue's informal notation is rendered wherever problem text appears, never shown raw.
+    assert "∏<sub>i ∈ I</sub> X<sub>i</sub>" in p1
+    assert "w(X) ≤ 2<sup>ℵ<sub>0</sub></sup>" in p1
+    assert "C<sub>p</sub><sup>*</sup>(X)" in p1
+    assert "<title>TBE-OP-0001 · Efimov's problem on ∏_(i ∈ I) Xᵢ and 2^(ℵ₀)" in p1.replace("&#39;", "'")
+    dom = (out_dir / "problems" / "domain" / "set-theoretic-topology.html").read_text(encoding="utf-8")
+    index_js = (out_dir / "static" / "problems-index.js").read_text(encoding="utf-8")
+    for page in (p1, dom):
+        visible = _visible_text(page)
+        for raw in ("_{", "^{", "X_i", "aleph", "<=", "`"):
+            assert raw not in visible, raw
+    assert "2<sup>ℵ<sub>0</sub></sup>" in dom
+    assert "2<sup>ℵ<sub>0</sub></sup>" in json.loads(index_js.split("=", 1)[1].rstrip().rstrip(";"))[0]["th"]
 
     # Leaderboard renders contributor and agent standings.
     lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
