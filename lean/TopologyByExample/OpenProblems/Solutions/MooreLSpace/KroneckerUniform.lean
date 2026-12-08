@@ -46,11 +46,36 @@ theorem torusChar_eq_one_of_linearIndependent {k : ℕ} {z : Fin k → UnitAddCi
   exact funext (Fintype.linearIndependent_iff.mp hz n h0)
 
 /-- **Uniform Kronecker theorem.** -/
-theorem uniformKronecker : UniformKronecker :=
-  sorry
+theorem uniformKronecker : UniformKronecker := by
+  intro k z hz U hU hne
+  have hchar := torusChar_eq_one_of_linearIndependent hz
+  obtain ⟨x, hx⟩ := hne
+  have hcov : univ ⊆ ⋃ m : ℕ, {u : Fin k → UnitAddCircle | u + m • z ∈ U} := by
+    intro u _
+    have hU' : IsOpen ((u + ·) ⁻¹' U) := hU.preimage (continuous_const.add continuous_id)
+    obtain ⟨m, -, hm⟩ := exists_nsmul_mem_of_isOpen hchar hU' ⟨x - u, by simpa using hx⟩ 0
+    exact mem_iUnion.mpr ⟨m, hm⟩
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover _
+    (fun m ↦ hU.preimage (continuous_id.add continuous_const)) hcov
+  refine ⟨t.sup id, fun u ↦ ?_⟩
+  obtain ⟨m, hmt, hm⟩ := mem_iUnion₂.mp (ht (mem_univ u))
+  exact ⟨m, Finset.le_sup (f := id) hmt, hm⟩
 
 /-- An `ω₁`-indexed `ℤ`-independent family in the circle. -/
-theorem exists_linearIndependent_omegaOne : ∃ z : Ω → UnitAddCircle, LinearIndependent ℤ z :=
-  sorry
+theorem exists_linearIndependent_omegaOne : ∃ z : Ω → UnitAddCircle, LinearIndependent ℤ z := by
+  have hmk : Cardinal.mk Ω ≤ Cardinal.continuum := by
+    change Cardinal.mk (Ordinal.omega.{0} 1).ToType ≤ _
+    rw [Cardinal.mk_toType, Ordinal.card_omega]
+    exact Cardinal.aleph_one_le_continuum
+  obtain ⟨θ, hθ⟩ := exists_linearIndependent_of_mk_le hmk
+  refine ⟨fun α ↦ (θ α : UnitAddCircle), linearIndependent_iff'.mpr fun s g hsum i hi ↦ ?_⟩
+  have hsum' : ((∑ j ∈ s, (g j : ℝ) * θ j : ℝ) : UnitAddCircle) = 0 := by
+    rw [← hsum, QuotientAddGroup.mk_sum]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    rw [← zsmul_eq_mul, AddCircle.coe_zsmul]
+  obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff _).mp hsum'
+  have hk := kroneckerIndependent_finset hθ s (fun j ↦ g j) ⟨n, by
+    rw [Finset.sum_coe_sort s (fun j ↦ (g j : ℝ) * θ j), ← hn, zsmul_one]⟩
+  exact congrFun hk ⟨i, hi⟩
 
 end TopologyByExample.OpenProblems.Solutions.MooreLSpace
