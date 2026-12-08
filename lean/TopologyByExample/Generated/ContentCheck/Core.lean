@@ -98,6 +98,7 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex

@@ -27,11 +27,14 @@ and dimension theory \cite{herrlich-1965,engelking}:
     so $\R \setminus X$ is dense in $\R$ and $X$ is zero-dimensional. Conversely, any
     non-punctiform subspace of $\R$ contains a nondegenerate interval and admits a local
     orientation-reversing homeomorphism supported on that interval, hence cannot be rigid.
+  \item Every zero-dimensional second-countable $T_1$ space is both linearly orderable (Herrlich's
+    theorem \cite{herrlich-1965}) and embeddable in $\R$, and every second-countable linearly
+    orderable space embeds in $\R$. In particular, for Polish spaces $\mathrm{ZD} \implies
+    \mathrm{LO} \implies (\hookrightarrow\R)$, with strict inclusions witnessed by $\R$ and by
+    $\R \oplus \{p\}$.
 \end{itemize}
-Classical theorems of Herrlich and Eilenberg \cite{herrlich-1965} go further in the literature:
-every zero-dimensional metrizable space is linearly orderable, and every separable metrizable
-linearly orderable space embeds in $\R$. Formalising these deeper general theorems is a major
-target for Version~0.2.0.
+All of these orderability and real-line embedding theorems are now fully formalised in Lean~4
+(\Cref{chap:exclusions}).
 
 \section{Finite, Countable, and Weakly Infinite Dimension}
 
@@ -57,26 +60,31 @@ Let $X$ be a topological space.
 \end{enumerate}
 \end{definition}
 
-Under the ambient Polish hypothesis, every space is Lindel\"of, second countable, and completely
-normal. Our Lean~4 core library verifies the full chain
+Under the ambient Polish hypothesis, every space is Lindel\"of, second countable, regular, and
+completely normal. Our Lean~4 library verifies the complete chain
 \[
   \mathrm{ZD} \implies \dim{\le}1 \implies \mathrm{FD} \implies \mathrm{CD} \implies \mathrm{WID},
 \]
-using three classical steps:
+combining four classical steps (\Cref{chap:exclusions}):
 \begin{enumerate}
   \item Every Lindel\"of zero-dimensional space has covering dimension $0$ (by shrinking finite
     open covers into pairwise disjoint clopen refinements), hence satisfies $\dim{\le}1$.
-  \item By our subspace covering-dimension theorem, every space embeddable in $\R$ satisfies
-    $\dim{\le}1$ (refining finite open covers on each connected component of an open subset of
-    $\R$ via a uniform Lebesgue-number grid glued around integer points).
+  \item Every space embeddable in $\R$, and every $\sigma$-compact regular $T_1$ space with a
+    countable dispersion set, satisfies $\dim{\le}1$.
+  \item By the Hurewicz--Tumarkin decomposition theorem \cite{hurewicz-wallman-1941}, every
+    finite-dimensional second-countable regular space is countable-dimensional (proved in Lean~4
+    via Baire category and barycentric general-position perturbation in $[0,1]^\N$).
   \item Every second-countable completely normal countable-dimensional space is weakly
     infinite-dimensional: for each zero-dimensional piece $Z_n$, complete normality yields a
     partition $L_n$ between $A_n$ and $B_n$ disjoint from $Z_n$, forcing
     $\bigcap_{n \in \N} L_n = \emptyset$.
 \end{enumerate}
-In the classical literature, Pol's compactum \cite{pol-1981} separates $\mathrm{WID}$ from
-$\mathrm{CD}$, while the Hilbert cube $[0,1]^\omega$ and $\R^\omega$ are strongly
-infinite-dimensional (failing $\mathrm{WID}$). The Alexandroff formulation of $\mathrm{WID}$ is
-deliberately chosen over the Smirnov (finite-intersection) variant so that non-compact
-countable-dimensional Polish spaces such as $\bigoplus_{n \in \N} [0,1]^n$ remain weakly
+Conversely, our Lean~4 formalisation of Kuhn's cubical Sperner lemma \cite{kuhn-1960} establishes
+Brouwer's fixed-point theorem on $[0,1]^n$ and $[0,1]^\omega$, the Lebesgue covering-dimension
+lower bound $\dim([0,1]^{n+1}) > n$ (separating $\dim > 1$ from $\dim{\le}1$ and $\mathrm{CD} \land
+\neg\mathrm{FD}$ from $\mathrm{FD}$), and Alexandroff's essentiality theorem proving
+$\neg\mathrm{WID}$ for both $[0,1]^\omega$ and $\R^\omega$. In the external literature, Pol's
+compactum \cite{pol-1981} separates $\mathrm{WID}$ from $\mathrm{CD}$. The Alexandroff formulation
+of $\mathrm{WID}$ is deliberately chosen over the Smirnov (finite-intersection) variant so that
+non-compact countable-dimensional Polish spaces such as $\bigoplus_{n \ge 1} [0,1]^n$ remain weakly
 infinite-dimensional \cite{engelking-dimension-1978}.

@@ -120,6 +120,8 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
@@ -326,6 +328,9 @@ example : Nontrivial TopologyByExample.BridgeProfiles.Point :=
     inferInstance
 -- closed-interval-two-points
 noncomputable example : TopologicalSpace TopologyByExample.IntervalTwoPoints.Space := inferInstance
+-- closed-interval-two-points: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.IntervalTwoPoints.Space) :=
+    TopologyByExample.PolishSpaces.intervalTwoPoints_not_cdh
 -- Result closed-interval-two-points/no-ambient-homeomorphism: Homeomorphic subspaces need not be ambiently homeomorphic
 noncomputable example := @TopologyByExample.BookEmbeddings.no_ambient_homeomorph
 assert_standard_axioms TopologyByExample.BookEmbeddings.no_ambient_homeomorph

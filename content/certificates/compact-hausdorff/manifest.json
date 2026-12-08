@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "07e744bfc8671713f19dd9d6b5a680191ab98e797f4f5ab3a902f553f9ce52fb",
+  "input_sha256": "1b0ec1c3d33cfd6f436e791955da0973b987ad5d7532fbcf9caeffab229d1526",
   "properties": [
     "finite",
     "countable",
@@ -1544,28 +1544,28 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "17ebe186d20c9d04457d29410a485e44f59e4dfd314b6d182a2fa43535b8fe4c",
-    "WitnessCore.lean": "2e19ad78b4480c058d7e07ae8b926bc08415d22cb525027c5b80618ff2ad00de",
-    "WitnessShared00.lean": "685aab5d56c0b1f9fc23efe3e73ce120fb8682ba981d0f83b58e0e6eddfa7e73",
-    "WitnessShared01.lean": "688e50b44cb38020ce1e57631b41b2093508e83833d601a93d76780d8e4f30a3",
-    "WitnessShared02.lean": "20c8666c8d8fe32c4b20fbf616ca6d7fbbf769e55225082a6dce33c7461e8bcc",
-    "WitnessShared03.lean": "e9bb360dfff9412468ad2e79288de1b7f22afce02879a2878c89f961c08676e2",
-    "WitnessShard00.lean": "a9646770b30cab92bd7b9c7e4ca67288c976af1dcada0a2169214da273ac6c0e",
-    "WitnessShard01.lean": "13a1836df2a5000a514a2366f779c2fe047729f41e34eeed3e2b8f26a85f6704",
-    "WitnessShard02.lean": "6bf433844c7f4dbe9511b943c79ef8d0d2901156751ce8f8c7985c5a6ab7b8ab",
-    "WitnessShard03.lean": "4165833f632877d2d4d384e11ed379d90bd8935d60efd3cfc747c4afa4cff103",
-    "WitnessShard04.lean": "b1ca8eba52d3244c4ddef49d51963b34340d0193a51b4e6c15fbe336f810881d",
-    "WitnessShard05.lean": "db3a9ecf6ab35b96e7786dd8ce84ec7c6756a3c1cb9b86c05ce07bc24c03b346",
-    "WitnessShard06.lean": "56138e47485b7fea0f151ac6588b1ec297d48ea67bcfc98fc555b8027adea053",
-    "WitnessShard07.lean": "9feb4806b4492624e5f91833770f67e3b8825788fc7770e29106da084b994774",
-    "WitnessShard08.lean": "e240389eda0a6f3681901f0c3f34ddb8272479090dee5035fe1050bc8caa3c9d",
-    "WitnessShard09.lean": "716be68938f870280a9483e69dbcfb74431fc8e23fe32de1a8aa357f12765127",
-    "WitnessShard10.lean": "bf2fd72d6f1177d143924dff46c25a96a49d68d89850bb69e243ee8e7e1bf798",
-    "WitnessShard11.lean": "5a074eb30b4793b104d5e90455903792025c8b58115578a9f1369b8c32be156d",
-    "WitnessShard12.lean": "0c7252df4fcb0aed9db5cd6c85ee682f2c08618e0d3a49ab24a6aeea0c93269b",
-    "WitnessShard13.lean": "bdf6446fda4e17bf9cfa4d90deb391301ad42c8d61b4a40df2c963eb707ea68f",
-    "WitnessShard14.lean": "fc4c17523fe159f533c9dfcd3437b668da8dffb1391509d5af867febf97afaef",
-    "WitnessShard15.lean": "6668faef3c0094b6f418d4f4be663474f062aa907801a55cf23a145bd95f0ae0",
+    "CandidateCoverage.lean": "93f6d204a32c91963a064bdd6abb7bd488df3fc6bd68fdbb2e66e66b419d1659",
+    "WitnessCore.lean": "b7dc3cc00fe97794f2ccfd49370ddcdf33ed67e2facf1367f2bde614a1c7dcbb",
+    "WitnessShared00.lean": "3a0f870ab742eb7c520d1cc0910e81337dbedfabe2516ffb465d0612fbed01e9",
+    "WitnessShared01.lean": "1be7a13a37b09fb7ca6fb1b31c4a45f680a5c70211f433cdf27777c923202237",
+    "WitnessShared02.lean": "1d2055712e85517811f481309c4417c457e71fbfdf163e83bf5adf208df22429",
+    "WitnessShared03.lean": "cc743ddfc211e84ebcb46a0623bb9fad699ef21c92aba258d7b2c2ba9095d006",
+    "WitnessShard00.lean": "aaefdc12c31e6d2569d3fd0ffadf2942f9a6fd991ba984f842cbd1fe886fdc46",
+    "WitnessShard01.lean": "0112928d77fd57c81bd5c87b45a3341a40f1373cf5ecf6e23760525135cc88f2",
+    "WitnessShard02.lean": "5eaf2e78c4e76bf877abd329269d7291e954db68ff0905e4293c92a1b838971c",
+    "WitnessShard03.lean": "1661d521b3e372f56f8419fdf926e15a1ca333102f36ffaad83205ed034c321d",
+    "WitnessShard04.lean": "43f9668baf2c89948cd1a2ad3bcd32b9789aeefd4b92448e69836d269dd80885",
+    "WitnessShard05.lean": "6aecef10e5b4f973fcdd355affb5d4625a4811b7e5e67ae25cb1957476a9cff1",
+    "WitnessShard06.lean": "7e13e0e6fee07a6c02857e625109c3254ab8a840aea70b9efb9e5f938c3c8ccd",
+    "WitnessShard07.lean": "e1af96e99d136766349b2849296dd53df20b6413c89c7fe5b3a4ac8535f1edc7",
+    "WitnessShard08.lean": "7fa6970d727f810f3e27819c8f32f03e0304e033e02c49d071ed91a63350763d",
+    "WitnessShard09.lean": "1576be3a131851db87b1684ee864f3392704895ebb7a5643b9e0868645a9d04d",
+    "WitnessShard10.lean": "f6539828d46bcea58392a9cf752accb3c4f503ba65ffc4d550468a3bced5d5e2",
+    "WitnessShard11.lean": "579345dfb349bb2464e4122052d9ed643c8c0cdfcf01ba2010b7e6267af99a43",
+    "WitnessShard12.lean": "b3f3f38efaab99cd2cfab33584e0e3e1dea00217adb31d34c2acaf8f1e20d1c4",
+    "WitnessShard13.lean": "d152803f29a7bd6262b6a265a6607936705a4f82dfb77e87da87eb1dcdac0a93",
+    "WitnessShard14.lean": "32f324c8c1a53ffd54043e456bf9094f6f0979fbd4e4f97c99acf70d1d965fb0",
+    "WitnessShard15.lean": "cea0cf6d9cbd03198a1958b8985a899d2cd0c247e9e967a08c771e317f6e8f6e",
     "AllWitnessRows.lean": "1087f91971d456b679196242378f96a59a0e2920265c7db8c0c83e9be99ecd83",
     "StudyClassification.lean": "6c13864dabe7994e136fd0c8ff264afe6d55aa89820a2b487f59f44c1fb92d69"
   },
@@ -1579,7 +1579,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "8e0dbaec3f6bbbeaa81acbfa6dd52f6ad999fc606d5aa076c02d506324f2c8fb",
+        "body_sha256": "564ec4e749c85c875e66a258ebc741cbe8a124f3b5ce65eca51ddd2cdd7f99c5",
         "imports": [
           {
             "kind": "public import",
@@ -2071,15 +2071,39 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesCompactDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesDimDecomp"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesExamples"
           },
           {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesGlue"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesOrderDim"
+          },
+          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesZeroDimChar"
           },
           {
             "kind": "import",
@@ -2258,7 +2282,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "68949f8fa14ee2be74a83e6b8b4c1683423305b098f9d889cebf2ecc07fbeea4",
+        "body_sha256": "9677a4ea40de47013280b03acf2d7cf33d8074f1150a69f09ff14bb19256e009",
         "imports": [
           {
             "kind": "public import",
@@ -2453,7 +2477,7 @@
             "module": "TopologyByExample.Theorems.CountableChainCondition"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CountableDispersionSet"
           },
           {
@@ -2626,11 +2650,23 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesCore"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesExamples"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesOperators"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesOrderDim"
           },
           {
             "kind": "public import",
@@ -2765,7 +2801,7 @@
       "WitnessShared00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "74f4353de4f18a47d56a79440586323e5bb28e5f25d346ee55828a812ff58bd3",
+        "body_sha256": "5cea48b6671071483caa4826c67bffc0be0404d0b9fcbb1fe75481035a24e349",
         "imports": [
           {
             "kind": "public import",
@@ -2813,10 +2849,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
           },
           {
@@ -2825,11 +2857,15 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalan"
+            "module": "TopologyByExample.Spaces.Helly"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.Helly"
+            "module": "TopologyByExample.Spaces.RationalSequence"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RationalSequenceCompactification"
           },
           {
             "kind": "import",
@@ -2874,10 +2910,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CollectionwiseNormal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffBatch3Harvest"
           },
           {
             "kind": "public import",
@@ -3033,6 +3065,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -3152,7 +3196,7 @@
       "WitnessShared01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "0f6e60ac40b3284617795605458334ea53b1047c45aaeaeac3bdb74261382272",
+        "body_sha256": "5defc59693e71610ce877e95e9cadee177c44ede60c4d728ee7f1f68cbe77d6f",
         "imports": [
           {
             "kind": "public import",
@@ -3208,15 +3252,27 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6CorEb"
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
+            "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.LexicographicSquare"
+            "module": "TopologyByExample.Spaces.DiscreteSourceCardinalities"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.LeftRay"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.OmegaOne"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.OmegaOnePower"
           },
           {
             "kind": "public import",
@@ -3224,19 +3280,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RationalSequence"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.RationalSequenceCompactification"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.StoneCechRemainder"
           },
           {
             "kind": "import",
@@ -3257,10 +3301,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CardinalityBoundCoverage"
           },
           {
             "kind": "import",
@@ -3303,7 +3343,7 @@
             "module": "TopologyByExample.Theorems.CompactnessVariants"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -3375,10 +3415,6 @@
             "module": "TopologyByExample.Theorems.GridProperties"
           },
           {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.HasClosedPoint"
-          },
-          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.HewittRealcompactification"
           },
@@ -3433,6 +3469,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesClassic1"
           },
           {
             "kind": "public import",
@@ -3559,7 +3603,7 @@
       "WitnessShared02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "66ce896067b031e46aa0e1165d2185d97ce4c664435795c1b4715d3cb698d4c0",
+        "body_sha256": "e3cb32cd196e6f6aee6cf84758bbf28e4d9532390fba4739e6e04edcfc785fd8",
         "imports": [
           {
             "kind": "public import",
@@ -3603,15 +3647,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch2Spaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6CorEb"
           },
           {
             "kind": "public import",
@@ -3619,23 +3659,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.DiscreteSourceCardinalities"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.DoubleArrow"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.LeftRay"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.OmegaOne"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.OmegaOnePower"
+            "module": "TopologyByExample.Spaces.LexicographicSquare"
           },
           {
             "kind": "public import",
@@ -3643,11 +3671,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
+            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
+            "module": "TopologyByExample.Spaces.StoneCechRemainder"
           },
           {
             "kind": "import",
@@ -3664,6 +3692,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CardinalityBoundCoverage"
           },
           {
             "kind": "import",
@@ -3706,7 +3738,7 @@
             "module": "TopologyByExample.Theorems.CompactnessVariants"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -3782,6 +3814,10 @@
             "module": "TopologyByExample.Theorems.GridProperties"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.HasClosedPoint"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.HewittRealcompactification"
           },
@@ -3836,6 +3872,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
           },
           {
             "kind": "import",
@@ -3954,7 +3994,7 @@
       "WitnessShared03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "f4fd5524f097b9e7b0a95bfdb9364fdb34cff686877aa4c057b058248fe83cf7",
+        "body_sha256": "da7a0fcd953c798c30537bff3285ac4ea4e06adceb6b69ea7758c098a6fdba0b",
         "imports": [
           {
             "kind": "public import",
@@ -4006,6 +4046,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
           },
           {
@@ -4015,6 +4059,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.FranklinRajagopalan"
           },
           {
             "kind": "import",
@@ -4214,6 +4262,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -4333,7 +4385,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "e4803e2cf3e095daabe9fa77f829f3beab4d583adbd192d57e8e81c6dfb13bac",
+        "body_sha256": "e312eaaa602e5aa2d6a4350fc0263005aa5675d3f77bdf0a79cb586e0d621525",
         "imports": [
           {
             "kind": "public import",
@@ -4665,6 +4717,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -4780,7 +4836,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "3df081eb403d57e59606b8fb10a0601411ef7ab3c21df778fade4a92aa4f1b36",
+        "body_sha256": "33b97c32552af6b85efc261349dee211bb35ccd8ac9cd76f8dee832face300b5",
         "imports": [
           {
             "kind": "public import",
@@ -5060,6 +5116,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesClassic3"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -5175,7 +5243,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "09db9ff175090e0b02914abb92a132a97cbe90790de6997bd7ad834b029481c9",
+        "body_sha256": "5514d06a1790770fdfcbb707d77ae93ab86125ca7bdaae3398d5853f6e84484e",
         "imports": [
           {
             "kind": "public import",
@@ -5451,6 +5519,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesClassic3"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -5566,7 +5642,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "927c98f3278ee03663eb603e2bdf09681d4b010ec1afbdde6b37e01fe3910fb9",
+        "body_sha256": "07806213e89ea9a864668f6ee303033ced36c18dc0dbde6db468048e5cf681c3",
         "imports": [
           {
             "kind": "public import",
@@ -5587,10 +5663,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared03"
           },
           {
             "kind": "import",
@@ -5878,6 +5950,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -5993,7 +6069,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "71156ac29fc1e2511f981061c7f2006397bd3da7e3d042bb4e16f82c0f66288a",
+        "body_sha256": "2f76d93772d650c6b70c521e0ac6ef5f22914c4bf5f62d0d9450b5e293e8be43",
         "imports": [
           {
             "kind": "public import",
@@ -6006,10 +6082,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared00"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared01"
           },
           {
             "kind": "import",
@@ -6289,6 +6361,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -6404,7 +6480,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "54b01f72ed6f4082bbfe09872af012dccb419209997a3327d0195a3571c32bd5",
+        "body_sha256": "df36bcf39169e18f71442a7edd19c9c2152163be6412628e6206eaabba3526f7",
         "imports": [
           {
             "kind": "public import",
@@ -6700,6 +6776,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -6815,7 +6895,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "02d90436f7cab8e4c1b8cd80f9230d08df838da81d2b192bcc48d39ea5931277",
+        "body_sha256": "69bee444dbb0d45ef0d7b2969aa46d086b69f8931539f87422e1fd15bebe3eb8",
         "imports": [
           {
             "kind": "public import",
@@ -6836,10 +6916,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared03"
           },
           {
             "kind": "import",
@@ -7143,6 +7219,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -7262,7 +7342,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "d4882789ec0127df979bf785738beb16a6b4e0a8f55312eb7907bf94193f7a13",
+        "body_sha256": "198a86134e85a6ba595180a737f2f5eaa4b5d99dab0c487bc9013880171fb2a1",
         "imports": [
           {
             "kind": "public import",
@@ -7283,10 +7363,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared03"
           },
           {
             "kind": "import",
@@ -7534,6 +7610,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -7649,7 +7729,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "1d4e1e4939f89432ad4d3595c3aa4dd9b1e7c029f424b01fb5e3dbf282ff1ae3",
+        "body_sha256": "d2e2400b822d2aac3b1ed333778c9e2afafe25eaf7c2d6fd0a19eacc06cf4c3a",
         "imports": [
           {
             "kind": "public import",
@@ -7670,10 +7750,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared03"
           },
           {
             "kind": "import",
@@ -7933,6 +8009,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -8048,7 +8128,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "84d4f66dee13cb4dc12294dece919570617e934e444ba9fbbe5cb96ed024ca9f",
+        "body_sha256": "054432242ba794d5682bd476fff10eed87e59a3c5ab4a9bf7212d993c55276b2",
         "imports": [
           {
             "kind": "public import",
@@ -8064,11 +8144,7 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared03"
+            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared01"
           },
           {
             "kind": "import",
@@ -8316,6 +8392,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -8431,7 +8511,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "a8f7fbd2eb772ed7485effd9f580f152047e92f6a39f0f52f07b4d1b89d3127f",
+        "body_sha256": "8bd03261a621e7aef2e7649f7f12c3a7534f11b8e8b9bb43281cf0cde235188c",
         "imports": [
           {
             "kind": "public import",
@@ -8747,6 +8827,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -8862,7 +8946,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "4ab4d7c87b4a52caf6b75c15f491f757522e5d5d7c9bf1c1221800313978977e",
+        "body_sha256": "1027913187e41c83a13f7b63bf583d31dee016bb2bda334ca80de9a9cc31cfa9",
         "imports": [
           {
             "kind": "public import",
@@ -9170,6 +9254,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -9285,7 +9373,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "1a43149ac1fd196980cfb53e76cf660cf0ef6effe04975c3c37c3b41658d1931",
+        "body_sha256": "e399865322737cbb89dcc0cec2e3f11987f69ba171c778b8bc8806a020c57e2b",
         "imports": [
           {
             "kind": "public import",
@@ -9302,10 +9390,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
           },
           {
             "kind": "import",
@@ -9593,6 +9677,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -9708,7 +9796,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "58772fd4753d4c74ec7708b08a594a155e5564a2442a2d419ab230c89252de00",
+        "body_sha256": "b2547c8e6562d5f8a33e58ba95ac875136d2b3cd372532f9bf844438047a3aed",
         "imports": [
           {
             "kind": "public import",
@@ -9729,10 +9817,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared03"
           },
           {
             "kind": "import",
@@ -10052,6 +10136,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesCore"
           },
           {
@@ -10179,7 +10267,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "73e63e6c4f5de2513e558bf913d70ba4c37f503c72f20a565b8f14192da54423",
+        "body_sha256": "ef1f72d0c7e1ec380069c423b2306a1247661ff907e46127078e6f08fb820437",
         "imports": [
           {
             "kind": "public import",
@@ -10188,6 +10276,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared00"
           },
           {
             "kind": "import",
@@ -10463,6 +10555,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -10578,7 +10674,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "cd8b15b4de961ddd159b75e2fadf4531dec8c81a63c65d1502c5d4a6e4001ea1",
+        "body_sha256": "39bfd27d2030ee64c2b6d6532aef98aad1ab53efb1d416fb7059ea3ad5a55b20",
         "imports": [
           {
             "kind": "public import",
@@ -10875,6 +10971,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesClassic1"
           },
           {
             "kind": "import",

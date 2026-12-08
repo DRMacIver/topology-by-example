@@ -116,6 +116,9 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
@@ -684,6 +687,24 @@ example : Cardinal.mk TopologyByExample.DiscreteRationalExtension = Cardinal.con
 -- discrete-rational-extension: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.isCompletelyMetrizableSpace
+-- discrete-rational-extension: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_countableDenseHomogeneous
+-- discrete-rational-extension: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.DiscreteRationalExtension :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_hasIsolatedPoint
+-- discrete-rational-extension: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_homogeneous
+-- discrete-rational-extension: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_locallyCompact
+-- discrete-rational-extension: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_nowhereLocallyCompact
+-- discrete-rational-extension: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_rigid
 -- discrete-rational-extension: second-countable = true
 example : SecondCountableTopology TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.secondCountableTopology
@@ -738,9 +759,21 @@ example : CompactSpace TopologyByExample.ExtendedTopologistsSineCurve :=
 -- extended-topologists-sine-curve: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.isCompletelyMetrizableSpace
+-- extended-topologists-sine-curve: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_embeddableInRealLine
+-- extended-topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_hasCountableDispersionSet
+-- extended-topologists-sine-curve: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_homogeneous
 -- extended-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.ExtendedTopologistsSineCurve.not_locallyConnectedSpace
+-- extended-topologists-sine-curve: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_rigid
 -- Condition nonempty of extended-topologists-sine-curve
 example : Nonempty TopologyByExample.ExtendedTopologistsSineCurve :=
     inferInstance

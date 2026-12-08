@@ -52,11 +52,11 @@ invariants, yielding thirty-one properties organised into five groups:
 
 \section{Current Status of the Classification}
 
-\Cref{tab:polish-status} and \Cref{tab:polish-property-coverage} summarise the current machine-checked
+\Cref{tab:polish-status} and \Cref{tab:polish-property-coverage} summarise the machine-checked
 state of the classification in Version~\MonographVersion. From $2^{31} = 2{,}147{,}483{,}648$
-combinatorial assignments, the canonical $\ZFC$ implication library already eliminates over
-$99.999\%$ of the cube, leaving \PolishCandCount\ candidate profiles. Of these, \PolishZfcCount\
-are realised by our initial certified seed library, and \PolishUnresCount\ remain unresolved.
+combinatorial assignments, the canonical $\ZFC$ implication library eliminates $99.99982\%$ of the
+cube, leaving a tight cover of \PolishCandCount\ candidate profiles. Of these, \PolishZfcCount\
+are realised by Lean-verified $\ZFC$ constructions, and \PolishUnresCount\ remain unresolved.
 
 \input{generated/summary_tables}
 
@@ -64,3 +64,37 @@ are realised by our initial certified seed library, and \PolishUnresCount\ remai
 under the ambient Polish hypothesis.
 
 \input{generated/hasse_diagram}
+
+\section{Structural Strata of the Candidate Cover}
+
+To understand where the \PolishCandCount\ candidates live---and where our \PolishZfcCount\
+witnesses already provide dense coverage versus where deep gaps remain---Tables
+\ref{tab:polish-compact-strata}, \ref{tab:polish-dim-strata}, and \ref{tab:polish-sym-strata}
+partition the exact candidate cover and witness inventory along three orthogonal axes:
+compactness and local structure, covering and transfinite dimension, and autohomeomorphism
+symmetry.
+
+\input{generated/bucket_tables}
+
+Three structural features stand out immediately from these tables:
+\begin{itemize}
+  \item \textbf{Tightness in low dimension and orderability.} Zero-dimensional Polish spaces
+    account for only $42$ of the \PolishCandCount\ candidates ($17$ already realised, $40.5\%$),
+    linearly orderable spaces for $88$ ($24$ realised, $27.3\%$), and real-line embeddable spaces
+    for $131$ ($25$ realised, $19.1\%$). Every major classical theorem in those regimes (Herrlich,
+    Brouwer, Alexandroff--Urysohn, and real-line homogeneity) is already active in Lean~4.
+  \item \textbf{Symmetry of the four high-dimensional strata.} Beyond $\dim{\le}1$, the four
+    higher-dimensional strata ($\mathrm{FD} \land \dim > 1$, $\mathrm{CD} \land \neg\mathrm{FD}$,
+    $\mathrm{WID} \land \neg\mathrm{CD}$, and $\neg\mathrm{WID}$) currently carry an identical
+    count of $688$ candidates each! This symmetry reflects the fact that every formalised
+    higher-dimensional implication acts uniformly across all four strata; separating them requires
+    dimension-specific witnesses (we already populate three of the four strata with $14$, $13$, and
+    $29$ witnesses respectively, leaving only Pol's $\mathrm{WID} \land \neg\mathrm{CD}$ stratum
+    unpopulated).
+  \item \textbf{Concentration of unresolved candidates.} Over $80\%$ of the \PolishUnresCount\
+    unresolved candidates lie in combinations involving $\mathrm{Hom} \land \neg\mathrm{BiH}$
+    ($760$ candidates, Kuperberg's frontier), $\mathrm{BiH} \land \neg\mathrm{Grp}$ ($768$
+    unresolved candidates, non-group manifolds and continua), nontrivial $\mathrm{Rig}$ ($756$
+    unresolved candidates), or $\mathrm{NLC}$ non-zero-dimensional spaces ($1{,}517$ unresolved
+    candidates). \Cref{chap:frontier} analyses each of these sectors in detail.
+\end{itemize}

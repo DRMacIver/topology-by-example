@@ -136,7 +136,10 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
@@ -611,15 +614,33 @@ example : ¬(CompactSpace TopologyByExample.HyperbolicRegion) :=
 -- hyperbolic-region: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.HyperbolicRegion.not_preconnectedSpace
+-- hyperbolic-region: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_not_dimAtMostOne
+-- hyperbolic-region: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_not_embeddableInRealLine
+-- hyperbolic-region: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.HyperbolicRegion :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_finiteDimensional
+-- hyperbolic-region: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_not_hasCountableDispersionSet
 -- hyperbolic-region: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.HyperbolicRegion.not_hasIsolatedPoint
 -- hyperbolic-region: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HyperbolicRegion :=
     inferInstance
+-- hyperbolic-region: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.HyperbolicRegion :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_locallyCompact
 -- hyperbolic-region: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.HyperbolicRegion :=
     inferInstance
+-- hyperbolic-region: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_not_rigid
 -- hyperbolic-region: second-countable = true
 example : SecondCountableTopology TopologyByExample.HyperbolicRegion :=
     inferInstance

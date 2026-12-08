@@ -102,6 +102,12 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -358,12 +364,30 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
 -- comb-space: compact = true
 example : CompactSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.instCompactSpace
+-- comb-space: contractible = true
+example : ContractibleSpace TopologyByExample.CombSpace :=
+    TopologyByExample.PolishSpaces.combSpace_contractible
+-- comb-space: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CombSpace) :=
+    TopologyByExample.PolishSpaces.combSpace_not_embeddableInRealLine
+-- comb-space: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CombSpace :=
+    TopologyByExample.PolishSpaces.combSpace_fixedPointProperty
+-- comb-space: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CombSpace :=
+    TopologyByExample.PolishSpaces.combSpace_hasCountableDispersionSet
+-- comb-space: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CombSpace) :=
+    TopologyByExample.PolishSpaces.combSpace_not_homogeneous
 -- comb-space: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.CombSpace) :=
     TopologyByExample.CombSpace.not_locallyConnectedSpace
 -- comb-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.metrizableSpace
+-- comb-space: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CombSpace) :=
+    TopologyByExample.PolishSpaces.combSpace_not_rigid
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -888,12 +912,45 @@ noncomputable example : TopologicalSpace TopologyByExample.RationalTangentDisc :
 -- rational-tangent-disc: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RationalTangentDisc :=
     TopologyByExample.RationalTangentDisc.isCompletelyMetrizableSpace
+-- rational-tangent-disc: contractible = true
+example : ContractibleSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_contractible
+-- rational-tangent-disc: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_countableDenseHomogeneous
+-- rational-tangent-disc: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_countableDimensional
+-- rational-tangent-disc: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_dimAtMostOne
+-- rational-tangent-disc: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_embeddableInRealLine
+-- rational-tangent-disc: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_fixedPointProperty
+-- rational-tangent-disc: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_hasCountableDispersionSet
+-- rational-tangent-disc: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_homogeneous
 -- rational-tangent-disc: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc :=
     TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
+-- rational-tangent-disc: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_locallyCompact
+-- rational-tangent-disc: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_nowhereLocallyCompact
 -- rational-tangent-disc: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RationalTangentDisc :=
     inferInstance
+-- rational-tangent-disc: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_rigid
 -- rational-tangent-disc: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.RationalTangentDisc :=
     inferInstance
@@ -908,6 +965,9 @@ example : Nonempty TopologyByExample.RationalTangentDisc :=
     inferInstance
 -- real-line-plus-point
 noncomputable example : TopologicalSpace (ℝ ⊕ Unit) := inferInstance
+-- real-line-plus-point: linearly-orderable = false
+example : ¬(∃ o : LinearOrder (ℝ ⊕ Unit), @OrderTopology (ℝ ⊕ Unit) _ o.toPreorder) :=
+    TopologyByExample.PolishSpaces.realLinePlusPoint_not_linearlyOrderable
 -- sorgenfrey-line
 noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
 -- sorgenfrey-line: baire = true

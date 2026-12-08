@@ -320,7 +320,7 @@ def generate_summary_tables(c, m) -> str:
         "",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Per-property distribution across the " + f"{n_cands:,}" + r" candidates and " + f"{n_zfc:,}" + r" initial $\ZFC$ seed witnesses.}",
+        r"\caption{Per-property distribution across the " + f"{n_cands:,}" + r" candidates and " + f"{n_zfc:,}" + r" verified $\ZFC$ witnesses.}",
         r"\label{tab:polish-property-coverage}",
         r"\scriptsize",
         r"\begin{tabular}{@{}l c r r r r@{}}",
@@ -392,6 +392,8 @@ def generate_hasse_diagram() -> str:
         r"  \draw[arr] (d1) -- (fd);",
         r"  \draw[arr] (fd) -- (cd);",
         r"  \draw[arr] (cd) -- (wid);",
+        r"  \draw[arr] (zd) -- (lo);",
+        r"  \draw[arr] (lo) -- (emb);",
         r"  \draw[arr] (emb) -- (d1);",
         r"  \draw[arr] (emb) to[bend left=18] (cds);",
         r"  \draw[arr] (ctr) -- (pc);",
@@ -412,6 +414,87 @@ def generate_hasse_diagram() -> str:
     ])
 
 
+def generate_bucket_tables(c, m) -> str:
+    props = m["properties"]
+    idx = {p: i for i, p in enumerate(props)}
+    cands = m["candidate_patterns"]
+    wits = [w["pattern"] for w in m["witnesses"]]
+
+    def render_table(caption: str, label: str, rows: list[tuple[str, object]]) -> list[str]:
+        out = [
+            r"\begin{table}[htbp]",
+            r"\centering",
+            f"\\caption{{{caption}}}",
+            f"\\label{{{label}}}",
+            r"\footnotesize",
+            r"\begin{tabular}{@{}l r r r r@{}}",
+            r"\toprule",
+            r"Stratum & Candidates & $\ZFC$ witnesses & Unresolved & Share realised \\",
+            r"\midrule",
+        ]
+        tot_c = tot_w = 0
+        for name, fn in rows:
+            nc = sum(1 for p in cands if fn(p))
+            nw = sum(1 for p in wits if fn(p))
+            tot_c += nc
+            tot_w += nw
+            pct = f"{100.0 * nw / nc:.1f}\\%" if nc else "---"
+            out.append(f"{name} & {nc:,} & {nw:,} & {nc - nw:,} & {pct} \\\\")
+        pct_tot = f"{100.0 * tot_w / tot_c:.2f}\\%" if tot_c else "---"
+        out += [
+            r"\midrule",
+            f"Total & {tot_c:,} & {tot_w:,} & {tot_c - tot_w:,} & {pct_tot} \\\\",
+            r"\bottomrule",
+            r"\end{tabular}",
+            r"\end{table}",
+            "",
+        ]
+        return out
+
+    compact_rows = [
+        (r"Zero-dimensional ($\mathrm{ZD}$)", lambda p: p[idx["zero-dimensional"]] == "1"),
+        (r"Compact, non-zero-dimensional", lambda p: p[idx["compact"]] == "1" and p[idx["zero-dimensional"]] == "0"),
+        (r"Locally compact, non-compact, non-$\mathrm{ZD}$", lambda p: p[idx["locally-compact"]] == "1" and p[idx["compact"]] == "0" and p[idx["zero-dimensional"]] == "0"),
+        (r"$\sigma$-compact, non-locally-compact, non-$\mathrm{ZD}$", lambda p: p[idx["sigma-compact"]] == "1" and p[idx["locally-compact"]] == "0" and p[idx["zero-dimensional"]] == "0"),
+        (r"Nowhere locally compact, non-$\mathrm{ZD}$", lambda p: p[idx["nowhere-locally-compact"]] == "1" and p[idx["zero-dimensional"]] == "0"),
+        (r"Neither $\sigma$-compact nor $\mathrm{NLC}$, non-$\mathrm{ZD}$", lambda p: p[idx["sigma-compact"]] == "0" and p[idx["nowhere-locally-compact"]] == "0" and p[idx["zero-dimensional"]] == "0"),
+    ]
+    dim_rows = [
+        (r"Zero-dimensional ($\dim = 0$)", lambda p: p[idx["zero-dimensional"]] == "1"),
+        (r"One-dimensional ($\dim{\le}1 \land \neg\mathrm{ZD}$)", lambda p: p[idx["dim-at-most-one"]] == "1" and p[idx["zero-dimensional"]] == "0"),
+        (r"Finite-dimensional, $\dim > 1$", lambda p: p[idx["finite-dimensional"]] == "1" and p[idx["dim-at-most-one"]] == "0"),
+        (r"Countable-dimensional, not finite-dimensional", lambda p: p[idx["countable-dimensional"]] == "1" and p[idx["finite-dimensional"]] == "0"),
+        (r"Weakly infinite-dimensional, not $\mathrm{CD}$", lambda p: p[idx["weakly-infinite-dimensional"]] == "1" and p[idx["countable-dimensional"]] == "0"),
+        (r"Strongly infinite-dimensional ($\neg\mathrm{WID}$)", lambda p: p[idx["weakly-infinite-dimensional"]] == "0"),
+    ]
+    sym_rows = [
+        (r"Admits topological group structure ($\mathrm{Grp}$)", lambda p: p[idx["admits-topological-group-structure"]] == "1"),
+        (r"Bihomogeneous, non-group ($\mathrm{BiH} \land \neg\mathrm{Grp}$)", lambda p: p[idx["bihomogeneous"]] == "1" and p[idx["admits-topological-group-structure"]] == "0"),
+        (r"Homogeneous, non-bihomogeneous ($\mathrm{Hom} \land \neg\mathrm{BiH}$)", lambda p: p[idx["homogeneous"]] == "1" and p[idx["bihomogeneous"]] == "0"),
+        (r"$\mathrm{CDH}$, non-homogeneous ($\mathrm{CDH} \land \neg\mathrm{Hom}$)", lambda p: p[idx["countable-dense-homogeneous"]] == "1" and p[idx["homogeneous"]] == "0"),
+        (r"Nontrivial rigid ($\mathrm{Rig} \land \neg\mathrm{Disc}$)", lambda p: p[idx["rigid"]] == "1" and p[idx["discrete"]] == "0"),
+        (r"Asymmetric ($\neg\mathrm{Hom} \land \neg\mathrm{CDH} \land \neg\mathrm{Rig}$)", lambda p: p[idx["homogeneous"]] == "0" and p[idx["countable-dense-homogeneous"]] == "0" and p[idx["rigid"]] == "0"),
+    ]
+
+    lines = ["% Auto-generated structural stratum tables"]
+    lines += render_table(
+        "Partition of the candidate cover and verified $\\ZFC$ witnesses by compactness and local structure.",
+        "tab:polish-compact-strata",
+        compact_rows,
+    )
+    lines += render_table(
+        "Partition of the candidate cover and verified $\\ZFC$ witnesses across the six dimension-theoretic strata.",
+        "tab:polish-dim-strata",
+        dim_rows,
+    )
+    lines += render_table(
+        "Partition of the candidate cover and verified $\\ZFC$ witnesses across the six symmetry strata.",
+        "tab:polish-sym-strata",
+        sym_rows,
+    )
+    return "\n".join(lines)
+
+
 def generate_zfc_appendix(c, m, space_names) -> str:
     props = m["properties"]
     witnesses = m["witnesses"]
@@ -420,7 +503,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
         f"This appendix lists all {len(witnesses)} $\\ZFC$-verified Polish space profiles currently certified in {lean_code_tex('TopologyByExample.Slices.PolishSpaces.AllWitnessRows')}. Each 31-bit string records truth values in the canonical property order of Table~\\ref{{tab:polish-property-coverage}}.",
         "",
         r"\begingroup\scriptsize",
-        r"\begin{longtable}{@{}r l p{5.2cm}@{}}",
+        r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{5.8cm}@{}}",
         r"\toprule",
         r"\textbf{\#} & \textbf{31-bit profile} & \textbf{Verified witness} \\",
         r"\midrule",
@@ -448,10 +531,10 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     all_spaces = sorted(zfc_spaces, key=lambda sid: (space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists the {len(all_spaces)} base Polish spaces appearing in the {len(m['witnesses'])} initial $\\ZFC$ seed witnesses, together with their canonical Lean~4 carrier types.",
+        f"This appendix lists the {len(all_spaces)} base Polish spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their canonical Lean~4 carrier types.",
         "",
         r"\begingroup\scriptsize",
-        r"\begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}",
+        r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}",
         r"\toprule",
         r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
         r"\midrule",
@@ -510,7 +593,7 @@ def generate_theorems_appendix(c, m) -> str:
         f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the canonical Lean~4 implication library restricts all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.PolishSpaces.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
         "",
         r"\begingroup\scriptsize",
-        r"\begin{longtable}{@{}r p{5.0cm} p{5.6cm} p{3.0cm}@{}}",
+        r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",
         r"\toprule",
         r"\textbf{\#} & \textbf{Implication (under $\mathrm{CMet} \land \mathrm{Sep}$)} & \textbf{Theorem name} & \textbf{ID} \\",
         r"\midrule",
@@ -603,6 +686,7 @@ def build_all() -> dict[str, str]:
     outputs = {
         "meta.tex": generate_meta(m),
         "summary_tables.tex": generate_summary_tables(c, m),
+        "bucket_tables.tex": generate_bucket_tables(c, m),
         "hasse_diagram.tex": generate_hasse_diagram(),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
         "appendix_spaces.tex": generate_spaces_appendix(c, m, space_names),

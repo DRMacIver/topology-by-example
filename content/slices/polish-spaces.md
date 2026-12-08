@@ -86,18 +86,28 @@ Every Polish space is second countable, paracompact, perfectly normal, Baire and
 Lindelöf; restricting to this ambient class collapses the standard separation, countability and
 covering hierarchies and concentrates attention on homotopy, local compactness, homogeneity,
 groupability, orderability and infinite-dimensional theory. Implications among these thirty-one
-properties restrict every Polish space to a cover of 13566 candidate combinations.
+properties restrict every Polish space to a cover of 3847 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 7 of the 13566 candidate combinations are currently realised by the seed examples listed
-below: the [empty space](../spaces/empty-space/index.md), the
-[one-point space](../spaces/one-point-space/index.md), the
-[two-point discrete space](../spaces/finite-discrete/index.md), the
-[discrete natural numbers](../spaces/discrete-naturals/index.md), the
-[unit interval](../spaces/unit-interval/index.md), the
-[half-open interval](../spaces/half-open-interval/index.md) and the
-[real line](../spaces/real-line/index.md).
+In ZFC, 119 of the 3847 candidate combinations are currently realised by named Polish spaces and
+operator constructions built from them, spanning manifolds and real-line subspaces
+([circle](../spaces/circle/index.md), [torus](../spaces/torus/index.md),
+[plane](../spaces/plane/index.md), [real line](../spaces/real-line/index.md),
+[real line plus a point](../spaces/real-line-plus-point/index.md)), zero-dimensional Polish
+models ([Cantor set](../spaces/cantor-set/index.md), [Baire space](../spaces/baire-space/index.md),
+[metric fan](../spaces/metric-fan/index.md),
+[discrete rational extension](../spaces/discrete-rational-extension/index.md)), continua and
+pathological curves ([comb space](../spaces/comb-space/index.md),
+[Hawaiian earring](../spaces/hawaiian-earring/index.md),
+[topologist's sine curve](../spaces/topologists-sine-curve/index.md),
+[closed topologist's sine curve](../spaces/closed-topologists-sine-curve/index.md)),
+rigid dendrites ([rigid compact dendrite](../spaces/rigid-dendrite/index.md),
+[open rigid dendrite](../spaces/open-rigid-dendrite/index.md)), and infinite-dimensional spaces
+([disjoint union of finite cubes](../spaces/disjoint-cubes/index.md),
+[one-point compactification of disjoint finite cubes](../spaces/compact-cubes/index.md),
+[Hilbert cube with an attached interval](../spaces/hilbert-cube-with-tail/index.md),
+[countable power of the real line](../spaces/real-power/index.md)).
 
 ## Status of the classification
 

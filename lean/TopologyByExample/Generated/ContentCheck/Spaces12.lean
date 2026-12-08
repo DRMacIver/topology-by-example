@@ -114,6 +114,10 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -684,9 +688,30 @@ example : Cardinal.mk TopologyByExample.IrrationalCoordinatePlane = Cardinal.con
 -- irrational-coordinate-plane: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
+-- irrational-coordinate-plane: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_contractible
+-- irrational-coordinate-plane: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.IrrationalCoordinatePlane :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_countableDimensional
+-- irrational-coordinate-plane: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_embeddableInRealLine
+-- irrational-coordinate-plane: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_fixedPointProperty
+-- irrational-coordinate-plane: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_hasCountableDispersionSet
 -- irrational-coordinate-plane: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
+-- irrational-coordinate-plane: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.IrrationalCoordinatePlane :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_nowhereLocallyCompact
+-- irrational-coordinate-plane: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_rigid
 -- irrational-coordinate-plane: second-countable = true
 example : SecondCountableTopology TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
@@ -885,6 +910,9 @@ example : Nontrivial TopologyByExample.OmegaOneTailRationalsIndiscrete :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.nontrivial
 -- reciprocal-sequence-and-interval
 noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
+-- reciprocal-sequence-and-interval: linearly-orderable = true
+example : ∃ o : LinearOrder (ℕ ⊕ unitInterval), @OrderTopology (ℕ ⊕ unitInterval) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.reciprocalSeqAndInterval_linearlyOrderable
 -- Result reciprocal-sequence-and-interval/accumulation: Infinite accumulation without condensation
 noncomputable example := @TopologyByExample.BookIllustrations.reciprocal_accumulation
 assert_standard_axioms TopologyByExample.BookIllustrations.reciprocal_accumulation
