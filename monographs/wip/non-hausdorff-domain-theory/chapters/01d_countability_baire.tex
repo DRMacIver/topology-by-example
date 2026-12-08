@@ -1,0 +1,114 @@
+\chapter{Size, Countability, and Completeness}
+\label{ch:countability-baire}
+
+Block~4 tracks five classical size and topological completeness invariants:
+$\Fin$, $\Cnt$, $\mathrm{C}_1$, $\mathrm{C}_2$, and $\Baire$. In the
+non-Hausdorff realm these properties interact with order and compactness in
+ways that look very different from the metric or Hausdorff world.
+
+\section{Finite and Countable Non-Hausdorff Spaces}
+
+\begin{proposition}[Finite $\Tzero$ collapse]
+\label{prop:finite-collapse}
+Every finite $\Tzero$ space $X$ satisfies $\Alex$, $\Scott$, $\Bsp$, $\Csp$,
+$\Core$, $\Cmp$, $\LCmp$, $\COB$, $\Coh$, $\Noeth$, $\Dsp$, $\WF$, $\Sob$,
+$\TD$, $\Cnt$, $\mathrm{C}_1$, $\mathrm{C}_2$, and $\Baire$. The remaining
+four properties---$\Tone$, $\KC$, $\Ttwo$, and $\ZD$---are mutually equivalent
+on finite $\Tzero$ spaces and hold if and only if $X$ is discrete.
+\end{proposition}
+
+Consequently, the entire finite $\Tzero$ layer consists of exactly $2$
+profiles: the finite discrete profile (realised by the one-point space, and
+also shared vacuously by the empty space, where $\Tone = \KC = \Ttwo = \ZD =
+\mathrm{true}$) and the Sierpi\'nski space $\Sierp$ (where $\Tone = \KC =
+\Ttwo = \ZD = \mathrm{false}$).
+
+For countably infinite spaces ($\Cnt \land \neg\Fin$), the behaviour diverges
+sharply between Hausdorff and non-Hausdorff regimes:
+\begin{itemize}
+  \item Every countable $C$-space is automatically second-countable
+    ($\Cnt \land \Csp \implies \mathrm{C}_2$,
+    \texttt{second\allowbreak{}Countable\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}c\allowbreak{}Space}), since the
+    interiors $\{\Int(\up y) \mid y \in X\}$ form a countable basis.
+  \item Every countable continuous domain is algebraic
+    ($\Cnt \land \Csp \land \Dsp \implies \Bsp$,
+    \texttt{b\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}c\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Space}).
+  \item Every countable locally compact Hausdorff space is second-countable and
+    zero-dimensional
+    (\texttt{second\allowbreak{}Countable\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}of\_\allowbreak{}t2},
+    \texttt{zero\allowbreak{}Dimensional\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}of\_\allowbreak{}t2}).
+  \item Every countable stably compact space is second-countable and spectral
+    (\texttt{second\allowbreak{}Countable\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}stably\allowbreak{}Compact},
+    \texttt{prespectral\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}stably\allowbreak{}Compact}).
+  \item Every countable $\Tone$ Noetherian Baire space is finite
+    (\texttt{finite\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}t1\_\allowbreak{}of\_\allowbreak{}noetherian\_\allowbreak{}of\_\allowbreak{}baire}):
+    let $I$ be the set of isolated points of $X$. By Baireness and $\Tone$,
+    $I$ must be dense in $X$ (any nonempty open $U$ disjoint from $I$ would be
+    a countable $\Tone$ Baire space without isolated points, contradicting the
+    density of $\bigcap_{x \in U} (U \setminus \{x\}) = \emptyset$). Since $I$
+    is a discrete subspace of a Noetherian space, $I$ is finite, hence closed
+    (by $\Tone$); being both closed and dense, $I = X$, so $X$ is finite.
+\end{itemize}
+
+\section{First Countability and Second Countability}
+
+A space $X$ is \emph{first-countable} ($\mathrm{C}_1$) if every point has a
+countable neighbourhood basis, and \emph{second-countable} ($\mathrm{C}_2$) if
+the topology has a countable basis. Clearly $\mathrm{C}_2 \implies
+\mathrm{C}_1$.
+
+In domain theory, second countability corresponds to \emph{$\omega$-continuous}
+and \emph{$\omega$-algebraic} domains---the domains with countable bases of
+approximating elements that underlie computability and effective domain
+theory~\cite{abramsky-jung1994,gierz-et-al2003}. For example:
+\begin{itemize}
+  \item The Scott real interval $[0, 1]$ is an uncountable $\omega$-continuous
+    domain: the rational upper intervals $(q, 1]$ ($q \in \Q \cap [0, 1)$)
+    together with $[0, 1]$ form a countable basis, so $\mathrm{C}_2$ holds even
+    though $\Cnt$ fails.
+  \item The powerset $(\pow{\N}, \subseteq)$ with the Scott topology is an
+    uncountable $\omega$-algebraic domain: its compact elements are the finite
+    subsets of $\N$, of which there are countably many, yielding a countable
+    basis of principal upper sets $\up F$ ($F \subseteq \N$ finite).
+  \item By contrast, the Scott topology on $\omega_1 + 1$
+    (\texttt{Omega\allowbreak{}One\allowbreak{}Succ\allowbreak{}Scott\allowbreak{}Space}) is an algebraic domain (indeed spectral
+    and Noetherian) that fails $\mathrm{C}_1$, because $\omega_1$ has
+    uncountable cofinality and therefore admits no countable neighbourhood
+    basis.
+  \item Every Noetherian second-countable $\Tzero$ space is countable
+    (\texttt{countable\_\allowbreak{}of\_\allowbreak{}noetherian\_\allowbreak{}of\_\allowbreak{}second\allowbreak{}Countable\_\allowbreak{}of\_\allowbreak{}t0}): if
+    $\mathcal{B}$ is a countable basis, then because every open set is compact
+    (hence a finite union of elements of $\mathcal{B}$), there are only
+    countably many open sets in total; by $\Tzero$, the map
+    $x \mapsto \cl{\{x\}}$ injects $X$ into the closed sets (complements of
+    open sets), so $\card{X} \le \card{\Olat(X)} \le \aleph_0$.
+\end{itemize}
+
+\section{Baire Spaces in Non-Hausdorff Topology}
+
+A space $X$ is a \emph{Baire space} ($\Baire$) if every countable intersection
+of dense open subsets of $X$ is dense. In classical Hausdorff topology, the
+Baire Category Theorem applies to locally compact Hausdorff spaces and
+completely metrizable spaces. In non-Hausdorff topology, Hausdorffness is far
+stronger than needed: as we prove in \cref{thm:baire-lcmp-wf}, every locally
+compact well-filtered space---and in particular every locally compact sober
+space, every continuous domain, and every stably compact space---is a Baire
+space ($\LCmp \land \WF \implies \Baire$).
+
+At the same time, Baireness behaves subtly outside $\LCmp \land \WF$:
+\begin{itemize}
+  \item Adjoining an open dense top point $\top$ via the closed extension
+    $\ClExt{X}$ creates an open singleton $\{\top\}$ meeting every nonempty open
+    set; every dense open set therefore contains $\top$, so $\ClExt{X}$ is
+    \emph{always} a Baire space regardless of whether $X$ is Baire.
+  \item By contrast, $\OpExt{X}$ preserves and reflects Baireness, and
+    Johnstone's dcpo (\cref{sec:sp-johnstone}) is a countable Scott-topologised
+    coherent dcpo that is \emph{not} Baire: the countable family of Scott-open
+    dense sets $W_k = \{(m, n) \mid k \le m \land (n = \infty \lor k \le n)\}$
+    has empty intersection, showing that $\Dsp \land \Scott \land \Coh$ does
+    not imply $\Baire$.
+  \item Likewise, the Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}) is
+    core-compact and coherent yet fails $\Baire$, showing that $\LCmp$ cannot
+    be weakened to $\Core$ in the non-Hausdorff Baire Category Theorem without
+    retaining well-filteredness.
+\end{itemize}

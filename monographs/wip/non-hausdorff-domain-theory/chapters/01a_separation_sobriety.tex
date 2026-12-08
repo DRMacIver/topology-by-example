@@ -1,0 +1,176 @@
+\chapter{Separation and Sobriety}
+\label{ch:separation}
+
+Classical separation axioms form a linear hierarchy above $\Tone$, but in
+non-Hausdorff topology a second, orthogonal hierarchy emerges from $\Tzero$:
+the \emph{sobriety ladder} $\Dsp \Leftarrow \WF \Leftarrow \Sob$. This
+chapter defines the seven properties of Block~1 and explains how the classical
+separation chain ($\TD \Leftarrow \Tone \Leftarrow \KC \Leftarrow \Ttwo$)
+interacts with the sobriety ladder.
+
+\section{The Classical Separation Chain from \texorpdfstring{$T_D$}{TD} to \texorpdfstring{$T_2$}{T2}}
+
+\begin{definition}[$T_D$, $T_1$, $\KC$, and $T_2$]
+\label{def:separation-chain}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is a \emph{$T_D$-space} ($\TD$, Aull and
+    Thron~\cite{aull-thron1962}) if every point $x \in X$ is locally closed:
+    $\{x\} = U \cap F$ for some open set $U$ and closed set $F$, or
+    equivalently $\cl{\{x\}} \setminus \{x\}$ is closed. In Lean~4:
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}TDSpace}.
+  \item $X$ is \emph{$T_1$} ($\Tone$) if every singleton $\{x\}$ is closed
+    (equivalently, $\le_\tau$ is equality).
+  \item $X$ is a \emph{$\KC$-space} ($\KC$, Wilansky~\cite{wilansky1967}) if
+    every compact subset of $X$ is closed. In Lean~4:
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}KCSpace}.
+  \item $X$ is \emph{Hausdorff} ($\Ttwo$) if any two distinct points have
+    disjoint open neighbourhoods.
+\end{enumerate}
+\end{definition}
+
+The implication chain
+\[
+  \Ttwo \implies \KC \implies \Tone \implies \TD \implies \Tzero
+\]
+is strict at every step:
+\begin{itemize}
+  \item Every Hausdorff space is $\KC$, since compact subsets of Hausdorff
+    spaces are closed. Conversely, the one-point compactification $\Opc{\Q}$ of
+    the rationals and the one-point compactification of the sequential fan are
+    $\KC$ yet fail $\Ttwo$ because neither base space is locally compact.
+  \item Every $\KC$ space is $\Tone$ because singletons are compact. The
+    cofinite topology on $\N$ is $\Tone$ yet fails $\KC$, as every subset is
+    compact while infinite proper subsets are not closed.
+  \item Every $\Tone$ space is $\TD$ because $\cl{\{x\}} \setminus \{x\} =
+    \emptyset$ is closed. Every finite $\Tzero$ space (such as the Sierpi\'nski
+    space $\Sierp$) and indeed every Alexandrov $\Tzero$ space is $\TD$, since
+    $\{x\} = \up x \cap \down x$ expresses $\{x\}$ as the intersection of an
+    open set and a closed set. Yet $\Sierp$ is not $\Tone$.
+  \item A $\Tzero$ space need not be $\TD$: in $\Spec(\Z)$ with the Zariski
+    topology, the generic point $(0)$ has closure $\Spec(\Z)$, and
+    $\Spec(\Z) \setminus \{(0)\}$ is the infinite set of all nonzero prime
+    ideals, which is not closed (its closure is all of $\Spec(\Z)$).
+    Similarly, in the upper Scott topology on $[0, 1]$, $\{x\}$ fails to be
+    locally closed for every $x > 0$ (for instance $\{1\}$, since
+    $\cl{\{1\}} \setminus \{1\} = [0, 1)$ is not closed).
+\end{itemize}
+
+\begin{remark}[Why $T_D$ matters in point-free topology]
+The $T_D$ axiom is the exact separation condition under which a $\Tzero$ space
+is determined by its lattice of open sets $\Olat(X)$ together with the
+placement of its points as differences of opens: removing a point from a $T_D$
+space always strictly changes the isomorphism class of its open-set frame,
+whereas deleting a non-$T_D$ point leaves the frame unchanged. Moreover, under
+ambient $\Tzero$, $\TD$ combines with $\Csp$ or $\Scott$ to force
+Alexandrov discreteness (\cref{thm:erne-abc}).
+\end{remark}
+
+\section{The Sobriety Ladder: \texorpdfstring{$d$}{d}-Spaces, Well-Filtered Spaces, and Sober Spaces}
+
+In a non-Hausdorff space, directed families of points (under $\le_\tau$),
+filtered families of compact saturated sets, and irreducible closed sets play
+the role that convergent nets and ultrafilters play in Hausdorff topology.
+
+\begin{definition}[$d$-space, well-filtered space, and sober space]
+\label{def:sobriety-ladder}
+Let $X$ be a topological space with specialisation preorder $\le_\tau$.
+\begin{enumerate}
+  \item $X$ is a \emph{$d$-space} ($\Dsp$, also called \emph{monotone
+    determined} or \emph{directed-complete in its topology},
+    Wyler~\cite{wyler1981}) if $X$ is $\Tzero$ and every nonempty subset
+    $D \subseteq X$ that is directed with respect to $\le_\tau$ has a
+    least upper bound $x = \sup D$ such that $x \in \cl{D}$ (equivalently,
+    every open set containing $x$ meets $D$). In Lean~4:
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}DSpace}.
+  \item $X$ is \emph{well-filtered} ($\WF$, Hofmann and
+    Mislove~\cite{hofmann-mislove1981,xi-lawson2017}) if for every nonempty
+    filtered family $\mathcal{K}$ of compact saturated subsets of $X$ (meaning
+    for all $K_1, K_2 \in \mathcal{K}$ there is $K_3 \in \mathcal{K}$ with
+    $K_3 \subseteq K_1 \cap K_2$) and every open set $U \subseteq X$,
+    \[
+      \bigcap \mathcal{K} \subseteq U \implies \exists K \in \mathcal{K},\; K \subseteq U.
+    \]
+    In Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Well\allowbreak{}Filtered\allowbreak{}Space}.
+  \item $X$ is \emph{sober} ($\Sob$) if every nonempty irreducible closed
+    subset $F \subseteq X$ (a closed set that cannot be written as the union
+    of two proper closed subsets) is the closure of a \emph{unique} generic
+    point: $F = \cl{\{x\}}$. In Lean~4:
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sober\allowbreak{}Space} (equivalent to Mathlib's
+    \texttt{Quasi\allowbreak{}Sober} $\land$ \texttt{T0Space}).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[The sobriety ladder and its bridges to classical separation]
+\label{prop:sobriety-ladder}
+For every $\Tzero$ space $X$, the following implications hold in $\ZFC$ (all
+verified in \texttt{Domain\allowbreak{}Theory\allowbreak{}Core.\allowbreak{}lean}):
+\begin{enumerate}
+  \item $\Sob \implies \WF \implies \Dsp$.
+  \item $\Ttwo \implies \Sob$, $\KC \implies \WF$, and $\Tone \implies \Dsp$.
+  \item $\Fin \implies \Sob$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+To see $\Sob \implies \WF$, suppose $\bigcap \mathcal{K} \subseteq U$ fails to
+admit any $K \in \mathcal{K}$ with $K \subseteq U$. The family of closed sets
+$F$ meeting every $K \in \mathcal{K}$ yet disjoint from $U$ is ordered by
+reverse inclusion; by compactness of each $K$ and Zorn's lemma, there is a
+minimal such closed set $F_0$, which is easily seen to be irreducible. By
+sobriety $F_0 = \cl{\{x\}}$, so every $K \in \mathcal{K}$ meets $\cl{\{x\}}$
+and (being saturated) contains $x$, forcing $x \in \bigcap \mathcal{K}
+\subseteq U$, contradicting $F_0 \cap U = \emptyset$.
+
+To see $\WF \implies \Dsp$, given a nonempty directed set $D$, the family
+$\{\up d \mid d \in D\}$ is a filtered family of compact saturated sets. If an
+open set $U$ is disjoint from $D$, then no $\up d$ lies inside $U$, so by
+well-filteredness $\bigcap_{d \in D} \up d \not\subseteq U$. Taking $U =
+\emptyset$ shows $\bigcap_{d \in D} \up d$ is nonempty; taking $U = X \setminus
+\cl{D}$ yields a point $x \in \cl{D} \cap \bigcap_{d \in D} \up d$, which is
+automatically the least upper bound of $D$ under $\le_\tau$ because any upper
+bound $y$ of $D$ has $D \subseteq \down y = \cl{\{y\}}$, hence $x \in \cl{D}
+\subseteq \cl{\{y\}}$, i.e.\ $x \le_\tau y$.
+
+For $\KC \implies \WF$, every compact saturated set $K \in \mathcal{K}$ is
+closed; if $\bigcap \mathcal{K} \subseteq U$, then fixing any $K_0 \in
+\mathcal{K}$, the family $\{K_0 \setminus K \mid K \in \mathcal{K}\} \cup \{U\}$
+is an open cover of the compact set $K_0$, yielding a finite subcover and
+hence (by filteredness) a single $K \subseteq U$. Finally, $\Tone \implies
+\Dsp$ is immediate because the only nonempty directed sets under the discrete
+order are singletons.
+\end{proof}
+
+\section{Strictness and Cross-Ladder Separations}
+
+Every implication in \cref{prop:sobriety-ladder} is strict, and the two
+ladders are genuinely incomparable beyond the bridges above:
+\begin{itemize}
+  \item $\Tone \land \neg\WF$: the cofinite topology on $\N$ is $\Tone$ (hence
+    a $d$-space) but not well-filtered, since the cofinite sets
+    $\{\N \setminus \{0, \dots, n\}\}_{n \in \N}$ form a decreasing chain of
+    compact saturated sets with empty intersection.
+  \item $\KC \land \WF \land \neg\Sob$ (both countable and uncountable!): the
+    free ultrafilter topology on $\N$
+    (\texttt{Ultrafilter\allowbreak{}Topology (Filter.\allowbreak{}hyperfilter Nat)})
+    and the cocountable topology on $\R$ are $\KC$, hence well-filtered, yet
+    fail sobriety because the whole space is irreducible with no generic point.
+    In particular, the free ultrafilter topology on $\N$ provides a
+    \emph{countable} $\KC \land \WF \land \neg\Sob$ witness, while the
+    cocountable topology on $\R$ provides an uncountable Baire witness.
+  \item $\Dsp \land \Scott \land \neg\WF$ and $\WF \land \Scott \land \neg\Sob$:
+    Johnstone's dcpo~\cite{johnstone1981} (\cref{sec:sp-johnstone}) is a
+    countable Scott-topologised dcpo that is a $d$-space yet fails even
+    well-filteredness (and sobriety). On the other hand, non-sober well-filtered
+    spaces need not be $\Tone$: taking the disjoint sum of the Sierpi\'nski
+    space $\Sierp$ with a $\KC$ non-sober space yields $\WF \land \neg\Sob \land
+    \neg\Tone$.
+  \item $\Sob \land \neg\TD$: $\Spec(\Z)$ and the Scott real interval $[0, 1]$
+    are sober (indeed spectral or stably compact) yet fail $\TD$.
+\end{itemize}
+
+The decisive link between the sobriety ladder and local compactness is
+established by the Hofmann--Lawson and Xi--Lawson theorems
+(\cref{thm:hofmann-lawson-xi}): on any core-compact space, well-filteredness
+automatically upgrades all the way to sobriety and local compactness
+($\WF \land \Core \implies \Sob \land \LCmp$).
