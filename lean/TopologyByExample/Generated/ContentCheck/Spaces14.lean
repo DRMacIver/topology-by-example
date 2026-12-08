@@ -32,6 +32,7 @@ public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
@@ -99,6 +100,7 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
@@ -758,6 +760,44 @@ example : Nonempty TopologyByExample.HewittCondensedRudinArc :=
     inferInstance
 -- Condition nontrivial of hewitt-condensed-rudin-arc
 example : Nontrivial TopologyByExample.HewittCondensedRudinArc :=
+    inferInstance
+-- hofmann-lawson-space
+noncomputable example : TopologicalSpace TopologyByExample.HofmannLawsonSpace := inferInstance
+-- hofmann-lawson-space: baire = false
+example : ¬(BaireSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_baireSpace
+-- hofmann-lawson-space: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.HofmannLawsonSpace :=
+    TopologyByExample.HofmannLawsonSpace.instCoherentSpace
+-- hofmann-lawson-space: compact = false
+example : ¬(CompactSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_compactSpace
+-- hofmann-lawson-space: core-compact = true
+example : TopologyByExample.CoreCompactSpace TopologyByExample.HofmannLawsonSpace :=
+    TopologyByExample.HofmannLawsonSpace.instCoreCompactSpace
+-- hofmann-lawson-space: countable = false
+example : ¬(Countable TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_countable
+-- hofmann-lawson-space: d-space = false
+example : ¬(TopologyByExample.DSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_dSpace
+-- hofmann-lawson-space: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_locallyCompactSpace
+-- hofmann-lawson-space: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_scottTopologySpace
+-- hofmann-lawson-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.HofmannLawsonSpace :=
+    TopologyByExample.HofmannLawsonSpace.instSecondCountableTopology
+-- hofmann-lawson-space: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_tdSpace
+-- hofmann-lawson-space: t0 = true
+example : T0Space TopologyByExample.HofmannLawsonSpace :=
+    TopologyByExample.HofmannLawsonSpace.instT0Space
+-- Condition nonempty of hofmann-lawson-space
+example : Nonempty TopologyByExample.HofmannLawsonSpace :=
     inferInstance
 -- indiscrete-rational-extension
 noncomputable example : TopologicalSpace TopologyByExample.IndiscreteRationalExtension := inferInstance

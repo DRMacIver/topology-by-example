@@ -26,6 +26,8 @@ public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.FortissimoCardinalities
@@ -91,7 +93,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
@@ -565,18 +569,30 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins
 -- circle-two-origins: baire = true
 example : BaireSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.baireSpace
+-- circle-two-origins: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CircleTwoOrigins) :=
+    TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_not_coherentSpace
+-- circle-two-origins: compact-open-basis = false
+example : ¬(PrespectralSpace TopologyByExample.CircleTwoOrigins) :=
+    TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_not_prespectralSpace
 -- circle-two-origins: compact = true
 example : CompactSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.compactSpace
 -- circle-two-origins: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.WithOrigins.locallyArcConnectedSpace
+-- circle-two-origins: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_locallyCompactSpace
 -- circle-two-origins: second-countable = true
 example : SecondCountableTopology TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.secondCountableTopology
 -- circle-two-origins: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.CircleTwoOrigins) :=
     TopologyByExample.CircleTwoOrigins.not_semiregularSpace
+-- circle-two-origins: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_soberSpace
 -- circle-two-origins: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CircleTwoOrigins) :=
     TopologyByExample.CircleTwoOrigins.not_stronglyConnectedSpace
@@ -1067,6 +1083,47 @@ assert_standard_axioms TopologyByExample.Earring.inversion_fst
 -- Condition nonempty of hawaiian-earring
 example : Nonempty TopologyByExample.HawaiianEarring :=
     inferInstance
+-- johnstone-dcpo
+noncomputable example : TopologicalSpace TopologyByExample.JohnstoneDcpoSpace := inferInstance
+-- johnstone-dcpo: baire = false
+example : ¬(BaireSpace TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.johnstoneDcpo_not_baireSpace
+-- johnstone-dcpo: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.JohnstoneDcpoSpace :=
+    TopologyByExample.johnstoneDcpo_coherentSpace
+-- johnstone-dcpo: compact = false
+example : ¬(CompactSpace TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.JohnstoneDcpoSpace.not_compactSpace
+-- johnstone-dcpo: core-compact = false
+example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.JohnstoneDcpoSpace.not_coreCompactSpace
+-- johnstone-dcpo: countable = true
+example : Countable TopologyByExample.JohnstoneDcpoSpace :=
+    inferInstance
+-- johnstone-dcpo: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.JohnstoneDcpoSpace :=
+    inferInstance
+-- johnstone-dcpo: finite = false
+example : ¬(Finite TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.JohnstoneDcpoSpace.not_finite
+-- johnstone-dcpo: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.JohnstoneDcpoSpace.not_firstCountableTopology
+-- johnstone-dcpo: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.JohnstoneDcpoSpace :=
+    inferInstance
+-- johnstone-dcpo: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.JohnstoneDcpoSpace.not_tdSpace
+-- johnstone-dcpo: t0 = true
+example : T0Space TopologyByExample.JohnstoneDcpoSpace :=
+    inferInstance
+-- johnstone-dcpo: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.JohnstoneDcpoSpace) :=
+    TopologyByExample.JohnstoneDcpoSpace.not_wellFilteredSpace
+-- Condition nonempty of johnstone-dcpo
+example : Nonempty TopologyByExample.JohnstoneDcpoSpace :=
+    inferInstance
 -- khalimsky-line
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyLine := inferInstance
 -- khalimsky-line: alexandrov = true
@@ -1075,12 +1132,18 @@ example : AlexandrovDiscrete TopologyByExample.KhalimskyLine :=
 -- khalimsky-line: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyLine) :=
     TopologyByExample.KhalimskyLine.not_biconnected
+-- khalimsky-line: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.KhalimskyLine :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyLine_coherentSpace
 -- khalimsky-line: connected = true
 example : PreconnectedSpace TopologyByExample.KhalimskyLine :=
     TopologyByExample.KhalimskyLine.preconnectedSpace
 -- khalimsky-line: countable = true
 example : Countable TopologyByExample.KhalimskyLine :=
     inferInstance
+-- khalimsky-line: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.KhalimskyLine :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyLine_dSpace
 -- khalimsky-line: has-closed-point = true
 example : TopologyByExample.HasClosedPoint TopologyByExample.KhalimskyLine :=
     TopologyByExample.KhalimskyLine.hasClosedPoint
@@ -1255,6 +1318,38 @@ noncomputable example := @TopologyByExample.MisraAllPairs.exists_regularOpen_ref
 assert_standard_axioms TopologyByExample.MisraAllPairs.exists_regularOpen_refinement
 -- Condition nonempty of misra-all-pairs-limit
 example : Nonempty TopologyByExample.MisraAllPairs.Limit :=
+    inferInstance
+-- omega-one-two-copies-alexandrov
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace := inferInstance
+-- omega-one-two-copies-alexandrov: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.instAlexandrovDiscrete
+-- omega-one-two-copies-alexandrov: baire = true
+example : BaireSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.instBaireSpace
+-- omega-one-two-copies-alexandrov: countable = false
+example : ¬(Countable TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_countable
+-- omega-one-two-copies-alexandrov: d-space = false
+example : ¬(TopologyByExample.DSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_dSpace
+-- omega-one-two-copies-alexandrov: finite = false
+example : ¬(Finite TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_finite
+-- omega-one-two-copies-alexandrov: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.instNoetherianSpace
+-- omega-one-two-copies-alexandrov: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.instScottTopologySpace
+-- omega-one-two-copies-alexandrov: t0 = true
+example : T0Space TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.instT0Space
+-- omega-one-two-copies-alexandrov: t1 = false
+example : ¬(T1Space TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_t1Space
+-- Condition nonempty of omega-one-two-copies-alexandrov
+example : Nonempty TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     inferInstance
 -- oscillatory-punctiform-graph
 noncomputable example : TopologicalSpace TopologyByExample.OscillatoryGraph.Space := inferInstance

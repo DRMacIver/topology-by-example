@@ -29,6 +29,7 @@ public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -88,6 +89,7 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
@@ -607,6 +609,38 @@ example : Nonempty TopologyByExample.MixedRay :=
     inferInstance
 -- Condition nontrivial of mixed-ray
 example : Nontrivial TopologyByExample.MixedRay :=
+    inferInstance
+-- nat-upper-alexandrov
+noncomputable example : TopologicalSpace TopologyByExample.NatUpperSpace := inferInstance
+-- nat-upper-alexandrov: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.NatUpperSpace :=
+    inferInstance
+-- nat-upper-alexandrov: baire = false
+example : ¬(BaireSpace TopologyByExample.NatUpperSpace) :=
+    TopologyByExample.NatUpperSpace.not_baireSpace
+-- nat-upper-alexandrov: countable = true
+example : Countable TopologyByExample.NatUpperSpace :=
+    inferInstance
+-- nat-upper-alexandrov: d-space = false
+example : ¬(TopologyByExample.DSpace TopologyByExample.NatUpperSpace) :=
+    TopologyByExample.NatUpperSpace.not_dSpace
+-- nat-upper-alexandrov: finite = false
+example : ¬(Finite TopologyByExample.NatUpperSpace) :=
+    TopologyByExample.NatUpperSpace.not_finite
+-- nat-upper-alexandrov: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.NatUpperSpace :=
+    inferInstance
+-- nat-upper-alexandrov: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.NatUpperSpace :=
+    inferInstance
+-- nat-upper-alexandrov: t0 = true
+example : T0Space TopologyByExample.NatUpperSpace :=
+    inferInstance
+-- nat-upper-alexandrov: t1 = false
+example : ¬(T1Space TopologyByExample.NatUpperSpace) :=
+    TopologyByExample.NatUpperSpace.not_t1Space
+-- Condition nonempty of nat-upper-alexandrov
+example : Nonempty TopologyByExample.NatUpperSpace :=
     inferInstance
 -- nyikos-diamond-dowker
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) := inferInstance

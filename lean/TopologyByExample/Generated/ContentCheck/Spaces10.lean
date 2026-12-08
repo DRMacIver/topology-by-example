@@ -33,6 +33,8 @@ public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
@@ -93,6 +95,7 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
@@ -1189,6 +1192,44 @@ assert_standard_axioms Rat.interior_compact_eq_empty
 -- Condition nonempty of rationals
 example : Nonempty ℚ :=
     inferInstance
+-- real-scott
+noncomputable example : TopologicalSpace TopologyByExample.RealScottSpace := inferInstance
+-- real-scott: baire = false
+example : ¬(BaireSpace TopologyByExample.RealScottSpace) :=
+    TopologyByExample.RealScottSpace.not_baireSpace
+-- real-scott: c-space = true
+example : TopologyByExample.CSpace TopologyByExample.RealScottSpace :=
+    inferInstance
+-- real-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.RealScottSpace :=
+    inferInstance
+-- real-scott: compact-open-basis = false
+example : ¬(PrespectralSpace TopologyByExample.RealScottSpace) :=
+    TopologyByExample.RealScottSpace.not_prespectralSpace
+-- real-scott: compact = false
+example : ¬(CompactSpace TopologyByExample.RealScottSpace) :=
+    TopologyByExample.RealScottSpace.not_compactSpace
+-- real-scott: countable = false
+example : ¬(Countable TopologyByExample.RealScottSpace) :=
+    TopologyByExample.RealScottSpace.not_countable
+-- real-scott: d-space = false
+example : ¬(TopologyByExample.DSpace TopologyByExample.RealScottSpace) :=
+    TopologyByExample.RealScottSpace.not_dSpace
+-- real-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.RealScottSpace :=
+    inferInstance
+-- real-scott: second-countable = true
+example : SecondCountableTopology TopologyByExample.RealScottSpace :=
+    inferInstance
+-- real-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.RealScottSpace) :=
+    TopologyByExample.RealScottSpace.not_tdSpace
+-- real-scott: t0 = true
+example : T0Space TopologyByExample.RealScottSpace :=
+    inferInstance
+-- Condition nonempty of real-scott
+example : Nonempty TopologyByExample.RealScottSpace :=
+    inferInstance
 -- refined-erdos-infinity
 noncomputable example : TopologicalSpace TopologyByExample.RefinedErdosInfinity := inferInstance
 -- refined-erdos-infinity: baire = true
@@ -1220,6 +1261,41 @@ noncomputable example := @TopologyByExample.RefinedErdosInfinity.exists_deletedS
 assert_standard_axioms TopologyByExample.RefinedErdosInfinity.exists_deletedSet
 -- Condition nonempty of refined-erdos-infinity
 example : Nonempty TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- spec-reals
+noncomputable example : TopologicalSpace TopologyByExample.SpecRealSpace := inferInstance
+-- spec-reals: baire = true
+example : BaireSpace TopologyByExample.SpecRealSpace :=
+    TopologyByExample.SpecRealSpace.instBaireSpace
+-- spec-reals: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.SpecRealSpace) :=
+    TopologyByExample.SpecRealSpace.not_cSpace
+-- spec-reals: countable = false
+example : ¬(Countable TopologyByExample.SpecRealSpace) :=
+    TopologyByExample.SpecRealSpace.not_countable
+-- spec-reals: finite = false
+example : ¬(Finite TopologyByExample.SpecRealSpace) :=
+    TopologyByExample.SpecRealSpace.not_finite
+-- spec-reals: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.SpecRealSpace) :=
+    TopologyByExample.SpecRealSpace.not_firstCountableTopology
+-- spec-reals: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.SpecRealSpace :=
+    TopologyByExample.SpecRealSpace.instNoetherianSpace
+-- spec-reals: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.SpecRealSpace) :=
+    TopologyByExample.SpecRealSpace.not_scottTopologySpace
+-- spec-reals: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.SpecRealSpace :=
+    TopologyByExample.SpecRealSpace.instSoberSpace
+-- spec-reals: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.SpecRealSpace) :=
+    TopologyByExample.SpecRealSpace.not_tdSpace
+-- spec-reals: t0 = true
+example : T0Space TopologyByExample.SpecRealSpace :=
+    TopologyByExample.SpecRealSpace.instT0Space
+-- Condition nonempty of spec-reals
+example : Nonempty TopologyByExample.SpecRealSpace :=
     inferInstance
 -- strong-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.StrongUltrafilter := inferInstance
@@ -1394,6 +1470,44 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
     inferInstance
 -- Condition nontrivial of todorcevic-strong-s-space
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSSpace :=
+    inferInstance
+-- two-chains-top-scott
+noncomputable example : TopologicalSpace TopologyByExample.TwoChainsTopScottSpace := inferInstance
+-- two-chains-top-scott: baire = true
+example : BaireSpace TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instBaireSpace
+-- two-chains-top-scott: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.TwoChainsTopScottSpace) :=
+    TopologyByExample.TwoChainsTopScottSpace.not_cSpace
+-- two-chains-top-scott: countable = true
+example : Countable TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instCountable
+-- two-chains-top-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instDSpace
+-- two-chains-top-scott: finite = false
+example : ¬(Finite TopologyByExample.TwoChainsTopScottSpace) :=
+    TopologyByExample.TwoChainsTopScottSpace.not_finite
+-- two-chains-top-scott: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instNoetherianSpace
+-- two-chains-top-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instScottTopologySpace
+-- two-chains-top-scott: second-countable = true
+example : SecondCountableTopology TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instSecondCountableTopology
+-- two-chains-top-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instSoberSpace
+-- two-chains-top-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.TwoChainsTopScottSpace) :=
+    TopologyByExample.TwoChainsTopScottSpace.not_tdSpace
+-- two-chains-top-scott: t0 = true
+example : T0Space TopologyByExample.TwoChainsTopScottSpace :=
+    TopologyByExample.TwoChainsTopScottSpace.instT0Space
+-- Condition nonempty of two-chains-top-scott
+example : Nonempty TopologyByExample.TwoChainsTopScottSpace :=
     inferInstance
 -- two-closed-rays-and-interval
 noncomputable example : TopologicalSpace TopologyByExample.ClosedRealRaySums.Space := inferInstance

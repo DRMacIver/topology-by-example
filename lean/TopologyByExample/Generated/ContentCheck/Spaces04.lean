@@ -82,7 +82,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -420,6 +422,9 @@ example : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.Ultrafilter
 -- free-ultrafilter-topology: hyperconnected = true
 example : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter
+-- free-ultrafilter-topology: sober = false
+example : ¬(TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
+    TopologyByExample.DomainTheorySeedValues.freeUltrafilterTopology_not_soberSpace
 -- free-ultrafilter-topology: t1 = true
 example : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.t1Space_hyperfilter
@@ -500,15 +505,27 @@ example : Nonempty (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) 
     inferInstance
 -- khalimsky-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOne := inferInstance
+-- khalimsky-omega-one: alexandrov = false
+example : ¬(AlexandrovDiscrete TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_alexandrovDiscrete
 -- khalimsky-omega-one: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_biconnectedSpace
+-- khalimsky-omega-one: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_coherentSpace
+-- khalimsky-omega-one: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_prespectralSpace
 -- khalimsky-omega-one: compact = true
 example : CompactSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.CompactParacompactProfiles.khalimskyOmegaOne_compactSpace
 -- khalimsky-omega-one: connected = true
 example : PreconnectedSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.preconnectedSpace
+-- khalimsky-omega-one: countable = false
+example : ¬(Countable TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_countable
 -- khalimsky-omega-one: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.countablyCompactSpace
@@ -518,6 +535,9 @@ example : TopologyByExample.HasClosedPoint TopologyByExample.KhalimskyOmegaOne :
 -- khalimsky-omega-one: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.locallyConnectedSpace
+-- khalimsky-omega-one: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_noetherianSpace
 -- khalimsky-omega-one: normal = false
 example : ¬(NormalSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_normalSpace
@@ -527,6 +547,15 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Khalimsky
 -- khalimsky-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.scatteredSpace
+-- khalimsky-omega-one: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_scottTopologySpace
+-- khalimsky-omega-one: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_soberSpace
+-- khalimsky-omega-one: t-d = true
+example : TopologyByExample.TDSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_tdSpace
 -- khalimsky-omega-one: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_totallyPathDisconnectedSpace

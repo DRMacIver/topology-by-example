@@ -2295,3 +2295,13 @@
     weight-at-most-c, has-nontrivial-convergent-sequence, contains-beta-nat, and eberlein-compact)
     have no corresponding property in the pinned pi-Base snapshot, so a full column-by-column
     comparison against pi-Base is not defined for this slice.
+- slice: non-hausdorff-domain-theory
+  source: pi-base
+  kind: columns
+  subject: non-hausdorff-domain-theory
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Several domain-theoretic and non-Hausdorff properties of the non-hausdorff-domain-theory
+    study (such as d-space, well-filtered, scott, b-space, c-space, core-compact, compact-open-basis,
+    and coherent) have no corresponding property in the pinned pi-Base snapshot, so a full
+    column-by-column comparison against pi-Base is not defined for this slice.

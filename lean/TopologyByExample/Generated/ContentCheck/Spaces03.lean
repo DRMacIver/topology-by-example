@@ -30,6 +30,8 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -97,7 +99,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -988,6 +992,40 @@ example : Nonempty TopologyByExample.LexicographicHilbertCube :=
 -- Condition nontrivial of lexicographic-hilbert-cube
 example : Nontrivial TopologyByExample.LexicographicHilbertCube :=
     inferInstance
+-- nat-upper-closed-extension
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.NatUpperSpace) := inferInstance
+-- nat-upper-closed-extension: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.ClosedExtension TopologyByExample.NatUpperSpace)) :=
+    TopologyByExample.natUpperClosedExt_not_scottTopologySpace
+-- non-coherent-alexandrov
+noncomputable example : TopologicalSpace TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
+-- non-coherent-alexandrov: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.NonCoherentAlexandrovSpace :=
+    inferInstance
+-- non-coherent-alexandrov: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_coherentSpace
+-- non-coherent-alexandrov: compact = true
+example : CompactSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    inferInstance
+-- non-coherent-alexandrov: countable = true
+example : Countable TopologyByExample.NonCoherentAlexandrovSpace :=
+    inferInstance
+-- non-coherent-alexandrov: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    inferInstance
+-- non-coherent-alexandrov: finite = false
+example : ¬(Finite TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_finite
+-- non-coherent-alexandrov: t0 = true
+example : T0Space TopologyByExample.NonCoherentAlexandrovSpace :=
+    inferInstance
+-- non-coherent-alexandrov: t1 = false
+example : ¬(T1Space TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_t1Space
+-- Condition nonempty of non-coherent-alexandrov
+example : Nonempty TopologyByExample.NonCoherentAlexandrovSpace :=
+    inferInstance
 -- omega-one-tail-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCircle := inferInstance
 -- omega-one-tail-circle: arc-connected = true
@@ -1256,12 +1294,21 @@ example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) :=
 -- telophase: baire = true
 example : BaireSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.baireSpace
+-- telophase: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.Telophase) :=
+    TopologyByExample.DomainTheorySeedValues.telophase_not_coherentSpace
+-- telophase: compact-open-basis = false
+example : ¬(PrespectralSpace TopologyByExample.Telophase) :=
+    TopologyByExample.DomainTheorySeedValues.telophase_not_prespectralSpace
 -- telophase: compact = true
 example : CompactSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.compactSpace
 -- telophase: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.locallyArcConnectedSpace
+-- telophase: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.Telophase :=
+    TopologyByExample.DomainTheorySeedValues.telophase_locallyCompactSpace
 -- telophase: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.pathPreconnectedSpace
@@ -1271,6 +1318,9 @@ example : SecondCountableTopology TopologyByExample.Telophase :=
 -- telophase: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.Telophase) :=
     TopologyByExample.Telophase.not_semiregularSpace
+-- telophase: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.Telophase :=
+    TopologyByExample.DomainTheorySeedValues.telophase_soberSpace
 -- telophase: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.Telophase) :=
     TopologyByExample.Telophase.not_stronglyConnectedSpace
