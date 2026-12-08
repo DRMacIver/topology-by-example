@@ -199,3 +199,13 @@ solutions:
     lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4874.proved"
     pr_url: "https://github.com/DRMacIver/topology-by-example/pull/41"
     notes: "The witness is ω₁ × (ℕ ∪ {∞}) with two poles adjoined, whose neighbourhoods contain the tails beyond some countable ordinal of the even, respectively odd, columns: it is Hausdorff, sequentially compact as the continuous image of a sequentially compact space plus two points, and not Urysohn because for any neighbourhoods of the poles a point (α, ∞) with α beyond both tails lies in both closures. A variant of the classical non-Urysohn constructions; not claimed as new."
+  - problem_id: TBE-OP-4824
+    resolution: literature_resolution
+    date: "2026-12-08"
+    contributor: "lucaswiman"
+    github: "lucaswiman"
+    agent: "Claude Code"
+    model: "Claude Opus (workers) / Claude Fable 5.2 (coordinator)"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4824.proved"
+    pr_url: "https://github.com/DRMacIver/topology-by-example/pull/42"
+    notes: "The witness is Moore's ZFC L-space (J. T. Moore, \"A solution to the L space problem\", J. Amer. Math. Soc. 19 (2006)); the formalization follows the arXiv version math/0501524v1 for the oscillation theorem and the outline of the circle construction in Fontanella–Veličković, arXiv:1110.0614, §5 (the published version was not consulted). The space is the set of countable ordinals with the topology induced by β ↦ (α ↦ (osc(α, β) + 1)·z_α) into the ω₁-power of the circle, where z is a ℤ-independent family and osc is the oscillation of a coherent sequence of finite-to-one functions along the lower traces of walks on ω₁; Moore's oscillation theorem and a uniform Kronecker theorem show it is hereditarily Lindelöf, and it is not separable, so being regular it is perfectly normal and Lindelöf. Countable elementary submodels are replaced by an explicit closing-off lemma; this formalizes a published theorem and is not claimed as new."

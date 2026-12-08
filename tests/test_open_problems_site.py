@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 from topology_by_example.open_problems import (
     DEFAULT_CATALOGUE_PATH,
@@ -218,13 +219,20 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
 def test_real_catalogue_and_solutions_load():
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
     assert cat.total == 4830
-    assert cat.solved_count == 18
-    assert cat.open_count == 4812
+    # Every entry of solutions.yaml names a distinct catalogue problem, so the solved count is
+    # the number of entries (this stays correct as resolutions are appended).
+    entries = yaml.safe_load(DEFAULT_SOLUTIONS_PATH.read_text(encoding="utf-8"))["solutions"]
+    solved_ids = {e["problem_id"] for e in entries}
+    assert len(solved_ids) == len(entries)
+    assert solved_ids <= set(cat.by_id)
+    assert cat.solved_count == len(solved_ids) >= 19
+    assert cat.open_count == cat.total - cat.solved_count
+    assert cat.by_id["TBE-OP-4824"].is_solved
     assert "TBE-OP-0001" in cat.by_id
     assert len(cat.by_domain) == 10
     solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
     assert solved_by["deklanw"] == 3
-    assert sum(solved_by.values()) == 18
+    assert sum(solved_by.values()) == cat.solved_count
 
 
 def test_history_explains_automated_frontier_methods(tmp_path):
