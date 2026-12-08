@@ -157,9 +157,9 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
 
 def test_real_catalogue_and_solutions_load():
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
-    assert cat.total == 4784
+    assert cat.total == 4830
     assert cat.solved_count == 3
-    assert cat.open_count == 4781
+    assert cat.open_count == 4827
     assert "TBE-OP-0001" in cat.by_id
     assert len(cat.by_domain) == 10
     board = cat.contributor_leaderboard()

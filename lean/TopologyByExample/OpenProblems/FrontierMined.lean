@@ -11,22 +11,21 @@ public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.NovakSpace
 
 /-!
-# Research Frontier Open Problems
+# Dataset-Mined Conjectures and Research Frontier Open Problems
 
-This module formalizes open problems arising directly from the *Topology by Example* research
-frontier that are genuinely open in the topology literature (or direct variants of open problems
-in the literature), together with the three literature problems already resolved in PR #1:
+This module formalizes the open problems arising directly from the *Topology by Example* research
+frontier and dataset mining:
 
 * The open problems curated in `content/problems/` (Nyikos's Problem 1, Vaughan's question,
   Ellentuck / van Douwen's `Ω` countable metacompactness, real box product covering/normality
   questions, and punctured `ℕ*` normality).
-* Volume 1 (*Separation, Connectedness, and Covering*) open problems and ZFC scattered/biconnected
-  frontier variants (Miller 1932, Solomon 1976, Rudin, Lipham 2018).
-* Volume 2 (*Compact Hausdorff Spaces*, v0.8.0) genuinely open minimal size-3 frontier triples
-  (Dow–Fremlin, non-tight Efimov, Arkhangel'skiĭ–Tall / Gruenhage–Koszmider, `T₅*` Efimov,
-  Bella–Nyikos separable radial tightness, and Dow–Juhász 2021).
-* Three literature problems resolved in ZFC in PR #1 (Duncan's space, Novak's space, and the
-  countable power of the Franklin–Rajagopalan space).
+* Volume 1 (*Separation, Connectedness, and Covering*) ZFC-vs-conditional frontier boundaries and
+  Lipham's Polish dispersion-free biconnected question.
+* Volume 2 (*Compact Hausdorff Spaces*) unresolved ZFC-vs-conditional boundaries, minimal size-3
+  frontier triples, and cardinal-invariant polytope questions (excluding the 47 already resolved
+  by Compact Hausdorff v0.8.0 and the Lean forcing library).
+* WIP *Other Properties* study 24 minimal size-3 ZFC-unresolved triples.
+* High-signal sharpening conjectures mined via `tools/sharpness.py`.
 
 Every entry is stated as a Lean 4 `Prop` definition with explicit standing hypotheses, zero
 `sorry`, and zero custom axioms.
@@ -159,6 +158,74 @@ def Vol1ZfcFrontier02T6AndNotTsAndScattered : Prop :=
     ¬ TotallySeparatedSpace X ∧
     ScatteredSpace X
 
+/-- Compact Hausdorff ZFC Boundary #1: not sequentially compact, not contains beta nat
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #1;
+Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff space that is not sequentially
+compact, not contains beta nat? -/
+def ChZfcBoundary01NotSeqCompactAndNotBetaNat : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    ¬ SeqCompactSpace X ∧
+    ¬ ContainsBetaNat X
+
+/-- Compact Hausdorff ZFC Boundary #2: not sequential, countable tightness
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #2;
+Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff space that is not sequential,
+countable tightness? -/
+def ChZfcBoundary02NotSequentialAndCountTight : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    ¬ SequentialSpace X ∧
+    CountablyTightSpace X
+
+/-- Compact Hausdorff ZFC Boundary #3: not radial, completely normal
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #3;
+Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff space that is not radial,
+completely normal? -/
+def ChZfcBoundary03NotRadialAndT5 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    ¬ RadialSpace X ∧
+    CompletelyNormalSpace X
+
+/-- Compact Hausdorff ZFC Boundary #4: countable tightness, not sequentially compact
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #4;
+Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff space that is countable
+tightness, not sequentially compact? -/
+def ChZfcBoundary04CountTightAndNotSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    CountablyTightSpace X ∧
+    ¬ SeqCompactSpace X
+
+/-- Compact Hausdorff ZFC Boundary #5: not sequentially compact, completely normal
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #5;
+Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff space that is not sequentially
+compact, completely normal? -/
+def ChZfcBoundary05NotSeqCompactAndT5 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    ¬ SeqCompactSpace X ∧
+    CompletelyNormalSpace X
+
+/-- Compact Hausdorff Frontier Triple #1: countable chain condition, not countable tightness,
+completely normal [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal
+unresolved size-3 triple #1; Type A (ZFC)]. Does there exist a compact Hausdorff space that
+is countable chain condition, not countable tightness, completely normal? -/
+def ChFrontier01CccAndNotCountTightAndT5 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+    ¬ CountablyTightSpace X ∧
+    CompletelyNormalSpace X
+
 /-- Compact Hausdorff Frontier Triple #2: cardinality at most c, countable tightness, not
 sequentially compact [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal
 unresolved size-3 triple #2; Type A (ZFC)]. Does there exist a compact Hausdorff space that
@@ -221,6 +288,57 @@ def ChFrontier26NotCountTightAndNotConvSeqAndT5 : Prop :=
     ¬ HasNontrivialConvergentSequence X ∧
     CompletelyNormalSpace X
 
+/-- Compact Hausdorff Frontier Triple #29: first countable, not hereditarily paracompact,
+completely normal [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal
+unresolved size-3 triple #29; Type A (ZFC)]. Does there exist a compact Hausdorff space that
+is first countable, not hereditarily paracompact, completely normal? -/
+def ChFrontier29C1AndNotHparAndT5 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    FirstCountableTopology X ∧
+    ¬ HereditarilyParacompactSpace X ∧
+    CompletelyNormalSpace X
+
+/-- Compact Hausdorff Frontier Triple #31: countable chain condition, not frechet urysohn,
+radial [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal unresolved
+size-3 triple #31; Type A (ZFC)]. Does there exist a compact Hausdorff space that is
+countable chain condition, not frechet urysohn, radial? -/
+def ChFrontier31CccAndNotFuAndRadial : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+    ¬ FrechetUrysohnSpace X ∧
+    RadialSpace X
+
+/-- Compact Hausdorff Frontier Triple #32: countable chain condition, not sequential, radial
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal unresolved size-3
+triple #32; Type A (ZFC)]. Does there exist a compact Hausdorff space that is countable
+chain condition, not sequential, radial? -/
+def ChFrontier32CccAndNotSequentialAndRadial : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+    ¬ SequentialSpace X ∧
+    RadialSpace X
+
+/-- Compact Hausdorff Frontier Triple #33: countable chain condition, not countable tightness,
+radial [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal unresolved
+size-3 triple #33; Type A (ZFC)]. Does there exist a compact Hausdorff space that is
+countable chain condition, not countable tightness, radial? -/
+def ChFrontier33CccAndNotCountTightAndRadial : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+    ¬ CountablyTightSpace X ∧
+    RadialSpace X
+
 /-- Compact Hausdorff Frontier Triple #35: cardinality at most c, not sequentially compact,
 hereditarily separable [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal
 unresolved size-3 triple #35; Type A (ZFC)]. Does there exist a compact Hausdorff space that
@@ -244,6 +362,30 @@ def ChFrontier39NotHparAndT5AndEberlein : Prop :=
     ¬ HereditarilyParacompactSpace X ∧
     CompletelyNormalSpace X ∧
     EberleinCompactSpace X
+
+/-- Compact Hausdorff Frontier Triple #40: separable, not frechet urysohn, radial
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal unresolved size-3
+triple #40; Type A (ZFC)]. Does there exist a compact Hausdorff space that is separable, not
+frechet urysohn, radial? -/
+def ChFrontier40SeparableAndNotFuAndRadial : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    SeparableSpace X ∧
+    ¬ FrechetUrysohnSpace X ∧
+    RadialSpace X
+
+/-- Compact Hausdorff Frontier Triple #41: separable, not sequential, radial
+[pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal unresolved size-3
+triple #41; Type A (ZFC)]. Does there exist a compact Hausdorff space that is separable, not
+sequential, radial? -/
+def ChFrontier41SeparableAndNotSequentialAndRadial : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧
+    T2Space X ∧
+    SeparableSpace X ∧
+    ¬ SequentialSpace X ∧
+    RadialSpace X
 
 /-- Compact Hausdorff Frontier Triple #42: separable, not countable tightness, radial
 [pearl-2007-open-problems-ii, Compact Hausdorff Study v0.3.0 minimal unresolved size-3
@@ -269,6 +411,254 @@ def ChFrontier43NotCardLeCAndSeqCompactAndHsep : Prop :=
     SeqCompactSpace X ∧
     HereditarilySeparableSpace X
 
+/-- Other-Properties Frontier Triple #1: completely normal, countably compact, not weakly
+locally compact [steen-seebach-2e, WIP Other Properties study minimal size-3 triple #1; Type
+A (ZFC)]. Does there exist in ZFC a topological space that is completely normal, countably
+compact, not weakly locally compact? -/
+def OtherPropsFrontier01T5AndCountCompactAndNotWlc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompletelyNormalSpace X ∧
+    CountablyCompactSpace X ∧
+    ¬ WeaklyLocallyCompactSpace X
+
+/-- Other-Properties Frontier Triple #2: completely normal, countably compact, not sequentially
+compact [steen-seebach-2e, WIP Other Properties study minimal size-3 triple #2; Type A
+(ZFC)]. Does there exist in ZFC a topological space that is completely normal, countably
+compact, not sequentially compact? -/
+def OtherPropsFrontier02T5AndCountCompactAndNotSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompletelyNormalSpace X ∧
+    CountablyCompactSpace X ∧
+    ¬ SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #3: completely normal, sequentially compact, not weakly
+locally compact [steen-seebach-2e, WIP Other Properties study minimal size-3 triple #3; Type
+A (ZFC)]. Does there exist in ZFC a topological space that is completely normal,
+sequentially compact, not weakly locally compact? -/
+def OtherPropsFrontier03T5AndSeqCompactAndNotWlc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompletelyNormalSpace X ∧
+    SeqCompactSpace X ∧
+    ¬ WeaklyLocallyCompactSpace X
+
+/-- Other-Properties Frontier Triple #4: perfectly normal, not separable, lindelof
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #4; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not separable, lindelof? -/
+def OtherPropsFrontier04T6AndNotSeparableAndLindelof : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SeparableSpace X ∧
+    LindelofSpace X
+
+/-- Other-Properties Frontier Triple #5: regular, not completely regular, countably compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #5; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is regular, not completely regular, countably
+compact? -/
+def OtherPropsFrontier05RegularAndNotT35AndCountCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    RegularSpace X ∧
+    ¬ CompletelyRegularSpace X ∧
+    CountablyCompactSpace X
+
+/-- Other-Properties Frontier Triple #6: perfectly normal, separable, not lindelof
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #6; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, separable, not lindelof? -/
+def OtherPropsFrontier06T6AndSeparableAndNotLindelof : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    SeparableSpace X ∧
+    ¬ LindelofSpace X
+
+/-- Other-Properties Frontier Triple #7: regular, not completely regular, separable
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #7; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is regular, not completely regular, separable? -/
+def OtherPropsFrontier07RegularAndNotT35AndSeparable : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    RegularSpace X ∧
+    ¬ CompletelyRegularSpace X ∧
+    SeparableSpace X
+
+/-- Other-Properties Frontier Triple #8: perfectly normal, not lindelof, countably compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #8; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not lindelof, countably
+compact? -/
+def OtherPropsFrontier08T6AndNotLindelofAndCountCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ LindelofSpace X ∧
+    CountablyCompactSpace X
+
+/-- Other-Properties Frontier Triple #9: perfectly normal, not lindelof, sequentially compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #9; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not lindelof, sequentially
+compact? -/
+def OtherPropsFrontier09T6AndNotLindelofAndSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ LindelofSpace X ∧
+    SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #10: perfectly normal, not compact, countably compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #10; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not compact, countably
+compact? -/
+def OtherPropsFrontier10T6AndNotCompactAndCountCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ CompactSpace X ∧
+    CountablyCompactSpace X
+
+/-- Other-Properties Frontier Triple #11: perfectly normal, not compact, sequentially compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #11; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not compact, sequentially
+compact? -/
+def OtherPropsFrontier11T6AndNotCompactAndSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ CompactSpace X ∧
+    SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #12: perfectly normal, not sigma compact, countably compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #12; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not sigma compact,
+countably compact? -/
+def OtherPropsFrontier12T6AndNotSigmaCompactAndCountCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SigmaCompactSpace X ∧
+    CountablyCompactSpace X
+
+/-- Other-Properties Frontier Triple #13: perfectly normal, not sigma compact, sequentially
+compact [steen-seebach-2e, WIP Other Properties study minimal size-3 triple #13; Type A
+(ZFC)]. Does there exist in ZFC a topological space that is perfectly normal, not sigma
+compact, sequentially compact? -/
+def OtherPropsFrontier13T6AndNotSigmaCompactAndSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SigmaCompactSpace X ∧
+    SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #14: perfectly normal, not separable, sigma compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #14; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not separable, sigma
+compact? -/
+def OtherPropsFrontier14T6AndNotSeparableAndSigmaCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SeparableSpace X ∧
+    SigmaCompactSpace X
+
+/-- Other-Properties Frontier Triple #15: regular, not completely regular, first countable
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #15; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is regular, not completely regular, first
+countable? -/
+def OtherPropsFrontier15RegularAndNotT35AndC1 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    RegularSpace X ∧
+    ¬ CompletelyRegularSpace X ∧
+    FirstCountableTopology X
+
+/-- Other-Properties Frontier Triple #16: regular, not completely regular, sequentially compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #16; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is regular, not completely regular, sequentially
+compact? -/
+def OtherPropsFrontier16RegularAndNotT35AndSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    RegularSpace X ∧
+    ¬ CompletelyRegularSpace X ∧
+    SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #17: completely normal, compact, not sequentially compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #17; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is completely normal, compact, not sequentially
+compact? -/
+def OtherPropsFrontier17T5AndCompactAndNotSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompletelyNormalSpace X ∧
+    CompactSpace X ∧
+    ¬ SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #18: perfectly normal, not separable, countably compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #18; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not separable, countably
+compact? -/
+def OtherPropsFrontier18T6AndNotSeparableAndCountCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SeparableSpace X ∧
+    CountablyCompactSpace X
+
+/-- Other-Properties Frontier Triple #19: perfectly normal, not separable, sequentially compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #19; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not separable, sequentially
+compact? -/
+def OtherPropsFrontier19T6AndNotSeparableAndSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SeparableSpace X ∧
+    SeqCompactSpace X
+
+/-- Other-Properties Frontier Triple #20: perfectly normal, countably compact, not weakly
+locally compact [steen-seebach-2e, WIP Other Properties study minimal size-3 triple #20;
+Type A (ZFC)]. Does there exist in ZFC a topological space that is perfectly normal,
+countably compact, not weakly locally compact? -/
+def OtherPropsFrontier20T6AndCountCompactAndNotWlc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    CountablyCompactSpace X ∧
+    ¬ WeaklyLocallyCompactSpace X
+
+/-- Other-Properties Frontier Triple #21: perfectly normal, sequentially compact, not weakly
+locally compact [steen-seebach-2e, WIP Other Properties study minimal size-3 triple #21;
+Type A (ZFC)]. Does there exist in ZFC a topological space that is perfectly normal,
+sequentially compact, not weakly locally compact? -/
+def OtherPropsFrontier21T6AndSeqCompactAndNotWlc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    SeqCompactSpace X ∧
+    ¬ WeaklyLocallyCompactSpace X
+
+/-- Other-Properties Frontier Triple #22: t2, not urysohn, countably compact [steen-seebach-2e,
+WIP Other Properties study minimal size-3 triple #22; Type A (ZFC)]. Does there exist in ZFC
+a topological space that is t2, not urysohn, countably compact? -/
+def OtherPropsFrontier22T2AndNotUrysohnAndCountCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T2Space X ∧
+    ¬ T25Space X ∧
+    CountablyCompactSpace X
+
+/-- Other-Properties Frontier Triple #23: perfectly normal, not separable, compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #23; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is perfectly normal, not separable, compact? -/
+def OtherPropsFrontier23T6AndNotSeparableAndCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    PerfectlyNormalSpace X ∧
+    ¬ SeparableSpace X ∧
+    CompactSpace X
+
+/-- Other-Properties Frontier Triple #24: t2, not urysohn, sequentially compact
+[steen-seebach-2e, WIP Other Properties study minimal size-3 triple #24; Type A (ZFC)]. Does
+there exist in ZFC a topological space that is t2, not urysohn, sequentially compact? -/
+def OtherPropsFrontier24T2AndNotUrysohnAndSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T2Space X ∧
+    ¬ T25Space X ∧
+    SeqCompactSpace X
+
+/-- Does linearly orderable + hereditarily paracompact imply first countable without
+compactness? [steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does
+linearly orderable + hereditarily paracompact imply first countable without compactness? -/
+def SharpnessLinearlyOrderableHparFirstCountable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) →
+    HereditarilyParacompactSpace X → FirstCountableTopology X
+
+/-- Is every metrizable zero-dimensional space linearly orderable (without compactness)?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Is every
+metrizable zero-dimensional space linearly orderable (without compactness)? -/
+def SharpnessMetrizableZdLinearlyOrderable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], MetrizableSpace X → ZeroDimensionalSpace X →
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder
+
 /-- Does every separable metrizable biconnected space have a countable dispersion set?
 [steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does every
 separable metrizable biconnected space have a countable dispersion set? -/
@@ -282,6 +672,73 @@ completely metrizable biconnected space have a countable dispersion set? -/
 def SharpnessCompletelyMetrizableBiconnectedCountableDispersionSet : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsCompletelyMetrizableSpace X →
     BiconnectedSpace X → HasCountableDispersionSet X
+
+/-- Does radial + ccc + Hausdorff imply |X| <= c without compactness? [steen-seebach-2e,
+tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does radial + ccc + Hausdorff imply
+|X| <= c without compactness? -/
+def SharpnessCompactT2RadialCccCardLeCDropCompact : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], T2Space X → RadialSpace X →
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) →
+    CardinalityAtMostContinuum X
+
+/-- Does Frechet-Urysohn + ccc + Hausdorff imply |X| <= c without compactness?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does
+Frechet-Urysohn + ccc + Hausdorff imply |X| <= c without compactness? -/
+def SharpnessT2FrechetCccCardLeCDropCompact : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], T2Space X → FrechetUrysohnSpace X →
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) →
+    CardinalityAtMostContinuum X
+
+/-- Does countable tightness + ccc + Hausdorff imply weight <= c without compactness?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does countable
+tightness + ccc + Hausdorff imply weight <= c without compactness? -/
+def SharpnessT2CountablyTightCccWeightLeCDropCompact : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], T2Space X → CountablyTightSpace X →
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) →
+    WeightAtMostContinuum X
+
+/-- Does F-space + ccc + Hausdorff imply extremally disconnected without complete regularity?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does F-space +
+ccc + Hausdorff imply extremally disconnected without complete regularity? -/
+def SharpnessFSpaceCccDropCompletelyRegular : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], T2Space X → FSpace X →
+    (∀ S : Set (Set X),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) →
+    ExtremallyDisconnected X
+
+/-- Does regular + T1 + finite Cantor-Bendixson rank imply zero-dimensional without normality?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does regular + T1
++ finite Cantor-Bendixson rank imply zero-dimensional without normality? -/
+def SharpnessRegularFiniteCbRankZdDropNormal : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], RegularSpace X → T1Space X →
+    FiniteCantorBendixsonRankSpace X → ZeroDimensionalSpace X
+
+/-- Does Arhangel'skii's bound |X| <= c for compact first-countable spaces extend to T1 spaces?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening; Type A (ZFC)]. Does
+Arhangel'skii's bound |X| <= c for compact first-countable spaces extend to T1 spaces? -/
+def SharpnessCompactFirstCountableNotT2CardLeC : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], CompactSpace X → T1Space X →
+    FirstCountableTopology X → CardinalityAtMostContinuum X
+
+/-- Compact Hausdorff ccc space with pi-character strictly less than tightness
+[juhasz-1980-cardinal, Compact Hausdorff Study cardinal-invariant polytope frontier; Type A
+(ZFC)]. Does there exist in ZFC a compact Hausdorff ccc space with πχ(X) < t(X)? -/
+def PolytopeChStrictPicharLtTightnessCcc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ T2Space X ∧ topCellularity X ≤ ℵ₀ ∧
+    topPiCharacter X < topTightness X
+
+/-- Compact Hausdorff hereditarily separable space with countable tightness and uncountable
+character [juhasz-1980-cardinal, Compact Hausdorff Study cardinal-invariant polytope
+frontier; Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff hereditarily separable
+space with t(X) <= aleph_0 < chi(X)? -/
+def PolytopeChStrictTightnessLtCharacterHereditarilySeparable : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ T2Space X ∧ HereditarilySeparableSpace X ∧
+    topTightness X ≤ ℵ₀ ∧ ℵ₀ < topCharacter X
 
 /-- Is Duncan's space zero-dimensional? [steen-seebach-2e, Problem 145, p. 212; Type A (ZFC)].
 Does Duncan's space have a base of clopen sets? (Disproved in ZFC by
