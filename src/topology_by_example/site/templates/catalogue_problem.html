@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% set p = entry %}
+{% set hist = site.catalogue_history(p) %}
+{% set lean_href = site.catalogue_lean_href(p, root) %}
+{% set prev_e, next_e = site.catalogue_neighbours(p) %}
+{% block title %}{{ p.id }} · {{ p.title }}{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ root }}problems/index.html">Open problems</a>
+  <span aria-hidden="true"> / </span>
+  <a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label }}</a>
+  <span aria-hidden="true"> / </span>
+  <span>{{ p.id }}</span>
+</nav>
+
+<header class="op-problem-header">
+  <div class="op-badges">
+    <span class="op-pill op-pill-id">{{ p.id }}</span>
+    <span class="op-pill op-pill-status op-status-{{ p.status }}">{{ "Solved" if p.is_solved else "Open" }}</span>
+    <span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">Tier {{ p.tier }} · {{ p.importance_score }}/100</span>
+    <span class="op-pill op-pill-type">{{ p.logical_type }}</span>
+    <span class="op-pill op-pill-prov">{{ p.provenance_label }}</span>
+  </div>
+  <h1>{{ p.title }}</h1>
+</header>
+
+{% if p.solution is not none %}
+{% set sol = p.solution %}
+{% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
+<section class="op-solved-banner" aria-labelledby="solved-h">
+  <h2 id="solved-h">Verified resolution: {{ sol.resolution_label }}</h2>
+  <p>Resolved on <strong>{{ sol.date }}</strong> by <strong>{{ sol.contributor }}</strong>{% if sol.github %} (<code>@{{ sol.github }}</code>){% endif %}{% if sol.agent or sol.model %} using <strong>{{ sol.agent_label }}</strong>{% endif %}.</p>
+  <p>Lean theorem: {% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.forcing_declaration %} · Forcing notion: <code>{{ sol.forcing_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">Pull request</a>{% endif %}</p>
+  {% if sol.notes %}<p>{{ sol.notes }}</p>{% endif %}
+</section>
+{% endif %}
+
+<section class="op-section" aria-labelledby="statement-h">
+  <h2 id="statement-h">Mathematical statement</h2>
+  <p class="op-statement-prose">{{ p.statement_prose }}</p>
+  <dl class="facts">
+    <div><dt>Rank</dt><dd>#{{ "{:,}".format(p.rank) }} of {{ "{:,}".format(site.catalogue.total) }} (Tier {{ p.tier }}, score {{ p.importance_score }}/100)</dd></div>
+    <div><dt>Domain</dt><dd><a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label }}</a></dd></div>
+    <div><dt>Logical type</dt><dd>{{ p.logical_type }}{% if p.axioms_or_forcing_note %} — {{ p.axioms_or_forcing_note }}{% endif %}</dd></div>
+    {% if p.standing_assumptions %}
+    <div><dt>Standing assumptions</dt><dd>{{ p.standing_assumptions|join("; ") }}</dd></div>
+    {% endif %}
+    {% if p.origin_authors %}
+    <div><dt>Origin</dt><dd>{{ p.origin_authors|join(", ") }}</dd></div>
+    {% endif %}
+    <div><dt>Reference</dt><dd>{{ site.catalogue_citation(p) }}</dd></div>
+  </dl>
+</section>
+
+<section class="op-section" aria-labelledby="history-h">
+  <h2 id="history-h">History and significance</h2>
+  <p>{{ hist.origin_summary }}</p>
+  <p>{{ hist.significance }}</p>
+  {% if hist.status_notes %}
+  <p class="op-status-notes"><strong>Status notes:</strong> {{ hist.status_notes }}</p>
+  {% endif %}
+  {% if p.type_slug == "consistency" %}
+  <p class="op-forcing-note"><strong>Forcing policy:</strong> Because this is a consistency or independence problem, a non-ZFC resolution should be accompanied by a formalized forcing notion establishing consistency (extending <code>lean/Textbooks/Halbeisen</code>).</p>
+  {% endif %}
+</section>
+
+<section class="op-section" aria-labelledby="lean-h">
+  <h2 id="lean-h">Lean 4 statement to prove</h2>
+  <p class="op-lean-meta">
+    Declaration: <code>{{ p.lean_name }}</code>
+    · File: <code>{{ p.lean_file }}</code> (line {{ p.lean_line }})
+    {% if lean_href %}· <a href="{{ lean_href }}">See full module in Lean</a>{% endif %}
+  </p>
+  <pre class="lean-code"><code>{{ site.catalogue_lean_html(p, root) }}</code></pre>
+  <details class="op-skeleton">
+    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>
+    <pre class="op-pre"><code>import {{ p.lean_module }}
+
+-- Prove the statement:
+theorem {{ p.short_lean_name }}_proved :
+    {{ p.lean_name }} := by
+  sorry
+
+-- Or disprove the statement:
+theorem {{ p.short_lean_name }}_disproved :
+    ¬ {{ p.lean_name }} := by
+  sorry</code></pre>
+  </details>
+</section>
+
+<section class="op-section op-work-box" aria-labelledby="work-h">
+  <h2 id="work-h">{{ "Run an agent or claim credit" if not p.is_solved else "Reproduce or inspect locally" }}</h2>
+  <p>Hand this problem directly to an autonomous coding agent from a local checkout:</p>
+  <pre class="op-pre"><code>uv run tools/pick_problem.py --id {{ p.id }} --format prompt</code></pre>
+  <div class="op-actions">
+    <button type="button" class="op-btn op-btn-primary js-only op-copy-prompt" data-target="op-prompt-text">Copy agent prompt</button>
+    <a class="op-btn" href="{{ root }}problems/faq.html">Agent FAQ</a>
+    <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard &amp; claiming credit</a>
+  </div>
+  <details class="op-prompt-details">
+    <summary>View full agent prompt</summary>
+    <pre class="op-pre" id="op-prompt-text"><code>{{ site.catalogue_prompt(p) }}</code></pre>
+  </details>
+</section>
+
+<nav class="op-pager-nav" aria-label="Adjacent problems by rank">
+  <div>{% if prev_e %}<a href="{{ root }}{{ prev_e.page_path }}">← #{{ prev_e.rank }} {{ prev_e.id }}: {{ prev_e.title }}</a>{% endif %}</div>
+  <div>{% if next_e %}<a href="{{ root }}{{ next_e.page_path }}">#{{ next_e.rank }} {{ next_e.id }}: {{ next_e.title }} →</a>{% endif %}</div>
+</nav>
+{% endblock %}

@@ -571,19 +571,194 @@
     });
   }
 
+  /* ----- open problems browser (problems/index.html) and biased random picker */
+
+  function filterOpenProblems(list, opts) {
+    var q = (opts.q || "").trim();
+    var tier = opts.tier || "";
+    var domain = opts.domain || "";
+    var ty = opts.type || "";
+    var prov = opts.prov || "";
+    var st = opts.status || "open";
+    return list.filter(function (x) {
+      if (st !== "all" && x.st !== st) return false;
+      if (tier && x.g !== tier) return false;
+      if (domain && x.d !== domain) return false;
+      if (ty && x.ty !== ty) return false;
+      if (prov && x.p !== prov) return false;
+      if (q && !matches(x.i + " | " + x.t + " | " + x.au + " | " + x.dl + " | " + x.src + " | " + x.ln, q)) return false;
+      return true;
+    });
+  }
+
+  function problemWeight(x, bias) {
+    if (bias === "flagship") return Math.exp(4.0 * ((x.sc - 55) / 44.0));
+    if (bias === "accessible") {
+      var w = Math.exp(3.0 * ((100 - x.sc) / 45.0));
+      if (x.p !== "literature") w *= 2.5;
+      if (x.ty === "zfc") w *= 1.5;
+      return w;
+    }
+    if (bias === "frontier") return x.p === "frontier-mined" ? 12.0 : (x.p === "literature-and-frontier" ? 6.0 : 1.0);
+    if (bias === "zfc") return x.ty === "zfc" ? 5.0 : 1.0;
+    return 1.0;
+  }
+
+  function pickWeightedProblem(list, bias, randFn) {
+    if (!list || !list.length) return null;
+    var rnd = randFn || Math.random;
+    var total = 0;
+    var weights = list.map(function (x) { var w = problemWeight(x, bias); total += w; return w; });
+    var target = rnd() * total;
+    var acc = 0;
+    for (var i = 0; i < list.length; i++) {
+      acc += weights[i];
+      if (acc >= target) return list[i];
+    }
+    return list[list.length - 1];
+  }
+
+  function initProblemBrowser(sec) {
+    var root = sec.getAttribute("data-root") || "";
+    var qEl = document.getElementById("op-q");
+    var tierEl = document.getElementById("op-tier");
+    var domEl = document.getElementById("op-domain");
+    var typeEl = document.getElementById("op-type");
+    var provEl = document.getElementById("op-prov");
+    var statusEl = document.getElementById("op-status");
+    var countEl = document.getElementById("op-count");
+    var tbody = document.getElementById("op-tbody");
+    var prevBtn = document.getElementById("op-prev");
+    var nextBtn = document.getElementById("op-next");
+    var pageInfo = document.getElementById("op-page-info");
+    var randBtn = document.getElementById("op-random-btn");
+    var randBias = document.getElementById("op-random-bias");
+    var PAGE_SIZE = 50;
+    var page = 0;
+    var filtered = [];
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+
+    function renderPage() {
+      var total = filtered.length;
+      var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
+      var start = page * PAGE_SIZE;
+      var slice = filtered.slice(start, start + PAGE_SIZE);
+      if (!total) {
+        countEl.textContent = "No matching problems.";
+        tbody.innerHTML = '<tr><td colspan="7" class="muted">No problems match the current filters.</td></tr>';
+      } else {
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching problems.";
+        tbody.innerHTML = slice.map(function (x) {
+          var href = esc(root + "problems/" + x.s + ".html");
+          var domHref = esc(root + "problems/domain/" + x.d + ".html");
+          var au = x.au ? '<span class="op-authors"> — ' + esc(x.au) + "</span>" : "";
+          var stLabel = x.st === "solved" ? "Solved" : "Open";
+          return (
+            "<tr>" +
+            '<td class="op-cell-id"><a href="' + href + '"><code>' + esc(x.i) + "</code></a></td>" +
+            '<td><span class="op-pill op-pill-tier op-tier-' + esc(x.g.toLowerCase()) + '">' + esc(x.g) + " · " + esc(x.sc) + "</span></td>" +
+            '<td><a href="' + href + '">' + esc(x.t) + "</a>" + au + "</td>" +
+            '<td><a href="' + domHref + '">' + esc(x.dl) + "</a></td>" +
+            '<td><span class="op-pill op-pill-type">' + esc(x.tyl) + "</span></td>" +
+            "<td>" + esc(x.pl) + "</td>" +
+            '<td><span class="op-pill op-pill-status op-status-' + esc(x.st) + '">' + stLabel + "</span></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+      pageInfo.textContent = "Page " + (page + 1) + " of " + pages;
+      prevBtn.disabled = page <= 0;
+      nextBtn.disabled = page + 1 >= pages;
+    }
+
+    function apply() {
+      var data = window.TBX_PROBLEMS || [];
+      filtered = filterOpenProblems(data, {
+        q: qEl ? qEl.value : "",
+        tier: tierEl ? tierEl.value : "",
+        domain: domEl ? domEl.value : "",
+        type: typeEl ? typeEl.value : "",
+        prov: provEl ? provEl.value : "",
+        status: statusEl ? statusEl.value : "open"
+      });
+      page = 0;
+      renderPage();
+    }
+
+    [qEl, tierEl, domEl, typeEl, provEl, statusEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
+    });
+    if (prevBtn) prevBtn.addEventListener("click", function () { if (page > 0) { page--; renderPage(); } });
+    if (nextBtn) nextBtn.addEventListener("click", function () { page++; renderPage(); });
+    if (randBtn) {
+      randBtn.addEventListener("click", function () {
+        var pool = filtered.length ? filtered : (window.TBX_PROBLEMS || []).filter(function (x) { return x.st === "open"; });
+        var bias = randBias ? randBias.value : "uniform";
+        var picked = pickWeightedProblem(pool, bias);
+        if (picked) window.location.href = root + "problems/" + picked.s + ".html";
+      });
+    }
+    if (window.TBX_PROBLEMS) {
+      apply();
+    } else {
+      window.addEventListener("load", apply);
+    }
+  }
+
+  function initCopyButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll(".op-copy-prompt"), function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-target"));
+        if (!target) return;
+        var text = target.textContent || "";
+        var orig = btn.textContent;
+        function done() {
+          btn.textContent = "Copied prompt!";
+          setTimeout(function () { btn.textContent = orig; }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  }
+
   function init() {
     initMenu();
     initTargets();
+    initCopyButtons();
     Array.prototype.forEach.call(document.querySelectorAll(".list-filter"), initListFilter);
     Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
     Array.prototype.forEach.call(document.querySelectorAll(".grid-tools"), initGrid);
+    Array.prototype.forEach.call(document.querySelectorAll(".op-browser"), initProblemBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { decideCombination: decideCombination, decisionHtml: decisionHtml, gridRowMatches: gridRowMatches };
+    module.exports = {
+      decideCombination: decideCombination,
+      decisionHtml: decisionHtml,
+      gridRowMatches: gridRowMatches,
+      filterOpenProblems: filterOpenProblems,
+      pickWeightedProblem: pickWeightedProblem
+    };
   }
   if (typeof document === "undefined") return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -166,14 +166,15 @@ class Module:
 
 
 ROLES = (("spaces", "Spaces"), ("theorems", "Theorems"), ("operators", "Operators"),
-         ("slices", "The decision procedure"), ("checks", "Checks against the content"), ("other", "Other"))
+         ("slices", "The decision procedure"), ("open-problems", "Open problems"),
+         ("checks", "Checks against the content"), ("other", "Other"))
 
 
 def module_role(name: str) -> str:
     parts = name.split(".")
     sub = parts[1] if len(parts) > 1 else ""
     return {"Spaces": "spaces", "Theorems": "theorems", "Operators": "operators", "Slices": "slices",
-            "Generated": "checks", "Crosswalk": "checks"}.get(sub, "other")
+            "OpenProblems": "open-problems", "Generated": "checks", "Crosswalk": "checks"}.get(sub, "other")
 
 
 # ---------------------------------------------------------------------------

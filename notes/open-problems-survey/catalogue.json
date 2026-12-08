@@ -104305,7 +104305,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 79,
       "tier": "B",
-      "statement_prose": "If for a point p of a metric continuum X the copy φ_p(X) = {{p, x} | x ∈ X} is a strong deformation retract of F_2(X), must X be contractible?",
+      "statement_prose": "If for a point p of a metric continuum X the copy φ_p(X) = { {p, x} | x ∈ X } is a strong deformation retract of F_2(X), must X be contractible?",
       "standing_assumptions": [
         "Metric continuum and its Vietoris hyperspaces"
       ],

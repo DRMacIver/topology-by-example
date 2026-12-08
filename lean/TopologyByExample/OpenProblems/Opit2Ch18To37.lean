@@ -1840,7 +1840,7 @@ def IllanesNonHomeomorphicContinuaHomeomorphicFiniteDimCn : Prop :=
 
 /-- Pellicer-Covarrubias deformation retraction in `F_2(X)` implying contractibility
 [pearl-2007-open-problems-ii, Ch. 32 (Illanes), Problem 50, p. 287; Type A (ZFC)]. If for a point
-`p` of a metric continuum `X` the copy `φ_p(X) = {{p, x} | x ∈ X}` is a strong deformation retract
+`p` of a metric continuum `X` the copy `φ_p(X) = { {p, x} | x ∈ X }` is a strong deformation retract
 of `F_2(X)`, must `X` be contractible? -/
 def PellicerCovarrubiasDeformationRetractInF2ImpliesContractible : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), IsMetricContinuum X →

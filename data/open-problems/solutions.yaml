@@ -1,0 +1,24 @@
+# Verified resolutions and credit claims for Topology by Example open problems.
+#
+# To claim credit for solving a problem from the catalogue (TBE-OP-0001..TBE-OP-NNNN):
+#   1. Formalize the proof (of P or ¬P) in Lean 4 with zero `sorry` and only
+#      standard Lean axioms (propext, Classical.choice, Quot.sound). For Type C
+#      (Consistency) resolutions that establish consistency/independence beyond
+#      ZFC, also formalize the forcing notion (extending lean/Textbooks/Halbeisen).
+#   2. Ensure `cd lean && lake build --wfail && lake lint` passes.
+#   3. Append an entry to `solutions:` below and open a pull request.
+#
+# Entry schema:
+#   - problem_id: TBE-OP-0001
+#     resolution: proved            # proved | disproved | consistent | independent | literature_resolution
+#     date: "2026-12-08"
+#     contributor: "Your Name"
+#     github: "your-github-handle"  # optional
+#     agent: "Claude Code"          # optional (e.g., "Claude Code", "Codex", "Antigravity", "Human only")
+#     model: "Claude Opus"          # optional
+#     lean_declaration: "TopologyByExample.OpenProblems.Solutions.efimov_resolved"
+#     forcing_declaration: ""       # optional; required for non-ZFC consistency/independence resolutions
+#     pr_url: "https://github.com/..." # optional
+#     notes: "Short description of the proof or formalization."
+
+solutions: []

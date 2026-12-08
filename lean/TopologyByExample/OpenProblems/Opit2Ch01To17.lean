@@ -173,7 +173,7 @@ abbrev psiTopology (A : Set (Set ℕ)) : TopologicalSpace (ℕ ⊕ A) :=
 
 /-- The Sierpiński topology on `Bool`, with `{true}` open and `{false}` closed. -/
 abbrev sierpinskiTopology : TopologicalSpace Bool :=
-  TopologicalSpace.generateFrom {{true}}
+  TopologicalSpace.generateFrom { {true} }
 
 /-- The greatest splitting topology `t(C*)` on `C(Y, Z)`. -/
 abbrev greatestSplittingTopology (Y Z : Type) [TopologicalSpace Y] [TopologicalSpace Z] :

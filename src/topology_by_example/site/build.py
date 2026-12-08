@@ -55,6 +55,17 @@ from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresol
                       clause_theorems, conditional_results, except_rows, impossible_combinations, row_str,
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
+from ..open_problems import (
+    DEFAULT_CATALOGUE_PATH,
+    DEFAULT_SOLUTIONS_PATH,
+    OpenProblemEntry,
+    OpenProblemsCatalogue,
+    SolutionRecord,
+    describe_history_and_significance,
+    extract_lean_declaration_source,
+    format_agent_prompt,
+    load_open_problems_catalogue,
+)
 from .check import check_output
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
@@ -240,6 +251,12 @@ class SiteConfig:
     #: directory holding monograph source metadata (``monographs/*/monograph.yaml`` and ``wip/*/``);
     #: ``"auto"`` uses ``repo_root / "monographs"`` when ``monographs_dir`` is set
     monographs_source_dir: Path | str | None = "auto"
+    #: path to the formalized open-problems catalogue JSON (``"auto"`` loads
+    #: ``notes/open-problems-survey/catalogue.json`` for the repository's own ``content/``)
+    open_problems_catalogue: Path | str | None = "auto"
+    #: path to the verified open-problems credit ledger YAML (``"auto"`` loads
+    #: ``data/open-problems/solutions.yaml`` when the catalogue is enabled)
+    open_problems_solutions: Path | str | None = "auto"
 
 
 @dataclass(frozen=True)
@@ -548,6 +565,24 @@ class Site:
         if lean_dir == "auto":
             lean_dir = self.repo_root / "lean" if c.root.resolve() == CONTENT_DIR.resolve() else None
         self.lean_dir = Path(lean_dir).resolve() if lean_dir is not None else None
+        cat_cfg = config.open_problems_catalogue
+        if cat_cfg == "auto":
+            cat_path = (self.repo_root / "notes" / "open-problems-survey" / "catalogue.json"
+                        if c.root.resolve() == CONTENT_DIR.resolve() else None)
+            if cat_path is not None and not cat_path.is_file():
+                cat_path = None
+        else:
+            cat_path = Path(cat_cfg).resolve() if cat_cfg is not None else None
+        sol_cfg = config.open_problems_solutions
+        if sol_cfg == "auto":
+            sol_path = (self.repo_root / "data" / "open-problems" / "solutions.yaml"
+                        if cat_path is not None else None)
+        else:
+            sol_path = Path(sol_cfg).resolve() if sol_cfg is not None else None
+        self.catalogue: OpenProblemsCatalogue | None = (
+            load_open_problems_catalogue(cat_path, sol_path, self.repo_root)
+            if cat_path is not None else None
+        )
         self.mathlib_decls = {}
         if sources.refs is not None and sources.refs.mathlib_crosswalk is not None:
             from ..content import mathlib_declarations
@@ -2923,9 +2958,13 @@ class Site:
                 if path.startswith("lean/") and not self.lean_modules:
                     continue
                 children = ([(self.href("slice", s), self.name("slice", s)) for s in self.study_order(self.c.slices)]
-                            if kind == "slice" else [])
+                            if kind == "slice" else
+                            [("problems/leaderboard.html", "Leaderboard"), ("problems/faq.html", "Agent FAQ")]
+                            if kind == "problem" and self.catalogue is not None else [])
                 count = ((len(self.monographs) if self.monographs else len(self.c.slices))
-                         if kind == "slice" else (len(self._table(kind)) if kind else None))
+                         if kind == "slice" else
+                         (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
+                          else (len(self._table(kind)) if kind else None)))
                 xs.append({"path": path, "label": label, "section": path.split("/")[0],
                            "count": count, "children": children})
             out.append((heading, xs))
@@ -2946,7 +2985,10 @@ class Site:
                 "studies": len(self.c.slices),
                 "monographs": len(self.monographs) if self.monographs else len(self.c.slices),
                 "constructions": len(self.c.operators),
-                "open_problems": sum(1 for p in self.c.open_problems.values() if p.status == "open"),
+                "open_problems": (self.catalogue.open_count if self.catalogue is not None
+                                  else sum(1 for p in self.c.open_problems.values() if p.status == "open")),
+                "solved_problems": self.catalogue.solved_count if self.catalogue is not None else 0,
+                "catalogue_problems": self.catalogue.total if self.catalogue is not None else 0,
                 "problems": len(self.c.open_problems)}
 
     def home_body(self, root: str) -> Markup:
@@ -3065,6 +3107,19 @@ class Site:
                 out.append({"k": f"Space, in the family “{self.plain('family', fam)}”" if fam else label,
                             "n": self.plain(kind, rid), "h": self.href(kind, rid),
                             "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
+        if self.catalogue is not None:
+            out.append({"k": "Open problems", "n": "Open problems leaderboard",
+                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "solved"]})
+            out.append({"k": "Open problems", "n": "Agent FAQ: proving open problems",
+                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem"]})
+            for dom, label, _, _, _, _ in self.catalogue_domains():
+                out.append({"k": "Open problems domain", "n": label,
+                            "h": f"problems/domain/{dom}.html", "a": [dom]})
+            for p in self.catalogue.problems:
+                if p.tier == "S":
+                    out.append({"k": f"Open problem (Tier S · {p.id})", "n": p.title,
+                                "h": p.page_path,
+                                "a": [p.id, p.short_lean_name, *p.origin_authors]})
         return out
 
     def axiom_uses(self, aid: str) -> dict:
@@ -3142,6 +3197,107 @@ class Site:
     @staticmethod
     def problem_status_text(status: str) -> str:
         return {"open": "Open", "solved-here": "Solved here", "solved-elsewhere": "Solved elsewhere"}[status]
+
+    # ----- formalized open-problems desk (Left to Solve style)
+
+    def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
+        """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
+        sorted by total problem count descending."""
+        if self.catalogue is None:
+            return []
+        rows = []
+        for dom, items in self.catalogue.by_domain.items():
+            total = len(items)
+            solved = sum(1 for x in items if x.is_solved)
+            tier_s = sum(1 for x in items if x.tier == "S")
+            rows.append((dom, self.catalogue.domain_labels[dom], total, total - solved, solved, tier_s))
+        rows.sort(key=lambda r: (-r[2], r[1].lower()))
+        return rows
+
+    def catalogue_tier_s(self) -> list[OpenProblemEntry]:
+        if self.catalogue is None:
+            return []
+        return [p for p in self.catalogue.problems if p.tier == "S"]
+
+    def catalogue_history(self, entry: OpenProblemEntry) -> dict[str, str]:
+        assert self.catalogue is not None
+        return describe_history_and_significance(entry, self.catalogue.source_citation(entry.source_id))
+
+    def catalogue_citation(self, entry: OpenProblemEntry) -> str:
+        assert self.catalogue is not None
+        return self.catalogue.source_citation(entry.source_id).formatted(entry.locator)
+
+    def catalogue_lean_href(self, entry: OpenProblemEntry, root: str) -> str | None:
+        target = self.lean_decl.get(entry.lean_name)
+        if target is None:
+            return None
+        m, d = target
+        return root + m.page + "#" + fragment(d.anchor)
+
+    def catalogue_solution_lean_href(self, sol: SolutionRecord, root: str) -> str | None:
+        target = self.lean_decl.get(sol.lean_declaration)
+        if target is None:
+            return None
+        m, d = target
+        return root + m.page + "#" + fragment(d.anchor)
+
+    def catalogue_lean_html(self, entry: OpenProblemEntry, root: str) -> Markup:
+        """Syntax-highlighted Lean 4 statement for ``entry`` with clickable definition links."""
+        target = self.lean_decl.get(entry.lean_name)
+        if target is not None:
+            m, d = target
+            code = d.statement + (d.proof or "")
+            return self.lean_code(code, root, d.namespace, d.opens,
+                                  self_href=root + m.page + "#" + fragment(d.anchor))
+        raw = extract_lean_declaration_source(entry, self.repo_root)
+        return self.lean_code(raw, root, entry.lean_module, ())
+
+    def catalogue_prompt(self, entry: OpenProblemEntry) -> str:
+        assert self.catalogue is not None
+        cit = self.catalogue.source_citation(entry.source_id)
+        target = self.lean_decl.get(entry.lean_name)
+        if target is not None:
+            _, d = target
+            src = d.statement + (d.proof or "")
+        else:
+            src = extract_lean_declaration_source(entry, self.repo_root)
+        return format_agent_prompt(entry, cit, src)
+
+    def catalogue_neighbours(self, entry: OpenProblemEntry) -> tuple[OpenProblemEntry | None, OpenProblemEntry | None]:
+        if self.catalogue is None:
+            return (None, None)
+        idx = entry.rank - 1
+        probs = self.catalogue.problems
+        prev_e = probs[idx - 1] if idx > 0 else None
+        next_e = probs[idx + 1] if idx + 1 < len(probs) else None
+        return (prev_e, next_e)
+
+    def catalogue_client_index(self) -> list[dict[str, Any]]:
+        """Compact index written to ``static/problems-index.js`` for browser filtering and
+        biased random problem selection (works offline and from ``file://``)."""
+        if self.catalogue is None:
+            return []
+        return [
+            {
+                "i": p.id,
+                "r": p.rank,
+                "s": p.slug,
+                "t": p.title,
+                "d": p.domain,
+                "dl": p.domain_label,
+                "g": p.tier,
+                "sc": p.importance_score,
+                "ty": p.type_slug,
+                "tyl": p.logical_type,
+                "p": p.provenance,
+                "pl": p.provenance_label,
+                "st": p.status,
+                "au": ", ".join(p.origin_authors),
+                "src": p.source_id,
+                "ln": p.short_lean_name,
+            }
+            for p in self.catalogue.problems
+        ]
 
     def slices_with_property(self, pid: str) -> list:
         return [s for s in sorted(self.c.slices.values(), key=lambda s: s.id) if pid in s.properties]
@@ -3886,6 +4042,15 @@ class Site:
                 if kind == "space" and table[rid].family is not None:
                     continue  # a member of a family is a section of the family's page
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
+        if self.catalogue is not None:
+            specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
+            specs.append(("problems/faq.html", "problems_faq.html", dict))
+            for dom in self.catalogue.by_domain:
+                specs.append((f"problems/domain/{dom}.html", "problems_domain.html",
+                              functools.partial(dict, domain_slug=dom)))
+            for entry in self.catalogue.problems:
+                specs.append((entry.page_path, "catalogue_problem.html",
+                              functools.partial(dict, entry=entry)))
         if self.lean_modules:
             specs.append(("lean/index.html", "lean_index.html", dict))
             for mod in self.lean_modules:
@@ -3918,6 +4083,11 @@ class Site:
         # that it loads from file:// too)
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
+        if self.catalogue is not None:
+            (out / PROBLEMS_INDEX).write_text(
+                "window.TBX_PROBLEMS = " + json_script(self.catalogue_client_index()) + ";\n",
+                encoding="utf-8",
+            )
         write_certificate_sources(self.lean_modules, out)
         if any(m.pdf_src is not None for m in self.monographs):
             mono_out = out / "monographs"
@@ -3929,6 +4099,7 @@ class Site:
 
 
 SEARCH_INDEX = "static/search-index.js"
+PROBLEMS_INDEX = "static/problems-index.js"
 
 #: identifiers (with their dotted parts) in Lean code, generously: those of compact modules'
 #: declarations that shown code may name (:meth:`Site._compact_lean_modules`)

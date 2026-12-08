@@ -605,8 +605,20 @@ def test_pibase_names_are_typeset(built):
     assert "π-Base, <a href=" in sec and '<span class="math">' in sec and "$" not in sec
 
 
-#: pages where Lean and the sources may be discussed: About, Errata, the Lean library
+#: pages where Lean and the sources may be discussed: About, Errata, the Lean library,
+#: and the open-problems challenge desk (which explicitly displays Lean statements and CLI commands)
 _EXEMPT = ("about.html", "errata.html")
+
+
+def _is_open_problems_desk_page(rel: Path) -> bool:
+    """True for the formalized open-problems desk pages (index, leaderboard, FAQ, domains,
+    and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
+    if rel.parts[0] != "problems":
+        return False
+    if len(rel.parts) >= 3 and rel.parts[1] == "domain":
+        return True
+    name = rel.name
+    return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
 
 #: lint rules that legitimately match the site's own interface: the word Lean ("See it in Lean")
 #: and the word "slice" (the site's sections); code spans are checked as <code> elements instead
@@ -679,7 +691,9 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
     identifier_pattern = _substring_pattern(names)
     rules = [r for r in RULES if r.category in ("lean", "internal") and r.id not in _UI_RULES and r.scope is None]
     pages = [p for p in built.out.rglob("*.html")
-             if p.relative_to(built.out).parts[0] != "lean" and p.name not in _EXEMPT]
+             if p.relative_to(built.out).parts[0] != "lean"
+             and p.name not in _EXEMPT
+             and not _is_open_problems_desk_page(p.relative_to(built.out))]
     assert len(pages) > 50
     for p in pages:
         html = p.read_text(encoding="utf-8")
@@ -702,7 +716,7 @@ def test_no_source_ids_outside_references(built):
     rules = [r for r in RULES if r.id in ("source-example", "source-page", "source-pibase")]
     for p in built.out.rglob("*.html"):
         rel = p.relative_to(built.out)
-        if rel.parts[0] == "lean" or p.name in _EXEMPT:
+        if rel.parts[0] == "lean" or p.name in _EXEMPT or _is_open_problems_desk_page(rel):
             continue
         html = p.read_text(encoding="utf-8")
         text = _reader_text(html)
@@ -848,7 +862,8 @@ def test_merged_study_beyond_zfc(built, content):
     assert (" false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">"
             '<span class="math">\\(\\mathfrak{t} &gt; \\aleph_1\\)</span></a>') in fr
     for p in built.out.rglob("*.html"):
-        if p.relative_to(built.out).parts[0] != "lean":
+        rel = p.relative_to(built.out)
+        if rel.parts[0] != "lean" and not _is_open_problems_desk_page(rel):
             assert "¬𝔱" not in p.read_text(encoding="utf-8") and "¬<span" not in p.read_text(encoding="utf-8"), p
     # the axiom page lists the WIP monograph that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
