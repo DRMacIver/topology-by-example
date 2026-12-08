@@ -16,6 +16,11 @@ coordinate is not a limit and which have at most one limit coordinate `k`; when 
 `a k = α`, the next coordinate codes it, `a (k + 1) = α + k`, and every later coordinate lies in
 `L + k`, where `L` is the set of limit ordinals. With the subspace topology of the product, `Z` is
 metrizable with a clopen base, but two of its disjoint closed sets are separated by no clopen set.
+
+We take the tail classes to be exactly the sets `L + k`, as in Sipacheva's account of the space.
+Kulesza's original differs in one detail: his first tail class also contains the finite ordinals,
+so the coordinates after the code of a limit coordinate `k = 1` may there also be finite. The
+space defined here is this slight variant, and the proofs in these files are for it.
 Every linearly ordered space with a clopen base separates disjoint closed sets by clopen sets, so
 `Z` is not linearly orderable. This file fixes the definitions shared by the parts of the proof.
 
@@ -23,7 +28,7 @@ Every linearly ordered space with a clopen base separates disjoint closed sets b
 
 * `ClopenSeparated X`: every two disjoint closed sets of `X` are separated by a clopen set.
 * `LimPlus k a`: `a = λ + k` for a limit ordinal `λ`.
-* `kSet`, `KuleszaSpace`: Kulesza's set and space.
+* `kSet`, `KuleszaSpace`: Kulesza's set and space (in the variant just described).
 * `ladder α`: a strictly increasing sequence, cofinal in `α` when `α` is a limit.
 * `nbhd m z`: the basic clopen neighbourhoods of a point of `KuleszaSpace`.
 
