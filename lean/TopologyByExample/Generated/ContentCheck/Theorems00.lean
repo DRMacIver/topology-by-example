@@ -55,6 +55,7 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
@@ -1343,6 +1344,9 @@ assert_standard_axioms TopologyByExample.perfectlyNormalSpace_iff
 example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace
+-- pfa-compact-t2-countably-tight-weight-at-most-c-implies-card-at-most-c: Under $\mathsf{PFA}$, countably tight compact Hausdorff spaces of weight at most $\mathfrak{c}$ have cardinality at most $\mathfrak{c}$
+noncomputable example := @TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
+assert_standard_axioms TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
