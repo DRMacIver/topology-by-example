@@ -108,6 +108,14 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     first.
   - **pi-Base:** unedited AI output is closed without review. A human who understands the
     change must vouch for it (see `data/sources/pi-base/README.md`).
+- **Open-problems leaderboard credit (`data/open-problems/solutions.yaml`)**: whenever normal work in this
+  repository (e.g. completing monographs, constructing spaces, or proving theorems) resolves an open problem listed
+  in `notes/open-problems-survey/catalogue.json`, record a verified resolution entry in
+  `data/open-problems/solutions.yaml` just like any external contributor: credit `David R. MacIver`
+  (`github: DRMacIver`), disclose the `agent` and `model` that produced the proof, point `lean_declaration` at the
+  Lean theorem proving `P` or `¬ P` (plus `forcing_declaration` for non-ZFC consistency/independence proofs), and
+  use `resolution: literature_resolution` when formalizing a known published proof rather than a new discovery.
+  Apply this going forward only; do not retroactively backfill earlier in-house monograph work.
 - Git commits made by an agent carry a `Co-Authored-By` trailer naming that agent, as its tool prescribes.
 
 ## Repository map
@@ -165,6 +173,7 @@ uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw t
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
 uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
+uv run tools/pick_problem.py [--bias uniform|flagship|accessible|frontier|zfc|short] [--format text|json|prompt]   # pick random open problem(s)
 uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
 uv run tools/new_space.py <id> --check | --promote             # check a staged space; move it into content/
