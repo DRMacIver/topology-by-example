@@ -3,8 +3,10 @@ and Left-to-Solve-style site pages (index, domain listings, per-problem pages, l
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -19,7 +21,12 @@ from topology_by_example.open_problems import (
 )
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site.jscheck import node
-from tools import pick_problem
+
+_PICK_SCRIPT = Path(__file__).parents[1] / "tools" / "pick_problem.py"
+_pick_spec = importlib.util.spec_from_file_location("pick_problem", _PICK_SCRIPT)
+pick_problem = importlib.util.module_from_spec(_pick_spec)
+sys.modules["pick_problem"] = pick_problem
+_pick_spec.loader.exec_module(pick_problem)
 
 
 def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
@@ -242,7 +249,8 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
 
 def test_open_problems_site_fixture_build(tmp_path):
     import shutil
-    from tests.test_site import FIXTURE, leanify
+
+    from test_site import FIXTURE, leanify
 
     content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
     cat_path, sol_path = _make_fixture_catalogue(tmp_path)
@@ -301,7 +309,7 @@ def test_site_js_open_problems_helpers():
     node_bin = node()
     if node_bin is None:
         pytest.skip("node not available")
-    js_path = Path("src/topology_by_example/site/static/site.js").resolve()
+    js_path = Path(__file__).parents[1] / "src" / "topology_by_example" / "site" / "static" / "site.js"
     script = f"""
     const s = require({json.dumps(str(js_path))});
     const list = [
