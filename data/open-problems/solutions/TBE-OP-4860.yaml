@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4860
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4860.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The counterexample is the σ-product of the Cantor cube indexed by the subsets of ℝ (the points
+  with finitely many true coordinates): it is Hausdorff, ccc because it is dense in the Cantor cube, and
+  Fréchet–Urysohn, yet the points with a single true coordinate give it 2^𝔠 points. A standard construction;
+  not claimed as new.'

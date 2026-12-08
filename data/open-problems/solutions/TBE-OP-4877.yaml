@@ -1,0 +1,10 @@
+problem_id: TBE-OP-4877
+resolution: proved
+date: '2026-12-03'
+contributor: deklanw
+github: deklanw
+model: Fable 5.2 / Astra 6.2 / Gemini 4 Neon
+lean_declaration: TopologyByExample.FranklinRajagopalanPower.instNormalSpace
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/1
+notes: Proved in ZFC via Fodor's pressing-down lemma that disjoint closed subsets of the countable power
+  of the Franklin–Rajagopalan space have disjoint closures in the countable power of its one-point compactification.

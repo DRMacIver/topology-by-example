@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2801
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2801.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: No (for nontrivial groups, which the book leaves implicit). T. Banakh and A. Ravsky, Proc. Amer.
+  Math. Soc. 145 (2017), Corollary 6, prove that every Hausdorff paratopological group is functionally
+  Hausdorff, and M. Tkachenko's report (Questions Answers Gen. Topology 37 (2019), item 49, read) records
+  this as the answer to Open Problem 8.2.4. The Lean proof covers the first-countable case that the problem
+  assumes, deriving it from the submetrizability formalized for TBE-OP-2423. Source reading as for TBE-OP-2423.
+  This formalizes a published result and is not claimed as new.

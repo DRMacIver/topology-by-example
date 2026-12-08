@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1916
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1916.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: Yes. If (Bₙ) is a countable base at 1 and Cₙ is countable with Cₙ·Bₙ = G, then (⋃ Cₙ)⁻¹ is dense,
+  because right translations are continuous; no separation axiom is used, and only left ω-narrowness,
+  so the Lean statement is at least as strong as the book's question under either one- or two-sided ω-narrowness.
+  M. Tkachenko's report on the problems of Arhangel'skii–Tkachenko's book (Questions Answers Gen. Topology
+  37 (2019), item 17, read) records Open Problem 3.4.1 as answered by A. Ravsky's inequality d(G) ≤ In(G)·πχ(G)
+  for paratopological groups (Mat. Stud. 17 (2002)) and its extension to semitopological groups by P.
+  Y. Li, L. Mou and S. Wang (Topology Appl. 159 (2012), Theorem 4.2); neither paper was read. F. Lin and
+  C. Liu (arXiv:1302.4190, Theorem 3.5, read) state the separability result. This formalizes a known result
+  and is not claimed as new.

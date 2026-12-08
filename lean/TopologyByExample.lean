@@ -2,7 +2,16 @@ module
 
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
+public import TopologyByExample.Axioms.Independence.BinarySouslinTree
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.Club
+public import TopologyByExample.Axioms.Independence.ClubGuessingStar
+public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Axioms.Independence.Joint
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
 public import TopologyByExample.Axioms.ProperForcingAxiom
+public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
@@ -18,6 +27,11 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Crosswalk.MathlibCheck
 public import TopologyByExample.Forcing.Absoluteness
 public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Bridge.Order
+public import TopologyByExample.Forcing.Bridge.Poset
+public import TopologyByExample.Forcing.Bridge.Tree
+public import TopologyByExample.Forcing.Bridge.Universe
 public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Constructible.Basic
 public import TopologyByExample.Forcing.Constructible.Condensation
@@ -75,6 +89,10 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.OpenProblems
+public import TopologyByExample.OpenProblems.Conditional.Splits
+public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
+public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
+public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
@@ -682,6 +700,7 @@ public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -1173,6 +1192,7 @@ public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeightConstructions
+public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness

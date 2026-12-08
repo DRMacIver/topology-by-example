@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0786
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0786.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: No. This follows at once from TBE-OP-1349, since a continuous mean is separately continuous; the
+  underlying result is Corollary 1 of T. Banakh, R. Bonnet and W. Kubiś, "Means on scattered compacta",
+  Topol. Algebra Appl. 2 (2014), which settles both versions of the question. The same reading caveat
+  as for TBE-OP-1349 applies. This formalizes a published result and is not claimed as new.

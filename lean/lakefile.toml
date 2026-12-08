@@ -25,3 +25,6 @@ rev = "d747d5237e0ed5c590edf2e8a9bf17702373c0a4"
 
 [[lean_lib]]
 name = "TopologyByExample"
+# Build the root library plus every module under OpenProblems/Solutions/ automatically,
+# so concurrent open-problem PRs never conflict on a shared import aggregator.
+globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]

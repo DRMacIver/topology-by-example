@@ -255,7 +255,7 @@ class SiteConfig:
     #: ``notes/open-problems-survey/catalogue.json`` for the repository's own ``content/``)
     open_problems_catalogue: Path | str | None = "auto"
     #: path to the verified open-problems credit ledger YAML (``"auto"`` loads
-    #: ``data/open-problems/solutions.yaml`` when the catalogue is enabled)
+    #: ``data/open-problems/solutions`` when the catalogue is enabled)
     open_problems_solutions: Path | str | None = "auto"
 
 
@@ -580,8 +580,12 @@ class Site:
             cat_path = Path(cat_cfg).resolve() if cat_cfg is not None else None
         sol_cfg = config.open_problems_solutions
         if sol_cfg == "auto":
-            sol_path = (self.repo_root / "data" / "open-problems" / "solutions.yaml"
-                        if cat_path is not None else None)
+            if cat_path is None:
+                sol_path = None
+            else:
+                sol_dir = self.repo_root / "data" / "open-problems" / "solutions"
+                legacy_sol = self.repo_root / "data" / "open-problems" / "solutions.yaml"
+                sol_path = sol_dir if sol_dir.is_dir() else legacy_sol
         else:
             sol_path = Path(sol_cfg).resolve() if sol_cfg is not None else None
         self.catalogue: OpenProblemsCatalogue | None = (
