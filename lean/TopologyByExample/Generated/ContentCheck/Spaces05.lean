@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -19,6 +20,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
@@ -102,6 +104,13 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -358,12 +367,30 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
 -- comb-space: compact = true
 example : CompactSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.instCompactSpace
+-- comb-space: contractible = true
+example : ContractibleSpace TopologyByExample.CombSpace :=
+    TopologyByExample.PolishSpaces.combSpace_contractible
+-- comb-space: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CombSpace) :=
+    TopologyByExample.PolishSpaces.combSpace_not_embeddableInRealLine
+-- comb-space: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CombSpace :=
+    TopologyByExample.PolishSpaces.combSpace_fixedPointProperty
+-- comb-space: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CombSpace :=
+    TopologyByExample.PolishSpaces.combSpace_hasCountableDispersionSet
+-- comb-space: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CombSpace) :=
+    TopologyByExample.PolishSpaces.combSpace_not_homogeneous
 -- comb-space: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.CombSpace) :=
     TopologyByExample.CombSpace.not_locallyConnectedSpace
 -- comb-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.metrizableSpace
+-- comb-space: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CombSpace) :=
+    TopologyByExample.PolishSpaces.combSpace_not_rigid
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -589,6 +616,41 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- excluded-point-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- fedorchuk-cone-partial-duplicate
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) := inferInstance
+-- fedorchuk-cone-partial-duplicate: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.FedorchukConePartialDuplicate.not_cardinalityAtMostContinuum
+-- fedorchuk-cone-partial-duplicate: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.compactSpace
+-- fedorchuk-cone-partial-duplicate: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConePartialDuplicate.not_completelyNormalSpace
+-- fedorchuk-cone-partial-duplicate: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.preconnectedSpace
+-- fedorchuk-cone-partial-duplicate: countable-chain-condition = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.FedorchukConePartialDuplicate.not_ccc
+-- fedorchuk-cone-partial-duplicate: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.countablyTightSpace
+-- fedorchuk-cone-partial-duplicate: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConePartialDuplicate.not_hasNontrivialConvergentSequence
+-- fedorchuk-cone-partial-duplicate: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.t2Space
+-- fedorchuk-cone-partial-duplicate: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.weightAtMostContinuum
+-- Condition nonempty of fedorchuk-cone-partial-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.nonempty
+-- Condition nontrivial of fedorchuk-cone-partial-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConePartialDuplicate.nontrivial
 -- franklin-rajagopalan-point
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanPoint := inferInstance
 -- Case 1 of franklin-rajagopalan-point/cardinality-c: tower-number-continuum → cardinality-c = true
@@ -888,12 +950,48 @@ noncomputable example : TopologicalSpace TopologyByExample.RationalTangentDisc :
 -- rational-tangent-disc: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RationalTangentDisc :=
     TopologyByExample.RationalTangentDisc.isCompletelyMetrizableSpace
+-- rational-tangent-disc: contractible = true
+example : ContractibleSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_contractible
+-- rational-tangent-disc: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_countableDenseHomogeneous
+-- rational-tangent-disc: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_countableDimensional
+-- rational-tangent-disc: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_dimAtMostOne
+-- rational-tangent-disc: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_embeddableInRealLine
+-- rational-tangent-disc: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_finiteDimensional
+-- rational-tangent-disc: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_fixedPointProperty
+-- rational-tangent-disc: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_hasCountableDispersionSet
+-- rational-tangent-disc: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_homogeneous
 -- rational-tangent-disc: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc :=
     TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
+-- rational-tangent-disc: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_locallyCompact
+-- rational-tangent-disc: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_nowhereLocallyCompact
 -- rational-tangent-disc: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RationalTangentDisc :=
     inferInstance
+-- rational-tangent-disc: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.RationalTangentDisc) :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_not_rigid
 -- rational-tangent-disc: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.RationalTangentDisc :=
     inferInstance
@@ -908,6 +1006,9 @@ example : Nonempty TopologyByExample.RationalTangentDisc :=
     inferInstance
 -- real-line-plus-point
 noncomputable example : TopologicalSpace (ℝ ⊕ Unit) := inferInstance
+-- real-line-plus-point: linearly-orderable = false
+example : ¬(∃ o : LinearOrder (ℝ ⊕ Unit), @OrderTopology (ℝ ⊕ Unit) _ o.toPreorder) :=
+    TopologyByExample.PolishSpaces.realLinePlusPoint_not_linearlyOrderable
 -- sorgenfrey-line
 noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
 -- sorgenfrey-line: baire = true

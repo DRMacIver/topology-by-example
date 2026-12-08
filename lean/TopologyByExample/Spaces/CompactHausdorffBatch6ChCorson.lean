@@ -1752,14 +1752,13 @@ private theorem not_separableSpace_XSet (D : KunenData) : ¬ SeparableSpace (XSe
     coord_eq_false_of_null D hnull d.property (by rw [hβOf ⟨d, hdS⟩]; rfl) hβd_le
   exact Bool.false_ne_true (hfalse.symm.trans hdW)
 
-/-- Every nonempty open subset of `XSet D` contains a basic clopen cylinder below some stage `α`
-whose intersection with `XSet D` is nonempty. -/
-private theorem exists_clopenBelow_subset_open (D : KunenData) {W : Set (XSet D)}
-    (hWo : IsOpen W) (hWne : W.Nonempty) :
+/-- Every open neighbourhood of `x` in `XSet D` contains a basic clopen cylinder below some
+stage `α` containing `x`. -/
+private theorem exists_clopenBelow_mem_open (D : KunenData) {W : Set (XSet D)} {x : XSet D}
+    (hWo : IsOpen W) (hxW : x ∈ W) :
     ∃ (α : OmegaOne) (B : Set Ambient),
-      IsClopenBelow α B ∧ (B ∩ XSet D).Nonempty ∧ Subtype.val ⁻¹' B ⊆ W := by
+      IsClopenBelow α B ∧ x.val ∈ B ∧ Subtype.val ⁻¹' B ⊆ W := by
   classical
-  obtain ⟨x, hxW⟩ := hWne
   obtain ⟨U, hUo, rfl⟩ := isOpen_induced_iff.1 hWo
   obtain ⟨I, J, hsub⟩ := exists_cyl_subset hUo hxW
   let α : OmegaOne := Order.succ (J.sup id)
@@ -1770,7 +1769,17 @@ private theorem exists_clopenBelow_subset_open (D : KunenData) {W : Set (XSet D)
     exact Order.lt_succ_of_le (Finset.le_sup (f := id) hξJ)
   have hxB : x.val ∈ B := ⟨fun p hp ↦ by rcases Finset.mem_image.1 hp with ⟨n, _, rfl⟩; rfl,
     fun q hq ↦ by rcases Finset.mem_image.1 hq with ⟨ξ, _, rfl⟩; rfl⟩
-  exact ⟨α, B, hB, ⟨x.val, hxB, x.property⟩, fun y hy ↦ hsub hy⟩
+  exact ⟨α, B, hB, hxB, fun y hy ↦ hsub hy⟩
+
+/-- Every nonempty open subset of `XSet D` contains a basic clopen cylinder below some stage `α`
+whose intersection with `XSet D` is nonempty. -/
+private theorem exists_clopenBelow_subset_open (D : KunenData) {W : Set (XSet D)}
+    (hWo : IsOpen W) (hWne : W.Nonempty) :
+    ∃ (α : OmegaOne) (B : Set Ambient),
+      IsClopenBelow α B ∧ (B ∩ XSet D).Nonempty ∧ Subtype.val ⁻¹' B ⊆ W := by
+  obtain ⟨x, hxW⟩ := hWne
+  obtain ⟨α, B, hB, hxB, hsub⟩ := exists_clopenBelow_mem_open D hWo hxW
+  exact ⟨α, B, hB, ⟨x.val, hxB, x.property⟩, hsub⟩
 
 /-- `XSet D` satisfies the countable chain condition via the finitely additive clopen contents
 `stageNu D α`. -/
@@ -1863,6 +1872,251 @@ private theorem ccc_XSet (D : KunenData) :
         _ = ∑ s ∈ F, stageNu D β (BOf s) := Finset.sum_congr rfl fun s hs ↦
             ((stageInv_all D β).nu_extends (αOf s) (Finset.le_sup (f := αOf) hs)
               (BOf s) (hBcl s)).symm
+    have hgt : (1 : ℝ) < ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1)) := by
+      have hposn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+      rw [mul_one_div, lt_div_iff₀ hposn]
+      push_cast
+      linarith
+    linarith
+  have hcov : (Set.univ : Set S) ⊆ ⋃ n : ℕ, Level n := by
+    intro s _
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt (hpos s)
+    exact mem_iUnion.2 ⟨n, hn.le⟩
+  have hScnt : (Set.univ : Set S).Countable :=
+    (Set.countable_iUnion fun n ↦ (hLevel_fin n).countable).mono hcov
+  have : Countable S := countable_univ_iff.1 hScnt
+  exact Set.countable_coe_iff.1 this
+
+/-- Finite additivity of `IsContentBelow` over a `Finset` of pairwise disjoint clopen sets. -/
+private theorem isContentBelow_sum_biUnion {α : OmegaOne} {Y : Set Ambient} {ν : Set Ambient → ℝ}
+    (hν : IsContentBelow α Y ν) {ι : Type*} (t : Finset ι) {f : ι → Set Ambient}
+    (hf : ∀ i ∈ t, IsClopenBelow α (f i))
+    (hdisj : (t : Set ι).PairwiseDisjoint f) :
+    ν (⋃ i ∈ t, f i) = ∑ i ∈ t, ν (f i) := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp [hν.empty]
+  | insert a s has ih =>
+    rw [Finset.sum_insert has, Finset.set_biUnion_insert]
+    have hdisj' : Disjoint (f a) (⋃ i ∈ s, f i) := by
+      rw [disjoint_iUnion₂_right]
+      intro i hi
+      exact hdisj (Finset.mem_insert_self a s) (Finset.mem_insert_of_mem hi)
+        (fun h ↦ has (h ▸ hi))
+    have hcl_s : IsClopenBelow α (⋃ i ∈ s, f i) :=
+      isClopenBelow_biUnion_finset s fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
+    rw [hν.add_disjoint _ _ (hf a (Finset.mem_insert_self a s)) hcl_s hdisj',
+      ih (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
+        (hdisj.subset fun i hi ↦ Finset.mem_insert_of_mem hi)]
+
+/-- Finite intersection of clopen sets below `β` is clopen below `β`. -/
+private theorem isClopenBelow_biInter_finset {β : OmegaOne} {ι : Type*} (t : Finset ι)
+    {f : ι → Set Ambient} (hf : ∀ i ∈ t, IsClopenBelow β (f i)) :
+    IsClopenBelow β (⋂ i ∈ t, f i) := by
+  classical
+  induction t using Finset.induction_on with
+  | empty =>
+    simp only [Finset.notMem_empty, iInter_of_empty, iInter_univ]
+    exact ⟨isClopen_univ, fun _ _ _ ↦ Iff.rfl⟩
+  | insert a s has ih =>
+    rw [Finset.set_biInter_insert]
+    exact isClopenBelow_inter (hf a (Finset.mem_insert_self a s))
+      (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
+
+/-- Given a probability clopen content `ν` on `Y` below `β` and a finite family of `k`-boxes
+`B : ι → Fin k → Set Ambient` whose intersections with `Y^k` are pairwise disjoint, the sum of
+their product contents is at most `1`. -/
+private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : Set Ambient → ℝ}
+    (hν : IsContentBelow β Y ν) {ι : Type*} [Fintype ι] (k : ℕ)
+    (B : ι → Fin k → Set Ambient) (hB : ∀ s i, IsClopenBelow β (B s i))
+    (hdisj : ∀ s₁ s₂ : ι, s₁ ≠ s₂ → ∀ x : Fin k → Ambient,
+      (∀ i, x i ∈ Y) → (∀ i, x i ∈ B s₁ i) → ¬∀ i, x i ∈ B s₂ i) :
+    ∑ s : ι, ∏ i : Fin k, ν (B s i) ≤ 1 := by
+  classical
+  let atom : (ι × Fin k → Bool) → Set Ambient := fun σ ↦
+    ⋂ p : ι × Fin k, if σ p then B p.1 p.2 else (B p.1 p.2)ᶜ
+  have hatom_cl : ∀ σ, IsClopenBelow β (atom σ) := fun σ ↦ by
+    have hEq : atom σ = ⋂ p ∈ (Finset.univ : Finset (ι × Fin k)),
+        if σ p then B p.1 p.2 else (B p.1 p.2)ᶜ := by
+      ext x; simp [atom]
+    rw [hEq]
+    refine isClopenBelow_biInter_finset Finset.univ fun p _ ↦ ?_
+    cases σ p
+    · exact isClopenBelow_compl (hB p.1 p.2)
+    · exact hB p.1 p.2
+  have hatom_disj : (Set.univ : Set (ι × Fin k → Bool)).PairwiseDisjoint atom := by
+    intro σ₁ _ σ₂ _ hne
+    change Disjoint (atom σ₁) (atom σ₂)
+    rw [disjoint_left]
+    intro x hx1 hx2
+    have hex : ∃ p, σ₁ p ≠ σ₂ p := by
+      by_contra hall; push Not at hall; exact hne (funext hall)
+    obtain ⟨p, hp⟩ := hex
+    have h1 := mem_iInter.1 hx1 p
+    have h2 := mem_iInter.1 hx2 p
+    cases hσ1 : σ₁ p <;> cases hσ2 : σ₂ p <;>
+      simp only [hσ1, hσ2, Bool.false_eq_true, ↓reduceIte, ne_eq, not_true_eq_false] at hp h1 h2
+    · exact h1 h2
+    · exact h2 h1
+  have hsum_atoms : ∑ σ : ι × Fin k → Bool, ν (atom σ) = 1 := by
+    have huniv : (⋃ σ ∈ (Finset.univ : Finset (ι × Fin k → Bool)), atom σ) = Set.univ := by
+      ext x
+      simp only [Finset.mem_univ, iUnion_true, mem_iUnion, mem_univ, iff_true]
+      refine ⟨fun p ↦ decide (x ∈ B p.1 p.2), mem_iInter.2 fun p ↦ ?_⟩
+      by_cases hx : x ∈ B p.1 p.2 <;> simp [hx]
+    rw [← isContentBelow_sum_biUnion hν Finset.univ (fun σ _ ↦ hatom_cl σ)
+      (by simpa using hatom_disj), huniv, hν.univ]
+  have hB_eq_sum : ∀ (s : ι) (i : Fin k),
+      ν (B s i) = ∑ σ : ι × Fin k → Bool, if σ (s, i) = true then ν (atom σ) else 0 := by
+    intro s i
+    have hBeq : B s i = ⋃ σ ∈ Finset.univ.filter (fun σ : ι × Fin k → Bool ↦ σ (s, i) = true),
+        atom σ := by
+      ext x
+      simp only [mem_iUnion, Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · intro hx
+        refine ⟨fun q ↦ decide (x ∈ B q.1 q.2), by simp [hx], mem_iInter.2 fun q ↦ ?_⟩
+        by_cases hq : x ∈ B q.1 q.2 <;> simp [hq]
+      · rintro ⟨σ, hσp, hxσ⟩
+        simpa [hσp] using mem_iInter.1 hxσ (s, i)
+    rw [hBeq, isContentBelow_sum_biUnion hν _ (fun σ _ ↦ hatom_cl σ)
+      (hatom_disj.subset (subset_univ _)), Finset.sum_filter]
+  let wt : (Fin k → (ι × Fin k → Bool)) → ℝ := fun τ ↦ ∏ i : Fin k, ν (atom (τ i))
+  have hwt_nonneg : ∀ τ, 0 ≤ wt τ := fun τ ↦
+    Finset.prod_nonneg fun i _ ↦ hν.nonneg _ (hatom_cl (τ i))
+  have hprod_eq : ∀ s : ι,
+      (∏ i : Fin k, ν (B s i)) =
+        ∑ τ : Fin k → (ι × Fin k → Bool), if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 := by
+    intro s
+    calc ∏ i : Fin k, ν (B s i)
+        = ∏ i : Fin k, ∑ σ : ι × Fin k → Bool, if σ (s, i) = true then ν (atom σ) else 0 :=
+            Finset.prod_congr rfl fun i _ ↦ hB_eq_sum s i
+      _ = ∑ τ : Fin k → (ι × Fin k → Bool),
+            ∏ i : Fin k, if τ i (s, i) = true then ν (atom (τ i)) else 0 :=
+            Fintype.prod_sum (fun (i : Fin k) (σ : ι × Fin k → Bool) ↦
+              if σ (s, i) = true then ν (atom σ) else 0)
+      _ = ∑ τ : Fin k → (ι × Fin k → Bool),
+            if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 :=
+            Finset.sum_congr rfl fun τ _ ↦ by
+              by_cases hall : ∀ i : Fin k, τ i (s, i) = true
+              · simp [hall, wt]
+              · simp only [hall, ↓reduceIte]
+                push Not at hall
+                obtain ⟨i₀, hi₀⟩ := hall
+                exact Finset.prod_eq_zero (Finset.mem_univ i₀) (by simp [hi₀])
+  have hdisj_wt : ∀ s₁ s₂ : ι, s₁ ≠ s₂ → ∀ τ : Fin k → (ι × Fin k → Bool),
+      (∀ i, τ i (s₁, i) = true) → (∀ i, τ i (s₂, i) = true) → wt τ = 0 := by
+    intro s₁ s₂ hne τ h1 h2
+    by_contra hnz
+    have hpos_τ : 0 < wt τ := lt_of_le_of_ne (hwt_nonneg τ) (Ne.symm hnz)
+    have hpos_i : ∀ i : Fin k, 0 < ν (atom (τ i)) := fun i ↦ by
+      by_contra hle; push Not at hle
+      have h0 : ν (atom (τ i)) = 0 := le_antisymm hle (hν.nonneg _ (hatom_cl (τ i)))
+      have : wt τ = 0 := Finset.prod_eq_zero (Finset.mem_univ i) h0
+      linarith
+    have hpt : ∀ i : Fin k, ∃ x ∈ atom (τ i), x ∈ Y := fun i ↦
+      (hν.support _ (hatom_cl (τ i))).1 (hpos_i i)
+    choose x hxA hxY using hpt
+    refine hdisj s₁ s₂ hne x hxY (fun i ↦ ?_) (fun i ↦ ?_)
+    · simpa [h1 i] using mem_iInter.1 (hxA i) (s₁, i)
+    · simpa [h2 i] using mem_iInter.1 (hxA i) (s₂, i)
+  have hsum_all : ∑ τ : Fin k → (ι × Fin k → Bool), wt τ = 1 := by
+    have h1 : (∏ _ : Fin k, ∑ σ : ι × Fin k → Bool, ν (atom σ)) =
+        ∑ τ : Fin k → (ι × Fin k → Bool), wt τ := by
+      simpa [wt] using (Fintype.prod_sum (fun (_ : Fin k) (σ : ι × Fin k → Bool) ↦ ν (atom σ)))
+    rw [← h1]
+    simp [hsum_atoms]
+  calc ∑ s : ι, ∏ i : Fin k, ν (B s i)
+      = ∑ s : ι, ∑ τ : Fin k → (ι × Fin k → Bool),
+          if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 :=
+          Finset.sum_congr rfl fun s _ ↦ hprod_eq s
+    _ = ∑ τ : Fin k → (ι × Fin k → Bool), ∑ s : ι,
+          if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 := Finset.sum_comm
+    _ ≤ ∑ τ : Fin k → (ι × Fin k → Bool), wt τ := Finset.sum_le_sum fun τ _ ↦ by
+        by_cases h0 : wt τ = 0
+        · rw [h0]; simp
+        · by_cases hex : ∃ s : ι, ∀ i : Fin k, τ i (s, i) = true
+          · obtain ⟨s₀, hτ₀⟩ := hex
+            rw [Finset.sum_eq_single s₀]
+            · simp [hτ₀]
+            · intro s _ hne
+              split_ifs with hτ
+              · exact hdisj_wt s s₀ hne τ hτ hτ₀
+              · rfl
+            · intro h; exact False.elim (h (Finset.mem_univ s₀))
+          · have hzero : ∀ s : ι, (if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0) = 0 :=
+              fun s ↦ by simp [show ¬∀ i, τ i (s, i) = true from fun h ↦ hex ⟨s, h⟩]
+            rw [Finset.sum_eq_zero fun s _ ↦ hzero s]
+            exact hwt_nonneg τ
+    _ = 1 := hsum_all
+
+/-- Every finite power `Fin k → XSet D` satisfies the countable chain condition via the product
+of the stage clopen contents `stageNu D β` on finite atom partitions. -/
+private theorem ccc_fin_pi_XSet (D : KunenData) (k : ℕ) :
+    ∀ S : Set (Set (Fin k → XSet D)),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  classical
+  intro S hSo hSdisj
+  have hpick : ∀ s : S, ∃ (α : Fin k → OmegaOne) (B : Fin k → Set Ambient),
+      (∀ i, IsClopenBelow (α i) (B i)) ∧
+      (∀ i, (B i ∩ XSet D).Nonempty) ∧
+      {z : Fin k → XSet D | ∀ i, (z i).val ∈ B i} ⊆ s.val := by
+    intro s
+    obtain ⟨z₀, hz₀⟩ := (hSo s.val s.property).2
+    have hnhd : s.val ∈ 𝓝 z₀ := (hSo s.val s.property).1.mem_nhds hz₀
+    rw [nhds_pi, Filter.mem_pi'] at hnhd
+    rcases hnhd with ⟨_, t, ht, htsub⟩
+    have hcoord : ∀ i : Fin k, ∃ (α : OmegaOne) (B : Set Ambient),
+        IsClopenBelow α B ∧ (z₀ i).val ∈ B ∧ Subtype.val ⁻¹' B ⊆ t i := by
+      intro i
+      obtain ⟨U, hUt, hUo, hzU⟩ := mem_nhds_iff.1 (ht i)
+      obtain ⟨α, B, hBcl, hzB, hBU⟩ := exists_clopenBelow_mem_open D hUo hzU
+      exact ⟨α, B, hBcl, hzB, hBU.trans hUt⟩
+    choose α B hBcl hzB hBt using hcoord
+    refine ⟨α, B, hBcl, fun i ↦ ⟨(z₀ i).val, hzB i, (z₀ i).property⟩, fun z hz ↦ ?_⟩
+    exact htsub fun i _ ↦ hBt i (hz i)
+  choose αOf BOf hBcl hBne hBsub using hpick
+  have hpos_i : ∀ (s : S) (i : Fin k), 0 < stageNu D (αOf s i) (BOf s i) := fun s i ↦ by
+    obtain ⟨x, hxB, hxX⟩ := hBne s i
+    exact ((stageInv_all D (αOf s i)).nu_content.support (BOf s i) (hBcl s i)).2
+      ⟨x, hxB, mem_iInter.1 hxX (αOf s i)⟩
+  have hpos : ∀ s : S, 0 < ∏ i : Fin k, stageNu D (αOf s i) (BOf s i) := fun s ↦
+    Finset.prod_pos fun i _ ↦ hpos_i s i
+  let Level : ℕ → Set S := fun n ↦
+    {s : S | (1 / ((n : ℝ) + 1)) ≤ ∏ i : Fin k, stageNu D (αOf s i) (BOf s i)}
+  have hLevel_fin : ∀ n : ℕ, (Level n).Finite := by
+    intro n
+    by_contra hinf
+    obtain ⟨F, hFsub, hFcard⟩ :=
+      Set.Infinite.exists_subset_card_eq (Set.not_finite.1 hinf) (n + 2)
+    let β : OmegaOne := F.sup fun s ↦ Finset.univ.sup (αOf s)
+    have hle_β : ∀ s ∈ F, ∀ i : Fin k, αOf s i ≤ β := fun s hs i ↦
+      (Finset.le_sup (f := αOf s) (Finset.mem_univ i)).trans
+        (Finset.le_sup (f := fun s ↦ Finset.univ.sup (αOf s)) hs)
+    have hBβ : ∀ s ∈ F, ∀ i : Fin k, IsClopenBelow β (BOf s i) := fun s hs i ↦
+      isClopenBelow_mono (hle_β s hs i) (hBcl s i)
+    have htot_le : ∑ s ∈ F, ∏ i : Fin k, stageNu D β (BOf s i) ≤ 1 := by
+      have h1 := sum_prod_content_le_one (stageInv_all D β).nu_content (ι := ↥F) k
+        (fun s i ↦ BOf s.val i) (fun s i ↦ hBβ s.val s.property i) fun s₁ s₂ hne x hxY hx1 hx2 ↦ by
+          let z : Fin k → XSet D := fun i ↦ ⟨truncate β (x i), truncate_mem_XSet D (hxY i)⟩
+          have hz1 : z ∈ s₁.val.val := hBsub s₁.val fun i ↦
+            ((hBβ s₁.val s₁.property i).2 (agree_truncate β (x i))).2 (hx1 i)
+          have hz2 : z ∈ s₂.val.val := hBsub s₂.val fun i ↦
+            ((hBβ s₂.val s₂.property i).2 (agree_truncate β (x i))).2 (hx2 i)
+          exact disjoint_left.1 (hSdisj s₁.val.property s₂.val.property
+            (fun h ↦ hne (Subtype.ext (Subtype.ext h)))) hz1 hz2
+      rw [← Finset.sum_coe_sort F (fun s ↦ ∏ i : Fin k, stageNu D β (BOf s i))]
+      exact h1
+    have htot_ge : ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1)) ≤
+        ∑ s ∈ F, ∏ i : Fin k, stageNu D β (BOf s i) := by
+      calc ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1))
+          = (F.card : ℝ) * (1 / ((n : ℝ) + 1)) := by rw [hFcard]
+        _ = ∑ _ ∈ F, (1 / ((n : ℝ) + 1)) := by simp
+        _ ≤ ∑ s ∈ F, ∏ i : Fin k, stageNu D (αOf s i) (BOf s i) :=
+            Finset.sum_le_sum fun s hs ↦ hFsub hs
+        _ = ∑ s ∈ F, ∏ i : Fin k, stageNu D β (BOf s i) :=
+            Finset.sum_congr rfl fun s hs ↦ Finset.prod_congr rfl fun i _ ↦
+              ((stageInv_all D β).nu_extends (αOf s i) (hle_β s hs i) (BOf s i) (hBcl s i)).symm
     have hgt : (1 : ℝ) < ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1)) := by
       have hposn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
       rw [mul_one_div, lt_div_iff₀ hposn]
@@ -2187,6 +2441,46 @@ theorem countableChainCondition {h : ContinuumHypothesis} :
     ∀ S : Set (Set (Space h)),
       (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   ccc_XSet (chosenData h)
+
+/-- Every finite power `Fin k → Space h` satisfies the countable chain condition. -/
+theorem countableChainCondition_fin_pi {h : ContinuumHypothesis} (k : ℕ) :
+    ∀ S : Set (Set (Fin k → Space h)),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  ccc_fin_pi_XSet (chosenData h) k
+
+/-- The square `Space h × Space h` satisfies the countable chain condition. -/
+theorem countableChainCondition_prod {h : ContinuumHypothesis} :
+    ∀ S : Set (Set (Space h × Space h)),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  let e : (Fin 2 → Space h) ≃ₜ (Space h × Space h) :=
+    { toFun := fun f ↦ (f 0, f 1)
+      invFun := fun p i ↦ if i = 0 then p.1 else p.2
+      left_inv := fun f ↦ funext fun i ↦ by fin_cases i <;> rfl
+      right_inv := fun p ↦ rfl
+      continuous_toFun := (continuous_apply 0).prodMk (continuous_apply 1)
+      continuous_invFun := continuous_pi fun i ↦ by
+        fin_cases i
+        · exact continuous_fst
+        · exact continuous_snd }
+  exact ccc_of_continuous_surjective e.continuous e.surjective (countableChainCondition_fin_pi 2)
+
+/-- The cube `(Space h × Space h) × Space h` satisfies the countable chain condition. -/
+theorem countableChainCondition_cube {h : ContinuumHypothesis} :
+    ∀ S : Set (Set ((Space h × Space h) × Space h)),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  let e : (Fin 3 → Space h) ≃ₜ ((Space h × Space h) × Space h) :=
+    { toFun := fun f ↦ ((f 0, f 1), f 2)
+      invFun := fun p i ↦ match i with | ⟨0, _⟩ => p.1.1 | ⟨1, _⟩ => p.1.2 | ⟨2, _⟩ => p.2
+      left_inv := fun f ↦ funext fun i ↦ by fin_cases i <;> rfl
+      right_inv := fun p ↦ rfl
+      continuous_toFun := ((continuous_apply 0).prodMk (continuous_apply 1)).prodMk
+        (continuous_apply 2)
+      continuous_invFun := continuous_pi fun i ↦ by
+        fin_cases i
+        · exact continuous_fst.comp continuous_fst
+        · exact continuous_snd.comp continuous_fst
+        · exact continuous_snd }
+  exact ccc_of_continuous_surjective e.continuous e.surjective (countableChainCondition_fin_pi 3)
 
 /-- `Space h` is not separable. -/
 theorem not_separableSpace {h : ContinuumHypothesis} : ¬ SeparableSpace (Space h) :=

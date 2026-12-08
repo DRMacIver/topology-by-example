@@ -48,6 +48,7 @@ public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.Instances.Discrete

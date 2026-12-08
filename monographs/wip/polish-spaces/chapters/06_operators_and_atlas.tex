@@ -1,0 +1,276 @@
+\chapter{Operator Transfer Calculus and Atlas of Landmark Polish Spaces}
+\label{chap:atlas}
+
+Populating \PolishZfcCount\ distinct verified $\ZFC$ profiles out of the \PolishCandCount\
+candidates relies on two complementary engines: an expanded library of $251$ Lean-verified
+operator transfer theorems touching our thirty-one Polish properties (including $124$
+Polish-study-specific transfer laws across six Polish-preserving constructors), and an atlas of
+fifty-three base Polish spaces appearing in the certified witnesses (\Cref{app:spaces}),
+incorporating five deep flagship constructions formalised in Version~\MonographVersion.
+
+\section{Operator Transfer Calculus}
+
+The modules
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesOperators},
+\texttt{PolishSpacesOperators2}, \texttt{PolishSpacesAtlasV3}, and
+\texttt{PolishSpacesZeroDimClose} establish transfer laws across six Polish-preserving operators:
+
+\begin{enumerate}
+  \item \textbf{Disjoint sums ($X \oplus Y$).} The properties $\mathrm{Pct}$, $\mathrm{CDS}$,
+    $\mathrm{NLC}$, $\hookrightarrow\R$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and
+    $\mathrm{WID}$ all transfer as exact conjunctions ($P(X \oplus Y) \iff P(X) \land P(Y)$);
+    $\mathrm{Iso}$ transfers as an exact disjunction; $\mathrm{CDH}$ is preserved by all disjoint
+    sums; and $\mathrm{Rig}$ reflects to both summands. Crucially, whenever the two summands are
+    separated by an autohomeomorphism-invariant topological dichotomy---discrete versus crowded,
+    locally compact versus nowhere locally compact, or nontrivial connected versus totally
+    disconnected---every autohomeomorphism of $X \oplus Y$ preserves both summands, giving exact
+    $\mathrm{CDH}$ and $\mathrm{Rig}$ equivalences as well as $\neg\mathrm{Hom}$. Any mismatch in
+    local connectedness, local compactness, or total disconnectedness between nonempty summands
+    likewise refutes homogeneity.
+  \item \textbf{Finite products ($X \times Y$).} Contractibility and $\mathrm{Iso}$ transfer as
+    exact conjunctions; $\mathrm{NLC}$ transfers as an exact disjunction; $\mathrm{Hom}$,
+    $\mathrm{BiH}$, $\mathrm{Grp}$, $\mathrm{Pct}$, and $\mathrm{CD}$ are preserved; and
+    $\mathrm{FPP}$, $\mathrm{Rig}$, $\mathrm{Pct}$, $\hookrightarrow\R$, $\dim{\le}1$,
+    $\mathrm{FD}$, $\mathrm{CD}$, and $\mathrm{WID}$ all reflect to nonempty factors. Two sharp
+    product obstructions proved in \texttt{PolishSpacesOperators2} greatly expand witness coverage:
+    \begin{itemize}
+      \item \emph{Dispersion obstruction:} if one nonempty factor is crowded, Baire, and $T_1$
+        (hence uncountable) while the other is not totally disconnected, then $X \times Y$ contains
+        uncountably many disjoint nondegenerate connected fibres and fails $\mathrm{CDS}$.
+        Conversely, multiplying a countable totally disconnected space by a $\mathrm{CDS}$ space
+        preserves $\mathrm{CDS}$.
+      \item \emph{Fibre-orbit $\mathrm{CDH}$ obstruction:} if $X$ is nonempty, separable, and
+        totally disconnected while $Y$ is second countable, connected, and non-homogeneous, then
+        every autohomeomorphism of $X \times Y$ maps connected fibres $\{x\} \times Y$ onto fibres.
+        If $X \times Y$ were $\mathrm{CDH}$, every $\mathrm{Homeo}(Y)$-orbit would have nonempty
+        interior and hence be clopen in connected $Y$, forcing $Y$ to be homogeneous. Therefore
+        $X \times Y$ fails both $\mathrm{Hom}$ and $\mathrm{CDH}$.
+    \end{itemize}
+    In addition, multiplying by a discrete factor preserves $\mathrm{CDH}$, $\dim{\le}1$, and
+    $\mathrm{FD}$, and multiplying a compact space by a compact zero-dimensional space preserves
+    $\dim{\le}1$ and $\mathrm{FD}$.
+  \item \textbf{Countable powers ($X^\omega$).} Contractibility, $\mathrm{Hom}$, $\mathrm{BiH}$,
+    $\mathrm{Grp}$, and $\mathrm{Pct}$ are preserved; non-compactness forces $\mathrm{NLC}$;
+    nontriviality forces $\neg\mathrm{Iso}$ and $\neg\mathrm{Rig}$; $\mathrm{FPP}$ reflects to
+    $X$; whenever $X$ is not totally disconnected, $X^\omega$ fails both $\mathrm{CDS}$ and
+    $(\hookrightarrow\R)$; and whenever Hausdorff $X$ is not totally path-disconnected, $X^\omega$
+    contains a closed copy of $[0,1]^\N$ and therefore fails $\mathrm{WID}$.
+  \item \textbf{One-point compactifications ($\alpha X$).} Every one-point compactification is
+    non-$\mathrm{NLC}$, preserves $\mathrm{CDS}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and
+    $\mathrm{WID}$ (for normal locally compact bases), and embeds in $\R$ whenever $X$ is
+    countable and discrete.
+  \item \textbf{Closed-point wedges ($X \vee Y$).} Newly formalised in
+    \texttt{PolishSpacesAtlasV3} and \texttt{PolishSpacesZeroDimClose}, the wedge operator
+    preserves $\mathrm{C}$, $\mathrm{PC}$, $\mathrm{LC}$, $\mathrm{Ctr}$, $\mathrm{FPP}$,
+    $\mathrm{CDS}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, $\mathrm{WID}$, $\mathrm{Cmp}$,
+    $\mathrm{LCmp}$, and $\sigma\mathrm{C}$ (under standard closed-point and Hausdorff
+    hypotheses), reflects $\mathrm{Ctr}$, $\mathrm{FPP}$, $\mathrm{CDS}$, $\hookrightarrow\R$,
+    $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and $\mathrm{WID}$, preserves crowdedness, and
+    refutes $\mathrm{NLC}$, $\mathrm{Hom}$, and $\mathrm{CDH}$ whenever a crowded locally compact
+    Hausdorff summand is wedged with a nowhere locally compact summand.
+  \item \textbf{Uniform-height cones ($\mathrm{Cone}(X)$).} Every uniform-height cone is
+    contractible and reflects rigidity to its base space $X$.
+\end{enumerate}
+
+A practical engineering lesson also emerged during certification: bundling fifteen independent
+product-reflection clauses into a single multi-clause transfer file caused exponential branching in
+the generated propositional \texttt{tauto} lemmas of \texttt{WitnessCore}. Splitting those laws
+into small one- and two-clause transfer records brought elaboration time down from over seven
+minutes to under five seconds.
+
+\section{Atlas of Landmark Polish Constructions}
+
+Fifty-three base Polish spaces appear in our \PolishZfcCount\ certified $\ZFC$ witnesses
+(\Cref{app:spaces}), organised below by the structural phenomena they separate.
+
+\subsection{Manifolds, Milnor's Hairy-Ball Theorem, and Real-Line Subspaces}
+
+The module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesCDHAndTail}
+proves a general complete-metric back-and-forth convergence theorem
+(\texttt{cdh\_\allowbreak{}of\_\allowbreak{}local\_\allowbreak{}bump\_\allowbreak{}homeomorphs},
+following Bennett \cite{bennett-1972}): any completely metrizable space admitting arbitrarily small
+point-moving autohomeomorphisms supported in every open neighbourhood is countable dense
+homogeneous. Instantiating this criterion with Banach-perturbation radial bumps and stereographic
+charts proves $\mathrm{CDH}$ for $\R^2$, $S^1 \times S^1$, $S^2$, $\R P^2$, and $\R^{\N}$.
+In Version~\MonographVersion,
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesSphereRP2}
+formalises Milnor's analytic proof of the hairy-ball theorem \cite{milnor-1978} and its
+covering-space consequences for the $2$-sphere $S^2$ and the real projective plane $\R P^2$:
+
+\begin{theorem}[Milnor's Hairy-Ball Theorem and $\R P^2$ Fixed Points in Lean~4 \cite{milnor-1978}]
+\label{thm:hairy-ball-rp2}
+\begin{enumerate}
+  \item Every continuous tangent vector field $v : S^2 \to \R^3$ (with $\langle v(x), x \rangle = 0$)
+    vanishes at some point $x \in S^2$. Consequently, no continuous map $f : S^2 \to S^2$ is
+    pointwise orthogonal or smoothly homotopic to the identity without fixed points, and neither
+    $S^2$ nor $\R P^2$ admits a topological group structure.
+  \item Every continuous self-map $g : \R P^2 \to \R P^2$ lifts along the $2$-sheeted universal
+    covering $\pi : S^2 \to \R P^2$ to a continuous map $\tilde{g} : S^2 \to S^2$ satisfying
+    either $\tilde{g}(-x) = \tilde{g}(x)$ or $\tilde{g}(-x) = -\tilde{g}(x)$, and in both cases
+    the hairy-ball theorem forces a coincidence $\tilde{g}(x) = \pm x$. Hence $\R P^2$ has the
+    fixed-point property!
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+For~(1), if a continuous nowhere-vanishing tangent field existed on $S^2$, Weierstrass
+approximation would produce a smooth unit tangent field $v$. For small $t > 0$, the radial shell
+map $f_t(x) = x + t\,v(x/\|x\|)$ expands the volume of the shell $A(a, b) = \{a \le \|x\| \le b\}$
+by a polynomial in $t$ (via the determinant of $Df_t$), whereas geometrically
+$f_t(A(a, b)) = A(\sqrt{a^2 + t^2}, \sqrt{b^2 + t^2})$ has volume
+$\frac{4\pi}{3}\bigl((b^2+t^2)^{3/2} - (a^2+t^2)^{3/2}\bigr)$, which is non-polynomial in $t$,
+contradiction. If $S^2$ or $\R P^2$ admitted a topological group structure, choosing $g \ne 1$ near
+the identity would yield a continuous fixed-point-free map close to the identity on $S^2$ (via
+covering lift for $\R P^2$), whose tangential projection would contradict~(1). For~(2), lifting
+$g \circ \pi$ via path-lifting on the simply connected $2$-sphere yields $\tilde{g} : S^2 \to S^2$;
+if $\tilde{g}(x) \ne \pm x$ everywhere, projecting $\tilde{g}(x)$ onto $T_x S^2$ would give a
+nowhere-vanishing tangent vector field on $S^2$. $\blacksquare$
+
+Thus $S^2$ and $\R P^2$ become our first compact finite-dimensional $\mathrm{BiH} \land
+\neg\mathrm{Grp} \land \mathrm{CDH}$ witnesses---and $\R P^2$ simultaneously resolves the
+unconstrained $\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land \mathrm{BiH} \land
+\mathrm{CDH} \land \mathrm{FPP}$ profile in dimension~$2$! Combined with
+\texttt{PolishSpacesClassic1}, \texttt{PolishSpacesSmallStrata}, and
+\texttt{PolishSpacesBrouwerDim}, we obtain complete 31-property profiles for all zero-dimensional
+models ($20/20$ profiles closed!), real-line spaces (including two closed rays, three and four real
+lines, closed half-plane, hyperbolic region, and $\R \oplus \{p\}$), and manifolds ($S^1$, $\R^2$,
+$S^1 \times S^1$, $S^2$, $\R P^2$).
+
+\subsection{Keller's Theorem on the Hilbert Cube and Bing's Homogeneity of the Pseudo-Arc}
+
+Two landmark homogeneity theorems from twentieth-century geometric topology are now completely
+formalised in Lean~4:
+
+\begin{theorem}[Keller's Homogeneity Theorem \cite{keller-1931} and Bing's Pseudo-Arc Homogeneity \cite{bing-1948}]
+\label{thm:keller-bing}
+\begin{enumerate}
+  \item (\texttt{PolishSpacesKeller}) The Hilbert cube $Q = [0, 1]^{\N}$ is homogeneous,
+    bihomogeneous, and countable dense homogeneous. Together with Brouwer--Schauder--Tychonoff
+    $\mathrm{FPP}$, Alexandroff essentiality ($\neg\mathrm{WID}$), and $\neg\mathrm{Grp}$
+    (from $\mathrm{FPP}$), this completes all thirty-one coordinates of $Q$.
+  \item (\texttt{PolishSpacesPseudoArc}) The pseudo-arc $P$ is homogeneous, indecomposable,
+    fails $\mathrm{CDS}$, and is not rigid. Combined with Hamilton's fixed-point theorem
+    \cite{hamilton-1951} and $\dim{\le}1$, this completes all thirty-one coordinates of $P$ as a
+    compact, connected, non-locally-connected, $\mathrm{Hom} \land \neg\mathrm{Grp} \land
+    \mathrm{FPP} \land \dim{\le}1$ continuum.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+For~(1), Keller's coordinate-swapping and affine-rescaling homeomorphisms map any boundary point of
+$[0, 1]^{\N}$ into the pseudo-interior $(0, 1)^{\N}$ via a convergent infinite product of
+two-coordinate piecewise-linear shears on $[0, 1]^2$ (pushing each extreme coordinate strictly
+inside $(0, 1)$ while changing higher coordinates by at most $2^{-n}$); once inside $(0, 1)^{\N}$,
+coordinate-wise piecewise-linear homeomorphisms yield both bihomogeneity and the local-bump
+criterion of Bennett \cite{bennett-1972} for $\mathrm{CDH}$. For~(2), using the repository's
+inverse-limit representation of $P$ with crooked bonding maps $f_n : [0, 1] \to [0, 1]$, any two
+points $p, q \in P$ are matched by an intertwining back-and-forth sequence of chain refinements
+using the crookedness property to lift pattern correspondences between successive chains; taking
+the inverse limit yields an autohomeomorphism sending $p$ to $q$. Indecomposability and
+non-degeneracy further imply that $P$ has uncountably many disjoint composants, refuting
+$\mathrm{CDS}$. $\blacksquare$
+
+\subsection{Dense Rigid Attachments and Rigid Polish Dendrites}
+
+To expand the nontrivial rigid sector ($\mathrm{Rig} \land \neg\mathrm{Disc}$) beyond
+one-dimensional dendrites, Version~\MonographVersion\ adds
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}RigidAttachments},
+introducing a general dense-attachment machine $\mathrm{RigidAttachment}(K, d)$ that grafts
+pairwise non-homeomorphic rigid dendrites of vanishing diameters onto a countable dense subset
+$D = \{d_k : k \in \N\}$ of a Polish base space $K$ inside $K \times [0, 1]^{\N}$:
+\begin{itemize}
+  \item \textbf{Rigid compact dendrite ($D_{\mathrm{rig}}$) and open rigid dendrite
+    ($D_{\mathrm{rig}} \setminus \{0\}$)} (\texttt{Spaces.RigidDendrite}): one-dimensional
+    compact ($\mathrm{FPP}$) and locally compact non-compact ($\neg\mathrm{FPP}$) rigid
+    contractible dendrites whose dense branch points have distinct finite ramification orders
+    $k + 3$.
+  \item \textbf{Rigid square ($\mathrm{RigidSquare}$):} attaching pairwise distinct rigid stars at
+    a dense countable subset of $[0, 1]^2$ produces a compact, connected, locally connected,
+    contractible, $\mathrm{FPP}$, finite-dimensional ($\dim = 2$) rigid Polish space.
+  \item \textbf{Rigid Hilbert cube ($\mathrm{RigidHilbertCube}$):} the analogous dense attachment
+    on $[0, 1]^{\N}$ yields a compact, connected, locally connected, contractible, $\mathrm{FPP}$,
+    strongly infinite-dimensional ($\neg\mathrm{WID}$) rigid Polish space.
+  \item \textbf{Rigid countable real power ($\mathrm{RigidRealPower}$):} performing the dense
+    attachment on $\R^{\N}$ yields a nowhere locally compact, connected, locally connected,
+    contractible, strongly infinite-dimensional ($\neg\mathrm{WID}$) rigid Polish space.
+\end{itemize}
+In each case, the $k$-th attached fin contains a unique branch point of local cut-order $k + 3$
+(while points of the base manifold or Hilbert cube have no local cut points of finite order), so
+every autohomeomorphism fixes the dense attachment sequence $\{d_k\}$ pointwise and hence equals
+the identity. Combined with disjoint sums and wedges, these spaces more than double our nontrivial
+rigid coverage ($4 \to 10$ nontrivial rigid profiles, $12$ rigid profiles total).
+
+\subsection{Classic Continua, Solenoids, and Erd\H{o}s Spaces Completed}
+
+The module \texttt{PolishSpacesAtlasV3} (together with \texttt{RigidAttachments} and
+\texttt{PolishSpacesClassic1}--\texttt{3}) completes the full 31-property profiles of almost all
+classical Polish spaces in the repository:
+\begin{itemize}
+  \item \textbf{Dyadic solenoid:} now completely decided as compact, connected, $\neg\mathrm{PC}$,
+    $\neg\mathrm{LC}$, $\mathrm{Grp}$ (hence $\mathrm{BiH}$ and $\mathrm{Hom}$), $\neg\mathrm{CDH}$,
+    $\neg\mathrm{CDS}$, and $\dim{\le}1$.
+  \item \textbf{Bucket-handle continuum:} now proved to satisfy $\mathrm{FPP}$ (via inverse-limit
+    tent-map chainability) alongside $\dim{\le}1$, $\neg\mathrm{CDS}$, $\neg\mathrm{Hom}$, and
+    $\neg\mathrm{Rig}$.
+  \item \textbf{Complete Erd\H{o}s space and dispersion variants:} complete Erd\H{o}s space $E_c$
+    is now proved $\dim{\le}1$, $\mathrm{Grp}$ (under coordinatewise homeomorphic group structure
+    or closed-subgroup equivalence), $\neg\mathrm{ZD}$, $\mathrm{TS}$, and $\mathrm{NLC}$; the
+    complete Erd\H{o}s dispersion space ($\mathrm{BiC} \land \mathrm{Disp} \land \mathrm{NLC}
+    \land \dim{\le}1$) and its doubled variant are also completely evaluated.
+  \item \textbf{Classical curves and dendrites:} Wa\.zewski's universal dendrite (proved to have a
+    countable dispersion set via its retained rational branch ports, $\mathrm{FPP}$, $\dim{\le}1$),
+    Warsaw circle ($\mathrm{FPP}$, $\dim{\le}1$, $\neg\mathrm{LC}$, $\neg\mathrm{Ctr}$), extended
+    topologist's sine curve ($\neg\mathrm{Ctr}$, $\neg\mathrm{FPP}$, $\dim{\le}1$), infinite broom
+    ($\neg\mathrm{Ctr}$, $\neg\mathrm{FPP}$, $\dim{\le}1$), comb space, closed infinite broom,
+    Hawaiian earring, open/closed topologist's sine curves, irrational-coordinate plane
+    $\R^2 \setminus \Q^2$, and rational tangent disc topology.
+\end{itemize}
+
+\subsection{Infinite-Dimensional Strata: Rubin--Schori--Walsh and Pol's Compactum}
+
+Version~\MonographVersion\ populates the two remaining deep dimension-theoretic cells---totally
+separated strongly infinite-dimensional Polish spaces ($\mathrm{TS} \land \neg\mathrm{WID}$) and
+weakly infinite-dimensional non-countable-dimensional compacta ($\mathrm{WID} \land
+\neg\mathrm{CD}$)---in the new module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}RSWPol}:
+
+\begin{theorem}[Rubin--Schori--Walsh \cite{rubin-schori-walsh-1979} and Pol's Compactum \cite{pol-1981} in Lean~4]
+\label{thm:rsw-pol}
+\begin{enumerate}
+  \item \textbf{Rubin--Schori--Walsh space ($\mathrm{RSWSpace}$):} There exists a totally
+    separated (hence totally disconnected, punctiform, and $\mathrm{CDS}$), nowhere locally
+    compact, non-$\sigma$-compact, strongly infinite-dimensional ($\neg\mathrm{WID}$) Polish
+    space.
+  \item \textbf{Roman Pol's compactum ($\mathrm{PolCompactum}$):} There exists a compact
+    metrizable space that is weakly infinite-dimensional ($\mathrm{WID}$) yet not
+    countable-dimensional ($\neg\mathrm{CD}$).
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+For~(1), inside $Q \times \{0, 1\}^{\N}$ (with $Q = [0, 1]^{\N}$), a Cantor-scheme intersection of
+hereditarily continuum-blocking clopen-projected $G_\delta$ sets eliminates every nondegenerate
+continuum (indeed separates every pair of points by clopen sets via the projection onto
+$\{0, 1\}^{\N}$ combined with a totally separated family of continuum-avoiding sections) while
+forcing every sequence of partitions separating opposite faces of $Q$ to have nonempty
+intersection in the surviving $G_\delta$ set. Thus $\mathrm{RSWSpace}$ is Polish, totally
+separated, $\mathrm{NLC}$, and fails $\mathrm{WID}$.
+
+For~(2), following Pol's 1981 construction \cite{pol-1981} and Lelek's zero-dimensional
+compactification \cite{lelek-1965}, start from the totally separated strongly infinite-dimensional
+Polish space $M = \mathrm{RSWSpace}$ (which admits a continuous bijection onto a subset of $Q$,
+hence a compactification $X = M \cup R$ whose remainder $R = X \setminus M$ is countable-dimensional
+and indeed a countable union of compact zero-dimensional sets). Because $M$ is a closed-subspace
+witness to $\neg\mathrm{CD}$ (every countable-dimensional metrizable space is $\mathrm{WID}$ on
+subsets in the sense that $M$ cannot be written as a countable union of zero-dimensional subspaces
+without contradicting essentiality of the face-pairs), $X$ fails $\mathrm{CD}$. Yet given any
+sequence of closed partitions $(L_n)$ separating pairs $(A_n, B_n)$ in compact $X$, the first
+partition splits off the zero-dimensional compact pieces of $R$ inductively while the remaining
+partitions separate the totally separated $G_\delta$ set $M$, producing $\bigcap_n L_n = \emptyset$
+and verifying $\mathrm{WID}$. $\blacksquare$
+
+Together with disjoint and compactified finite cubes ($\mathrm{CD} \land \neg\mathrm{FD}$, $13$
+witnesses), $\R^{\N}$, $[0, 1]^{\N}$, and $Q_{\mathrm{tail}}$ ($\neg\mathrm{WID}$, $53$ witnesses),
+every single one of the six dimension strata in \Cref{tab:polish-dim-strata} is now populated by
+Lean-verified $\ZFC$ witnesses.

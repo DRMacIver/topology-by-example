@@ -24,7 +24,8 @@ from topology_by_example.slices import (Witness, base_rows, check_slice, decide,
 SPARSE_STUDY = "connectedness-separation-covering"
 COMPACT_HAUSDORFF_STUDY = "compact-hausdorff"
 WIP_STUDY = "other-properties"
-PUBLISHED_MONOS = [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY]
+POLISH_SPACES_STUDY = "polish-spaces"
+PUBLISHED_MONOS = [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, POLISH_SPACES_STUDY]
 
 
 @pytest.fixture(scope="module")
@@ -187,7 +188,7 @@ def test_front_page_lists(built, content):
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
         "01-separation-connectedness-covering", "compact-hausdorff", "other-properties",
-        "set-theory-by-example",
+        "polish-spaces", "set-theory-by-example",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-set-theory-by-example"' in monos_html
@@ -205,9 +206,13 @@ def test_front_page_lists(built, content):
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
         elif sid == COMPACT_HAUSDORFF_STUDY:
-            assert "176 combinations have examples in ZFC" in block
-            assert "164 further combinations have conditional examples" in block
-            assert "270 candidates remain unresolved" in block
+            assert "179 combinations have examples in ZFC" in block
+            assert "257 further combinations have conditional examples" in block
+            assert "162 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+        elif sid == POLISH_SPACES_STUDY:
+            assert "191 combinations have examples in ZFC" in block
+            assert "3229 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
@@ -597,8 +602,20 @@ def test_pibase_names_are_typeset(built):
     assert "π-Base, <a href=" in sec and '<span class="math">' in sec and "$" not in sec
 
 
-#: pages where Lean and the sources may be discussed: About, Errata, the Lean library
+#: pages where Lean and the sources may be discussed: About, Errata, the Lean library,
+#: and the open-problems challenge desk (which explicitly displays Lean statements and CLI commands)
 _EXEMPT = ("about.html", "errata.html")
+
+
+def _is_open_problems_desk_page(rel: Path) -> bool:
+    """True for the formalized open-problems desk pages (index, leaderboard, FAQ, domains,
+    and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
+    if rel.parts[0] != "problems":
+        return False
+    if len(rel.parts) >= 3 and rel.parts[1] == "domain":
+        return True
+    name = rel.name
+    return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
 
 #: lint rules that legitimately match the site's own interface: the word Lean ("See it in Lean")
 #: and the word "slice" (the site's sections); code spans are checked as <code> elements instead
@@ -684,7 +701,8 @@ def _reader_pages(built):
 
     out = []
     for rel, html in built.site.pages.items():
-        if rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT:
+        if (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
+                or _is_open_problems_desk_page(Path(rel))):
             continue
         trimmed = _USES_LIST_UL.sub(dedup_uses, html) if 'class="uses-list"' in html else html
         out.append((Path(rel), html, _reader_text(trimmed)))
@@ -922,7 +940,7 @@ def test_merged_study_beyond_zfc(built, content):
     assert (" false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">"
             '<span class="math">\\(\\mathfrak{t} &gt; \\aleph_1\\)</span></a>') in fr
     for rel, page_html in built.site.pages.items():
-        if not rel.startswith("lean/"):
+        if not rel.startswith("lean/") and not _is_open_problems_desk_page(Path(rel)):
             assert "¬𝔱" not in page_html and "¬<span" not in page_html, rel
     # the axiom page lists the WIP monograph that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
@@ -983,15 +1001,16 @@ def test_grid_columns_are_grouped_by_study(built):
     WIP Compact Hausdorff and WIP Other Properties, then the named groups of content/property-groups.yaml."""
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
-        SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, "further-separation",
-        "further-countability", "further-compactness", "category-and-completeness",
-        "extreme-connectedness", "cardinality"]
+        SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, POLISH_SPACES_STUDY,
+        "further-separation", "further-countability", "further-compactness",
+        "category-and-completeness", "extreme-connectedness", "cardinality"]
     assert len(groups[0][1]) == 30
     assert len(groups[1][1]) == 6
     assert len(groups[2][1]) == 5
+    assert len(groups[3][1]) == 1
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "30", "6", "5", "3", "1", "6", "1", "3", "3"]
+        "30", "6", "5", "1", "3", "1", "6", "1", "2", "3"]
 
 
 @pytest.mark.integration
