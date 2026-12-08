@@ -35,6 +35,7 @@ public import Mathlib.Topology.UniformSpace.Cauchy
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -47,6 +48,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
+public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -60,6 +62,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -1215,6 +1218,9 @@ example : Prop :=
 -- continuum-power-aleph-one
 example : Prop :=
     2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum
+-- diamond-for-stationary-systems
+example : Prop :=
+    TopologyByExample.OrdinalCombinatorics.DiamondForStationarySystems
 -- diamond
 example : Prop :=
     TopologyByExample.OrdinalCombinatorics.Diamond
@@ -1230,12 +1236,18 @@ example : Prop :=
 -- oca
 example : Prop :=
     TopologyByExample.SetTheory.OCA
+-- pfa
+example : Prop :=
+    TopologyByExample.SetTheory.PFA
 -- power-continuum-at-least-aleph-omega
 example : Prop :=
     Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum
 -- pseudo-intersection-number-continuum
 example : Prop :=
     TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber = Cardinal.continuum
+-- sigma-centred-nsv-tower
+example : Prop :=
+    TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower
 -- splitting-number-aleph-one
 example : Prop :=
     TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1

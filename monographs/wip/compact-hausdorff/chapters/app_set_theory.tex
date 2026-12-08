@@ -24,25 +24,29 @@ metatheory now live inside Lean~4 in the \emph{Topology by Example} library:
   \Rightarrow (\forall \kappa < \cont,\; 2^\kappa = \cont)$,
   $\mathsf{MA}(\aleph_1) \Rightarrow \neg\ST$, Ketonen's $\mathfrak{d} = \cont
   \Rightarrow \exists\text{P-point}$, $\CH \Rightarrow \exists\text{Luzin}$,
-  and $\mathsf{OCA} \land \mathsf{MA}(\aleph_1) \Rightarrow \neg\mathsf{NSV}$---is
-  proved purely in $\ZFC$ and formally verified in Lean~4.
+  $\mathsf{PFA} \Rightarrow \mathsf{MA}(\aleph_1)$, and $\mathsf{OCA} \land
+  \mathsf{MA}(\aleph_1) \Rightarrow \neg\mathsf{NSV}$---is proved purely in
+  $\ZFC$ and formally verified in Lean~4.
   \item \textbf{Machine-checked CTM forcing and inner-model metatheory
   (\texttt{TopologyByExample/Forcing/}):} our countable transitive model
-  ($M[G]$) forcing library---documented in the companion WIP monograph
-  \emph{Set Theory by Example} (Version~0.3.0)---directly verifies
-  \textbf{twelve flagship models of $\ZFC$} (G\"odel's $L$, Cohen models
-  $L[\mathrm{Add}(\omega, \omega_2)]$ and $L[\mathrm{Add}(\omega,
+  ($M[G]$) forcing library---building on \emph{Set Theory by Example}
+  (Version~0.3.0)---directly verifies fifteen flagship models of $\ZFC$:
+  G\"odel's $L$ (including $L \models \diamondsuit_{\mathrm{stat}}$), Cohen
+  models $L[\mathrm{Add}(\omega, \omega_2)]$ and $L[\mathrm{Add}(\omega,
   \aleph_\omega)]$, the Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$ model,
-  countably closed Models~5a and~5b, the three-step NSV model~6 of
-  $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$, the $\sigma$-centred Souslin-preserving
+  countably closed Models~5a and~5b, the three-step NSV Model~6 of
+  $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ and its Souslin-compatible
+  $\sigma$-centred companion Model~6b of $\ST + \mathsf{MA}(\sigma\text{-centred})
+  + \neg\CH + \mathsf{NSV}_\sigma$, the $\sigma$-centred Souslin-preserving
   Models~7a and~7b, the ccc $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) +
   \neg\mathsf{NSV}$ Model~8, the random-real Model~9 $L[\mathrm{Random}(\omega_2)]$,
-  and the large-continuum $\mathsf{MA}(\aleph_1) + \aleph_\omega \le \cont$
-  Model~10), verifying \textbf{$199 / 228$} matrix cells, proving full syntactic
-  $\ZFC$ independence for \textbf{all $19 / 19$} tracked axioms ($38$
-  unprovability theorems, including $\mathsf{NSV}$, $\mathsf{OCA}(\aleph_1)$,
-  and $\mathfrak{d} = \aleph_1$), and directly certifying \textbf{$14 / 14$
-  ($100\%$)} of our multi-axiom consistency regimes (\cref{sec:st-consistency}).
+  the large-continuum $\mathsf{MA}(\aleph_1) + \aleph_\omega \le \cont$
+  Model~10, the pure-$\ZFC$ countable-support Laver Model~11, and Baumgartner's
+  countable-support $\mathsf{PFA}$ Model~12 (relative to a supercompact
+  cardinal, proving internally $\mathsf{PFA} \Rightarrow \mathsf{MA}(\aleph_1)
+  \land \mathsf{OCA}(\aleph_1) \land \neg\mathsf{NSV}$), certifying every
+  multi-axiom consistency regime used in this monograph
+  (\cref{sec:st-consistency}).
 \end{enumerate}
 \end{summarybox}
 
@@ -1174,21 +1178,25 @@ metrizable (hence Baire), and have no isolated points.
 
 The implication graph of \cref{fig:axiom-graph} organizes every conditional
 theorem and witness entering the Version~\MonographVersion\ compact Hausdorff study of
-Part~\ref{part:beyond-zfc} ($257$ conditional-only profiles in \cref{app:conditional}):
+Part~\ref{part:beyond-zfc} ($259$ conditional-only profiles in \cref{app:conditional}):
 \begin{itemize}
-  \item \textbf{Under $\Diam$ ($137$ profiles):} Ostaszewski's compactification
-  $O^*$ and connected Ostaszewski $O_{\mathrm{conn}}^*$, Fedorchuk's $1975$
-  compactum and continuum, full/partial/stalk/cone duplicates, Parovi\v{c}enko
-  and non-countably-tight Efimov compacta, Ivanov's~$1978$ strong-S squares,
-  measure-carrying Fedorchuk compacta, and wedges of $K_{\mathrm{comb}}$ with
-  Suslin compacta, together with products, sums, cones, and wedges, resolve
-  $137$ conditional-only profiles in \cref{app:conditional}.
+  \item \textbf{Under $\Diam$ ($137$ profiles) and $\diamondsuit_{\mathrm{stat}}$ in $L$:}
+  Ostaszewski's compactification $O^*$ and connected Ostaszewski
+  $O_{\mathrm{conn}}^*$, Fedorchuk's $1975$ compactum and continuum,
+  full/partial/stalk/cone duplicates, Parovi\v{c}enko and non-countably-tight
+  Efimov compacta, Ivanov's~$1978$ strong-S squares, measure-carrying Fedorchuk
+  compacta, and wedges of $K_{\mathrm{comb}}$ with Suslin compacta, together
+  with products, sums, cones, and wedges, resolve $137$ conditional-only
+  profiles in \cref{app:conditional}; in addition, Fleissner's diamond for
+  stationary systems $\diamondsuit_{\mathrm{stat}}$ (verified to hold in $L$)
+  excludes all $26$ remaining $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land
+  \neg\mathrm{hPar}$ candidates (\cref{thm:watson-fleissner-corson}).
   \item \textbf{Under $\mathfrak{s}$ and $2^{\aleph_1}$ ($44$ profiles):} the
   cubes $\{0, 1\}^{\omega_1}$ and $[0, 1]^{\omega_1}$
   (\cref{con:cubes-omega1,thm:cubes-omega1}), $\beta D(\omega_1)$
   (\cref{con:beta-omega1,prop:beta-omega1}), Fedorchuk's~$1977$ small-cardinality
-  Efimov pullback-resolutions (\cref{subsec:fedorchuk-77}),
-  \texttt{IrredSuslinFedorchuk77}, and joint $\ST$-cube combinations resolve
+  Efimov pullback-resolutions (\cref{subsec:fedorchuk-77}), the irreducible
+  Suslin--Fedorchuk compactum, and joint $\ST$-cube combinations resolve
   $44$ conditional-only profiles (completing $\mathrm{Dy}$ $26/26$,
   $\mathrm{ED}$ $7/7$, and $F$ $13/13$).
   \item \textbf{Under $\CH$ ($32$ profiles plus conditional exclusions):}
@@ -1219,32 +1227,43 @@ Part~\ref{part:beyond-zfc} ($257$ conditional-only profiles in \cref{app:conditi
   $\Opc{\Psi(\mathcal{A}_Q)}$, the connected $Q$-set compactum
   $\Opc{\Psi(\mathcal{A}_Q) \times (0, 1]}$, and their wedges and $\ST$
   combinations resolve $11$ conditional-only profiles (\cref{sec:gruenhage-nyikos}).
-  \item \textbf{Under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ ($3$ profiles) vs.\
-  $\mathsf{MA}(\aleph_1)$ and $\mathsf{OCA}$ exclusions:} the NSV $\gamma\N$
-  compactification $K_{\mathrm{NSV}}$ (\cref{sec:nsv-gamma-n}) resolves $3$
-  conditional-only profiles (eliminating both $\mathrm{ccc}/\mathrm{Sep} \land
-  \neg(t\le\omega) \land \Tfive$ size-$3$ triples), while $\mathsf{MA}(\aleph_1)$
-  excludes $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$,
-  $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, $\Tsix\land\neg\mathrm{hSep}$,
-  $\mathrm{hSep}\land\neg\Tsix$, and $\mathrm{ccc}\land t\le\omega\land\neg\mathrm{Sep}$,
-  and $\mathsf{OCA}$ excludes every $\Tfive$ $\gamma\N$-space (\cref{thm:oca-gamma-n}).
+  \item \textbf{Under $\mathsf{NSV}/\mathsf{NSV}_\sigma$ ($5$ profiles) vs.\
+  $\mathsf{MA}(\aleph_1)$, pure $\mathsf{OCA}$, and $\mathsf{PFA}$ exclusions:}
+  the NSV $\gamma\N$ compactification $K_{\mathrm{NSV}}$ under
+  $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ ($3$ profiles, Model~6) and the
+  Souslin--NSV sums $S \oplus \Opc{\gamma\N_\sigma}$ and
+  $D_S \oplus \Opc{\gamma\N_\sigma}$ under $\ST +
+  \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$ ($2$
+  profiles, Model~6b) resolve $5$ conditional-only profiles
+  (\cref{sec:nsv-gamma-n}), while $\mathsf{MA}(\aleph_1)$ excludes
+  $\mathrm{LO}\land\mathrm{ccc}\land\neg\mathrm{Sep}$,
+  $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$,
+  $\Tsix\land\neg\mathrm{hSep}$, $\mathrm{hSep}\land\neg\Tsix$, and
+  $\mathrm{ccc}\land t\le\omega\land\neg\mathrm{Sep}$, pure $\mathsf{OCA}$
+  alone excludes $\mathrm{Sep} \land \Tfive \land \neg(t\le\omega)$
+  (\cref{thm:oca-sep-t5-tight}), and $\mathsf{PFA}$ (consistent in Model~12
+  relative to a supercompact cardinal) supplies the forcing foundation for the
+  Ismail--Nyikos and Booth sequentiality bridges
+  (\cref{thm:ismail-nyikos-booth-bridges}).
 \end{itemize}
 
 \subsection{Joint Consistency and Machine-Checked Forcing Models}
 \label{sec:st-consistency}
 
-\begin{remark}[Full Lean-Verified Forcing Certification of All Fourteen Regimes]
+\begin{remark}[Full Lean-Verified Forcing Certification of All Multi-Axiom Regimes]
 \label{rem:consistency-boundary}
 While every implication arrow in \cref{fig:axiom-graph} is proved inside $\ZFC$
 in this appendix, the relative and joint consistency of every multi-axiom
-regime used in Part~\ref{part:beyond-zfc}---all $14/14$ ($100\%$) consistency
-regimes, together with $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) +
-\neg\mathsf{NSV}$ (Model~8) and random-real forcing
-$L[\mathrm{Random}(\omega_2)]$ (Model~9)---is itself machine-checked inside
-Lean~4 via our countable transitive model ($M[G]$) forcing library (documented
-in the companion monograph \emph{Set Theory by Example}, Version~0.3.0).
-\Cref{tab:joint-consistency} records both the Lean-verified CTM model and the
-classical literature provenance for each regime.
+regime used in Part~\ref{part:beyond-zfc}---including G\"odel's $L \models
+\diamondsuit_{\mathrm{stat}}$, the Souslin-compatible $\mathsf{NSV}_\sigma$
+Model~6b, $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$
+(Model~8), random-real forcing $L[\mathrm{Random}(\omega_2)]$ (Model~9), the
+pure-$\ZFC$ Laver Model~11, and Baumgartner's $\mathsf{PFA}$ Model~12 (relative
+to a supercompact cardinal)---is itself machine-checked inside Lean~4 via our
+countable transitive model ($M[G]$) forcing library (building on \emph{Set
+Theory by Example}, Version~0.3.0). \Cref{tab:joint-consistency} records both
+the Lean-verified CTM model and the classical literature provenance for each
+regime.
 \end{remark}
 
 \begin{table}[htbp]
@@ -1254,10 +1273,10 @@ classical literature provenance for each regime.
 \toprule
 \textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Lean~4 machine-checked CTM forcing model} & \textbf{References} \\
 \midrule
-$\Diam$ &
-$\CH$, $\ST$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
-\textbf{Lean-verified (Model~1):} G\"odel's constructible universe $L$ (\texttt{exists\_ctm\_model1\_L\_profile}). &
-\cite{jensen-1972-fine-structure,kunen-1980-independence-proofs} \\[4pt]
+$\Diam$, $\diamondsuit_{\mathrm{stat}}$ &
+$\CH$, $\ST$, $\diamondsuit_{\mathrm{stat}}$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
+\textbf{Lean-verified (Model~1):} G\"odel's constructible universe $L$ (\texttt{exists\_ctm\_model1\_L\_profile}, \texttt{exists\_ctm\_diamondStat}). &
+\cite{jensen-1972-fine-structure,fleissner-1974,kunen-1980-independence-proofs} \\[4pt]
 
 $\CH$ &
 $\mathsf{MA}$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$, $\mathfrak{t}=\mathfrak{d}=\cont$, $\exists\text{P-point}$, $\exists\text{Luzin}$ &
@@ -1266,7 +1285,7 @@ $\mathsf{MA}$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathfrak{p}=\dots=\mathfr
 
 $\ST$ &
 $\neg\mathsf{MA}(\aleph_1)$ &
-\textbf{Lean-verified (Models~1--3, 5a, 5b, 7a, 7b):} holds in $L$ and persists under Cohen, countably closed, and $\sigma$-centred iterations. &
+\textbf{Lean-verified (Models~1--3, 5a, 5b, 6b, 7a, 7b):} holds in $L$ and persists under Cohen, countably closed, NSV-product, and $\sigma$-centred iterations. &
 \cite{jensen-1972-fine-structure,handbook-set-theoretic-topology,kunen-1980-independence-proofs} \\[4pt]
 
 $\mathfrak{b} = \aleph_1 \land \neg\CH$ &
@@ -1281,7 +1300,7 @@ $\neg\CH$, $\mathfrak{p} = \mathfrak{t} = \mathfrak{s} = \aleph_1 < \cont$ &
 
 $\mathfrak{s} > \aleph_1 \land 2^{\aleph_1} = \cont$ &
 $\neg\CH$ &
-\textbf{Lean-verified (Models~4, 6, 7a, 8):} Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$, NSV Model~6, Model~7a, and Model~8. &
+\textbf{Lean-verified (Models~4, 6, 6b, 7a, 8, 12):} Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$, Models~6, 6b, 7a, 8, and~12. &
 \cite{kunen-1980-independence-proofs} \\[4pt]
 
 $(\ST \land)\;\mathfrak{s} = \aleph_1 \land \neg\CH \land 2^{\aleph_1} > \cont$ &
@@ -1296,12 +1315,17 @@ $\aleph_1 < \mathfrak{s} \le \cont < 2^{\aleph_1}$ &
 
 $(\ST \land)\;\mathsf{MA}(\sigma\text{-centred}) \land \neg\CH$ &
 $\mathfrak{p} = \dots = \mathfrak{a} = \cont > \aleph_1$, $2^{\aleph_1} = \cont$ &
-\textbf{Lean-verified (Model~7a; also 4, 6, 8 without $\ST$):} $\sigma$-centred FS iteration over $L$ (\texttt{exists\_ctm\_model7a\_st\_ma\_sigma\_centred}). &
+\textbf{Lean-verified (Models~6b, 7a; also 4, 6, 8, 12 without $\ST$):} $\sigma$-centred FS iteration over $L$ (\texttt{exists\_ctm\_model7a\_st\_ma\_sigma\_centred}). &
 \cite{kunen-1980-independence-proofs,handbook-set-theoretic-topology} \\[4pt]
 
 $\mathsf{MA}(\aleph_1) \land \mathsf{NSV}$ &
 $\neg\ST$, $\neg\clubsuit^*$, $\mathfrak{b},\mathfrak{t},\mathfrak{s} > \aleph_1$, $\neg\mathsf{OCA}(\aleph_1)$ &
 \textbf{Lean-verified (Model~6):} three-step ccc forcing $L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$ (\texttt{exists\_ctm\_model6\_nsv\_ma\_aleph1}). &
+\cite{nyikos-soukup-velickovic-1995} \\[4pt]
+
+$\ST \land \mathsf{MA}(\sigma\text{-centred}) \land \neg\CH \land \mathsf{NSV}_\sigma$ &
+$\cont = 2^{\aleph_1} = \aleph_2$, $\mathfrak{p} = \cont > \aleph_1$, $\mathsf{NSV}$ &
+\textbf{Lean-verified (Model~6b):} Souslin-preserving Cohen + NSV product + $\sigma$-centred FS iteration (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6b\_\allowbreak{}st\_\allowbreak{}ma\_\allowbreak{}sigma\_\allowbreak{}centred\_\allowbreak{}nsv}). &
 \cite{nyikos-soukup-velickovic-1995} \\[4pt]
 
 $\mathsf{OCA}(\aleph_1) \land \mathsf{MA}(\aleph_1)$ &
@@ -1312,10 +1336,20 @@ $\neg\mathsf{NSV}$ (and no $\Tfive$ $\gamma\N$-space) &
 $\mathfrak{d} = \aleph_1 \land \cont = \aleph_2$ &
 $\mathfrak{b} = \mathfrak{s} = \mathfrak{d} = \aleph_1 < \cont = \aleph_2$ &
 \textbf{Lean-verified (Model~9):} random-real forcing $L[\mathrm{Random}(\omega_2)]$ (\texttt{exists\_ctm\_model9\_random\_aleph2}). &
-\cite{kunen-1980-independence-proofs,dow-fremlin-2007} \\
+\cite{kunen-1980-independence-proofs,dow-fremlin-2007} \\[4pt]
+
+$\mathfrak{b} = \cont = \aleph_2 \land 2^{\aleph_1} = \cont$ (Laver) &
+$\neg\CH$, $\mathfrak{b} > \aleph_1$, $\neg(2^{\cont} \ge \aleph_\omega)$ &
+\textbf{Lean-verified (Model~11, pure $\mathrm{Con}(\ZFC)$):} length-$\omega_2^L$ countable-support Laver iteration (\texttt{exists\_ctm\_model11\_laver}). &
+\cite{laver-1976,shelah-1998} \\[4pt]
+
+$\mathsf{PFA}$ (from a supercompact cardinal) &
+$\mathsf{MA}(\aleph_1)$, $\mathsf{OCA}(\aleph_1)$, $\neg\mathsf{NSV}$, $\cont = 2^{\aleph_1} = \aleph_2$ &
+\textbf{Lean-verified (Model~12, from supercompact $\kappa$):} Laver-diamond length-$\kappa$ countable-support proper iteration (\texttt{exists\_ctm\_model12\_pfa\_of\_supercompact}). &
+\cite{laver-1978,baumgartner-1984,shelah-1998} \\
 \bottomrule
 \end{tabular}
-\caption{Joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$): all fourteen multi-axiom consistency regimes used in this monograph, together with $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1)$ and $L[\mathrm{Random}(\omega_2)]$, are machine-checked inside Lean~4 (\emph{Set Theory by Example}, Version~0.3.0).}
+\caption{Joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$ for Models~1--11, and relative to $\mathrm{Con}(\ZFC + \exists\text{ supercompact cardinal})$ for Model~12): every multi-axiom consistency regime used in this monograph, together with $L \models \diamondsuit_{\mathrm{stat}}$, Model~6b, Model~8, Model~9, Model~11, and Model~12, is machine-checked inside Lean~4.}
 \label{tab:joint-consistency}
 \end{table}
 
@@ -1574,5 +1608,25 @@ Locally compact paracompactness \& Balogh--Fleissner--Shelah $\ZFC$ theorems (\c
 Connected $\Tfive$ $\mathrm{C}_1/\mathrm{FU}$ compacta and irreducible Suslin--Fedorchuk (\cref{subsec:ch-luzin-seq-s,sec:gruenhage-nyikos,subsec:fedorchuk-77}) &
 \texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch12\{ConnectedT5, SuslinFedorchuk77\}} &
 \texttt{perfectly\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}unit\allowbreak{}Interval}, \texttt{Cone\allowbreak{}Mrowka\allowbreak{}QSet.\allowbreak{}Space}, \texttt{Cone\allowbreak{}Kunen\allowbreak{}Line.\allowbreak{}Space}, \texttt{Luzin\allowbreak{}Comb\allowbreak{}Compact.\allowbreak{}Space}, \texttt{Irred\allowbreak{}Suslin\allowbreak{}Fedorchuk77.\allowbreak{}Space} \\
+
+Fleissner--Watson paracompactness and Corson/Eberlein collapse under $\diamondsuit_{\mathrm{stat}}$ (\cref{thm:watson-fleissner-corson}) &
+\texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}Watson\allowbreak{}Fleissner} &
+\texttt{Diamond\allowbreak{}For\allowbreak{}Stationary\allowbreak{}Systems}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}normal\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}t2\_\allowbreak{}countably\allowbreak{}Tight\_\allowbreak{}metalindelof\_\allowbreak{}paracompact}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Paracompact}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}eberlein\allowbreak{}Compact\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Paracompact} \\
+
+Pure-$\mathsf{OCA}$ tightness and Moore--Mr\'owka sequential compactness bridge (\cref{thm:oca-sep-t5-tight}) &
+\texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}NSVOCA} &
+\texttt{oca\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}separable\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}countably\allowbreak{}Tight}, \texttt{compact\_\allowbreak{}t2\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}sequentially\allowbreak{}Compact\_\allowbreak{}of\_\allowbreak{}oca\_\allowbreak{}and\_\allowbreak{}moore\allowbreak{}Mrowka} \\
+
+$\sigma$-centred NSV compactum and Souslin--NSV sums (\cref{con:suslin-nsv,thm:suslin-nsv}) &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}SuslinNSV} &
+\texttt{Exists\allowbreak{}Sigma\allowbreak{}Centred\allowbreak{}NSV\allowbreak{}Tower}, \texttt{Nsv\allowbreak{}GammaN\allowbreak{}Compact\allowbreak{}Sigma\allowbreak{}Centred.\allowbreak{}Space}, \texttt{Suslin\allowbreak{}Interval\allowbreak{}Plus\allowbreak{}Nsv\allowbreak{}GammaN.\allowbreak{}Space}, \texttt{Suslin\allowbreak{}Double\allowbreak{}Arrow\allowbreak{}Plus\allowbreak{}Nsv\allowbreak{}GammaN.\allowbreak{}Space} \\
+
+Properness game, $\mathsf{PFA}$, and $\ZFC$ Ismail--Nyikos / Booth bridges (\cref{thm:ismail-nyikos-booth-bridges}) &
+\texttt{Axioms.\allowbreak{}Proper\allowbreak{}Forcing\allowbreak{}Axiom} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Is\allowbreak{}Proper}, \texttt{Set\allowbreak{}Theory.\allowbreak{}PFA}, \texttt{martins\allowbreak{}Axiom\allowbreak{}Kappa\_\allowbreak{}aleph\allowbreak{}One\_\allowbreak{}of\_\allowbreak{}pfa}, \texttt{Is\allowbreak{}CClosed}, \texttt{ismail\_\allowbreak{}nyikos\_\allowbreak{}card\_\allowbreak{}closure\_\allowbreak{}countable\_\allowbreak{}le\_\allowbreak{}continuum}, \texttt{booth\_\allowbreak{}card\_\allowbreak{}closure\_\allowbreak{}ge\_\allowbreak{}two\_\allowbreak{}pow\_\allowbreak{}tower\allowbreak{}Number}, \texttt{seq\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}CClosed\_\allowbreak{}tower\allowbreak{}Number\_\allowbreak{}eq\_\allowbreak{}continuum}, \texttt{sequential\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}CClosed\_\allowbreak{}seq\allowbreak{}Compact\allowbreak{}Space} \\
+
+$L \models \diamondsuit_{\mathrm{stat}}$, Model~6b ($\mathsf{NSV}_\sigma$), Model~11 (Laver), and Model~12 ($\mathsf{PFA}$) &
+\texttt{Forcing.\allowbreak{}Constructible.\allowbreak{}Diamond\allowbreak{}Stat}, \texttt{Forcing.\allowbreak{}Examples.\allowbreak{}\{Suslin\allowbreak{}NSV\allowbreak{}Model, Laver\allowbreak{}Model, PFA\allowbreak{}Model\}} &
+\texttt{diamond\allowbreak{}Stat\allowbreak{}In\_\allowbreak{}of\_\allowbreak{}satisfies\_\allowbreak{}axL}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}diamond\allowbreak{}Stat}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6b\_\allowbreak{}st\_\allowbreak{}ma\_\allowbreak{}sigma\_\allowbreak{}centred\_\allowbreak{}nsv}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model11\_\allowbreak{}laver}, \texttt{pfa\allowbreak{}In\_\allowbreak{}implies\_\allowbreak{}oca\allowbreak{}Aleph1\allowbreak{}In}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model12\_\allowbreak{}pfa\_\allowbreak{}of\_\allowbreak{}supercompact} \\
 \end{longtable}
 \endgroup

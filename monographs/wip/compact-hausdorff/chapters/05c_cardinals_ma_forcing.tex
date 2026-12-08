@@ -8,7 +8,7 @@ many of the sharpest independence phenomena in compact topology live in models
 of $\neg\CH$---governed by the splitting number $\mathfrak{s}$, cardinal
 exponentiation $2^{\aleph_1} = \cont$, Martin's Axiom for $\sigma$-centred
 posets, or bespoke iterated forcing axioms. This chapter develops all three
-$\neg\CH$ conditional regimes ($58$ conditional-only profiles in total):
+$\neg\CH$ conditional regimes ($60$ conditional-only profiles in total):
 \begin{enumerate}
   \item \textbf{\Cref{sec:omega1-cubes} ($\mathfrak{s}$ and $2^{\aleph_1}$,
     $44$ profiles):} the weight-$\aleph_1$ cubes $\{0, 1\}^{\omega_1}$ and
@@ -24,14 +24,15 @@ $\neg\CH$ conditional regimes ($58$ conditional-only profiles in total):
     $\Opc{\Psi(\mathcal{A}_Q) \times (0, 1]}$, leaving zero unresolved
     first-countable or Fr\'echet--Urysohn profiles outside the Corson/Eberlein
     sector.
-  \item \textbf{\Cref{sec:nsv-gamma-n} ($\mathsf{MA}(\aleph_1) + \mathsf{NSV}$
-    and $\mathsf{OCA}$, $3$ profiles):} the forcing-backed
+  \item \textbf{\Cref{sec:nsv-gamma-n} ($\mathsf{NSV}$, $\mathsf{NSV}_\sigma$,
+    and pure $\mathsf{OCA}$, $5$ profiles):} the forcing-backed
     Nyikos--Soukup--Veli\v{c}kovi\'c completely normal $\gamma\N$
-    compactification $\Opc{\gamma\N(A)}$ (certified inside Lean~4 by Model~6 of
-    our forcing library), eliminating both $\mathrm{ccc} \land \neg(t\le\omega)
-    \land \Tfive$ and $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$,
-    paired with the $\mathsf{OCA}$ refutation of every completely normal
-    $\gamma\N$-space (certified by Model~8).
+    compactification $\Opc{\gamma\N(A)}$ under $\mathsf{MA}(\aleph_1) +
+    \mathsf{NSV}$ (Model~6, $3$ profiles), the Souslin-compatible
+    $\sigma$-centred NSV compactification $\Opc{\gamma\N_\sigma}$ under $\ST +
+    \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$
+    (Model~6b, $2$ radial Souslin--NSV profiles), and the full pure-$\mathsf{OCA}$
+    tightness and sequential compactness theorems (certified by Model~8).
 \end{enumerate}
 \end{summarybox}
 
@@ -421,7 +422,7 @@ of \cref{subsec:ch-luzin-seq-s}, \emph{zero} unresolved first-countable or
 Fr\'echet--Urysohn profiles remain anywhere outside the Corson/Eberlein sector.
 
 % ============================================================================
-\section{Forcing-Backed Completely Normal \texorpdfstring{$\gamma\N$}{gamma N} Compacta under \texorpdfstring{$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$}{MA(aleph1) + NSV} and \texorpdfstring{$\mathsf{OCA}$}{OCA} Obstructions}
+\section{Forcing-Backed Completely Normal \texorpdfstring{$\gamma\N$}{gamma N} Compacta, Souslin--NSV Sums, and Pure \texorpdfstring{$\mathsf{OCA}$}{OCA} Tightness}
 \label{sec:nsv-gamma-n}
 % ============================================================================
 
@@ -433,12 +434,18 @@ Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995} proved a landmark
 independence theorem: a separable, scattered, completely normal compactum of
 uncountable tightness---built as the one-point compactification of a
 $\gamma\N$-space---is consistent with $\ZFC + \mathsf{MA}(\aleph_1)$ via a
-three-step $\mathrm{ccc}$ forcing construction, while being refuted by
-Todor\v{c}evi\'c's Open Coloring Axiom $\mathsf{OCA}$~\cite{todorcevic-1989-partition}.
+three-step $\mathrm{ccc}$ forcing construction, whereas Todor\v{c}evi\'c's Open
+Coloring Axiom $\mathsf{OCA}$~\cite{todorcevic-1989-partition} alone forces
+\emph{every} separable completely normal compact Hausdorff space to have
+countable tightness.
 
-Our Lean~4 library formalises \emph{both} sides of this theorem together with
-machine-checked countable transitive model forcing proofs of both consistency
-directions (Models~6 and~8 in \cref{app:set-theory}).
+Our Lean~4 library formalises \emph{all three} facets of this theory together
+with machine-checked countable transitive model forcing proofs (Models~6, 6b,
+and~8 in \cref{app:set-theory}): the original $\mathsf{MA}(\aleph_1) +
+\mathsf{NSV}$ compactification $K_{\mathrm{NSV}}$, its $\sigma$-centred
+strengthening $K_{\mathrm{NSV}}^\sigma$ compatible with a binary Souslin tree
+$\ST$, and the complete pure-$\mathsf{OCA}$ tightness and sequential
+compactness theorems.
 
 \begin{construction}[The NSV $\gamma\N$ Space and Its One-Point Compactification $\Opc{\gamma\N(A)}$]
 \label{con:nsv-gamma-n}
@@ -527,9 +534,110 @@ $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ is certified directly inside Lean~4 by
 Model~6 ($L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$,
 \cref{app:set-theory}).
 
-Conversely, Nyikos, Soukup, and Veli\v{c}kovi\'c's Theorem~1.1 shows sharply
-why Todor\v{c}evi\'c's Open Coloring Axiom $\mathsf{OCA}$ obstructs every
-completely normal $\gamma\N$-space:
+\subsection{The \texorpdfstring{$\sigma$}{sigma}-Centred NSV Compactification and Souslin--NSV Sums}
+\label{subsec:suslin-nsv}
+
+Because $\mathsf{MA}(\aleph_1)$ destroys every binary Souslin tree
+(\cref{thm:ma-to-no-suslin}), the original NSV compactification
+$K_{\mathrm{NSV}}$ cannot be summed directly with the compact Suslin interval
+$S$ or the Suslin double arrow $D_S$ (\cref{thm:suslin-spaces}). However,
+strengthening the combinatorial tower axiom from $\mathrm{ccc}$ club posets to
+$\sigma$-centred club posets drops the Martin's Axiom hypothesis from
+$\mathsf{MA}(\aleph_1)$ to $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$,
+restoring compatibility with a binary Souslin tree $\ST$.
+
+\begin{construction}[The $\sigma$-Centred NSV Compactification $\Opc{\gamma\N_\sigma}$ and Souslin--NSV Sums]
+\label{con:suslin-nsv}
+Let $\mathsf{NSV}_\sigma$ denote the combinatorial principle asserting the
+existence of an increasing $\omega_1$-tower $A = (A_\alpha)_{\alpha < \omega_1}$
+of infinite subsets of $\N$ such that for every club $C \subseteq \omega_1$,
+the finite-separation partial order $P(A, C)$ of \cref{con:nsv-gamma-n} is
+\emph{$\sigma$-centred}. Under $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH +
+\mathsf{NSV}_\sigma$, define the \emph{$\sigma$-centred NSV $\gamma\N$
+compactification}
+\[
+  K_{\mathrm{NSV}}^\sigma \;=\; \Opc{\gamma\N_\sigma} \;=\; \gamma\N(A) \cup \{\infty\}.
+\]
+Under the jointly consistent regime $\ST + \mathsf{MA}(\sigma\text{-centred}) +
+\neg\CH + \mathsf{NSV}_\sigma$ (certified inside Lean~4 by Model~6b of
+\cref{app:set-theory}), form the two disjoint sums
+\[
+  S \oplus \Opc{\gamma\N_\sigma}
+  \qquad\text{and}\qquad
+  D_S \oplus \Opc{\gamma\N_\sigma},
+\]
+where $S$ is the compact Suslin interval and $D_S$ is the Suslin double arrow.
+\end{construction}
+
+\begin{theorem}[Properties of $\Opc{\gamma\N_\sigma}$ and the Two Souslin--NSV Compacta]
+\label{thm:suslin-nsv}
+\leavevmode
+\begin{enumerate}
+  \item Assume $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH +
+    \mathsf{NSV}_\sigma$. Then $\Opc{\gamma\N_\sigma}$ has the exact same
+    twenty-eight-property profile as $K_{\mathrm{NSV}}$ in
+    \cref{thm:nsv-gamma-n}: compact, Hausdorff, separable, scattered,
+    zero-dimensional, completely normal ($\Tfive$), radial ($\mathrm{Rad}$,
+    hence $\mathrm{SeqC}$ and $\mathrm{Conv}$), with $|X| = w(X) = \aleph_1 \le
+    \cont$, and failing countable tightness ($\neg(t\le\omega)$), $\mathrm{hSep}$,
+    and $\mathrm{hPar}$.
+  \item Assume $\ST + \mathsf{MA}(\sigma\text{-centred}) + \neg\CH +
+    \mathsf{NSV}_\sigma$. Both $S \oplus \Opc{\gamma\N_\sigma}$ and
+    $D_S \oplus \Opc{\gamma\N_\sigma}$ are compact, Hausdorff, $\mathrm{ccc}$,
+    \emph{non-separable} ($\neg\mathrm{Sep}$), \emph{radial} ($\mathrm{Rad}$,
+    hence $\mathrm{SeqC}$ and $\mathrm{Conv}$), \emph{not countably tight}
+    ($\neg(t\le\omega)$), and \emph{completely normal} ($\Tfive$), with
+    $|X| \le \cont$ and $w(X) \le \cont$, while failing $\mathrm{Sc}$,
+    $\mathrm{hPar}$, $\mathrm{hSep}$, $\mathrm{LO}$, $\mathrm{Dy}$,
+    $\mathrm{Cor}$, and $\mathrm{C}$. Moreover, $D_S \oplus \Opc{\gamma\N_\sigma}$
+    is zero-dimensional ($\mathrm{ZD}$), whereas $S \oplus \Opc{\gamma\N_\sigma}$
+    is not ($\neg\mathrm{ZD} \land \neg\mathrm{C}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For~(1), the proof of \cref{thm:nsv-gamma-n} carries over verbatim once
+$\mathrm{ccc}$ is strengthened to $\sigma$-centred: for complete normality of
+$\gamma\N(A)$, the club-thinning step produces a club $C \subseteq \omega_1$
+for which $P(A, C)$ is $\sigma$-centred by $\mathsf{NSV}_\sigma$, so
+$\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ (which supplies filters meeting
+any $\aleph_1$-sized family of dense sets in any $\sigma$-centred poset)
+separates any separated pair $H_0, H_1 \subseteq \gamma\N(A)$; for radiality at
+$\infty$, $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ already implies
+$\mathfrak{p} = \cont > \aleph_1$ (\cref{thm:ma-sc-to-p}). Item~(2) follows
+directly from the disjoint-sum transfer laws (\cref{prop:sum-compact}):
+$\mathrm{ccc}$, $\mathrm{Rad}$, $\mathrm{SeqC}$, $\mathrm{Conv}$, $\Tfive$,
+$|X|\le\cont$, and $w\le\cont$ are preserved by $\oplus$; $\neg\mathrm{Sep}$
+and $\neg\mathrm{Sc}$ reflect from $S$ and $D_S$; $\neg(t\le\omega)$ reflects
+from $\Opc{\gamma\N_\sigma}$; and $\mathrm{ZD}$ holds for $D_S \oplus
+\Opc{\gamma\N_\sigma}$ while failing for $S \oplus \Opc{\gamma\N_\sigma}$ since
+$S$ is connected and nontrivial.
+\end{proof}
+
+These two disjoint sums resolve both disconnected profiles ($\mathrm{ZD}$ and
+$\neg\mathrm{ZD} \land \neg\mathrm{C}$) of the three-row sector
+$\mathrm{ccc} \land \neg\mathrm{Sep} \land \mathrm{Rad} \land \neg(t\le\omega)
+\land \mathrm{SeqC} \land \Tfive$ (lifting $\mathrm{Rad}$ to $190/218$,
+$87.2\%$, and $\mathrm{SeqC}$ to $287/353$, $81.3\%$, and leaving only the
+connected profile in that sector unresolved). Joint consistency of $\ST +
+\mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$ is
+machine-checked inside Lean~4 by Model~6b (\cref{app:set-theory}): after adding
+one Cohen real over $L$ (carrying a binary Souslin tree $T_0$), the finite-support
+NSV product $\mathbb{Q}_{\mathsf{NSV}}$ preserves $T_0$ via product-forcing
+commutativity and makes every ground-model club poset $\sigma$-centred, and a
+length-$\omega_2$ finite-support iteration of $\sigma$-centred posets preserves
+$T_0$ while forcing $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH +
+\mathsf{NSV}_\sigma$.
+
+\subsection{Pure \texorpdfstring{$\mathsf{OCA}$}{OCA} Tightness and the Moore--Mr\'owka Sequential Compactness Bridge}
+\label{subsec:pure-oca}
+
+Conversely, Nyikos, Soukup, and Veli\v{c}kovi\'c's Theorems~0.10
+and~1.1~\cite{nyikos-soukup-velickovic-1995} show sharply why Todor\v{c}evi\'c's
+Open Coloring Axiom $\mathsf{OCA}$ alone---without $\mathsf{MA}(\aleph_1)$ or
+$\mathsf{PFA}$---obstructs not only every completely normal $\gamma\N$-space
+but \emph{every} separable completely normal compact Hausdorff space of
+uncountable tightness.
 
 \begin{theorem}[$\mathsf{OCA}$ Refutes Completely Normal $\gamma\N$-Spaces and $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$~\cite{nyikos-soukup-velickovic-1995}]
 \label{thm:oca-gamma-n}
@@ -538,7 +646,9 @@ completely normal $\gamma\N$-space:
     on $\N$, the space $\gamma\N(A)$ is \emph{not} completely normal
     ($\neg\Tfive$).
   \item Consequently, $\mathsf{OCA} \land \mathsf{MA}(\aleph_1) \implies
-    \neg\mathsf{NSV}$.
+    \neg\mathsf{NSV}$ (and likewise $\mathsf{OCA} \land
+    \mathsf{MA}(\sigma\text{-centred}) \land \neg\CH \implies
+    \neg\mathsf{NSV}_\sigma$).
 \end{enumerate}
 \end{theorem}
 
@@ -556,11 +666,70 @@ to have bounded ordinal projections (contradicting uncountability of
 $\omega_1$). Combining~(1) with NSV Lemma~2.1 immediately yields~(2).
 \end{proof}
 
+Combining \cref{thm:oca-gamma-n} with a purely $\ZFC$ topological reduction
+gives the full Nyikos--Soukup--Veli\v{c}kovi\'c tightness theorem under pure
+$\mathsf{OCA}$ and its sequential compactness bridge with the Moore--Mr\'owka
+property.
+
+\begin{theorem}[Nyikos--Soukup--Veli\v{c}kovi\'c Pure-$\mathsf{OCA}$ Tightness and Sequential Compactness~\cite{nyikos-soukup-velickovic-1995}]
+\label{thm:oca-sep-t5-tight}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Pure $\mathsf{OCA}$ countable tightness.)} Assume $\mathsf{OCA}$
+    alone. Then every separable, completely normal compact Hausdorff space has
+    countable tightness:
+    \[
+      \mathsf{OCA} \;\vdash\; \mathrm{Cmp} \land \Ttwo \land \mathrm{Sep} \land \Tfive \implies t \le \omega.
+    \]
+  \item \emph{($\ZFC$ Moore--Mr\'owka sequential compactness bridge.)} Assume
+    $\mathsf{OCA}$ together with the Moore--Mr\'owka property (that every
+    countably tight compact Hausdorff space is sequential). Then every
+    completely normal compact Hausdorff space is sequentially compact:
+    \[
+      \mathsf{OCA} \land (\mathrm{Cmp} \land \Ttwo \land t\le\omega \Rightarrow \mathrm{Seq})
+      \;\vdash\; \mathrm{Cmp} \land \Ttwo \land \Tfive \implies \mathrm{SeqC}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Suppose for contradiction that $X$ is compact, Hausdorff, separable,
+completely normal, and fails countable tightness. We perform a purely $\ZFC$
+reduction to a completely normal $\gamma\N$-space:
+\begin{enumerate}
+  \item By Arhangel'ski\u{\i}'s free-sequence theorem, extract an uncountable
+    free sequence $(x_\alpha)_{\alpha < \omega_1}$ in $X$. Closing under
+    initial-segment closures and passing to a closed quotient (which preserves
+    $\Tfive$, since surjective closed maps preserve complete normality) yields
+    a compact, Hausdorff, separable, $\Tfive$ space $Z$ containing a closed
+    copy $C \cong \Opc{\omega_1}$ with a countable dense subset outside $C$.
+  \item Isolating every point of $Z \setminus C$ (replacing the topology on
+    $Z \setminus C$ by the discrete topology while retaining the original
+    neighbourhoods of points of $C$) preserves compactness, $\Ttwo$,
+    separability, and complete normality ($\Tfive$).
+  \item Recursively selecting compact clopen neighbourhoods along the embedded
+    copy of $\omega_1$ inside $C$ constructs an increasing $\omega_1$-tower
+    $A$ on $\N$ and a continuous map $f : \gamma\N(A) \to Z$ that restricts to
+    a topological embedding of $\omega_1$ onto $C \setminus \{\infty\}$.
+  \item Any $\gamma\N(A)$ admitting a continuous map into a $\Tfive$ space $Z$
+    that embeds $\omega_1$ is itself completely normal ($\Tfive$), directly
+    contradicting \cref{thm:oca-gamma-n}(1).
+\end{enumerate}
+(2) Given any sequence $(x_n)_{n \in \N}$ in a compact Hausdorff $\Tfive$ space
+$X$, its closure $Y = \cl{\{x_n : n \in \N\}}$ is compact, Hausdorff,
+\emph{separable}, and $\Tfive$. By~(1), $\mathsf{OCA}$ forces $Y$ to have
+countable tightness; the Moore--Mr\'owka property then forces $Y$ to be
+sequential, and every compact Hausdorff sequential space is sequentially
+compact, supplying a convergent subsequence of $(x_n)$ inside $Y \subseteq X$.
+\end{proof}
+
 Paired with \cref{thm:arhangelskii-jones-t5} ($2^{\aleph_1} > \cont \vdash
-\mathrm{Sep} \land \Tfive \Rightarrow t\le\omega$) and Models~6 and~8
-(\cref{app:set-theory}), \cref{thm:nsv-gamma-n,thm:oca-gamma-n} establish the
-strict $\ZFC$ independence of $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$
-(and $\mathrm{Sep} \land \mathrm{Sc} \land \neg(t\le\omega) \land \Tfive$),
-with both $\mathrm{Con}(\ZFC + \mathsf{MA}(\aleph_1) + \mathsf{NSV})$ and
-$\mathrm{Con}(\ZFC + \mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) +
-\neg\mathsf{NSV})$ machine-checked inside Lean~4.
+\mathrm{Sep} \land \Tfive \Rightarrow t\le\omega$) and Models~6, 6b, and~8
+(\cref{app:set-theory}), \cref{thm:nsv-gamma-n,thm:suslin-nsv,thm:oca-gamma-n,thm:oca-sep-t5-tight}
+establish the strict $\ZFC$ independence of $\mathrm{Sep} \land \neg(t\le\omega)
+\land \Tfive$ (and $\mathrm{Sep} \land \mathrm{Sc} \land \neg(t\le\omega) \land
+\Tfive$) under \emph{both} $2^{\aleph_1} > \cont$ and pure $\mathsf{OCA}$---with
+all three consistency directions ($\mathsf{MA}(\aleph_1) + \mathsf{NSV}$,
+$\ST + \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$, and
+$\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$)
+machine-checked inside Lean~4.
