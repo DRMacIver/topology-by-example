@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4851
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4851.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'A special case of Gryzlov''s theorem (1980) that a compact T₁ space of countable pseudocharacter
+  has at most 𝔠 points; the statement of Gryzlov''s theorem was confirmed by search, but the 1980 paper
+  itself was not consulted. The formal proof adapts Usuba''s elementary-submodel argument (Notes on G_κ-subsets
+  of compact-like spaces, RIMS Kôkyûroku 2110) to a closing-off recursion of length ω₁: a set of at most
+  𝔠 points closed under adding a point outside each non-covering finite union of basic open sets and a
+  cluster point of each sequence must be the whole space, by a maximal-closed-family argument using compactness,
+  first countability and T₁.'
