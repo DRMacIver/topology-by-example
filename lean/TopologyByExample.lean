@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Independence.Joint
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
 public import TopologyByExample.Axioms.ProperForcingAxiom
+public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
@@ -88,6 +89,9 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.OpenProblems
+public import TopologyByExample.OpenProblems.Conditional.Splits
+public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
+public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
 public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
@@ -694,6 +698,7 @@ public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -1179,6 +1184,7 @@ public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeightConstructions
+public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness

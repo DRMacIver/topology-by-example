@@ -1801,6 +1801,19 @@ equivalent to the Lean proposition, and packages the library's countable transit
 `MartinAxiomAleph1.lean` three more. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
 derivation, and no topological statement is certified independent of ZFC.
 
+`Axioms/PseudoIntersectionAlephOne.lean` proves that `MA(ℵ₁)` gives `ℵ₁ < 𝔭`.
+`Theorems/WeissCountablyCompact.lean` proves Weiss's theorem in the form: if `ℵ₁ < 𝔭`, every
+countably compact regular space whose closed sets are `G_δ` is Lindelöf, hence compact; no `T₁`
+hypothesis is used, so it applies to Mathlib's `PerfectlyNormalSpace` under `MA(ℵ₁)`.
+`Theorems/CompactPerfectlyNormalSeparable.lean` removes the Hausdorff hypothesis from "under
+`MA(ℵ₁)` every compact perfectly normal space is hereditarily separable" through the separation
+quotient. `OpenProblems/Conditional/` uses these for twelve perfectly normal frontier problems
+(TBE-OP-4826 to 4829, 4862 to 4867, 4871 and 4872): each holds under `◊` (`UnderDiamond.lean`:
+Ostaszewski's space, the uniform cone over it, or the compact Suslin interval), fails under
+`MA(ℵ₁)` (`UnderMartinsAxiom.lean`), and gets a `SplitByConsistentHypotheses` certificate
+(`Splits.lean`). A split is not a proof that the problem is independent of ZFC, nor that Lean
+leaves it undecided.
+
 The shared `BrownMonotone*` theorems prove increasing open-plane exhaustion by
 radial engulfing and stabilization. The generic `PrueferAttachment*` and
 `PrueferCorridor*` modules construct compact fibre envelopes, supported motions
