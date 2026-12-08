@@ -62,12 +62,12 @@ structure CoherentFTO (e : Ω → Ω → ℕ) : Prop where
   finite_ne : ∀ a μ, μ < a → {γ | γ < μ ∧ e a γ ≠ e μ γ}.Finite
 
 /-- The properties of the lower trace `L α β` (for `α ≤ β`) that the oscillation theorem uses:
-it is empty on the diagonal, lies below `α`, is nonempty for `⊥ < α < β`, concatenates along
-`α ≤ β ≤ γ` when the pieces are separated (Moore's Fact 1), and at a limit `δ` the traces
-`L ξ δ` for `ξ` close to `δ` lie above any given `γ₀ < δ` (Moore's Fact 2). -/
+it is empty on the diagonal, lies below `α` (for `⊥ < α`), is nonempty for `⊥ < α < β`,
+concatenates along `α ≤ β ≤ γ` when the pieces are separated (Moore's Fact 1), and at a limit
+`δ` the traces `L ξ δ` for `ξ` close to `δ` lie above any given `γ₀ < δ` (Moore's Fact 2). -/
 structure LowerTraceAxioms (L : Ω → Ω → Finset Ω) : Prop where
   self : ∀ α, L α α = ∅
-  lt : ∀ α β, ∀ ξ ∈ L α β, ξ < α
+  lt : ∀ α β, ⊥ < α → ∀ ξ ∈ L α β, ξ < α
   nonempty : ∀ α β, ⊥ < α → α < β → (L α β).Nonempty
   concat : ∀ α β γ, α ≤ β → β ≤ γ → (∀ x ∈ L β γ, ∀ y ∈ L α β, x < y) →
     L α γ = L α β ∪ L β γ
