@@ -187,10 +187,11 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties",
-        "polish-spaces", "set-theory-by-example",
+        "01-separation-connectedness-covering", "cardinal-invariants", "compact-hausdorff",
+        "other-properties", "polish-spaces", "set-theory-by-example",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
+    assert 'id="monograph-cardinal-invariants"' in monos_html
     assert 'id="monograph-set-theory-by-example"' in monos_html
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
