@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 Lucas Wiman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: Lucas Wiman
 -/
 module
 
@@ -32,7 +32,7 @@ triple are at distances `b, a, a ⊔ b` (for `z₀z₁, z₁z₂, z₀z₂`). It
 union gives a distance with the path property; points at distance `⊥` are then identified.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+Lucas Wiman (lucaswiman).
 -/
 
 @[expose] public section
