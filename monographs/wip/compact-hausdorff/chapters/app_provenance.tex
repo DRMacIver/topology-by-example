@@ -1,0 +1,176 @@
+% Appendix F: Provenance, Literature Map, and Relation to Prior Work
+% Pure ASCII LaTeX.
+
+A classification spanning $82$ unconditional exclusion theorems (plus $41$
+locally compact paracompactness structure theorems and $12$ conditional
+exclusion theorems), $6$ compact-preserving or compactifying operators, $50$
+$\ZFC$ base spaces, and $59$ conditional base and partner spaces ($109$ base
+spaces in total) draws on more than a century of compact topology alongside
+targeted constructions engineered to separate residual combinations in the
+$2^{28}$ Boolean cube. Following the convention of Volume~1, this appendix
+provides a candid provenance map distinguishing classical published results
+from adaptations and project-specific constructions.
+
+\begin{remark}[On Provenance Tiers and Priority]
+We classify results, operators, and spaces into three provenance tiers:
+\begin{description}
+  \item[Tier~L (Literature / Classical)] Results, operators, or spaces drawn
+    directly from standard references (\cite{steen-seebach-2e,engelking,
+    willard,gillman-jerison,juhasz-1980-cardinal,handbook-set-theoretic-topology,
+    encyclopedia-general-topology,todorcevic-1989-partition,
+    nadler-continuum-theory}), the $\pi$-Base catalogue~\cite{pi-base}, or
+    primary published papers.
+  \item[Tier~V (Literature Variant / Adaptation)] Results or spaces obtained by
+    systematically adapting, combining, or sharpening a published construction
+    (such as partial Alexandroff duplicates, connected Fedorchuk continua and
+    pointed Fedorchuk cones, Parovi\v{c}enko $\N^*$-quotients over Suslin or
+    Efimov remainders, one-point cones $\Opc{X \times (0, 1]}$, or closed-set
+    quotients of Helly space and Kunen's compactum).
+  \item[Tier~P (Project Construction / Formulation)] Constructions or sharpest
+    theorem formulations designed specifically for the twenty-eight-property
+    compact Hausdorff study, for which we did not locate an exact match in the
+    references checked.
+\end{description}
+Assigning an item to Tier~P records provenance within this project rather than
+a claim of historical priority: general topology has a deep folklore, and
+equivalent constructions or arguments may well appear in earlier papers under
+different terminology.
+\end{remark}
+
+% ============================================================================
+\section{Provenance of the Implication and Exclusion Theorems}
+\label{sec:prov-ch-theorems}
+% ============================================================================
+
+The vast majority of the $82$ direct unconditional exclusion theorems in
+\cref{app:theorems}, together with the structural theorems of
+Part~\ref{part:theorems} and the conditional exclusions of
+\cref{ch:exclusions-frontier}, belong directly to \textbf{Tier~L}:
+\begin{itemize}
+  \item \emph{Cardinality and weight bounds (\cref{ch:cardinal-convergence}):}
+    Arhangel'ski\u{\i}'s cardinality theorem~\cite{arhangelskii-1969};
+    \v{S}apirovski\u{\i}'s local $\pi$-base lemma and weight theorems for
+    countably tight, sequentially compact, and $\beta\N$-free $\mathrm{ccc}$
+    compacta~\cite{sapirovskii-1980,juhasz-1980-cardinal}; the sharp
+    tower-number lower bound $2^{\mathfrak{t}} \le \card{X}$ for
+    non-sequentially-compact compacta~\cite{handbook-set-theoretic-topology,
+    hart-van-mill-2025}; \v{S}apirovski\u{\i}'s regular-open bound
+    $\card{\mathrm{RO}(X)} \le \cont$ for $\Tfive$ $\mathrm{ccc}$ compacta; and
+    the Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} radial $\mathrm{ccc}$
+    cardinality bound~\cite{juhasz-1980-cardinal}.
+  \item \emph{Hereditary separation, metrization, and locally compact
+    paracompactness (\cref{ch:hereditary-paracompactness}):}
+    \v{S}neider's $G_\delta$-diagonal metrization theorem~\cite{sneider-1945};
+    Kat\v{e}tov's product theorem~\cite{katetov-1948} (with the cluster-point
+    formulation avoiding any convergent-sequence assumption, Tier~L/V);
+    Michael~\cite{michael-1955} and Nagami~\cite{nagami-1955} on collectionwise
+    normality and paracompactness; Tall~\cite{tall-1974} on locally
+    $\mathrm{ccc}$ metacompact and metalindel\"of spaces;
+    Daniels~\cite{daniels-1983} on boundedly metacompact spaces; and the
+    Balogh--Fleissner--Shelah $\ZFC$ paracompactness theorem for normal,
+    locally compact, metalindel\"of, collectionwise Hausdorff
+    spaces~\cite{gruenhage-koszmider-1996b,pearl-2007-open-problems-ii}.
+  \item \emph{Ordered, dyadic, Banach-space, and Stone/$F$-space structure
+    theorems (\cref{ch:structural-classes}):} the Mazurkiewicz--Sierpi\'nski
+    classification~\cite{mazurkiewicz-sierpinski-1920}; orderability of
+    zero-dimensional compact metric spaces~\cite{engelking}; the
+    Gerlits--Efimov cube-embedding and collapse theorems~\cite{efimov-1969,
+    gerlits-1976}; Rosenthal's $\mathrm{ccc}$ Eberlein metrization
+    theorem~\cite{rosenthal-1974}; Alster's scattered Corson
+    theorem~\cite{alster-1979}; Yakovlev's covering theorems for Eberlein and
+    Corson compacta~\cite{yakovlev-1980}; Gillman--Henriksen and
+    Gillman--Jerison's $F$-space theorems~\cite{gillman-henriksen-1956,
+    gillman-jerison}; and Parovi\v{c}enko's $1963$ $\ZFC$ $\N^*$-surjection
+    theorem~\cite{parovicenko-1963}.
+  \item \emph{Conditional exclusions (\cref{ch:exclusions-frontier}):}
+    Jones's lemma~\cite{jones-1937} combined with Arhangel'ski\u{\i}'s
+    free-sequence theorem~\cite{arhangelskii-1971-bicompacta};
+    Solovay--Tennenbaum's $\mathsf{MA}(\aleph_1)$ elimination of Suslin
+    lines~\cite{solovay-tennenbaum-1971}; Fremlin--\v{S}apirovski\u{\i}--Todor\v{c}evi\'c's
+    $\mathsf{MA}(\aleph_1)$ metrization of $\mathrm{ccc}$ Corson compacta;
+    \v{S}apirovski\u{\i}'s $1972$ $\mathsf{MA}(\aleph_1)$ separability
+    theorem~\cite{sapirovskii-1972}; Szentmikl\'ossy's $1980$
+    $\mathsf{MA}(\aleph_1)$ compact $S$- and $L$-space
+    duality~\cite{szentmiklossy-1980}; and Nyikos--Soukup--Veli\v{c}kovi\'c's
+    $\mathsf{OCA}$ obstruction to completely normal
+    $\gamma\N$-spaces~\cite{nyikos-soukup-velickovic-1995}.
+\end{itemize}
+
+% ============================================================================
+\section{Provenance of the Six Operators and Transfer Mechanisms}
+\label{sec:prov-ch-operators}
+% ============================================================================
+
+All six operators in \cref{ch:operators} are classical constructions
+(\textbf{Tier~L}): disjoint sums $\oplus$, closed-point wedge sums $\vee$,
+binary products $\times$ (governed by Tychonoff~\cite{tychonoff-1930},
+Kat\v{e}tov~\cite{katetov-1948}, and Malyhin~\cite{engelking}), countable
+powers $(-)^\omega$, uniform-height cones $\UCone{\cdot}$ (equivalent on
+compacta to the standard quotient cone), and Alexandroff one-point
+compactifications $\Opc{\cdot}$~\cite{alexandroff-urysohn-1929}. Two auxiliary
+cone constructions used inside conditional base spaces---the \emph{one-point
+cone bypass} $\Opc{X \times (0, 1]}$ (\cref{thm:onepoint-cone-bypass}) for
+locally compact $\Tsix$ spaces and \emph{pointed Fedorchuk cones}
+$\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(X)$ (\cref{con:fedorchuk-cones})---are
+\textbf{Tier~V} adaptations tailored to preserve complete normality or
+$\neg\mathrm{Conv}$, respectively, while forcing connectedness.
+
+% ============================================================================
+\section{Provenance of the 109 Base Spaces}
+\label{sec:prov-ch-spaces}
+% ============================================================================
+
+\Cref{tab:prov-ch-spaces} summarises the provenance distribution across all
+$50$ $\ZFC$ base spaces (Part~\ref{part:zfc-atlas}) and $59$ conditional base
+and partner spaces (Part~\ref{part:beyond-zfc}; complete Lean~4 declaration
+index in \cref{app:spaces}).
+
+\begin{table}[htbp]
+\centering
+\caption{Provenance map of the major base-space families across Parts~\ref{part:zfc-atlas} and~\ref{part:beyond-zfc}.}
+\label{tab:prov-ch-spaces}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}c>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+Space family & Tier & Primary references and relation to prior work \\
+\midrule
+Finite, countable, metrizable compacta, continua ($D_\omega$, bucket-handle, Hawaiian earring) & L & Classical~\cite{cantor-1883,mazurkiewicz-sierpinski-1920,steen-seebach-2e,nadler-continuum-theory}; arcless hereditarily decomposable continuum (Tier~V). \\
+$[0, \omega_1]$, Double Arrow $D$, $\I^2_{\mathrm{lex}}$, $\I^\N_{\mathrm{lex}}$, closed long ray $L^*$, long circle $M^*$ & L & Alexandroff--Urysohn~\cite{alexandroff-urysohn-1929}, Steen--Seebach~\cite{steen-seebach-2e}, Engelking~\cite{engelking}. \\
+$[0, \cont^+]$, $L^*_{\cont^+}$, $\I \times_{\mathrm{lex}} \Cset$, $K_\kappa$, $\widetilde{K}_\kappa$ & V & Systematic cardinal-lifted and jump-quotient compact LOTS decoupling $w \le \cont$ from $|X| \le \cont$ and $\mathrm{ZD}$ from $\mathrm{C}$. \\
+Cantor/Tychonoff cubes ($\{0, 1\}^{\cont}$, $\I^{\cont}$, $\{0, 1\}^{2^{\cont}}$, $\I^{2^{\cont}}$, $\{0, 1\}^{\omega_1}$, $\I^{\omega_1}$) & L & Tychonoff~\cite{tychonoff-1930}, Marczewski~\cite{marczewski-1947}, Booth~\cite{booth-1970}. \\
+Fort spaces, compact stars, connected Eberlein comb $K_{\mathrm{comb}}$ & L / V & Fort~\cite{fort-1955}, Amir--Lindenstrauss~\cite{amir-lindenstrauss-1968}; $K_{\mathrm{comb}}$ is a direct first-countable connected $c_0(\I)$ comb (Tier~V/P). \\
+Franklin's compactum, $\Opc{\R_{\mathrm{rs}}}$, $\Opc{\mathrm{FR}}$, Helly space $H$, $\mathrm{AD}(\Cset)$, $\mathrm{AD}(S^1)$, $A_{\mathrm{sq}}$ & L & Mr\'owka~\cite{mrowka-1954}, Franklin~\cite{franklin-1965}, Franklin--Rajagopalan~\cite{franklin-rajagopalan-1971}, Steen--Seebach~\cite{steen-seebach-2e}; double-arrow quotient $H/F$ (Tier~V/P). \\
+$\beta\N$, $\N^*$, $\beta D(\cont)$, $\beta D(\omega_1)$, $S(\mathcal{M})$, $S(\mathcal{M}_{2^{\cont}})$, $R$, $R_{\mathrm{hi}}$, $\beta\N/\{p,q\}$, $R/\{p,q\}$ & L / V & Stone~\cite{stone-1937,stone-1949}, \v{C}ech~\cite{cech-1937}, Gillman--Jerison~\cite{gillman-jerison}; identified-pair quotients and high-weight measure-algebra Stone space (Tier~V). \\
+Todor\v{c}evi\'c's Corson non-Eberlein compacta $X_{\mathrm{Cor}}$ and $Y(A)$ & L & Todor\v{c}evi\'c~\cite{todorcevic-1989-partition,encyclopedia-general-topology}. \\
+Compact Suslin interval $S$, $D_S$, $X_{\mathrm{SC}}$, Parovi\v{c}enko--Suslin $\N \cup K_T$, $\N \cup S$ & L / V & Suslin~\cite{suslin-1920}, Parovi\v{c}enko~\cite{parovicenko-1963}; Cantor cone $X_{\mathrm{SC}}$ and partial-double-arrow $\N^*$-quotients (Tier~V). \\
+Todor\v{c}evi\'c's strong $S$-space compactification $X_{\mathrm{S}}^*$ ($\mathfrak{b} = \aleph_1$) & L & Todor\v{c}evi\'c~\cite{todorcevic-1989-partition}; product $X_{\mathrm{S}}^* \times (\omega+1)$ and cone $\UCone{X_{\mathrm{S}}^*}$ (Tier~V). \\
+Kunen's $\CH$ Corson compactum $K_{\mathrm{Kun}}$, $K_{\mathrm{Kun}}^3$, $(K_{\mathrm{Kun}}^2/\Delta)\times(\omega+1)$ & L / V & Kunen~(1981)~\cite{handbook-set-theoretic-topology,encyclopedia-general-topology}; cube and diagonal-quotient variants (Tier~V). \\
+$\CH$ compact $S$-spaces ($K_{\mathrm{S}}$, $K_{\mathrm{Luz}}$, $\Opc{L\times(0,1]}$, $K_{\mathrm{Lcomb}}$, $\Opc{Y_{\omega_1}}$) and Nyikos--Bella $K_{\mathrm{NB}}$ & L / V & Juh\'asz--Kunen--Rudin~\cite{juhasz-kunen-rudin-1976}, Nyikos~\cite{nyikos-1992}; connected Kunen-line cone, Luzin comb $K_{\mathrm{Lcomb}}$, and reduced cone over $K_{\mathrm{NB}}$ (Tier~V/P). \\
+Ostaszewski $O^*$ and $O_{\mathrm{conn}}^*$; Fedorchuk $F_{\Diam}$ and $F_{\Diam}^{\mathrm{conn}}$; Ivanov squares; Efimov variants ($\Diam$) & L / V & Ostaszewski~\cite{ostaszewski-1976}, Fedorchuk~\cite{fedorchuk-1976}, Ivanov~\cite{ivanov-1978}; connected Ostaszewski, partial/stalk/cone duplicates, measure-carrying and non-tight Efimov compacta, pointed Fedorchuk cones (Tier~V). \\
+Fedorchuk~$1977$ small Efimov compacta and irreducible Suslin--Fedorchuk product & L / V & Fedorchuk~\cite{fedorchuk-1977}; irreducible Zorn preimage over partial Suslin double arrow (Tier~V). \\
+Gruenhage--Nyikos squares $D(Q)^2$, Mr\'owka $Q$-set compactum $\Opc{\Psi(\mathcal{A}_Q)}$ and cone $\Opc{\Psi(\mathcal{A}_Q)\times(0,1]}$ & L / V & Martin--Solovay~\cite{martin-solovay-1970}, Gruenhage--Nyikos~\cite{gruenhage-nyikos-1993}; one-point cone over $\Psi(\mathcal{A}_Q)$ (Tier~V). \\
+Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$ compactification $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\aleph_1) + \mathsf{NSV}$) & L & Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}, backed by machine-checked CTM forcing Model~6. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Relation to Prior Catalogues and Monographs}
+\label{sec:prov-ch-prior}
+% ============================================================================
+
+This monograph complements four standard resources in general and set-theoretic
+topology. Steen and Seebach~\cite{steen-seebach-2e} and the
+$\pi$-Base~\cite{pi-base} catalogue broad counterexamples across all
+topological spaces; Engelking~\cite{engelking} and Willard~\cite{willard}
+develop classical general topology systematically; and the
+\emph{Handbook of Set-Theoretic Topology}~\cite{handbook-set-theoretic-topology},
+the \emph{Encyclopedia of General Topology}~\cite{encyclopedia-general-topology},
+and the \emph{Open Problems in Topology}
+volumes~\cite{van-mill-reed-1990-open-problems,pearl-2007-open-problems-ii}
+survey the deep research literature on compacta. Our specific contribution is
+the machine-checked synthesis of all twenty-eight properties inside a single
+certified Lean~4 classification---unifying $\ZFC$ implication theorems,
+operator calculus, $\ZFC$ and conditional compacta, conditional exclusions, and
+countable transitive model forcing consistency proofs under uniform definitions.

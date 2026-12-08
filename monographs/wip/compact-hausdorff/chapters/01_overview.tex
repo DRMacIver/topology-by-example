@@ -17,10 +17,16 @@ Mathlib word for word.
 \label{sec:ambient-ch}
 % ============================================================================
 
-In unrestricted general topology, regularity, complete regularity, normality,
-paracompactness, Lindel\"ofness, $\sigma$-compactness, countable compactness,
-and local compactness are all distinct, delicately separated notions. Under
-$\mathrm{Cmp} \land \Ttwo$, this entire lower scaffolding becomes automatic.
+When Felix Hausdorff~\cite{hausdorff-1914} axiomatised neighbourhood spaces in
+1914 and Pavel Alexandroff and Paul Urysohn~\cite{alexandroff-urysohn-1929}
+developed the systematic theory of bicompact spaces in the 1920s (completed by
+Andrey Tychonoff's product theorem in~1930~\cite{tychonoff-1930}), they
+discovered that compactness and Hausdorff separation reinforce one another with
+extraordinary rigidity. In unrestricted general topology, regularity, complete
+regularity, normality, paracompactness, Lindel\"ofness, $\sigma$-compactness,
+countable compactness, and local compactness are all distinct, delicately
+separated notions. Under $\mathrm{Cmp} \land \Ttwo$, this entire lower
+scaffolding becomes automatic.
 
 \begin{proposition}[Ambient consequences of $\mathrm{Cmp} \land \Ttwo$]
 \label{prop:ambient-ch}
@@ -47,19 +53,20 @@ Items~(1) and~(2) are standard foundations of point-set
 topology~\cite{engelking,willard}: compactness plus $\Ttwo$ separates points
 from closed sets (giving regularity) and closed sets from closed sets (giving
 normality, and hence complete regularity via Urysohn's lemma); compactness
-trivially implies paracompactness, Lindel\"ofness, $\sigma$-compactness,
+immediately implies paracompactness, Lindel\"ofness, $\sigma$-compactness,
 countable compactness, and local compactness, while local compactness and
 regularity yield the Baire category property. For~(3), compact metrizable
 spaces are separable and therefore second countable, while conversely a second
 countable compact Hausdorff space is regular and hence metrizable by the
-Urysohn metrization theorem. For~(4), every zero-dimensional Hausdorff space
-is totally separated and hence totally disconnected; conversely, in a compact
-Hausdorff space the connected component of a point equals its quasicomponent
-(the intersection of all clopen sets containing it), so total
-disconnectedness forces the clopen neighbourhoods of each point to form a
-neighbourhood base~\cite[Theorem~6.2.9]{engelking}. Item~(5) holds because
-regularity gives every point $x \in U$ an open neighbourhood $V$ with
-$x \in V \subseteq \cl{V} \subseteq U$, and $\cl{V}$ is compact.
+Urysohn metrization theorem~\cite{urysohn-1925-metrization}. For~(4), every
+zero-dimensional Hausdorff space is totally separated and hence totally
+disconnected; conversely, in a compact Hausdorff space the connected component
+of a point equals its quasicomponent (the intersection of all clopen sets
+containing it), so total disconnectedness forces the clopen neighbourhoods of
+each point to form a neighbourhood base~\cite[Theorem~6.2.9]{engelking}.
+Item~(5) holds because regularity gives every point $x \in U$ an open
+neighbourhood $V$ with $x \in V \subseteq \cl{V} \subseteq U$, and $\cl{V}$ is
+compact.
 \end{proof}
 
 \Cref{prop:ambient-ch} explains both the economy and the depth of the compact
@@ -155,103 +162,106 @@ $\mathrm{C}$ & Connected & \cref{ch:mot-structure-compacta} \\
 \input{generated/summary_tables}
 
 \Cref{tab:ch-status,tab:ch-property-coverage} summarise the exact state of the
-Lean-verified classification in Version~\MonographVersion. Out of the $2^{28} =
-268{,}435{,}456$ formal truth assignments, our $82$ direct unconditional $\ZFC$
-implication theorems (\cref{app:theorems}) together with their
-auxiliary-property chains proved in \cref{ch:theorems} (including the collapse
+Lean-verified classification. Our $82$ direct unconditional $\ZFC$ implication
+theorems (\cref{app:theorems}) together with their auxiliary-property chains
+proved in Part~\ref{part:theorems} (including the collapse
 $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$ of
 \cref{thm:f-ccc-ed}) reduce the universe of possible profiles to a certified
 cover of $598$ candidates. Of these $598$ candidates, $179$ ($29.9\%$) are
-witnessed unconditionally in $\ZFC$ and $247$ ($41.3\%$) are witnessed
-conditionally only under $\Diam$ ($135$), $\mathfrak{s}/2^{\aleph_1}$ ($43$,
-including $9$ combined with $\ST$), $\CH$ ($29$), $\ST$ ($19$),
+witnessed unconditionally in $\ZFC$ and $257$ ($43.0\%$) are witnessed
+conditionally only under $\Diam$ ($137$), $\mathfrak{s}/2^{\aleph_1}$ ($44$,
+including $10$ combined with $\ST$), $\CH$ ($32$), $\ST$ ($19$),
 $\mathfrak{b}=\aleph_1$ ($11$), $\mathsf{MA}(\sigma\text{-centred}) +
-\neg\CH$ ($7$, including $2$ combined with $\ST$), or
+\neg\CH$ ($11$, including $3$ combined with $\ST$), or
 $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ ($3$, certified jointly consistent in
-Lean~4 by Model~6 of our CTM forcing library), giving $426$ resolved profiles
-($71.2\%$) and leaving $172$ unresolved candidates ($28.8\%$). Across all
-witness recipes, \cref{app:spaces} indexes $105$ base spaces in total ($50$
-$\ZFC$ base spaces plus $55$ additional spaces appearing only in conditional
-recipes: $52$ requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
+Lean~4 by Model~6 of our forcing library), giving $436$ resolved profiles
+($72.9\%$) and leaving $162$ unresolved candidates ($27.1\%$). Across all
+witness recipes, \cref{app:spaces} indexes $109$ base spaces in total ($50$
+$\ZFC$ base spaces plus $59$ additional spaces appearing only in conditional
+recipes: $56$ requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
 
-Inspecting \cref{tab:ch-property-coverage} row by row highlights the structure
-of the current classification:
+Inspecting \cref{tab:ch-property-coverage} row by row reveals the geometry of
+the compact Hausdorff universe:
 \begin{itemize}
-  \item \textbf{Small and metrizable compacta (all $100\%$ $\ZFC$).} Both
-    finite profiles (empty/singleton connected vs.\ finite disconnected of size
-    $\ge 2$), all three countable profiles (adding the infinite countable
-    compactum $\omega + 1$, since every infinite countable compact Hausdorff
-    space has the same $28$-property profile by the Mazurkiewicz--Sierpi\'nski
+  \item \textbf{Small and metrizable compacta ($100\%$ $\ZFC$).} Both finite
+    profiles (empty/singleton connected versus finite disconnected of size
+    $\ge 2$), all three countable profiles (adding the countably infinite
+    compactum $\omega + 1$, since every countably infinite compact Hausdorff
+    space shares the same $28$-property profile by the Mazurkiewicz--Sierpi\'nski
     theorem, \cref{thm:mazurkiewicz-sierpinski}), and all $8$ metrizable
-    profiles ($8/8$, $100\%$) are completely resolved in $\ZFC$. In particular,
-    our Lean~4 proof that every zero-dimensional compact metrizable space is
-    linearly orderable (\cref{thm:zd-met-lo}) excludes
+    profiles ($8/8$) are completely resolved in $\ZFC$. In particular, every
+    zero-dimensional compact metrizable space is linearly orderable
+    (\cref{thm:zd-met-lo}), excluding
     $\mathrm{Met} \land \mathrm{ZD} \land \neg\mathrm{Sc} \land \neg\mathrm{LO}$
-    and closes the metrizable layer unconditionally.
-  \item \textbf{Ten completely resolved layers and near-complete structural
-    classes.} Seven non-metrizable structural layers are $100\%$ resolved
-    alongside $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$: spaces
-    containing $\beta\N$ ($47/47$: $40$ $\ZFC$ and $7$ conditional);
-    perfectly normal compacta $\Tsix$ ($25/25$: $13$ $\ZFC$ and $12$
-    conditional); hereditarily paracompact compacta $\mathrm{hPar}$ ($57/57$:
-    $42$ $\ZFC$ and $15$ conditional); linearly orderable compacta
-    $\mathrm{LO}$ ($25/25$: $22$ $\ZFC$ and $3$ conditional); dyadic compacta
-    $\mathrm{Dy}$ ($26/26$: $14$ $\ZFC$ and $12$ conditional); extremally
-    disconnected compacta $\mathrm{ED}$ ($7/7$: $6$ $\ZFC$ and $1$
-    conditional); and $F$-spaces ($13/13$: $12$ $\ZFC$ and $1$ conditional).
-    Neighbouring classes stand close behind: scattered compacta $\mathrm{Sc}$
-    at $39/43$ ($90.7\%$: $22$ $\ZFC$ and $17$ conditional, with both
-    remaining non-Corson rows refuted under $2^{\aleph_1} > \cont$ by
-    \cref{thm:jones-scattered-hsep}); first-countable compacta $\mathrm{C}_1$
-    at $66/79$ ($83.5\%$); radial compacta $\mathrm{Rad}$ at $179/218$
-    ($82.1\%$); sequential compacta $\mathrm{Seq}$ at $155/190$ ($81.6\%$);
-    Fr\'echet--Urysohn compacta $\mathrm{FU}$ at $136/171$ ($79.5\%$);
-    sequentially compact spaces $\mathrm{SeqC}$ at $276/353$ ($78.2\%$);
-    Eberlein compacta $\mathrm{Eb}$ at $30/41$ ($73.2\%$, all $\ZFC$, with all
-    $11$ remaining candidates lying in $\mathrm{Eb} \land \Tfive \land
-    \neg\mathrm{hPar}$, which is consistently empty under
-    $\mathsf{MA}(\aleph_1)$, \cref{rem:eb-yakovlev}); hereditarily separable
-    compacta $\mathrm{hSep}$ at $49/69$ ($71.0\%$: $13$ $\ZFC$ and $36$
-    conditional, with all $20$ remaining rows excluded under
-    $\mathsf{MA}(\aleph_1)$ by \cref{thm:ma-szentmiklossy-s}); and Corson
-    compacta $\mathrm{Cor}$ at $57/83$ ($68.7\%$: $45$ $\ZFC$ and $12$
-    conditional, with all $6$ remaining $\mathrm{ccc}$ rows excluded in
-    Lean~4 under both $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$,
-    \cref{thm:not-two-pow-corson-ccc-t5}).
+    unconditionally.
+  \item \textbf{Ten completely resolved structural layers and near-complete
+    classes.} Seven non-metrizable layers stand at $100\%$ alongside
+    $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$: spaces containing
+    $\beta\N$ ($47/47$: $40$ $\ZFC$, $7$ conditional); perfectly normal
+    compacta $\Tsix$ ($25/25$: $13$ $\ZFC$, $12$ conditional); hereditarily
+    paracompact compacta $\mathrm{hPar}$ ($57/57$: $42$ $\ZFC$, $15$
+    conditional); linearly orderable compacta $\mathrm{LO}$ ($25/25$: $22$
+    $\ZFC$, $3$ conditional); dyadic compacta $\mathrm{Dy}$ ($26/26$: $14$
+    $\ZFC$, $12$ conditional); extremally disconnected compacta $\mathrm{ED}$
+    ($7/7$: $6$ $\ZFC$, $1$ conditional); and $F$-spaces ($13/13$: $12$ $\ZFC$,
+    $1$ conditional). Close behind stand scattered compacta $\mathrm{Sc}$
+    ($39/43$, $90.7\%$: $22$ $\ZFC$ and $17$ conditional, with both remaining
+    non-Corson rows excluded under $2^{\aleph_1} > \cont$ by
+    \cref{thm:jones-scattered-hsep}), first-countable compacta $\mathrm{C}_1$
+    ($70/79$, $88.6\%$, with all $9$ remaining rows inside
+    $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$), sequential
+    compacta $\mathrm{Seq}$ ($164/190$, $86.3\%$), radial compacta
+    $\mathrm{Rad}$ ($188/218$, $86.2\%$), Fr\'echet--Urysohn compacta
+    $\mathrm{FU}$ ($145/171$, $84.8\%$, with all $26$ remaining rows inside
+    $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$),
+    sequentially compact spaces $\mathrm{SeqC}$ ($285/353$, $80.7\%$),
+    hereditarily separable compacta $\mathrm{hSep}$ ($51/69$, $73.9\%$, with
+    every remaining row excluded under $\mathsf{MA}(\aleph_1)$ by
+    \cref{thm:ma-szentmiklossy-s}), Eberlein compacta $\mathrm{Eb}$ ($30/41$,
+    $73.2\%$, all $\ZFC$, with all $11$ remaining candidates in
+    $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$), countably tight
+    compacta $t\le\omega$ ($255/360$, $70.8\%$), connected compacta $\mathrm{C}$
+    ($130/184$, $70.7\%$), and Corson compacta $\mathrm{Cor}$ ($57/83$,
+    $68.7\%$, with all $6$ remaining $\mathrm{ccc}$ rows excluded in Lean~4
+    under both $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$,
+    \cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}).
   \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
-    are far from uniformly distributed. For $\mathrm{hSep}$, $36$ of the $49$
-    resolved profiles ($13$ $\ZFC$, $36$ conditional, out of $69$ candidates)
-    require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$, $\CH$, or
-    $\Diam$), reflecting compact $S$-spaces, Luzin compacta, Ivanov squares,
-    and Fedorchuk's compacta; similarly, $155$ of the $246$ resolved countably
-    tight profiles ($91$ $\ZFC$, $155$ conditional, out of $360$ candidates)
-    and $17$ of the $39$ resolved scattered profiles ($22$ $\ZFC$, $17$
-    conditional, out of $43$ candidates) rely on axioms beyond $\ZFC$. Inside
-    $\mathfrak{s}/2^{\aleph_1}$ regimes, the weight-$\aleph_1$ cubes and
-    Fedorchuk's~$1977$ small-cardinality Efimov compacta (together with their
-    Suslin-tree combinations and $\beta D(\omega_1)$) supply $43$ conditional
-    profiles; $\CH$ supplies $29$ profiles (Kunen's Corson family, compact
-    $S$-spaces including a $\Tfive$ Luzin compactum and sequential scattered
-    $S$-space, and Nyikos--Bella's radial compacta);
-    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ supplies $7$ profiles via
-    Gruenhage--Nyikos squares $D(Q)^2$, the Mr\'owka $Q$-set compactum
-    $\Opc{\Psi(\mathcal{A}_Q)}$, and their $\ST$ products; and
-    $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ supplies $3$ profiles via the
-    forcing-backed Nyikos--Soukup--Veli\v{c}kovi\'c $\Tfive$ $\gamma\N$
-    compactification $\Opc{\gamma(A)}$ and its sums with $\Cset$ and $\I$. By
-    contrast, all $30$ resolved Eberlein profiles---alongside the completely
-    $\ZFC$-resolved classes $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$---are
-    witnessed unconditionally in $\ZFC$.
-  \item \textbf{Unresolved bulk and the $7$-triple size-$3$ frontier.} The
-    remaining $172$ unresolved candidates concentrate inside non-metrizable
-    regions such as $w \le \cont$ ($490$ candidates, $329$ resolved),
-    $\mathrm{ccc}$ ($327$ candidates, $208$ resolved), $\Tfive$ ($294$
-    candidates, $163$ resolved), and $\neg\mathrm{SeqC}$ ($245$ candidates,
-    $150$ resolved). Crucially, $111$ of these $172$ unresolved candidates
-    ($64.5\%$) are already refuted in Lean~4 by conditional exclusion theorems,
-    every one of the $1{,}568$ literal combinations of size $\le 2$ is resolved
-    ($0$ remaining), and the minimal unresolved frontier has collapsed from
-    $36$ triples in Version~0.5.0 and $9$ triples in Version~0.6.0 down to
-    just $7$ size-$3$ triples (\cref{tab:ch-frontier-size2}), each matching a
-    deep forcing-axiom theorem or an active open problem.
+    are strongly concentrated in specific structural regimes. For $\mathrm{hSep}$,
+    $38$ of the $51$ resolved profiles ($13$ $\ZFC$, $38$ conditional, out of
+    $69$ candidates) require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$,
+    $\CH$, or $\Diam$), reflecting compact $S$-spaces, Luzin compacta, Ivanov
+    squares, and Fedorchuk's compacta; similarly, $164$ of the $255$ resolved
+    countably tight profiles and $17$ of the $39$ resolved scattered profiles
+    rely on axioms beyond $\ZFC$. By axiom family: $\Diam$ supplies $137$
+    profiles (Ostaszewski compacta, Fedorchuk's $1975$ compactum and its
+    connected, duplicated, measure-carrying, non-tight, and pointed-cone
+    variants, plus cross-axiom combinations); $\mathfrak{s}/2^{\aleph_1}$
+    supplies $44$ profiles (the weight-$\aleph_1$ cubes, $\beta D(\omega_1)$,
+    Fedorchuk's $1977$ small-cardinality Efimov spaces, and the irreducible
+    Suslin--Fedorchuk product); $\CH$ supplies $32$ profiles (Kunen's Corson
+    family, compact $S$-spaces including connected completely normal
+    constructions, and Nyikos--Bella's radial compacta); $\ST$ supplies $19$
+    profiles (Suslin continua and Parovi\v{c}enko--Suslin compactifications);
+    $\mathfrak{b}=\aleph_1$ supplies $11$ profiles (Todor\v{c}evi\'c's strong
+    $S$-space compactification and its products and cones);
+    $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ supplies $11$ profiles
+    (Gruenhage--Nyikos squares, the Mr\'owka $Q$-set compactum and its
+    connected cone, and their $\ST$ combinations); and
+    $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ supplies $3$ profiles
+    (Nyikos--Soukup--Veli\v{c}kovi\'c completely normal $\gamma\N$
+    compactifications). By contrast, all $30$ resolved Eberlein profiles---along
+    with $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$---are witnessed
+    unconditionally in $\ZFC$.
+  \item \textbf{Unresolved bulk and the seven-triple size-$3$ frontier.} The
+    $162$ remaining unresolved candidates concentrate inside broad
+    non-metrizable regions such as $w \le \cont$ ($490$ candidates, $338$
+    resolved), $\mathrm{ccc}$ ($327$ candidates, $215$ resolved), $\Tfive$
+    ($294$ candidates, $172$ resolved), and $\neg\mathrm{SeqC}$ ($245$
+    candidates, $151$ resolved). Crucially, $106$ of these $162$ candidates
+    ($65.4\%$) are already refuted in Lean~4 by conditional exclusion theorems
+    (\cref{ch:exclusions-frontier}), every one of the $1{,}568$ literal
+    combinations of size $\le 2$ is resolved ($0$ remaining), and the minimal
+    unresolved frontier consists of just $7$ size-$3$ triples
+    (\cref{tab:ch-frontier-size2}), each tied to a deep forcing-axiom theorem
+    or an active open problem.
 \end{itemize}

@@ -4,21 +4,19 @@ status: wip
 title: Compact Hausdorff Spaces
 subtitle: A Work-in-Progress Partial Classification of Twenty-Eight Properties of Compacta
 version: "0.9.0"
-date: "2026-12-07"
+date: "2026-12-08"
 slice: compact-hausdorff
 summary: >-
   An unnumbered work-in-progress monograph classifying twenty-eight cardinal,
-  convergence, hereditary, functional-analytic, and structural properties under
-  the ambient compact Hausdorff hypothesis: Lean 4-verified implication theorems
-  leave 598 candidate profiles (179 realised in ZFC, 257 conditional under
-  explicit set-theoretic axioms, and 162 unresolved: 72.9% resolved, with all
-  1,568 size-<=2 combinations resolved, 7 minimal size-3 frontier triples,
-  106 of the 162 unresolved candidates refuted by Lean-verified conditional
-  exclusion theorems, all first-countable and Frechet-Urysohn non-Corson
-  profiles completely resolved, ten complete structural layers, and 41
-  locally compact paracompactness theorems including the full ZFC
-  Balogh-Fleissner-Shelah theorem for collectionwise Hausdorff metalindelof
-  spaces), backed by 100% Lean-verified forcing certification of all fourteen
-  multi-axiom consistency regimes and full syntactic independence across
-  nineteen set-theoretic axioms via twelve machine-checked countable transitive
-  models.
+  convergence, hereditary, functional-analytic, Stone-duality, and structural
+  properties under the ambient compact Hausdorff hypothesis. Unconditional
+  implication theorems verified in Lean 4 reduce the universe to 598 candidate
+  profiles, of which 436 (72.9%) are formally resolved (179 in ZFC and 257
+  conditionally under explicit set-theoretic axioms), closing all 1,568
+  combinations of size at most 2, ten complete structural layers, and every
+  first-countable or Frechet-Urysohn profile outside the Corson and Eberlein
+  sector. Of the 162 remaining unresolved candidates, 106 are formally refuted
+  by conditional exclusion theorems and the minimal frontier reduces to seven
+  size-3 triples, backed by the Balogh-Fleissner-Shelah ZFC paracompactness
+  theorem and Lean-verified forcing certification of all fourteen multi-axiom
+  consistency regimes across nineteen set-theoretic axioms.

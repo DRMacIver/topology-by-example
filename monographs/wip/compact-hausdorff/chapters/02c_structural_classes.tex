@@ -1,1057 +1,30 @@
-\chapter{Classical \texorpdfstring{$\ZFC$}{ZFC} Implication Architecture}
-\label{ch:theorems}
+\chapter{Ordered, Dyadic, Banach-Space, and Stone/\texorpdfstring{$F$}{F}-Space Compacta}
+\label{ch:structural-classes}
 
-The reduction of the twenty-eight-property compact Hausdorff universe from
-$2^{28} = 268{,}435{,}456$ truth assignments down to $598$ candidates rests on a
-rich body
-of classical $\ZFC$ theorems of general topology. This chapter presents the
-central pillars of that implication architecture---all machine-checked in
-Lean~4, comprising $82$ direct unconditional implication theorems indexed in
-\cref{app:theorems} together with auxiliary-property multi-step exclusions
-(including \cref{thm:f-ccc-ed} via complete regularity) and structural
-foundations such as \v{S}neider's $G_\delta$-diagonal metrization theorem, the
-cluster-point Kat\v{e}tov product theorem, Yakovlev's covering theorems for
-Eberlein and Corson compacta, and Parovi\v{c}enko's $\N^*$-surjection
-theorem---grouped into five thematic sections, with self-contained mathematical
-proofs.
-Throughout this chapter, unless weaker hypotheses are explicitly noted, $X$
-denotes a compact Hausdorff space.
-
-\section{Cardinality and Weight Bounds}
-\label{sec:cardinal-bounds}
-
-In general topology, first countability alone places no bound on the
-cardinality of a Hausdorff space (every discrete space is first countable).
-Compactness transforms the situation completely: Arhangel'ski\u{\i}'s 1969
-solution to Alexandroff's half-century-old problem shows that every
-first-countable compact Hausdorff space has cardinality at most $\cont$.
-
-\begin{theorem}[Arhangel'ski\u{\i}'s cardinality theorem~\cite{engelking,juhasz-1980-cardinal}]
-\label{thm:arhangelskii}
-Every first-countable compact Hausdorff space $X$ satisfies
-$\card{X} \le \cont$.
-\end{theorem}
-
-\begin{proof}
-If $X = \emptyset$ the claim is trivial; otherwise fix $x_0 \in X$. For each
-$x \in X$, choose a countable open neighbourhood base $\mathcal{B}(x)$ at $x$.
-Observe first that for any subset $S \subseteq X$ with $\card{S} \le \cont$,
-its closure satisfies $\card{\cl{S}} \le \cont$: because $X$ is first
-countable, every $y \in \cl{S}$ is the limit of a sequence in $S$, and because
-$X$ is Hausdorff, sequential limits are unique, giving an injection
-$\cl{S} \hookrightarrow S^\N$ and hence
-$\card{\cl{S}} \le \cont^{\aleph_0} = \cont$.
-
-We construct an increasing transfinite chain $\langle F_\alpha : \alpha <
-\omega_1 \rangle$ of closed subsets of $X$, each of cardinality at most
-$\cont$, together with open families $\mathcal{U}_\alpha = \bigcup_{x \in
-F_\alpha} \mathcal{B}(x)$ (so $\card{\mathcal{U}_\alpha} \le \cont \cdot
-\aleph_0 = \cont$). Set $F_0 = \{x_0\}$. At a limit ordinal $\lambda <
-\omega_1$, put $F_\lambda = \cl{\bigcup_{\alpha < \lambda} F_\alpha}$; since
-$\lambda$ is countable, $\card{\bigcup_{\alpha < \lambda} F_\alpha} \le
-\aleph_0 \cdot \cont = \cont$, and hence $\card{F_\lambda} \le \cont$. At a
-successor stage $\alpha + 1$, for each finite subfamily $\mathcal{V} \subseteq
-\mathcal{U}_\alpha$ such that $\bigcup \mathcal{V} \ne X$, choose a witness
-point $p(\mathcal{V}) \in X \setminus \bigcup \mathcal{V}$, and set
-\[
-  F_{\alpha + 1}
-  = \cl{F_\alpha \cup \bigl\{p(\mathcal{V}) :
-    \mathcal{V} \in [\mathcal{U}_\alpha]^{<\omega},\;
-    \bigcup \mathcal{V} \ne X\bigr\}}.
-\]
-Because $\card{[\mathcal{U}_\alpha]^{<\omega}} \le \cont$, we again have
-$\card{F_{\alpha + 1}} \le \cont$.
-
-Let $F = \bigcup_{\alpha < \omega_1} F_\alpha$. Then $\card{F} \le \aleph_1
-\cdot \cont = \cont$. We claim that $F$ is closed in $X$. Indeed, if $y \in
-\cl{F}$, first countability yields a sequence $(y_n)_{n \in \N}$ in $F$
-converging to $y$. Each $y_n$ belongs to some $F_{\alpha_n}$; because
-$\omega_1$ has uncountable cofinality, there is $\alpha < \omega_1$ with
-$\alpha_n \le \alpha$ for all $n$, so $(y_n)$ lies in the closed set
-$F_\alpha$ and therefore $y \in F_\alpha \subseteq F$.
-
-Finally, we claim $F = X$. Suppose for contradiction that there exists
-$z \in X \setminus F$. Since $X$ is Hausdorff, for each $x \in F$ we may pick
-$B_x \in \mathcal{B}(x)$ with $z \notin B_x$. Because $F$ is closed in the
-compact space $X$, $F$ is compact, so finitely many sets $B_{x_1}, \dots,
-B_{x_k}$ cover $F$. Choose $\alpha < \omega_1$ large enough that
-$x_1, \dots, x_k \in F_\alpha$. Then $\mathcal{V} = \{B_{x_1}, \dots,
-B_{x_k}\}$ is a finite subfamily of $\mathcal{U}_\alpha$ whose union misses
-$z$, so $\bigcup \mathcal{V} \ne X$. By construction, $p(\mathcal{V}) \in
-F_{\alpha + 1} \subseteq F \subseteq \bigcup \mathcal{V}$, contradicting
-$p(\mathcal{V}) \notin \bigcup \mathcal{V}$. Hence $X = F$ and
-$\card{X} \le \cont$.
-\end{proof}
-
-Arhangel'ski\u{\i}'s bound cannot be extended directly to countably tight
-compacta without an additional global hypothesis: under $\Diam$, Fedorchuk's
-hereditarily separable compactum has countable tightness and cardinality
-$2^\cont$ (\cref{ch:frontier}). Under the countable chain condition, however,
-\v{S}apirovski\u{\i}'s theorem recovers the weight bound $w(X) \le \cont$
-unconditionally in $\ZFC$, and strengthening countable tightness to
-Fr\'echet--Urysohn recovers the full cardinality bound $\card{X} \le \cont$.
-The key engine is \v{S}apirovski\u{\i}'s local $\pi$-base lemma. Recall that a
-\emph{local $\pi$-base} at $p \in X$ is a family $\mathcal{B}$ of nonempty
-open subsets of $X$ such that every open neighbourhood of $p$ contains some
-$P \in \mathcal{B}$ (not necessarily containing $p$).
-
-\begin{lemma}[\v{S}apirovski\u{\i}'s local $\pi$-base lemma~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
-\label{lem:sapirovskii-pi}
-In every compact Hausdorff space $X$ of countable tightness, every point
-$p \in X$ admits a countable local $\pi$-base.
-\end{lemma}
-
-\begin{proof}
-Suppose for contradiction that some point $p \in X$ has no countable local
-$\pi$-base. We first claim that for every countable family $\mathcal{H}$ of
-nonempty closed $G_\delta$ subsets of $X$, there exists a closed neighbourhood
-$R$ of $p$ containing no member of $\mathcal{H}$. Indeed, each closed
-$G_\delta$ set $H \in \mathcal{H}$ can be written by compactness and
-regularity as $H = \bigcap_{n \in \N} V_{H,n}$ with $V_{H,n}$ open and
-$\cl{V_{H,n+1}} \subseteq V_{H,n}$. By compactness, every open set $U \supseteq
-H$ contains some $V_{H,n}$. Hence if every closed neighbourhood of $p$
-contained some $H \in \mathcal{H}$, then the countable family
-$\{V_{H,n} : H \in \mathcal{H},\, n \in \N\}$ of nonempty open sets would be a
-countable local $\pi$-base at $p$ (given open $U \ni p$, choose a closed
-neighbourhood $R \subseteq U$ of $p$, pick $H \in \mathcal{H}$ with
-$H \subseteq R \subseteq U$, and take $V_{H,n} \subseteq U$), contradicting
-our assumption.
-
-We now construct, by transfinite recursion for $\alpha < \omega_1$, pairs
-$(A_\alpha, B_\alpha)$ of disjoint closed $G_\delta$ subsets of $X$ such that
-$p \in A_\alpha$ and $B_\alpha$ meets every nonempty finite intersection of
-sets from $\{A_\beta, B_\beta : \beta < \alpha\}$. At stage $\alpha$, the
-collection $\mathcal{H}_\alpha$ of all nonempty finite intersections of
-$\{A_\beta, B_\beta : \beta < \alpha\}$ is a countable family of nonempty
-closed $G_\delta$ sets. By the claim above, choose a closed neighbourhood $R$
-of $p$ containing no member of $\mathcal{H}_\alpha$. By Urysohn's lemma on
-the compact Hausdorff space $X$, pick a continuous function $f : X \to \I$
-with $f(p) = 0$ and $f = 1$ on $X \setminus \Int(R)$. Set
-$A_\alpha = f^{-1}(\{0\})$ and $B_\alpha = f^{-1}(\{1\})$; both are disjoint
-closed $G_\delta$ sets, $p \in A_\alpha$, and since $X \setminus R \subseteq
-B_\alpha$, every $H \in \mathcal{H}_\alpha$ meets $X \setminus R$ and
-therefore meets $B_\alpha$.
-
-We verify by finite induction on $\card{F_B}$ that for every $\alpha <
-\omega_1$ and all finite sets $F_A, F_B \subset \omega_1$ with $\beta \le
-\alpha$ for all $\beta \in F_A$ and $\alpha < \gamma$ for all $\gamma \in
-F_B$, the intersection
-\[
-  \Bigl(\bigcap_{\beta \in F_A} A_\beta\Bigr) \cap
-  \Bigl(\bigcap_{\gamma \in F_B} B_\gamma\Bigr)
-\]
-is nonempty. When $F_B = \emptyset$, the point $p$ witnesses nonemptiness.
-Otherwise let $\gamma_m = \max F_B$ and $F_B' = F_B \setminus \{\gamma_m\}$.
-By induction, $H = (\bigcap_{\beta \in F_A} A_\beta) \cap (\bigcap_{\gamma \in
-F_B'} B_\gamma)$ is nonempty; since all indices in $F_A \cup F_B'$ are
-strictly below $\gamma_m$, we have $H \in \mathcal{H}_{\gamma_m}$, so $H \cap
-B_{\gamma_m} \ne \emptyset$ by construction.
-
-By compactness of $X$ and the finite intersection property just verified, for
-each $\alpha < \omega_1$ there exists a point $x_\alpha \in X$ such that
-$x_\alpha \in A_\beta$ for all $\beta \le \alpha$ and $x_\alpha \in B_\gamma$
-for all $\gamma > \alpha$. The decreasing family of nonempty closed tails
-$K_\beta = \cl{\{x_\gamma : \beta \le \gamma < \omega_1\}}$ ($\beta <
-\omega_1$) has nonempty intersection by compactness; pick
-$q \in \bigcap_{\beta < \omega_1} K_\beta$. Then $q \in \cl{\{x_\alpha :
-\alpha < \omega_1\}}$, so countable tightness yields a countable subset
-$C \subseteq \{x_\alpha : \alpha < \omega_1\}$ with $q \in \cl{C}$. Choose
-$\beta < \omega_1$ strictly above all indices $\alpha$ appearing in $C$. Then
-$C \subseteq B_\beta$, so $q \in \cl{C} \subseteq B_\beta$; yet $q \in
-K_\beta \subseteq A_\beta$ because $x_\gamma \in A_\beta$ for all
-$\gamma \ge \beta$ and $A_\beta$ is closed. This contradicts
-$A_\beta \cap B_\beta = \emptyset$.
-\end{proof}
-
-\begin{theorem}[\v{S}apirovski\u{\i}'s weight theorem~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
-\label{thm:sapirovskii}
-Every compact Hausdorff space $X$ with countable tightness and the countable
-chain condition has a dense subset of cardinality at most $\cont$ and satisfies
-$w(X) \le \cont$.
-\end{theorem}
-
-\begin{proof}
-By \cref{lem:sapirovskii-pi}, fix for each $p \in X$ a countable local
-$\pi$-base $\mathcal{B}_p$ of nonempty open sets. Observe first that in any
-$\mathrm{ccc}$ space, every family $\mathcal{U}$ of open sets admits a
-countable subfamily $\mathcal{C} \subseteq \mathcal{U}$ with $\bigcup
-\mathcal{U} \subseteq \cl{\bigcup \mathcal{C}}$: by Zorn's lemma, choose a
-maximal pairwise disjoint family $\mathcal{M}$ of nonempty open sets each
-contained in some member of $\mathcal{U}$; by $\mathrm{ccc}$, $\mathcal{M}$ is
-countable, and choosing one $U_V \in \mathcal{U}$ containing each $V \in
-\mathcal{M}$ yields $\mathcal{C} = \{U_V : V \in \mathcal{M}\}$ with
-$\bigcup \mathcal{U} \subseteq \cl{\bigcup \mathcal{M}} \subseteq
-\cl{\bigcup \mathcal{C}}$.
-
-\emph{Step 1: Density at most $\cont$.} Define sets $A_\alpha \subseteq X$ for
-$\alpha < \omega_1$ by transfinite recursion: letting $S_\alpha =
-\bigcup_{\beta < \alpha} A_\beta$ and $\mathcal{V}_\alpha = \bigcup_{p \in
-S_\alpha} \mathcal{B}_p$, form $A_\alpha$ by adjoining to $S_\alpha$ one point
-from $X \setminus \cl{\bigcup \mathcal{C}}$ for each countable subfamily
-$\mathcal{C} \subseteq \mathcal{V}_\alpha$ whose union is not dense in $X$.
-Inductively, $\card{S_\alpha} \le \cont$, $\card{\mathcal{V}_\alpha} \le
-\cont$, and there are at most $\cont^{\aleph_0} = \cont$ countable subfamilies
-$\mathcal{C} \subseteq \mathcal{V}_\alpha$, so $\card{A_\alpha} \le \cont$.
-Set $D = \bigcup_{\alpha < \omega_1} A_\alpha$; then $\card{D} \le \aleph_1
-\cdot \cont = \cont$.
-
-We claim $D$ is dense in $X$. Suppose not, and pick $y \in X \setminus \cl{D}$.
-By regularity, choose an open neighbourhood $R$ of $y$ with $\cl{R} \cap
-\cl{D} = \emptyset$. Consider the open family
-$\mathcal{U} = \{P \in \bigcup_{p \in D} \mathcal{B}_p : P \cap R =
-\emptyset\}$. By the $\mathrm{ccc}$ observation above, there is a countable
-subfamily $\mathcal{C} \subseteq \mathcal{U}$ with $\bigcup \mathcal{U}
-\subseteq \cl{\bigcup \mathcal{C}}$. Each $P \in \mathcal{C}$ belongs to
-$\mathcal{B}_p$ for some $p \in A_{\beta_P}$; by uncountable cofinality of
-$\omega_1$, pick $\alpha < \omega_1$ strictly above every $\beta_P$, so
-$\mathcal{C} \subseteq \mathcal{V}_\alpha$. Because every $P \in \mathcal{C}$
-misses the nonempty open set $R$, we have $\cl{\bigcup \mathcal{C}} \ne X$, so
-at stage $\alpha$ the recursion placed some point $w \in A_\alpha \subseteq D$
-outside $\cl{\bigcup \mathcal{C}}$. Since $w \in D$ and $\cl{R} \cap \cl{D} =
-\emptyset$, the open set $O = (X \setminus \cl{R}) \cap (X \setminus
-\cl{\bigcup \mathcal{C}})$ contains $w$. Choose $P \in \mathcal{B}_w$ with
-$P \subseteq O$. Then $P \cap R = \emptyset$, so $P \in \mathcal{U}$, whence
-$P \subseteq \cl{\bigcup \mathcal{C}}$, contradicting $P \subseteq O$ and
-$P \ne \emptyset$.
-
-\emph{Step 2: Weight at most $\cont$.} Let $\mathcal{B}_{\mathrm{all}} =
-\bigcup_{p \in D} \mathcal{B}_p$; then $\card{\mathcal{B}_{\mathrm{all}}} \le
-\cont \cdot \aleph_0 = \cont$. Consider the family $\mathcal{W}$ of all
-regular open sets of the form $\Int(\cl{\bigcup \mathcal{C}})$ as
-$\mathcal{C}$ ranges over countable subfamilies of
-$\mathcal{B}_{\mathrm{all}}$. Clearly $\card{\mathcal{W}} \le
-\cont^{\aleph_0} = \cont$. To see that $\mathcal{W}$ is a basis for $X$, let
-$x \in U$ with $U$ open, and use regularity to pick open $V \ni x$ with
-$\cl{V} \subseteq U$. Apply the $\mathrm{ccc}$ observation to
-$\mathcal{U}_V = \{P \in \mathcal{B}_{\mathrm{all}} : P \subseteq V\}$ to
-obtain a countable $\mathcal{C} \subseteq \mathcal{U}_V$ with
-$\bigcup \mathcal{U}_V \subseteq \cl{\bigcup \mathcal{C}}$. We claim
-$\cl{\bigcup \mathcal{C}} = \cl{V}$: the inclusion $\subseteq$ is immediate,
-and for any $y \in V$ and open $O \ni y$, density of $D$ gives $d \in D \cap
-O \cap V$, whence some $P \in \mathcal{B}_d$ lies in $O \cap V$, so
-$P \in \mathcal{U}_V$ and $O$ meets $\cl{\bigcup \mathcal{C}}$. Thus
-$x \in V \subseteq \Int(\cl{V}) = \Int(\cl{\bigcup \mathcal{C}}) \subseteq
-\cl{V} \subseteq U$, proving that $\mathcal{W}$ is a basis of size at most
-$\cont$.
-\end{proof}
-
-\begin{corollary}[Fr\'echet--Urysohn $\mathrm{ccc}$ cardinality bound]
-\label{cor:fu-ccc-card}
-Every Fr\'echet--Urysohn compact Hausdorff space $X$ with the countable chain
-condition satisfies $\card{X} \le \cont$.
-\end{corollary}
-
-\begin{proof}
-Since $\mathrm{FU} \Rightarrow (t \le \omega)$, Step~1 of
-\cref{thm:sapirovskii} provides a dense subset $D \subseteq X$ with
-$\card{D} \le \cont$. By the Fr\'echet--Urysohn property, every $x \in X =
-\cl{D}$ is the limit of a sequence in $D$; uniqueness of sequential limits in
-a Hausdorff space gives an injection $X \hookrightarrow D^\N$, whence
-$\card{X} \le \cont^{\aleph_0} = \cont$.
-\end{proof}
-
-Remarkably, \v{S}apirovski\u{\i}'s weight bound and its cardinality refinement
-have exact counterparts when countable tightness and Fr\'echet--Urysohn
-convergence are replaced by sequential compactness and radiality---properties
-that do \emph{not} imply countable tightness (witness $\omega_1 + 1$). The
-combinatorial engine is a direct splitting theorem for sequentially compact
-compacta: if no point has a local $\pi$-base of cardinality at most $\cont$,
-then $X$ supports an independent family of pairs of disjoint closed sets of
-size $\cont$, which forbids sequential compactness.
-
-\begin{lemma}[Independent closed pairs forbid sequential compactness]
-\label{lem:indep-closed-not-seqc}
-Let $X$ be a compact space. Suppose there exists a family $\{(A_S, B_S) :
-S \in \pow{\N}\}$ of pairs of disjoint closed subsets of $X$ that is
-\emph{independent}, in the sense that for all disjoint finite subsets
-$F, G \subseteq \pow{\N}$,
-\[
-  \Bigl(\bigcap_{S \in F} A_S\Bigr) \cap \Bigl(\bigcap_{S \in G} B_S\Bigr)
-  \ne \emptyset.
-\]
-Then $X$ is not sequentially compact.
-\end{lemma}
-
-\begin{proof}
-Suppose for contradiction that $X$ is sequentially compact. For each fixed
-$n \in \N$, define $C_n(S) = A_S$ if $n \in S$ and $C_n(S) = B_S$ if
-$n \notin S$. For any finite collection $\mathcal{T} \subseteq \pow{\N}$,
-partitioning $\mathcal{T}$ into $F = \{S \in \mathcal{T} : n \in S\}$ and
-$G = \{S \in \mathcal{T} : n \notin S\}$ shows by independence that
-$\bigcap_{S \in \mathcal{T}} C_n(S) \ne \emptyset$. By compactness of $X$,
-the full intersection $\bigcap_{S \in \pow{\N}} C_n(S)$ is nonempty; choose
-a point $x_n$ in it.
-
-By sequential compactness, the sequence $(x_n)_{n \in \N}$ admits a
-convergent subsequence $(x_{\varphi(k)})_{k \in \N}$ converging to some
-$y \in X$, where $\varphi : \N \to \N$ is strictly increasing. Set
-$S = \{\varphi(2m) : m \in \N\} \in \pow{\N}$. For every $m \in \N$ we have
-$\varphi(2m) \in S$ and hence $x_{\varphi(2m)} \in A_S$; because $A_S$ is
-closed and $x_{\varphi(2m)} \to y$, it follows that $y \in A_S$. On the other
-hand, injectivity of $\varphi$ ensures $\varphi(2m+1) \notin S$ for every
-$m \in \N$, so $x_{\varphi(2m+1)} \in B_S$, and closedness of $B_S$ forces
-$y \in B_S$. This contradicts $A_S \cap B_S = \emptyset$.
-\end{proof}
-
-\begin{lemma}[\v{S}apirovski\u{\i}'s splitting theorem for sequentially compact compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
-\label{lem:sapirovskii-splitting}
-Let $X$ be a sequentially compact, compact Hausdorff space.
+\begin{summarybox}[Chapter Roadmap]
+The final chapter of Part~\ref{part:theorems} proves the $\ZFC$ structure
+theorems governing the specialised classes of compact Hausdorff spaces---classes
+arising from order theory, compact topological groups, Banach space geometry,
+and Stone duality:
 \begin{enumerate}
-  \item If $X$ is nonempty, then some point $p \in X$ admits a local
-    $\pi$-base of cardinality at most $\cont$.
-  \item The set $Y \subseteq X$ of all points admitting a local $\pi$-base of
-    cardinality at most $\cont$ is dense in $X$.
+  \item \textbf{\Cref{sec:linearly-orderable}:} linearly ordered compacta
+    (Mazurkiewicz--Sierpi\'nski classification of countable compacta,
+    orderability of zero-dimensional compact metric spaces, the equivalence
+    $\mathrm{C}_1 \Leftrightarrow \mathrm{hPar}$ for compact LOTS, and
+    metrizability of linearly orderable Corson compacta).
+  \item \textbf{\Cref{sec:dyadic}:} dyadic compacta and the Gerlits--Efimov
+    cube-embedding theorem, yielding four simultaneous metrization collapses
+    and Efimov's higher-weight $\beta\N$ theorem.
+  \item \textbf{\Cref{sec:corson-eberlein-f}:} Banach-space and scattered
+    compacta---Rosenthal's $\mathrm{ccc}$ metrization theorem for Eberlein
+    compacta, Alster's theorem for scattered Corson compacta, Yakovlev's
+    open-subspace covering theorems for Eberlein and Corson compacta, and
+    separability of scattered $\mathrm{ccc}$ spaces.
+  \item \textbf{\Cref{sec:stone-f-parovicenko}:} Stonean spaces, $F$-spaces,
+    the $\ZFC$ collapse of $\mathrm{ccc}$ $F$-spaces to extremally disconnected
+    spaces, and Parovi\v{c}enko's $1963$ $\ZFC$ $\N^*$-surjection theorem.
 \end{enumerate}
-\end{lemma}
-
-\begin{proof}
-For~(1), suppose for contradiction that no point of $X$ admits a local
-$\pi$-base of cardinality at most $\cont$.
-
-\emph{Step 1: Single-stage finite cover.} Let $\mathcal{V}$ be any family of
-nonempty open subsets of $X$ with $\card{\mathcal{V}} \le \cont$. For each
-$x \in X$, our hypothesis gives an open neighbourhood $O_x$ of $x$ containing
-no member of $\mathcal{V}$. By regularity of $X$, choose open neighbourhoods
-$U_x, G_x$ of $x$ with $x \in U_x \subseteq \cl{U_x} \subseteq G_x \subseteq
-\cl{G_x} \subseteq O_x$, and set $W_x = X \setminus \cl{G_x}$. Then $U_x$ and
-$W_x$ are open, $\cl{W_x} \subseteq X \setminus G_x$ so $\cl{U_x} \cap
-\cl{W_x} = \emptyset$, and every $V \in \mathcal{V}$ meets $W_x$ (otherwise
-$V \subseteq \cl{G_x} \subseteq O_x$, impossible). Compactness of $X$ extracts
-a finite subcover $X = \bigcup_{i < n} U_i$ together with open partners
-$W_0, \dots, W_{n-1}$ satisfying $\cl{U_i} \cap \cl{W_i} = \emptyset$ and
-$V \cap W_i \ne \emptyset$ for all $V \in \mathcal{V}$ and $i < n$.
-
-\emph{Step 2: Transfinite recursion over $\cont^+$.} By transfinite recursion
-for $\alpha < \cont^+$, let $\mathcal{V}_\alpha$ be the collection of all
-nonempty finite intersections of sets drawn from
-$\{U_\beta(i), W_\beta(i) : \beta < \alpha,\; i < n_\beta\}$. Because
-$\card{\alpha} \le \cont$, the pool of earlier sets has cardinality at most
-$\cont$, and so $\card{\mathcal{V}_\alpha} \le \cont$. Applying Step~1 to
-$\mathcal{V}_\alpha$ yields an integer $n_\alpha \in \N$ and finite families
-$(U_\alpha(i), W_\alpha(i))_{i < n_\alpha}$ of open subsets of $X$ such that
-$\cl{U_\alpha(i)} \cap \cl{W_\alpha(i)} = \emptyset$,
-$\bigcup_{i < n_\alpha} U_\alpha(i) = X$, and $V \cap W_\alpha(i) \ne
-\emptyset$ for every $V \in \mathcal{V}_\alpha$ and $i < n_\alpha$.
-
-\emph{Step 3: Extracting an independent family.} Because $\cont^+$ is a
-regular uncountable cardinal, there exists $n \in \N$ such that
-$J_0 = \{\beta < \cont^+ : n_\beta = n\}$ is cofinal in $\cont^+$. We prove by
-induction on $k = \card{E}$ for subsets $E \subseteq \{0, \dots, n-1\}$ that
-there do \emph{not} exist $\alpha_0 < \cont^+$, $V_0 \in \mathcal{V}_{\alpha_0}$,
-and a cofinal subset $J \subseteq \{\beta \in J_0 : \beta > \alpha_0\}$ such
-that $V_0 \subseteq \bigcup_{i \in E} U_\beta(i)$ for every $\beta \in J$.
-Applying this claim to $E = \{0, \dots, n-1\}$, $V_0 = X \in
-\mathcal{V}_{\alpha_0}$ (empty intersection), and $J = \{\beta \in J_0 :
-\beta > \alpha_0\}$ then yields the desired contradiction.
-
-For $k = 0$ ($E = \emptyset$), the claim is immediate since $V_0$ is nonempty.
-Suppose $k = \card{E} \ge 1$ and the claim holds for all proper subsets of
-$E$. Fix $i_0 \in E$, write $U'(\beta) = U_\beta(i_0)$ and $W'(\beta) =
-W_\beta(i_0)$, and for disjoint finite subsets $F, G \subseteq J$ set
-\[
-  P(F, G) = V_0 \cap \Bigl(\bigcap_{\beta \in F} U'(\beta)\Bigr) \cap
-  \Bigl(\bigcap_{\beta \in G} W'(\beta)\Bigr).
-\]
-Consider two exhaustive cases:
-\begin{itemize}
-  \item \emph{Blocked case:} There exist disjoint finite $F, G \subseteq J$
-    with $P(F, G) \ne \emptyset$ such that
-    $\{\beta \in J : P(F, G) \cap U'(\beta) = \emptyset\}$ is cofinal in
-    $\cont^+$. Choose $\alpha_1 < \cont^+$ strictly above $\alpha_0$ and all
-    elements of $F \cup G$; then $P(F, G) \in \mathcal{V}_{\alpha_1}$, and the
-    set $J_1 = \{\beta \in J : \beta > \alpha_1 \text{ and } P(F, G) \cap
-    U'(\beta) = \emptyset\}$ is cofinal in $\cont^+$. For every $\beta \in J_1$,
-    since $P(F, G) \subseteq V_0 \subseteq \bigcup_{i \in E} U_\beta(i)$ and
-    $P(F, G) \cap U_\beta(i_0) = \emptyset$, we have $P(F, G) \subseteq
-    \bigcup_{i \in E \setminus \{i_0\}} U_\beta(i)$, contradicting the
-    induction hypothesis for $E \setminus \{i_0\}$.
-  \item \emph{Unblocked case:} For every pair of disjoint finite subsets
-    $F, G \subseteq J$ with $P(F, G) \ne \emptyset$, there exists
-    $\gamma_0 < \cont^+$ such that $P(F, G) \cap U'(\beta) \ne \emptyset$ for
-    all $\beta \in J$ with $\beta > \gamma_0$. Choosing $\gamma < \cont^+$
-    strictly above $\alpha_0$, $\gamma_0$, and all elements of $F \cup G$,
-    every $\beta \in J$ with $\beta > \gamma$ satisfies $P(F, G) \in
-    \mathcal{V}_\beta$ and hence \emph{both} $P(F, G) \cap U'(\beta) \ne
-    \emptyset$ and $P(F, G) \cap W'(\beta) \ne \emptyset$.
-
-    We now choose a strictly increasing sequence $(\beta_\xi)_{\xi < \cont^+}$
-    in $J$ by transfinite recursion over $\cont^+$. At stage $\xi < \cont^+$,
-    there are at most $\card{\xi} \le \cont$ earlier indices $\beta_\eta$
-    ($\eta < \xi$) and hence at most $\cont$ pairs of disjoint finite subsets
-    $(F, G)$ drawn from $\{\beta_\eta : \eta < \xi\}$; inductively, each such
-    $P(F, G)$ is nonempty and carries a threshold $\gamma(F, G) < \cont^+$. By
-    regularity of $\cont^+$, there exists $b < \cont^+$ strictly dominating all
-    $\beta_\eta$ ($\eta < \xi$) and all $\gamma(F, G)$; by cofinality of $J$,
-    pick $\beta_\xi \in J$ with $\beta_\xi > b$. By induction on
-    $\card{F \cup G}$ (peeling off the largest index at each step), every
-    finite combination $V_0 \cap (\bigcap_{\eta \in F} U'(\beta_\eta)) \cap
-    (\bigcap_{\eta \in G} W'(\beta_\eta))$ for disjoint finite $F, G \subset
-    \cont^+$ is nonempty. Fixing an injection $\iota : \pow{\N} \hookrightarrow
-    \cont^+$ and setting $A_S = \cl{U'(\beta_{\iota(S)})}$ and $B_S =
-    \cl{W'(\beta_{\iota(S)})}$ produces an independent family of pairs of
-    disjoint closed subsets of $X$ indexed by $\pow{\N}$, contradicting
-    \cref{lem:indep-closed-not-seqc}.
-\end{itemize}
-This proves~(1).
-
-For~(2), let $U \subseteq X$ be any nonempty open set. By regularity, choose a
-nonempty open set $V$ with $\cl{V} \subseteq U$. Because $\cl{V}$ is a closed
-subspace of $X$, it is nonempty, compact, Hausdorff, and sequentially compact,
-so~(1) yields a point $p \in \cl{V} \subseteq U$ and a local $\pi$-base
-$\mathcal{B}_{\cl{V}}$ at $p$ in the subspace $\cl{V}$ with
-$\card{\mathcal{B}_{\cl{V}}} \le \cont$. For each $P \in \mathcal{B}_{\cl{V}}$,
-choose an open set $O_P \subseteq X$ with $O_P \cap \cl{V} = P$. Since $P$ is
-a nonempty subset of $\cl{V}$ contained in the open set $O_P$, the open set
-$O_P \cap V$ is nonempty. Moreover, given any open neighbourhood $W$ of $p$ in
-$X$, there exists $P \in \mathcal{B}_{\cl{V}}$ with $P \subseteq W \cap
-\cl{V}$, whence $O_P \cap V \subseteq O_P \cap \cl{V} = P \subseteq W$. Thus
-$\{O_P \cap V : P \in \mathcal{B}_{\cl{V}}\}$ is a local $\pi$-base at $p$ in
-$X$ of cardinality at most $\cont$, so $p \in Y \cap U$ and $Y$ is dense in
-$X$.
-\end{proof}
-
-\begin{theorem}[\v{S}apirovski\u{\i}'s weight bound for sequentially compact $\mathrm{ccc}$ compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
-\label{thm:sapirovskii-seqc-ccc}
-Every sequentially compact, compact Hausdorff space $X$ satisfying the
-countable chain condition has a dense subset of cardinality at most $\cont$ and
-satisfies $w(X) \le \cont$.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}seq\allowbreak{}Compact\_\allowbreak{}ccc\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
-\end{theorem}
-
-\begin{proof}
-By \cref{lem:sapirovskii-splitting}(2), let $Y \subseteq X$ be a dense subset
-such that every $p \in Y$ admits a local $\pi$-base $\mathcal{B}_p$ of
-nonempty open sets in $X$ with $\card{\mathcal{B}_p} \le \cont$. We adapt the
-Charlesworth--\v{S}apirovski\u{\i} closure recursion of \cref{thm:sapirovskii}
-to the dense subspace $Y$ (using only regularity and $\mathrm{ccc}$).
-
-\emph{Step 1: A dense subset $D \subseteq Y$ of size at most $\cont$.} Define
-subsets $A_\alpha \subseteq Y$ for $\alpha < \omega_1$ by transfinite
-recursion: letting $S_\alpha = \bigcup_{\beta < \alpha} A_\beta \subseteq Y$
-and $\mathcal{V}_\alpha = \bigcup_{p \in S_\alpha} \mathcal{B}_p$, form
-$A_\alpha$ by adjoining to $S_\alpha$ one point from $Y \setminus
-\cl{\bigcup \mathcal{C}}$ for each countable subfamily $\mathcal{C} \subseteq
-\mathcal{V}_\alpha$ whose union is not dense in $X$ (such a point exists in
-$Y$ because $Y$ is dense and $X \setminus \cl{\bigcup \mathcal{C}}$ is
-nonempty and open). Inductively, $\card{S_\alpha} \le \aleph_0 \cdot \cont =
-\cont$, $\card{\mathcal{V}_\alpha} \le \cont \cdot \cont = \cont$, and there
-are at most $\cont^{\aleph_0} = \cont$ countable subfamilies of
-$\mathcal{V}_\alpha$, so $\card{A_\alpha} \le \cont$. Set $D =
-\bigcup_{\alpha < \omega_1} A_\alpha \subseteq Y$; then $\card{D} \le \aleph_1
-\cdot \cont = \cont$.
-
-To see that $D$ is dense in $X$, suppose for contradiction that there exists
-$y \in X \setminus \cl{D}$, and choose by regularity an open neighbourhood $R$
-of $y$ with $\cl{R} \cap \cl{D} = \emptyset$. Consider the open family
-$\mathcal{U} = \{P \in \bigcup_{p \in D} \mathcal{B}_p : P \cap R =
-\emptyset\}$. By the $\mathrm{ccc}$ maximal-disjoint-family observation of
-\cref{thm:sapirovskii}, there exists a countable subfamily $\mathcal{C}
-\subseteq \mathcal{U}$ with $\bigcup \mathcal{U} \subseteq \cl{\bigcup
-\mathcal{C}}$. Since $\omega_1$ has uncountable cofinality, there is $\alpha <
-\omega_1$ such that $\mathcal{C} \subseteq \mathcal{V}_\alpha$. Because every
-$P \in \mathcal{C}$ is disjoint from the nonempty open set $R$, we have
-$\cl{\bigcup \mathcal{C}} \ne X$, so stage $\alpha$ placed a point $w \in
-A_\alpha \subseteq D \subseteq Y$ outside $\cl{\bigcup \mathcal{C}}$. Then $O =
-(X \setminus \cl{R}) \cap (X \setminus \cl{\bigcup \mathcal{C}})$ is an open
-neighbourhood of $w$; picking $P \in \mathcal{B}_w$ with $P \subseteq O$ gives
-$P \in \mathcal{U}$ and hence $P \subseteq \cl{\bigcup \mathcal{C}}$,
-contradicting $P \subseteq O$ and $P \ne \emptyset$.
-
-\emph{Step 2: Weight at most $\cont$.} Let $\mathcal{B}_{\mathrm{all}} =
-\bigcup_{p \in D} \mathcal{B}_p$; then $\card{\mathcal{B}_{\mathrm{all}}} \le
-\cont \cdot \cont = \cont$. Exactly as in Step~2 of \cref{thm:sapirovskii},
-the family $\mathcal{W}$ of all regular open sets $\Int(\cl{\bigcup
-\mathcal{C}})$ over countable subfamilies $\mathcal{C} \subseteq
-\mathcal{B}_{\mathrm{all}}$ has cardinality at most $\cont^{\aleph_0} = \cont$
-and forms a basis for $X$: given open $U \ni x$, pick open $V \ni x$ with
-$\cl{V} \subseteq U$, use $\mathrm{ccc}$ to select a countable subfamily
-$\mathcal{C} \subseteq \{P \in \mathcal{B}_{\mathrm{all}} : P \subseteq V\}$
-with dense union inside $\bigcup \{P \in \mathcal{B}_{\mathrm{all}} : P
-\subseteq V\}$, and verify $\cl{\bigcup \mathcal{C}} = \cl{V}$ from density of
-$D$, whence $x \in V \subseteq \Int(\cl{\bigcup \mathcal{C}}) \subseteq U$.
-\end{proof}
-
-In fact, the independent-family engine of \cref{lem:sapirovskii-splitting}
-yields an even sharper $\ZFC$ bound due to \v{S}apirovski\u{\i}~(1980): the
-absence of an embedded copy of $\beta\N$ alone (without assuming countable
-tightness or sequential compactness) already forces $w(X) \le \cont$ under
-$\mathrm{ccc}$, eliminating $12$ candidates from the $28$-property cover in
-$\ZFC$ (every $\mathrm{ccc} \land \neg\beta\N \land w > \cont$ combination,
-including all high-weight $\mathrm{ccc}$ Efimov candidates).
-
-\begin{theorem}[\v{S}apirovski\u{\i}'s weight bound without $\beta\N$~\cite{sapirovskii-1980,handbook-set-theoretic-topology}]
-\label{thm:sapirovskii-no-betanat}
-Every compact Hausdorff space $X$ satisfying the countable chain condition and
-containing no topological copy of $\beta\N$ has a dense subset of cardinality at
-most $\cont$ and satisfies $w(X) \le \cont$:
-\[
-  \mathrm{Cmp} \land \Ttwo \land \mathrm{ccc} \land \neg\beta\N
-  \implies w \le \cont.
-\]
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}ccc\_\allowbreak{}not\_\allowbreak{}contains\allowbreak{}Beta\allowbreak{}Nat\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
-\end{theorem}
-
-\begin{proof}
-Observe that \cref{lem:sapirovskii-splitting} produces an independent family
-$\{(A_S, B_S) : S \in \pow{\N}\}$ of pairs of disjoint closed subsets of $X$
-indexed by $\pow{\N}$ (hence of cardinality $\cont$) whenever no point of a
-nonempty closed subspace $K \subseteq X$ admits a local $\pi$-base of
-cardinality at most $\cont$. By Urysohn's lemma on $X$, pick for each
-$S \in \pow{\N}$ a continuous function $f_S : X \to \I$ with $f_S = 0$ on $A_S$
-and $f_S = 1$ on $B_S$. Independence of $\{(A_S, B_S)\}$ implies that the
-continuous product map $F : X \to \I^{\pow{\N}}$, $F(x)(S) = f_S(x)$, maps $X$
-onto a compact subspace containing $\{0, 1\}^{\pow{\N}}$: for every point
-$p \in \{0, 1\}^{\pow{\N}}$, finite intersections of the closed sets
-$f_S^{-1}(\{p(S)\})$ are nonempty by independence, so compactness yields
-$x \in X$ with $F(x) = p$. Since $\{0, 1\}^{\pow{\N}} \cong \{0, 1\}^{\cont}$
-contains a closed copy of $\beta\N$ (via $u \mapsto (S \mapsto \mathbf{1}_{S \in u})$),
-restricting $F$ to a closed subset $M \subseteq F^{-1}(\beta\N)$ minimal with
-respect to mapping onto $\beta\N$ (by Zorn's lemma and compactness) yields an
-irreducible continuous surjection $g : M \twoheadrightarrow \beta\N$. Because
-$\beta\N$ is extremally disconnected, every irreducible continuous surjection
-onto $\beta\N$ is a homeomorphism (if $m_1 \ne m_2 \in M$ had $g(m_1) = g(m_2)$,
-disjoint open neighbourhoods $U_1 \ni m_1$ and $U_2 \ni m_2$ in $M$ would yield
-disjoint open sets $V_i = \beta\N \setminus g(M \setminus U_i)$ whose closures
-would be disjoint by extremal disconnectedness yet both contain $g(m_1)$ by
-minimality of $M$). Thus $X$ embeds $\beta\N$, contradicting $\neg\beta\N$.
-
-Consequently, the set $Y \subseteq X$ of points admitting a local $\pi$-base of
-cardinality at most $\cont$ is dense in $X$ (applying the same argument to the
-closure of any nonempty open subset $V \subseteq X$). Running Steps~1 and~2 of
-\cref{thm:sapirovskii-seqc-ccc} on $Y$ under $\mathrm{ccc}$ then produces a
-dense subset $D \subseteq Y$ of size at most $\cont$ and a regular-open basis of
-$X$ of size at most $\cont$, proving $w(X) \le \cont$.
-\end{proof}
-
-\begin{theorem}[Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} cardinality bound for radial $\mathrm{ccc}$ compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
-\label{thm:arhangelskii-sapirovskii-rad-ccc}
-Every radial, compact Hausdorff space $X$ satisfying the countable chain
-condition satisfies $\card{X} \le \cont$.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}radial\_\allowbreak{}ccc\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
-\end{theorem}
-
-\begin{proof}
-We first establish a general bound that holds in any regular Hausdorff radial
-$\mathrm{ccc}$ space $X$: for every dense subset $D \subseteq X$, every point
-$x \in X$ is the limit of an ordinary sequence in $D$, and therefore
-$\card{X} \le (\max(\aleph_0, \card{D}))^{\aleph_0}$. If $D = \emptyset$ then
-$X = \emptyset$ and the claim is trivial; assume $D \ne \emptyset$, and fix
-$x \in X$. If $x \in D$, the constant sequence $(x)$ converges to $x$. Assume
-instead that $x \notin D$. By Zorn's lemma, choose a maximal pairwise disjoint
-family $\mathcal{M}$ of nonempty open sets $U \subseteq X$ with
-$x \notin \cl{U}$. By $\mathrm{ccc}$, $\mathcal{M}$ is countable. Put $W =
-\bigcup \mathcal{M}$. We claim $W$ is dense in $X$: given any nonempty open
-set $O \subseteq X$, since $x \notin D$ and $D$ is dense, $O \setminus \{x\}$
-contains some point $z$; by regularity, pick a nonempty open neighbourhood
-$V \ni z$ with $\cl{V} \subseteq O \setminus \{x\}$. Then $x \notin \cl{V}$,
-so maximality of $\mathcal{M}$ forces $V$ (and hence $O$) to meet $W$. Since
-both $W$ and $D$ are dense and $W$ is open, $W \cap D$ is dense in $X$, so
-$x \in \cl{W \cap D}$.
-
-By radiality, there exists a nonempty well-ordered set $I$ and a transfinite
-sequence $(s_i)_{i \in I}$ in $W \cap D$ converging to $x$. In particular,
-$\mathcal{M}$ is nonempty and countable, so we may enumerate its members as
-$\{U_n : n \in \N\}$. For every $n \in \N$, since $x \notin \cl{U_n}$, the
-index set $\{i \in I : s_i \in U_n\}$ cannot be cofinal in $I$ (otherwise
-every neighbourhood of $x$ would meet $U_n$), so there exists $b_n \in I$ such
-that $s_i \notin U_n$ for all $i \ge b_n$. We deduce that $I$ admits a
-countable cofinal subset: if every countable subset of $I$ had a strict upper
-bound in $I$, then picking $m \in I$ with $b_n < m$ for all $n \in \N$ would
-force $s_m \notin \bigcup_{n \in \N} U_n = W$, a contradiction. Choosing a
-countable cofinal sequence $(u_k)_{k \in \N}$ in $I$ and replacing it by its
-cumulative maxima $v_0 = u_0$, $v_{k+1} = \max(v_k, u_{k+1})$ produces a
-monotone cofinal sequence $(v_k)_{k \in \N}$ in $I$, so $(s_{v_k})_{k \in \N}$
-is an ordinary sequence in $D$ converging to $x$. Because $X$ is Hausdorff,
-sequential limits are unique, giving an injection $X \hookrightarrow D^\N$ and
-hence $\card{X} \le (\max(\aleph_0, \card{D}))^{\aleph_0}$.
-
-Finally, assume $X$ is compact Hausdorff, radial, and $\mathrm{ccc}$. Every radial compact Hausdorff space is sequentially compact (if a sequence has no
-convergent subsequence, its range $R$ has a cluster point $x$ not appearing
-infinitely often, so $x \in \operatorname{cl}(R \setminus \{x\})$, and a
-well-ordered transfinite sequence in the countable set $R \setminus \{x\}$
-converging to $x$ must have countable cofinality by pigeonhole, yielding a
-convergent subsequence). Therefore \cref{thm:sapirovskii-seqc-ccc} produces
-a dense subset $D \subseteq X$ with $\card{D} \le \cont$, and the general
-bound above yields $\card{X} \le \cont^{\aleph_0} = \cont$.
-\end{proof}
-
-Another cardinality bound requires neither compactness nor $\mathrm{ccc}$ in
-full strength: radiality combines directly with separability via cofinality
-pigeonhole.
-
-\begin{proposition}[Radial separable cardinality bound]
-\label{prop:radial-sep-card}
-Every radial separable Hausdorff space $X$ satisfies $\card{X} \le \cont$.
-\end{proposition}
-
-\begin{proof}
-Fix a countable dense subset $D \subseteq X$. For any $x \in X \setminus D$,
-radiality supplies a well-ordered transfinite sequence
-$(d_\alpha)_{\alpha < \kappa}$ in $D$ converging to $x$, where we may assume
-$\kappa$ is a regular cardinal (passing to a cofinal subsequence). If $\kappa$
-were uncountable, countability of $D$ would force some fibre
-$\{\alpha < \kappa : d_\alpha = d\}$ to be cofinal in $\kappa$; the net would
-then have $d$ as a cluster point, forcing $x = d \in D$ by Hausdorffness, a
-contradiction. Hence $\kappa = \omega$, so every point of $X$ is the unique
-limit of a sequence in $D$, yielding $\card{X} \le \card{D}^{\aleph_0} \le
-\cont$.
-\end{proof}
-
-Three further cardinality bounds convert a weight bound $w(X) \le \cont$
-directly into the cardinality bound $\card{X} \le \cont$ without requiring
-$\mathrm{ccc}$ (and for sequential and scattered spaces, without even
-compactness): for Corson compacta via active coordinates, for Hausdorff
-sequential spaces via transfinite sequential closure, and for scattered spaces
-via Cantor--Bendixson ranks.
-
-\begin{proposition}[Corson weight--cardinality bound]
-\label{prop:corson-weight-card}
-Every Corson compactum $X$ of weight at most $\cont$ satisfies
-$\card{X} \le \cont$.
-\end{proposition}
-
-\begin{proof}
-Fix a Corson embedding $e : X \hookrightarrow \Sigma(\R^\Gamma)$ and a
-topological basis $\mathcal{B}$ of $X$ with $\card{\mathcal{B}} \le \cont$.
-Let $\Gamma_0 = \{\gamma \in \Gamma : \exists x \in X,\; e(x)(\gamma) \ne
-0\}$ be the set of active coordinates. For each $\gamma \in \Gamma_0$, the
-open set $U_\gamma = \{x \in X : e(x)(\gamma) \ne 0\}$ is nonempty, hence
-contains a nonempty basic open set $B_\gamma \in \mathcal{B}$. Choosing one
-witness point $x_B \in B$ for each nonempty $B \in \mathcal{B}$, we have
-$x_{B_\gamma} \in U_\gamma$ and thus $\gamma \in \supp(e(x_{B_\gamma}))$.
-Consequently,
-\[
-  \Gamma_0 \subseteq \bigcup_{\emptyset \ne B \in \mathcal{B}}
-  \supp\bigl(e(x_B)\bigr).
-\]
-Because every point of $\Sigma(\R^\Gamma)$ has countable support and
-$\card{\mathcal{B}} \le \cont$, it follows that $\card{\Gamma_0} \le \cont
-\cdot \aleph_0 = \cont$. Each $x \in X$ is uniquely determined by the pair
-$\bigl(\supp(e(x)),\, e(x)\restriction_{\supp(e(x))}\bigr)$, where
-$\supp(e(x))$ is a countable subset of $\Gamma_0$. Since $\Gamma_0$ has at
-most $\cont^{\aleph_0} = \cont$ countable subsets and each countable set
-admits at most $\cont^{\aleph_0} = \cont$ real-valued functions, we conclude
-that $\card{X} \le \cont \cdot \cont = \cont$.
-\end{proof}
-
-\begin{proposition}[Sequential weight--cardinality bound]
-\label{prop:sequential-weight-card}
-Every Hausdorff sequential space $X$ of weight at most $\cont$ satisfies
-$\card{X} \le \cont$.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}t2\_\allowbreak{}sequential\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
-\end{proposition}
-
-\begin{proof}
-Fix a basis $\mathcal{B}$ for $X$ with $\card{\mathcal{B}} \le \cont$.
-Selecting one point from each nonempty basic open set $U \in \mathcal{B}$
-yields a dense subset $E_0 \subseteq X$ with $\card{E_0} \le \cont$. For any
-subset $S \subseteq X$, write $\mathrm{seq}(S) = S \cup \{x \in X : \exists
-(u_n) \in S^\N,\; u_n \to x\}$ for the one-step sequential closure of $S$.
-Because $X$ is Hausdorff, sequential limits are unique, so there is an
-injection from $\mathrm{seq}(S) \setminus S$ into $S^\N$; hence whenever
-$\card{S} \le \cont$, we have
-\[
-  \card{\mathrm{seq}(S)} \le \card{S} + \card{S}^{\aleph_0}
-  \le \cont + \cont^{\aleph_0} = \cont.
-\]
-
-Define sets $D_\alpha \subseteq X$ for $\alpha < \omega_1$ by transfinite
-recursion via
-\[
-  D_\alpha = \mathrm{seq}\Bigl(E_0 \cup \bigcup_{\beta < \alpha} D_\beta\Bigr).
-\]
-By transfinite induction on $\alpha < \omega_1$, since $\alpha$ is countable
-and $\card{D_\beta} \le \cont$ for all $\beta < \alpha$, the union
-$E_0 \cup \bigcup_{\beta < \alpha} D_\beta$ has cardinality at most
-$\cont + \aleph_0 \cdot \cont = \cont$, and therefore $\card{D_\alpha} \le
-\cont$. Put $S = \bigcup_{\alpha < \omega_1} D_\alpha$; then $\card{S} \le
-\aleph_1 \cdot \cont = \cont$.
-
-We verify that $S$ is sequentially closed. Let $(u_n)_{n \in \N}$ be a
-sequence in $S$ converging to $x \in X$. For each $n \in \N$ pick
-$\alpha_n < \omega_1$ with $u_n \in D_{\alpha_n}$. By uncountable cofinality
-of $\omega_1$, there exists $\gamma < \omega_1$ strictly above every
-$\alpha_n$; then every term $u_n$ lies in $\bigcup_{\beta < \gamma} D_\beta$,
-so $x \in D_\gamma \subseteq S$. Because $X$ is sequential, $S$ is closed in
-$X$. Finally, $E_0 \subseteq D_0 \subseteq S$; since $E_0$ is dense in $X$, we
-obtain $S = \cl{E_0} = X$, and therefore $\card{X} = \card{S} \le \cont$.
-\end{proof}
-
-\begin{proposition}[Scattered weight--cardinality bound]
-\label{prop:scattered-weight-card}
-Every scattered space $X$ satisfies $\card{X} \le w(X)$; in particular, every
-scattered space of weight at most $\cont$ satisfies $\card{X} \le \cont$.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}scattered\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
-\end{proposition}
-
-\begin{proof}
-Define the Cantor--Bendixson iterated derived sets $X^{(\alpha)}$
-transfinitely by $X^{(0)} = X$, $X^{(\alpha + 1)} = \{x \in X^{(\alpha)} :
-x \text{ is an accumulation point of } X^{(\alpha)}\}$, and $X^{(\lambda)} =
-\bigcap_{\alpha < \lambda} X^{(\alpha)}$ at limit ordinals $\lambda$. Clearly
-$X^{(\beta)} \subseteq X^{(\alpha)}$ whenever $\alpha \le \beta$. We first
-verify that $X^{(\beta_0)} = \emptyset$ for some ordinal $\beta_0$: if
-$X^{(\alpha)}$ were nonempty for every ordinal $\alpha < \card{X}^+$, then by
-scatteredness each $X^{(\alpha)}$ would contain an isolated point
-$p_\alpha \in X^{(\alpha)} \setminus X^{(\alpha+1)}$; for $\alpha < \beta <
-\card{X}^+$ we have $p_\beta \in X^{(\beta)} \subseteq X^{(\alpha+1)}$ whereas
-$p_\alpha \notin X^{(\alpha+1)}$, so $\alpha \mapsto p_\alpha$ would inject
-$\card{X}^+$ into $X$, a contradiction.
-
-Thus for every $x \in X$, the set $\{\gamma : x \notin X^{(\gamma+1)}\}$ is
-nonempty (it contains $\beta_0$), so it has a least ordinal $\operatorname{rk}(x)
-= \alpha$. By minimality of $\alpha$, $x \in X^{(\gamma+1)}$ for every
-$\gamma < \alpha$, which implies $x \in X^{(\alpha)}$ (trivially if $\alpha =
-0$ or $\alpha$ is a successor, and by monotonicity $X^{(\gamma+1)} \subseteq
-X^{(\gamma)}$ if $\alpha$ is a limit ordinal). Hence $x \in X^{(\alpha)}
-\setminus X^{(\alpha+1)}$, meaning that $x$ is isolated in $X^{(\alpha)}$.
-
-Fix any basis $\mathcal{B}$ for $X$ (in particular, one with
-$\card{\mathcal{B}} \le \cont$). For each $x \in X$, because $x$ is not an
-accumulation point of $X^{(\operatorname{rk}(x))}$, there is an open
-neighbourhood $V_x$ of $x$ with $V_x \cap X^{(\operatorname{rk}(x))} = \{x\}$.
-Choose a basic open set $B_x \in \mathcal{B}$ with $x \in B_x \subseteq V_x$.
-We claim that the map $\varphi : X \to \mathcal{B}$, $\varphi(x) = B_x$, is
-injective. Indeed, suppose $B_x = B_y$, and without loss of generality assume
-$\operatorname{rk}(x) \le \operatorname{rk}(y)$. Then $y \in
-X^{(\operatorname{rk}(y))} \subseteq X^{(\operatorname{rk}(x))}$ and
-$y \in B_y = B_x \subseteq V_x$, forcing $y \in V_x \cap
-X^{(\operatorname{rk}(x))} = \{x\}$ and hence $y = x$. Therefore $\card{X} \le
-\card{\mathcal{B}} \le \cont$.
-\end{proof}
-
-\section{Hereditary Paracompactness and Complete Normality}
-\label{sec:hereditary-paracompact}
-
-Under $\mathrm{Cmp} \land \Ttwo$, global paracompactness and normality hold
-automatically (\cref{prop:ambient-ch}), so the hereditary strengthening of
-these properties carries striking structural force: hereditary paracompactness
-forces Fr\'echet--Urysohn convergence, collapses to perfect normality under
-$\mathrm{ccc}$, and collapses to Eberlein compactness for scattered spaces,
-while complete normality lifts sequentiality all the way to
-Fr\'echet--Urysohn.
-
-\begin{proposition}[Hereditary paracompactness with $\mathrm{ccc}$ implies $\Tsix$]
-\label{prop:hpar-ccc-t6}
-Every hereditarily paracompact compact Hausdorff space $X$ satisfying the
-countable chain condition is perfectly normal.
-\end{proposition}
-
-\begin{proof}
-We first recall that every paracompact $\mathrm{ccc}$ space $Y$ is Lindel\"of:
-given an open cover $\mathcal{U}$ of $Y$, take a locally finite open
-refinement $\mathcal{V}$. By Zorn's lemma, pick a maximal pairwise disjoint
-family $\mathcal{W}$ of nonempty open subsets of $Y$ each meeting only
-finitely many members of $\mathcal{V}$. By $\mathrm{ccc}$, $\mathcal{W}$ is
-countable; by local finiteness of $\mathcal{V}$, every nonempty open set
-contains a nonempty open set meeting only finitely many members of
-$\mathcal{V}$, so $\bigcup \mathcal{W}$ is dense in $Y$. Hence every nonempty
-$V \in \mathcal{V}$ meets some $W \in \mathcal{W}$, and since each $W$ meets
-only finitely many $V \in \mathcal{V}$, the nonempty sets in $\mathcal{V}$
-form a countable family, giving a countable subcover of $\mathcal{U}$.
-
-Now let $U \subseteq X$ be any open subset. Then $U$ inherits $\mathrm{ccc}$
-(pairwise disjoint nonempty open subsets of $U$ are open in $X$) and is
-paracompact by hereditary paracompactness, hence Lindel\"of. By regularity of
-$X$, each $x \in U$ has a closed neighbourhood $K_x \subseteq U$; extracting a
-countable subcover of $U$ from $\{\Int(K_x) : x \in U\}$ writes $U$ as a
-countable union of closed sets ($F_\sigma$). Taking complements, every closed
-subset of $X$ is $G_\delta$. Since $X$ is normal (\cref{prop:ambient-ch}), $X$
-is perfectly normal.
-\end{proof}
-
-The next two theorems rely on a classical structural decomposition of locally
-compact paracompact spaces~\cite[Theorem~5.1.27]{engelking}, which we record
-briefly as a lemma.
-
-\begin{lemma}[Clopen $\sigma$-compact decomposition]
-\label{lem:lc-par-decomp}
-Every locally compact, paracompact Hausdorff space $Y$ decomposes as a
-pairwise disjoint union $Y = \bigsqcup_{\alpha} Y_\alpha$ of clopen
-$\sigma$-compact subspaces.
-\end{lemma}
-
-\begin{proof}
-Cover $Y$ by open sets with compact closures and let $\mathcal{V}$ be a
-locally finite open refinement consisting of nonempty relatively compact sets.
-Define an equivalence relation on $Y$ by declaring $y \sim z$ if there exists
-a finite chain $V_0, V_1, \dots, V_k \in \mathcal{V}$ with $y \in V_0$,
-$z \in V_k$, and $V_i \cap V_{i+1} \ne \emptyset$ for $0 \le i < k$. Each
-equivalence class $Y_\alpha$ is a union of sets from $\mathcal{V}$, hence
-open, and therefore also closed (as the complement of the union of the other
-classes). Moreover, each compact set $\cl{V}$ ($V \in \mathcal{V}$) meets
-only finitely many members of the locally finite family $\mathcal{V}$, so by
-induction on chain length $k$, the sets of $\mathcal{V}$ reachable from a
-fixed $V_0 \subseteq Y_\alpha$ form a countable subfamily. Their closures are
-compact sets inside $Y_\alpha$ covering $Y_\alpha$, so each $Y_\alpha$ is
-$\sigma$-compact.
-\end{proof}
-
-\begin{theorem}[Hereditary paracompactness implies Fr\'echet--Urysohn]
-\label{thm:hpar-fu}
-Every hereditarily paracompact compact Hausdorff space $X$ is
-Fr\'echet--Urysohn.
-\end{theorem}
-
-\begin{proof}
-Let $S \subseteq X$ and $x \in \cl{S}$. If $x \in S$, the constant sequence
-$(x)$ suffices; assume $x \in \cl{S} \setminus S$. By
-\cref{prop:ambient-ch}(5) and hereditary paracompactness, $Y = X \setminus
-\{x\}$ is locally compact, Hausdorff, and paracompact, so
-\cref{lem:lc-par-decomp} yields a decomposition $Y = \bigsqcup_\alpha
-Y_\alpha$ into pairwise disjoint clopen $\sigma$-compact subspaces.
-
-\emph{Case 1:} $S$ meets infinitely many distinct summands
-$Y_{\alpha_0}, Y_{\alpha_1}, \dots$. Pick $s_n \in S \cap Y_{\alpha_n}$ for
-each $n \in \N$. Given any open neighbourhood $U$ of $x$ in $X$, the
-complement $K = X \setminus U$ is a compact subset of $Y$, so the open cover
-$\{Y_\alpha\}$ of $K$ has a finite subcover. Thus $K$ meets only finitely many
-$Y_{\alpha_n}$, whence $s_n \in U$ for all sufficiently large $n$, so
-$s_n \to x$.
-
-\emph{Case 2:} $S$ meets only finitely many summands. Their union $Z$ is
-clopen in $Y$ and $\sigma$-compact, and satisfies $S \subseteq Z$ (since
-$x \notin S$ and $S$ meets no other summands). Using local compactness of $Z$, we can
-write $Z = \bigcup_{n=0}^\infty K_n$ as a countable union of compact subsets
-of $Z$ with $K_n \subseteq \Int_Z(K_{n+1})$ for all $n$ (start from any
-compact exhaustion $Z = \bigcup_n C_n$, set $K_0 = C_0$, and inductively cover
-the compact set $K_n \cup C_{n+1}$ by finitely many relatively compact open
-subsets of $Z$, letting $K_{n+1}$ be the union of their closures). For each
-$n$, $K_n$ is closed in $X$ and $x \notin K_n$, so $x \in \cl{S}$ implies
-$S \setminus K_n \ne \emptyset$; pick $s_n \in S \setminus K_n$. For any open
-neighbourhood $U$ of $x$ in $X$, the set $Z \setminus U = Z \cap (X \setminus
-U)$ is closed in the compact set $X \setminus U$ (because $Z$ is closed in
-$Y$) and is therefore compact. The open sets $\Int_Z(K_n)$ cover $Z \setminus
-U$, so $Z \setminus U \subseteq K_N$ for some $N$. Then for all $n \ge N$,
-$s_n \in Z \setminus K_n \subseteq Z \setminus K_N \subseteq U$, proving
-$s_n \to x$.
-\end{proof}
-
-\begin{theorem}[Hereditarily paracompact scattered compacta are Eberlein]
-\label{thm:hpar-scattered-eberlein}
-Every hereditarily paracompact, scattered, compact Hausdorff space $X$ is
-Eberlein compact.
-\end{theorem}
-
-\begin{proof}
-Since $X$ is compact Hausdorff and scattered, every connected component of $X$
-is compact Hausdorff, connected, and scattered, hence a singleton; by
-\cref{prop:ambient-ch}(4), $X$ is zero-dimensional. Let $E \subseteq X$ be the
-open set of all points admitting a clopen neighbourhood that is Eberlein
-compact, and put $F = X \setminus E$.
-
-Suppose for contradiction that $F \ne \emptyset$. By scatteredness, $F$ has an
-isolated point $x \in F$, and by zero-dimensionality there is a clopen
-neighbourhood $K$ of $x$ with $K \cap F = \{x\}$. Thus $Y = K \setminus \{x\}$
-is a locally compact, paracompact, zero-dimensional subspace contained in $E$.
-Applying \cref{lem:lc-par-decomp}, write $Y = \bigsqcup_\alpha Y_\alpha$ as a
-disjoint union of clopen $\sigma$-compact subspaces. Each $Y_\alpha$ is a
-countable union of compact subsets of $E$, and every point of $E$ has a clopen
-Eberlein compact neighbourhood inside $Y_\alpha$; covering each compact piece
-by finitely many such clopen sets expresses $Y_\alpha$ as a countable union
-$\bigcup_{n=0}^\infty C_{\alpha,n}$ of clopen Eberlein compact subsets.
-Replacing $C_{\alpha,n}$ by the disjoint differences $L_{\alpha,n} =
-C_{\alpha,n} \setminus \bigcup_{k < n} C_{\alpha,k}$ (each still clopen and
-Eberlein compact) writes $Y = \bigsqcup_{\beta \in B} L_\beta$ as a pairwise
-disjoint union of clopen Eberlein compact subsets of $K$.
-
-For each $\beta \in B$, choose an embedding $e_\beta : L_\beta \hookrightarrow
-c_0(\Gamma_\beta)$ and compose coordinatewise with $t \mapsto t / (1 +
-\card{t})$ so that all coordinates lie in $(-1, 1)$ while remaining in
-$c_0(\Gamma_\beta)$. Set $\Gamma = B \sqcup \bigsqcup_{\beta \in B}
-\Gamma_\beta$, and define $\Phi : K \to c_0(\Gamma)$ by $\Phi(x) = 0$, while
-for $y \in L_\beta$ we put $\Phi(y)(\beta) = 1$, $\Phi(y)(\gamma) =
-e_\beta(y)(\gamma)$ for $\gamma \in \Gamma_\beta$, and $\Phi(y)(\delta) = 0$
-for all other coordinates $\delta \in \Gamma$. Then $\Phi(K) \subseteq
-c_0(\Gamma)$ and $\Phi$ is injective (the indicator coordinate $\beta$
-separates $L_\beta$ from $x$ and from all $L_{\beta'}$ with $\beta' \ne
-\beta$, while $e_\beta$ separates points inside $L_\beta$). Moreover, $\Phi$
-is continuous at every $y \in L_\beta$ (as $L_\beta$ is clopen) and at $x$
-(every coordinate $\delta \in \Gamma$ is supported on a single compact set
-$L_\beta$ not containing $x$, so it vanishes identically on the open
-neighbourhood $K \setminus L_\beta$ of $x$). By \cref{prop:ambient-ch}(2),
-$\Phi$ embeds $K$ into $c_0(\Gamma)$, so $K$ is Eberlein compact and hence
-$x \in E$, a contradiction.
-
-Therefore $E = X$. By compactness, $X$ is covered by finitely many clopen
-Eberlein compact sets; passing to their finite disjoint clopen differences
-and taking the coordinatewise disjoint sum of their $c_0$-embeddings embeds
-$X$ into a $c_0$-space.
-\end{proof}
-
-Complete normality is strictly weaker than hereditary paracompactness
-($\omega_1 + 1$ is completely normal and not even countably tight), yet in the
-presence of sequentiality it already forces the Fr\'echet--Urysohn property.
-
-\begin{theorem}[Completely normal sequential compacta are Fr\'echet--Urysohn~\cite{engelking}]
-\label{thm:t5-seq-fu}
-Every completely normal, sequential, compact Hausdorff space $X$ is
-Fr\'echet--Urysohn.
-\end{theorem}
-
-\begin{proof}
-Let $A \subseteq X$, and let $A_1$ be the set of all limits of convergent
-sequences in $A$. Suppose for contradiction that $A_1 \ne \cl{A}$; then $A_1$
-is not closed. Because $X$ is sequential, $A_1$ is not sequentially closed, so
-there exist $y \in X \setminus A_1$ and a sequence $(y_n)_{n \in \N}$ in $A_1$
-converging to $y$. Only finitely many $y_n$ can lie in $A$ (otherwise a
-subsequence in $A$ would converge to $y$, contradicting $y \notin A_1$), and
-no value can repeat infinitely often (as $y_n \to y \notin A_1$). Passing to a
-subsequence, we may assume the points $y_n \in A_1 \setminus A$ are pairwise
-distinct and all different from $y$.
-
-Since the compact subset $\{y_n : n \in \N\} \cup \{y\}$ has each $y_n$ as an
-isolated point, regularity and Hausdorffness permit us to construct
-inductively pairwise disjoint open neighbourhoods $U_n \ni y_n$ with
-$y \notin \cl{U_n}$ for every $n$. Because $y_n \in A_1$, choose for each $n$
-a sequence $(a_{n,k})_{k \in \N}$ in $A \cap U_n$ converging to $y_n$. Put
-\[
-  P = \{y_n : n \in \N\}, \qquad
-  B = \{a_{n,k} : n, k \in \N\}, \qquad
-  F = \cl{B} \setminus (B \cup P \cup \{y\}).
-\]
-We claim that $P$ and $F$ are separated sets. First, $\cl{P} = P \cup \{y\}$
-because $y_n \to y$, so $\cl{P} \cap F = \emptyset$ by definition of $F$.
-Second, for each $n$, the open set $U_n$ misses all $U_m$ ($m \ne n$), so
-$B \cap U_n = \{a_{n,k} : k \in \N\}$; because $a_{n,k} \to y_n$, we have
-$\cl{B} \cap U_n = \cl{B \cap U_n} \cap U_n = (\{a_{n,k} : k \in \N\} \cup
-\{y_n\}) \cap U_n \subseteq B \cup P$, whence $U_n \cap F = \emptyset$. Thus
-$y_n \notin \cl{F}$ for every $n$, proving $P \cap \cl{F} = \emptyset$.
-
-By complete normality ($\Tfive$), there exist disjoint open sets $G \supseteq
-P$ and $H \supseteq F$. For each $n$, since $y_n \in G$ and $a_{n,k} \to y_n$,
-pick an index $f(n)$ such that $x_n := a_{n, f(n)} \in G \cap U_n \subseteq
-A \cap G$. The sequence $(x_n)_{n \in \N}$ lies in $A$ and therefore cannot
-converge to $y \notin A_1$, so there is an open neighbourhood $W$ of $y$ such
-that $x_n \notin W$ for infinitely many $n$. By compactness of $X \setminus W$,
-the infinite set of indices $\{n : x_n \notin W\}$ yields a cluster point
-$z \in X \setminus W$ of the sequence $(x_n)$ (in particular, $z \ne y$). For
-every $m \in \N$, the open set $U_m$ contains only the single term $x_m$ of
-the sequence $(x_n)$, so Hausdorffness implies $z \notin U_m$; since
-$B \cup P \subseteq \bigcup_{m \in \N} U_m$, we deduce $z \notin B \cup P \cup
-\{y\}$. On the other hand, $z \in \cl{\{x_n : n \in \N\}} \subseteq \cl{B}
-\cap \cl{G}$, so $z \in F \cap \cl{G} \subseteq H \cap \cl{G}$. Since $H$ is
-open, this contradicts $G \cap H = \emptyset$.
-\end{proof}
-
-Complete normality is notoriously fragile under Cartesian products. Kat\v{e}tov's
-classical theorem~\cite[Theorem~2.7.16]{engelking} is often stated under the
-assumption that the second factor contains a nontrivial convergent sequence; in
-fact, compactness and $\Tone$ separation of any infinite second factor already
-suffice, using only a countable non-closed cluster-point subset.
-
-\begin{theorem}[General cluster-point Kat\v{e}tov product theorem~\cite{engelking}]
-\label{thm:katetov-cluster-point}
-Let $X$ be a topological space and let $Y$ be an infinite compact $\Tone$
-space. If the product $X \times Y$ is completely normal ($\Tfive$), then $X$ is
-perfectly normal ($\Tsix$).
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}product\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}compact\_\allowbreak{}t1\_\allowbreak{}infinite\_\allowbreak{}perfectly\allowbreak{}Normal}.)}
-\end{theorem}
-
-\begin{proof}
-Because $Y$ is infinite, fix an injection $e : \N \hookrightarrow Y$. By
-compactness of $Y$, the sequence $(e(n))_{n \in \N}$ (formally, the pushforward
-of the cofinite filter along $e$) admits a cluster point $y_0 \in Y$. We claim
-that $y_0 \in \cl{S}$, where $S = e(\N) \setminus \{y_0\}$. Indeed, given any
-open neighbourhood $W$ of $y_0$ in $Y$, the cluster-point property ensures that
-$e(n) \in W$ for infinitely many $n \in \N$; because $e$ is injective, at most
-one index satisfies $e(n) = y_0$, so there exists $n \in \N$ with
-$e(n) \in W \cap S$. In particular, $S$ is nonempty and countable, so we may
-enumerate $S = \{y_n : n \in \N\}$ with $y_n \ne y_0$ for all $n \in \N$ and
-$y_0 \in \cl{\{y_n : n \in \N\}}$.
-
-Because $Y$ is nonempty, $X$ embeds homeomorphically into $X \times Y$ as the
-slice $X \times \{y_0\}$, so $X$ inherits complete normality (and in particular
-normality) from $X \times Y$. It remains to show that every closed subset
-$F \subseteq X$ is a $G_\delta$ set. Consider the two subsets
-\[
-  A = (X \setminus F) \times \{y_0\}, \qquad
-  B = F \times S
-\]
-of $X \times Y$. Since $Y$ is $\Tone$, the singleton $\{y_0\}$ is closed in
-$Y$, so $\cl{A} = \cl{X \setminus F} \times \{y_0\}$ is disjoint from $B$
-(as $y_0 \notin S$). Since $F$ is closed in $X$, we have
-$\cl{B} = F \times \cl{S}$, which is disjoint from $A$ (as
-$(X \setminus F) \cap F = \emptyset$). Thus $A$ and $B$ are separated sets in
-$X \times Y$.
-
-By complete normality of $X \times Y$, choose disjoint open subsets
-$U, V \subseteq X \times Y$ with $A \subseteq U$ and $B \subseteq V$. For each
-$n \in \N$, the horizontal slice
-\[
-  G_n = \{x \in X : (x, y_n) \in V\}
-\]
-is open in $X$ (being the preimage of $V$ under the continuous map
-$x \mapsto (x, y_n)$). We claim that
-\[
-  F = \bigcap_{n \in \N} G_n.
-\]
-If $x \in F$, then $(x, y_n) \in F \times S = B \subseteq V$ for every
-$n \in \N$, so $x \in \bigcap_{n \in \N} G_n$. Conversely, suppose for
-contradiction that $x \in \bigcap_{n \in \N} G_n$ while $x \notin F$. Then
-$(x, y_0) \in A \subseteq U$, so the vertical slice
-$U_x = \{z \in Y : (x, z) \in U\}$ is an open neighbourhood of $y_0$ in $Y$.
-Since $y_0 \in \cl{S}$, there exists $n \in \N$ with $y_n \in U_x$, i.e.\
-$(x, y_n) \in U$. Yet $x \in G_n$ gives $(x, y_n) \in V$, contradicting
-$U \cap V = \emptyset$. Hence $F = \bigcap_{n \in \N} G_n$ is a $G_\delta$ set
-in $X$, proving that $X$ is perfectly normal.
-\end{proof}
-
-\begin{remark}[Strength of the cluster-point formulation]
-\label{rem:katetov-cluster-strength}
-Eliminating the convergent-sequence hypothesis is essential in the compact
-Hausdorff classification: \cref{thm:katetov-cluster-point} rules out complete
-normality ($\Tfive$) for products $X \times Y$ even when \emph{neither} factor
-has a nontrivial convergent sequence---for example, products involving
-Fedorchuk's compactum $F_{\Diam}$ and its Alexandroff duplicates in
-\cref{ch:frontier} (since $F_{\Diam}$ is not perfectly normal, no product
-$F_{\Diam} \times Y$ with an infinite compact $\Tone$ factor $Y$ can be
-completely normal).
-\end{remark}
-
-A closely related classical obstruction governs squares $X \times X$ of
-non-metrizable compacta: by \v{S}neider's theorem~(1945), a compact Hausdorff
-space with a $G_\delta$ diagonal must be metrizable, so the square of any
-non-metrizable compactum is never perfectly normal (and its cube $X^3$ is never
-completely normal, by combining \v{S}neider's theorem with
-\cref{thm:katetov-cluster-point}).
-
-\begin{theorem}[\v{S}neider's $G_\delta$-diagonal metrization theorem~\cite{sneider-1945,engelking}]
-\label{thm:sneider-gdelta-diag}
-Let $X$ be a compact Hausdorff space whose diagonal
-$\Delta_X = \{(x, x) : x \in X\}$ is a $G_\delta$ subset of $X \times X$. Then
-$X$ is metrizable. In particular, if $X$ is compact, Hausdorff, and
-non-metrizable, then $X \times X$ is not perfectly normal ($\neg\Tsix$) and
-$X^3$ is not completely normal ($\neg\Tfive$).
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}gDelta\_\allowbreak{}diagonal\_\allowbreak{}metrizable} and \texttt{compact\_\allowbreak{}t2\_\allowbreak{}not\_\allowbreak{}metrizable\_\allowbreak{}prod\_\allowbreak{}not\_\allowbreak{}perfectly\allowbreak{}Normal}.)}
-\end{theorem}
-
-\begin{proof}
-Write $\Delta_X = \bigcap_{n \in \N} W_n$ with each $W_n \subseteq X \times X$
-open. By compactness of $X$ and regularity of $X \times X$, construct by
-induction on $n \in \N$ a finite open cover $\mathcal{U}_n$ of $X$ such that
-$\cl{U} \times \cl{U} \subseteq W_n$ for every $U \in \mathcal{U}_n$: for each
-$x \in X$, pick open $V_x \ni x$ with $\cl{V_x} \times \cl{V_x} \subseteq W_n$,
-and extract a finite subcover. Let $\mathcal{B}$ be the countable family of all
-finite intersections of sets from $\bigcup_{n \in \N} \mathcal{U}_n$ (in
-particular, $\mathcal{B}$ is a countable family of open sets). We claim that
-$\mathcal{B}$ is a basis for $X$, or more directly that the countable collection
-of finite unions of members of $\mathcal{B}$ separates every point from every
-closed set. Given $x \in X$ and an open neighbourhood $O \ni x$, for each
-$n \in \N$ let $K_n = \bigcap \{\cl{U} : U \in \mathcal{U}_n,\; x \in U\}$.
-Each $K_n$ is closed and contains $x$; moreover, if $y \in \bigcap_{n \in \N} K_n$,
-then for every $n$ picking $U \in \mathcal{U}_n$ with $x \in U$ gives
-$(x, y) \in \cl{U} \times \cl{U} \subseteq W_n$, whence $(x, y) \in \Delta_X$
-and $y = x$. By compactness of $X \setminus O$, there exist finitely many sets
-$U_1, \dots, U_k \in \bigcup_{n \in \N} \mathcal{U}_n$ containing $x$ such that
-$\bigcap_{i=1}^k \cl{U_i} \subseteq O$, and hence
-$x \in \bigcap_{i=1}^k U_i \subseteq O$ with $\bigcap_{i=1}^k U_i \in \mathcal{B}$.
-Thus $X$ is second countable and compact Hausdorff, hence metrizable
-(\cref{prop:ambient-ch}(3)). If $X$ is non-metrizable, the closed diagonal
-$\Delta_X \subseteq X \times X$ cannot be $G_\delta$, so $X \times X$ fails
-$\Tsix$; applying \cref{thm:katetov-cluster-point} to $(X \times X) \times X$
-then forces $X^3$ to fail $\Tfive$.
-\end{proof}
+\end{summarybox}
 
 \section{Linearly Ordered Compacta}
 \label{sec:linearly-orderable}
@@ -1129,7 +102,6 @@ into the real line.
 \begin{theorem}[Zero-dimensional compact metrizable spaces are linearly orderable~\cite{engelking}]
 \label{thm:zd-met-lo}
 Every zero-dimensional compact metrizable space $X$ is linearly orderable.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}metrizable\_\allowbreak{}zero\allowbreak{}Dimensional\_\allowbreak{}linearly\allowbreak{}Orderable}.)}
 \end{theorem}
 
 \begin{proof}
@@ -1260,7 +232,7 @@ and $\mathrm{LO} \land \mathrm{ccc} \Rightarrow \mathrm{C}_1$ (a non-first-count
 point in a LOTS admits an uncountable monotone well-ordered chain of disjoint
 open intervals) shows that for compact LOTS, the five properties
 $\mathrm{C}_1$, $\mathrm{FU}$, $\mathrm{Seq}$, $t \le \omega$, and
-$\mathrm{hPar}$ all collapse to a single equivalence class!
+$\mathrm{hPar}$ all collapse to a single equivalence class.
 
 Even stronger collapse occurs when linear orderability meets Corson
 compactness. We first establish the connected case via a countable-support
@@ -1367,6 +339,7 @@ $\widetilde{X}$ (because $\widetilde{X}$ is connected, so it has no jumps).
 Hence $\widetilde{X}$ is second countable and therefore metrizable by
 \cref{prop:ambient-ch}(3), and its subspace $X$ is metrizable as well.
 \end{proof}
+
 
 \section{Dyadic Compacta and the Gerlits--Efimov Collapse}
 \label{sec:dyadic}
@@ -1549,8 +522,25 @@ and every infinite dyadic compactum has a nontrivial convergent sequence
 which contains a convergent sequence).
 \end{remark}
 
-\section{Corson, Eberlein, Scattered, and \texorpdfstring{$F$}{F}-Space Compacta}
+
+
+% ============================================================================
+\section{Banach-Space and Scattered Compacta: Rosenthal, Alster, and Yakovlev}
 \label{sec:corson-eberlein-f}
+% ============================================================================
+
+The structure theory of Eberlein and Corson compacta grew directly out of the
+geometry of weakly compactly generated (WCG) and weakly Lindel\"of determined
+(WLD) Banach spaces~\cite{amir-lindenstrauss-1968,rosenthal-1974,
+argyros-mercourakis-negrepontis-1988}. Within $\ZFC$, four landmark results
+rigidly constrain these classes: separable Corson compacta are metrizable;
+Rosenthal~(1974) upgraded this to all $\mathrm{ccc}$ Eberlein compacta;
+Alster~(1979) proved that scattered Corson compacta are automatically Eberlein
+compact; and Yakovlev~(1980) established the $\sigma$-metacompact and
+meta-Lindel\"of open-covering theorems that link Eberlein and Corson compacta
+to the Balogh--Fleissner--Shelah paracompactness theory of
+\cref{ch:hereditary-paracompactness}.
+
 
 We close this chapter with the structure theorems governing the remaining
 functional-analytic and Boolean classes: Corson compacta, Eberlein compacta,
@@ -1577,7 +567,7 @@ Eberlein compacta from Corson compacta at the independence level (under $\CH$,
 non-metrizable $\mathrm{ccc}$ Corson compacta exist, whereas under
 $\mathsf{MA}(\aleph_1)$ every $\mathrm{ccc}$ Corson compactum is metrizable;
 unconditionally in $\ZFC$, Eberlein and Corson compacta are separated by
-Todor\v{c}evi\'c's non-$\mathrm{ccc}$ Corson compactum in \cref{ch:atlas}).
+Todor\v{c}evi\'c's non-$\mathrm{ccc}$ Corson compactum in \cref{ch:atlas-convergence-corson}).
 
 \begin{theorem}[Rosenthal's theorem~\cite{encyclopedia-general-topology,handbook-set-theoretic-topology}]
 \label{thm:rosenthal-eberlein-ccc}
@@ -1736,8 +726,6 @@ $\cl{W}$ is compact) for every $m \in \N$ and $W \in \mathcal{W}_m$, and
 \[
   \bigcup_{m \in \N} \bigcup \mathcal{W}_m = U.
 \]
-\textup{(Formalised in Lean~4 as
-\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}eberlein\allowbreak{}Compact\_\allowbreak{}open\_\allowbreak{}sigma\allowbreak{}Point\allowbreak{}Finite\_\allowbreak{}compact\allowbreak{}Closure}.)}
 \end{theorem}
 
 \begin{proof}
@@ -1854,7 +842,6 @@ every family $\{U_i : i \in I\}$ of open subsets of $X$, there exists a
 sequence $(\mathcal{V}_m)_{m \in \N}$ of point-finite families of open subsets
 of $X$ such that every $V \in \mathcal{V}_m$ is contained in some $U_i$ and
 $\bigcup_{m \in \N} \bigcup \mathcal{V}_m = \bigcup_{i \in I} U_i$.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}eberlein\allowbreak{}Compact\_\allowbreak{}hereditarily\allowbreak{}Sigma\allowbreak{}Metacompact}.)}
 \end{corollary}
 
 \begin{proof}
@@ -1875,28 +862,30 @@ contributes only finitely many indices $i \in F_{m,j}$, so $\mathcal{V}_m$ is
 point-finite.
 \end{proof}
 
-\begin{remark}[Why the eleven remaining Eberlein candidates have no $\ZFC$ witness]
+\begin{remark}[The Arkhangel'ski\u{\i}--Tall Boundary for Eberlein and Corson Compacta]
 \label{rem:yakovlev-eb-11}
 By \cref{thm:yakovlev-open,cor:yakovlev-sigma-metacompact}, every open subspace
 of an Eberlein compactum is locally compact and $\sigma$-metacompact (hence
-meta-Lindel\"of). In the literature (external to our Lean~4 core), Gruenhage
-and Koszmider~(1996) proved under $\mathsf{MA}(\aleph_1)$ that every normal,
-locally compact, meta-Lindel\"of space is
-paracompact~\cite{encyclopedia-general-topology,pearl-2007-open-problems-ii}
-(compare Watson~1982 and Balogh~1989 under $V = L$ for normal locally compact
-metacompact and submetacompact spaces). Consequently, every completely normal
-($\Tfive$) Eberlein compactum is hereditarily paracompact under
-$\mathsf{MA}(\aleph_1)$. In Version~\MonographVersion, $30$ of the $41$ Eberlein candidates
-are realised in $\ZFC$, and all $11$ remaining Eberlein candidates lie inside
-$\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$---so none of them can admit
-a $\ZFC$ witness.
+meta-Lindel\"of). Combined with the Balogh--Fleissner--Shelah $\ZFC$
+paracompactness theorem (\cref{thm:bfs-zfc-paracompact}), hereditary
+paracompactness of a completely normal Eberlein or Corson compactum reduces
+purely to collectionwise Hausdorffness of its open subspaces. Gruenhage and
+Koszmider~\cite{gruenhage-koszmider-1996b} proved under $\mathsf{MA}(\aleph_1)$
+that every normal, locally compact, meta-Lindel\"of space is paracompact (with
+parallel results under $V = L$ due to Watson and Balogh, and under
+$\mathsf{PFA}(S)[S]$ due to Larson and Tall~\cite{larson-tall-2014}).
+Consequently, every completely normal Eberlein or Corson compactum is
+hereditarily paracompact under $\mathsf{MA}(\aleph_1)$. In our classification,
+all $30$ resolved Eberlein profiles are realised in $\ZFC$, while all $11$
+remaining Eberlein candidates lie inside $\mathrm{Eb} \land \Tfive \land
+\neg\mathrm{hPar}$---so none of them can admit a $\ZFC$ witness.
 \end{remark}
 
 Yakovlev~(1980) established a parallel $\ZFC$ covering theorem for the broader
 class of \emph{all} Corson compacta: weakening $c_0(\Gamma)$ to
 $\Sigma(\R^\Gamma)$ replaces $\sigma$-point-finite covers by point-countable
 covers, proving that every Corson compactum is hereditarily meta-Lindel\"of
-(and hence, by the same external Gruenhage--Koszmider theorem, every $\Tfive$
+(and hence, by the same Gruenhage--Koszmider theorem~\cite{gruenhage-koszmider-1996b}, every $\Tfive$
 Corson compactum is $\mathrm{hPar}$ under $\mathsf{MA}(\aleph_1)$).
 
 \begin{theorem}[Yakovlev's covering theorem for Corson compacta~\cite{yakovlev-1980,encyclopedia-general-topology}]
@@ -1910,7 +899,6 @@ Let $X$ be a Corson compactum.
     family $\{U_i : i \in I\}$ of open subsets of $X$ admits a point-countable
     open refinement covering $\bigcup_{i \in I} U_i$.
 \end{enumerate}
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}open\_\allowbreak{}point\allowbreak{}Countable\_\allowbreak{}compact\allowbreak{}Closure} and \texttt{corson\allowbreak{}Compact\_\allowbreak{}hereditarily\allowbreak{}Meta\allowbreak{}Lindelof}.)}
 \end{theorem}
 
 \begin{proof}[Proof sketch]
@@ -1953,6 +941,13 @@ $x \in D \cap U$. Thus $D$ is dense in $X$. On the other hand,
 $\{\{x\} : x \in D\}$ is a pairwise disjoint family of nonempty open sets, so
 $\mathrm{ccc}$ forces $D$ to be countable.
 \end{proof}
+
+
+
+% ============================================================================
+\section{Stonean Spaces, \texorpdfstring{$F$}{F}-Spaces, and Parovi\v{c}enko's Surjection Theorem}
+\label{sec:stone-f-parovicenko}
+% ============================================================================
 
 Finally, at the opposite extreme from convergence and Banach-space compacta
 stand the $F$-spaces and extremally disconnected compacta. Their defining
@@ -2053,7 +1048,6 @@ $F$-spaces.
 Every completely regular $F$-space $X$ satisfying the countable chain condition
 is extremally disconnected. In particular, every compact Hausdorff $F$-space
 satisfying $\mathrm{ccc}$ is extremally disconnected.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}completely\allowbreak{}Regular\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}ccc\_\allowbreak{}extremally\allowbreak{}Disconnected} and \texttt{compact\_\allowbreak{}t2\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}ccc\_\allowbreak{}extremally\allowbreak{}Disconnected}.)}
 \end{theorem}
 
 \begin{proof}
@@ -2107,9 +1101,7 @@ which is open. Thus $X$ is extremally disconnected.
 Let $X$ be a completely regular (in particular, compact Hausdorff) $F$-space.
 \begin{enumerate}
   \item If $X$ satisfies $\mathrm{ccc}$, then $X$ is zero-dimensional.
-    \textup{(Lean~4: \texttt{completely\allowbreak{}Regular\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}ccc\_\allowbreak{}zero\allowbreak{}Dimensional}.)}
   \item If $X$ is separable, then $X$ is extremally disconnected.
-    \textup{(Lean~4: \texttt{completely\allowbreak{}Regular\_\allowbreak{}f\allowbreak{}Space\_\allowbreak{}separable\_\allowbreak{}extremally\allowbreak{}Disconnected}.)}
 \end{enumerate}
 Under $\mathrm{Cmp} \land \Ttwo$, \cref{thm:f-ccc-ed} eliminates all nine
 candidate combinations in $F \land \mathrm{ccc} \land \neg\mathrm{ED}$ via
@@ -2136,12 +1128,11 @@ In $\ZFC$, every nonempty compact Hausdorff zero-dimensional space $K$ of
 weight at most $\aleph_1$ is a continuous image of the Stone--\v{C}ech
 remainder $\N^* = \beta\N \setminus \N$: there exists a continuous surjection
 $f : \N^* \twoheadrightarrow K$.
-\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}parovicenko\_\allowbreak{}zfc\_\allowbreak{}surjection\_\allowbreak{}of\_\allowbreak{}zero\allowbreak{}Dimensional\_\allowbreak{}weight\_\allowbreak{}le\_\allowbreak{}aleph\_\allowbreak{}one}.)}
 \end{theorem}
 
 \begin{proof}
 We use two $\ZFC$ properties of the compact Hausdorff zero-dimensional space
-$\N^*$ (verified in Lean~4 in \texttt{Remainder\allowbreak{}Parovicenko.lean}):
+$\N^*$:
 \begin{enumerate}
   \item[(a)] \emph{Countable clopen separation:} whenever $(A_n)_{n \in \N}$
     and $(B_n)_{n \in \N}$ are sequences of clopen subsets of $\N^*$ with
@@ -2274,7 +1265,8 @@ $(U, V) \in R$. Then $x \in \bigcap \mathcal{F}_p = \{f(p)\}$, proving
 $f(p) = x$ and hence surjectivity of $f$.
 \end{proof}
 
-In \cref{ch:frontier}, \cref{thm:parovicenko-zfc} powers the $\beta\N$-quotient
+In \cref{ch:suslin-b-ch}, \cref{thm:parovicenko-zfc} powers the $\beta\N$-quotient
 compactifications $\N \cup K_T$ and $\N \cup S$ of weight-$\aleph_1$ Suslin
 compacta, yielding separable perfectly normal non-hereditarily-separable
 compacta under $\ST$.
+

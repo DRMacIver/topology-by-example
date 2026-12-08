@@ -1,5 +1,5 @@
 This appendix pins down the combinatorial set theory underlying the independence
-phenomena and conditional constructions of \cref{ch:frontier} and
+phenomena and conditional constructions of Part~\ref{part:beyond-zfc} and
 \cref{app:conditional,app:theorems}: the definitions of the classical cardinal
 characteristics of the continuum, the combinatorial principles $\Diam$, $\ST$,
 $\mathsf{MA}(\kappa)$, and $\mathsf{MA}(\sigma\text{-centred})$, the
@@ -42,8 +42,7 @@ metatheory now live inside Lean~4 in the \emph{Topology by Example} library:
   $\ZFC$ independence for \textbf{all $19 / 19$} tracked axioms ($38$
   unprovability theorems, including $\mathsf{NSV}$, $\mathsf{OCA}(\aleph_1)$,
   and $\mathfrak{d} = \aleph_1$), and directly certifying \textbf{$14 / 14$
-  ($100\%$)} of the joint consistency entries in
-  \texttt{content/consistency.yaml} (\cref{sec:st-consistency}).
+  ($100\%$)} of our multi-axiom consistency regimes (\cref{sec:st-consistency}).
 \end{enumerate}
 \end{summarybox}
 
@@ -711,7 +710,7 @@ $\mathsf{MA}(\aleph_1)$.
 $\ZFC$ implications connecting the combinatorial principles of
 \cref{sec:st-principles} and the cardinal invariants of
 \cref{sec:st-cardinals}, together with dashed links showing how these axioms
-drive the conditional constructions and exclusions of \cref{ch:frontier}.
+drive the conditional constructions and exclusions of Part~\ref{part:beyond-zfc}.
 
 \begin{figure}[htbp]
 \centering
@@ -800,7 +799,7 @@ drive the conditional constructions and exclusions of \cref{ch:frontier}.
 \end{tikzpicture}
 \caption{The Lean-verified $\ZFC$ axiom implication graph (solid boxes and
 arrows) and its primary links to the compact Hausdorff independence results of
-\cref{ch:frontier} (dashed boxes and arrows). In addition,
+Part~\ref{part:beyond-zfc} (dashed boxes and arrows). In addition,
 $2^{\aleph_1} = \cont$ implies $\neg\CH$ in $\ZFC$ by Cantor's theorem.}
 \label{fig:axiom-graph}
 \end{figure}
@@ -1175,7 +1174,7 @@ metrizable (hence Baire), and have no isolated points.
 
 The implication graph of \cref{fig:axiom-graph} organizes every conditional
 theorem and witness entering the Version~\MonographVersion\ compact Hausdorff study of
-\cref{ch:frontier} ($257$ conditional-only profiles in \cref{app:conditional}):
+Part~\ref{part:beyond-zfc} ($257$ conditional-only profiles in \cref{app:conditional}):
 \begin{itemize}
   \item \textbf{Under $\Diam$ ($137$ profiles):} Ostaszewski's compactification
   $O^*$ and connected Ostaszewski $O_{\mathrm{conn}}^*$, Fedorchuk's $1975$
@@ -1234,17 +1233,16 @@ theorem and witness entering the Version~\MonographVersion\ compact Hausdorff st
 \subsection{Joint Consistency and Machine-Checked Forcing Models}
 \label{sec:st-consistency}
 
-\begin{remark}[100\% Lean-verified forcing certification of \texttt{content/consistency.yaml}]
+\begin{remark}[Full Lean-Verified Forcing Certification of All Fourteen Regimes]
 \label{rem:consistency-boundary}
 While every implication arrow in \cref{fig:axiom-graph} is proved inside $\ZFC$
-in this appendix, the relative and joint consistency of \textbf{every single
-axiom regime} used in \cref{ch:frontier}---all $14/14$ ($100\%$) entries of
-\texttt{content/\allowbreak{}consistency.yaml}, together with
-$\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$ (Model~8)
-and random-real forcing $L[\mathrm{Random}(\omega_2)]$ (Model~9)---is now
-\emph{itself machine-checked inside Lean~4} via our countable transitive model
-($M[G]$) forcing library (\texttt{TopologyByExample/Forcing/}, documented in
-the companion WIP monograph \emph{Set Theory by Example}, Version~0.3.0).
+in this appendix, the relative and joint consistency of every multi-axiom
+regime used in Part~\ref{part:beyond-zfc}---all $14/14$ ($100\%$) consistency
+regimes, together with $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) +
+\neg\mathsf{NSV}$ (Model~8) and random-real forcing
+$L[\mathrm{Random}(\omega_2)]$ (Model~9)---is itself machine-checked inside
+Lean~4 via our countable transitive model ($M[G]$) forcing library (documented
+in the companion monograph \emph{Set Theory by Example}, Version~0.3.0).
 \Cref{tab:joint-consistency} records both the Lean-verified CTM model and the
 classical literature provenance for each regime.
 \end{remark}
@@ -1317,7 +1315,7 @@ $\mathfrak{b} = \mathfrak{s} = \mathfrak{d} = \aleph_1 < \cont = \aleph_2$ &
 \cite{kunen-1980-independence-proofs,dow-fremlin-2007} \\
 \bottomrule
 \end{tabular}
-\caption{Joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$): \textbf{every single regime} ($14/14 = 100\%$ of \texttt{content/consistency.yaml}, plus $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1)$ and $L[\mathrm{Random}(\omega_2)]$) is directly machine-checked inside Lean~4 in \texttt{TopologyByExample/Forcing/} (\emph{Set Theory by Example}, Version~0.3.0).}
+\caption{Joint consistency reference table (relative to $\mathrm{Con}(\ZFC)$): all fourteen multi-axiom consistency regimes used in this monograph, together with $\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1)$ and $L[\mathrm{Random}(\omega_2)]$, are machine-checked inside Lean~4 (\emph{Set Theory by Example}, Version~0.3.0).}
 \label{tab:joint-consistency}
 \end{table}
 
@@ -1538,7 +1536,7 @@ $2^{\aleph_1} = \cont \Rightarrow \neg\CH$ &
 \texttt{Cardinal\allowbreak{}Arithmetic\allowbreak{}Cases.\allowbreak{}power\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}implies\_\allowbreak{}not\_\allowbreak{}ch} \\
 
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Part 4: Verified conditional topological exclusions under $\CH$ and $\mathsf{MA}(\aleph_1)$ (\cref{ch:frontier})}} \\
+\multicolumn{3}{@{}l}{\textbf{Part 4: Verified conditional topological exclusions and paracompactness theorems (\cref{ch:hereditary-paracompactness,ch:exclusions-frontier})}} \\
 \midrule
 
 $\CH \vdash |X|\le\cont \Rightarrow \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) &
@@ -1573,7 +1571,7 @@ Locally compact paracompactness \& Balogh--Fleissner--Shelah $\ZFC$ theorems (\c
 \texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch\{11LocallyCompactParacompact, 12GruenhageKoszmider\}} &
 \texttt{locally\allowbreak{}Compact\_\allowbreak{}t2\_\allowbreak{}locally\allowbreak{}CCC\_\allowbreak{}metacompact\_\allowbreak{}paracompact}, \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}t2\_\allowbreak{}locally\allowbreak{}CCC\_\allowbreak{}metalindelof\_\allowbreak{}paracompact}, \texttt{normal\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}t2\_\allowbreak{}metalindelof\_\allowbreak{}paracompact\_\allowbreak{}of\_\allowbreak{}cwh}, \texttt{corson\allowbreak{}Compact\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Paracompact\_\allowbreak{}of\_\allowbreak{}open\_\allowbreak{}cwh} \\
 
-Connected $\Tfive$ $\mathrm{C}_1/\mathrm{FU}$ compacta and irreducible Suslin--Fedorchuk (\cref{subsec:connected-t5-c1-fu,subsec:fedorchuk-77}) &
+Connected $\Tfive$ $\mathrm{C}_1/\mathrm{FU}$ compacta and irreducible Suslin--Fedorchuk (\cref{subsec:ch-luzin-seq-s,sec:gruenhage-nyikos,subsec:fedorchuk-77}) &
 \texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch12\{ConnectedT5, SuslinFedorchuk77\}} &
 \texttt{perfectly\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}unit\allowbreak{}Interval}, \texttt{Cone\allowbreak{}Mrowka\allowbreak{}QSet.\allowbreak{}Space}, \texttt{Cone\allowbreak{}Kunen\allowbreak{}Line.\allowbreak{}Space}, \texttt{Luzin\allowbreak{}Comb\allowbreak{}Compact.\allowbreak{}Space}, \texttt{Irred\allowbreak{}Suslin\allowbreak{}Fedorchuk77.\allowbreak{}Space} \\
 \end{longtable}
