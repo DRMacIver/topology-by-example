@@ -638,19 +638,20 @@ abbrev IsAlpha1Space (X : Type u) [TopologicalSpace X] : Prop :=
       ∀ n, ∃ N : ℕ, ∀ k ≥ N, s n k ∈ range t
 
 /-- A topological space `X` is an *`α_{1.5}`-space* (Shakhmatov / Nogura--Shakhmatov) if for
-every `x` and every sequence of sequences converging to `x`, there is a sequence `t → x` whose
-range meets infinitely many of the ranges `range (s n)` in an infinite set. -/
+every `x` and every sequence of infinite-range sequences converging to `x`, there is a sequence
+`t → x` containing all but finitely many terms of `s n` for infinitely many `n`. -/
 abbrev IsAlphaThreeHalvesSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (s : ℕ → ℕ → X),
-    (∀ n, Tendsto (s n) atTop (𝓝 x)) →
+    (∀ n, Tendsto (s n) atTop (𝓝 x) ∧ (range (s n)).Infinite) →
     ∃ t : ℕ → X, Tendsto t atTop (𝓝 x) ∧
-      {n : ℕ | ((range (s n)) ∩ range t).Infinite}.Infinite
+      {n : ℕ | ∃ N : ℕ, ∀ k ≥ N, s n k ∈ range t}.Infinite
 
-/-- A topological space `X` is an *`α₂`-space* if for every `x` and every sequence of sequences
-converging to `x`, there is a sequence `t → x` meeting every `range (s n)` infinitely often. -/
+/-- A topological space `X` is an *`α₂`-space* if for every `x` and every sequence of
+infinite-range sequences converging to `x`, there is a sequence `t → x` meeting every `range (s n)`
+infinitely often. -/
 abbrev IsAlpha2Space (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (s : ℕ → ℕ → X),
-    (∀ n, Tendsto (s n) atTop (𝓝 x)) →
+    (∀ n, Tendsto (s n) atTop (𝓝 x) ∧ (range (s n)).Infinite) →
     ∃ t : ℕ → X, Tendsto t atTop (𝓝 x) ∧
       ∀ n, ((range (s n)) ∩ range t).Infinite
 
@@ -839,15 +840,7 @@ abbrev IsUlamNonMeasurable (X : Type) : Prop :=
   ∀ U : Ultrafilter X, (∀ A : ℕ → Set X, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
     ∃ x : X, U = pure x
 
-
 /-! ## Section 1: Topological Invariants in Algebraic Environments (Ch. 1, Arhangel'skii) -/
-
-/-- Arhangel'skii Problem 3.10(a) (p. 7): Is every regular first-countable paratopological group
-subparacompact? -/
-def ArhangelskiiFirstCountableParatopologicalSubparacompact : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsParatopologicalGroup G → RegularSpace G → T1Space G → FirstCountableTopology G →
-    IsSubparacompact G
 
 /-- Arhangel'skii Problem 3.10(b) (p. 7): Is every regular first-countable semitopological group
 subparacompact? -/
@@ -924,14 +917,6 @@ def ArhangelskiiTychonoffRectifiableIsRetral : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     Nonempty X → T35Space X → IsRectifiableSpace X → IsRetralSpace X
 
-/-- Arhangel'skii Problem 5.14 (p. 16): Does every extremally disconnected Hausdorff
-quasitopological group contain an open abelian subgroup (with elements of order `≤ 2` or
-simply an open abelian subgroup)? -/
-def ArhangelskiiExtremallyDisconnectedQuasitopologicalClopenAbelianSubgroup : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsQuasitopologicalGroup G → T2Space G → ExtremallyDisconnected G →
-    ∃ H : Subgroup G, IsOpen (H : Set G) ∧ ∀ a ∈ H, ∀ b ∈ H, a * b = b * a
-
 /-- Arhangel'skii Problem 5.16 (p. 16): Does there exist in ZFC a non-discrete Hausdorff
 submaximal topological group? -/
 def ArhangelskiiZfcNondiscreteSubmaximalGroup : Prop :=
@@ -945,13 +930,6 @@ def ProtasovProductTwoNondiscreteGroupsResolvable : Prop :=
     IsTopologicalGroup G → T2Space G → ¬ DiscreteTopology G →
     IsTopologicalGroup H → T2Space H → ¬ DiscreteTopology H →
     IsResolvableSpace (G × H)
-
-/-- Arhangel'skii Problem 5.39 (p. 21): Must every regular extremally disconnected
-paratopological group be a topological group? -/
-def ArhangelskiiExtremallyDisconnectedRegularParatopologicalIsGroup : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsParatopologicalGroup G → RegularSpace G → T1Space G → ExtremallyDisconnected G →
-    IsTopologicalGroup G
 
 /-- Arhangel'skii Problem 5.40 (p. 21): Does there exist in ZFC a non-discrete regular
 extremally disconnected paratopological group? -/
@@ -975,14 +953,6 @@ def ArhangelskiiCEmbeddedSubgroupMoscowGroupIsMoscow : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G] (H : Subgroup G),
     IsTopologicalGroup G → T2Space G → IsMoscowSpace G →
     IsCEmbedded (H : Set G) → IsMoscowSpace H
-
-/-- Arhangel'skii Problem 6.8 (p. 25): Does every Hausdorff topological group embed as a
-topological subgroup into some Moscow Hausdorff topological group? -/
-def ArhangelskiiEveryGroupEmbedsInMoscowGroup : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G →
-    ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H) (φ : G →* H),
-      IsTopologicalGroup H ∧ T2Space H ∧ IsMoscowSpace H ∧ IsEmbedding (φ : G → H)
 
 /-- Arhangel'skii Problem 6.12 (p. 26): Is every Raĭkov-complete Hausdorff topological group
 projectively Moscow? -/
@@ -1013,33 +983,12 @@ def ArhangelskiiCountableProductPTGroupDieudonneCommutes : Prop :=
     (∀ n, IsDieudonneCompletion (G n) (μG n) (i n)) →
     IsDieudonneCompletion (∀ n, G n) (∀ n, μG n) (fun x n => i n (x n))
 
-/-- Arhangel'skii Problem 6.21(a) (p. 30): If `G` is a countably tight Hausdorff topological
-group, must `G × G` be a Moscow space? -/
-def ArhangelskiiCountablyTightGroupSquareMoscow : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G → CountablyTightSpace G →
-    IsMoscowSpace (G × G)
-
 /-- Arhangel'skii Problem 6.21(b) (p. 30): If `G` is a countably tight Hausdorff topological
 group, must `G × G` be a `PT`-group? -/
 def ArhangelskiiCountablyTightGroupSquarePT : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → CountablyTightSpace G →
     IsPTGroup (G × G)
-
-/-- Arhangel'skii Problem 6.21(c) (p. 30): If `G` is a countably tight Hausdorff topological
-group, must `G × G` have countable `o`-tightness? -/
-def ArhangelskiiCountablyTightGroupSquareCountableOTightness : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G → CountablyTightSpace G →
-    HasCountableOTightness (G × G)
-
-/-- Arhangel'skii Problem 6.22(a) (p. 30): If `G` is an extremally disconnected Hausdorff
-topological group, must `G × G` be a Moscow space? -/
-def ArhangelskiiExtremallyDisconnectedGroupSquareMoscow : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G → ExtremallyDisconnected G →
-    IsMoscowSpace (G × G)
 
 /-- Arhangel'skii Problem 6.22(b) (p. 30): If `G` is an extremally disconnected Hausdorff
 topological group, must `G × G` be a `PT`-group? -/
@@ -1054,15 +1003,6 @@ def ArhangelskiiExtremallyDisconnectedGroupSquareCountableOTightness : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → ExtremallyDisconnected G →
     HasCountableOTightness (G × G)
-
-/-- Arhangel'skii Problem 6.23 (p. 30): If `G` is an extremally disconnected Hausdorff
-topological group and `K` is a compact Hausdorff topological group, must `G × K` be a Moscow
-space? -/
-def ArhangelskiiExtremallyDisconnectedTimesCompactGroupMoscow : Prop :=
-  ∀ (G K : Type) [Group G] [Group K] [TopologicalSpace G] [TopologicalSpace K],
-    IsTopologicalGroup G → T2Space G → ExtremallyDisconnected G →
-    IsTopologicalGroup K → CompactSpace K → T2Space K →
-    IsMoscowSpace (G × K)
 
 /-- Yashchenko / Arhangel'skii Problem 6.24 (p. 31): Does every Moscow Hausdorff topological
 group have countable `o`-tightness? -/
@@ -1104,14 +1044,6 @@ free topological group `F(X)` be paracompact? -/
 def ArhangelskiiFreeGroupParacompactPSpaceParacompact : Prop :=
   ∀ (X F : Type) [TopologicalSpace X] [Group F] [TopologicalSpace F] (ι : X → F),
     IsParacompactArhangelskiiPSpace X → IsFreeTopologicalGroup X F ι → ParacompactSpace F
-
-/-- Arhangel'skii Problem 7.31(b) (p. 37): If `X = M × K` is the product of a metrizable space
-and a compact Hausdorff space, must its Markov free topological group `F(X)` be paracompact? -/
-def ArhangelskiiFreeGroupMetrizableTimesCompactParacompact : Prop :=
-  ∀ (M K F : Type) [TopologicalSpace M] [TopologicalSpace K] [Group F] [TopologicalSpace F]
-    (ι : M × K → F),
-    MetrizableSpace M → CompactSpace K → T2Space K →
-    IsFreeTopologicalGroup (M × K) F ι → ParacompactSpace F
 
 /-- Arhangel'skii Problem 10.4(b) (p. 42): Does every Tychonoff countably tight space embed as
 a subspace into some countably tight Hausdorff topological group? -/
@@ -1179,13 +1111,6 @@ countable cellularity (ccc) be separable? -/
 def ShakhmatovCccTopologicalFieldSeparable : Prop :=
   ∀ (K : Type) [Field K] [TopologicalSpace K],
     IsTopologicalField K → topCellularity K ≤ ℵ₀ → SeparableSpace K
-
-/-- Shakhmatov / Arhangel'skii Problem 10.17 (p. 44) & Shakhmatov Question 7.5 (p. 477): Must
-every countably compact sequential Hausdorff topological group be Fréchet--Urysohn? -/
-def ShakhmatovCountablyCompactSequentialGroupFrechet : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G → CountablyCompactSpace G → SequentialSpace G →
-    FrechetUrysohnSpace G
 
 /-- Arhangel'skii Problem 10.18(a) (p. 44): Must every countably compact sequential Hausdorff
 topological group be `ω`-monolithic? -/
@@ -2274,12 +2199,6 @@ def TkachenkoMaPrecompactGroupImageClosedSubgroupProductCC : Prop :=
       (∀ i, IsTopologicalGroup (K i) ∧ T2Space (K i) ∧ CountablyCompactSpace (K i)) ∧
       IsClosed (H : Set (∀ i, K i)) ∧ Continuous φ ∧ Bijective φ
 
-/-- Tkachenko (Section 2.3(a), p. 522): Does there exist in ZFC a countably compact Hausdorff
-group topology on the free abelian group of cardinality `c`? -/
-def TkachenkoZfcFreeAbelianGroupCardCCountablyCompact : Prop :=
-  ∃ (A : Type) (_ : CommGroup A) (_ : TopologicalSpace A) (ι : ℝ → A),
-    IsFreeAbelianGroupOn ℝ A ι ∧ IsTopologicalGroup A ∧ T2Space A ∧ CountablyCompactSpace A
-
 /-- Tkachenko (Section 2.3(b), p. 522): Does there exist in ZFC a countably compact Hausdorff
 group topology on some free abelian group of cardinality strictly greater than `c`? -/
 def TkachenkoZfcFreeAbelianGroupCardGtCCountablyCompact : Prop :=
@@ -2293,13 +2212,6 @@ def TkachenkoProductTwoStrictlyOBoundedGroupsStrictlyOBounded : Prop :=
   ∀ (G H : Type) [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H],
     IsStrictlyOBoundedGroup G → IsStrictlyOBoundedGroup H →
     IsStrictlyOBoundedGroup (G × H)
-
-/-- Tkachenko Problem 4.3(A) (p. 529): Is every `ℝ`-factorizable Hausdorff topological group
-pseudo-`ℵ₁`-compact? -/
-def TkachenkoRFactorizableGroupPseudoOmegaOneCompact : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G → IsRFactorizableGroup G →
-    IsPseudoAlephOneCompact G
 
 /-- Tkachenko Problem 4.3(B) (p. 529): Is every continuous homomorphic image of an
 `ℝ`-factorizable Hausdorff topological group (onto a Hausdorff topological group) again
@@ -2416,12 +2328,6 @@ def TkachenkoIntPowContinuumHereditarilyRFactorizable : Prop :=
   ∀ (Z : Type) [CommGroup Z] [TopologicalSpace Z],
     DiscreteTopology Z → (∃ e : ℤ ≃ Z, ∀ m n : ℤ, e (m + n) = e m * e n) →
     IsHereditarilyRFactorizable (ℝ → Z)
-
-/-- Tkachenko (after Conjecture 4.17(b)(iii), p. 533): Is every hereditarily `ℝ`-factorizable
-Hausdorff topological group pseudo-`ℵ₁`-compact (or hereditarily pseudo-`ℵ₁`-compact)? -/
-def TkachenkoHereditarilyRFactorizableGroupPseudoOmegaOneCompact : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsHereditarilyRFactorizable G → IsPseudoAlephOneCompact G
 
 /-- Tkachenko (after Theorem 4.28(a), p. 538): Is the product of a Lindelöf Hausdorff
 topological group and a precompact Hausdorff topological group necessarily `ℝ`-factorizable? -/

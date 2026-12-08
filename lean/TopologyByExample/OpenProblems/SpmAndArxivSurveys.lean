@@ -940,12 +940,6 @@ def SpmPerfectlyNormalEStarStarOmegaNotMenger : Prop :=
 def SpmSigmaSigmaStarImpliesQN : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsSigmaSigmaStarSpace X → IsQNSpace X
 
-/-- Whether every perfectly normal `wQN`-space satisfies `S₁(Γ, Γ)`
-[spm-bulletin-03, Problem 2.7]. -/
-def SpmPerfectlyNormalWQNImpliesS1GammaGamma : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [PerfectlyNormalSpace X] [T1Space X],
-    IsWQNSpace X → SelectionS1 (gammaCovers X) (gammaCovers X)
-
 /-- Whether `S_fin(Γ, T)` implies `S₁(T, T)` for sets of reals [spm-bulletin-04, Problem 4.2]. -/
 def SpmSfinGammaTauImpliesS1TauTau : Prop :=
   ∀ X : Set ℝ,
@@ -1556,38 +1550,6 @@ def CaoDiMaioMeccarielloWijsmanNormalIffMetrizable : Prop :=
     @NormalSpace (NonemptyClosed X) (wijsmanTopology X) ↔
     @MetrizableSpace (NonemptyClosed X) (wijsmanTopology X)
 
-/-- Whether the Wijsman hyperspace of every uniformly discrete non-separable metric space
-is non-normal [cao-2016-wijsman-open-problems, Question 2.5]. -/
-def CaoUniformlyDiscreteNonseparableWijsmanNonNormal : Prop :=
-  ∀ (X : Type) [MetricSpace X],
-    (∃ ε : ℝ, 0 < ε ∧ ∀ x y : X, x ≠ y → ε ≤ dist x y) →
-    ¬ SeparableSpace X →
-    ¬ @NormalSpace (NonemptyClosed X) (wijsmanTopology X)
-
-/-- Whether the Wijsman hyperspace of every non-separable metric space contains a closed
-copy of `ω₁ × (ω₁ + 1)` [cao-2016-wijsman-open-problems, Question 2.8]. -/
-def CaoNonseparableWijsmanContainsClosedOmega1ProdOmega1PlusOne : Prop :=
-  ∀ (X : Type) [MetricSpace X], ¬ SeparableSpace X →
-    letI : TopologicalSpace (NonemptyClosed X) := wijsmanTopology X
-    ∃ e : (OmegaOne × OnePoint OmegaOne) → NonemptyClosed X, IsClosedEmbedding e
-
-/-- Whether every non-normal Wijsman hyperspace contains a closed copy of `ω₁ × (ω₁ + 1)`
-[cao-2016-wijsman-open-problems, Question 2.9]. -/
-def CaoNonNormalWijsmanContainsClosedOmega1ProdOmega1PlusOne : Prop :=
-  ∀ (X : Type) [MetricSpace X],
-    letI : TopologicalSpace (NonemptyClosed X) := wijsmanTopology X
-    ¬ NormalSpace (NonemptyClosed X) →
-    ∃ e : (OmegaOne × OnePoint OmegaOne) → NonemptyClosed X, IsClosedEmbedding e
-
-/-- Whether for every completely metrizable space `X` and every compatible metric `d`, the
-Wijsman hyperspace is strongly Choquet [cao-2016-wijsman-open-problems, Question 3.9]. -/
-def CaoCompletelyMetrizableWijsmanStronglyChoquet : Prop :=
-  ∀ (X : Type) [t : TopologicalSpace X],
-    IsCompletelyMetrizableSpace X →
-    ∀ (m : MetricSpace X), m.toUniformSpace.toTopologicalSpace = t →
-      @IsStronglyChoquetSpace (@NonemptyClosed X m.toUniformSpace.toTopologicalSpace)
-        (@wijsmanTopology X m)
-
 /-- Whether a metrizable space whose Wijsman hyperspace is strongly Choquet for every
 compatible metric must be completely metrizable
 [cao-2016-wijsman-open-problems, Question 3.10]. -/
@@ -1598,34 +1560,6 @@ def CaoWijsmanAlwaysStronglyChoquetImpliesCompletelyMetrizable : Prop :=
       @IsStronglyChoquetSpace (@NonemptyClosed X m.toUniformSpace.toTopologicalSpace)
         (@wijsmanTopology X m)) →
     IsCompletelyMetrizableSpace X
-
-/-- Whether the Wijsman hyperspace of every pseudocomplete metric space is pseudocomplete
-[cao-2016-wijsman-open-problems, Question 3.11]. -/
-def CaoPseudocompleteMetricImpliesWijsmanPseudocomplete : Prop :=
-  ∀ (X : Type) [MetricSpace X],
-    IsPseudocompleteSpace X →
-    @IsPseudocompleteSpace (NonemptyClosed X) (wijsmanTopology X)
-
-/-- Whether the Wijsman hyperspace of every base-compact (resp. subcompact) metric space is
-base-compact (resp. subcompact) [cao-2016-wijsman-open-problems, Question 3.11]. -/
-def CaoSubcompactOrBaseCompactWijsman : Prop :=
-  (∀ (X : Type) [MetricSpace X],
-    IsSubcompactSpace X → @IsSubcompactSpace (NonemptyClosed X) (wijsmanTopology X)) ∧
-    (∀ (X : Type) [MetricSpace X],
-    IsBaseCompactSpace X → @IsBaseCompactSpace (NonemptyClosed X) (wijsmanTopology X))
-
-/-- Whether a metric space whose every finite power is Baire has a Baire Wijsman hyperspace
-[cao-2016-wijsman-open-problems, Question 4.4]. -/
-def CaoAllFinitePowersBaireImpliesWijsmanBaire : Prop :=
-  ∀ (X : Type) [MetricSpace X],
-    (∀ n : ℕ, BaireSpace (Fin n → X)) →
-    @BaireSpace (NonemptyClosed X) (wijsmanTopology X)
-
-/-- Zsilinszky's problem: whether the Wijsman hyperspace of every Baire metric space is
-Baire [cao-2016-wijsman-open-problems, Question 4.5]. -/
-def CaoZsilinszkyBaireMetricImpliesWijsmanBaire : Prop :=
-  ∀ (X : Type) [MetricSpace X],
-    BaireSpace X → @BaireSpace (NonemptyClosed X) (wijsmanTopology X)
 
 /-- Zsilinszky's problem: whether a metrizable space whose Wijsman hyperspace is Baire for
 every compatible metric must be Baire [cao-2016-wijsman-open-problems, Question 4.7]. -/

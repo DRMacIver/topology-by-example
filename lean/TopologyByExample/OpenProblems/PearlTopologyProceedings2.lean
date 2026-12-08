@@ -629,7 +629,6 @@ abbrev IsSmoothDendroid (X : Type) [TopologicalSpace X] : Prop :=
         ∀ C : Set X, IsCompact C → IsConnected C → p ∈ C → a ∈ C → L.val.val ⊆ C) →
       Tendsto K atTop (𝓝 L)
 
-
 /-! ### Section 1: Problems from M. E. Rudin's Lecture Notes (pp. 103–121) -/
 
 /-- Katětov–Mrówka problem on zero sets in the clopen `σ`-algebra
@@ -773,16 +772,6 @@ weight strictly greater than `𝔠`? -/
 def RudinC3RegularHereditarilyLindelofWeightGtC : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧ T1Space X ∧ HereditarilyLindelofSpace X ∧ (𝔠 : Cardinal.{0}) < topWeight X
-
-/-- van Douwen's embedding problem for first-countable compacta
-[pearl-2003-topology-proceedings-problems, Rudin's Lecture Notes, Problem C4, p. 108;
-Type A (ZFC)]. Can every first-countable compact Hausdorff space be embedded in a separable
-first-countable compact Hausdorff space? -/
-def RudinC4CompactFirstCountableEmbedsSeparableCompactFirstCountable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    CompactSpace X → T2Space X → FirstCountableTopology X →
-    ∃ (Y : Type) (_ : TopologicalSpace Y) (e : X → Y),
-      CompactSpace Y ∧ T2Space Y ∧ SeparableSpace Y ∧ FirstCountableTopology Y ∧ IsEmbedding e
 
 /-- van Douwen's `ω`-power cardinal invariance for remainders of locally compact `σ`-compact spaces
 [pearl-2003-topology-proceedings-problems, Rudin's Lecture Notes, Problem D7, p. 109;
@@ -1089,15 +1078,6 @@ def RudinG9PseudoArcRetractOfEveryContainingHiContinuum : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (e : PseudoArcConstruction.Space → X),
     IsMetricContinuum X → IsHereditarilyIndecomposable X → IsEmbedding e →
     ∃ r : X → PseudoArcConstruction.Space, Continuous r ∧ ∀ p, r (e p) = p
-
-/-- Lelek's problem on confluent images of span-zero continua
-[pearl-2003-topology-proceedings-problems, Rudin's Lecture Notes, Problem G11, p. 115;
-Type A (ZFC)]. Must every confluent continuous image of a metric continuum with span zero have
-span zero? -/
-def RudinG11ConfluentImageOfSpanZeroHasSpanZero : Prop :=
-  ∀ (X Y : Type) [MetricSpace X] [MetricSpace Y] (f : X → Y),
-    IsMetricContinuum X → IsMetricContinuum Y → HasSpanZero X →
-    IsConfluentMap f → HasSpanZero Y
 
 /-- Compact-covering metrizable images of complete metric spaces
 [pearl-2003-topology-proceedings-problems, Rudin's Lecture Notes, Problem H3 (1st printing),
@@ -1532,30 +1512,12 @@ def NyikosSurveyELocallyConnectedLSpaceZfc : Prop :=
     RegularSpace X ∧ T1Space X ∧ LocallyConnectedSpace X ∧
     HereditarilyLindelofSpace X ∧ ¬ SeparableSpace X
 
-/-- Navy's Problem 1 on first-countable regular para-Lindelöf nonparacompact spaces in ZFC
-[pearl-2003-topology-proceedings-problems, Nyikos Survey Note, Navy's Problem 1, p. 137;
-Type A (ZFC)]. Does there exist in ZFC a first-countable regular `T₁` para-Lindelöf space that is
-not paracompact? -/
-def NyikosSurveyNavyFirstCountableRegularParaLindelofNonparacompactZfc : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    RegularSpace X ∧ T1Space X ∧ FirstCountableTopology X ∧
-    IsParaLindelof X ∧ ¬ ParacompactSpace X
-
 /-- Navy–Watson Problem 111 on para-Lindelöf screenable normal spaces
 [pearl-2003-topology-proceedings-problems, Nyikos Survey Note, Watson Problem 111, p. 137;
 Type A (ZFC)]. Is every para-Lindelöf, screenable, normal `T₁` space paracompact? -/
 def NyikosSurveyWatson111ParaLindelofScreenableNormalParacompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsParaLindelof X → IsScreenable X → NormalSpace X → T1Space X → ParacompactSpace X
-
-/-- Watson's para-Lindelöf reduction for normal nonmetrizable Moore spaces
-[pearl-2003-topology-proceedings-problems, Nyikos Survey Note, Moore spaces, p. 137;
-Type A (ZFC)]. Does the existence of a normal nonmetrizable Moore space imply the existence of a
-para-Lindelöf normal nonmetrizable Moore space? -/
-def NyikosSurveyWatsonNormalMooreImpliesParaLindelofNormalMoore : Prop :=
-  (∃ (X : Type) (_ : TopologicalSpace X), IsMooreSpace X ∧ NormalSpace X ∧ ¬ MetrizableSpace X) →
-    ∃ (Y : Type) (_ : TopologicalSpace Y),
-      IsMooreSpace Y ∧ NormalSpace Y ∧ IsParaLindelof Y ∧ ¬ MetrizableSpace Y
 
 /-- Nyikos's metrizability problem for para-Lindelöf spaces with a `σ`-locally countable base
 [pearl-2003-topology-proceedings-problems, Nyikos Survey Note, Para-Lindelöf spaces, p. 136;
@@ -1565,13 +1527,6 @@ def NyikosSurveyParaLindelofSigmaLocallyCountableBaseMetrizable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → IsParaLindelof X →
     HasSigmaLocallyCountableBase X → MetrizableSpace X
-
-/-- Balogh's problem on para-Lindelöf collectionwise normal Dowker spaces
-[pearl-2003-topology-proceedings-problems, Nyikos Survey Note, Problem 110 Notes, p. 138;
-Type A (ZFC)]. Does there exist a para-Lindelöf collectionwise normal Dowker space? -/
-def NyikosSurveyBaloghParaLindelofCwnDowkerSpace : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    IsDowkerSpace X ∧ IsParaLindelof X ∧ IsCollectionwiseNormal X
 
 /-- Brechner's zero-dimensionality problem for `H(P)` [pearl-2003-topology-proceedings-problems,
 Brechner, Problem 1 (part 2), p. 144; Type A (ZFC)]. Is the homeomorphism group of the pseudo-arc
@@ -1674,13 +1629,6 @@ every first-countable linearly Lindelöf Tychonoff space Lindelöf? -/
 def OxfordArhangelskiiFirstCountableLinearlyLindelofIsLindelof : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X → FirstCountableTopology X → LinearlyLindelofSpace X → LindelofSpace X
-
-/-- Arhangel'skii's discretely Lindelöf problem for regular spaces
-[pearl-2003-topology-proceedings-problems, Oxford 2000 (Arhangel'skii), p. 155; Type A (ZFC)]. Is
-every discretely Lindelöf regular `T₁` space Lindelöf? -/
-def OxfordArhangelskiiDiscretelyLindelofRegularIsLindelof : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X → IsDiscretelyLindelof X → LindelofSpace X
 
 /-- Arhangel'skii's discretely Lindelöf problem for locally compact spaces
 [pearl-2003-topology-proceedings-problems, Oxford 2000 (Arhangel'skii), p. 156; Type A (ZFC)]. Is
@@ -1932,14 +1880,6 @@ def Lewis3EveryCantorGroupActsEffectivelyOnPseudoArc : Prop :=
       (∀ g h x, act (g * h, x) = act (g, act (h, x))) ∧
       (∀ g : G, (∀ x, act (g, x) = x) → g = 1)
 
-/-- Nadler's complete invariance problem for the pseudo-arc
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 4, p. 166; Type A (ZFC)]. Is every
-nonempty closed subset of the pseudo-arc the fixed-point set of some continuous self-map? -/
-def Lewis4PseudoArcCompleteInvarianceProperty : Prop :=
-  ∀ F : Set PseudoArcConstruction.Space, IsClosed F → F.Nonempty →
-    ∃ f : PseudoArcConstruction.Space → PseudoArcConstruction.Space,
-      Continuous f ∧ {x | f x = x} = F
-
 /-- Brechner–Lewis problem on plane-extendable stable homeomorphisms of the pseudo-arc
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 5, p. 166; Type A (ZFC)]. Does there exist
 a planar embedding of the pseudo-arc and a non-identity self-homeomorphism fixing a nonempty open
@@ -1970,14 +1910,6 @@ periodic homeomorphisms dense in the homeomorphism group `H(P)` of the pseudo-ar
 def Lewis7PeriodicHomeosDenseInPseudoArcHomeoGroup : Prop :=
   let P := PseudoArcConstruction.Space
   Dense {h : HomeoGroup P | ∃ n : ℕ, 0 < n ∧ ∀ x : P, (h.val.1 : P → P)^[n] x = x}
-
-/-- Brechner's square-root problem for periodic homeomorphisms of the pseudo-arc
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 8, p. 166; Type A (ZFC)]. Does every
-periodic self-homeomorphism `h` of the pseudo-arc admit a square root `g` with `g ∘ g = h`? -/
-def Lewis8PseudoArcPeriodicHomeoHasSquareRoot : Prop :=
-  let P := PseudoArcConstruction.Space
-  ∀ h : P ≃ₜ P, (∃ n : ℕ, 0 < n ∧ ∀ x : P, (h : P → P)^[n] x = x) →
-    ∃ g : P ≃ₜ P, ∀ x : P, g (g x) = h x
 
 /-- Toledo's induced-homeomorphism problem on inverse systems of finite graphs
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 10, p. 166; Type A (ZFC)]. Can every
@@ -2114,13 +2046,6 @@ with `dist x (f x) < ε` for all `x` has a fixed point? -/
 def Lewis28BellamyTreeLikeSmallDisplacementFpp : Prop :=
   ∀ (X : Type) [MetricSpace X], IsTreeLikeContinuum X →
     ∃ ε : ℝ, 0 < ε ∧ ∀ f : X → X, Continuous f → (∀ x : X, dist x (f x) < ε) → ∃ x : X, f x = x
-
-/-- Cook's fixed-point problem for hereditarily equivalent continua
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 30, p. 169; Rogers, p. 213;
-Type A (ZFC)]. Does every hereditarily equivalent metric continuum have the fixed-point property? -/
-def Lewis30CookHereditarilyEquivalentFpp : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsMetricContinuum X → IsHereditarilyEquivalent X → HasFixedPointProperty X
 
 /-- Bellamy's fixed-point problem for inverse limits of real projective planes
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 32, p. 169; Type A (ZFC)]. Does every
@@ -2322,21 +2247,6 @@ def Lewis85KennedyHomogeneousContinuumAdmitsNontrivialStableHomeo : Prop :=
     IsMetricContinuum X → IsHomogeneousSpace X →
     ∃ (h : X ≃ₜ X) (U : Set X), (∃ x, h x ≠ x) ∧ IsOpen U ∧ U.Nonempty ∧ ∀ x ∈ U, h x = x
 
-/-- Weak chainability of homogeneous tree-like continua
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 86 (variant), p. 174; Rogers, p. 208;
-Type A (ZFC)]. Is every nondegenerate homogeneous tree-like metric continuum weakly chainable? -/
-def Lewis86HomogeneousTreeLikeWeaklyChainable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsTreeLikeContinuum X → IsHomogeneousSpace X → IsWeaklyChainableContinuum X
-
-/-- Hereditary equivalence of homogeneous tree-like continua
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 86 (variant), p. 174; Rogers, p. 208;
-Type A (ZFC)]. Is every nondegenerate homogeneous tree-like metric continuum hereditarily
-equivalent? -/
-def Lewis86HomogeneousTreeLikeHereditarilyEquivalent : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsTreeLikeContinuum X → IsHomogeneousSpace X → IsHereditarilyEquivalent X
-
 /-- Rogers's classification problem for Type 2 homogeneous curves
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 88, p. 175; Rogers, p. 206 & p. 208;
 Type A (ZFC)]. Is every aposyndetic, non-locally-connected, 1-dimensional homogeneous metric
@@ -2346,13 +2256,6 @@ def Lewis88RogersTypeTwoCurveInverseLimitMengerCoveringMaps : Prop :=
     ∃ (f : ℕ → ↥mengerCurveSet → ↥mengerCurveSet),
       (∀ n, IsCoveringMap (f n)) ∧
       Nonempty (X ≃ₜ {s : ℕ → ↥mengerCurveSet // ∀ n, f n (s (n + 1)) = s n})
-
-/-- Rogers's arc problem for Type 2 homogeneous curves
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 89 Notes, p. 175; Rogers, p. 206;
-Type A (ZFC)]. Does every aposyndetic, non-locally-connected, 1-dimensional homogeneous metric
-continuum contain an embedded arc? -/
-def Lewis89RogersTypeTwoCurveContainsArc : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], IsTypeTwoCurve X → ∃ e : unitInterval → X, IsEmbedding e
 
 /-- Rogers's solenoid-quotient problem for cyclic indecomposable homogeneous curves
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 91, p. 175; Rogers, p. 207 & p. 208;
@@ -2369,14 +2272,6 @@ def Lewis91RogersCyclicIndecomposableHomogeneousCurveSolenoidQuotient : Prop :=
       (∀ k, 2 ≤ m k) ∧ IsContinuousDecomposition π ∧
       ∀ s : SolenoidSpace m,
         IsTreeLikeContinuum ↥(π ⁻¹' {s}) ∧ IsHomogeneousSpace ↥(π ⁻¹' {s})
-
-/-- Rogers's aposyndesis problem for higher-dimensional decomposable homogeneous continua
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 92, p. 175; Rogers, p. 210;
-Type A (ZFC)]. Is every decomposable homogeneous metric continuum of dimension `> 1` aposyndetic? -/
-def Lewis92RogersHigherDimDecomposableHomogeneousAposyndetic : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsMetricContinuum X → IsDecomposableContinuum X → IsHomogeneousSpace X →
-    ¬ CoveringDimLe 1 X → IsAposyndeticContinuum X
 
 /-- Rogers's strengthening of Jones's Aposyndetic Decomposition Theorem
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 93, p. 175; Rogers, p. 210;
@@ -2440,17 +2335,6 @@ def Lewis100BellamyArcwiseConnectedHomogeneousSmallCircles : Prop :=
     ¬ Nonempty (X ≃ₜ Circle) →
     ∀ ε : ℝ, 0 < ε → ∃ e : Circle → X, IsEmbedding e ∧
       ∀ z₁ z₂ : Circle, dist (e z₁) (e z₂) < ε
-
-/-- Wilson's problem on non-metric uniquely arcwise connected homogeneous continua
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 101, p. 176; Type A (ZFC)]. Does there
-exist a homogeneous compact Hausdorff continuum in which every two distinct points are joined by a
-unique Hausdorff arc (compact connected subset with exactly two non-cut points)? -/
-def Lewis101WilsonUniquelyArcwiseConnectedHomogeneousHausdorffContinuum : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    IsContinuum X ∧ IsHomogeneousSpace X ∧
-    ∀ x y : X, x ≠ y →
-      ∃! A : Set X, IsCompact A ∧ IsConnected A ∧ x ∈ A ∧ y ∈ A ∧
-        {z ∈ A | IsConnected (A \ {z})} = {x, y}
 
 /-- Lewis's problem on homogeneous curves without nondegenerate chainable subcontinua
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 102, p. 176; Type A (ZFC)]. Does there
@@ -2567,12 +2451,6 @@ def Lewis115YoungFourOdLikeNotTriodLikeArcContinuum : Prop :=
       ∀ y : ↥simpleFourOdSet, ∀ x₁ x₂ : X, f x₁ = y → f x₂ = y → dist x₁ x₂ < ε) ∧
     ¬ (∀ ε : ℝ, 0 < ε → ∃ f : X → ↥simpleTriodSet, Continuous f ∧ Surjective f ∧
       ∀ y : ↥simpleTriodSet, ∀ x₁ x₂ : X, f x₁ = y → f x₂ = y → dist x₁ x₂ < ε)
-
-/-- W. Kuperberg's problem on pseudo-contractibility of the pseudo-arc
-[pearl-2003-topology-proceedings-problems, Lewis, Problem 118 (UHPB 31), p. 177; Type A (ZFC)].
-Is the pseudo-arc not pseudo-contractible? -/
-def Lewis118KuperbergPseudoArcNotPseudoContractible : Prop :=
-  ¬ IsPseudoContractible PseudoArcConstruction.Space
 
 /-- W. Kuperberg's problem on pseudo-contractible non-contractible curves
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 118 Notes (UHPB 29), p. 177;

@@ -753,7 +753,6 @@ noncomputable abbrev regularityIndex (G : Type u) [Group G] [TopologicalSpace G]
 abbrev IsDieudonneComplete (X : Type u) [t : TopologicalSpace X] : Prop :=
   T35Space X ∧ ∃ u : UniformSpace X, u.toTopologicalSpace = t ∧ @CompleteSpace X u
 
-
 /-! ## Section 1: Glasner & Megrelishvili — Banach-Space Representations of Topological Groups -/
 
 /-- Every Polish topological group is Rosenthal representable
@@ -803,14 +802,6 @@ topological group `F(X)` reflexively representable? -/
 def GlasnerMegrelishviliFreeTopGroupCompactReflexiveRep : Prop :=
   ∀ (X G : Type) [TopologicalSpace X] [Group G] [TopologicalSpace G],
     CompactSpace X → T2Space X → IsFreeTopGroupOf X G → IsReflexivelyRepresentable G
-
-/-- Reflexive representability of free topological groups on Tychonoff spaces
-[hart-van-mill-simon-2014-recent-progress-iii, Glasner--Megrelishvili, Question 10.9(1)
-(Tychonoff case), p. 458; Type A (ZFC)]. For every Tychonoff space `X`, is the Markov free
-topological group `F(X)` reflexively representable? -/
-def GlasnerMegrelishviliFreeTopGroupTychonoffReflexiveRep : Prop :=
-  ∀ (X G : Type) [TopologicalSpace X] [Group G] [TopologicalSpace G],
-    T35Space X → IsFreeTopGroupOf X G → IsReflexivelyRepresentable G
 
 /-- Hilbert representability of free topological groups on compact Hausdorff spaces
 [hart-van-mill-simon-2014-recent-progress-iii, Glasner--Megrelishvili, Question 10.9(2) (Pestov,
@@ -1064,15 +1055,6 @@ p. 487; Type A (ZFC)]. Is every crowded monotonically normal space almost `𝔠`
 def JuhaszSoukupSzentmiklossyMonotonicallyNormalAlmostContinuumResolvable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsMonotonicallyNormal X → IsCrowdedSpace X → IsAlmostKappaResolvable X ℝ
-
-/-- Monotonically monolithic spaces with caliber `ℵ₁` are cosmic
-[hart-van-mill-simon-2014-recent-progress-iii, Gruenhage, Sec. 15 (after Theorem 15.5, Tkachuk),
-p. 490; Type A (ZFC)]. Is every regular `T₁` monotonically monolithic space having caliber `ℵ₁`
-necessarily cosmic? -/
-def TkachukMonotonicallyMonolithicCaliberAlephOneCosmic : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X → IsMonotonicallyMonolithic X → HasCaliber X OmegaOne →
-    IsCosmicSpace X
 
 /-- Noetherian type dropping to `ℵ₀` under squaring
 [hart-van-mill-simon-2014-recent-progress-iii, Gruenhage, Sec. 19 (Balogh--Bennett et al.),
@@ -1517,14 +1499,6 @@ def GutevNonseparableMetricBallSelection : Prop :=
 
 /-! ## Section 4: Hoehn, Oversteegen, & Tymchatyn — Continuum Theory -/
 
-/-- Every homogeneous tree-like metric continuum has span zero
-[hart-van-mill-simon-2014-recent-progress-iii, Hoehn--Oversteegen--Tymchatyn, Problem 1.6,
-p. 583; Type A (ZFC)]. Does every (not necessarily planar) homogeneous tree-like metric continuum
-have span zero? -/
-def HoehnOversteegenTymchatynHomogeneousTreeLikeHasSpanZero : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsHomogeneousSpace X → IsTreeLikeContinuum X → HasSpanZero X
-
 /-- Every hereditarily indecomposable metric continuum with span zero is chainable
 [hart-van-mill-simon-2014-recent-progress-iii, Hoehn--Oversteegen--Tymchatyn, Problem 1.7
 (general case), p. 583; Type A (ZFC)]. Must every hereditarily indecomposable metric continuum
@@ -1723,14 +1697,6 @@ def KoszmiderZfcEqualCardAdNonisomorphicCf : Prop :=
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜') {x : K' // x ≠ p'} (psiTopology 𝒜') _) ∧
     ¬ AreBanachIsomorphicCK K K'
 
-/-- Consistency of a uniform finite upper bound on the sequential order of compact sequential spaces
-[hart-van-mill-simon-2014-recent-progress-iii, Hrušák, Sec. 10.1 (after Problem 10.6, Dow [45]),
-p. 628; Type C (Consistency)]. Is it consistent with ZFC that there exists `n : ℕ` such that
-every compact Hausdorff sequential space has sequential order at most `n`? -/
-def DowUniformFiniteBoundCompactSequentialOrderConsistent : Prop :=
-  ∃ n : ℕ, ∀ (X : Type) [TopologicalSpace X],
-    CompactSpace X → T2Space X → SequentialSpace X → HasFiniteSequentialOrderLe X n
-
 /-- ZFC countable regular Fréchet--Urysohn space of uncountable `π`-weight
 [hart-van-mill-simon-2014-recent-progress-iii, Hrušák, Problem 10.10 (Juhász), p. 629;
 Type A (ZFC)]. Does there exist in ZFC a countable regular `T₁` Fréchet--Urysohn space of
@@ -1778,14 +1744,6 @@ def RepovsSemenovGDeltaSelectionImpliesCompactCSpace : Prop :=
       (∀ U : Set Y, IsOpen U → IsOpen {x : X | (F x ∩ U).Nonempty}) →
       ∃ f : X → Y, Continuous f ∧ ∀ x : X, f x ∈ F x) →
     IsCSpace X
-
-/-- Coincidence of weakly infinite-dimensional compacta and `C`-spaces
-[hart-van-mill-simon-2014-recent-progress-iii, Repovš--Semenov, Sec. 2 (after Theorem 2.7),
-p. 713; also Sakai--Scheepers, Sec. 3, p. 750; Type A (ZFC)]. Is every weakly
-infinite-dimensional compact metrizable space selectively screenable (a `C`-space)? -/
-def AlexandroffAddisGreshamWidCompactMetricIsCSpace : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    CompactSpace X → MetrizableSpace X → IsWeaklyInfiniteDimensional X → IsCSpace X
 
 /-- Dobrowolski's problem: is `ℓ^{1/2}` an absolute selector for paracompact spaces?
 [hart-van-mill-simon-2014-recent-progress-iii, Repovš--Semenov, Problem 3.1 (paracompact case,
@@ -1992,14 +1950,6 @@ def OhtaSakaiPerfectlyNormalWqnHasPropertyUscS : Prop :=
         StrictMono k ∧ (∀ n x, (f (k n) x).val ≤ (g n x).val) ∧
         ∀ x : X, Tendsto (fun n => (g n x).val) atTop (𝓝 0)
 
-/-- Productively Lindelöf metrizable spaces are `σ`-compact in ZFC
-[hart-van-mill-simon-2014-recent-progress-iii, Sakai--Scheepers, Problem 5.7 (metrizable case,
-Michael), p. 776; Type A (ZFC)]. Is every productively Lindelöf metrizable space `σ`-compact
-without assuming CH? -/
-def MichaelProductivelyLindelofMetrizableSigmaCompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    MetrizableSpace X → IsProductivelyLindelof X → SigmaCompactSpace X
-
 /-- Productively Lindelöf regular spaces are Menger in ZFC
 [hart-van-mill-simon-2014-recent-progress-iii, Sakai--Scheepers, Problem 5.7 / Sec. 5.1 (after
 Theorem 5.8, Alas--Aurichi--Junqueira--Tall), p. 776; Type A (ZFC)]. Is every productively
@@ -2118,15 +2068,6 @@ def PorterParacompactIsBaseParacompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     ParacompactSpace X → T2Space X → IsBaseParacompact X
 
-/-- Countably metacompact weakly `θ`-refinable regular spaces are D-spaces
-[hart-van-mill-simon-2014-recent-progress-iii, Szeptycki--Yajima, Sec. 3 (Arhangel'skii--
-Buzyakova [6]), p. 802; Type A (ZFC)]. Is every regular `T₁` countably metacompact weakly
-`θ`-refinable space a D-space? -/
-def ArhangelskiiBuzyakovaCountablyMetacompactWeaklyThetaRefinableDSpace : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X → CountablyMetacompactSpace X → IsWeaklyThetaRefinable X →
-    IsDSpace X
-
 /-- Regular spaces whose countable power is hereditarily Lindelöf are D-spaces
 [hart-van-mill-simon-2014-recent-progress-iii, Szeptycki--Yajima, Problem 3.3
 (Soukup--Szeptycki), p. 803; Type A (ZFC)]. If `X` is a regular `T₁` space such that `X^ℕ` is
@@ -2142,15 +2083,6 @@ dually discrete? -/
 def VanMillTkachukWilsonLindelofIsDuallyDiscrete : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → LindelofSpace X → IsDuallyDiscrete X
-
-/-- Locally compact first-countable linearly Lindelöf spaces are Lindelöf
-[hart-van-mill-simon-2014-recent-progress-iii, Szeptycki--Yajima, Sec. 3 (Arhangel'skii--
-Buzyakova), p. 804; Type A (ZFC)]. Must every locally compact, first-countable, linearly
-Lindelöf Hausdorff space be Lindelöf? -/
-def ArhangelskiiBuzyakovaLocallyCompactFirstCountableLinearlyLindelof : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    LocallyCompactSpace X → T2Space X → FirstCountableTopology X → LinearlyLindelofSpace X →
-    LindelofSpace X
 
 /-- ZFC existence of a sequentially linearly Lindelöf non-Lindelöf regular space
 [hart-van-mill-simon-2014-recent-progress-iii, Szeptycki--Yajima, Sec. 3 (Kojman--Lubitch
@@ -2266,14 +2198,6 @@ def KemotoSzeptyckiSmallSigmaProductNormalityDependsOnBasePoint : Prop :=
     ¬ NormalSpace (SmallSigmaProductSet t)
 
 /-! ## Section 9: Tkachenko — Paratopological and Semitopological Groups vs. Topological Groups -/
-
-/-- ZFC countably compact Hausdorff paratopological group with discontinuous inversion
-[hart-van-mill-simon-2014-recent-progress-iii, Tkachenko, Problem 3.5 (Guran [46]), p. 828;
-Type A (ZFC)]. Does there exist in ZFC a countably compact Hausdorff paratopological group that
-is not a topological group? -/
-def GuranZfcCountablyCompactHausdorffParatopGroupNotTopGroup : Prop :=
-  ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
-    IsParatopologicalGroup G ∧ T2Space G ∧ CountablyCompactSpace G ∧ ¬ IsTopologicalGroup G
 
 /-- Every Hausdorff initially `ℵ₁`-compact paratopological group is a topological group
 [hart-van-mill-simon-2014-recent-progress-iii, Tkachenko, Problem 3.7 (Hausdorff case), p. 829;

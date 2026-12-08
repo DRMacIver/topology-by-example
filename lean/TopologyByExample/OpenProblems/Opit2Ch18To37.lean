@@ -661,13 +661,6 @@ def NyikosNonOmegaBoundedFcCcWithAllLcFcCcOmegaBounded : Prop :=
     T2Space Y → LocallyCompactSpace Y → FirstCountableTopology Y → CountablyCompactSpace Y →
     IsOmegaBounded Y
 
-/-- Countably compact manifold of weight `> ℵ₁` [pearl-2007-open-problems-ii, Ch. 25 (Nyikos),
-Problem 4, p. 220; Type C (Consistency)]. Is it consistent with ZFC that there exists a countably
-compact connected Hausdorff manifold of weight strictly greater than `ℵ₁`? -/
-def NyikosCountablyCompactManifoldWeightGtAlephOne : Prop :=
-  ∃ (n : ℕ) (X : Type) (_ : TopologicalSpace X),
-    IsTopologicalNManifold n X ∧ CountablyCompactSpace X ∧ Cardinal.aleph 1 < topWeight X
-
 /-- Upper bound on cardinalities of locally compact first-countable countably compact spaces
 [pearl-2007-open-problems-ii, Ch. 25 (Nyikos), Problem 5, p. 221; Type C (Consistency)]. Can there
 be a cardinal upper bound on all locally compact, first-countable, countably compact Hausdorff
@@ -1941,13 +1934,6 @@ def LewisHereditarilyIndecomposableWeaklyChainableIsPseudoArc : Prop :=
     IsHereditarilyIndecomposable X → IsWeaklyChainableContinuum X →
     Nonempty (X ≃ₜ PseudoArcConstruction.Space)
 
-/-- Weak chainability of homogeneous tree-like continua [pearl-2007-open-problems-ii, Ch. 34
-(Lewis), Question 5, p. 304; Type A (ZFC)]. Is every homogeneous tree-like metric continuum weakly
-chainable? -/
-def LewisHomogeneousTreeLikeWeaklyChainable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], IsTreeLikeContinuum X → IsHomogeneousSpace X →
-    IsWeaklyChainableContinuum X
-
 /-- Mohler's question on weakly chainable atriodic tree-like continua [pearl-2007-open-problems-ii,
 Ch. 34 (Lewis), Question 7, p. 305; Type A (ZFC)]. Is every weakly chainable atriodic tree-like
 metric continuum chainable? -/
@@ -2058,14 +2044,6 @@ Question 22, p. 308; Type A (ZFC)]. Must every nondegenerate connected subset of
 def LewisPseudoArcSelfMapsNoNonconstantConnectedSet : Prop :=
   let P := PseudoArcConstruction.Space
   ∀ S : Set (C(P, P)), IsConnected S → S.Nontrivial → ∀ f ∈ S, ∃ c : P, ∀ x : P, f x = c
-
-/-- Zero-dimensionality of the homeomorphism group of the pseudo-arc [pearl-2007-open-problems-ii,
-Ch. 34 (Lewis), Question 23, p. 308; Type A (ZFC)]. Is the autohomeomorphism group `H(P)` of the
-pseudo-arc zero-dimensional (`dim H(P) = 0`)? -/
-def LewisPseudoArcHomeoGroupZeroDimensional : Prop :=
-  let P := PseudoArcConstruction.Space
-  CoveringDimLe 0
-    {p : C(P, P) × C(P, P) // (∀ x, p.1 (p.2 x) = x) ∧ (∀ x, p.2 (p.1 x) = x)}
 
 /-- Effective actions of compact zero-dimensional groups on the pseudo-arc
 [pearl-2007-open-problems-ii, Ch. 34 (Lewis), Question 24, p. 309; Type A (ZFC)]. Does every

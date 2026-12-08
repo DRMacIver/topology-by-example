@@ -728,7 +728,7 @@ nondegenerate compact metric space has every midset of two distinct points homeo
 `S^{n-1}` (`n ≥ 2`), must it be homeomorphic to `S^n`? -/
 def SphereMidsetConjecture : Prop :=
   ∀ (n : ℕ), 2 ≤ n → ∀ (X : Type) [MetricSpace X],
-    CompactSpace X → Nontrivial X →
+    CompactSpace X → ConnectedSpace X → Nontrivial X →
       (∀ x y : X, x ≠ y → Nonempty (midset x y ≃ₜ UnitSphere (n - 1))) →
       Nonempty (X ≃ₜ UnitSphere n)
 
@@ -957,13 +957,6 @@ def RigidZeroDimAnalyticRealSubspace : Prop :=
   ∃ A : Set ℝ, IsAnalyticSet A ∧ Nontrivial A ∧ ZeroDimensionalSpace A ∧ IsRigidSpace A
 
 /-! ### 1F. Topological Groups, Rings, Division Rings, and Fields -/
-
-/-- Protasov–Itzkowitz functionally balanced group problem [encyclopedia-general-topology, g-10,
-p. 345; Type A (ZFC)]: is every functionally balanced (bounded FSIN) Hausdorff topological group
-balanced (SIN)? -/
-def FunctionallyBalancedGroupIsBalanced : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G → IsSinGroup G
 
 /-- Nondiscrete Hausdorff ring topologies on infinite associative rings
 [encyclopedia-general-topology, g-11, p. 350; Type A (ZFC)]: does every infinite associative
@@ -1351,17 +1344,6 @@ def ZfcFirstCountablePropertyDNonPseudonormal : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧ T1Space X ∧ FirstCountableTopology X ∧
       HasPropertyD X ∧ ¬ IsPseudonormal X
-
-/-- First-countable spaces as quasi-perfect images of locally compact spaces
-[handbook-set-theoretic-topology, Ch. 3, Question 13.6, p. 160; Type A (ZFC)]: is every
-first-countable regular `T₁` space of cardinality at most `𝔠` a quasi-perfect continuous image
-of a locally compact Hausdorff space? -/
-def FirstCountableQuasiPerfectImageLocallyCompact : Prop :=
-  ∀ (Y : Type) [TopologicalSpace Y],
-    Nonempty Y → RegularSpace Y → T1Space Y → FirstCountableTopology Y →
-      #Y ≤ (Cardinal.continuum : Cardinal.{0}) →
-      ∃ (X : Type) (_ : TopologicalSpace X) (f : X → Y),
-        LocallyCompactSpace X ∧ T2Space X ∧ IsQuasiPerfectMap f
 
 /-- Normality of uncountable box products of locally compact metrizable spaces
 [handbook-set-theoretic-topology, Ch. 4, p. 177; Type A (ZFC)]: can the box product of
@@ -1825,11 +1807,6 @@ Ch. 17, p. 752; Type A (ZFC)]: does there exist a Dowker space with a `σ`-disjo
 def DowkerSpaceWithSigmaDisjointBase : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ HasSigmaDisjointBase X
 
-/-- Existence of a symmetrizable Dowker space [handbook-set-theoretic-topology, Ch. 17,
-p. 752; Type A (ZFC)]: does there exist a symmetrizable Dowker space? -/
-def SymmetrizableDowkerSpace : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ IsSymmetrizableSpace X
-
 /-- Rudin–Starbird closed-image problem for products with paracompact `p`-spaces
 [handbook-set-theoretic-topology, Ch. 18, Problem 2, p. 799; Type A (ZFC)]: if `T` is a
 paracompact `p`-space, `X × T` is normal, and `f : X → Y` is a closed continuous surjection,
@@ -1967,13 +1944,6 @@ def ExistsSSpaceImpliesExistsSGroup : Prop :=
     ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
       IsTopologicalGroup G ∧ T2Space G ∧
       topHereditaryDensity G ≤ (ℵ₀ : Cardinal.{0}) ∧ ¬ LindelofSpace G
-
-/-- ZFC Lindelöf topological group with non-Lindelöf square [handbook-set-theoretic-topology,
-Ch. 24, p. 1192; Type A (ZFC)]: does there exist in ZFC a Lindelöf Hausdorff topological group
-`G` whose square `G × G` is not Lindelöf? -/
-def ZfcLindelofGroupNonLindelofSquare : Prop :=
-  ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
-    IsTopologicalGroup G ∧ T2Space G ∧ LindelofSpace G ∧ ¬ LindelofSpace (G × G)
 
 /-! ## Part III: Juhász, *Cardinal Functions in Topology – Ten Years Later*
 (`juhasz-1980-cardinal`) -/

@@ -679,23 +679,6 @@ noncomputable abbrev minVhsWeight : Cardinal.{0} :=
 
 /-! ### Chapter 38: Bouziad--Troallic, Uniform Structures of Topological Groups -/
 
-/-- Bouziad--Troallic Question 3: coincidence of `SFSIN` and `FSIN`
-[pearl-2007-open-problems-ii, Ch. 38, Question 3, p. 360; Type A (ZFC)].
-Is every functionally balanced (`FSIN`) Hausdorff topological group strongly functionally
-balanced (`SFSIN`), i.e., does equality of left and right proximities force every unbounded
-right uniformly continuous real-valued function to be left uniformly continuous? -/
-def BouziadTroallicSfsinEqFsin : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G → IsStronglyFSINGroup G
-
-/-- Bouziad--Troallic Question 5: bounded `FSIN` groups are balanced (`SIN`)
-[pearl-2007-open-problems-ii, Ch. 38, Question 5, p. 362; Type A (ZFC)].
-Must every uniformly bounded functionally balanced Hausdorff topological group be balanced
-(a `SIN` group)? -/
-def BouziadTroallicBoundedFsinIsSin : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedGroup G → IsBoundedFSINGroup G → IsSinGroup G
-
 /-- Bouziad--Troallic Question 6(a): injective topological groups are functionally balanced
 [pearl-2007-open-problems-ii, Ch. 38, Question 6, p. 362; Type A (ZFC)].
 Is every injective Hausdorff topological group functionally balanced (`FSIN`)? -/
@@ -709,72 +692,6 @@ Is every uniformly bounded Hausdorff topological group functionally balanced (`F
 def BouziadTroallicBoundedGroupIsFsin : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     T2Space G → IsBoundedGroup G → IsBoundedFSINGroup G
-
-/-- Bouziad--Troallic Question 7: left vs. right uniformly discrete subsets in `FSIN` groups
-[pearl-2007-open-problems-ii, Ch. 38, Question 7, p. 363; Type A (ZFC)].
-In a functionally balanced Hausdorff topological group `G`, must every left uniformly discrete
-subset be right uniformly discrete? -/
-def BouziadTroallicFsinLeftUnifDiscreteIsRight : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G →
-    ∀ A : Set G, IsLeftUnifDiscrete A → IsRightUnifDiscrete A
-
-/-- Bouziad--Troallic Question 8: left vs. right precompact subsets in `FSIN` groups
-[pearl-2007-open-problems-ii, Ch. 38, Question 8, p. 363; Type A (ZFC)].
-In a functionally balanced Hausdorff topological group `G`, must every left precompact subset
-be right precompact? -/
-def BouziadTroallicFsinLeftPrecompactIsRight : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G →
-    ∀ A : Set G, IsLeftPrecompact A → IsRightPrecompact A
-
-/-- Bouziad--Troallic Question 9: `FSIN` with symmetric precompact subsets implies `SIN`
-[pearl-2007-open-problems-ii, Ch. 38, Question 9, p. 363; Type A (ZFC)].
-If `G` is a functionally balanced Hausdorff topological group in which every left precompact
-subset is right precompact, must `G` be balanced (`SIN`)? -/
-def BouziadTroallicFsinPrecompactSymmetricIsSin : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G →
-    (∀ A : Set G, IsLeftPrecompact A → IsRightPrecompact A) →
-    IsSinGroup G
-
-/-- Bouziad--Troallic Question 10: `FSIN` groups embed into products of metrizable groups
-[pearl-2007-open-problems-ii, Ch. 38, Question 10, p. 363; Type A (ZFC)].
-Is every functionally balanced Hausdorff topological group topologically isomorphic to a
-subgroup of a direct product of metrizable Hausdorff topological groups? -/
-def BouziadTroallicFsinEmbedsInMetricProduct : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G →
-    ∃ (ι : Type) (H : ι → Type) (_ : ∀ i, Group (H i)) (_ : ∀ i, TopologicalSpace (H i)),
-      (∀ i, IsTopologicalGroup (H i) ∧ T2Space (H i) ∧ MetrizableSpace (H i)) ∧
-      ∃ φ : G →* (∀ i, H i), IsEmbedding (φ : G → ∀ i, H i)
-
-/-- Bouziad--Troallic Question 11: `FSIN` subgroups of products of metrizable groups are `SIN`
-[pearl-2007-open-problems-ii, Ch. 38, Question 11, p. 364; Type A (ZFC)].
-If a functionally balanced Hausdorff topological group `G` embeds as a topological subgroup of a
-product of metrizable Hausdorff topological groups, must `G` be balanced (`SIN`)? -/
-def BouziadTroallicFsinSubgroupMetricProductIsSin : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G →
-    (∃ (ι : Type) (H : ι → Type) (_ : ∀ i, Group (H i)) (_ : ∀ i, TopologicalSpace (H i)),
-      (∀ i, IsTopologicalGroup (H i) ∧ T2Space (H i) ∧ MetrizableSpace (H i)) ∧
-      ∃ φ : G →* (∀ i, H i), IsEmbedding (φ : G → ∀ i, H i)) →
-    IsSinGroup G
-
-/-- Bouziad--Troallic Question 12: `ω`-narrow (`ℵ₀`-bounded) `FSIN` groups are `SIN`
-[pearl-2007-open-problems-ii, Ch. 38, Question 12, p. 364; Type A (ZFC)].
-Must every `ω`-narrow (`ℵ₀`-bounded) functionally balanced Hausdorff topological group be
-balanced (`SIN`)? -/
-def BouziadTroallicOmegaNarrowFsinIsSin : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → IsBoundedFSINGroup G → IsOmegaNarrowGroup G → IsSinGroup G
-
-/-- Bouziad--Troallic Question 13: countable `FSIN` groups are `SIN`
-[pearl-2007-open-problems-ii, Ch. 38, Question 13, p. 364; Type A (ZFC)].
-Is every countable functionally balanced Hausdorff topological group balanced (`SIN`)? -/
-def BouziadTroallicCountableFsinIsSin : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    T2Space G → Countable G → IsBoundedFSINGroup G → IsSinGroup G
 
 /-! ### Chapter 39: Clementino--Hofmann, Special Classes of Continuous Maps -/
 
@@ -2113,17 +2030,6 @@ def MegrelishviliEberleinCompactGSpacesClosedUnderFactors : Prop :=
     IsTopologicalGroup G → T2Space G → CompactSpace Y → T2Space Y →
     IsEberleinGSpace actX → IsGAction actY → Continuous f → Surjective f →
     (∀ g x, f (actX g x) = actY g (f x)) → IsEberleinGSpace actY
-
-/-- Megrelishvili Question 7.5: Radon--Nikodým compact `G`-spaces closed under equivariant
-factors [pearl-2007-open-problems-ii, Ch. 43, Question 7.5, p. 433; Type A (ZFC)].
-Is the class of Radon--Nikodým (Asplund representable) compact Hausdorff `G`-spaces closed
-under `G`-equivariant continuous surjections? -/
-def MegrelishviliRadonNikodymCompactGSpacesClosedUnderFactors : Prop :=
-  ∀ (G X Y : Type) [Group G] [TopologicalSpace G] [TopologicalSpace X] [TopologicalSpace Y]
-    (actX : G → X → X) (actY : G → Y → Y) (f : X → Y),
-    IsTopologicalGroup G → T2Space G → CompactSpace Y → T2Space Y →
-    IsRadonNikodymGSpace actX → IsGAction actY → Continuous f → Surjective f →
-    (∀ g x, f (actX g x) = actY g (f x)) → IsRadonNikodymGSpace actY
 
 /-- Megrelishvili Question 7.6: Hilbert-representable compact metric `G`-spaces closed under
 factors [pearl-2007-open-problems-ii, Ch. 43, Question 7.6, p. 433; Type A (ZFC)].

@@ -541,18 +541,6 @@ def HomogeneousVietorisCompactCellularityLeC : Prop :=
     CompactSpace X → T2Space X → IsHomogeneousSpace (VietorisHyperspace X) →
     topCellularity X ≤ Cardinal.continuum.{0}
 
-/-- Problem 4.1: for every infinite cardinal `τ`, does there exist a zero-dimensional homogeneous
-compact Hausdorff space `B(τ)` whose product with every nonempty zero-dimensional compactum of
-weight `≤ τ` is homogeneous? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1
-(Arhangel'skii–van Mill), Problem 4.1, p. 16; Type A (ZFC)]. -/
-def ZeroDimHomogeneousCompactUniversalProductFactor : Prop :=
-  ∀ τ : Cardinal.{0}, ℵ₀ ≤ τ →
-    ∃ (B : Type) (_ : TopologicalSpace B),
-      Nonempty B ∧ CompactSpace B ∧ T2Space B ∧ ZeroDimensionalSpace B ∧ IsHomogeneousSpace B ∧
-      ∀ (Y : Type) [TopologicalSpace Y],
-        Nonempty Y → CompactSpace Y → T2Space Y → ZeroDimensionalSpace Y → topWeight Y ≤ τ →
-        IsHomogeneousSpace (B × Y)
-
 /-- Problem 4.1 (`τ = ℵ₁` case): does there exist a zero-dimensional homogeneous compact Hausdorff
 space `B` whose product with every nonempty zero-dimensional compactum of weight `≤ ℵ₁` is
 homogeneous? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill),
@@ -565,15 +553,6 @@ def ZeroDimHomogeneousCompactUniversalProductFactorAlephOne : Prop :=
       topWeight Y ≤ (Cardinal.aleph 1 : Cardinal.{0}) →
       IsHomogeneousSpace (B × Y)
 
-/-- Problem 4.2: for every uncountable discrete space `κ`, does there exist a nonempty compact
-Hausdorff space `Y` such that `A(κ) × Y` is homogeneous?
-[hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 4.2,
-p. 17; Type A (ZFC)]. -/
-def AlexandroffCompactificationUncountableProductHomogeneous : Prop :=
-  ∀ (κ : Type) [TopologicalSpace κ], DiscreteTopology κ → ¬ Countable κ →
-    ∃ (Y : Type) (_ : TopologicalSpace Y),
-      Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (OnePoint κ × Y)
-
 /-- Problem 4.2 (van Douwen connection, `τ > 𝔠`): does there exist a discrete space `κ` of
 cardinality strictly greater than `𝔠` and a nonempty compact Hausdorff space `Y` such that
 `A(κ) × Y` is homogeneous? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1
@@ -583,28 +562,12 @@ def AlexandroffAboveContinuumProductHomogeneous : Prop :=
     DiscreteTopology κ ∧ Cardinal.continuum.{0} < #κ ∧
     Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (OnePoint κ × Y)
 
-/-- Problem 4.3: do there exist an infinite extremally disconnected compact Hausdorff space `X`
-and a nonempty compact Hausdorff space `Y` such that `X × Y` is homogeneous?
-[hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 4.3,
-p. 17; Type A (ZFC)]. -/
-def ExtremallyDisconnectedCompactFactorOfHomogeneous : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X) (Y : Type) (_ : TopologicalSpace Y),
-    Infinite X ∧ CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X ∧
-    Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (X × Y)
-
 /-- Problem 4.4: does there exist a nonempty compact Hausdorff space `Y` such that `βℕ × Y` is
 homogeneous? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill),
 Problem 4.4, p. 17; Type A (ZFC)]. -/
 def BetaNatFactorOfHomogeneousCompact : Prop :=
   ∃ (Y : Type) (_ : TopologicalSpace Y),
     Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (Ultrafilter ℕ × Y)
-
-/-- Problem 4.5: does there exist a nonempty compact Hausdorff space `Y` such that `ℕ* × Y` is
-homogeneous? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill),
-Problem 4.5, p. 17; Type A (ZFC)]. -/
-def BetaNatRemainderFactorOfHomogeneousCompact : Prop :=
-  ∃ (Y : Type) (_ : TopologicalSpace Y),
-    Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (BetaNatRemainder × Y)
 
 /-- After Theorem 4.6: in ZFC (without CH), is `ℕ* × Y` non-homogeneous for every nonempty
 compact Hausdorff space `Y` with countable cellularity?
@@ -615,14 +578,6 @@ def BetaNatRemainderTimesCccCompactNonHomogeneousZfc : Prop :=
     Nonempty Y → CompactSpace Y → T2Space Y → topCellularity Y ≤ ℵ₀ →
     ¬ IsHomogeneousSpace (BetaNatRemainder × Y)
 
-/-- Problem 4.7: for every Peano continuum `Y`, does there exist a nonempty compact Hausdorff space
-`Z` such that `Y × Z` is homogeneous? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1
-(Arhangel'skii–van Mill), Problem 4.7, p. 18; Type A (ZFC)]. -/
-def PeanoContinuumFactorOfHomogeneousCompact : Prop :=
-  ∀ (Y : Type) [TopologicalSpace Y], IsPeanoContinuum Y →
-    ∃ (Z : Type) (_ : TopologicalSpace Z),
-      Nonempty Z ∧ CompactSpace Z ∧ T2Space Z ∧ IsHomogeneousSpace (Y × Z)
-
 /-- Problem 6.6: for a discrete space `κ` with `#κ > 𝔠`, can `A(κ)` embed as a closed subspace of
 a compact Hausdorff space `X` of countable tightness that is homogeneous at all points of `A(κ)`?
 [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 6.6,
@@ -632,17 +587,6 @@ def AlexandroffAboveContinuumClosedHomogeneousAtPointsCountablyTight : Prop :=
     DiscreteTopology κ ∧ Cardinal.continuum.{0} < #κ ∧
     CompactSpace X ∧ T2Space X ∧ CountablyTightSpace X ∧ IsClosedEmbedding e ∧
     ∀ a b : OnePoint κ, ∃ h : X ≃ₜ X, h (e a) = e b
-
-/-- Problem 6.15: for every nonempty zero-dimensional compact Hausdorff space `Y`, does there exist
-a nonempty zero-dimensional compact Hausdorff space `Z` such that `Y × Z` is homogeneous?
-[hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 6.15,
-p. 30; Type A (ZFC)]. -/
-def EveryZeroDimCompactFactorOfHomogeneousWithZeroDimCompact : Prop :=
-  ∀ (Y : Type) [TopologicalSpace Y],
-    Nonempty Y → CompactSpace Y → T2Space Y → ZeroDimensionalSpace Y →
-    ∃ (Z : Type) (_ : TopologicalSpace Z),
-      Nonempty Z ∧ CompactSpace Z ∧ T2Space Z ∧ ZeroDimensionalSpace Z ∧
-      IsHomogeneousSpace (Y × Z)
 
 /-- Problem 9.5: is `ℕ*` point-continuously twistable at some point in ZFC?
 [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 9.5,

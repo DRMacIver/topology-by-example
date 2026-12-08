@@ -786,8 +786,13 @@ subspace? -/
 def HomogeneousPolynomialOnEllOneContinuumZeroSetSeparable : Prop :=
   ∀ Γ : Type, #Γ = 𝔠 →
     let L1 := {f : Γ → ℝ // ∃ M : ℝ, ∀ F : Finset Γ, F.sum (fun i => |f i|) ≤ M}
-    ∃ (d : ℕ) (P : L1 → ℝ), 1 ≤ d ∧
-      (∀ (c : ℝ) (f : L1) (cf : L1), (∀ i, cf.val i = c * f.val i) → P cf = c ^ d * P f) ∧
+    ∃ (d : ℕ) (A : (Fin d → L1) → ℝ), 1 ≤ d ∧
+      (∀ (σ : Equiv.Perm (Fin d)) (v : Fin d → L1), A (v ∘ σ) = A v) ∧
+      (∀ (k : Fin d) (v : Fin d → L1) (a b : ℝ) (f g h : L1),
+        (∀ i, h.val i = a * f.val i + b * g.val i) →
+        A (Function.update v k h) =
+          a * A (Function.update v k f) + b * A (Function.update v k g)) ∧
+      let P : L1 → ℝ := fun f => A (fun _ => f)
       (∀ f : L1, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ g : L1, (∀ F : Finset Γ, F.sum (fun i => |f.val i - g.val i|) < δ) →
           |P f - P g| < ε) ∧

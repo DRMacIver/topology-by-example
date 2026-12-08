@@ -823,6 +823,7 @@ def WatsonSelfT1ComplementHausdorffCardAboveContinuum : Prop :=
 compact Hausdorff topologies? -/
 def WatsonHomeomorphicCompactHausdorffT1Complementary : Prop :=
   ∃ (X : Type) (t t' : TopologicalSpace X),
+    Infinite X ∧
     @CompactSpace X t ∧ @T2Space X t ∧
     @CompactSpace X t' ∧ @T2Space X t' ∧
     Nonempty (@Homeomorph X X t t') ∧
@@ -1644,17 +1645,6 @@ def VaughanCompactNoConvSeqCardLtTwoPowSplitting : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     Infinite X ∧ CompactSpace X ∧ T2Space X ∧ ¬ HasNontrivialConvergentSequence X ∧
     #X < (2 : Cardinal.{0}) ^ CardinalCharacteristics.splittingNumber
-
-/-- Comfort's problem on products of two countably compact topological groups in ZFC
-[van-mill-reed-1990-open-problems, Ch. 11 (Vaughan), Problem 2.7, p. 199; Type A (ZFC)]. Do there
-exist in ZFC two countably compact Hausdorff topological groups whose product is not countably
-compact? -/
-def VaughanTwoCountablyCompactGroupsNonCountablyCompactProduct : Prop :=
-  ∃ (G H : Type) (_ : Group G) (_ : TopologicalSpace G)
-    (_ : Group H) (_ : TopologicalSpace H),
-    IsTopologicalGroup G ∧ T2Space G ∧ CountablyCompactSpace G ∧
-    IsTopologicalGroup H ∧ T2Space H ∧ CountablyCompactSpace H ∧
-    ¬ CountablyCompactSpace (G × H)
 
 /-- Separable first-countable countably compact non-normal almost compact space
 [van-mill-reed-1990-open-problems, Ch. 11 (Vaughan), Problem 2.10, p. 200; Type A (ZFC)]. Does there

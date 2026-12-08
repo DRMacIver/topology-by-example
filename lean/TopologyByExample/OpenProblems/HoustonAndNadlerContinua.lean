@@ -982,7 +982,7 @@ def WardFinitePosetClosedUnionFpp : Prop :=
     ∀ f : X → X, Monotone f → ∃ x : X, f x = x
 
 /-- Ward's Problem 39 [cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 39, p. 374;
-Type A (ZFC)]. If a finite partially ordered set equipped with its lower-set `T₀` topology has the
+Type A (ZFC)]. If a finite partially ordered set equipped with its upper-set `T₀` topology has the
 fixed-point property, must it be unicoherent? -/
 def WardFinitePosetFppImpliesUnicoherent : Prop :=
   ∀ (X : Type) [PartialOrder X], Finite X →

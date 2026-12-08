@@ -625,15 +625,6 @@ def PearlA22HomogeneousCoarserFinerWeightLeNetweight : Prop :=
 
 /-! ## Section 2: Generalized Metric Spaces, Metrization & Metric Spaces (B & BB) -/
 
-/-- Przymusiński's question on embedding normal Moore spaces into separable Moore spaces
-[pearl-2003-topology-proceedings-problems, Contributed Problems B1, p. 9; Type A (ZFC)]. Can
-every normal Moore space of weight at most `𝔠` be embedded into a separable Moore space? -/
-def PearlB01NormalMooreWeightLeCEmbedsSeparableMoore : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsMooreSpace X → NormalSpace X → topWeight X ≤ (𝔠 : Cardinal.{0}) →
-    ∃ (Y : Type) (_ : TopologicalSpace Y) (e : X → Y),
-      IsMooreSpace Y ∧ SeparableSpace Y ∧ IsEmbedding e
-
 /-- Wicke's question on monotonically semi-stratifiable hereditarily submetacompact spaces
 [pearl-2003-topology-proceedings-problems, Contributed Problems B5, p. 10; Type A (ZFC)]. Is
 every monotonically semi-stratifiable `T₁` space that is hereditarily submetacompact
@@ -848,16 +839,6 @@ def PearlB41LindelofLotsParacompactOffDiagSigmaPfBase : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsLots X → LindelofSpace X → ParacompactSpace {p : X × X // p.1 ≠ p.2} →
     HasSigmaPointFiniteBase X
-
-/-- Bennett–Lutzer question on first-countable LOTS hereditarily paracompact off the diagonal
-[pearl-2003-topology-proceedings-problems, Contributed Problems B43, p. 13; Type A (ZFC)]. Must
-every first-countable LOTS whose punctured square `X² \ Δ` is hereditarily paracompact have a
-point-countable base? -/
-def PearlB43FirstCountableLotsHParacompactOffDiagPcb : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsLots X → FirstCountableTopology X →
-    HereditarilyParacompactSpace {p : X × X // p.1 ≠ p.2} →
-    HasPointCountableBase X
 
 /-- Hattori–Ohta problem on separable metric spaces with the unique midpoint property (UMP)
 [pearl-2003-topology-proceedings-problems, Contributed Problems BB1, p. 13; Type A (ZFC)]. Is
@@ -1074,15 +1055,6 @@ def PearlC37InitialKappaCompactProductiveIffStrongLim : Prop :=
     ((∀ (I : Type) (X : I → Type) (_ : ∀ i, TopologicalSpace (X i)),
         (∀ i, IsInitiallyKappaCompact (X i) κ) → IsInitiallyKappaCompact (∀ i, X i) κ) ↔
       ((Cardinal.ord κ).cof < κ ∧ ∀ μ : Cardinal.{0}, μ < κ → (2 : Cardinal.{0}) ^ μ < κ))
-
-/-- van Douwen's question on first-countable pseudocompact `ℵ₁`-compact non-countably-compact
-spaces [pearl-2003-topology-proceedings-problems, Contributed Problems C38, p. 18;
-Type A (ZFC)]. Does there exist in ZFC a first-countable, pseudocompact, regular `T₁` space
-with no uncountable closed discrete subset that is not countably compact? -/
-def PearlC38FirstCountablePseudocompactW1CompactNonCc : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    RegularSpace X ∧ T1Space X ∧ FirstCountableTopology X ∧ PseudocompactSpace X ∧
-    (∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable) ∧ ¬ CountablyCompactSpace X
 
 /-- van Douwen's question on non-orderable countably compact self-similar closed spaces
 [pearl-2003-topology-proceedings-problems, Contributed Problems C41, p. 18; Type A (ZFC)]. Does
@@ -1493,28 +1465,12 @@ def PearlF21IndecompCyclicHomogCurveSolenoidDecomp : Prop :=
       IsSolenoid Y ∧ Continuous q ∧ IsOpenMap q ∧ IsClosedMap q ∧ Surjective q ∧
       ∀ y : Y, IsTreeLikeContinuum ↥(q ⁻¹' {y})
 
-/-- Rogers's question on weak chainability of tree-like homogeneous curves
-[pearl-2003-topology-proceedings-problems, Contributed Problems F23, p. 28; Type A (ZFC)]. Is
-every homogeneous tree-like metric continuum weakly chainable? -/
-def PearlF23HomogeneousTreeLikeCurveWeaklyChainable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsTreeLikeContinuum X → IsHomogeneousSpace X → IsWeaklyChainableContinuum X
-
 /-- F. B. Jones's question on hereditary equivalence of tree-like homogeneous curves
 [pearl-2003-topology-proceedings-problems, Contributed Problems F24, p. 29; Type A (ZFC)]. Is
 every homogeneous tree-like metric continuum hereditarily equivalent? -/
 def PearlF24HomogeneousTreeLikeCurveHereditarilyEq : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsTreeLikeContinuum X → IsHomogeneousSpace X → IsHereditarilyEquivalent X
-
-/-- Rogers's question on aposyndesis of higher-dimensional decomposable homogeneous continua
-[pearl-2003-topology-proceedings-problems, Contributed Problems F25, p. 29; Type A (ZFC)]. Is
-every decomposable homogeneous metric continuum of covering dimension greater than `1`
-aposyndetic? -/
-def PearlF25DecomposableHomogeneousDimGtOneAposyndet : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    IsMetricContinuum X → IsDecomposableContinuum X → IsHomogeneousSpace X →
-    ¬ CoveringDimLe 1 X → IsAposyndeticContinuum X
 
 /-- Rogers's question on elements of Jones's aposyndetic decomposition
 [pearl-2003-topology-proceedings-problems, Contributed Problems F27, p. 29; Type A (ZFC)]. For
@@ -2187,18 +2143,6 @@ def PearlI08HomogeneousContractibleIsHilbertCube : Prop :=
       Continuous H ∧ (∀ x, H (x, 0) = x) ∧ ∀ x, H (x, 1) = x₀) →
     Nonempty (X ≃ₜ (ℕ → unitInterval))
 
-/-- Lewis's problem on effective actions of zero-dimensional compact groups on the pseudo-arc
-[pearl-2003-topology-proceedings-problems, Contributed Problems J2, p. 38; Type A (ZFC)]. Does
-every zero-dimensional compact Hausdorff topological group act continuously and faithfully on
-the pseudo-arc? -/
-def PearlJ02ZeroDimCompactGroupActsOnPseudoArc : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → CompactSpace G → T2Space G → ZeroDimensionalSpace G →
-    ∃ act : G → PseudoArcConstruction.Space → PseudoArcConstruction.Space,
-      Continuous (fun p : G × PseudoArcConstruction.Space => act p.1 p.2) ∧
-      (∀ x, act 1 x = x) ∧ (∀ g h x, act (g * h) x = act g (act h x)) ∧
-      ∀ g : G, (∀ x, act g x = x) → g = 1
-
 /-- Lewis's problem on lifting compact group actions from chainable continua to the pseudo-arc
 [pearl-2003-topology-proceedings-problems, Contributed Problems J3, p. 38; Type A (ZFC)]. If a
 compact Hausdorff topological group acts continuously and faithfully on a chainable metric
@@ -2398,31 +2342,16 @@ def PearlL10AllFinitePowersFrechetGroupOmegaPower : Prop :=
     IsTopologicalGroup G → T2Space G → (∀ n : ℕ, FrechetUrysohnSpace (Fin n → G)) →
     FrechetUrysohnSpace (ℕ → G)
 
-/-- Shakhmatov's problem on countably compact sequential topological groups
-[pearl-2003-topology-proceedings-problems, Contributed Problems L11, p. 40; Type A (ZFC)]. Is
-every countably compact sequential Hausdorff topological group Fréchet–Urysohn? -/
-def PearlL11CountablyCompactSequentialGroupFrechet : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsTopologicalGroup G → T2Space G → CountablyCompactSpace G → SequentialSpace G →
-    FrechetUrysohnSpace G
-
 /-- Shakhmatov's ZFC problem on Fréchet–Urysohn topological groups failing `α₃`
 [pearl-2003-topology-proceedings-problems, Contributed Problems L15, p. 41; Type A (ZFC)]. Does
 there exist in ZFC a Fréchet–Urysohn Hausdorff topological group that is not an `α₃`-space? -/
 def PearlL15FrechetGroupNotAlphaThreeZfc : Prop :=
   ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
     IsTopologicalGroup G ∧ T2Space G ∧ FrechetUrysohnSpace G ∧
-    ¬ ∀ (x : G) (s : ℕ → ℕ → G), (∀ k, Tendsto (s k) atTop (𝓝 x)) →
+    ¬ ∀ (x : G) (s : ℕ → ℕ → G),
+      (∀ k, Tendsto (s k) atTop (𝓝 x) ∧ (range (s k)).Infinite) →
       ∃ t : ℕ → G, Tendsto t atTop (𝓝 x) ∧
         {k : ℕ | (range t ∩ range (s k)).Infinite}.Infinite
-
-/-- Tkachenko's problem on `ℝ`-factorizability of the free abelian group over the Sorgenfrey
-line [pearl-2003-topology-proceedings-problems, Contributed Problems L21, p. 41;
-Type A (ZFC)]. Is the free abelian Markov topological group over the Sorgenfrey line
-`ℝ`-factorizable? -/
-def PearlL21FreeAbelianGroupSorgenfreyRFactorizable : Prop :=
-  ∀ (G : Type) [CommGroup G] [TopologicalSpace G] (ι : SorgenfreyLine → G),
-    IsFreeAbelianTopologicalGroupOn SorgenfreyLine G ι → IsRFactorizableGroup G
 
 /-- Tkachenko's factorization conjecture for `ω`-narrow topological groups
 [pearl-2003-topology-proceedings-problems, Contributed Problems L22, p. 41; Type A (ZFC)]. Does
@@ -2853,24 +2782,6 @@ def PearlP44VietorisConfluentImpliesSubcontinuum : Prop :=
     (∀ K : SubcontinuumHyperspace X, (fC K).val.val = f '' K.val.val) →
     IsConfluentMap f2 → IsConfluentMap fC
 
-/-- Castañeda's problem on unicoherence of `F₂(X)` for hereditarily unicoherent continua
-[pearl-2003-topology-proceedings-problems, Contributed Problems P46, p. 51; Type A (ZFC)]. Does
-there exist a hereditarily unicoherent metric continuum `X` whose second symmetric product
-`F₂(X)` is not unicoherent? -/
-def PearlP46HereditarilyUnicoherentNonUnicoherentF2 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    IsMetricContinuum X ∧ IsHereditarilyUnicoherent X ∧
-    ¬ IsUnicoherent (SymmetricProductSpace X 2)
-
-/-- J. J. Charatonik's problem on unicoherence of `F₂(X)` for hereditarily unicoherent
-hereditarily decomposable continua [pearl-2003-topology-proceedings-problems, Contributed
-Problems P47, p. 51; Type A (ZFC)]. Does there exist a hereditarily unicoherent, hereditarily
-decomposable metric continuum `X` whose second symmetric product `F₂(X)` is not unicoherent? -/
-def PearlP47HereditarilyUnicDecompNonUnicF2 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    IsMetricContinuum X ∧ IsHereditarilyUnicoherent X ∧ IsHereditarilyDecomposable X ∧
-    ¬ IsUnicoherent (SymmetricProductSpace X 2)
-
 /-- Charatonik–Charatonik problem on products of Kelley continua with `[0, 1]`
 [pearl-2003-topology-proceedings-problems, Contributed Problems P48, p. 51; Type A (ZFC)]. If a
 metric continuum `X` has the property of Kelley, must `X × [0, 1]` be semi-Kelley? -/
@@ -3100,18 +3011,6 @@ def PearlS22FreeAbelianGroupCountablyCompactZfc : Prop :=
   ∃ (I G : Type) (_ : CommGroup G) (_ : TopologicalSpace G) (ι : I → G),
     Nonempty I ∧ IsFreeAbelianGroupOn I G ι ∧
     IsTopologicalGroup G ∧ T2Space G ∧ CountablyCompactSpace G
-
-/-- Tomita's ZFC problem on countably compact cancellative semigroups that are not groups
-[pearl-2003-topology-proceedings-problems, Contributed Problems S23, p. 56; Type A (ZFC)]. Does
-there exist in ZFC a countably compact Hausdorff topological semigroup that is both-sided
-cancellative yet not a group? -/
-def PearlS23CountablyCompactCancellativeNonGroupZfc : Prop :=
-  ∃ (S : Type) (_ : Semigroup S) (_ : TopologicalSpace S),
-    Nonempty S ∧ T2Space S ∧ CountablyCompactSpace S ∧
-    Continuous (fun p : S × S => p.1 * p.2) ∧
-    (∀ a b c : S, a * b = a * c → b = c) ∧
-    (∀ a b c : S, b * a = c * a → b = c) ∧
-    ¬ ∃ e : S, (∀ x : S, e * x = x ∧ x * e = x) ∧ ∀ x : S, ∃ y : S, x * y = e ∧ y * x = e
 
 /-- Tomita's consistency problem on `p`-compact groups without convergent sequences for all `p`
 [pearl-2003-topology-proceedings-problems, Contributed Problems S24, p. 56;
@@ -3581,15 +3480,6 @@ def PearlNewClassicCvidCountableConnectedT2Filter : Prop :=
     (∀ A B : Set X, IsConnected A → A.Nontrivial → IsConnected B → B.Nontrivial →
       IsConnected (A ∩ B) ∧ (A ∩ B).Nontrivial) ∧
     ∀ A B : Set X, IsConnected A → A.Nontrivial → A ⊆ B → IsConnected B
-
-/-- Watson's Problem 10 / Gruenhage Question 3 on spaces whose nondegenerate connected sets are
-precisely the cofinite sets in ZFC [pearl-2003-topology-proceedings-problems, New Classic
-Problems (Watson), Problem 10, pp. 104–105; Type A (ZFC)]. Does there exist in ZFC an infinite
-Tychonoff space in which a nondegenerate subset is connected if and only if it is cofinite? -/
-def PearlNewClassicWatsonCofiniteConnectedTychZfc : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    Infinite X ∧ T35Space X ∧
-    ∀ S : Set X, S.Nontrivial → (IsConnected S ↔ Sᶜ.Finite)
 
 /-- Gruenhage's Question 1 on uncountable Tychonoff spaces whose nondegenerate connected sets
 are precisely the `co-< |X|` sets [pearl-2003-topology-proceedings-problems, New Classic

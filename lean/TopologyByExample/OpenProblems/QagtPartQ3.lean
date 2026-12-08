@@ -868,7 +868,6 @@ compactification. -/
 abbrev IsCechComplete (X : Type) [TopologicalSpace X] : Prop :=
   T35Space X ∧ IsGδ (range (stoneCechUnit : X → StoneCech X))
 
-
 /-! ### 1. Countable Dense Homogeneity and Hattori Spaces (Chatyrko–Karassev, QAGT 39(2)) -/
 
 /-- Classification of CDH Hattori spaces [qagt-v39n2-p73-chatyrko, Question 2.13, p. 6;
@@ -1980,14 +1979,15 @@ Problem 47, p. 34; Type A (ZFC)]. Does there exist a Tychonoff space `X` such th
 Fréchet–Urysohn and discretely `g`-selective? -/
 def TkachukFrechetCpDiscretelyGSelective : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    T35Space X ∧ FrechetUrysohnSpace (CpSpace X) ∧ IsDiscretelyGSelective (CpSpace X)
+    Nonempty X ∧ T35Space X ∧
+    FrechetUrysohnSpace (CpSpace X) ∧ IsDiscretelyGSelective (CpSpace X)
 
 /-- Can a Fréchet–Urysohn `C_p(X)` for second-countable `X` be discretely `g`-selective?
 [qagt-v41n2-p75-tkachuk, Problem 48, p. 34; Type A (ZFC)]. Does there exist a second-countable
 Tychonoff space `X` such that `C_p(X)` is Fréchet–Urysohn and discretely `g`-selective? -/
 def TkachukSecondCountableFrechetCpDiscretelyGSelective : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    T35Space X ∧ SecondCountableTopology X ∧
+    Nonempty X ∧ T35Space X ∧ SecondCountableTopology X ∧
     FrechetUrysohnSpace (CpSpace X) ∧ IsDiscretelyGSelective (CpSpace X)
 
 /-- Discrete `g`-selectivity of `C_p(X, [0, 1])` for uncountable first-countable compacta
@@ -2056,30 +2056,6 @@ def TkachukCpIDenseOmegaBoundedImpliesCondensesPSpace : Prop :=
     ∃ (Y : Type) (_ : TopologicalSpace Y) (f : X → Y),
       T35Space Y ∧ IsPSpace Y ∧ Continuous f ∧ Bijective f
 
-/-- Discrete reflexivity of the Lindelöf property in `C_p(X)` [qagt-v41n2-p75-tkachuk,
-Problem 58, p. 41; Type A (ZFC)]. If `closure D` is Lindelöf for every discrete subspace
-`D ⊆ C_p(X)`, must `C_p(X)` be Lindelöf? -/
-def TkachukCpDiscretelyLindelofImpliesLindelof : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X →
-    (∀ D : Set (CpSpace X), IsDiscrete D → LindelofSpace (closure D)) →
-    LindelofSpace (CpSpace X)
-
-/-- Discretely Lindelöf `C_p(X)` is realcompact [qagt-v41n2-p75-tkachuk, Problem 59, p. 42;
-Type A (ZFC)]. If `closure D` is Lindelöf for every discrete subspace `D ⊆ C_p(X)`, must
-`C_p(X)` be realcompact? -/
-def TkachukCpDiscretelyLindelofImpliesRealcompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X →
-    (∀ D : Set (CpSpace X), IsDiscrete D → LindelofSpace (closure D)) →
-    IsRealcompactSpace (CpSpace X)
-
-/-- Discretely Lindelöf `C_p(X)` is normal [qagt-v41n2-p75-tkachuk, Problem 60, p. 42;
-Type A (ZFC)]. If `closure D` is Lindelöf for every discrete subspace `D ⊆ C_p(X)`, must
-`C_p(X)` be normal? -/
-def TkachukCpDiscretelyLindelofImpliesNormal : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X →
-    (∀ D : Set (CpSpace X), IsDiscrete D → LindelofSpace (closure D)) →
-    NormalSpace (CpSpace X)
-
 /-- Discrete reflexivity of realcompactness in `C_p(X)` [qagt-v41n2-p75-tkachuk, Problem 61,
 p. 42; Type A (ZFC)]. If `closure D` is realcompact for every discrete subspace `D ⊆ C_p(X)`,
 must `C_p(X)` be realcompact? -/
@@ -2087,14 +2063,6 @@ def TkachukCpDiscretelyRealcompactImpliesRealcompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X], T35Space X →
     (∀ D : Set (CpSpace X), IsDiscrete D → IsRealcompactSpace (closure D)) →
     IsRealcompactSpace (CpSpace X)
-
-/-- Discrete reflexivity of the Fréchet–Urysohn property in `C_p(X)` [qagt-v41n2-p75-tkachuk,
-Problem 62, p. 42; Type A (ZFC)]. If `closure D` is Fréchet–Urysohn for every discrete subspace
-`D ⊆ C_p(X)`, must `C_p(X)` be Fréchet–Urysohn? -/
-def TkachukCpDiscretelyFrechetImpliesFrechet : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X →
-    (∀ D : Set (CpSpace X), IsDiscrete D → FrechetUrysohnSpace (closure D)) →
-    FrechetUrysohnSpace (CpSpace X)
 
 /-- Discrete reflexivity of countable pseudocharacter in `C_p(X)` [qagt-v41n2-p75-tkachuk,
 Problem 63, p. 42; Type A (ZFC)]. If `ψ(closure D) ≤ ℵ₀` for every discrete subspace

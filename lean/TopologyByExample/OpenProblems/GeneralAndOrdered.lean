@@ -606,14 +606,6 @@ def PavlovIrresolvableTopologicalGroupZfc : Prop :=
   ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
     IsTopologicalGroup G ∧ T2Space G ∧ IsDenseInItself G ∧ ¬ IsResolvableSpace G
 
-/-- Malykhin's question on resolvability of Lindelöf spaces of uncountable dispersion character
-[pearl-2007-open-problems-ii, Ch. 7, Question 21, p. 55; Type A (ZFC)]. Is every regular `T₁`
-Lindelöf space in which every nonempty open set is uncountable resolvable? -/
-def MalykhinLindelofUncountableDispersionResolvable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], Nonempty X → RegularSpace X → T1Space X →
-    LindelofSpace X → (∀ U : Set X, IsOpen U → U.Nonempty → ¬ U.Countable) →
-    IsResolvableSpace X
-
 /-- Comfort's question on maximal resolvability of countably compact Tychonoff spaces
 [pearl-2007-open-problems-ii, Ch. 7, Question 22, p. 55; Type A (ZFC)]. Is every infinite
 Tychonoff countably compact space maximally resolvable? -/

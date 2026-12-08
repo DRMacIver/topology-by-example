@@ -969,7 +969,6 @@ abbrev IsLocallyLipschitzReal {X : Type u} [MetricSpace X] (f : X → ℝ) : Pro
   ∀ x : X, ∃ (U : Set X) (L : ℝ), IsOpen U ∧ x ∈ U ∧ 0 ≤ L ∧
     ∀ y ∈ U, ∀ z ∈ U, |f y - f z| ≤ L * dist y z
 
-
 /-! ### Source `qagt-v31n2-p65-hrusak` -/
 
 /-- Existence of a universal `F_{σδ}`-ideal on `ℕ` [qagt-v31n2-p65-hrusak, Question 2.2(1), p. 68;
@@ -1002,7 +1001,6 @@ def HrusakMezaUniversalSubmeasureAutExtremelyAmenable : Prop :=
         (∀ (g h gh : SubmeasureAutGroup ρ) (x : K),
           gh.val = g.val * h.val → act gh x = act g (act h x)) →
         ∃ x : K, ∀ g : SubmeasureAutGroup ρ, act g x = x
-
 
 /-! ### Source `qagt-v31n2-p71-ben-el-mechaiekh` -/
 
@@ -1041,7 +1039,6 @@ def BenElMechaiekhSaidiDugundjiLocallyFinitePolyhedronApproachable : Prop :=
       (∀ x, (Φ x).Nonempty ∧ IsInfinitelyProximallyConnected (Φ x)) →
       IsApproachableMulti Φ
 
-
 /-! ### Source `qagt-v31n2-p79-kalapodi` -/
 
 /-- Hausdorff to regular crowded irresolvable Baire spaces [qagt-v31n2-p79-kalapodi, Question, p.
@@ -1065,7 +1062,6 @@ def KalapodiTzannesRegularToNormalIrresolvableBaire : Prop :=
     Nonempty Y ∧ NormalSpace Y ∧ T1Space Y ∧ IsCrowdedSpace Y ∧
     ¬ IsResolvableSpace Y ∧ BaireSpace Y
 
-
 /-! ### Source `qagt-v32n1-p1-martinez` -/
 
 /-- Is every `ω₁`-Lindelöf `P`-space a `D`-space? [qagt-v32n1-p1-martinez, Question 1, p. 2; Type
@@ -1086,7 +1082,6 @@ together with every `T₁` `ω₁`-Lindelöf `P`-space of cardinality `ℵ₂` b
 def MartinezNotChOmegaOneLindelofPSpaceSizeAlephTwoIsD : Prop :=
   (ℵ₁ : Cardinal.{0}) < (𝔠 : Cardinal.{0}) ∧ ∀ (X : Type) [TopologicalSpace X],
     T1Space X → IsPSpace X → topLindelofDegree X ≤ ℵ₁ → #X = Cardinal.aleph 2 → IsDSpace X
-
 
 /-! ### Source `qagt-v32n1-p17-georgiou` -/
 
@@ -1162,7 +1157,6 @@ def GeorgiouConvergentSequenceIsbellDiffers : Prop :=
   ∃ (Y : Type) (_ : TopologicalSpace Y),
     zIsbellTopology Y (OnePoint ℕ) ≠ stdIsbellTopology Y (OnePoint ℕ)
 
-
 /-! ### Source `qagt-v32n1-p5-arhangelskii` -/
 
 /-- Homogeneous paracompact non-Lindelöf self-remainder [qagt-v32n1-p5-arhangelskii, Problem 2.18,
@@ -1195,7 +1189,6 @@ Arhangel'skii `p`-space? -/
 def ArhangelskiiTokgozSigmaLocallyCountableBaseIsPSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X → HasSigmaLocallyCountableBase X → IsArhangelskiiPSpace X
-
 
 /-! ### Source `qagt-v32n2-p79-nyikos` -/
 
@@ -1296,7 +1289,6 @@ def NyikosMoritaPSpaceGameIndeterminate : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧ ¬ MoritaPGamePlayer1Wins X ∧ ¬ MoritaPGamePlayer2Wins X
 
-
 /-! ### Source `qagt-v32n2-p93-tartir` -/
 
 /-- Compactness of nearly metacompact countably compact Hausdorff spaces [qagt-v32n2-p93-tartir,
@@ -1351,7 +1343,6 @@ def TartirNearlyMetacompactOnDenseAlephOneCompact : Prop :=
     T2Space X → CountablyCompactSpace X →
     (∃ D : Set X, IsNearlyMetacompactOn X D) → #X ≤ ℵ₁ → CompactSpace X
 
-
 /-! ### Source `qagt-v33n2-p61-protasov` -/
 
 /-- Countable partition of a group into non-left-`|G|`-large subsets [qagt-v33n2-p61-protasov,
@@ -1391,7 +1382,6 @@ def ProtasovSlobodianiukSingularAbelianMaximalRegularKappaBounded : Prop :=
       ∀ U : Set G, @IsOpen G t U → U.Nonempty →
         ∃ K : Set G, #K < #G ∧ ⋃ g ∈ K, (fun x => g * x) '' U = univ
 
-
 /-! ### Source `qagt-v33n2-p93-chatyrko` -/
 
 /-- Baire property of unions of homeomorphic images of Vitali sets [qagt-v33n2-p93-chatyrko,
@@ -1428,7 +1418,6 @@ def ChatyrkoNyagahakwaVitaliTopologyInclusionImpliesSemigroup : Prop :=
       (∀ U : Set G, @IsOpen G (vitaliTopology Q₁) U → @IsOpen G (vitaliTopology Q₂) U) →
       ∀ U : Set G, InFiniteUnionVitali Q₁ U → InFiniteUnionVitali Q₂ U
 
-
 /-! ### Source `qagt-v34n1-p1-clontz` -/
 
 /-- Collapse of `k`-tactics in Gruenhage's compact-point game [qagt-v34n1-p1-clontz, Questions 1.6
@@ -1446,7 +1435,6 @@ def ClontzGruenhageKMarkovImpliesSigmaMetacompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (k : ℕ),
     LocallyCompactSpace X → T2Space X →
     GruenhageCompactPointKMarkovWins X k → IsSigmaMetacompact X
-
 
 /-! ### Source `qagt-v35n1-p1-tkachuk` -/
 
@@ -1533,14 +1521,6 @@ def TkachukMonotonicallyMonolithicCompactDenseMetrizable : Prop :=
   ∀ (K : Type) [TopologicalSpace K],
     CompactSpace K → T2Space K → IsMonotonicallyMonolithic K →
     ∃ D : Set K, Dense D ∧ MetrizableSpace D
-
-/-- Metrizability of ccc monotonically monolithic compacta [qagt-v35n1-p1-tkachuk, Problem 12, p.
-12; Type C (Consistency)]. If `K` is a monotonically monolithic compact Hausdorff space with `c(K)
-≤ ℵ₀`, must `K` be metrizable in ZFC? -/
-def TkachukMonotonicallyMonolithicCompactCccMetrizable : Prop :=
-  ∀ (K : Type) [TopologicalSpace K],
-    CompactSpace K → T2Space K → IsMonotonicallyMonolithic K →
-    topCellularity K ≤ ℵ₀ → MetrizableSpace K
 
 /-- Strongly monotonically `ω`-monolithic spaces with caliber `ω₁` [qagt-v35n1-p1-tkachuk, Problem
 13, p. 14; Type C (Consistency)]. Is every strongly monotonically `ω`-monolithic Tychonoff space
@@ -1867,88 +1847,11 @@ def TkachukZfcWSpaceNotInSigmaProdFirstCountable : Prop :=
   ∃ (Z : Type) (_ : TopologicalSpace Z),
     T35Space Z ∧ IsGruenhageWSpace Z ∧ ¬ EmbedsInSigmaProdFirstCountable Z
 
-/-- Compact continuous images of `C_p(K)` for `|K| ≤ 𝔠` [qagt-v35n1-p1-tkachuk, Problem 60, p. 34;
-Type C (Consistency)]. If `K` is compact Hausdorff with `#K ≤ 𝔠`, must every compact Hausdorff
-continuous image of `C_p(K)` be metrizable in ZFC? -/
-def TkachukCompactCardLeCCpCompactImageMetrizable : Prop :=
-  ∀ (K L : Type) [TopologicalSpace K] [TopologicalSpace L] (f : CpSpace K → L),
-    CompactSpace K → T2Space K → #K ≤ 𝔠 →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(K)` for first-countable compacta [qagt-v35n1-p1-tkachuk, Problem 61, p.
-34; Type C (Consistency)]. If `K` is a first-countable compact Hausdorff space, must every compact
-Hausdorff continuous image of `C_p(K)` be metrizable in ZFC? -/
-def TkachukFirstCountableCompactCpCompactImageMetrizable : Prop :=
-  ∀ (K L : Type) [TopologicalSpace K] [TopologicalSpace L] (f : CpSpace K → L),
-    CompactSpace K → T2Space K → FirstCountableTopology K →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(K)` for countably tight compacta [qagt-v35n1-p1-tkachuk, Problem 61, p.
-34; Type C (Consistency)]. If `K` is compact Hausdorff of countable tightness, must every compact
-Hausdorff continuous image of `C_p(K)` be metrizable in ZFC? -/
-def TkachukCountablyTightCompactCpCompactImageMetrizable : Prop :=
-  ∀ (K L : Type) [TopologicalSpace K] [TopologicalSpace L] (f : CpSpace K → L),
-    CompactSpace K → T2Space K → CountablyTightSpace K →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(K)` for hereditarily separable compacta [qagt-v35n1-p1-tkachuk, Problem
-62, p. 34; Type C (Consistency)]. If `K` is a hereditarily separable compactum, must every compact
-Hausdorff continuous image of `C_p(K)` be metrizable in ZFC? -/
-def TkachukHereditarilySeparableCompactCpCompactImageMetrizable : Prop :=
-  ∀ (K L : Type) [TopologicalSpace K] [TopologicalSpace L] (f : CpSpace K → L),
-    CompactSpace K → T2Space K → HereditarilySeparableSpace K →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(K)` for compact LOTS [qagt-v35n1-p1-tkachuk, Problem 63, p. 34; Type A
-(ZFC)]. If `K` is a compact LOTS, must every compact Hausdorff continuous image of `C_p(K)` be
-metrizable? -/
-def TkachukCompactLotsCpCompactImageMetrizable : Prop :=
-  ∀ (K L : Type) [TopologicalSpace K] [TopologicalSpace L] (f : CpSpace K → L),
-    CompactSpace K → T2Space K → IsLots K →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(K)` for scattered compacta [qagt-v35n1-p1-tkachuk, Problem 64, p. 35;
-Type A (ZFC)]. If `K` is scattered compact Hausdorff, must every compact Hausdorff continuous
-image of `C_p(K)` be metrizable? -/
-def TkachukScatteredCompactCpCompactImageMetrizable : Prop :=
-  ∀ (K L : Type) [TopologicalSpace K] [TopologicalSpace L] (f : CpSpace K → L),
-    CompactSpace K → T2Space K → ScatteredSpace K →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of Lindelöf `C_p(X)` [qagt-v35n1-p1-tkachuk, Problem 65, p. 35; Type A (ZFC)].
-If `C_p(X)` is Lindelöf, must every compact Hausdorff continuous image of `C_p(X)` be metrizable? -/
-def TkachukCpLindelofCompactImageMetrizable : Prop :=
-  ∀ (X L : Type) [TopologicalSpace X] [TopologicalSpace L] (f : CpSpace X → L),
-    T35Space X → LindelofSpace (CpSpace X) →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(X)` for Lindelöf `P`-spaces [qagt-v35n1-p1-tkachuk, Problem 66, p. 35;
-Type A (ZFC)]. If `X` is a Lindelöf Tychonoff `P`-space, must every compact Hausdorff continuous
-image of `C_p(X)` be metrizable? -/
-def TkachukLindelofPSpaceCpCompactImageMetrizable : Prop :=
-  ∀ (X L : Type) [TopologicalSpace X] [TopologicalSpace L] (f : CpSpace X → L),
-    T35Space X → LindelofSpace X → IsPSpace X →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
-/-- Compact images of `C_p(X)` for hereditarily Lindelöf spaces [qagt-v35n1-p1-tkachuk, Problem
-67, p. 35; Type C (Consistency)]. If `X` is hereditarily Lindelöf Tychonoff, must every compact
-Hausdorff continuous image of `C_p(X)` be metrizable in ZFC? -/
-def TkachukHereditarilyLindelofCpCompactImageMetrizable : Prop :=
-  ∀ (X L : Type) [TopologicalSpace X] [TopologicalSpace L] (f : CpSpace X → L),
-    T35Space X → HereditarilyLindelofSpace X →
-    CompactSpace L → T2Space L → Continuous f → Surjective f → MetrizableSpace L
-
 /-- Condensation of `C_p(D_{ω₁})` onto a compactum [qagt-v35n1-p1-tkachuk, Problem 68, p. 36; Type
 C (Consistency)]. Does `C_p(D_{ω₁})` admit a continuous bijection onto a compact Hausdorff space
 in ZFC? -/
 def TkachukZfcCpDiscreteOmegaOneCondensesCompact : Prop :=
   ∃ (K : Type) (_ : TopologicalSpace K) (f : (OrdinalCombinatorics.OmegaOne → ℝ) → K),
-    CompactSpace K ∧ T2Space K ∧ Continuous f ∧ Bijective f
-
-/-- Condensation of `C_p(βℕ)` onto a compactum [qagt-v35n1-p1-tkachuk, Problem 69, p. 36; Type A
-(ZFC)]. Does `C_p(βℕ)` admit a continuous bijection onto a compact Hausdorff space? -/
-def TkachukCpBetaNatCondensesCompact : Prop :=
-  ∃ (K : Type) (_ : TopologicalSpace K) (f : CpSpace (StoneCech ℕ) → K),
     CompactSpace K ∧ T2Space K ∧ Continuous f ∧ Bijective f
 
 /-- Separability from condensing Lindelöf `C_p(X)` onto `σ`-compact [qagt-v35n1-p1-tkachuk,
@@ -1958,24 +1861,6 @@ def TkachukCpLindelofCondensesSigmaCompactSeparable : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : CpSpace X → Y),
     T35Space X → LindelofSpace (CpSpace X) →
     T35Space Y → SigmaCompactSpace Y → Continuous f → Bijective f → SeparableSpace X
-
-/-- `σ`-compact images of `C_p(K)` for Eberlein compacta [qagt-v35n1-p1-tkachuk, Problem 71, p.
-36; Type A (ZFC)]. If `K` is Eberlein compact and `C_p(K)` maps continuously onto a `σ`-compact
-Tychonoff space `Y`, must `Y` have a countable network? -/
-def TkachukEberleinCpOntoSigmaCompactCosmic : Prop :=
-  ∀ (K Y : Type) [TopologicalSpace K] [TopologicalSpace Y] (f : CpSpace K → Y),
-    CompactSpace K → T2Space K → EberleinCompactSpace K →
-    T35Space Y → SigmaCompactSpace Y → Continuous f → Surjective f →
-    HasCountableNetwork Y
-
-/-- `σ`-compact images of `C_p(K)` for Corson compacta [qagt-v35n1-p1-tkachuk, Problem 72, p. 36;
-Type A (ZFC)]. If `K` is Corson compact and `C_p(K)` maps continuously onto a `σ`-compact
-Tychonoff space `Y`, must `Y` have a countable network? -/
-def TkachukCorsonCpOntoSigmaCompactCosmic : Prop :=
-  ∀ (K Y : Type) [TopologicalSpace K] [TopologicalSpace Y] (f : CpSpace K → Y),
-    CompactSpace K → T2Space K → CorsonCompactSpace K →
-    T35Space Y → SigmaCompactSpace Y → Continuous f → Surjective f →
-    HasCountableNetwork Y
 
 /-- `σ`-compact images of `C_p(K)` for perfectly normal compacta [qagt-v35n1-p1-tkachuk, Problem
 73, p. 36; Type A (ZFC)]. If `K` is a perfectly normal compactum and `C_p(K)` maps continuously
@@ -2220,7 +2105,6 @@ def TkachukDiscretelyLindelofCpIsRealcompact : Prop :=
     (∀ D : Set (CpSpace X), IsDiscrete D → LindelofSpace (closure D)) →
     IsRealcompactSpace (CpSpace X)
 
-
 /-! ### Source `qagt-v35n1-p49-cao` -/
 
 /-- Di Maio–Meccariello normality problem for Wijsman hyperspaces [qagt-v35n1-p49-cao, Problems
@@ -2355,7 +2239,6 @@ def CaoZsilinszkyVietorisBaireImpliesAllWijsmanBaire : Prop :=
       @BaireSpace (@VietorisHyperspace X m.toUniformSpace.toTopologicalSpace)
         (@wijsmanTopology X m)
 
-
 /-! ### Source `qagt-v35n2-p77-megaritis` -/
 
 /-- Compact metric spaces of limit transfinite `ind` with full kernel [qagt-v35n2-p77-megaritis,
@@ -2448,7 +2331,6 @@ Type A (ZFC)]. For `1 < k ≤ n`, does there exist a `k`-weakly `n`-dimensional 
 def MegaritisIliadisKWeaklyNDimSpace : Prop :=
   ∀ k n : ℕ, 1 < k → k ≤ n →
     ∃ (X : Type) (_ : TopologicalSpace X), IsKWeaklyNDim k n X
-
 
 /-! ### Source `qagt-v35n2-p89-a-v` -/
 
@@ -2663,14 +2545,6 @@ def ArhangelskiiZeroDimCompactProductHomogeneous : Prop :=
     ∃ (Y : Type) (_ : TopologicalSpace Y),
       Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (X × Y)
 
-/-- One-point compactification of uncountable discrete space as homogeneous factor
-[qagt-v35n2-p89-a-v, Problem 6.13, p. 100; Type A (ZFC)]. For uncountable discrete `D`, does there
-exist a nonempty compactum `Y` such that `OnePoint D × Y` is homogeneous? -/
-def ArhangelskiiOnePointUncountableDiscreteProductHomogeneous : Prop :=
-  ∀ (D : Type) [TopologicalSpace D], DiscreteTopology D → ¬ Countable D →
-    ∃ (Y : Type) (_ : TopologicalSpace Y),
-      Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsHomogeneousSpace (OnePoint D × Y)
-
 /-- Homogeneous compacta as images of zero-dimensional homogeneous compacta [qagt-v35n2-p89-a-v,
 Problem 6.14, p. 100; Type A (ZFC)]. Is every nonempty homogeneous compactum a continuous image of
 a zero-dimensional homogeneous compactum? -/
@@ -2680,7 +2554,6 @@ def ArhangelskiiHomogeneousCompactImageOfZeroDimHomogeneous : Prop :=
     ∃ (Z : Type) (_ : TopologicalSpace Z) (f : Z → X),
       CompactSpace Z ∧ T2Space Z ∧ ZeroDimensionalSpace Z ∧
       IsHomogeneousSpace Z ∧ Continuous f ∧ Surjective f
-
 
 /-! ### Source `qagt-v36n1-p1-buzyakova` -/
 
@@ -2712,7 +2585,6 @@ def BuzyakovaWestAndersonInvolutionCubeImpliesRealPower : Prop :=
   ∀ β : (ℕ → ℝ) ≃ₜ (ℕ → ℝ),
     (∀ x, β (β x) = x) → (∃! x, β x = x) →
     ∃ t : (ℕ → ℝ) ≃ₜ (ℕ → ℝ), ∀ x n, t (β x) n = -(t x n)
-
 
 /-! ### Source `qagt-v36n2-p69-bella` -/
 
@@ -2794,7 +2666,6 @@ def BellaHausdorffLinearLindelofPseudocharClosureCardBound : Prop :=
     T2Space X → ℵ₀ ≤ κ →
     topLinearLindelofDegree X ≤ κ → topPseudocharacter X ≤ κ →
     ∀ A : Set X, #A ≤ κ → #(closure A) ≤ (2 : Cardinal.{0}) ^ κ
-
 
 /-! ### Source `qagt-v38n1-p1-gutev` -/
 
@@ -3096,7 +2967,6 @@ def GutevMichaelCodimensionOneZeroAvoidingSelection : Prop :=
     ∀ Φ : X → Set E, IsLowerSemicontinuousMulti Φ →
       (∀ x, ∃ L : E →L[ℝ] ℝ, L ≠ 0 ∧ Φ x = {y : E | L y = 0}) →
       ∃ f : X → E, Continuous f ∧ ∀ x, f x ∈ Φ x ∧ f x ≠ 0
-
 
 /-! ### Source `qagt-v39n1-p1-kashimoto` -/
 

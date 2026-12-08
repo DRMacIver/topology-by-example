@@ -370,15 +370,6 @@ def LindelofCpCompactImageMetrizable : Prop :=
     (∃ f : CpSpace X → Y, Continuous f ∧ Surjective f) →
     MetrizableSpace Y
 
-/-- Open Problem 4.1.13 (Tkachenko--Tkachuk 2005; Vol. 4, p. 651). If `X` is a Lindelöf Tychonoff
-`P`-space, must every compact Hausdorff continuous image of `C_p(X)` be metrizable? -/
-def LindelofPSpaceCpCompactImageMetrizable : Prop :=
-  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-    T35Space X → LindelofSpace X → IsPSpace X →
-    CompactSpace Y → T2Space Y →
-    (∃ f : CpSpace X → Y, Continuous f ∧ Surjective f) →
-    MetrizableSpace Y
-
 /-- Open Problem 4.1.14 (Tkachuk 2009b; Vol. 4, p. 651). If `K` is an Eberlein compact space and
 `C_p(K)` maps continuously onto a `σ`-compact Tychonoff space `Y`, must `Y` be cosmic? -/
 def EberleinCpSigmaCompactImageCosmic : Prop :=
@@ -796,22 +787,6 @@ def CpCpHomeoPreservesLindelofSigma : Prop :=
     Nonempty (CpSpace (CpSpace X) ≃ₜ CpSpace (CpSpace Y)) →
     IsLindelofSigmaSpace X
 
-/-- Open Problem 4.5.10 (Arhangel'skii 1989a; Vol. 4, p. 659). If `C_p(C_p(X))` is homeomorphic
-to `C_p(C_p(Y))` and `Y` is discrete, must `X` be discrete? -/
-def CpCpHomeoPreservesDiscrete : Prop :=
-  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-    T35Space X → T35Space Y → DiscreteTopology Y →
-    Nonempty (CpSpace (CpSpace X) ≃ₜ CpSpace (CpSpace Y)) →
-    DiscreteTopology X
-
-/-- Open Problem 4.5.11 (countable case; Arhangel'skii 1988a; Vol. 4, p. 659). If `C_p(C_p(X))`
-is homeomorphic to `C_p(C_p(Y))` and `Y` is countable, must `X` be countable? -/
-def CpCpHomeoPreservesCountable : Prop :=
-  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-    T35Space X → T35Space Y → Countable Y →
-    Nonempty (CpSpace (CpSpace X) ≃ₜ CpSpace (CpSpace Y)) →
-    Countable X
-
 /-- Open Problem 4.5.11 (general infinite cardinal case; Arhangel'skii 1988a; Vol. 4, p. 659).
 If `C_p(C_p(X))` is homeomorphic to `C_p(C_p(Y))` and `Y` has infinite cardinality `κ`, must `X`
 have cardinality `κ`? -/
@@ -820,14 +795,6 @@ def CpCpHomeoPreservesCardinality : Prop :=
     T35Space X → T35Space Y → ℵ₀ ≤ κ →
     Nonempty (CpSpace (CpSpace X) ≃ₜ CpSpace (CpSpace Y)) →
     #Y = κ → #X = κ
-
-/-- Open Problem 4.5.12 (Arhangel'skii 1988a; Vol. 4, p. 659). If `X` is finite and
-`C_p(C_p(C_p(X)))` is homeomorphic to `C_p(C_p(C_p(Y)))`, must `Y` be finite? -/
-def CpCpCpHomeoPreservesFinite : Prop :=
-  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-    T35Space X → T35Space Y → Finite X →
-    Nonempty (CpSpace (CpSpace (CpSpace X)) ≃ₜ CpSpace (CpSpace (CpSpace Y))) →
-    Finite Y
 
 /-- Open Problem 4.5.13 (Arhangel'skii 1992b; Vol. 4, p. 659). If `X` is a dyadic compact
 Hausdorff space such that `C_p(X)` embeds in `C_p(Y)` for some Eberlein compact `Y`, must `X` be

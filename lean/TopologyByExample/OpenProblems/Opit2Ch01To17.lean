@@ -1708,15 +1708,6 @@ def ScheepersCountableIrresolvableS1DDGameEquivalence : Prop :=
     (∀ D : ℕ → Set X, (∀ n, Dense (D n)) → ∃ d : ℕ → X, (∀ n, d n ∈ D n) ∧ Dense (range d)) ↔
       ¬ OneWinsG1 𝒟 𝒟
 
-/-- Equality of the irresolvability number and the reaping number `𝔯`
-[pearl-2007-open-problems-ii, Ch. 8, Problem 3, p. 61; Type A (ZFC)]. Does the greatest cardinal
-`κ` bounding from below the `π`-weight of every crowded irresolvable regular `T₁` topology on
-`ℕ` equal the reaping number `𝔯`? -/
-def ScheepersIrresolvabilityNumberEqualsReaping : Prop :=
-  sSup {κ : Cardinal.{0} | ∀ t : TopologicalSpace ℕ,
-    @RegularSpace ℕ t → @T1Space ℕ t → @IsCrowded ℕ t → ¬ @IsResolvableSpace ℕ t →
-    κ ≤ @topPiWeight ℕ t} = reapingNumber
-
 /-- Gruenhage's non-meta-Lindelöf locally compact space where TWO wins `G₁(Ω_∞, Γ_∞)`
 [pearl-2007-open-problems-ii, Ch. 8, Problem 5, p. 64; Type A (ZFC)]. Does there exist a
 non-compact locally compact Hausdorff space `X` that is not meta-Lindelöf, yet TWO has a winning
