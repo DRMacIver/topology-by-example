@@ -389,7 +389,7 @@ theorem character_le {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ) 
   intro u
   by_cases hpure : ∃ x : κ.out, u = ofPure x
   · rcases hpure with ⟨x, rfl⟩
-    refine ⟨{{ofPure x}}, ?_, ?_, ?_⟩
+    refine ⟨{ {ofPure x} }, ?_, ?_, ?_⟩
     · rintro _ rfl
       exact ⟨isOpen_iff.mpr (by rintro v hv; exact Or.inl ⟨x, mem_singleton_iff.mp hv⟩), rfl⟩
     · intro U _ hxU; exact ⟨{ofPure x}, rfl, singleton_subset_iff.mpr hxU⟩
@@ -706,7 +706,7 @@ theorem character_eq [T1Space X] : character (AlexandroffDup X) = character X :=
         · exact hL y (hVW hyV)
         · exact hR y (hVW hyV.1) hyV.2
       · exact Cardinal.mk_image_le.trans (hcard.symm ▸ localCharacter_le_character x)
-    · refine ⟨{{inr x}}, ?_, ?_, ?_⟩
+    · refine ⟨{ {inr x} }, ?_, ?_, ?_⟩
       · rintro _ rfl; exact ⟨isOpen_singleton_inr x, rfl⟩
       · intro U _ hxU; exact ⟨{inr x}, rfl, singleton_subset_iff.mpr hxU⟩
       · simp only [mk_fintype, Fintype.card_unique, Nat.cast_one]

@@ -442,7 +442,7 @@ theorem character_eq {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ) 
         · exact hpU hnone
         · apply hp
           exact ⟨a, hpre.mem_toFinset.mpr hpU, rfl⟩
-    · refine ⟨{{some x}}, ?_, ?_, by
+    · refine ⟨{ {some x} }, ?_, ?_, by
         simp only [mk_fintype, Fintype.card_unique, Nat.cast_one]
         exact Cardinal.one_le_aleph0.trans hκ⟩
       · rintro _ rfl; exact ⟨isOpen_iff.mpr (fun h ↦ by cases mem_singleton_iff.mp h), rfl⟩
