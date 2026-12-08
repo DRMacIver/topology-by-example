@@ -1,0 +1,192 @@
+\chapter{Cardinal Functions of Topological Spaces}
+\label{ch:cardinal-functions}
+
+Following the systematic framework of Juh\'asz~\cite{juhasz-1980-cardinal} and
+Hodel~\cite{hodel-1984-cardinal}, a \emph{cardinal function} assigns to each
+topological space $X$ an infinite cardinal measuring a quantitative aspect of
+its topology (size of a base, size of a dense subset, local neighbourhood
+complexity, covering complexity, or size of discrete subspaces).  In this
+chapter we record the formal definitions of all fifteen classical cardinal
+functions implemented in \texttt{TopologyByExample.Cardinals.Basic}, establish
+their exact equivalences with classical countability axioms, and summarize
+homeomorphism invariance.
+
+\section{The \texorpdfstring{$\aleph_0$}{aleph-0}-Floor Convention}
+\label{sec:floor}
+
+Every cardinal function $\varphi$ in our library is defined with an
+$\aleph_0$-floor: $\varphi(X) = \max(\aleph_0, \varphi_0(X))$, where
+$\varphi_0(X)$ is the raw supremum or infimum of cardinalities of the relevant
+topological families.  This convention (standard in
+\cite{juhasz-1980-cardinal,hodel-1984-cardinal}) has three decisive benefits:
+\begin{enumerate}
+  \item Every cardinal function satisfies $\aleph_0 \le \varphi(X)$, so
+  $\varphi(X) = \aleph_0$ characterizes the corresponding countable property
+  uniformly (for instance, $d(X) = \aleph_0$ if and only if $X$ is separable,
+  and $\chi(X) = \aleph_0$ if and only if $X$ is first countable).
+  \item For every infinite cardinal $\kappa \ge \aleph_0$, the inequality
+  $\varphi(X) \le \kappa$ reduces directly to the raw existence or universal
+  condition without special-casing finite spaces.
+  \item Sums and products of cardinal functions obey
+  $\varphi(X) + \psi(X) = \varphi(X) \cdot \psi(X) = \max(\varphi(X), \psi(X))$,
+  which underlies the tropical disjoint-sum calculus of
+  \cref{ch:tropical-spaces}.
+\end{enumerate}
+
+\section{The Classic Six Cardinal Functions}
+\label{sec:classic-six-defs}
+
+\begin{definition}[The Classic Six invariants]
+\label{def:classic-six}
+Let $X$ be a topological space.  Its six primary cardinal functions are defined
+(with $\aleph_0$-floor) as follows:
+\begin{enumerate}
+  \item \textbf{Cardinality} (\texttt{card}):
+  $\card{X}_{\ge \aleph_0} = \max(\aleph_0, \card{X})$.  On every infinite
+  space, $\card{X}_{\ge \aleph_0} = \card{X}$ (\texttt{card\_eq\_mk}); we write
+  simply $\card{X}$ whenever $X$ is infinite.
+  \item \textbf{Weight} (\texttt{weight}):
+  \[
+    w(X) = \max\bigl(\aleph_0,\; \inf\{\card{\mathcal{B}} : \mathcal{B} \text{ is a base for } X\}\bigr).
+  \]
+  \item \textbf{Density} (\texttt{density}):
+  \[
+    d(X) = \max\bigl(\aleph_0,\; \inf\{\card{D} : D \subseteq X \text{ is dense in } X\}\bigr).
+  \]
+  \item \textbf{Cellularity} (\texttt{cellularity}):
+  \[
+    c(X) = \max\bigl(\aleph_0,\; \sup\{\card{\mathcal{U}} : \mathcal{U} \text{ is a pairwise disjoint family of nonempty open sets}\}\bigr).
+  \]
+  \item \textbf{Lindel\"of degree} (\texttt{lindelofDegree}):
+  \[
+    L(X) = \max\bigl(\aleph_0,\; \inf\{\kappa : \text{every open cover of } X \text{ has a subcover of size } \le \kappa\}\bigr).
+  \]
+  \item \textbf{Local character and character} (\texttt{localCharacter}, \texttt{character}):
+  for each $x \in X$, the \emph{local character} is
+  \[
+    \chi(x, X) = \inf\{\card{\mathcal{B}} : \mathcal{B} \text{ is an open neighbourhood base at } x\},
+  \]
+  and the \emph{character} of $X$ is
+  \[
+    \chi(X) = \max\bigl(\aleph_0,\; \sup_{x \in X} \chi(x, X)\bigr).
+  \]
+\end{enumerate}
+\end{definition}
+
+Because cardinals are well-ordered, every infimum in \cref{def:classic-six} is
+attained: every space $X$ has a base of size at most $w(X)$
+(\texttt{exists\_basis\_mk\_le\_weight}), a dense subset of size at most $d(X)$
+(\texttt{exists\_dense\_mk\_le\_density}), an open neighbourhood base at $x$ of
+size $\chi(x, X)$ (\texttt{exists\_nhds\_basis\_mk\_eq\_localCharacter}), and a
+subcover of size at most $L(X)$ for every open cover
+(\texttt{exists\_subcover\_mk\_le\_lindelofDegree}).
+
+\begin{proposition}[Bridges to classical countability properties]
+\label{prop:bridges}
+For every topological space $X$:
+\begin{align*}
+  \card{X}_{\ge \aleph_0} = \aleph_0 &\iff X \text{ is countable}
+    && (\texttt{card\_eq\_aleph0\_iff}), \\
+  w(X) = \aleph_0 &\iff X \text{ is second countable}
+    && (\texttt{weight\_eq\_aleph0\_iff}), \\
+  d(X) = \aleph_0 &\iff X \text{ is separable}
+    && (\texttt{density\_eq\_aleph0\_iff}), \\
+  c(X) = \aleph_0 &\iff X \text{ satisfies ccc}
+    && (\texttt{cellularity\_eq\_aleph0\_iff}), \\
+  L(X) = \aleph_0 &\iff X \text{ is Lindel\"of}
+    && (\texttt{lindelofDegree\_eq\_aleph0\_iff}), \\
+  \chi(X) = \aleph_0 &\iff X \text{ is first countable}
+    && (\texttt{character\_eq\_aleph0\_iff}).
+\end{align*}
+Moreover, $w(X) \le \cont$ holds if and only if $X$ has weight at most $\cont$
+(\texttt{weight\_le\_continuum\_iff}), and $\card{X}_{\ge \aleph_0} \le \cont$
+holds if and only if $\card{X} \le \cont$ (\texttt{card\_le\_continuum\_iff}).
+\end{proposition}
+
+\begin{proposition}[Homeomorphism invariance]
+\label{prop:homeo-invariance}
+If $e : X \simeq_t Y$ is a homeomorphism, then all six invariants coincide on
+$X$ and $Y$:
+$\card{X}_{\ge \aleph_0} = \card{Y}_{\ge \aleph_0}$, $w(X) = w(Y)$,
+$d(X) = d(Y)$, $c(X) = c(Y)$, $L(X) = L(Y)$, and $\chi(X) = \chi(Y)$
+(\texttt{card\_congr}, and \texttt{weight\_homeomorph} through \texttt{character\_homeomorph}).
+\end{proposition}
+
+\section{The Extended Classical Suite}
+\label{sec:extended-suite}
+
+Although the binary classification in \cref{ch:classification} focuses on the
+Classic Six, our Lean~4 library \texttt{TopologyByExample.Cardinals.Basic}
+formalises nine additional classical cardinal functions that appear naturally
+in the proofs of exponential bounds and in hereditary or local-to-global
+theorems (\cref{tab:all-fifteen}):
+
+\begin{definition}[Extended cardinal functions]
+\label{def:extended}
+For a topological space $X$, define (with $\aleph_0$-floor):
+\begin{enumerate}
+  \item \textbf{$\pi$-weight} $\piw(X)$ (\texttt{piWeight}): minimum cardinality
+  of a $\pi$-base (a family of nonempty open sets such that every nonempty open
+  set contains a member of the family).
+  \item \textbf{Network weight} $\nw(X)$ (\texttt{networkWeight}): minimum
+  cardinality of a network (a family $\mathcal{N}$ of subsets such that every
+  open set is a union of members of $\mathcal{N}$).
+  \item \textbf{$\pi$-character} $\pichi(X)$ (\texttt{piCharacter}): supremum
+  over $x \in X$ of the minimum cardinality of a local $\pi$-base at $x$.
+  \item \textbf{Pseudocharacter} $\psi(X)$ (\texttt{pseudocharacter}): supremum
+  over $x \in X$ of the minimum cardinality of a family $\mathcal{U}$ of open
+  sets with $\bigcap \mathcal{U} = \{x\}$ (meaningful on $\Tone$ spaces).
+  \item \textbf{Tightness} $t(X)$ (\texttt{tightness}): minimum $\kappa \ge \aleph_0$
+  such that whenever $x \in \cl{A}$, there exists $B \subseteq A$ with
+  $\card{B} \le \kappa$ and $x \in \cl{B}$.  One has $t(X) = \aleph_0$ if and
+  only if $X$ is countably tight (\texttt{tightness\_eq\_aleph0\_iff}).
+  \item \textbf{Spread} $s(X)$ (\texttt{spread}): supremum of cardinalities of
+  discrete subspaces of $X$.
+  \item \textbf{Extent} $e(X)$ (\texttt{extent}): supremum of cardinalities of
+  \emph{closed} discrete subspaces of $X$.
+  \item \textbf{Hereditary density} $\hd(X)$ (\texttt{hereditaryDensity}):
+  $\sup_{Y \subseteq X} d(Y)$.  One has $\hd(X) = \aleph_0$ if and only if $X$
+  is hereditarily separable (\texttt{hereditaryDensity\_eq\_aleph0\_iff}).
+  \item \textbf{Hereditary Lindel\"of degree} $\hL(X)$
+  (\texttt{hereditaryLindelof}): $\sup_{Y \subseteq X} L(Y)$.  One has
+  $\hL(X) = \aleph_0$ if and only if $X$ is hereditarily Lindel\"of
+  (\texttt{hereditaryLindelof\_eq\_aleph0\_iff}).
+\end{enumerate}
+\end{definition}
+
+\begin{table}[ht]
+\centering
+\caption{The fifteen classical cardinal functions formalised in \texttt{TopologyByExample.Cardinals.Basic}.}
+\label{tab:all-fifteen}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Name & Lean~4 identifier & At level $\aleph_0$ \\
+\midrule
+$\card{X}$ & Cardinality & \texttt{card} & Countable \\
+$w(X)$ & Weight & \texttt{weight} & Second countable \\
+$d(X)$ & Density & \texttt{density} & Separable \\
+$c(X)$ & Cellularity & \texttt{cellularity} & ccc \\
+$L(X)$ & Lindel\"of degree & \texttt{lindelofDegree} & Lindel\"of \\
+$\chi(X)$ & Character & \texttt{character} & First countable \\
+\midrule
+$\piw(X)$ & $\pi$-weight & \texttt{piWeight} & Countable $\pi$-base \\
+$\nw(X)$ & Network weight & \texttt{networkWeight} & Countable network \\
+$\pichi(X)$ & $\pi$-character & \texttt{piCharacter} & Countable $\pi$-character \\
+$\psi(X)$ & Pseudocharacter & \texttt{pseudocharacter} & Points are $G_\delta$ ($\Tone$) \\
+$t(X)$ & Tightness & \texttt{tightness} & Countably tight \\
+$s(X)$ & Spread & \texttt{spread} & Hereditarily ccc \\
+$e(X)$ & Extent & \texttt{extent} & Every closed discrete is countable \\
+$\hd(X)$ & Hereditary density & \texttt{hereditaryDensity} & Hereditarily separable \\
+$\hL(X)$ & Hereditary Lindel\"of & \texttt{hereditaryLindelof} & Hereditarily Lindel\"of \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note in particular the role of \emph{extent} $e(X)$ in lower-bounding the
+Lindel\"of degree: in every space, $e(X) \le L(X)$
+(\texttt{extent\_le\_lindelofDegree}).  Consequently, exhibiting a closed
+discrete subspace of cardinality $\kappa$ immediately certifies $L(X) \ge \kappa$,
+a technique we exploit repeatedly for \texttt{FilterSpace},
+\texttt{KatetovDiscrete}, \texttt{PixleyRoy}, \texttt{NiemytzkiSub}, and
+\texttt{SeparableFilterSpace} in \cref{ch:tropical-spaces}.

@@ -1,0 +1,18 @@
+id: cardinal-invariants
+series: Topology by Example
+status: wip
+title: Cardinal Functions of Topological Spaces
+subtitle: ZFC Inequalities, Tropical Witness Calculus, and the Classic Six Classification
+version: "0.1.0"
+date: "2026-12-08"
+summary: >-
+  An unnumbered work-in-progress monograph initiating a formalized study of
+  topological cardinal functions in Lean 4: develops fifteen classical cardinal
+  functions (card, w, d, c, L, chi, piw, nw, pichi, psi, t, s, e, hd, hL) under
+  the aleph_0-floor convention, proves their elementary Hasse web, the join law
+  w <= max(|X|, chi), and the flagship exponential inequalities of Pospisil,
+  Arhangelskii, and Hajnal-Juhasz, and classifies the Classic Six invariants
+  (c, d, w, L, chi, |X|) against {aleph_0, 2^{aleph_0}} across 40 binary order
+  properties on infinite Hausdorff spaces (2,862 ZFC-valid weak orders, 703
+  under CH, 306 under GCH; 114 ZFC witnesses, 630 additional gap witnesses
+  under aleph_omega <= c, and 630 machine-checked strict ZFC-independence pairs).

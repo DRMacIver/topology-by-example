@@ -1,0 +1,228 @@
+\chapter{The Classic Six Classification, Independence, and Frontier}
+\label{ch:classification}
+
+We now assemble the $\ZFC$ inequalities of \cref{ch:zfc-inequalities} and the
+tropical witness calculus of \cref{ch:tropical-spaces} to establish the exact
+upper bounds, lower bounds, and strict $\ZFC$-independence results of
+\texttt{ClassicSix.lean} and \texttt{ClassicSixWitnesses.lean}.
+
+\section{Dense Weak-Order Ranks and the \texorpdfstring{$384$-to-$2{,}862$}{384-to-2862} Bijection}
+\label{sec:dense-ranks}
+
+Given any infinite Hausdorff space $X$, let
+$v(X) = (\aleph_0, \cont, c(X), d(X), w(X), L(X), \chi(X), \card{X})$
+(\texttt{classicEightVec}).  Its \emph{dense weak-order rank} is the $8$-tuple
+$\rho(X) \in \{0, \dots, 7\}^8$ (\texttt{denseRank8}) whose $i$-th coordinate
+counts the number of distinct values of $v(X)$ strictly below $v_i(X)$:
+\[
+  \rho_i(X) = \card{\{v_j(X) : j \in \{0, \dots, 7\},\; v_j(X) < v_i(X)\}}.
+\]
+By construction, $\rho_i(X) \le \rho_j(X) \iff v_i(X) \le v_j(X)$
+(\texttt{denseRankCoord\_le\_iff}), and the set of values attained by $\rho(X)$
+is an initial segment $\{0, 1, \dots, m\}$ with $m \le 7$
+(\texttt{denseRank8\_isDense}).
+
+\begin{theorem}[Injectivity of the $40$-bit binary encoding]
+\label{thm:row-injective}
+Let $\mathrm{row}(X) \in \{\mathrm{false}, \mathrm{true}\}^{40}$ denote the
+truth vector of the $40$ binary $a \le b$ properties of \cref{def:encoding}
+(\texttt{classicSixRow}).  Then $\mathrm{row}(X)$ depends only on $\rho(X)$
+(\texttt{classicSixRow\_eq\_rank\_row}), and on valid dense $\ZFC$ rank vectors
+the map $\rho \mapsto \mathrm{row}(\rho)$ is injective
+(\texttt{Rank8.row\_injective\_of\_valid}).
+\end{theorem}
+
+To enumerate all $\ZFC$-valid dense rank vectors constructively inside the
+Lean~4 kernel without brute-forcing $8^8 = 16{,}777{,}216$ tuples, we factor
+out the benchmark coordinate $\cont$:
+
+\begin{proposition}[The $384$-to-$2{,}862$ factorization]
+\label{prop:factorization}
+Consider first the $6$-tuple of dense ranks of $(c, d, w, L, \chi, \card{X})$
+relative to $\aleph_0 = 0$ alone, subject to the six Hasse edges and the join
+law $w \le \max(\card{X}, \chi)$.  There are exactly $384$ such dense
+$6$-tuples (\texttt{dense6List\_length}).  For each $6$-tuple with maximum
+value $m \in \{0, \dots, 6\}$, inserting the continuum rank $\rho_1 \ge 1$
+either at an existing level $1 \le \rho_1 \le m$ (shared) or as a new level
+strictly above $k \in \{0, \dots, m\}$ (unique, shifting levels $> k$ up by $1$)
+and filtering by the five exponential rules of \cref{cor:five-zfc-exp} yields a
+duplicate-free list \texttt{zfcCandidates} of exact length $2{,}862$
+(\texttt{zfcCandidates\_length}).
+\end{proposition}
+
+\section{Exact \texorpdfstring{$\ZFC$}{ZFC}, \texorpdfstring{$\CH$}{CH}, and \texorpdfstring{$\GCH$}{GCH} Upper-Bound Covers}
+\label{sec:upper-bounds}
+
+Let $\mathcal{R} \subseteq \{\mathrm{false}, \mathrm{true}\}^{40}$
+(\texttt{realisedRows}) denote the set of all $40$-bit Classic Six binary
+profiles realised by some infinite Hausdorff space $X : \mathtt{Type}$.
+
+\begin{theorem}[Exact upper bounds under $\ZFC$, $\CH$, and $\GCH$]
+\label{thm:upper-bounds}
+For every infinite Hausdorff space $X$:
+\begin{enumerate}
+  \item \emph{($\ZFC$)} $\rho(X) \in \mathtt{zfcCandidates}$
+  (\texttt{denseRank8\_mem\_zfcCandidates}), whence
+  $\card{\mathcal{R}} \le 2{,}862$ (\texttt{realisedRows\_ncard\_le\_zfc}).
+  \item \emph{($\ZFC + \CH$)} If $\cont = \aleph_1$, then
+  $\rho(X) \in \mathtt{chCandidates}$ (\texttt{denseRank8\_mem\_chCandidates}),
+  refuting all $2{,}159$ gap profiles (\texttt{gapProfile\_not\_realised\_of\_ch})
+  and giving $\card{\mathcal{R}} \le 703$ (\texttt{realisedRows\_ncard\_le\_ch}).
+  \item \emph{($\ZFC + \GCH$)} If $\GCH$ holds, then
+  $\rho(X) \in \mathtt{gchCandidates}$ (\texttt{denseRank8\_mem\_gchCandidates}),
+  refuting all $2{,}556$ non-$\GCH$ profiles
+  (\texttt{nonGchProfile\_not\_realised\_of\_gch}) and giving
+  $\card{\mathcal{R}} \le 306$ (\texttt{realisedRows\_ncard\_le\_gch}).
+\end{enumerate}
+\end{theorem}
+
+\section{Tropical Lower Bounds and \texorpdfstring{$630$}{630} Strict Independence Theorems}
+\label{sec:lower-bounds}
+
+To prove machine-checked lower bounds matching the upper bounds of
+\cref{thm:upper-bounds}, the Lean module \texttt{ClassicSixWitnesses.lean}
+builds two tropical evaluators:
+\begin{enumerate}
+  \item \textbf{The $\ZFC$ Beth-chain evaluator} (\texttt{ZfcAtom},
+  \texttt{evalZfcSpace}): instantiates $17$ atomic constructors on the strict
+  $\ZFC$ Beth chain
+  $\beth_0 = \aleph_0 < \beth_1 = \cont < \beth_2 = 2^\cont < \dots < \beth_6$.
+  Every recipe $(a, l)$ evaluates to an explicit finite disjoint sum of at most
+  five infinite Hausdorff spaces whose dense rank is computed directly from the
+  coordinatewise maximum of integer level vectors via
+  \texttt{denseRank8\_comp\_strictMono}.  Evaluating the $114$ sorted recipes
+  \texttt{zfcRecipes} proves that all $114$ profiles are pairwise distinct and
+  lie inside \texttt{gchCandidates} (\texttt{zfcWitnessRanks\_summary}).
+  \item \textbf{The conditional $\aleph_\omega \le \cont$ evaluator}
+  (\texttt{CondAtom}, \texttt{evalCondSpace}): assuming the cardinal-arithmetic
+  axiom $\aleph_\omega \le \cont$ (\cite{cohen-1963,kunen-1980-independence-proofs};
+  verified consistent relative to $\ZFC$ in our companion monograph
+  \emph{Set Theory by Example} via the Cohen model
+  $L[\mathrm{Add}(\omega, \aleph_\omega)]$), we obtain a $12$-level strict
+  cardinal chain
+  \[
+    \aleph_0 < \aleph_1 < \aleph_2 < \aleph_3 < \aleph_4 < \aleph_5 < \aleph_6 < \cont < 2^\cont < 2^{2^\cont} < \beth_4 < \beth_5.
+  \]
+  Crucially, on the six intermediate cardinals $\aleph_1, \dots, \aleph_6$ we
+  instantiate \emph{only} exponent-free families (\texttt{DiscreteCard},
+  \texttt{FortCard}, \texttt{SigmaZero}, \texttt{SubspaceCantor},
+  \texttt{CountableDenseCube}, \texttt{SorgenfreySub}, \texttt{NiemytzkiSub},
+  \texttt{AlexandroffDup}, \texttt{PixleyRoy}), so that no auxiliary hypothesis
+  about $2^{\aleph_k}$ is needed beyond $\aleph_\omega \le \cont$ itself.
+  Evaluating the $630$ sorted recipes \texttt{condRecipes} produces $630$
+  pairwise distinct gap profiles ($\rho_1 > 1$) (\texttt{condWitnessRanks\_summary}).
+\end{enumerate}
+
+\begin{theorem}[Verified lower bounds and strict $\ZFC$ independence]
+\label{thm:lower-bounds-independence}
+\begin{enumerate}
+  \item \emph{($\ZFC$ lower bound)}
+  $114 \le \card{\mathcal{R}}$ (\texttt{realisedRows\_ncard\_ge\_zfc}), with all
+  $114$ witnesses belonging to the $306$-element $\GCH$ core.
+  \item \emph{(Conditional lower bound)}
+  Under $\aleph_\omega \le \cont$, $744 \le \card{\mathcal{R}}$
+  (\texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum}), comprising
+  the $114$ $\ZFC$ zero-gap witnesses and $630$ additional gap-profile witnesses.
+  \item \emph{($630$ strict $\ZFC$-independence pairs)}
+  For every profile $r \in \mathtt{condWitnessRanks}$ (all $630$ distinct gap
+  profiles):
+  \begin{itemize}
+    \item if $\aleph_\omega \le \cont$, then there exists an infinite Hausdorff
+    space $X$ with $\rho(X) = r$;
+    \item if $\CH$ ($\cont = \aleph_1$) holds, then no infinite Hausdorff space
+    $X$ satisfies $\rho(X) = r$
+  \end{itemize}
+  (\texttt{strict\_independence\_630\_profiles}).
+\end{enumerate}
+\end{theorem}
+
+\Cref{tab:gap-breakdown} records the exact distribution of $\ZFC$-valid
+profiles, $\ZFC$ witnesses, and conditional $\aleph_\omega \le \cont$ witnesses
+across every gap count $g = 0, 1, \dots, 6$.
+
+\begin{table}[ht]
+\centering
+\caption{Stratification of all $2{,}862$ $\ZFC$-valid Classic Six profiles by gap count $g = \rho_1 - 1$ (number of distinct invariant levels strictly between $\aleph_0$ and $\cont$).}
+\label{tab:gap-breakdown}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Gap count $g$ & $\ZFC$-valid & $\ZFC$ realised & $\aleph_\omega \le \cont$ realised & Total realised & Open & Refuted by $\CH$ \\
+\midrule
+$0$ & $703$ & $114$ & $0$ & $114$ & $589$ & $0$ \\
+$1$ & $690$ & $0$ & $124$ & $124$ & $566$ & $690$ \\
+$2$ & $632$ & $0$ & $164$ & $164$ & $468$ & $632$ \\
+$3$ & $481$ & $0$ & $176$ & $176$ & $305$ & $481$ \\
+$4$ & $260$ & $0$ & $118$ & $118$ & $142$ & $260$ \\
+$5$ & $84$ & $0$ & $42$ & $42$ & $42$ & $84$ \\
+$6$ & $12$ & $0$ & $6$ & $6$ & $6$ & $12$ \\
+\midrule
+\textbf{Total} & $\mathbf{2{,}862}$ & $\mathbf{114}$ & $\mathbf{630}$ & $\mathbf{744}$ & $\mathbf{2{,}118}$ & $\mathbf{2{,}159}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Anatomy of the Open Frontier and Roadmap to Version 0.2.0}
+\label{sec:frontier}
+
+Within the $306$-element $\GCH$ core, $114$ profiles ($37.3\%$) are realised in
+$\ZFC$ by our version~0.1.0 toolkit, leaving a sharp, structured frontier of
+$192$ open $\GCH$-core profiles (plus the $397$ $\CH$-only non-$\GCH$ profiles
+and $1{,}529$ remaining gap profiles).  Inspecting the $192$ open $\GCH$-core
+profiles reveals four concrete mathematical phenomena that explain virtually
+the entire gap:
+
+\begin{enumerate}
+  \item \textbf{The higher Souslin / L-space obstruction ($\max(c, L, \chi) < d$):}
+  accounts for $27$ of the $192$ open $\GCH$-core profiles and \emph{all $6$
+  open profiles in the gap-6 stratum} (\cref{tab:gap6-complete}).  In every
+  atom of our version~0.1.0 toolkit, whenever $d(X) > c(X)$ we have either
+  $d(X) \le L(X)$ (as in \texttt{PixleyRoy}) or $d(X) \le \chi(X)$ (as in
+  \texttt{SigmaZero}).  Realising $c(X) = L(X) = \chi(X) = \aleph_0 < d(X) = \aleph_1$
+  requires an \emph{L-space} (a regular hereditarily Lindel\"of non-separable
+  space; constructed in $\ZFC$ by Moore~\cite{moore-2006}, or under $\SH$
+  failure from a Souslin line, or under $\CH$ by Juh\'asz--Kunen--Rudin~\cite{juhasz-kunen-rudin-1976});
+  higher-cardinal analogues $\max(c, L, \chi) < d$ require higher L-spaces or
+  higher Souslin trees \cite{todorcevic-1989}.
+
+  \item \textbf{Low cellularity and Lindel\"of degree with high density and character ($c, L < d \le \chi$):}
+  accounts for $60$ open $\GCH$-core profiles.  Here \texttt{SigmaZero $\kappa$}
+  already achieves $c = L = \aleph_0 < d = \chi = \kappa$, so what is missing
+  are atoms with $c = L = \kappa < d = \chi = \mu$ for $\kappa > \aleph_0$, or
+  with $d < \chi$ while keeping $L < d$ (for instance, compact subspaces or
+  $\Sigma$-products of higher-character spaces where $L$ stays strictly below
+  $d$).
+
+  \item \textbf{Non-regular high-character spaces ($\chi = w > \max(d, L)$ with $w > 2^d$ or $L < w$):}
+  accounts for $49$ open $\GCH$-core profiles (including $4$ separable Lindel\"of
+  profiles with $w > \cont$ and $2$ non-regular separable high-weight profiles).
+  While \texttt{SeparableFilterSpace} breaks regularity to achieve
+  $(c, d, w, L, \chi, \card{X}) = (\aleph_0, \aleph_0, 2^\cont, \cont, 2^\cont, \cont)$,
+  building higher-cardinal analogues (separable or density-$\kappa$ Hausdorff
+  spaces with $L < \card{X}$ and $\chi = 2^{\card{X}}$) will close a large
+  portion of this region.
+
+  \item \textbf{Large cardinality above $\max(d, L, \chi)$ ($\max(d, L, \chi) < \card{X}$):}
+  accounts for $33$ open $\GCH$-core profiles, requiring compact or Lindel\"of
+  spaces of cardinality $2^\kappa$ with density strictly between $c$ and $w$,
+  or non-regular spaces separating $\card{X}$ from both $L$ and $\chi$ within
+  Posp\'{\i}\v{s}il's bound $\card{X} \le 2^{2^d}$.
+\end{enumerate}
+
+\begin{openproblem}[Priority targets for Version 0.2.0]
+\label{oq:roadmap}
+Four focused additions will drive the next major jump in verified coverage:
+\begin{enumerate}
+  \item \textbf{Moore's $\ZFC$ L-space (or a $\CH$/Souslin L-space) and higher
+  analogues:} unlocks the $\max(c, L, \chi) < d$ region across both the $\GCH$
+  core ($27$ profiles) and the remaining $6/12$ gap-6 profiles.
+  \item \textbf{Generalized non-regular filter extensions at arbitrary $\kappa$:}
+  generalising \texttt{SeparableFilterSpace} to density $\kappa$ and Lindel\"of
+  degree $\le \kappa$ closes the high-character non-regular frontier.
+  \item \textbf{Higher-cardinal $\Sigma$-products and Stone--{\v{C}}ech /
+  ultrafilter spaces:} separating $c < L < d < \chi < \card{X}$ above $\cont$.
+  \item \textbf{Easton-forcing models for the $397$ $\CH$-only non-$\GCH$
+  profiles:} extending our \emph{Set Theory by Example} forcing engine to
+  models with $\CH$ and $2^{\aleph_1} > \aleph_2$ will produce strict
+  $\ZFC + \CH$-independence pairs inside Tier~2.
+\end{enumerate}
+\end{openproblem}
