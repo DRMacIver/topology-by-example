@@ -690,6 +690,7 @@ public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DispersionTail
+public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.DoubleJonesMetacompact

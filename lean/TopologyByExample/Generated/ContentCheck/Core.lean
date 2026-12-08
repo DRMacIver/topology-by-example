@@ -72,6 +72,7 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EventualBounds
@@ -245,12 +246,18 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- arc-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ArcConnectedSpace X
+-- b-space
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.BSpace X
 -- baire
 example (X : Type u) [TopologicalSpace X] : Prop :=
     BaireSpace X
 -- biconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.BiconnectedSpace X
+-- c-space
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CSpace X
 -- cardinality-at-most-2-to-c
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum
@@ -266,6 +273,12 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- closed-discrete-continuum
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s
+-- coherent
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CoherentSpace X
+-- compact-open-basis
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    PrespectralSpace X
 -- compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     CompactSpace X
@@ -287,6 +300,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- contains-beta-nat
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ContainsBetaNat X
+-- core-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CoreCompactSpace X
 -- corson-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CorsonCompactSpace X
@@ -311,6 +327,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- countably-paracompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CountablyParacompactSpace X
+-- d-space
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.DSpace X
 -- discrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     DiscreteTopology X
@@ -413,6 +432,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.MetrizableSpace X
+-- noetherian
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologicalSpace.NoetherianSpace X
 -- normal
 example (X : Type u) [TopologicalSpace X] : Prop :=
     NormalSpace X
@@ -449,6 +471,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- scattered
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ScatteredSpace X
+-- scott
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.ScottTopologySpace X
 -- second-category
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ¬ IsMeagre (Set.univ : Set X)
@@ -479,6 +504,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- sigma-locally-finite-base
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.SigmaLocallyFiniteBase X
+-- sober
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.SoberSpace X
 -- strongly-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.StronglyConnectedSpace X
@@ -488,6 +516,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- subsingleton
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Subsingleton X
+-- t-d
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.TDSpace X
 -- t0
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T0Space X
@@ -521,6 +552,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- weight-at-most-c
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.WeightAtMostContinuum X
+-- well-filtered
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.WellFilteredSpace X
 -- zero-dimensional
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ZeroDimensionalSpace X
@@ -543,6 +577,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ArcConnectedSpace X) ↔ (TopologyByExample.ArcConnectedSpace Y) :=
     TopologyByExample.Homeomorph.arcConnectedSpace_iff e
+-- b-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.BSpace X) ↔ (TopologyByExample.BSpace Y) :=
+    TopologyByExample.Homeomorph.bSpace_iff e
 -- baire
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (BaireSpace X) ↔ (BaireSpace Y) :=
@@ -551,6 +589,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.BiconnectedSpace X) ↔ (TopologyByExample.BiconnectedSpace Y) :=
     TopologyByExample.Homeomorph.biconnectedSpace_iff e
+-- c-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CSpace X) ↔ (TopologyByExample.CSpace Y) :=
+    TopologyByExample.Homeomorph.cSpace_iff e
 -- cardinality-at-most-2-to-c
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :=
@@ -571,6 +613,14 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ↔ (∃ s : Set Y, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
     TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff e
+-- coherent
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CoherentSpace X) ↔ (TopologyByExample.CoherentSpace Y) :=
+    TopologyByExample.Homeomorph.coherentSpace_iff e
+-- compact-open-basis
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (PrespectralSpace X) ↔ (PrespectralSpace Y) :=
+    TopologyByExample.Homeomorph.prespectralSpace_iff e
 -- compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (CompactSpace X) ↔ (CompactSpace Y) :=
@@ -599,6 +649,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ContainsBetaNat X) ↔ (TopologyByExample.ContainsBetaNat Y) :=
     TopologyByExample.Homeomorph.containsBetaNat_iff e
+-- core-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CoreCompactSpace X) ↔ (TopologyByExample.CoreCompactSpace Y) :=
+    TopologyByExample.Homeomorph.coreCompactSpace_iff e
 -- corson-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CorsonCompactSpace X) ↔ (TopologyByExample.CorsonCompactSpace Y) :=
@@ -631,6 +685,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CountablyParacompactSpace X) ↔ (TopologyByExample.CountablyParacompactSpace Y) :=
     TopologyByExample.Homeomorph.countablyParacompactSpace_iff e
+-- d-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.DSpace X) ↔ (TopologyByExample.DSpace Y) :=
+    TopologyByExample.Homeomorph.dSpace_iff e
 -- discrete
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (DiscreteTopology X) ↔ (DiscreteTopology Y) :=
@@ -767,6 +825,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologicalSpace.MetrizableSpace X) ↔ (TopologicalSpace.MetrizableSpace Y) :=
     TopologyByExample.Homeomorph.metrizableSpace_iff e
+-- noetherian
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologicalSpace.NoetherianSpace X) ↔ (TopologicalSpace.NoetherianSpace Y) :=
+    TopologyByExample.Homeomorph.noetherianSpace_iff e
 -- normal
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (NormalSpace X) ↔ (NormalSpace Y) :=
@@ -815,6 +877,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ScatteredSpace X) ↔ (TopologyByExample.ScatteredSpace Y) :=
     TopologyByExample.Homeomorph.scatteredSpace_iff e
+-- scott
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.ScottTopologySpace X) ↔ (TopologyByExample.ScottTopologySpace Y) :=
+    TopologyByExample.Homeomorph.scottTopologySpace_iff e
 -- second-category
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (¬ IsMeagre (Set.univ : Set X)) ↔ (¬ IsMeagre (Set.univ : Set Y)) :=
@@ -855,6 +921,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.SigmaLocallyFiniteBase X) ↔ (TopologyByExample.SigmaLocallyFiniteBase Y) :=
     TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff e
+-- sober
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.SoberSpace X) ↔ (TopologyByExample.SoberSpace Y) :=
+    TopologyByExample.Homeomorph.soberSpace_iff e
 -- strongly-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.StronglyConnectedSpace X) ↔ (TopologyByExample.StronglyConnectedSpace Y) :=
@@ -867,6 +937,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Subsingleton X) ↔ (Subsingleton Y) :=
     TopologyByExample.Homeomorph.subsingleton_iff e
+-- t-d
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.TDSpace X) ↔ (TopologyByExample.TDSpace Y) :=
+    TopologyByExample.Homeomorph.tdSpace_iff e
 -- t0
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T0Space X) ↔ (T0Space Y) :=
@@ -911,6 +985,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.WeightAtMostContinuum X) ↔ (TopologyByExample.WeightAtMostContinuum Y) :=
     TopologyByExample.Homeomorph.weightAtMostContinuum_iff e
+-- well-filtered
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.WellFilteredSpace X) ↔ (TopologyByExample.WellFilteredSpace Y) :=
+    TopologyByExample.Homeomorph.wellFilteredSpace_iff e
 -- zero-dimensional
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (ZeroDimensionalSpace X) ↔ (ZeroDimensionalSpace Y) :=

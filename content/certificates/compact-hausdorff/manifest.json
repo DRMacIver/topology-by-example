@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "ab80aae0c5606064f38765f3d17df378da1297ed20c51055a68f6307fc6245fa",
+  "input_sha256": "fa84a0fece6a60bc77457642d54c846930e66c4a5bd41e0ad587b233e65f12eb",
   "properties": [
     "finite",
     "countable",
@@ -1544,7 +1544,7 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "80cfffea9c5ad2a4c7dfd86212921965b9d3691d0dcda095d1bcc262d805758a",
+    "CandidateCoverage.lean": "6024f5f90de7abc183c4804f083d8b1f038c8ea2778ba56957784b19aa675e60",
     "WitnessCore.lean": "4bbd3db56c92ac875bd4e80d55c4dc3907059d09928758c478063a3c9de0ee5f",
     "WitnessShared00.lean": "685aab5d56c0b1f9fc23efe3e73ce120fb8682ba981d0f83b58e0e6eddfa7e73",
     "WitnessShared01.lean": "8c4cd14102b807ad1ef1822b0ca05bcb22bb7d6a6f02ab4c52616ef2146bde51",
@@ -1579,7 +1579,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "de1be128bb3f3a4a6e55c56f8b870e4d093b86cf00dec0253c463efa743c0705",
+        "body_sha256": "865b31b416d405d8367941efc8e2adc34884b66cdbf3922e6d681b6ab0550e96",
         "imports": [
           {
             "kind": "public import",
@@ -1884,6 +1884,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionT0"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
