@@ -2,9 +2,9 @@
 % Pure ASCII LaTeX.
 
 A classification spanning $82$ unconditional exclusion theorems (plus $41$
-locally compact paracompactness structure theorems and $12$ conditional
+locally compact paracompactness structure theorems and $15$ conditional
 exclusion theorems), $6$ compact-preserving or compactifying operators, $50$
-$\ZFC$ base spaces, and $59$ conditional base and partner spaces ($109$ base
+$\ZFC$ base spaces, and $60$ conditional base and partner spaces ($110$ base
 spaces in total) draws on more than a century of compact topology alongside
 targeted constructions engineered to separate residual combinations in the
 $2^{28}$ Boolean cube. Following the convention of Volume~1, this appendix
@@ -82,7 +82,7 @@ Part~\ref{part:theorems} and the conditional exclusions of
     Gillman--Jerison's $F$-space theorems~\cite{gillman-henriksen-1956,
     gillman-jerison}; and Parovi\v{c}enko's $1963$ $\ZFC$ $\N^*$-surjection
     theorem~\cite{parovicenko-1963}.
-  \item \emph{Conditional exclusions (\cref{ch:exclusions-frontier}):}
+  \item \emph{Conditional exclusions and forcing bridges (\cref{ch:exclusions-frontier}):}
     Jones's lemma~\cite{jones-1937} combined with Arhangel'ski\u{\i}'s
     free-sequence theorem~\cite{arhangelskii-1971-bicompacta};
     Solovay--Tennenbaum's $\mathsf{MA}(\aleph_1)$ elimination of Suslin
@@ -91,9 +91,16 @@ Part~\ref{part:theorems} and the conditional exclusions of
     \v{S}apirovski\u{\i}'s $1972$ $\mathsf{MA}(\aleph_1)$ separability
     theorem~\cite{sapirovskii-1972}; Szentmikl\'ossy's $1980$
     $\mathsf{MA}(\aleph_1)$ compact $S$- and $L$-space
-    duality~\cite{szentmiklossy-1980}; and Nyikos--Soukup--Veli\v{c}kovi\'c's
-    $\mathsf{OCA}$ obstruction to completely normal
-    $\gamma\N$-spaces~\cite{nyikos-soukup-velickovic-1995}.
+    duality~\cite{szentmiklossy-1980}; Fleissner's diamond for stationary
+    systems in $L$~\cite{fleissner-1974} and the Fleissner--Watson--Balogh
+    paracompactness and Corson/Eberlein collapse
+    theorem~\cite{watson-1982,balogh-1991}; Nyikos--Soukup--Veli\v{c}kovi\'c's
+    pure-$\mathsf{OCA}$ countable tightness and Moore--Mr\'owka sequential
+    compactness theorems~\cite{nyikos-soukup-velickovic-1995}; and
+    Baumgartner--Shelah proper forcing~\cite{baumgartner-1984,shelah-1998},
+    Laver's model and supercompact diamond~\cite{laver-1976,laver-1978}, and
+    the Ismail--Nyikos~\cite{ismail-nyikos-1980} and Booth~\cite{booth-1970}
+    $\ZFC$ sequentiality bridges toward Balogh~\cite{balogh-1989}.
 \end{itemize}
 
 % ============================================================================
@@ -116,12 +123,12 @@ $\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(X)$ (\cref{con:fedorchuk-cones})---ar
 $\neg\mathrm{Conv}$, respectively, while forcing connectedness.
 
 % ============================================================================
-\section{Provenance of the 109 Base Spaces}
+\section{Provenance of the 110 Base Spaces}
 \label{sec:prov-ch-spaces}
 % ============================================================================
 
 \Cref{tab:prov-ch-spaces} summarises the provenance distribution across all
-$50$ $\ZFC$ base spaces (Part~\ref{part:zfc-atlas}) and $59$ conditional base
+$50$ $\ZFC$ base spaces (Part~\ref{part:zfc-atlas}) and $60$ conditional base
 and partner spaces (Part~\ref{part:beyond-zfc}; complete Lean~4 declaration
 index in \cref{app:spaces}).
 
@@ -150,7 +157,56 @@ $\CH$ compact $S$-spaces ($K_{\mathrm{S}}$, $K_{\mathrm{Luz}}$, $\Opc{L\times(0,
 Ostaszewski $O^*$ and $O_{\mathrm{conn}}^*$; Fedorchuk $F_{\Diam}$ and $F_{\Diam}^{\mathrm{conn}}$; Ivanov squares; Efimov variants ($\Diam$) & L / V & Ostaszewski~\cite{ostaszewski-1976}, Fedorchuk~\cite{fedorchuk-1976}, Ivanov~\cite{ivanov-1978}; connected Ostaszewski, partial/stalk/cone duplicates, measure-carrying and non-tight Efimov compacta, pointed Fedorchuk cones (Tier~V). \\
 Fedorchuk~$1977$ small Efimov compacta and irreducible Suslin--Fedorchuk product & L / V & Fedorchuk~\cite{fedorchuk-1977}; irreducible Zorn preimage over partial Suslin double arrow (Tier~V). \\
 Gruenhage--Nyikos squares $D(Q)^2$, Mr\'owka $Q$-set compactum $\Opc{\Psi(\mathcal{A}_Q)}$ and cone $\Opc{\Psi(\mathcal{A}_Q)\times(0,1]}$ & L / V & Martin--Solovay~\cite{martin-solovay-1970}, Gruenhage--Nyikos~\cite{gruenhage-nyikos-1993}; one-point cone over $\Psi(\mathcal{A}_Q)$ (Tier~V). \\
-Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$ compactification $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\aleph_1) + \mathsf{NSV}$) & L & Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}, backed by machine-checked CTM forcing Model~6. \\
+Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$ compactifications $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\aleph_1) + \mathsf{NSV}$) and $\Opc{\gamma\N_\sigma}$ ($\mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$) & L / V & Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}, backed by machine-checked CTM forcing Models~6 and~6b (with Souslin--NSV sums $S \oplus \Opc{\gamma\N_\sigma}$ and $D_S \oplus \Opc{\gamma\N_\sigma}$, Tier~V). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Lean~4 Module Cross-References for Exclusion Theorems and Forcing Models}
+\label{sec:prov-lean-xref}
+% ============================================================================
+
+To keep the main chapters free of raw Lean identifiers while preserving exact
+machine-checkable auditability, \cref{tab:prov-lean-modules} indexes the
+permanent Lean~4 modules and primary declaration names backing the
+constructible paracompactness, pure-$\mathsf{OCA}$, $\sigma$-centred
+Souslin--NSV, proper forcing, and countable-support iteration results of
+Part~\ref{part:beyond-zfc} and \cref{app:set-theory}.
+
+\begin{table}[htbp]
+\centering
+\caption{Permanent Lean~4 modules and key declarations for conditional exclusions, Souslin--NSV witnesses, $\mathsf{PFA}$ bridges, and countable-support forcing models.}
+\label{tab:prov-lean-modules}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+Permanent Lean~4 module & Primary verified declarations \\
+\midrule
+\texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}Watson\allowbreak{}Fleissner} &
+\texttt{Diamond\allowbreak{}For\allowbreak{}Stationary\allowbreak{}Systems}, \texttt{normal\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}t2\_\allowbreak{}countably\allowbreak{}Tight\_\allowbreak{}cwn\allowbreak{}Compact\_\allowbreak{}regular\_\allowbreak{}step}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}normal\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}t2\_\allowbreak{}countably\allowbreak{}Tight\_\allowbreak{}metalindelof\_\allowbreak{}paracompact}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Paracompact}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}eberlein\allowbreak{}Compact\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Paracompact} \\[4pt]
+
+\texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}NSVOCA} &
+\texttt{exists\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}separable\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}with\_\allowbreak{}one\allowbreak{}Point\allowbreak{}Omega\allowbreak{}One\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}countably\allowbreak{}Tight}, \texttt{completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}gammaN\_\allowbreak{}of\_\allowbreak{}continuous\_\allowbreak{}embedding}, \texttt{oca\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}separable\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}countably\allowbreak{}Tight}, \texttt{compact\_\allowbreak{}t2\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}sequentially\allowbreak{}Compact\_\allowbreak{}of\_\allowbreak{}oca\_\allowbreak{}and\_\allowbreak{}moore\allowbreak{}Mrowka} \\[4pt]
+
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}SuslinNSV} &
+\texttt{Exists\allowbreak{}Sigma\allowbreak{}Centred\allowbreak{}NSV\allowbreak{}Tower}, \texttt{Gamma\allowbreak{}NSpace.\allowbreak{}completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}gammaN\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Sigma\allowbreak{}Centred}, \texttt{Nsv\allowbreak{}GammaN\allowbreak{}Compact\allowbreak{}Sigma\allowbreak{}Centred.\allowbreak{}Space}, \texttt{Suslin\allowbreak{}Interval\allowbreak{}Plus\allowbreak{}Nsv\allowbreak{}GammaN.\allowbreak{}Space}, \texttt{Suslin\allowbreak{}Double\allowbreak{}Arrow\allowbreak{}Plus\allowbreak{}Nsv\allowbreak{}GammaN.\allowbreak{}Space} \\[4pt]
+
+\texttt{Axioms.\allowbreak{}Proper\allowbreak{}Forcing\allowbreak{}Axiom} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Is\allowbreak{}Proper}, \texttt{Set\allowbreak{}Theory.\allowbreak{}Is\allowbreak{}AxiomA}, \texttt{Set\allowbreak{}Theory.\allowbreak{}PFA}, \texttt{martins\allowbreak{}Axiom\allowbreak{}Kappa\_\allowbreak{}aleph\allowbreak{}One\_\allowbreak{}of\_\allowbreak{}pfa}, \texttt{Is\allowbreak{}CClosed}, \texttt{ismail\_\allowbreak{}nyikos\_\allowbreak{}card\_\allowbreak{}closure\_\allowbreak{}countable\_\allowbreak{}le\_\allowbreak{}continuum}, \texttt{booth\_\allowbreak{}card\_\allowbreak{}closure\_\allowbreak{}ge\_\allowbreak{}two\_\allowbreak{}pow\_\allowbreak{}tower\allowbreak{}Number}, \texttt{seq\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}CClosed\_\allowbreak{}tower\allowbreak{}Number\_\allowbreak{}eq\_\allowbreak{}continuum}, \texttt{sequential\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}CClosed\_\allowbreak{}seq\allowbreak{}Compact\allowbreak{}Space}, \texttt{sequential\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}dichotomy\_\allowbreak{}and\_\allowbreak{}countable\allowbreak{}Character} \\[4pt]
+
+\texttt{Forcing.\allowbreak{}Constructible.\allowbreak{}Diamond\allowbreak{}Stat} &
+\texttt{Diamond\allowbreak{}Stat\allowbreak{}In}, \texttt{diamond\allowbreak{}Stat\allowbreak{}Sentence}, \texttt{diamond\allowbreak{}Stat\allowbreak{}In\_\allowbreak{}of\_\allowbreak{}satisfies\_\allowbreak{}axL}, \texttt{satisfies\_\allowbreak{}diamond\allowbreak{}Stat\allowbreak{}Sentence\_\allowbreak{}of\_\allowbreak{}satisfies\_\allowbreak{}axL}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}diamond\allowbreak{}Stat} \\[4pt]
+
+\texttt{Forcing.\allowbreak{}Examples.\allowbreak{}Suslin\allowbreak{}NSV\allowbreak{}Model} &
+\texttt{Exists\allowbreak{}Sigma\allowbreak{}Centred\allowbreak{}NSV\allowbreak{}Tower\allowbreak{}In}, \texttt{nsv\allowbreak{}Prod\allowbreak{}Poset\_\allowbreak{}preserves\_\allowbreak{}binary\allowbreak{}Souslin\allowbreak{}Tree}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6b\_\allowbreak{}st\_\allowbreak{}ma\_\allowbreak{}sigma\_\allowbreak{}centred\_\allowbreak{}nsv}, \texttt{not\_\allowbreak{}provable\_\allowbreak{}zfc\_\allowbreak{}not\_\allowbreak{}exists\allowbreak{}Sigma\allowbreak{}Centred\allowbreak{}NSV\allowbreak{}Tower} \\[4pt]
+
+\texttt{Forcing.\allowbreak{}Examples.\allowbreak{}Laver\allowbreak{}Model} &
+\texttt{laver\allowbreak{}Iter\allowbreak{}Poset}, \texttt{laver\allowbreak{}Iter\allowbreak{}Poset\_\allowbreak{}is\allowbreak{}Proper}, \texttt{laver\allowbreak{}Iter\allowbreak{}Poset\_\allowbreak{}has\allowbreak{}Aleph2CC}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model11\_\allowbreak{}laver} \\[4pt]
+
+\texttt{Forcing.\allowbreak{}Examples.\allowbreak{}PFA\allowbreak{}Model} &
+\texttt{PFA\allowbreak{}In}, \texttt{pfa\allowbreak{}Sentence}, \texttt{pfa\allowbreak{}In\_\allowbreak{}implies\_\allowbreak{}martin\allowbreak{}Axiom\allowbreak{}Aleph1\allowbreak{}In}, \texttt{pfa\allowbreak{}In\_\allowbreak{}implies\_\allowbreak{}oca\allowbreak{}Aleph1\allowbreak{}In}, \texttt{pfa\allowbreak{}In\_\allowbreak{}implies\_\allowbreak{}not\_\allowbreak{}exists\allowbreak{}NSV\allowbreak{}Tower\allowbreak{}In}, \texttt{pfa\allowbreak{}Iter\allowbreak{}Poset\_\allowbreak{}is\allowbreak{}Proper}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model12\_\allowbreak{}pfa\_\allowbreak{}of\_\allowbreak{}supercompact}, \texttt{not\_\allowbreak{}provable\_\allowbreak{}zfc\_\allowbreak{}not\_\allowbreak{}pfa\_\allowbreak{}of\_\allowbreak{}supercompact} \\
 \bottomrule
 \end{tabular}
 \end{table}

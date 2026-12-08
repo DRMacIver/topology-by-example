@@ -1,0 +1,322 @@
+\chapter{\texorpdfstring{$\ZFC$}{ZFC} Inequalities Among Cardinal Functions}
+\label{ch:zfc-inequalities}
+
+The module \texttt{TopologyByExample.Cardinals.Inequalities} proves the full
+elementary Hasse poset across all fifteen cardinal functions, the algebraic
+join law $w(X) \le \max(\card{X}, \chi(X))$, and seven exponential $\ZFC$
+bounds---culminating in the deep transfinite-recursion theorems of
+Arhangel'ski\u{\i}~\cite{arhangelskii-1969} and
+Hajnal--Juh\'asz~\cite{hajnal-juhasz-1967}.  In this chapter we present the
+complete inequality web and give self-contained mathematical accounts of the
+key proofs as formalised in Lean~4.
+
+\section{The Elementary Hasse Web and the Join Law}
+\label{sec:hasse-web}
+
+\begin{theorem}[Elementary inequalities]
+\label{thm:hasse-web}
+For every topological space $X$:
+\begin{enumerate}
+  \item $c(X) \le d(X) \le \piw(X) \le w(X)$;
+  \item $d(X) \le \nw(X) \le w(X)$ and $L(X) \le \nw(X) \le \card{X}_{\ge \aleph_0}$;
+  \item $\pichi(X) \le \chi(X) \le w(X)$, $\pichi(X) \le \piw(X)$, and $t(X) \le \chi(X)$;
+  \item $e(X) \le L(X) \le \hL(X) \le w(X)$, $e(X) \le s(X)$, $c(X) \le s(X)$,
+  $s(X) \le \hd(X) \le w(X)$, $s(X) \le \hL(X)$, $d(X) \le \hd(X) \le \card{X}_{\ge \aleph_0}$,
+  and $\hL(X) \le \card{X}_{\ge \aleph_0}$.
+\end{enumerate}
+Furthermore:
+\begin{enumerate}[resume]
+  \item If $X$ is $\Tone$, then $\psi(X) \le \chi(X)$ and $\psi(X) \le \card{X}_{\ge \aleph_0}$.
+  \item If $X$ is $\Ttwo$, then $\psi(X) \le \hL(X)$
+  (\texttt{pseudocharacter\_le\_hereditaryLindelof}).
+\end{enumerate}
+\end{theorem}
+
+Restricting \cref{thm:hasse-web} to the Classic Six yields the six-edge Hasse
+diagram of \cref{fig:classic-six-hasse}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=1.4cm and 1.9cm,
+  inv/.style={draw=linknavy, rounded corners=2pt, fill=boxbg, minimum width=1.2cm, minimum height=0.65cm, font=\small},
+  bench/.style={draw=amber, dashed, rounded corners=2pt, fill=white, minimum width=1.1cm, minimum height=0.6cm, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, linknavy}
+]
+  \node[bench] (a0) {$\aleph_0$};
+  \node[inv, above=0.9cm of a0] (c) {$c(X)$};
+  \node[inv, above=0.9cm of c] (d) {$d(X)$};
+  \node[inv, right=1.8cm of d] (L) {$L(X)$};
+  \node[inv, left=1.8cm of d] (chi) {$\chi(X)$};
+  \node[inv, above=1.1cm of d, xshift=-0.9cm] (w) {$w(X)$};
+  \node[inv, above=1.1cm of L, xshift=-0.7cm] (card) {$\card{X}$};
+  \node[bench, right=2.4cm of a0] (cont) {$\cont = 2^{\aleph_0}$};
+
+  \draw[arr] (a0) -- (c);
+  \draw[arr] (a0) -- (chi);
+  \draw[arr] (a0) -- (L);
+  \draw[arr, amber, dashed] (a0) -- (cont);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (w);
+  \draw[arr] (d) -- (card);
+  \draw[arr] (L) -- (w);
+  \draw[arr] (L) -- (card);
+  \draw[arr] (chi) -- (w);
+\end{tikzpicture}
+\caption{The $\ZFC$ Hasse diagram of the Classic Six cardinal functions on infinite Hausdorff spaces (arrows indicate $\le$; the dashed arrow is strict $\aleph_0 < \cont$).  In addition, the join law $w(X) \le \max(\card{X}, \chi(X))$ constrains the top pair.}
+\label{fig:classic-six-hasse}
+\end{figure}
+
+Beyond pairwise order edges, one non-linear algebraic law governs the Classic
+Six in every topological space:
+
+\begin{theorem}[Join law for weight]
+\label{thm:join-law}
+For every topological space $X$,
+\[
+  w(X) \le \max\bigl(\card{X}_{\ge \aleph_0},\; \chi(X)\bigr)
+  \qquad (\texttt{weight\_le\_max\_card\_character}).
+\]
+\end{theorem}
+
+\begin{proof}
+For each $x \in X$, choose an open neighbourhood base $\mathcal{B}_x$ at $x$
+with $\card{\mathcal{B}_x} = \chi(x, X) \le \chi(X)$.  Then
+$\mathcal{B} = \bigcup_{x \in X} \mathcal{B}_x$ is a base for the topology of
+$X$, and its cardinality satisfies
+$\card{\mathcal{B}} \le \card{X} \cdot \chi(X) \le \card{X}_{\ge \aleph_0} \cdot \chi(X) = \max(\card{X}_{\ge \aleph_0}, \chi(X))$.
+\end{proof}
+
+In terms of weak orders, \cref{thm:join-law} forbids $w(X)$ from strictly
+exceeding both $\card{X}$ and $\chi(X)$ simultaneously: whenever
+$w(X) > \card{X}$ (as in countable spaces of uncountable character such as
+\texttt{CountableDenseCube}), we must have $w(X) = \chi(X)$.
+
+\section{Elementary Exponential Bounds and Posp\'{\i}\v{s}il's Theorems}
+\label{sec:elementary-exp}
+
+\begin{theorem}[Exponential bounds via bases and dense subsets]
+\label{thm:elementary-exp}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item \emph{($\Tzero$ spaces)} $\card{X}_{\ge \aleph_0} \le 2^{w(X)}$
+  (\texttt{card\_le\_two\_pow\_weight}).
+  \item \emph{(Arbitrary spaces)} $w(X) \le 2^{\card{X}_{\ge \aleph_0}}$
+  (\texttt{weight\_le\_two\_pow\_card}).
+  \item \emph{(Regular spaces)} $w(X) \le 2^{d(X)}$
+  (\texttt{weight\_le\_two\_pow\_density}).
+  \item \emph{(Posp\'{\i}\v{s}il's first inequality, $\Ttwo$ spaces \cite{pospisil-1937})}
+  $\card{X}_{\ge \aleph_0} \le d(X)^{\chi(X)}$
+  (\texttt{card\_le\_density\_pow\_character}).
+  \item \emph{(Posp\'{\i}\v{s}il's second inequality, $\Ttwo$ spaces \cite{pospisil-1937})}
+  $\card{X}_{\ge \aleph_0} \le 2^{2^{d(X)}}$
+  (\texttt{card\_le\_two\_pow\_two\_pow\_density}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketches]
+(1) Let $\mathcal{B}$ be a base of size at most $w(X)$.  By $\Tzero$ separation,
+the map $x \mapsto \{B \in \mathcal{B} : x \in B\} \in \pow{\mathcal{B}}$ is
+injective, so $\card{X} \le 2^{\card{\mathcal{B}}} \le 2^{w(X)}$.
+
+(2) The full topology $\tau \subseteq \pow{X}$ is itself a base of size at most
+$2^{\card{X}} \le 2^{\card{X}_{\ge \aleph_0}}$.
+
+(3) Let $D \subseteq X$ be dense with $\card{D} \le d(X)$.  For any regular open
+set $U$, $U = \Int(\cl{U}) = \Int(\cl{U \cap D})$.  Since $X$ is regular, every
+open neighbourhood of $x$ contains a closed neighbourhood whose interior is a
+regular open set, so $\{\Int(\cl{A}) : A \subseteq D\}$ is a base of size at
+most $2^{\card{D}} \le 2^{d(X)}$.
+
+(4) Let $D \subseteq X$ be dense with $\card{D} \le d(X)$, and set
+$\kappa = \chi(X) \ge \aleph_0$.  At each $x \in X$, choose a surjection
+$\kappa \to \mathcal{B}_x$ onto an open neighbourhood base at $x$.  For every
+finite subset $F \subseteq \kappa$, the finite intersection
+$\bigcap_{\alpha \in F} V_{x,\alpha}$ is a nonempty open set, hence contains
+some point $f_x(F) \in D$.  The resulting net
+$F \mapsto f_x(F)$ indexed by the directed poset $[\kappa]^{<\omega}$ converges
+to $x$.  Because $X$ is Hausdorff, limits are unique, so
+$x \mapsto f_x \in D^{[\kappa]^{<\omega}}$ is injective.  Since
+$\card{[\kappa]^{<\omega}} = \kappa$, we obtain
+$\card{X} \le \card{D}^\kappa \le d(X)^{\chi(X)}$.
+
+(5) Map each $x \in X$ to the trace family
+$\Phi(x) = \{U \cap D : U \text{ open},\; x \in U\} \subseteq \pow{D}$.  If
+$x \ne y$, pick disjoint open sets $U \ni x$ and $V \ni y$.  Then
+$U \cap D \in \Phi(x)$; if $U \cap D = W \cap D$ for some open $W \ni y$, then
+the nonempty open set $W \cap V$ would meet $D$ in a point of
+$(W \cap D) \cap V = (U \cap D) \cap V \subseteq U \cap V = \emptyset$, a
+contradiction.  Thus $\Phi : X \to \pow{\pow{D}}$ is injective, giving
+$\card{X} \le 2^{2^{\card{D}}} \le 2^{2^{d(X)}}$.
+\end{proof}
+
+Note that item~(3) ($w(X) \le 2^{d(X)}$) requires regularity: in
+\cref{ch:tropical-spaces} we construct a separable Hausdorff space
+\texttt{SeparableFilterSpace} with $d(X) = \aleph_0$, $\card{X} = \cont$, and
+$w(X) = \chi(X) = 2^\cont > 2^{d(X)}$, demonstrating sharpness of the
+regularity hypothesis.
+
+\section{Arhangel'ski\u{\i}'s Theorem and the Hajnal--Juh\'asz Theorem}
+\label{sec:flagship-exp}
+
+The two deepest cardinality bounds in the Classic Six theory are
+Arhangel'ski\u{\i}'s 1969 solution to Alexandroff's problem and the 1967
+Hajnal--Juh\'asz bound.  Both are proved in
+\texttt{TopologyByExample.\allowbreak Cardinals.\allowbreak Inequalities} by Roman Pol's elementary
+closure method \cite{pol-1974,hodel-1984-cardinal}.
+
+\begin{lemma}[Closure bound in $\Ttwo$ spaces]
+\label{lem:closure-bound}
+Let $X$ be a Hausdorff space, $\kappa \ge \aleph_0$, $\chi(X) \le \kappa$, and
+$A \subseteq X$ with $\card{A} \le 2^\kappa$.  Then
+$\card{\cl{A}} \le 2^\kappa$ (\texttt{mk\_closure\_le\_two\_pow}).
+\end{lemma}
+
+\begin{proof}
+Applying Posp\'{\i}\v{s}il's first inequality (\cref{thm:elementary-exp}(4)) to
+the subspace $Y = \cl{A}$ (which has $d(Y) \le \card{A} \le 2^\kappa$ and
+$\chi(Y) \le \chi(X) \le \kappa$) gives
+$\card{\cl{A}} \le (2^\kappa)^\kappa = 2^{\kappa \cdot \kappa} = 2^\kappa$.
+\end{proof}
+
+\begin{theorem}[Arhangel'ski\u{\i}'s theorem \cite{arhangelskii-1969}]
+\label{thm:arhangelskii}
+For every Hausdorff space $X$,
+\[
+  \card{X}_{\ge \aleph_0} \le 2^{\chi(X) \cdot L(X)}
+  \qquad (\texttt{card\_le\_two\_pow\_character\_mul\_lindelofDegree}).
+\]
+In particular, every first-countable Lindel\"of Hausdorff space has cardinality
+at most $\cont$.
+\end{theorem}
+
+\begin{proof}
+Set $\kappa = \max(\chi(X), L(X)) \ge \aleph_0$.  At each $x \in X$, fix an
+open neighbourhood base $\mathcal{B}_x$ with $\card{\mathcal{B}_x} \le \kappa$.
+By transfinite recursion along the regular cardinal $\kappa^+$, construct an
+increasing sequence $\langle F_\alpha : \alpha < \kappa^+ \rangle$ of subsets
+of $X$, each of size at most $2^\kappa$, as follows:
+\begin{itemize}
+  \item Begin with $F_0 = \emptyset$ (or a singleton if $X \ne \emptyset$).
+  \item At stage $\alpha < \kappa^+$, let
+  $S_\alpha = \cl{\bigcup_{\beta < \alpha} F_\beta}$.  Since
+  $\card{\alpha} \le \kappa$ and each $\card{F_\beta} \le 2^\kappa$, the union
+  has size at most $\kappa \cdot 2^\kappa = 2^\kappa$, so
+  $\card{S_\alpha} \le 2^\kappa$ by \cref{lem:closure-bound}.
+  \item Let $\mathcal{U}_\alpha = \bigcup_{x \in S_\alpha} \mathcal{B}_x$, so
+  $\card{\mathcal{U}_\alpha} \le 2^\kappa \cdot \kappa = 2^\kappa$.  For every
+  subfamily $\mathcal{V} \subseteq \mathcal{U}_\alpha$ with
+  $\card{\mathcal{V}} \le \kappa$ that fails to cover $X$, pick a point
+  $p(\mathcal{V}) \in X \setminus \bigcup \mathcal{V}$, and set
+  $F_\alpha = S_\alpha \cup \{p(\mathcal{V}) : \mathcal{V} \in [\mathcal{U}_\alpha]^{\le \kappa},\; \bigcup \mathcal{V} \ne X\}$.
+  Since $(2^\kappa)^\kappa = 2^\kappa$, we maintain $\card{F_\alpha} \le 2^\kappa$.
+\end{itemize}
+Let $F = \bigcup_{\alpha < \kappa^+} F_\alpha$, so
+$\card{F} \le \kappa^+ \cdot 2^\kappa = 2^\kappa$.  We claim $F = X$.  First,
+$F$ is closed: if $y \in \cl{F}$, pick for each $B \in \mathcal{B}_y$ a point
+$z_B \in B \cap F$, lying in some $F_{\beta(B)}$.  Because
+$\card{\mathcal{B}_y} \le \kappa$ and $\kappa^+$ is regular,
+$\alpha = \sup_{B \in \mathcal{B}_y} (\beta(B) + 1) < \kappa^+$, so
+$y \in \cl{\bigcup_{\beta < \alpha} F_\beta} = S_\alpha \subseteq F$.
+
+Now suppose for contradiction that there exists $q \in X \setminus F$.  By
+Hausdorff separation, for each $x \in F$ choose $B_x \in \mathcal{B}_x$ with
+$q \notin \cl{B_x}$ (in fact $q \notin B_x$ suffices).  Since $F$ is closed in
+$X$, its Lindel\"of degree satisfies $L(F) \le L(X) \le \kappa$: covering $X$
+by $\{B_x : x \in F\} \cup \{X \setminus F\}$ yields a subset
+$A \subseteq F$ with $\card{A} \le \kappa$ such that
+$F \subseteq \bigcup_{x \in A} B_x$.  By regularity of $\kappa^+$, pick
+$\alpha < \kappa^+$ with $A \subseteq S_\alpha$.  Then
+$\mathcal{V} = \{B_x : x \in A\} \in [\mathcal{U}_\alpha]^{\le \kappa}$ fails
+to cover $X$ (as $q \notin \bigcup \mathcal{V}$), so by construction
+$p(\mathcal{V}) \in F_\alpha \setminus \bigcup \mathcal{V} \subseteq F \setminus \bigcup \mathcal{V}$,
+contradicting $F \subseteq \bigcup \mathcal{V}$.  Hence $X = F$ and
+$\card{X} \le 2^\kappa$.
+\end{proof}
+
+\begin{theorem}[Hajnal--Juh\'asz theorem \cite{hajnal-juhasz-1967}]
+\label{thm:hajnal-juhasz}
+For every Hausdorff space $X$,
+\[
+  \card{X}_{\ge \aleph_0} \le 2^{c(X) \cdot \chi(X)}
+  \qquad (\texttt{card\_le\_two\_pow\_cellularity\_mul\_character}).
+\]
+In particular, every first-countable ccc Hausdorff space has cardinality at
+most $\cont$.
+\end{theorem}
+
+\begin{proof}
+Set $\kappa = \max(c(X), \chi(X)) \ge \aleph_0$, and index an open
+neighbourhood base $\{V(x, \gamma) : \gamma < \kappa\}$ at each $x \in X$.
+Construct $\langle F_\alpha : \alpha < \kappa^+ \rangle$ with
+$\card{F_\alpha} \le 2^\kappa$ similarly to \cref{thm:arhangelskii}, setting
+$S_\alpha = \cl{\bigcup_{\beta < \alpha} F_\beta}$, except that at stage
+$\alpha$ we close over all $\kappa$-tuples
+$\vec{A} = \langle A_\gamma : \gamma < \kappa \rangle$ of subsets
+$A_\gamma \subseteq S_\alpha \times \kappa$ with $\card{A_\gamma} \le \kappa$:
+whenever the set
+$W(\vec{A}) = \bigcup_{\gamma < \kappa} \cl{\bigcup_{(x, \eta) \in A_\gamma} V(x, \eta)}$
+does not cover $X$, we add a chosen point $p(\vec{A}) \in X \setminus W(\vec{A})$
+to $F_\alpha$.  The number of such $\kappa$-tuples is at most
+$((2^\kappa \cdot \kappa)^\kappa)^\kappa = 2^\kappa$, preserving
+$\card{F_\alpha} \le 2^\kappa$.  Again $F = \bigcup_{\alpha < \kappa^+} F_\alpha$
+is closed and has size at most $2^\kappa$.
+
+Suppose for contradiction that $q \in X \setminus F$.  For each
+$\gamma < \kappa$, define
+\[
+  \mathcal{D}_\gamma = \bigl\{ (x, \eta) \in F \times \kappa : V(x, \eta) \cap V(q, \gamma) = \emptyset \bigr\}.
+\]
+By Zorn's lemma, choose a maximal subset $A_\gamma \subseteq \mathcal{D}_\gamma$
+whose open sets $\{V(x, \eta) : (x, \eta) \in A_\gamma\}$ are pairwise disjoint
+(and nonempty).  Since $c(X) \le \kappa$, each $\card{A_\gamma} \le \kappa$.
+Moreover, $q \notin \cl{\bigcup_{(x,\eta) \in A_\gamma} V(x, \eta)}$ because
+$V(q, \gamma)$ is an open neighbourhood of $q$ disjoint from every
+$V(x, \eta)$ with $(x, \eta) \in A_\gamma$.  By regularity of $\kappa^+$, all
+points occurring in $\bigcup_{\gamma < \kappa} A_\gamma$ lie in some
+$S_\alpha$.  Since $q \notin W(\vec{A})$, our recursion placed a point
+$p = p(\vec{A}) \in F_\alpha \setminus W(\vec{A}) \subseteq F$.  Because
+$p \ne q$ and $X$ is Hausdorff, there exist $\gamma, \eta < \kappa$ with
+$V(p, \eta) \cap V(q, \gamma) = \emptyset$, so $(p, \eta) \in \mathcal{D}_\gamma$.
+Meanwhile $p \notin \cl{\bigcup_{(x, \xi) \in A_\gamma} V(x, \xi)}$, so we may
+shrink $\eta$ so that $V(p, \eta)$ is also disjoint from every
+$V(x, \xi)$ for $(x, \xi) \in A_\gamma$, contradicting maximality of $A_\gamma$.
+Thus $F = X$ and $\card{X} \le 2^\kappa$.
+\end{proof}
+
+\section{Corollaries at \texorpdfstring{$\aleph_0$}{aleph-0}, \texorpdfstring{$\cont$}{c}, \texorpdfstring{$\CH$}{CH}, and \texorpdfstring{$\GCH$}{GCH}}
+\label{sec:exp-corollaries}
+
+Evaluating \cref{thm:elementary-exp,thm:arhangelskii,thm:hajnal-juhasz} at
+$\aleph_0$ (using $2^{\aleph_0} = \cont$ and $\cont^{\aleph_0} = \cont$) gives
+the five exponential constraints active in the Classic Six $\ZFC$ ruleset
+(\texttt{Inequalities.lean}):
+
+\begin{corollary}[The five $\ZFC$ exponential constraints at $\aleph_0$]
+\label{cor:five-zfc-exp}
+For every infinite Hausdorff space $X$:
+\begin{align*}
+  w(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  \card{X} = \aleph_0 &\implies w(X) \le \cont, \\
+  d(X) \le \cont \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  \chi(X) = \aleph_0 \;\land\; L(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  c(X) = \aleph_0 \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont.
+\end{align*}
+\end{corollary}
+
+Under $\CH$ ($\cont = \aleph_1$), no cardinal lies strictly between $\aleph_0$
+and $\cont$ (\texttt{not\_strict\_between\_aleph0\_continuum\_of\_ch}).  Under
+$\GCH$ ($2^\kappa = \kappa^+$ for all infinite $\kappa$), no cardinal lies
+strictly between $\kappa$ and $2^\kappa$ (\texttt{not\_strict\_between\_of\_gch}),
+which turns all five general exponential bounds of
+\cref{thm:elementary-exp,thm:arhangelskii,thm:hajnal-juhasz} into exact
+no-intermediate-cardinal rules on weak orders:
+\begin{itemize}
+  \item no cardinal $u$ satisfies $w(X) < u < \card{X}$ or $\card{X} < u < w(X)$;
+  \item no cardinal $u$ satisfies $\max(c(X), \chi(X)) < u < \card{X}$ or
+  $\max(L(X), \chi(X)) < u < \card{X}$;
+  \item no pair of cardinals $u < v$ satisfies $d(X) < u < v < \card{X}$ (from
+  Posp\'{\i}\v{s}il's double-exponential bound $\card{X} \le 2^{2^{d(X)}}$).
+\end{itemize}
+As we will prove in \cref{ch:classification}, these rules carve the $2{,}862$
+$\ZFC$-valid weak orders down to $703$ under $\CH$ and $306$ under $\GCH$.

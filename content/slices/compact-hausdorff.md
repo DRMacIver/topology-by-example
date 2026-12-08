@@ -895,6 +895,18 @@ sparse:
     - binary-souslin-tree
     - splitting-number-aleph-one
     - continuum-power-aleph-one
+  - recipe: sum(compact-suslin-interval, nsv-gamma-n-compact-sigma-centred)
+    axioms:
+    - binary-souslin-tree
+    - martins-axiom-sigma-centred
+    - ~ch
+    - sigma-centred-nsv-tower
+  - recipe: sum(suslin-double-arrow, nsv-gamma-n-compact-sigma-centred)
+    axioms:
+    - binary-souslin-tree
+    - martins-axiom-sigma-centred
+    - ~ch
+    - sigma-centred-nsv-tower
 lean:
   module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
   correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
@@ -947,13 +959,20 @@ and [one-point compactifications](../operators/one-point-compactification.md).
 
 ## Conditional examples
 
-Two hundred and fifty-seven further candidate combinations are realised under additional
+Two hundred and fifty-nine further candidate combinations are realised under additional
 set-theoretic assumptions:
 
 - three under [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md) together with the
   [NSV ccc tower principle](../axioms/nsv-tower.md), built from the
   [Nyikos–Soukup–Veličković $\gamma\mathbb{N}$ compactification](../spaces/nsv-gamma-n-compact/index.md)
-  and its disjoint sums with the Cantor set and the unit interval;
+  and its disjoint sums with the Cantor set and the unit interval, plus two further non-separable
+  combinations under a [binary Souslin tree](../axioms/binary-souslin-tree.md),
+  [Martin’s axiom for $\sigma$-centred posets](../axioms/martins-axiom-sigma-centred.md),
+  $\neg\mathrm{CH}$, and the [$\sigma$-centred NSV tower principle](../axioms/sigma-centred-nsv-tower.md),
+  built from the
+  [$\sigma$-centred Nyikos–Soukup–Veličković $\gamma\mathbb{N}$ compactification](../spaces/nsv-gamma-n-compact-sigma-centred/index.md)
+  in disjoint sums with the [compact Suslin interval](../spaces/compact-suslin-interval/index.md)
+  and the [Suslin double arrow](../spaces/suslin-double-arrow/index.md);
 
 - nineteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   including the [compact Suslin interval](../spaces/compact-suslin-interval/index.md), the
@@ -1007,6 +1026,6 @@ set-theoretic assumptions:
 ## Status of the classification
 
 This is a work-in-progress partial classification: 179 of the 598 candidate combinations are
-realised in ZFC, 257 are realised conditionally under explicit additional set-theoretic assumptions,
-and 162 candidate combinations remain unresolved. An unresolved candidate records only the absence
+realised in ZFC, 259 are realised conditionally under explicit additional set-theoretic assumptions,
+and 160 candidate combinations remain unresolved. An unresolved candidate records only the absence
 of an example or refutation here, not an open problem in the literature.

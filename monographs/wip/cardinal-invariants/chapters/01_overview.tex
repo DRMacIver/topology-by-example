@@ -1,0 +1,178 @@
+\chapter{Overview of the Classic Six Programme}
+\label{ch:overview}
+
+How many mutually consistent relative orderings can the fundamental cardinal
+functions of an infinite Hausdorff space exhibit?  Even restricting attention to
+the six most ubiquitous topological invariants---cellularity $c(X)$, density
+$d(X)$, weight $w(X)$, Lindel\"of degree $L(X)$, character $\chi(X)$, and
+cardinality $\card{X}$---together with the two canonical benchmark cardinals
+$\aleph_0$ and $\cont = 2^{\aleph_0}$, the answer sits at a rich intersection of
+general topology, infinitary combinatorics, and set-theoretic independence
+\cite{juhasz-1980-cardinal,hodel-1984-cardinal,engelking,handbook-set-theoretic-topology}.
+
+\begin{summarybox}[Headline Results of Version 0.1.0 (Machine-Checked in Lean~4)]
+\begin{itemize}
+  \item \textbf{Full cardinal-function library:} $15$ classical cardinal functions
+  formalised under the $\aleph_0$-floor convention, with exact equivalences to
+  classical countability properties and homeomorphism invariance
+  (\texttt{Basic.lean}).
+  \item \textbf{Complete $\ZFC$ inequality web:} all elementary Hasse edges, the
+  join law $w(X) \le \max(\card{X}, \chi(X))$, and the flagship exponential
+  bounds $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$, $w(X) \le 2^{d(X)}$
+  ($T_3$), $\card{X} \le d(X)^{\chi(X)}$, $\card{X} \le 2^{2^{d(X)}}$,
+  $\card{X} \le 2^{\chi(X) L(X)}$ (Arhangel'ski\u{\i}), and
+  $\card{X} \le 2^{c(X) \chi(X)}$ (Hajnal--Juh\'asz) (\texttt{Inequalities.lean}).
+  \item \textbf{Exact binary classification bounds:} across the $40$ unresolved
+  $a \le b$ binary properties on infinite $\Ttwo$ spaces, at most
+  $\mathbf{2{,}862}$ profiles are $\ZFC$-consistent, $\mathbf{703}$ survive
+  under $\CH$ (refuting all $\mathbf{2{,}159}$ gap profiles), and $\mathbf{306}$
+  survive under $\GCH$ (refuting $\mathbf{2{,}556}$ non-$\GCH$ profiles)
+  (\texttt{ClassicSix.lean}).
+  \item \textbf{Tropical witness lower bounds and independence:} using $19$
+  parameterized infinite $\Ttwo$ families across both the Beth chain and the
+  singular-cofinality $\beth_\omega$ chain (\texttt{SpacesCore.lean},
+  \texttt{SpacesAdvanced.lean}, \texttt{SpacesFrontier.lean}), we verify
+  $\mathbf{174}$ distinct $\ZFC$ witnesses ($158$ Beth-chain plus $16$
+  singular-$\omega$, covering $56.9\%$ of the $306$-element $\GCH$ core) and
+  $\mathbf{677}$ distinct gap-profile witnesses under $\aleph_\omega \le \cont$
+  ($672$ Beth-chain plus $5$ singular-$\omega$), yielding $\mathbf{851}$
+  realised profiles under $\aleph_\omega \le \cont$ and $\mathbf{677}$ strict
+  $\ZFC$-independence pairs (\texttt{ClassicSixWitnesses.lean}).
+\end{itemize}
+\end{summarybox}
+
+\section{Why the Classic Six and the \texorpdfstring{$a \le b$}{a <= b} Encoding?}
+\label{sec:encoding}
+
+A cardinal-function classification must balance expressive depth against
+combinatorial tractability.  Including all fifteen classical invariants plus two
+benchmarks would yield hundreds of pairwise comparisons and millions of formal
+weak orders.  Instead, this initial draft focuses the classification grid on the
+\emph{Classic Six} invariants
+\[
+  c(X), \quad d(X), \quad w(X), \quad L(X), \quad \chi(X), \quad \card{X}
+\]
+anchored against the two benchmarks $\aleph_0$ and $\cont = 2^{\aleph_0}$.
+Every one of these six invariants corresponds directly at level $\aleph_0$ to a
+core binary property already central to \emph{Topology by Example}: the
+countable chain condition (ccc), separability, second countability, the
+Lindel\"of property, first countability, and countability.
+
+\begin{definition}[Non-redundant $a \le b$ binary encoding]
+\label{def:encoding}
+Let $v(X) = (\aleph_0, \cont, c(X), d(X), w(X), L(X), \chi(X), \card{X})$ be
+the $8$-tuple of benchmark and Classic Six cardinals of an infinite Hausdorff
+space $X$.  Among the $8 \times 7 = 56$ ordered pairs $(i, j)$ with $i \ne j$:
+\begin{itemize}
+  \item $15$ pairs are always true in $\ZFC$: the $7$ floor inequalities
+  $\aleph_0 \le v_j$ ($j \ge 1$) together with the $8$ transitive closures of
+  the elementary Hasse edges $c \le d$, $d \le w$, $L \le w$, $\chi \le w$,
+  $d \le \card{X}$, $L \le \card{X}$ (namely $c \le d, w, \card{X}$;
+  $d \le w, \card{X}$; $L \le w, \card{X}$; and $\chi \le w$);
+  \item $1$ pair is always false in $\ZFC$: $\cont \le \aleph_0$, by Cantor's
+  theorem $\aleph_0 < 2^{\aleph_0}$.
+\end{itemize}
+The remaining $56 - 15 - 1 = 40$ ordered pairs $(i, j)$ form the binary
+property set $\mathcal{P}_{40} = \{\, v_i(X) \le v_j(X) \,\}$
+(\texttt{classicSixPairs}, listed in full in \cref{app:properties}).
+\end{definition}
+
+Why use $a \le b$ rather than both $a = b$ and $a < b$?  Because on a linear
+order of cardinals, $a = b$ is equivalent to $(a \le b) \land (b \le a)$ and
+$a < b$ is equivalent to $(a \le b) \land \neg(b \le a)$.  Encoding each
+ZFC-ordered pair $(u, v)$ (with $u \le v$ forced) by the single reverse
+inequality $v \le u$ (which tests collapse $u = v$ versus strict separation
+$u < v$), and each incomparable pair by both directions $u \le v$ and $v \le u$,
+eliminates trivial tautologies while preserving exact equivalence with the full
+weak order (\cref{thm:row-injective}).
+
+\section{The Three-Tier Set-Theoretic Stratification}
+\label{sec:stratification}
+
+A striking structural feature of the Classic Six classification is how sharply
+set-theoretic axioms carve the $2{,}862$ $\ZFC$-consistent weak orders into
+three concentric tiers (\cref{tab:stratification}).
+
+\begin{table}[ht]
+\centering
+\caption{Three-tier set-theoretic stratification of the Classic Six weak orders on infinite Hausdorff spaces.}
+\label{tab:stratification}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r >{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Stratum / Axiom regime & Upper & Realised & Open & Lean~4 theorem \\
+\midrule
+$\ZFC$ (all valid profiles) & $2{,}862$ & $174$ & $2{,}688$ & \texttt{realisedRows\_ncard\_le\_zfc} \\
+$\ZFC + (\aleph_\omega \le \cont)$ & $2{,}862$ & $851$ & $2{,}011$ & \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} \\
+$\ZFC + \CH$ ($0$-gap profiles) & $703$ & $174$ & $529$ & \texttt{realisedRows\_ncard\_le\_ch} \\
+$\ZFC + \GCH$ (GCH core) & $306$ & $174$ & $132$ & \texttt{realisedRows\_ncard\_le\_gch} \\
+\midrule
+Gap profiles (refuted by $\CH$) & $2{,}159$ & $677^*$ & $1{,}482$ & \texttt{strict\_independence\_677\_profiles} \\
+Non-$\GCH$ profiles (refuted by $\GCH$) & $2{,}556$ & $677^*$ & $1{,}879$ & \texttt{nonGchProfile\_not\_realised\_of\_gch} \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+{\footnotesize $^*$Realised under $\aleph_\omega \le \cont$ (consistent relative to $\ZFC$ via Cohen forcing $L[\mathrm{Add}(\omega, \aleph_\omega)]$) and formally refuted under $\CH$.}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Tier 1: The $2{,}159$ gap profiles.}  A profile has \emph{gap
+  count} $g \in \{0, 1, \dots, 6\}$ if exactly $g$ distinct values among the
+  six invariants lie strictly in the interval $(\aleph_0, \cont)$.  Exactly
+  $2{,}159$ of the $2{,}862$ $\ZFC$ profiles have $g \ge 1$.  Under $\CH$
+  ($\cont = \aleph_1$), the open interval $(\aleph_0, \cont)$ is empty, so all
+  $2{,}159$ gap profiles are refuted simultaneously.  Conversely, under
+  $\aleph_\omega \le \cont$, at least six strict cardinals
+  $\aleph_1 < \dots < \aleph_6$ fit inside $(\aleph_0, \cont)$, allowing us to
+  realise $677$ gap profiles across every gap count $g = 1, \dots, 6$ ($672$ on
+  the conditional Beth chain plus $5$ on the singular-$\omega$ Baire chain).
+
+  \item \textbf{Tier 2: The $397$ $\CH$-only (non-$\GCH$) zero-gap profiles.}
+  Among the $703$ zero-gap profiles surviving $\CH$, exactly $397$ place a
+  strict intermediate cardinal inside one of the exponential bounds
+  $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$,
+  $\card{X} \le 2^{c(X)\chi(X)}$, $\card{X} \le 2^{L(X)\chi(X)}$, or a pair of
+  strict intermediates inside Posp\'{\i}\v{s}il's double-exponential bound
+  $\card{X} \le 2^{2^{d(X)}}$.  Under $\GCH$ ($2^\kappa = \kappa^+$ for all
+  infinite $\kappa$), all $397$ are impossible; realising them requires models
+  where $2^\kappa > \kappa^+$ for uncountable $\kappa$ (Easton forcing).
+
+  \item \textbf{Tier 3: The $306$-element $\GCH$ core.}  The remaining $306$
+  profiles are consistent with $\GCH$.  Every one of our $174$ $\ZFC$
+  witnesses---$158$ constructed on the Beth chain
+  $\beth_0 = \aleph_0, \beth_1 = \cont, \beth_2 = 2^\cont, \dots$, plus $16$
+  constructed on the singular-cofinality chain
+  $\aleph_0 < \cont < \beth_2 < \beth_\omega < \beth_\omega^{\aleph_0}$ via
+  K\"onig's inequality---lands inside this $306$-element core, establishing
+  $174 \le \card{\mathrm{realisedRows}} \le 306$ ($56.9\%$ verified coverage)
+  under $\GCH$.
+\end{enumerate}
+
+\section{Guide to the Monograph}
+
+\Cref{part:foundations} builds the general Lean~4 cardinal-functions library:
+\cref{ch:cardinal-functions} defines all fifteen classical cardinal functions,
+proves their exact bridges to classical countability properties, and records
+homeomorphism invariance; \cref{ch:zfc-inequalities} presents the complete
+Hasse web, the join law, and complete proofs of the flagship exponential
+theorems (Posp\'{\i}\v{s}il, Arhangel'ski\u{\i}, and Hajnal--Juh\'asz).
+
+\Cref{part:constructions} (\cref{ch:tropical-spaces}) develops the
+max-additive (tropical) disjoint-sum calculus, product and subspace transfer
+laws, and our nineteen parameterized infinite Hausdorff space families,
+including Hausdorff--Fichtenholz--Kantorovich independent families, the
+finite $\Delta$-system lemma, Marczewski's ccc theorem for Cantor cubes, the
+Hewitt--Marczewski--Pondiczery density theorem, sequential star-fan and
+non-regular Kat\v{e}tov/filter refinements, and the singular-cofinality
+$\beth_\omega$ Baire, tree, and Sorgenfrey--Baire spaces.
+
+\Cref{part:classification} (\cref{ch:classification}) synthesizes the Classic
+Six classification: the $384$-to-$2{,}862$ dense-rank bijection, the exact
+$\ZFC/\CH/\GCH$ upper-bound covers, the $174$ $\ZFC$ witnesses, the $677$
+strict $\ZFC$-independence pairs, an anatomical breakdown of the remaining
+$132$-profile $\GCH$ frontier, and the roadmap toward version~0.2.0.
+\Cref{app:properties,app:witnesses,app:lean-index} tabulate the $40$ binary
+properties, the $16$ singular-$\omega$ witnesses and complete gap-6 stratum,
+and the eight-module Lean~4 theorem index.

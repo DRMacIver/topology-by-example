@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 from topology_by_example.open_problems import (
     DEFAULT_CATALOGUE_PATH,
@@ -17,6 +18,7 @@ from topology_by_example.open_problems import (
     describe_history_and_significance,
     filter_problems,
     load_open_problems_catalogue,
+    load_solutions,
     sample_problems,
 )
 from topology_by_example.site import SiteConfig, build_site
@@ -79,7 +81,8 @@ def test_notation_rendering():
 
 def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
     cat_path = tmp_path / "catalogue.json"
-    sol_path = tmp_path / "solutions.yaml"
+    sol_dir = tmp_path / "solutions"
+    sol_dir.mkdir(parents=True, exist_ok=True)
     cat_data = {
         "schema_version": "2.0",
         "generated": "2026-12-08",
@@ -156,7 +159,7 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "source_id": "steen-seebach-2e",
                 "locator": "Sharpness miner candidate #3",
                 "axioms_or_forcing_note": "",
-                "status_notes": "",
+                "status_notes": "Unresolved in initial sharpness scan.",
                 "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ToySharpness",
                 "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
                 "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
@@ -188,43 +191,86 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
         ],
     }
     cat_path.write_text(json.dumps(cat_data, indent=2), encoding="utf-8")
-    sol_path.write_text(
-        """solutions:
-  - problem_id: TBE-OP-0003
-    resolution: disproved
-    date: "2026-12-08"
-    contributor: "Ada Lovelace"
-    github: "ada"
-    agent: "Claude Code"
-    model: "Claude Opus"
-    lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_sharpness_disproved"
-    pr_url: "https://example.invalid/pr/1"
-    notes: "Constructed finite counterexample."
-  - problem_id: TBE-OP-0004
-    resolution: literature_resolution
-    date: "2026-12-07"
-    contributor: "Ada Lovelace"
-    github: "ada"
-    agent: "Codex"
-    model: "GPT-5"
-    lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_conditional_lit"
-    notes: "Formalized known theorem."
+    (sol_dir / "TBE-OP-0003.yaml").write_text(
+        """problem_id: TBE-OP-0003
+resolution: disproved
+date: "2026-12-08"
+contributor: "Ada Lovelace"
+github: "ada"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_sharpness_disproved"
+pr_url: "https://example.invalid/pr/1"
+notes: "Constructed finite counterexample."
 """,
         encoding="utf-8",
     )
-    return cat_path, sol_path
+    (sol_dir / "TBE-OP-0004.yaml").write_text(
+        """problem_id: TBE-OP-0004
+resolution: literature_resolution
+date: "2026-12-07"
+contributor: "Ada Lovelace"
+github: "ada"
+agent: "Codex"
+model: "GPT-5"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_conditional_lit"
+notes: "Formalized known theorem."
+""",
+        encoding="utf-8",
+    )
+    return cat_path, sol_dir
 
 
 def test_real_catalogue_and_solutions_load():
+    assert DEFAULT_SOLUTIONS_PATH.is_dir()
+    assert not (DEFAULT_SOLUTIONS_PATH.parent / "solutions.yaml").exists()
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
     assert cat.total == 4830
-    assert cat.solved_count == 3
-    assert cat.open_count == 4827
+    yaml_files = sorted(DEFAULT_SOLUTIONS_PATH.glob("*.yaml"))
+    entries = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in yaml_files]
+    solved_ids = {e["problem_id"] for e in entries}
+    assert len(solved_ids) == len(entries)
+    assert solved_ids <= set(cat.by_id)
+    assert cat.solved_count == len(solved_ids) >= 20
+    assert cat.open_count == cat.total - cat.solved_count
+    assert cat.by_id["TBE-OP-4824"].is_solved
+    assert cat.by_id["TBE-OP-4856"].is_solved
     assert "TBE-OP-0001" in cat.by_id
     assert len(cat.by_domain) == 10
-    board = cat.contributor_leaderboard()
-    assert len(board) == 1
-    assert board[0].contributor == "deklanw" and board[0].solved == 3
+    solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
+    assert solved_by["deklanw"] == 3
+    assert solved_by["lucaswiman"] >= 17
+    assert sum(solved_by.values()) == cat.solved_count
+
+
+def test_solutions_loader_validation_and_legacy_file(tmp_path):
+    sol_dir = tmp_path / "solutions"
+    sol_dir.mkdir()
+    (sol_dir / "TBE-OP-0003.yaml").write_text(
+        """problem_id: TBE-OP-9999
+resolution: proved
+date: "2026-12-08"
+contributor: "Ada"
+lean_declaration: "Foo.bar"
+""",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="does not match filename stem"):
+        load_solutions(sol_dir)
+
+    legacy = tmp_path / "solutions.yaml"
+    legacy.write_text(
+        """solutions:
+  - problem_id: TBE-OP-0003
+    resolution: proved
+    date: "2026-12-08"
+    contributor: "Ada"
+    lean_declaration: "Foo.bar"
+""",
+        encoding="utf-8",
+    )
+    recs = load_solutions(legacy)
+    assert len(recs) == 1 and recs[0].problem_id == "TBE-OP-0003"
 
 
 def test_history_explains_automated_frontier_methods(tmp_path):
@@ -333,16 +379,19 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert 'href="problems/leaderboard.html"' in home
     assert 'href="problems/faq.html"' in home
 
-    # Solved problem page displays verified resolution banner & credit.
+    # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
     p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
     assert "Verified resolution: Disproved" in p3
+    assert "Pre-resolution catalogue note:" in p3
+    assert "<strong>Status notes:</strong>" not in p3
     assert "Ada Lovelace" in p3
     assert "Claude Code / Claude Opus" in p3
     assert "sharpness" in p3.lower()
 
-    # Open Type C problem shows forcing policy and Lean statement block.
+    # Open Type C problem shows forcing policy, current Status notes label, and Lean statement block.
     p1 = (out_dir / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
     assert "Forcing policy" in p1
+    assert "<strong>Status notes:</strong>" in p1
     assert "TopologyByExample.OpenProblems.SetTheoreticFlagship.EfimovProblem" in p1
 
     # The catalogue's informal notation is rendered wherever problem text appears, never shown raw.

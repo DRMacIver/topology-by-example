@@ -69,6 +69,13 @@ sets the cadence. After a targeted build, endpoint environment lint is
 `lake lint -- --no-build TopologyByExample.Wip.<Endpoint>`; only arguments after `--`
 reach Batteries' configured lint driver. Never clear a shared cache during worker builds.
 
+**Open-problem solutions.** `lean/lakefile.toml` configures
+`globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]`, so every module placed under
+`lean/TopologyByExample/OpenProblems/Solutions/` is built automatically by `lake build --wfail` without editing
+`TopologyByExample.lean` or `OpenProblems/Solutions.lean`. CI's `lake lint` step also lints every added or
+modified non-generated, non-`Wip` module on pull requests (and all `OpenProblems/Solutions/` modules on `main`
+and clean runs), batched to bound memory.
+
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
 priority order, base rows, top space), witness expressions `Expr` (binary trees over the base spaces,

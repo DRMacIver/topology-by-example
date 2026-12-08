@@ -4,7 +4,7 @@ Lean~4 proof in \texttt{lean/TopologyByExample/Forcing/}, compiled under
 axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 
 \begingroup\scriptsize
-\begin{longtable}{@{}p{3.9cm} p{4.6cm} p{5.5cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.5cm}@{}}
 \toprule
 \textbf{Topic} & \textbf{Lean~4 Module(s)} & \textbf{Key Declarations} \\
 \midrule
@@ -27,9 +27,12 @@ First-order Hilbert calculus and Soundness
 Internal $\ZFC$ combinatorics
   & \texttt{Forcing/Internal/\{Basic, Ordinals, Cardinals, Poset, DeltaSystem, Axioms, Combinatorics, SouslinTree\}.lean}
   & \texttt{delta\_system\_lemma}, \texttt{diamondIn\_implies\_existsBinarySouslinTreeIn}, \texttt{diamondStarIn\_implies\_clubGuessingStarIn} \\
-Model~1: Constructible universe $L$
-  & \texttt{Forcing/Constructible/\{Basic, Condensation, Axioms\}.lean}
-  & \texttt{exists\_ctm\_axL}, \texttt{exists\_ctm\_constructible}, \texttt{gchIn\_of\_satisfies\_axL}, \texttt{diamondStarIn\_of\_satisfies\_axL} \\
+Internal $H(\theta)$, regular cardinals, and Downward L\"owenheim--Skolem
+  & \texttt{Forcing/Internal/\allowbreak HTheta.lean}
+  & \texttt{cardIn}, \texttt{IsRegularCardinalIn}, \texttt{heredCardLtIn}, \texttt{mem\_heredCardLtIn}, \texttt{IsElemSubmodel}, \texttt{exists\_countable\_elemSubmodel}, \texttt{elemSubmodel\_mem\_of\_unique\_def}, \texttt{elemSubmodel\_sep\_mem} \\
+Model~1: Constructible universe $L$ and $\DiamStat$
+  & \texttt{Forcing/Constructible/\{Basic, Condensation, Axioms, DiamondStat\}.lean}
+  & \texttt{exists\_ctm\_axL}, \texttt{exists\_ctm\_constructible}, \texttt{gchIn\_of\_satisfies\_axL}, \texttt{diamondStarIn\_of\_satisfies\_axL}, \texttt{IsStationarySystemIn}, \texttt{DiamondStatInAt}, \texttt{DiamondStatIn}, \texttt{diamondStatSentence}, \texttt{isSentence\_diamondStatSentence}, \texttt{satisfies\_diamondStatSentence\_iff}, \texttt{diamondStatIn\_of\_satisfies\_axL}, \texttt{satisfies\_diamondStatSentence\_of\_satisfies\_axL}, \texttt{exists\_ctm\_diamondStat} \\
 Warm-up forcings (Cohen and L\'evy collapse)
   & \texttt{Forcing/Examples/\{Cohen, Collapse\}.lean}
   & \texttt{exists\_cohen\_not\_ch}, \texttt{collapsePoset\_collapses\_aleph1} \\
@@ -51,6 +54,9 @@ Four additional axioms ($\mathfrak{s}=\aleph_1$, $\mathfrak{p}=\cont$, $\MA(\sig
 Model~6: NSV three-step ccc forcing for $\MA(\aleph_1) + \NSV$
   & \texttt{Forcing/Examples/\allowbreak NSVGammaNModel.lean}
   & \texttt{ExistsNSVTowerIn}, \texttt{existsNSVTowerSentence}, \texttt{ccc\_club\_contains\_ground\_club}, \texttt{nsvProdPoset\_hasCCC}, \texttt{nsvProdPoset\_generic\_separates}, \texttt{exists\_ctm\_model6\_nsv\_ma\_aleph1}, \texttt{not\_provable\_zfc\_not\_existsNSVTower} \\
+Model~6b: Souslin-preserving $\sigma$-centred NSV model ($\ST + \MA(\sigma\text{-centred}) + \neg\CH + \NSVs$)
+  & \texttt{Forcing/Examples/\allowbreak SuslinNSVModel.lean}
+  & \texttt{ExistsSigmaCentredNSVTowerIn}, \texttt{existsSigmaCentredNSVTowerIn\_implies\_existsNSVTowerIn}, \texttt{existsSigmaCentredNSVTowerSentence}, \texttt{nsvProdPoset\_preserves\_binarySouslinTree}, \texttt{exists\_ctm\_model6b\_st\_ma\_sigma\_centred\_nsv}, \texttt{not\_provable\_zfc\_not\_existsSigmaCentredNSVTower} \\
 Cohen $\clubstar$/$\NSV$ preservation, $\Add(\omega_1,\kappa) \forces \Diam$, Kunen~VII Ex.~H10, and Models~7a \& 7b
   & \texttt{Forcing/Examples/\allowbreak SigmaCentredAndCompletion.lean}
   & \texttt{cohenPoset\_preserves\_clubGuessingStarIn}, \texttt{addOmega1Poset\_forces\_diamondIn}, \texttt{exists\_ctm\_model\{2\_clubGuessingStar, 3\_clubGuessingStar, 5a\_full, 5b\_full, 6\_full\}}, \texttt{pseudoIntersectionNumberEqContinuumIn\_and\_not\_chIn\_implies\_powerAleph1EqContinuumIn}, \texttt{fsIter\_sigmaCentred\_prod\_hasCCC}, \texttt{fsIter\_sigmaCentred\_preserves\_binarySouslinTree}, \texttt{exists\_ctm\_model7a\_st\_ma\_sigma\_centred}, \texttt{exists\_ctm\_model7b\_st\_not\_s1\_large\_2aleph1} \\
@@ -60,5 +66,23 @@ Model~8: $\OCAa + \MA(\aleph_1) + \neg\NSV$ and full independence of $\NSV$ and 
 Dominating number $\mathfrak{d} = \aleph_1$, Random-Real Forcing (Model~9), and Length-$\aleph_{\omega+1}$ $\MA(\aleph_1)$ (Model~10)
   & \texttt{Forcing/Examples/\allowbreak RandomAndLargeMA.lean}
   & \texttt{DominatingNumberEqAleph1In}, \texttt{dominatingNumberEqAleph1In\_implies\_splittingNumberEqAleph1In}, \texttt{cohenPoset\_not\_dominatingNumberEqAleph1In}, \texttt{dominatingNumberEqAleph1\_independent\_of\_zfc}, \texttt{randomPoset}, \texttt{randomPoset\_hasCCC}, \texttt{randomPoset\_omega\_omega\_bounding}, \texttt{exists\_ctm\_model9\_random\_aleph2}, \texttt{lmaIter\_hasCCC}, \texttt{lmaIter\_satisfies\_MA\_aleph1}, \texttt{exists\_ctm\_model10\_ma\_aleph1\_large\_continuum} \\
+Proper forcing, Axiom~A, and $\omega_1$-preservation
+  & \texttt{Forcing/Proper/\allowbreak Basic.lean}
+  & \texttt{IsNGenericIn}, \texttt{IsProperIn}, \texttt{IsAxiomAIn}, \texttt{isProperIn\_of\_hasCCC}, \texttt{isProperIn\_of\_isCountablyClosed}, \texttt{isProperIn\_of\_isSigmaClosed}, \texttt{isProperIn\_of\_isAxiomA}, \texttt{proper\_preserves\_aleph1} \\
+Laver forcing $\Laver$ (Axiom~A and proper)
+  & \texttt{Forcing/Proper/\allowbreak Laver.lean}
+  & \texttt{IsLaverStem}, \texttt{IsLaverTree}, \texttt{laverPoset}, \texttt{LaverLeAt}, \texttt{laverPoset\_isAxiomA}, \texttt{laverPoset\_isProper} \\
+Countable-support iterated proper forcing, Shelah's preservation theorem, and chain conditions
+  & \texttt{Forcing/Iteration/\allowbreak CountableSupport.lean}
+  & \texttt{isRegularCardinalIn\_of\_mem\_heredCardLtIn}, \texttt{val\_mem\_heredCardLtIn}, \texttt{truth\_lemma\_heredCardLtIn}, \texttt{twoStep\_isProper}, \texttt{csIterPoset}, \texttt{csIter\_shelah\_extension}, \texttt{csIter\_isProper}, \texttt{csIter\_hasKappaCC\_of\_inaccessible}, \texttt{csIter\_hasAleph2CC\_of\_ch} \\
+Supercompact cardinals, internal ultrapowers, and Laver's 1978 Diamond Theorem
+  & \texttt{Forcing/LargeCardinals/\allowbreak Supercompact.lean}
+  & \texttt{pKappaLambdaIn}, \texttt{IsNormalFine\allowbreak{}KappaComplete\allowbreak{}UltrafilterIn}, \texttt{IsSupercompactIn}, \texttt{isStronglyInaccessibleIn\_of\_isSupercompactIn}, \texttt{existsSupercompactSentence}, \texttt{isSentence\_existsSupercompactSentence}, \texttt{satisfies\_existsSupercompactSentence}, \texttt{ultrapower\_lambda\_closed}, \texttt{heredCardLtIn\_subset\_ultrapower}, \texttt{ultrapower\_factor\_restriction}, \texttt{IsLaverFunctionIn}, \texttt{exists\_laverFunction\_of\_supercompact} \\
+Model~11: The Laver Model (length-$\omega_2$ CS iteration of $\Laver$ over $L$)
+  & \texttt{Forcing/Examples/\allowbreak LaverModel.lean}
+  & \texttt{laverRealName}, \texttt{laverIterSpec}, \texttt{laverIterPoset}, \texttt{laverReal\_dominates\_ground}, \texttt{laverIterPoset\_isProper}, \texttt{laverIterPoset\_hasAleph2CC}, \texttt{exists\_ctm\_model11\_laver} \\
+Model~12: Baumgartner's full $\PFA$ model from a supercompact cardinal and syntactic relative consistency
+  & \texttt{Forcing/Examples/\allowbreak PFAModel.lean}
+  & \texttt{IsClubProperWitness}, \texttt{isProperIn\_iff\_exists\_clubProperWitness}, \texttt{PFAIn}, \texttt{pfaSentence}, \texttt{pfaIn\_implies\_martinAxiomAleph1In}, \texttt{pfaIn\_implies\_ocaAleph1In}, \texttt{pfaIn\_implies\_not\_existsNSVTowerIn}, \texttt{pfaIterPoset\_isProper}, \texttt{pfaIterPoset\_hasKappaCC}, \texttt{pfaIter\_satisfies\_PFAIn}, \texttt{pfaIter\_aleph2\_eq\_kappa}, \texttt{pfaIter\_continuum\_and\_powerAleph1}, \texttt{pfaIter\_not\_powerContinuumGeAlephOmega}, \texttt{exists\_ctm\_model12\_pfa\_of\_supercompact}, \texttt{exists\_ctm\_model12\_pfa\_of\_supercompact\_gchAtKappa}, \texttt{pfaProfileSentence}, \texttt{not\_provable\_zfc\_not\_pfa\_of\_supercompact}, \texttt{not\_provable\_zfc\_not\_pfa\_profile\_of\_supercompact} \\
 \end{longtable}
 \endgroup
