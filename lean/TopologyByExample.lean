@@ -75,6 +75,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.OpenProblems
+public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
