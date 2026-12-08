@@ -21,7 +21,8 @@ model of Martin's axiom for `ℵ₁`). Elsewhere the existence of such a tree is
 
 The two sides code the nodes of a tree differently. Internally a node is a `ZFSet` function
 `t : α → 2` for a von Neumann ordinal `α < ω₁`, and one node extends another when it contains it.
-Externally a node is a function `OmegaOne → ℤ` taking the values `-1` and `1` below its height and
+Externally a node is a function `TopologyByExample.OmegaOne → ℤ` (the type `(ω₁ : Ordinal).ToType`,
+not `OrdinalCombinatorics.OmegaOne`) taking the values `-1` and `1` below its height and
 `0` from its height on, and extension is agreement below the shorter height. The translation
 `binaryCode` of `TopologyByExample.Forcing.Bridge.Tree` matches the two codings, with inclusion
 corresponding to extension, and the clauses of the two definitions then correspond one by one:
