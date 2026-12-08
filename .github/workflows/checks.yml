@@ -230,33 +230,20 @@ jobs:
 
       # The environment linters (docBlame, simpNF, ...), which `lake build` does not run.
       # `TopologyByExample.Core` covers every hand-written core module (~15x less CPU than walking
-      # generated witness shards, whose public docstrings are tested by pytest). On pull requests we
-      # also lint every added or modified non-generated, non-Wip module under `lean/TopologyByExample/`
-      # (catching OpenProblems/Solutions, Forcing, Axioms, etc. immediately rather than waiting for
-      # the weekly clean run); on pushes to main and clean runs we also lint all OpenProblems/Solutions
-      # modules (built via `globs` in lakefile.toml), batched to keep memory bounded.
+      # generated witness shards, whose public docstrings are tested by pytest). On PRs and pushes
+      # to main we also lint every added or modified non-generated, non-Wip module under
+      # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
+      # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
+      # well. Each extra module runs in its own `lake lint` process so Batteries' `runLinter` never
+      # accumulates multiple full Mathlib environments in memory and OOMs the runner.
       - name: lake lint
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
         env:
           EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
-          lint_batches() {
-            local batch=()
-            local mod
-            for mod in "$@"; do
-              batch+=("$mod")
-              if [ "${#batch[@]}" -ge 8 ]; then
-                lake lint -- --no-build "${batch[@]}"
-                batch=()
-              fi
-            done
-            if [ "${#batch[@]}" -gt 0 ]; then
-              lake lint -- --no-build "${batch[@]}"
-            fi
-          }
-
           if [ "$CLEAN" = true ]; then
             lake lint -- --no-build TopologyByExample
           else
@@ -264,21 +251,7 @@ jobs:
           fi
 
           extra_mods=()
-          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-            while IFS= read -r path; do
-              [ -n "$path" ] || continue
-              [ -f "../$path" ] || continue
-              mod="${path#lean/}"
-              mod="${mod%.lean}"
-              mod="${mod//\//.}"
-              extra_mods+=("$mod")
-            done < <(
-              git -C .. diff --name-only --diff-filter=ACMR "$BASE_SHA" HEAD -- 'lean/TopologyByExample/' \
-                | grep -E '^lean/TopologyByExample/.*\.lean$' \
-                | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
-                | sort -u || true
-            )
-          else
+          if [ "$CLEAN" = true ]; then
             while IFS= read -r path; do
               [ -n "$path" ] || continue
               mod="${path#./}"
@@ -288,11 +261,38 @@ jobs:
             done < <(
               find TopologyByExample/OpenProblems/Solutions -name '*.lean' 2>/dev/null | sort || true
             )
+          else
+            diff_base=""
+            if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+              diff_base="$BASE_SHA"
+            elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+              if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
+                diff_base="$BEFORE_SHA"
+              fi
+            fi
+            if [ -n "$diff_base" ]; then
+              while IFS= read -r path; do
+                [ -n "$path" ] || continue
+                [ -f "../$path" ] || continue
+                mod="${path#lean/}"
+                mod="${mod%.lean}"
+                mod="${mod//\//.}"
+                extra_mods+=("$mod")
+              done < <(
+                git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
+                  | grep -E '^lean/TopologyByExample/.*\.lean$' \
+                  | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
+                  | sort -u || true
+              )
+            fi
           fi
 
           if [ "${#extra_mods[@]}" -gt 0 ]; then
-            echo "Linting ${#extra_mods[@]} additional module(s): ${extra_mods[*]}"
-            lint_batches "${extra_mods[@]}"
+            echo "Linting ${#extra_mods[@]} additional module(s) one per process:"
+            for mod in "${extra_mods[@]}"; do
+              echo "  -> $mod"
+              lake lint -- --no-build "$mod"
+            done
           fi
 
       # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the
