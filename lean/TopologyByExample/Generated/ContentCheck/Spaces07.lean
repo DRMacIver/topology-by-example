@@ -136,6 +136,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -219,6 +221,9 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces07
 
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
+-- baire-space: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → ℕ) :=
+    TopologyByExample.PolishSpaces.baireSpace_admitsTopologicalGroupStructure
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
@@ -1074,6 +1079,9 @@ example : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
     TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint
 -- real-line
 noncomputable example : TopologicalSpace ℝ := inferInstance
+-- real-line: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure ℝ :=
+    TopologyByExample.PolishSpaces.realLine_admitsTopologicalGroupStructure
 -- real-line: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace ℝ :=
     TopologyByExample.arcConnectedSpace_of_real_vector_space
@@ -1083,15 +1091,36 @@ example : ¬(CompactSpace ℝ) :=
 -- real-line: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace ℝ :=
     TopologyByExample.RealLine.isCompletelyMetrizableSpace
+-- real-line: contractible = true
+example : ContractibleSpace ℝ :=
+    TopologyByExample.PolishSpaces.realLine_contractible
+-- real-line: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace ℝ :=
+    TopologyByExample.PolishSpaces.realLine_countableDenseHomogeneous
+-- real-line: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine ℝ :=
+    TopologyByExample.PolishSpaces.realLine_embeddableInRealLine
+-- real-line: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty ℝ) :=
+    TopologyByExample.PolishSpaces.realLine_not_fixedPointProperty
+-- real-line: linearly-orderable = true
+example : ∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.realLine_linearlyOrderable
 -- real-line: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace ℝ :=
     TopologyByExample.locallyArcConnectedSpace_of_normedSpace
 -- real-line: locally-path-connected = true
 example : LocallyPathConnectedSpace ℝ :=
     TopologyByExample.RealLine.locallyPathConnectedSpace
+-- real-line: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace ℝ) :=
+    TopologyByExample.PolishSpaces.realLine_not_nowhereLocallyCompact
 -- real-line: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace ℝ :=
     TopologyByExample.RealLine.pathPreconnectedSpace
+-- real-line: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace ℝ) :=
+    TopologyByExample.PolishSpaces.realLine_not_punctiform
 -- real-line: realcompact = true
 example : TopologyByExample.RealcompactSpace ℝ :=
     inferInstance

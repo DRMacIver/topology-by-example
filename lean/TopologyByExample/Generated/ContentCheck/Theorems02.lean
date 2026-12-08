@@ -168,6 +168,9 @@ public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
@@ -271,6 +274,14 @@ namespace TopologyByExample.Generated.ContentCheck.Theorems02
 
 /-! ## Theorems and induced clauses with status `lean` -/
 
+-- admits-topological-group-structure-fixed-point-property-implies-subsingleton: Topological groups with the fixed-point property have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_fixedPointProperty_subsingleton
+-- admits-topological-group-structure-implies-bihomogeneous: Spaces admitting a topological group structure are bihomogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    TopologyByExample.BihomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_bihomogeneous
 -- alexandrov-implies-first-countable: Alexandrov spaces are first countable
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     FirstCountableTopology X :=
@@ -312,6 +323,10 @@ assert_standard_axioms TopologyByExample.BiconnectedSpace.exists_three_cover_of_
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_biconnectedSpace_of_scatteredSpace
+-- biconnected-t2-implies-punctiform: Hausdorff biconnected spaces are punctiform
+example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.PunctiformSpace X :=
+    TopologyByExample.PolishSpaces.biconnected_t2_punctiform
 -- bing-collectionwise-normal-moore-metrization: Bing’s collectionwise-normal Moore-space theorem
 noncomputable example := @TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
 assert_standard_axioms TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
@@ -482,6 +497,10 @@ assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_clo
 example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace X] :
     ZeroDimensionalSpace X :=
     inferInstance
+-- countable-dense-homogeneous-rigid-t1-separable-implies-subsingleton: Separable T₁ countable dense homogeneous rigid spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [T1Space X] [TopologicalSpace.SeparableSpace X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.countableDenseHomogeneous_rigid_t1_separable_subsingleton
 -- countable-dense-intervals-path-connected: A conditionally complete linearly ordered space whose closed intervals have countable order-dense subsets is path connected
 noncomputable example := @TopologyByExample.pathPreconnectedSpace_of_countable_dense
 assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_countable_dense
@@ -635,6 +654,10 @@ assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.continuum_
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
     finite_of_compact_of_discrete
+-- discrete-implies-countable-dense-homogeneous: Discrete spaces are countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.countableDenseHomogeneous_of_discrete
 -- discrete-implies-finite-cantor-bendixson-rank: Discrete spaces have finite Cantor-Bendixson rank
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.FiniteCantorBendixsonRankSpace X :=
@@ -758,6 +781,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparab
 -- hereditarily-unicoherent-subcontinua-locally-connected: Local connectedness of hereditarily unicoherent subcontinua
 noncomputable example := @TopologyByExample.HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype
 assert_standard_axioms TopologyByExample.HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype
+-- homogeneous-has-isolated-point-implies-discrete: Homogeneous spaces with an isolated point are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasIsolatedPoint X] :
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.homogeneous_hasIsolatedPoint_discrete
+-- homogeneous-rigid-implies-subsingleton: Homogeneous rigid spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.RigidSpace X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.homogeneous_rigid_subsingleton
 -- hurewicz-finite-power-real-example: A nonsigma compact Hurewicz set in every finite power
 noncomputable example := @TopologyByExample.ScaleSets.exists_real_hurewicz_finite_powers_not_sigmaCompact
 assert_standard_axioms TopologyByExample.ScaleSets.exists_real_hurewicz_finite_powers_not_sigmaCompact
@@ -936,6 +967,10 @@ assert_standard_axioms TopologyByExample.HasNestedSubcontinua.totallyPathDisconn
 -- no-circle-connected-sets-contain-arcs: Connected subsets contain their endpoint arcs
 noncomputable example := @TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
 assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
+-- nonempty-subsingleton-implies-fixed-point-property: Every one-point space has the fixed-point property
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+    TopologyByExample.FixedPointProperty X :=
+    TopologyByExample.PolishSpaces.nonempty_subsingleton_fixedPointProperty
 -- normal-product-convergent-sequence: A convergent sequence in a normal product forces countable paracompactness
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
@@ -1358,6 +1393,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ZeroDimensiona
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.PseudocompactSpace X] [TopologyByExample.CountablyParacompactSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
+-- punctiform-implies-totally-path-disconnected: Punctiform spaces are totally path disconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.PolishSpaces.punctiform_totallyPathDisconnected
 -- real-ultrafilter-criterion: An ultrafilter criterion for realcompactness
 noncomputable example := @TopologyByExample.RealcompactSpace.of_real_ultrafilters
 assert_standard_axioms TopologyByExample.RealcompactSpace.of_real_ultrafilters
@@ -1379,6 +1418,14 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [Topo
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
+-- scattered-second-countable-cdh-implies-discrete: Second countable scattered countable dense homogeneous spaces are discrete
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_cdh_discrete
+-- scattered-t1-rigid-implies-subsingleton: Scattered T₁ rigid spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.scattered_t1_rigid_subsingleton
 -- second-countable-implies-hereditarily-separable: Second countable spaces are hereditarily separable
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.HereditarilySeparableSpace X :=
@@ -1427,6 +1474,10 @@ assert_standard_axioms IsPreconnected.subsingleton_setOf_inter_nonempty
 -- sigma-compact-product-cofinitely-compact: A σ-compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
+-- sigma-compact-t2-baire-nowhere-locally-compact-implies-not-contractible: Nowhere locally compact σ-compact Hausdorff Baire spaces are not contractible
+example (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    ¬(ContractibleSpace X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_contractible
 -- sigma-compact-t2-implies-metacompact: Hausdorff sigma-compact spaces are metacompact
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] :
     TopologyByExample.MetacompactSpace X :=

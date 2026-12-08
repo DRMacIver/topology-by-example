@@ -116,6 +116,8 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -585,6 +587,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty X := by
   exact inferInstance
+-- discrete-naturals: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure ℕ :=
+    TopologyByExample.PolishSpaces.nat_admitsTopologicalGroupStructure
+-- discrete-naturals: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine ℕ :=
+    TopologyByExample.PolishSpaces.nat_embeddableInRealLine
 -- Result discrete-naturals/reciprocal-cauchy-sequence: An incomplete inherited metric on a discrete subspace
 noncomputable example := @TopologyByExample.BookIllustrations.reciprocal_sequence
 assert_standard_axioms TopologyByExample.BookIllustrations.reciprocal_sequence
@@ -761,6 +769,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton X) := by
   exact not_subsingleton X
+-- finite-discrete: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure Bool :=
+    TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+-- finite-discrete: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine Bool :=
+    TopologyByExample.PolishSpaces.bool_embeddableInRealLine
 -- good-dowker-manifold
 noncomputable example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologicalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) := inferInstance
 -- good-dowker-manifold: arc-connected = true
@@ -795,6 +809,18 @@ example : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: compact = false
 example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HalfOpenInterval.not_compactSpace
+-- half-open-interval: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_embeddableInRealLine
+-- half-open-interval: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
+-- half-open-interval: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_not_homogeneous
+-- half-open-interval: linearly-orderable = true
+example : ∃ o : LinearOrder (Set.Ico (0 : ℝ) 1), @OrderTopology (Set.Ico (0 : ℝ) 1) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_linearlyOrderable
 -- half-open-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.locallyArcConnectedSpace_halfOpenInterval

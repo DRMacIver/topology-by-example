@@ -108,6 +108,8 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -2829,73 +2831,67 @@ theorem fact74 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Z
 theorem fact75 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
   propLogic29 _ _ _ (fact74 branchAxiom1) («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact76 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem fact76 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PunctiformSpace Circle) := TopologyByExample.PolishSpaces.circle_not_punctiform
 @[nolint unusedArguments]
-theorem fact77 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.PathPreconnectedSpace Circle :=
-  propLogic4 _ _ (fact76 branchAxiom1) (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Circle)))
+theorem fact77 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace Circle) :=
+  propLogic8 _ _ (fact76 branchAxiom1) (fun _ ↦ «conditional_rule.totally-disconnected-implies-punctiform» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact78 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace Circle :=
-  propLogic3 _ _ (fact77 branchAxiom1) (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Circle)))
+theorem fact78 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace Circle) :=
+  propLogic8 _ _ (fact77 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact79 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Subsingleton Circle) :=
-  propLogic8 _ _ (fact7 branchAxiom1) (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (Circle)))
+theorem fact79 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ExtremallyDisconnected Circle) :=
+  propLogic31 _ _ _ (fact5 branchAxiom1) (fact78 branchAxiom1) (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact80 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PreirreducibleSpace Circle) :=
-  propLogic32 _ _ _ (fact5 branchAxiom1) (fact79 branchAxiom1) (fun _ _ ↦ «conditional_rule.hyperconnected-t2-implies-subsingleton» (X := (Circle)))
+theorem fact80 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ExtremallyDisconnected ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
+  propLogic29 _ _ _ (fact79 branchAxiom1) («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact81 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ExtremallyDisconnected Circle) :=
-  propLogic38 _ _ _ (fact78 branchAxiom1) (fact80 branchAxiom1) (fun _ _ ↦ «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (Circle)))
-@[nolint unusedArguments]
-theorem fact82 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ExtremallyDisconnected ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
-  propLogic29 _ _ _ (fact81 branchAxiom1) («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
-@[nolint unusedArguments]
-theorem fact83 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace Circle :=
+theorem fact81 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace Circle :=
   propLogic4 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact84 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : WeaklyLocallyCompactSpace Circle :=
+theorem fact82 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : WeaklyLocallyCompactSpace Circle :=
   propLogic4 _ _ (fact1 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact85 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyRegularSpace Circle :=
-  propLogic5 _ _ _ (fact83 branchAxiom1) (fact84 branchAxiom1) (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := (Circle)))
+theorem fact83 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyRegularSpace Circle :=
+  propLogic5 _ _ _ (fact81 branchAxiom1) (fact82 branchAxiom1) (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact86 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.FSpace Circle) :=
-  propLogic66 _ _ _ _ (fact85 branchAxiom1) (fact5 branchAxiom1) (fact54 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (Circle)))
+theorem fact84 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.FSpace Circle) :=
+  propLogic66 _ _ _ _ (fact83 branchAxiom1) (fact5 branchAxiom1) (fact54 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact87 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.FSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
-  propLogic29 _ _ _ (fact86 branchAxiom1) («conditional_rule.sum-f-space» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
+theorem fact85 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.FSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
+  propLogic29 _ _ _ (fact84 branchAxiom1) («conditional_rule.sum-f-space» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact88 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∃ o : LinearOrder ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)), @OrderTopology ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)) _ o.toPreorder) :=
+theorem fact86 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∃ o : LinearOrder ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)), @OrderTopology ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)) _ o.toPreorder) :=
   propLogic42 _ _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact73 branchAxiom1) («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact89 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.KunenChCorson.Space branchAxiom1)) :=
+theorem fact87 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.KunenChCorson.Space branchAxiom1)) :=
   propLogic38 _ _ _ (fact56 branchAxiom1) (fact27 branchAxiom1) (fun _ _ ↦ «conditional_rule.dyadic-completely-normal-implies-metrizable» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact90 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
-  propLogic12 _ _ _ (fact89 branchAxiom1) («conditional_rule.sum-dyadic» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
+theorem fact88 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
+  propLogic12 _ _ _ (fact87 branchAxiom1) («conditional_rule.sum-dyadic» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact91 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.KunenChCorson.Space branchAxiom1)) :=
+theorem fact89 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.KunenChCorson.Space branchAxiom1)) :=
   propLogic38 _ _ _ (fact32 branchAxiom1) (fact27 branchAxiom1) (fun _ h2 ↦ «conditional_rule.eberlein-compact-ccc-implies-metrizable» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (h2 := h2))
 @[nolint unusedArguments]
-theorem fact92 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
-  propLogic12 _ _ _ (fact91 branchAxiom1) («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
+theorem fact90 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
+  propLogic12 _ _ _ (fact89 branchAxiom1) («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact93 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EberleinCompactSpace Circle :=
+theorem fact91 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EberleinCompactSpace Circle :=
   propLogic14 _ _ _ (fact1 branchAxiom1) (fact4 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-eberlein-compact» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact94 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace Circle :=
-  propLogic3 _ _ (fact93 branchAxiom1) (fun _ ↦ «conditional_rule.eberlein-compact-implies-corson-compact» (X := (Circle)))
+theorem fact92 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace Circle :=
+  propLogic3 _ _ (fact91 branchAxiom1) (fun _ ↦ «conditional_rule.eberlein-compact-implies-corson-compact» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact95 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)) :=
-  propLogic0 _ _ _ (fact37 branchAxiom1) (fact94 branchAxiom1) («conditional_rule.sum-corson-compact» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
+theorem fact93 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)) :=
+  propLogic0 _ _ _ (fact37 branchAxiom1) (fact92 branchAxiom1) («conditional_rule.sum-corson-compact» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact96 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PreconnectedSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
-  have _h170 : Nonempty (TopologyByExample.KunenChCorson.Space branchAxiom1) := TopologyByExample.KunenChCorson.nonempty
-  have _h171 : Nonempty Circle := TopologyByExample.Circle.nonempty
+theorem fact94 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PreconnectedSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) :=
+  have _h166 : Nonempty (TopologyByExample.KunenChCorson.Space branchAxiom1) := TopologyByExample.KunenChCorson.nonempty
+  have _h167 : Nonempty Circle := TopologyByExample.Circle.nonempty
   propLogic39 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.KunenChCorson.Space branchAxiom1)) (Y := (Circle)))
 end conditionalProof32
 open conditionalProof32 in
 theorem conditionalWitness32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (CompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (T2Space ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (¬(Finite ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(Countable ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (Cardinal.mk ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (∀ S : Set (Set ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (FrechetUrysohnSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (SequentialSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (TopologyByExample.CountablyTightSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (TopologyByExample.RadialSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (SeqCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (PerfectlyNormalSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (CompletelyNormalSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)), @OrderTopology ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) ∧ (TopologyByExample.CorsonCompactSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle))) ∧ (¬(PreconnectedSpace ((TopologyByExample.KunenChCorson.Space branchAxiom1) ⊕ (Circle)))) :=
-  ⟨(fact2 branchAxiom1), (fact6 branchAxiom1), (fact8 branchAxiom1), (fact11 branchAxiom1), (fact18 branchAxiom1), (fact24 branchAxiom1), (fact28 branchAxiom1), (fact10 branchAxiom1), (fact35 branchAxiom1), (fact36 branchAxiom1), (fact40 branchAxiom1), (fact43 branchAxiom1), (fact47 branchAxiom1), (fact50 branchAxiom1), (fact53 branchAxiom1), (fact55 branchAxiom1), (fact61 branchAxiom1), (fact62 branchAxiom1), (fact65 branchAxiom1), (fact66 branchAxiom1), (fact68 branchAxiom1), (fact72 branchAxiom1), (fact75 branchAxiom1), (fact82 branchAxiom1), (fact87 branchAxiom1), (fact88 branchAxiom1), (fact90 branchAxiom1), (fact92 branchAxiom1), (fact95 branchAxiom1), (fact96 branchAxiom1)⟩
+  ⟨(fact2 branchAxiom1), (fact6 branchAxiom1), (fact8 branchAxiom1), (fact11 branchAxiom1), (fact18 branchAxiom1), (fact24 branchAxiom1), (fact28 branchAxiom1), (fact10 branchAxiom1), (fact35 branchAxiom1), (fact36 branchAxiom1), (fact40 branchAxiom1), (fact43 branchAxiom1), (fact47 branchAxiom1), (fact50 branchAxiom1), (fact53 branchAxiom1), (fact55 branchAxiom1), (fact61 branchAxiom1), (fact62 branchAxiom1), (fact65 branchAxiom1), (fact66 branchAxiom1), (fact68 branchAxiom1), (fact72 branchAxiom1), (fact75 branchAxiom1), (fact80 branchAxiom1), (fact85 branchAxiom1), (fact86 branchAxiom1), (fact88 branchAxiom1), (fact90 branchAxiom1), (fact93 branchAxiom1), (fact94 branchAxiom1)⟩
 
 namespace conditionalProof35
 @[nolint unusedArguments]

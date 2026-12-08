@@ -1,0 +1,47 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+Polish spaces---the separable, completely metrizable topological spaces---form the central setting
+of descriptive set theory, geometric topology, and infinite-dimensional topology
+\cite{kechris-1995,engelking}. Restricting attention to this ambient class collapses almost the
+entire classical separation, countability, and covering hierarchy of general topology: every Polish
+space is second countable, paracompact, perfectly normal, hereditarily Lindel\"of, and Baire.
+Yet within the Polish universe the topological landscape remains remarkably rich. Subtle
+distinctions survive in connectedness, homotopy, local compactness, homogeneity, topological group
+structure, linear orderability, and dimension theory, and several of their intersections push
+directly up against long-standing open problems in $\ZFC$.
+
+This work-in-progress monograph initiates a systematic, Lean~4-verified classification of
+thirty-one properties of Polish spaces. It serves as an unnumbered companion to Volume~1
+(\emph{Separation, Connectedness, and Covering}) and to the work-in-progress monograph on
+\emph{Compact Hausdorff Spaces}. Whereas the compact Hausdorff study explores a universe in which
+non-metrizable cardinal invariants and set-theoretic independence ($\CH$, $\Diam$, $\ST$,
+$\mathfrak{b}$, $\mathfrak{s}$) dominate, the Polish study stays strictly inside the separable
+completely metrizable realm and deliberately chooses a thirty-one-property menu that brings the
+classification into contact with the major $\ZFC$ research frontiers of Polish topology:
+Separable Conjecture~5 (biconnected Polish spaces), countable dense homogeneity, the Bing--Borsuk
+conjecture, bihomogeneity, Polish topological groups, the fixed-point property on homogeneous or
+non-compact spaces, and the gap between countable-dimensional and weakly infinite-dimensional
+spaces.
+
+\begin{summarybox}[Scope of Version \MonographVersion]
+Version~\MonographVersion\ establishes the complete formal foundation for this study:
+\begin{itemize}
+  \item Lean~4 definitions and homeomorphism invariance proofs for all fourteen new properties
+    joining seventeen existing properties from the repository;
+  \item forty-nine core $\ZFC$ implication and obstruction theorems restricting the $2^{31} =
+    2{,}147{,}483{,}648$ truth assignments down to a Lean-verified candidate cover of
+    \PolishCandCount\ profiles;
+  \item \PolishZfcCount\ completely certified initial $\ZFC$ seed Polish spaces spanning empty,
+    discrete, scattered, compact, locally compact, homogeneous, and non-homogeneous line-like
+    geometries; and
+  \item an expository map of the thirty-one properties, the Volume~1 collapses under the Polish
+    hypothesis, and the seven principal $\ZFC$ research frontiers that future versions of this
+    monograph will probe.
+\end{itemize}
+\end{summarybox}
+
+Every implication theorem, base-space evaluation, witness construction, and candidate cover bound
+presented as verified in this monograph is machine-checked in Lean~4 against a pinned snapshot of
+Mathlib. Unverified literature results and open problems discussed in \Cref{chap:frontier} are
+marked explicitly as external background rather than formalised claims.

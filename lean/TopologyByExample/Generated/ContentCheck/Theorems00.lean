@@ -171,6 +171,8 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -531,6 +533,14 @@ assert_standard_axioms TopologyByExample.CompactAvoidance.subsingleton_of_precon
 -- connected-order-necessary-conditions: Connected order topologies have no jumps or bounded gaps
 noncomputable example := @TopologyByExample.BookOrderTopology.connected_order_conditions
 assert_standard_axioms TopologyByExample.BookOrderTopology.connected_order_conditions
+-- connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous: Every connected second-countable Baire countable-dense-homogeneous space is homogeneous
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
+-- connected-t1-has-isolated-point-implies-subsingleton: A connected T₁ space with an isolated point has at most one point
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [T1Space X] [TopologyByExample.HasIsolatedPoint X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.connected_t1_hasIsolatedPoint_subsingleton
 -- connected-totally-disconnected-implies-subsingleton: Connected, totally disconnected spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     Subsingleton X :=
@@ -551,6 +561,10 @@ assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_of_continuous
 -- continuum-above-aleph-two-implies-not-ch: If $\aleph_2<\mathfrak c$, then CH fails.
 noncomputable example := @TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_ch
 assert_standard_axioms TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_ch
+-- contractible-implies-path-connected: Contractible spaces are path connected
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.PathPreconnectedSpace X :=
+    TopologyByExample.PolishSpaces.contractible_pathPreconnected
 -- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
 noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
 assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
@@ -717,6 +731,10 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_normalSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     CompactSpace X :=
     TopologyByExample.CompactHausdorff.dyadic_compact
+-- embeddable-in-real-line-implies-dim-at-most-one: Every subspace of the real line has covering dimension at most one
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_dimAtMostOne
 -- finite-implies-countable: Finite spaces are countable
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     Countable X :=
@@ -764,6 +782,14 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [Regular
 -- hereditary-monotone-inverse-limits: Hereditary decomposability in inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.hereditarilyDecomposableSpace
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.hereditarilyDecomposableSpace
+-- homogeneous-sigma-compact-t2-baire-implies-locally-compact: Homogeneous σ-compact Hausdorff Baire spaces are locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [SigmaCompactSpace X] [T2Space X] [BaireSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.homogeneous_sigmaCompact_t2_baire_locallyCompact
+-- homogeneous-t2-not-locally-compact-implies-nowhere-locally-compact: Non-locally-compact homogeneous Hausdorff spaces are nowhere locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [T2Space X] (h3 : ¬(LocallyCompactSpace X)) :
+    TopologyByExample.NowhereLocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.homogeneous_t2_not_locallyCompact_nowhereLocallyCompact h3
 -- hyperconnected-implies-countable-chain-condition: Hyperconnected spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -1471,6 +1497,10 @@ assert_standard_axioms TopologyByExample.exists_closed_discrete_cover_of_scatter
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
+-- scattered-second-countable-implies-countable: Second countable scattered spaces are countable
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
+    Countable X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_countable
 -- second-countable-generated-topology: The topology generated by two second countable topologies is second countable
 noncomputable example := @TopologyByExample.secondCountableTopology_inf
 assert_standard_axioms TopologyByExample.secondCountableTopology_inf
@@ -1498,6 +1528,10 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.isConnected_carr
 -- sequential-inverse-limit-cylinder-basis: A cylinder basis for sequential inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.isTopologicalBasis_cylinders
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.isTopologicalBasis_cylinders
+-- sigma-compact-t2-baire-nowhere-locally-compact-implies-not-has-dispersion-point: Nowhere locally compact σ-compact Hausdorff Baire spaces have no dispersion point
+example (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    ¬(TopologyByExample.HasDispersionPoint X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_hasDispersionPoint
 -- sine-resolution-atomicity: Subcontinua crossing a sine fibre contain the fibre
 noncomputable example := @TopologyByExample.SineInsertion.fiber_subset_of_crossing
 assert_standard_axioms TopologyByExample.SineInsertion.fiber_subset_of_crossing
@@ -1624,6 +1658,14 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=
     inferInstance
+-- totally-disconnected-implies-has-countable-dispersion-set: Totally disconnected spaces have a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    TopologyByExample.PolishSpaces.totallyDisconnected_hasCountableDispersionSet
+-- totally-disconnected-implies-punctiform: Totally disconnected spaces are punctiform
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.PunctiformSpace X :=
+    TopologyByExample.PolishSpaces.totallyDisconnected_punctiform
 -- totally-separated-implies-functionally-hausdorff: Totally separated spaces are functionally Hausdorff
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
@@ -1769,5 +1811,9 @@ assert_standard_axioms TopologyByExample.scatteredSpace_of_wellFoundedLT_of_isOp
 -- well-order-totally-separated: A well-ordered set with its order topology is totally separated
 noncomputable example := @TopologyByExample.totallySeparatedSpace_of_wellFoundedLT
 assert_standard_axioms TopologyByExample.totallySeparatedSpace_of_wellFoundedLT
+-- zero-dimensional-lindelof-implies-dim-at-most-one: Lindelöf zero-dimensional spaces have dimension at most one
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_lindelof_dimAtMostOne
 
 end TopologyByExample.Generated.ContentCheck.Theorems00

@@ -1,0 +1,82 @@
+\chapter{Linear Orderability and Dimension Theory}
+\label{chap:order-dim}
+
+\section{Linear Orderability and Embeddings into the Real Line}
+
+The fifth property group opens with two one-dimensional order-theoretic invariants:
+
+\begin{definition}
+A space $X$ is \emph{linearly orderable} ($\mathrm{LO}$) if its topology is the order topology of
+some linear order on $X$. It is \emph{embeddable in the real line} ($\hookrightarrow\R$) if there
+exists a topological embedding $f : X \to \R$.
+\end{definition}
+
+Among Polish spaces, these two properties interact tightly with connectedness, zero-dimensionality,
+and dimension theory \cite{herrlich-1965,engelking}:
+\begin{itemize}
+  \item Every connected separable linearly orderable space is order-isomorphic to an order-convex
+    subset of $\R$ (proved in Lean~4 using Cantor's back-and-forth theorem on a countable dense
+    subset without endpoints together with Dedekind completeness). Consequently, every connected
+    Polish linearly orderable space embeds in $\R$, and when nonempty is contractible.
+  \item Every countable discrete space is linearly orderable (via the order induced from an
+    injection into $\N$) and embeds in $\R$.
+  \item Every space embeddable in $\R$ has a countable dispersion set (the preimage of $\Q$),
+    has covering dimension at most one, and is countable-dimensional (decomposing into its
+    rational and irrational parts, each zero-dimensional).
+  \item If a subspace $X \subseteq \R$ is punctiform, it contains no nondegenerate closed interval,
+    so $\R \setminus X$ is dense in $\R$ and $X$ is zero-dimensional. Conversely, any
+    non-punctiform subspace of $\R$ contains a nondegenerate interval and admits a local
+    orientation-reversing homeomorphism supported on that interval, hence cannot be rigid.
+\end{itemize}
+Classical theorems of Herrlich and Eilenberg \cite{herrlich-1965} go further in the literature:
+every zero-dimensional metrizable space is linearly orderable, and every separable metrizable
+linearly orderable space embeds in $\R$. Formalising these deeper general theorems is a major
+target for Version~0.2.0.
+
+\section{Finite, Countable, and Weakly Infinite Dimension}
+
+The remaining four properties of Group~5 form the standard chain of Lebesgue covering dimension and
+transfinite dimension theory \cite{engelking-dimension-1978}:
+
+\begin{definition}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ has \emph{covering dimension at most $n$} ($\dim X \le n$) if every finite open cover
+    $\{U_i\}_{i < m}$ of $X$ admits an open refinement $\{V_i\}_{i < m}$ with $V_i \subseteq U_i$
+    such that every point of $X$ belongs to at most $n + 1$ of the sets $V_i$. We write
+    $\dim{\le}1$ for $\dim X \le 1$, and say $X$ is \emph{finite-dimensional} ($\mathrm{FD}$) if
+    $\dim X \le n$ for some $n \in \N$.
+  \item $X$ is \emph{countable-dimensional} ($\mathrm{CD}$) if $X = \bigcup_{n \in \N} Z_n$ for a
+    countable family of zero-dimensional subspaces $Z_n \subseteq X$.
+  \item A closed set $L \subseteq X$ is a \emph{partition} between disjoint closed sets $A, B
+    \subseteq X$ if $X \setminus L = U \cup V$ for disjoint open sets $U, V$ with $A \subseteq U$
+    and $B \subseteq V$. The space $X$ is \emph{weakly infinite-dimensional} ($\mathrm{WID}$, in
+    the sense of Alexandroff) if for every sequence of pairs $(A_n, B_n)_{n \in \N}$ of disjoint
+    closed subsets of $X$ there exist partitions $L_n$ between $A_n$ and $B_n$ such that
+    $\bigcap_{n \in \N} L_n = \emptyset$.
+\end{enumerate}
+\end{definition}
+
+Under the ambient Polish hypothesis, every space is Lindel\"of, second countable, and completely
+normal. Our Lean~4 core library verifies the full chain
+\[
+  \mathrm{ZD} \implies \dim{\le}1 \implies \mathrm{FD} \implies \mathrm{CD} \implies \mathrm{WID},
+\]
+using three classical steps:
+\begin{enumerate}
+  \item Every Lindel\"of zero-dimensional space has covering dimension $0$ (by shrinking finite
+    open covers into pairwise disjoint clopen refinements), hence satisfies $\dim{\le}1$.
+  \item By our subspace covering-dimension theorem, every space embeddable in $\R$ satisfies
+    $\dim{\le}1$ (refining finite open covers on each connected component of an open subset of
+    $\R$ via a uniform Lebesgue-number grid glued around integer points).
+  \item Every second-countable completely normal countable-dimensional space is weakly
+    infinite-dimensional: for each zero-dimensional piece $Z_n$, complete normality yields a
+    partition $L_n$ between $A_n$ and $B_n$ disjoint from $Z_n$, forcing
+    $\bigcap_{n \in \N} L_n = \emptyset$.
+\end{enumerate}
+In the classical literature, Pol's compactum \cite{pol-1981} separates $\mathrm{WID}$ from
+$\mathrm{CD}$, while the Hilbert cube $[0,1]^\omega$ and $\R^\omega$ are strongly
+infinite-dimensional (failing $\mathrm{WID}$). The Alexandroff formulation of $\mathrm{WID}$ is
+deliberately chosen over the Smirnov (finite-intersection) variant so that non-compact
+countable-dimensional Polish spaces such as $\bigoplus_{n \in \N} [0,1]^n$ remain weakly
+infinite-dimensional \cite{engelking-dimension-1978}.

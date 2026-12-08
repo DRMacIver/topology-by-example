@@ -17,6 +17,10 @@ import TopologyByExample.Generated.SliceCheckSparseOtherProperties00
 import TopologyByExample.Generated.SliceCheckSparseOtherProperties01
 import TopologyByExample.Generated.SliceCheckSparseOtherProperties02
 import TopologyByExample.Generated.SliceCheckSparseOtherProperties03
+import TopologyByExample.Generated.SliceCheckSparsePolishSpaces00
+import TopologyByExample.Generated.SliceCheckSparsePolishSpaces01
+import TopologyByExample.Generated.SliceCheckSparsePolishSpaces02
+import TopologyByExample.Generated.SliceCheckSparsePolishSpaces03
 
 /-!
 # Sparse study slice-check aggregator

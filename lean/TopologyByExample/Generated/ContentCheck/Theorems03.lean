@@ -163,6 +163,8 @@ public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
@@ -303,6 +305,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
+-- bihomogeneous-implies-homogeneous: Bihomogeneous spaces are homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.bihomogeneous_homogeneous
 -- binary-souslin-tree-line: A normal binary Souslin tree gives a complete Suslin line
 noncomputable example := @TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
 assert_standard_axioms TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
@@ -420,6 +426,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [SeqCompa
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_exists_completeLinearOrder h1
+-- completely-metrizable-countable-implies-scattered: Countable completely metrizable spaces are scattered
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [Countable X] :
+    TopologyByExample.ScatteredSpace X :=
+    TopologyByExample.PolishSpaces.completelyMetrizable_countable_scattered
 -- completely-metrizable-implies-metrizable: Completely metrizable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -434,6 +444,10 @@ assert_standard_axioms TopologyByExample.composant_eq_iUnion
 -- compressed-real-metric: An incomplete bounded metric with the usual real topology
 noncomputable example := @TopologyByExample.CompressedRealMetric.metric_spec
 assert_standard_axioms TopologyByExample.CompressedRealMetric.metric_spec
+-- connected-linearly-orderable-separable-implies-embeddable-in-real-line: Every connected separable linearly orderable space embeds in the real line
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologicalSpace.SeparableSpace X] :
+    TopologyByExample.EmbeddableInRealLine X :=
+    TopologyByExample.PolishSpaces.connected_linearlyOrderable_separable_embeddableInRealLine h2
 -- connected-locally-connected-scattered-implies-strongly-connected: Connected locally connected scattered spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -468,6 +482,10 @@ assert_standard_axioms TopologyByExample.nonempty_homeomorph_Icc_of_countable_de
 -- countable-dense-intervals-first-countable: A linearly ordered space whose closed intervals have countable order-dense subsets is first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_dense
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_dense
+-- countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional: Second countable completely normal countable-dimensional spaces are weakly infinite-dimensional
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [CompletelyNormalSpace X] [TopologyByExample.CountableDimensionalSpace X] :
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.countableDimensional_secondCountable_completelyNormal_weaklyInfiniteDimensional
 -- countable-extent-closed-subspace: Closed subspaces preserve countable extent
 noncomputable example := @TopologyByExample.countableExtent_of_isClosedEmbedding
 assert_standard_axioms TopologyByExample.countableExtent_of_isClosedEmbedding
@@ -596,6 +614,10 @@ assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
 -- diamond-implies-binary-souslin-tree: Diamond implies a normal binary Souslin tree exists
 noncomputable example := @TopologyByExample.SetTheory.existsBinarySouslinTree_of_diamond
 assert_standard_axioms TopologyByExample.SetTheory.existsBinarySouslinTree_of_diamond
+-- discrete-countable-implies-linearly-orderable: Every countable discrete space is linearly orderable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Countable X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.discrete_countable_linearlyOrderable
 -- discrete-implies-extremally-disconnected: Discrete spaces are extremally disconnected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ExtremallyDisconnected X :=
@@ -627,6 +649,10 @@ assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.CompactHausdorff.dyadic_ccc
+-- embeddable-in-real-line-not-punctiform-implies-not-rigid: Non-punctiform spaces embeddable in the real line are not rigid
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] (h2 : ¬(TopologyByExample.PunctiformSpace X)) :
+    ¬(TopologyByExample.RigidSpace X) :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2
 -- f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence: Completely regular Hausdorff F-spaces have no nontrivial convergent sequence
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompletelyRegularSpace X] [T2Space X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
@@ -688,6 +714,10 @@ assert_standard_axioms TopologyByExample.GoodDowker.ordinal_properties
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- has-isolated-point-implies-not-nowhere-locally-compact: Spaces with an isolated point are not nowhere locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X] :
+    ¬(TopologyByExample.NowhereLocallyCompactSpace X) :=
+    TopologyByExample.PolishSpaces.hasIsolatedPoint_not_nowhereLocallyCompact
 -- hereditarily-connected-biconnected-implies-finite: Hereditarily connected biconnected spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
     Finite X :=
@@ -715,6 +745,10 @@ assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singl
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [NormalSpace X] [T1Space X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.CompactHausdorff.hereditarilyParacompact_ccc_normal_t1_perfectlyNormal h2
+-- homogeneous-scattered-implies-discrete: Homogeneous scattered spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.ScatteredSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.homogeneous_scattered_discrete
 -- hyperconnected-completely-normal-implies-hereditarily-connected: Completely normal hyperconnected spaces are hereditarily connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyConnectedSpace X :=
@@ -823,6 +857,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpac
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountablyTightSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.CompactHausdorff.linearlyOrderable_countablyTight_firstCountable h1
+-- locally-connected-completely-metrizable-totally-path-disconnected-implies-discrete: Locally connected completely metrizable totally path disconnected spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.locallyConnected_completelyMetrizable_totallyPathDisconnected_discrete
 -- ma-aleph-one-compact-t2-perfectly-normal-implies-hereditarily-separable: Under $\mathsf{MA}(\aleph_1)$, perfectly normal compact Hausdorff spaces are hereditarily separable
 noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_perfectlyNormal_hereditarilySeparable
 assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_perfectlyNormal_hereditarilySeparable
@@ -852,6 +890,18 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.hasConnectedFibe
 -- multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs: Multiplying a point in a space with a continuous injection into the line obstructs arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.not_arcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace
+-- nonempty-subsingleton-implies-admits-topological-group-structure: Every one-point space admits a topological group structure
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.PolishSpaces.nonempty_subsingleton_admitsTopologicalGroupStructure
+-- nonempty-subsingleton-implies-contractible: Every one-point space is contractible
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+    ContractibleSpace X :=
+    TopologyByExample.PolishSpaces.nonempty_subsingleton_contractible
+-- nonempty-subsingleton-implies-has-isolated-point: Every one-point space has an isolated point
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+    TopologyByExample.HasIsolatedPoint X :=
+    TopologyByExample.PolishSpaces.nonempty_subsingleton_hasIsolatedPoint
 -- normality-countable-clopen-envelopes: Normality from countable clopen envelopes
 noncomputable example := @TopologyByExample.normalSpace_of_countable_clopen_envelopes
 assert_standard_axioms TopologyByExample.normalSpace_of_countable_clopen_envelopes
@@ -1302,6 +1352,10 @@ assert_standard_axioms TopologyByExample.normalSpace_of_leftInverse
 -- same-closures-connected: A topology in which open sets have the same closures as in a connected topology is connected
 noncomputable example := @TopologyByExample.preconnectedSpace_of_closure_eq
 assert_standard_axioms TopologyByExample.preconnectedSpace_of_closure_eq
+-- scattered-second-countable-implies-sigma-compact: Second countable scattered spaces are σ-compact
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_sigmaCompact
 -- scattered-t1-implies-totally-disconnected: Scattered T₁ spaces are totally disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] :
     TotallyDisconnectedSpace X :=
@@ -1350,6 +1404,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
     inferInstance
+-- sigma-compact-t2-baire-nowhere-locally-compact-implies-not-groupable: Nowhere locally compact σ-compact Hausdorff Baire spaces admit no topological group structure
+example (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_admitsTopologicalGroupStructure
+-- sigma-compact-t2-baire-nowhere-locally-compact-implies-subsingleton: Nowhere locally compact σ-compact Hausdorff Baire spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_subsingleton
 -- sigma-locally-compact-implies-weakly-locally-compact: σ-locally compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
     WeaklyLocallyCompactSpace X :=
@@ -1656,6 +1718,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 -- well-order-not-perfectly-normal: A well order in which countable sets are bounded is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_bddAbove_of_countable
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_bddAbove_of_countable
+-- zero-dimensional-implies-countable-dimensional: Zero-dimensional spaces are countable-dimensional
+example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_countableDimensional
 -- zero-dimensional-t0-implies-totally-separated: Zero-dimensional T₀ spaces are totally separated
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
     TotallySeparatedSpace X :=

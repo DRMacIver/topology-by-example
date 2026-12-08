@@ -144,6 +144,8 @@ public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
@@ -1465,9 +1467,27 @@ example : TopologyByExample.ArcConnectedSpace unitInterval :=
 -- unit-interval: compact = true
 example : CompactSpace unitInterval :=
     TopologyByExample.UnitInterval.compactSpace
+-- unit-interval: contractible = true
+example : ContractibleSpace unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_contractible
+-- unit-interval: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) :=
+    TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
+-- unit-interval: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
+-- unit-interval: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_embeddableInRealLine
 -- unit-interval: finite = false
 example : ¬(Finite unitInterval) :=
     @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
+-- unit-interval: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty unitInterval :=
+    TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
+-- unit-interval: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace unitInterval) :=
+    TopologyByExample.PolishSpaces.unitInterval_not_homogeneous
 -- unit-interval: linearly-orderable = true
 example : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.unitInterval_linearlyOrderable
@@ -1477,6 +1497,9 @@ example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
 -- unit-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace unitInterval :=
     TopologyByExample.UnitInterval.metrizableSpace
+-- unit-interval: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace unitInterval) :=
+    TopologyByExample.PolishSpaces.unitInterval_not_punctiform
 -- Result unit-interval/fixed-point: Every continuous self-map has a fixed point
 noncomputable example := @TopologyByExample.UnitInterval.exists_isFixedPt
 assert_standard_axioms TopologyByExample.UnitInterval.exists_isFixedPt

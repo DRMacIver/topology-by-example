@@ -1,0 +1,18 @@
+id: polish-spaces
+series: Topology by Example
+status: wip
+title: Polish Spaces
+subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
+version: "0.1.0"
+date: "2026-12-07"
+slice: polish-spaces
+summary: >-
+  An unnumbered work-in-progress monograph classifying thirty-one connectedness,
+  homotopy, local compactness, homogeneity, groupability, orderability, and
+  dimension-theoretic properties under the ambient Polish hypothesis (separable
+  and completely metrizable): initial Lean 4-verified implication theorems
+  restrict all Polish spaces to 13,566 candidate profiles (7 realised by the
+  initial ZFC seed library and 13,559 unresolved), exposing major classical and
+  set-theoretic research frontiers including Separable Conjecture 5, countable
+  dense homogeneity, the Bing--Borsuk conjecture, bihomogeneity, Polish groups,
+  the fixed-point property, and infinite-dimensional theory.

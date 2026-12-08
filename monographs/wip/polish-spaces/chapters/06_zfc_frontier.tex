@@ -1,0 +1,91 @@
+\chapter{The \texorpdfstring{$\ZFC$}{ZFC} Research Frontier in Polish Topology}
+\label{chap:frontier}
+
+A deliberate design goal of our thirty-one-property menu is that it does not stop at textbook
+classifications: it reaches directly into seven major open problems and $\ZFC$-frontier areas of
+Polish topology \cite{van-mill-1994-problems,van-mill-reed-1990-open-problems,encyclopedia-general-topology,handbook-set-theoretic-topology}.
+Everything in this chapter is expository literature background rather than formalised Lean~4
+output; each frontier identifies concrete target profiles that future versions of this monograph
+will either realise, refute in $\ZFC$, or isolate as explicit open questions.
+
+\section{Separable Conjecture 5: Biconnected Polish Spaces Without Dispersion Points}
+
+Every known $\ZFC$ example of a nondegenerate biconnected Polish space---such as the complete
+Erd\H{o}s dispersion space already present in this repository---has a dispersion point
+($\mathrm{BiC} \land \mathrm{Disp}$). Under the continuum hypothesis ($\CH$), Miller constructed a
+connected, completely metrizable, separable biconnected space without a dispersion point (a
+conditional space also formalised in the repository). Whether a biconnected Polish space without a
+dispersion point ($\mathrm{BiC} \land \neg\mathrm{Disp}$) exists in $\ZFC$ remains a celebrated
+open problem (Separable Conjecture~5 in continuum and general topology
+\cite{van-mill-reed-1990-open-problems}).
+
+\section{Countable Dense Homogeneity and the Fitzpatrick--Zhou Frontier}
+
+By \cite{bennett-1972,fitzpatrick-zhou-1992}, every locally compact connected Polish
+$\mathrm{CDH}$ space is homogeneous, and indeed every connected Polish $\mathrm{CDH}$ space is
+homogeneous. Yet the classification of Polish $\mathrm{CDH}$ spaces---especially zero-dimensional,
+one-dimensional, or infinite-dimensional non-locally-compact examples---runs straight into
+set-theoretic and descriptive-set-theoretic frontiers \cite{mill-2004-cdh}. While $2^\omega$,
+$\N^\N$, $\R^n$, $S^n$, and the Hilbert cube $[0,1]^\omega$ are $\mathrm{CDH}$, the existence of
+non-Baire or exotic $\mathrm{CDH}$ spaces is sensitive to cardinal invariants such as
+$\mathfrak{p}$ and $\mathfrak{b}$, and determining which connected homogeneous Polish continua
+(such as the Menger universal curve or solenoids) are $\mathrm{CDH}$ separates subtle geometric
+symmetry classes.
+
+\section{The Bing--Borsuk and Geoghegan--West Frontiers}
+
+The interaction of homogeneity ($\mathrm{Hom}$), contractibility ($\mathrm{Ctr}$), local
+connectedness ($\mathrm{LC}$), and finite dimensionality ($\mathrm{FD}$) intersects the
+Bing--Borsuk conjecture \cite{bing-1951-continua,van-mill-1994-problems}: every homogeneous
+finite-dimensional $\mathrm{ANR}$ compactum is conjectured to be a topological manifold (known in
+dimensions $\le 2$, open in dimension $\ge 3$). Since no closed connected manifold of dimension
+$\ge 1$ is contractible, any compact connected homogeneous contractible finite-dimensional Polish
+space would have to fail local contractibility (indeed, fail to be an $\mathrm{ANR}$). Similarly,
+characterising contractible homogeneous non-compact Polish spaces (beyond $\R^n$ and $\R^\omega$)
+probes the boundary between Hilbert manifolds and infinite-dimensional retracts.
+
+\section{Bihomogeneity Versus Homogeneity (Kuperberg's Frontier)}
+
+Knaster asked in 1922 whether every homogeneous continuum is bihomogeneous. Krystyna Kuperberg
+answered this negatively in 1990 by constructing a locally connected homogeneous continuum that is
+not bihomogeneous \cite{kuperberg-1990}. Within our 31-property grid, the combination
+$\mathrm{Hom} \land \neg\mathrm{BiH}$ is therefore populated in $\ZFC$, yet whether there exists a
+one-dimensional ($\dim{\le}1$) or planar or hereditarily decomposable homogeneous non-bihomogeneous
+continuum remains a delicate open frontier.
+
+\section{Polish Topological Groups}
+
+By the Gleason--Yamabe structure theory (Hilbert's fifth problem) and classical Lie theory, every
+connected locally compact finite-dimensional Polish topological group is locally Euclidean (a
+finite-dimensional Lie group, hence locally connected and path connected), whereas infinite-dimensional
+compact connected Polish groups include the dyadic solenoid (not path connected, not locally
+connected, $\dim = 1$) and the infinite torus $(S^1)^\omega$ (path connected, locally connected,
+strongly infinite-dimensional). Non-locally-compact Polish groups such as $\R^\omega$,
+$\ell^2$, and the homeomorphism group $\mathrm{Homeo}(\I)$ populate the $\mathrm{Grp} \land
+\mathrm{NLC}$ sector, while the classification of non-locally-compact zero-dimensional or
+one-dimensional Polish groups (such as complete Erd\H{o}s-type groups) intersects descriptive
+set theory and topological dynamics \cite{kechris-1995}.
+
+\section{The Fixed-Point Property on Homogeneous or Non-Compact Polish Spaces}
+
+The fixed-point property ($\mathrm{FPP}$) is famously sensitive to subtle topological perturbations
+\cite{bing-1959-fpp}. On the one hand, every non-singleton topological group fails $\mathrm{FPP}$,
+so $\mathrm{Grp} \land \mathrm{FPP}$ collapses to the one-point space. On the other hand, Bing
+proved that the pseudo-arc is homogeneous \cite{bing-1951-continua} and Hamilton proved that every
+chainable continuum has the fixed-point property, so $\mathrm{Cmp} \land \mathrm{Hom} \land
+\mathrm{FPP} \land \dim{\le}1$ is realised in $\ZFC$ by the pseudo-arc. By contrast, whether there
+exists a nondegenerate locally connected homogeneous continuum with the fixed-point property
+($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land \mathrm{FPP}$) remains open, as do
+several non-compact locally compact and contractible $\mathrm{FPP}$ combinations.
+
+\section{Infinite-Dimensional Theory: Alexandroff, Pol, and van Mill}
+
+Our four dimension properties $\dim{\le}1 \implies \mathrm{FD} \implies \mathrm{CD} \implies
+\mathrm{WID}$ expose the heart of infinite-dimensional Polish topology
+\cite{engelking-dimension-1978,pol-1981}. Every finite-dimensional Polish space is
+countable-dimensional, and every countable-dimensional Polish space is weakly infinite-dimensional.
+Roman Pol's landmark compactum \cite{pol-1981} proves that $\mathrm{WID} \land \neg\mathrm{CD}$ is
+nonempty even among compacta, while the Hilbert cube $[0,1]^\omega$ and $\R^\omega$ witness
+$\neg\mathrm{WID}$. Open questions persist around homogeneous or group-structured
+weakly-infinite-dimensional spaces that are not countable-dimensional, and around the exact
+interaction between $\mathrm{WID}$, $\mathrm{CD}$, $\mathrm{FPP}$, and $\mathrm{CDH}$.

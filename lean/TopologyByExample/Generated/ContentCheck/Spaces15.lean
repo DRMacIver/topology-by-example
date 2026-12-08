@@ -110,6 +110,8 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -350,12 +352,18 @@ example : Nontrivial TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     inferInstance
 -- cantor-set
 noncomputable example : TopologicalSpace (ℕ → Bool) := inferInstance
+-- cantor-set: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool) :=
+    TopologyByExample.PolishSpaces.cantorSet_admitsTopologicalGroupStructure
 -- cantor-set: cardinality-c = true
 example : Cardinal.mk (ℕ → Bool) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.cantor
 -- cantor-set: countable = false
 example : ¬(Countable (ℕ → Bool)) :=
     TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
+-- cantor-set: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) :=
+    TopologyByExample.PolishSpaces.cantorSet_embeddableInRealLine
 -- cantor-set: linearly-orderable = true
 example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
@@ -376,12 +384,18 @@ example : Nonempty (ℕ → Bool) :=
     inferInstance
 -- circle
 noncomputable example : TopologicalSpace Circle := inferInstance
+-- circle: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure Circle :=
+    TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
 -- circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace Circle :=
     TopologyByExample.arcConnectedSpace_circle
 -- circle: compact = true
 example : CompactSpace Circle :=
     TopologyByExample.Circle.compactSpace
+-- circle: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_embeddableInRealLine
 -- circle: finite = false
 example : ¬(Finite Circle) :=
     TopologyByExample.Circle.not_finite
@@ -394,6 +408,12 @@ example : TopologyByExample.LocallyArcConnectedSpace Circle :=
 -- circle: metrizable = true
 example : TopologicalSpace.MetrizableSpace Circle :=
     TopologyByExample.Circle.metrizableSpace
+-- circle: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_nowhereLocallyCompact
+-- circle: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_punctiform
 -- Result circle/fundamental-group: The fundamental group is $\mathbb{Z}$
 noncomputable example := @TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 assert_standard_axioms TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int

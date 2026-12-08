@@ -1,0 +1,7 @@
+discrete-naturals
+empty-space
+finite-discrete
+half-open-interval
+one-point-space
+real-line
+unit-interval
