@@ -1787,15 +1787,18 @@ in `GoodManifoldProperties.lean` determine its full 28-property study profile.
 Lean propositions used by the axiom records. `Forcing/Bridge/Universe.lean` and `Order.lean`
 compute the library's relativised notions in the universe `Set.univ : Set ZFSet.{0}` and transfer
 between `o.ToType` and von Neumann ordinals; `Forcing/Bridge/Tree.lean` translates `ZFSet` binary
-sequences to integer codes; `Forcing/Bridge/Basic.lean` defines the certificates
+sequences to integer codes; `Forcing/Bridge/Poset.lean` translates between the library's forcing
+posets in the universe and Lean preorders; `Forcing/Bridge/Basic.lean` defines the certificates
 `ConsistentWithZFC`, `IndependentOfZFC` and `SplitByConsistentHypotheses`. `Axioms/Independence/`
 proves, for the continuum hypothesis and the five cardinal-arithmetic axioms (`CH.lean`), clubs
 and stationary sets (`Club.lean`), diamond (`Diamond.lean`), club-guessing-star
-(`ClubGuessingStar.lean`) and normal binary Souslin trees (`BinarySouslinTree.lean`), that the
-library's sentence read in `ZFSet.{0}` is equivalent to the Lean proposition, and packages the
-library's countable transitive models as `IndependentOfZFC` certificates for those propositions;
-`Joint.lean` gives two joint `ConsistentWithZFC` certificates and `BinarySouslinTree.lean` three
-more. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
+(`ClubGuessingStar.lean`), normal binary Souslin trees (`BinarySouslinTree.lean`) and Martin's
+axiom at `ℵ₁` (`MartinAxiomAleph1.lean`, using the reduction of Martin's axiom to small posets in
+`Axioms/MartinsAxiomSmallPosets.lean`), that the library's sentence read in `ZFSet.{0}` is
+equivalent to the Lean proposition, and packages the library's countable transitive models as
+`IndependentOfZFC` certificates for those propositions; `Joint.lean` gives two joint
+`ConsistentWithZFC` certificates, `BinarySouslinTree.lean` three more and
+`MartinAxiomAleph1.lean` three more. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
 derivation, and no topological statement is certified independent of ZFC.
 
 The shared `BrownMonotone*` theorems prove increasing open-plane exhaustion by
