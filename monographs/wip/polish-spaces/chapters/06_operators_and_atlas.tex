@@ -1,0 +1,185 @@
+\chapter{Operator Transfer Calculus and Atlas of Landmark Polish Spaces}
+\label{chap:atlas}
+
+Populating \PolishZfcCount\ distinct verified $\ZFC$ profiles out of the \PolishCandCount\
+candidates relies on two complementary engines: a library of ninety-three newly formalised
+operator transfer theorems across Polish-preserving constructors, and an atlas of thirty-two
+completely decided Type-0 Polish base spaces (plus several partially decided exotic continua and
+Erd\H{o}s spaces).
+
+\section{Operator Transfer Calculus}
+
+The modules
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesOperators}
+and \texttt{PolishSpacesOperators2} establish transfer laws for all fourteen new Polish properties
+(plus isolated points) across five Polish-preserving operators:
+
+\begin{enumerate}
+  \item \textbf{Disjoint sums ($X \oplus Y$).} The properties $\mathrm{Pct}$, $\mathrm{CDS}$,
+    $\mathrm{NLC}$, $\hookrightarrow\R$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and
+    $\mathrm{WID}$ all transfer as exact conjunctions ($P(X \oplus Y) \iff P(X) \land P(Y)$);
+    $\mathrm{Iso}$ transfers as an exact disjunction; $\mathrm{CDH}$ is preserved by all disjoint
+    sums; and $\mathrm{Rig}$ reflects to both summands. Crucially, whenever the two summands are
+    separated by an autohomeomorphism-invariant topological dichotomy---discrete versus crowded,
+    locally compact versus nowhere locally compact, or nontrivial connected versus totally
+    disconnected---every autohomeomorphism of $X \oplus Y$ preserves both summands, giving exact
+    $\mathrm{CDH}$ and $\mathrm{Rig}$ equivalences as well as $\neg\mathrm{Hom}$. Any mismatch in
+    local connectedness, local compactness, or total disconnectedness between nonempty summands
+    likewise refutes homogeneity.
+  \item \textbf{Finite products ($X \times Y$).} Contractibility and $\mathrm{Iso}$ transfer as
+    exact conjunctions; $\mathrm{NLC}$ transfers as an exact disjunction; $\mathrm{Hom}$,
+    $\mathrm{BiH}$, $\mathrm{Grp}$, $\mathrm{Pct}$, and $\mathrm{CD}$ are preserved; and
+    $\mathrm{FPP}$, $\mathrm{Rig}$, $\mathrm{Pct}$, $\hookrightarrow\R$, $\dim{\le}1$,
+    $\mathrm{FD}$, $\mathrm{CD}$, and $\mathrm{WID}$ all reflect to nonempty factors. Two sharp
+    product obstructions proved in \texttt{PolishSpacesOperators2} greatly expand witness coverage:
+    \begin{itemize}
+      \item \emph{Dispersion obstruction:} if one nonempty factor is crowded, Baire, and $T_1$
+        (hence uncountable) while the other is not totally disconnected, then $X \times Y$ contains
+        uncountably many disjoint nondegenerate connected fibres and fails $\mathrm{CDS}$.
+        Conversely, multiplying a countable totally disconnected space by a $\mathrm{CDS}$ space
+        preserves $\mathrm{CDS}$.
+      \item \emph{Fibre-orbit $\mathrm{CDH}$ obstruction:} if $X$ is nonempty, separable, and
+        totally disconnected while $Y$ is second countable, connected, and non-homogeneous, then
+        every autohomeomorphism of $X \times Y$ maps connected fibres $\{x\} \times Y$ onto fibres.
+        If $X \times Y$ were $\mathrm{CDH}$, every $\mathrm{Homeo}(Y)$-orbit would have nonempty
+        interior and hence be clopen in connected $Y$, forcing $Y$ to be homogeneous. Therefore
+        $X \times Y$ fails both $\mathrm{Hom}$ and $\mathrm{CDH}$.
+    \end{itemize}
+    In addition, multiplying by a discrete factor preserves $\mathrm{CDH}$, $\dim{\le}1$, and
+    $\mathrm{FD}$, and multiplying a compact space by a compact zero-dimensional space preserves
+    $\dim{\le}1$ and $\mathrm{FD}$.
+  \item \textbf{Countable powers ($X^\omega$).} Contractibility, $\mathrm{Hom}$, $\mathrm{BiH}$,
+    $\mathrm{Grp}$, and $\mathrm{Pct}$ are preserved; non-compactness forces $\mathrm{NLC}$;
+    nontriviality forces $\neg\mathrm{Iso}$ and $\neg\mathrm{Rig}$; and $\mathrm{FPP}$ reflects to
+    $X$.
+  \item \textbf{One-point compactifications ($\alpha X$).} Every one-point compactification is
+    non-$\mathrm{NLC}$, preserves $\mathrm{CDS}$ and $\mathrm{CD}$, and embeds in $\R$ whenever $X$
+    is countable and discrete.
+  \item \textbf{Uniform-height cones ($\mathrm{Cone}(X)$).} Every uniform-height cone is
+    contractible and reflects rigidity to its base space $X$.
+\end{enumerate}
+
+A practical engineering lesson also emerged during certification: bundling fifteen independent
+product-reflection clauses into a single multi-clause transfer file caused exponential branching in
+the generated propositional \texttt{tauto} lemmas of \texttt{WitnessCore}. Splitting those laws
+into small one- and two-clause transfer records brought elaboration time down from over seven
+minutes to under five seconds.
+
+\section{Atlas of Landmark Polish Constructions}
+
+Thirty-two Type-0 base Polish spaces are completely decided across all thirty-one properties in
+Lean~4 (\Cref{app:spaces}), organised below by the structural phenomena they separate.
+
+\subsection{Manifolds, Local Bump Homogeneity, and Real-Line Subspaces}
+
+The module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesCDHAndTail}
+proves a general complete-metric back-and-forth convergence theorem
+(\texttt{cdh\_\allowbreak{}of\_\allowbreak{}local\_\allowbreak{}bump\_\allowbreak{}homeomorphs},
+following Bennett \cite{bennett-1972}): any completely metrizable space admitting arbitrarily small
+point-moving autohomeomorphisms supported in every open neighbourhood is countable dense
+homogeneous. Instantiating this single criterion with Banach-perturbation radial bumps
+$p \mapsto p + \psi(p)\,v$ and cylinder-supported coordinate shifts proves $\mathrm{CDH}$ for the
+plane $\R^2$, the torus $S^1 \times S^1$, and the countable power $\R^{\N}$. Combined with
+\texttt{PolishSpacesClassic1} and \texttt{PolishSpacesBrouwerDim}, we obtain complete 31-property
+profiles for:
+\begin{itemize}
+  \item \textbf{Zero-dimensional models:} empty space ($\emptyset$), singleton ($\{0\}$), finite
+    discrete ($\{0,1\}$), discrete naturals ($\N$), Cantor set ($2^\omega$), Baire space ($\N^\N$),
+    one-point compactification $\alpha\N$, the metric fan (countable, scattered, $\sigma$-compact,
+    non-locally-compact, $\neg\mathrm{NLC}$, $\mathrm{Iso}$, $\mathrm{LO}$, $\neg\mathrm{Hom}$,
+    $\neg\mathrm{CDH}$), and the discrete rational extension of $\R$ (non-$\sigma$-compact,
+    non-$\mathrm{NLC}$, $\mathrm{ZD}$, $\mathrm{Iso}$, $\mathrm{LO}$).
+  \item \textbf{One-dimensional orderable and real-line spaces:} $[0,1]$, $[0,1)$, $\R$,
+    $\R \oplus \R$, $\R \times \N$, $\N \oplus [0,1]$, $[0,1] \oplus [0,1]$, and crucially the
+    \textbf{real line plus a point} $\R \oplus \{p\}$, which witnesses
+    $(\hookrightarrow\R) \land \neg\mathrm{LO} \land \mathrm{CDH} \land \neg\mathrm{Hom} \land
+    \mathrm{Iso} \land \neg\mathrm{Disc}$.
+  \item \textbf{Manifolds:} the circle $S^1$ ($\mathrm{Cmp}$, $\mathrm{Grp}$, $\mathrm{CDH}$,
+    $\neg\mathrm{Ctr}$, $\mathrm{CDS}$, $\dim{\le}1$), the plane $\R^2$ ($\mathrm{LCmp}$,
+    $\neg\mathrm{Cmp}$, $\mathrm{Grp}$, $\mathrm{CDH}$, $\mathrm{Ctr}$, $\neg\mathrm{CDS}$,
+    $\mathrm{FD}$, $\neg\dim{\le}1$), and the torus $S^1 \times S^1$ ($\mathrm{Cmp}$,
+    $\mathrm{Grp}$, $\mathrm{CDH}$, $\neg\mathrm{Ctr}$, $\neg\mathrm{CDS}$, $\mathrm{FD}$,
+    $\neg\dim{\le}1$).
+\end{itemize}
+
+\subsection{Rigid Polish Dendrites}
+
+To populate the nontrivial rigid sector ($\mathrm{Rig} \land \neg\mathrm{Disc}$), the module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}RigidDendrite}
+constructs two new Type-0 Polish spaces embedded explicitly inside the Hilbert cube $[0, 1]^{\N}$:
+\begin{itemize}
+  \item \textbf{The rigid compact dendrite ($D_{\mathrm{rig}}$).} Build a rooted tree of orthogonal
+    intervals of decaying lengths $2^{-e}$ ($e \in \N$): starting from spine edge $e = 0$ of length
+    $1$, enumerate all pairs $(p, m)$ of a previously constructed edge $p$ and the $m$-th dyadic
+    rational $d_m \in (0, 1)$ by index $k$, and attach $k + 1$ fresh orthogonal child edges at
+    position $d_m \cdot 2^{-p}$ along edge $p$. The closed tree-consistency relations define a
+    compact, connected, locally connected, contractible Polish space with the fixed-point property
+    (via finite-tree truncations) and a countable dispersion set (non-dyadic rational interior
+    points), hence $\dim{\le}1$. Each branch point $b_k$ leaves \emph{exactly} $k + 3$ connected
+    components when removed, whereas every non-branch point leaves at most $2$. Consequently every
+    autohomeomorphism fixes the dense branch set $\{b_k : k \in \N\}$ pointwise and equals the
+    identity!
+  \item \textbf{The open rigid dendrite ($D_{\mathrm{rig}} \setminus \{0\}$).} Removing the root
+    endpoint yields a locally compact, non-compact, $\sigma$-compact, connected, locally connected,
+    contractible, one-dimensional rigid Polish space whose self-map $x \mapsto (x_0 / 2) e_0$ has
+    no fixed point.
+\end{itemize}
+Combined with disjoint sums (such as $D_{\mathrm{rig}} \oplus \{p\}$ and
+$(D_{\mathrm{rig}} \setminus \{0\}) \oplus \{p\}$, which are rigid with an isolated point via
+\Cref{chap:atlas}'s invariant-summand law), these spaces realise four distinct nontrivial rigid
+profiles in $\ZFC$.
+
+\subsection{Continua, Non-Compact Fixed-Point Spaces, and Pathological Curves}
+
+The modules \texttt{PolishSpacesClassic1}, \texttt{PolishSpacesClassic2}, and
+\texttt{PolishSpacesClassic3} evaluate classic one-dimensional and non-locally-connected Polish
+spaces:
+\begin{itemize}
+  \item \textbf{Comb space and closed infinite broom:} compact, path-connected, contractible,
+    $\mathrm{FPP}$, $\mathrm{CDS}$, $\dim{\le}1$, non-locally-connected, non-homogeneous,
+    non-rigid.
+  \item \textbf{Hawaiian earring:} compact, path-connected, $\neg\mathrm{LC}$, $\neg\mathrm{Ctr}$,
+    $\neg\mathrm{FPP}$, $\mathrm{CDS}$, $\dim{\le}1$.
+  \item \textbf{Closed and open topologist's sine curves:} both are connected, non-path-connected,
+    non-locally-connected, $\neg\mathrm{TPD}$, $\mathrm{CDS}$, $\dim{\le}1$, and satisfy the
+    fixed-point property! In particular, the (non-closed) topologist's sine curve witnesses
+    $\mathrm{FPP} \land \neg\mathrm{Cmp} \land \neg\mathrm{LCmp} \land \sigma\mathrm{C}$ in $\ZFC$
+    \cite{bing-1959-fpp}.
+  \item \textbf{Pseudo-arc:} using the repository's existing chainability proof,
+    \texttt{PolishSpacesClassic2} formalises Hamilton's fixed-point theorem \cite{hamilton-1951}
+    and $\dim{\le}1$ for the pseudo-arc (leaving only homogeneity and $\neg\mathrm{CDS}$ to
+    complete its 31-property profile).
+  \item \textbf{Additional evaluated Polish spaces:} the dyadic solenoid ($\mathrm{Grp}$,
+    $\neg\mathrm{CDS}$, $\neg\mathrm{PC}$, $\neg\mathrm{LC}$), bucket-handle continuum
+    ($\neg\mathrm{CDS}$, $\neg\mathrm{Hom}$, $\neg\mathrm{Rig}$), complete Erd\H{o}s space
+    ($\mathrm{NLC}$, $\neg\mathrm{Iso}$, $\neg\mathrm{Rig}$, $\neg(\hookrightarrow\R)$),
+    irrational-coordinate plane $\R^2 \setminus \Q^2$ ($\mathrm{NLC}$, $\mathrm{C}$,
+    $\mathrm{PC}$, $\mathrm{LC}$, $\neg\mathrm{Ctr}$ via the $\sqrt{3}$-radius circle retract,
+    $\mathrm{CD}$), and rational tangent disc topology ($\sigma\mathrm{C}$, $\neg\mathrm{LCmp}$,
+    $\neg\mathrm{NLC}$, $\mathrm{Ctr}$, $\mathrm{LC}$, $\mathrm{CD}$, $\neg\dim{\le}1$).
+\end{itemize}
+
+\subsection{Infinite-Dimensional Strata: Countable-Dimensional and Strongly Infinite-Dimensional}
+
+To populate both the $\mathrm{CD} \land \neg\mathrm{FD}$ and $\neg\mathrm{WID}$ strata:
+\begin{itemize}
+  \item \textbf{Disjoint finite cubes} ($\bigoplus_{n \ge 1} [0, 1]^n$) and their
+    \textbf{one-point compactification} $\alpha(\bigoplus_{n \ge 1} [0, 1]^n)$
+    (\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}DisjointCubes}): each
+    cube $[0, 1]^n$ is a finite union of zero-dimensional products of rational and irrational
+    coordinate pieces, yielding $\mathrm{CD}$, while \Cref{thm:sperner-brouwer}(2) applied to the
+    closed embeddings $[0, 1]^{n+1} \hookrightarrow X$ refutes $\mathrm{FD}$. The unique cut-point
+    component $[0, 1]$ fixes its endpoints $\{0, 1\}$ under every autohomeomorphism, refuting
+    $\mathrm{CDH}$. Together with sums and products, these populate $13$ distinct
+    $\mathrm{CD} \land \neg\mathrm{FD}$ profiles.
+  \item \textbf{The countable real power $\R^{\N}$} and \textbf{Hilbert cube with an attached
+    interval} $Q_{\mathrm{tail}} = \{(t, x) \in [0, 1] \times [0, 1]^{\N} : t = 0 \lor x = 0\}$:
+    $\R^{\N}$ is a contractible, nowhere locally compact, $\mathrm{CDH}$ Polish topological group
+    failing $\mathrm{WID}$, while $Q_{\mathrm{tail}}$ is a compact, connected, locally connected,
+    contractible Polish space with the fixed-point property (proved via wedge retractions onto
+    $[0, 1]$ and $[0, 1]^{\N}$) that breaks homogeneity because $(1, 0)$ is the unique non-cut
+    point in the closure of the set of cut points $\{(t, 0) : 0 \le t < 1\}$. Together with sums
+    and products, these populate $29$ distinct strongly infinite-dimensional ($\neg\mathrm{WID}$)
+    profiles.
+\end{itemize}

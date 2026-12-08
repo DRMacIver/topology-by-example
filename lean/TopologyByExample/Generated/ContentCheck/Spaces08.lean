@@ -117,6 +117,9 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -334,9 +337,15 @@ example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continu
 -- complete-erdos-dispersion-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity :=
     inferInstance
+-- complete-erdos-dispersion-space: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.PolishSpaces.completeErdosDispersion_not_embeddableInRealLine
 -- complete-erdos-dispersion-space: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity :=
     inferInstance
+-- complete-erdos-dispersion-space: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.PolishSpaces.completeErdosDispersion_not_rigid
 -- complete-erdos-dispersion-space: second-countable = true
 example : SecondCountableTopology TopologyByExample.CompleteErdosInfinity :=
     inferInstance
@@ -962,6 +971,15 @@ example : CompactSpace TopologyByExample.PseudoArcConstruction.Space :=
 -- pseudo-arc: connected = true
 example : PreconnectedSpace TopologyByExample.PseudoArcConstruction.Space :=
     inferInstance
+-- pseudo-arc: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.PseudoArcConstruction.Space :=
+    TopologyByExample.PolishSpaces.pseudoArc_dimAtMostOne
+-- pseudo-arc: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.PseudoArcConstruction.Space) :=
+    TopologyByExample.PolishSpaces.pseudoArc_not_embeddableInRealLine
+-- pseudo-arc: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.PseudoArcConstruction.Space :=
+    TopologyByExample.PolishSpaces.pseudoArc_fixedPointProperty
 -- pseudo-arc: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.PseudoArcConstruction.Space) :=
     TopologyByExample.PseudoArcConstruction.not_locallyConnectedSpace
@@ -1283,12 +1301,27 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Topolog
 -- topologists-sine-curve: connected = true
 example : PreconnectedSpace TopologyByExample.TopologistsSineCurve :=
     TopologyByExample.TopologistsSineCurve.preconnectedSpace
+-- topologists-sine-curve: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.TopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.sineCurve_not_embeddableInRealLine
+-- topologists-sine-curve: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.TopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.sineCurve_fixedPointProperty
+-- topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.TopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.sineCurve_hasCountableDispersionSet
+-- topologists-sine-curve: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.TopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.sineCurve_not_homogeneous
 -- topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.TopologistsSineCurve) :=
     TopologyByExample.TopologistsSineCurve.not_locallyConnectedSpace
 -- topologists-sine-curve: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.TopologistsSineCurve) :=
     TopologyByExample.TopologistsSineCurve.not_pathPreconnectedSpace
+-- topologists-sine-curve: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.TopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.sineCurve_not_rigid
 -- topologists-sine-curve: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.TopologistsSineCurve :=
     TopologyByExample.TopologistsSineCurve.sigmaCompactSpace

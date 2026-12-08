@@ -1,0 +1,20 @@
+id: polish-spaces
+series: Topology by Example
+status: wip
+title: Polish Spaces
+subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
+version: "0.2.0"
+date: "2026-12-08"
+slice: polish-spaces
+summary: >-
+  An unnumbered work-in-progress monograph classifying thirty-one connectedness,
+  homotopy, local compactness, homogeneity, groupability, orderability, and
+  dimension-theoretic properties under the ambient Polish hypothesis (separable
+  and completely metrizable). Lean 4-verified exclusion theorems---including
+  Herrlich's orderability theorem, the Brouwer and Alexandroff--Urysohn
+  characterizations of Cantor and Baire spaces, the countable sum theorem for
+  countable dispersion sets, the invariant open set lemma for countable dense
+  homogeneity, and the Hurewicz--Tumarkin dimension decomposition---restrict
+  all Polish spaces to 3,847 candidate profiles (119 realised in ZFC via
+  certified constructions and operator calculus, and 3,728 unresolved),
+  exposing major classical and set-theoretic frontiers.

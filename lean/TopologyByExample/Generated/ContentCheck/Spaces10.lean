@@ -126,6 +126,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -330,6 +335,9 @@ example : Nontrivial TopologyByExample.BridgeProfiles.Point :=
     inferInstance
 -- closed-interval-two-points
 noncomputable example : TopologicalSpace TopologyByExample.IntervalTwoPoints.Space := inferInstance
+-- closed-interval-two-points: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.IntervalTwoPoints.Space) :=
+    TopologyByExample.PolishSpaces.intervalTwoPoints_not_cdh
 -- Result closed-interval-two-points/no-ambient-homeomorphism: Homeomorphic subspaces need not be ambiently homeomorphic
 noncomputable example := @TopologyByExample.BookEmbeddings.no_ambient_homeomorph
 assert_standard_axioms TopologyByExample.BookEmbeddings.no_ambient_homeomorph
@@ -591,6 +599,9 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
     WeaklyLocallyCompactSpace (Set.Iio α) := by
   exact TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- countable-successor-ordinal: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) :=
+    TopologyByExample.PolishSpaces.countableSuccessorOrdinal_embeddableInRealLine
 -- Result countable-successor-ordinal/bijections-from-discrete-spaces: Every discrete-domain bijection onto the convergent sequence is continuous
 noncomputable example := @TopologyByExample.BookConvergentSequence.bijection_from_discrete
 assert_standard_axioms TopologyByExample.BookConvergentSequence.bijection_from_discrete
@@ -777,9 +788,36 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.EfimovNonTightOrdCone.nontrivial
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
+-- empty-space: admits-topological-group-structure = false
+example : ¬(TopologyByExample.AdmitsTopologicalGroupStructure Empty) :=
+    TopologyByExample.PolishSpaces.empty_not_admitsTopologicalGroupStructure
+-- empty-space: bihomogeneous = true
+example : TopologyByExample.BihomogeneousSpace Empty :=
+    TopologyByExample.PolishSpaces.bihomogeneous_of_isEmpty
+-- empty-space: contractible = false
+example : ¬(ContractibleSpace Empty) :=
+    TopologyByExample.PolishSpaces.empty_not_contractible
+-- empty-space: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine Empty :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+-- empty-space: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty Empty) :=
+    TopologyByExample.PolishSpaces.empty_not_fixedPointProperty
 -- empty-space: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint Empty) :=
     TopologyByExample.not_hasDispersionPoint_of_isEmpty
+-- empty-space: homogeneous = true
+example : TopologyByExample.HomogeneousSpace Empty :=
+    TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+-- empty-space: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace Empty :=
+    TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+-- empty-space: punctiform = true
+example : TopologyByExample.PunctiformSpace Empty :=
+    TopologyByExample.PolishSpaces.punctiform_of_isEmpty
+-- empty-space: rigid = true
+example : TopologyByExample.RigidSpace Empty :=
+    TopologyByExample.PolishSpaces.rigid_of_isEmpty
 -- empty-space: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
     TopologyByExample.EmptySpace.not_not_isMeagre_univ
@@ -1257,6 +1295,21 @@ example : Nontrivial TopologyByExample.OmegaOneTailLongCircle :=
     TopologyByExample.OmegaOneTailLongCircle.nontrivial
 -- one-point-space
 noncomputable example : TopologicalSpace Unit := inferInstance
+-- one-point-space: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure Unit :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
+-- one-point-space: contractible = true
+example : ContractibleSpace Unit :=
+    TopologyByExample.PolishSpaces.unit_contractible
+-- one-point-space: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine Unit :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+-- one-point-space: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty Unit :=
+    TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+-- one-point-space: rigid = true
+example : TopologyByExample.RigidSpace Unit :=
+    TopologyByExample.PolishSpaces.rigid_of_subsingleton
 -- one-point-space: subsingleton = true
 example : Subsingleton Unit :=
     inferInstance

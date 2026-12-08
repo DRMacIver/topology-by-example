@@ -117,6 +117,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -358,12 +363,18 @@ example : Nontrivial TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     inferInstance
 -- cantor-set
 noncomputable example : TopologicalSpace (ℕ → Bool) := inferInstance
+-- cantor-set: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool) :=
+    TopologyByExample.PolishSpaces.cantorSet_admitsTopologicalGroupStructure
 -- cantor-set: cardinality-c = true
 example : Cardinal.mk (ℕ → Bool) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.cantor
 -- cantor-set: countable = false
 example : ¬(Countable (ℕ → Bool)) :=
     TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
+-- cantor-set: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) :=
+    TopologyByExample.PolishSpaces.cantorSet_embeddableInRealLine
 -- cantor-set: linearly-orderable = true
 example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
@@ -384,15 +395,30 @@ example : Nonempty (ℕ → Bool) :=
     inferInstance
 -- circle
 noncomputable example : TopologicalSpace Circle := inferInstance
+-- circle: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure Circle :=
+    TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
 -- circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace Circle :=
     TopologyByExample.arcConnectedSpace_circle
 -- circle: compact = true
 example : CompactSpace Circle :=
     TopologyByExample.Circle.compactSpace
+-- circle: contractible = false
+example : ¬(ContractibleSpace Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_contractible
+-- circle: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace Circle :=
+    TopologyByExample.PolishSpaces.circle_countableDenseHomogeneous
+-- circle: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_embeddableInRealLine
 -- circle: finite = false
 example : ¬(Finite Circle) :=
     TopologyByExample.Circle.not_finite
+-- circle: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet Circle :=
+    TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
 -- circle: linearly-orderable = false
 example : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
@@ -402,6 +428,12 @@ example : TopologyByExample.LocallyArcConnectedSpace Circle :=
 -- circle: metrizable = true
 example : TopologicalSpace.MetrizableSpace Circle :=
     TopologyByExample.Circle.metrizableSpace
+-- circle: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_nowhereLocallyCompact
+-- circle: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace Circle) :=
+    TopologyByExample.PolishSpaces.circle_not_punctiform
 -- Result circle/fundamental-group: The fundamental group is $\mathbb{Z}$
 noncomputable example := @TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 assert_standard_axioms TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
@@ -987,6 +1019,27 @@ example : Nontrivial TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.nontrivial
 -- plane
 noncomputable example : TopologicalSpace (ℝ × ℝ) := inferInstance
+-- plane: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℝ × ℝ) :=
+    TopologyByExample.PolishSpaces.plane_admitsTopologicalGroupStructure
+-- plane: contractible = true
+example : ContractibleSpace (ℝ × ℝ) :=
+    TopologyByExample.PolishSpaces.plane_contractible
+-- plane: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℝ × ℝ) :=
+    TopologyByExample.PolishSpaces.plane_countableDenseHomogeneous
+-- plane: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (ℝ × ℝ)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_plane
+-- plane: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine (ℝ × ℝ)) :=
+    TopologyByExample.PolishSpaces.plane_not_embeddableInRealLine
+-- plane: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (ℝ × ℝ) :=
+    TopologyByExample.PolishSpaces.plane_finiteDimensional
+-- plane: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × ℝ)) :=
+    TopologyByExample.PolishSpaces.plane_not_hasCountableDispersionSet
 -- Result plane/punctured-plane-path-connected: The plane minus a point is path connected
 noncomputable example := @TopologyByExample.Plane.isPathConnected_compl_singleton
 assert_standard_axioms TopologyByExample.Plane.isPathConnected_compl_singleton

@@ -111,6 +111,9 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -198,6 +201,9 @@ example : CompactSpace TopologyByExample.SineInsertionConstruction.Space :=
 -- arcless-hereditarily-decomposable-continuum: connected = true
 example : PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space :=
     inferInstance
+-- arcless-hereditarily-decomposable-continuum: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.SineInsertionConstruction.Space) :=
+    TopologyByExample.PolishSpaces.sineInsertion_not_embeddableInRealLine
 -- arcless-hereditarily-decomposable-continuum: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space) :=
     TopologyByExample.SineInsertionConstruction.not_locallyConnectedSpace
@@ -951,6 +957,9 @@ noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ 
 -- sphere: compact = true
 example : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.compactSpace
+-- sphere: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_sphere
 -- sphere: finite = false
 example : ¬(Finite (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.Sphere.not_finite
