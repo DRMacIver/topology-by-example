@@ -8,6 +8,8 @@ public import TopologyByExample.Axioms.Independence.Club
 public import TopologyByExample.Axioms.Independence.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.Diamond
 public import TopologyByExample.Axioms.Independence.Joint
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
@@ -26,6 +28,7 @@ public import TopologyByExample.Forcing.Absoluteness
 public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.Order
+public import TopologyByExample.Forcing.Bridge.Poset
 public import TopologyByExample.Forcing.Bridge.Tree
 public import TopologyByExample.Forcing.Bridge.Universe
 public import TopologyByExample.Forcing.Constructible.Axioms

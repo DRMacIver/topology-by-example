@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.Joint
 public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
 public import TopologyByExample.Forcing.Bridge.Poset
@@ -45,8 +46,9 @@ certify the independence of any statement proved in Lean from `MartinsAxiomKappa
 * `martinAxiomAleph1IndependentOfZFC`.
 * `maNotCHConsistentWithZFC`, `maModel4ConsistentWithZFC`, `notMAModel1ConsistentWithZFC`:
   joint certificates with the continuum hypothesis, diamond and club-guessing-star.
-* `not_ch_of_martinsAxiomKappa_aleph1`, `not_clubGuessingStar_of_martinsAxiomKappa_aleph1`:
-  library theorems valid in every transitive model, specialised to the universe.
+* `not_ch_of_martinsAxiomKappa_aleph1`, `not_clubGuessingStar_of_martinsAxiomKappa_aleph1`,
+  `not_existsBinarySouslinTree_of_martinsAxiomKappa_aleph1`: library theorems valid in every
+  transitive model, specialised to the universe.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -251,5 +253,13 @@ theorem not_clubGuessingStar_of_martinsAxiomKappa_aleph1
     (h : MartinsAxiomKappa (Cardinal.aleph 1)) : ¬ ClubGuessingStar := fun hC =>
   martinAxiomAleph1In_implies_not_clubGuessingStarIn (martinAxiomAleph1In_univ_iff.mpr h)
     (clubGuessingStarIn_univ_iff.mpr hC)
+
+/-- Martin's axiom at `ℵ₁` refutes the existence of a normal binary Souslin tree: the library's
+theorem `martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn`, valid in every transitive
+model, read in the universe `ZFSet.{0}`. -/
+theorem not_existsBinarySouslinTree_of_martinsAxiomKappa_aleph1
+    (h : MartinsAxiomKappa (Cardinal.aleph 1)) : ¬ SuslinLine.ExistsBinarySouslinTree :=
+  fun hS => martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn
+    (martinAxiomAleph1In_univ_iff.mpr h) (existsBinarySouslinTreeIn_univ_iff.mpr hS)
 
 end TopologyByExample.Forcing
