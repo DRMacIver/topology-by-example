@@ -1783,6 +1783,19 @@ its closed embedding transfers the covering and complete-normality obstructions.
 The surface is normal, arc connected and locally arc connected. Six direct facts
 in `GoodManifoldProperties.lean` determine its full 28-property study profile.
 
+`Forcing/Bridge/` and `Axioms/Independence/` connect the forcing library's internal axioms to the
+Lean propositions used by the axiom records. `Forcing/Bridge/Universe.lean` and `Order.lean`
+compute the library's relativised notions in the universe `Set.univ : Set ZFSet.{0}` and transfer
+between `o.ToType` and von Neumann ordinals; `Forcing/Bridge/Basic.lean` defines the certificates
+`ConsistentWithZFC`, `IndependentOfZFC` and `SplitByConsistentHypotheses`. `Axioms/Independence/`
+proves, for the continuum hypothesis and the five cardinal-arithmetic axioms (`CH.lean`), clubs
+and stationary sets (`Club.lean`), diamond (`Diamond.lean`) and club-guessing-star
+(`ClubGuessingStar.lean`), that the library's sentence read in `ZFSet.{0}` is equivalent to the
+Lean proposition, and packages the library's countable transitive models as `IndependentOfZFC`
+certificates for those propositions; `Joint.lean` gives two joint `ConsistentWithZFC`
+certificates. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
+derivation, and no topological statement is certified independent of ZFC.
+
 The shared `BrownMonotone*` theorems prove increasing open-plane exhaustion by
 radial engulfing and stabilization. The generic `PrueferAttachment*` and
 `PrueferCorridor*` modules construct compact fibre envelopes, supported motions
