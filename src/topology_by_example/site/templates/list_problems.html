@@ -55,7 +55,7 @@
       <select id="op-domain">
         <option value="">All domains</option>
         {% for slug, label, total, open_n, solved_n, ts_n in site.catalogue_domains() %}
-        <option value="{{ slug }}">{{ label }} ({{ total }})</option>
+        <option value="{{ slug }}">{{ label|notation_text }} ({{ total }})</option>
         {% endfor %}
       </select>
     </label>
@@ -118,7 +118,7 @@
   <ul class="op-domain-grid">
   {% for slug, label, total, open_n, solved_n, ts_n in site.catalogue_domains() %}
     <li class="op-domain-card">
-      <a class="card-link" href="{{ root }}problems/domain/{{ slug }}.html">{{ label }}</a>
+      <a class="card-link" href="{{ root }}problems/domain/{{ slug }}.html">{{ label|notation }}</a>
       <p class="op-domain-meta"><strong>{{ "{:,}".format(open_n) }}</strong> open{% if solved_n %} · {{ solved_n }} solved{% endif %}{% if ts_n %} · {{ ts_n }} Tier S{% endif %}</p>
     </li>
   {% endfor %}

@@ -118,7 +118,7 @@
         {% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
         <tr>
           <td>{{ sol.date or "—" }}</td>
-          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code> {{ p.title }}</a></td>
+          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code> {{ p.title|notation }}</a></td>
           <td><span class="op-pill op-pill-status op-status-solved">{{ sol.resolution_label }}</span></td>
           <td>{{ sol.contributor }}</td>
           <td>{{ sol.agent_label }}</td>

@@ -74,7 +74,7 @@ from .lean_pages import (COMPACT_PREFIX, CONTENT_CHECK, LIBRARY, ROLES, Decl, Mo
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
-from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
+from .render import EXCLUDED, Renderer, SiteError, math_html, notation_html, notation_text, plain_text
 from ..yaml_load import safe_load_yaml
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
@@ -617,6 +617,9 @@ class Site:
                                 LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
         self.env.filters["json_script"] = json_script
         self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
+        # the open-problems catalogue's informal notation (``X_i``, ``2^{aleph_0}``): render.notation_html
+        self.env.filters["notation"] = notation_html
+        self.env.filters["notation_text"] = notation_text
 
     def __getstate__(self) -> dict:
         """For a page-rendering worker started without ``fork``: everything but the renderer and the
@@ -3231,13 +3234,13 @@ class Site:
             out.append({"k": "Open problems", "n": "Agent FAQ: proving open problems",
                         "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem"]})
             for dom, label, _, _, _, _ in self.catalogue_domains():
-                out.append({"k": "Open problems domain", "n": label,
+                out.append({"k": "Open problems domain", "n": notation_text(label),
                             "h": f"problems/domain/{dom}.html", "a": [dom]})
             for p in self.catalogue.problems:
                 if p.tier == "S":
-                    out.append({"k": f"Open problem (Tier S · {p.id})", "n": p.title,
+                    out.append({"k": f"Open problem (Tier S · {p.id})", "n": notation_text(p.title, p.id),
                                 "h": p.page_path,
-                                "a": [p.id, p.short_lean_name, *p.origin_authors]})
+                                "a": [p.id, p.title, p.short_lean_name, *p.origin_authors]})
         return out
 
     @functools.cached_property
@@ -3414,8 +3417,11 @@ class Site:
                 "r": p.rank,
                 "s": p.slug,
                 "t": p.title,
+                # the title and domain as HTML, their informal notation rendered (render.notation_html)
+                "th": str(notation_html(p.title, p.id)),
                 "d": p.domain,
                 "dl": p.domain_label,
+                "dlh": str(notation_html(p.domain_label, p.id)),
                 "g": p.tier,
                 "sc": p.importance_score,
                 "ty": p.type_slug,
