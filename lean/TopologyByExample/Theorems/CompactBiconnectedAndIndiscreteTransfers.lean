@@ -12,6 +12,7 @@ public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
+import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Pure-ZFC theorems for Parcel 3A (compactness, paracompactness, indiscrete products)

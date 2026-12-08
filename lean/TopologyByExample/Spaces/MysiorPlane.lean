@@ -5,16 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Infinite
+import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Push
+import Mathlib.Topology.DiscreteSubset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Metacompactness

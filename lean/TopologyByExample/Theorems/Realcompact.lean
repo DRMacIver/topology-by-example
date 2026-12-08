@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactnessVariants
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Realcompact spaces

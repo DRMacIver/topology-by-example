@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ZeroSets
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Bases
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.Bases
 
 /-!
 # The topology of maximal zero-set filters

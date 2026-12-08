@@ -12,6 +12,9 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.ChartCardinality
+import Mathlib.Topology.Compactness.LocallyCompact
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # Properties of the closed-ray sums

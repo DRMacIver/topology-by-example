@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import TopologyByExample.Spaces.CantorSet
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.StoneCechNaturals
+import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Order.Zorn
+import Mathlib.SetTheory.Ordinal.Arithmetic
+import TopologyByExample.Spaces.CantorSet
+import TopologyByExample.Spaces.ContinuumCube
+import TopologyByExample.Spaces.OmegaOne
+import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+import TopologyByExample.Theorems.UltrafilterCardinalities
 
 /-!
 # Structural classes of Compact Hausdorff spaces

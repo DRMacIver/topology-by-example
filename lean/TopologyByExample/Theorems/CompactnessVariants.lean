@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.DerivedSet
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

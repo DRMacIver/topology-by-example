@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Maps.Basic
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Maps.Basic
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # The uniform-height cone
@@ -38,6 +38,8 @@ variable {X : Type*}
 
 /-- The common endpoint of the cone's spines. -/
 def apex : UniformCone X := none
+
+instance : Nonempty (UniformCone X) := ⟨apex⟩
 
 /-- An ordinary point of positive height. -/
 def of (p : X × ConeHeight) : UniformCone X := some p

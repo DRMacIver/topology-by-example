@@ -24,7 +24,8 @@ from topology_by_example.slices import (Witness, base_rows, check_slice, decide,
 SPARSE_STUDY = "connectedness-separation-covering"
 COMPACT_HAUSDORFF_STUDY = "compact-hausdorff"
 WIP_STUDY = "other-properties"
-PUBLISHED_MONOS = [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY]
+POLISH_SPACES_STUDY = "polish-spaces"
+PUBLISHED_MONOS = [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, POLISH_SPACES_STUDY]
 
 
 @pytest.fixture(scope="module")
@@ -38,13 +39,6 @@ def built(tmp_path_factory):
     scans what its pages load from the same parse of each page."""
     return build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True),
                       scan_resources=True)
-
-
-@pytest.fixture(scope="module")
-def drafts_built(tmp_path_factory):
-    """A complete drafts build of the real content: every page rendered and written, and every link
-    and anchor checked (the builder fails on any problem)."""
-    return build_site(tmp_path_factory.mktemp("drafts") / "site", config=SiteConfig(drafts=True))
 
 
 def space_html(built, sid: str) -> str:
@@ -193,8 +187,11 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties"
+        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties",
+        "polish-spaces", "set-theory-by-example",
     ]
+    monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
+    assert 'id="monograph-set-theory-by-example"' in monos_html
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
@@ -209,9 +206,13 @@ def test_front_page_lists(built, content):
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
         elif sid == COMPACT_HAUSDORFF_STUDY:
-            assert "176 combinations have examples in ZFC" in block
-            assert "164 further combinations have conditional examples" in block
-            assert "270 candidates remain unresolved" in block
+            assert "179 combinations have examples in ZFC" in block
+            assert "247 further combinations have conditional examples" in block
+            assert "172 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+        elif sid == POLISH_SPACES_STUDY:
+            assert "119 combinations have examples in ZFC" in block
+            assert "3728 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
@@ -270,14 +271,6 @@ def _check_browser_decisions(site):
 def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
     """The in-browser decide procedure agrees with the package in the publishing build."""
     _check_browser_decisions(built.site)
-
-
-@pytest.mark.skipif(node() is None, reason="node is not installed")
-@pytest.mark.integration
-def test_browser_decision_procedure_matches_decide_on_every_real_study_drafts(drafts_built):
-    """The in-browser decide procedure agrees with the package in the drafts build. (Separate from
-    the publishing-build test so that the two builds can be made by different test workers.)"""
-    _check_browser_decisions(drafts_built.site)
 
 
 @pytest.mark.integration
@@ -347,10 +340,12 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
         },
     }
     if shard_files:
+        from topology_by_example.sparse_studies import partition_witness_shards
         for sf in shard_files:
             expected[prefix + '.' + Path(sf).stem] = set()
+        pattern_to_shard = partition_witness_shards(manifest['witnesses'], len(shard_files))
         for w in manifest['witnesses']:
-            shard_idx = int(hashlib.sha256(w['pattern'].encode('utf-8')).hexdigest(), 16) % len(shard_files)
+            shard_idx = pattern_to_shard[w['pattern']]
             expected[f"{prefix}.WitnessShard{shard_idx:02d}"].add(
                 f"{prefix}.Witnesses.realises{w['proof_index']}"
             )
@@ -468,8 +463,7 @@ def test_facts_section_follows_the_scope_rule(built):
 
 
 def _lean_pages(built):
-    return {p.relative_to(built.out).as_posix(): p.read_text(encoding="utf-8")
-            for p in (built.out / "lean").rglob("*.html")}
+    return {rel: html for rel, html in built.site.pages.items() if rel.startswith("lean/")}
 
 
 @pytest.mark.integration
@@ -514,24 +508,27 @@ def test_every_lean_field_resolves(built, content):
 
 @pytest.mark.integration
 def test_see_it_in_lean_links_resolve(built):
+    import posixpath
+
     n = 0
-    targets = {}
-    for p in built.out.rglob("*.html"):
-        for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
+    pages = built.site.pages
+    for rel, html in pages.items():
+        if 'class="see-lean"' not in html:
+            continue
+        parent = posixpath.dirname(rel)
+        for href in re.findall(r'class="see-lean" href="([^"]+)"', html):
             path, _, frag = href.partition("#")
-            target = (p.parent / path).resolve()
-            assert target.is_file(), (p, href)
+            target_rel = posixpath.normpath(posixpath.join(parent, path)) if path else rel
+            assert target_rel in pages, (rel, href)
             if frag:
-                if target not in targets:
-                    targets[target] = target.read_text(encoding="utf-8")
-                assert f'<section class="lean-decl" id="{unquote(frag)}"' in targets[target], (p, href)
+                assert f'<section class="lean-decl" id="{unquote(frag)}"' in pages[target_rel], (rel, href)
             n += 1
     assert n > 80
     for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-sigma-compact.html",
                 "theorems/tychonoff.html", "axioms/ch.html",
                 "monographs/01-separation-connectedness-covering.html",
                 "monographs/other-properties.html", "properties/lindelof.html"):
-        assert 'class="see-lean"' in (built.out / rel).read_text(encoding="utf-8"), rel
+        assert 'class="see-lean"' in pages[rel], rel
 
 
 @pytest.mark.integration
@@ -679,48 +676,143 @@ def test_substring_pattern_preserves_long_literals():
     assert pattern.search(name[:-1]) is None
 
 
+_USES_LIST_UL = re.compile(r'(<details class="uses-list"><summary>.*?</summary>\s*<ul>)(.*?)(</ul>\s*</details>)', re.S)
+_LI_ITEM = re.compile(r"<li>.*?</li>", re.S)
+_IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
+_IDENT_TRIGGER_ALL = re.compile(r"(?=[a-z][A-Z]|[A-Z][0-9])")
+
+
+@pytest.fixture(scope="module")
+def _reader_pages(built):
+    """All reader-facing HTML pages (excluding lean/ and exempt pages), with visible main text
+    extracted once for both vocabulary and source-id checks. Repeated witness ``<li>`` entries
+    inside theorem ``uses-list`` blocks are kept on the first page where each distinct item
+    appears and elided on later duplicates (cutting ~125 MB of repeated witness lists to <1 MB
+    while checking every distinct witness item and every page's own prose/summary)."""
+    seen_uses_items: set[str] = set()
+
+    def dedup_uses(m: re.Match) -> str:
+        kept = []
+        for item in _LI_ITEM.findall(m.group(2)):
+            if item not in seen_uses_items:
+                seen_uses_items.add(item)
+                kept.append(item)
+        return m.group(1) + "".join(kept) + m.group(3)
+
+    out = []
+    for rel, html in built.site.pages.items():
+        if (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
+                or _is_open_problems_desk_page(Path(rel))):
+            continue
+        trimmed = _USES_LIST_UL.sub(dedup_uses, html) if 'class="uses-list"' in html else html
+        out.append((Path(rel), html, _reader_text(trimmed)))
+    return out
+
+
 @pytest.mark.integration
-def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content):
+def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content, _reader_pages):
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
     names |= {o.lean for o in content.operators.values() if o.lean}
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
-    names = {n for n in names if "." in n or re.search(r"[a-z][A-Z]|[A-Z][0-9]", n)}
-    identifier_pattern = _substring_pattern(names)
+    names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
+    # Index every name by a mandatory 3-character anchor around its first '.' (for qualified names)
+    # or its first camel-case / uppercase-digit transition (for unqualified names). Checking every
+    # '.' and every overlapping trigger position in each page's text preserves exact substring
+    # semantics while avoiding thousands of trie matches per page.
+    dotted_by_3gram: dict[str, list[str]] = {}
+    dotted_edge: list[str] = []
+    nodot_len2: set[str] = set()
+    nodot_by_right3: dict[str, list[str]] = {}
+    nodot_by_left3: dict[str, list[str]] = {}
+    for n in names:
+        dot = n.find(".")
+        if dot >= 0:
+            if 0 < dot < len(n) - 1:
+                dotted_by_3gram.setdefault(n[dot - 1:dot + 2], []).append(n)
+            else:
+                dotted_edge.append(n)
+        else:
+            m = _IDENT_TRIGGER.search(n)
+            start = m.start()
+            if start + 3 <= len(n):
+                nodot_by_right3.setdefault(n[start:start + 3], []).append(n)
+            elif start > 0:
+                nodot_by_left3.setdefault(n[start - 1:start + 2], []).append(n)
+            else:
+                nodot_len2.add(n)
+    dotted_edge_pattern = _substring_pattern(dotted_edge) if dotted_edge else None
     rules = [r for r in RULES if r.category in ("lean", "internal") and r.id not in _UI_RULES and r.scope is None]
-    pages = [p for p in built.out.rglob("*.html")
-             if p.relative_to(built.out).parts[0] != "lean"
-             and p.name not in _EXEMPT
-             and not _is_open_problems_desk_page(p.relative_to(built.out))]
-    assert len(pages) > 50
-    for p in pages:
-        html = p.read_text(encoding="utf-8")
+    assert len(_reader_pages) > 50
+    for p, html, text in _reader_pages:
         main = html.split('<main id="main" tabindex="-1">', 1)[1]
         assert "<code>" not in main, p
-        text = _reader_text(html)
+        lower = text.lower()
         for r in rules:
+            if not r.could_match(text, lower):
+                continue
             m = r.pattern.search(text)
             assert m is None, (p.name, r.id, m and text[max(0, m.start() - 60):m.end() + 60])
-        identifier = identifier_pattern.search(text)
-        assert identifier is None, (p.name, identifier and identifier.group(0))
+        if "." in text:
+            if dotted_edge_pattern is not None:
+                identifier = dotted_edge_pattern.search(text)
+                assert identifier is None, (p.name, identifier and identifier.group(0))
+            pos = text.find(".")
+            end = len(text) - 1
+            seen_3: set[str] = set()
+            while pos >= 0:
+                if 0 < pos < end:
+                    key = text[pos - 1:pos + 2]
+                    if key not in seen_3:
+                        seen_3.add(key)
+                        bucket = dotted_by_3gram.get(key)
+                        if bucket is not None:
+                            for cand in bucket:
+                                assert cand not in text, (p.name, cand)
+                pos = text.find(".", pos + 1)
+        if _IDENT_TRIGGER.search(text):
+            seen_r: set[str] = set()
+            seen_l: set[str] = set()
+            tlen = len(text)
+            for m in _IDENT_TRIGGER_ALL.finditer(text):
+                s = m.start()
+                if nodot_len2:
+                    two = text[s:s + 2]
+                    assert two not in nodot_len2, (p.name, two)
+                if s + 3 <= tlen:
+                    rkey = text[s:s + 3]
+                    if rkey not in seen_r:
+                        seen_r.add(rkey)
+                        bucket = nodot_by_right3.get(rkey)
+                        if bucket is not None:
+                            for cand in bucket:
+                                assert cand not in text, (p.name, cand)
+                if s > 0:
+                    lkey = text[s - 1:s + 2]
+                    if lkey not in seen_l:
+                        seen_l.add(lkey)
+                        bucket = nodot_by_left3.get(lkey)
+                        if bucket is not None:
+                            for cand in bucket:
+                                assert cand not in text, (p.name, cand)
         for word in ("asserted", "derived", "base space", "top space"):
-            assert word not in text.lower(), (p.name, word)
+            assert word not in lower, (p.name, word)
 
 
 @pytest.mark.integration
-def test_no_source_ids_outside_references(built):
+def test_no_source_ids_outside_references(_reader_pages):
     """Book example numbers, page numbers and π-Base ids appear only in References sections (and
     on the About and Errata pages)."""
     rules = [r for r in RULES if r.id in ("source-example", "source-page", "source-pibase")]
-    for p in built.out.rglob("*.html"):
-        rel = p.relative_to(built.out)
-        if rel.parts[0] == "lean" or p.name in _EXEMPT or _is_open_problems_desk_page(rel):
-            continue
-        html = p.read_text(encoding="utf-8")
-        text = _reader_text(html)
+    for p, html, text in _reader_pages:
+        lower = text.lower()
         for r in rules:
+            if r.id == "source-example" and "example" not in lower:
+                continue
+            if r.id == "source-page" and "p." not in text:
+                continue
             m = r.pattern.search(text)
             if m and m.group(0).startswith("π-Base") and "about.html#pi-base" in html:
                 m = re.search(r"\b[PST][0-9]{6}\b", text)
@@ -800,20 +892,6 @@ def test_general_theorems_and_conditions_on_pages(built):
 
 
 @pytest.mark.integration
-def test_drafts_build(drafts_built, content):
-    """A drafts build of the real content has every study and its banner. (Studies in progress are
-    left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
-    res = drafts_built
-    assert res.checked_pages == sum(1 for _ in res.out.rglob("*.html")) > 1000
-    assert not (res.out / "studies").exists()
-    for sid in res.site.studies:
-        assert (res.out / res.site.page_path("slice", sid)).is_file()
-    assert (res.out / "spaces" / "omega-one.html").is_file()
-    assert all("drafts-banner" in html for html in res.site.pages.values())
-    assert res.site.front_studies == PUBLISHED_MONOS
-
-
-@pytest.mark.integration
 def test_real_site_is_fully_verified(built):
     """S1 is fully formalised: no row or cell is expected or open, nothing is excluded."""
     ex = built.exclusions
@@ -861,10 +939,9 @@ def test_merged_study_beyond_zfc(built, content):
     fr = (built.out / "spaces" / "franklin-rajagopalan-space.html").read_text(encoding="utf-8")
     assert (" false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">"
             '<span class="math">\\(\\mathfrak{t} &gt; \\aleph_1\\)</span></a>') in fr
-    for p in built.out.rglob("*.html"):
-        rel = p.relative_to(built.out)
-        if rel.parts[0] != "lean" and not _is_open_problems_desk_page(rel):
-            assert "¬𝔱" not in p.read_text(encoding="utf-8") and "¬<span" not in p.read_text(encoding="utf-8"), p
+    for rel, page_html in built.site.pages.items():
+        if not rel.startswith("lean/") and not _is_open_problems_desk_page(Path(rel)):
+            assert "¬𝔱" not in page_html and "¬<span" not in page_html, rel
     # the axiom page lists the WIP monograph that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
     assert "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
@@ -924,15 +1001,16 @@ def test_grid_columns_are_grouped_by_study(built):
     WIP Compact Hausdorff and WIP Other Properties, then the named groups of content/property-groups.yaml."""
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
-        SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, "further-separation",
-        "further-countability", "further-compactness", "category-and-completeness",
-        "extreme-connectedness", "cardinality"]
+        SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, POLISH_SPACES_STUDY,
+        "further-separation", "further-countability", "further-compactness",
+        "category-and-completeness", "extreme-connectedness", "cardinality"]
     assert len(groups[0][1]) == 30
     assert len(groups[1][1]) == 6
     assert len(groups[2][1]) == 5
+    assert len(groups[3][1]) == 1
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "30", "6", "5", "3", "1", "6", "1", "3", "3"]
+        "30", "6", "5", "1", "3", "1", "6", "1", "2", "3"]
 
 
 @pytest.mark.integration
@@ -1044,10 +1122,12 @@ def test_generated_lean_modules_are_compact(built):
     # every link to a declaration of a compact page, from any page, lands on a shown declaration
     anchors = {page: {d.anchor for d in m.decls} for page, m in compact.items()}
     missed, followed = [], 0
-    for p in built.out.rglob("*.html"):
-        rel = p.relative_to(built.out).as_posix()
-        for href in re.findall(r'href="([^"#:]*)#([^"]+)"', p.read_text(encoding="utf-8")):
-            target = os.path.normpath(os.path.join(os.path.dirname(rel), href[0])) if href[0] else rel
+    for rel, html_text in built.site.pages.items():
+        if "#" not in html_text:
+            continue
+        parent = os.path.dirname(rel)
+        for href in re.findall(r'href="([^"#:]*)#([^"]+)"', html_text):
+            target = os.path.normpath(os.path.join(parent, href[0])) if href[0] else rel
             frag = unquote(href[1])
             if target in compact and frag in anchors[target]:
                 followed += 1

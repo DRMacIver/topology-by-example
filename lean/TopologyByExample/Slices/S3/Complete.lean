@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # The third study (countability and compactness), unconditionally

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Order.Sublattice
 public import Mathlib.Order.PrimeIdeal
-public import Mathlib.Order.Filter.Ultrafilter.Basic
+import Mathlib.Order.Filter.Ultrafilter.Basic
 
 /-!
 # Zero-sets and maximal zero-set filters

@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.PlankNotNormal
 
 /-!
 # The Tychonoff plank

@@ -14,6 +14,7 @@ public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Operators.Product
 public import Mathlib.Topology.Order.OrderClosed
+import TopologyByExample.Theorems.Separation
 
 /-!
 # Additional transfer theorems for the pathless cone

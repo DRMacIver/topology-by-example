@@ -6,21 +6,21 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Theorems.CompactHausdorffClasses
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
+import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
-public import TopologyByExample.Theorems.OnePointCompactification
-public import TopologyByExample.Theorems.OnePointCompletelyNormal
+import TopologyByExample.Theorems.OnePointCompactification
+import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
-public import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.Separation
 
 /-!
 # Ostaszewski's space and its one-point compactification under diamond

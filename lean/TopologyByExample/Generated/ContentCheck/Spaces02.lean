@@ -24,6 +24,8 @@ public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
@@ -116,6 +118,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -132,6 +139,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -585,6 +593,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty X := by
   exact inferInstance
+-- discrete-naturals: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure ℕ :=
+    TopologyByExample.PolishSpaces.nat_admitsTopologicalGroupStructure
+-- discrete-naturals: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine ℕ :=
+    TopologyByExample.PolishSpaces.nat_embeddableInRealLine
 -- Result discrete-naturals/reciprocal-cauchy-sequence: An incomplete inherited metric on a discrete subspace
 noncomputable example := @TopologyByExample.BookIllustrations.reciprocal_sequence
 assert_standard_axioms TopologyByExample.BookIllustrations.reciprocal_sequence
@@ -676,6 +690,24 @@ example : Cardinal.mk TopologyByExample.DiscreteRationalExtension = Cardinal.con
 -- discrete-rational-extension: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.isCompletelyMetrizableSpace
+-- discrete-rational-extension: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_countableDenseHomogeneous
+-- discrete-rational-extension: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.DiscreteRationalExtension :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_hasIsolatedPoint
+-- discrete-rational-extension: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_homogeneous
+-- discrete-rational-extension: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_locallyCompact
+-- discrete-rational-extension: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_nowhereLocallyCompact
+-- discrete-rational-extension: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.PolishSpaces.discreteRationalExtension_not_rigid
 -- discrete-rational-extension: second-countable = true
 example : SecondCountableTopology TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.secondCountableTopology
@@ -730,12 +762,100 @@ example : CompactSpace TopologyByExample.ExtendedTopologistsSineCurve :=
 -- extended-topologists-sine-curve: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.isCompletelyMetrizableSpace
+-- extended-topologists-sine-curve: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_embeddableInRealLine
+-- extended-topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_hasCountableDispersionSet
+-- extended-topologists-sine-curve: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_homogeneous
 -- extended-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.ExtendedTopologistsSineCurve.not_locallyConnectedSpace
+-- extended-topologists-sine-curve: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.extendedSineCurve_not_rigid
 -- Condition nonempty of extended-topologists-sine-curve
 example : Nonempty TopologyByExample.ExtendedTopologistsSineCurve :=
     inferInstance
+-- fedorchuk-77-sep-zd
+noncomputable example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance
+-- fedorchuk-77-sep-zd: cardinality-at-most-c = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) ≤ Cardinal.continuum :=
+    TopologyByExample.Fedorchuk77SepZd.cardinalityAtMostContinuum required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: compact = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : CompactSpace (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.compactSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: contains-beta-nat = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)) :=
+    TopologyByExample.Fedorchuk77SepZd.not_containsBetaNat required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: countable-tightness = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)) :=
+    TopologyByExample.Fedorchuk77SepZd.not_countablyTightSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: has-nontrivial-convergent-sequence = false
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one)) :=
+    TopologyByExample.Fedorchuk77SepZd.not_hasNontrivialConvergentSequence required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: separable = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.separableSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: t2 = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : T2Space (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.t2Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: weight-at-most-c = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.weightAtMostContinuum required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-77-sep-zd: zero-dimensional = true
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.zeroDimensionalSpace required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- Condition nonempty of fedorchuk-77-sep-zd
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nonempty (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.nonempty required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- Condition nontrivial of fedorchuk-77-sep-zd
+example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nontrivial (TopologyByExample.Fedorchuk77SepZd.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
+    TopologyByExample.Fedorchuk77SepZd.nontrivial required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- fedorchuk-parovicenko-cone
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) := inferInstance
+-- fedorchuk-parovicenko-cone: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.FedorchukParovicenkoCone.not_cardinalityAtMostContinuum
+-- fedorchuk-parovicenko-cone: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.compactSpace
+-- fedorchuk-parovicenko-cone: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoCone.not_completelyNormalSpace
+-- fedorchuk-parovicenko-cone: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.preconnectedSpace
+-- fedorchuk-parovicenko-cone: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoCone.not_containsBetaNat
+-- fedorchuk-parovicenko-cone: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.countablyTightSpace
+-- fedorchuk-parovicenko-cone: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoCone.not_hasNontrivialConvergentSequence
+-- fedorchuk-parovicenko-cone: hereditarily-separable = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukParovicenkoCone.not_hereditarilySeparableSpace
+-- fedorchuk-parovicenko-cone: separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.separableSpace
+-- fedorchuk-parovicenko-cone: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.t2Space
+-- fedorchuk-parovicenko-cone: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.weightAtMostContinuum
+-- Condition nonempty of fedorchuk-parovicenko-cone
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.nonempty
+-- Condition nontrivial of fedorchuk-parovicenko-cone
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukParovicenkoCone.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukParovicenkoCone.nontrivial
 -- finite-discrete
 noncomputable example : TopologicalSpace Bool := inferInstance
 -- member finite-discrete of discrete-spaces: hypothesis finite, nontrivial; witness X := Bool
@@ -761,6 +881,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton X) := by
   exact not_subsingleton X
+-- finite-discrete: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure Bool :=
+    TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+-- finite-discrete: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine Bool :=
+    TopologyByExample.PolishSpaces.bool_embeddableInRealLine
 -- good-dowker-manifold
 noncomputable example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologicalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) := inferInstance
 -- good-dowker-manifold: arc-connected = true
@@ -795,6 +921,18 @@ example : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: compact = false
 example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HalfOpenInterval.not_compactSpace
+-- half-open-interval: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_embeddableInRealLine
+-- half-open-interval: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
+-- half-open-interval: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_not_homogeneous
+-- half-open-interval: linearly-orderable = true
+example : ∃ o : LinearOrder (Set.Ico (0 : ℝ) 1), @OrderTopology (Set.Ico (0 : ℝ) 1) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.halfOpenInterval_linearlyOrderable
 -- half-open-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.locallyArcConnectedSpace_halfOpenInterval

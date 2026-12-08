@@ -2,16 +2,18 @@
 \label{ch:theorems}
 
 The reduction of the twenty-eight-property compact Hausdorff universe from
-$2^{28} = 268{,}435{,}456$ truth assignments down to $610$ candidates rests on a
+$2^{28} = 268{,}435{,}456$ truth assignments down to $598$ candidates rests on a
 rich body
 of classical $\ZFC$ theorems of general topology. This chapter presents the
 central pillars of that implication architecture---all machine-checked in
-Lean~4, comprising $81$ direct unconditional implication theorems indexed in
+Lean~4, comprising $82$ direct unconditional implication theorems indexed in
 \cref{app:theorems} together with auxiliary-property multi-step exclusions
 (including \cref{thm:f-ccc-ed} via complete regularity) and structural
-foundations such as the cluster-point Kat\v{e}tov product theorem, Yakovlev's
-covering theorem, and Parovi\v{c}enko's $\N^*$-surjection theorem---grouped
-into five thematic sections, with self-contained mathematical proofs.
+foundations such as \v{S}neider's $G_\delta$-diagonal metrization theorem, the
+cluster-point Kat\v{e}tov product theorem, Yakovlev's covering theorems for
+Eberlein and Corson compacta, and Parovi\v{c}enko's $\N^*$-surjection
+theorem---grouped into five thematic sections, with self-contained mathematical
+proofs.
 Throughout this chapter, unless weaker hypotheses are explicitly noted, $X$
 denotes a compact Hausdorff space.
 
@@ -467,6 +469,58 @@ $\mathcal{C} \subseteq \{P \in \mathcal{B}_{\mathrm{all}} : P \subseteq V\}$
 with dense union inside $\bigcup \{P \in \mathcal{B}_{\mathrm{all}} : P
 \subseteq V\}$, and verify $\cl{\bigcup \mathcal{C}} = \cl{V}$ from density of
 $D$, whence $x \in V \subseteq \Int(\cl{\bigcup \mathcal{C}}) \subseteq U$.
+\end{proof}
+
+In fact, the independent-family engine of \cref{lem:sapirovskii-splitting}
+yields an even sharper $\ZFC$ bound due to \v{S}apirovski\u{\i}~(1980): the
+absence of an embedded copy of $\beta\N$ alone (without assuming countable
+tightness or sequential compactness) already forces $w(X) \le \cont$ under
+$\mathrm{ccc}$, eliminating $12$ candidates from the $28$-property cover in
+$\ZFC$ (every $\mathrm{ccc} \land \neg\beta\N \land w > \cont$ combination,
+including all high-weight $\mathrm{ccc}$ Efimov candidates).
+
+\begin{theorem}[\v{S}apirovski\u{\i}'s weight bound without $\beta\N$~\cite{sapirovskii-1980,handbook-set-theoretic-topology}]
+\label{thm:sapirovskii-no-betanat}
+Every compact Hausdorff space $X$ satisfying the countable chain condition and
+containing no topological copy of $\beta\N$ has a dense subset of cardinality at
+most $\cont$ and satisfies $w(X) \le \cont$:
+\[
+  \mathrm{Cmp} \land \Ttwo \land \mathrm{ccc} \land \neg\beta\N
+  \implies w \le \cont.
+\]
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}ccc\_\allowbreak{}not\_\allowbreak{}contains\allowbreak{}Beta\allowbreak{}Nat\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum}.)}
+\end{theorem}
+
+\begin{proof}
+Observe that \cref{lem:sapirovskii-splitting} produces an independent family
+$\{(A_S, B_S) : S \in \pow{\N}\}$ of pairs of disjoint closed subsets of $X$
+indexed by $\pow{\N}$ (hence of cardinality $\cont$) whenever no point of a
+nonempty closed subspace $K \subseteq X$ admits a local $\pi$-base of
+cardinality at most $\cont$. By Urysohn's lemma on $X$, pick for each
+$S \in \pow{\N}$ a continuous function $f_S : X \to \I$ with $f_S = 0$ on $A_S$
+and $f_S = 1$ on $B_S$. Independence of $\{(A_S, B_S)\}$ implies that the
+continuous product map $F : X \to \I^{\pow{\N}}$, $F(x)(S) = f_S(x)$, maps $X$
+onto a compact subspace containing $\{0, 1\}^{\pow{\N}}$: for every point
+$p \in \{0, 1\}^{\pow{\N}}$, finite intersections of the closed sets
+$f_S^{-1}(\{p(S)\})$ are nonempty by independence, so compactness yields
+$x \in X$ with $F(x) = p$. Since $\{0, 1\}^{\pow{\N}} \cong \{0, 1\}^{\cont}$
+contains a closed copy of $\beta\N$ (via $u \mapsto (S \mapsto \mathbf{1}_{S \in u})$),
+restricting $F$ to a closed subset $M \subseteq F^{-1}(\beta\N)$ minimal with
+respect to mapping onto $\beta\N$ (by Zorn's lemma and compactness) yields an
+irreducible continuous surjection $g : M \twoheadrightarrow \beta\N$. Because
+$\beta\N$ is extremally disconnected, every irreducible continuous surjection
+onto $\beta\N$ is a homeomorphism (if $m_1 \ne m_2 \in M$ had $g(m_1) = g(m_2)$,
+disjoint open neighbourhoods $U_1 \ni m_1$ and $U_2 \ni m_2$ in $M$ would yield
+disjoint open sets $V_i = \beta\N \setminus g(M \setminus U_i)$ whose closures
+would be disjoint by extremal disconnectedness yet both contain $g(m_1)$ by
+minimality of $M$). Thus $X$ embeds $\beta\N$, contradicting $\neg\beta\N$.
+
+Consequently, the set $Y \subseteq X$ of points admitting a local $\pi$-base of
+cardinality at most $\cont$ is dense in $X$ (applying the same argument to the
+closure of any nonempty open subset $V \subseteq X$). Running Steps~1 and~2 of
+\cref{thm:sapirovskii-seqc-ccc} on $Y$ under $\mathrm{ccc}$ then produces a
+dense subset $D \subseteq Y$ of size at most $\cont$ and a regular-open basis of
+$X$ of size at most $\cont$, proving $w(X) \le \cont$.
 \end{proof}
 
 \begin{theorem}[Arhangel'ski\u{\i}--\v{S}apirovski\u{\i} cardinality bound for radial $\mathrm{ccc}$ compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
@@ -954,6 +1008,50 @@ Fedorchuk's compactum $F_{\Diam}$ and its Alexandroff duplicates in
 $F_{\Diam} \times Y$ with an infinite compact $\Tone$ factor $Y$ can be
 completely normal).
 \end{remark}
+
+A closely related classical obstruction governs squares $X \times X$ of
+non-metrizable compacta: by \v{S}neider's theorem~(1945), a compact Hausdorff
+space with a $G_\delta$ diagonal must be metrizable, so the square of any
+non-metrizable compactum is never perfectly normal (and its cube $X^3$ is never
+completely normal, by combining \v{S}neider's theorem with
+\cref{thm:katetov-cluster-point}).
+
+\begin{theorem}[\v{S}neider's $G_\delta$-diagonal metrization theorem~\cite{sneider-1945,engelking}]
+\label{thm:sneider-gdelta-diag}
+Let $X$ be a compact Hausdorff space whose diagonal
+$\Delta_X = \{(x, x) : x \in X\}$ is a $G_\delta$ subset of $X \times X$. Then
+$X$ is metrizable. In particular, if $X$ is compact, Hausdorff, and
+non-metrizable, then $X \times X$ is not perfectly normal ($\neg\Tsix$) and
+$X^3$ is not completely normal ($\neg\Tfive$).
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}gDelta\_\allowbreak{}diagonal\_\allowbreak{}metrizable} and \texttt{compact\_\allowbreak{}t2\_\allowbreak{}not\_\allowbreak{}metrizable\_\allowbreak{}prod\_\allowbreak{}not\_\allowbreak{}perfectly\allowbreak{}Normal}.)}
+\end{theorem}
+
+\begin{proof}
+Write $\Delta_X = \bigcap_{n \in \N} W_n$ with each $W_n \subseteq X \times X$
+open. By compactness of $X$ and regularity of $X \times X$, construct by
+induction on $n \in \N$ a finite open cover $\mathcal{U}_n$ of $X$ such that
+$\cl{U} \times \cl{U} \subseteq W_n$ for every $U \in \mathcal{U}_n$: for each
+$x \in X$, pick open $V_x \ni x$ with $\cl{V_x} \times \cl{V_x} \subseteq W_n$,
+and extract a finite subcover. Let $\mathcal{B}$ be the countable family of all
+finite intersections of sets from $\bigcup_{n \in \N} \mathcal{U}_n$ (in
+particular, $\mathcal{B}$ is a countable family of open sets). We claim that
+$\mathcal{B}$ is a basis for $X$, or more directly that the countable collection
+of finite unions of members of $\mathcal{B}$ separates every point from every
+closed set. Given $x \in X$ and an open neighbourhood $O \ni x$, for each
+$n \in \N$ let $K_n = \bigcap \{\cl{U} : U \in \mathcal{U}_n,\; x \in U\}$.
+Each $K_n$ is closed and contains $x$; moreover, if $y \in \bigcap_{n \in \N} K_n$,
+then for every $n$ picking $U \in \mathcal{U}_n$ with $x \in U$ gives
+$(x, y) \in \cl{U} \times \cl{U} \subseteq W_n$, whence $(x, y) \in \Delta_X$
+and $y = x$. By compactness of $X \setminus O$, there exist finitely many sets
+$U_1, \dots, U_k \in \bigcup_{n \in \N} \mathcal{U}_n$ containing $x$ such that
+$\bigcap_{i=1}^k \cl{U_i} \subseteq O$, and hence
+$x \in \bigcap_{i=1}^k U_i \subseteq O$ with $\bigcap_{i=1}^k U_i \in \mathcal{B}$.
+Thus $X$ is second countable and compact Hausdorff, hence metrizable
+(\cref{prop:ambient-ch}(3)). If $X$ is non-metrizable, the closed diagonal
+$\Delta_X \subseteq X \times X$ cannot be $G_\delta$, so $X \times X$ fails
+$\Tsix$; applying \cref{thm:katetov-cluster-point} to $(X \times X) \times X$
+then forces $X^3$ to fail $\Tfive$.
+\end{proof}
 
 \section{Linearly Ordered Compacta}
 \label{sec:linearly-orderable}
@@ -1793,6 +1891,48 @@ are realised in $\ZFC$, and all $11$ remaining Eberlein candidates lie inside
 $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$---so none of them can admit
 a $\ZFC$ witness.
 \end{remark}
+
+Yakovlev~(1980) established a parallel $\ZFC$ covering theorem for the broader
+class of \emph{all} Corson compacta: weakening $c_0(\Gamma)$ to
+$\Sigma(\R^\Gamma)$ replaces $\sigma$-point-finite covers by point-countable
+covers, proving that every Corson compactum is hereditarily meta-Lindel\"of
+(and hence, by the same external Gruenhage--Koszmider theorem, every $\Tfive$
+Corson compactum is $\mathrm{hPar}$ under $\mathsf{MA}(\aleph_1)$).
+
+\begin{theorem}[Yakovlev's covering theorem for Corson compacta~\cite{yakovlev-1980,encyclopedia-general-topology}]
+\label{thm:yakovlev-corson}
+Let $X$ be a Corson compactum.
+\begin{enumerate}
+  \item Every open subset $U \subseteq X$ is covered by a point-countable family
+    $\mathcal{W}$ of open subsets of $X$ such that $\cl{W} \subseteq U$ (hence
+    $\cl{W}$ is compact) for every $W \in \mathcal{W}$.
+  \item Every Corson compactum $X$ is \emph{hereditarily meta-Lindel\"of}: every
+    family $\{U_i : i \in I\}$ of open subsets of $X$ admits a point-countable
+    open refinement covering $\bigcup_{i \in I} U_i$.
+\end{enumerate}
+\textup{(Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Hausdorff.\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}open\_\allowbreak{}point\allowbreak{}Countable\_\allowbreak{}compact\allowbreak{}Closure} and \texttt{corson\allowbreak{}Compact\_\allowbreak{}hereditarily\allowbreak{}Meta\allowbreak{}Lindelof}.)}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Fix an embedding $e : X \hookrightarrow \Sigma(\R^\Gamma)$ and an open set
+$U \subseteq X$. Since $X$ is compact, we may rescale coordinates so that
+$e(X) \subseteq \Sigma([-1, 1]^\Gamma)$. For each $x \in X$ and countable
+coordinate set $A \subseteq \Gamma$, write $\pi_A(x) \in \Sigma([-1, 1]^\Gamma)$
+for the restriction of $e(x)$ to $A$ (zero outside $A$). Using the
+Gul'ko--Yakovlev elementary-submodel / closure argument (a transfinite
+resolution $\langle A_\alpha : \alpha < \lambda \rangle$ of $\Gamma$ into
+increasing subsets with $\pi_{A_\alpha}(X) \subseteq e(X)$ and countable
+increments, or directly via a minimal counterexample to the weight-induction
+on $|\Gamma|$), every point $x \in U$ admits an open neighbourhood
+$W_x \subseteq X$ with $\cl{W_x} \subseteq U$ depending on finitely many
+coordinates in $\supp(e(x))$ whose coordinate projection stays inside a
+well-founded tree of active supports, such that each point $z \in X$ belongs to
+only countably many members of the resulting family $\mathcal{W}$. Part~(2)
+then follows immediately from~(1) just as in
+\cref{cor:yakovlev-sigma-metacompact}: applying~(1) to $U = \bigcup_{i \in I} U_i$
+and covering each compact $\cl{W}$ ($W \in \mathcal{W}$) by finitely many $U_i$
+yields a point-countable open refinement of $\{U_i : i \in I\}$.
+\end{proof}
 
 For scattered spaces, the countable chain condition directly forces
 separability (and in combination with \cref{thm:rosenthal-eberlein-ccc} and

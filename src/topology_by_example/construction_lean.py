@@ -6,6 +6,7 @@ proofs must subsequently compile, including their standard-axiom checks.
 """
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import replace
 import hashlib
 import re
@@ -48,8 +49,14 @@ _INTRO = re.compile(r"intro (h\d+(?: h\d+)*)")
 _RULE_EXACT = re.compile(r"exact \((«[^»]+»(?: \([a-zA-Z]\w* := \w+\))*) : (.+)\)")
 _TACTIC_HAVE = re.compile(r"have (h\d+) : (.+) := by")
 _HAVE = re.compile(r"have (h\d+) : (.+?) := (.+)")
+_THEOREM_FACT = re.compile(r"theorem (fact\d+)")
+_H_TOKEN = re.compile(r"(?<![\w.])(h\d+)(?![\w.'])")
+_PROP_LOGIC_HEAD = re.compile(r"(.* := propLogic\d+ )")
 # A premise of a schema application: a name, or a shared fact applied to its axiom context.
 _PREMISE = r"(?:[\w.]+|\(fact\d+(?: branchAxiom\d+)+\))"
+_PREMISE_TAIL = re.compile(rf"(?: {_PREMISE})*")
+_UNBOUND_ALIAS = re.compile(r":= (?:[XYZW]|[ac]\d+)\)")
+_FREE_VAR = re.compile(r"\b[XYZW]\b")
 # The tactic block `ConditionalProof.axiom` emits for a propositional step between axioms.
 _TAUTO = ["  classical", "  tauto"]
 
@@ -109,9 +116,9 @@ def _rule_term(block):
     proof, conclusion = m[1], m[2]
     for name, value in [*((v, f"({t})") for v, t in aliases.items()), *conditions.items()]:
         proof = proof.replace(f"({name} := {name})", f"({name} := {value})")
-    if re.search(r":= (?:[XYZW]|[ac]\d+)\)", proof) or re.search(r"\b[XYZW]\b", conclusion):
+    if _UNBOUND_ALIAS.search(proof) or _FREE_VAR.search(conclusion):
         return None
-    term = f"({proof} : {conclusion})"
+    term = proof
     if binders:
         names = [h if f"({h} := {h})" in proof else "_" for h in binders]
         term = f"fun {' '.join(names)} ↦ {term}"
@@ -130,10 +137,16 @@ def term_mode_declaration(declaration, binders=''):
     types. A propositional step between axioms keeps its `tauto` block.
     """
     head, sep, body = declaration.partition(" := by\n")
-    m = re.fullmatch(r"theorem (fact\d+)" + re.escape(binders) + r" : (.+)", head)
+    m = _THEOREM_FACT.match(head)
     if not sep or m is None:
         return declaration
-    target = m[2]
+    rest_head = head[m.end():]
+    expected_prefix = binders + " : "
+    if not rest_head.startswith(expected_prefix):
+        return declaration
+    target = rest_head[len(expected_prefix):]
+    if not target or "\n" in target:
+        return declaration
     statements = []
     for line in body.split("\n"):
         if line.startswith("  ") and not line.startswith("   "):
@@ -163,22 +176,79 @@ def term_mode_declaration(declaration, binders=''):
         else:
             return declaration
     # A rule term used once, by the next step's single-line schema application, is inlined there.
+    step_counts = [Counter(tok for line in ls for tok in _H_TOKEN.findall(line)) for _, ls, _ in steps]
     out = []
     for i, (name, lines, term) in enumerate(steps):
-        later = [line for _, ls, _ in steps[i + 1:] for line in ls]
-        uses = sum(len(re.findall(rf"(?<![\w.]){name}(?![\w.'])", line)) for line in later)
-        nxt = steps[i + 1][1] if i + 1 < len(steps) else []
-        m = re.fullmatch(rf"(.* := propLogic\d+ )(.*?) ?(?<![\w.]){name}((?: {_PREMISE})*)", nxt[0]) \
-            if term is not None and uses == 1 and len(nxt) == 1 else None
-        if m:
-            props = _groups(m[2])
-            if props is None:
-                return declaration
-            # Without binders the ascribed rule fixes the schema's propositions by unification.
-            if not term.startswith("fun "):
-                props = ["_"] * len(props)
-            steps[i + 1] = (steps[i + 1][0], [m[1] + " ".join([*props, f"({term})"]) + m[3]], None)
-            continue
+        if term is not None and i + 1 < len(steps) and len(steps[i + 1][1]) == 1:
+            uses = sum(c.get(name, 0) for c in step_counts[i + 1:])
+            if uses == 1:
+                nxt_line = steps[i + 1][1][0]
+                head_m = _PROP_LOGIC_HEAD.match(nxt_line)
+                if head_m is not None:
+                    matched_tok = None
+                    for tok in _H_TOKEN.finditer(nxt_line, head_m.end()):
+                        if tok.group(1) == name:
+                            matched_tok = tok
+                            break
+                    if matched_tok is not None:
+                        after = nxt_line[matched_tok.end():]
+                        before = nxt_line[head_m.end():matched_tok.start()]
+                        if before.endswith(" "):
+                            before = before[:-1]
+                        # Support both `propLogic (P1).. rule prem..` and `propLogic (P1).. prem.. rule`.
+                        if after == "":
+                            # Rule is last: split `before` into explicit `(P1)..` groups + trailing premises.
+                            # Scan balanced parenthesised groups from the start; premises may also be
+                            # parenthesised `(factN branchAxiom1)`, so split off matching `_PREMISE` tail.
+                            props_part = before
+                            prems_part = ""
+                            # Find the longest prefix of `before` made of `(P)` groups whose remainder
+                            # is a space-separated sequence of `_PREMISE` tokens.
+                            idx_end = 0
+                            depth = 0
+                            group_ends = []
+                            for pos, ch in enumerate(before):
+                                if ch == "(":
+                                    depth += 1
+                                elif ch == ")":
+                                    depth -= 1
+                                    if depth == 0:
+                                        group_ends.append(pos + 1)
+                            # Try shortest premise tail that matches `_PREMISE_TAIL` and leaves valid `_groups`.
+                            # Actually we want the split where premises are the trailing `_PREMISE` tokens
+                            # (note: `factN` is bare identifier, `(factN branchAxiom1)` has `fact\d+ ` inside).
+                            best_split = None
+                            for g_end in reversed(group_ends):
+                                rem = before[g_end:]
+                                if _PREMISE_TAIL.fullmatch(rem) is not None:
+                                    # Check if the group ending at g_end itself is a premise `(factN branchAxiom...)`
+                                    cand_props = _groups(before[:g_end])
+                                    if cand_props is not None:
+                                        if cand_props and re.fullmatch(r"\(fact\d+(?: branchAxiom\d+)+\)", cand_props[-1]):
+                                            continue
+                                        best_split = (cand_props, rem)
+                                        break
+                            if best_split is None:
+                                return declaration
+                            props, prem_tail = best_split
+                            # Premises precede the rule, so Lean solves every proposition metavariable
+                            # from concrete premises and the target before elaborating `(fun ... ↦ rule)`.
+                            props = ["_"] * len(props)
+                            new_line = head_m[1] + " ".join(props) + prem_tail + f" ({term})"
+                            steps[i + 1] = (steps[i + 1][0], [new_line], None)
+                            step_counts[i + 1] = Counter(_H_TOKEN.findall(new_line))
+                            continue
+                        if _PREMISE_TAIL.fullmatch(after) is not None:
+                            props = _groups(before)
+                            if props is None:
+                                return declaration
+                            # Without binders the ascribed rule fixes the schema's propositions by unification.
+                            if not term.startswith("fun "):
+                                props = ["_"] * len(props)
+                            new_line = head_m[1] + " ".join([*props, f"({term})"]) + after
+                            steps[i + 1] = (steps[i + 1][0], [new_line], None)
+                            step_counts[i + 1] = Counter(_H_TOKEN.findall(new_line))
+                            continue
         out.append((name, lines))
     # `have h : target := v` followed by `h` is `v`.
     if len(out) >= 2 and out[-1][1] == [out[-2][0]]:
@@ -187,8 +257,9 @@ def term_mode_declaration(declaration, binders=''):
             out[-2:] = [(None, [m[3], *out[-2][1][1:]])]
     # A condition whose rebinding was dropped is used only as a local instance.
     text = "\n".join(line for _, lines in out for line in lines)
+    text_counts = Counter(_H_TOKEN.findall(text))
     for i, (name, lines) in enumerate(out):
-        if name and len(re.findall(rf"(?<![\w.]){name}(?![\w.'])", text)) == 1:
+        if name and text_counts.get(name, 0) == 1:
             out[i] = (name, [lines[0].replace(f"have {name} :", f"have _{name} :", 1), *lines[1:]])
     return f"{head} :=\n" + "\n".join("  " + line for _, lines in out for line in lines)
 
@@ -331,7 +402,8 @@ def _required_context(content, sids, assumptions, *, name_prefix=''):
         if sid in visited:
             return
         visited.add(sid)
-        space = content.spaces[sid]
+        space = replace(content.spaces[sid])
+        content.spaces[sid] = space
         if space.lean is not None:
             space.lean = {**space.lean, 'type': substitute(space.lean['type'])}
         space.witness = {k: substitute(v) for k, v in space.witness.items()}

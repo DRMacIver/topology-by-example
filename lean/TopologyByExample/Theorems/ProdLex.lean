@@ -5,11 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Basic.Countable.Defs
+import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.CompleteLattice.Basic
-public import Mathlib.Order.Heyting.Basic
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.OrderTopology
+import Mathlib.Order.CompleteLattice.Basic
+import Mathlib.Order.Heyting.Basic
+public import Mathlib.Topology.Defs.Basic
+public import Mathlib.Topology.Order.Basic
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.OrderTopology
 
 /-!
 # Lexicographic products of linear orders

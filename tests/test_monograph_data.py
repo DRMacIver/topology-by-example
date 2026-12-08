@@ -173,8 +173,9 @@ def test_check_monograph_versions(tmp_path):
     git("commit", "-m", "base")
     base = git("rev-parse", "HEAD")
 
-    # 1. Unchanged monograph passes; touching monographs/build.py alone also passes.
+    # 1. Unchanged monograph passes; touching monographs/build.py or generate.py alone also passes.
     (tmp_path / "monographs" / "build.py").write_text("# helper updated\n")
+    (vol1 / "generate.py").write_text("# generator speed refactor\n")
     git("add", ".")
     git("commit", "-m", "tool only")
     assert build_mod.check_monograph_versions(base, root=tmp_path) == []

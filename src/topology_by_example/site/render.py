@@ -100,9 +100,14 @@ def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
     return "".join(out), spans
 
 
+_VALID_TEX: set[str] = set()
+
+
 def lint_tex(latex: str, where: str) -> None:
     """Fail on obviously broken TeX: unbalanced braces or environments, or anything
     ``latex2mathml`` cannot parse."""
+    if latex in _VALID_TEX:
+        return
     depth = 0
     i = 0
     while i < len(latex):
@@ -129,6 +134,7 @@ def lint_tex(latex: str, where: str) -> None:
         raise SiteError(f"{where}: cannot parse math {latex!r}: {exc}") from None
     if "<merror" in ml:
         raise SiteError(f"{where}: math {latex!r} does not parse")
+    _VALID_TEX.add(latex)
 
 
 def math_html(latex: str, display: bool, where: str) -> str:
@@ -281,12 +287,22 @@ class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
 
 
 class _Ext(markdown.Extension):
-    def __init__(self, resolve, shift):
+    def __init__(self, proc: _LinkAndHeading):
         super().__init__()
-        self.resolve, self.shift = resolve, shift
+        self.proc = proc
 
     def extendMarkdown(self, md):  # noqa: N802 (Markdown's API)
-        md.treeprocessors.register(_LinkAndHeading(md, self.resolve, self.shift), "tbx-links", 1)
+        self.proc.md = md
+        md.treeprocessors.register(self.proc, "tbx-links", 1)
+
+
+_FENCED_CODE_RE = re.compile(r"(?m)^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?\n[ \t]*\1[ \t]*$", re.S)
+_INDENTED_CODE_RE = re.compile(r"(?m)^(?: {4}|\t)")
+_INLINE_CODE_RE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1", re.S)
+_INLINE_LINK_RE = re.compile(
+    r"!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(\s*(?:<([^>\n]+)>|([^)\s]+))(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)"
+)
+_URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 
 class Renderer:
@@ -303,6 +319,10 @@ class Renderer:
         self.repo_root = repo_root.resolve()
         self.content_url = content_url
         self.source_url = source_url
+        self._link_proc = _LinkAndHeading(None, lambda h: h, 0)
+        self._md_body = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", _Ext(self._link_proc)])
+        self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
+        self._md_inline = markdown.Markdown()
 
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
         base = source_file.resolve().parent
@@ -341,22 +361,43 @@ class Renderer:
         """Render a Markdown body from ``source_file`` for a page at depth ``root`` ("" or "../")."""
         where = str(source_file)
         stripped, spans = extract_math(text, where)
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists",
-                                           _Ext(self._resolver(source_file, root, where), shift)])
-        html = md.convert(stripped)
+        self._link_proc.resolve = self._resolver(source_file, root, where)
+        self._link_proc.shift = shift
+        self._md_body.reset()
+        html = self._md_body.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
     def content_links(self, text: str, source_file: Path) -> list[str]:
         """The content files a Markdown body links to, as paths relative to the content root, in
         order and without repetition: the links :meth:`body` resolves through ``content_url``
         (the same parse, so links in code or mathematics are not counted)."""
+        if "](" not in text and "]:" not in text:
+            return []
         where = str(source_file)
         base = source_file.resolve().parent
         stripped, _ = extract_math(text, where)
-        out: list[str] = []
+        # Fast path when no reference links, backslash-escaped brackets, or indented code blocks
+        # are present; matches Python-Markdown's link extraction identically without running the
+        # full block/inline HTML pipeline.
+        if "]:" not in stripped and "\\[" not in stripped and "\\]" not in stripped and not _INDENTED_CODE_RE.search(stripped):
+            cleaned = _FENCED_CODE_RE.sub("", stripped)
+            cleaned = _INLINE_CODE_RE.sub("", cleaned)
+            out: list[str] = []
+            for m in _INLINE_LINK_RE.finditer(cleaned):
+                href = m.group(1) or m.group(2)
+                if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
+                    target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
+                    try:
+                        rel = target.relative_to(self.content_root).as_posix()
+                    except ValueError:
+                        rel = None
+                    if rel is not None and rel not in out:
+                        out.append(rel)
+            return out
+        out = []
 
         def collect(href: str) -> str:
-            if not (re.match(r"^[a-z][a-z0-9+.-]*:", href) or href.startswith(("//", "#"))):
+            if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
                 target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
                 try:
                     rel = target.relative_to(self.content_root).as_posix()
@@ -366,14 +407,18 @@ class Renderer:
                     out.append(rel)
             return href
 
-        markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", _Ext(collect, 0)]).convert(stripped)
+        self._link_proc.resolve = collect
+        self._link_proc.shift = 0
+        self._md_body.reset()
+        self._md_body.convert(stripped)
         return out
 
     def markdown(self, text: str, where: str) -> Markup:
         """Render Markdown that is not a content body (a Lean docstring): mathematics typeset,
         links left as written."""
         stripped, spans = extract_math(text, where)
-        html = markdown.markdown(stripped, extensions=["tables", "fenced_code", "sane_lists"])
+        self._md_plain.reset()
+        html = self._md_plain.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
     def inline(self, text: str, where: str) -> Markup:
@@ -385,7 +430,8 @@ class Renderer:
         if hit is not None:
             return hit
         stripped, spans = extract_math(text, where)
-        html = markdown.markdown(stripped)
+        self._md_inline.reset()
+        html = self._md_inline.convert(stripped)
         html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
         out = cache[text] = Markup(restore_math(html, spans, where))
         return out

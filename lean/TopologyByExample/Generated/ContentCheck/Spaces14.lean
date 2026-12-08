@@ -127,6 +127,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -383,12 +388,21 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- complete-metric-biconnected-space: completely-metrizable = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
     TopologyByExample.CompleteMetricBiconnected.isCompletelyMetrizableSpace required_pos_ch
+-- complete-metric-biconnected-space: embeddable-in-real-line = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.EmbeddableInRealLine (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
+    TopologyByExample.PolishSpaces.completeMetricBiconnected_not_embeddableInRealLine required_pos_ch
 -- complete-metric-biconnected-space: has-countable-dispersion-set = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
     TopologyByExample.Conj5Complete.hasCountableDispersionSet required_pos_ch
 -- complete-metric-biconnected-space: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
     TopologyByExample.CompleteMetricBiconnected.not_hasDispersionPoint required_pos_ch
+-- complete-metric-biconnected-space: nowhere-locally-compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
+    TopologyByExample.PolishSpaces.completeMetricBiconnected_nowhereLocallyCompact required_pos_ch
+-- complete-metric-biconnected-space: rigid = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.RigidSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
+    TopologyByExample.PolishSpaces.completeMetricBiconnected_not_rigid required_pos_ch
 -- complete-metric-biconnected-space: separable = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
     TopologyByExample.CompleteMetricBiconnected.not_separableSpace required_pos_ch
@@ -493,6 +507,9 @@ example : Nontrivial TopologyByExample.ScatteredDoubleSolomon.Space :=
     inferInstance
 -- dyadic-solenoid
 noncomputable example : TopologicalSpace TopologyByExample.DyadicSolenoid.Space := inferInstance
+-- dyadic-solenoid: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.DyadicSolenoid.Space :=
+    TopologyByExample.PolishSpaces.dyadicSolenoid_admitsTopologicalGroupStructure
 -- dyadic-solenoid: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DyadicSolenoid.Space) :=
     TopologyByExample.DyadicSolenoid.not_biconnected
@@ -502,6 +519,12 @@ example : CompactSpace TopologyByExample.DyadicSolenoid.Space :=
 -- dyadic-solenoid: connected = true
 example : PreconnectedSpace TopologyByExample.DyadicSolenoid.Space :=
     inferInstance
+-- dyadic-solenoid: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DyadicSolenoid.Space) :=
+    TopologyByExample.PolishSpaces.dyadicSolenoid_not_embeddableInRealLine
+-- dyadic-solenoid: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.DyadicSolenoid.Space) :=
+    TopologyByExample.PolishSpaces.dyadicSolenoid_not_hasCountableDispersionSet
 -- dyadic-solenoid: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.DyadicSolenoid.Space) :=
     TopologyByExample.DyadicSolenoid.not_locallyConnectedSpace
@@ -877,12 +900,30 @@ noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferIns
 -- metric-fan: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.MetricFan :=
     TopologyByExample.MetricFan.instAlmostDiscreteSpace
+-- metric-fan: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.MetricFan) :=
+    TopologyByExample.PolishSpaces.metricFan_not_countableDenseHomogeneous
 -- metric-fan: countable = true
 example : Countable TopologyByExample.MetricFan :=
     inferInstance
+-- metric-fan: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.MetricFan :=
+    TopologyByExample.PolishSpaces.metricFan_hasIsolatedPoint
+-- metric-fan: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.MetricFan) :=
+    TopologyByExample.PolishSpaces.metricFan_not_homogeneous
+-- metric-fan: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.MetricFan) :=
+    TopologyByExample.PolishSpaces.metricFan_not_locallyCompact
 -- metric-fan: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.MetricFan :=
     inferInstance
+-- metric-fan: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.MetricFan) :=
+    TopologyByExample.PolishSpaces.metricFan_not_nowhereLocallyCompact
+-- metric-fan: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.MetricFan) :=
+    TopologyByExample.PolishSpaces.metricFan_not_rigid
 -- metric-fan: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MetricFan) :=
     TopologyByExample.MetricFan.not_weaklyLocallyCompactSpace
@@ -1148,6 +1189,9 @@ example : Nontrivial TopologyByExample.Tangora :=
     inferInstance
 -- two-closed-intervals
 noncomputable example : TopologicalSpace (unitInterval ⊕ unitInterval) := inferInstance
+-- two-closed-intervals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (unitInterval ⊕ unitInterval)) :=
+    TopologyByExample.PolishSpaces.twoClosedIntervals_not_cdh
 -- Result two-closed-intervals/closure-interior: The corresponding closure–complement subset is a finite interval sum
 noncomputable example := @TopologyByExample.FiniteRealIntervalSums.closureInteriorHomeomorph
 assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.closureInteriorHomeomorph

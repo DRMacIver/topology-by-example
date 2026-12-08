@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Algebra.Order.Archimedean
 public import Mathlib.Topology.Connected.LocallyPathConnected

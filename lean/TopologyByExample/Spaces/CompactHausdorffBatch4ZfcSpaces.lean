@@ -5,33 +5,35 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.MeasureTheory.Measure.Regular
-public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
-public import Mathlib.Topology.Compactification.StoneCech
+import Mathlib.MeasureTheory.Measure.Regular
+import Mathlib.Order.ConditionallyCompleteLattice.WithTop
+import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.MetricSpace.CantorScheme
-public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.WithTop
-public import TopologyByExample.Spaces.CantorSet
+import Mathlib.Topology.InductiveDimension.Functions
+import Mathlib.Topology.MetricSpace.CantorScheme
+import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Order.WithTop
+import Mathlib.Topology.Separation.Regular
+import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.LexicographicSquare
+import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
+import TopologyByExample.Theorems.CompactHausdorffClasses
+import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
+import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
+import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.OnePointWithTop
+import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.ProdLex
 
 /-!

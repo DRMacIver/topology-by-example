@@ -139,7 +139,10 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     data = canonical_certificate(content, properties, ambient=ambient)
     nonempty_rows = sum(1 for row in inventory["rows"] if row.get("verified_witnesses"))
     sharded = nonempty_rows >= WITNESS_SHARD_THRESHOLD
-    candidate_parts = render_complete_parts(content, data, topology=True, minimal_imports=sharded)
+    candidate_parts = render_complete_parts(
+        content, data, topology=True, minimal_imports=sharded,
+        module_visibility=sharded, expose_interface=True,
+    )
     # The witness renderer adds recipe nodes only after canonical theory extraction.
     if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
@@ -181,8 +184,11 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         body = section.body
         for old, new in names.items():
             body = re.sub(r"\b" + old + r"\b", new, body)
-        body = re.sub(r"^(\s*)namespace ", r"\1@[expose] public section\n\1namespace ", body, count=1, flags=re.M)
-        imports = tuple(ImportSpec("public " + imp.kind, module_prefix + "." + imp.module
+        section_header = "public section" if filename == "CandidateCoverage.lean" else "@[expose] public section"
+        body = re.sub(r"^(\s*)namespace ", rf"\1{section_header}\n\1namespace ", body, count=1, flags=re.M)
+        explicit_visibility = any(imp.kind.startswith("public ") for imp in section.imports)
+        imports = tuple(ImportSpec(imp.kind if explicit_visibility else "public " + imp.kind,
+                                   module_prefix + "." + imp.module
                                    if imp.module in local_stems else imp.module)
                         for imp in section.imports)
         relocated = SourceParts(section.preamble + "module\n", imports, body)
@@ -195,6 +201,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.Sparse"]
         elif filename == "WitnessCore.lean":
             req = ["TopologyByExample.Prelude"]
+        elif filename.startswith("WitnessShared"):
+            req = ["TopologyByExample.Prelude", module_prefix + ".WitnessCore"]
         elif filename.startswith("WitnessShard"):
             req = ["TopologyByExample.Prelude", module_prefix + ".WitnessCore"]
         elif filename == "AllWitnessRows.lean":
@@ -250,7 +258,11 @@ def write_bundle(sources, manifest, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     for name, source in sources.items():
         (output_dir / name).write_bytes(source.encode("utf-8"))
-    for stale in list(output_dir.glob("WitnessShard*.lean")) + [output_dir / "WitnessCore.lean"]:
+    for stale in (
+        list(output_dir.glob("WitnessShared*.lean"))
+        + list(output_dir.glob("WitnessShard*.lean"))
+        + [output_dir / "WitnessCore.lean"]
+    ):
         if stale.is_file() and stale.name not in sources:
             stale.unlink()
     (output_dir / "manifest.json").write_bytes(
@@ -552,7 +564,9 @@ def verify_bundle(sources, manifest, output_dir, *, interface_source, lean_dir=L
                 shards = [n for n in names if n.startswith("WitnessShard")]
                 if shards:
                     pre = [n for n in names if n in ("CandidateCoverage.lean", "WitnessCore.lean")]
-                    for stage in (pre, shards, ["AllWitnessRows.lean"], ["StudyClassification.lean"]):
+                    shared = [n for n in names if n.startswith("WitnessShared")]
+                    stages = [pre, *([shared] if shared else []), shards, ["AllWitnessRows.lean"], ["StudyClassification.lean"]]
+                    for stage in stages:
                         if len(stage) > 1:
                             with ThreadPoolExecutor(max_workers=min(len(stage), os.cpu_count() or 4)) as pool:
                                 results = list(pool.map(compile_module, stage))

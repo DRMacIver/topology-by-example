@@ -25,6 +25,7 @@ first-countable-corson-non-eberlein
 fort-two-to-c
 fort-uncountable
 franklin-compact
+helly-mod-double-arrow
 helly-space
 lexicographic-cube-kappa
 lexicographic-interval-cantor
@@ -61,6 +62,7 @@ product(concentric-circles, franklin-compact)
 product(concentric-circles, torus)
 product(cone-lexicographic-square, uniform-cone(franklin-compact))
 product(continuum-cube, helly-space)
+product(double-arrow, one-point-compactification(discrete-naturals))
 product(fort-two-to-c, fort-two-to-c)
 product(fort-two-to-c, long-circle)
 product(fort-two-to-c, omega-one-plus-one)
@@ -159,6 +161,7 @@ uniform-cone(fort-two-to-c)
 uniform-cone(franklin-compact)
 uniform-cone(lexicographic-cube-kappa)
 uniform-cone(measure-algebra-stone-space)
+uniform-cone(measure-algebra-two-to-c)
 uniform-cone(stone-cech-uncountable)
 uniform-cone(sum(compact-supercontinuum-star, franklin-compact))
 uniform-cone(sum(fort-two-to-c, todorcevic-corson-compact))

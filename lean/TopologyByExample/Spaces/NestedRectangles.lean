@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Instances.Nat
+import Mathlib.Topology.MetricSpace.Polish
+import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

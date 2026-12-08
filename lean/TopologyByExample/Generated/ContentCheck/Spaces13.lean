@@ -24,7 +24,11 @@ public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
+public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -119,6 +123,12 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -227,6 +237,24 @@ example : Nontrivial TopologyByExample.BridgeProfiles.PlankOrdinal :=
     inferInstance
 -- closed-half-plane
 noncomputable example : TopologicalSpace (ℝ × Set.Ico (0 : ℝ) 1) := inferInstance
+-- closed-half-plane: contractible = true
+example : ContractibleSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_contractible
+-- closed-half-plane: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_closedHalfPlane
+-- closed-half-plane: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_embeddableInRealLine
+-- closed-half-plane: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_finiteDimensional
+-- closed-half-plane: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_fixedPointProperty
+-- closed-half-plane: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_hasCountableDispersionSet
 -- Result closed-half-plane/homeomorphic-to-half-plane: Homeomorphic to a closed half-plane
 noncomputable example := @TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
 assert_standard_axioms TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
@@ -241,12 +269,27 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClosedT
 -- closed-topologists-sine-curve: connected = true
 example : PreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.ClosedTopologistsSineCurve.preconnectedSpace
+-- closed-topologists-sine-curve: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.closedSineCurve_not_embeddableInRealLine
+-- closed-topologists-sine-curve: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.closedSineCurve_fixedPointProperty
+-- closed-topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.closedSineCurve_hasCountableDispersionSet
+-- closed-topologists-sine-curve: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.closedSineCurve_not_homogeneous
 -- closed-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_locallyConnectedSpace
 -- closed-topologists-sine-curve: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_pathPreconnectedSpace
+-- closed-topologists-sine-curve: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.closedSineCurve_not_rigid
 -- closed-topologists-sine-curve: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_totallyPathDisconnectedSpace
@@ -258,6 +301,62 @@ noncomputable example := @TopologyByExample.ClosedTopologistsSineCurve.joined_if
 assert_standard_axioms TopologyByExample.ClosedTopologistsSineCurve.joined_iff
 -- Condition nonempty of closed-topologists-sine-curve
 example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
+    inferInstance
+-- compact-cubes
+noncomputable example : TopologicalSpace TopologyByExample.CompactCubes := inferInstance
+-- compact-cubes: compact = true
+example : CompactSpace TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.compactSpace
+-- compact-cubes: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.isCompletelyMetrizableSpace
+-- compact-cubes: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_preconnectedSpace
+-- compact-cubes: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.PolishSpaces.compactCubes_not_countableDenseHomogeneous
+-- compact-cubes: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.countableDimensionalSpace
+-- compact-cubes: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_embeddableInRealLine
+-- compact-cubes: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.PolishSpaces.compactCubes_not_finiteDimensional
+-- compact-cubes: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_hasCountableDispersionSet
+-- compact-cubes: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_hasIsolatedPoint
+-- compact-cubes: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_homogeneousSpace
+-- compact-cubes: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_locallyConnectedSpace
+-- compact-cubes: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_punctiformSpace
+-- compact-cubes: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_rigidSpace
+-- compact-cubes: second-countable = true
+example : SecondCountableTopology TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.secondCountableTopology
+-- compact-cubes: t2 = true
+example : T2Space TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.t2Space
+-- compact-cubes: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.PolishSpaces.compactCubes_not_totallyPathDisconnected
+-- Condition nonempty of compact-cubes
+example : Nonempty TopologyByExample.CompactCubes :=
+    inferInstance
+-- Condition nontrivial of compact-cubes
+example : Nontrivial TopologyByExample.CompactCubes :=
     inferInstance
 -- connected-lexicographic-cube-kappa
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space := inferInstance
@@ -349,6 +448,82 @@ example : ¬(∀ s : Set (ℕ × Prop), s.Infinite → ∃ x, AccPt x (𝓟 s)) 
 -- Result countable-sum-sierpinski/integers: The topology on $\mathbb{N}$ of the pairs $\{2k, 2k + 1\}$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_hjalmarEkdalTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_hjalmarEkdalTopology
+-- efimov-non-tight-sep-cone
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) := inferInstance
+-- efimov-non-tight-sep-cone: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.EfimovNonTightSepCone.not_cardinalityAtMostContinuum
+-- efimov-non-tight-sep-cone: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.compactSpace
+-- efimov-non-tight-sep-cone: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepCone.not_completelyNormalSpace
+-- efimov-non-tight-sep-cone: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.preconnectedSpace
+-- efimov-non-tight-sep-cone: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepCone.not_containsBetaNat
+-- efimov-non-tight-sep-cone: countable-tightness = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepCone.not_countablyTightSpace
+-- efimov-non-tight-sep-cone: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepCone.not_hasNontrivialConvergentSequence
+-- efimov-non-tight-sep-cone: separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.separableSpace
+-- efimov-non-tight-sep-cone: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.t2Space
+-- efimov-non-tight-sep-cone: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.weightAtMostContinuum
+-- Condition nonempty of efimov-non-tight-sep-cone
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.nonempty
+-- Condition nontrivial of efimov-non-tight-sep-cone
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.EfimovNonTightSepCone.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepCone.nontrivial
+-- efimov-non-tight-sep-zd
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) := inferInstance
+-- efimov-non-tight-sep-zd: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.EfimovNonTightSepZd.not_cardinalityAtMostContinuum
+-- efimov-non-tight-sep-zd: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.compactSpace
+-- efimov-non-tight-sep-zd: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepZd.not_completelyNormalSpace
+-- efimov-non-tight-sep-zd: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepZd.not_containsBetaNat
+-- efimov-non-tight-sep-zd: countable-tightness = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepZd.not_countablyTightSpace
+-- efimov-non-tight-sep-zd: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond)) :=
+    TopologyByExample.EfimovNonTightSepZd.not_hasNontrivialConvergentSequence
+-- efimov-non-tight-sep-zd: separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.separableSpace
+-- efimov-non-tight-sep-zd: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.t2Space
+-- efimov-non-tight-sep-zd: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.weightAtMostContinuum
+-- efimov-non-tight-sep-zd: zero-dimensional = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.zeroDimensionalSpace
+-- Condition nonempty of efimov-non-tight-sep-zd
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.nonempty
+-- Condition nontrivial of efimov-non-tight-sep-zd
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
+    TopologyByExample.EfimovNonTightSepZd.nontrivial
 -- everywhere-doubled-line
 noncomputable example : TopologicalSpace TopologyByExample.EverywhereDoubledLine := inferInstance
 -- everywhere-doubled-line: arc-connected = false
@@ -399,6 +574,38 @@ assert_standard_axioms TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_c
 -- Condition nonempty of everywhere-doubled-line
 example : Nonempty TopologyByExample.EverywhereDoubledLine :=
     inferInstance
+-- fedorchuk-cone-duplicate
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) := inferInstance
+-- fedorchuk-cone-duplicate: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeDuplicate.compactSpace
+-- fedorchuk-cone-duplicate: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeDuplicate.not_completelyNormalSpace
+-- fedorchuk-cone-duplicate: connected = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeDuplicate.preconnectedSpace
+-- fedorchuk-cone-duplicate: countable-chain-condition = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.FedorchukConeDuplicate.not_ccc
+-- fedorchuk-cone-duplicate: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeDuplicate.countablyTightSpace
+-- fedorchuk-cone-duplicate: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeDuplicate.not_hasNontrivialConvergentSequence
+-- fedorchuk-cone-duplicate: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeDuplicate.t2Space
+-- fedorchuk-cone-duplicate: weight-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukConeDuplicate.not_weightAtMostContinuum
+-- Condition nonempty of fedorchuk-cone-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeDuplicate.nonempty
+-- Condition nontrivial of fedorchuk-cone-duplicate
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukConeDuplicate.nontrivial
 -- fortissimo-sierpinski
 noncomputable example : TopologicalSpace TopologyByExample.FortissimoSierpinski := inferInstance
 -- fortissimo-sierpinski: almost-discrete = true
@@ -623,6 +830,47 @@ example : Nonempty TopologyByExample.KnasterTychonoffCorkscrewBouquet :=
 -- Condition nontrivial of knaster-tychonoff-corkscrew-bouquet
 example : Nontrivial TopologyByExample.KnasterTychonoffCorkscrewBouquet :=
     inferInstance
+-- measure-fedorchuk-zd-prod
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) := inferInstance
+-- measure-fedorchuk-zd-prod: cardinality-at-most-c = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) ≤ Cardinal.continuum) :=
+    TopologyByExample.MeasureFedorchukZdProd.not_cardinalityAtMostContinuum
+-- measure-fedorchuk-zd-prod: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.compactSpace
+-- measure-fedorchuk-zd-prod: completely-normal = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond)) :=
+    TopologyByExample.MeasureFedorchukZdProd.not_completelyNormalSpace
+-- measure-fedorchuk-zd-prod: contains-beta-nat = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond)) :=
+    TopologyByExample.MeasureFedorchukZdProd.not_containsBetaNat
+-- measure-fedorchuk-zd-prod: countable-chain-condition = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.MeasureFedorchukZdProd.ccc
+-- measure-fedorchuk-zd-prod: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.countablyTightSpace
+-- measure-fedorchuk-zd-prod: has-nontrivial-convergent-sequence = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond)) :=
+    TopologyByExample.MeasureFedorchukZdProd.not_hasNontrivialConvergentSequence
+-- measure-fedorchuk-zd-prod: separable = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond)) :=
+    TopologyByExample.MeasureFedorchukZdProd.not_separableSpace
+-- measure-fedorchuk-zd-prod: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.t2Space
+-- measure-fedorchuk-zd-prod: weight-at-most-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.weightAtMostContinuum
+-- measure-fedorchuk-zd-prod: zero-dimensional = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.zeroDimensionalSpace
+-- Condition nonempty of measure-fedorchuk-zd-prod
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.nonempty
+-- Condition nontrivial of measure-fedorchuk-zd-prod
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) :=
+    TopologyByExample.MeasureFedorchukZdProd.nontrivial
 -- metric-port-bouquet-balogh-cube
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghCube required_pos_ch) := inferInstance
 -- metric-port-bouquet-balogh-cube: biconnected = true

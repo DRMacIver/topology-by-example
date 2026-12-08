@@ -6,13 +6,17 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Fintype.Lattice
+import Mathlib.Topology.Bases
 public import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.Real.Lemmas
+import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.TodorcevicPart01
 

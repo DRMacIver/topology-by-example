@@ -1,0 +1,183 @@
+\chapter{Syntactic Independence, Joint Consistency, and Horizons}
+\label{ch:independence}
+
+% ============================================================================
+\section{Full Syntactic \texorpdfstring{$\ZFC$}{ZFC} Independence of All Nineteen Axioms}
+\label{sec:syntactic-independence}
+% ============================================================================
+
+Combining our twelve countable transitive models
+(\cref{tab:model-matrix-a,tab:model-matrix-b}) with the first-order Soundness
+Theorem (\texttt{Provable.satisfies\_of\_sentences} in \texttt{Soundness.lean})
+upgrades every model existence theorem to genuine proof-theoretic unprovability
+from first-order $\ZFC$:
+
+\begin{theorem}[Complete $\ZFC$ Independence of All Nineteen Axioms]
+\label{thm:all-19-independent}
+For every single one of the nineteen closed first-order sentences $\varphi \in
+\mathtt{ZFFormula}$ listed in \cref{tab:independence},
+\[
+  \neg\,\mathtt{Provable}\;\mathtt{zfcTheory}\;\varphi
+  \quad\text{and}\quad
+  \neg\,\mathtt{Provable}\;\mathtt{zfcTheory}\;(\neg\varphi)
+\]
+($38$ formal unprovability theorems in total).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{All nineteen syntactic $\ZFC$ independence theorems ($38$ unprovability
+theorems) across \texttt{AxiomConsistency.lean},
+\texttt{CountablyClosedAndCardinals.lean}, \texttt{NSVGammaNModel.lean},
+\texttt{OCAModel.lean}, and \texttt{RandomAndLargeMA.lean}.}
+\label{tab:independence}
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}r l l l l@{}}
+\toprule
+\textbf{\#} & \textbf{Axiom $\varphi$} & \textbf{Witness ($\ZFC \nvdash \neg\varphi$)} & \textbf{Witness ($\ZFC \nvdash \varphi$)} & \textbf{Lean Theorem} \\
+\midrule
+1  & $\CH$                        & Models~1, 5a        & Models~2--4, 5b, 6--10 & \texttt{ch\_independent\_of\_zfc} \\
+2  & $\cont = \aleph_2$           & Models~2, 4, 5b--9  & Models~1, 3, 5a, 10    & \texttt{continuumEqAleph2\_independent\_of\_zfc} \\
+3  & $\aleph_2 < \cont$           & Models~3, 10        & Models~1, 2, 4--9      & \texttt{continuumGtAleph2\_independent\_of\_zfc} \\
+4  & $\aleph_\omega \le \cont$    & Models~3, 10        & Models~1, 2, 4--9      & \texttt{continuumGeAlephOmega\_independent\_of\_zfc} \\
+5  & $\aleph_\omega \le 2^{\cont}$& Models~3, 5a, 10    & Models~1, 2, 4, 5b--9  & \texttt{powerContinuumGeAlephOmega\_independent\_of\_zfc} \\
+6  & $2^{\aleph_1} = \cont$       & Models~2--4, 6, 7a, 8, 9 & Models~1, 5a, 5b, 7b & \texttt{powerAleph1EqContinuum\_independent\_of\_zfc} \\
+7  & $\mathfrak{b} = \aleph_1$    & Models~1--3, 5a, 5b, 9 & Models~4, 6--8, 10  & \texttt{boundingNumberEqAleph1\_independent\_of\_zfc} \\
+8  & $\mathfrak{t} = \aleph_1$    & Models~1--3, 5a, 5b, 9 & Models~4, 6, 7a, 8, 10 & \texttt{towerNumberEqAleph1\_independent\_of\_zfc} \\
+9  & $\mathfrak{t} = \cont$       & Models~1, 4, 5a, 6, 7a, 8 & Models~2, 3, 5b, 9 & \texttt{towerNumberEqContinuum\_independent\_of\_zfc} \\
+10 & $\mathfrak{s} = \aleph_1$    & Models~1--3, 5a, 5b, 9 & Models~4, 6--8, 10  & \texttt{splittingNumberEqAleph1\_independent\_of\_zfc} \\
+11 & $\mathfrak{p} = \cont$       & Models~1, 4, 5a, 6, 7a, 8 & Models~2, 3, 5b, 7b, 9 & \texttt{pseudoIntersectionNumberEqContinuum\_independent\_of\_zfc} \\
+12 & $\mathfrak{d} = \aleph_1$    & Models~1, 5a, 9     & Models~2--4, 5b--8, 10 & \texttt{dominatingNumberEqAleph1\_independent\_of\_zfc} \\
+13 & $\MA(\sigma\text{-centred})$ & Models~1, 4, 5a, 6, 7a, 8 & Models~2, 3, 5b, 7b, 9 & \texttt{martinAxiomSigmaCentred\_independent\_of\_zfc} \\
+14 & $\MA(\aleph_1)$              & Models~4, 6, 8, 10  & Models~1--3, 5a, 5b, 7a, 7b, 9 & \texttt{martinAxiomAleph1\_independent\_of\_zfc} \\
+15 & $\OCAa$                      & Model~8             & Model~6 (NSV)          & \texttt{ocaAleph1\_independent\_of\_zfc} \\
+16 & $\Diam$                      & Models~1, 5a        & Models~2--4, 5b, 6--10 & \texttt{diamond\_independent\_of\_zfc} \\
+17 & $\ST$ (Souslin tree)         & Models~1--3, 5a, 5b, 7a, 7b & Models~4, 6, 8, 10 & \texttt{existsBinarySouslinTree\_independent\_of\_zfc} \\
+18 & $\clubstar$                  & Models~1, 2, 3      & Models~4, 6, 8, 10     & \texttt{clubGuessingStar\_independent\_of\_zfc} \\
+19 & $\NSV$ (ccc tower)           & Models~2, 3, 5b, 6  & Model~8 ($\OCAa$)      & \texttt{existsNSVTower\_independent\_of\_zfc} \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+% ============================================================================
+\section{100\% Direct Lean Certification of \texttt{content/consistency.yaml}}
+\label{sec:consistency-yaml}
+% ============================================================================
+
+Across the \emph{Topology by Example} studies, whenever a topological result
+assumes two or more set-theoretic axiom literals simultaneously, their joint
+consistency is recorded in \texttt{content/consistency.yaml}. With Models~7a
+and~7b joining Models~1--6, \textbf{all $14$ of the $14$ multi-axiom
+combinations ($100\%$)} currently listed in \texttt{content/consistency.yaml}
+are now directly certified by machine-checked countable transitive models in
+Lean~4!
+
+\begin{table}[htbp]
+\centering
+\caption{Complete audit of all $14$ joint consistency entries in
+\texttt{content/consistency.yaml} against our Lean-verified CTM forcing models
+($14/14 = 100\%$ directly certified in Version~\MonographVersion).}
+\label{tab:consistency-yaml}
+\begingroup\scriptsize
+\begin{tabular}{@{}r p{6.2cm} p{6.4cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Axiom Combination} & \textbf{Lean-Verified Witness Model} \\
+\midrule
+1  & $\aleph_\omega \le \cont \land \aleph_\omega \le 2^{\cont}$
+   & \textbf{Models~3, 10} ($L[\Add(\omega, \aleph_\omega)]$, $\MA(\aleph_1)$ len.\ $\aleph_{\omega+1}$) \\
+2  & $\neg(\aleph_\omega \le \cont) \land \neg(\aleph_\omega \le 2^{\cont})$
+   & \textbf{Models~1, 2, 4, 5b, 6, 7a, 7b, 8, 9} \\
+3  & $\neg(\aleph_\omega \le \cont) \land \aleph_\omega \le 2^{\cont}$
+   & \textbf{Model~5a} ($L[\Add(\omega_1, \aleph_{\omega+1})]$) \\
+4  & $\mathfrak{b} = \aleph_1 \land \neg\CH$
+   & \textbf{Models~2, 3, 5b, 9} \\
+5  & $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$
+   & \textbf{Models~2, 3, 9} \\
+6  & $\neg(\mathfrak{s} = \aleph_1) \land 2^{\aleph_1} = \cont$
+   & \textbf{Models~4, 6, 7a, 8} \\
+7  & $\mathfrak{s} = \aleph_1 \land \neg\CH \land \neg(2^{\aleph_1} = \cont)$
+   & \textbf{Model~5b} ($L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$) \\
+8  & $\neg(\mathfrak{s} = \aleph_1) \land \neg\CH \land \neg(2^{\aleph_1} = \cont)$
+   & \textbf{Model~7b} ($L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$) \\
+9  & $\MA(\sigma\text{-centred}) \land \neg\CH$
+   & \textbf{Models~4, 6, 7a, 8} \\
+10 & $\ST \land \mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$
+   & \textbf{Models~2, 3} \\
+11 & $\ST \land \mathfrak{s} = \aleph_1 \land \neg\CH \land \neg(2^{\aleph_1} = \cont)$
+   & \textbf{Model~5b} ($L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$) \\
+12 & $\ST \land \neg(\mathfrak{s} = \aleph_1) \land \neg\CH \land \neg(2^{\aleph_1} = \cont)$
+   & \textbf{Model~7b} ($L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$) \\
+13 & $\ST \land \MA(\sigma\text{-centred}) \land \neg\CH$
+   & \textbf{Model~7a} (length-$\omega_2$ $\sigma$-centred iter.\ over $L$) \\
+14 & $\MA(\aleph_1) \land \NSV$
+   & \textbf{Model~6} ($L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$) \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+% ============================================================================
+\section{Separating van~Douwen's Diagram Across Our Models}
+\label{sec:van-douwen-sep}
+% ============================================================================
+
+A headline payoff of combining Models~1, 2, 4, 7b, and~9 is that our Lean~4
+forcing library now explicitly separates the major strata of van~Douwen's
+diagram ($\aleph_1 \le \mathfrak{p} \le \mathfrak{t} \le \min(\mathfrak{b},
+\mathfrak{s}) \le \max(\mathfrak{b}, \mathfrak{s}) \le \mathfrak{d} \le
+\cont$)~\cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}:
+
+\begin{table}[htbp]
+\centering
+\caption{Machine-checked separations of van~Douwen's diagram across five models
+of $\cont \le \aleph_2$.}
+\label{tab:van-douwen-models}
+\begingroup\footnotesize
+\begin{tabular}{@{}l c c c c c c l@{}}
+\toprule
+\textbf{Model} & $\mathfrak{p}$ & $\mathfrak{t}$ & $\mathfrak{b}$ & $\mathfrak{s}$ & $\mathfrak{d}$ & $\cont$ & \textbf{Strict Separation Witnessed} \\
+\midrule
+1. $L$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\CH$ collapse \\
+9. $L[\Random(\omega_2)]$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_2$ & $\mathfrak{d} = \aleph_1 < \cont = \aleph_2$ \\
+2. $L[\Add(\omega, \omega_2)]$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_1$ & $\aleph_2$ & $\aleph_2$ & $\mathfrak{b} = \mathfrak{s} = \aleph_1 < \mathfrak{d} = \aleph_2$ \\
+7b. $L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$ & $\aleph_1$ & ? & $\aleph_2$ & $\aleph_2$ & $\aleph_2$ & $\aleph_2$ & $\mathfrak{p} = \aleph_1 < \mathfrak{b} = \mathfrak{s} = \aleph_2 < 2^{\aleph_1}$ \\
+4. $\MA(\aleph_1)$ & $\aleph_2$ & $\aleph_2$ & $\aleph_2$ & $\aleph_2$ & $\aleph_2$ & $\aleph_2$ & $\mathfrak{p} = \dots = \cont = \aleph_2 > \aleph_1$ \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+% ============================================================================
+\section{Future Horizons: Countable-Support Proper Forcing}
+\label{sec:roadmap}
+% ============================================================================
+
+With $19/19$ syntactic $\ZFC$ independence, $14/14$ certification of
+\texttt{content/consistency.yaml}, $68/68$ resolution of Models~1--4 on the
+seventeen non-$\NSV$/$\OCA$ axioms, and random-real forcing ($\Random(\omega_2)$)
+all machine-checked inside Lean~4, every finite-support ccc and countably
+closed forcing milestone planned in earlier drafts is now complete!
+
+The principal remaining tier of classical forcing theory for Version~0.4.0 is
+\textbf{countable-support proper forcing}~\cite{jech-2003-set-theory,
+todorcevic-1989-partition}:
+\begin{enumerate}
+  \item \textbf{Jensen's $\CH + \SH$ (no Souslin trees under $\CH$):}
+    requires a countable-support iteration of $\omega$-proper, no-new-reals
+    tree-specializing forcings (since every nontrivial finite-support iteration
+    adds Cohen reals and forces $\neg\CH$, while countably closed forcing
+    $\Add(\omega_1, 1)$ forces $\Diam$ and hence $\ST$).
+  \item \textbf{Full $\OCA$ on spaces of size $\cont$ and Baumgartner's
+    $\mathsf{PFA}$:} upgrading Model~8's $\OCAa$ to arbitrary separable metric
+    spaces of size $\cont = \aleph_2$ (either via $\Diam(S^{\omega_2}_{\omega_1})$
+    in $L$ inside \texttt{fsIterPoset}, or via countable-support proper
+    forcing) and exploring reflection principles beyond $\ZFC$ (such as
+    $\mathsf{PFA}$ from a supercompact cardinal).
+  \item \textbf{Further van~Douwen / Cicho\'n separations:} adding Hechler,
+    Laver, and Miller forcings to separate $\mathfrak{s} < \mathfrak{b}$
+    (Hechler) and $\mathfrak{b} < \mathfrak{s}$ (Laver / Mathias), and linking
+    Model~9 ($L[\Random(\omega_2)]$) directly to Dow--Fremlin's random-real
+    Efimov compactum~\cite{dow-fremlin-2007}.
+\end{enumerate}

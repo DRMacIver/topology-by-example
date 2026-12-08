@@ -5,21 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.TietzeExtension
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Spaces.LambdaCompactHulls
+import Mathlib.Topology.TietzeExtension
+import Mathlib.Topology.UrysohnsLemma
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.StoneCechRemainder
+import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Theorems.AlmostDisjointFamily
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffExamples
+import TopologyByExample.Theorems.CompactHausdorffClasses
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.StoneCechClosedCopies
+import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.StoneCechClosedCopies
 
 /-!
 # Landmark Convergence and F-Space ZFC Compact Hausdorff Spaces

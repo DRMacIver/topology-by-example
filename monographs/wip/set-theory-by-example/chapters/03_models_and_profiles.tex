@@ -1,0 +1,977 @@
+\chapter{Twelve Flagship Models and Their Profiles}
+\label{ch:models}
+
+We now construct twelve countable transitive models of $\ZFC$ and evaluate all
+nineteen axioms of \cref{ch:axioms} in each of them.
+\Cref{tab:model-matrix-a,tab:model-matrix-b} summarise the resulting
+$12 \times 19$ simultaneous-satisfiability matrix: $199$ of the $228$ cells
+($87.3\%$) are proved in Lean~4, with $100\%$ ($68/68$) resolved across
+Models~1--4 on all seventeen non-$\NSV$/$\OCA$ axioms and $100\%$ ($19/19$)
+resolved on both Model~6 and Model~8!
+
+\begin{table}[htbp]
+\centering
+\caption{Simultaneous-satisfiability matrix, Part~I: cardinal arithmetic
+(Group~A) and cardinal characteristics (Group~B) across all twelve
+Lean-verified models.}
+\label{tab:model-matrix-a}
+\begingroup\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l cccccc cccccc@{}}
+\toprule
+\textbf{Model}
+  & $\CH$
+  & $\cont=\aleph_2$
+  & $\aleph_2<\cont$
+  & $\aleph_\omega\le\cont$
+  & $\aleph_\omega\le 2^{\cont}$
+  & $2^{\aleph_1}=\cont$
+  & $\mathfrak{b}=\aleph_1$
+  & $\mathfrak{t}=\aleph_1$
+  & $\mathfrak{t}=\cont$
+  & $\mathfrak{s}=\aleph_1$
+  & $\mathfrak{p}=\cont$
+  & $\mathfrak{d}=\aleph_1$ \\
+\midrule
+1. $L$ (Constructible)
+  & \textbf{T} & F & F & F & F & F & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} \\
+2. $L[\Add(\omega, \omega_2)]$
+  & F & \textbf{T} & F & F & F & \textbf{T} & \textbf{T} & \textbf{T} & F & \textbf{T} & F & F \\
+3. $L[\Add(\omega, \aleph_\omega)]$
+  & F & F & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & F & \textbf{T} & F & F \\
+4. $\MA(\aleph_1)$ (Solovay--Tennenbaum)
+  & F & \textbf{T} & F & F & F & \textbf{T} & F & F & \textbf{T} & F & \textbf{T} & F \\
+5a. $L[\Add(\omega_1, \aleph_{\omega+1})]$
+  & \textbf{T} & F & F & F & \textbf{T} & F & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} & \textbf{T} \\
+5b. $L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$
+  & F & \textbf{T} & F & F & F & F & \textbf{T} & \textbf{T} & F & \textbf{T} & F & F \\
+6. $L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$
+  & F & \textbf{T} & F & F & F & \textbf{T} & F & F & \textbf{T} & F & \textbf{T} & F \\
+7a. $\ST + \MA(\sigma\text{-c.}) + \neg\CH$
+  & F & \textbf{T} & F & F & F & \textbf{T} & F & F & \textbf{T} & F & \textbf{T} & F \\
+7b. $L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$
+  & F & \textbf{T} & F & F & F & F & F & ? & ? & F & F & F \\
+8. $\OCAa + \MA(\aleph_1) + \neg\NSV$
+  & F & \textbf{T} & F & F & F & \textbf{T} & F & F & \textbf{T} & F & \textbf{T} & F \\
+9. $L[\Random(\omega_2)]$
+  & F & \textbf{T} & F & F & F & \textbf{T} & \textbf{T} & \textbf{T} & F & \textbf{T} & F & \textbf{T} \\
+10. $\MA(\aleph_1)$ (length $\aleph_{\omega+1}$)
+  & F & F & \textbf{T} & \textbf{T} & \textbf{T} & ? & F & F & ? & F & ? & F \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Simultaneous-satisfiability matrix, Part~II: forcing axioms (Group~C)
+and $\omega_1$-combinatorics (Group~D) across all twelve Lean-verified models,
+with total Lean-verified cell scores ($199 / 228 = 87.3\%$ overall).}
+\label{tab:model-matrix-b}
+\begingroup\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l ccc cccc c@{}}
+\toprule
+\textbf{Model}
+  & $\MA(\sigma\text{-c.})$
+  & $\MA(\aleph_1)$
+  & $\OCAa$
+  & $\Diam$
+  & $\ST$
+  & $\clubstar$
+  & $\NSV$
+  & \textbf{Score} \\
+\midrule
+1. $L$ (Constructible)
+  & \textbf{T} & F & ? & \textbf{T} & \textbf{T} & \textbf{T} & ? & 17/19 \\
+2. $L[\Add(\omega, \omega_2)]$
+  & F & F & ? & F & \textbf{T} & \textbf{T} & \textbf{T} & 18/19 \\
+3. $L[\Add(\omega, \aleph_\omega)]$
+  & F & F & ? & F & \textbf{T} & \textbf{T} & \textbf{T} & 18/19 \\
+4. $\MA(\aleph_1)$ (Solovay--Tennenbaum)
+  & \textbf{T} & \textbf{T} & ? & F & F & F & ? & 17/19 \\
+5a. $L[\Add(\omega_1, \aleph_{\omega+1})]$
+  & \textbf{T} & F & ? & \textbf{T} & \textbf{T} & ? & ? & 16/19 \\
+5b. $L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$
+  & F & F & ? & F & \textbf{T} & ? & \textbf{T} & 17/19 \\
+6. $L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$
+  & \textbf{T} & \textbf{T} & F & F & F & F & \textbf{T} & 19/19 \\
+7a. $\ST + \MA(\sigma\text{-c.}) + \neg\CH$
+  & \textbf{T} & F & ? & F & \textbf{T} & ? & ? & 16/19 \\
+7b. $L[\Add(\omega_1, \aleph_3)][\mathbb{M}^{\omega_2}]$
+  & F & F & ? & F & \textbf{T} & ? & ? & 14/19 \\
+8. $\OCAa + \MA(\aleph_1) + \neg\NSV$
+  & \textbf{T} & \textbf{T} & \textbf{T} & F & F & F & F & 19/19 \\
+9. $L[\Random(\omega_2)]$
+  & F & F & ? & F & ? & ? & ? & 15/19 \\
+10. $\MA(\aleph_1)$ (length $\aleph_{\omega+1}$)
+  & ? & \textbf{T} & ? & F & F & F & ? & 13/19 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+Together these twelve models witness every major separation of classical
+forcing theory:
+\begin{itemize}
+  \item \textbf{Complete van~Douwen diagram separations:} Models~1, 9, 2, 7b,
+    and~4 strictly separate $\mathfrak{d} < \cont$ (Model~9,
+    $L[\Random(\omega_2)]$: $\mathfrak{d} = \aleph_1 < \cont = \aleph_2$),
+    $\mathfrak{b} = \mathfrak{s} < \mathfrak{d}$ (Model~2,
+    $L[\Add(\omega, \omega_2)]$: $\mathfrak{b} = \mathfrak{s} = \aleph_1 <
+    \mathfrak{d} = \aleph_2$), and $\mathfrak{p} < \mathfrak{b}, \mathfrak{s}$
+    (Model~7b: $\mathfrak{p} = \aleph_1 < \mathfrak{b}, \mathfrak{s} = \aleph_2
+    < 2^{\aleph_1} = \aleph_3$).
+  \item \textbf{Separating $\MA(\sigma\text{-centred}) + \neg\CH$ from
+    $\MA(\aleph_1)$ and $\neg\ST$:} Model~7a satisfies $\ST +
+    \MA(\sigma\text{-centred}) + \neg\CH$, directly witnessing that
+    $\MA(\sigma\text{-centred}) + \neg\CH$ does not kill Souslin trees and is
+    strictly weaker than $\MA(\aleph_1)$!
+  \item \textbf{Separating $\NSV$ from $\OCAa$ under identical
+    $\MA(\aleph_1)$ profiles:} Models~6 and~8 agree on all seventeen other
+    axioms (both $19/19$ resolved with $\MA(\aleph_1) + \cont = 2^{\aleph_1} =
+    \aleph_2$), yet disagree on $(\NSV, \OCAa)$: $(\mathbf{T}, \text{F})$ in
+    Model~6 versus $(\text{F}, \mathbf{T})$ in Model~8!
+  \item \textbf{Separating $\MA(\aleph_1)$ from $\cont = \aleph_2$:} Model~10
+    realises $\MA(\aleph_1)$ alongside $\aleph_\omega \le \cont$ and
+    $\aleph_2 < \cont$.
+  \item \textbf{Settling Good's $\clubstar$ in Cohen models and $\Diam$ in
+    Model~5a:} Cohen forcing preserves $\clubstar$
+    (\texttt{cohenPoset\_preserves\_clubGuessingStarIn}), settling Models~2
+    and~3 to $68/68$ ($100\%$) on Models~1--4 across the seventeen
+    non-$\NSV$/$\OCA$ axioms, while $\Add(\omega_1, \kappa)$ directly forces
+    $\Diam$ in Model~5a (\texttt{addOmega1Poset\_forces\_diamondIn}).
+  \item \textbf{Complete $19/19$ syntactic independence basis:} every single
+    column of \cref{tab:model-matrix-a,tab:model-matrix-b} contains both
+    \textbf{T} and \textbf{F}, delivering $38$ syntactic $\ZFC$ unprovability
+    theorems (\cref{ch:independence}).
+\end{itemize}
+
+\begin{remark}[Two pedagogical warm-up forcings]
+Before building the four flagship models, the library also formalises two
+standalone textbook forcings that validate the engine: Cohen's original
+construction of $\neg\CH$ via $\Add(\omega, \omega_2)$ over an arbitrary CTM
+(\texttt{Examples/Cohen.lean}) and the L\'evy collapse $\Col(\omega, \omega_1)$
+collapsing $\omega_1^M$ to a countable ordinal in $M[G]$
+(\texttt{Examples/Collapse.lean}), demonstrating directly that cardinals are
+not preserved by non-ccc forcing.
+\end{remark}
+
+% ============================================================================
+\section{Model 1: G\"odel's Constructible Universe \texorpdfstring{$L$}{L} (12 / 12)}
+\label{sec:model-L}
+% ============================================================================
+
+Starting from any countable transitive model $M$, G\"odel's constructible
+hierarchy~\cite{godel-1940,kunen-1980-independence-proofs} is built inside $M$
+by transfinite recursion on the ordinals of $M$:
+\[
+  L_0 = \emptyset, \qquad
+  L_{\alpha+1} = \operatorname{Def}(L_\alpha), \qquad
+  L_\lambda = \bigcup_{\alpha < \lambda} L_\alpha
+  \quad (\lambda \text{ a limit ordinal}),
+\]
+where $\operatorname{Def}(A)$ is the set of all subsets of $A$ definable over
+$(A, \in)$ by a coded first-order formula with parameters from $A$
+(\texttt{Constructible/Basic.lean}). The resulting class $L^M = \bigcup_{\alpha
+\in \Ord^M} L_\alpha$ is a countable transitive model of $\ZFC$ satisfying the
+Axiom of Constructibility $V = L$ (\texttt{exists\_ctm\_axL}).
+
+The engine behind every combinatorial property of $L$ is G\"odel's
+\textbf{Condensation Lemma} (\texttt{Constructible/\allowbreak Condensation.lean}): if
+$X \prec L_\beta$ is an elementary submodel of a limit level $L_\beta$, then
+the Mostowski collapse of $X$ is literally $L_\gamma$ for some ordinal
+$\gamma \le \beta$.
+
+\begin{theorem}[Model 1 Full Profile, \texttt{exists\_ctm\_model1\_L\_profile}]
+\label{thm:model1}
+There exists a countable transitive model $M$ of $\ZFC + V = L + \GCH +
+\Diam^*$ satisfying:
+\begin{itemize}
+  \item \textbf{True (7):} $\CH$, $\mathfrak{b} = \aleph_1$, $\mathfrak{t} =
+    \aleph_1$, $\mathfrak{t} = \cont$, $\Diam$, $\ST$, and $\clubstar$.
+  \item \textbf{False (5):} $\cont = \aleph_2$, $\aleph_2 < \cont$,
+    $\aleph_\omega \le \cont$, $\aleph_\omega \le 2^{\cont}$, and
+    $2^{\aleph_1} = \cont$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By Condensation, every subset $A \subseteq \kappa$ in $L$ belongs to some
+$L_\beta$ with $\card{\beta} \le \kappa$, so $\pow{\kappa}^L \subseteq
+L_{\kappa^+}$ and $\card{\pow{\kappa}^L} = \kappa^+$. Thus $L \models \GCH$
+(\texttt{gchIn\_of\_satisfies\_axL}). In particular $\CH$ holds, $\cont =
+\aleph_1$, and $2^{\cont} = 2^{\aleph_1} = \aleph_2 < \aleph_\omega$, which
+decides all six cardinal-arithmetic axioms and (by the $\ZFC$ consequences of
+$\CH$) all three cardinal characteristics ($\mathfrak{b} = \mathfrak{t} =
+\cont = \aleph_1$).
+
+For the combinatorial principles on $\omega_1$, let $\mathcal{D}_\alpha$
+collect the subsets of $\alpha$ arising in levels $L_\gamma$ where $L_\gamma$
+collapses a countable elementary submodel containing $\alpha$. Condensation
+implies that for every $A \subseteq \omega_1$ there is a club of $\alpha <
+\omega_1$ with $A \cap \alpha \in \mathcal{D}_\alpha$, proving $L \models
+\Diam^*$ (\texttt{diamondStarIn\_of\_satisfies\_axL}). From $\Diam^*$ we deduce
+both $\Diam$ (\texttt{diamondStarIn\_implies\_diamondIn}) and Good's
+$\clubstar$ (\texttt{diamondStarIn\_implies\_clubGuessingStarIn}, coding
+countable families of countable subsets of $\alpha$ into a single cofinal
+ladder at $\alpha$). Finally, Jensen's transfinite construction under $\Diam$
+builds a normal binary Souslin tree level by level, using $D_\alpha$ at each
+limit level $\alpha < \omega_1$ to seal maximal antichains of $T \upharpoonright
+\alpha$ (\texttt{diamondIn\_implies\_existsBinarySouslinTreeIn})~\cite{jensen-1972-fine-structure}.
+\end{proof}
+
+% ============================================================================
+\section{Shared Tools for Models 2, 3, and 4: Nice Names and Precaliber}
+\label{sec:shared-tools}
+% ============================================================================
+
+Before analysing Models~2, 3, and~4 individually, we state three reusable
+forcing theorems from \texttt{ModelProfiles.lean} that resolve large blocks of
+the matrix at once.
+
+\begin{theorem}[General CCC Size-$\le \aleph_2$ Cardinal Bounds,
+\texttt{ccc\_aleph2\_poset\_cardinal\_bounds}]
+\label{thm:ccc-aleph2-bounds}
+Let $M$ be a countable transitive model satisfying $\GCH$, let $\mathbb{P} \in
+M$ be a ccc forcing poset with $\card{\mathbb{P}}^M \le \aleph_2^M$, and let
+$G$ be $\mathbb{P}$-generic over $M$. Then in $M[G]$:
+\[
+  \cont \le \aleph_2, \qquad
+  2^{\aleph_1} \le \aleph_2, \qquad
+  2^{\cont} \le \aleph_3 < \aleph_\omega
+  \quad (\text{hence } \neg(\aleph_\omega \le 2^{\cont})).
+\]
+\end{theorem}
+
+\begin{proof}
+Because $\mathbb{P}$ is ccc, every cardinal of $M$ remains a cardinal in
+$M[G]$, so $\aleph_k^{M[G]} = \aleph_k^M$ for every $k \in \N$. Inside $M$,
+every antichain of $\mathbb{P}$ is a countable subset of $\mathbb{P}$. Since
+$\card{\mathbb{P}}^M \le \aleph_2^M$ and $M \models \GCH$, the set
+$\operatorname{Antichains}^M(\mathbb{P})$ has cardinality at most
+$(\aleph_2)^{\aleph_0} = \aleph_2$ in $M$. Every subset of $X \in M$ in $M[G]$
+has a \emph{nice name} encoded by a function $X \to
+\operatorname{Antichains}^M(\mathbb{P})$ in $M$
+(\texttt{ccc\_powersetIn\_injects\_funsIn\_antichains}). Evaluating this bound
+at $X = \omega$, $X = \omega_1^M$, and $X = \omega_2^M$ under $\GCH^M$ gives:
+\begin{align*}
+  \card{\pow{\omega}^{M[G]}} &\le (\aleph_2)^{\aleph_0} = \aleph_2, \\
+  \card{\pow{\omega_1}^{M[G]}} &\le (\aleph_2)^{\aleph_1} = \aleph_2, \\
+  \card{\pow{\omega_2}^{M[G]}} &\le (\aleph_2)^{\aleph_2} = 2^{\aleph_2} = \aleph_3.
+\end{align*}
+Since $\pow{\omega}^{M[G]} \hookrightarrow \omega_2^{M[G]}$, taking power sets
+yields $\pow{\pow{\omega}}^{M[G]} \hookrightarrow \pow{\omega_2}^{M[G]}
+\hookrightarrow \aleph_3^{M[G]}$, ruling out $\aleph_\omega \le 2^{\cont}$
+(as $\aleph_4 \subseteq \aleph_\omega$ cannot inject into $\aleph_3$).
+\end{proof}
+
+Notice that \cref{thm:ccc-aleph2-bounds} applies verbatim to \emph{both}
+Model~2 ($\Add(\omega, \omega_2)$) and Model~4 (the length-$\omega_2$
+Solovay--Tennenbaum iteration)!
+
+Next, for any index set $\kappa \in M$, let $\Add(\omega, \kappa)^M$ denote
+the Cohen poset of finite partial functions $\kappa \times \omega
+\rightharpoonup 2$, ordered by reverse inclusion ($q \le p \iff p \subseteq q$).
+By the $\Delta$-system lemma (\texttt{Internal/DeltaSystem.lean}),
+$\Add(\omega, \kappa)$ satisfies not merely the countable chain condition, but
+the stronger property \emph{precaliber $\aleph_1$}: every uncountable subset
+$W \subseteq \Add(\omega, \kappa)$ contains an uncountable pairwise-compatible
+subfamily (\texttt{cohenPoset\_precaliber\_aleph1}). This drives our three
+uniform Cohen preservation theorems:
+
+\begin{theorem}[Uniform Cohen Preservation Theorems]
+\label{thm:cohen-preservation}
+Let $M$ be a countable transitive model, $\kappa \in M$, and $G$ generic for
+$\Add(\omega, \kappa)^M$ over $M$.
+\begin{enumerate}
+  \item \textbf{Bounding number (\texttt{cohenPoset\_preserves\_boundingNumberEqAleph1}):}
+    if $M \models \CH$, then $\omega^\omega \cap M$ remains an unbounded family
+    of size $\aleph_1$ in $M[G]$, so $M[G] \models \mathfrak{b} = \aleph_1$.
+  \item \textbf{Towers (\texttt{cohenPoset\_preserves\_omega1\_tower}):}
+    every $\omega_1$-tower $T \in M$ remains an $\omega_1$-tower in $M[G]$
+    (so $M \models \CH \Rightarrow M[G] \models \mathfrak{t} = \aleph_1$).
+  \item \textbf{Souslin trees (\texttt{cohenPoset\_preserves\_binarySouslinTree}):}
+    every normal binary Souslin tree $T \in M$ remains a normal binary Souslin
+    tree in $M[G]$.
+  \item \textbf{Splitting number (\texttt{cohenPoset\_preserves\_splitting\_aleph1}):}
+    if $M \models \CH$, then $\pow{\omega} \cap M$ remains a splitting family
+    of cardinality $\aleph_1$ in $M[G]$, so $M[G] \models \mathfrak{s} =
+    \aleph_1$ (\texttt{CountablyClosedAndCardinals.lean}).
+  \item \textbf{Good's club guessing (\texttt{cohen\allowbreak{}Poset\_\allowbreak{}preserves\_\allowbreak{}club\allowbreak{}Guessing\allowbreak{}StarIn}):}
+    if $M \models \clubstar$, then the same ladder system $(L_\alpha)_{\alpha
+    \in \Lim(\omega_1)} \in M$ continues to witness $\clubstar$ in $M[G]$
+    (\texttt{Sigma\allowbreak{}Centred\allowbreak{}And\allowbreak{}Completion.lean}). (By contrast, Cohen forcing
+    destroys $\mathfrak{d} = \aleph_1$ whenever $\kappa \ge \aleph_2$:
+    \texttt{cohen\allowbreak{}Poset\_\allowbreak{}not\_\allowbreak{}dominating\allowbreak{}Number\allowbreak{}Eq\allowbreak{}Aleph1In} in
+    \texttt{Random\allowbreak{}And\allowbreak{}LargeMA.lean}.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), let $\dot{g}$ be a nice name for a function $g \in \omega^\omega \cap
+M[G]$. Its antichain map $F : \omega \times \omega \to
+\operatorname{Antichains}^M(\Add(\omega, \kappa))$ involves only countably
+many conditions, whose domains touch only a \emph{countable} set of coordinates
+$I \subseteq \kappa$. Hence $\Add(\omega, I)$ is countable in $M$. Enumerating
+$\Add(\omega, I) = \{r_m : m < \omega\}$ in $M$, we diagonalize inside $M$ to
+build $f \in \omega^\omega \cap M$ so that for every $m$ and every $n \ge m$,
+whenever some $k \in \omega$ is compatible with $r_m$ via $F(n, k)$, the least
+such $k$ is strictly below $f(n)$. By density below any condition $p_0 \forces
+\dot{g} \in \omega^\omega$, there are arbitrarily large $n \in \omega$ where
+$g(n) < f(n)$; thus $g$ does not eventually dominate $f$. Since $M \models \CH$,
+$\omega^\omega \cap M$ has size $\aleph_1$ and remains unbounded in $M[G]$.
+
+For (2), any nice name $\dot{S}$ for an infinite subset of $\omega$ likewise
+has countable coordinate support $I \subseteq \kappa$. For each $r \in
+\Add(\omega, I)$, the set $A_r = \{n \in \omega : \exists u \in F(n),\;
+\mathrm{Compat}(r, u)\}$ belongs to $M$. If $p_0 \forces \dot{S}$ is an
+infinite pseudo-intersection of $T$, then for some $r \in \Add(\omega, I)$ the
+set $A_r$ is infinite and cannot be almost contained in every $T_\alpha$,
+yielding a density argument forcing $\dot{S} \setminus T_\alpha$ infinite.
+
+For (3), suppose $p_0 \in G$ forces that a name $\dot{A}$ is an uncountable
+antichain in $T$. For each $\alpha < \omega_1$, pick $p_\alpha \le p_0$ and
+$t_\alpha \in T$ such that $p_\alpha$ forces the $\alpha$-th element of
+$\dot{A}$ to be $t_\alpha$ (using Choice in $M$). Applying precaliber $\aleph_1$
+to $\{p_\alpha : \alpha < \omega_1\}$ yields an uncountable $U \subseteq
+\omega_1$ whose conditions $\{p_\alpha : \alpha \in U\}$ are pairwise
+compatible. For distinct $\alpha, \beta \in U$, a common extension $w \le
+p_\alpha, p_\beta$ forces $t_\alpha$ and $t_\beta$ to be distinct incomparable
+nodes of $T$, so $\{t_\alpha : \alpha \in U\} \in M$ is an uncountable
+antichain of $T$ in $M$, contradicting that $T$ is Souslin in $M$.
+
+For (4), as in (1) and (2), any nice name $\dot{Y}$ for an infinite subset of
+$\omega$ in $M[G]$ has countable coordinate support $I \subseteq \kappa$.
+Enumerating $\Add(\omega, I) = \{r_m : m < \omega\}$ in $M$, one builds a
+single set $S \in \pow{\omega} \cap M$ inductively inside $M$ so that for each
+$r_m$, whenever the set $A_{r_m} = \{n \in \omega : \exists u \in F(n),\;
+\mathrm{Compat}(r_m, u)\}$ is infinite, $S$ puts infinitely many elements of
+$A_{r_m}$ inside $S$ and infinitely many outside $S$. By density below any
+$p_0 \forces \dot{Y} \text{ infinite}$, $S$ splits $Y$ in $M[G]$; since
+$M \models \CH$, $\pow{\omega} \cap M$ is a splitting family of size
+$\aleph_1$ in $M[G]$.
+
+For (5), suppose $p_0 \forces \dot{A} \subseteq \check{\omega}_1$ is
+uncountable and fix $p \le p_0$. Recursively pick strictly increasing
+$\xi_\gamma < \omega_1$ and $p_\gamma \le p$ forcing $\check{\xi}_\gamma \in
+\dot{A}$, apply the $\Delta$-system lemma to $\{\dom(p_\gamma)\}$ with finite
+root $R$, and thin via finite pigeonhole on $2^R$ to an uncountable $J$ where
+$p_\gamma \upharpoonright R = r \le p$ is constant. By $\clubstar$ in $M$
+applied to $B = \{\xi_\gamma : \gamma \in J\}$, choose a ground-model club
+$C \subseteq \Lim(\omega_1)$ on which $L_\alpha \cap B$ is cofinal in $\alpha$.
+Then $r$ forces $L_\alpha \cap \dot{A}$ cofinal in $\alpha$ for all
+$\alpha \in C$: given any $t \le r$, $\alpha \in C$, and $\beta < \alpha$, the
+set $\{\gamma \in J : \beta < \xi_\gamma \in L_\alpha\}$ is infinite while the
+petals $\dom(p_\gamma) \setminus R$ are pairwise disjoint and $\dom(t)$ is
+finite, so some $p_\gamma$ agrees with $t$ on $R$ and is disjoint from $t$
+outside $R$, giving a common extension $t \cup p_\gamma \forces
+\check{\xi}_\gamma \in \dot{A}$! Moreover, splitting $\Add(\omega, \kappa)
+\cong \Add(\omega, 1) \times \Add(\omega, \kappa)$ and using precaliber
+$\aleph_1$ of $\Add(\omega, \kappa)$ shows that $\NSV$ also holds in Models~2,
+3, and~5b (\texttt{exists\_ctm\_model\{2\_clubGuessingStar,
+3\_clubGuessingStar, 5b\_full\}}).
+\end{proof}
+
+% ============================================================================
+\section{Model 2: Adding \texorpdfstring{$\aleph_2$}{aleph2} Cohen Reals,
+\texorpdfstring{$L[\Add(\omega, \omega_2)]$}{L[Add(omega, omega2)]} (11 / 12)}
+\label{sec:model-cohen2}
+% ============================================================================
+
+Forcing over Model~1 ($M_0 = L \models \GCH + \Diam$) with $\mathbb{P} =
+\Add(\omega, \omega_2)^{M_0}$ adjoins $\omega_2^{M_0}$ mutually generic Cohen
+reals $c_\alpha : \omega \to 2$ ($\alpha < \omega_2^{M_0}$).
+
+\begin{theorem}[Model 2 Profile, \texttt{exists\_ctm\_model2\_cohen\_aleph2\_profile}]
+\label{thm:model2}
+There exists a countable transitive model $M = L[\Add(\omega, \omega_2)]$ of
+$\ZFC$ deciding eleven of the twelve tracked axioms (leaving only $\clubstar$
+open):
+\begin{itemize}
+  \item \textbf{True (5):} $\cont = \aleph_2$, $2^{\aleph_1} = \cont$,
+    $\mathfrak{b} = \aleph_1$, $\mathfrak{t} = \aleph_1$, and $\ST$.
+  \item \textbf{False (6):} $\CH$, $\aleph_2 < \cont$, $\aleph_\omega \le
+    \cont$, $\aleph_\omega \le 2^{\cont}$, $\mathfrak{t} = \cont$, and $\Diam$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By genericity, the $\omega_2$ Cohen reals $c_\alpha$ are pairwise distinct,
+giving $\aleph_2 \le \cont$ (\texttt{cohenPoset\_hasInjectionIn\_powersetIn\_omega}).
+Applying \cref{thm:ccc-aleph2-bounds} yields $\cont \le \aleph_2$,
+$2^{\aleph_1} \le \aleph_2$, and $\neg(\aleph_\omega \le 2^{\cont})$. Combining
+the lower and upper bounds gives $\cont = \aleph_2$ and $2^{\aleph_1} = \cont$
+(and hence $\neg\CH$, $\neg(\aleph_2 < \cont)$, $\neg(\aleph_\omega \le \cont)$,
+and $\neg\Diam$, since $\Diam \Rightarrow \CH$). Finally,
+\cref{thm:cohen-preservation} preserves $\mathfrak{b} = \aleph_1$,
+$\mathfrak{t} = \aleph_1$ (hence $\neg(\mathfrak{t} = \cont)$ since $\neg\CH$),
+and a normal binary Souslin tree from $L$.
+\end{proof}
+
+% ============================================================================
+\section{Model 3: Adding \texorpdfstring{$\aleph_\omega$}{aleph\_omega} Cohen Reals,
+\texorpdfstring{$L[\Add(\omega, \aleph_\omega)]$}{L[Add(omega, aleph\_omega)]} (11 / 12)}
+\label{sec:model-cohen-omega}
+% ============================================================================
+
+Forcing over $M_0 = L \models \GCH + \Diam$ with $\mathbb{P} =
+\Add(\omega, \aleph_\omega)^{M_0}$ produces a model with a large continuum---and
+a classic cardinal-arithmetic surprise driven by K\"onig's theorem.
+
+\begin{theorem}[Model 3 Profile, \texttt{exists\_ctm\_model3\_cohen\_alephOmega\_profile}]
+\label{thm:model3}
+There exists a countable transitive model $M = L[\Add(\omega, \aleph_\omega)]$
+of $\ZFC$ (in which $\cont = 2^{\aleph_1} = \aleph_{\omega+1}$) deciding
+eleven of the twelve tracked axioms (leaving only $\clubstar$ open):
+\begin{itemize}
+  \item \textbf{True (7):} $\aleph_2 < \cont$, $\aleph_\omega \le \cont$,
+    $\aleph_\omega \le 2^{\cont}$, $2^{\aleph_1} = \cont$,
+    $\mathfrak{b} = \aleph_1$, $\mathfrak{t} = \aleph_1$, and $\ST$.
+  \item \textbf{False (4):} $\CH$, $\cont = \aleph_2$, $\mathfrak{t} = \cont$,
+    and $\Diam$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The $\aleph_\omega$ distinct Cohen reals yield $\aleph_\omega \le \cont$, which
+immediately implies $\aleph_2 < \cont$, $\aleph_\omega \le 2^{\cont}$,
+$\neg\CH$, $\neg(\cont = \aleph_2)$, and $\neg\Diam$
+(\texttt{cohenPoset\_alephOmega\_axioms}). By K\"onig's theorem
+(\cref{thm:konig}), $\aleph_\omega \le \cont$ forces $\cont$ strictly above
+$\aleph_\omega$: $\aleph_{\omega+1} \le \cont$. On the other hand, every
+antichain of $\Add(\omega, \aleph_\omega)$ is a countable subset of a poset of
+size $\aleph_\omega$, so currying embeds all nice names for $\pow{\omega_1}$
+into functions $(\omega_1 \times \omega) \to (\aleph_\omega + 1)$, whose
+cardinality in $L \models \GCH$ is at most $\card{\pow{\aleph_\omega}^L} =
+\aleph_{\omega+1}$. Because ccc forcing preserves $(\aleph_\omega)^+ =
+\aleph_{\omega+1}$ (\texttt{ccc\_cardSuccIn\_eq}), we obtain
+\[
+  \aleph_{\omega+1} \;\le\; \cont \;\le\; 2^{\aleph_1} \;\le\; \aleph_{\omega+1},
+\]
+proving $2^{\aleph_1} = \cont$
+(\texttt{cohenPoset\_alephOmega\_powerAleph1EqContinuum}). Finally,
+\cref{thm:cohen-preservation} preserves $\mathfrak{b} = \aleph_1$,
+$\mathfrak{t} = \aleph_1$ (hence $\neg(\mathfrak{t} = \cont)$), and a binary
+Souslin tree from $L$.
+\end{proof}
+
+% ============================================================================
+\section{Model 4: Solovay--Tennenbaum \texorpdfstring{$\MA(\aleph_1)$}{MA(aleph1)} (12 / 12)}
+\label{sec:model-ma}
+% ============================================================================
+
+\textbf{Martin's Axiom at $\aleph_1$} (\texttt{MartinAxiomAleph1In}) asserts
+that for every ccc forcing poset $\mathbb{Q}$ of cardinality at most $\aleph_1$
+and every family $\mathcal{D}$ of at most $\aleph_1$ dense subsets of
+$\mathbb{Q}$, there exists a filter $H \subseteq \mathbb{Q}$ meeting every
+$D \in \mathcal{D}$~\cite{martin-solovay-1970,solovay-tennenbaum-1971}.
+Whereas Rasiowa--Sikorski guarantees a filter meeting $\aleph_0$ dense sets in
+$\ZFC$, $\MA(\aleph_1)$ lifts this by one cardinal, turning every ccc poset of
+size $\le \aleph_1$ into an internal generic-object generator inside the model.
+
+To construct a model of $\MA(\aleph_1)$, we force over $M_0 = L \models \GCH$
+with a \textbf{finite-support ccc iteration} $\langle \mathbb{P}_\alpha,
+\dot{\mathbb{Q}}_\alpha : \alpha < \omega_2 \rangle$ of length $\omega_2$
+(\texttt{Iteration/FiniteSupport.lean}, \texttt{Examples/MartinAxiom.lean}).
+Each stage forces with a nice name for a ccc preorder on $\omega_1$ handed to
+it by a $\GCH$ bookkeeping function (\texttt{exists\_fsBookkeeping\_of\_gch})
+that hits every nice name cofinally often below $\omega_2$. The
+Solovay--Tennenbaum theorem (\texttt{fsIter\_hasCCC}) proves by transfinite
+induction (using the $\Delta$-system lemma on the finite supports) that every
+$\mathbb{P}_\alpha$ ($\alpha \le \omega_2$) is ccc. Because
+$\cf(\omega_2) = \omega_2 > \omega_1$, any ccc poset $\mathbb{Q}$ of size
+$\le \aleph_1$ and any family of $\le \aleph_1$ dense sets in $M_0[G]$ already
+appear in an intermediate extension $M_0[G_\beta]$ for some $\beta < \omega_2$,
+are caught at a later stage $\alpha > \beta$ by the bookkeeping, and receive a
+generic filter in $M_0[G_{\alpha+1}] \subseteq M_0[G]$
+(\texttt{fsIter\_satisfies\_MA\_aleph1}).
+
+\begin{theorem}[Model 4 Full Profile, \texttt{exists\_ctm\_model4\_ma\_aleph1\_profile}]
+\label{thm:model4}
+There exists a countable transitive model $M$ of $\ZFC + \MA(\aleph_1)$ in
+which all twelve tracked axioms are decided:
+\begin{itemize}
+  \item \textbf{True (3):} $\cont = \aleph_2$, $2^{\aleph_1} = \cont$, and
+    $\mathfrak{t} = \cont$.
+  \item \textbf{False (9):} $\CH$, $\aleph_2 < \cont$, $\aleph_\omega \le
+    \cont$, $\aleph_\omega \le 2^{\cont}$, $\mathfrak{b} = \aleph_1$,
+    $\mathfrak{t} = \aleph_1$, $\Diam$, $\ST$, and $\clubstar$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Four combinatorial refutations follow purely inside any transitive model
+satisfying $\MA(\aleph_1)$ by designing four tailored ccc posets of size
+$\le \aleph_1$:
+\begin{enumerate}
+  \item \textbf{$\neg(\mathfrak{b} = \aleph_1)$
+    (\texttt{martinAxiomAleph1In\_implies\_not\_boundingNumberEqAleph1In}):}
+    given any family $\mathcal{F} \subseteq \omega^\omega$ of size $\le \aleph_1$,
+    force with Hechler-style pairs $(s, F)$ where $s \in \omega^{<\omega}$ is a
+    finite stem and $F \subseteq \mathcal{F}$ is finite, ordered by $(s', F')
+    \le (s, F)$ iff $s \subseteq s'$, $F \subseteq F'$, and $s'(n) \ge f(n)$
+    for all $f \in F$ and $n \in \dom(s') \setminus \dom(s)$~\cite{hechler-1974}.
+    Conditions with the same stem $s$ are compatible, so the poset is
+    $\sigma$-centered (hence ccc) and produces $g \in \omega^\omega$ dominating
+    every $f \in \mathcal{F}$.
+  \item \textbf{$\neg(\mathfrak{t} = \aleph_1)$
+    (\texttt{martinAxiomAleph1In\_implies\_not\_towerNumberEqAleph1In}):}
+    given any $\omega_1$-tower $(T_\alpha)_{\alpha < \omega_1}$, force with
+    Mathias--Prikry pairs $(s, F)$ where $s \subseteq \omega$ and $F \subseteq
+    \omega_1$ are finite, requiring new elements added above $\max(s)$ to lie
+    in $\bigcap_{\alpha \in F} T_\alpha$~\cite{mathias-happy-families}. Again
+    conditions with the same finite stem $s$ are compatible ($\sigma$-centered,
+    hence ccc), yielding an infinite pseudo-intersection, contradiction.
+  \item \textbf{$\neg\ST$ (Souslin's Hypothesis,
+    \texttt{martinAxiomAleph1In\_implies\_not\_existsBinarySouslinTreeIn}):}
+    given any normal binary Souslin tree $T$, force with $T$ itself ordered by
+    reverse inclusion! By definition of a Souslin tree, $T$ has no uncountable
+    antichain and therefore is already a ccc poset of size $\aleph_1$. Meeting
+    the $\aleph_1$ dense sets $D_\beta = \{t \in T : \beta \in \dom(t)\}$
+    yields a cofinal branch $B : \omega_1 \to 2$, whose off-branch siblings
+    form an uncountable antichain, contradiction.
+  \item \textbf{$\neg\clubstar$
+    (\texttt{martinAxiomAleph1In\_implies\_not\_clubGuessingStarIn}):}
+    given any ladder system $(L_\alpha)_{\alpha \in \Lim(\omega_1)}$, define
+    the \emph{ladder-avoiding poset} $\mathbb{P}(L)$ of pairs $(a, F) \in
+    [\omega_1]^{<\omega} \times [\Lim(\omega_1)]^{<\omega}$, ordered by
+    $(a', F') \le (a, F)$ iff $a \subseteq a'$, $F \subseteq F'$, and no new
+    ordinal $\xi \in a' \setminus a$ lies in $\ran(L_\alpha)$ for any
+    $\alpha \in F$.
+
+    To verify that $\mathbb{P}(L)$ is ccc (\texttt{ladderAvoidPoset\_hasCCC}),
+    let $W \subseteq \mathbb{P}(L)$ be uncountable. If some first coordinate
+    $a$ occurs uncountably often, any two $(a, F_1), (a, F_2) \in W$ have the
+    common extension $(a, F_1 \cup F_2)$. Otherwise, thin $W$ via the
+    $\Delta$-system lemma on the $a$-coordinates (root $a^*$), and split on
+    whether the $F$-coordinates are countable (thin to a constant fiber
+    $F^*$) or uncountable (apply the $\Delta$-system lemma again with root
+    $F^*$). Bound $F^*$ by $\delta_0 < \omega_1$, thin so all petals
+    $a \setminus a^*$ lie above $\delta_0$ and are nonempty, enumerate the
+    first $\omega$ surviving conditions $(a_n, F_n)$, and bound
+    $\bigcup_{n < \omega} (a_n \cup F_n)$ by $\delta < \omega_1$. Thin once
+    more to find $(a_\eta, F_\eta)$ with both petals $a_\eta \setminus a^*$ and
+    $F_\eta \setminus F^*$ strictly above $\delta$. Each $\beta \in F_\eta
+    \setminus F^*$ satisfies $\delta < \beta$, so $L_\beta$ crosses $\delta$ at
+    some finite index $k_\beta < \omega$. Putting $K = \sum_{\beta \in F_\eta
+    \setminus F^*} k_\beta$, pairwise disjointness of the petals $a_n \setminus
+    a^*$ and the finite pigeonhole principle over $n \in \{0, \dots, K\}$ pick
+    an index $n \le K$ such that $a_n \setminus a^*$ avoids all $K$ ordinals
+    $\{L_\beta(j) : \beta \in F_\eta \setminus F^*,\; j < k_\beta\}$. Then
+    $(a_n \cup a_\eta, F_n \cup F_\eta)$ is a common extension of $(a_n, F_n)$
+    and $(a_\eta, F_\eta)$!
+
+    Applying $\MA(\aleph_1)$ to the $\aleph_1$ dense sets
+    $D_\gamma = \{(a, F) : \exists \xi \in a,\; \gamma < \xi\}$ and
+    $E_\alpha = \{(a, F) : \alpha \in F\}$ yields a filter $H$ whose union
+    $A = \bigcup_{(a, F) \in H} a$ is an uncountable subset of $\omega_1$ whose
+    intersection with $\ran(L_\alpha)$ is finite for \emph{every} $\alpha \in
+    \Lim(\omega_1)$---refuting $\clubstar$.
+\end{enumerate}
+
+Finally, cardinal arithmetic and $\mathfrak{t} = \cont$ fall out immediately:
+$\neg(\mathfrak{t} = \aleph_1)$ forces $\neg\CH$ (hence $\aleph_2 \le \cont$
+and $\neg\Diam$). Since the iteration poset $\mathbb{P}_{\omega_2}$ is ccc and
+has size at most $\aleph_2$ (\texttt{hasInjectionIn\_fsDomain\_aleph2}),
+\cref{thm:ccc-aleph2-bounds} gives $\cont \le \aleph_2$, $2^{\aleph_1} \le
+\aleph_2 = \cont$, and $\neg(\aleph_\omega \le 2^{\cont})$, yielding
+$\cont = \aleph_2$, $2^{\aleph_1} = \cont$, $\neg(\aleph_2 < \cont)$, and
+$\neg(\aleph_\omega \le \cont)$. Applying \cref{thm:tower-cofinality}(3) to
+$\neg(\mathfrak{t} = \aleph_1)$ and $\cont \le \aleph_2$ concludes
+$\mathfrak{t} = \cont$. Furthermore, \texttt{exists\_ctm\_model\{1,2,3,4\}\_batch2\_axioms}
+in \texttt{CountablyClosedAndCardinals.lean} extends Models~1--4 to the four
+additional axioms of Groups~B and~C: $\CH$ yields $\mathfrak{s} = \aleph_1$,
+$\mathfrak{p} = \cont$, $\MA(\sigma\text{-centred})$, and $\neg\MA(\aleph_1)$
+in Model~1; \cref{thm:cohen-preservation}(4) and $\neg(\mathfrak{t} = \cont)$
+yield $\mathfrak{s} = \aleph_1$, $\neg(\mathfrak{p} = \cont)$,
+$\neg\MA(\sigma\text{-centred})$, and $\neg\MA(\aleph_1)$ in Models~2 and~3;
+and \cref{thm:bell-splitting} yields $\neg(\mathfrak{s} = \aleph_1)$,
+$\MA(\sigma\text{-centred})$, and $\mathfrak{p} = \cont$ alongside
+$\MA(\aleph_1)$ in Model~4.
+\end{proof}
+
+% ============================================================================
+\section{Countably Closed Forcing and Models 5a \& 5b (14 / 17 Each)}
+\label{sec:models-5ab}
+% ============================================================================
+
+Every forcing in Models~2--4 satisfied the countable chain condition, which
+preserves all cardinals while adding new reals. To separate $2^{\cont}$ and
+$2^{\aleph_1}$ from $\cont$---for instance, preserving $\CH$ while pushing
+$2^{\cont} \ge \aleph_\omega$, or preserving a Souslin tree while pushing
+$2^{\aleph_1} \ge \aleph_3 > \cont = \aleph_2$---we introduce the complementary
+forcing paradigm: \emph{countably closed forcing}
+(\texttt{CountablyClosedAndCardinals.lean})~\cite{kunen-1980-independence-proofs,
+easton-1970}.
+
+A forcing poset $\mathbb{P} = (P, \le, \mathbf{1}) \in M$ is
+\emph{countably closed} (\texttt{IsCountablyClosedIn}) if every descending
+$\omega$-sequence $p_0 \ge p_1 \ge p_2 \ge \cdots$ in $P$ belonging to $M$ has
+a common lower bound $q \in P$.
+
+\begin{theorem}[Countably Closed Forcing Engine, \texttt{CountablyClosedAndCardinals.lean}]
+\label{thm:countably-closed-engine}
+Let $M$ be a countable transitive model and $\mathbb{P} \in M$ be countably
+closed, with $G$ generic for $\mathbb{P}$ over $M$.
+\begin{enumerate}
+  \item \textbf{No new reals (\texttt{countablyClosed\_no\_new\_funs\_omega}):}
+    every function $f : \omega \to A$ in $M[G]$ with $A \in M$ already belongs
+    to $M$. In particular, $\pow{\omega}^{M[G]} = \pow{\omega}^M$,
+    $\omega_1^{M[G]} = \omega_1^M$, and $\CH$ is preserved
+    (\texttt{countablyClosed\_preserves\_chIn}).
+  \item \textbf{Souslin-tree preservation (Kunen~V, Lemma~7.12;
+    \texttt{countablyClosed\_preserves\_souslin\_tree}):}
+    every normal binary Souslin tree $T \in M$ remains a normal binary Souslin
+    tree in $M[G]$.
+  \item \textbf{The poset $\Add(\omega_1, \kappa)$ (\texttt{addOmega1Poset}):}
+    for any ordinal $\kappa \in M$, let $\Add(\omega_1, \kappa)^M$ consist of
+    all countable partial functions $\kappa \times \omega_1 \rightharpoonup 2$
+    in $M$, ordered by reverse inclusion. Then $\Add(\omega_1, \kappa)^M$ is
+    countably closed (\texttt{addOmega1Poset\_isCountablyClosed}), adds
+    $\kappa$-many distinct subsets of $\omega_1$
+    (\texttt{addOmega1Poset\_adds\_kappa\_subsets}), and under $M \models \CH$
+    satisfies the $\aleph_2$-chain condition
+    (\texttt{addOmega1Poset\_aleph2\_cc\_of\_ch}, via a countable-support
+    $\Delta$-system argument), hence preserves every cardinal $\aleph_n$ and
+    $\aleph_\omega$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), given $p_0 \forces \dot{f} : \check{\omega} \to \check{A}$, build a
+descending sequence $p_0 \ge p_1 \ge p_2 \ge \cdots$ in $M$ such that each
+$p_{n+1}$ decides $\dot{f}(\check{n}) = \check{a}_n$ for some $a_n \in A$. A
+common lower bound $q \le p_n$ ($\forall n$) forces $\dot{f} = \check{g}$ for
+the ground-model function $g(n) = a_n \in M$; by density, $f \in M$.
+
+For (2), suppose $p_0 \forces \dot{A}$ is an uncountable maximal antichain of
+$T$. Using countable closure and Choice in $M$, build inside $M$ a countable
+elementary-style closure of conditions and tree nodes along an $\omega$-chain:
+at each step $n < \omega$, take the countable set of nodes forced so far, lift
+their height to a countable ordinal $\delta_n < \omega_1$, and for each node
+$s \in T_{\delta_n}$ extend the current condition to decide a member of
+$\dot{A}$ compatible with $s$. Taking $\delta = \sup_{n < \omega} \delta_n <
+\omega_1$ and a common lower bound $q$ of the $\omega$-chain, $q$ forces every
+node of level $\delta$ in $T$ to be compatible with some node of $\dot{A}$
+strictly below level $\delta$, sealing $\dot{A}$ inside $T_{<\delta}$
+(countable), contradiction!
+
+For (3), countable closure holds because the union of a descending
+$\omega$-chain of countable compatible partial functions is still a countable
+partial function. Under $\CH$, any family of $\aleph_2$ countable subsets of
+$\kappa \times \omega_1$ contains a $\Delta$-system of size $\aleph_2$ (by a
+pressing-down / pigeonhole counting argument using $\cont^{\aleph_0} = \aleph_1
+< \aleph_2$), and on the countable root there are only $2^{\aleph_0} = \aleph_1
+< \aleph_2$ possible $\{0, 1\}$-assignments, yielding two compatible
+conditions. Thus $\Add(\omega_1, \kappa)$ has the $\aleph_2$-cc; combined with
+countable closure (which preserves $\omega_1$), every cardinal of $M$ is
+preserved.
+\end{proof}
+
+Applying \cref{thm:countably-closed-engine} over $L$ immediately yields two
+landmark models certifying previously open entries of
+\texttt{content/consistency.yaml}:
+
+\begin{theorem}[{Model 5a: $L[\Add(\omega_1, \aleph_{\omega+1})]$},
+\texttt{exists\_ctm\_model5a\_ch\_large\_power}]
+\label{thm:model5a}
+There exists a countable transitive model $M = L[\Add(\omega_1,
+\aleph_{\omega+1})]$ of $\ZFC$ satisfying $\CH$, $\neg(\aleph_\omega \le \cont)$,
+$\aleph_\omega \le 2^{\cont}$ (with $2^{\cont} = 2^{\aleph_1} \ge
+\aleph_{\omega+1}$), $\ST$, $\mathfrak{b} = \aleph_1$, $\mathfrak{t} =
+\aleph_1$, $\mathfrak{t} = \cont$, $\mathfrak{s} = \aleph_1$, $\mathfrak{p} =
+\cont$, $\MA(\sigma\text{-centred})$, $\neg(2^{\aleph_1} = \cont)$, and
+$\neg\MA(\aleph_1)$ ($14/17$ axioms resolved).
+\end{theorem}
+
+\begin{theorem}[{Model 5b: $L[\Add(\omega_1, \aleph_3)][\Add(\omega, \omega_2)]$},
+\texttt{exists\_ctm\_model5b\_st\_s1\_large\_2aleph1}]
+\label{thm:model5b}
+Forcing over $L$ first with $\Add(\omega_1, \aleph_3)$ (preserving $\CH$,
+$\ST$, and all cardinals while forcing $\aleph_3 \le 2^{\aleph_1}$) and then
+with $\Add(\omega, \omega_2)$ (preserving $\ST$ and $\mathfrak{s} = \aleph_1$
+while setting $\cont = \aleph_2$ and keeping $\aleph_3 \le 2^{\aleph_1}$)
+produces a countable transitive model $M$ of $\ZFC$ satisfying $\ST$,
+$\mathfrak{s} = \aleph_1$, $\neg\CH$, $\cont = \aleph_2$,
+$\neg(2^{\aleph_1} = \cont)$, $\mathfrak{b} = \aleph_1$, $\mathfrak{t} =
+\aleph_1$, $\neg(\mathfrak{t} = \cont)$, $\neg(\mathfrak{p} = \cont)$,
+$\neg\MA(\sigma\text{-centred})$, $\neg\MA(\aleph_1)$, and $\neg\Diam$
+($14/17$ axioms resolved).
+\end{theorem}
+
+% ============================================================================
+\section{Model 6: Nyikos--Soukup--Veli\v{c}kovi\'c \texorpdfstring{$\MA(\aleph_1) + \NSV$}{MA(aleph1) + NSV} (16 / 17)}
+\label{sec:model-nsv}
+% ============================================================================
+
+In 1995, Nyikos, Soukup, and Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}
+resolved a longstanding question on completely normal ($\Tfive$) separable
+compacta of uncountable tightness by constructing a three-step ccc forcing
+extension satisfying $\MA(\aleph_1)$ together with a $\gamma\N$-space whose
+one-point compactification is $\Tfive$ (and radial, scattered, separable, and
+non-countably-tight). Our Lean~4 module \texttt{Forcing/Examples/NSVGammaNModel.lean}
+formalises their entire Theorem~0.6 construction inside our CTM engine!
+
+The key preservation bridge between successive ccc extensions is a general
+club-reflection lemma (\texttt{ccc\_club\_contains\_ground\_club}):
+
+\begin{lemma}[CCC Club Containment, \texttt{ccc\_club\_contains\_ground\_club}]
+\label{lem:ccc-club}
+Let $M$ be a countable transitive model, $\mathbb{P} \in M$ a ccc forcing
+poset, and $G$ generic for $\mathbb{P}$ over $M$. Then for every club
+$C \subseteq \omega_1$ in $M[G]$, there exists a ground-model club
+$C_0 \subseteq \omega_1$ in $M$ such that $C_0 \subseteq C$.
+\end{lemma}
+
+\begin{proof}[Proof outline]
+For each $\alpha < \omega_1$, let $f(\alpha)$ be the least element of $C$
+strictly above $\alpha$. Because $\mathbb{P}$ is ccc, for each $\alpha <
+\omega_1$ there are only countably many ordinals $\gamma < \omega_1$ that some
+condition forces to equal $\dot{f}(\check{\alpha})$; let $g(\alpha) < \omega_1$
+be their supremum in $M$. The closure points $C_0 = \{\delta < \omega_1 :
+\delta \text{ is a nonzero limit and } \forall \alpha < \delta,\; g(\alpha) <
+\delta\}$ form a club in $M$. For every $\delta \in C_0$, $C \cap \delta$ is
+cofinal in $\delta$ in $M[G]$; since $C$ is closed in $\omega_1$, $\delta \in
+C$, giving $C_0 \subseteq C$.
+\end{proof}
+
+\begin{theorem}[Model 6: NSV 1995 Theorem~0.6, \texttt{exists\_ctm\_model6\_nsv\_ma\_aleph1}]
+\label{thm:model6}
+There exists a countable transitive model $M_6 = L[\Add(\omega, 1)][\mathbb{Q}_{\NSV}][\MA(\aleph_1)]$
+of $\ZFC$ satisfying $\MA(\aleph_1)$, $\cont = \aleph_2$,
+$2^{\aleph_1} = \cont$, $\neg\CH$, $\neg(\mathfrak{b} = \aleph_1)$,
+$\neg(\mathfrak{t} = \aleph_1)$, $\mathfrak{t} = \cont$,
+$\neg(\mathfrak{s} = \aleph_1)$, $\mathfrak{p} = \cont$,
+$\MA(\sigma\text{-centred})$, $\neg\Diam$, $\neg\ST$, $\neg\clubstar$, and
+$\NSV$ (\texttt{ExistsNSVTowerIn}, $16/17$ axioms resolved).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+We execute the three-step ccc forcing over $M_0 = L \models \GCH$:
+\begin{enumerate}
+  \item \textbf{Step 1 (Single Cohen real, $M_1 = M_0[c]$):} Fix an increasing
+    $\omega_1$-tower $B = (B_\alpha)_{\alpha < \omega_1}$ in $M_0$ (using
+    $\CH^{M_0}$). Force with $\Add(\omega, 1)^{M_0}$ to add a single Cohen real
+    $c \subseteq \omega$, and set $A_\alpha = B_\alpha \cap c$ in $M_1$. By
+    genericity of $c$, $A = (A_\alpha)_{\alpha < \omega_1}$ remains an
+    increasing $\omega_1$-tower in $M_1$, and $M_1$ still satisfies $\GCH$ (in
+    particular $2^{\aleph_1} = \aleph_2$).
+  \item \textbf{Step 2 (Finite-support $\sigma$-centring product $\mathbb{Q}_{\NSV}$---NSV
+    Lemma~2.2; $M_2 = M_1[H]$):} Inside $M_1$, let $\mathcal{C}_0$ be the set
+    of all clubs $C_0 \subseteq \omega_1$ belonging to $M_0$ (of size
+    $\aleph_2$ in $M_1$), and define $\mathbb{Q}_{\NSV} = \mathtt{nsvProdPoset}$
+    as the finite-support product over $(C_0, n) \in \mathcal{C}_0 \times
+    \omega$ of the posets $P(A, C_0)$. Each coordinate $(C_0, n)$ adjoins a
+    separating set $X_{C_0, n} \subseteq \omega$; across $n < \omega$, the
+    generic sequence $(X_{C_0, n})_{n < \omega}$ witnesses that $P(A, C_0)$
+    becomes \emph{$\sigma$-centred} in $M_2$
+    (\texttt{nsvProdPoset\_generic\_separates},
+    \texttt{nsvPoset\_isSigmaCentredIn\_of\_separating\_seq}).
+
+    The heart of the proof is showing that $\mathbb{Q}_{\NSV}$ has the ccc in
+    $M_1$ (\texttt{nsvProdPoset\_hasCCC}): given an uncountable family of
+    conditions in $\mathbb{Q}_{\NSV}$, apply the $\Delta$-system lemma to their
+    finite supports, stabilize the finite sets of ground-model clubs and
+    ordinal-triple structures on the root, split each triple into a ``low part''
+    bounded below a common countable ordinal $\delta$ and a ``high part'' above
+    $\delta$, and use a finite Cohen condition extension in $\Add(\omega, 1)$
+    (where $c$ is forced to agree on the finite low-part overlap and separate
+    disjoint ground-model tower differences) to find two compatible conditions!
+    Since $\card{\mathbb{Q}_{\NSV}} \le \aleph_2$
+    (\texttt{hasInjectionIn\_nsvProdPoset\_aleph2}) and $\mathbb{Q}_{\NSV}$ is
+    ccc, nice-name counting preserves $2^{\aleph_1} = \aleph_2$ in $M_2$.
+  \item \textbf{Step 3 (Solovay--Tennenbaum iteration over $M_2$;
+    $M_6 = M_2[K]$):} Using $2^{\aleph_1} = \aleph_2$ in $M_2$ for bookkeeping,
+    run the length-$\omega_2$ finite-support ccc iteration over $M_2$ to obtain
+    $M_6 \models \MA(\aleph_1) + \cont = 2^{\aleph_1} = \aleph_2$. Because
+    every step is ccc, three applications of \cref{lem:ccc-club} show that
+    every club $C \subseteq \omega_1$ in $M_6$ contains a ground-model club
+    $C_0 \in M_0$. Since the separating sequence $(X_{C_0, n})_{n < \omega} \in
+    M_2 \subseteq M_6$ still witnesses that $P(A, C_0)$ is $\sigma$-centred
+    (hence ccc) in $M_6$, and $P(A, C) \subseteq P(A, C_0)$ preserves
+    compatibility (\texttt{nsvPoset\_hasCCC\_of\_subset}), $P(A, C)$ has the
+    ccc in $M_6$ for every club $C \in M_6$. Thus $M_6 \models \NSV$! Moreover,
+    \texttt{exists\_ctm\_model6\_full} verifies $\neg(\aleph_\omega \le
+    2^{\cont})$ in $M_6$, and \texttt{ocaAleph1In\_and\_maAleph1In\_implies\_not\_existsNSVTowerIn}
+    verifies $\neg\OCAa$ in $M_6$, settling all $19/19$ cells of Model~6.
+\end{enumerate}
+\end{proof}
+
+Note also that in Model~5a, \texttt{addOmega1Poset\_forces\_diamondIn} proves
+that $\Add(\omega_1, \kappa)$ ($\kappa \ge 1$) directly forces Jensen's $\Diam$
+(encoding $(D_\alpha)_{\alpha < \omega_1}$ in the $0$-th generic function
+$g : \omega_1 \to 2$ and extending an $\omega$-chain of conditions at the
+supremum $\alpha = \sup_n \alpha_n \in \dot{C}$, settling $\Diam = \mathbf{T}$
+in \texttt{exists\_ctm\_model5a\_full}), while \texttt{exists\_ctm\_model5b\_full}
+verifies both $\neg(\aleph_\omega \le 2^{\cont})$ and $\NSV$ in Model~5b!
+
+% ============================================================================
+\section{Models 7a \& 7b: Kunen~VII Ex.~H10 and \texorpdfstring{$\sigma$}{sigma}-Centred Iterations}
+\label{sec:models-7ab}
+% ============================================================================
+
+To certify the final three entries of \texttt{content/consistency.yaml}
+(combining a binary Souslin tree $\ST$ with either $\MA(\sigma\text{-centred})
++ \neg\CH$ or $\mathfrak{s} > \aleph_1 + 2^{\aleph_1} > \cont$), we formalise
+Kunen's classical Souslin-preservation theorem for finite-support iterations of
+$\sigma$-centred forcings (\texttt{Sigma\allowbreak{}Centred\allowbreak{}And\allowbreak{}Completion.lean})~\cite{kunen-1980-independence-proofs}:
+
+\begin{theorem}[Kunen~VII Ex.~H10, \texttt{fsIter\_sigmaCentred\_preserves\_binarySouslinTree}]
+\label{thm:kunen-h10}
+Let $M$ be a countable transitive model, $T \in M$ a normal binary Souslin tree,
+and $\mathbb{P}_\lambda$ a finite-support iteration in $M$ in which every
+iterand $\dot{\mathbb{Q}}_\alpha$ is forced to be $\sigma$-centred. Then the
+product poset $\mathbb{P}_\lambda \times T$ satisfies the ccc in $M$
+(\texttt{fsIter\_sigmaCentred\_prod\_hasCCC}), and consequently $T$ remains a
+normal binary Souslin tree in $M[G]$ for every $\mathbb{P}_\lambda$-generic
+$G$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Proceed by transfinite induction on $\alpha \le \lambda$ proving that
+$\mathbb{P}_\alpha \times T$ is ccc. At $\alpha = 0$, $\mathbb{P}_0 \times T
+\cong T$ is ccc because $T$ is Souslin. At successor stages $\alpha + 1$, by IH
+$T$ remains ccc in $M[G_\alpha]$; because $\dot{\mathbb{Q}}_\alpha$ is forced
+to be $\sigma$-centred, pigeonhole on the countably many centred fibres
+immediately shows that $\dot{\mathbb{Q}}_\alpha \times \check{T}$ is ccc in
+$M[G_\alpha]$ (\texttt{b3\_prod\_hasCCC\_of\_sigmaCentred}), so the two-step
+ccc theorem gives $\mathbb{P}_{\alpha+1} \times T$ ccc. At limit stages
+$\lambda$, applying the $\Delta$-system lemma to the finite supports of an
+uncountable family $\{(p_\xi, t_\xi)\}$ collapses the root into some stage
+$\alpha < \lambda$, where the IH supplies two compatible pairs whose
+above-$\alpha$ supports are disjoint and therefore amalgamate!
+\end{proof}
+
+\begin{theorem}[Models 7a and 7b, \texttt{SigmaCentredAndCompletion.lean}]
+\label{thm:models-7ab}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Model~7a (\texttt{exists\_ctm\_model7a\_st\_ma\_sigma\_centred},
+    $16/19$):} forcing over $L \models \GCH + \Diam$ with a length-$\omega_2$
+    finite-support iteration bookkeeping all $\sigma$-centred posets on
+    $\omega_1$ yields a CTM satisfying $\ST$, $\MA(\sigma\text{-centred})$,
+    $\neg\CH$, $\cont = 2^{\aleph_1} = \aleph_2$, $\mathfrak{p} = \mathfrak{t}
+    = \cont$, $\neg(\mathfrak{b} = \aleph_1)$, $\neg(\mathfrak{t} = \aleph_1)$,
+    $\neg(\mathfrak{s} = \aleph_1)$, $\neg(\mathfrak{d} = \aleph_1)$,
+    $\neg\MA(\aleph_1)$, $\neg\Diam$, and $\neg(\aleph_\omega \le 2^{\cont})$.
+  \item \textbf{Model~7b (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model7b\_\allowbreak{}st\_\allowbreak{}not\_\allowbreak{}s1\_\allowbreak{}large\_\allowbreak{}2aleph1},
+    $14/19$):} forcing over $M_1 = L[\Add(\omega_1, \aleph_3)]$ ($\CH + \ST +
+    \aleph_3 \le 2^{\aleph_1}$) with a length-$\omega_2$ finite-support
+    iteration of Mathias--Prikry forcings $\mathbb{M}(\dot{\mathcal{U}}_\alpha)$
+    (for a canonical non-principal ultrafilter $\dot{\mathcal{U}}_\alpha$ on
+    $\omega$ in $M_1[G_\alpha]$, requiring \emph{zero} bookkeeping!) yields a
+    CTM satisfying $\ST$, $\neg(\mathfrak{s} = \aleph_1)$, $\neg(\mathfrak{b} =
+    \aleph_1)$, $\neg(\mathfrak{d} = \aleph_1)$, $\cont = \aleph_2$, $\neg\CH$,
+    $\neg(2^{\aleph_1} = \cont)$, $\neg(\mathfrak{p} = \cont)$ (by
+    \texttt{pseudo\allowbreak{}Intersection\allowbreak{}Number\allowbreak{}Eq\allowbreak{}ContinuumIn\_\allowbreak{}and\_\allowbreak{}not\_\allowbreak{}chIn\_\allowbreak{}implies\_\allowbreak{}power\allowbreak{}Aleph1\allowbreak{}Eq\allowbreak{}ContinuumIn}),
+    $\neg\MA(\sigma\text{-centred})$, $\neg\MA(\aleph_1)$, $\neg\Diam$, and
+    $\neg(\aleph_\omega \le 2^{\cont})$.
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Model 8: \texorpdfstring{$\OCAa + \MA(\aleph_1) + \neg\NSV$}{OCA(aleph1) + MA(aleph1) + not NSV} (19 / 19)}
+\label{sec:model-oca}
+% ============================================================================
+
+A striking feature of $\OCAa$ (open colorings on subspaces $X \subseteq
+\omega^\omega$ of cardinality $\le \aleph_1$, which is the exact fragment used
+in NSV Theorem~1.1) is that its consistency with $\MA(\aleph_1)$ requires
+\emph{no proper forcing at all}: following Todor\v{c}evi\'c~(1989, \S8) and
+Veli\v{c}kovi\'c~\cite{todorcevic-1989-partition,nyikos-soukup-velickovic-1995},
+it runs directly inside our existing finite-support ccc iteration
+\texttt{fsIterPoset} (\texttt{Forcing/Examples/OCAModel.lean})!
+
+\begin{theorem}[Model 8: $\OCAa + \MA(\aleph_1) + \neg\NSV$,
+\texttt{exists\_ctm\_model8\_oca\_aleph1\_ma\_aleph1}]
+\label{thm:model8}
+There exists a countable transitive model $M_8$ of $\ZFC$ deciding all
+nineteen tracked axioms ($19/19$):
+\begin{itemize}
+  \item \textbf{True (7):} $\OCAa$, $\MA(\aleph_1)$, $\cont = \aleph_2$,
+    $2^{\aleph_1} = \cont$, $\mathfrak{t} = \cont$, $\mathfrak{p} = \cont$,
+    and $\MA(\sigma\text{-centred})$.
+  \item \textbf{False (12):} $\CH$, $\aleph_2 < \cont$, $\aleph_\omega \le
+    \cont$, $\aleph_\omega \le 2^{\cont}$, $\mathfrak{b} = \aleph_1$,
+    $\mathfrak{t} = \aleph_1$, $\mathfrak{s} = \aleph_1$,
+    $\mathfrak{d} = \aleph_1$, $\Diam$, $\ST$, $\clubstar$, and $\NSV$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Over any transitive model satisfying $\CH$, given $X \subseteq \omega^\omega$
+with $\card{X} \le \aleph_1$ and a symmetric open $K_0 \subseteq X \times X$
+that is not $\sigma$-$K_1$-homogeneous, trim away all $\sigma$-$K_1$-homogeneous
+basic open pieces to obtain a nonempty $X' \subseteq X$, enumerate all
+countable subsets $W_\delta \subseteq (X')^n$ ($n \ge 1$) along $\omega_1$
+(using $\aleph_1^{\aleph_0} = \aleph_1$ under $\CH$), and recursively pick an
+$\omega_1$-sequence $Y = \{y_\alpha : \alpha < \omega_1\} \subseteq X'$
+avoiding the countably many closed $K_1$-homogeneous obstructions
+$F(W_\delta, k, \vec{z}, \vec{V})$ arising from earlier coordinates. The
+finite-$K_0$-clique poset $\mathbb{Q}(Y, K_0) = \{F \in [Y]^{<\omega} :
+[F]^2 \subseteq K_0\}$ is then ccc (by $\Delta$-system + induction on tuple
+length $k = 0, \dots, n$ against $W_\delta$), and restricting below a condition
+$p_0$ forcing $\card{\bigcup \dot{G}} = \aleph_1$ produces a ccc poset of size
+$\le \aleph_1$ adding an uncountable $K_0$-homogeneous subset of $X$
+(\texttt{oca\_exists\_ccc\_hom\_subset\_of\_ch}).
+
+Running a length-$\omega_2$ finite-support ccc iteration over $L \models \GCH$
+that simultaneously bookkeeps all ccc preorders on $\omega_1$ (for
+$\MA(\aleph_1)$) and all size-$\le \aleph_1$ pairs $(\dot{X}, \dot{B})$ (which
+each appear at some intermediate stage $\beta < \omega_2$ where $\CH$ still
+holds!) yields $M_8 \models \OCAa + \MA(\aleph_1) + \cont = 2^{\aleph_1} =
+\aleph_2$. Finally, our internal NSV Theorem~1.1
+(\texttt{ocaAleph1In\_and\_maAleph1In\_implies\_not\_existsNSVTowerIn}) forces
+$M_8 \models \neg\NSV$!
+\end{proof}
+
+% ============================================================================
+\section{Models 9 \& 10: Random-Real Forcing and Large-Continuum \texorpdfstring{$\MA(\aleph_1)$}{MA(aleph1)}}
+\label{sec:models-9-10}
+% ============================================================================
+
+To separate $\mathfrak{d} = \aleph_1$ from $\CH$ (and from Cohen models where
+$\mathfrak{b} = \mathfrak{s} = \aleph_1 < \mathfrak{d} = \aleph_2$) and to
+separate $\MA(\aleph_1)$ from $\cont = \aleph_2$, \texttt{Forcing/Examples/RandomAndLargeMA.lean}
+formalises two further classical forcing constructions:
+
+\begin{theorem}[{Model 9: Random-Real Forcing $L[\Random(\omega_2)]$},
+\texttt{exists\_ctm\_model9\_random\_aleph2}]
+\label{thm:model9}
+Let $\Random(\kappa)^M$ (\texttt{randomPoset}) be the forcing poset of
+positive-measure closed cylinders $(e, T)$ in $2^\kappa$, where
+$e : \omega \hookrightarrow \kappa$ enumerates a countable support and
+$T \subseteq 2^{<\omega}$ is a pruned binary tree satisfying
+$\exists k < \omega,\; \forall n < \omega,\; (k + 1)\card{T \cap 2^n} \ge 2^n$.
+Then:
+\begin{enumerate}
+  \item $\Random(\kappa)^M$ satisfies the ccc (\texttt{randomPoset\_hasCCC},
+    via finite-level Bonferroni counting on $2^N$), adds $\kappa$ distinct
+    random reals (\texttt{randomPoset\_adds\_kappa\_reals}), and is
+    \emph{$\omega^\omega$-bounding} (\texttt{randomPoset\_omega\_omega\_bounding}:
+    every $f \in \omega^\omega \cap M[G]$ is dominated by some $g \in
+    \omega^\omega \cap M$), hence preserves $\mathfrak{d} = \aleph_1$
+    (\texttt{randomPoset\_preserves\_dominatingNumberEqAleph1}).
+  \item Over $L \models \GCH$, $M_9 = L[\Random(\omega_2)]$ satisfies
+    $\neg\CH$, $\cont = 2^{\aleph_1} = \aleph_2$, $\neg(\aleph_\omega \le
+    2^{\cont})$, \textbf{$\mathfrak{d} = \aleph_1$}, $\mathfrak{b} = \aleph_1$,
+    $\mathfrak{s} = \aleph_1$, $\mathfrak{t} = \aleph_1$, $\neg(\mathfrak{t} =
+    \cont)$, $\neg(\mathfrak{p} = \cont)$, $\neg\MA(\sigma\text{-centred})$,
+    $\neg\MA(\aleph_1)$, and $\neg\Diam$ ($15/19$ axioms resolved).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Model 10: Length-$\aleph_{\omega+1}$ $\MA(\aleph_1)$,
+\texttt{exists\_ctm\_model10\_ma\_aleph1\_large\_continuum}]
+\label{thm:model10}
+Running a finite-support Solovay--Tennenbaum ccc iteration of regular length
+$\lambda = \aleph_{\omega+1}$ over $L \models \GCH$ (interleaving Cohen-real
+stages so that $\lambda \hookrightarrow \pow{\omega}$) yields a countable
+transitive model $M_{10}$ satisfying $\MA(\aleph_1)$, $\aleph_2 < \cont$,
+$\aleph_\omega \le \cont$, $\aleph_\omega \le 2^{\cont}$,
+$\neg(\cont = \aleph_2)$, $\neg\CH$, $\neg(\mathfrak{b} = \aleph_1)$,
+$\neg(\mathfrak{t} = \aleph_1)$, $\neg(\mathfrak{s} = \aleph_1)$,
+$\neg(\mathfrak{d} = \aleph_1)$, $\neg\ST$, $\neg\clubstar$, and $\neg\Diam$
+($13/19$ axioms resolved).
+\end{theorem}

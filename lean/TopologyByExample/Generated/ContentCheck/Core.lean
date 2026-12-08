@@ -46,6 +46,7 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -98,6 +99,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -233,6 +236,9 @@ assert_decl ZeroDimensionalSpace "abbrev" Mathlib.Topology.InductiveDimension.Cl
 
 /-! ## Properties: each `lean` expression is a `Prop` about a space `X` -/
 
+-- admits-topological-group-structure
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.AdmitsTopologicalGroupStructure X
 -- alexandrov
 example (X : Type u) [TopologicalSpace X] : Prop :=
     AlexandrovDiscrete X
@@ -251,6 +257,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- biconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.BiconnectedSpace X
+-- bihomogeneous
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.BihomogeneousSpace X
 -- cardinality-at-most-2-to-c
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum
@@ -287,12 +296,21 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- contains-beta-nat
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ContainsBetaNat X
+-- contractible
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ContractibleSpace X
 -- corson-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CorsonCompactSpace X
 -- countable-chain-condition
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable
+-- countable-dense-homogeneous
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CountableDenseHomogeneousSpace X
+-- countable-dimensional
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CountableDimensionalSpace X
 -- countable-extent
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)
@@ -311,6 +329,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- countably-paracompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CountablyParacompactSpace X
+-- dim-at-most-one
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.DimAtMostOneSpace X
 -- discrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     DiscreteTopology X
@@ -320,6 +341,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- eberlein-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.EberleinCompactSpace X
+-- embeddable-in-real-line
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.EmbeddableInRealLine X
 -- extremally-disconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ExtremallyDisconnected X
@@ -329,12 +353,18 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- finite-cantor-bendixson-rank
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FiniteCantorBendixsonRankSpace X
+-- finite-dimensional
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FiniteDimensionalSpace X
 -- finite
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Finite X
 -- first-countable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FirstCountableTopology X
+-- fixed-point-property
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FixedPointProperty X
 -- frechet-urysohn
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FrechetUrysohnSpace X
@@ -374,6 +404,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- hereditarily-separable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HereditarilySeparableSpace X
+-- homogeneous
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.HomogeneousSpace X
 -- hyperconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     PreirreducibleSpace X
@@ -416,6 +449,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- normal
 example (X : Type u) [TopologicalSpace X] : Prop :=
     NormalSpace X
+-- nowhere-locally-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.NowhereLocallyCompactSpace X
 -- omega-bounded
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Countable → IsCompact (closure s)
@@ -434,6 +470,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- pseudocompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.PseudocompactSpace X
+-- punctiform
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.PunctiformSpace X
 -- r0
 example (X : Type u) [TopologicalSpace X] : Prop :=
     R0Space X
@@ -446,6 +485,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- regular
 example (X : Type u) [TopologicalSpace X] : Prop :=
     RegularSpace X
+-- rigid
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.RigidSpace X
 -- scattered
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ScatteredSpace X
@@ -515,6 +557,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- urysohn
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T25Space X
+-- weakly-infinite-dimensional
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X
 -- weakly-locally-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     WeaklyLocallyCompactSpace X
@@ -527,6 +572,10 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-! ## Properties invariant under homeomorphism: `X ≃ₜ Y → (P X ↔ P Y)` -/
 
+-- admits-topological-group-structure
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.AdmitsTopologicalGroupStructure X) ↔ (TopologyByExample.AdmitsTopologicalGroupStructure Y) :=
+    TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff e
 -- alexandrov
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (AlexandrovDiscrete X) ↔ (AlexandrovDiscrete Y) :=
@@ -551,6 +600,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.BiconnectedSpace X) ↔ (TopologyByExample.BiconnectedSpace Y) :=
     TopologyByExample.Homeomorph.biconnectedSpace_iff e
+-- bihomogeneous
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.BihomogeneousSpace X) ↔ (TopologyByExample.BihomogeneousSpace Y) :=
+    TopologyByExample.Homeomorph.bihomogeneousSpace_iff e
 -- cardinality-at-most-2-to-c
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :=
@@ -599,6 +652,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ContainsBetaNat X) ↔ (TopologyByExample.ContainsBetaNat Y) :=
     TopologyByExample.Homeomorph.containsBetaNat_iff e
+-- contractible
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (ContractibleSpace X) ↔ (ContractibleSpace Y) :=
+    TopologyByExample.Homeomorph.contractibleSpace_iff e
 -- corson-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CorsonCompactSpace X) ↔ (TopologyByExample.CorsonCompactSpace Y) :=
@@ -607,6 +664,14 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.Homeomorph.countableChainCondition_iff e
+-- countable-dense-homogeneous
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CountableDenseHomogeneousSpace X) ↔ (TopologyByExample.CountableDenseHomogeneousSpace Y) :=
+    TopologyByExample.Homeomorph.countableDenseHomogeneousSpace_iff e
+-- countable-dimensional
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CountableDimensionalSpace X) ↔ (TopologyByExample.CountableDimensionalSpace Y) :=
+    TopologyByExample.Homeomorph.countableDimensionalSpace_iff e
 -- countable-extent
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
@@ -631,6 +696,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CountablyParacompactSpace X) ↔ (TopologyByExample.CountablyParacompactSpace Y) :=
     TopologyByExample.Homeomorph.countablyParacompactSpace_iff e
+-- dim-at-most-one
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.DimAtMostOneSpace X) ↔ (TopologyByExample.DimAtMostOneSpace Y) :=
+    TopologyByExample.Homeomorph.dimAtMostOneSpace_iff e
 -- discrete
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (DiscreteTopology X) ↔ (DiscreteTopology Y) :=
@@ -643,6 +712,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.EberleinCompactSpace X) ↔ (TopologyByExample.EberleinCompactSpace Y) :=
     TopologyByExample.Homeomorph.eberleinCompactSpace_iff e
+-- embeddable-in-real-line
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.EmbeddableInRealLine X) ↔ (TopologyByExample.EmbeddableInRealLine Y) :=
+    TopologyByExample.Homeomorph.embeddableInRealLine_iff e
 -- extremally-disconnected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (ExtremallyDisconnected X) ↔ (ExtremallyDisconnected Y) :=
@@ -655,6 +728,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FiniteCantorBendixsonRankSpace X) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace Y) :=
     TopologyByExample.Homeomorph.finiteCantorBendixsonRankSpace_iff e
+-- finite-dimensional
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FiniteDimensionalSpace X) ↔ (TopologyByExample.FiniteDimensionalSpace Y) :=
+    TopologyByExample.Homeomorph.finiteDimensionalSpace_iff e
 -- finite
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Finite X) ↔ (Finite Y) :=
@@ -663,6 +740,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (FirstCountableTopology X) ↔ (FirstCountableTopology Y) :=
     TopologyByExample.Homeomorph.firstCountableTopology_iff e
+-- fixed-point-property
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FixedPointProperty X) ↔ (TopologyByExample.FixedPointProperty Y) :=
+    TopologyByExample.Homeomorph.fixedPointProperty_iff e
 -- frechet-urysohn
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (FrechetUrysohnSpace X) ↔ (FrechetUrysohnSpace Y) :=
@@ -715,6 +796,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HereditarilySeparableSpace X) ↔ (TopologyByExample.HereditarilySeparableSpace Y) :=
     TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff e
+-- homogeneous
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.HomogeneousSpace X) ↔ (TopologyByExample.HomogeneousSpace Y) :=
+    TopologyByExample.Homeomorph.homogeneousSpace_iff e
 -- hyperconnected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (PreirreducibleSpace X) ↔ (PreirreducibleSpace Y) :=
@@ -771,6 +856,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (NormalSpace X) ↔ (NormalSpace Y) :=
     TopologyByExample.Homeomorph.normalSpace_iff e
+-- nowhere-locally-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.NowhereLocallyCompactSpace X) ↔ (TopologyByExample.NowhereLocallyCompactSpace Y) :=
+    TopologyByExample.Homeomorph.nowhereLocallyCompactSpace_iff e
 -- omega-bounded
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, s.Countable → IsCompact (closure s)) ↔ (∀ s : Set Y, s.Countable → IsCompact (closure s)) :=
@@ -795,6 +884,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.PseudocompactSpace X) ↔ (TopologyByExample.PseudocompactSpace Y) :=
     TopologyByExample.Homeomorph.pseudocompactSpace_iff e
+-- punctiform
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.PunctiformSpace X) ↔ (TopologyByExample.PunctiformSpace Y) :=
+    TopologyByExample.Homeomorph.punctiformSpace_iff e
 -- r0
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (R0Space X) ↔ (R0Space Y) :=
@@ -811,6 +904,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (RegularSpace X) ↔ (RegularSpace Y) :=
     TopologyByExample.Homeomorph.regularSpace_iff e
+-- rigid
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.RigidSpace X) ↔ (TopologyByExample.RigidSpace Y) :=
+    TopologyByExample.Homeomorph.rigidSpace_iff e
 -- scattered
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ScatteredSpace X) ↔ (TopologyByExample.ScatteredSpace Y) :=
@@ -903,6 +1000,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T25Space X) ↔ (T25Space Y) :=
     TopologyByExample.Homeomorph.t25Space_iff e
+-- weakly-infinite-dimensional
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.WeaklyInfiniteDimensionalSpace X) ↔ (TopologyByExample.WeaklyInfiniteDimensionalSpace Y) :=
+    TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff e
 -- weakly-locally-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (WeaklyLocallyCompactSpace X) ↔ (WeaklyLocallyCompactSpace Y) :=
@@ -1044,6 +1145,12 @@ example : Prop :=
 -- martins-axiom-sigma-centred
 example : Prop :=
     TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull
+-- nsv-tower
+example : Prop :=
+    TopologyByExample.OrdinalCombinatorics.ExistsNSVTower
+-- oca
+example : Prop :=
+    TopologyByExample.SetTheory.OCA
 -- power-continuum-at-least-aleph-omega
 example : Prop :=
     Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum

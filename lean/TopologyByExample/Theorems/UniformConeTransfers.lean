@@ -15,6 +15,7 @@ public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Operators.Product
 public import Mathlib.Topology.Separation.CompletelyRegular
+import TopologyByExample.Theorems.Separation
 
 /-!
 # Additional transfer theorems for the uniform-height cone

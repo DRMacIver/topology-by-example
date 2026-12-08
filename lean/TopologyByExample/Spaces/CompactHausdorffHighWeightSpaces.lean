@@ -5,23 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 public import Mathlib.Order.WellFounded
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactification.StoneCech
+import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.WithTop
-public import TopologyByExample.Spaces.StoneCechNaturals
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.WithTop
+import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.OmegaBounded
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.WellOrder
-public import TopologyByExample.Theorems.WithTopology
+import TopologyByExample.Theorems.OnePointWithTop
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.WellOrder
+import TopologyByExample.Theorems.WithTopology
 
 /-!
 # High-weight and Boolean ZFC compact Hausdorff spaces

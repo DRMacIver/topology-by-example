@@ -42,7 +42,7 @@
   <h3>Examples it describes</h3>
   <p>Used to work out the properties of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
   <details class="uses-list"><summary>The {{ os|length }} example{{ "s" if os|length != 1 }}</summary>
-  <ul>{% for o in os %}<li><a href="{{ root }}{{ site.href('slice', sid, 'c-' ~ sid ~ '-' ~ o.rv.row) }}">{{ site.expr_text(o.expression) }}</a></li>{% endfor %}</ul>
+  <ul>{{ site.witnessed_items_html(sid, os, root) }}</ul>
   </details>
   {% endfor %}
   {% if uses.derived %}

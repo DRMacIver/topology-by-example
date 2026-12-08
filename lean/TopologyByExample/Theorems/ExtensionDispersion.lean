@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.Connected.TotallyDisconnected
+import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.ClosedExtension

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.GDelta.Basic
+import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.WithTopology
+import Mathlib.Topology.WithTopology
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

@@ -5,24 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Katetov
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The cone over the lexicographic square

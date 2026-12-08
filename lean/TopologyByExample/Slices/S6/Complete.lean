@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.Order
+import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Slices.S6
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CombSpace

@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.Developments
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.EMetricSpace.Paracompact
 
 /-!

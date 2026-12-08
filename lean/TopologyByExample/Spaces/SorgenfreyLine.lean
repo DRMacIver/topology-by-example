@@ -5,23 +5,23 @@ Authors: Yury Kudryashov, David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Interval.Set.Monotone
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Order.Interval.Set.Monotone
 public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Order.Basic
+import Mathlib.Topology.Metrizable.Uniformity
+import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.OrderEndpoints
-public import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.OrderEndpoints
+import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Sorgenfrey line

@@ -134,14 +134,23 @@ def evaluate(f: Formula, values: Mapping[str, bool]) -> bool | None:
     if isinstance(f, Atom):
         v = values.get(f.property)
         return None if v is None else v == f.value
-    results = [evaluate(s, values) for s in f.subs]
     if isinstance(f, And):
-        if False in results:
-            return False
-        return True if all(r is True for r in results) else None
-    if True in results:
-        return True
-    return False if all(r is False for r in results) else None
+        has_none = False
+        for s in f.subs:
+            r = evaluate(s, values)
+            if r is False:
+                return False
+            if r is None:
+                has_none = True
+        return None if has_none else True
+    has_none = False
+    for s in f.subs:
+        r = evaluate(s, values)
+        if r is True:
+            return True
+        if r is None:
+            has_none = True
+    return None if has_none else False
 
 
 # ---------------------------------------------------------------------------
@@ -236,23 +245,43 @@ class PiBase:
     record_counts: dict[str, int] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
     _deductions: dict[str, Deduction] = field(default_factory=dict, repr=False)
+    _asserted_index: tuple[int, dict[str, dict[str, bool]]] | None = field(default=None, init=False, repr=False, compare=False)
+    _prover_index: tuple[int, list[PiTheorem], dict[str, list[PiTheorem]]] | None = field(default=None, init=False, repr=False, compare=False)
 
     def asserted(self, space: str) -> dict[str, bool]:
         """The asserted traits of ``space``: property uid -> value."""
-        return {p: t.value for (s, p), t in self.traits.items() if s == space}
+        cached = self._asserted_index
+        if cached is None or cached[0] != len(self.traits):
+            by_space: dict[str, dict[str, bool]] = {}
+            for (s, p), t in self.traits.items():
+                by_space.setdefault(s, {})[p] = t.value
+            cached = (len(self.traits), by_space)
+            self._asserted_index = cached
+        return dict(cached[1].get(space, ()))
+
+    def _get_prover_index(self) -> tuple[list[PiTheorem], dict[str, list[PiTheorem]]]:
+        cached = self._prover_index
+        if cached is None or cached[0] != len(self.theorems):
+            theorems = [self.theorems[k] for k in sorted(self.theorems)]
+            by_property = _build_by_property(theorems)
+            cached = (len(self.theorems), theorems, by_property)
+            self._prover_index = cached
+        return cached[1], cached[2]
 
     def theorem_list(self) -> list[PiTheorem]:
-        return [self.theorems[k] for k in sorted(self.theorems)]
+        return list(self._get_prover_index()[0])
 
     def deduce(self, space: str) -> Deduction:
         """Deduce every trait of ``space`` (cached)."""
         if space not in self._deductions:
-            self._deductions[space] = deduce(self.theorem_list(), self.asserted(space))
+            theorems, by_property = self._get_prover_index()
+            self._deductions[space] = Prover(theorems, self.asserted(space), by_property=by_property).run()
         return self._deductions[space]
 
     def refute(self, literals: Mapping[str, bool]) -> Proof | None:
         """If the theorems refute the conjunction ``literals``, the proof; else None."""
-        return refute(self.theorem_list(), literals)
+        theorems, by_property = self._get_prover_index()
+        return Prover(theorems, literals, by_property=by_property).run().contradiction_proof()
 
 
 # ---------------------------------------------------------------------------
@@ -591,13 +620,19 @@ class _Contradicted(Exception):
         self.c = c
 
 
+def _build_by_property(theorems: Sequence[PiTheorem]) -> dict[str, list[PiTheorem]]:
+    by_property: dict[str, list[PiTheorem]] = {}
+    for t in theorems:
+        for p in dict.fromkeys(formula_properties(t.when) + formula_properties(t.then)):
+            by_property.setdefault(p, []).append(t)
+    return by_property
+
+
 class Prover:
-    def __init__(self, theorems: Iterable[PiTheorem], given: Mapping[str, bool]):
+    def __init__(self, theorems: Iterable[PiTheorem], given: Mapping[str, bool], *,
+                 by_property: Mapping[str, list[PiTheorem]] | None = None):
         self.theorems = list(theorems)
-        self.by_property: dict[str, list[PiTheorem]] = {}
-        for t in self.theorems:
-            for p in dict.fromkeys(formula_properties(t.when) + formula_properties(t.then)):
-                self.by_property.setdefault(p, []).append(t)
+        self.by_property = by_property if by_property is not None else _build_by_property(self.theorems)
         self.values: dict[str, bool] = dict(given)
         self.derivations = {p: Derivation(p, v, None) for p, v in given.items()}
         self.queue: dict[str, PiTheorem] = {}

@@ -19,11 +19,17 @@ FORMAT = "topology-by-example.sparse-study.v1"
 LEAN_KEYS = frozenset({"module", "correctness", "coverage", "bounds"})
 DECLARATION_KEYS = frozenset({"row", "realised", "candidates", "witness_rows", "classify"})
 SOURCE_NAMES = ("CandidateCoverage.lean", "AllWitnessRows.lean", "StudyClassification.lean")
+_SHARED_RE = re.compile(r"WitnessShared\d{2}\.lean")
 _SHARD_RE = re.compile(r"WitnessShard\d{2}\.lean")
 
 
 def is_bundle_source_name(name: str) -> bool:
-    return name in SOURCE_NAMES or name == "WitnessCore.lean" or bool(_SHARD_RE.fullmatch(name))
+    return (
+        name in SOURCE_NAMES
+        or name == "WitnessCore.lean"
+        or bool(_SHARED_RE.fullmatch(name))
+        or bool(_SHARD_RE.fullmatch(name))
+    )
 
 
 def bundle_source_names(sources_or_manifest) -> tuple[str, ...]:
@@ -39,12 +45,53 @@ def bundle_source_names(sources_or_manifest) -> tuple[str, ...]:
         ordered.append("CandidateCoverage.lean")
     if "WitnessCore.lean" in key_set:
         ordered.append("WitnessCore.lean")
+    ordered.extend(sorted(k for k in key_set if _SHARED_RE.fullmatch(k)))
     ordered.extend(sorted(k for k in key_set if _SHARD_RE.fullmatch(k)))
     if "AllWitnessRows.lean" in key_set:
         ordered.append("AllWitnessRows.lean")
     if "StudyClassification.lean" in key_set:
         ordered.append("StudyClassification.lean")
     return tuple(ordered)
+
+
+def partition_witness_shards(witnesses, shard_count: int) -> dict[str, int]:
+    """Deterministically assign each witness pattern to a shard by rarest constituent space.
+
+    Clustering witnesses that share rare base spaces into the same shard eliminates most
+    cross-shard duplicate fact proofs and halves per-shard `Spaces/*` imports while keeping
+    shard sizes balanced.
+    """
+    from collections import Counter
+    from .content import expr_spaces, parse_expr
+
+    items = [
+        (w["pattern"], w["recipe"]) if isinstance(w, dict) else (w[0], w[1])
+        for w in witnesses
+    ]
+    if shard_count <= 1 or not items:
+        return {pattern: 0 for pattern, _ in items}
+    space_freq: Counter[str] = Counter()
+    item_spaces: dict[str, list[str]] = {}
+    for pattern, recipe in items:
+        sp = sorted(expr_spaces(parse_expr(recipe)))
+        item_spaces[pattern] = sp
+        space_freq.update(sp)
+    ordered = sorted(
+        items,
+        key=lambda item: (
+            sorted(item_spaces[item[0]], key=lambda s: (space_freq[s], s)),
+            item[1],
+            item[0],
+        ),
+    )
+    n = len(ordered)
+    result: dict[str, int] = {}
+    for shard_idx in range(shard_count):
+        lo = shard_idx * n // shard_count
+        hi = (shard_idx + 1) * n // shard_count
+        for pattern, _ in ordered[lo:hi]:
+            result[pattern] = shard_idx
+    return result
 # These fields only affect presentation or provenance, not generated proof statements.
 _PRESENTATION = frozenset({"body", "path", "name", "aliases", "references", "cross_ids", "sources",
                           "forms", "role", "example", "example_name", "hypothesis_phrase", "order", "notes",
@@ -85,7 +132,7 @@ def json_digest(value) -> str:
 
 def word(pattern: str) -> int:
     """The first displayed property is bit zero, as in the dense study interface."""
-    return sum((bit == "1") << i for i, bit in enumerate(pattern))
+    return int(pattern[::-1], 2) if pattern else 0
 
 
 @dataclass(frozen=True)
@@ -103,11 +150,25 @@ class SparseStudy:
 
     @property
     def candidates(self) -> dict[int, str]:
-        return {word(p): p for p in self.manifest["candidate_patterns"]}
+        pats = self.manifest["candidate_patterns"]
+        key = (id(pats), len(pats))
+        cached = self.__dict__.get("_candidates_cache")
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        res = {word(p): p for p in pats}
+        self.__dict__["_candidates_cache"] = (key, res)
+        return res
 
     @property
     def witnesses(self) -> dict[int, dict]:
-        return {word(w["pattern"]): w for w in self.manifest["witnesses"]}
+        wits = self.manifest["witnesses"]
+        key = (id(wits), len(wits))
+        cached = self.__dict__.get("_witnesses_cache")
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        res = {word(w["pattern"]): w for w in wits}
+        self.__dict__["_witnesses_cache"] = (key, res)
+        return res
 
 
 def load_sparse(root: Path, raw: dict, properties, ambient=()) -> SparseStudy:
@@ -327,9 +388,9 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
     return Open(questions[0][0]) if questions else Unresolved("candidate has no recorded unconditional witness or researched question")
 
 
-def check_sparse(c, s):
+def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None):
     from .slices import SliceReport, Unresolved, Refuted
-    problems = proof_problems(c, s)
+    problems = list(prechecked_problems) if prechecked_problems is not None else proof_problems(c, s, lean_dir)
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
     if s.lean is None and not s.in_progress:
@@ -401,7 +462,7 @@ def conditional_refutations(c, s) -> dict[int, list]:
     return out
 
 
-def sparse_status(c, s, report) -> dict:
+def sparse_status(c, s, report, *, refutations: dict[int, list] | None = None) -> dict:
     """Summarise candidates without treating conditional examples as ZFC witnesses.
 
     Existing outcome counts and bounds retain their unconditional meanings. New
@@ -429,7 +490,8 @@ def sparse_status(c, s, report) -> dict:
     unconditional = {r for r, outcome in report.results.items() if outcome.kind == "witness"}
     independent = {r for r, outcome in report.results.items() if outcome.kind == "independent"}
     conditional_rows = set().union(*contexts.values()) if contexts else set()
-    refutations = conditional_refutations(c, s)
+    if refutations is None:
+        refutations = conditional_refutations(c, s)
     refuted_contexts = {}
     for row, clauses in refutations.items():
         for clause in clauses:
@@ -582,13 +644,20 @@ def render_conditional_shards(c, s, *, shard_count: int = CONDITIONAL_SHARD_COUN
     shard_bodies: dict[int, tuple[str, set[str]]] = {}
     index_to_info: dict[int, tuple[str, str]] = {}
 
+    from dataclasses import replace as _replace
+    # Reuse read-only content fields and cached base-space rows across recipes; register_recipe
+    # only inserts into scratch.spaces and _required_context copies any space it substitutes on.
+    base_induced = c._induced
     for shard_idx in sorted(buckets):
         shard_mod = f"{prefix}{shard_idx:02d}"
         lines = []
         extra_space_mods: set[str] = set()
         for i, entry in buckets[shard_idx]:
-            scratch = c.scratch_copy()
             row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
+            scratch = _replace(c, spaces=dict(c.spaces))
+            scratch._induced = base_induced
+            scratch.__dict__["_rows"] = {k: v for k, v in c._rows.items()
+                                         if isinstance(k[0], str) and k[0] in c.spaces}
             for sp_id in expr_spaces(expr):
                 sp = c.spaces[sp_id]
                 if sp.lean and sp.lean.get("module"):
@@ -694,7 +763,203 @@ namespace {ns}
     return sources, index_to_info
 
 
-def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | None = None) -> list[str]:
+_CHECK_BATCH_SIZE = 128
+
+
+def _batched_examples(items: list[tuple[str, str]], *, batch_size: int = _CHECK_BATCH_SIZE) -> list[str]:
+    """Emit kernel-checked ``example`` declarations, batching large tables to cut per-command overhead."""
+    if len(items) < 32:
+        return [f'example : {stmt} := {proof}' for stmt, proof in items]
+    out: list[str] = []
+    for start in range(0, len(items), batch_size):
+        chunk = items[start:start + batch_size]
+        if len(chunk) == 1:
+            stmt, proof = chunk[0]
+            out.append(f'example : {stmt} := {proof}')
+        else:
+            conj = ' ∧ '.join(f'({stmt})' for stmt, _ in chunk)
+            proofs = ', '.join(proof for _, proof in chunk)
+            out.append(f'example : {conj} :=\n  ⟨{proofs}⟩')
+    return out
+
+
+def render_conditional_check(c, s, conditional_shard_map: dict[int, tuple[str, str]]) -> list[str]:
+    """Thin re-exports of sharded sparse conditional witnesses inside ``SliceCheck.lean``."""
+    from .content_lean import _lit, axiom_statement
+    lines = ['', f'/-! Sparse study {s.id}: conditional witness re-exports. -/',
+             f'namespace «sparse.{s.id}»', 'open Set Filter Topology Cardinal', '']
+    for i, entry in enumerate(s.sparse.conditional_recipes):
+        row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
+        shard_mod, typ = conditional_shard_map[i]
+        hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
+        args = ' '.join(f'branchAxiom{j}' for j in range(1, len(entry.axioms) + 1))
+        terms = ([_lit(c, pid, True, typ) for pid in s.ambient]
+                 + [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)])
+        conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
+        lines += [
+            f'theorem conditionalWitness{i} {hyps} : {conjunction} :=',
+            f'  {shard_mod}.conditionalWitness{i} {args}',
+            f'assert_standard_axioms conditionalWitness{i}',
+            '',
+        ]
+    return lines + [f'end «sparse.{s.id}»', '']
+
+
+SPARSE_CHECK_SHARD_THRESHOLD = 512
+SPARSE_CHECK_SHARD_COUNT = 4
+
+
+def _wrap_sparse_check_module(s, mod_name: str, body_lines: list[str], lean_dir: Path, *,
+                              extra_imports: tuple[str, ...] = (),
+                              use_classification: bool = True) -> str:
+    from .content_lean import generated_linter_options, needed_hand_written_modules
+
+    body_text = "\n".join(body_lines)
+    imports = []
+    if "assert_standard_axioms" in body_text:
+        imports.append("meta import TopologyByExample.Crosswalk.AssertDecl")
+    if use_classification:
+        imports.append(f"import {s.lean['module']}")
+    imports.extend(f"import {m}" for m in extra_imports)
+    imports.extend(f"import {m}" for m in needed_hand_written_modules(body_text, lean_dir))
+    linters = generated_linter_options(
+        "Per-command style linters for hand-written source are a large share of this module's cost.")
+    header = f"""/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+{chr(10).join(dict.fromkeys(imports))}
+
+/-!
+# Machine check of sparse study `{s.id}`
+
+GENERATED by `tools/gen_content_check.py` from `content/`. Do not edit by hand.
+
+The generator was written by Claude (Anthropic's AI model), Codex (OpenAI's AI model) and
+Gemini (Google's AI model) working under the direction of David R. MacIver, who reviews it
+and is responsible for it.
+-/
+
+set_option linter.style.longLine false
+set_option linter.longDeclaration false
+{linters}
+universe u
+
+namespace {mod_name}
+"""
+    return header + body_text + f"\nend {mod_name}\n"
+
+
+def render_sparse_check_modules(c, s, lean_dir: Path | None = None, *,
+                                shard_count: int = SPARSE_CHECK_SHARD_COUNT) -> dict[str, str]:
+    """Render standalone parallel Lean check module(s) for one sparse study's unconditional bundle.
+
+    Large studies (``candidate_count >= SPARSE_CHECK_SHARD_THRESHOLD``) split their candidate and
+    witness row checks across ``shard_count`` parallel shards so Lake checks them concurrently.
+    When the witness bundle is sharded, each check shard imports only the subset of `WitnessShard`
+    modules whose `realises` theorems it checks, and non-zero shards bypass `StudyClassification`
+    so they compile in parallel with it.
+    """
+    from .content import parse_expr
+    from .content_lean import LEAN_DIR, slice_lean_name
+
+    lean_dir = LEAN_DIR if lean_dir is None else lean_dir
+    base_mod = f"TopologyByExample.Generated.SliceCheckSparse{slice_lean_name(s)}"
+    m = s.sparse.manifest
+    prefix = m['module_prefix']
+    shard_files = sorted(name for name in m['source_sha256'] if _SHARD_RE.fullmatch(name))
+    k, w = m['candidate_count'], m['witness_count']
+    if k < SPARSE_CHECK_SHARD_THRESHOLD or shard_count <= 1:
+        extra = tuple(f"{prefix}.{Path(name).stem}" for name in shard_files)
+        return {
+            base_mod: _wrap_sparse_check_module(
+                s, base_mod, render_check(c, s, include_conditional=False), lean_dir,
+                extra_imports=extra,
+            )
+        }
+
+    n = len(s.properties)
+    d = m['declarations']
+    cand_items = [
+        (f'{d["candidates"]} ⟨{i}, of_decide_eq_true rfl⟩ = '
+         f'(fun j : Fin {n} ↦ ({word(pattern)} : Nat).testBit j.val)', 'rfl')
+        for i, pattern in enumerate(m['candidate_patterns'])
+    ]
+    wit_row_items = []
+    wit_realises_by_shard: dict[int, list[tuple[str, str]]] = {i: [] for i in range(shard_count)}
+    extra_witness_shards: dict[int, set[str]] = {i: set() for i in range(shard_count)}
+    pattern_to_wshard = (
+        partition_witness_shards(m['witnesses'], len(shard_files)) if shard_files else {}
+    )
+    wshard_count = len(shard_files)
+    for i, entry in enumerate(m['witnesses']):
+        encoded = f'(fun j : Fin {n} ↦ ({word(entry["pattern"])} : Nat).testBit j.val)'
+        typ = recipe_type(c, parse_expr(entry['recipe']))
+        decl = prefix + '.Witnesses.realises' + str(entry['proof_index'])
+        wit_row_items.append((f'{d["witness_rows"]} ⟨{i}, of_decide_eq_true rfl⟩ = {encoded}', 'rfl'))
+        if shard_files:
+            ws_idx = pattern_to_wshard[entry['pattern']]
+            check_idx = min(shard_count - 1, ws_idx * shard_count // wshard_count)
+            extra_witness_shards[check_idx].add(f"{prefix}.WitnessShard{ws_idx:02d}")
+        else:
+            check_idx = min(shard_count - 1, i * shard_count // max(w, 1))
+        wit_realises_by_shard[check_idx].append((f'{d["row"]} ({typ}) = {encoded}', decl))
+
+    def _slice(items, idx):
+        size = (len(items) + shard_count - 1) // shard_count
+        return items[idx * size:(idx + 1) * size]
+
+    out: dict[str, str] = {}
+    for idx in range(shard_count):
+        mod_name = f"{base_mod}{idx:02d}"
+        if idx == 0:
+            lines = render_check(
+                c, s, include_conditional=False,
+                cand_items=_slice(cand_items, 0),
+                wit_row_items=_slice(wit_row_items, 0),
+                wit_realises_items=wit_realises_by_shard[0],
+            )
+            extra = tuple(sorted(extra_witness_shards[0]))
+            out[mod_name] = _wrap_sparse_check_module(
+                s, mod_name, lines, lean_dir, extra_imports=extra, use_classification=True,
+            )
+        else:
+            lines = [
+                '', f'/-! Sparse study {s.id}: table and witness carrier checks (shard {idx:02d}). -/',
+                f'namespace «sparse.{s.id}.shard{idx:02d}»',
+                'open Set Filter Topology Cardinal',
+                '-- Exact equalities can unfold large finite tables.',
+                'set_option maxRecDepth 20000', '',
+                *_batched_examples(_slice(cand_items, idx)),
+                *_batched_examples(_slice(wit_row_items, idx)),
+                *_batched_examples(wit_realises_by_shard[idx]),
+                f'end «sparse.{s.id}.shard{idx:02d}»', '',
+            ]
+            extra = (
+                f"{prefix}.CandidateCoverage",
+                f"{prefix}.AllWitnessRows",
+                *sorted(extra_witness_shards[idx]),
+            )
+            out[mod_name] = _wrap_sparse_check_module(
+                s, mod_name, lines, lean_dir, extra_imports=extra, use_classification=False,
+            )
+    return out
+
+
+def render_sparse_check_module(c, s, lean_dir: Path | None = None) -> tuple[str, str]:
+    """Single-module entry point kept for callers expecting one module."""
+    mods = render_sparse_check_modules(c, s, lean_dir, shard_count=1)
+    return next(iter(mods.items()))
+
+
+def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | None = None,
+                 include_conditional: bool = True,
+                 cand_items: list[tuple[str, str]] | None = None,
+                 wit_row_items: list[tuple[str, str]] | None = None,
+                 wit_realises_items: list[tuple[str, str]] | None = None) -> list[str]:
     """Bind the generated sparse interface to the current record, with no cube scan.
 
     These kernel-checked equalities, not the manifest's status or claimed digests,
@@ -730,15 +995,28 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
     else:
         lines += [f'example : {d["realised"]} =',
                   f'    {{r : Fin {n} → Bool | ∃ X : Type, ∃ t : TopologicalSpace X, @{d["row"]} X t = r}} := rfl']
-    for i, pattern in enumerate(m['candidate_patterns']):
-        lines += [f'example : {d["candidates"]} ⟨{i}, by decide⟩ =',
-                  f'    (fun j : Fin {n} ↦ ({word(pattern)} : Nat).testBit j.val) := rfl']
-    for i, entry in enumerate(m['witnesses']):
-        encoded = f'(fun j : Fin {n} ↦ ({word(entry["pattern"])} : Nat).testBit j.val)'
-        typ = recipe_type(c, parse_expr(entry['recipe']))
-        decl = m['module_prefix'] + '.Witnesses.realises' + str(entry['proof_index'])
-        lines += [f'example : {d["witness_rows"]} ⟨{i}, by decide⟩ = {encoded} := rfl',
-                  f'example : {d["row"]} ({typ}) = {encoded} := {decl}']
+    if cand_items is None:
+        use_term_fin = k >= 32
+        cand_items = [
+            (f'{d["candidates"]} ⟨{i}, {"of_decide_eq_true rfl" if use_term_fin else "by decide"}⟩ = '
+             f'(fun j : Fin {n} ↦ ({word(pattern)} : Nat).testBit j.val)', 'rfl')
+            for i, pattern in enumerate(m['candidate_patterns'])
+        ]
+    lines += _batched_examples(cand_items)
+    if wit_row_items is None or wit_realises_items is None:
+        wit_row_items = []
+        wit_realises_items = []
+        use_term_wit = w >= 32
+        for i, entry in enumerate(m['witnesses']):
+            encoded = f'(fun j : Fin {n} ↦ ({word(entry["pattern"])} : Nat).testBit j.val)'
+            typ = recipe_type(c, parse_expr(entry['recipe']))
+            decl = m['module_prefix'] + '.Witnesses.realises' + str(entry['proof_index'])
+            wit_row_items.append(
+                (f'{d["witness_rows"]} ⟨{i}, {"of_decide_eq_true rfl" if use_term_wit else "by decide"}⟩ = {encoded}', 'rfl')
+            )
+            wit_realises_items.append((f'{d["row"]} ({typ}) = {encoded}', decl))
+    lines += _batched_examples(wit_row_items)
+    lines += _batched_examples(wit_realises_items)
     lines += [f'example (r : Fin {n} → Bool) : {d["classify"]} r =',
               f'    TopologyByExample.Slices.Sparse.classify {d["witness_rows"]} {d["candidates"]} r := rfl',
               f'example (r : Fin {n} → Bool) :',
@@ -748,6 +1026,8 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
               f'    ∃ i, {d["row"]} X = {d["candidates"]} i := {proof["coverage"]} X{amb_args}',
               f'example : {d["realised"]}.ncard ∈ Set.Icc {w} {k} := {proof["bounds"]}']
     lines += [f'assert_standard_axioms {proof[key]}' for key in ('correctness', 'coverage', 'bounds')]
+    if not include_conditional:
+        return lines + [f'end «sparse.{s.id}»', '']
     if conditional_shard_map:
         for i, entry in enumerate(s.sparse.conditional_recipes):
             row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)

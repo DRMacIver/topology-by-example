@@ -26,6 +26,8 @@ public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompleteErdos
@@ -66,6 +68,7 @@ public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Telophase
@@ -120,6 +123,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -396,6 +404,18 @@ example : Cardinal.mk TopologyByExample.CompleteErdos = Cardinal.continuum :=
 -- complete-erdos-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdos :=
     inferInstance
+-- complete-erdos-space: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompleteErdos) :=
+    TopologyByExample.PolishSpaces.completeErdos_not_embeddableInRealLine
+-- complete-erdos-space: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.CompleteErdos) :=
+    TopologyByExample.PolishSpaces.completeErdos_not_hasIsolatedPoint
+-- complete-erdos-space: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.CompleteErdos :=
+    TopologyByExample.PolishSpaces.completeErdos_nowhereLocallyCompact
+-- complete-erdos-space: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CompleteErdos) :=
+    TopologyByExample.PolishSpaces.completeErdos_not_rigid
 -- complete-erdos-space: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.CompleteErdos :=
     inferInstance
@@ -819,12 +839,24 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Infinit
 -- infinite-broom: connected = true
 example : PreconnectedSpace TopologyByExample.InfiniteBroom :=
     TopologyByExample.InfiniteBroom.preconnectedSpace
+-- infinite-broom: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.InfiniteBroom) :=
+    TopologyByExample.PolishSpaces.infiniteBroom_not_embeddableInRealLine
+-- infinite-broom: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.InfiniteBroom :=
+    TopologyByExample.PolishSpaces.infiniteBroom_hasCountableDispersionSet
+-- infinite-broom: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.InfiniteBroom) :=
+    TopologyByExample.PolishSpaces.infiniteBroom_not_homogeneous
 -- infinite-broom: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.InfiniteBroom) :=
     TopologyByExample.InfiniteBroom.not_locallyConnectedSpace
 -- infinite-broom: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.InfiniteBroom) :=
     TopologyByExample.InfiniteBroom.not_pathPreconnectedSpace
+-- infinite-broom: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.InfiniteBroom) :=
+    TopologyByExample.PolishSpaces.infiniteBroom_not_rigid
 -- infinite-broom: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.InfiniteBroom :=
     TopologyByExample.InfiniteBroom.sigmaCompactSpace
@@ -935,6 +967,41 @@ example : Nonempty TopologyByExample.KnasterTychonoffPlankBouquet :=
 -- Condition nontrivial of knaster-tychonoff-plank-bouquet
 example : Nontrivial TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.nontrivial
+-- kunen-ch-corson-diag-quot-prod-seq
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) := inferInstance
+-- kunen-ch-corson-diag-quot-prod-seq: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.compactSpace
+-- kunen-ch-corson-diag-quot-prod-seq: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.not_completelyNormalSpace
+-- kunen-ch-corson-diag-quot-prod-seq: corson-compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CorsonCompactSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.corsonCompactSpace
+-- kunen-ch-corson-diag-quot-prod-seq: countable-chain-condition = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ∀ S : Set (Set (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.ccc
+-- kunen-ch-corson-diag-quot-prod-seq: first-countable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(FirstCountableTopology (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.not_firstCountableTopology
+-- kunen-ch-corson-diag-quot-prod-seq: separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch)) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.not_separableSpace
+-- kunen-ch-corson-diag-quot-prod-seq: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.t2Space
+-- kunen-ch-corson-diag-quot-prod-seq: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.weightAtMostContinuum
+-- kunen-ch-corson-diag-quot-prod-seq: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.zeroDimensionalSpace
+-- Condition nonempty of kunen-ch-corson-diag-quot-prod-seq
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.nonempty
+-- Condition nontrivial of kunen-ch-corson-diag-quot-prod-seq
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
+    TopologyByExample.KunenChCorsonDiagQuotProdSeq.nontrivial
 -- measure-algebra-stone-space
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraStoneSpace.Space := inferInstance
 -- measure-algebra-stone-space: compact = true
@@ -1042,6 +1109,47 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of miller-power-sorgenfrey-blowup
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerSorgenfreyBlowUp required_pos_ch) :=
     TopologyByExample.MillerPowerSorgenfreyBlowUp.nontrivial required_pos_ch
+-- nyikos-bella-ch-radial
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) := inferInstance
+-- nyikos-bella-ch-radial: cardinality-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) ≤ Cardinal.continuum :=
+    TopologyByExample.NyikosBellaChRadial.cardinalityAtMostContinuum required_pos_ch
+-- nyikos-bella-ch-radial: compact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.compactSpace required_pos_ch
+-- nyikos-bella-ch-radial: completely-normal = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch)) :=
+    TopologyByExample.NyikosBellaChRadial.not_completelyNormalSpace required_pos_ch
+-- nyikos-bella-ch-radial: countable-tightness = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch)) :=
+    TopologyByExample.NyikosBellaChRadial.not_countablyTightSpace required_pos_ch
+-- nyikos-bella-ch-radial: hereditarily-separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch)) :=
+    TopologyByExample.NyikosBellaChRadial.not_hereditarilySeparableSpace required_pos_ch
+-- nyikos-bella-ch-radial: radial = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.RadialSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.radialSpace required_pos_ch
+-- nyikos-bella-ch-radial: scattered = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.scatteredSpace required_pos_ch
+-- nyikos-bella-ch-radial: separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.separableSpace required_pos_ch
+-- nyikos-bella-ch-radial: t2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.t2Space required_pos_ch
+-- nyikos-bella-ch-radial: weight-at-most-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.weightAtMostContinuum required_pos_ch
+-- nyikos-bella-ch-radial: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.zeroDimensionalSpace required_pos_ch
+-- Condition nonempty of nyikos-bella-ch-radial
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.nonempty required_pos_ch
+-- Condition nontrivial of nyikos-bella-ch-radial
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.NyikosBellaChRadial.Space required_pos_ch) :=
+    TopologyByExample.NyikosBellaChRadial.nontrivial required_pos_ch
 -- omega-one-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) := inferInstance
 -- omega-one-tail-circle-plus-point
@@ -1111,6 +1219,47 @@ example : Nonempty TopologyByExample.OmegaOneTailHalfDisc :=
 -- Condition nontrivial of omega-one-tail-half-disc
 example : Nontrivial TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.nontrivial
+-- open-rigid-dendrite
+noncomputable example : TopologicalSpace TopologyByExample.OpenRigidDendrite := inferInstance
+-- open-rigid-dendrite: compact = false
+example : ¬(CompactSpace TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.OpenRigidDendrite.not_compactSpace
+-- open-rigid-dendrite: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.isCompletelyMetrizableSpace
+-- open-rigid-dendrite: contractible = true
+example : ContractibleSpace TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.contractibleSpace
+-- open-rigid-dendrite: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.OpenRigidDendrite.not_embeddableInRealLine
+-- open-rigid-dendrite: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.OpenRigidDendrite.not_fixedPointProperty
+-- open-rigid-dendrite: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.hasCountableDispersionSet
+-- open-rigid-dendrite: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.locallyCompactSpace
+-- open-rigid-dendrite: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.locallyConnectedSpace
+-- open-rigid-dendrite: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.rigidSpace
+-- open-rigid-dendrite: second-countable = true
+example : SecondCountableTopology TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.secondCountableTopology
+-- open-rigid-dendrite: t2 = true
+example : T2Space TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.t2Space
+-- Condition nonempty of open-rigid-dendrite
+example : Nonempty TopologyByExample.OpenRigidDendrite :=
+    (let _ := TopologyByExample.OpenRigidDendrite.nontrivial; inferInstance)
+-- Condition nontrivial of open-rigid-dendrite
+example : Nontrivial TopologyByExample.OpenRigidDendrite :=
+    TopologyByExample.OpenRigidDendrite.nontrivial
 -- ray-extension-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.RayExtensionBernsteinCone := inferInstance
 -- ray-extension-bernstein-cone: arc-connected = true
@@ -1148,6 +1297,27 @@ example : Nontrivial TopologyByExample.RayExtensionBernsteinCone :=
     TopologyByExample.RayExtensionBernsteinCone.nontrivial
 -- real-power
 noncomputable example : TopologicalSpace (ℕ → ℝ) := inferInstance
+-- real-power: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → ℝ) :=
+    TopologyByExample.PolishSpaces.realPower_admitsTopologicalGroupStructure
+-- real-power: contractible = true
+example : ContractibleSpace (ℕ → ℝ) :=
+    TopologyByExample.PolishSpaces.realPower_contractible
+-- real-power: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → ℝ) :=
+    TopologyByExample.PolishSpaces.realPower_countableDenseHomogeneous
+-- real-power: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine (ℕ → ℝ)) :=
+    TopologyByExample.PolishSpaces.realPower_not_embeddableInRealLine
+-- real-power: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (ℕ → ℝ)) :=
+    TopologyByExample.PolishSpaces.realPower_not_hasCountableDispersionSet
+-- real-power: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace (ℕ → ℝ) :=
+    TopologyByExample.PolishSpaces.realPower_nowhereLocallyCompact
+-- real-power: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → ℝ)) :=
+    TopologyByExample.PolishSpaces.not_weaklyInfiniteDimensionalSpace_realPower
 -- Result real-power/separable-metrizable-embeds: Every separable metrizable space embeds in it
 noncomputable example := @TopologyByExample.RealPower.exists_isEmbedding
 assert_standard_axioms TopologyByExample.RealPower.exists_isEmbedding
@@ -1156,6 +1326,9 @@ example : Nonempty (ℕ → ℝ) :=
     inferInstance
 -- three-closed-intervals
 noncomputable example : TopologicalSpace ((unitInterval ⊕ unitInterval) ⊕ unitInterval) := inferInstance
+-- three-closed-intervals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((unitInterval ⊕ unitInterval) ⊕ unitInterval)) :=
+    TopologyByExample.PolishSpaces.threeClosedIntervals_not_cdh
 -- Result three-closed-intervals/closure-interior-closure: The corresponding closure–complement subset is a finite interval sum
 noncomputable example := @TopologyByExample.FiniteRealIntervalSums.closureInteriorClosureHomeomorph
 assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.closureInteriorClosureHomeomorph

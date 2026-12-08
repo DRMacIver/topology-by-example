@@ -1,0 +1,76 @@
+\chapter{Connectedness, Disconnectedness, and Homotopy}
+\label{chap:conn-homotopy}
+
+\section{The Eleven Surviving Connectedness Properties}
+
+Inside the class of Polish spaces, the eleven surviving Volume~1 connectedness invariants separate
+three distinct regimes:
+\begin{itemize}
+  \item \textbf{Positive connectedness:} connected ($\mathrm{C}$), path connected ($\mathrm{PC}$),
+    and locally connected ($\mathrm{LC}$). By the Mazurkiewicz--Moore theorem, a Polish space is
+    locally connected if and only if it is locally path connected; in particular, every connected
+    locally connected Polish space is path connected.
+  \item \textbf{Fragile connectedness:} biconnected ($\mathrm{BiC}$) and having a dispersion point
+    ($\mathrm{Disp}$). A connected space is biconnected if it cannot be partitioned into two
+    disjoint nondegenerate connected subsets, and $p \in X$ is a dispersion point if
+    $X \setminus \{p\}$ is totally disconnected. Every space with a dispersion point is biconnected,
+    and every nondegenerate biconnected Hausdorff space is punctiform and cannot be $\sigma$-compact
+    or weakly locally compact \cite{nadler-continuum-theory,steen-seebach-2e}.
+  \item \textbf{Disconnectedness hierarchy:}
+    \[
+      \mathrm{Disc} \implies \mathrm{Sc} \implies \mathrm{ZD} \implies \mathrm{TS}
+      \implies \mathrm{TD} \implies \mathrm{TPD}.
+    \]
+    Every scattered Polish space is countable (since a second-countable scattered space is
+    countable) and hence $\sigma$-compact; conversely, by the Baire category theorem, every
+    countable Polish space is scattered. In the non-compact Polish regime, Erd\H{o}s's complete
+    space $\mathfrak{E}_c$ separates totally disconnected from zero-dimensional
+    \cite{erdos-1940}, whereas every locally compact Hausdorff totally disconnected space is
+    zero-dimensional.
+\end{itemize}
+
+\section{Punctiformity and Countable Dispersion Sets}
+
+Between total disconnectedness and total path disconnectedness sits \emph{punctiformity}:
+
+\begin{definition}
+A topological space $X$ is \emph{punctiform} ($\mathrm{Pct}$) if every compact connected subset of
+$X$ has at most one point.
+\end{definition}
+
+Every totally disconnected space is punctiform, and every punctiform space is totally path
+disconnected (since the image of a nonconstant path is a nondegenerate compact connected subset).
+In a compact Hausdorff space, punctiformity coincides with total disconnectedness; outside the
+compact setting, nondegenerate biconnected Hausdorff spaces are punctiform without being totally
+disconnected.
+
+\begin{definition}
+A space $X$ \emph{has a countable dispersion set} ($\mathrm{CDS}$) if there exists a countable
+subset $D \subseteq X$ such that $X \setminus D$ is totally disconnected.
+\end{definition}
+
+Every totally disconnected space trivially has $D = \emptyset$ as a countable dispersion set, every
+space with a dispersion point has $D = \{p\}$, and every subspace of $\R$ has $f^{-1}(\Q)$ as a
+countable dispersion set. Note that $\mathrm{CDS}$ does \emph{not} imply punctiformity: the unit
+interval $\I$ and the real line $\R$ both have $\Q$ as a countable dispersion set while containing
+nondegenerate continua.
+
+\section{Contractibility and the Fixed-Point Property}
+
+The remaining two invariants of Group~2 bring algebraic topology into the Polish classification:
+
+\begin{definition}
+A space $X$ is \emph{contractible} ($\mathrm{Ctr}$) if it is homotopy equivalent to a one-point
+space (equivalently, $\mathrm{id}_X$ is homotopic to a constant map). It has the
+\emph{fixed-point property} ($\mathrm{FPP}$) if every continuous self-map $f : X \to X$ has a
+point $x \in X$ with $f(x) = x$.
+\end{definition}
+
+Both properties force $X$ to be nonempty and connected; contractibility further implies path
+connectedness. In particular, a contractible space cannot be totally path disconnected unless it is
+a singleton, and no space with more than one point can simultaneously admit a topological group
+structure and satisfy the fixed-point property (left translation by any non-identity element is
+fixed-point-free). On compact convex Euclidean sets, Brouwer's fixed-point theorem pairs
+$\mathrm{Ctr}$ with $\mathrm{FPP}$, whereas $\R$ and $[0,1)$ are contractible without $\mathrm{FPP}$,
+and planar continua such as the Warsaw circle satisfy $\mathrm{FPP}$ without being contractible
+\cite{bing-1959-fpp,nadler-continuum-theory}.

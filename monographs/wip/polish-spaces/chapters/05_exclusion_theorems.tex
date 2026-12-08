@@ -1,0 +1,244 @@
+\chapter{Formalised Exclusion Theory}
+\label{chap:exclusions}
+
+Between Version~0.1.0 and Version~\MonographVersion, the Lean~4 implication library for Polish
+spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $82$ verified $\ZFC$
+exclusion theorems reducing the candidate cover by $71.6\%$ to \PolishCandCount\ profiles. Every
+result stated as a Theorem in this chapter is machine-checked in Lean~4 without axioms beyond
+$\ZFC$ (and compiled into the sparse candidate certificate
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Slices.\allowbreak{}PolishSpaces.\allowbreak{}CandidateCoverage});
+\Cref{app:theorems} provides the full mechanical index.
+
+\section{Core Structural Implications}
+
+The foundational module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesCore}
+establishes the elementary lattice of implications linking our five property groups:
+\begin{itemize}
+  \item \textbf{Connectedness and punctiformity.} $\mathrm{TD} \implies \mathrm{Pct} \implies
+    \mathrm{TPD}$; every Hausdorff biconnected space is punctiform; every compact Hausdorff
+    punctiform space is totally disconnected; and every totally disconnected space or space with a
+    dispersion point has a countable dispersion set ($\mathrm{TD} \implies \mathrm{CDS}$,
+    $\mathrm{Disp} \implies \mathrm{CDS}$).
+  \item \textbf{Homotopy and fixed points.} $\mathrm{Ctr} \implies \mathrm{PC} \implies \mathrm{C}$
+    and $\mathrm{FPP} \implies \mathrm{C}$; any contractible totally path-disconnected space, or any
+    topological group with the fixed-point property, has at most one point.
+  \item \textbf{Compactness and Baire category.} Every scattered second-countable space is
+    countable and $\sigma$-compact; conversely, every countable completely metrizable space is
+    scattered. No nonempty $\sigma$-compact Hausdorff Baire space is nowhere locally compact.
+  \item \textbf{Symmetry and local structure.} $\mathrm{Grp} \implies \mathrm{BiH} \implies
+    \mathrm{Hom}$. Every homogeneous space with an isolated point is discrete; every homogeneous
+    space that is not nowhere locally compact is locally compact; every connected second-countable
+    Baire $\mathrm{CDH}$ space is homogeneous; and every scattered second-countable $\mathrm{CDH}$
+    space is discrete. Any homogeneous rigid, homogeneous dispersion-point, or separable $T_1$
+    $\mathrm{CDH}$ rigid space has at most one point.
+\end{itemize}
+
+\section{Linear Orderability and Real-Line Embeddings}
+
+The module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}Polish\allowbreak{}Spaces\allowbreak{}OrderDim}
+(together with
+\texttt{Polish\allowbreak{}Spaces\allowbreak{}DimDecomp})
+completely resolves the orderability and real-line embedding hierarchy for Polish spaces,
+eliminating over $3{,}350$ candidates on its own.
+
+\begin{theorem}[Herrlich's Orderability and Real-Line Embedding Theorems \cite{herrlich-1965}]
+\label{thm:order-real-line}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item If $X$ is zero-dimensional, second countable, and $T_1$, then $X$ is both linearly
+    orderable and embeddable in $\R$.
+  \item If $X$ is second countable and linearly orderable, then $X$ is embeddable in $\R$.
+  \item If $X$ is connected and embeddable in $\R$, then $X$ is linearly orderable, locally
+    connected, and locally compact; if moreover $X$ is nonempty, then $X$ is contractible.
+  \item A space $X$ embeddable in $\R$ has the fixed-point property if and only if $X$ is
+    nonempty, compact, and connected.
+  \item Every connected, compact, homogeneous subspace of $\R$ has at most one point.
+  \item Every nowhere locally compact subspace of $\R$ is zero-dimensional.
+  \item Every homogeneous subspace of $\R$ that is not totally disconnected is locally connected,
+    locally compact, non-compact, countable dense homogeneous, and admits a topological group
+    structure (indeed, it is homeomorphic to $D \times \R$ for a nonempty countable discrete
+    space $D$).
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch (as formalised in Lean~4).}
+For~(1), a countable clopen basis yields both a binary Cantor-style embedding $x \mapsto
+\sum_n 2 \cdot 3^{-(n+1)} \mathbf{1}_{U_n}(x)$ into $\R$ and a refining tree of clopen convex
+pieces ordered by endpoint framing so that every clopen basic neighbourhood is a union of open
+order intervals. For~(2), second countability yields a countable order-dense skeleton together with
+at most countably many adjacent order jumps; weighting both over convergent geometric series
+produces an order-preserving topological embedding into $\R$. For~(3)--(5), the image of a
+connected subspace of $\R$ is an interval, which is convex (contractible when nonempty), locally
+connected, locally compact, and has the fixed-point property if and only if it is a nonempty closed
+bounded interval $[a, b]$. For~(6), a nowhere locally compact subspace of $\R$ contains no
+nondegenerate interval, so its complement is dense in $\R$ and rational-avoiding open intervals
+form a clopen basis. For~(7), homogeneity translates any nondegenerate connected interval component
+onto every point, forcing every component to be an open interval and hence clopen. $\blacksquare$
+
+\section{Zero-Dimensional Polish Characterizations}
+
+In the zero-dimensional sector, three classical back-and-forth characterization theorems collapse
+almost all crowded (isolated-point-free) Polish models to just three spaces: the Cantor set
+$2^\omega$, the locally compact product $\N \times 2^\omega$, and the Baire space $\N^\N$. All
+three characterizations and their symmetry consequences are proved in
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesZeroDimChar}.
+
+\begin{theorem}[Brouwer \cite{brouwer-1910} and Alexandroff--Urysohn \cite{alexandroff-urysohn-1928}]
+\label{thm:brouwer-au}
+Let $X$ be a nonempty, zero-dimensional, second-countable $T_1$ space.
+\begin{enumerate}
+  \item If $X$ is compact and has no isolated point, then $X \cong \{0, 1\}^{\N}$.
+  \item If $X$ is locally compact, non-compact, and has no isolated point, then
+    $X \cong \N \times \{0, 1\}^{\N}$.
+  \item If $X$ is completely metrizable and nowhere locally compact, then $X \cong \N^{\N}$.
+\end{enumerate}
+In all three cases, $X$ admits a topological group structure, is countable dense homogeneous, and
+is not rigid.
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+In~(1), repeated bisection of nonempty clopen sets of vanishing diameter builds a Cantor scheme of
+clopen partitions giving a homeomorphism onto $\{0, 1\}^\N$. In~(2), a countable exhaustion by
+compact clopen sets decomposes $X$ into a countably infinite discrete union of nonempty compact
+crowded clopen pieces, each homeomorphic to $\{0, 1\}^\N$ by~(1). In~(3), a complete metric
+combined with nowhere local compactness allows every nonempty clopen set to be partitioned into
+infinitely many nonempty clopen subsets of arbitrarily small diameter, producing a Lusin scheme
+whose branches yield a homeomorphism onto $\N^\N$. Finally, a unified clopen-cylinder
+back-and-forth theorem establishes $\mathrm{CDH}$ directly for both $\{0,1\}^\N$ and $\N^\N$, while
+$(\Z/2\Z)^\N$, $\Z \times (\Z/2\Z)^\N$, and $\Z^\N$ provide compatible topological group
+structures. $\blacksquare$
+
+Together with \Cref{thm:order-real-line}, \Cref{thm:brouwer-au} shrinks the entire
+zero-dimensional Polish sector to just $42$ candidate profiles (\Cref{tab:polish-compact-strata}),
+of which $17$ are already realised in $\ZFC$.
+
+\section{Compactness, Punctiformity, Countable Dispersion, and Rigidity}
+
+The modules
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesCompactDim}
+and \texttt{PolishSpacesGlue}
+formalise six further structure theorems that cut deeply into the $\sigma$-compact, punctiform,
+$\mathrm{CDH}$, and scattered sectors (eliminating over $1{,}600$ candidates):
+
+\begin{theorem}[Punctiformity, Countable Sum, and Invariant Open Sets]
+\label{thm:compact-dim-cdh}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item If $X$ is connected, Hausdorff, punctiform, and not nowhere locally compact, then
+    $|X| \le 1$. Consequently, every locally compact Hausdorff punctiform space is totally
+    disconnected.
+  \item If $X$ is $\sigma$-compact, regular, $T_1$, and punctiform, then $X$ is zero-dimensional.
+  \item If $X$ is $\sigma$-compact, regular, $T_1$, and has a countable dispersion set, then
+    $\dim X \le 1$.
+  \item If $X$ is $\sigma$-compact, second countable, Hausdorff, Baire, and countable dense
+    homogeneous, then $X$ is locally compact.
+  \item Every nonempty countable discrete space admits a topological group structure.
+  \item Every scattered $T_1$ rigid space has at most one point (hence is discrete).
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+For~(1), if $x$ has a compact neighbourhood $K$, then in compact Hausdorff $K$ the connected
+component of $x$ equals the intersection of all relatively clopen neighbourhoods of $x$ in $K$;
+punctiformity reduces that component to $\{x\}$, compactness traps a clopen piece inside
+$\mathrm{int}(K)$, and connectedness forces $X = K$ to be a singleton. For~(2), each compact piece
+$K_n$ in a countable cover is compact Hausdorff punctiform and therefore zero-dimensional; since a
+$\sigma$-compact regular $T_1$ space is Lindel\"of and normal, the countable sum theorem for closed
+zero-dimensional subsets makes $X$ zero-dimensional. For~(3), removing a countable dispersion set
+$D$ leaves a totally disconnected (hence punctiform) complement; normality allows any finite open
+cover to be shrunk first around the countably many points of $D$ and then refined to order $1$ on
+the closed zero-dimensional pieces disjoint from $D$, yielding order at most $2$ overall. Note that
+the $\sigma$-compact hypothesis is essential here: in the non-$\sigma$-compact Polish setting,
+Rubin, Schori, and Walsh constructed strongly infinite-dimensional totally disconnected Polish
+spaces \cite{rubin-schori-walsh-1979}. For~(4), the open set $L$ of points with a compact
+neighbourhood is invariant under every autohomeomorphism and is nonempty (by Baire category on a
+$\sigma$-compact cover) whenever $X \ne \emptyset$; if $X \setminus L$ contained a point $p$, then
+a countable dense subset $D \subseteq L$ could not be mapped onto $D \cup \{p\}$ by any
+autohomeomorphism, contradicting $\mathrm{CDH}$. For~(6), any scattered $T_1$ space with at least
+two points possesses at least two isolated points $x_0 \ne x_1$ (the first in $X$, the second in
+the closed complement $X \setminus \{x_0\}$), and swapping $x_0$ and $x_1$ contradicts rigidity.
+$\blacksquare$
+
+\section{Kuhn's Cubical Sperner Lemma, Brouwer Fixed Points, and Dimension Lower Bounds}
+
+To separate the higher-dimensional strata ($\dim > 1$, $\mathrm{CD} \land \neg\mathrm{FD}$, and
+$\neg\mathrm{WID}$) and prove the fixed-point property for finite cubes and the Hilbert cube, the
+module
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesBrouwerDim}
+formalises Kuhn's cubical Sperner lemma \cite{kuhn-1960} directly on the discrete $n$-cube
+$\{0, \dots, m+1\}^n$ triangulated by Kuhn simplices $(\mathrm{base}, \pi) \in \{0, \dots, m\}^n
+\times S_n$, together with closed-subspace inheritance of $\dim \le n$, $\mathrm{FD}$, and
+$\mathrm{WID}$.
+
+\begin{theorem}[Cubical Sperner Corollaries in Lean~4]
+\label{thm:sperner-brouwer}
+For every $n \in \N$:
+\begin{enumerate}
+  \item \textbf{Brouwer and Schauder--Tychonoff fixed-point theorems:} Both $[0, 1]^n$ and the
+    Hilbert cube $[0, 1]^{\N}$ have the fixed-point property.
+  \item \textbf{Lebesgue covering-dimension theorem:} $\neg\mathrm{CoveringDimLe}([0, 1]^{n+1}, n)$.
+    In particular, $[0,1]^2$, $\R^2$, $S^1 \times S^1$, $\R \times [0,1)$, $S^2$, $[0,1]^{\N}$, and
+    $\R^{\N}$ all fail $\dim{\le}1$.
+  \item \textbf{Alexandroff essentiality and strong infinite-dimensionality:} For any closed
+    partitions $L_0, \dots, L_{n-1}$ separating the opposite faces $\{x_i = 0\}$ and $\{x_i = 1\}$
+    of $[0, 1]^n$, we have $\bigcap_{i < n} L_i \ne \emptyset$. Consequently, neither the Hilbert
+    cube $[0, 1]^{\N}$ nor $\R^{\N}$ is weakly infinite-dimensional.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+A colouring $c : \{0, \dots, M\}^n \to \{0, \dots, n\}$ satisfies Kuhn's cubical boundary condition
+if $x_i = 0 \implies c(x) \ne i$ and $x_i = M \implies c(x) \le i$ for all $i < n$. Double-counting
+$\{0, \dots, n-1\}$-coloured facets pairs all interior doors via a fixed-point-free involution and
+maps boundary doors bijectively onto panchromatic $(n-1)$-simplices on the sole active boundary
+face $x_{n-1} = M$; induction on $n$ shows the number of panchromatic $n$-simplices is odd, hence
+nonzero. For~(1), colouring $x \in [0, 1]^n$ by the least $i$ with $x_i > 0$ and $f(x)_i \le x_i$
+(or $n$ if none exists) satisfies Kuhn's condition, and a cluster point of panchromatic simplices as
+$M \to \infty$ satisfies $f(x^*) = x^*$; truncating to the first $n$ coordinates and taking a
+compact cluster point yields $\mathrm{FPP}$ on $[0, 1]^{\N}$. For~(2), covering $[0, 1]^{n+1}$ by
+$U_i = \{x : x_i > 0 \land \forall j < i,\, x_j < 1\}$ ($i \le n$) and $U_{n+1} = \{x : \forall j,
+\, x_j < 1\}$, shrinking via $\dim \le n$ and the Lebesgue number lemma would produce a Kuhn
+colouring whose panchromatic limit lies in $\bigcap_{k=0}^{n+1} V_k = \emptyset$, contradiction.
+For~(3), given partitions $L_i$ with complement $U_i \sqcup V_i$, setting $g_i(x) =
+d(x, U_i^c) - d(x, V_i^c)$ and applying~(1) to $x \mapsto \mathrm{clamp}_{[0,1]}(x + g(x))$ forces
+$g_i(x^*) = 0$ for all $i$, so $x^* \in \bigcap_{i < n} L_i$; compactness of $[0, 1]^{\N}$ then
+gives a point in $\bigcap_{n \in \N} L_n \ne \emptyset$, refuting $\mathrm{WID}$ on $[0, 1]^{\N}$
+and on its closed superspace $\R^{\N}$. $\blacksquare$
+
+\section{The Hurewicz--Tumarkin Dimension Decomposition}
+
+The largest single candidate reduction in Version~\MonographVersion\ after \Cref{thm:order-real-line}
+comes from
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesDimDecomp},
+which closes the gap between finite covering dimension and countable dimensionality---eliminating
+$3{,}304$ candidates in a single theorem ($7{,}151 \to 3{,}847$) and automatically deciding
+$\mathrm{CD}$ and $\mathrm{WID}$ for every finite-dimensional Polish space in the library.
+
+\begin{theorem}[Hurewicz--Tumarkin Decomposition \cite{hurewicz-wallman-1941}]
+\label{thm:hurewicz-tumarkin}
+Every finite-dimensional, second-countable, regular space is countable-dimensional (and hence, when
+completely normal, weakly infinite-dimensional).
+\end{theorem}
+
+\noindent\textit{Proof sketch (as formalised in Lean~4).}
+Let $X$ be second countable and regular (hence normal) with $\dim X \le n$. Fix a countable open
+basis $(B_k)_{k \in \N}$ and enumerate all pairs $(A_m, C_m) = (\overline{B_j}, B_k^c)$ with
+$\overline{B_j} \subseteq B_k$. Let $M \subseteq C_b(X, \R)^{\N}$ be the closed (hence completely
+metrizable and Baire) subspace of sequences $g = (g_m)_{m \in \N}$ with $0 \le g_m \le 1$,
+$g_m|_{A_m} = 0$, and $g_m|_{C_m} = 1$. For each $(n+1)$-element subset $I \subset \N$, define
+\[
+  G_I = \Bigl\{ g \in M : \exists \delta > 0,\ \forall x \in X,\ \max_{m \in I}
+  \bigl|g_m(x) - \tfrac{1}{2}\bigr| \ge \delta \Bigr\}.
+\]
+Each $G_I$ is open in $M$. To prove $G_I$ is dense, pull back a fine box cover of $[0,1]^{n+1}$
+along $g_I : X \to [0,1]^{n+1}$, shrink it using $\dim X \le n$ to an open cover of order at most
+$n + 1$, form a continuous partition of unity $\{\varphi_r\}$, perturb box centres $w_r$ into
+general position so that no $\le n$-simplex meets $(\tfrac{1}{2}, \dots, \tfrac{1}{2})$ (a finite
+union of proper affine subspaces in $\R^{n+1}$ is closed with empty interior), and blend
+$\sum_r \varphi_r(x) w_r$ with $g_I(x)$ away from the boundary of $[0,1]^{n+1}$. By the Baire
+category theorem in $M$, there exists $g \in \bigcap_{|I|=n+1} G_I$. Every point $x \in X$ belongs
+to at most $n$ of the closed partitions $L_m = g_m^{-1}(\{\tfrac{1}{2}\})$, so grouping points by
+the finite set $F = \{m \in \N : x \in L_m\}$ decomposes $X = \bigcup_{F \in \mathrm{Finset}\,\N}
+S_F$ into countably many zero-dimensional subspaces $S_F$. $\blacksquare$

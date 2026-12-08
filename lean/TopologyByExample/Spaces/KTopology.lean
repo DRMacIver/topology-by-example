@@ -5,21 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Algebra.Module.Cardinality
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SecondCountable
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The K-topology on the real line

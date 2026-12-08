@@ -5,19 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order
-public import Mathlib.Topology.Order.LowerUpperTopology
+import Mathlib.Topology.Order
+import Mathlib.Topology.Order.LowerUpperTopology
 public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Sierpiński space is not Hausdorff
