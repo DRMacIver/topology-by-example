@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4388
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4388.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
+notes: 'Yes, the two topologies coincide on C(ℝ^ω, ℝ). Since ℝ^ω is completely regular, every open set
+  is a union of sets f⁻¹(−∞, 1) with f : ℝ^ω → ℝ continuous, so the ℝ-open sets generate the topology;
+  by Alexander''s subbasis theorem the ℝ-compact sets are then exactly the compact sets, and the ℝ-compact-open
+  topology is the compact-open topology. The same holds on C(Y, ℝ) for every completely regular space
+  Y. The Lean statement is faithful to Question 4 of Georgiou, Megaritis and Papadopoulos (arXiv:1710.06878,
+  read), which has this short affirmative answer by a standard argument; not claimed as new.'

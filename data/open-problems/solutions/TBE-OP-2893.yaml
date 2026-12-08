@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2893
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2893.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
+notes: 'If a Hausdorff space has continuous selections on F_n(X) and on [X]^{n+1}, then it has one on
+  F_{n+1}(X). This is Theorem 1.1 of V. Gutev, "Selections and hyperspaces of finite sets", Topology Appl.
+  157 (2010), which covers every n ≥ 2 and every Hausdorff space; a separate literature review read the
+  paper, but the formal proof was written without it, from statements in later surveys. The formal proof
+  is an independent reconstruction, valid for every n ≥ 1 and not using that X is infinite: on a set S
+  with n + 1 points the new selection takes the value of the selection on [X]^{n+1} when every point of
+  S is a common target of all contractions of S (maps of S onto at most n points compatible with the selection
+  on F_n(X)), and otherwise applies the selection on F_n(X) to the set of common targets; continuity follows
+  because nearby sets have corresponding contractions. This formalizes a published result and is not claimed
+  as new.'
