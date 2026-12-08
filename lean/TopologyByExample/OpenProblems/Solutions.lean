@@ -6,6 +6,10 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.CountableCofinalityOrdinals
+public import TopologyByExample.OpenProblems.Solutions.Kulesza.Defs
+public import TopologyByExample.OpenProblems.Solutions.Kulesza.Metrizable
+public import TopologyByExample.OpenProblems.Solutions.Kulesza.NotClopenSeparated
+public import TopologyByExample.OpenProblems.Solutions.Kulesza.Orderable
 public import TopologyByExample.OpenProblems.Solutions.MooreLSpace.ClosingOff
 public import TopologyByExample.OpenProblems.Solutions.MooreLSpace.HereditarilyLindelof
 public import TopologyByExample.OpenProblems.Solutions.MooreLSpace.Interface
@@ -25,6 +29,7 @@ public import TopologyByExample.OpenProblems.Solutions.TbeOp4851
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4852
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4854
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4855
+public import TopologyByExample.OpenProblems.Solutions.TbeOp4856
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4857
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4859
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4860
