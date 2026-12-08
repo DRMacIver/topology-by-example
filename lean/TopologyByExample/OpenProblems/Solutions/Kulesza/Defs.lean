@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Order.SuccPred
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!
@@ -186,12 +187,73 @@ theorem nbhd_antitone (z : KuleszaSpace) : Antitone (nbhd · z) := by
   obtain ⟨h1, h2⟩ := hw i (hi.trans_le hmm')
   exact ⟨fun h ↦ ⟨((ladder_strictMono _).monotone hmm').trans_lt (h1 h).1, (h1 h).2⟩, h2⟩
 
+open Classical in
+/-- The set of values allowed at coordinate `i` in `nbhd m z`: the interval
+`(ladder (z i) m, z i]` when `z i` is a limit, and `{z i}` otherwise. -/
+noncomputable def nbhdCoord (m : ℕ) (z : KuleszaSpace) (i : ℕ) : Set OmegaOne :=
+  if IsSuccLimit (z.val i) then Ioc (ladder (z.val i) m) (z.val i) else {z.val i}
+
+/-- Membership in `nbhd m z`, coordinatewise. -/
+theorem mem_nbhd_iff {m : ℕ} {z w : KuleszaSpace} :
+    w ∈ nbhd m z ↔ ∀ i < m, w.val i ∈ nbhdCoord m z i := by
+  refine forall₂_congr fun i _ ↦ ?_
+  by_cases h : IsSuccLimit (z.val i) <;> simp [nbhdCoord, h]
+
+/-- `nbhd m z` is the intersection of finitely many coordinate preimages. -/
+theorem nbhd_eq_biInter (m : ℕ) (z : KuleszaSpace) :
+    nbhd m z = ⋂ i ∈ Finset.range m, (fun w : KuleszaSpace ↦ w.val i) ⁻¹' nbhdCoord m z i := by
+  ext w
+  simp [mem_nbhd_iff]
+
+/-- A half-open interval `(a, b]` of `ω₁` is clopen. -/
+theorem OmegaOne.isClopen_Ioc (a b : OmegaOne) : IsClopen (Ioc a b) := by
+  refine ⟨?_, SuccOrder.isOpen_Ioc⟩
+  rw [← Ioi_inter_Iic, ← Ici_succ]
+  exact isClosed_Ici.inter isClosed_Iic
+
+/-- The allowed values at each coordinate form a clopen set. -/
+theorem isClopen_nbhdCoord (m : ℕ) (z : KuleszaSpace) (i : ℕ) : IsClopen (nbhdCoord m z i) := by
+  unfold nbhdCoord
+  split_ifs with h
+  · exact OmegaOne.isClopen_Ioc _ _
+  · exact ⟨isClosed_singleton, SuccOrder.isOpen_singleton_of_not_isSuccLimit h⟩
+
+/-- The coordinate maps of `KuleszaSpace` are continuous. -/
+@[fun_prop]
+theorem continuous_coord (i : ℕ) : Continuous fun w : KuleszaSpace ↦ w.val i :=
+  (continuous_apply i).comp continuous_subtypeVal
+
 /-- The basic neighbourhoods are clopen. -/
 theorem isClopen_nbhd (m : ℕ) (z : KuleszaSpace) : IsClopen (nbhd m z) := by
-  sorry
+  rw [nbhd_eq_biInter]
+  exact isClopen_biInter_finset fun i _ ↦
+    (isClopen_nbhdCoord m z i).preimage (continuous_coord i)
+
+/-- Every neighbourhood of `z i` contains the allowed values `nbhdCoord m z i` for all large
+`m`. -/
+theorem exists_nbhdCoord_subset {z : KuleszaSpace} {i : ℕ} {s : Set OmegaOne}
+    (hs : s ∈ 𝓝 (z.val i)) : ∃ M, ∀ m ≥ M, nbhdCoord m z i ⊆ s := by
+  unfold nbhdCoord
+  by_cases h : IsSuccLimit (z.val i)
+  · obtain ⟨l, hl, hls⟩ := exists_Ioc_subset_of_mem_nhds hs ⟨ladder _ 0, ladder_lt h 0⟩
+    obtain ⟨M, hM⟩ := exists_lt_ladder hl
+    refine ⟨M, fun m hm ↦ ?_⟩
+    simp only [h, ↓reduceIte]
+    exact (Ioc_subset_Ioc_left (hM.trans_le ((ladder_strictMono _).monotone hm)).le).trans hls
+  · exact ⟨0, fun m _ ↦ by simpa [h] using mem_of_mem_nhds hs⟩
 
 /-- The basic neighbourhoods form a neighbourhood base. -/
 theorem nhds_hasBasis_nbhd (z : KuleszaSpace) : (𝓝 z).HasBasis (fun _ => True) (nbhd · z) := by
-  sorry
+  refine ⟨fun t ↦ ⟨fun ht ↦ ?_, fun ⟨m, _, hm⟩ ↦
+    mem_of_superset ((isClopen_nbhd m z).isOpen.mem_nhds (mem_nbhd_self m z)) hm⟩⟩
+  obtain ⟨u, hu, hut⟩ := (mem_nhds_subtype kSet z t).1 ht
+  rw [nhds_pi, Filter.mem_pi'] at hu
+  obtain ⟨I, s, hs, hIu⟩ := hu
+  choose M hM using fun i ↦ exists_nbhdCoord_subset (z := z) (i := i) (hs i)
+  refine ⟨I.sup fun i ↦ max (i + 1) (M i), trivial, fun w hw ↦ hut (hIu fun i hi ↦ ?_)⟩
+  have hle : max (i + 1) (M i) ≤ I.sup fun i ↦ max (i + 1) (M i) :=
+    Finset.le_sup (f := fun i ↦ max (i + 1) (M i)) hi
+  exact hM i _ ((le_max_right _ _).trans hle)
+    (mem_nbhd_iff.1 hw i ((le_max_left _ _).trans hle))
 
 end TopologyByExample.OpenProblems.Solutions.Kulesza
