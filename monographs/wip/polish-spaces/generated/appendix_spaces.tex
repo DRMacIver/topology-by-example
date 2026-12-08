@@ -1,5 +1,5 @@
 % Auto-generated base-space inventory
-This appendix lists the 35 base Polish spaces appearing in the 119 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
+This appendix lists the 53 base Polish spaces appearing in the 191 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}
@@ -14,39 +14,57 @@ This appendix lists the 35 base Polish spaces appearing in the 119 verified $\ZF
 \bottomrule
 \endfoot
 1 & Baire space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{N}$} \\
-2 & Cantor set & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Bool} \\
-3 & Circle & $\ZFC$ & \texttt{Circle} \\
-4 & Closed interval with two isolated points & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Interval\allowbreak{}Two\allowbreak{}Points.\allowbreak{}Space} \\
-5 & Closed topologist's sine curve & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Topologists\allowbreak{}Sine\allowbreak{}Curve} \\
-6 & Comb space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Comb\allowbreak{}Space} \\
-7 & Countable power of the real line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{R}$} \\
-8 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
-9 & Discrete rational extension of the real line & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Discrete\allowbreak{}Rational\allowbreak{}Extension} \\
-10 & Disjoint union of finite cubes & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Disjoint\allowbreak{}Cubes} \\
-11 & Empty space & $\ZFC$ & \texttt{Empty} \\
-12 & Euclidean plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ $\mathbb{R}$} \\
-13 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
-14 & Hawaiian earring & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Hawaiian\allowbreak{}Earring} \\
-15 & Hilbert cube & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ unit\allowbreak{}Interval} \\
-16 & Hilbert cube with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Hilbert\allowbreak{}Cube\allowbreak{}With\allowbreak{}Tail} \\
-17 & Infinite broom & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Infinite\allowbreak{}Broom} \\
-18 & Infinite cage & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Infinite\allowbreak{}Cage} \\
-19 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
-20 & Metric fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Metric\allowbreak{}Fan} \\
-21 & One-point compactification of disjoint finite cubes & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Cubes} \\
-22 & One-point space & $\ZFC$ & \texttt{Unit} \\
-23 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-24 & Plane with rational pairs removed & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Irrational\allowbreak{}Coordinate\allowbreak{}Plane} \\
-25 & Pseudo-arc & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pseudo\allowbreak{}Arc\allowbreak{}Construction.\allowbreak{}Space} \\
-26 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
-27 & Rational tangent disc topology & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rational\allowbreak{}Tangent\allowbreak{}Disc} \\
-28 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
-29 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
-30 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
-31 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-32 & Sum of two closed intervals & $\ZFC$ & \texttt{unit\allowbreak{}Interval $\oplus$ unit\allowbreak{}Interval} \\
-33 & Topologist's sine curve & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Topologists\allowbreak{}Sine\allowbreak{}Curve} \\
-34 & Torus & $\ZFC$ & \texttt{Circle $\times$ Circle} \\
-35 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+2 & Bucket-handle continuum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Bucket\allowbreak{}Handle.\allowbreak{}Space} \\
+3 & Cantor set & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Bool} \\
+4 & Circle & $\ZFC$ & \texttt{Circle} \\
+5 & Closed hyperbolic region & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Hyperbolic\allowbreak{}Region} \\
+6 & Closed infinite broom & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Infinite\allowbreak{}Broom} \\
+7 & Closed interval with two isolated points & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Interval\allowbreak{}Two\allowbreak{}Points.\allowbreak{}Space} \\
+8 & Closed topologist's sine curve & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Topologists\allowbreak{}Sine\allowbreak{}Curve} \\
+9 & Closed upper half-plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+10 & Closure of the fourteen-set example & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closure\allowbreak{}Complement\allowbreak{}Subsets.\allowbreak{}Closure\allowbreak{}Space} \\
+11 & Comb space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Comb\allowbreak{}Space} \\
+12 & Complete Erd\H{o}s dispersion space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Complete\allowbreak{}Erdos\allowbreak{}Infinity} \\
+13 & Complete Erd\H{o}s space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Complete\allowbreak{}Erdos} \\
+14 & Countable power of the real line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{R}$} \\
+15 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
+16 & Discrete rational extension of the real line & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Discrete\allowbreak{}Rational\allowbreak{}Extension} \\
+17 & Disjoint union of finite cubes & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Disjoint\allowbreak{}Cubes} \\
+18 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
+19 & Empty space & $\ZFC$ & \texttt{Empty} \\
+20 & Euclidean plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ $\mathbb{R}$} \\
+21 & Extended topologist's sine curve & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Extended\allowbreak{}Topologists\allowbreak{}Sine\allowbreak{}Curve} \\
+22 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
+23 & Hawaiian earring & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Hawaiian\allowbreak{}Earring} \\
+24 & Hilbert cube & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ unit\allowbreak{}Interval} \\
+25 & Hilbert cube with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Hilbert\allowbreak{}Cube\allowbreak{}With\allowbreak{}Tail} \\
+26 & Infinite broom & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Infinite\allowbreak{}Broom} \\
+27 & Infinite cage & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Infinite\allowbreak{}Cage} \\
+28 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+29 & Metric fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Metric\allowbreak{}Fan} \\
+30 & One-point compactification of disjoint finite cubes & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Cubes} \\
+31 & One-point space & $\ZFC$ & \texttt{Unit} \\
+32 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+33 & Plane with rational pairs removed & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Irrational\allowbreak{}Coordinate\allowbreak{}Plane} \\
+34 & Pol's compactum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pol\allowbreak{}Compactum} \\
+35 & Pseudo-arc & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pseudo\allowbreak{}Arc\allowbreak{}Construction.\allowbreak{}Space} \\
+36 & Rational tangent disc topology & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rational\allowbreak{}Tangent\allowbreak{}Disc} \\
+37 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
+38 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
+39 & Real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+40 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
+41 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+42 & Rigid countable real power & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Real\allowbreak{}Power} \\
+43 & Rigid Hilbert cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Hilbert\allowbreak{}Cube} \\
+44 & Rigid square & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Square} \\
+45 & Rubin-Schori-Walsh space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}RSWSpace} \\
+46 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
+47 & Sum of four real lines & $\ZFC$ & \texttt{($\mathbb{R}$ $\oplus$ $\mathbb{R}$) $\oplus$ ($\mathbb{R}$ $\oplus$ $\mathbb{R}$)} \\
+48 & Sum of three closed intervals & $\ZFC$ & \texttt{(unit\allowbreak{}Interval $\oplus$ unit\allowbreak{}Interval) $\oplus$ unit\allowbreak{}Interval} \\
+49 & Topologist's sine curve & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Topologists\allowbreak{}Sine\allowbreak{}Curve} \\
+50 & Torus & $\ZFC$ & \texttt{Circle $\times$ Circle} \\
+51 & Two closed rays and a closed interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Real\allowbreak{}Ray\allowbreak{}Sums.\allowbreak{}Space} \\
+52 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+53 & Warsaw circle & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Warsaw\allowbreak{}Circle} \\
 \end{longtable}
 \endgroup

@@ -64,6 +64,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
@@ -145,10 +146,12 @@ public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesKeller
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
@@ -470,9 +473,15 @@ example : CompactSpace TopologyByExample.BucketHandle.Space :=
 -- bucket-handle: connected = true
 example : PreconnectedSpace TopologyByExample.BucketHandle.Space :=
     inferInstance
+-- bucket-handle: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.BucketHandle.Space :=
+    TopologyByExample.PolishSpaces.bucketHandle_dimAtMostOne
 -- bucket-handle: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.BucketHandle.Space) :=
     TopologyByExample.PolishSpaces.bucketHandle_not_embeddableInRealLine
+-- bucket-handle: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.BucketHandle.Space :=
+    TopologyByExample.BucketHandle.fixedPointProperty
 -- bucket-handle: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.BucketHandle.Space) :=
     TopologyByExample.PolishSpaces.bucketHandle_not_hasCountableDispersionSet
@@ -712,9 +721,15 @@ example : Nonempty TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_complement
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
+-- hilbert-cube: bihomogeneous = true
+example : TopologyByExample.BihomogeneousSpace (ℕ → unitInterval) :=
+    TopologyByExample.PolishSpaces.hilbertCube_bihomogeneous
 -- hilbert-cube: contractible = true
 example : ContractibleSpace (ℕ → unitInterval) :=
     TopologyByExample.PolishSpaces.hilbertCube_contractible
+-- hilbert-cube: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → unitInterval) :=
+    TopologyByExample.PolishSpaces.hilbertCube_countableDenseHomogeneous
 -- hilbert-cube: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine (ℕ → unitInterval)) :=
     TopologyByExample.PolishSpaces.hilbertCube_not_embeddableInRealLine

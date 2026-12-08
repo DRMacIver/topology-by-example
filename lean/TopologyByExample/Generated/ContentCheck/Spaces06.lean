@@ -57,11 +57,13 @@ public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
+public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
@@ -1299,6 +1301,41 @@ example : Countable (Unit ⊕ WithTopology Bool ⊤) :=
 -- Result point-plus-indiscrete-pair/kolmogorov-quotient: The Kolmogorov quotient is discrete
 noncomputable example := @TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pointSum
 assert_standard_axioms TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pointSum
+-- pol-compactum
+noncomputable example : TopologicalSpace TopologyByExample.PolCompactum := inferInstance
+-- pol-compactum: compact = true
+example : CompactSpace TopologyByExample.PolCompactum :=
+    TopologyByExample.polCompactum_compact
+-- pol-compactum: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.PolCompactum) :=
+    TopologyByExample.polCompactum_not_countableDenseHomogeneous
+-- pol-compactum: countable-dimensional = false
+example : ¬(TopologyByExample.CountableDimensionalSpace TopologyByExample.PolCompactum) :=
+    TopologyByExample.polCompactum_not_countableDimensional
+-- pol-compactum: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.PolCompactum :=
+    TopologyByExample.polCompactum_hasIsolatedPoint
+-- pol-compactum: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.PolCompactum) :=
+    TopologyByExample.polCompactum_not_locallyConnected
+-- pol-compactum: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.PolCompactum :=
+    TopologyByExample.polCompactum_metrizable
+-- pol-compactum: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.PolCompactum) :=
+    TopologyByExample.polCompactum_not_rigid
+-- pol-compactum: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PolCompactum) :=
+    TopologyByExample.polCompactum_not_totallyPathDisconnected
+-- pol-compactum: weakly-infinite-dimensional = true
+example : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.PolCompactum :=
+    TopologyByExample.polCompactum_weaklyInfiniteDimensional
+-- Condition nonempty of pol-compactum
+example : Nonempty TopologyByExample.PolCompactum :=
+    @Nontrivial.to_nonempty _ (not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.polCompactum_not_connected inferInstance)
+-- Condition nontrivial of pol-compactum
+example : Nontrivial TopologyByExample.PolCompactum :=
+    not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.polCompactum_not_connected inferInstance
 -- rational-extension-plane
 noncomputable example : TopologicalSpace TopologyByExample.RationalExtensionPlane := inferInstance
 -- rational-extension-plane: cardinality-c = true
@@ -1337,6 +1374,38 @@ assert_standard_axioms TopologyByExample.RationalExtensionPlane.preimage_interio
 -- Condition nonempty of rational-extension-plane
 example : Nonempty TopologyByExample.RationalExtensionPlane :=
     inferInstance
+-- rigid-hilbert-cube
+noncomputable example : TopologicalSpace TopologyByExample.RigidHilbertCube := inferInstance
+-- rigid-hilbert-cube: compact = true
+example : CompactSpace TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.compactSpace
+-- rigid-hilbert-cube: contractible = true
+example : ContractibleSpace TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.contractibleSpace
+-- rigid-hilbert-cube: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.fixedPointProperty
+-- rigid-hilbert-cube: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RigidHilbertCube) :=
+    TopologyByExample.RigidHilbertCube.not_hasCountableDispersionSet
+-- rigid-hilbert-cube: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.locallyConnectedSpace
+-- rigid-hilbert-cube: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.metrizableSpace
+-- rigid-hilbert-cube: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.rigidSpace
+-- rigid-hilbert-cube: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.RigidHilbertCube) :=
+    TopologyByExample.RigidHilbertCube.not_weaklyInfiniteDimensionalSpace
+-- Condition nonempty of rigid-hilbert-cube
+example : Nonempty TopologyByExample.RigidHilbertCube :=
+    @Nontrivial.to_nonempty _ TopologyByExample.RigidHilbertCube.nontrivial
+-- Condition nontrivial of rigid-hilbert-cube
+example : Nontrivial TopologyByExample.RigidHilbertCube :=
+    TopologyByExample.RigidHilbertCube.nontrivial
 -- swingle-arens-local
 noncomputable example : TopologicalSpace TopologyByExample.SwingleArensLocal := inferInstance
 -- swingle-arens-local: biconnected = true

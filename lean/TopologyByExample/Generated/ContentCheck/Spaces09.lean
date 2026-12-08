@@ -124,6 +124,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -405,6 +406,9 @@ example : Cardinal.mk TopologyByExample.CompleteErdos = Cardinal.continuum :=
 -- complete-erdos-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdos :=
     inferInstance
+-- complete-erdos-space: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CompleteErdos :=
+    TopologyByExample.PolishSpaces.completeErdos_dimAtMostOne
 -- complete-erdos-space: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompleteErdos) :=
     TopologyByExample.PolishSpaces.completeErdos_not_embeddableInRealLine
@@ -843,6 +847,9 @@ example : PreconnectedSpace TopologyByExample.InfiniteBroom :=
 -- infinite-broom: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.InfiniteBroom) :=
     TopologyByExample.PolishSpaces.infiniteBroom_not_embeddableInRealLine
+-- infinite-broom: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.InfiniteBroom) :=
+    TopologyByExample.PolishSpaces.infiniteBroom_not_fixedPointProperty
 -- infinite-broom: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.InfiniteBroom :=
     TopologyByExample.PolishSpaces.infiniteBroom_hasCountableDispersionSet

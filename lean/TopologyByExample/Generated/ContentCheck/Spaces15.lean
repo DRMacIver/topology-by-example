@@ -48,6 +48,7 @@ public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
+public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.RealExtensions
@@ -1166,6 +1167,35 @@ example : Nonempty TopologyByExample.RayExtensionComb :=
 -- Condition nontrivial of ray-extension-comb
 example : Nontrivial TopologyByExample.RayExtensionComb :=
     TopologyByExample.RayExtensionComb.nontrivial
+-- rsw-space
+noncomputable example : TopologicalSpace TopologyByExample.RSWSpace := inferInstance
+-- rsw-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RSWSpace :=
+    TopologyByExample.rswSpace_completelyMetrizable
+-- rsw-space: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RSWSpace) :=
+    TopologyByExample.rswSpace_not_countableDenseHomogeneous
+-- rsw-space: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.RSWSpace :=
+    TopologyByExample.rswSpace_hasIsolatedPoint
+-- rsw-space: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.RSWSpace) :=
+    TopologyByExample.rswSpace_not_rigid
+-- rsw-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RSWSpace :=
+    TopologyByExample.rswSpace_separable
+-- rsw-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.RSWSpace :=
+    TopologyByExample.rswSpace_totallySeparated
+-- rsw-space: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.RSWSpace) :=
+    TopologyByExample.rswSpace_not_weaklyInfiniteDimensional
+-- Condition nonempty of rsw-space
+example : Nonempty TopologyByExample.RSWSpace :=
+    @Nontrivial.to_nonempty _ (not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.rswSpace_not_connected inferInstance)
+-- Condition nontrivial of rsw-space
+example : Nontrivial TopologyByExample.RSWSpace :=
+    not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.rswSpace_not_connected inferInstance
 -- three-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ ℝ) := inferInstance
 -- Result three-real-lines/complement-closed-interior: Complementing the closed interior also gives three real lines

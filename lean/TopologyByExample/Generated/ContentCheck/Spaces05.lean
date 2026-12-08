@@ -110,6 +110,7 @@ public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -964,6 +965,9 @@ example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RationalTange
 -- rational-tangent-disc: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) :=
     TopologyByExample.PolishSpaces.rationalTangentDisc_not_embeddableInRealLine
+-- rational-tangent-disc: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.PolishSpaces.rationalTangentDisc_finiteDimensional
 -- rational-tangent-disc: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RationalTangentDisc) :=
     TopologyByExample.PolishSpaces.rationalTangentDisc_not_fixedPointProperty

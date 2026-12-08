@@ -2,10 +2,11 @@
 \label{chap:exclusions}
 
 Between Version~0.1.0 and Version~\MonographVersion, the Lean~4 implication library for Polish
-spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $82$ verified $\ZFC$
-exclusion theorems reducing the candidate cover by $71.6\%$ to \PolishCandCount\ profiles. Every
-result stated as a Theorem in this chapter is machine-checked in Lean~4 without axioms beyond
-$\ZFC$ (and compiled into the sparse candidate certificate
+spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $76$ direct $\ZFC$
+implication theorems inside the 31-property alphabet (together with auxiliary implications passing
+through separation, countability, and Baire category), reducing the candidate cover by $74.8\%$ to
+\PolishCandCount\ profiles. Every result stated as a Theorem in this chapter is machine-checked in
+Lean~4 without axioms beyond $\ZFC$ (and compiled into the sparse candidate certificate
 \texttt{Topology\allowbreak{}ByExample.\allowbreak{}Slices.\allowbreak{}PolishSpaces.\allowbreak{}CandidateCoverage});
 \Cref{app:theorems} provides the full mechanical index.
 
@@ -110,9 +111,10 @@ back-and-forth theorem establishes $\mathrm{CDH}$ directly for both $\{0,1\}^\N$
 $(\Z/2\Z)^\N$, $\Z \times (\Z/2\Z)^\N$, and $\Z^\N$ provide compatible topological group
 structures. $\blacksquare$
 
-Together with \Cref{thm:order-real-line}, \Cref{thm:brouwer-au} shrinks the entire
-zero-dimensional Polish sector to just $42$ candidate profiles (\Cref{tab:polish-compact-strata}),
-of which $17$ are already realised in $\ZFC$.
+Together with \Cref{thm:order-real-line} and the small-strata closures in
+\Cref{sec:small-strata-closures}, \Cref{thm:brouwer-au} shrinks the entire zero-dimensional Polish
+sector to exactly $20$ candidate profiles (\Cref{tab:polish-compact-strata}), all $20$ of which
+are realised in $\ZFC$ ($100.0\%$).
 
 \section{Compactness, Punctiformity, Countable Dispersion, and Rigidity}
 
@@ -209,11 +211,10 @@ and on its closed superspace $\R^{\N}$. $\blacksquare$
 
 \section{The Hurewicz--Tumarkin Dimension Decomposition}
 
-The largest single candidate reduction in Version~\MonographVersion\ after \Cref{thm:order-real-line}
-comes from
+A major single-theorem candidate reduction comes from
 \texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesDimDecomp},
 which closes the gap between finite covering dimension and countable dimensionality---eliminating
-$3{,}304$ candidates in a single theorem ($7{,}151 \to 3{,}847$) and automatically deciding
+$3{,}304$ candidates in a single step ($7{,}151 \to 3{,}847$) and automatically deciding
 $\mathrm{CD}$ and $\mathrm{WID}$ for every finite-dimensional Polish space in the library.
 
 \begin{theorem}[Hurewicz--Tumarkin Decomposition \cite{hurewicz-wallman-1941}]
@@ -242,3 +243,92 @@ category theorem in $M$, there exists $g \in \bigcap_{|I|=n+1} G_I$. Every point
 to at most $n$ of the closed partitions $L_m = g_m^{-1}(\{\tfrac{1}{2}\})$, so grouping points by
 the finite set $F = \{m \in \N : x \in L_m\}$ decomposes $X = \bigcup_{F \in \mathrm{Finset}\,\N}
 S_F$ into countably many zero-dimensional subspaces $S_F$. $\blacksquare$
+
+\section{Small-Strata Closures, Fixed-Point Obstructions, and Effros--Ungar Theory}
+\label{sec:small-strata-closures}
+
+Version~\MonographVersion\ adds two further exclusion modules,
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesSmallStrata}
+and \texttt{PolishSpacesExclusionsV3} (together with the $\mathrm{CDH}$ isolated-point theorem in
+\texttt{Spaces.RigidAttachments}), shrinking the candidate cover by an additional $427$ profiles
+($3{,}847 \to \PolishCandCount$) and completely closing the discrete, scattered, and
+zero-dimensional Polish sectors.
+
+\begin{theorem}[Zero-Dimensional Rigidity, Isolated Points in $\mathrm{CDH}$, and Orderability]
+\label{thm:small-strata-v3}
+Let $X$ be a Polish space.
+\begin{enumerate}
+  \item \textbf{Zero-dimensional rigidity:} If $X$ is zero-dimensional and rigid, then $|X| \le 1$
+    (hence $X$ is discrete).
+  \item \textbf{Isolated points in $\mathrm{CDH}$ spaces:} If $X$ is second countable and
+    countable dense homogeneous, then its set of isolated points is clopen (and every scattered
+    summand of a $\mathrm{CDH}$ space is discrete). In particular, every compact
+    zero-dimensional $\mathrm{CDH}$ space without a clopen crowded Cantor part is finite, and
+    every zero-dimensional $\mathrm{CDH}$ space with an isolated point is either discrete or a
+    disjoint union of a discrete clopen part and a crowded $\mathrm{CDH}$ clopen part.
+  \item \textbf{Real-line and orderability obstructions:} If $X \hookrightarrow \R$ is compact and
+    has no isolated point, or is locally compact and $\mathrm{CDH}$, or is homogeneous, or is
+    connected and has a dispersion point, then the boundary and component structure of $X$ forces
+    sharp collapses: every connected subspace of $\R$ with a dispersion point is a singleton;
+    every totally disconnected space with the fixed-point property is a singleton; and every
+    locally connected subspace of $\R$ is locally compact and linearly orderable when connected or
+    compact.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch.}
+For~(1), if a zero-dimensional Polish space $X$ has at least two points, either it has two distinct
+isolated points (swappable) or its Cantor--Bendixson perfect kernel $P$ is nonempty, in which case
+$P$ contains a nonempty clopen subset $U$ with no isolated points; by Brouwer or
+Alexandroff--Urysohn (\Cref{thm:brouwer-au}), $U$ contains a nontrivial clopen involution extended
+by the identity outside $U$, refuting rigidity. For~(2), the set of isolated points is open and
+autohomeomorphism-invariant, so it is closed by the invariant open set lemma
+(\Cref{thm:compact-dim-cdh}(4) mechanism). For~(3), any nondegenerate interval in $\R$ remains
+disconnected upon removing any interior point yet contains nondegenerate components on each side,
+so it cannot have a dispersion point; and any totally disconnected space with $\mathrm{FPP}$ is
+connected and therefore has at most one point. $\blacksquare$
+
+\begin{theorem}[Non-Compact Fixed-Point Obstruction, Whyburn Cut-Point Orderability, and Effros--Ungar Theory]
+\label{thm:exclusions-v3}
+Let $X$ be a Polish space.
+\begin{enumerate}
+  \item \textbf{Sharp non-compact $\mathrm{FPP}$ obstruction:} If $X$ is locally compact, locally
+    connected, and non-compact, then $X$ fails the fixed-point property
+    ($\mathrm{LCmp} \land \mathrm{LC} \land \neg\mathrm{Cmp} \implies \neg\mathrm{FPP}$).
+  \item \textbf{Whyburn cut-point orderability \cite{whyburn-1942}:} If $X$ is connected, locally
+    connected, homogeneous, and possesses a cut point, then $X$ is linearly orderable (indeed
+    homeomorphic to $\R$) and bihomogeneous.
+  \item \textbf{Effros--Ungar theorems \cite{effros-1965,ungar-1975,ungar-1978}:} If $X$ is
+    connected, locally compact, and countable dense homogeneous, then $X$ is locally connected and
+    bihomogeneous ($\mathrm{C} \land \mathrm{LCmp} \land \mathrm{CDH} \implies \mathrm{LC} \land
+    \mathrm{BiH}$).
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Proof sketch (as formalised in Lean~4).}
+For~(1), suppose $X$ is connected (otherwise $\mathrm{FPP}$ fails trivially), locally compact,
+locally connected, and non-compact. Exhaust $X = \bigcup_{n \in \N} K_n$ by compact sets with
+$K_n \subseteq \mathrm{int}(K_{n+1})$. Because $X$ is non-compact, a proper ray of points
+$x_0, x_1, \dots$ escapes every $K_n$; using local connectedness and the Mazurkiewicz--Moore
+theorem to join successive points by arcs avoiding earlier compact shells yields a proper
+continuous ray $\gamma : [0, \infty) \to X$ with $\gamma(t) \to \infty$. Pulling back a proper
+continuous exhaustion function $\rho : X \to [0, \infty)$ gives a continuous fixed-point-free
+self-map $x \mapsto \gamma(\rho(x) + 1)$ whenever $\rho(\gamma(t)) \le t$ (arranged by
+reparametrising $\gamma$). Notice that \emph{local compactness is essential}: the metric fan
+retains $\mathrm{LC}$, $\neg\mathrm{Cmp}$, and $\mathrm{FPP}$ simultaneously.
+
+For~(2), homogeneity propagates the existence of a cut point to every point of $X$. Separation
+order on a connected locally connected space in which every point is a cut point yields a linear
+order generating the topology (Whyburn's separation-order construction), and every connected
+orderable Polish space without endpoints is homeomorphic to $\R$, hence bihomogeneous.
+
+For~(3), work in the one-point compactification $X^*$ (or directly with compactly supported
+homeomorphisms in $\mathrm{Homeo}(X)$ equipped with the compact-open topology, which is a Polish
+group acting transitively on $X$ when $X$ is locally compact and $\mathrm{CDH}$). Effros's open
+mapping theorem for Polish group actions \cite{effros-1965} implies that the evaluation map
+$h \mapsto h(x)$ is micro-transitive: for every $\varepsilon > 0$ there is $\delta > 0$ such that
+$d(x, y) < \delta$ admits $h \in \mathrm{Homeo}(X)$ with $h(x) = y$ and $d(h, \mathrm{id}) <
+\varepsilon$. Combined with $\mathrm{CDH}$ and Kuratowski--Ulam category arguments in
+$\mathrm{Homeo}(X)$ \cite{ungar-1975,ungar-1978}, any two points in a connected component can be
+exchanged by an autohomeomorphism (yielding bihomogeneity), and the connected components of a small
+neighbourhood are open (yielding local connectedness). $\blacksquare$

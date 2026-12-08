@@ -1,126 +1,195 @@
-\chapter{The \texorpdfstring{$\ZFC$}{ZFC} Research Frontier and Unresolved Regions}
+\chapter{The \texorpdfstring{$\ZFC$}{ZFC} Research Frontier and Descriptive Complexity}
 \label{chap:frontier}
 
 With \PolishCandCount\ $\ZFC$-consistent candidate profiles and \PolishZfcCount\ Lean-verified
-witnesses in Version~\MonographVersion, \PolishUnresCount\ candidates remain unresolved. Unlike
-earlier snapshots, the stratum tables of \Cref{chap:overview} now make it possible to distinguish
-clearly between three kinds of unresolved candidates:
-\begin{enumerate}
-  \item \emph{Elementary gaps:} profiles already known in the classical literature whose
-    constructions or exclusion theorems are straightforward targets for future formalisation
-    batches;
-  \item \emph{Deep external $\ZFC$ literature theorems and constructions:} settled results in
-    geometric topology, Lie theory, and dimension theory that require substantial machinery not yet
-    in Mathlib; and
-  \item \emph{Genuine open problems and set-theoretic frontiers:} combinations whose status in
-    $\ZFC$ is open or independent of $\ZFC$
-    \cite{van-mill-1994-problems,van-mill-reed-1990-open-problems,encyclopedia-general-topology,handbook-set-theoretic-topology}.
-\end{enumerate}
+witnesses in Version~\MonographVersion, \PolishUnresCount\ candidates remain unresolved. Having
+closed the entire discrete ($4/4$), scattered ($7/7$), and zero-dimensional ($20/20$) strata and
+populated all six dimension strata (including both Pol's $\mathrm{WID} \land \neg\mathrm{CD}$ and
+Rubin--Schori--Walsh's $\mathrm{TS} \land \neg\mathrm{WID}$), the remaining unresolved universe
+can be partitioned cleanly and analysed through both geometric topology and descriptive set theory
+\cite{kechris-1995,van-mill-1994-problems,van-mill-reed-1990-open-problems,encyclopedia-general-topology,handbook-set-theoretic-topology}.
 Everything in this chapter that is not explicitly cross-referenced to \Cref{chap:exclusions} or
 \Cref{chap:atlas} is external literature background rather than formalised Lean~4 output.
 
-\section{External Literature Obstructions Not Yet Formalised}
+\section{Disjoint Triage of All \PolishUnresCount\ Unresolved Profiles}
 
-Several classical theorems in the external literature will further shrink the \PolishCandCount\
-candidate cover once formalised:
+\Cref{tab:polish-frontier-triage} partitions all \PolishUnresCount\ unresolved profiles into eleven
+disjoint priority sectors, ordered from the most structurally constrained frontiers (Kuperberg's
+continuum, Pol combinations, Fitzpatrick--Zhou) down to residual operator-calculus profiles.
+
+\input{generated/frontier_triage}
+
+\section{Projective Complexity and Shoenfield Absoluteness}
+\label{sec:shoenfield}
+
+A fundamental metamathematical question for any classification restricted to Polish spaces is:
+\emph{which unresolved profiles in \Cref{tab:polish-frontier-triage} could even in principle be
+independent of $\ZFC$?}
+
+Every Polish space $X$ is homeomorphic to a $G_\delta$ subspace of the Hilbert cube $Q = [0,1]^\N$
+(Alexandroff's theorem \cite{kechris-1995}), and hence is coded by a single real number
+$c \in \R$ encoding a sequence of basic open subsets of $Q$ whose intersection is $X$ (or
+equivalently a complete metric on a countable dense set $\N$). For any conjunction $\Phi(c)$ of
+positive and negative assertions from our thirty-one properties, the existence of a Polish space
+realising a given 31-bit profile is the sentence $\exists c \in \R\,\Phi(c)$ in second-order (or
+third-order) arithmetic.
+
+By \textbf{Shoenfield's absoluteness theorem} \cite{shoenfield-1961}, every $\Sigma^1_2$
+statement with real parameters is absolute between transitive models of $\ZFC$ containing all
+countable ordinals---in particular, it is \emph{invariant under forcing}. Consequently, whenever
+the defining formula $\Phi(c)$ for a 31-bit profile has complexity at most $\Sigma^1_2$, the
+existence sentence $\exists c \in \R\,\Phi(c)$ is itself $\Sigma^1_2$ and cannot be proved
+independent of $\ZFC$ by forcing! Genuine forcing independence can only enter when a profile
+includes at least one literal whose complexity on Polish codes is $\Pi^1_2$ or higher (yielding a
+$\Sigma^1_3$ or third-order existence statement).
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive complexity of the thirty-one properties on Polish space codes $c \in \R$ (upper bounds; negation swaps $\Sigma^1_n \leftrightarrow \Pi^1_n$).}
+\label{tab:polish-complexity}
+\scriptsize
+\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Complexity class & Positive properties ($P$) & Why / boundary of forcing absoluteness \\
+\midrule
+$\Delta^1_1$ / $\Pi^1_1$ / $\Sigma^1_1$ &
+  $\mathrm{Cmp}$, $\mathrm{LCmp}$, $\sigma\mathrm{C}$, $\mathrm{NLC}$, $\mathrm{Iso}$,
+  $\mathrm{Disc}$, $\mathrm{Sc}$, $\mathrm{ZD}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{C}$,
+  $\mathrm{LC}$, $\mathrm{TS}$, $\mathrm{Pct}$, $\mathrm{TPD}$, $\mathrm{FPP}$ &
+  Quantify over countable open covers, finite clopen partitions, or continuous maps $f : X \to X$
+  (each coded by a real). Both $P$ and $\neg P$ are at most $\Pi^1_1$ or $\Sigma^1_1$, well inside
+  the $\Sigma^1_2$ Shoenfield-absolute barrier. \\
+\midrule
+$\Sigma^1_2$ &
+  $\mathrm{Grp}$, $\mathrm{CD}$, $\mathrm{CDS}$, $\mathrm{Disp}$, $\mathrm{LO}$,
+  $\hookrightarrow\R$, $\mathrm{Ctr}$, $\mathrm{PC}$, $\mathrm{Rig}$ &
+  Existentially assert a real witness (group law, countable zero-dimensional decomposition,
+  countable dispersion set, linear order, embedding into $\R$, contracting homotopy, or path)
+  satisfying a $\Pi^1_1$ condition (or, for $\mathrm{Rig}$, $\forall h \in \mathrm{Homeo}(X)$
+  is $\Pi^1_1$). Positive assertions stay $\Sigma^1_2$, while \emph{negations} ($\neg\mathrm{Grp}$,
+  $\neg\mathrm{CD}$, $\neg\mathrm{CDS}$, $\neg\mathrm{Disp}$, $\neg\mathrm{LO}$,
+  $\neg(\hookrightarrow\R)$, $\neg\mathrm{Ctr}$) become $\Pi^1_2$. \\
+\midrule
+$\Pi^1_2$ &
+  $\mathrm{Hom}$, $\mathrm{BiH}$, $\mathrm{CDH}$, $\mathrm{WID}$ &
+  Take the $\forall\exists$ form over reals: for every pair of points or countable dense subsets
+  (or every sequence of closed face-pairs) there exists a homeomorphism (or sequence of separating
+  partitions). Existence of a Polish witness is $\Sigma^1_3$---strictly beyond Shoenfield
+  absoluteness. \\
+\midrule
+$\Pi^2_1$ (third-order) &
+  $\mathrm{BiC}$, general $\mathrm{TD}$ (non-compact) &
+  Quantify over \emph{arbitrary} subsets $A \subseteq X$ (connected subsets or separations of
+  $X \setminus \{p\}$), which are not coded by reals. Non-compact $\mathrm{BiC} \land
+  \neg\mathrm{Disp}$ (Separable Conjecture~5) therefore sits directly on the third-order
+  set-theoretic frontier. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:polish-complexity} clarifies the logical architecture of our entire classification:
 \begin{itemize}
-  \item \textbf{Gleason--Yamabe and Montgomery--Zippin structure theory
-    \cite{montgomery-zippin-1955}:} Every connected, locally compact, locally connected,
-    finite-dimensional topological group is a finite-dimensional Lie group (and hence locally
-    Euclidean). In particular, no compact connected locally connected finite-dimensional Polish
-    group of positive dimension is contractible (since no closed connected manifold of positive
-    dimension is contractible), eliminating compact $\mathrm{Grp} \land \mathrm{LC} \land
-    \mathrm{Ctr} \land \mathrm{FD}$ candidates. By contrast, dropping local connectedness permits
-    compact one-dimensional connected Polish groups such as the dyadic solenoid, which is neither
-    path connected nor locally connected.
-  \item \textbf{Connected Polish $\mathrm{CDH}$ spaces and $2$-homogeneity
-    \cite{fitzpatrick-zhou-1992}:} By Effros's micro-transitivity theorem and the
-    Fitzpatrick--Zhou theory, every connected Polish $\mathrm{CDH}$ space is $n$-homogeneous for
-    all $n$ (in particular bihomogeneous), which would eliminate the $294$ remaining candidates
-    combining $\mathrm{C} \land \mathrm{CDH} \land \neg\mathrm{BiH}$.
-  \item \textbf{Keller's theorem:} Keller proved in 1931 that the Hilbert cube $[0, 1]^{\N}$ is
-    homogeneous (and indeed bihomogeneous and $\mathrm{CDH}$). Formalising Keller's theorem will
-    complete the remaining three symmetry coordinates of $[0, 1]^{\N}$, providing a compact,
-    contractible, $\mathrm{FPP}$, $\mathrm{BiH}$, $\mathrm{CDH}$, $\neg\mathrm{Grp}$,
-    $\neg\mathrm{WID}$ witness.
+  \item Every combination built exclusively from $\Delta^1_1$, $\Pi^1_1$, $\Sigma^1_1$, and
+    positive $\Sigma^1_2$ properties is $\Sigma^1_2$ and hence forcing-invariant under
+    \cite{shoenfield-1961}.
+  \item The genuine forcing-independence frontier inside our 31-property menu arises specifically
+    from $\Pi^1_2$ symmetry and infinite-dimension properties ($\mathrm{Hom}$, $\mathrm{BiH}$,
+    $\mathrm{CDH}$, $\mathrm{WID}$), negated $\Sigma^1_2$ properties (such as $\neg\mathrm{Grp}$,
+    $\neg\mathrm{CD}$, $\neg\mathrm{Disp}$), and third-order connectedness ($\mathrm{BiC}$,
+    non-compact $\mathrm{TD}$).
 \end{itemize}
 
-\section{Major External \texorpdfstring{$\ZFC$}{ZFC} Constructions Targeting Empty Strata}
+\section{Remaining External Literature Results Not Yet Formalised}
 
-Tables \ref{tab:polish-dim-strata} and \ref{tab:polish-sym-strata} show that only two of our
-twelve dimension and symmetry strata currently have zero $\ZFC$ witnesses (and one other,
-$\mathrm{BiH} \land \neg\mathrm{Grp}$, has only the empty space):
+Following the formalisation of Milnor's hairy-ball theorem, Keller's theorem, Bing's pseudo-arc
+homogeneity, Rubin--Schori--Walsh, Pol's compactum, and Ungar's locally compact $\mathrm{CDH}$
+theorems in Version~\MonographVersion, only three major external $\ZFC$ results remain
+unformalised:
 \begin{itemize}
-  \item \textbf{Pol's compactum ($\mathrm{WID} \land \neg\mathrm{CD}$, $688$ candidates)
-    \cite{pol-1981}:} Roman Pol constructed a compact metrizable space that is weakly
-    infinite-dimensional yet not countable-dimensional, showing that the $688$-candidate
-    $\mathrm{WID} \land \neg\mathrm{CD}$ stratum is nonempty in $\ZFC$.
-  \item \textbf{Kuperberg's continuum ($\mathrm{Hom} \land \neg\mathrm{BiH}$, $760$ candidates)
-    \cite{kuperberg-1990}:} Answering Knaster's 1922 problem, Krystyna Kuperberg constructed a
-    locally connected homogeneous continuum that is not bihomogeneous. Whether a one-dimensional
-    ($\dim{\le}1$), planar, or hereditarily decomposable example exists remains a delicate open
-    frontier.
-  \item \textbf{Non-group bihomogeneous Polish spaces ($\mathrm{BiH} \land \neg\mathrm{Grp}$, $768$
-    unresolved candidates):} Standard witnesses include the $2$-sphere $S^2$ (whose failure of
-    $\mathrm{Grp}$ follows from the hairy-ball theorem) and the pseudo-arc (whose homogeneity was
-    proved by Bing \cite{bing-1951-continua} and whose fixed-point property we formalised via
-    Hamilton's theorem \cite{hamilton-1951}, already forcing $\neg\mathrm{Grp}$).
-  \item \textbf{Infinite-dimensional totally disconnected Polish spaces ($\mathrm{TD} \land
-    \neg\mathrm{WID}$):} Rubin, Schori, and Walsh \cite{rubin-schori-walsh-1979} constructed
-    totally disconnected (necessarily non-$\sigma$-compact, by \Cref{thm:compact-dim-cdh}(2))
-    strongly infinite-dimensional Polish spaces, demonstrating that total disconnectedness imposes
-    no dimension bound outside the $\sigma$-compact regime.
+  \item \textbf{Kuperberg's continuum ($\mathrm{Hom} \land \neg\mathrm{BiH}$, $604$ candidates)
+    \cite{kuperberg-1990,kuperberg-1997}:} This is now the \emph{only} symmetry or dimension
+    stratum in Tables~\ref{tab:polish-dim-strata} and \ref{tab:polish-sym-strata} with zero
+    formalised $\ZFC$ witnesses. Answering Knaster's 1922 problem, Krystyna Kuperberg constructed
+    a locally connected homogeneous continuum (using Menger-manifold and solenoidal gluing
+    techniques \cite{kuperberg-1997}) that is not bihomogeneous. Whether a one-dimensional
+    ($\dim{\le}1$), planar, or hereditarily decomposable example exists remains open.
+  \item \textbf{Gleason--Yamabe and Hofmann--Morris structure theory for compact groups
+    \cite{montgomery-zippin-1955,hofmann-morris-1998}:} Every connected, locally compact, locally
+    connected, finite-dimensional topological group is a finite-dimensional Lie group; more
+    generally, no nontrivial compact connected topological group is contractible (by the
+    Hofmann--Morris structure theorem reducing compact connected groups to inverse limits of
+    compact Lie groups and cohomology obstruction), eliminating compact
+    $\mathrm{Grp} \land \mathrm{Ctr}$ candidates across all dimensions.
+  \item \textbf{van Mill's locally connected $\mathrm{CDH}$ theorem \cite{mill-2011-cdh}:}
+    Whereas Ungar's theorem (\Cref{thm:exclusions-v3}(3)) completely settles the locally compact
+    case ($\mathrm{C} \land \mathrm{LCmp} \land \mathrm{CDH} \implies \mathrm{LC} \land
+    \mathrm{BiH}$), van Mill \cite{mill-2011-cdh} proved that connected Polish $\mathrm{CDH}$ does
+    \emph{not} imply strong $2$-homogeneity in general without local connectedness (nor without
+    local compactness), while connected \emph{locally connected} Polish $\mathrm{CDH}$ spaces
+    remain strongly $2$-homogeneous (hence bihomogeneous). Formalising van Mill's locally connected
+    case would eliminate the remaining non-locally-compact $\mathrm{C} \land \mathrm{LC} \land
+    \mathrm{CDH} \land \neg\mathrm{BiH}$ profiles.
 \end{itemize}
 
-\section{Open Problems and Set-Theoretic Frontiers}
+\section{Sharpened Open Problems in \texorpdfstring{$\ZFC$}{ZFC}}
 
-Beyond unformalised $\ZFC$ literature results, five intersections in our 31-property grid meet
-genuine open problems or set-theoretic independence:
+With $\R P^2$ and Ungar's theorems now verified in Lean~4, five sharpened research frontiers stand
+out in our 31-property grid:
 
 \begin{enumerate}
-  \item \textbf{Separable Conjecture~5 (biconnected Polish spaces without dispersion points):}
-    Every known $\ZFC$ example of a nondegenerate biconnected Polish space---such as the complete
-    Erd\H{o}s dispersion space already present in the repository---has a dispersion point
+  \item \textbf{Separable Conjecture~5 ($\mathrm{BiC} \land \neg\mathrm{Disp}$, $70$ nondegenerate
+    candidates, $20$ in top triage):} Every known $\ZFC$ example of a nondegenerate biconnected
+    Polish space---such as the complete Erd\H{o}s dispersion space---has a dispersion point
     ($\mathrm{BiC} \land \mathrm{Disp}$). Under $\CH$, Miller constructed a planar (separable
-    metrizable, though not completely metrizable) dispersion-free biconnected space, while the
+    metrizable, not completely metrizable) dispersion-free biconnected space, while the
     repository's Lean-verified $\CH$ amalgam
-    (\texttt{Complete\allowbreak{}Metric\allowbreak{}Biconnected})
-    is completely metrizable and dispersion-free biconnected, yet non-separable. Whether a
-    \emph{Polish} (both separable and completely metrizable) dispersion-free biconnected space
-    ($\mathrm{BiC} \land \neg\mathrm{Disp}$) exists in $\ZFC$ remains open
-    \cite{van-mill-reed-1990-open-problems}.
-  \item \textbf{Countable dense homogeneity and cardinal invariants \cite{mill-2004-cdh}:}
-    Determining which non-locally-compact Polish spaces, one-dimensional continua, or
-    infinite-dimensional spaces are $\mathrm{CDH}$ intersects descriptive set theory and cardinal
-    invariants ($\mathfrak{p}$, $\mathfrak{b}$), and remains active even among classical continua
-    such as solenoids and universal curves.
-  \item \textbf{The Bing--Borsuk conjecture \cite{bing-1951-continua,van-mill-1994-problems}:}
-    Every homogeneous finite-dimensional $\mathrm{ANR}$ compactum is conjectured to be a
-    topological manifold (proved in dimensions $\le 2$, open for $\dim \ge 3$). Since no closed
-    connected manifold of positive dimension is contractible, any compact connected homogeneous
-    contractible finite-dimensional Polish space would have to fail to be an $\mathrm{ANR}$.
-  \item \textbf{Homogeneous locally connected continua with the fixed-point property
-    \cite{bing-1959-fpp}:} While the pseudo-arc realises $\mathrm{Cmp} \land \mathrm{Hom} \land
-    \mathrm{FPP} \land \dim{\le}1$ (and is not locally connected), whether there exists a
-    nondegenerate \emph{locally connected} homogeneous continuum with the fixed-point property
-    ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land \mathrm{FPP}$) remains open.
-  \item \textbf{Homogeneous weakly infinite-dimensional non-countable-dimensional spaces:}
-    While Pol's compactum populates $\mathrm{WID} \land \neg\mathrm{CD}$, the exact interaction
-    between $\mathrm{WID} \land \neg\mathrm{CD}$ and strong symmetry ($\mathrm{Hom}$,
-    $\mathrm{BiH}$, $\mathrm{CDH}$, $\mathrm{Grp}$) or $\mathrm{FPP}$ remains largely uncharted.
+    (\texttt{Complete\allowbreak{}Metric\allowbreak{}Biconnected}) is completely metrizable and
+    dispersion-free biconnected, yet non-separable. Whether a \emph{Polish} dispersion-free
+    biconnected space exists in $\ZFC$ remains open \cite{van-mill-reed-1990-open-problems} and,
+    by \Cref{tab:polish-complexity}, sits at third-order complexity $\Pi^2_1$.
+  \item \textbf{The Fitzpatrick--Zhou non-locally-compact $\mathrm{CDH}$ problem
+    ($\mathrm{C} \land \neg\mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$, $275$
+    candidates) \cite{fitzpatrick-zhou-1992,mill-2004-cdh}:} Because Ungar's theorem
+    (\Cref{thm:exclusions-v3}(3)) eliminates every locally compact instance ($\mathrm{C} \land
+    \mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$ now has $0$ candidates), the
+    Fitzpatrick--Zhou problem is pinned purely to the non-locally-compact Polish regime, where
+    $\mathrm{CDH}$ intersects cardinal invariants ($\mathfrak{p}$, $\mathfrak{b}$) and Borel
+    category \cite{mill-2004-cdh}.
+  \item \textbf{Bing's fixed-point problem for low-dimensional or contractible homogeneous
+    continua \cite{bing-1959-fpp}:} Earlier versions of this monograph asked whether any
+    nondegenerate $\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land \mathrm{FPP}$ Polish
+    space exists; our Lean-verified proof of \Cref{thm:hairy-ball-rp2}(2) shows that $\R P^2$
+    (in dimension~$2$) and $[0,1]^{\N}$ (in infinite dimension, via \Cref{thm:keller-bing}(1))
+    both realise that unconstrained cell! Bing's genuine open problem is therefore the sharpened
+    question in \emph{dimension~$1$} ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land
+    \mathrm{FPP} \land \dim{\le}1$, $12$ nondegenerate candidates) or for \emph{contractible
+    finite-dimensional} homogeneous continua ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom}
+    \land \mathrm{FPP} \land \mathrm{Ctr} \land \mathrm{FD}$, $9$ nondegenerate candidates, tied
+    directly to the Bing--Borsuk conjecture \cite{bing-1951-continua,van-mill-1994-problems}).
+  \item \textbf{Non-compact homogeneous or $\mathrm{CDH}$ fixed-point spaces:} By
+    \Cref{thm:exclusions-v3}(1), no locally compact locally connected non-compact Polish space can
+    have $\mathrm{FPP}$. Any non-compact homogeneous Polish space with $\mathrm{FPP}$ must
+    therefore be either locally compact and non-locally-connected, or nowhere locally compact
+    (since homogeneity forces every non-$\mathrm{NLC}$ space to be locally compact).
+  \item \textbf{Symmetric $\mathrm{WID} \land \neg\mathrm{CD}$ Polish spaces:} Now that Pol's
+    compactum populates $\mathrm{WID} \land \neg\mathrm{CD}$ in Lean~4 (\Cref{thm:rsw-pol}(2)),
+    the interaction of $\mathrm{WID} \land \neg\mathrm{CD}$ with homogeneity, bihomogeneity,
+    $\mathrm{CDH}$, topological group structure, and $\mathrm{FPP}$ remains largely uncharted.
 \end{enumerate}
 
-\section{Roadmap for Future Versions}
+\section{Roadmap for Version~0.4.0}
 
-The immediate next milestones for Version~0.3.0 are concrete and measurable:
+With the zero-dimensional sector closed ($20/20$) and every dimension stratum populated, four high-leverage
+targets stand ready for Version~0.4.0:
 \begin{itemize}
-  \item Complete the remaining coordinates on partially evaluated base spaces already in the
-    repository---most notably the pseudo-arc (Bing homogeneity and $\neg\mathrm{CDS}$), the dyadic
-    solenoid ($\dim{\le}1$ and $\neg\mathrm{CDH}$), complete Erd\H{o}s space ($\dim = 1$ and
-    $\mathrm{Grp}$), and the rational tangent disc ($\mathrm{FD}$).
-  \item Formalise $2$-homogeneity of connected Polish $\mathrm{CDH}$ spaces
-    ($\mathrm{C} \land \mathrm{CDH} \implies \mathrm{BiH}$, eliminating $294$ candidates) and add
-    wedge-operator transfer laws to reach connected non-manifold combinations.
-  \item Formalise a compact $\mathrm{BiH} \land \neg\mathrm{Grp}$ manifold witness ($S^2$ via
-    degree/hairy-ball obstruction) and Keller's homogeneity of $[0, 1]^{\N}$.
+  \item Close the remaining $9$ unresolved linearly orderable and $19$ unresolved real-line
+    embeddable profiles via targeted order-topology transfer laws and real-line sums/wedges.
+  \item Formalise van Mill's $\mathrm{C} \land \mathrm{LC} \land \mathrm{CDH} \implies
+    \mathrm{BiH}$ theorem \cite{mill-2011-cdh} and the compact connected group non-contractibility
+    obstruction \cite{hofmann-morris-1998}.
+  \item Expand non-compact $\mathrm{NLC}$ and $\mathrm{WID} \land \neg\mathrm{CD}$ witness
+    coverage via products, wedges, and countable powers of $\mathrm{RSWSpace}$,
+    $\mathrm{PolCompactum}$, $\mathrm{RigidRealPower}$, $S^2$, $\R P^2$, and $[0,1]^{\N}$.
+  \item Tackle Kuperberg's $\mathrm{Hom} \land \neg\mathrm{BiH}$ continuum
+    \cite{kuperberg-1990,kuperberg-1997}, the sole remaining empty symmetry stratum.
 \end{itemize}

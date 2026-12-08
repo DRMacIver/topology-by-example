@@ -144,6 +144,7 @@ public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -617,6 +618,9 @@ example : ¬(CompactSpace TopologyByExample.HyperbolicRegion) :=
 -- hyperbolic-region: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.HyperbolicRegion.not_preconnectedSpace
+-- hyperbolic-region: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_not_countableDenseHomogeneous
 -- hyperbolic-region: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.PolishSpaces.hyperbolicRegion_not_dimAtMostOne
@@ -632,6 +636,9 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Hyper
 -- hyperbolic-region: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.HyperbolicRegion.not_hasIsolatedPoint
+-- hyperbolic-region: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.PolishSpaces.hyperbolicRegion_not_homogeneous
 -- hyperbolic-region: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HyperbolicRegion :=
     inferInstance
@@ -1489,6 +1496,15 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
     TopologyByExample.TodorcevicStrongSCone.nontrivial
 -- two-closed-rays-and-two-intervals
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval) := inferInstance
+-- two-closed-rays-and-two-intervals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval)) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndTwoIntervals_not_countableDenseHomogeneous
+-- two-closed-rays-and-two-intervals: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval)) :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndTwoIntervals_not_homogeneous
+-- two-closed-rays-and-two-intervals: linearly-orderable = true
+example : ∃ o : LinearOrder (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval), @OrderTopology (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.twoClosedRaysAndTwoIntervals_linearlyOrderable
 -- Result two-closed-rays-and-two-intervals/real-subset: Identification of the complementary real subset
 noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph
 assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph

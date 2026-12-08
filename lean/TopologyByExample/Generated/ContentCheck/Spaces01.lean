@@ -120,6 +120,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -397,6 +398,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DispersionDouble.Spac
 -- dispersion-point-double: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DispersionDouble.Space :=
     inferInstance
+-- dispersion-point-double: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.DispersionDouble.Space :=
+    TopologyByExample.PolishSpaces.dispersionDouble_dimAtMostOne
 -- dispersion-point-double: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DispersionDouble.Space) :=
     TopologyByExample.PolishSpaces.dispersionDouble_not_embeddableInRealLine
@@ -1347,9 +1351,15 @@ example : CompactSpace TopologyByExample.WarsawCircle :=
 -- warsaw-circle: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.WarsawCircle.isCompletelyMetrizableSpace
+-- warsaw-circle: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_contractible
 -- warsaw-circle: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.WarsawCircle) :=
     TopologyByExample.PolishSpaces.warsawCircle_not_embeddableInRealLine
+-- warsaw-circle: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle :=
+    TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty
 -- warsaw-circle: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.WarsawCircle :=
     TopologyByExample.PolishSpaces.warsawCircle_hasCountableDispersionSet
