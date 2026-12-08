@@ -40,14 +40,13 @@ public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.Solutions.CompactHausdorffResolutions
 
 /-!
 # Open Problems in Topology
 
-Root import module for the formalized catalogue of 4,874 open problems in pure topology and
-project-frontier conjectures, paired with the ranked bibliographic metadata and source coverage
-ledger under `notes/open-problems-survey/`.
+Root import module for the formalized catalogue of 4,784 open problems in pure topology and
+project-frontier variants of literature open problems, paired with the ranked bibliographic
+metadata and source coverage ledger under `notes/open-problems-survey/`.
 
 The shared predicates, cardinal invariants, selection principles, function spaces, topological
 group properties, continuum predicates, and dimension predicates live in
