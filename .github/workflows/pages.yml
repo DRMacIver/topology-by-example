@@ -7,7 +7,8 @@
 # the test suite (the decide-control parity check in site/jscheck.py), never by the build.
 #
 # The output uses relative links only and loads nothing from another host (MathJax is vendored),
-# so it works when served from the project-site path https://<owner>.github.io/<repository>/.
+# so it works at the custom domain https://topologybyexample.com/ (set in Settings > Pages; DNS in
+# Cloudflare) as well as at a project-site path such as https://<owner>.github.io/<repository>/.
 # Deploying through actions/deploy-pages does not run Jekyll, so no .nojekyll file is needed (and
 # the output has no paths beginning with "_" anyway).
 
