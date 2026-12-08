@@ -124,6 +124,10 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -1121,9 +1125,24 @@ noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := in
 -- hawaiian-earring: compact = true
 example : CompactSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.instCompactSpace
+-- hawaiian-earring: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.HawaiianEarring) :=
+    TopologyByExample.PolishSpaces.hawaiianEarring_not_contractible
+-- hawaiian-earring: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HawaiianEarring) :=
+    TopologyByExample.PolishSpaces.hawaiianEarring_not_embeddableInRealLine
 -- hawaiian-earring: finite = false
 example : ¬(Finite TopologyByExample.HawaiianEarring) :=
     TopologyByExample.HawaiianEarring.not_finite
+-- hawaiian-earring: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.HawaiianEarring) :=
+    TopologyByExample.PolishSpaces.hawaiianEarring_not_fixedPointProperty
+-- hawaiian-earring: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.HawaiianEarring :=
+    TopologyByExample.PolishSpaces.hawaiianEarring_hasCountableDispersionSet
+-- hawaiian-earring: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.HawaiianEarring) :=
+    TopologyByExample.PolishSpaces.hawaiianEarring_not_homogeneous
 -- hawaiian-earring: linearly-orderable = false
 example : ¬(∃ o : LinearOrder TopologyByExample.HawaiianEarring, @OrderTopology TopologyByExample.HawaiianEarring _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.hawaiianEarring_not_linearlyOrderable
@@ -1136,6 +1155,9 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.HawaiianEarring :=
 -- hawaiian-earring: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.pathPreconnectedSpace
+-- hawaiian-earring: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.HawaiianEarring) :=
+    TopologyByExample.PolishSpaces.hawaiianEarring_not_rigid
 -- Result hawaiian-earring/circles-converge: The circles converge to the origin
 noncomputable example := @TopologyByExample.Earring.eventually_circle_subset
 assert_standard_axioms TopologyByExample.Earring.eventually_circle_subset
@@ -2036,6 +2058,27 @@ example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
     inferInstance
 -- torus
 noncomputable example : TopologicalSpace (Circle × Circle) := inferInstance
+-- torus: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle) :=
+    TopologyByExample.PolishSpaces.torus_admitsTopologicalGroupStructure
+-- torus: contractible = false
+example : ¬(ContractibleSpace (Circle × Circle)) :=
+    TopologyByExample.PolishSpaces.torus_not_contractible
+-- torus: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (Circle × Circle) :=
+    TopologyByExample.PolishSpaces.torus_countableDenseHomogeneous
+-- torus: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (Circle × Circle)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_torus
+-- torus: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine (Circle × Circle)) :=
+    TopologyByExample.PolishSpaces.torus_not_embeddableInRealLine
+-- torus: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (Circle × Circle) :=
+    TopologyByExample.PolishSpaces.torus_finiteDimensional
+-- torus: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (Circle × Circle)) :=
+    TopologyByExample.PolishSpaces.torus_not_hasCountableDispersionSet
 -- Result torus/compact-group: A compact commutative group
 noncomputable example := @TopologyByExample.Torus.compactSpace_isTopologicalGroup_comm
 assert_standard_axioms TopologyByExample.Torus.compactSpace_isTopologicalGroup_comm

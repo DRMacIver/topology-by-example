@@ -27,6 +27,7 @@ public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
 public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.EitherOr
@@ -124,6 +125,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -694,6 +698,62 @@ noncomputable example := @TopologyByExample.OrdinalCardinalities.deletedDieudonn
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.deletedDieudonne
 -- Condition nonempty of deleted-dieudonne-plank
 example : Nonempty TopologyByExample.DeletedDieudonnePlank :=
+    inferInstance
+-- disjoint-cubes
+noncomputable example : TopologicalSpace TopologyByExample.DisjointCubes := inferInstance
+-- disjoint-cubes: compact = false
+example : ¬(CompactSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_compactSpace
+-- disjoint-cubes: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DisjointCubes :=
+    TopologyByExample.DisjointCubes.isCompletelyMetrizableSpace
+-- disjoint-cubes: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_preconnectedSpace
+-- disjoint-cubes: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.PolishSpaces.disjointCubes_not_countableDenseHomogeneous
+-- disjoint-cubes: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.DisjointCubes :=
+    TopologyByExample.DisjointCubes.countableDimensionalSpace
+-- disjoint-cubes: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_embeddableInRealLine
+-- disjoint-cubes: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.PolishSpaces.disjointCubes_not_finiteDimensional
+-- disjoint-cubes: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_hasCountableDispersionSet
+-- disjoint-cubes: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_hasIsolatedPoint
+-- disjoint-cubes: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_homogeneousSpace
+-- disjoint-cubes: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.DisjointCubes :=
+    TopologyByExample.DisjointCubes.locallyCompactSpace
+-- disjoint-cubes: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.DisjointCubes :=
+    TopologyByExample.DisjointCubes.locallyConnectedSpace
+-- disjoint-cubes: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_punctiformSpace
+-- disjoint-cubes: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.DisjointCubes) :=
+    TopologyByExample.DisjointCubes.not_rigidSpace
+-- disjoint-cubes: second-countable = true
+example : SecondCountableTopology TopologyByExample.DisjointCubes :=
+    TopologyByExample.DisjointCubes.secondCountableTopology
+-- disjoint-cubes: t2 = true
+example : T2Space TopologyByExample.DisjointCubes :=
+    TopologyByExample.DisjointCubes.t2Space
+-- Condition nonempty of disjoint-cubes
+example : Nonempty TopologyByExample.DisjointCubes :=
+    inferInstance
+-- Condition nontrivial of disjoint-cubes
+example : Nontrivial TopologyByExample.DisjointCubes :=
     inferInstance
 -- dispersion-tail-one-point-nat
 noncomputable example : TopologicalSpace TopologyByExample.DispersionTailOnePointNat := inferInstance

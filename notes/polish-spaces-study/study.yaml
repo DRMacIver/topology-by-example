@@ -1,0 +1,39 @@
+id: polish-spaces
+name: Polish spaces
+status: research
+ambient:
+  - completely-metrizable
+  - separable
+properties:
+  - connected
+  - path-connected
+  - locally-connected
+  - biconnected
+  - has-dispersion-point
+  - totally-path-disconnected
+  - totally-disconnected
+  - totally-separated
+  - zero-dimensional
+  - scattered
+  - discrete
+  - punctiform
+  - has-countable-dispersion-set
+  - contractible
+  - fixed-point-property
+  - compact
+  - locally-compact
+  - sigma-compact
+  - nowhere-locally-compact
+  - has-isolated-point
+  - homogeneous
+  - bihomogeneous
+  - countable-dense-homogeneous
+  - admits-topological-group-structure
+  - rigid
+  - linearly-orderable
+  - embeddable-in-real-line
+  - dim-at-most-one
+  - finite-dimensional
+  - countable-dimensional
+  - weakly-infinite-dimensional
+witness_file: witnesses.txt

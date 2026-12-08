@@ -28,6 +28,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -122,6 +123,12 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -230,6 +237,24 @@ example : Nontrivial TopologyByExample.BridgeProfiles.PlankOrdinal :=
     inferInstance
 -- closed-half-plane
 noncomputable example : TopologicalSpace (ℝ × Set.Ico (0 : ℝ) 1) := inferInstance
+-- closed-half-plane: contractible = true
+example : ContractibleSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_contractible
+-- closed-half-plane: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_closedHalfPlane
+-- closed-half-plane: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_embeddableInRealLine
+-- closed-half-plane: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_finiteDimensional
+-- closed-half-plane: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_fixedPointProperty
+-- closed-half-plane: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.PolishSpaces.closedHalfPlane_not_hasCountableDispersionSet
 -- Result closed-half-plane/homeomorphic-to-half-plane: Homeomorphic to a closed half-plane
 noncomputable example := @TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
 assert_standard_axioms TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_homeomorph
@@ -244,12 +269,27 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClosedT
 -- closed-topologists-sine-curve: connected = true
 example : PreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.ClosedTopologistsSineCurve.preconnectedSpace
+-- closed-topologists-sine-curve: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.closedSineCurve_not_embeddableInRealLine
+-- closed-topologists-sine-curve: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.closedSineCurve_fixedPointProperty
+-- closed-topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.PolishSpaces.closedSineCurve_hasCountableDispersionSet
+-- closed-topologists-sine-curve: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.closedSineCurve_not_homogeneous
 -- closed-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_locallyConnectedSpace
 -- closed-topologists-sine-curve: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_pathPreconnectedSpace
+-- closed-topologists-sine-curve: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedTopologistsSineCurve) :=
+    TopologyByExample.PolishSpaces.closedSineCurve_not_rigid
 -- closed-topologists-sine-curve: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_totallyPathDisconnectedSpace
@@ -261,6 +301,62 @@ noncomputable example := @TopologyByExample.ClosedTopologistsSineCurve.joined_if
 assert_standard_axioms TopologyByExample.ClosedTopologistsSineCurve.joined_iff
 -- Condition nonempty of closed-topologists-sine-curve
 example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
+    inferInstance
+-- compact-cubes
+noncomputable example : TopologicalSpace TopologyByExample.CompactCubes := inferInstance
+-- compact-cubes: compact = true
+example : CompactSpace TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.compactSpace
+-- compact-cubes: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.isCompletelyMetrizableSpace
+-- compact-cubes: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_preconnectedSpace
+-- compact-cubes: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.PolishSpaces.compactCubes_not_countableDenseHomogeneous
+-- compact-cubes: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.countableDimensionalSpace
+-- compact-cubes: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_embeddableInRealLine
+-- compact-cubes: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.PolishSpaces.compactCubes_not_finiteDimensional
+-- compact-cubes: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_hasCountableDispersionSet
+-- compact-cubes: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_hasIsolatedPoint
+-- compact-cubes: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_homogeneousSpace
+-- compact-cubes: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_locallyConnectedSpace
+-- compact-cubes: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_punctiformSpace
+-- compact-cubes: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.CompactCubes.not_rigidSpace
+-- compact-cubes: second-countable = true
+example : SecondCountableTopology TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.secondCountableTopology
+-- compact-cubes: t2 = true
+example : T2Space TopologyByExample.CompactCubes :=
+    TopologyByExample.CompactCubes.t2Space
+-- compact-cubes: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactCubes) :=
+    TopologyByExample.PolishSpaces.compactCubes_not_totallyPathDisconnected
+-- Condition nonempty of compact-cubes
+example : Nonempty TopologyByExample.CompactCubes :=
+    inferInstance
+-- Condition nontrivial of compact-cubes
+example : Nontrivial TopologyByExample.CompactCubes :=
     inferInstance
 -- connected-lexicographic-cube-kappa
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space := inferInstance

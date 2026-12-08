@@ -120,6 +120,12 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -391,9 +397,21 @@ noncomputable example : TopologicalSpace TopologyByExample.DispersionDouble.Spac
 -- dispersion-point-double: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DispersionDouble.Space :=
     inferInstance
+-- dispersion-point-double: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.PolishSpaces.dispersionDouble_not_embeddableInRealLine
 -- dispersion-point-double: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionDouble.Space :=
     inferInstance
+-- dispersion-point-double: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.PolishSpaces.dispersionDouble_not_homogeneous
+-- dispersion-point-double: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.DispersionDouble.Space :=
+    TopologyByExample.PolishSpaces.dispersionDouble_nowhereLocallyCompact
+-- dispersion-point-double: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.DispersionDouble.Space) :=
+    TopologyByExample.PolishSpaces.dispersionDouble_not_rigid
 -- dispersion-point-double: second-countable = true
 example : SecondCountableTopology TopologyByExample.DispersionDouble.Space :=
     inferInstance
@@ -470,6 +488,53 @@ example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.S
 -- Condition nontrivial of gruenhage-nyikos-zd
 example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
     TopologyByExample.GruenhageNyikosZd.nontrivial
+-- hilbert-cube-with-tail
+noncomputable example : TopologicalSpace TopologyByExample.HilbertCubeWithTail := inferInstance
+-- hilbert-cube-with-tail: compact = true
+example : CompactSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.compactSpace
+-- hilbert-cube-with-tail: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.isCompletelyMetrizableSpace
+-- hilbert-cube-with-tail: contractible = true
+example : ContractibleSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.contractibleSpace
+-- hilbert-cube-with-tail: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_countableDenseHomogeneousSpace
+-- hilbert-cube-with-tail: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_embeddableInRealLine
+-- hilbert-cube-with-tail: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.fixedPointProperty
+-- hilbert-cube-with-tail: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_hasCountableDispersionSet
+-- hilbert-cube-with-tail: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_homogeneousSpace
+-- hilbert-cube-with-tail: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.locallyConnectedSpace
+-- hilbert-cube-with-tail: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_rigidSpace
+-- hilbert-cube-with-tail: second-countable = true
+example : SecondCountableTopology TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.secondCountableTopology
+-- hilbert-cube-with-tail: t2 = true
+example : T2Space TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.t2Space
+-- hilbert-cube-with-tail: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.HilbertCubeWithTail) :=
+    TopologyByExample.HilbertCubeWithTail.not_weaklyInfiniteDimensionalSpace
+-- Condition nonempty of hilbert-cube-with-tail
+example : Nonempty TopologyByExample.HilbertCubeWithTail :=
+    (let _ := TopologyByExample.HilbertCubeWithTail.nontrivial; inferInstance)
+-- Condition nontrivial of hilbert-cube-with-tail
+example : Nontrivial TopologyByExample.HilbertCubeWithTail :=
+    TopologyByExample.HilbertCubeWithTail.nontrivial
 -- indiscrete-pair-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) := inferInstance
 -- indiscrete-pair-closed-extension: biconnected = true
@@ -1113,6 +1178,15 @@ example : Nontrivial TopologyByExample.OpcHewittTelophase :=
     TopologyByExample.OpcHewittTelophase.nontrivial
 -- punctured-open-interval
 noncomputable example : TopologicalSpace (ℝ ⊕ ℝ) := inferInstance
+-- punctured-open-interval: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℝ ⊕ ℝ) :=
+    TopologyByExample.PolishSpaces.puncturedOpenInterval_admitsTopologicalGroupStructure
+-- punctured-open-interval: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℝ ⊕ ℝ) :=
+    TopologyByExample.PolishSpaces.puncturedOpenInterval_countableDenseHomogeneous
+-- punctured-open-interval: linearly-orderable = true
+example : ∃ o : LinearOrder (ℝ ⊕ ℝ), @OrderTopology (ℝ ⊕ ℝ) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.puncturedOpenInterval_linearlyOrderable
 -- Result punctured-open-interval/ambient-operations: Interior and closure in the real line
 noncomputable example := @TopologyByExample.BookIntervals.punctured_operation_table
 assert_standard_axioms TopologyByExample.BookIntervals.punctured_operation_table
@@ -1273,9 +1347,21 @@ example : CompactSpace TopologyByExample.WarsawCircle :=
 -- warsaw-circle: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.WarsawCircle.isCompletelyMetrizableSpace
+-- warsaw-circle: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_embeddableInRealLine
+-- warsaw-circle: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.WarsawCircle :=
+    TopologyByExample.PolishSpaces.warsawCircle_hasCountableDispersionSet
+-- warsaw-circle: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_homogeneous
 -- warsaw-circle: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) :=
     TopologyByExample.WarsawCircle.not_locallyConnectedSpace
+-- warsaw-circle: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.WarsawCircle) :=
+    TopologyByExample.PolishSpaces.warsawCircle_not_rigid
 -- Condition nonempty of warsaw-circle
 example : Nonempty TopologyByExample.WarsawCircle :=
     inferInstance

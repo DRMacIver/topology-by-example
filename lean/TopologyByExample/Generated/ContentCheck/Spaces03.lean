@@ -133,6 +133,10 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.ProdLex
@@ -398,12 +402,30 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBr
 -- closed-infinite-broom: compact = true
 example : CompactSpace TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.ClosedInfiniteBroom.instCompactSpace
+-- closed-infinite-broom: contractible = true
+example : ContractibleSpace TopologyByExample.ClosedInfiniteBroom :=
+    TopologyByExample.PolishSpaces.closedInfiniteBroom_contractible
+-- closed-infinite-broom: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedInfiniteBroom) :=
+    TopologyByExample.PolishSpaces.closedInfiniteBroom_not_embeddableInRealLine
+-- closed-infinite-broom: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.ClosedInfiniteBroom :=
+    TopologyByExample.PolishSpaces.closedInfiniteBroom_fixedPointProperty
+-- closed-infinite-broom: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosedInfiniteBroom :=
+    TopologyByExample.PolishSpaces.closedInfiniteBroom_hasCountableDispersionSet
+-- closed-infinite-broom: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedInfiniteBroom) :=
+    TopologyByExample.PolishSpaces.closedInfiniteBroom_not_homogeneous
 -- closed-infinite-broom: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom) :=
     TopologyByExample.ClosedInfiniteBroom.not_locallyConnectedSpace
 -- closed-infinite-broom: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.ClosedInfiniteBroom.metrizableSpace
+-- closed-infinite-broom: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) :=
+    TopologyByExample.PolishSpaces.closedInfiniteBroom_not_rigid
 -- Result closed-infinite-broom/one-segment: A connected set off the vertical axis lies on one segment
 noncomputable example := @TopologyByExample.Broom.slope_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.Broom.slope_eq_of_isPreconnected
@@ -1278,6 +1300,18 @@ example : Nontrivial TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.nontrivial
 -- real-line-times-naturals
 noncomputable example : TopologicalSpace (ℝ × ℕ) := inferInstance
+-- real-line-times-naturals: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (ℝ × ℕ) :=
+    TopologyByExample.PolishSpaces.realLineTimesNat_admitsTopologicalGroupStructure
+-- real-line-times-naturals: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (ℝ × ℕ) :=
+    TopologyByExample.PolishSpaces.realLineTimesNat_countableDenseHomogeneous
+-- real-line-times-naturals: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine (ℝ × ℕ) :=
+    TopologyByExample.PolishSpaces.realLineTimesNat_embeddableInRealLine
+-- real-line-times-naturals: linearly-orderable = true
+example : ∃ o : LinearOrder (ℝ × ℕ), @OrderTopology (ℝ × ℕ) _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.realLineTimesNat_linearlyOrderable
 -- Result real-line-times-naturals/complement-fourteen-set-closure: The complement of the fourteen-set closure is a countable sum of real lines
 noncomputable example := @TopologyByExample.ComplementClosureIntervals.complementHomeomorph
 assert_standard_axioms TopologyByExample.ComplementClosureIntervals.complementHomeomorph

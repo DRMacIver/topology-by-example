@@ -175,6 +175,15 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCompactDim
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.PolishSpacesOperators2
+public import TopologyByExample.Theorems.PolishSpacesOrderDim
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -535,9 +544,25 @@ assert_standard_axioms TopologyByExample.ScaleSets.sOne_gamma_open_of_concentrat
 -- connected-compact-totally-disconnected-cover: Connected spaces with compact totally disconnected covers
 noncomputable example := @TopologyByExample.CompactAvoidance.subsingleton_of_preconnected_compact_cover
 assert_standard_axioms TopologyByExample.CompactAvoidance.subsingleton_of_preconnected_compact_cover
+-- connected-embeddable-in-real-line-implies-linearly-orderable: Connected subspaces of the real line are linearly orderable
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.connected_embeddableInRealLine_linearlyOrderable
+-- connected-embeddable-in-real-line-implies-locally-compact: Connected subspaces of the real line are locally compact
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.connected_embeddableInRealLine_locallyCompact
 -- connected-order-necessary-conditions: Connected order topologies have no jumps or bounded gaps
 noncomputable example := @TopologyByExample.BookOrderTopology.connected_order_conditions
 assert_standard_axioms TopologyByExample.BookOrderTopology.connected_order_conditions
+-- connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous: Every connected second-countable Baire countable-dense-homogeneous space is homogeneous
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
+-- connected-t1-has-isolated-point-implies-subsingleton: A connected T₁ space with an isolated point has at most one point
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [T1Space X] [TopologyByExample.HasIsolatedPoint X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.connected_t1_hasIsolatedPoint_subsingleton
 -- connected-totally-disconnected-implies-subsingleton: Connected, totally disconnected spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     Subsingleton X :=
@@ -558,6 +583,10 @@ assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_of_continuous
 -- continuum-above-aleph-two-implies-not-ch: If $\aleph_2<\mathfrak c$, then CH fails.
 noncomputable example := @TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_ch
 assert_standard_axioms TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_ch
+-- contractible-implies-path-connected: Contractible spaces are path connected
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.PathPreconnectedSpace X :=
+    TopologyByExample.PolishSpaces.contractible_pathPreconnected
 -- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
 noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
 assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
@@ -586,6 +615,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (CompletelyRegularSpace (ℕ → X)) ↔ (CompletelyRegularSpace X) :=
     TopologyByExample.completelyRegularSpace_pi_nat_iff
+-- countable-power-contractible: Countable power of a contractible space is contractible
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    ContractibleSpace (ℕ → X) :=
+    TopologyByExample.PolishSpaces.piNat_contractible
 -- countable-power-dyadic: Countable powers preserve dyadic compactness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     TopologyByExample.DyadicSpace (ℕ → X) :=
@@ -602,6 +635,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.PathPreconnectedSpace (ℕ → X)) ↔ (TopologyByExample.PathPreconnectedSpace X) :=
     TopologyByExample.pathPreconnectedSpace_pi_nat_iff
+-- countable-power-polish-clauses: Nowhere local compactness and fixed-point failure of countable powers
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactSpace X) ∨ (TopologyByExample.NowhereLocallyCompactSpace (ℕ → X))) ∧ ((TopologyByExample.FixedPointProperty (ℕ → X)) → (TopologyByExample.FixedPointProperty X)) :=
+    ⟨(Classical.em (CompactSpace X)).imp id fun h ↦ TopologyByExample.PolishSpaces.piNat_nowhereLocallyCompact h, fun h ↦ by_contra fun hX ↦ TopologyByExample.PolishSpaces.piNat_not_fixedPointProperty hX h⟩
 -- countable-power-pseudocompact: If a countable power is pseudocompact, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PseudocompactSpace (ℕ → X)) → (TopologyByExample.PseudocompactSpace X)) :=
@@ -698,6 +735,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : Cardinal.mk
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     Countable X :=
     TopologyByExample.countable_of_countableExtent h2
+-- discrete-countable-nonempty-implies-group: Nonempty countable discrete spaces admit a topological group structure
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Countable X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.PolishSpaces.discrete_countable_nonempty_admitsTopologicalGroupStructure
 -- discrete-implies-locally-connected: Discrete spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     LocallyConnectedSpace X :=
@@ -724,6 +765,18 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_normalSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     CompactSpace X :=
     TopologyByExample.CompactHausdorff.dyadic_compact
+-- embeddable-in-real-line-homogeneous-not-td-implies-cdh: Homogeneous non-totally-disconnected subspaces of the real line are countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_homogeneous_not_totallyDisconnected_countableDenseHomogeneous h3
+-- embeddable-in-real-line-homogeneous-not-td-implies-group: Homogeneous non-totally-disconnected subspaces of the real line admit a topological group structure
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_homogeneous_not_totallyDisconnected_admitsTopologicalGroupStructure h3
+-- embeddable-in-real-line-implies-dim-at-most-one: Every subspace of the real line has covering dimension at most one
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.embeddableInRealLine_dimAtMostOne
 -- finite-implies-countable: Finite spaces are countable
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     Countable X :=
@@ -771,6 +824,14 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [Regular
 -- hereditary-monotone-inverse-limits: Hereditary decomposability in inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.hereditarilyDecomposableSpace
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.hereditarilyDecomposableSpace
+-- homogeneous-sigma-compact-t2-baire-implies-locally-compact: Homogeneous σ-compact Hausdorff Baire spaces are locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [SigmaCompactSpace X] [T2Space X] [BaireSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.homogeneous_sigmaCompact_t2_baire_locallyCompact
+-- homogeneous-t2-not-locally-compact-implies-nowhere-locally-compact: Non-locally-compact homogeneous Hausdorff spaces are nowhere locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [T2Space X] (h3 : ¬(LocallyCompactSpace X)) :
+    TopologyByExample.NowhereLocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.homogeneous_t2_not_locallyCompact_nowhereLocallyCompact h3
 -- hyperconnected-implies-countable-chain-condition: Hyperconnected spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -873,6 +934,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h
 -- katetov-theorem: Katětov's theorem on completely normal products
 noncomputable example := @TopologyByExample.isGδ_of_completelyNormalSpace_prod
 assert_standard_axioms TopologyByExample.isGδ_of_completelyNormalSpace_prod
+-- lc-noncompact-zero-dim-2nd-t1-no-iso-implies-cdh: Locally compact non-compact crowded zero-dimensional second-countable T1 spaces are CDH
+example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] (h2 : ¬(CompactSpace X)) [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h6 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.locallyCompact_not_compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_countableDenseHomogeneous h2 h6
 -- lexicographic-sum-conditionally-complete: Least upper bounds in a lexicographic sum
 noncomputable example := @TopologyByExample.SumLex.exists_isLUB
 assert_standard_axioms TopologyByExample.SumLex.exists_isLUB
@@ -960,6 +1025,14 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 -- multiplying-a-point-preserves-local-arc-connectedness: Multiplying a point preserves local arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.locallyArcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.locallyArcConnectedSpace
+-- nlc-zero-dim-polish-nonempty-implies-cdh: Nonempty nowhere locally compact zero-dimensional Polish spaces are countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [ZeroDimensionalSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] [Nonempty X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.nowhereLocallyCompact_zeroDimensional_polish_countableDenseHomogeneous
+-- nlc-zero-dim-polish-rigid-implies-discrete: Nowhere locally compact zero-dimensional Polish rigid spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [ZeroDimensionalSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] [TopologyByExample.RigidSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.nowhereLocallyCompact_zeroDimensional_polish_rigid_discrete
 -- no-circle-unique-arcs: Uniqueness of arcs without simple closed curves
 noncomputable example := @TopologyByExample.NoSimpleClosedCurve.range_eq
 assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.range_eq
@@ -1277,6 +1350,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((∀ S : Set (Set (X × Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) :=
     TopologyByExample.ccc_of_ccc_prod_right
+-- product-countable-dimensional-reflects: A nonempty product is countable-dimensional only if both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((TopologyByExample.CountableDimensionalSpace (X × Y)) → (TopologyByExample.CountableDimensionalSpace X)) ∧ ((TopologyByExample.CountableDimensionalSpace (X × Y)) → (TopologyByExample.CountableDimensionalSpace Y)) :=
+    ⟨fun h ↦ by_contra fun hX ↦ TopologyByExample.PolishSpaces.prod_not_countableDimensional_of_left hX h, fun h ↦ by_contra fun hY ↦ TopologyByExample.PolishSpaces.prod_not_countableDimensional_of_right hY h⟩
 -- product-countably-compact-first-factor: If a product is countably compact and its second factor is nonempty, its first factor is countably compact
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((CountablyCompactSpace (X × Y)) → (CountablyCompactSpace X)) :=
@@ -1289,6 +1366,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((TopologyByExample.CountablyParacompactSpace (X × Y)) → (TopologyByExample.CountablyParacompactSpace Y)) :=
     TopologyByExample.countablyParacompactSpace_of_countablyParacompactSpace_prod_right
+-- product-dimension-discrete-or-compact-zd: Dimension of products with discrete or compact zero-dimensional factors
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((DiscreteTopology X) → (TopologyByExample.DimAtMostOneSpace Y) → (TopologyByExample.DimAtMostOneSpace (X × Y))) ∧ ((DiscreteTopology X) → (TopologyByExample.FiniteDimensionalSpace Y) → (TopologyByExample.FiniteDimensionalSpace (X × Y))) ∧ ((CompactSpace X) → (ZeroDimensionalSpace X) → (CompactSpace Y) → (TopologyByExample.DimAtMostOneSpace Y) → (TopologyByExample.DimAtMostOneSpace (X × Y))) ∧ ((CompactSpace X) → (ZeroDimensionalSpace X) → (CompactSpace Y) → (TopologyByExample.FiniteDimensionalSpace Y) → (TopologyByExample.FiniteDimensionalSpace (X × Y))) :=
+    ⟨fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.prod_dimAtMostOne_of_discrete, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.prod_finiteDimensional_of_discrete, fun h1 h2 h3 h4 ↦ by let := h1; let := h2; let := h3; let := h4; exact TopologyByExample.PolishSpaces.prod_dimAtMostOne_of_compact_zeroDimensional_compact, fun h1 h2 h3 h4 ↦ by let := h1; let := h2; let := h3; let := h4; exact TopologyByExample.PolishSpaces.prod_finiteDimensional_of_compact_zeroDimensional_compact⟩
 -- product-discrete-first-factor: If a product is discrete and its second factor is nonempty, its first factor is discrete
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology (X × Y)) → (DiscreteTopology X)) :=
@@ -1491,6 +1572,10 @@ assert_standard_axioms TopologyByExample.exists_closed_discrete_cover_of_scatter
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
+-- scattered-second-countable-implies-countable: Second countable scattered spaces are countable
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
+    Countable X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_countable
 -- second-countable-generated-topology: The topology generated by two second countable topologies is second countable
 noncomputable example := @TopologyByExample.secondCountableTopology_inf
 assert_standard_axioms TopologyByExample.secondCountableTopology_inf
@@ -1518,6 +1603,10 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.isConnected_carr
 -- sequential-inverse-limit-cylinder-basis: A cylinder basis for sequential inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.isTopologicalBasis_cylinders
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.isTopologicalBasis_cylinders
+-- sigma-compact-t2-baire-nowhere-locally-compact-implies-not-has-dispersion-point: Nowhere locally compact σ-compact Hausdorff Baire spaces have no dispersion point
+example (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    ¬(TopologyByExample.HasDispersionPoint X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_hasDispersionPoint
 -- sine-resolution-atomicity: Subcontinua crossing a sine fibre contain the fibre
 noncomputable example := @TopologyByExample.SineInsertion.fiber_subset_of_crossing
 assert_standard_axioms TopologyByExample.SineInsertion.fiber_subset_of_crossing
@@ -1564,10 +1653,22 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.CorsonCompactSpace (X ⊕ Y)) ↔ (TopologyByExample.CorsonCompactSpace X) ∧ (TopologyByExample.CorsonCompactSpace Y) :=
     TopologyByExample.CompactHausdorff.corsonCompactSpace_sum_iff
+-- sum-countable-dense-homogeneous: A disjoint sum of countable dense homogeneous spaces is CDH
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.CountableDenseHomogeneousSpace Y] :
+    TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y) :=
+    TopologyByExample.PolishSpaces.sum_countableDenseHomogeneous
 -- sum-countably-metacompact: A disjoint sum is countably metacompact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.CountablyMetacompactSpace (X ⊕ Y)) ↔ (TopologyByExample.CountablyMetacompactSpace X) ∧ (TopologyByExample.CountablyMetacompactSpace Y) :=
     TopologyByExample.countablyMetacompactSpace_sum_iff
+-- sum-crowded-discrete-symmetry: Symmetry properties of a disjoint sum of a crowded and a discrete space
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologicalSpace.SeparableSpace X) → (TopologicalSpace.SeparableSpace Y) → (DiscreteTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.CountableDenseHomogeneousSpace X)) ∧ ((TopologicalSpace.SeparableSpace X) → (TopologicalSpace.SeparableSpace Y) → (DiscreteTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.CountableDenseHomogeneousSpace Y)) ∧ ((DiscreteTopology Y) → (TopologyByExample.RigidSpace X) → (TopologyByExample.RigidSpace Y) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.RigidSpace (X ⊕ Y))) :=
+    ⟨fun h1 h2 h3 h4 ↦ by let := h1; let := h2; let := h3; exact (Classical.em (TopologyByExample.HasIsolatedPoint X)).imp id fun hX ↦ ((TopologyByExample.PolishSpaces.sum_cdh_iff_of_noIsolatedPoint_discrete hX).1 h4).1, fun h1 h2 h3 h4 ↦ by let := h1; let := h2; let := h3; exact (Classical.em (TopologyByExample.HasIsolatedPoint X)).imp id fun hX ↦ ((TopologyByExample.PolishSpaces.sum_cdh_iff_of_noIsolatedPoint_discrete hX).1 h4).2, fun h1 h2 h3 ↦ by let := h1; exact (Classical.em (TopologyByExample.HasIsolatedPoint X)).imp id fun hX ↦ ((TopologyByExample.PolishSpaces.sum_rigid_iff_of_noIsolatedPoint_discrete hX).2 ⟨h2, h3⟩)⟩
+-- sum-embeddable-in-real-line: A disjoint sum embeds in the real line iff both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.EmbeddableInRealLine (X ⊕ Y)) ↔ (TopologyByExample.EmbeddableInRealLine X) ∧ (TopologyByExample.EmbeddableInRealLine Y) :=
+    TopologyByExample.PolishSpaces.sum_embeddableInRealLine_iff
 -- sum-first-countable: A disjoint sum is first countable iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (FirstCountableTopology (X ⊕ Y)) ↔ (FirstCountableTopology X) ∧ (FirstCountableTopology Y) :=
@@ -1596,6 +1697,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.LocallyRelativelyCompactSpace (X ⊕ Y)) ↔ (TopologyByExample.LocallyRelativelyCompactSpace X) ∧ (TopologyByExample.LocallyRelativelyCompactSpace Y) :=
     TopologyByExample.locallyRelativelyCompactSpace_sum_iff
+-- sum-nlc-lc-not-homogeneous: Disjoint sum of nonempty nowhere locally compact and locally compact spaces is not homogeneous
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((TopologyByExample.NowhereLocallyCompactSpace X) → (LocallyCompactSpace Y) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → False) :=
+    fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.sum_not_homogeneous_of_nowhereLocallyCompact_locallyCompact
 -- sum-normal: A disjoint sum is normal iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (NormalSpace (X ⊕ Y)) ↔ (NormalSpace X) ∧ (NormalSpace Y) :=
@@ -1644,6 +1749,14 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=
     inferInstance
+-- totally-disconnected-implies-has-countable-dispersion-set: Totally disconnected spaces have a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    TopologyByExample.PolishSpaces.totallyDisconnected_hasCountableDispersionSet
+-- totally-disconnected-implies-punctiform: Totally disconnected spaces are punctiform
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.PunctiformSpace X :=
+    TopologyByExample.PolishSpaces.totallyDisconnected_punctiform
 -- totally-separated-implies-functionally-hausdorff: Totally separated spaces are functionally Hausdorff
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
@@ -1792,5 +1905,9 @@ assert_standard_axioms TopologyByExample.totallySeparatedSpace_of_wellFoundedLT
 -- yakovlev-corson-compact-hereditarily-meta-lindelof: Corson compact spaces are hereditarily meta-Lindelöf (Yakovlev’s theorem)
 noncomputable example := @TopologyByExample.CompactHausdorff.corsonCompact_hereditarilyMetaLindelof
 assert_standard_axioms TopologyByExample.CompactHausdorff.corsonCompact_hereditarilyMetaLindelof
+-- zero-dimensional-lindelof-implies-dim-at-most-one: Lindelöf zero-dimensional spaces have dimension at most one
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_lindelof_dimAtMostOne
 
 end TopologyByExample.Generated.ContentCheck.Theorems00
