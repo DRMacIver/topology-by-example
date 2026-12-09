@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4138
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4138.disproved
+notes: 'No. Xu and Zhao ("Some open problems on well-filtered spaces and sober spaces", arXiv:2005.00539,
+  Question 8.11; read directly) ask whether, for every T_0 space X and strong d-space Y, the space of
+  continuous maps from X to Y with the topology of pointwise convergence is a strong d-space. Take X to
+  be the two-point discrete space: then this function space is homeomorphic to Y × Y, and M. Jin, H. Miao
+  and Q. Li, "On some open problems concerning strong d-spaces and super H-sober spaces", arXiv:2109.11299
+  (2021), a preprint, Example 3.2 (read directly), give a strong d-space L with L × L not a strong d-space
+  (formalized for TBE-OP-3865). The reduction, including the homeomorphism invariance of strong d-spaces,
+  is a short argument of the agents'' own; no published source recording this answer to Question 8.11
+  was found, and Jin, Miao and Li do not discuss the function-space question. Not checked by a human;
+  it may well be known or folklore. Not claimed as new.'
