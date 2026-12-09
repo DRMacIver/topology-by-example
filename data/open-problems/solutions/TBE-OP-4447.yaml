@@ -4,18 +4,19 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example found by OpenAI Codex
-  (GPT-6.2 Astra)
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example found by OpenAI Codex (GPT-6.2
+  Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4447.disproved
-notes: 'No: a finite poset with the fixed point property for monotone self-maps need not be
-  unicoherent in its T₀ Alexandrov topology (closed sets the down-sets). The example has seventeen
-  points: a subdivided hexagon v_0 < e_0 > v_1 < e_1 > … < e_5 > v_0 (e_i above v_i and v_{i+1}) and
-  five maximal points whose lower covers are e_0, e_1; e_1, e_2; e_2, e_3, e_4; e_3, e_4, e_5; and
-  e_5, e_0. The down-sets of the first, second and fifth maximal points and of the third and fourth
-  are connected and cover the poset, but their intersection {v_2, e_2, v_3} ∪ {v_5, e_5, v_0} is not
-  connected. The example was found by an AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on
-  this problem, and verified independently by a separate program (40,543,579 monotone self-maps,
-  none fixed-point-free, by exhaustive search) and by the Lean kernel, through an arc-consistency
-  search proved sound in Lean. We searched for, and did not find, a literature source for the
-  answer; the Houston Problem Book''s own wording was not read, only the catalogue''s. Minimality of
-  the example is not claimed. Not checked by a human. Not claimed as new.'
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/245
+notes: 'No: a finite poset with the fixed point property for monotone self-maps need not be unicoherent
+  in its T₀ Alexandrov topology (closed sets the down-sets). The example has seventeen points: a subdivided
+  hexagon v_0 < e_0 > v_1 < e_1 > … < e_5 > v_0 (e_i above v_i and v_{i+1}) and five maximal points whose
+  lower covers are e_0, e_1; e_1, e_2; e_2, e_3, e_4; e_3, e_4, e_5; and e_5, e_0. The down-sets of the
+  first, second and fifth maximal points and of the third and fourth are connected and cover the poset,
+  but their intersection {v_2, e_2, v_3} ∪ {v_5, e_5, v_0} is not connected. The example was found by
+  an AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem, and verified independently
+  by a separate program (40,543,579 monotone self-maps, none fixed-point-free, by exhaustive search) and
+  by the Lean kernel, through an arc-consistency search proved sound in Lean. We searched for, and did
+  not find, a literature source for the answer; the Houston Problem Book''s own wording was not read,
+  only the catalogue''s. Minimality of the example is not claimed. Not checked by a human. Not claimed
+  as new.'
