@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0280
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0280.proved
+notes: 'Yes: Todorčević''s Open Colouring Axiom OCA_T implies that every autohomeomorphism of ℕ* is trivial.
+  This formalizes B. De Bondt, I. Farah and A. Vignati, "Trivial isomorphisms between reduced products",
+  arXiv:2307.06731 (arXiv preprint, read in version 6), Theorem 1 (proved as Theorem 4.1: OCA_T implies
+  that all automorphisms of P(ℕ)/Fin are trivial), together with Veličković''s tree lemma in the form
+  of I. Farah, "Biba''s trick, with applications", arXiv:2412.09716 (arXiv preprint), Lemma 3.4; both
+  were read. The Stone-duality passage from autohomeomorphisms of ℕ* to automorphisms of P(ℕ)/Fin is the
+  agents'' own write-up of standard facts. Where the papers rely on results that were not consulted (Veličković''s
+  papers of 1986 and 1993, Farah''s AMS Memoir) or on descriptive set theory not formalized here, the
+  proof uses arguments of the agents'' own: continuous liftings are shown directly to be completely additive;
+  the σ-lifting ideal is defined with continuous rather than Borel functions; Lemma A.3 is proved in a
+  continuous form by a Kuratowski–Ulam argument in place of the Novikov and Jankov–von Neumann uniformization
+  theorems; a lexicographic-minimum selector replaces a uniformization in the tree lemma; and a compactness
+  argument replaces the uniformization in the last step, which is specialized to automorphisms (the paper''s
+  decomposition theorem for arbitrary endomorphisms, Theorem 4.7, is not formalized). Not checked by a
+  human. Not claimed as new.'
