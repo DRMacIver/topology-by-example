@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4380.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/99
 notes: 'No: the category of k-bounded sober spaces is not reflective in the category Top_k of T0 spaces
   and continuous maps preserving existing irreducible suprema (X. Xu and D. Zhao, Some open problems on
   well-filtered spaces and sober spaces, Topology Appl. (2021), 107540, Question 7.21). This is Proposition
