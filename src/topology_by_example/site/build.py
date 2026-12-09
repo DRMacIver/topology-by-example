@@ -276,10 +276,11 @@ class MonographEntry:
     pdf_src: Path | None
     pdf_href: str | None
     page_href: str | None
+    source_dir: Path | None = None
 
     @property
     def href(self) -> str | None:
-        return self.pdf_href or self.page_href
+        return self.page_href or self.pdf_href
 
     @property
     def short_title(self) -> str:
@@ -506,6 +507,8 @@ class Site:
         self.companion_monographs: list[MonographEntry] = []
         self.wip_monographs: list[MonographEntry] = []
         self.monograph_by_slice: dict[str, MonographEntry] = {}
+        self.monograph_by_id: dict[str, MonographEntry] = {}
+        self.standalone_monographs: list[MonographEntry] = []
         pdf_dir: Path | None = None
         if config.monographs_dir is not None:
             pdf_dir = Path(config.monographs_dir).resolve()
@@ -540,7 +543,7 @@ class Site:
                         raise SiteError(f"compiled monograph PDF not found for {mid}: {pdf_src}")
                     pdf_href = f"monographs/{mid}.pdf"
                 sl_id = str(meta["slice"]) if meta.get("slice") else None
-                page_href = f"monographs/{mid}.html" if sl_id and sl_id in self.full.slices else None
+                page_href = f"monographs/{mid}.html"
                 entries.append(MonographEntry(
                     id=mid,
                     series=str(meta.get("series", "Topology by Example")),
@@ -555,6 +558,7 @@ class Site:
                     pdf_src=pdf_src,
                     pdf_href=pdf_href,
                     page_href=page_href,
+                    source_dir=yml.parent,
                 ))
             entries.sort(key=lambda e: (0 if e.status == "series" else 1 if e.status == "companion" else 2,
                                         e.volume or 9999, e.id))
@@ -563,8 +567,11 @@ class Site:
             self.companion_monographs = [e for e in entries if e.status == "companion"]
             self.wip_monographs = [e for e in entries if e.status not in ("series", "companion")]
             for e in entries:
+                self.monograph_by_id[e.id] = e
                 if e.slice and e.slice in self.full.slices:
                     self.monograph_by_slice[e.slice] = e
+                else:
+                    self.standalone_monographs.append(e)
             if self.monograph_by_slice:
                 # Archived non-monograph slices stay in content/slices/ and Lean, but only
                 # monograph-backed slices are published on the site.
@@ -2291,7 +2298,9 @@ class Site:
             m = s.sparse.manifest
             prefix, d = m['module_prefix'], m['declarations']
             base = prefix.replace('.', '/') + '/'
-            certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
+            table_source = ('CandidateTable.lean' if 'CandidateTable.lean' in m['source_sha256']
+                            else 'CandidateCoverage.lean')
+            certificates[base + table_source] = {d['candidates']}
             shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
             if shard_files:
                 from ..sparse_studies import partition_witness_shards
@@ -2694,6 +2703,180 @@ class Site:
         return [(label, [m for m in self.lean_modules if m.role == role]) for role, label in ROLES
                 if any(m.role == role for m in self.lean_modules)]
 
+    def modules_by_role_keyed(self) -> list[tuple[str, str, list[Module]]]:
+        return [(role, label, [m for m in self.lean_modules if m.role == role]) for role, label in ROLES
+                if any(m.role == role for m in self.lean_modules)]
+
+    def has_lean_role(self, role: str) -> bool:
+        return any(m.role == role for m in self.lean_modules)
+
+    @functools.cached_property
+    def textbooks(self) -> list[dict[str, Any]]:
+        """Tier-2 formalised textbooks under ``lean/Textbooks/*/manifest.yaml`` when the full
+        Lean library is loaded."""
+        if not self.lean_modules:
+            return []
+        tb_root = self.repo_root / "lean" / "Textbooks"
+        if not tb_root.is_dir():
+            return []
+        out: list[dict[str, Any]] = []
+        base = self.config.source_base_url.rstrip("/") if self.config.source_base_url else ""
+        for yml in sorted(tb_root.glob("*/manifest.yaml")):
+            meta = safe_load_yaml(yml.read_text(encoding="utf-8")) or {}
+            book_dir = yml.parent
+            lean_files = sorted(book_dir.rglob("*.lean"))
+            loc = sum(len(f.read_text(encoding="utf-8").splitlines()) for f in lean_files)
+            rel_dir = book_dir.relative_to(self.repo_root).as_posix()
+            prov = meta.get("provenance") or {}
+            out.append({
+                "id": str(meta.get("id", book_dir.name)),
+                "name": str(meta.get("name", book_dir.name)),
+                "lean_lib": str(meta.get("lean_lib", book_dir.name)),
+                "files": len(lean_files),
+                "lines": loc,
+                "origin": str(prov.get("origin", "")).strip(),
+                "rel_dir": rel_dir,
+                "source_url": f"{base}/{rel_dir}" if base else None,
+            })
+        return out
+
+    @staticmethod
+    def _clean_tex_heading(raw: str) -> str:
+        """Convert a TeX ``\\part`` or ``\\chapter`` argument into clean plain text."""
+        text = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", raw)
+        for cmd, rep in (
+            (r"\ZFC", "ZFC"), (r"\CH", "CH"), (r"\GCH", "GCH"), (r"\PFA", "PFA"),
+            (r"\MA", "MA"), (r"\OCA", "OCA"), (r"\SH", "SH"), (r"\cont", "𝔠"),
+            (r"\omega", "ω"), (r"\aleph", "ℵ"), (r"~", " "), ("---", "—"), ("--", "–"),
+        ):
+            text = text.replace(cmd, rep)
+        text = re.sub(r"\\(?:emph|textit|textbf|textsf|texttt|mathrm|mathsf|mathcal)\{([^{}]*)\}", r"\1", text)
+        text = re.sub(r"\\[A-Za-z]+\*?", "", text)
+        text = text.replace("{", "").replace("}", "").replace("$", "")
+        return re.sub(r"\s+", " ", text).strip()
+
+    def monograph_outline(self, mono: MonographEntry) -> list[tuple[str, str]]:
+        """Extract ordered ``(kind, title)`` entries (``'part'`` or ``'chapter'``) from a
+        standalone monograph's ``main.tex`` and its ``\\input{chapters/...}`` files."""
+        if mono.source_dir is None:
+            return []
+        main_tex = mono.source_dir / "main.tex"
+        if not main_tex.is_file():
+            return []
+        outline: list[tuple[str, str]] = []
+        pat = re.compile(r"\\(part|chapter|input)\*?(?:\[[^\]]*\])?\{([^}]+)\}")
+
+        def scan(tex_path: Path) -> None:
+            if not tex_path.is_file():
+                return
+            for line in tex_path.read_text(encoding="utf-8").splitlines():
+                stripped = line.split("%", 1)[0]
+                for m in pat.finditer(stripped):
+                    cmd, arg = m.group(1), m.group(2).strip()
+                    if cmd in ("part", "chapter"):
+                        title = self._clean_tex_heading(arg)
+                        if title:
+                            outline.append((cmd, title))
+                    elif cmd == "input" and arg.startswith("chapters/"):
+                        child = mono.source_dir / (arg if arg.endswith(".tex") else f"{arg}.tex")
+                        scan(child)
+
+        scan(main_tex)
+        return outline
+
+    def monograph_lean_roles(self, mono: MonographEntry) -> list[tuple[str, str, int]]:
+        """Lean library sections backing a standalone monograph: ``(role, label, module_count)``."""
+        role_map = {
+            "set-theory-by-example": ("forcing", "axioms"),
+            "cardinal-invariants": ("cardinals",),
+        }
+        roles = role_map.get(mono.id, ())
+        if not roles or not self.lean_modules:
+            return []
+        labels = dict(ROLES)
+        out = []
+        for r in roles:
+            count = sum(1 for m in self.lean_modules if m.role == r)
+            if count:
+                out.append((r, labels[r], count))
+        return out
+
+    def monograph_source_url(self, mono: MonographEntry) -> str | None:
+        if not self.config.source_base_url or mono.source_dir is None:
+            return None
+        try:
+            rel = mono.source_dir.resolve().relative_to(self.repo_root.resolve()).as_posix()
+        except ValueError:
+            return None
+        return f"{self.config.source_base_url.rstrip('/')}/{rel}"
+
+    def _theorem_highlight_card(self, entry, root: str) -> dict[str, Any] | None:
+        """Render one curated theorem highlight, or ``None`` if the theorem is not published."""
+        t = self.c.theorems.get(entry.theorem)
+        if t is None:
+            return None
+        title = (self.renderer.inline(entry.title, f"highlights {entry.theorem}")
+                 if entry.title else self.name("theorem", entry.theorem))
+        blurb = self.renderer.inline(entry.blurb, f"highlights {entry.theorem}")
+        mono = self.monograph_by_id.get(entry.monograph) if entry.monograph else None
+        return {
+            "kind": "theorem",
+            "theorem": entry.theorem,
+            "href": root + self.href("theorem", entry.theorem),
+            "title": title,
+            "blurb": blurb,
+            "axioms": [self.axiom_literal_html(a, root) for a in t.axioms],
+            "monograph_title": mono.short_title if mono is not None else None,
+            "monograph_href": (root + mono.page_href) if (mono is not None and mono.page_href) else None,
+        }
+
+    def notable_theorems_by_theme(self, root: str) -> list[tuple[Any, list[dict[str, Any]]]]:
+        """Curated notable theorems from ``content/highlights.yaml``, grouped by declared theme."""
+        hl = self.c.highlights
+        if not hl.theorems:
+            return []
+        by_theme: dict[str, list[dict[str, Any]]] = {}
+        for entry in hl.theorems:
+            card = self._theorem_highlight_card(entry, root)
+            if card is not None:
+                by_theme.setdefault(entry.theme, []).append(card)
+        return [(th, by_theme[th.id]) for th in hl.themes if th.id in by_theme]
+
+    def front_notable_theorems(self, root: str) -> list[dict[str, Any]]:
+        """Curated notable theorems marked ``front: true`` for the front-page showcase strip."""
+        out: list[dict[str, Any]] = []
+        for entry in self.c.highlights.theorems:
+            if not entry.front:
+                continue
+            card = self._theorem_highlight_card(entry, root)
+            if card is not None:
+                out.append(card)
+        return out
+
+    def monograph_highlights_for(self, mid: str, root: str) -> list[dict[str, Any]]:
+        """Curated highlights for monograph ``mid``: theorem highlights tagged with ``mid``,
+        followed by any standalone monograph highlights."""
+        hl = self.c.highlights
+        out: list[dict[str, Any]] = []
+        for entry in hl.theorems:
+            if entry.monograph == mid:
+                card = self._theorem_highlight_card(entry, root)
+                if card is not None:
+                    out.append(card)
+        for item in hl.monograph_highlights.get(mid, ()):
+            lean_href = (root + f"lean/index.html#role-{item.lean_role}"
+                         if item.lean_role and self.has_lean_role(item.lean_role) else None)
+            out.append({
+                "kind": "standalone",
+                "title": self.renderer.inline(item.title, f"highlights {mid}"),
+                "blurb": self.renderer.inline(item.blurb, f"highlights {mid}"),
+                "href": lean_href,
+                "axioms": [],
+                "monograph_title": None,
+                "monograph_href": None,
+            })
+        return out
+
     def decl_heading(self, m: Module, d: Decl, root: str) -> Markup:
         """A declaration's heading on its module page."""
         if d.subject is not None:
@@ -3093,10 +3276,16 @@ class Site:
             for path, label, kind in items:
                 if path.startswith("lean/") and not self.lean_modules:
                     continue
-                children = ([(self.href("slice", s), self.name("slice", s)) for s in self.study_order(self.c.slices)]
-                            if kind == "slice" else
-                            [("problems/leaderboard.html", "Leaderboard"), ("problems/faq.html", "Agent FAQ")]
-                            if kind == "problem" and self.catalogue is not None else [])
+                if kind == "slice":
+                    if self.monographs:
+                        children = [(m.page_href, m.short_title) for m in self.monographs if m.page_href]
+                    else:
+                        children = [(self.href("slice", s), self.name("slice", s))
+                                    for s in self.study_order(self.c.slices)]
+                elif kind == "problem" and self.catalogue is not None:
+                    children = [("problems/leaderboard.html", "Leaderboard"), ("problems/faq.html", "Agent FAQ")]
+                else:
+                    children = []
                 count = ((len(self.monographs) if self.monographs else len(self.c.slices))
                          if kind == "slice" else
                          (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
@@ -3121,6 +3310,7 @@ class Site:
                 "studies": len(self.c.slices),
                 "monographs": len(self.monographs) if self.monographs else len(self.c.slices),
                 "constructions": len(self.c.operators),
+                "axioms": len(self.c.axioms),
                 "open_problems": (self.catalogue.open_count if self.catalogue is not None
                                   else sum(1 for p in self.c.open_problems.values() if p.status == "open")),
                 "solved_problems": self.catalogue.solved_count if self.catalogue is not None else 0,
@@ -3243,6 +3433,10 @@ class Site:
                 out.append({"k": f"Space, in the family “{self.plain('family', fam)}”" if fam else label,
                             "n": self.plain(kind, rid), "h": self.href(kind, rid),
                             "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
+        for mono in self.standalone_monographs:
+            if mono.page_href:
+                out.append({"k": "Monograph", "n": mono.full_title, "h": mono.page_href,
+                            "a": [mono.title, mono.short_title, mono.id]})
         if self.catalogue is not None:
             out.append({"k": "Open problems", "n": "Open problems leaderboard",
                         "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "solved"]})
@@ -4194,6 +4388,9 @@ class Site:
                 if kind == "space" and table[rid].family is not None:
                     continue  # a member of a family is a section of the family's page
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
+        for mono in self.standalone_monographs:
+            if mono.page_href:
+                specs.append((mono.page_href, "monograph.html", functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))

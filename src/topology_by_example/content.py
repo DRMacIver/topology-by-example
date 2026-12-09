@@ -844,6 +844,44 @@ class SpaceGroup:
     entries: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class HighlightTheme:
+    """A thematic band in ``content/highlights.yaml`` for grouping notable theorems."""
+
+    id: str
+    name: str
+
+
+@dataclass(frozen=True)
+class TheoremHighlight:
+    """One curated notable theorem in ``content/highlights.yaml``."""
+
+    theorem: str
+    title: str | None
+    blurb: str
+    theme: str
+    monograph: str | None = None
+    front: bool = False
+
+
+@dataclass(frozen=True)
+class MonographHighlight:
+    """One standalone monograph highlight in ``content/highlights.yaml`` (for non-slice monographs)."""
+
+    title: str
+    blurb: str
+    lean_role: str | None = None
+
+
+@dataclass
+class Highlights:
+    """Curated notable theorems and monograph highlights (``content/highlights.yaml``)."""
+
+    themes: list[HighlightTheme] = field(default_factory=list)
+    theorems: list[TheoremHighlight] = field(default_factory=list)
+    monograph_highlights: dict[str, list[MonographHighlight]] = field(default_factory=dict)
+
+
 @dataclass
 class Content:
     root: Path
@@ -869,6 +907,8 @@ class Content:
     #: named groups of spaces, in order, for the grid's rows and the spaces index
     #: (``content/space-groups.yaml``; empty if the file is absent)
     space_groups: list[SpaceGroup] = field(default_factory=list)
+    #: curated notable theorems and monograph highlights (``content/highlights.yaml``; empty if absent)
+    highlights: Highlights = field(default_factory=Highlights)
     #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
     home: Home | None = None
     #: the parameterised families (``content/families/``); their members are in ``spaces``
@@ -1408,6 +1448,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     _load_property_order(c)
     _load_property_groups(c)
     _load_space_groups(c)
+    _load_highlights(c)
     _load_home(c)
 
     # expand rule shorthands once operators are known
@@ -1819,6 +1860,115 @@ def space_group_problems(c: Content) -> list[str]:
                 out.append(f"{SPACE_GROUPS_FILE}: {x} is listed twice ({placed[x]} and {g.id})")
             else:
                 placed[x] = g.id
+    return out
+
+
+HIGHLIGHTS_FILE = "highlights.yaml"
+_HIGHLIGHT_ROOT_KEYS = frozenset({"themes", "theorems", "monograph_highlights"})
+_THEOREM_HIGHLIGHT_KEYS = frozenset({"theorem", "title", "blurb", "theme", "monograph", "front"})
+_MONOGRAPH_HIGHLIGHT_KEYS = frozenset({"title", "blurb", "lean_role"})
+
+
+def _load_highlights(c: Content) -> None:
+    """``content/highlights.yaml`` (optional): curated notable theorems and monograph highlights."""
+    path = c.root / HIGHLIGHTS_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = safe_load_yaml(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{HIGHLIGHTS_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, dict) or set(raw) - _HIGHLIGHT_ROOT_KEYS:
+        c.problems.append(f"{HIGHLIGHTS_FILE}: must be a mapping with keys in {sorted(_HIGHLIGHT_ROOT_KEYS)}")
+        return
+    hl = Highlights()
+    seen_themes: set[str] = set()
+    themes_raw = raw.get("themes") or []
+    if not isinstance(themes_raw, list):
+        c.problems.append(f"{HIGHLIGHTS_FILE}: 'themes' must be a list")
+        return
+    for t in themes_raw:
+        if (not isinstance(t, dict) or set(t) != {"id", "name"} or not isinstance(t.get("id"), str)
+                or not isinstance(t.get("name"), str) or not t["name"].strip()):
+            c.problems.append(f"{HIGHLIGHTS_FILE}: theme {t!r} must be {{id, name}}")
+            continue
+        if not ID_RE.match(t["id"]) or t["id"] in seen_themes:
+            c.problems.append(f"{HIGHLIGHTS_FILE}: theme id {t['id']!r} is not a fresh kebab-case id")
+            continue
+        seen_themes.add(t["id"])
+        hl.themes.append(HighlightTheme(t["id"], t["name"].strip()))
+
+    theorems_raw = raw.get("theorems") or []
+    if not isinstance(theorems_raw, list):
+        c.problems.append(f"{HIGHLIGHTS_FILE}: 'theorems' must be a list")
+        return
+    for e in theorems_raw:
+        if (not isinstance(e, dict) or set(e) - _THEOREM_HIGHLIGHT_KEYS
+                or not isinstance(e.get("theorem"), str) or not e["theorem"].strip()
+                or not isinstance(e.get("blurb"), str) or not e["blurb"].strip()
+                or not isinstance(e.get("theme"), str) or not e["theme"].strip()):
+            c.problems.append(f"{HIGHLIGHTS_FILE}: theorem entry {e!r} must specify theorem, blurb, theme")
+            continue
+        title = e.get("title")
+        if title is not None and (not isinstance(title, str) or not title.strip()):
+            c.problems.append(f"{HIGHLIGHTS_FILE}: {e['theorem']}: title must be a non-empty string")
+            continue
+        mono = e.get("monograph")
+        if mono is not None and (not isinstance(mono, str) or not ID_RE.match(mono)):
+            c.problems.append(f"{HIGHLIGHTS_FILE}: {e['theorem']}: monograph {mono!r} must be a kebab-case id")
+            continue
+        front = e.get("front", False)
+        if not isinstance(front, bool):
+            c.problems.append(f"{HIGHLIGHTS_FILE}: {e['theorem']}: front must be a boolean")
+            continue
+        hl.theorems.append(TheoremHighlight(
+            theorem=e["theorem"].strip(),
+            title=title.strip() if title is not None else None,
+            blurb=e["blurb"].strip(),
+            theme=e["theme"].strip(),
+            monograph=mono,
+            front=front,
+        ))
+
+    mh_raw = raw.get("monograph_highlights") or {}
+    if not isinstance(mh_raw, dict):
+        c.problems.append(f"{HIGHLIGHTS_FILE}: 'monograph_highlights' must be a mapping")
+        return
+    for mid, items in mh_raw.items():
+        if not isinstance(mid, str) or not ID_RE.match(mid) or not isinstance(items, list):
+            c.problems.append(f"{HIGHLIGHTS_FILE}: monograph_highlights key {mid!r} must map to a list")
+            continue
+        parsed: list[MonographHighlight] = []
+        for item in items:
+            if (not isinstance(item, dict) or set(item) - _MONOGRAPH_HIGHLIGHT_KEYS
+                    or not isinstance(item.get("title"), str) or not item["title"].strip()
+                    or not isinstance(item.get("blurb"), str) or not item["blurb"].strip()):
+                c.problems.append(f"{HIGHLIGHTS_FILE}: {mid}: entry {item!r} must have title and blurb")
+                continue
+            role = item.get("lean_role")
+            if role is not None and (not isinstance(role, str) or not ID_RE.match(role)):
+                c.problems.append(f"{HIGHLIGHTS_FILE}: {mid}: lean_role {role!r} must be a kebab-case id")
+                continue
+            parsed.append(MonographHighlight(item["title"].strip(), item["blurb"].strip(), role))
+        hl.monograph_highlights[mid] = parsed
+    c.highlights = hl
+
+
+def highlight_problems(c: Content) -> list[str]:
+    """Validate ``content/highlights.yaml`` against loaded theorems and declared themes."""
+    out: list[str] = []
+    hl = c.highlights
+    theme_ids = {t.id for t in hl.themes}
+    seen_theorems: set[str] = set()
+    for e in hl.theorems:
+        if e.theorem not in c.theorems:
+            out.append(f"{HIGHLIGHTS_FILE}: unknown theorem {e.theorem!r}")
+        if e.theorem in seen_theorems:
+            out.append(f"{HIGHLIGHTS_FILE}: theorem {e.theorem!r} listed more than once")
+        seen_theorems.add(e.theorem)
+        if e.theme not in theme_ids:
+            out.append(f"{HIGHLIGHTS_FILE}: {e.theorem}: unknown theme {e.theme!r}")
     return out
 
 
@@ -3148,6 +3298,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     refs = refs or References()
     problems = list(c.problems)
     problems += space_group_problems(c)
+    problems += highlight_problems(c)
     rel = lambda p: str(_rel(p, c.root))  # noqa: E731
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),

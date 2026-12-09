@@ -345,7 +345,8 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     import hashlib
     shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
     expected = {
-        prefix + '.CandidateCoverage': {declarations['candidates']},
+        prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
+                  else '.CandidateCoverage'): {declarations['candidates']},
         prefix + '.AllWitnessRows': {
             declarations['row'], declarations['realised'], declarations['witness_rows'],
         } if shard_files else {
@@ -1108,6 +1109,32 @@ def test_monograph_series_and_wip_pages(built):
     wip = (built.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     assert "work in progress" in wip
     assert "Incomplete classification" in wip
+    # Standalone (non-slice) monographs have HTML companion pages, sidebar links, outlines, and Lean links
+    stbe = (built.out / "monographs" / "set-theory-by-example.html").read_text(encoding="utf-8")
+    assert "Set Theory by Example" in stbe
+    assert "Contents of the PDF edition" in stbe
+    assert "Forcing and set-theoretic models" in stbe
+    card = (built.out / "monographs" / "cardinal-invariants.html").read_text(encoding="utf-8")
+    assert "Cardinal Functions of Topological Spaces" in card
+    assert "Cardinal functions" in card
+    nav = re.search(r'<nav id="site-nav".*?</nav>', idx, re.S).group(0)
+    assert 'href="../monographs/set-theory-by-example.html"' in nav
+    assert 'href="../monographs/cardinal-invariants.html"' in nav
+    # Lean index gives Forcing, Cardinals, Axioms, and Formalised textbooks dedicated sections
+    lean_idx = (built.out / "lean" / "index.html").read_text(encoding="utf-8")
+    for anchor in ('id="role-forcing"', 'id="role-cardinals"', 'id="role-axioms"', 'id="role-textbooks"'):
+        assert anchor in lean_idx
+    assert "Engelking" in lean_idx and "Halbeisen" in lean_idx
+    # Notable theorems & monograph highlights render across theorems, home, and monographs
+    thms = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert 'id="notable-h"' in thms and "Arhangel’skiĭ’s cardinality theorem" in thms
+    assert "Hofmann–Mislove theorem" in thms and "Dow–Juhász cardinality bound" in thms
+    front = (built.out / "index.html").read_text(encoding="utf-8")
+    assert 'id="notable-front-h"' in front
+    assert "Notable theorems in this monograph" in ch and "Arhangel’skiĭ’s cardinality theorem" in ch
+    assert "Fifteen countable transitive forcing models" in stbe
+    assert "The Classic Six classification" in card
+    assert "Highlights:" in idx
 
 
 @pytest.mark.integration

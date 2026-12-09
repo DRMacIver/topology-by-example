@@ -666,16 +666,15 @@ abbrev IsAlpha4Space (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ t : ℕ → X, Tendsto t atTop (𝓝 x) ∧
       {n : ℕ | ((range (s n)) ∩ range t).Nonempty}.Infinite
 
-/-- A topological space `X` has the *Ramsey property* (Scheepers / Shakhmatov) if for every `x`
-and every countable family of sequences converging to `x` and every `2`-coloring of their terms,
-there is a monochromatic sequence converging to `x` meeting infinitely many of them. -/
+/-- A topological space `X` has the *Ramsey property* (Nogura--Shakhmatov) if for every `x` and
+every double sequence `s n m` with `lim_n lim_m s n m = x` (each row `s n` converges to a point
+`y n`, and `y n → x`), there is an infinite set `I ⊆ ℕ` such that `s n m → x` as `n < m` run
+through `I`: every neighbourhood of `x` contains `s n m` for all `n < m` in `I` beyond some `k`. -/
 abbrev HasRamseyProperty (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (x : X) (s : ℕ → ℕ → X) (c : ℕ × ℕ → Bool),
-    (∀ n, Tendsto (s n) atTop (𝓝 x)) →
-    ∃ (b : Bool) (t : ℕ → ℕ × ℕ),
-      Tendsto (fun k => s (t k).1 (t k).2) atTop (𝓝 x) ∧
-      (∀ k, c (t k) = b) ∧
-      (range (fun k => (t k).1)).Infinite
+  ∀ (x : X) (s : ℕ → ℕ → X) (y : ℕ → X),
+    (∀ n, Tendsto (s n) atTop (𝓝 (y n))) → Tendsto y atTop (𝓝 x) →
+    ∃ I : Set ℕ, I.Infinite ∧
+      ∀ U ∈ 𝓝 x, ∃ k : ℕ, ∀ n ∈ I, ∀ m ∈ I, k < n → n < m → s n m ∈ U
 
 /-- A space `X` is a *`QN`-space* (Bukovský--Recław--Repický) if every sequence of continuous
 real-valued functions converging pointwise to `0` converges quasi-normally to `0`. -/
@@ -823,14 +822,14 @@ abbrev IsPseudoAlephOneCompact (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-- A topological group `G` is *`τ`-stable* (Arhangel'skii / Tkachenko) if every continuous
 homomorphic image `H` of `G` that admits a continuous bijection onto a space of weight `≤ τ`
-itself has weight `≤ τ`. -/
+itself has network weight `≤ τ` (a network of cardinality `≤ τ`). -/
 abbrev IsTauStableGroup (G : Type) [Group G] [TopologicalSpace G] (τ : Cardinal.{0}) : Prop :=
   IsTopologicalGroup G ∧ T2Space G ∧
   ∀ (H : Type) [Group H] [TopologicalSpace H] (φ : G →* H)
     (Y : Type) [TopologicalSpace Y] (ψ : H → Y),
     IsTopologicalGroup H → T2Space H → Continuous φ → Surjective φ →
     T2Space Y → Continuous ψ → Bijective ψ → topWeight Y ≤ τ →
-    topWeight H ≤ τ
+    ∃ 𝒩 : Set (Set H), #𝒩 ≤ τ ∧ IsNetwork 𝒩
 
 /-- A topological group `G` is *hereditarily `ℝ`-factorizable* if every subgroup of `G` (with
 the subspace topology) is `ℝ`-factorizable. -/
@@ -1293,17 +1292,17 @@ def HattoriOhtaSeparableMetricUniqueMidsetEmbedsInReal : Prop :=
     SeparableSpace X → MetrizableSpace X → HasUniqueMidsetProperty X →
     ∃ e : X → ℝ, IsEmbedding e
 
-/-- Tamano / Gruenhage (Section 3, p. 206): Is a regular `T₁` space having a cover by closed
-countably compact sets with a `σ`-discrete closed network for the cover necessarily a Nagami
-`Σ`-space (i.e., with a `σ`-locally finite closed network)? -/
+/-- Tamano / Gruenhage (Section 3, p. 206): Does every Nagami `Σ`-space (a regular `T₁` space
+with a cover by closed countably compact sets and a `σ`-locally finite closed network for the
+cover) have a cover by closed countably compact sets with a `σ`-discrete closed network for the
+cover? The converse holds because a discrete family is locally finite. -/
 def TamanoSigmaSpaceSigmaDiscreteClosedNetworkEquivalence : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X →
-    (∃ (𝒞 : Set (Set X)) (ℱ : ℕ → Set (Set X)),
+    IsNagamiSigmaSpace X →
+    ∃ (𝒞 : Set (Set X)) (ℱ : ℕ → Set (Set X)),
       (⋃₀ 𝒞 = univ) ∧ (∀ C ∈ 𝒞, IsClosed C ∧ CountablyCompactSpace C) ∧
       (∀ n, (∀ F ∈ ℱ n, IsClosed F) ∧ IsDiscreteFamily (fun F : ℱ n => F.val)) ∧
-      ∀ C ∈ 𝒞, ∀ U : Set X, IsOpen U → C ⊆ U → ∃ n, ∃ F ∈ ℱ n, C ⊆ F ∧ F ⊆ U) →
-    IsNagamiSigmaSpace X
+      ∀ C ∈ 𝒞, ∀ U : Set X, IsOpen U → C ⊆ U → ∃ n, ∃ F ∈ ℱ n, C ⊆ F ∧ F ⊆ U
 
 /-- Gruenhage (Section 3, p. 206): If `X` is a Tychonoff space such that `C_p(X)` is a
 Lindelöf `Σ`-space and has `ω₁` as a caliber, must `X` be cosmic? -/
@@ -1751,10 +1750,10 @@ def PolTorunczykProductDimLtNIffUnstableIntersection : Prop :=
     (CoveringDimLe (n - 1) (X × Y) ↔ HasUnstableIntersection X Y n)
 
 /-- Dranishnikov / Pol--Toruńczyk (Section 5C, p. 403): For every compact metric space `X` and
-every decomposition `X = A ∪ B`, must `dim X ≤ dim(A × B) + 1`? -/
+every decomposition `X = A ∪ B` into nonempty sets, must `dim X ≤ dim(A × B) + 1`? -/
 def DranishnikovCompactUnionDimLeProductPlusOne : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (A B : Set X) (n : ℕ),
-    CompactSpace X → MetrizableSpace X → A ∪ B = univ →
+    CompactSpace X → MetrizableSpace X → A ∪ B = univ → A.Nonempty → B.Nonempty →
     CoveringDimLe n (A × B) → CoveringDimLe (n + 1) X
 
 /-- Kulesza Conjecture / Pol--Toruńczyk (Section 6A, p. 403): For every nondecreasing

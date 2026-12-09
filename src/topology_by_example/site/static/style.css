@@ -444,7 +444,25 @@ ul.featured-list a { font-weight: 600; }
 ul.featured-list p { margin: 0.15rem 0 0; }
 ol.study-overview h2 { border: none; margin: 0; padding: 0; font-size: 1.2rem; }
 .study-links { font-family: var(--sans); font-size: 0.9rem !important; }
+.study-highlights { font-family: var(--sans); font-size: 0.88rem !important; color: var(--muted); }
 .study-card { scroll-margin-top: 1rem; }
+
+/* ----- notable theorems & monograph highlights */
+
+ul.highlight-cards { list-style: none; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.7rem; max-width: var(--wide); margin: 0.75rem 0 1.2rem; }
+.highlight-card { margin: 0; padding: 0.75rem 1rem 0.85rem; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--surface); }
+.highlight-card:hover { border-color: var(--accent); }
+.highlight-title { font-weight: 600; font-size: 1.02rem; text-decoration: none; }
+.highlight-title:hover { text-decoration: underline; }
+.highlight-card p { margin: 0.3rem 0 0; font-size: 0.94rem; }
+.highlight-meta { font-family: var(--sans); font-size: 0.83rem !important; color: var(--muted); }
+.highlight-meta a { color: var(--muted); }
+.highlight-meta a:hover { color: var(--accent); }
+.notable-theorems { margin: 1.2rem 0 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.monograph-highlights { margin: 1rem 0 1.4rem; }
 
 /* ----- non-verified states and drafts */
 

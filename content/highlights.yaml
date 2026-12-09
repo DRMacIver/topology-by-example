@@ -1,0 +1,246 @@
+# Curated landmark theorems and monograph highlights for the site:
+# - theorems/index.html shows a "Notable theorems" showcase at the top, grouped by theme.
+# - index.html shows a compact "Notable theorems" strip of entries with `front: true`.
+# - Each monograph page and card on monographs/index.html displays the highlights tagged
+#   with that monograph id.
+themes:
+  - id: general
+    name: General topology, separation, and metrization
+  - id: compact-hausdorff
+    name: Compact Hausdorff and Banach-space compacta
+  - id: domain-theory
+    name: Non-Hausdorff topology and domain theory
+  - id: polish
+    name: Polish spaces and dimension theory
+  - id: homeo
+    name: Homeomorphism groups and homogeneity
+  - id: set-theory
+    name: Beyond ZFC and forcing axioms
+
+theorems:
+  # --- General topology, separation, and metrization (Volume 1 & Other Properties) ---
+  - theorem: sierpinski-theorem
+    title: Sierpiński’s theorem on continua
+    blurb: No compact connected Hausdorff space can be partitioned into countably many (more than one) pairwise disjoint nonempty closed subsets.
+    theme: general
+    monograph: 01-separation-connectedness-covering
+    front: true
+  - theorem: regular-t0-sigma-locally-finite-base-implies-metrizable
+    title: Nagata–Smirnov metrization theorem
+    blurb: A regular $T_0$ space is metrizable if and only if it admits a $\sigma$-locally finite open base.
+    theme: general
+    monograph: 01-separation-connectedness-covering
+    front: true
+  - theorem: bing-collectionwise-normal-moore-metrization
+    title: Bing’s metrization theorem
+    blurb: Every collectionwise normal Moore space is metrizable, reducing the normal Moore space problem to collectionwise normality.
+    theme: general
+    monograph: 01-separation-connectedness-covering
+  - theorem: katetov-theorem
+    title: Katětov’s theorem on completely normal products
+    blurb: If $X^3$ is completely normal, or if $X \times Y$ is completely normal with $Y$ containing a nontrivial convergent sequence, then $X$ is perfectly normal.
+    theme: general
+    monograph: 01-separation-connectedness-covering
+  - theorem: dowker-product-characterization
+    title: Dowker’s characterisation of countable paracompactness
+    blurb: A normal space $X$ is countably paracompact if and only if $X \times [0, 1]$ is normal.
+    theme: general
+    monograph: 01-separation-connectedness-covering
+  - theorem: tychonoff
+    title: Tychonoff’s theorem
+    blurb: Every product of compact topological spaces is compact in the product topology.
+    theme: general
+    monograph: other-properties
+  - theorem: urysohns-lemma
+    title: Urysohn’s lemma
+    blurb: Any two disjoint closed subsets of a normal space are separated by a continuous real-valued function into $[0, 1]$.
+    theme: general
+    monograph: other-properties
+  - theorem: metric-products-normality-criterion
+    title: Stone’s normality criterion for products of metrizable spaces
+    blurb: A product of nonempty metrizable spaces is normal precisely when all but countably many factors are compact.
+    theme: general
+    monograph: other-properties
+
+  # --- Compact Hausdorff and Banach-space compacta (Volume 2) ---
+  - theorem: arhangelskii-first-countable-compact-t2-cardinality
+    title: Arhangel’skiĭ’s cardinality theorem
+    blurb: Every first-countable compact Hausdorff space has cardinality at most $\mathfrak{c}$, proved via a transfinite closure chain of length $\omega_1$.
+    theme: compact-hausdorff
+    monograph: 02-compact-hausdorff
+    front: true
+  - theorem: sneider-compact-t2-gdelta-diagonal-metrizable
+    title: Šneider’s metrization theorem
+    blurb: Every compact Hausdorff space whose diagonal is a $G_\delta$ subset of $X \times X$ is metrizable.
+    theme: compact-hausdorff
+    monograph: 02-compact-hausdorff
+  - theorem: yakovlev-corson-compact-hereditarily-meta-lindelof
+    title: Yakovlev’s theorem on Corson compacta
+    blurb: Every Corson compact space is hereditarily meta-Lindelöf, connecting weak Banach-space compacta to covering theory.
+    theme: compact-hausdorff
+    monograph: 02-compact-hausdorff
+    front: true
+  - theorem: eberlein-compact-ccc-implies-metrizable
+    title: Metrizability of ccc Eberlein compacta
+    blurb: Every Eberlein compact space satisfying the countable chain condition is metrizable.
+    theme: compact-hausdorff
+    monograph: 02-compact-hausdorff
+  - theorem: dyadic-countable-tightness-implies-metrizable
+    title: Metrizability of countably tight dyadic compacta
+    blurb: Every continuous image of a Cantor cube $\{0, 1\}^\kappa$ with countable tightness is metrizable.
+    theme: compact-hausdorff
+    monograph: 02-compact-hausdorff
+  - theorem: f-space-compact-t2-infinite-implies-contains-beta-nat
+    title: Infinite compact $F$-spaces contain $\beta\mathbb{N}$
+    blurb: Every infinite compact Hausdorff $F$-space contains a topological copy of the Stone–Čech compactification $\beta\mathbb{N}$.
+    theme: compact-hausdorff
+    monograph: 02-compact-hausdorff
+
+  # --- Non-Hausdorff topology and domain theory ---
+  - theorem: hofmann-mislove-theorem
+    title: Hofmann–Mislove theorem
+    blurb: In any sober space, compact saturated subsets stand in order-reversing bijection with Scott-open filters of open sets.
+    theme: domain-theory
+    monograph: non-hausdorff-domain-theory
+    front: true
+  - theorem: day-kelly-exponentiability
+    title: Day–Kelly exponentiability theorem
+    blurb: A topological space is exponentiable in the category of topological spaces precisely when its lattice of open sets is continuous (core-compactness).
+    theme: domain-theory
+    monograph: non-hausdorff-domain-theory
+    front: true
+  - theorem: patch-topology-stably-compact
+    title: Nachbin–Hochster patch duality
+    blurb: The patch topology of every stably compact space is compact Hausdorff, linking non-Hausdorff domain theory to classical compacta.
+    theme: domain-theory
+    monograph: non-hausdorff-domain-theory
+  - theorem: continuous-domain-characterisation
+    title: Continuous domains as sober $C$-spaces
+    blurb: The Scott topologies of continuous domains are precisely the sober spaces whose points have a local base of principal upper sets.
+    theme: domain-theory
+    monograph: non-hausdorff-domain-theory
+  - theorem: kleene-fixed-point-d-space
+    title: Kleene’s fixed-point theorem on $d$-spaces
+    blurb: Every continuous self-map of a pointed $d$-space has a least fixed point with respect to the specialisation order.
+    theme: domain-theory
+    monograph: non-hausdorff-domain-theory
+
+  # --- Polish spaces and dimension theory ---
+  - theorem: connected-locally-compact-polish-cdh-implies-bihomogeneous
+    title: Ungar’s bihomogeneity theorem
+    blurb: Every connected, locally compact, countable dense homogeneous Polish space is bihomogeneous.
+    theme: polish
+    monograph: polish-spaces
+    front: true
+  - theorem: connected-locally-compact-polish-cdh-implies-locally-connected
+    title: Local connectedness of CDH Polish spaces
+    blurb: Every connected, locally compact, countable dense homogeneous Polish space is locally connected.
+    theme: polish
+    monograph: polish-spaces
+  - theorem: polish-locally-compact-locally-connected-noncompact-implies-not-fpp
+    title: Fixed-point obstruction for noncompact Polish spaces
+    blurb: No noncompact, locally compact, locally connected Polish space has the fixed-point property.
+    theme: polish
+    monograph: polish-spaces
+  - theorem: countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional
+    title: Countable-dimensionality implies weak infinite-dimensionality
+    blurb: Every countable-dimensional second-countable completely normal space is weakly infinite-dimensional.
+    theme: polish
+    monograph: polish-spaces
+  - theorem: countable-power-not-wid-of-not-tpd
+    title: Strong infinite-dimensionality of countable powers
+    blurb: The countable power of any Hausdorff space that is not totally path disconnected is strongly infinite-dimensional.
+    theme: polish
+    monograph: polish-spaces
+  - theorem: compact-t2-metrizable-zero-dimensional-implies-linearly-orderable
+    title: Orderability of zero-dimensional compact metrizable spaces
+    blurb: Every zero-dimensional compact metrizable space carries a linear order inducing its topology.
+    theme: polish
+    monograph: polish-spaces
+
+  # --- Homeomorphism groups and homogeneity ---
+  - theorem: compact-t2-implies-compact-open-homeo-group
+    title: Arens’s compact-open group theorem (compact case)
+    blurb: For every compact Hausdorff space $X$, the compact-open topology makes $\mathrm{Homeo}(X)$ a topological group.
+    theme: homeo
+    monograph: homeomorphism-groups
+    front: true
+  - theorem: locally-compact-locally-connected-t2-implies-compact-open-homeo-group
+    title: Arens’s compact-open group theorem (locally connected case)
+    blurb: For every locally compact, locally connected Hausdorff space $X$, $\mathrm{Homeo}(X)$ is a topological group under the compact-open topology.
+    theme: homeo
+    monograph: homeomorphism-groups
+  - theorem: slh-implies-open-orbits
+    title: Ford’s strong local homogeneity orbit theorem
+    blurb: In every strongly locally homogeneous space, each orbit of the homeomorphism group is open.
+    theme: homeo
+    monograph: homeomorphism-groups
+  - theorem: slh-abelian-t0-implies-discrete
+    title: Abelian homeomorphism groups on SLH spaces
+    blurb: Every strongly locally homogeneous $T_0$ space whose homeomorphism group is abelian is discrete.
+    theme: homeo
+    monograph: homeomorphism-groups
+  - theorem: compact-t2-homogeneous-countable-homeo-implies-finite
+    title: Homogeneous compacta with countable homeomorphism group
+    blurb: Every homogeneous compact Hausdorff space with a countable homeomorphism group is finite.
+    theme: homeo
+    monograph: homeomorphism-groups
+  - theorem: bihomogeneous-abelian-homeo-implies-torsion-homeo
+    title: Bihomogeneous spaces with abelian homeomorphism group
+    blurb: If a bihomogeneous space has an abelian homeomorphism group, then every autohomeomorphism has finite order.
+    theme: homeo
+    monograph: homeomorphism-groups
+
+  # --- Beyond ZFC and forcing axioms ---
+  - theorem: diamond-stat-corson-completely-normal-hereditarily-paracompact
+    title: Hereditary paracompactness of $T_5$ Corson compacta under $\diamondsuit_{\mathrm{stat}}$
+    blurb: Under Fleissner’s diamond for stationary systems, every completely normal Corson compactum is hereditarily paracompact.
+    theme: set-theory
+    monograph: 02-compact-hausdorff
+    front: true
+  - theorem: oca-compact-t2-separable-completely-normal-countably-tight
+    title: Countable tightness of separable $T_5$ compacta under $\mathsf{OCA}$
+    blurb: Under the Open Coloring Axiom, every separable completely normal compact Hausdorff space has countable tightness.
+    theme: set-theory
+    monograph: 02-compact-hausdorff
+  - theorem: pfa-compact-t2-countably-tight-weight-at-most-c-implies-card-at-most-c
+    title: Dow–Juhász cardinality bound under $\mathsf{PFA}$
+    blurb: Under the Proper Forcing Axiom, every countably tight compact Hausdorff space of weight at most $\mathfrak{c}$ has cardinality at most $\mathfrak{c}$.
+    theme: set-theory
+    monograph: 02-compact-hausdorff
+    front: true
+  - theorem: ma-aleph-one-corson-compact-ccc-implies-metrizable
+    title: Metrizability of ccc Corson compacta under $\mathsf{MA}(\aleph_1)$
+    blurb: Under Martin’s axiom at $\aleph_1$, every Corson compact space with the countable chain condition is metrizable.
+    theme: set-theory
+    monograph: 02-compact-hausdorff
+  - theorem: parovicenko-characterization
+    title: Parovičenko’s characterisation of $\beta\mathbb{N} \setminus \mathbb{N}$ under $\mathsf{CH}$
+    blurb: Under the continuum hypothesis, $\beta\mathbb{N} \setminus \mathbb{N}$ is characterised up to homeomorphism as the unique compact zero-dimensional $F$-space of weight $\mathfrak{c}$ with no isolated points and every nonempty $G_\delta$ having nonempty interior.
+    theme: set-theory
+    monograph: 01-separation-connectedness-covering
+
+monograph_highlights:
+  set-theory-by-example:
+    - title: Fifteen countable transitive forcing models
+      blurb: Constructs fifteen models of ZFC—including Gödel’s $L$ with $\diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner’s $\mathsf{PFA}$ model from a supercompact cardinal—and checks 257 of 330 cells of their simultaneous-satisfiability matrix.
+      lean_role: forcing
+    - title: Full syntactic ZFC independence for nineteen axioms
+      blurb: Establishes both $\mathsf{ZFC} \nvdash \varphi$ and $\mathsf{ZFC} \nvdash \neg\varphi$ for nineteen core set-theoretic axioms, together with the syntactic relative consistency of $\mathsf{PFA}$ from a supercompact cardinal.
+      lean_role: forcing
+    - title: Countable-support iterated proper forcing and Shelah preservation
+      blurb: Develops internal $H(\theta)$, Baumgartner’s Axiom A, Laver forcing, Shelah’s preservation theorem for countable-support proper iterations with $\aleph_2$-p.i.c., and internal ultrapowers with Laver’s diamond.
+      lean_role: forcing
+    - title: Van Douwen’s diagram and combinatorial foundations
+      blurb: Proves the classical ZFC web among $\mathfrak{p}, \mathfrak{t}, \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$, the $\Delta$-system lemma, Jensen’s $\diamondsuit$-to-Souslin construction, Ketonen’s $P$-point theorem, and all fifteen multi-axiom joint-consistency regimes.
+      lean_role: axioms
+  cardinal-invariants:
+    - title: Flagship exponential inequalities of Pospíšil, Arhangel’skiĭ, and Hajnal–Juhász
+      blurb: Develops fifteen classical cardinal functions under the $\aleph_0$-floor convention, their elementary Hasse web, the join law $w \le \max(|X|, \chi)$, and the core exponential bounds $|X| \le 2^{2^d}$, $|X| \le 2^{\chi \cdot L}$, and $|X| \le 2^{c \cdot \chi}$.
+      lean_role: cardinals
+    - title: Tropical witness calculus for topological operators
+      blurb: Formalises tropical sum, product, and power laws propagating cardinal invariants systematically across parameterized families of Hausdorff spaces.
+      lean_role: cardinals
+    - title: The Classic Six classification and 677 ZFC-independence pairs
+      blurb: Classifies the six core invariants $(c, d, w, L, \chi, |X|)$ against $\{\aleph_0, 2^{\aleph_0}\}$ across 40 binary order properties on infinite Hausdorff spaces—yielding 174 ZFC witnesses, 677 additional gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and 677 strict ZFC-independence pairs.
+      lean_role: cardinals

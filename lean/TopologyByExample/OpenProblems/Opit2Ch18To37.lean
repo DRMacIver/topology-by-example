@@ -613,11 +613,12 @@ def NyikosAxiomOmegaImpliesIndependenceAlephOne : Prop :=
 
 /-- Does Axiom `Ω` negate Stick (`•|`)? [pearl-2007-open-problems-ii, Ch. 24 (Nyikos), Problem 8,
 p. 214; Type B (Conditional)]. Does Axiom `Ω` (`ℕ* ≃ₜ ω₁*`) negate the stick principle (a family
-of `ℵ₁` countable subsets of `ω₁` guessing every uncountable subset of `ω₁` by inclusion)? -/
+of `ℵ₁` countably infinite subsets of `ω₁` guessing every uncountable subset of `ω₁` by
+inclusion)? -/
 def NyikosAxiomOmegaNegatesStick : Prop :=
   AxiomOmegaProp →
     ¬ ∃ 𝒜 : Set (Set OrdinalCombinatorics.OmegaOne),
-      #𝒜 ≤ Cardinal.aleph 1 ∧ (∀ A ∈ 𝒜, A.Countable) ∧
+      #𝒜 ≤ Cardinal.aleph 1 ∧ (∀ A ∈ 𝒜, A.Countable ∧ A.Infinite) ∧
       ∀ X : Set OrdinalCombinatorics.OmegaOne, ¬ X.Countable → ∃ A ∈ 𝒜, A ⊆ X
 
 /-- Does Axiom `Ω` negate Club (`♣`)? [pearl-2007-open-problems-ii, Ch. 24 (Nyikos), Problem 8,
@@ -962,10 +963,13 @@ def VaughanScarboroughStoneUrysohnZfc : Prop :=
 /-- Tree-like continuum self-map hitting an indecomposable subcontinuum
 [pearl-2007-open-problems-ii, Ch. 30 (Bellamy), Conjecture 1, p. 259; Type A (ZFC)]. For every
 tree-like continuum `X` and continuous map `f : X → X`, must there exist an indecomposable
-subcontinuum `W ⊆ X` such that `f '' W ∩ W` is nonempty? -/
+subcontinuum `W ⊆ X` such that `f '' W ∩ W` is nonempty? A one-point continuum counts as
+indecomposable here (otherwise the arc refutes the conjecture), so the degenerate case is the
+fixed-point disjunct. -/
 def BellamyTreeLikeMapHitsIndecomposableSubcontinuum : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsTreeLikeContinuum X →
     ∀ f : X → X, Continuous f →
+      (∃ x : X, f x = x) ∨
       ∃ W : Set X, IsCompact W ∧ IsConnected W ∧ IsIndecomposableContinuum ↥W ∧
         (f '' W ∩ W).Nonempty
 

@@ -1919,6 +1919,7 @@ def test_site_monographs(tmp_path):
     assert not (res_plain.out / "studies").exists()
     assert (res_plain.out / "monographs" / "index.html").is_file()
     assert (res_plain.out / "monographs" / "01-toy-volume.html").is_file()
+    assert (res_plain.out / "monographs" / "other-properties.html").is_file()
     assert not (res_plain.out / "monographs" / "01-toy-volume.pdf").exists()
     assert check_site(res_plain.out) == []
 
@@ -1931,6 +1932,7 @@ def test_site_monographs(tmp_path):
     )
     assert not (res_m.out / "studies").exists()
     assert (res_m.out / "monographs" / "01-toy-volume.html").is_file()
+    assert (res_m.out / "monographs" / "other-properties.html").is_file()
     assert (res_m.out / "monographs" / "01-toy-volume.pdf").read_bytes() == (pdfs / "01-toy-volume.pdf").read_bytes()
     assert (res_m.out / "monographs" / "other-properties.pdf").read_bytes() == (pdfs / "other-properties.pdf").read_bytes()
     idx_html = (res_m.out / "index.html").read_text(encoding="utf-8")
@@ -1938,12 +1940,61 @@ def test_site_monographs(tmp_path):
     assert 'href="monographs/01-toy-volume.html"' in idx_html
     assert 'href="monographs/01-toy-volume.pdf"' in idx_html
     assert "Work-in-progress monographs" in idx_html
-    assert "Topology by Example WIP: Other Properties (PDF)" in idx_html
+    assert 'href="monographs/other-properties.html"' in idx_html
+    assert 'href="monographs/other-properties.pdf"' in idx_html
+    assert "Topology by Example WIP: Other Properties" in idx_html
     assert "Version 0.1.0 · 2026-12-05" in idx_html
     vol_html = (res_m.out / "monographs" / "01-toy-volume.html").read_text(encoding="utf-8")
     assert "Download PDF" in vol_html
     assert 'href="../monographs/01-toy-volume.pdf"' in vol_html
+    wip_html = (res_m.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
+    assert "Work-in-progress collection." in wip_html
+    assert 'href="../monographs/other-properties.pdf"' in wip_html
+    # Standalone monographs appear in sidebar nav and Quick Find search
+    nav = re.search(r'<nav id="site-nav".*?</nav>', idx_html, re.S).group(0)
+    assert 'href="monographs/other-properties.html"' in nav
+    search_js = (res_m.out / "static" / "search-index.js").read_text(encoding="utf-8")
+    assert '"monographs/other-properties.html"' in search_js
+    # Forcing, Cardinals, and Axioms modules get dedicated Lean roles
+    from topology_by_example.site import lean_pages as lp
+    assert lp.module_role("TopologyByExample.Forcing.Theorem") == "forcing"
+    assert lp.module_role("TopologyByExample.Cardinals.Basic") == "cardinals"
+    assert lp.module_role("TopologyByExample.Axioms.PFA") == "axioms"
     assert check_site(res_m.out) == []
+
+    # Curated highlights (content/highlights.yaml): render on theorems/index.html, index.html,
+    # monograph cards, and individual slice/standalone monograph pages; unformalised theorems are
+    # hidden in publishing builds.
+    (content / "highlights.yaml").write_text(
+        "themes:\n"
+        "  - {id: core, name: Core results}\n"
+        "theorems:\n"
+        "  - theorem: alpha-implies-beta\n"
+        "    title: Alpha implies Beta\n"
+        "    blurb: Every alpha space is beta.\n"
+        "    theme: core\n"
+        "    monograph: 01-toy-volume\n"
+        "    front: true\n"
+        "monograph_highlights:\n"
+        "  other-properties:\n"
+        "    - title: Standalone highlight\n"
+        "      blurb: A highlight for a non-slice monograph.\n",
+        encoding="utf-8",
+    )
+    res_hl = build_site(
+        tmp_path / "site_hl",
+        content,
+        SiteConfig(monographs_dir=pdfs, monographs_source_dir=mono_src),
+        with_sources=False,
+    )
+    assert "Notable theorems" in (res_hl.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Alpha implies Beta" in (res_hl.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Notable theorems" in (res_hl.out / "index.html").read_text(encoding="utf-8")
+    assert "Notable theorems in this monograph" in (res_hl.out / "monographs" / "01-toy-volume.html").read_text(encoding="utf-8")
+    assert "Standalone highlight" in (res_hl.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
+    mono_idx = (res_hl.out / "monographs" / "index.html").read_text(encoding="utf-8")
+    assert "Highlights:" in mono_idx and "Alpha implies Beta" in mono_idx and "Standalone highlight" in mono_idx
+    assert check_site(res_hl.out) == []
 
     # Missing compiled PDF fails fast with SiteError
     (pdfs / "other-properties.pdf").unlink()
