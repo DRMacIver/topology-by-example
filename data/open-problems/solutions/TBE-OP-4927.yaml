@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4927
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4927.disproved
+notes: 'No: the integers carry a compact T₁ topology in which the translations are homeomorphisms (so
+  the space is homogeneous) and every homeomorphism is a translation (so no homeomorphism exchanges two
+  points). The closed sets other than ℤ are the sets covered by a finite set and finitely many of the
+  sets k + {4ⁿ} and k + {2·4ⁿ} that contain k + {4ⁿ} whenever they meet it in an infinite set, and contain
+  (k + {4ⁿ}) ∪ (k + 1 + {4ⁿ}) ∪ (k + {2·4ⁿ}) whenever they meet k + {2·4ⁿ} in an infinite set. The statement
+  is the project''s own mined implication (t0, homogeneous, compact ⇒ bihomogeneous) and assumes neither
+  the Hausdorff property nor connectedness. This space is not Hausdorff and is not Kuperberg''s continuum;
+  it does not address Knaster''s problem for continua, which the catalogue prose mentions as context.
+  Kuperberg''s homogeneous, non-bihomogeneous continuum (K. Kuperberg, On the bihomogeneity problem of
+  Knaster, Trans. Amer. Math. Soc. 321 (1990)) also refutes the statement; that paper was not read and
+  is not used. No published source that was read records this answer for the T₀ statement. The construction
+  and its proof are the agents'' own and elementary; they may well be known or folklore. Not checked by
+  a human. Not claimed as new.'
