@@ -806,6 +806,10 @@ table.op-table tbody tr:hover { background: var(--surface); }
 .op-skeleton summary, .op-prompt-details summary { cursor: pointer; font-weight: 500; color: var(--accent); }
 .op-solved-banner { background: var(--surface); border: 2px solid #166534; border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
 .op-solved-banner h2 { margin-top: 0; color: #166534; font-size: 1.15rem; }
+.op-followup-banner { background: var(--surface); border: 2px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+.op-followup-banner h2 { margin-top: 0; color: var(--accent); font-size: 1.15rem; }
+.op-followup-banner ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.op-followup-banner li { margin: 0.25rem 0; }
 @media (prefers-color-scheme: dark) {
   .op-solved-banner { border-color: #22c55e; }
   .op-solved-banner h2 { color: #86efac; }

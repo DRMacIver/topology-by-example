@@ -135,6 +135,7 @@ class OpenProblemEntry:
     lean_module: str
     lean_file: str
     lean_line: int
+    follow_up_to: str = ""
     solution: SolutionRecord | None = None
 
     @property
@@ -207,7 +208,18 @@ class OpenProblemsCatalogue:
     total_new_definitions: int
     total_modules: int
     generated: str
+    follow_ups_by_id: dict[str, tuple[OpenProblemEntry, ...]] = field(default_factory=dict)
     lean_snippet_lengths: dict[str, int] = field(default_factory=dict)
+
+    def follow_ups(self, problem_id: str) -> tuple[OpenProblemEntry, ...]:
+        """Return follow-up problems linked to ``problem_id`` via ``follow_up_to``."""
+        return self.follow_ups_by_id.get(problem_id, ())
+
+    def follow_up_parent(self, entry: OpenProblemEntry) -> OpenProblemEntry | None:
+        """Return the parent problem for ``entry`` if ``entry.follow_up_to`` is set."""
+        if not entry.follow_up_to:
+            return None
+        return self.by_id.get(entry.follow_up_to)
 
     @property
     def total(self) -> int:
@@ -546,6 +558,7 @@ def load_open_problems_catalogue(
             lean_module=str(raw["lean_module"]).strip(),
             lean_file=str(raw["lean_file"]).strip(),
             lean_line=int(raw["lean_line"]),
+            follow_up_to=str(raw.get("follow_up_to") or "").strip(),
             solution=sol_by_id.get(pid),
         )
         entries.append(entry)
@@ -556,6 +569,21 @@ def load_open_problems_catalogue(
     unknown_sols = sorted(set(sol_by_id) - set(by_id))
     if unknown_sols:
         raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
+
+    follow_up_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
+    for entry in entries:
+        if entry.follow_up_to:
+            if entry.follow_up_to == entry.id:
+                raise ValueError(f"problem {entry.id} cannot set follow_up_to to itself")
+            if entry.follow_up_to not in by_id:
+                raise ValueError(
+                    f"problem {entry.id} references unknown follow_up_to problem_id {entry.follow_up_to!r}"
+                )
+            follow_up_buckets[entry.follow_up_to].append(entry)
+    follow_ups_by_id = {
+        pid: tuple(sorted(children, key=lambda e: (e.rank, e.id)))
+        for pid, children in follow_up_buckets.items()
+    }
 
     by_domain = {d: tuple(lst) for d, lst in domain_buckets.items()}
     return OpenProblemsCatalogue(
@@ -571,6 +599,7 @@ def load_open_problems_catalogue(
         total_new_definitions=int(data.get("total_new_definitions") or 0),
         total_modules=int(data.get("total_modules") or 0),
         generated=str(data.get("generated") or ""),
+        follow_ups_by_id=follow_ups_by_id,
     )
 
 
@@ -887,8 +916,16 @@ def format_agent_prompt(
     entry: OpenProblemEntry,
     citation: SourceCitation,
     lean_source: str,
+    *,
+    follow_up_parent: OpenProblemEntry | None = None,
 ) -> str:
     """Format a copy-pasteable autonomous-agent prompt for attempting ``entry``."""
+    follow_up_line = ""
+    if entry.follow_up_to:
+        if follow_up_parent is not None:
+            follow_up_line = f"- **Follow-up to**: `{follow_up_parent.id}` ({follow_up_parent.title})\n"
+        else:
+            follow_up_line = f"- **Follow-up to**: `{entry.follow_up_to}`\n"
     forcing_line = ""
     if entry.type_slug in ("conditional", "consistency"):
         forcing_line = (
@@ -903,6 +940,7 @@ def format_agent_prompt(
         f"- **Domain**: {entry.domain_label} (`{entry.domain}`)\n"
         f"- **Logical type**: {entry.logical_type}\n"
         f"- **Origin**: {citation.formatted(entry.locator)}\n"
+        f"{follow_up_line}"
         f"- **Lean declaration**: `{entry.lean_name}` (`{entry.lean_file}` line {entry.lean_line})\n"
         f"{forcing_line}\n"
         f"## Mathematical Statement\n\n{entry.statement_prose}\n\n"
@@ -911,7 +949,11 @@ def format_agent_prompt(
         "1. First inspect the target definition and all referenced predicates in "
         "`lean/TopologyByExample/OpenProblems/Definitions.lean`, `DefinitionsExt.lean`, and "
         f"`{entry.lean_file}`. Do NOT edit or weaken the target statement (if you find a genuine "
-        "formalization bug or vacuity, report it in an issue/PR instead of silently changing it).\n"
+        "formalization bug or vacuity, report it in an issue/PR instead of silently changing it; "
+        "if the statement faithfully matches the printed source but is trivially settled because "
+        "an apparently intended hypothesis was omitted, a verified resolution of the printed "
+        "statement still earns full credit, and you should note the natural follow-up hypothesis "
+        "in your PR so a follow-up problem can be added if it remains interesting).\n"
         "2. Determine whether the statement is provable (`P`), refutable (`¬ P`), or already "
         "settled in the literature, and construct a complete Lean 4 proof in a new file under "
         "`lean/TopologyByExample/OpenProblems/Solutions/` proving either:\n"

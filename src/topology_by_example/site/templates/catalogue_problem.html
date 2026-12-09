@@ -3,6 +3,8 @@
 {% set hist = site.catalogue_history(p) %}
 {% set lean_href = site.catalogue_lean_href(p, root) %}
 {% set prev_e, next_e = site.catalogue_neighbours(p) %}
+{% set parent_e = site.catalogue.follow_up_parent(p) %}
+{% set follow_ups = site.catalogue.follow_ups(p.id) %}
 {% block title %}{{ p.id }} · {{ p.title|notation_text }}{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
@@ -35,6 +37,18 @@
 </section>
 {% endif %}
 
+{% if follow_ups %}
+<section class="op-followup-banner" aria-labelledby="followup-h">
+  <h2 id="followup-h">{{ "Follow-up problem" if follow_ups|length == 1 else "Follow-up problems" }}</h2>
+  <p>{{ "A strengthened follow-up formulation adding an intended hypothesis is tracked separately while preserving full credit for resolutions of the original statement:" if follow_ups|length == 1 else "Strengthened follow-up formulations adding intended hypotheses are tracked separately while preserving full credit for resolutions of the original statement:" }}</p>
+  <ul>
+  {% for fu in follow_ups %}
+    <li><a href="{{ root }}{{ fu.page_path }}"><code>{{ fu.id }}</code>: {{ fu.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ fu.status }}">{{ "Solved" if fu.is_solved else "Open" }}</span></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <section class="op-section" aria-labelledby="statement-h">
   <h2 id="statement-h">Mathematical statement</h2>
   <p class="op-statement-prose">{{ p.statement_prose|notation }}</p>
@@ -49,6 +63,9 @@
     <div><dt>Origin</dt><dd>{{ p.origin_authors|join(", ") }}</dd></div>
     {% endif %}
     <div><dt>Reference</dt><dd>{{ site.catalogue_citation(p)|notation }}</dd></div>
+    {% if parent_e %}
+    <div><dt>Follow-up to</dt><dd><a href="{{ root }}{{ parent_e.page_path }}"><code>{{ parent_e.id }}</code>: {{ parent_e.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ parent_e.status }}">{{ "Solved" if parent_e.is_solved else "Open" }}</span></dd></div>
+    {% endif %}
   </dl>
 </section>
 

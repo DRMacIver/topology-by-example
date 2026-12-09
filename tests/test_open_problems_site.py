@@ -437,11 +437,116 @@ def test_open_problems_site_fixture_build(tmp_path):
     res_data = json.loads(res_index_js.split("=", 1)[1].rstrip().rstrip(";"))
     assert [row["i"] for row in res_data] == ["TBE-OP-0003", "TBE-OP-0004"]
 
-    # FAQ covers quickstart, pick_problem.py, and forcing policy.
+    # FAQ covers quickstart, pick_problem.py, forcing policy, and follow-up policy.
     faq = (out_dir / "problems" / "faq.html").read_text(encoding="utf-8")
     assert "lake exe cache get" in faq
     assert "tools/pick_problem.py" in faq
     assert "lean/Textbooks/Halbeisen" in faq
+    assert "follow-up" in faq.lower()
+    assert "keep" in lb.lower() or "follow-up" in lb.lower()
+
+
+def test_follow_up_links_validation_cli_and_site(tmp_path, capsys):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    raw = json.loads(cat_path.read_text(encoding="utf-8"))
+    # Link TBE-OP-0002 as a follow-up to solved TBE-OP-0003, plus add a second follow-up TBE-OP-0005.
+    raw["problems"][1]["follow_up_to"] = "TBE-OP-0003"
+    raw["problems"].append(
+        {
+            "id": "TBE-OP-0005",
+            "rank": 5,
+            "title": "Second strengthened variant",
+            "domain": "frontier-mined",
+            "domain_label": "Project Frontier & Dataset-Mined Conjectures",
+            "wave": "Core",
+            "provenance": "literature",
+            "logical_type": "Type A (ZFC)",
+            "importance_score": 80,
+            "tier": "B",
+            "statement_prose": "Does the second strengthened variant hold?",
+            "standing_assumptions": ["Tychonoff space"],
+            "origin_authors": ["Example Author"],
+            "source_id": "steen-seebach-2e",
+            "locator": "Follow-up variant 2",
+            "axioms_or_forcing_note": "",
+            "status_notes": "Follow-up with extra hypothesis.",
+            "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SecondVariant",
+            "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+            "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+            "lean_line": 40,
+            "follow_up_to": "TBE-OP-0003",
+        }
+    )
+    raw["total_problems"] = len(raw["problems"])
+    cat_path.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+
+    cat = load_open_problems_catalogue(cat_path, sol_path)
+    assert cat.follow_up_parent(cat.by_id["TBE-OP-0002"]).id == "TBE-OP-0003"
+    assert [e.id for e in cat.follow_ups("TBE-OP-0003")] == ["TBE-OP-0002", "TBE-OP-0005"]
+    assert cat.follow_ups("TBE-OP-0001") == ()
+
+    # CLI JSON, text, and prompt formats surface follow-up relationships.
+    rc = pick_problem.main([
+        "--catalogue", str(cat_path),
+        "--solutions", str(sol_path),
+        "--id", "TBE-OP-0003",
+        "--format", "json",
+    ])
+    assert rc == 0
+    j_parent = json.loads(capsys.readouterr().out)["problems"][0]
+    assert j_parent["follow_up_to"] is None
+    assert j_parent["follow_ups"] == ["TBE-OP-0002", "TBE-OP-0005"]
+
+    rc = pick_problem.main([
+        "--catalogue", str(cat_path),
+        "--solutions", str(sol_path),
+        "--id", "TBE-OP-0002",
+        "--format", "prompt",
+    ])
+    assert rc == 0
+    prompt_child = capsys.readouterr().out
+    assert "**Follow-up to**: `TBE-OP-0003`" in prompt_child
+
+    # Site pages link parent <-> follow-up problems reciprocally.
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content_fu"))
+    out_dir = tmp_path / "site_fu"
+    build_site(
+        out_dir,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=sol_path,
+        ),
+        with_sources=False,
+    )
+    p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
+    assert "Follow-up problems" in p3
+    assert "TBE-OP-0002" in p3 and "TBE-OP-0005" in p3
+    assert 'href="../problems/tbe-op-0002.html"' in p3
+
+    p2 = (out_dir / "problems" / "tbe-op-0002.html").read_text(encoding="utf-8")
+    assert "<dt>Follow-up to</dt>" in p2
+    assert 'href="../problems/tbe-op-0003.html"' in p2
+
+    # Unknown and self-referential follow_up_to are rejected.
+    bad_unknown = tmp_path / "cat_unknown.json"
+    raw_bad = json.loads(cat_path.read_text(encoding="utf-8"))
+    raw_bad["problems"][0]["follow_up_to"] = "TBE-OP-9999"
+    bad_unknown.write_text(json.dumps(raw_bad), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown follow_up_to"):
+        load_open_problems_catalogue(bad_unknown, sol_path)
+
+    bad_self = tmp_path / "cat_self.json"
+    raw_self = json.loads(cat_path.read_text(encoding="utf-8"))
+    raw_self["problems"][0]["follow_up_to"] = "TBE-OP-0001"
+    bad_self.write_text(json.dumps(raw_self), encoding="utf-8")
+    with pytest.raises(ValueError, match="cannot set follow_up_to to itself"):
+        load_open_problems_catalogue(bad_self, sol_path)
 
 
 def test_resolved_log_pagination_and_empty_state(tmp_path):

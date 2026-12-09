@@ -92087,7 +92087,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 42, p. 31",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023), Problem 42, p. 105 (PDF p. 31). Formalized faithfully as printed (the source statement has no uncountability restriction); refuted as stated by X = ω + 1 (C_p(ω + 1, [0, 1]) is metrizable and non-discrete, hence not discretely selective, while ω + 1 is not a P-space).",
+      "status_notes": "Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023), Problem 42, p. 105 (PDF p. 31). Formalized faithfully as printed (the source statement has no uncountability restriction); refuted as stated by X = ω + 1 (C_p(ω + 1, [0, 1]) is metrizable and non-discrete, hence not discretely selective, while ω + 1 is not a P-space). No follow-up problem is added for uncountable X alone: even uncountable spaces with one non-isolated point such as (ω + 1) ⊕ D(ω₁) (or the Lindelöf wedge (ω + 1) ∨_p L(ω₁)) still refute the biconditional, and Gruenhage & Tkachuk (Quaestiones Mathematicae 47(5), 2024, pp. 1079–1093) completely characterized discrete selectivity of C_p(X, [0, 1]) for spaces with a unique non-isolated point p in ZFC (it holds iff X \\ A is not a P-space for every countable A ⊆ X \\ {p}).",
       "rank": 3185,
       "id": "TBE-OP-3185"
     },

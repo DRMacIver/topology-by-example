@@ -3836,7 +3836,12 @@ class Site:
             src = d.statement + (d.proof or "")
         else:
             src = extract_lean_declaration_source(entry, self.repo_root)
-        return format_agent_prompt(entry, cit, src)
+        return format_agent_prompt(
+            entry,
+            cit,
+            src,
+            follow_up_parent=self.catalogue.follow_up_parent(entry),
+        )
 
     def catalogue_neighbours(self, entry: OpenProblemEntry) -> tuple[OpenProblemEntry | None, OpenProblemEntry | None]:
         if self.catalogue is None:
