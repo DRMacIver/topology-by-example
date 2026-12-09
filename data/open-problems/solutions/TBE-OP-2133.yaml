@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2133.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/101
 notes: 'Yes, in ZFC: for every n ≥ 2 there is a colouring of the n-tuples of a set of size ℵ_{n-1} into
   ω that is constant on no product of n infinite sets, i.e. Θ_n ≥ ℵ_n (the lower-bound part of Todorčević''s
   Question 9.3.4 in "Walks on Ordinals and Their Characteristics"). This is C. Lambie-Hanson''s Corollary
