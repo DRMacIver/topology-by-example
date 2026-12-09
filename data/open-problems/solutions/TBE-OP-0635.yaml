@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0635.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/127
 notes: 'Yes. A. Avilés and M. Krupski, Every Lindelöf scattered subspace of a Σ-product of real lines
   is σ-compact, Topology Appl. 363 (2025) 109234 (arXiv:2411.10035), Theorem 1.2: every Lindelöf scattered
   subspace of a Σ-product of first-countable spaces is σ-compact; their Corollary 1.4 gives the case of
