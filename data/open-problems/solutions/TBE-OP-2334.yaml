@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2334
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2334.disproved
+notes: 'No: a Hausdorff countably compact paratopological group need not be left precompact (Guran; Arhangel''skii-Tkachenko,
+  Open Problem 2.4.3). J. T. Fraga and V. de O. Rodrigues, "The Wallace problem and countably compact
+  torsion-free Abelian groups in ZFC", arXiv:2608.17317 (2026), an unrefereed preprint, state that Example
+  3.22 of T. Banakh and A. Ravsky, "On feebly compact paratopological groups", Topology Appl. 284 (2020),
+  arXiv:1003.5343, available in ZFC by their main theorem, is not precompact, answering Problem 2.4.3;
+  Banakh and Ravsky show it is not even left omega-precompact. The group is the free abelian group G on
+  the continuum with the topology sigma whose neighbourhoods of x are x + (U ∩ S), U a neighbourhood of
+  0 in the Fraga-Rodrigues group topology and S the cone of 0 and the elements whose coefficient at the
+  top of their support is negative (Banakh-Ravsky, Example 3.22). The Lean derives the hypothesis Example
+  3.22 needs (subsequential ultrafilter limits e_i with i above all coordinates) from the ported Fraga-Rodrigues
+  construction; the properties of sigma are proved by direct elementary arguments written by the agents.
+  Both papers were read directly (the preprint''s LaTeX sources; the arXiv v9 of Banakh-Ravsky). The underlying
+  construction is the port of the authors'' Apache-2.0 Lean companion (see LICENSING.md), which they state
+  was generated with assistance from OpenAI Codex under their direction. Not claimed as new.'

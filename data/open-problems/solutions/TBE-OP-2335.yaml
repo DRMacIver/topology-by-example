@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2335
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2335.proved
+notes: 'Yes, in ZFC: there is a regular T1 countably compact cancellative topological semigroup whose
+  square is not countably compact (Arhangel''skii-Tkachenko, Open Problem 2.5.3). The witness is the cone
+  T of 0 and the elements of the free abelian group on the continuum whose coefficient at the top of their
+  support is positive, with the subspace topology of the group topology of J. T. Fraga and V. de O. Rodrigues,
+  "The Wallace problem and countably compact torsion-free Abelian groups in ZFC", arXiv:2608.17317 (2026),
+  an unrefereed preprint. T is countably compact because ultrafilter limits of subsequences are basis
+  vectors, which lie in T. In T x T the pairs summing to a fixed basis vector e_i, with only countably
+  many indices below i, form a closed set whose first projection is countable and infinite; a countable
+  countably compact subset of a Hausdorff group in which convergent sequences are eventually constant
+  is finite. No published source recording this answer was found: the argument is the agents'' own, deduced
+  from the Fraga-Rodrigues theorem (the cone is the negative of Banakh-Ravsky''s, arXiv:1003.5343, Example
+  3.22). It has not been checked by a human. Not claimed as new; it may well be known.'

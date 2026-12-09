@@ -1,0 +1,26 @@
+problem_id: TBE-OP-1490
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1490.proved
+notes: 'Yes, in ZFC: there is a Hausdorff countably compact paratopological group G with G x G not countably
+  compact (Arhangel''skii-Tkachenko, Open Problem 2.4.4). T. Banakh and A. Ravsky, "On feebly compact
+  paratopological groups", Topology Appl. 284 (2020), arXiv:1003.5343 note, after their Problem 3.23,
+  that the square of a Hausdorff countably compact paratopological group which is not a topological group
+  is not countably compact; J. T. Fraga and V. de O. Rodrigues, "The Wallace problem and countably compact
+  torsion-free Abelian groups in ZFC", arXiv:2608.17317 (2026), an unrefereed preprint, show in ZFC that
+  such a group exists (Banakh-Ravsky''s Example 3.22). The answer is the combination of these two statements;
+  neither paper states it as a ZFC answer to Problem 2.4.4 in these words. The witness is a single group:
+  in the Lean, the antidiagonal of its square is closed, infinite and discrete. The group is the free
+  abelian group G on the continuum with the topology sigma whose neighbourhoods of x are x + (U ∩ S),
+  U a neighbourhood of 0 in the Fraga-Rodrigues group topology and S the cone of 0 and the elements whose
+  coefficient at the top of their support is negative (Banakh-Ravsky, Example 3.22). The Lean derives
+  the hypothesis Example 3.22 needs (subsequential ultrafilter limits e_i with i above all coordinates)
+  from the ported Fraga-Rodrigues construction; the properties of sigma are proved by direct elementary
+  arguments written by the agents. Both papers were read directly (the preprint''s LaTeX sources; the
+  arXiv v9 of Banakh-Ravsky). The underlying construction is the port of the authors'' Apache-2.0 Lean
+  companion (see LICENSING.md), which they state was generated with assistance from OpenAI Codex under
+  their direction. Not claimed as new.'
