@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1415
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1415.disproved
+notes: 'No. This is the same question as TBE-OP-0221: H. Miao, X. Xi, X. Jia, Q. Li and D. Zhao, Products
+  of two sober dcpo''s need not be sober, arXiv:2408.08587 (journal version J. London Math. Soc. 113(6)
+  (2026), e70606, per its Crossref record), construct two dcpos with sober Scott spaces whose order product
+  has a non-sober Scott space. Question 4.6 of X. Xu and D. Zhao, Some open problems on well-filtered
+  spaces and sober spaces (arXiv:2005.00539), was read directly, as was the arXiv version (v4) of the
+  paper of Miao et al. The Lean proof transfers the formalization for TBE-OP-0221 to this catalogue statement,
+  proving that the dcpo and Scott-topology definitions used there satisfy the ones used here. Not claimed
+  as new.'
