@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4445
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4445.disproved
+notes: >-
+  On the compact planar comb, replace each horizontal coordinate x by max(x,r),
+  where r is the abscissa of a tooth tending to zero. This uniformly approximates
+  the identity and misses the midpoint of the limiting tooth. In a continuous
+  family starting at the identity, boundary bumping gives a nondegenerate
+  connected set of nearby parameters. The images of a vertical segment around
+  the midpoint stay above the base, so their horizontal coordinates lie in
+  one tooth. Their endpoint heights straddle the midpoint, which must remain
+  in their image. The midpoint is therefore superstable in the catalogue's
+  sense. Compact Cantor space also provides a counterexample. This proves
+  the stated definitions; the original page of Houston Problem 44 was not
+  independently consulted.
