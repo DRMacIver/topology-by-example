@@ -23,8 +23,9 @@ set theory:
 * **ZFC identification (`realConvNumber_eq_splittingNumber`):** `realConvNumber = 𝔰` (the splitting
   number). Indicator functions of a splitting family give `realConvNumber ≤ 𝔰`; conversely, for any
   family `ℱ` of bounded real sequences with `#ℱ < 𝔰`, the family of rational threshold sets
-  `{{n | f n < q} | f ∈ ℱ, q ∈ ℚ}` has size `< 𝔰` and hence admits an unsplit infinite set `A ⊆ ℕ`,
-  along whose increasing enumeration every `f ∈ ℱ` converges to `sSup {x | ∀ᶠ k, x ≤ f (s k)}`.
+  `{ {n | f n < q} | f ∈ ℱ, q ∈ ℚ }` has size `< 𝔰` and hence admits an unsplit infinite set
+  `A ⊆ ℕ`, along whose increasing enumeration every `f ∈ ℱ` converges to
+  `sSup {x | ∀ᶠ k, x ≤ f (s k)}`.
 * **ZFC cardinal bound (`two_pow_aleph_one_eq_continuum_of_aleph_one_lt_towerNumber`):**
   Rothberger / van Douwen's tree theorem `ℵ₁ < 𝔱 → 2^{ℵ₁} = 𝔠`, proved by building a binary tree
   of infinite subsets of `ℕ` of height `ω₁` whose limit branches admit infinite pseudo-intersections

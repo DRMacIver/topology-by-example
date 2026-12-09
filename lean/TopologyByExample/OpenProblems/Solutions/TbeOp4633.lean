@@ -23,7 +23,7 @@ This file proves the statement in ZFC (`proved`) using the Stone–Čech compact
 * Because `range pure` is countable and dense, every pairwise disjoint family of nonempty open
   subsets injects into `ℕ`, so `topCellularity (Ultrafilter ℕ) ≤ ℵ₀`.
 * Because every nonempty open set contains `pure n` for some `n : ℕ` and `{pure n}` is open,
-  `{{pure n} | n : ℕ}` is a countable local `π`-base at every point `x : Ultrafilter ℕ`, so
+  `{ {pure n} | n : ℕ }` is a countable local `π`-base at every point `x : Ultrafilter ℕ`, so
   `topPiCharacter (Ultrafilter ℕ) ≤ ℵ₀`.
 * By `not_countablyTight_ultrafilter_nat`, `Ultrafilter ℕ` is not countably tight, so
   `ℵ₀ < topTightness (Ultrafilter ℕ)`.
