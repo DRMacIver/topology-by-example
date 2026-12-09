@@ -13,16 +13,17 @@ notes: 'Yes: a compact Hausdorff space whose off-diagonal is covered by compact 
   such a space has no free sequence of length ω₁, so it is countably tight by Arhangel''skii''s theorem
   and metrizable by the countably tight case of Cascales, Orihuela and Tkachuk. The no-free-sequence argument
   was suggested by the abstract of D. Guerrero Sánchez''s paper "Spaces with an M-diagonal" (RACSAM 114
-  (2020)) and by his 2024 talk slides on it; the paper''s proof was not read, and we have not checked
-  whether the argument coincides with a published one. A second Lean proof (proved_dowHart) follows Dow
-  and Hart''s published route: the reduction of Dow and Guerrero Sánchez (Bull. Aust. Math. Soc. 91 (2015),
-  Theorem 2.4, with the elementary submodel replaced by an explicit countable closure) using Šapirovskii''s
-  mapping theorem, Dow and Hart''s three-case covering lemma, and, for the case 𝔡 > 𝔟 = ℵ₁, the statement
-  Dow and Hart attribute to Todorčević (Partition Problems in Topology, Theorem 1.3). That book was not
-  consulted; the statement is proved here (todorcevicLemma, in a two-valued form) by the oscillation method
-  as presented by Fontanella and Veličković (arXiv:1110.0614, §4), with the step from nodes to oscillations
-  proved by a different argument (a jump lemma) from the one given there. Read directly by the agents:
-  Dow-Hart (arXiv source), Dow-Guerrero Sánchez, Szentmiklóssy''s DSc dissertation §1.1, Fontanella-Veličković
+  (2020)) and by his 2024 talk slides on it; the paper''s proof was not read, the argument was sketched
+  from that idea with the help of OpenAI Codex and then checked and formalized, and we have not checked
+  whether it coincides with a published one. A second Lean proof (proved_dowHart) follows Dow and Hart''s
+  published route: the reduction of Dow and Guerrero Sánchez (Bull. Aust. Math. Soc. 91 (2015), Theorem
+  2.4, with the elementary submodel replaced by an explicit countable closure) using Šapirovskii''s mapping
+  theorem, Dow and Hart''s three-case covering lemma, and, for the case 𝔡 > 𝔟 = ℵ₁, the statement Dow
+  and Hart attribute to Todorčević (Partition Problems in Topology, Theorem 1.3). That book was not consulted;
+  the statement is proved here (todorcevicLemma, in a two-valued form) by the oscillation method as presented
+  by Fontanella and Veličković (arXiv:1110.0614, §4), with the step from nodes to oscillations proved
+  by a different argument (a jump lemma) from the one given there. Read directly by the agents: Dow-Hart
+  (arXiv source), Dow-Guerrero Sánchez, Szentmiklóssy''s DSc dissertation §1.1, Fontanella-Veličković
   §4 and Feng (arXiv:1709.06879) §§4-5; Guerrero Sánchez''s abstract and slides and the theorem numbers
   of Cascales-Orihuela-Tkachuk were checked only through an OpenAI Codex literature search. Not claimed
   as new.'

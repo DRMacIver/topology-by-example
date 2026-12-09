@@ -24,7 +24,8 @@ a compact Hausdorff space with a `ℙ`-diagonal has no free sequence of length `
 the theorem of Cascales, Orihuela and Tkachuk for countably tight spaces (`CountablyTight.lean`).
 The argument for the first step was suggested by the abstract of D. Guerrero Sánchez's paper
 *Spaces with an M-diagonal* (RACSAM 114 (2020)) and by his 2024 talk slides on it; the paper's
-proof was not read. The argument is not claimed as new, and we have not checked whether it
+proof was not read. The argument was sketched from that idea with the help of OpenAI Codex and
+then checked and formalized; it is not claimed as new, and we have not checked whether it
 coincides with a published one.
 
 `proved_dowHart` gives a second proof along Dow and Hart's published route: the reduction of Dow

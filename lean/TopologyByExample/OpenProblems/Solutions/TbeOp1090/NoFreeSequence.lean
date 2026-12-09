@@ -21,8 +21,9 @@ The argument avoids case distinctions. By the theorem of Cascales, Orihuela and 
 countably tight, and by Arhangel'skiĭ's theorem it suffices to show that it contains no free
 sequence of length `ω₁`. The proof that there is no such sequence does not follow Dow and Hart;
 it is a cofinal-slice argument suggested by the abstract of Guerrero Sánchez's paper on
-`M`-diagonals and by his talk slides on it (the paper's proof was not read). It is not claimed as
-new, and we have not checked whether it coincides with a published argument. Given a free
+`M`-diagonals and by his talk slides on it (the paper's proof was not read); the argument was
+sketched from that idea with the help of OpenAI Codex and then checked and formalized. It is not
+claimed as new, and we have not checked whether it coincides with a published argument. Given a free
 sequence `x`, call a subset `S` of the union of the closures of the proper initial segments of `x`
 *large* if it contains the closure of each of its countable subsets and meets the closure of every
 tail of `x`. With `K t` the union of the sets `A f`, `f` extending a finite sequence `t`, and `C h`
