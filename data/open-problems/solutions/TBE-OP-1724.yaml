@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1724
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1724.proved
+notes: >
+  Yes: formalizes the ZFC counting proof (Marciszewski--Pol; F. Cabello Sánchez, J. M. F.
+  Castillo, W. Marciszewski, G. Plebanek, and A. Salguero-Alarcón, 'Sailing over three problems of
+  Koszmider', J. Funct. Anal. 2020) resolving Koszmider's Problem 9.6(3). Splitting a
+  continuum-sized AD family A_0 = A_1 ⊔ A_2 yields 2^c AD families A_1 ∪ S of cardinality c;
+  restriction to N separates the ranges of C(F(A_1 ∪ S), R) on indicators of members of A_2, while
+  an elementary clopen-indicator analysis bounds the cardinality of the dual of C(F(A_0), R) by c,
+  yielding at most c^(aleph_0) = c < 2^c sequences of bounded linear functionals. Not claimed as
+  new.
