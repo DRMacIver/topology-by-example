@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0235.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/122
 notes: 'Yes, in ZFC: the free abelian group on continuum many generators admits a Hausdorff countably
   compact group topology (Tkachenko''s question; Comfort, Open Problems in Topology, Question 3C.1). This
   is the main theorem of J. T. Fraga and V. de O. Rodrigues, "The Wallace problem and countably compact
