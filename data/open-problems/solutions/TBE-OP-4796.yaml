@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4796
+resolution: proved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4796.proved
+notes: 'Question 11(i) of Georgiou, Megaritis and Papadopoulos (arXiv:1710.06878, QAGT 32 (2014), read
+  directly) asks, for an arbitrary Y and Z = {0, 1, 1/2, 1/3, …}, whether t_co ≠ t_co^Z on C(Y, Z) is
+  true or false; the catalogue formalizes this as whether some Y makes it true. It does: Y is the Cantor
+  space 2^ℕ with its topology refined by the cocountable sets (open sets U \ C, U Cantor-open, C countable).
+  Its compact sets are finite (countable sets are closed and discrete), but its clopen sets are clopen
+  in the Cantor space, so for this Z the Z-open sets are Cantor-open and the whole of Y is Z-compact.
+  Hence {f : f(Y) ⊆ {a}}, for an isolated point a of Z, is open for t_co^Z but not for t_co. The relation
+  fails for discrete Y (TbeOp4796.not_forall), so the answer depends on Y. No published source recording
+  this answer was found. The space and the argument are the agents'' own (Claude); they may well be known
+  or folklore, and they have not been checked by a human. Not claimed as new.'
