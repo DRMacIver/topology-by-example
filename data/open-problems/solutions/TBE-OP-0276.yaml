@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0276.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/133
 notes: 'Yes, in ZFC. N. L. Poliakov and D. I. Saveliev, "On embedding of partially ordered sets in (βω,
   ≤RK)", arXiv:2511.19354 (an unrefereed preprint; version 4 read directly), answer Hart and van Mill''s
   Problem 61 affirmatively: their Theorem 3 embeds the finite subsets of an antichain of pairwise Rudin–Keisler
