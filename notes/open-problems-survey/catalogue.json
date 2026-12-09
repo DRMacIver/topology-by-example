@@ -4099,7 +4099,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10, M(b), p. 189",
       "axioms_or_forcing_note": "ZFC (holds under V = L via Beslagic-Rudin; equivalent to Conjecture 9 of Rudin; implies M(c))",
-      "status_notes": "Open in ZFC as of 2026. Chiba-Przymusinski-Rudin showed M(b) is equivalent to the existence of a space with normal product with all metric spaces carrying an uncountable monotone open cover with no shrinking; Beslagic and Rudin proved M(b) under diamond, while the ZFC problem remains open. Literature check 2026-12-09: reported true in ZFC by Z. Balogh, Nonshrinking open covers and K. Morita's duality conjectures, Topology Appl. 115 (2001) 333-341 (reported in issue #47); confirmed here only from secondary encyclopedic sources, the paper was not read; not yet formalised here.",
+      "status_notes": "Open in ZFC as of 2026. Chiba-Przymusinski-Rudin showed M(b) is equivalent to the existence of a space with normal product with all metric spaces carrying an uncountable monotone open cover with no shrinking; Beslagic and Rudin proved M(b) under diamond, while the ZFC problem remains open. Literature check 2026-12-09: reported true in ZFC by Z. Balogh, Nonshrinking open covers and K. Morita's duality conjectures, Topology Appl. 115 (2001) 333-341 (reported in issue #47); confirmed here only from secondary encyclopedic sources, the paper was not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 42,
       "id": "TBE-OP-0042"
     },
@@ -6367,7 +6367,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 2 (?429), p. 297",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Bellamy's and Oversteegen-Rogers's fixed-point-free maps on tree-like continua all possess periodic points. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029 (main construction; the one-sentence abstract states the result); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC. Bellamy's and Oversteegen-Rogers's fixed-point-free maps on tree-like continua all possess periodic points. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029 (main construction; the one-sentence abstract states the result); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 122,
       "id": "TBE-OP-0122"
     },
@@ -19273,7 +19273,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.4(a) (?494), p. 323",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Consistent examples exist even as topological groups under MA_countable (Hart-van Mill); ZFC existence for homogeneous spaces (weaker than groups) remains open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. H. Tomita, 'A van Douwen-like ZFC theorem for small powers of countably compact groups without non-trivial convergent sequences', Topology Appl. 259 (2019) 347-364, doi:10.1016/j.topol.2019.02.040; full text audited; not yet formalised here.",
+      "status_notes": "Open in ZFC. Consistent examples exist even as topological groups under MA_countable (Hart-van Mill); ZFC existence for homogeneous spaces (weaker than groups) remains open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. H. Tomita, 'A van Douwen-like ZFC theorem for small powers of countably compact groups without non-trivial convergent sequences', Topology Appl. 259 (2019) 347-364, doi:10.1016/j.topol.2019.02.040; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 581,
       "id": "TBE-OP-0581"
     },
@@ -23221,7 +23221,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Classic problems, p. 184",
       "axioms_or_forcing_note": "ZFC (Kato proved equivalence with Nadler's question on whether C(X) has the property of Kelley)",
-      "status_notes": "Open in ZFC as of 2026. Major open problem on the property of Kelley in continuum theory. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, Property of Kelley for the Cartesian products and hyperspaces, Proc. Amer. Math. Soc. 136 (2008), no. 1, 341-346, DOI 10.1090/S0002-9939-07-08650-9 (main example; abstract read via Crossref); full text audited; not yet formalised here.",
+      "status_notes": "Open in ZFC as of 2026. Major open problem on the property of Kelley in continuum theory. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, Property of Kelley for the Cartesian products and hyperspaces, Proc. Amer. Math. Soc. 136 (2008), no. 1, 341-346, DOI 10.1090/S0002-9939-07-08650-9 (main example; abstract read via Crossref); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 722,
       "id": "TBE-OP-0722"
     },
@@ -61082,7 +61082,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 35 (part 1), p. 169",
       "axioms_or_forcing_note": "ZFC (weaker than FPP, which fails for tree-like continua by Bellamy)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every continuous self-map of a tree-like continuum has at least a periodic point. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029, Zbl 0863.54027 (main result); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether every continuous self-map of a tree-like continuum has at least a periodic point. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029, Zbl 0863.54027 (main result); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2075,
       "id": "TBE-OP-2075"
     },
@@ -67231,7 +67231,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 32, p. 21",
       "axioms_or_forcing_note": "ZFC. Analogous to Okunev's theorem that every realcompact Gul'ko space is Lindelof Sigma.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n. Literature check 2026-12-09: reported resolved (no, in ZFC) by Masami Sakai, A monotonically retractable realcompact space which is not Lindelof, Topology Proceedings 52 (2018) 95-99 (e-published 22 Aug 2017), Question 1.2 (= Tkachuk 2005 Problem 3.9), Proposition 2.2 pp. 96-97; full text audited; not yet formalised here.",
+      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n. Literature check 2026-12-09: reported resolved (no, in ZFC) by Masami Sakai, A monotonically retractable realcompact space which is not Lindelof, Topology Proceedings 52 (2018) 95-99 (e-published 22 Aug 2017), Question 1.2 (= Tkachuk 2005 Problem 3.9), Proposition 2.2 pp. 96-97; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2295,
       "id": "TBE-OP-2295"
     },
@@ -73464,7 +73464,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 35 (part 2), p. 169",
       "axioms_or_forcing_note": "ZFC (homeomorphism specialization of Edwards's periodic-point problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every autohomeomorphism of a tree-like continuum has a periodic point. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029 (main result, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether every autohomeomorphism of a tree-like continuum has a periodic point. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029 (main result, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2518,
       "id": "TBE-OP-2518"
     },
@@ -92262,7 +92262,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 5.9(i), p. 473",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; function-space specialization of Shakhmatov Question 3.15. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3). Literature check 2026-12-09: reported true by M. Sakai, The Ramsey property for C_p(X), Acta Math. Hungar. 128 (2010) 96-105 (reported in issue #47 and in an earlier scan; attribution read in Tsaban-Zdomskyy, arXiv:1103.4957); not yet formalised here.",
+      "status_notes": "Open in ZFC; function-space specialization of Shakhmatov Question 3.15. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3). Literature check 2026-12-09: reported true by M. Sakai, The Ramsey property for C_p(X), Acta Math. Hungar. 128 (2010) 96-105 (reported in issue #47 and in an earlier scan; attribution read in Tsaban-Zdomskyy, arXiv:1103.4957); not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3191,
       "id": "TBE-OP-3191"
     },
@@ -111259,7 +111259,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L42, p. 43",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L42, p. 43; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported answered negatively by Osipov–Reznichenko, arXiv:2610.08206, Remark 6.9 (read); not yet formalised here.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems L42, p. 43; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported answered negatively by Osipov–Reznichenko, arXiv:2610.08206, Remark 6.9 (read); not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3872,
       "id": "TBE-OP-3878"
     },
@@ -127899,7 +127899,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P48, p. 51",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P48, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by E. Castañeda-Alvarado and I. Vidal-Escobar, Property of being semi-Kelley for the cartesian products and hyperspaces, Comment. Math. Univ. Carolin. 58(3) (2017) 359-369, DOI 10.14712/1213-7243.2015.217 (DML-CZ 146909); full text audited; not yet formalised here.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems P48, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by E. Castañeda-Alvarado and I. Vidal-Escobar, Property of being semi-Kelley for the cartesian products and hyperspaces, Comment. Math. Univ. Carolin. 58(3) (2017) 359-369, DOI 10.14712/1213-7243.2015.217 (DML-CZ 146909); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 4469,
       "id": "TBE-OP-4475"
     },
