@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1134.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/79
 notes: 'No: a Hausdorff topological group with caliber ℵ₁ need not be ℝ-factorizable (Arhangel''skii–Tkachenko
   2008, Open Problem 8.1.4). A separable space has caliber ℵ₁, so a separable non-ℝ-factorizable group
   answers it. The first separable Hausdorff group that is not ℝ-factorizable, the free topological group

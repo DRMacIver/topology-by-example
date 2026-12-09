@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0894.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/79
 notes: 'No: not every separable Hausdorff topological group is ℝ-factorizable (Tkachenko''s question,
   Recent Progress in General Topology II, after Theorem 4.32(b)). The first separable Hausdorff group
   that is not ℝ-factorizable, the free topological group of the Sorgenfrey line, is due to E. Reznichenko

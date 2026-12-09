@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1171.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/79
 notes: 'No: a Hausdorff topological group of countable cellularity need not be ℝ-factorizable (Recent
   Progress in General Topology II, Problem 6.14). A separable space has countable cellularity, so a separable
   non-ℝ-factorizable group answers it. The first separable Hausdorff group that is not ℝ-factorizable,
