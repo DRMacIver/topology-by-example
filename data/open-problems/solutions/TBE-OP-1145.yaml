@@ -1,0 +1,27 @@
+problem_id: TBE-OP-1145
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1145.proved
+notes: 'Yes: a compact Hausdorff abelian group is determined if and only if its weight is below ℵ₁, that
+  is, if and only if it is metrizable (Comfort''s Question 5.5, Open Problems in Topology II, ch. 40,
+  case κ = ℵ₁). Sources: D. Dikranjan and D. Shakhmatov, "Quasi-convex density and determining subgroups
+  of compact abelian groups", J. Math. Anal. Appl. 363 (2010), arXiv:0807.3846, read in full; it recalls
+  that metrizable abelian groups are determined (M. J. Chasco 1998; L. Außenhofer 1999) and that every
+  determined compact abelian group is metrizable (S. Hernández, S. Macario and F. J. Trigos-Arrieta, J.
+  Math. Anal. Appl. 2008, Cor. 5.11, removing the continuum hypothesis from Comfort, Raczkowski and Trigos-Arrieta),
+  and gives a short proof of the latter (Cor. 2.6). The papers of Hernández-Macario-Trigos-Arrieta, Chasco
+  and Außenhofer were not read. The Lean proof of "determined implies metrizable" follows Dikranjan-Shakhmatov,
+  with the structure-theory step (a non-metrizable compact abelian group maps onto H^ω₁, H the circle
+  or a cyclic group of prime order) replaced by an elementary argument of the agents'' own (an uncountable
+  independent family of characters gives a surjection onto a separable power of the circle or of the p-th
+  roots of unity), and with their Facts 1.6 and 1.8 replaced by a direct transfer through the dense preimage
+  of a countable dense subgroup. The converse, "metrizable implies determined", is proved by a direct
+  argument of the agents'' own for compact groups (the dual of a dense subgroup is discrete, via a compact
+  set, built from finite nets, of powers converging to the identity), not taken from Chasco or Außenhofer.
+  The proof uses the abelian case of the Peter-Weyl theorem (characters of a compact Hausdorff abelian
+  group separate points), proved here by the standard route through Haar measure and compact self-adjoint
+  convolution operators on L². Not checked by a human. Not claimed as new.'
