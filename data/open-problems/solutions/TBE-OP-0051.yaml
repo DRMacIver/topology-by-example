@@ -1,0 +1,29 @@
+problem_id: TBE-OP-0051
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0051.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/160
+notes: 'Yes, in ZFC: there is a Hausdorff countably compact topological group G such that G × G is not
+  countably compact (the case α = 2 of Comfort''s Question 1A.3, Open Problems in Topology, 1990). A.
+  H. Tomita, "A van Douwen-like ZFC theorem for small powers of countably compact groups without non-trivial
+  convergent sequences", Topology Appl. 259 (2019) 347-364 (arXiv:1909.03357), records the ZFC answer
+  (abstract, item (b), and Example 22) as a consequence of the ZFC Boolean countably compact group without
+  non-trivial convergent sequences of Hrušák, van Mill, Ramos-García and Shelah together with Tomita''s
+  Theorem 20 for groups of prime order. The Lean proof takes a different route: it formalizes the case
+  M = 1 of Tomita''s Theorem 10 (the non-torsion case), specialised to torsion-free groups, and applies
+  it to the countably compact group topology without nontrivial convergent sequences on the free abelian
+  group of rank continuum from this repository''s port of the Lean companion of J. T. Fraga and V. de
+  O. Rodrigues, arXiv:2608.17317 (2026), an unrefereed preprint. This combination is not stated in Tomita''s
+  paper, and the ZFC existence proved here depends on that formalized but unrefereed construction. Departures
+  from Tomita''s argument, written by the agents: the continuum many cluster points of an injective sequence
+  and the choice of independent generators use a Cantor scheme and torsion-freeness instead of Tomita''s
+  Lemma 5 and Proposition 6; the characters are indexed by functions on 2 × ω and the limits of the bad
+  sequences are separated by a single circle coordinate instead of an independent set; the bookkeeping
+  uses a fixed enumeration and a pairing bijection instead of the least admissible index, and Tomita''s
+  conditions on the thinning recursion are reorganised. Tomita''s paper was read directly (sections 1
+  and 2; section 3 skimmed); the paper of Hrušák, van Mill, Ramos-García and Shelah and Tomita''s 2005
+  paper were not read. Not checked by a human. Not claimed as new.'

@@ -1,15 +1,14 @@
 problem_id: TBE-OP-3132
 resolution: literature_resolution
 date: '2026-12-09'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3132.disproved
-notes: >-
-  No. Sakai's A monotonically retractable realcompact space which is not Lindelöf
-  (Topology Proceedings 52, 2018), Remark 2.4, gives the published negative answer
-  using a countable nonmetrizable group. The Lean proof uses a different direct
-  witness, a countable dense subspace of the real-indexed Cantor cube. It is Sokolov
-  by the identity map. A point-countable π-base would be countable, but a countable
-  family of nonempty open subsets cannot refine all the coordinate cylinders.
+notes: >
+  No: the countable subspace D of Bool^(N -> Bool) consisting of functions factoring through
+  restriction to finitely many coordinates is countable Tychonoff (hence Sokolov via the
+  identity retraction) yet has no countable pi-base and therefore no point-countable pi-base.
+  Formalizes M. Sakai, 'A monotonically retractable realcompact space which is not Lindelof',
+  Topology Proc. 52 (2018), 95-99, Remark 2.4. Not claimed as new.

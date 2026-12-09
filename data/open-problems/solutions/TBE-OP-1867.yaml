@@ -5,7 +5,7 @@ contributor: Evgenii Pavlov
 github: ep599
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1450.disproved_tight
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SakaiSplitInterval.disproved_tight
 notes: >-
   No. The split interval is first countable but does not embed in the pointwise
   function space of any Lindelöf domain. Masami Sakai, On embeddings into Cp(X)

@@ -1,16 +1,13 @@
 problem_id: TBE-OP-2318
 resolution: literature_resolution
 date: '2026-12-09'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1900.proved_linear
-notes: >-
-  An infinite Hausdorff space contains a copy of the natural numbers. Its enumeration
-  gives an unbounded continuous real function, which cannot extend over a pseudocompact
-  space. This proves the catalogue declaration using the full pointwise function space.
-  The bounded-domain version in Tkachuk's Problem 4.10.3 also has an affirmative answer
-  by V. Mykhaylyuk, Continuous extension of functions from countable sets, arXiv:1604.06178,
-  Corollary 2.4(b). The stronger bounded-domain implication is also formalized in
-  BoundedExtender.finite_of_bounded_extenders using pointwise convergence of tail indicators.
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2318.proved
+notes: >
+  Yes: if X is a pseudocompact Tychonoff space such that every countable subset A of X admits a
+  linear continuous extender C_p(A) -> C_p(X), then X is finite. Formalizes V. Mykhaylyuk,
+  'Continuous extension of functions from countable sets', arXiv:1604.06178 (2016), Theorem 2.3
+  and Corollary 2.4(b). Linearity is not used. Not claimed as new.

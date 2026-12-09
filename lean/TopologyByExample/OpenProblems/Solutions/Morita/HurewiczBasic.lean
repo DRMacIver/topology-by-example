@@ -44,8 +44,9 @@ closed and locally compact.
 No source for this argument was read; the theorem is in the spirit of Hurewicz's classical
 theorem that a Polish space which is not `σ`-compact contains a closed copy of the irrationals.
 This file is part of the infrastructure for Morita's implication M(b) ⇒ M(c)
-(`TopologyByExample.OpenProblems.Solutions.Morita.BImpliesC`); it does not resolve catalogue
-problem TBE-OP-0042 or TBE-OP-0066. Not claimed as new.
+(`TopologyByExample.OpenProblems.Solutions.Morita.BImpliesC`), which yields M(c) (catalogue
+problem TBE-OP-0066) from the proof of M(b) in
+`TopologyByExample.OpenProblems.Solutions.Morita.ConjecturesBC`. Not claimed as new.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).

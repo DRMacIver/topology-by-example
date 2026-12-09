@@ -1,90 +1,129 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: David R. MacIver
 -/
 module
 
 public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
 
 /-!
-# A countable Sokolov space without a point-countable π-base
+TBE-OP-3132: not every Sokolov space has a point-countable π-base.
 
-A countable dense subspace of the real-indexed Cantor cube suffices. Each nonempty
-open subset projects onto both values at all but finitely many coordinates. Therefore a
-countable family cannot refine the coordinate cylinders. On a countable space every
-point-countable family of nonempty sets is countable.
+Witness: the countable subspace `D ⊆ Bool^(ℕ → Bool)` of functions that factor through restriction
+to finitely many coordinates. Countable Tychonoff spaces are Sokolov (take `f = id`); a
+point-countable π-base of a countable space is countable; and `D` has no countable π-base.
 
-Sakai gave the negative answer in *A monotonically retractable realcompact space which is
-not Lindelöf* (2018), Remark 2.4, using a countable nonmetrizable group. The proof below
-works directly with the product topology.
-
-This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
 -/
 
-public section
+open Set TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp3132
 
-open Set Topology QagtPartQ2
+open TopologyByExample.OpenProblems.QagtPartQ2
 
-private theorem countable_sokolov (X : Type) [TopologicalSpace X] [T35Space X]
-    [Countable X] : IsSokolovSpace X := by
-  refine ⟨inferInstance, fun F _ ↦ ⟨id, continuous_id, ?_, fun _ _ hp ↦ hp⟩⟩
-  refine ⟨range (fun a : range (id : X → X) ↦ ({a} : Set _)), countable_range _, ?_⟩
+/-- The (uncountable) index set: Cantor space as a type. -/
+abbrev I := ℕ → Bool
+
+/-- Functions on `I` depending only on the first `n` coordinates. -/
+def lift (n : ℕ) (g : (Fin n → Bool) → Bool) : I → Bool := fun i => g (fun k => i k)
+
+/-- The countable set of finitely determined functions. -/
+def D : Set (I → Bool) := ⋃ n, range (lift n)
+
+lemma D_countable : D.Countable := countable_iUnion fun _ => countable_range _
+
+instance : Countable D := D_countable.to_subtype
+
+lemma I_not_countable (A : Set I) (hA : A.Countable) : ∃ t, t ∉ A := by
+  by_contra h
+  push Not at h
+  have huniv : (univ : Set I).Countable := hA.mono fun x _ => h x
+  have : Countable I := countable_univ_iff.mp huniv
+  have hne : Nonempty I := ⟨fun _ => false⟩
+  obtain ⟨f, hf⟩ := exists_surjective_nat I
+  obtain ⟨m, hm⟩ := hf (fun n => !(f n n))
+  have := congrFun hm m
+  cases h' : f m m <;> simp_all
+
+/-- Extension lemma: a finitely determined function can be modified to take value `true` at a
+new point `t` while keeping its values on a finite set not containing `t`. -/
+lemma extend (x : I → Bool) (hx : x ∈ D) (s : Finset I) (t : I) (ht : t ∉ s) :
+    ∃ y ∈ D, (∀ i ∈ s, y i = x i) ∧ y t = true := by
+  classical
+  obtain ⟨n, g, rfl⟩ := mem_iUnion.mp hx
+  have hk : ∀ i ∈ s, ∃ k, i k ≠ t k := by
+    intro i hi
+    by_contra hc
+    push Not at hc
+    exact ht (funext hc ▸ hi)
+  choose! k hk using hk
+  set m := n + s.sup k + 1 with hm
+  let h : (Fin m → Bool) → Bool := fun r =>
+    if r = (fun j : Fin m => t j) then true
+    else g (fun j : Fin n => r (Fin.castLE (by omega) j))
+  refine ⟨lift m h, mem_iUnion.mpr ⟨m, h, rfl⟩, ?_, ?_⟩
+  · intro i hi
+    have hlt : k i < m := by
+      have := Finset.le_sup (f := k) hi
+      omega
+    have hne : (fun j : Fin m => i j) ≠ (fun j : Fin m => t j) := by
+      intro he
+      exact hk i hi (congrFun he ⟨k i, hlt⟩)
+    simp only [lift, h, hne, ite_false]
+    rfl
+  · simp [lift, h]
+
+/-- Every open set of `D` contains a cylinder around each of its points. -/
+lemma cyl (U : Set D) (hU : IsOpen U) (x : D) (hx : x ∈ U) :
+    ∃ s : Finset I, ∀ y : D, (∀ i ∈ s, y.val i = x.val i) → y ∈ U := by
+  obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.mp hU
+  obtain ⟨s, u, hu, hsub⟩ := isOpen_pi_iff.mp hV x.val hx
+  refine ⟨s, fun y hy => hsub ?_⟩
+  intro i hi
+  rw [hy i hi]
+  exact (hu i hi).2
+
+lemma isSokolov : IsSokolovSpace D := by
+  refine ⟨inferInstance, fun F _ => ⟨id, continuous_id, ?_, fun n p hp => hp⟩⟩
+  refine ⟨range (fun y : range (id : D → D) => ({y} : Set (range (id : D → D)))),
+    countable_range _, ?_⟩
   intro U _ x hx
-  exact ⟨{x}, ⟨x, rfl⟩, rfl, singleton_subset_iff.mpr hx⟩
+  exact ⟨{x}, ⟨x, rfl⟩, rfl, by simpa using hx⟩
 
-private theorem finite_coordinates {D : Set CantorContinuumCube} (hd : Dense D)
-    {P : Set D} (hP : IsOpen P) (hne : P.Nonempty) :
-    ∃ s : Finset ℝ, ∀ i ∉ s, ∀ b : Bool, ∃ x ∈ P, x.val i = b := by
-  classical
-  obtain ⟨U, hU, rfl⟩ := isOpen_induced_iff.mp hP
-  obtain ⟨x, hx⟩ := hne
-  obtain ⟨s, V, hV, hs⟩ := isOpen_pi_iff.mp hU x.val hx
-  refine ⟨s, fun i hi b ↦ ?_⟩
-  let W := U ∩ (fun z : CantorContinuumCube ↦ z i) ⁻¹' {b}
-  have hopen : IsOpen W := hU.inter ((isOpen_discrete _).preimage (continuous_apply i))
-  have hW : W.Nonempty := by
-    refine ⟨Function.update x.val i b, hs ?_, ?_⟩
-    · intro j hj
-      have hne : j ≠ i := fun h ↦ hi (h ▸ hj)
-      simpa [Function.update_of_ne hne] using (hV j hj).2
-    · simp
-  obtain ⟨z, hz, hzD⟩ := dense_iff_inter_open.mp hd W hopen hW
-  exact ⟨⟨z, hzD⟩, hz.1, hz.2⟩
-
-/-- A countable dense subspace of a real-indexed Cantor cube answers Tkachuk's
-question about point-countable π-bases negatively. -/
-theorem disproved : ¬ TkachukSokolovHasPointCountablePiBase := by
-  classical
-  intro h
-  let D := range CantorContinuumCube.ratStep
-  have hd : Dense D := CantorContinuumCube.denseRange_ratStep
-  have : Countable D := (countable_range _).to_subtype
-  obtain ⟨P, hopen, href, hpc⟩ := h D (countable_sokolov D)
-  have hall : P.Countable := by
-    apply (countable_iUnion fun x : D ↦ hpc x).mono
+lemma not_pcpb : ¬ HasPointCountablePiBase D := by
+  rintro ⟨P, hP, hπ, hpc⟩
+  -- P is countable
+  have hPc : P.Countable := by
+    refine (countable_iUnion fun x : D => hpc x).mono ?_
     intro U hU
-    obtain ⟨x, hx⟩ := (hopen U hU).2
+    obtain ⟨x, hx⟩ := (hP U hU).2
     exact mem_iUnion.mpr ⟨x, hU, hx⟩
-  let : Countable P := hall.to_subtype
-  choose s hs using fun U : P ↦ finite_coordinates hd (hopen _ U.property).1 (hopen _ U.property).2
-  have hc : (⋃ U : P, (s U : Set ℝ)).Countable := countable_iUnion fun U ↦ (s U).countable_toSet
-  obtain ⟨i, hi⟩ := Set.nonempty_compl.mpr (fun heq ↦ not_countable_univ (α := ℝ) (heq ▸ hc))
-  let V := (fun z : D ↦ z.val i) ⁻¹' {true}
-  have hV : IsOpen V :=
-    (isOpen_discrete _).preimage ((continuous_apply i).comp continuous_subtypeVal)
-  have hne : V.Nonempty := by
-    have ho : IsOpen ((fun z : CantorContinuumCube ↦ z i) ⁻¹' {true}) :=
-      (isOpen_discrete _).preimage (continuous_apply i)
-    obtain ⟨z, hz, hzD⟩ := dense_iff_inter_open.mp hd _ ho ⟨fun _ ↦ true, rfl⟩
-    exact ⟨⟨z, hzD⟩, hz⟩
-  obtain ⟨U, hU, hUV⟩ := href V hV hne
-  let q : P := ⟨U, hU⟩
-  obtain ⟨z, hz, hz0⟩ := hs q i (fun hmem ↦ hi (mem_iUnion.mpr ⟨q, hmem⟩)) false
-  have hz1 : z.val i = true := hUV hz
-  simp_all
+  have hs : ∀ U ∈ P, ∃ x ∈ U, ∃ s : Finset I, ∀ y : D, (∀ i ∈ s, y.val i = x.val i) → y ∈ U := by
+    intro U hU
+    obtain ⟨x, hx⟩ := (hP U hU).2
+    exact ⟨x, hx, cyl U (hP U hU).1 x hx⟩
+  choose x hx s hs using hs
+  have hA : (⋃ U, ⋃ (hU : U ∈ P), ((s U hU : Finset I) : Set I)).Countable :=
+    hPc.biUnion fun U hU => (s U hU).countable_toSet
+  obtain ⟨t, ht⟩ := I_not_countable _ hA
+  let W : Set D := {z | z.val t = false}
+  have hWo : IsOpen W := by
+    have hc : Continuous (fun z : D => z.val t) := (continuous_apply t).comp continuous_subtypeVal
+    exact hc.isOpen_preimage ({false} : Set Bool) (isOpen_discrete _)
+  have hWn : W.Nonempty :=
+    ⟨⟨lift 0 (fun _ => false), mem_iUnion.mpr ⟨0, _, rfl⟩⟩, rfl⟩
+  obtain ⟨U, hU, hUW⟩ := hπ W hWo hWn
+  have htU : t ∉ s U hU := fun h => ht (mem_iUnion₂.mpr ⟨U, hU, h⟩)
+  obtain ⟨y, hyD, hya, hyt⟩ := extend (x U hU).val (x U hU).property (s U hU) t htU
+  have hyU : (⟨y, hyD⟩ : D) ∈ U := hs U hU ⟨y, hyD⟩ hya
+  have := hUW hyU
+  simp [W, hyt] at this
+
+/-- Verified resolution of TBE-OP-3132. -/
+public theorem disproved : ¬ TkachukSokolovHasPointCountablePiBase :=
+  fun h => not_pcpb (h D isSokolov)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp3132

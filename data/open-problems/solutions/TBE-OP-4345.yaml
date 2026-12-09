@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4345
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4345.disproved
+notes: >
+  No: the Stone-Cech compactification beta X of every pseudocompact kappa-metrizable Tychonoff
+  space X is kappa-metrizable, refuting the existence of a counterexample. Formalizes the
+  theorem announced by A. Ch. Chigogidze, Uspekhi Mat. Nauk 37 (1982), following the proof of A.
+  Kucharski and S. Turek, arXiv:1612.08838, Section 3 (Lemma 3.1 and Theorem 3.5). Not claimed
+  as new.
