@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4776.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/121
 notes: 'The question is Question 4.32 of the survey ''Dimension theory and Alexandroff topological spaces''
   by D. N. Georgiou, Y. Hattori, A. C. Megaritis and F. Sereti (Questions and Answers in General Topology
   42 (2024)), which was read; it is posed there for arbitrary Alexandroff T0-spaces, finite ones included.
