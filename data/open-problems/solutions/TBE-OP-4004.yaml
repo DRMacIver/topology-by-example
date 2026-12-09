@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4004
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4004.disproved
+notes: 'No: a finite poset can be the union of two down-sets (closed sets of its T₀ Alexandrov topology)
+  which, together with their intersection, have the fixed point property for monotone self-maps, while
+  the poset itself has a fixed-point-free monotone self-map. The answer is due to H. C. Enos, "A counterexample
+  in finite fixed point theory", Canad. Math. Bull. 22 (1979) 99–100 (read in full), whose example is
+  the face poset of a triangulated 3-sphere and who attributes the question to L. Mohler (1970); the Houston
+  Problem Book''s own wording was not read. The Lean witness is not Enos''s: it is an eleven-point poset
+  with three levels, found by the agents'' computer search, in which two maximal points with the same
+  down-set are each removed to give the two down-sets. The fixed point property of the two down-sets and
+  of their intersection is certified by a backtracking search proved sound in Lean and evaluated in the
+  kernel; the fixed-point-free map is explicit. Minimality of the example is not claimed. Not checked
+  by a human. Not claimed as new.'
