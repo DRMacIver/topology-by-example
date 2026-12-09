@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4487
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4487.proved"
+notes: >
+  Proves QagtPartQ1.ArhangelskiiThompsonFourPointCleavableOverTriodEmbeds
+  (A. V. Arhangel'skii & S. L. Thompson, QAGT 28(2), Question 4, p. 10) in ZFC. Any four distinct
+  points of SimpleTriod contain one point separating two others, so 4-point cleavability over
+  SimpleTriod limits a compact connected metrizable space X to at most 3 non-cut points. By Moore's
+  theorem (via Zorn's lemma on cut-point separations), any nondegenerate X has 2 or 3 non-cut
+  points. In the 2-endpoint case, the separation linear order matches the topology and a countable
+  sum of monotone Urysohn functions yields X ≃ₜ [0, 1]. In the 3-endpoint case, the three tip
+  separation branches B_i meet at a unique central cut point v and each B_i ≃ₜ [0, 1] with v ↦ 0,
+  gluing to a continuous bijection (hence embedding) X → SimpleTriod.
+  Not claimed as new; may be folklore.

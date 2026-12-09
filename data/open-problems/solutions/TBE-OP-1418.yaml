@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1418
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1418.disproved"
+notes: >
+  Disproves CpTheoryAndFunctionSpaces.IsbellTopologyRegular (Open Problems in Topology II, Ch. 3,
+  Problem 7, regular case, p. 17). For Y = ArensFort and Z = Bool (discrete, regular), the Isbell
+  topology on C(Y, Bool) is splitting and contains the subbasic open set G_H from TBE-OP-3110, so
+  by the unified theorem of TbeOp3110 it is not regular.
+  Not claimed as new; may be folklore.

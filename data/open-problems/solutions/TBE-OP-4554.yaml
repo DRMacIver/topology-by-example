@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4554
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4554.proved"
+notes: >
+  Proves QagtPartQ3.YaoCartesianClosedConvSubcatFunctorialSpec (Yao, QAGT 41(1), Question, p. 5).
+  Consider the full subcategory SpecClosed of convergence spaces (X, lim) satisfying
+  y ∈ lim (pure x) → convSpecLe lim x y. Every topological space lies in SpecClosed (since
+  pure x ≤ 𝓝 y implies 𝓝 x ≤ 𝓝 y), every continuous map between SpecClosed spaces preserves
+  convSpecLe (via pure x₁), SpecClosed is closed under binary products, and continuous convergence
+  on Exp = {f : X → Y // IsConvCont limX limY f} preserves SpecClosed, makes evaluation continuous,
+  and supports continuous currying. Not claimed as new; may be folklore.
