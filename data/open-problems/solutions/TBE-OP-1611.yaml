@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1611
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1611.disproved"
+notes: >
+  Disproves Opit2Ch01To17.GutevNoguraCoarsestTopologyForWeakSelection (Gutev–Nogura, Open
+  Problems in Topology II, Ch. 17, Question 7, p. 164). On the countable discrete space
+  X = {a, b} ⊔ {c n} ⊔ {d n}, the symmetric weak selection f induced by the diagonal-twisted
+  tournament (a < c n, d n < b; c n decreasing; d m increasing; c n < d m iff n ≠ m and
+  d n < c n) is continuous for both Hausdorff topologies t₁ (c n → a, others isolated) and t₂
+  (d m → b, others isolated). Any Hausdorff topology t* coarser than both t₁ and t₂ forces
+  c n → a and d n → b in t*, contradicting t*-continuity of f at (a, b) since f(c n, d n) = d n
+  while f(a, b) = a. Not claimed as new; may be folklore.
