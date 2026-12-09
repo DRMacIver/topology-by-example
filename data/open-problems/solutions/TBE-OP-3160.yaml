@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3160.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/105
 notes: 'Yes. M. Krupski, K. Kucharski and W. Marciszewski, "Characterizing function spaces which have
   the property (B) of Banakh", Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. RACSAM 119 (2025), Art.
   75, Corollary 3.5 (numbering of the arXiv version arXiv:2407.18618v1, which was read directly; the journal
