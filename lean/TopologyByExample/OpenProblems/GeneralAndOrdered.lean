@@ -416,11 +416,13 @@ def BonanzingaMatveevPropertyADowkerSpace : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T35Space X ∧ HasPropertyA X ∧ ¬ HasPropertyA (X × OnePoint ℕ)
 
-/-- Separable `(a)`-space with an uncountable closed discrete subspace
-[pearl-2007-open-problems-ii, Ch. 2, Question 9, p. 11; Type B (Consistency / Independence)].
-Does there exist a separable Tychonoff space with property `(a)` containing an uncountable
-closed discrete subset? -/
+/-- Separable `(a)`-space with an uncountable closed discrete subspace under `2^ω < 2^{ω₁}`
+[pearl-2007-open-problems-ii, Ch. 2, Question 9, p. 11; Type C (Consistency)].
+Is it consistent with `2^{ℵ₀} < 2^{ℵ₁}` that there exists a separable Tychonoff space with
+property `(a)` containing an uncountable closed discrete subset? -/
 def BonanzingaMatveevSeparablePropertyAUncountableClosedDiscrete : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) <
+    (2 : Cardinal.{0}) ^ (Cardinal.aleph 1 : Cardinal.{0}) ∧
   ∃ (X : Type) (_ : TopologicalSpace X),
     T35Space X ∧ SeparableSpace X ∧ HasPropertyA X ∧
     ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ ¬ D.Countable

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.SorgenfreyLine
 
@@ -627,15 +628,15 @@ def TkachenkoCompactImageOfSigmaCompactGroupSeparable : Prop :=
     SeparableSpace X
 
 /-- Comfort's Question 5.3: square of a determined precompact abelian group
-[pearl-2007-open-problems-ii, Ch. 40, Question 5.3, p. 384; Type A (ZFC)].
-If `G` is a determined precompact Hausdorff abelian topological group (equivalently, its
-Pontryagin dual of continuous characters into `Circle` with the compact-open topology is
-discrete), must `G × G` also be determined? -/
+[pearl-2007-open-problems-ii, Ch. 40, Question 5.3, p. 383; Type A (ZFC)].
+If `G` is a determined precompact Hausdorff abelian topological group (meaning restriction
+`G^ → D^` of continuous characters with the compact-open topology is a homeomorphism for every
+dense subgroup `D ≤ G`), must `G × G` also be determined? -/
 def ComfortDeterminedGroupSquareDetermined : Prop :=
   ∀ (G : Type) [CommGroup G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → IsPrecompactGroup G →
-    DiscreteTopology {χ : C(G, Circle) // ∀ x y : G, χ (x * y) = χ x * χ y} →
-    DiscreteTopology {χ : C(G × G, Circle) // ∀ x y : G × G, χ (x * y) = χ x * χ y}
+    Opit2Ch38To55.IsDeterminedAbelianGroup G →
+    Opit2Ch38To55.IsDeterminedAbelianGroup (G × G)
 
 /-! ### 8. Zariski vs. Markov Topology, Bohr Topology, and Structural Invariants -/
 

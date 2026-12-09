@@ -2135,7 +2135,7 @@ def TsabanCpKappaFrechetCriticalCardinality : Prop :=
     boundingNumber
 
 /-- Transfer of meagre-additivity from `[0, 1]` to `{0, 1}^ℕ` [pearl-2007-open-problems-ii,
-Ch. 9, Problem 12.6 (meagre-additive part), p. 100; Type A (ZFC)]. If `X ⊆ [0, 1]` is
+Ch. 9, Problem 12.6 (meagre-additive part), p. 105; Type A (ZFC)]. If `X ⊆ [0, 1]` is
 meagre-additive in `ℝ`, must its binary-expansion preimage in `{0, 1}^ℕ` be meagre-additive? -/
 def TsabanMeagreAdditiveRealToCantor : Prop :=
   ∀ X : Set ℝ, X ⊆ Set.Icc (0 : ℝ) 1 →
@@ -2145,7 +2145,7 @@ def TsabanMeagreAdditiveRealToCantor : Prop :=
       IsMeagre {z : ℕ → Bool | ∃ x ∈ Xc, ∃ m ∈ M, ∀ n, z n = Bool.xor (x n) (m n)}
 
 /-- Transfer of null-additivity from `[0, 1]` to `{0, 1}^ℕ` [pearl-2007-open-problems-ii, Ch. 9,
-Problem 12.6 (null-additive part), p. 100; Type A (ZFC)]. If `X ⊆ [0, 1]` is Lebesgue
+Problem 12.6 (null-additive part), p. 105; Type A (ZFC)]. If `X ⊆ [0, 1]` is Lebesgue
 null-additive in `ℝ`, must its binary-expansion preimage in `{0, 1}^ℕ` be Haar null-additive? -/
 def TsabanNullAdditiveRealToCantor : Prop :=
   ∀ X : Set ℝ, X ⊆ Set.Icc (0 : ℝ) 1 →
@@ -2420,7 +2420,7 @@ def GutevNoguraFnAndExactNPlusOneSelectionImpliesFnPlusOne : Prop :=
     HasSymProdSelection X n → HasExactNSelection X (n + 1) → HasSymProdSelection X (n + 1)
 
 /-- Extending `F_{2n+1}(X)` selections to `F_{2n+2}(X)` [pearl-2007-open-problems-ii, Ch. 17,
-Question 6, p. 154; Type A (ZFC)]. If `X` is an infinite Hausdorff space admitting a continuous
+Question 6, p. 164; Type A (ZFC)]. If `X` is an infinite Hausdorff space admitting a continuous
 selection on `F_{2n+1}(X)` for some `n ≥ 2`, must it admit one on `F_{2n+2}(X)`? -/
 def GutevNoguraOddSymmetricProductSelectionImpliesNextEven : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (n : ℕ),
