@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4402
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4402.proved
+notes: 'Yes: every infinite Hausdorff topological group G has an infinite subspace of G minus the identity
+  that is closed in it, separable and homogeneous (Arhangel''skii-Tkachenko, Open Problem 1.4.2). M. Tkachenko,
+  Report on solutions to open problems from the book "Topological groups and related structures", Questions
+  Answers Gen. Topology 37 (2019) 47-64, item 4 (read), records that this follows from Theorem 3.9 of
+  M. M. Choban, Topology Appl. 221 (2017) 144-155, which gives such a subspace closed in G and homeomorphic
+  to a topological group. Choban''s paper was not obtained; its statement was seen only through the report
+  and the zbMATH review. The Lean proof is an independent argument, not taken from Choban''s paper: its
+  first two cases (discrete G; a translate of a separable closed subgroup) follow a proof written out
+  with OpenAI Codex during a literature search, and its third case replaces that proof''s Cantor-set construction
+  by a closed discrete sequence. It gives a subspace closed in G minus the identity, which is what the
+  problem asks, but not always closed in G. Not claimed as new.'

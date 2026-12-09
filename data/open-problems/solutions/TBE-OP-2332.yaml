@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2332
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2332.disproved
+notes: 'No: if G x Z and H x Z are topologically isomorphic abelian topological groups (Z discrete), then
+  G and H are topologically isomorphic (Arhangel''skii-Tkachenko, Open Problem 1.3.2), so the required
+  pair does not exist. The answer is due to De Kui Peng and Wei He, On cancellable abelian groups, Topology
+  Appl. 235 (2018) 346-351, as recorded in M. Tkachenko, Report on solutions to open problems from the
+  book "Topological groups and related structures", Questions Answers Gen. Topology 37 (2019) 47-64, item
+  2 (read). Peng and He''s paper was not obtained (only its abstract and the zbMATH review were seen).
+  The Lean proof is an independent elementary argument, not taken from their paper: it was written out
+  with OpenAI Codex during a literature search and rearranged here. A continuous homomorphism onto discrete
+  Z splits topologically, which identifies the kernel of the second coordinate of the isomorphism with
+  G. No separation axiom is used. Not claimed as new.'
