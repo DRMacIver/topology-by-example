@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2340.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/91
 notes: 'Arhangel''skii–Tkachenko Open Problem 3.7.4 (ℤ^τ case, ℤ discrete): a Hausdorff paratopological
   group homeomorphic to ℤ^I, I uncountable, is a topological group. The answer is yes, for every index
   set and without the Hausdorff hypothesis: W. B. Moors, "Any semitopological group that is homeomorphic

@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3592.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/91
 notes: 'Yes: every regular T₁ feebly compact separable semitopological group is a topological group. E.
   Reznichenko, "Separately continuous maps into regular spaces and continuity of operations in separable
   semitopological groups", arXiv:2611.04891v2 (2026), Theorem 1.2, an unrefereed preprint (read directly).
