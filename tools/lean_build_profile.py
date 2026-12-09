@@ -55,6 +55,26 @@ def thread_count(value: str) -> int:
     return count
 
 
+def cpu_model(*, cpuinfo: Path = Path("/proc/cpuinfo")) -> str | None:
+    """Record hardware without making an unavailable metadata probe fail a build."""
+    try:
+        if platform.system() == "Linux":
+            for line in cpuinfo.read_text(errors="replace").splitlines():
+                key, _, value = line.partition(":")
+                if key.strip() == "model name" and value.strip():
+                    return value.strip()
+        elif platform.system() == "Darwin":
+            value = subprocess.run(
+                ["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True,
+                text=True, check=True, timeout=5,
+            ).stdout.strip()
+            if value:
+                return value
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def prepare_cold_build(lean: Path) -> Path | None:
     build = lean / ".lake/build"
     if build.is_symlink():
@@ -99,6 +119,7 @@ def main():
         if args.cold:
             backup = prepare_cold_build(lean)
         command = ["lake", "build", "--wfail", "--no-cache"]
+    model = cpu_model()
     print(f"Running with {threads} Lean threads; log: {out / 'build.log'}", flush=True)
     usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     started = time.monotonic()
@@ -112,7 +133,7 @@ def main():
               "threads": threads, "elapsed_seconds": elapsed, "exit_code": process.returncode,
               "user_seconds": usage_after.ru_utime - usage_before.ru_utime,
               "system_seconds": usage_after.ru_stime - usage_before.ru_stime,
-              "platform": platform.platform(), "logical_cpus": os.cpu_count(),
+              "platform": platform.platform(), "logical_cpus": os.cpu_count(), "cpu_model": model,
               "input_sha256_before": before, "input_sha256_after": after,
               "inputs_unchanged": before == after, "command": command,
               "preserved_build": str(backup) if backup else None,

@@ -49,3 +49,12 @@ def test_local_cpu_count_and_explicit_limits(monkeypatch):
     assert profile.thread_count("4") == 4
     with pytest.raises(ValueError, match="positive"):
         profile.thread_count("0")
+
+
+def test_cpu_model_records_linux_hardware_and_tolerates_missing_metadata(tmp_path, monkeypatch):
+    monkeypatch.setattr(profile.platform, "system", lambda: "Linux")
+    cpuinfo = tmp_path / "cpuinfo"
+    cpuinfo.write_text("processor : 0\nmodel name : Example processor\n\nprocessor : 1\n")
+    assert profile.cpu_model(cpuinfo=cpuinfo) == "Example processor"
+    cpuinfo.unlink()
+    assert profile.cpu_model(cpuinfo=cpuinfo) is None
