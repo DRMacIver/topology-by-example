@@ -373,10 +373,10 @@ abbrev IsFinitelySeparatedDCPO (P : Type u) [PartialOrder P] : Prop :=
       ∀ x : P, IsLUB {y : P | ∃ f ∈ 𝒟, f x = y} x
 
 /-- A *continuous L-domain* is a continuous DCPO in which every principal ideal `↓x` is a complete
-lattice (every subset of `↓x` has a supremum in `↓x`). -/
+lattice (every subset of `↓x` has a least upper bound within `↓x`). -/
 abbrev IsContinuousLDomain (P : Type u) [PartialOrder P] : Prop :=
   IsContinuousDCPO P ∧ ∀ x : P, ∀ A : Set P, (∀ a ∈ A, a ≤ x) →
-    ∃ s : P, s ≤ x ∧ (∀ a ∈ A, a ≤ s) ∧ ∀ u : P, (∀ a ∈ A, a ≤ u) → s ≤ u
+    ∃ s : P, s ≤ x ∧ (∀ a ∈ A, a ≤ s) ∧ ∀ u : P, u ≤ x → (∀ a ∈ A, a ≤ u) → s ≤ u
 
 /-- A subset `E` of the separable Hilbert space `ℓ²(ℕ, ℝ)` is a *pre-Hilbert subspace* if it is a
 real vector subspace. -/

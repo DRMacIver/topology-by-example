@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3878
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3878.disproved
+notes: >
+  No: for an uncountable Fortissimo space X = I u {infty}, the restriction space C_p(I | X) is
+  not normal (witnessed with I = R + R), whereas the Sigma-product of X copies of R is normal
+  (Corson 1959); hence they are not homeomorphic. Formalizes A. V. Osipov and E. Reznichenko,
+  arXiv:2610.08206 (2026), Example 6.8 and Remark 6.9, together with H. H. Corson, Amer. J.
+  Math. 81 (1959). Not claimed as new.

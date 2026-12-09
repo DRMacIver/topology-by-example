@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1651
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1651.disproved
+notes: >
+  No: there is a metric compactification of the half-line [0, infinity) whose remainder is the
+  dyadic solenoid and which admits a continuous idempotent commutative mean, yet is not an arc.
+  Formalizes the solenoid-remainder ray compactification counterexample of M. Sobolewski, 'Means
+  on chainable continua', Proc. Amer. Math. Soc. 136 (2008), no. 10, 3701-3707. Not claimed as
+  new.

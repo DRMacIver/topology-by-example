@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1785
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1785.proved
+notes: >
+  Yes: the product of two compact Hausdorff radial spaces is pseudoradial in ZFC. Formalizes A.
+  Bella and J. Gerlits, 'On a condition for the pseudo radiality of a product', Comment. Math.
+  Univ. Carolin. 33 (1992), no. 2, 311-313 (observed earlier by Gerlits 1987 and proved in
+  stronger form by Frolik-Tironi 1989). Not claimed as new.

@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
-public import TopologyByExample.OpenProblems.Solutions.TbeOp2722
+public import TopologyByExample.OpenProblems.Solutions.TbeOp3505.OnePointLindelof
 
 /-!
 # A Tychonoff real-harmonic space which fails Michael's q-space condition
@@ -23,13 +23,13 @@ public section
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp3505
 
-open Set Filter Topology Opit2Ch01To17 TbeOp2722
+open Set Filter Topology Opit2Ch01To17 OnePointLindelof
 
-private theorem not_q : ¬ IsMichaelQSpace TbeOp2722.LindelofSpace := by
+private theorem not_q : ¬ IsMichaelQSpace OnePointLindelof.LindelofSpace := by
   classical
   intro h
   obtain ⟨U, hU, hcl⟩ := h ⟨none⟩
-  let bad := ⋃ n, {a : Idx | (⟨some a⟩ : TbeOp2722.LindelofSpace) ∉ U n}
+  let bad := ⋃ n, {a : Idx | (⟨some a⟩ : OnePointLindelof.LindelofSpace) ∉ U n}
   have hb : bad.Countable := countable_iUnion fun n ↦ (hU n).1 (hU n).2
   have hinf : badᶜ.Infinite := by
     intro hfin
@@ -37,7 +37,7 @@ private theorem not_q : ¬ IsMichaelQSpace TbeOp2722.LindelofSpace := by
     rw [union_compl_self] at hc
     exact not_countable_idx (countable_univ_iff.mp hc)
   let e := hinf.natEmbedding
-  let s : ℕ → TbeOp2722.LindelofSpace := fun n ↦ ⟨some (e n).val⟩
+  let s : ℕ → OnePointLindelof.LindelofSpace := fun n ↦ ⟨some (e n).val⟩
   have hs : ∀ n, s n ∈ U n := by
     intro n
     by_contra hn
@@ -51,9 +51,9 @@ private theorem not_q : ¬ IsMichaelQSpace TbeOp2722.LindelofSpace := by
       intro _
       apply (countable_range fun n ↦ (e n).val).mono
       intro a ha
-      obtain ⟨n, hn⟩ : (⟨some a⟩ : TbeOp2722.LindelofSpace) ∈ range s := not_not.mp ha
-      exact ⟨n, Option.some.inj (congrArg TbeOp2722.LindelofSpace.val hn)⟩
-    have hm : (⟨none⟩ : TbeOp2722.LindelofSpace) ∈ V := by rintro ⟨n, hn⟩; cases hn
+      obtain ⟨n, hn⟩ : (⟨some a⟩ : OnePointLindelof.LindelofSpace) ∈ range s := not_not.mp ha
+      exact ⟨n, Option.some.inj (congrArg OnePointLindelof.LindelofSpace.val hn)⟩
+    have hm : (⟨none⟩ : OnePointLindelof.LindelofSpace) ∈ V := by rintro ⟨n, hn⟩; cases hn
     obtain ⟨n, _, hn⟩ := frequently_atTop.mp
       (mapClusterPt_iff_frequently.mp hy V (ho.mem_nhds hm)) 0
     exact hn (mem_range_self n)
@@ -63,10 +63,10 @@ private theorem not_q : ¬ IsMichaelQSpace TbeOp2722.LindelofSpace := by
     obtain ⟨n, _, hn⟩ := hf 0
     obtain ⟨m, hm, he⟩ := hf n
     have hnm : s n = s m := (mem_singleton_iff.mp hn).trans (mem_singleton_iff.mp he).symm
-    have heq : (e n).val = (e m).val := Option.some.inj (congrArg TbeOp2722.LindelofSpace.val hnm)
+    have heq : (e n).val = (e m).val := Option.some.inj (congrArg OnePointLindelof.LindelofSpace.val hnm)
     exact hm.ne (e.injective (Subtype.ext heq))
 
-private theorem isbell_eq : isbellTopology TbeOp2722.LindelofSpace ℝ = tIsbell := by
+private theorem isbell_eq : isbellTopology OnePointLindelof.LindelofSpace ℝ = tIsbell := by
   unfold isbellTopology tIsbell
   congr 1
   ext S
@@ -75,7 +75,7 @@ private theorem isbell_eq : isbellTopology TbeOp2722.LindelofSpace ℝ = tIsbell
 
 /-- The same real-harmonic witness that is not locally compact also fails the q-space condition. -/
 theorem proved : GeorgiouIliadisMynardTychonoffRHarmonicNotQSpace := by
-  refine ⟨TbeOp2722.LindelofSpace, inferInstance, inferInstance, ?_, ?_, not_q⟩
+  refine ⟨OnePointLindelof.LindelofSpace, inferInstance, inferInstance, ?_, ?_, not_q⟩
   · unfold IsZConsonant
     rw [isbell_eq]
     exact le_antisymm

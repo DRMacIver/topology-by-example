@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1375
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1375.proved
+notes: >
+  Yes: every countably compact T1 space that is a countable union of D-spaces is compact.
+  Formalizes J. Gerlits, I. Juhasz, and Z. Szentmiklossy, 'Two improvements on Tkacenko's
+  addition theorem', Comment. Math. Univ. Carolin. 46 (2005), no. 4, 705-710, Theorem 2.1 (with
+  kappa = omega) via Lemma 2.2. Regularity is unused. Not claimed as new.

@@ -732,24 +732,28 @@ def CountableSpreadRosenthalCompactumIsHereditarilySeparable : Prop :=
 
 /-! ### 5. Todorčević (2007): Walks on Ordinals and Their Characteristics -/
 
-/-- Existence of a coherent C-sequence on `ω₁` whose walk tree `T(ρ₁)` is special (Todorčević)
+/-- Existence of a ladder/C-sequence on `ω₁` whose walk tree `T(ρ₁)` is special (Todorčević)
 [todorcevic-2007-walks-on-ordinals, Question 2.2.18, p. 47; Type A (ZFC)].
-Does there exist in ZFC a coherent ladder/C-sequence `⟨C_α : α < ω₁⟩` whose associated walk
-characteristic tree `T(ρ₁)` (defined by maximal-weight step walks) is special (a countable
-union of antichains)? -/
+Does there exist in ZFC a ladder/C-sequence `⟨C_α : α < ω₁⟩` (with `C_{α+1} = {α}` and `C_β` a
+cofinal `ω`-sequence in `β` for limit `β`) whose associated walk characteristic tree `T(ρ₁)` is
+special (a countable union of antichains)? -/
 def CoherentCSequenceWithSpecialWalkTree : Prop :=
   ∃ (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I),
     #I = ℵ₁ ∧ (∀ α : I, #(Iio α) ≤ ℵ₀) ∧
     ∃ (C : I → Set I) (ρ₁ : I → I → ℕ),
       (∀ α : I, C α ⊆ Iio α) ∧
-      (∀ α β : I, α < β → (∃ γ ∈ C β, α ≤ γ) →
+      (∀ α β : I, α ⋖ β → C β = {α}) ∧
+      (∀ β : I, (Iio β).Nonempty → (∀ α < β, ∃ γ, α < γ ∧ γ < β) →
+        ∃ e : ℕ → I, StrictMono e ∧ range e = C β ∧ ∀ α < β, ∃ n : ℕ, α < e n) ∧
+      (∀ α : I, ρ₁ α α = 0) ∧
+      (∀ α β : I, α < β →
         ∀ γ : I, γ ∈ C β → α ≤ γ → (∀ δ ∈ C β, α ≤ δ → γ ≤ δ) →
           ∃ k : ℕ, #{δ : I // δ ∈ C β ∧ δ ≤ α} = (k : Cardinal.{0}) ∧
             ρ₁ α β = max k (ρ₁ α γ)) ∧
-      (∀ α β : I, α < β → (C β ∩ Iio α).Nonempty →
-        (∀ γ ∈ C β, γ < α → (C β ∩ Iio γ) = (C α ∩ Iio γ))) ∧
-      ∃ f : I → ℕ, ∀ α β : I, α < β → f α = f β →
-        ∃ γ : I, γ < α ∧ ρ₁ γ α ≠ ρ₁ γ β
+      ∃ col : (Σ γ : I, Iio γ → ℕ) → ℕ,
+        ∀ γ₁ γ₂ δ₁ δ₂ : I, γ₁ < γ₂ → γ₁ ≤ δ₁ → γ₂ ≤ δ₂ →
+          (∀ α < γ₁, ρ₁ α δ₁ = ρ₁ α δ₂) →
+          col ⟨γ₁, fun α => ρ₁ α.val δ₁⟩ ≠ col ⟨γ₂, fun α => ρ₁ α.val δ₂⟩
 
 /-- Unconditional basic subsequence threshold `θ_u ≤ ℵ₂` for weakly null sequences in Banach
 spaces [todorcevic-2007-walks-on-ordinals, Question 3.5.40, p. 96; Type A (ZFC)].

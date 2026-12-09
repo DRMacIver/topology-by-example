@@ -51,8 +51,9 @@ from subspaces of the Michael line to the whole space and generalised from the i
 to an arbitrary subset of a pseudometrizable space.
 
 This file is part of the infrastructure for Morita's implication M(b) ⇒ M(c)
-(`TopologyByExample.OpenProblems.Solutions.Morita.BImpliesC`); it does not resolve catalogue
-problem TBE-OP-0042 or TBE-OP-0066. Not claimed as new.
+(`TopologyByExample.OpenProblems.Solutions.Morita.BImpliesC`), which yields M(c) (catalogue
+problem TBE-OP-0066) from the proof of M(b) in
+`TopologyByExample.OpenProblems.Solutions.Morita.ConjecturesBC`. Not claimed as new.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4036
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4036.disproved
+notes: >
+  No: there is a planar non-smooth dendroid (the union of two opposite harmonic fans L u (-L) in
+  R^2) that is strictly point T-asymmetric. Formalizes L. Fernandez, 'On strictly point
+  T-asymmetric continua', Topology Proc. 35 (2010), 91-96, Example 3.6. Not claimed as new.

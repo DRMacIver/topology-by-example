@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0573
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0573.disproved
+notes: >
+  No: formalizes the ZFC counterexample of M. Sabok, 'A note on ccc forcings', arXiv:0809.3860
+  (2008), Section 2. On X = R, the Borel sigma-ideal I of sets that are both meagre and Lebesgue
+  null is ccc, while a dense G_delta Lebesgue-null subset B is I-positive (not meagre) yet
+  contains no closed I-positive subset modulo I. Not claimed as new.

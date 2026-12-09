@@ -1,18 +1,12 @@
 problem_id: TBE-OP-2722
-resolution: proved
-date: "2026-12-09"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp2722.proved"
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2722.proved
 notes: >
-  Proves CpTheoryAndFunctionSpaces.TychonoffRHarmonicNotLocallyCompact (Open Problems in Topology
-  II, Ch. 3, Problem 13, p. 20). Let Y be the one-point Lindelöfization of the uncountable discrete
-  space A = ℕ → Bool (all some a isolated; neighborhoods of none have countable complement in A).
-  Then Y is zero-dimensional T₁ (hence Tychonoff), and every compact subset of Y is finite, so Y
-  is not locally compact and compactOpen = tPointwise on C(Y, ℝ). We have tSplit ≤ tIsbell ≤
-  compactOpen generally, and every f ∈ C(Y, ℝ) has countable support. For any countable C ⊆ A,
-  evaluation on Z_C = {f | supp f ⊆ C} with the pointwise topology is jointly continuous, so the
-  inclusion Z_C → (C(Y, ℝ), tSplit) is continuous; closing supp f₀ under counterexamples shows
-  tPointwise ≤ tSplit, giving compactOpen = tIsbell = tSplit. Not claimed as new; may be folklore.
+  Yes: the countable sequential fan S_omega is a Tychonoff, R-harmonic space that is not locally
+  compact. Formalizes the ZFC witness of F. Jordan, 'Coincidence of function space topologies',
+  Topology Appl. 157 (2010) / online 2009. Not claimed as new.
