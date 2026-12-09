@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1596.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/198
 notes: 'Yes, for compact Hausdorff continua as the catalogue states the problem (Houston Problem Book,
   Problem 162; the problem book itself was not read, only the catalogue''s wording): when T is continuous,
   the sets T({p}) form a continuous decomposition (the quotient map is open and closed, the quotient is
