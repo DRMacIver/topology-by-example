@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4730
+resolution: disproved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4730.disproved
+notes: 'No. Let X be the locally compact Tychonoff space Y ⊆ OnePoint(ω₁_disc) × L of TBE-OP-4759,
+  Y = X ⊕ Unit, and Z = Bool. Because X is Bool-compact, Y is Bool-compact and hence Bool-corecompact.
+  Let f₀ : X → Y be Sum.inl and g₀ : Y → Bool send X to true and Unit to false. Then {const true}
+  is open in (C(X, Bool), t_1^{Bool}), yet every t_1^Y-neighborhood of f₀ contains a continuous map
+  sending a clopen fiber of X outside some open slab to the isolated point of Unit, so composition
+  is not continuous at (f₀, g₀). Not claimed as new.'

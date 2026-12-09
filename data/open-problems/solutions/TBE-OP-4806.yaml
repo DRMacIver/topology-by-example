@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4806
+resolution: proved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4806.proved
+date: 2026-12-09
+notes: >
+  Proves QagtPartQ1.AlZoubiAlphaClosedSubspaceOfAlphaAlphaParacompact (Al-Zoubi, QAGT 28(1),
+  Question 3.10, p. 7). If A is α-closed in X and U is α-open in A, then U ∪ Aᶜ is α-open in X.
+  Refining {U ∪ Aᶜ | U ∈ 𝒰} by a locally finite α-open cover 𝒱 of X and forming
+  Q V = U_V ∩ (Subtype.val ⁻¹' interior (closure (interior V))) yields a locally finite α-open
+  refinement of 𝒰 in A.

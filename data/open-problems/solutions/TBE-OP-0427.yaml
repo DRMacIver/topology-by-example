@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0427
+resolution: literature_resolution
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0427.proved
+date: 2026-12-09
+notes: >
+  Proves SpmAndArxivSurveys.XuZhaoWellFilteredDcpoNotSober (Heckmann's problem, listed in
+  Xu–Zhao 2020, Section 4, p. 5; first answered negatively by H. Kou, "U_k-admitting dcpo's need
+  not be sober", Domains and Processes, 2001, and later with a countable example by X. Jia, 2018).
+  We formalize the uncountable Johnstone dcpo ω₁ × (ω₁ ∪ {∞}): its Scott space is non-sober
+  (the whole space is irreducible with no greatest element) yet well-filtered, because uncountable
+  cofinality of ω₁ restricts every compact saturated set to finitely many columns in ω₁ × ω₁ and
+  forces compact subsets of ω₁ × {∞} to be finite.
