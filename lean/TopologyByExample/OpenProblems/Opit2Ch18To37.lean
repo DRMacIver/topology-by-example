@@ -442,11 +442,11 @@ def VekslerNowhereDenseOrderNoMaximalBetaNatRemainder : Prop :=
 
 /-- Existence of a totally MAD family in ZFC [pearl-2007-open-problems-ii, Ch. 19 (Hrušák–Simon),
 Problem 8, p. 182; Type A (ZFC)]. Does there exist in ZFC a totally MAD family on `ℕ` (a MAD family
-`𝒜` such that for every infinite `ℬ ⊆ 𝒜`, no subfamily of cardinality `< 𝔠` is totally bounded with
-respect to `ℬ`)? -/
+`𝒜` such that for every infinite `ℬ ⊆ 𝒜`, no subfamily `𝒞 ⊆ 𝒜 \ ℬ` of cardinality `< 𝔠` is totally
+bounded with respect to `ℬ`)? -/
 def DowTotallyMadFamilyZfc : Prop :=
   ∃ 𝒜 : Set (Set ℕ), CardinalCharacteristics.IsMADFamily 𝒜 ∧
-    ∀ ℬ ⊆ 𝒜, ℬ.Infinite → ∀ 𝒞 ⊆ 𝒜, #𝒞 < Cardinal.continuum.{0} →
+    ∀ ℬ ⊆ 𝒜, ℬ.Infinite → ∀ 𝒞 ⊆ 𝒜 \ ℬ, #𝒞 < Cardinal.continuum.{0} →
       ∃ (ℬ' : Set (Set ℕ)) (h : ℬ' → Finset ℕ), ℬ' ⊆ ℬ ∧ ℬ'.Infinite ∧
         ∀ A ∈ 𝒞, (A ∩ ⋃ B : ℬ', B.val \ (h B : Set ℕ)).Finite
 
