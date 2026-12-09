@@ -232,6 +232,12 @@ def test_determinism(tmp_path):
         c = load_content(tmp_path)
         obj = F.to_json_obj(c, F.analyse(c, F.Options(**PROVED)))
         del obj["summary"]["timings"]
+        closure = obj["summary"]["closure"]
+        # Per-level timings also vary with load; retain the deterministic counts.
+        closure["levels_evaluated_added_seconds"] = [
+            (evaluated, added)
+            for evaluated, added, _seconds in closure["levels_evaluated_added_seconds"]
+        ]
         outs.append(json.dumps(obj, sort_keys=True))
     assert outs[0] == outs[1]
 
