@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0581
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0581.proved
+notes: 'Yes, in ZFC: there is a countably compact homogeneous Tychonoff space X such that X × X is not
+  countably compact (Comfort, Open Problems in Topology, 1990, Question 1B.4(a)). Any Hausdorff countably
+  compact topological group whose square is not countably compact is such a space (Tychonoff via its uniformity,
+  homogeneous via translations); A. H. Tomita, Topology Appl. 259 (2019) 347-364 (arXiv:1909.03357), Example
+  22, records such a group in ZFC, from the group of Hrušák, van Mill, Ramos-García and Shelah. The Lean
+  proof uses the group of TBE-OP-0051, obtained by a different route: Tomita''s Theorem 10 for M = 1,
+  specialised to torsion-free groups with departures written by the agents, applied to this repository''s
+  port of the construction of J. T. Fraga and V. de O. Rodrigues, arXiv:2608.17317 (2026), an unrefereed
+  preprint; the ZFC existence proved here depends on that formalized but unrefereed construction. Tomita''s
+  paper was read directly. Not checked by a human. Not claimed as new.'
