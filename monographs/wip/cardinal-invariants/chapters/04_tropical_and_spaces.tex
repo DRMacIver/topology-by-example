@@ -44,9 +44,9 @@ $\mathbf{v}(A_i)_j \le T_j$ for all $j$ and $\mathbf{v}(A_i)_i = T_i$.
 In particular, every realizable target requires at most six atoms.
 \end{corollary}
 
-In fact, as we verify in \cref{ch:classification}, every one of our $174$
-$\ZFC$ witnesses uses at most five atoms (and every singular-$\omega$ witness
-at most two), while every one of our $677$ conditional gap witnesses uses at
+In fact, as we verify in \cref{ch:classification}, every one of our $277$
+pure-$\ZFC$ witnesses uses at most three atoms, every $\GCH$ witness uses at
+most two atoms, and every one of our $677$ conditional gap witnesses uses at
 most six atoms.
 
 \begin{proposition}[Product, subspace, and surjection laws]
@@ -291,7 +291,7 @@ $\kappa$ isolated slices of \texttt{FortCard $\kappa$}.
 \section{Frontier Constructions and the Singular-Cofinality \texorpdfstring{$\beth_\omega$}{beth-omega} Family}
 \label{sec:frontier-families}
 
-To push $\ZFC$ coverage past half of the $306$-element $\GCH$ core, the module
+To push $\ZFC$ coverage past half of the $\GCH$ core, the module
 \texttt{TopologyByExample.\allowbreak Cardinals.\allowbreak SpacesFrontier}
 introduces six additional
 parameterized infinite Hausdorff constructions in $\ZFC$: a sequential star-fan
@@ -448,5 +448,156 @@ $\kappa = \beth_\omega$, where $\kappa < \kappa^{\aleph_0}$ strictly by
   (\texttt{classicSixVec\_alexandroffDup\_baireSpace}) and
   $(\kappa, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \aleph_0, \kappa^{\aleph_0})$
   (\texttt{classicSixVec\_pixleyRoy\_baireSpace\_sum\_discrete}).
+\end{itemize}
+\end{construction}
+
+\section{GCH-Core Resolution Families (\texttt{SpacesGchCore}, \texttt{SpacesGchSuccessors}, \texttt{SpacesGchFrontier})}
+\label{sec:gch-core-families}
+
+Version~0.2.0 adds eleven further parameterized infinite Hausdorff constructions
+across three dedicated Lean~4 modules, lifting pure-$\ZFC$ coverage of the
+$304$-element $\GCH$ core from $174$ ($56.9\%$) to $277$ ($91.1\%$), $\CH$
+coverage to $279$ ($91.8\%$), and $\GCH$ coverage to $286$ ($94.1\%$)
+(\cref{tab:gch-core-families}).
+
+\begin{table}[ht]
+\centering
+\caption{Parameterized Hausdorff families added in version~0.2.0 across \texttt{SpacesGchCore.lean}, \texttt{SpacesGchSuccessors.lean}, and \texttt{SpacesGchFrontier.lean}.}
+\label{tab:gch-core-families}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & Lean~4 type & Exact $(c, d, w, L, \chi, \card{X})$ & Axiom \\
+\midrule
+Punctured sequence & \texttt{PunctureSeq $\kappa$ $\mu$} & $(\aleph_0, \kappa, 2^\mu, \aleph_0, \mu, 2^\mu)$ & $\ZFC$ ($\kappa \le \mu \le 2^\kappa$) \\
+Indep.-tail apex & \texttt{IndepTailApex $Y$ $w$} & $(c(Y), d(Y), 2^{\card{Y}}, L(Y), 2^{\card{Y}}, \card{Y})$ & $\ZFC$ (general) \\
+Dense one-point & \texttt{IndepTailApex (DenseOnePoint $\kappa$ $\oplus$ ...)} & $(\aleph_0, \kappa, 2^{2^\kappa}, \kappa, 2^{2^\kappa}, 2^\kappa)$ & $\ZFC$ ($\kappa \ge \aleph_0$) \\
+Kat\v{e}tov dense sub. & \texttt{KatetovDenseSub $\kappa$ $\mu$} & $(\aleph_0, \kappa, \mu, \mu, \kappa, \mu)$ & $\ZFC$ ($\kappa \le \mu \le 2^\kappa$) \\
+\midrule
+Final-seg.\ Cantor & \texttt{FinalSegCantor $\kappa$} & $(\aleph_0, \kappa^+, \kappa^+, \kappa, \kappa, \kappa^+)$ & $\ZFC$ ($\kappa \ge \aleph_0$) \\
+Final-seg.\ Baire & \texttt{FinalSegBaire $\kappa$} & $(\kappa, \kappa^+, \kappa^+, \kappa, \aleph_0, \kappa^+)$ & $\ZFC$ ($\kappa^+ \le \kappa^{\aleph_0}$) \\
+Split lex.\ cube & \texttt{IndepTailApex (SplitLexCube $\kappa)^2$} & $(\kappa, \kappa, 2^{2^\kappa}, \aleph_0, 2^{2^\kappa}, 2^\kappa)$ & $\CH$ ($\kappa = \aleph_1$) \\
+\midrule
+Sing.\ dense apex & \texttt{IndepTailApex (SingDenseOnePoint $\mu$)} & $(\aleph_0, \lambda, 2^{2^\lambda}, \aleph_0, 2^{2^\lambda}, 2^\lambda)$ & $\ZFC$ ($\lambda = \sum \mu_n$) \\
+Bernstein $\beta\N$ & \texttt{IndepTailApex BernsteinBetaN $\oplus$ ...} & $(\aleph_0, \aleph_0, 2^{2^\cont}, \cont, 2^{2^\cont}, 2^\cont)$ & $\ZFC$ \\
+Bernstein $\Sigma_0 \times \Cant^{2^\kappa}$ & \texttt{IndepTailApex (BernsteinSigCant $\kappa$) $\oplus$ ...} & $(\aleph_0, \kappa, 2^{2^{2^\kappa}}, 2^\kappa, 2^{2^{2^\kappa}}, 2^{2^\kappa})$ & $\GCH$ ($\kappa \ge \aleph_0$) \\
+First-cnt.\ $L = \cont$ & \texttt{FirstCountableCMaxL} & $(2^\cont, 2^\cont, 2^\cont, \cont, \aleph_0, 2^\cont)$ & $\GCH$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{construction}[Core $\ZFC$ operators and refinements (\texttt{SpacesGchCore.lean})]
+\label{con:gch-core}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Punctured sequence spaces} (\texttt{PunctureSeq $\kappa$ $\mu$},
+  $\aleph_0 \le \kappa \le \mu \le 2^\kappa$): taking $Y = \Sigma_0(\kappa) \times \Cant^\mu$
+  (which has $c = L = \aleph_0$, $d = \kappa$, $w = \chi = \mu$, and
+  $\card{Y} = 2^\mu$), we form $\N \times Y$ and puncture the topology along
+  diagonal open filters so that $w$ rises to $2^\mu$ while $\chi$ remains $\mu$
+  and $c = L = \aleph_0$, yielding $(\aleph_0, \kappa, 2^\mu, \aleph_0, \mu, 2^\mu)$
+  (\texttt{classicSixVec\_punctureSeq}).
+  \item \textbf{General independent-tail apex operator} (\texttt{IndepTailApex $Y$ $w$}):
+  given any infinite $\Ttwo$ space $Y$ carrying a \texttt{DiscreteWitness} $w$
+  (a relatively discrete family of cardinality $\card{Y}$), equip
+  $\mathrm{Option}(\N \times Y)$ with the topology where slices $\{n\} \times Y$
+  are open and neighbourhoods of the apex $\infty$ require tails
+  $\bigcup_{n \ge N} \{n\} \times U_n$ whose traces on $w$ lie in the
+  independent cofinite filter on $\mathrm{IndepCarrier}(\card{Y})$.  This
+  operator preserves $c(Y)$, $d(Y)$, $L(Y)$, and $\card{Y}$ while pushing both
+  $\chi$ and $w$ to $2^{\card{Y}}$ (\texttt{classicSixVec\_indepTailApex}).
+  Applying it to $\Sigma_0(\kappa)$, $\Fort(\kappa)$, \texttt{KatetovDenseSig $\kappa$},
+  and \texttt{DenseOnePoint $\kappa$ $\oplus$ KatetovDenseSub $\kappa$ $\kappa$}
+  immediately populates the non-regular $w = \chi = 2^{\card{X}}$ stratum in
+  pure $\ZFC$.
+  \item \textbf{Controlled-size Kat\v{e}tov dense subspaces}
+  (\texttt{KatetovDenseSub $\kappa$ $\mu$}, $\aleph_0 \le \kappa \le \mu \le 2^\kappa$):
+  choosing a subset $E \subseteq (\Sigma_0(\kappa) \times \Cant^\kappa) \setminus D$
+  of exact cardinality $\mu$ (where $D$ is a dense subset of size $\kappa$) and
+  imposing the Kat\v{e}tov-on-dense topology on $D \cup E$ yields
+  $(\aleph_0, \kappa, \mu, \mu, \kappa, \mu)$ (\texttt{classicSixVec\_katetovDenseSub}),
+  decoupling $L = w = \card{X} = \mu$ from $d = \chi = \kappa$ for arbitrary
+  intermediate $\mu$ (including successor cardinals $\mu = \kappa^+$).
+\end{itemize}
+\end{construction}
+
+\begin{construction}[Successor-ordinal topologies and split lexicographic cubes (\texttt{SpacesGchSuccessors.lean})]
+\label{con:gch-successors}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Final-segment Cantor and Baire topologies}
+  (\texttt{FinalSegCantor $\kappa$} and \texttt{FinalSegBaire $\kappa$}):
+  given an injection $\varphi : \kappa^+ \to Y$ into a $\Ttwo$ space $Y$
+  ($\kappa^+ = \mathrm{Order.succ}\;\kappa$), refine the topology on $\kappa^+$
+  by taking basic open sets $\{\beta \ge \alpha : \varphi(\beta) \in V\}$ for
+  open $V \ni \varphi(\alpha)$.  Choosing $\varphi$ to enumerate a dense-in-itself
+  cofinal subset of $\Cant^\kappa$ (via modulo-$\kappa$ repetition) yields
+  $(\aleph_0, \kappa^+, \kappa^+, \kappa, \kappa, \kappa^+)$ in pure $\ZFC$
+  (\texttt{classicSixVec\_finalSegCantor}); at $\kappa = \aleph_0$ under $\CH$
+  ($\cont = \aleph_1$), this realises $(0, 1, 1, 0, 0, 1)$.  Choosing
+  $Y = \mathtt{BaireSpace}\;\kappa$ whenever $\kappa^+ \le \kappa^{\aleph_0}$
+  (which holds in $\ZFC$ at $\kappa = \beth_\omega$) yields
+  $(\kappa, \kappa^+, \kappa^+, \kappa, \aleph_0, \kappa^+)$
+  (\texttt{classicSixVec\_finalSegBaire}).
+  \item \textbf{Split lexicographic cubes} (\texttt{SplitLexCube $\kappa$}):
+  equip $\mathbf{2}^{\kappa.\mathrm{ord}} \times_{\mathrm{lex}} \mathbf{2}$
+  with its order topology.  It is compact Hausdorff ($L = \aleph_0$) of
+  cardinality $2^\kappa$, has $\kappa$ isolated points giving $c \ge \kappa$,
+  and whenever $\forall \alpha < \kappa.\mathrm{ord},\; 2^{\card{\alpha}} \le \kappa$
+  (which holds at $\kappa = \aleph_1$ under $\CH$), the eventually-constant
+  functions form a dense set of size $\le \kappa$.  Taking the square
+  $(\mathtt{SplitLexCube}\;\kappa)^2$ provides a full-cardinality diagonal
+  discrete witness, so \texttt{IndepTailApex} produces
+  $(\kappa, \kappa, 2^{2^\kappa}, \aleph_0, 2^{2^\kappa}, 2^\kappa)$
+  (\texttt{classicSixVec\_indepTailApex\_splitLexCube\_sq}), yielding
+  $(1, 1, 3, 0, 3, 2)$ under $\CH$.
+\end{itemize}
+\end{construction}
+
+\begin{construction}[Singular strong-limit, Bernstein, and $\GCH$ dominating-family spaces (\texttt{SpacesGchFrontier.lean})]
+\label{con:gch-frontier}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Singular strong-limit $\sigma$-compact dense subspaces}
+  (\texttt{SingDenseOnePoint $\mu$}): for any sequence $\mu : \N \to \mathrm{Card}$
+  with $\aleph_0 \le \mu_0$ and $2^{\mu_n} \le \mu_{n+1}$ (such as $\beth_n$
+  summing to $\beth_\omega$, or the shifted Beth sequence summing to
+  $\beth_{\omega \cdot 2}$), let $\lambda = \sum_n \mu_n$.  Inside
+  $\bigl(\prod_n \mu_n\bigr) \to \mathbf{2} \simeq_t \Cant^{2^\lambda}$, the
+  prefix-evaluation maps $\Cant^{\mu_n} \to \Cant^{2^\lambda}$ sweep out a
+  $\sigma$-compact dense subset $K$ of size $\le \lambda$.  Adjoining the
+  single-coordinate indicators and the zero function yields a Tychonoff ccc
+  Lindel\"of space with $d = \lambda$, $\card{Y} = 2^\lambda$, and a full
+  discrete witness; \texttt{IndepTailApex} gives
+  $(\aleph_0, \lambda, 2^{2^\lambda}, \aleph_0, 2^{2^\lambda}, 2^\lambda)$ in
+  pure $\ZFC$ (\texttt{classicSixVec\_indepTailApex\_singDenseOnePoint}).
+  \item \textbf{Bernstein-partitioned refinements} (\texttt{BernsteinBetaN} in
+  pure $\ZFC$, and \texttt{BernsteinSigCant $\kappa$} under $\GCH$):
+  transfinite recursion partitions the remainder of $\beta\N$ (respectively
+  $\Sigma_0(\kappa) \times \Cant^{2^\kappa}$) into two disjoint sets $E$ and
+  $Z$ such that $\card{E} = 2^\cont$ (resp.\ $2^{2^\kappa}$) while $Z$ meets
+  every infinite closed remainder of $\beta\N$ (resp.\ every closed subset of
+  size $2^{2^\kappa}$).  Giving points of $E$ Kat\v{e}tov-style neighbourhoods
+  and points of $Z$ base neighbourhoods keeps $L \le \cont$ (resp.\
+  $L \le 2^\kappa$, using $\GCH$ to convert $< 2^{2^\kappa}$ to $\le 2^\kappa$)
+  while $E$ supplies a full \texttt{DiscreteWitness}.  Applying
+  \texttt{IndepTailApex} yields $(\aleph_0, \aleph_0, 2^{2^\cont}, \cont, 2^{2^\cont}, 2^\cont)$
+  in pure $\ZFC$ (\texttt{classicSixVec\_bernsteinBetaN\_apex\_sum\_niemytzki})
+  and $(\aleph_0, \kappa, 2^{2^{2^\kappa}}, 2^\kappa, 2^{2^{2^\kappa}}, 2^{2^\kappa})$
+  under $\GCH$ (\texttt{classicSixVec\_bernsteinSigCant\_apex\_sum\_katetov}).
+  \item \textbf{A $\GCH$ first-countable space with $c = 2^\cont$ and $L = \cont$}
+  (\texttt{FirstCountableCMaxL}): under $\GCH$, $\card{\omega_1} = \cont$ and
+  $\card{\omega_2} = 2^\cont$.  First build a $\CH$-universal pairing
+  $N : \omega_1 \times \omega_1 \to \N$ witnessing every countable partial
+  function on $\omega_1$; then for each $\xi < \omega_2$ independently construct
+  $g_\xi : \omega_1 \to \N$ satisfying $\min(g_\xi(\alpha), g_\xi(\beta)) \le N(\alpha, \beta)$
+  for $\alpha < \beta$ while diagonalizing against all functions enumerated
+  before $\xi$.  Equipping $\omega_1 \oplus \omega_2$ with isolated points
+  $\omega_2$ and basic neighbourhoods
+  $\{\alpha\} \cup \{\xi \in \omega_2 : g_\xi(\alpha) > n\}$ at $\alpha \in \omega_1$
+  yields a first-countable $\Ttwo$ space with $c = d = w = \card{X} = 2^\cont$
+  and $L = \cont$ (\texttt{classicSixVec\_firstCountableCMaxL}), resolving
+  $(2, 2, 2, 1, 0, 2)$.
 \end{itemize}
 \end{construction}
