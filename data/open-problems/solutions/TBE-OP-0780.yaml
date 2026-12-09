@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0780.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/75
 notes: 'Yes: every compact Hausdorff homogeneous space of countable tightness is p-sequential for some
   free ultrafilter p on the natural numbers (Comfort''s Question 1A.13(b), Open Problems in Topology (1990),
   p. 320; Question 3.13 of S. Garcia-Ferreira, Comment. Math. Univ. Carolin. 32 (1991) 161-171). This

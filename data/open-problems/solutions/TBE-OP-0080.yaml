@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0080.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/75
 notes: 'Yes: every compact Hausdorff homogeneous space of countable tightness has at most 𝔠 points, as
   Arhangel''skii conjectured (recorded in Comfort''s chapter of Open Problems in Topology (1990), p. 320).
   This is R. de la Vega''s theorem, Topology Appl. 153 (2006) 2118-2123 (arXiv:math/0501076), which proves
