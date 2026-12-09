@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3865.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/95
 notes: 'No. M. Jin, H. Miao and Q. Li, "On some open problems concerning strong d-spaces and super H-sober
   spaces", arXiv:2109.11299 (2021), a preprint (Section 3 read directly; no journal version of Section
   3 was found), Example 3.2: a poset L (a chain with supremum ω, a point a, maximal points a_n above the
