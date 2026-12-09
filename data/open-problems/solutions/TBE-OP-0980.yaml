@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0980
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0980.proved
+notes: >
+  Yes (in ZFC): formalizes the published resolution showing that Axiom Omega (N* homeomorphic to
+  omega_1*) implies N* admits a nontrivial autohomeomorphism (D. Chodounsky, A. Dow, K. P. Hart,
+  H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', arXiv:1307.3930, Topology
+  Appl. 2016, Section 2; cf. also J. van Mill / A. Dow). Identifying omega_1 with Z x omega_1, the
+  pullback of the shift (n, alpha) |-> (n + 1, alpha) on (Z x omega_1)* cannot be trivial: after
+  normalizing a putative triviality witness (or its inverse, conjugate via (n, alpha) |-> (-n, alpha))
+  to an injective map g : N -> N, orbit combinatorics of g against the pulled-back horizontal and
+  vertical slices yields a contradiction. Not claimed as new.
