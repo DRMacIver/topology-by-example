@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4931
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4931.disproved
+notes: >-
+  No. Adjoin to the natural numbers a point with cofinite neighbourhood trace and
+  infinitely many points for each free ultrafilter. A neighbourhood of any added
+  point may omit all the other added points. No sequence of naturals tends along
+  a free ultrafilter, so sequential limits are unique. Every closed set containing
+  infinitely many naturals contains all copies of some free ultrafilter, which no
+  compact set can do. The sequence of naturals therefore tends both to its original
+  limit and to the new point in the one-point compactification. The negative result
+  is recorded in Ayatollah Zadeh Shirazi, Miralaei and Zeinal Zadeh Farhadi (2014),
+  sixth row, case (ii), https://doi.org/10.1155/2014/541538, citing Wilansky,
+  Between T₁ and T₂, Example 5. The formal proof gives a direct construction.
