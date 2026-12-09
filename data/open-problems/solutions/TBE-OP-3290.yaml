@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3290
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3290.proved
+notes: >
+  Yes: formalizes the ZFC proof of B. Tsaban and L. Zdomskyy, 'Arhangel'skii sheaf amalgamations
+  in topological groups', Fundamenta Mathematicae 232 (2016), no. 3, 281-293 (arXiv:1103.4957),
+  Theorem 1.2, showing that alpha_{1.5} and alpha_1 are equivalent in every Hausdorff topological
+  group. The implication alpha_1 -> alpha_{1.5} is immediate; for alpha_{1.5} -> alpha_1, a
+  countable sheaf of sequences converging to 1 is perturbed by a strictly increasing subsequence
+  of an injective sequence converging to 1 into pairwise disjoint convergent sequences whose j-th
+  row covers the first j+1 rows, then pulled back along the alpha_{1.5} witness. Not claimed as
+  new.
