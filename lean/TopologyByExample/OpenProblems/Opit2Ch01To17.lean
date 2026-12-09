@@ -443,11 +443,11 @@ abbrev IsExtraresolvable (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧ #U < #ι
 
 /-- A space `X` is *strongly extraresolvable* (Comfort–García-Ferreira) if it admits `> Δ(X)` dense
-subsets whose pairwise intersections have cardinality at most `nwd(X)`. -/
+subsets whose pairwise intersections have cardinality strictly less than `nwd(X)`. -/
 abbrev IsStronglyExtraresolvable (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ (ι : Type u) (D : ι → Set X),
     (∀ i, Dense (D i)) ∧
-    (∀ i j, i ≠ j → ∀ A : Set X, ¬ IsNowhereDense A → #((D i ∩ D j : Set X)) ≤ #A) ∧
+    (∀ i j, i ≠ j → ∀ A : Set X, ¬ IsNowhereDense A → #((D i ∩ D j : Set X)) < #A) ∧
     ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧ #U < #ι
 
 /-- Player ONE has a winning strategy in the selection game `G₁(𝒜, ℬ)` on move type `α`. -/
@@ -539,13 +539,13 @@ abbrev omegaOpenDenseFamilies (X : Type u) [TopologicalSpace X] : Set (Set (Set 
   {𝒰 ∈ openDenseFamilies X | ∀ F : Finset (Set X),
     (∀ V ∈ F, IsOpen V ∧ V.Nonempty) → ∃ U ∈ 𝒰, ∀ V ∈ F, (U ∩ V).Nonempty}
 
-/-- The family `𝒦` of covers by nonempty non-dense open sets. -/
+/-- The family `𝒦` of families of nonempty non-dense open sets whose closures cover `X`. -/
 abbrev kOpenFamilies (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 ∈ openDenseFamilies X | ⋃₀ 𝒰 = univ}
+  {𝒰 ∈ openDenseFamilies X | (⋃ U ∈ 𝒰, closure U) = univ}
 
-/-- The family `𝒦_Ω` of `ω`-covers by nonempty non-dense open sets. -/
+/-- The family `𝒦_Ω` of families of nonempty non-dense open sets whose closures `ω`-cover `X`. -/
 abbrev kOmegaOpenFamilies (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 ∈ kOpenFamilies X | ∀ F : Finset X, ∃ U ∈ 𝒰, (F : Set X) ⊆ U}
+  {𝒰 ∈ kOpenFamilies X | ∀ F : Finset X, ∃ U ∈ 𝒰, (F : Set X) ⊆ closure U}
 
 /-- The box-product topology on `ι → X`. -/
 abbrev boxPowerTopology (ι : Type v) (X : Type u) [TopologicalSpace X] :
@@ -1805,7 +1805,7 @@ def ScheepersCardinalJEqualsCovMeagreOrUnifSmz : Prop :=
 Problem 14, p. 72; Type C (Consistency)]. Is it consistent with ZFC that Luzin sets exist in
 `ℝ`, yet no Luzin set is `𝒦_Ω`-Lindelöf? -/
 def ScheepersLuzinSetsNoneKOmegaLindelof : Prop :=
-  ExistsLuzinSet ∧
+  (∃ L : Set ℝ, IsLuzinSet L) ∧
   ∀ L : Set ℝ, IsLuzinSet L →
     ¬ ∀ 𝒰 ∈ kOmegaOpenFamilies L, ∃ 𝒱 ⊆ 𝒰, 𝒱.Countable ∧ 𝒱 ∈ kOmegaOpenFamilies L
 

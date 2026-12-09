@@ -803,7 +803,7 @@ def WatsonLatticeComplementsCardinalitySpectrum : Prop :=
       (∃ t : TopologicalSpace X,
         #{s : TopologicalSpace X | s ⊓ t = ⊥ ∧ s ⊔ t = ⊤} = ν) ↔
       (ν = 1 ∨
-        (∃ μ : Cardinal.{0}, μ ≤ #X ∧
+        (∃ μ : Cardinal.{0}, 0 < μ ∧ μ ≤ Order.succ #X ∧
           ν = (sSup {ρ : Cardinal.{0} |
             ∃ α : Cardinal.{0}, α < μ ∧ ρ = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ α)}) ^ #X) ∨
         (∃ μ : Cardinal.{0}, μ ≤ #X ∧ ν = (#X) ^ μ))
@@ -1074,16 +1074,18 @@ def HartVanMillAllAutohomeosKappaWeaklyTrivial : Prop :=
 7 (Hart-van Mill), Question 9, p. 104; Type C (Consistency)]. Can `ℕ*` have a nontrivial
 autohomeomorphism while every autohomeomorphism is `κ`-quasi-trivial for some `κ ≤ 𝔠`? -/
 def HartVanMillAllAutohomeosKappaQuasiTrivial : Prop :=
+  let rkClass (p : BetaNatRemainder) : Set BetaNatRemainder :=
+    {q : BetaNatRemainder |
+      IsRudinKeislerBelow p.val q.val ∧ IsRudinKeislerBelow q.val p.val}
   (∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder, ¬ IsTrivialBetaNatAutohomeo h) ∧
   ∃ κ : Cardinal.{0}, κ ≤ (𝔠 : Cardinal.{0}) ∧
     ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder,
-      ∃ S : BetaNatRemainder → Set BetaNatRemainder,
-        #{p : BetaNatRemainder | (S p).Nonempty} < κ ∧
-        ∀ p : BetaNatRemainder, #(S p) < κ ∧
-          ∀ q q' : BetaNatRemainder,
-            (IsRudinKeislerBelow p.val q.val ∧ IsRudinKeislerBelow q.val p.val) →
-            (IsRudinKeislerBelow p.val q'.val ∧ IsRudinKeislerBelow q'.val p.val) →
-            q ∉ S p → q' ∉ S p →
+      ∃ S : Set BetaNatRemainder → Set BetaNatRemainder,
+        #{C : Set BetaNatRemainder | (∃ p : BetaNatRemainder, C = rkClass p) ∧
+          (S C).Nonempty} < κ ∧
+        ∀ p : BetaNatRemainder, #(S (rkClass p)) < κ ∧
+          ∀ q ∈ rkClass p, ∀ q' ∈ rkClass p,
+            q ∉ S (rkClass p) → q' ∉ S (rkClass p) →
             IsRudinKeislerBelow (h q).val (h q').val ∧
             IsRudinKeislerBelow (h q').val (h q).val
 
@@ -1091,16 +1093,18 @@ def HartVanMillAllAutohomeosKappaQuasiTrivial : Prop :=
 Mill), Question 10, p. 104; Type C (Consistency)]. Is it consistent that for some regular `κ ≤ 𝔠`,
 every autohomeomorphism of `ℕ*` is `κ`-quasi-trivial yet not every one is `κ`-weakly trivial? -/
 def HartVanMillWeaklyTrivialProperInQuasiTrivial : Prop :=
+  let rkClass (p : BetaNatRemainder) : Set BetaNatRemainder :=
+    {q : BetaNatRemainder |
+      IsRudinKeislerBelow p.val q.val ∧ IsRudinKeislerBelow q.val p.val}
   ∃ κ : Cardinal.{0}, (ℵ₀ : Cardinal.{0}) ≤ κ ∧ κ ≤ (𝔠 : Cardinal.{0}) ∧
     (Cardinal.ord κ).cof = κ ∧
     (∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder,
-      ∃ S : BetaNatRemainder → Set BetaNatRemainder,
-        #{p : BetaNatRemainder | (S p).Nonempty} < κ ∧
-        ∀ p : BetaNatRemainder, #(S p) < κ ∧
-          ∀ q q' : BetaNatRemainder,
-            (IsRudinKeislerBelow p.val q.val ∧ IsRudinKeislerBelow q.val p.val) →
-            (IsRudinKeislerBelow p.val q'.val ∧ IsRudinKeislerBelow q'.val p.val) →
-            q ∉ S p → q' ∉ S p →
+      ∃ S : Set BetaNatRemainder → Set BetaNatRemainder,
+        #{C : Set BetaNatRemainder | (∃ p : BetaNatRemainder, C = rkClass p) ∧
+          (S C).Nonempty} < κ ∧
+        ∀ p : BetaNatRemainder, #(S (rkClass p)) < κ ∧
+          ∀ q ∈ rkClass p, ∀ q' ∈ rkClass p,
+            q ∉ S (rkClass p) → q' ∉ S (rkClass p) →
             IsRudinKeislerBelow (h q).val (h q').val ∧
             IsRudinKeislerBelow (h q').val (h q).val) ∧
     ∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder,

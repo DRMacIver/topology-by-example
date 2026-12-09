@@ -77,13 +77,15 @@ abbrev IsSplendidSpace (X : Type u) [TopologicalSpace X] : Prop :=
   IsGoodSpace X ∧ ∀ C : Set X, C.Countable → (closure C).Countable
 
 /-- A topological space `X` is a *Jakovlev space* if it is uncountable, regular, `T₁`, and
-partitioned into layers `L : ℕ → Set X` such that each `x ∈ L n` has a countable open neighborhood
-in `⋃ k ≤ n, L k` and every infinite subset of `L n` has an accumulation point. -/
+partitioned into layers `L : ℕ → Set X` such that each `x ∈ L n` has a compact countable open
+neighborhood `U` with `U \ {x} ⊆ ⋃ k < n, L k` and every infinite subset of `L n` has an
+accumulation point. -/
 abbrev IsJakovlevSpace (X : Type u) [TopologicalSpace X] : Prop :=
   RegularSpace X ∧ T1Space X ∧ ¬ Countable X ∧
     ∃ L : ℕ → Set X, Pairwise (fun m n => Disjoint (L m) (L n)) ∧
       (⋃ n, L n = univ) ∧
-      (∀ n, ∀ x ∈ L n, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U.Countable ∧ U ⊆ ⋃ k ≤ n, L k) ∧
+      (∀ n, ∀ x ∈ L n, ∃ U : Set X, IsOpen U ∧ IsCompact U ∧ x ∈ U ∧ U.Countable ∧
+        U \ {x} ⊆ ⋃ k < n, L k) ∧
       (∀ n, ∀ S : Set X, S ⊆ L n → S.Infinite → ∃ x : X, AccPt x (𝓟 S))
 
 /-- A family `K` of countable subsets of `α` is a *cofinal Kurepa family* on `α` if every countable

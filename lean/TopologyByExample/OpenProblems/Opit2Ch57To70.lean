@@ -2417,7 +2417,7 @@ def MoscowCkStratifiableTimesPolish : Prop :=
 /-- Smirnov–Stoyanov conjecture on compact `G`-extensions [pearl-2007-open-problems-ii, Ch. 66,
 Section 5, p. 723; Type A (ZFC)]. If a locally compact Hausdorff group `G` acts continuously on a
 Tychonoff space `X` whose semilattice `K_G(X)` of compact Hausdorff `G`-extensions has a least
-element (equivalently, is a lattice), must `X` be locally compact? -/
+element (equivalently, is a complete lattice), must `X` be locally compact? -/
 def MoscowSmirnovStoyanovLocallyCompactGroupLatticeExtension : Prop :=
   ∀ (G X : Type) [Group G] [TopologicalSpace G] [TopologicalSpace X],
     IsTopologicalGroup G → T2Space G → LocallyCompactSpace G → T35Space X →

@@ -923,8 +923,8 @@ def KrasinkiewiczCompactMetricAnrIsFreeContinuum : Prop :=
       ∀ (Z : Type) [MetricSpace Z], IsMetricContinuum Z →
         ∀ (f : Z → X), Continuous f → ∀ ε : ℝ, 0 < ε →
           ∃ g : Z → X, Continuous g ∧ (∀ z : Z, dist (f z) (g z) < ε) ∧
-            ∀ x : X, (g ⁻¹' {x}).Nonempty →
-              IsConnected (g ⁻¹' {x}) → IsHereditarilyIndecomposable (g ⁻¹' {x})
+            ∀ x : X, ∀ K : Set Z, K ⊆ g ⁻¹' {x} →
+              IsCompact K → IsConnected K → K.Nontrivial → IsIndecomposableContinuum K
 
 /-- Monotone preimages of continua in `IOA` [encyclopedia-general-topology, f-2, p. 295;
 Type A (ZFC)]: is every continuum in `IOA` (continuous image of an ordered compactum) the
@@ -1237,13 +1237,14 @@ abbrev IsUniversallyMeasurableReal (A : Set ℝ) : Prop :=
       HasSum (fun n => μ (f n)) (μ (⋃ n, f n))) →
     ∃ B₁ B₂ : Set ℝ, IsBorelSet B₁ ∧ IsBorelSet B₂ ∧ B₁ ⊆ A ∧ A ⊆ B₂ ∧ μ (B₂ \ B₁) = 0
 
-/-- A point `p ∈ βℕ \ ℕ` is an *R-point* if there exists an open `F_σ`-subset `U` of `βℕ \ ℕ`
-with `p ∈ closure U \ U` such that `p ∉ closure D` for every nowhere dense subset `D ⊆ U`. -/
+/-- A point `p ∈ βℕ \ ℕ` is an *R-point* (van Mill) if there exists an open `F_σ`-subset `U` of
+`βℕ \ ℕ` with `p ∈ closure U` such that `p ∉ closure A` for every subset `A ⊆ U` of cardinality
+strictly less than `𝔠`. -/
 abbrev IsRPoint (p : BetaNatRemainder) : Prop :=
   ∃ U : Set BetaNatRemainder, IsOpen U ∧
     (∃ F : ℕ → Set BetaNatRemainder, (∀ n, IsClosed (F n)) ∧ U = ⋃ n, F n) ∧
-    p ∈ closure U ∧ p ∉ U ∧
-    ∀ D : Set BetaNatRemainder, D ⊆ U → IsNowhereDense D → p ∉ closure D
+    p ∈ closure U ∧
+    ∀ A : Set BetaNatRemainder, A ⊆ U → #A < (Cardinal.continuum : Cardinal.{0}) → p ∉ closure A
 
 /-- A closed subset `P` of a space `X` is a *P-set* if every `G_δ` set containing `P` contains
 `P` in its interior. -/
@@ -1518,12 +1519,12 @@ in ZFC a point `p ∈ βℕ \ ℕ` such that `(βℕ \ ℕ) \ {p}` is not `C*`-e
 def ZfcPointOmegaStarComplementNotCStarEmbedded : Prop :=
   ∃ p : BetaNatRemainder, ¬ IsCStarEmbedded ({p}ᶜ : Set BetaNatRemainder)
 
-/-- Two non-autohomeomorphic `P_𝔠`-points in `βℕ \ ℕ` under Martin's Axiom
+/-- Two non-autohomeomorphic `P_𝔠`-points in `βℕ \ ℕ` under `MA + ¬CH`
 [handbook-set-theoretic-topology, Ch. 11, Question 18, p. 550; Type B (Conditional)]: does
-Martin's Axiom imply that there exist two `P_𝔠`-points `p, q ∈ βℕ \ ℕ` such that no
+`MA + ¬CH` imply that there exist two `P_𝔠`-points `p, q ∈ βℕ \ ℕ` such that no
 autohomeomorphism of `βℕ \ ℕ` maps `p` to `q`? -/
 def MaImpliesTwoNonAutohomeoPcPointsOmegaStar : Prop :=
-  MartinsAxiom →
+  MartinsAxiom → (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.continuum →
     ∃ p q : BetaNatRemainder, IsPContinuumPoint p ∧ IsPContinuumPoint q ∧
       ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p ≠ q
 

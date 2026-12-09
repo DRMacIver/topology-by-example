@@ -197,11 +197,11 @@ whenever its intersection with every compact subset is closed in that compact su
 def IsKSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ F : Set X, (∀ K : Set X, IsCompact K → IsClosed ((Subtype.val : K → X) ⁻¹' F)) → IsClosed F
 
-/-- A topological space `X` is *star-compact* if for every open cover `𝒰` there is a finite
-subset `F ⊆ X` with `starSet F 𝒰 = univ`. -/
+/-- A topological space `X` is *star-compact* (`1`-starcompact, Reed / van Douwen–Reed–Roscoe–Tree)
+if for every open cover `𝒰` there is a finite subfamily `𝒱 ⊆ 𝒰` with `starSet (⋃₀ 𝒱) 𝒰 = univ`. -/
 def StarCompactSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ F : Set X, F.Finite ∧ starSet F 𝒰 = univ
+    ∃ 𝒱 ⊆ 𝒰, 𝒱.Finite ∧ starSet (⋃₀ 𝒱) 𝒰 = univ
 
 /-- A topological space `X` is *star-Lindelöf* if for every open cover `𝒰` there is a countable
 subset `C ⊆ X` with `starSet C 𝒰 = univ`. -/
