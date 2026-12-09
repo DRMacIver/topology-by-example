@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0793.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/208
 notes: 'Yes, in ZFC: there are a nonempty Baire space B, a nonempty compact Hausdorff space K and a separately
   continuous f : B × K → ℝ with no point of joint continuity, a negative answer to Talagrand''s question
   (1985, Problème 3; Godefroy, Problem 3.4 in Recent Progress in General Topology II). This formalizes
