@@ -1,0 +1,136 @@
+\chapter{Operator Calculus and Landmark Space Atlas}
+\label{chap:atlas}
+
+Building the \HomeoZfcCount\ Lean-verified $\ZFC$ witnesses combines two ingredients: a general
+operator transfer calculus tracking how $\Homeo(X)$ transforms under topological constructions,
+and a curated atlas of base spaces realising distinct algebraic, orbital, and compact-open
+behaviours.
+
+\section{Operator Transfers for Homeomorphism Groups}
+
+\subsection{Closed and Open Extensions}
+
+Recall that for any space $X$, the closed extension $\ClExt{X}$ adjoins a new open dense point
+$\infty$ (with $X$ embedded as a closed subspace), while the open extension $\OpExt{X}$ adjoins a
+new closed point $\infty$ whose only open neighbourhood is the entire space (with $X$ embedded as
+an open subspace). Both extensions are functorial with respect to $\Homeo(X)$ in the strongest
+possible sense:
+
+\begin{proposition}[Extensions preserve the topological homeomorphism group]
+\label{prop:ext-homeo}
+Let $E(X)$ denote either $\ClExt{X}$ or $\OpExt{X}$. Every autohomeomorphism of $E(X)$ fixes the
+adjoined point $\infty$, and restriction to $X$ induces a topological group isomorphism
+\[
+  \Homeo(E(X)) \cong \Homeo(X)
+\]
+for the compact-open topology. Consequently, $E(X)$ preserves and reflects $\mathrm{Rig}$,
+$\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$, $\mathrm{TorH}$, $\mathrm{COGrp}$,
+$\mathrm{FinO}$, and $\mathrm{Fin}$; satisfies $\mathrm{HFPP}$ unconditionally; and for nonempty
+$X$ fails $\mathrm{Hom}$ and $\mathrm{OpO}$ (and fails $\mathrm{CDH}$ for all nonempty $X$ in
+$\ClExt{X}$ and all nonempty separable $X$ in $\OpExt{X}$).
+\end{proposition}
+
+Proposition~\ref{prop:ext-homeo} turns every verified space $X$ into two non-$\Tone$ $\Tzero$
+companions inheriting the exact homeomorphism group of $X$ while forcing $\mathrm{HFPP}$ and
+destroying homogeneity and open orbits.
+
+\subsection{Disjoint Sums and Invariant Summands}
+
+For a general disjoint sum $X \oplus Y$, the canonical embedding
+$\Homeo(X) \times \Homeo(Y) \hookrightarrow \Homeo(X \oplus Y)$ reflects $\mathrm{FinH}$,
+$\mathrm{CntH}$, $\mathrm{AbH}$, $\mathrm{TorH}$, and $\neg\mathrm{HFPP}$ (if both $X$ and $Y$
+admit fixed-point-free autohomeomorphisms, their sum does too). Moreover, $\mathrm{SLH}$ passes
+to arbitrary disjoint sums.
+
+Whenever a topological invariant distinguishes the two summands so that every autohomeomorphism of
+$X \oplus Y$ maps $X$ onto $X$ and $Y$ onto $Y$, the embedding becomes an isomorphism of
+topological groups $\Homeo(X \oplus Y) \cong \Homeo(X) \times \Homeo(Y)$. We have formalised two
+broad invariant-summand regimes:
+\begin{enumerate}
+  \item $X$ is connected with at least two points and $Y$ is nonempty and totally disconnected;
+  \item one summand is nonempty discrete and the other is nonempty without isolated points.
+\end{enumerate}
+In both regimes, $X \oplus Y$ inherits $\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$,
+$\mathrm{TorH}$, $\mathrm{COGrp}$, and $\mathrm{Rig}$ from $(X, Y)$, satisfies $\mathrm{HFPP}$
+whenever either summand does, fails $\mathrm{Hom}$, and reflects $\mathrm{FinO}$ and
+$\mathrm{OpO}$ to both summands.
+
+\subsection{Products and Countable Powers}
+
+For products $X \times Y$ of nonempty spaces, $\Homeo(X) \times \Homeo(Y) \hookrightarrow
+\Homeo(X \times Y)$ again reflects $\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$,
+$\mathrm{TorH}$, and $\neg\mathrm{HFPP}$; preserves $\mathrm{Hom}$, $\mathrm{BiH}$,
+$\mathrm{FinO}$, $\mathrm{OpO}$, and $\mathrm{Grp}$; reflects $\mathrm{UHom}$ from any
+homogeneous factor; and preserves $\mathrm{SLH}$ whenever one factor is discrete. For countable
+powers $X^{\omega}$, a nonempty factor with a nontrivial symmetry yields $\neg\mathrm{Rig}$,
+while coordinate permutations immediately yield $\neg\mathrm{FinH}$, $\neg\mathrm{CntH}$,
+$\neg\mathrm{AbH}$, and $\neg\mathrm{TorH}$ as soon as $|X| \ge 2$.
+
+\section{Atlas of Landmark Spaces}
+
+\subsection{Finite \texorpdfstring{$\Tzero$}{T0} Spaces and Posets}
+
+Under the Alexandroff correspondence, finite $\Tzero$ spaces are finite posets, and their
+autohomeomorphisms are poset automorphisms \cite{thornton-1972}:
+\begin{itemize}
+  \item \textbf{Empty space $\emptyset$ and one-point space $\{*\}$:} the two trivial rigid
+    profiles, separated solely by $\mathrm{HFPP}$ ($\emptyset$ fails $\mathrm{HFPP}$ vacuously,
+    while $\{*\}$ satisfies it).
+  \item \textbf{Two-point discrete space $\{0, 1\}$ and three-point discrete space $\{0, 1, 2\}$:}
+    $\Homeo \cong \Z/2\Z$ (uniquely homogeneous, abelian) versus $\Homeo \cong S_3$ (strongly
+    $2$-homogeneous, non-abelian, non-uniquely homogeneous).
+  \item \textbf{Sierpi\'nski space, Sierpi\'nski square, and Sierpi\'nski cube:}
+    the Boolean lattices $\mathbf{2}^1$, $\mathbf{2}^2$, and $\mathbf{2}^3$ with their upper
+    Alexandroff topologies give connected finite non-$\Tone$ spaces with $\Homeo \cong \{1\}$,
+    $\Z/2\Z$, and $S_3$ respectively, all satisfying $\mathrm{HFPP}$ (every poset automorphism
+    fixes both the bottom and top elements).
+  \item \textbf{Four-point crown:} the poset of two minimal and two maximal elements with every
+    minimal element below every maximal element is finite, connected, $\Tzero$, non-$\Tone$, with
+    $\Homeo \cong \Z/2\Z \times \Z/2\Z$ (abelian, non-rigid) and $\neg\mathrm{HFPP}$ (swapping
+    both the minimal pair and the maximal pair simultaneously fixes no point).
+\end{itemize}
+
+\subsection{Right-Order, Cofinite, and Cocountable Topologies}
+
+\begin{itemize}
+  \item \textbf{Right-order topologies on $\N$, $\N^{\mathrm{op}}$, $\Z$, and $\R$:}
+    all four are connected non-$\Tone$ $\Tzero$ spaces. Both $\N_{\mathrm{ro}}$ and
+    $\N^{\mathrm{op}}_{\mathrm{ro}}$ are rigid (distinguished by compactness: $\N_{\mathrm{ro}}$ is
+    compact with least element $0$, while $\N^{\mathrm{op}}_{\mathrm{ro}}$ is non-compact).
+    The right-order integers $\Z_{\mathrm{ro}}$ have $\Homeo(\Z_{\mathrm{ro}}) \cong (\Z, +)$,
+    supplying an infinite uniquely homogeneous, abelian, countably infinite, non-torsion space
+    failing $\mathrm{BiH}$ and $\mathrm{COGrp}$. The right-order reals $\R_{\mathrm{ro}}$ are
+    strongly locally homogeneous and homogeneous yet non-bihomogeneous, with uncountable
+    non-abelian non-torsion $\Homeo$ failing $\mathrm{COGrp}$.
+  \item \textbf{Cofinite topology on $\N$ and cocountable topology on $\R$:}
+    both are $\Tone$ non-Hausdorff, connected, strongly $2$-homogeneous, and $\mathrm{SLH}$. They
+    separate two subtle invariants simultaneously: $\N_{\mathrm{cof}}$ satisfies $\mathrm{COGrp}
+    \land \neg\mathrm{CDH}$, whereas $\R_{\mathrm{coc}}$ satisfies $\neg\mathrm{COGrp} \land
+    \mathrm{CDH}$ (every countable subset of $\R_{\mathrm{coc}}$ is closed, so any countable dense
+    subset is impossible and $\mathrm{CDH}$ holds vacuously).
+\end{itemize}
+
+\subsection{Manifolds, Solenoids, Zero-Dimensional Metric Spaces, and Rigid Dendrites}
+
+\begin{itemize}
+  \item \textbf{Euclidean manifolds and $S^2$:} $\R$, $S^1$, and $S^2$ are all $\mathrm{2Hom}$,
+    $\mathrm{SLH}$, $\mathrm{CDH}$, and $\mathrm{COGrp}$. The circle $S^1$ and sphere $S^2$ are
+    separated cleanly by topological groupability ($S^1$ is $\mathrm{Grp}$, whereas $S^2$ fails
+    $\mathrm{Grp}$ by the hairy-ball theorem), while $[0, 1]$, $[0, 1)$, and the closed half-plane
+    supply compact and non-compact connected manifolds with boundary ($\mathrm{FinO} \land
+    \neg\mathrm{OpO}$, with $[0, 1)$ separating $\mathrm{HFPP}$ from non-compactness).
+  \item \textbf{Dyadic solenoid:} a compact connected metrizable abelian topological group
+    ($\mathrm{Grp} \land \mathrm{BiH} \land \mathrm{COGrp}$) that fails $\mathrm{2Hom}$,
+    $\mathrm{SLH}$, $\mathrm{CDH}$, and $\mathrm{UHom}$.
+  \item \textbf{Cantor space $\Cset$, Baire space $\N^{\N}$, and the rationals $\Q$:}
+    all three are zero-dimensional, metrizable, $\mathrm{2Hom}$, $\mathrm{SLH}$, and
+    $\mathrm{Grp}$. Cantor space is compact ($\mathrm{COGrp} \land \mathrm{CDH}$), Baire space is
+    non-compact ($\neg\mathrm{COGrp} \land \mathrm{CDH}$), and $\Q$ is countable
+    ($\neg\mathrm{COGrp} \land \neg\mathrm{CDH}$).
+  \item \textbf{Rigid dendrites and their sums:} the rigid compact dendrite $D$, the open rigid
+    dendrite $D_0$, the rigid square, and the rigid real power populate compact and non-compact
+    rigid metrizable spaces; $D \oplus D$, $D \oplus D \oplus D$, $D_0 \oplus D_0$, and
+    $D_0 \oplus D_0 \oplus D_0$ realise $\Homeo \cong \Z/2\Z$ and $\Homeo \cong S_3$ on infinite
+    compact and non-compact metrizable spaces with $\neg\mathrm{HFPP}$, $\neg\mathrm{FinO}$, and
+    $\neg\mathrm{OpO}$.
+\end{itemize}

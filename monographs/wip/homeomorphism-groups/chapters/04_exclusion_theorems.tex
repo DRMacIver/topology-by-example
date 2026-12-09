@@ -1,0 +1,168 @@
+\chapter{Lean-Verified Exclusion Theorems}
+\label{chap:exclusions}
+
+The reduction from $2^{23} = 8{,}388{,}608$ truth assignments to \HomeoCandCount\ candidate
+combinations under $\Tzero$ is powered by a library of Lean~4-verified implications and
+obstructions. This chapter presents the principal mathematical theorems driving that reduction
+(the full machine-generated inventory of direct implications appears in \Cref{app:theorems}).
+
+\section{Arens's Compact-Open Group Theorems}
+
+\begin{theorem}[Arens, compact Hausdorff case \cite{arens-1946}]
+\label{thm:arens-compact}
+Every compact Hausdorff space $X$ has a compact-open topological homeomorphism group
+($\mathrm{Cmp} \land \Ttwo \Rightarrow \mathrm{COGrp}$).
+\end{theorem}
+
+\begin{proof}
+Since $X$ is locally compact Hausdorff, composition of continuous self-maps is jointly continuous
+in the compact-open topology on $C(X, X)$. For inversion, let $K \subseteq X$ be compact and
+$U \subseteq X$ open; because $X$ is compact Hausdorff, $X \setminus U$ is compact and
+$X \setminus K$ is open, and $h^{-1}(K) \subseteq U$ holds if and only if
+$h(X \setminus U) \subseteq X \setminus K$. Thus the preimage of every subbasic open set $M(K, U)$
+under $h \mapsto h^{-1}$ is the subbasic open set $M(X \setminus U, X \setminus K)$.
+\end{proof}
+
+\begin{theorem}[Arens, locally compact locally connected case \cite{arens-1946}]
+\label{thm:arens-lclc}
+Every locally compact, locally connected Hausdorff space $X$ has a compact-open topological
+homeomorphism group.
+\end{theorem}
+
+\begin{proof}
+Local compactness again yields joint continuity of composition. By left-translation invariance of
+the compact-open topology, it suffices to prove continuity of $h \mapsto h^{-1}$ at
+$\mathrm{id}_X$ relative to a subbasic neighbourhood $M(K, U)$ with $K \subseteq U$. Choose a
+precompact open set $V$ with $K \subseteq V \subseteq \cl{V} \subseteq U$; its frontier
+$B = \bd V$ is compact. Using local compactness and local connectedness, cover $K$ by finitely
+many open connected sets $C_1, \dots, C_m$ with compact closures $\cl{C_i} \subseteq V$, and pick
+$a_i \in C_i$ for each $i$. Setting $K' = \bigcup_{i=1}^m \cl{C_i}$ (compact and contained in
+$V$), define the compact-open neighbourhood of $\mathrm{id}_X$
+\[
+  W = M(B, X \setminus K') \cap \bigcap_{i=1}^m M(\{a_i\}, C_i).
+\]
+For any $h \in W$ and $y \in K$, choose $i$ with $y \in C_i$. Then $S = h^{-1}(C_i)$ is connected,
+contains $a_i \in V$ (as $h(a_i) \in C_i$), and is disjoint from $\bd V = B$ (as
+$h(B) \subseteq X \setminus K'$ and $C_i \subseteq K'$). A connected set meeting an open set $V$
+and avoiding $\bd V$ must lie inside $V$, so $h^{-1}(y) \in V \subseteq U$.
+\end{proof}
+
+We also verify that $\mathrm{COGrp}$ holds unconditionally for every finite $\Tzero$ space, every
+discrete space, every $\Tone$ space with finite homeomorphism group, and every rigid space.
+
+\section{Ford's Theorem, Strong \texorpdfstring{$2$}{2}-Homogeneity, and Path Components}
+
+\begin{theorem}[Ford \cite{ford-1954}]
+\label{thm:ford}
+Every connected strongly locally homogeneous space is homogeneous
+($\mathrm{C} \land \mathrm{SLH} \Rightarrow \mathrm{Hom}$).
+\end{theorem}
+
+\begin{proof}
+Every $\mathrm{SLH}$ space has open orbits: if $x \in U$ is an open neighbourhood on which
+supported autohomeomorphisms act transitively, then $U \subseteq \Homeo(X) \cdot x$. Because the
+orbits partition $X$ into pairwise disjoint open sets, each orbit is clopen; connectivity forces
+at most one nonempty orbit.
+\end{proof}
+
+More generally, the same clopen-partition argument shows $\mathrm{C} \land \mathrm{OpO}
+\Rightarrow \mathrm{Hom}$. In the presence of strong $2$-homogeneity, topological invariants that
+separate pairs of points induce sharp structural dichotomies:
+
+\begin{theorem}[Disconnection and path-component obstructions to $\mathrm{2Hom}$ and $\mathrm{SLH}$]
+\label{thm:twohom-path}
+\begin{enumerate}
+  \item Every disconnected strongly $2$-homogeneous space is totally separated
+    ($\mathrm{2Hom} \land \neg\mathrm{C} \Rightarrow \text{totally separated}$).
+  \item Every strongly $2$-homogeneous space that is not path-connected is totally path
+    disconnected.
+  \item Every connected $\Tone$ strongly locally homogeneous space that is not totally path
+    disconnected is path-connected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $X$ is disconnected, choose a nontrivial clopen set $U$ and points $x \in U$, $y \notin U$.
+For any distinct $a, b \in X$, $\mathrm{2Hom}$ sends $(x, y) \mapsto (a, b)$, producing a clopen
+set separating $a$ from $b$. The same argument applied to path components proves~(2): if there is
+a pair of distinct points joined by a path and another pair not joined by a path, no
+autohomeomorphism can send one pair to the other. For~(3), if $X$ is $\mathrm{SLH}$ and contains
+a nontrivial path, moving endpoints inside small $\mathrm{SLH}$ neighbourhoods shows that every
+path component is open, hence clopen, so connectivity forces path connectedness.
+\end{proof}
+
+Part~(3) of \Cref{thm:twohom-path} immediately explains why the dyadic solenoid---which is a
+compact connected metrizable topological group with dense proper arc components---fails both
+$\mathrm{2Hom}$ and $\mathrm{SLH}$.
+
+\section{Orbit, Finiteness, and \texorpdfstring{$\mathrm{CDH}$}{CDH} Obstructions}
+
+\begin{theorem}[Finite-group orbit obstructions]
+\label{thm:finh-orbits}
+Let $X$ be a topological space with a finite homeomorphism group ($\mathrm{FinH}$).
+\begin{enumerate}
+  \item If $X$ has finitely many orbits, then $X$ is finite
+    ($\mathrm{FinH} \land \mathrm{FinO} \Rightarrow \mathrm{Fin}$).
+  \item If $X$ is $\Tone$ and has open orbits, then $X$ is discrete
+    ($\mathrm{FinH} \land \Tone \land \mathrm{OpO} \Rightarrow \mathrm{Disc}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $\mathrm{FinH}$, every orbit $O_x = \Homeo(X) \cdot x$ is finite. A finite union of finite
+orbits is finite, proving~(1). If in addition $X$ is $\Tone$ and $O_x$ is open, then the finite
+subset $O_x \setminus \{x\}$ is closed, so $\{x\} = O_x \setminus (O_x \setminus \{x\})$ is open
+for every $x \in X$, proving~(2).
+\end{proof}
+
+\begin{theorem}[Compact Hausdorff countable-group collapse]
+\label{thm:cmp-t2-cnth}
+Every compact Hausdorff homogeneous space with a countable homeomorphism group is finite
+($\mathrm{Cmp} \land \Ttwo \land \mathrm{Hom} \land \mathrm{CntH} \Rightarrow \mathrm{Fin}$).
+\end{theorem}
+
+\begin{proof}
+Fixing $x_0 \in X$, homogeneity makes $h \mapsto h(x_0)$ a surjection $\Homeo(X) \twoheadrightarrow
+X$, so $X$ is countable. A countable compact Hausdorff space is scattered, hence possesses an
+isolated point (when nonempty); homogeneity then forces every point to be isolated, so $X$ is
+compact and discrete, hence finite.
+\end{proof}
+
+\begin{theorem}[$\mathrm{CDH}$ obstructions]
+\label{thm:cdh-obstructions}
+\begin{enumerate}
+  \item No countable non-discrete space is countable dense homogeneous.
+  \item Every separable $\Tone$ countable dense homogeneous space with a torsion homeomorphism
+    group is discrete. In particular, $\mathrm{Cmp} \land \mathrm{Met} \land \mathrm{CDH} \land
+    \mathrm{TorH} \Rightarrow \mathrm{Fin}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $x_0 \in X$ is not isolated, both $X$ and $X \setminus \{x_0\}$ are countable dense
+subsets of $X$, yet no bijection maps $X$ onto a proper subset. For~(2), let $D_0$ be countable
+and dense in $X$ and $x_0$ non-isolated; setting $D = D_0 \cup \{x_0\}$, the $\Tone$ hypothesis
+ensures $D' = D \setminus \{x_0\}$ is still dense. Any $h \in \Homeo(X)$ with $h(D) = D'$
+satisfies $h^n(D) \subseteq D' \subsetneq D$ for all $n \ge 1$, so $h$ has infinite order,
+contradicting $\mathrm{TorH}$. Since compact metrizable spaces are separable and $\Tone$, the
+corollary follows.
+\end{proof}
+
+\section{Subsingleton and Finite Collapses}
+
+Under the ambient $\Tzero$ hypothesis, every finite $\Tone$ space is discrete (hence Hausdorff,
+metrizable, and compact). Several further combinations force $|X| \le 1$, collapsing all
+remaining properties to the two trivial profiles ($\emptyset$ and $\{*\}$):
+\begin{itemize}
+  \item $\mathrm{Rig} \land \mathrm{Hom} \Rightarrow |X| \le 1$;
+  \item $\mathrm{Rig} \land \neg\mathrm{HFPP} \Rightarrow X = \emptyset$ (every nonempty rigid
+    space fixes all points under $\mathrm{id}_X$);
+  \item $\mathrm{UHom} \land \mathrm{HFPP} \Rightarrow |X| \le 1$ and
+    $\mathrm{Grp} \land \mathrm{HFPP} \Rightarrow |X| \le 1$ (in any nontrivial topological group
+    left translation by $g \ne 1$ is fixed-point-free, and in any nontrivial uniquely homogeneous
+    space every non-identity autohomeomorphism is fixed-point-free);
+  \item $\mathrm{2Hom} \land \mathrm{UHom} \Rightarrow |X| \le 2$ (hence $\mathrm{Fin}$);
+  \item $\mathrm{Fin} \land \mathrm{Hom} \land \Tzero \Rightarrow \mathrm{Disc}$ (in a finite
+    $\Tzero$ space the specialisation order has minimal elements, which are closed singletons;
+    homogeneity makes every singleton closed, hence $\Tone$, hence discrete).
+\end{itemize}

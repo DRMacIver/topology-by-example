@@ -103,6 +103,10 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
@@ -757,6 +761,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Countable X) := by
   exact not_countable
+-- discrete-reals: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (WithDiscreteTopology ℝ) :=
+    TopologyByExample.HomeoGroups.discreteReals_admitsGroup
 -- discrete-reals: cardinality-c = true
 example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.discreteReals_cardinalityContinuum
@@ -896,6 +903,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton X) := by
   exact not_subsingleton X
+-- finite-discrete: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup Bool :=
+    TopologyByExample.HomeoGroups.bool_abelian
 -- finite-discrete: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure Bool :=
     TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
@@ -930,18 +940,33 @@ example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombin
     inferInstance
 -- half-open-interval
 noncomputable example : TopologicalSpace (Set.Ico (0 : ℝ) 1) := inferInstance
+-- half-open-interval: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
 -- half-open-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.arcConnectedSpace_halfOpenInterval
+-- half-open-interval: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_compactOpenHomeoGroup
 -- half-open-interval: compact = false
 example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HalfOpenInterval.not_compactSpace
+-- half-open-interval: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_not_countableHomeo
 -- half-open-interval: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_embeddableInRealLine
+-- half-open-interval: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_finitelyManyOrbits
 -- half-open-interval: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
+-- half-open-interval: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_hfpp
 -- half-open-interval: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_not_homogeneous
@@ -957,6 +982,9 @@ example : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: sigma-locally-compact = true
 example : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
+-- half-open-interval: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion
 -- Result half-open-interval/homeomorphic-to-half-line: Homeomorphic to the half-line $[0, \infty)$
 noncomputable example := @TopologyByExample.HalfOpenInterval.nonempty_homeomorph_Ici
 assert_standard_axioms TopologyByExample.HalfOpenInterval.nonempty_homeomorph_Ici

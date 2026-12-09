@@ -1,0 +1,86 @@
+\chapter{Unresolved Regions and Research Frontiers}
+\label{chap:frontier}
+
+This chapter analyses the \HomeoUnresCount\ candidate profiles that remain unresolved in
+Version~\MonographVersion\ and situates them against the classical literature on homeomorphism
+groups. Everything reported as a literature result below is explicitly unformalised background
+outside the Lean~4 certificate.
+
+\section{Disjoint Priority Triage of the Unresolved Frontier}
+
+Table~\ref{tab:homeo-frontier-triage} partitions all \HomeoUnresCount\ remaining unresolved
+candidates into twelve pairwise disjoint sectors ordered by mathematical priority.
+
+\input{generated/frontier_triage}
+
+\section{Six Principal Frontiers for Future Versions}
+
+\subsection{Finite \texorpdfstring{$\Tzero$}{T0} Posets and Thornton's Theorem}
+
+Only $12$ unresolved candidates remain in the finite $\Tzero$ stratum ($8$ of $20$ are already
+verified). By Thornton's theorem \cite{thornton-1972}, every finite group is isomorphic to the
+autohomeomorphism group of a finite $\Tzero$ space (poset). Closing all $20$ finite $\Tzero$
+candidates---in particular, settling finite connected non-$\Tone$ posets with non-abelian $\Homeo$
+and $\neg\mathrm{HFPP}$, or verifying further obstructions on $\mathrm{OpO}$ and $\mathrm{SLH}$
+for finite posets---is an immediate, self-contained target for Version~0.2.0.
+
+\subsection{de Groot's Representation Theorem and Countable/Abelian/Torsion Homeomorphism Groups}
+
+A celebrated theorem of de Groot \cite{degroot-1959} proves that every group $G$ is isomorphic to
+$\Homeo(X)$ for a connected, locally connected, complete metrizable (indeed one-dimensional
+metric) space $X$---and for every finite or countable group, even a compact metrizable continuum
+built from Cook-type rigid building blocks \cite{cook-1967}. Formalising a countable-group
+construction (such as a compact metrizable space with $\Homeo(X) \cong \Z$, or an infinite torsion
+group $\bigoplus_{\omega} \Z/2\Z$ realised on a connected metrizable space) would populate large
+regions of the $\mathrm{CntH} \land \neg\mathrm{FinH}$ and $\neg\mathrm{CntH} \land \mathrm{TorH}$
+sectors, where our current library has only non-$\Tone$ and finite-group witnesses.
+
+\subsection{Uniquely Homogeneous Hausdorff Spaces}
+
+In our current verified atlas, the only infinite uniquely homogeneous space is the non-$\Tone$
+right-order integers $\Z_{\mathrm{ro}}$. Whether nontrivial uniquely homogeneous \emph{Hausdorff}
+or \emph{metrizable} spaces exist---spaces whose homeomorphism group acts sharply transitively on
+points---is a subtle classical question in topological dynamics and transformation groups. By
+\Cref{thm:cmp-t2-cnth}, no infinite compact Hausdorff uniquely homogeneous space can be countable,
+and in any abelian topological group without elements of order $2$ (or with nontrivial continuous
+automorphisms), inversion $g \mapsto g^{-1}$ destroys unique homogeneity. Constructing a rigid
+topological group (or proving sharp obstructions in the compact/metrizable setting) governs the
+$621$ unresolved $\mathrm{UHom}$ candidates.
+
+\subsection{Homogeneous Non-Bihomogeneous Continua and Higher Homogeneity}
+
+In the non-$\Tone$ regime, $\R_{\mathrm{ro}}$ and $\Z_{\mathrm{ro}}$ already witness
+$\mathrm{Hom} \land \neg\mathrm{BiH}$. In the compact metrizable regime, however, Knaster's
+problem of whether every homogeneous continuum is bihomogeneous stood open for decades until
+Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990}. Similarly, the exact
+boundaries between $\mathrm{2Hom}$, $\mathrm{SLH}$, $\mathrm{CDH}$, and $\mathrm{BiH}$ on Polish
+and locally compact spaces rely on the Effros open-mapping theorem \cite{effros-1965}, Burgess's
+theorems on $n$-homogeneous continua \cite{burgess-1954}, Ungar's characterisation of
+$2$-homogeneity and strong local homogeneity \cite{ungar-1975}, and Bales's theory of
+representable spaces \cite{bales-1976}. Formalising the Effros theorem and Ungar's results for
+compact metrizable spaces would eliminate a substantial block of unresolved candidates in the
+$\mathrm{2Hom}$ and $\mathrm{Hom}$ sectors.
+
+\subsection{\texorpdfstring{$\mathrm{SLH}$}{SLH} versus \texorpdfstring{$\mathrm{CDH}$}{CDH}}
+
+For Polish spaces, Bennett \cite{bennett-1972} proved that every locally compact (in fact,
+separable completely metrizable) $\mathrm{SLH}$ space is $\mathrm{CDH}$, whereas without complete
+metrizability $\Q$ is $\mathrm{SLH} \land \neg\mathrm{CDH}$, and van Mill \cite{vanmill-1982}
+constructed a connected metrizable $\mathrm{SLH}$ space that fails $\mathrm{CDH}$. Conversely,
+Fitzpatrick and Zhou \cite{fitzpatrick-zhou-1992} showed that $\mathrm{CDH}$ interacts deeply with
+the Baire property and local connectedness. Formalising Bennett's theorem ($\mathrm{Cmp} \land
+\mathrm{Met} \land \mathrm{SLH} \Rightarrow \mathrm{CDH}$, and more generally Polish $\mathrm{SLH}
+\Rightarrow \mathrm{CDH}$) will directly eliminate all compact metrizable $\mathrm{SLH} \land
+\neg\mathrm{CDH}$ candidates.
+
+\subsection{Compact-Open Topologies Beyond Arens's Theorem}
+
+Arens's theorems (\Cref{thm:arens-compact,thm:arens-lclc}) and Dijkstra's analysis
+\cite{dijkstra-2005} leave an intriguing boundary between locally compact Hausdorff spaces that
+are not locally connected (such as Cantor-type spaces and zero-dimensional locally compact groups,
+where $\mathrm{COGrp}$ holds on compact $\Cset$ and discrete $\N$ but can fail on non-compact
+locally compact zero-dimensional spaces if compact clopen pieces can be shifted off to infinity)
+and non-Hausdorff spaces (where $\N_{\mathrm{cof}}$ satisfies $\mathrm{COGrp}$ while
+$\R_{\mathrm{coc}}$ fails it). Sharpening the $\mathrm{COGrp}$ exclusion and transfer theory for
+products and locally compact non-locally-connected spaces is a natural priority for subsequent
+versions of this monograph.

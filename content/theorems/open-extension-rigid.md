@@ -1,0 +1,16 @@
+---
+name: An open extension is rigid iff the space is
+kind: transfer
+operator: open-extension
+rule: iff-all
+property: rigid
+status: lean
+lean: TopologyByExample.HomeoGroups.openExtension_rigid_iff
+---
+## Statement
+
+$X^*$ is [rigid](../properties/rigid.md) if and only if $X$ is rigid.
+
+## Proof
+
+Since every autohomeomorphism of $X^*$ fixes $p$, restriction to the open subspace $X$ gives an isomorphism $\operatorname{Homeo}(X^*) \cong \operatorname{Homeo}(X)$. $\blacksquare$

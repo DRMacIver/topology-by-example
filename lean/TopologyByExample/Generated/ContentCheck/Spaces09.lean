@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
@@ -114,6 +115,8 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -1414,6 +1417,9 @@ noncomputable example : TopologicalSpace (ℕ → ℝ) := inferInstance
 -- real-power: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → ℝ) :=
     TopologyByExample.PolishSpaces.realPower_admitsTopologicalGroupStructure
+-- real-power: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (ℕ → ℝ)) :=
+    TopologyByExample.HomeoGroups.realPower_not_compactOpenHomeoGroup
 -- real-power: contractible = true
 example : ContractibleSpace (ℕ → ℝ) :=
     TopologyByExample.PolishSpaces.realPower_contractible
@@ -1437,6 +1443,44 @@ noncomputable example := @TopologyByExample.RealPower.exists_isEmbedding
 assert_standard_axioms TopologyByExample.RealPower.exists_isEmbedding
 -- Condition nonempty of real-power
 example : Nonempty (ℕ → ℝ) :=
+    inferInstance
+-- right-order-integers
+noncomputable example : TopologicalSpace TopologyByExample.RightOrderIntegers := inferInstance
+-- right-order-integers: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.abelian
+-- right-order-integers: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_compactOpenHomeoGroup
+-- right-order-integers: compact = false
+example : ¬(CompactSpace TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_compact
+-- right-order-integers: connected = true
+example : PreconnectedSpace TopologyByExample.RightOrderIntegers :=
+    inferInstance
+-- right-order-integers: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_cdh
+-- right-order-integers: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.countableHomeo
+-- right-order-integers: t0 = true
+example : T0Space TopologyByExample.RightOrderIntegers :=
+    inferInstance
+-- right-order-integers: t1 = false
+example : ¬(T1Space TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_t1
+-- right-order-integers: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_torsion
+-- right-order-integers: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.uniquelyHomogeneous
+-- Condition nonempty of right-order-integers
+example : Nonempty TopologyByExample.RightOrderIntegers :=
+    inferInstance
+-- Condition nontrivial of right-order-integers
+example : Nontrivial TopologyByExample.RightOrderIntegers :=
     inferInstance
 -- three-closed-intervals
 noncomputable example : TopologicalSpace ((unitInterval ⊕ unitInterval) ⊕ unitInterval) := inferInstance
