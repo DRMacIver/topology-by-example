@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4405
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SigmaRealGrasp.cechComplete_sum
+notes: >-
+  This answers a case of Arhangel'skii and Tkachenko, Topological Groups and
+  Related Structures (2008), p. 272, Problem 4.6.8. Split the coordinates into
+  two copies of the first uncountable ordinal and a reserved real coordinate.
+  Place a marker at an ordinal in one copy and allow arbitrary values up to
+  that ordinal in the other. The sign of the reserved coordinate and the
+  position of the marker distinguish the pieces of a completely metrizable
+  subspace. Every countable support is bounded, so two elements of the
+  subspace can realize any prescribed sum. A completely metrizable space is Čech-complete, so the same subspace gives both summands.
