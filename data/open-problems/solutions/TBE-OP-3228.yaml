@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3228
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiscreteGeneratingSubgroups.subparacompact_disproved
+notes: >-
+  This answers a case of Arhangel'skii and Tkachenko, Topological Groups
+  and Related Structures (2008), p. 161, Open Problem 3.3.7.
+  Let T be the subgroup of the Boolean cube on the first uncountable ordinal
+  consisting of elements with bounded support. In the product of T with its
+  discrete copy, the diagonal and the second coordinate axis are discrete
+  subgroups whose product is the whole group. For each ordinal i take the
+  open set where coordinate i of the first factor is the identity. Every
+  member of a refinement meets the family of initial-segment indicators
+  only on a bounded set of ordinals. Sequential compactness of the ordinal
+  space forces a discrete family to meet these indicators in only finitely
+  many members, so a sigma-discrete refinement cannot cover them.
