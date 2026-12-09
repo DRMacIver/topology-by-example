@@ -89,6 +89,25 @@ is unchanged; local thread selection does not change CI resource allocation.
 Scheduled and manually requested cold CI runs use the same measurement tool and
 upload its log and JSON results as the `lean-cold-build-profile` artifact.
 
+Batch compilation uses `-DElab.async=false` through Lake's `moreLeanArgs`:
+Lake runs independent modules in parallel, while each module elaborates its
+proofs synchronously. This reduces nested scheduling overhead. The editor's
+options remain asynchronous. The standalone study verifier uses the same build
+options, checked by `test_verifier_options_match_the_pinned_package_options`.
+
+On a large checkout, Batteries can exhaust memory when a single `lake lint`
+process loads the root and every solution module. The equivalent complete check
+used by clean CI runs the root and each solution in separate processes:
+
+```sh
+cd lean
+lake lint -- --no-build TopologyByExample || exit
+while IFS= read -r source; do
+  module=${source%.lean}
+  lake lint -- --no-build "${module//\//.}" || exit
+done < <(find TopologyByExample/OpenProblems/Solutions -name '*.lean' | sort)
+```
+
 **Open-problem solutions.** `lean/lakefile.toml` configures
 `globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]`, so every module placed under
 `lean/TopologyByExample/OpenProblems/Solutions/` is built automatically by `lake build --wfail` without editing
