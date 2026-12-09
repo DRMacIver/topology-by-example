@@ -1,0 +1,232 @@
+% Appendix C: Lean 4 Module and Theorem Index
+
+This appendix indexes the eight Lean~4 modules under
+\texttt{lean/TopologyByExample/Cardinals/} that back every definition,
+inequality, space construction, and classification count in this monograph. All
+modules compile with \texttt{lake build -{}-wfail}, pass \texttt{lake lint}, and
+contain zero \texttt{sorry} placeholders. Every main classification theorem in
+\texttt{ClassicSixWitnesses.lean} is explicitly audited by
+\texttt{assert\_standard\_axioms} to depend solely on Lean's three standard
+axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\section{Module Architecture}
+\label{sec:lean-architecture}
+
+\Cref{tab:lean-modules} summarizes the eight modules in dependency order, their
+exact line counts, and their roles in the library.
+
+\begin{table}[ht!]
+\centering
+\caption{Overview of the \texttt{TopologyByExample.Cardinals} Lean~4 library.}
+\label{tab:lean-modules}
+\footnotesize
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Module & Lines & Role \\
+\midrule
+\texttt{Basic.lean} & 772 &
+  All 15 classical $\aleph_0$-floored cardinal functions, countability bridges,
+  homeomorphism invariance, and attainment lemmas. \\
+\texttt{Inequalities.lean} & 1{,}427 &
+  Linear Hasse diagram, exponential bounds (Posp\'{\i}\v{s}il,
+  Arhangel'ski\u{\i} via Pol's closure proof, Hajnal--Juh\'asz,
+  $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$, and $w(X) \le 2^{d(X)}$ for
+  regular spaces), and $\CH$/$\GCH$ gap rules. \\
+\texttt{Operators.lean} & 1{,}006 &
+  Tropical disjoint-sum exactness, finite-product formulas, subspace
+  monotonicity, and continuous-surjection monotonicity. \\
+\texttt{SpacesCore.lean} & 1{,}087 &
+  Six core parameterized Hausdorff families (discrete, Fort, Cantor cubes,
+  $\Sigma_0$-products, subspaces of $\Cant^{\aleph_0}$, and countable dense
+  subspaces of Cantor cubes), plus the Fichtenholz--Kantorovich--Hausdorff
+  independent family and $\Delta$-system lemma. \\
+\texttt{SpacesAdvanced.lean} & 2{,}107 &
+  Seven advanced constructions (filter spaces, Kat\v{e}tov extensions,
+  Alexandroff doubles, Pixley--Roy hyperspaces, Sorgenfrey and Niemytzki
+  subspaces, separable filter spaces) and exact composite Classic Six vectors. \\
+\texttt{SpacesFrontier.lean} & 2{,}814 &
+  First-countability of Pixley--Roy, sequential star-fan operator,
+  Kat\v{e}tov-on-dense and higher separable-filter refinements, K\"onig's
+  diagonalization $\beth_\omega < \beth_\omega^{\aleph_0}$, and the
+  singular-cofinality $\beth_\omega$ Baire, tree, and Sorgenfrey--Baire family. \\
+\texttt{ClassicSix.lean} & 1{,}057 &
+  40-property binary encoding, dense-rank framework, injectivity on valid
+  profiles, and $\ZFC$/$\CH$/$\GCH$ cover theorems ($2{,}862$, $703$, $306$). \\
+\texttt{ClassicSixWitnesses.lean} & 2{,}329 &
+  Beth, singular-$\omega$, and $\aleph_n$ chains, $174$ $\ZFC$ sum-of-atoms
+  recipes ($158$ Beth + $16$ singular-$\omega$), $677$ conditional gap recipes
+  under $\aleph_\omega \le \cont$ ($672$ Beth + $5$ singular-$\omega$), $677$
+  strict $\ZFC$-independence pairs, and \texttt{assert\_standard\_axioms} checks. \\
+\midrule
+Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Key Declarations by Module}
+\label{sec:lean-key-decls}
+
+\begingroup\raggedright\small
+
+\subsection{\texttt{TopologyByExample.Cardinals.Basic}}
+
+\begin{itemize}
+  \item \emph{Classic Six definitions:}
+    \texttt{card}, \texttt{weight}, \texttt{density}, \texttt{cellularity},
+    \texttt{lindelofDegree}, \texttt{localCharacter}, \texttt{character}.
+  \item \emph{Extended classical suite (9 invariants):}
+    \texttt{piWeight}, \texttt{networkWeight}, \texttt{localPiCharacter},
+    \texttt{piCharacter}, \texttt{localPseudocharacter},
+    \texttt{pseudocharacter}, \texttt{tightness}, \texttt{spread},
+    \texttt{extent}, \texttt{hereditaryDensity}, \texttt{hereditaryLindelof}.
+  \item \emph{Countability bridges and invariance:}
+    \texttt{card\_eq\_aleph0\_iff}, \texttt{weight\_eq\_aleph0\_iff},
+    \texttt{density\_eq\_aleph0\_iff}, \texttt{cellularity\_eq\_aleph0\_iff},
+    \texttt{lindelofDegree\_eq\_aleph0\_iff},
+    \texttt{character\_eq\_aleph0\_iff}, \texttt{card\_congr},
+    \texttt{weight\_homeomorph}, \texttt{density\_homeomorph},
+    \texttt{cellularity\_homeomorph}, \texttt{lindelofDegree\_homeomorph},
+    \texttt{character\_homeomorph}.
+\end{itemize}
+
+\subsection{\texttt{TopologyByExample.Cardinals.Inequalities}}
+
+\begin{itemize}
+  \item \emph{Linear Hasse bounds:}
+    \texttt{cellularity\_le\_density}, \texttt{density\_le\_weight},
+    \texttt{lindelofDegree\_le\_weight}, \texttt{character\_le\_weight},
+    \texttt{density\_le\_card}, \texttt{lindelofDegree\_le\_card},
+    \texttt{weight\_le\_max\_card\_character}, \texttt{piWeight\_le\_weight},
+    \texttt{density\_le\_piWeight}, \texttt{networkWeight\_le\_weight},
+    \texttt{networkWeight\_le\_card}, \texttt{density\_le\_networkWeight},
+    \texttt{lindelofDegree\_le\_networkWeight},
+    \texttt{tightness\_le\_character}, \texttt{pseudocharacter\_le\_character},
+    \texttt{extent\_le\_lindelofDegree}, \texttt{extent\_le\_spread},
+    \texttt{cellularity\_le\_spread}, \texttt{spread\_le\_hereditaryDensity},
+    \texttt{spread\_le\_hereditaryLindelof},
+    \texttt{hereditaryDensity\_le\_weight},
+    \texttt{hereditaryLindelof\_le\_weight}.
+  \item \emph{Exponential Hausdorff and regular bounds:}
+    \texttt{weight\_le\_two\_pow\_card}, \texttt{card\_le\_two\_pow\_weight},
+    \texttt{weight\_le\_two\_pow\_density},
+    \texttt{card\_le\_two\_pow\_two\_pow\_density},
+    \texttt{card\_le\_density\_pow\_character},
+    \texttt{card\_le\_two\_pow\_character\_mul\_lindelofDegree},
+    \texttt{card\_le\_two\_pow\_cellularity\_mul\_character},
+    \texttt{card\_le\_continuum\_of\_weight\_le\_aleph0},
+    \texttt{weight\_le\_continuum\_of\_card\_le\_aleph0},
+    \texttt{card\_le\_continuum\_of\_density\_le\_continuum\_of\_character\_le\_aleph0},
+    \texttt{card\_le\_continuum\_of\_cellularity\_le\_aleph0\_of\_character\_le\_aleph0},
+    \texttt{card\_le\_continuum\_of\_character\_le\_aleph0\_of\_lindelofDegree\_le\_aleph0}.
+  \item \emph{Set-theoretic hypotheses:}
+    \texttt{GCH}, \texttt{ch\_of\_gch},
+    \texttt{not\_strict\_between\_aleph0\_continuum\_of\_ch},
+    \texttt{not\_strict\_between\_of\_gch}.
+\end{itemize}
+
+\subsection{\texttt{TopologyByExample.Cardinals.Operators}}
+
+\begin{itemize}
+  \item \emph{Disjoint sums (tropical max-plus exactness):}
+    \texttt{card\_sum}, \texttt{cellularity\_sum}, \texttt{density\_sum},
+    \texttt{weight\_sum}, \texttt{lindelofDegree\_sum},
+    \texttt{character\_sum} (bundled as \texttt{classicSixVec\_sum} in
+    \texttt{SpacesCore.lean}).
+  \item \emph{Finite products:}
+    \texttt{card\_prod}, \texttt{weight\_prod}, \texttt{character\_prod},
+    \texttt{density\_prod\_le}, \texttt{lindelofDegree\_prod\_compact\_right},
+    \texttt{cellularity\_prod\_discrete\_left},
+    \texttt{density\_prod\_discrete\_left},
+    \texttt{lindelofDegree\_prod\_discrete\_left}.
+  \item \emph{Subspaces, compactness, and continuous surjections:}
+    \texttt{card\_subtype\_le}, \texttt{character\_subtype\_le},
+    \texttt{cellularity\_dense\_subtype},
+    \texttt{localCharacter\_dense\_subtype}, \texttt{lindelofDegree\_compact},
+    \texttt{lindelofDegree\_sigmaCompact},
+    \texttt{density\_le\_of\_continuous\_surjective},
+    \texttt{cellularity\_le\_of\_continuous\_surjective},
+    \texttt{lindelofDegree\_le\_of\_continuous\_surjective}.
+\end{itemize}
+
+\subsection{\texttt{TopologyByExample.Cardinals.SpacesCore} and \texttt{SpacesAdvanced}}
+
+\begin{itemize}
+  \item \emph{Combinatorial infrastructure and core families (\texttt{SpacesCore.lean}):}
+    \texttt{IndepCarrier}, \texttt{indepSet},
+    \texttt{exists\_uncountable\_delta\_system}, \texttt{DiscreteCard},
+    \texttt{FortCard}, \texttt{CantorCube}, \texttt{SigmaZero},
+    \texttt{SubspaceCantor}, \texttt{CountableDenseCube} (each with exact
+    formulas for all six Classic Six invariants, including
+    Hewitt--Marczewski--Pondiczery density
+    \texttt{CantorCube.density\_le\_of\_le\_two\_pow} and Marczewski ccc
+    \texttt{CantorCube.cellularity\_eq}).
+  \item \emph{Advanced families (\texttt{SpacesAdvanced.lean}):}
+    \texttt{FilterSpace}, \texttt{KatetovDiscrete}, \texttt{AlexandroffDup},
+    \texttt{PixleyRoy}, \texttt{SorgenfreySub}, \texttt{NiemytzkiSub},
+    \texttt{SeparableFilterSpace}.
+  \item \emph{Composite Classic Six vector theorems (\texttt{SpacesAdvanced.lean}):}
+    \texttt{classicSixVec\_fort\_prod\_cantorTwoPow},
+    \texttt{classicSixVec\_katetov\_sum\_filter},
+    \texttt{classicSixVec\_discrete\_prod\_cantor},
+    \texttt{classicSixVec\_sigmaZero\_prod\_discrete},
+    \texttt{classicSixVec\_sigmaZero\_prod\_cantor},
+    \texttt{classicSixVec\_discrete\_prod\_sigmaZero\_prod\_cantor},
+    \texttt{classicSixVec\_pixleyRoy\_cantor\_sum\_fort},
+    \texttt{classicSixVec\_alexandroffDup\_cantor},
+    \texttt{classicSixVec\_alexandroffDup\_subspaceCantor},
+    \texttt{classicSixVec\_pixleyRoy\_subspaceCantor}.
+\end{itemize}
+
+\subsection{\texttt{TopologyByExample.Cardinals.SpacesFrontier}}
+
+\begin{itemize}
+  \item \emph{Pixley--Roy and non-regular frontier refinements:}
+    \texttt{PixleyRoy.character\_eq\_aleph0}, \texttt{StarFan},
+    \texttt{classicSixVec\_starFan\_sigmaZero\_prod\_cantor},
+    \texttt{sigCantDenseSet}, \texttt{KatetovDenseSig},
+    \texttt{classicSixVec\_katetovDenseSig}, \texttt{SepFilterSig},
+    \texttt{classicSixVec\_sepFilterSig}.
+  \item \emph{Singular-cofinality $\beth_\omega$ arithmetic and Baire family:}
+    \texttt{bethSeq}, \texttt{bethOmega}, \texttt{bethOmega\_lt\_pow\_aleph0},
+    \texttt{BaireSpace}, \texttt{classicSixVec\_baireSpace},
+    \texttt{classicSixVec\_alexandroffDup\_baireSpace},
+    \texttt{classicSixVec\_pixleyRoy\_baireSpace\_sum\_discrete},
+    \texttt{TreeSpace}, \texttt{classicSixVec\_treeSpace},
+    \texttt{SorgCoord}, \texttt{SorgenfreyBaire},
+    \texttt{exists\_countable\_coinitial},
+    \texttt{classicSixVec\_sorgenfreyBaire}.
+\end{itemize}
+
+\subsection{\texttt{TopologyByExample.Cardinals.ClassicSix} and \texttt{ClassicSixWitnesses}}
+
+\begin{itemize}
+  \item \emph{Encoding and finite candidate lists (\texttt{ClassicSix.lean}):}
+    \texttt{classicEightVec}, \texttt{classicSixPairs},
+    \texttt{classicSixProp}, \texttt{classicSixRow}, \texttt{Rank8},
+    \texttt{denseRank8}, \texttt{Rank8.row\_injective\_of\_valid},
+    \texttt{zfcCandidates\_length} ($2{,}862$),
+    \texttt{chCandidates\_length} ($703$),
+    \texttt{gchCandidates\_length} ($306$),
+    \texttt{gapCandidates\_length} ($2{,}159$),
+    \texttt{nonGchCandidates\_length} ($2{,}556$).
+  \item \emph{Upper-bound covers (\texttt{ClassicSix.lean}):}
+    \texttt{denseRank8\_mem\_zfcCandidates},
+    \texttt{denseRank8\_mem\_chCandidates},
+    \texttt{gapProfile\_not\_realised\_of\_ch},
+    \texttt{denseRank8\_mem\_gchCandidates},
+    \texttt{nonGchProfile\_not\_realised\_of\_gch},
+    \texttt{realisedRows\_ncard\_le\_zfc},
+    \texttt{realisedRows\_ncard\_le\_ch},
+    \texttt{realisedRows\_ncard\_le\_gch}.
+  \item \emph{Witness catalogues and independence (\texttt{ClassicSixWitnesses.lean}):}
+    \texttt{bethChain}, \texttt{singChain}, \texttt{condChain},
+    \texttt{condSingChain}, \texttt{ZfcAtom}, \texttt{evalZfcSpace},
+    \texttt{SingAtom}, \texttt{evalSingSpace}, \texttt{zfcRecipes},
+    \texttt{zfcWitnessRanks\_summary}, \texttt{realisedRows\_ncard\_ge\_zfc}
+    ($174$), \texttt{CondAtom}, \texttt{evalCondSpace}, \texttt{CondSingAtom},
+    \texttt{evalCondSingSpace}, \texttt{condRecipes},
+    \texttt{condWitnessRanks\_summary}, \texttt{condWitnessRanks\_realised},
+    \texttt{strict\_independence\_677\_profiles},
+    \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} ($851$).
+\end{itemize}
+\endgroup

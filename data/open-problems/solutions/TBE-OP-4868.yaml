@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4868
+resolution: proved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4868.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: The witness is the library's deleted rational Bernstein–Niemytzki corkscrew, which is regular and
+  Hausdorff but not completely regular; it is first countable because the Niemytzki plane and the two-ended
+  sum of its copies are, and the gluing map is closed with finite fibres. A standard construction; not
+  claimed as new.

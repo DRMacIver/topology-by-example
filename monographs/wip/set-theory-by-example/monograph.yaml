@@ -2,24 +2,24 @@ id: set-theory-by-example
 series: Topology by Example
 status: wip
 title: Set Theory by Example
-subtitle: Models of ZFC, Simultaneous Satisfiability, and Machine-Checked Independence via Forcing
-version: "0.3.0"
-date: "2026-12-07"
+subtitle: Models of ZFC, Proper Forcing, Large Cardinals, and Machine-Checked Independence
+version: "0.4.0"
+date: "2026-12-08"
 summary: >-
-  An unnumbered work-in-progress monograph on our countable transitive model
-  (M[G]) forcing engine: analyses nineteen set-theoretic axioms (cardinal
-  arithmetic, cardinal characteristics of the continuum including the
-  dominating number, forcing axioms including the Open Coloring Axiom at
-  aleph_1, and combinatorial principles on omega_1 including the
-  Nyikos-Soukup-Velickovic ccc tower principle) across twelve machine-checked
-  models of ZFC (Godel's L, Cohen models L[Add(omega, omega_2)] and
-  L[Add(omega, aleph_omega)], Solovay-Tennenbaum MA(aleph_1), countably closed
-  Models 5a and 5b, the three-step NSV model, sigma-centred Souslin-preserving
-  Models 7a and 7b, the OCA(aleph_1) + MA(aleph_1) model, the random-real
-  model L[Random(omega_2)], and the length-aleph_{omega+1} MA(aleph_1) model),
-  verifies 199 of 228 cells of their simultaneous-satisfiability matrix
-  (including 100% of Models 1-4 on the original sixteen axioms and 19/19 on
-  Models 6 and 8), proves full syntactic ZFC independence (38 unprovability
-  theorems) for all nineteen axioms, separates the van Douwen diagram
-  characteristics, and directly certifies all 14 of 14 (100%) multi-axiom joint
-  consistency regimes used across our topological studies.
+  An unnumbered work-in-progress monograph on our machine-checked forcing
+  library over countable transitive models of ZFC: analyses twenty-two
+  set-theoretic axioms (cardinal arithmetic, cardinal characteristics of the
+  continuum, forcing axioms through the Proper Forcing Axiom PFA, and
+  combinatorial principles including diamond for stationary systems and
+  sigma-centred NSV towers) together with supercompact cardinals; develops
+  internal H(theta), Axiom A, Laver forcing, countable-support iterated proper
+  forcing with Shelah's preservation theorem and aleph_2-p.i.c., and internal
+  ultrapowers with Laver's diamond theorem; constructs fifteen flagship models
+  of ZFC (including Godel's L with diamond for stationary systems, the
+  Souslin-preserving sigma-centred NSV model, the Laver model, and
+  Baumgartner's full PFA model from a supercompact cardinal); verifies 257 of
+  330 cells of their simultaneous-satisfiability matrix; proves full syntactic
+  ZFC independence for nineteen core axioms together with syntactic relative
+  consistency of PFA from a supercompact cardinal; and directly certifies all
+  15 of 15 multi-axiom joint consistency regimes required across our
+  topological studies.

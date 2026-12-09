@@ -69,6 +69,8 @@ public import TopologyByExample.Theorems.CollapseParovicenko
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactCountablyCompact
+public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
+public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
@@ -657,6 +659,9 @@ assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.stripEnume
 -- diamond-guessing-ladders: Diamond gives a whole-ladder guessing system
 noncomputable example := @TopologyByExample.OrdinalCombinatorics.Diamond.guessing_ladders
 assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.guessing_ladders
+-- diamond-stat-eberlein-completely-normal-hereditarily-paracompact: Under $\diamondsuit_{\mathrm{stat}}$, completely normal Eberlein compacta are hereditarily paracompact
+noncomputable example := @TopologyByExample.CompactHausdorff.diamondStat_eberleinCompact_completelyNormal_hereditarilyParacompact
+assert_standard_axioms TopologyByExample.CompactHausdorff.diamondStat_eberleinCompact_completelyNormal_hereditarilyParacompact
 -- dim-at-most-one-implies-finite-dimensional: Spaces of dimension at most one are finite-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DimAtMostOneSpace X] :
     TopologyByExample.FiniteDimensionalSpace X :=
@@ -1121,6 +1126,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_
 -- not-two-pow-aleph-one-eq-c-separable-scattered-completely-normal-implies-hereditarily-separable: Under $2^{\aleph_1} > \mathfrak{c}$, separable scattered completely normal spaces are hereditarily separable
 noncomputable example := @TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
 assert_standard_axioms TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
+-- oca-compact-t2-separable-completely-normal-countably-tight: Under $\mathsf{OCA}$, separable completely normal compact Hausdorff spaces are countably tight
+noncomputable example := @TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight
+assert_standard_axioms TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight
 -- omega-selection-finite-powers: Omega selection and Rothberger finite powers
 noncomputable example := @TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
 assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega

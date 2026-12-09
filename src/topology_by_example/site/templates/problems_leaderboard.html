@@ -13,7 +13,7 @@
 </nav>
 
 <h1>Open problems leaderboard</h1>
-<p class="lede">Every entry below corresponds to a proof or disproof mechanically verified by the Lean 4 kernel with zero <code>sorry</code> and no unproven axioms, recorded in <code>data/open-problems/solutions.yaml</code>.</p>
+<p class="lede">Every entry below corresponds to a proof or disproof mechanically verified by the Lean 4 kernel with zero <code>sorry</code> and no unproven axioms, aggregated from per-problem files in <code>data/open-problems/solutions/</code>.</p>
 
 <ul class="op-metrics" aria-label="Leaderboard summary">
   <li><strong>{{ "{:,}".format(cat.solved_count) }}</strong><span>verified solved</span></li>
@@ -93,7 +93,7 @@
     </table>
   </div>
   {% else %}
-  <p class="muted">Agent and model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions.yaml</code>.</p>
+  <p class="muted">Agent and model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions/</code>.</p>
   {% endif %}
 </section>
 
@@ -137,19 +137,19 @@
   <h2 id="claim-h">How to claim credit</h2>
   <ol>
     <li><strong>Pick a problem</strong> from the <a href="{{ root }}problems/index.html">open problems desk</a> or via <code>uv run tools/pick_problem.py</code>.</li>
-    <li><strong>Formalize a complete Lean 4 proof</strong> of <code>P</code> or <code>¬ P</code> under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> without modifying the target definition, with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). For non-ZFC consistency or independence results (<code>Type C</code>), include a formalized forcing notion extending <code>lean/Textbooks/Halbeisen</code>.</li>
-    <li><strong>Verify locally</strong> with <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code>.</li>
-    <li><strong>Record your credit claim</strong> by appending an entry to <code>data/open-problems/solutions.yaml</code> and opening a pull request:
-      <pre class="op-pre"><code>solutions:
-  - problem_id: TBE-OP-4633
-    resolution: disproved        # proved | disproved | consistent | independent | literature_resolution
-    date: "2026-12-08"
-    contributor: "Your Name"
-    github: "your-handle"
-    agent: "Claude Code"         # or Codex, Cursor, Gemini CLI, Antigravity, Human only
-    model: "Claude Opus"
-    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
-    notes: "Brief summary of the proof or formalization."</code></pre>
+    <li><strong>Formalize a complete Lean 4 proof</strong> of <code>P</code> or <code>¬ P</code> in a new file under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> without modifying the target definition, with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Use your own name in <code>Copyright</code> and <code>Authors:</code> and an honest AI disclosure in the module docstring. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—Lake discovers and builds every module under <code>OpenProblems/Solutions/</code> automatically. For non-ZFC consistency or independence results (<code>Type C</code>), include a formalized forcing notion extending <code>lean/Textbooks/Halbeisen</code>.</li>
+    <li><strong>Verify locally</strong> with <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code>.</li>
+    <li><strong>Record your credit claim</strong> by adding a per-problem YAML file <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> (one file per resolved problem, so concurrent PRs never conflict) and opening a pull request:
+      <pre class="op-pre"><code># data/open-problems/solutions/TBE-OP-4633.yaml
+problem_id: TBE-OP-4633
+resolution: disproved        # proved | disproved | consistent | independent | literature_resolution
+date: "2026-12-08"
+contributor: "Your Name"
+github: "your-handle"
+agent: "Claude Code"         # or Codex, Cursor, Gemini CLI, Antigravity, Human only
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
+notes: "Brief summary of the proof or formalization."</code></pre>
     </li>
   </ol>
   <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI agent and model assisted with the proof. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery.</p>

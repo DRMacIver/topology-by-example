@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1251
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1251.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
+notes: 'If every ccc poset has Knaster''s property K₂, then 𝔟 > ℵ₁. This follows from S. Todorčević, "Remarks
+  on cellularity in products", Compositio Math. 57 (1986), Theorem 15 (the paper was read): if 𝔟 = ℵ₁
+  there is a productively ccc poset without property K₂. The formal proof specialises Lemmas 13 and 16
+  and Theorem 15 of that paper: from an unbounded family of size ℵ₁ it builds an ω₁-scale of monotone
+  functions, and the poset of finite sets of indices whose functions are pairwise incomparable pointwise,
+  ordered by inclusion, is ccc (by a Δ-system argument, with a countable set of representatives over finite
+  data in place of the paper''s density argument) but has no uncountable family of pairwise compatible
+  singletons. The wording of the problem in the catalogue''s source (Todorčević, Partition Problems in
+  Topology, 1989, §7.16) was not checked. This formalizes a published result and is not claimed as new.'

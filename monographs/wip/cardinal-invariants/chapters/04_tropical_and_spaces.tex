@@ -1,0 +1,452 @@
+\chapter{Tropical Disjoint-Sum Calculus and Parameterized Hausdorff Families}
+\label{ch:tropical-spaces}
+
+How does one populate hundreds of distinct relative orderings of
+$(c, d, w, L, \chi, \card{X})$ without hand-crafting a bespoke space for every
+cell?  The answer is an algebraic principle: under disjoint sums $X \oplus Y$,
+all six Classic Six cardinal functions are \emph{max-additive} (tropical).
+Consequently, a small library of parameterized infinite Hausdorff ``atoms''
+generates a vast lattice of distinct cardinal-function vectors by taking finite
+disjoint sums of at most six summands.
+
+\section{The Tropical Disjoint-Sum Calculus and Operator Transfer Laws}
+\label{sec:tropical-calculus}
+
+The module \texttt{TopologyByExample.Cardinals.Operators} proves exact transfer
+laws for disjoint sums, products, compact factors, discrete factors, subspaces,
+and continuous surjections.
+
+\begin{theorem}[Tropical disjoint-sum law]
+\label{thm:tropical-sum}
+Let $X$ and $Y$ be infinite topological spaces, and denote by
+\[
+  \mathbf{v}(X) = \bigl(c(X),\; d(X),\; w(X),\; L(X),\; \chi(X),\; \card{X}\bigr)
+\]
+the Classic Six vector of $X$ (\texttt{classicSixVec}).  Then the disjoint
+union $X \oplus Y$ is infinite, preserves $\Ttwo$ separation, and satisfies
+\[
+  \mathbf{v}(X \oplus Y)_i = \max\bigl(\mathbf{v}(X)_i,\; \mathbf{v}(Y)_i\bigr)
+  \qquad (i \in \{0, 1, 2, 3, 4, 5\})
+\]
+(\texttt{classicSixVec\_sum}, proved via \texttt{cellularity\_sum},
+\texttt{density\_sum}, \texttt{weight\_sum}, \texttt{lindelofDegree\_sum},
+\texttt{character\_sum}, and \texttt{card\_sum}).
+\end{theorem}
+
+\begin{corollary}[Tropical realizability criterion]
+\label{cor:tropical-criterion}
+Let $\mathcal{A}$ be any collection of infinite Hausdorff spaces whose Classic
+Six vectors take values in a strict chain of cardinals.  A target vector
+$T = (T_0, \dots, T_5)$ is realised by a finite disjoint sum of members of
+$\mathcal{A}$ if and only if for each coordinate $i \in \{0, \dots, 5\}$ there
+exists an atom $A_i \in \mathcal{A}$ satisfying
+$\mathbf{v}(A_i)_j \le T_j$ for all $j$ and $\mathbf{v}(A_i)_i = T_i$.
+In particular, every realizable target requires at most six atoms.
+\end{corollary}
+
+In fact, as we verify in \cref{ch:classification}, every one of our $174$
+$\ZFC$ witnesses uses at most five atoms (and every singular-$\omega$ witness
+at most two), while every one of our $677$ conditional gap witnesses uses at
+most six atoms.
+
+\begin{proposition}[Product, subspace, and surjection laws]
+\label{prop:operators}
+For topological spaces $X$ and $Y$ (with $X, Y$ nonempty where required):
+\begin{enumerate}
+  \item \textbf{Products:} $\card{X \times Y} = \max(\card{X}, \card{Y})$
+  (for infinite $X, Y$), $w(X \times Y) = \max(w(X), w(Y))$,
+  $\chi(X \times Y) = \max(\chi(X), \chi(Y))$, and
+  $d(X \times Y) \le \max(d(X), d(Y))$
+  (\texttt{card\_prod}, \texttt{weight\_prod}, \texttt{character\_prod},
+  \texttt{density\_prod\_le}).
+  \item \textbf{Compact factors (tube lemma):} if $K$ is compact and nonempty,
+  then $L(X \times K) = L(X)$ (\texttt{lindelofDegree\_prod\_compact\_right});
+  in particular $L(K) = \aleph_0$ for compact $K$ (\texttt{lindelofDegree\_compact})
+  and for $\sigma$-compact spaces (\texttt{lindelofDegree\_sigmaCompact}).
+  \item \textbf{Discrete factors:} if $D$ is discrete and nonempty, then
+  $c(D \times Y) = \max(\card{D}_{\ge \aleph_0}, c(Y))$,
+  $d(D \times Y) = \max(\card{D}_{\ge \aleph_0}, d(Y))$, and
+  $L(D \times Y) = \max(\card{D}_{\ge \aleph_0}, L(Y))$
+  (\texttt{cellularity\_prod\_discrete\_left},
+  \texttt{density\_prod\_discrete\_left},
+  \texttt{lindelofDegree\_prod\_discrete\_left}).
+  \item \textbf{Dense subspaces:} if $D \subseteq X$ is dense, then
+  $c(D) = c(X)$ (\texttt{cellularity\_dense\_subtype}), and if $X$ is regular,
+  then $\chi(x, D) = \chi(x, X)$ for all $x \in D$
+  (\texttt{localCharacter\_dense\_subtype}).
+  \item \textbf{Continuous surjections:} if $f : X \to Y$ is continuous and
+  surjective, then $c(Y) \le c(X)$, $d(Y) \le d(X)$, and $L(Y) \le L(X)$
+  (\texttt{cellularity\_le\_of\_continuous\_surjective},
+  \texttt{density\_le\_of\_continuous\_surjective},
+  \texttt{lindelofDegree\_le\_of\_continuous\_surjective}).
+\end{enumerate}
+\end{proposition}
+
+\section{Combinatorial Engines: Independent Families and \texorpdfstring{$\Delta$}{Delta}-Systems}
+\label{sec:combinatorial-engines}
+
+Two classical infinitary combinatorial theorems power our core families in
+\texttt{TopologyByExample.\allowbreak Cardinals.\allowbreak SpacesCore}:
+
+\begin{theorem}[Hausdorff--Fichtenholz--Kantorovich independent families \cite{fichtenholz-kantorovich-1934,hausdorff-1936}]
+\label{thm:indep-family}
+For every infinite type $\alpha$, there exists a carrier type
+$\mathrm{IndepCarrier}(\alpha)$ of cardinality $\card{\alpha}$
+(\texttt{mk\_indepCarrier}) and a family of subsets
+$\{A_S \subseteq \mathrm{IndepCarrier}(\alpha) : S \subseteq \alpha\}$
+(\texttt{indepSet}) of cardinality $2^{\card{\alpha}}$ that is strongly
+independent: for every pair of disjoint finite collections
+$P, N \subseteq \pow{\alpha}$, the Boolean combination
+\[
+  \Bigl(\bigcap_{S \in P} A_S\Bigr) \cap \Bigl(\bigcap_{S \in N} A_S^c\Bigr)
+\]
+is infinite (\texttt{indepSet\_bool\_comb\_infinite}).
+\end{theorem}
+
+\begin{proof}[Construction idea]
+Take $\mathrm{IndepCarrier}(\alpha) = \bigl\{(F, \mathcal{G}) : F \in [\alpha]^{<\omega},\; \mathcal{G} \subseteq \pow{F}\bigr\} \times \N$,
+and set $(F, \mathcal{G}, n) \in A_S \iff (S \cap F) \in \mathcal{G}$.  Given
+disjoint finite families $P, N \subseteq \pow{\alpha}$, choose a single finite
+subset $F \subseteq \alpha$ that separates every pair of distinct sets in
+$P \cup N$, and put $\mathcal{G} = \{S \cap F : S \in P\}$.  Then
+$(F, \mathcal{G}, n)$ belongs to the required Boolean combination for every
+$n \in \N$.
+\end{proof}
+
+\begin{theorem}[Finite $\Delta$-system lemma \cite{shanin-1946,kunen-1980-independence-proofs}]
+\label{thm:delta-system}
+Every uncountable family $\mathcal{F}$ of finite subsets of a type $\alpha$
+contains an uncountable $\Delta$-system: an uncountable subfamily
+$\mathcal{G} \subseteq \mathcal{F}$ and a root $R \in [\alpha]^{<\omega}$ such
+that $A \cap B = R$ for all distinct $A, B \in \mathcal{G}$
+(\texttt{exists\_uncountable\_delta\_system}).
+\end{theorem}
+
+Using \cref{thm:indep-family}, we obtain both the
+Hewitt--Marczewski--Pondiczery theorem on the density of Cantor cubes
+\cite{pondiczery-1944,hewitt-1946,marczewski-1947} and independent-filter
+spaces of maximal local character $2^\kappa$.  Using \cref{thm:delta-system},
+we obtain Marczewski's theorem that every Cantor cube $\Cant^\kappa$ has the
+countable chain condition $c(\Cant^\kappa) = \aleph_0$ \cite{marczewski-1947}.
+
+\section{Core and Advanced Parameterized Hausdorff Families}
+\label{sec:thirteen-families}
+
+Our Lean~4 library (\texttt{SpacesCore.lean} and \texttt{SpacesAdvanced.lean})
+first constructs thirteen core and advanced parameterized infinite Hausdorff
+families (together with general Alexandroff duplicate and Pixley--Roy functors
+and composite products), summarized in \cref{tab:families}; six further frontier
+constructions in \texttt{SpacesFrontier.lean} are developed in
+\cref{sec:frontier-families}.  Every vector entry in \cref{tab:families}
+is an exact $\ZFC$ equality proved in Lean~4.
+
+\begin{table}[ht]
+\centering
+\caption{Parameterized infinite Hausdorff families and composite atoms verified in \texttt{SpacesCore.lean} and \texttt{SpacesAdvanced.lean}.  Here $\kappa \ge \aleph_0$ is an arbitrary infinite cardinal and $\mu$ satisfies $\aleph_0 \le \mu \le \cont$.}
+\label{tab:families}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & Lean~4 type & Exact $(c, d, w, L, \chi, \card{X})$ & Parameter \\
+\midrule
+Discrete space & \texttt{DiscreteCard $\kappa$} & $(\kappa, \kappa, \kappa, \kappa, \aleph_0, \kappa)$ & $\kappa \ge \aleph_0$ \\
+Fort space & \texttt{FortCard $\kappa$} & $(\kappa, \kappa, \kappa, \aleph_0, \kappa, \kappa)$ & $\kappa \ge \aleph_0$ \\
+Cantor cube & \texttt{CantorCube $\kappa$} & $(\aleph_0, d, \kappa, \aleph_0, \kappa, 2^\kappa)$\textsuperscript{a} & $\kappa \ge \aleph_0$ \\
+$\Sigma_0$-product & \texttt{SigmaZero $\kappa$} & $(\aleph_0, \kappa, \kappa, \aleph_0, \kappa, \kappa)$ & $\kappa \ge \aleph_0$ \\
+Cantor subspace & \texttt{SubspaceCantor $\mu$} & $(\aleph_0, \aleph_0, \aleph_0, \aleph_0, \aleph_0, \mu)$ & $\aleph_0 \le \mu \le \cont$ \\
+Dense cube sub. & \texttt{CountableDenseCube $\mu$} & $(\aleph_0, \aleph_0, \mu, \aleph_0, \mu, \aleph_0)$ & $\aleph_0 \le \mu \le \cont$ \\
+Indep.\ filter & \texttt{FilterSpace $\kappa$} & $(\kappa, \kappa, 2^\kappa, \kappa, 2^\kappa, \kappa)$ & $\kappa \ge \aleph_0$ \\
+Kat\v{e}tov + Filter & \texttt{KatetovDiscrete $\kappa$ $\oplus$ FilterSpace $\kappa$} & $(\kappa, \kappa, 2^{2^\kappa}, 2^{2^\kappa}, 2^\kappa, 2^{2^\kappa})$ & $\kappa \ge \aleph_0$ \\
+Alexandroff dup. & \texttt{AlexandroffDup (CantorCube $\kappa$)} & $(2^\kappa, 2^\kappa, 2^\kappa, \aleph_0, \kappa, 2^\kappa)$ & $\kappa \ge \aleph_0$ \\
+Alex.\ dup.\ sub. & \texttt{AlexandroffDup (SubspaceCantor $\mu$)} & $(\mu, \mu, \mu, \aleph_0, \aleph_0, \mu)$ & $\aleph_0 \le \mu \le \cont$ \\
+Pixley--Roy cube & \texttt{PixleyRoy (CantorCube $\kappa$) $\oplus$ FortCard $\kappa$} & $(\kappa, 2^\kappa, 2^\kappa, 2^\kappa, \kappa, 2^\kappa)$ & $\kappa \ge \aleph_0$ \\
+Pixley--Roy sub. & \texttt{PixleyRoy (SubspaceCantor $\mu$)} & $(\aleph_0, \mu, \mu, \mu, \aleph_0, \mu)$ & $\aleph_0 \le \mu \le \cont$ \\
+Sorgenfrey sub. & \texttt{SorgenfreySub $\mu$} & $(\aleph_0, \aleph_0, \mu, \aleph_0, \aleph_0, \mu)$ & $\aleph_0 \le \mu \le \cont$ \\
+Niemytzki sub. & \texttt{NiemytzkiSub $\mu$} & $(\aleph_0, \aleph_0, \mu, \mu, \aleph_0, \mu)$ & $\aleph_0 \le \mu \le \cont$ \\
+Sep.\ filter space & \texttt{SeparableFilterSpace} & $(\aleph_0, \aleph_0, 2^\cont, \cont, 2^\cont, \cont)$ & fixed (\texttt{Type~0}) \\
+$\beta D(\kappa)$-profile & \texttt{FortCard $\kappa$ $\times$ CantorCube $(2^\kappa)$} & $(\kappa, \kappa, 2^\kappa, \aleph_0, 2^\kappa, 2^{2^\kappa})$ & $\kappa \ge \aleph_0$ \\
+$\Sigma_0 \times \Cant^{2^\kappa}$ & \texttt{SigmaZero $\kappa$ $\times$ CantorCube $(2^\kappa)$} & $(\aleph_0, \kappa, 2^\kappa, \aleph_0, 2^\kappa, 2^{2^\kappa})$ & $\kappa \ge \aleph_0$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+{\footnotesize \textsuperscript{a}For \texttt{CantorCube $\kappa$}, Hewitt--Marczewski--Pondiczery gives $d(\Cant^\kappa) \le \nu$ whenever $\kappa \le 2^\nu$; in particular $d(\Cant^{\aleph_0}) = d(\Cant^\cont) = \aleph_0$ exactly in $\ZFC$.}
+\end{table}
+
+We highlight the mathematical ideas behind the more subtle constructions:
+
+\begin{construction}[Core cube, $\Sigma_0$, and dense-subspace families]
+\label{con:core-families}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Cantor cube $\Cant^\kappa$} (\texttt{CantorCube $\kappa$}):
+  compact Hausdorff, $w = \chi = \kappa$, $\card{\Cant^\kappa} = 2^\kappa$,
+  $L = \aleph_0$, and $c = \aleph_0$ by \cref{thm:delta-system}.  When
+  $\kappa \le 2^\nu$, \cref{thm:indep-family} maps $\mathrm{IndepCarrier}(\nu)$
+  onto a dense subset of $\Cant^\kappa$ of size $\le \nu$
+  (\texttt{CantorCube.density\_le\_of\_le\_two\_pow}).
+  \item \textbf{Finite-support subspace $\Sigma_0(\kappa) \subseteq \Cant^\kappa$}
+  (\texttt{SigmaZero $\kappa$}): functions $f : \kappa \to \{0, 1\}$ with
+  finite support.  It is dense in $\Cant^\kappa$ (so $c = \aleph_0$ and
+  $\chi = w = \kappa$ by \cref{prop:operators}(4)), $\sigma$-compact as the
+  countable union of the compact sets $K_n = \{f : \card{\supp(f)} \le n\}$
+  (so $L = \aleph_0$), and every dense set $D$ must cover all $\kappa$
+  coordinates with finite supports (so $d = \card{\Sigma_0(\kappa)} = \kappa$).
+  This single family separates $c = L = \aleph_0$ from
+  $d = w = \chi = \card{X} = \kappa$ in $\ZFC$ for every infinite $\kappa$.
+  \item \textbf{Countable dense subspace of $\Cant^\mu$}
+  (\texttt{CountableDenseCube $\mu$}, $\aleph_0 \le \mu \le \cont$): by
+  Hewitt--Marczewski--Pondiczery, $\Cant^\mu$ admits a countably infinite dense
+  subspace $D$.  By regularity of $\Cant^\mu$ (\cref{prop:operators}(4)),
+  $\chi(D) = w(D) = \mu$, while $c(D) = d(D) = L(D) = \card{D} = \aleph_0$.
+  This is our primary witness for $w(X) = \chi(X) > \card{X}$.
+\end{itemize}
+\end{construction}
+
+\begin{construction}[Filter, Kat\v{e}tov, Alexandroff, and Pixley--Roy families]
+\label{con:advanced-families}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Independent-filter space} (\texttt{FilterSpace $\kappa$}):
+  adjoin one non-isolated point $\infty$ to the discrete set
+  $\mathrm{IndepCarrier}(\kappa)$, taking finite intersections of sets
+  $A_S$ minus finite sets (\cref{thm:indep-family}) as a neighbourhood base at
+  $\infty$.  Any open neighbourhood base $\mathcal{B}$ at $\infty$ must record
+  every $S \subseteq \kappa$ in some finite witness family $P_B$ ($B \in \mathcal{B}$),
+  forcing $\card{\mathcal{B}} \cdot \aleph_0 \ge 2^\kappa$ and hence
+  $\chi = w = 2^\kappa > \kappa = c = d = L = \card{X}$.
+  \item \textbf{Kat\v{e}tov extension of discrete $\kappa$}
+  (\texttt{KatetovDiscrete $\kappa$} \cite{katetov-1940}): the space of all
+  ultrafilters on $\kappa$, where principal ultrafilters are isolated and basic
+  neighbourhoods of a free ultrafilter $u$ are $\{u\} \cup A$ for $A \in u$.
+  It is Hausdorff of size $2^{2^\kappa}$, has the $\kappa$ principal
+  ultrafilters as an open dense set ($c = d = \kappa$), has the $2^{2^\kappa}$
+  free ultrafilters as a closed discrete set ($L = w = 2^{2^\kappa}$), and has
+  $\chi \le 2^\kappa$.  Taking the disjoint sum with \texttt{FilterSpace $\kappa$}
+  pins $\chi = 2^\kappa$ exactly in $\ZFC$.
+  \item \textbf{General Alexandroff duplicate $\AD(X)$}
+  (\texttt{AlexandroffDup $X$}): two copies of a $\Ttwo$ space $X$, with the
+  second copy isolated and basic neighbourhoods of $(x, 0)$ given by
+  $(V \times \{0\}) \cup ((V \setminus \{x\}) \times \{1\})$.  For every
+  infinite $\Ttwo$ space $X$, $\AD(X)$ is $\Ttwo$ with
+  $c = d = \card{\AD(X)} = \card{X}$, $L(\AD(X)) = L(X)$,
+  $\chi(\AD(X)) = \chi(X)$, and $w(\AD(X)) = \max(\card{X}, w(X))$.
+  \item \textbf{General Pixley--Roy hyperspace $\PR(X)$}
+  (\texttt{PixleyRoy $X$} \cite{pixley-roy-1969,daniels-1982}): finite subsets
+  of $X$ with basic open intervals $[F, V] = \{G \in [X]^{<\omega} : F \subseteq G \subseteq V\}$.
+  For every infinite $\Tone$ space $X$, $\PR(X)$ is $\Ttwo$ with
+  $d = L = \card{\PR(X)} = \card{X}$ (via the closed discrete singleton family
+  $\{\{x\} : x \in X\}$), while $c(\PR(X)) \le w(X)$ and
+  $\chi(\PR(X)) \le w(X)$ (any pairwise disjoint family of nonempty open sets
+  maps injectively into finite subsets of a base $\mathcal{B}$ of $X$).
+\end{itemize}
+\end{construction}
+
+\begin{construction}[Real-line and non-regular separable families in \texttt{Type~0}]
+\label{con:real-families}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Sorgenfrey subspaces} (\texttt{SorgenfreySub $\mu$},
+  $\aleph_0 \le \mu \le \cont$ \cite{sorgenfrey-1947,heath-michael-1971}):
+  $\Q \cup A \subseteq \R_\ell$ with $\card{A} = \mu$.  Inherited from the
+  Sorgenfrey line, it is first countable, separable, ccc, and hereditarily
+  Lindel\"of ($c = d = L = \chi = \aleph_0$), while $w = \card{X} = \mu$
+  because every $x$ is the minimum element of some basic open set inside
+  $[x, x+1)$.
+  \item \textbf{Niemytzki subspaces} (\texttt{NiemytzkiSub $\mu$},
+  $\aleph_0 \le \mu \le \cont$ \cite{steen-seebach-2e}): rational points of the
+  open upper half-plane together with $\mu$ points on the $x$-axis of the
+  Niemytzki plane.  It is separable, ccc, and first countable
+  ($c = d = \chi = \aleph_0$), while the axis points form a closed discrete
+  subset of size $\mu$, giving $L = w = \card{X} = \mu$.
+  \item \textbf{Non-regular separable high-character space}
+  (\texttt{SeparableFilterSpace}): adjoin one limit point $\infty$ to the
+  Niemytzki plane, requiring a subset $U \ni \infty$ to have open trace in the
+  Niemytzki plane and axis trace in the independent cofinite filter of
+  \cref{thm:indep-family} (transferred to $\R$ via a bijection
+  $\mathrm{IndepCarrier}(\R) \simeq \R$).  Hausdorff separation between $\infty$
+  and an axis point $(x_0, 0)$ holds by shrinking tangent discs around all
+  $x \ne x_0$ to radius
+  $r(x) = \min\bigl((x - x_0)^2/16,\; \card{x - x_0}/4\bigr)$, ensuring
+  disjointness from the unit tangent disc at $(x_0, 0)$.  The rational upper
+  half-plane remains countable and dense ($c = d = \aleph_0$), the complement
+  of $A_\emptyset$ on the axis is closed discrete of size $\cont$
+  ($L = \card{X} = \cont$), and the independent filter forces
+  $\chi = w = 2^\cont > 2^{d}$.
+\end{itemize}
+\end{construction}
+
+\begin{remark}[Avoiding Stone--{\v{C}}ech ultrafilter character computations]
+\label{rem:beta-shortcut}
+The Stone--{\v{C}}ech compactification $\beta D(\kappa)$ of a discrete space of
+size $\kappa$ is famous for achieving $(c, d, w, L, \chi, \card{X}) = (\kappa, \kappa, 2^\kappa, \aleph_0, 2^\kappa, 2^{2^\kappa})$.
+In \texttt{SpacesAdvanced.lean}, we achieve this exact Classic Six vector in
+$\ZFC$ via the elementary compact product
+\texttt{FortCard $\kappa$ $\times$ CantorCube $(2^\kappa)$}
+(\texttt{classicSixVec\_fort\_prod\_cantorTwoPow}), combining compactness,
+Hewitt--Marczewski--Pondiczery ($d(\Cant^{2^\kappa}) \le \kappa$), and the
+$\kappa$ isolated slices of \texttt{FortCard $\kappa$}.
+\end{remark}
+
+\section{Frontier Constructions and the Singular-Cofinality \texorpdfstring{$\beth_\omega$}{beth-omega} Family}
+\label{sec:frontier-families}
+
+To push $\ZFC$ coverage past half of the $306$-element $\GCH$ core, the module
+\texttt{TopologyByExample.\allowbreak Cardinals.\allowbreak SpacesFrontier}
+introduces six additional
+parameterized infinite Hausdorff constructions in $\ZFC$: a sequential star-fan
+character booster, two higher-cardinal non-regular refinements along dense
+subspaces of $\Sigma_0(\kappa) \times \Cant^{2^\kappa}$, a first-countability
+preservation theorem for Pixley--Roy hyperspaces, and a five-family
+singular-cofinality Baire calculus anchored at $\beth_\omega$
+(\cref{tab:frontier-families}).
+
+\begin{table}[ht]
+\centering
+\caption{Frontier Hausdorff families and composites verified in \texttt{SpacesFrontier.lean}.  Here $\kappa \ge \aleph_0$ is arbitrary, $\mu$ satisfies $\kappa \le \mu \le 2^\kappa$, and in the lower block $\kappa^{\aleph_0} > \kappa$ holds at $\kappa = \beth_\omega$ by K\"onig's inequality.}
+\label{tab:frontier-families}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & Lean~4 type & Exact $(c, d, w, L, \chi, \card{X})$ & Regime \\
+\midrule
+Sequential star-fan & \texttt{StarFan (SigmaZero $\kappa$ $\times$ CantorCube $\mu$)} & $(\aleph_0, \kappa, 2^\mu, \aleph_0, 2^\mu, 2^\mu)$ & $\kappa \le \mu \le 2^\kappa$ \\
+Dense Kat\v{e}tov & \texttt{KatetovDenseSig $\kappa$} & $(\aleph_0, \kappa, 2^{2^\kappa}, 2^{2^\kappa}, 2^\kappa, 2^{2^\kappa})$ & $\kappa \ge \aleph_0$ \\
+Higher sep.\ filter & \texttt{SepFilterSig $\kappa$} & $(\aleph_0, \kappa, 2^{2^\kappa}, 2^\kappa, 2^{2^\kappa}, 2^\kappa)$ & $\kappa \ge \aleph_0$ \\
+\midrule
+Baire space & \texttt{BaireSpace $\kappa$} & $(\kappa, \kappa, \kappa, \kappa, \aleph_0, \kappa^{\aleph_0})$ & $\kappa \ge \aleph_0$ \\
+Sorgenfrey--Baire & \texttt{SorgenfreyBaire $\kappa$} & $(\kappa, \kappa, \kappa^{\aleph_0}, \kappa, \aleph_0, \kappa^{\aleph_0})$ & $\kappa \ge \aleph_0$ \\
+Tree space & \texttt{TreeSpace $\kappa$} & $(\kappa, \kappa, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \aleph_0, \kappa^{\aleph_0})$ & $\kappa \ge \aleph_0$ \\
+Alex.\ dup.\ Baire & \texttt{AlexandroffDup (BaireSpace $\kappa$)} & $(\kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa, \aleph_0, \kappa^{\aleph_0})$ & $\kappa \ge \aleph_0$ \\
+Pixley--Roy Baire & \texttt{PixleyRoy (BaireSpace $\kappa$) $\oplus$ DiscreteCard $\kappa$} & $(\kappa, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \aleph_0, \kappa^{\aleph_0})$ & $\kappa \ge \aleph_0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{construction}[Star-fan, dense Kat\v{e}tov, and higher separable-filter extensions]
+\label{con:frontier-beth}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Sequential star-fan operator} (\texttt{StarFan $Y$}): given an
+  uncountable $\Ttwo$ space $Y$, equip $\mathrm{Option}(\N \times Y)$ with the
+  topology in which $U$ is open if and only if (i) for every $n \in \N$, the
+  slice $\{y \in Y : (n, y) \in U\}$ is open in $Y$, and (ii) whenever the apex
+  $\infty = \mathrm{none}$ lies in $U$, there exists $N \in \N$ such that
+  $\{y \in Y : (n, y) \notin U\}$ is finite for all $n \ge N$.  Because each
+  slice $\{n\} \times Y$ is clopen and homeomorphic to $Y$, the space is $\Ttwo$
+  and preserves $c$, $d$, $L = \aleph_0$, and $\card{X}$.  Whenever
+  $\card{Y} > \aleph_0$, $\chi(Y) \le \card{Y}$, and $\card{Y}^{\aleph_0} = \card{Y}$,
+  a Cantor diagonalization over any candidate neighbourhood base of size
+  $< \card{Y}$ at $\infty$ forces $\chi(\mathrm{StarFan}(Y)) = w(\mathrm{StarFan}(Y)) = \card{Y}$.
+  Applying this to $Y = \Sigma_0(\kappa) \times \Cant^\mu$
+  ($\aleph_0 \le \kappa \le \mu \le 2^\kappa$) yields
+  $(\aleph_0, \kappa, 2^\mu, \aleph_0, 2^\mu, 2^\mu)$
+  (\texttt{classicSixVec\_starFan\_sigmaZero\_prod\_cantor}), separating
+  $c = L = \aleph_0 < d = \kappa < w = \chi = \card{X} = 2^\mu$ for both
+  $\mu = \kappa$ and $\mu = 2^\kappa$.
+
+  \item \textbf{Kat\v{e}tov-on-dense refinement} (\texttt{KatetovDenseSig $\kappa$}):
+  choose a dense subset $D \subseteq Y = \Sigma_0(\kappa) \times \Cant^{2^\kappa}$
+  of cardinality at most $\kappa$ (via Hewitt--Marczewski--Pondiczery,
+  \texttt{sigCantDenseSet $\kappa$}), and refine the topology on $Y$ by
+  declaring $U \subseteq Y$ open if and only if $U \cap D$ is open in the
+  subspace topology of $D$ and every $y \in U \setminus D$ admits an open
+  $V \subseteq Y$ with $y \in V$ and $V \cap D \subseteq U$.  Then $D$ remains
+  open and dense (giving $c = \aleph_0$ and $d = \kappa$), $Y \setminus D$
+  becomes closed discrete of cardinality $2^{2^\kappa}$ (forcing
+  $L = w = \card{X} = 2^{2^\kappa}$), while every point retains a neighbourhood
+  base of size $\le w(Y) = 2^\kappa$, yielding
+  $(\aleph_0, \kappa, 2^{2^\kappa}, 2^{2^\kappa}, 2^\kappa, 2^{2^\kappa})$
+  (\texttt{classicSixVec\_katetovDenseSig}).
+
+  \item \textbf{Higher separable-filter space} (\texttt{SepFilterSig $\kappa$}):
+  generalizing \texttt{SeparableFilterSpace} to arbitrary $\kappa \ge \aleph_0$,
+  take carrier
+  $\mathrm{Option}\bigl((D \times \N) \oplus \mathrm{IndepCarrier}(2^\kappa)\bigr)$
+  where $D = \mathtt{sigCantDenseSet}\;\kappa$.  Each slice $D \times \{n\}$ is
+  open with the subspace topology of $D$; each $i \in \mathrm{IndepCarrier}(2^\kappa)$
+  is paired with a distinct single-coordinate indicator point of $\Cant^{2^\kappa}$
+  whose neighbourhoods contain $(V \cap D) \times [N, \infty)$ for an open
+  neighbourhood $V$ of that indicator point; and the apex $\infty$ carries the
+  independent cofinite filter of \cref{thm:indep-family} on
+  $\mathrm{IndepCarrier}(2^\kappa)$.  This space is $\Ttwo$, preserves
+  $c = \aleph_0$ and $d = \kappa$, makes the complement of $A_\emptyset$ closed
+  discrete of size $2^\kappa$ ($L = \card{X} = 2^\kappa$), and achieves
+  $\chi = w = 2^{2^\kappa}$ (\texttt{classicSixVec\_sepFilterSig}).
+\end{itemize}
+\end{construction}
+
+\begin{theorem}[K\"onig's diagonalization at $\beth_\omega$ and first-countable Pixley--Roy]
+\label{thm:konig-and-pr}
+\mbox{}
+\begin{enumerate}
+  \item Define $\beth_0 = \aleph_0$, $\beth_{n+1} = 2^{\beth_n}$
+  (\texttt{bethSeq}), and $\beth_\omega = \sum_{n < \omega} \beth_n$
+  (\texttt{bethOmega}).  Then $\beth_\omega < \beth_\omega^{\aleph_0}$ in
+  $\ZFC$ (\texttt{bethOmega\_lt\_pow\_aleph0}).
+  \item If $X$ is first countable ($\chi(X) = \aleph_0$), then its Pixley--Roy
+  hyperspace $\PR(X)$ is also first countable: $\chi(\PR(X)) = \aleph_0$
+  (\texttt{PixleyRoy.character\_eq\_aleph0}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketches]
+(1) Given any map $F : \beth_\omega \to (\N \to \beth_\omega)$, partition the
+domain into slices $S_n$ of cardinality $\beth_n$.  For each $n \in \N$, the
+set $\{F(x)(n) : x \in S_n\}$ has cardinality at most $\beth_n < \beth_\omega$,
+so we may choose a diagonal value $g(n) \in \beth_\omega$ avoiding all of them;
+then $g \notin \mathrm{range}(F)$, ruling out a surjection.
+
+(2) Fix a countable descending open neighbourhood base
+$\{B(x, n) : n \in \N\}$ at each $x \in X$.  For any finite $F \subseteq X$,
+the countable family of Pixley--Roy intervals
+$\bigl\{[F, \bigcup_{x \in F} B(x, n)] : n \in \N\bigr\}$ forms an open
+neighbourhood base at $F$.
+\end{proof}
+
+\begin{construction}[The singular-cofinality $\beth_\omega$ Baire family]
+\label{con:baire-family}
+For any infinite cardinal $\kappa \ge \aleph_0$ (and in particular at
+$\kappa = \beth_\omega$, where $\kappa < \kappa^{\aleph_0}$ strictly by
+\cref{thm:konig-and-pr}(1)):
+\begin{itemize}
+  \item \textbf{Baire space $\kappa^\omega$} (\texttt{BaireSpace $\kappa$}):
+  countable product of discrete $\kappa$.  It is metrizable (hence first
+  countable, $\chi = \aleph_0$), has a base of finite-prefix cylinders of size
+  $\kappa$ and eventually-constant dense set of size $\kappa$
+  ($c = d = w = L = \kappa$), and has cardinality $\kappa^{\aleph_0}$
+  (\texttt{classicSixVec\_baireSpace}).
+  \item \textbf{Tree space} (\texttt{TreeSpace $\kappa$}): carrier
+  $\kappa^{<\omega} \oplus \kappa^\omega$, with every finite sequence
+  $p \in \kappa^{<\omega}$ isolated and basic neighbourhoods of an infinite
+  branch $f \in \kappa^\omega$ consisting of $f$ together with all finite
+  prefixes $f{\upharpoonright}m$ for $m \ge n$.  The finite sequences are open
+  and dense ($c = d = \kappa$), the branches are closed discrete of size
+  $\kappa^{\aleph_0}$ ($L = w = \card{X} = \kappa^{\aleph_0}$), and $\chi = \aleph_0$
+  (\texttt{classicSixVec\_treeSpace}).
+  \item \textbf{Sorgenfrey--Baire space} (\texttt{SorgenfreyBaire $\kappa$}):
+  let $\mathrm{SorgCoord}(\kappa) = \kappa \times \N$ carry the lexicographic
+  well-ordering induced by a well-ordering of $\kappa$ (so every element has a
+  strict successor and the order is well-founded), and equip
+  $(\mathrm{SorgCoord}(\kappa))^\omega$ with the topology generated by
+  right-half-open lexicographic cylinders
+  $\mathrm{rcyl}(f, n) = \{g : (\forall i < n,\; g(i) = f(i)) \land f \le_{\mathrm{lex}} g\}$.
+  It is $\Ttwo$ and first countable ($\chi = \aleph_0$) with dense set of
+  eventually-constant sequences ($c = d = \kappa$) and weight $\kappa^{\aleph_0}$
+  (each $f$ is the lexicographic minimum of $\mathrm{rcyl}(f, 0)$).  Crucially,
+  every open cover reduces to a subcover of size at most $\kappa$ via a general
+  countable-coinitiality lemma for well-founded linear orders
+  (\texttt{exists\_countable\_coinitial}), giving
+  $(\kappa, \kappa, \kappa^{\aleph_0}, \kappa, \aleph_0, \kappa^{\aleph_0})$
+  (\texttt{classicSixVec\_sorgenfreyBaire}).
+  \item \textbf{Alexandroff duplicate and Pixley--Roy of Baire space:}
+  applying $\AD(\cdot)$ and $\PR(\cdot) \oplus \Disc(\kappa)$ to
+  \texttt{BaireSpace $\kappa$} (using \cref{thm:konig-and-pr}(2) to keep
+  $\chi = \aleph_0$) yields exact vectors
+  $(\kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa, \aleph_0, \kappa^{\aleph_0})$
+  (\texttt{classicSixVec\_alexandroffDup\_baireSpace}) and
+  $(\kappa, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \kappa^{\aleph_0}, \aleph_0, \kappa^{\aleph_0})$
+  (\texttt{classicSixVec\_pixleyRoy\_baireSpace\_sum\_discrete}).
+\end{itemize}
+\end{construction}

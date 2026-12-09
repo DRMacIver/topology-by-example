@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4299
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4299.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
+notes: 'The answer is no: the translation x ↦ x + 1 of the 2-adic integers is a surjective isometry of
+  a compact zero-dimensional metric space that is conjugate to a linear map under no embedding into a
+  Euclidean space. If L ∘ i = i ∘ f, the operators B_j = L^(2^j) − 1 on the span of i(X) tend to 0 and
+  satisfy ‖B_{j+1}‖ ≥ ‖B_j‖ once ‖B_j‖ ≤ 1, so some B_k vanishes and f^(2^k) is the identity, which is
+  false. This is the no-small-subgroups property of linear groups applied to the closure of the powers
+  of f, a copy of the 2-adic integers; the negative answer is a short consequence of the standard fact
+  that continuous finite-dimensional representations of profinite groups have finite image (stated, for
+  example, in Polterovich, Shalom and Shem-Tov, J. London Math. Soc. 107 (2023), §2.1). The question as
+  printed in the Topology Proceedings problem section (vol. 2 (1977), p. 662) and in Pearl''s list has
+  no further hypotheses, and neither records a solution; no source stating this example as an answer to
+  the problem was found. It is a short deduction from published facts and is not claimed as new.'

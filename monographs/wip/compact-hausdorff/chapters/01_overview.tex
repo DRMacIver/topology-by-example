@@ -168,17 +168,19 @@ proved in Part~\ref{part:theorems} (including the collapse
 $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$ of
 \cref{thm:f-ccc-ed}) reduce the universe of possible profiles to a certified
 cover of $598$ candidates. Of these $598$ candidates, $179$ ($29.9\%$) are
-witnessed unconditionally in $\ZFC$ and $257$ ($43.0\%$) are witnessed
+witnessed unconditionally in $\ZFC$ and $259$ ($43.3\%$) are witnessed
 conditionally only under $\Diam$ ($137$), $\mathfrak{s}/2^{\aleph_1}$ ($44$,
 including $10$ combined with $\ST$), $\CH$ ($32$), $\ST$ ($19$),
 $\mathfrak{b}=\aleph_1$ ($11$), $\mathsf{MA}(\sigma\text{-centred}) +
 \neg\CH$ ($11$, including $3$ combined with $\ST$), or
-$\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ ($3$, certified jointly consistent in
-Lean~4 by Model~6 of our forcing library), giving $436$ resolved profiles
-($72.9\%$) and leaving $162$ unresolved candidates ($27.1\%$). Across all
-witness recipes, \cref{app:spaces} indexes $109$ base spaces in total ($50$
-$\ZFC$ base spaces plus $59$ additional spaces appearing only in conditional
-recipes: $56$ requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
+$\mathsf{NSV}/\mathsf{NSV}_\sigma$ ($5$: $3$ under $\mathsf{MA}(\aleph_1) +
+\mathsf{NSV}$ via Model~6 and $2$ under $\ST +
+\mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$ via
+Model~6b of our forcing library), giving $438$ resolved profiles ($73.2\%$) and
+leaving $160$ unresolved candidates ($26.8\%$). Across all witness recipes,
+\cref{app:spaces} indexes $110$ base spaces in total ($50$ $\ZFC$ base spaces
+plus $60$ additional spaces appearing only in conditional recipes: $57$
+requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
 
 Inspecting \cref{tab:ch-property-coverage} row by row reveals the geometry of
 the compact Hausdorff universe:
@@ -211,19 +213,23 @@ the compact Hausdorff universe:
     ($70/79$, $88.6\%$, with all $9$ remaining rows inside
     $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$), sequential
     compacta $\mathrm{Seq}$ ($164/190$, $86.3\%$), radial compacta
-    $\mathrm{Rad}$ ($188/218$, $86.2\%$), Fr\'echet--Urysohn compacta
+    $\mathrm{Rad}$ ($190/218$, $87.2\%$), Fr\'echet--Urysohn compacta
     $\mathrm{FU}$ ($145/171$, $84.8\%$, with all $26$ remaining rows inside
     $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$),
-    sequentially compact spaces $\mathrm{SeqC}$ ($285/353$, $80.7\%$),
+    sequentially compact spaces $\mathrm{SeqC}$ ($287/353$, $81.3\%$),
     hereditarily separable compacta $\mathrm{hSep}$ ($51/69$, $73.9\%$, with
     every remaining row excluded under $\mathsf{MA}(\aleph_1)$ by
     \cref{thm:ma-szentmiklossy-s}), Eberlein compacta $\mathrm{Eb}$ ($30/41$,
     $73.2\%$, all $\ZFC$, with all $11$ remaining candidates in
-    $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$), countably tight
-    compacta $t\le\omega$ ($255/360$, $70.8\%$), connected compacta $\mathrm{C}$
-    ($130/184$, $70.7\%$), and Corson compacta $\mathrm{Cor}$ ($57/83$,
-    $68.7\%$, with all $6$ remaining $\mathrm{ccc}$ rows excluded in Lean~4
-    under both $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$,
+    $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$ formally refuted in
+    Lean~4 under $\diamondsuit_{\mathrm{stat}}$ in $L$ by
+    \cref{thm:watson-fleissner-corson}), countably tight compacta $t\le\omega$
+    ($255/360$, $70.8\%$), connected compacta $\mathrm{C}$ ($130/184$,
+    $70.7\%$), and Corson compacta $\mathrm{Cor}$ ($57/83$, $68.7\%$, with all
+    $26$ remaining rows formally refuted in Lean~4 under
+    $\diamondsuit_{\mathrm{stat}}$ in $L$ by \cref{thm:watson-fleissner-corson},
+    and all $6$ remaining $\mathrm{ccc}$ rows additionally excluded under both
+    $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$,
     \cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}).
   \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
     are strongly concentrated in specific structural regimes. For $\mathrm{hSep}$,
@@ -247,18 +253,21 @@ the compact Hausdorff universe:
     $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$ supplies $11$ profiles
     (Gruenhage--Nyikos squares, the Mr\'owka $Q$-set compactum and its
     connected cone, and their $\ST$ combinations); and
-    $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ supplies $3$ profiles
-    (Nyikos--Soukup--Veli\v{c}kovi\'c completely normal $\gamma\N$
-    compactifications). By contrast, all $30$ resolved Eberlein profiles---along
-    with $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$---are witnessed
-    unconditionally in $\ZFC$.
+    $\mathsf{NSV}/\mathsf{NSV}_\sigma$ supplies $5$ profiles
+    ($3$ Nyikos--Soukup--Veli\v{c}kovi\'c completely normal $\gamma\N$
+    compactifications under $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$ and $2$
+    Souslin--$\gamma\N_\sigma$ sums under $\ST +
+    \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$). By
+    contrast, all $30$ resolved Eberlein profiles---along with $\mathrm{Fin}$,
+    $\mathrm{Cnt}$, and $\mathrm{Met}$---are witnessed unconditionally in
+    $\ZFC$.
   \item \textbf{Unresolved bulk and the seven-triple size-$3$ frontier.} The
-    $162$ remaining unresolved candidates concentrate inside broad
-    non-metrizable regions such as $w \le \cont$ ($490$ candidates, $338$
-    resolved), $\mathrm{ccc}$ ($327$ candidates, $215$ resolved), $\Tfive$
-    ($294$ candidates, $172$ resolved), and $\neg\mathrm{SeqC}$ ($245$
-    candidates, $151$ resolved). Crucially, $106$ of these $162$ candidates
-    ($65.4\%$) are already refuted in Lean~4 by conditional exclusion theorems
+    $160$ remaining unresolved candidates concentrate inside broad
+    non-metrizable regions such as $w \le \cont$ ($490$ candidates, $340$
+    resolved), $\mathrm{ccc}$ ($327$ candidates, $217$ resolved), $\Tfive$
+    ($294$ candidates, $174$ resolved), and $\neg\mathrm{SeqC}$ ($245$
+    candidates, $151$ resolved). Crucially, $126$ of these $160$ candidates
+    ($78.8\%$) are formally refuted in Lean~4 by conditional exclusion theorems
     (\cref{ch:exclusions-frontier}), every one of the $1{,}568$ literal
     combinations of size $\le 2$ is resolved ($0$ remaining), and the minimal
     unresolved frontier consists of just $7$ size-$3$ triples

@@ -1,7 +1,7 @@
 """Open-problems catalogue, credit ledger, leaderboard aggregation, and biased sampling.
 
 Loads the formalized open-problems catalogue (``notes/open-problems-survey/catalogue.json``)
-together with the verified resolutions ledger (``data/open-problems/solutions.yaml``) and
+together with the verified resolutions directory (``data/open-problems/solutions/``) and
 bibliographic metadata so both the static site generator and CLI tools (such as
 ``tools/pick_problem.py``) share a single source of truth.
 """
@@ -21,7 +21,7 @@ from . import REPO_ROOT
 from .yaml_load import safe_load_yaml
 
 DEFAULT_CATALOGUE_PATH = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
-DEFAULT_SOLUTIONS_PATH = REPO_ROOT / "data" / "open-problems" / "solutions.yaml"
+DEFAULT_SOLUTIONS_PATH = REPO_ROOT / "data" / "open-problems" / "solutions"
 DEFAULT_SOURCES_INDEX = REPO_ROOT / "data" / "sources" / "index.yaml"
 DEFAULT_SURVEY_DIR = REPO_ROOT / "notes" / "open-problems-survey"
 DEFAULT_REF_INDEX_DIR = REPO_ROOT / "notes" / "reference-index" / "sources"
@@ -62,7 +62,7 @@ PROVENANCE_LABELS = {
 
 @dataclass(frozen=True)
 class SolutionRecord:
-    """A verified resolution entry from ``data/open-problems/solutions.yaml``."""
+    """A verified resolution entry from ``data/open-problems/solutions/<ID>.yaml``."""
 
     problem_id: str
     resolution: str
@@ -412,9 +412,78 @@ def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
     return citations
 
 
+def _parse_solution_entry(
+    entry: Any,
+    *,
+    source: str,
+    seen_ids: set[str],
+    expected_pid: str | None = None,
+) -> SolutionRecord:
+    if not isinstance(entry, dict):
+        raise ValueError(f"{source}: expected a YAML mapping")
+    pid = str(entry.get("problem_id") or "").strip()
+    res = str(entry.get("resolution") or "").strip()
+    date = str(entry.get("date") or "").strip()
+    contrib = str(entry.get("contributor") or "").strip()
+    decl = str(entry.get("lean_declaration") or "").strip()
+    if not pid:
+        raise ValueError(f"{source}: missing problem_id")
+    if expected_pid is not None and pid != expected_pid:
+        raise ValueError(
+            f"{source}: problem_id {pid!r} does not match filename stem {expected_pid!r}"
+        )
+    if pid in seen_ids:
+        raise ValueError(f"{source}: duplicate solution for {pid}")
+    seen_ids.add(pid)
+    if res not in VALID_RESOLUTIONS:
+        raise ValueError(
+            f"{source} ({pid}): invalid resolution {res!r}; "
+            f"expected one of {sorted(VALID_RESOLUTIONS)}"
+        )
+    if not contrib:
+        raise ValueError(f"{source} ({pid}): missing contributor")
+    if not decl:
+        raise ValueError(f"{source} ({pid}): missing lean_declaration")
+    return SolutionRecord(
+        problem_id=pid,
+        resolution=res,
+        date=date,
+        contributor=contrib,
+        lean_declaration=decl,
+        github=str(entry.get("github") or "").strip(),
+        agent=str(entry.get("agent") or "").strip(),
+        model=str(entry.get("model") or "").strip(),
+        forcing_declaration=str(entry.get("forcing_declaration") or "").strip(),
+        pr_url=str(entry.get("pr_url") or "").strip(),
+        notes=str(entry.get("notes") or "").strip(),
+    )
+
+
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
-    """Parse and validate ``data/open-problems/solutions.yaml``."""
-    if path is None or not path.is_file():
+    """Parse and validate verified resolutions from a per-problem directory
+    (``data/open-problems/solutions/*.yaml``) or a legacy single ``solutions.yaml`` file."""
+    if path is None or not path.exists():
+        return []
+    out: list[SolutionRecord] = []
+    seen_ids: set[str] = set()
+    if path.is_dir():
+        yaml_files = sorted(
+            p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")
+        )
+        for f in yaml_files:
+            raw = safe_load_yaml(f.read_text(encoding="utf-8"))
+            if raw is None:
+                raise ValueError(f"{f}: empty solution file")
+            out.append(
+                _parse_solution_entry(
+                    raw,
+                    source=str(f),
+                    seen_ids=seen_ids,
+                    expected_pid=f.stem,
+                )
+            )
+        return out
+    if not path.is_file():
         return []
     raw = safe_load_yaml(path.read_text(encoding="utf-8"))
     if raw is None:
@@ -426,45 +495,8 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
         return []
     if not isinstance(items, list):
         raise ValueError(f"{path}: 'solutions' must be a list")
-    out: list[SolutionRecord] = []
-    seen_ids: set[str] = set()
     for idx, entry in enumerate(items, 1):
-        if not isinstance(entry, dict):
-            raise ValueError(f"{path}: solutions[{idx}] must be a mapping")
-        pid = str(entry.get("problem_id") or "").strip()
-        res = str(entry.get("resolution") or "").strip()
-        date = str(entry.get("date") or "").strip()
-        contrib = str(entry.get("contributor") or "").strip()
-        decl = str(entry.get("lean_declaration") or "").strip()
-        if not pid:
-            raise ValueError(f"{path}: solutions[{idx}] missing problem_id")
-        if pid in seen_ids:
-            raise ValueError(f"{path}: duplicate solution for {pid}")
-        seen_ids.add(pid)
-        if res not in VALID_RESOLUTIONS:
-            raise ValueError(
-                f"{path}: solutions[{idx}] ({pid}) has invalid resolution {res!r}; "
-                f"expected one of {sorted(VALID_RESOLUTIONS)}"
-            )
-        if not contrib:
-            raise ValueError(f"{path}: solutions[{idx}] ({pid}) missing contributor")
-        if not decl:
-            raise ValueError(f"{path}: solutions[{idx}] ({pid}) missing lean_declaration")
-        out.append(
-            SolutionRecord(
-                problem_id=pid,
-                resolution=res,
-                date=date,
-                contributor=contrib,
-                lean_declaration=decl,
-                github=str(entry.get("github") or "").strip(),
-                agent=str(entry.get("agent") or "").strip(),
-                model=str(entry.get("model") or "").strip(),
-                forcing_declaration=str(entry.get("forcing_declaration") or "").strip(),
-                pr_url=str(entry.get("pr_url") or "").strip(),
-                notes=str(entry.get("notes") or "").strip(),
-            )
-        )
+        out.append(_parse_solution_entry(entry, source=f"{path}: solutions[{idx}]", seen_ids=seen_ids))
     return out
 
 
@@ -883,14 +915,20 @@ def format_agent_prompt(
         "2. Determine whether the statement is provable (`P`), refutable (`¬ P`), or already "
         "settled in the literature, and construct a complete Lean 4 proof in a new file under "
         "`lean/TopologyByExample/OpenProblems/Solutions/` proving either:\n"
-        f"   - `theorem {entry.short_lean_name}_proved : {entry.lean_name} := by ...` or\n"
-        f"   - `theorem {entry.short_lean_name}_disproved : ¬ {entry.lean_name} := by ...`\n"
+        f"   - `theorem proved : {entry.lean_name} := by ...` or\n"
+        f"   - `theorem disproved : ¬ {entry.lean_name} := by ...`\n"
+        "   Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
+        "honest AI disclosure in the module docstring naming the AI system and the human operator. "
+        "Do NOT edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`; "
+        "`lean/lakefile.toml` builds all modules under `OpenProblems/Solutions/` automatically.\n"
         "3. Verify locally with zero `sorry` and only standard axioms (`#print axioms`):\n"
         "   ```sh\n"
         "   cd lean && lake exe cache get   # never build Mathlib from source\n"
-        "   lake build --wfail && lake lint\n"
+        "   lake build --wfail\n"
+        "   lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>\n"
         "   ```\n"
-        "4. Record your verified proof in `data/open-problems/solutions.yaml` (disclosing the "
-        "human operator, agent harness, and model, and marking known-literature proofs as "
+        f"4. Record your verified proof in a new file `data/open-problems/solutions/{entry.id}.yaml` "
+        "(a single YAML mapping with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
+        "`agent`, `model`, `lean_declaration`, and `notes`; mark known-literature proofs as "
         "`literature_resolution`) and open a pull request to claim credit on the leaderboard.\n"
     )

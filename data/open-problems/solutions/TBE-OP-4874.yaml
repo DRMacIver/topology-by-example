@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4874
+resolution: proved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4874.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The witness is ω₁ × (ℕ ∪ {∞}) with two poles adjoined, whose neighbourhoods contain the tails
+  beyond some countable ordinal of the even, respectively odd, columns: it is Hausdorff, sequentially
+  compact as the continuous image of a sequentially compact space plus two points, and not Urysohn because
+  for any neighbourhoods of the poles a point (α, ∞) with α beyond both tails lies in both closures. A
+  variant of the classical non-Urysohn constructions; not claimed as new.'

@@ -20,8 +20,8 @@ project.
 **Read it at the [published site][site].**
 
 This is a work in progress: a few groups of properties have been worked through (described
-below), and the project as a whole is far from finished. Its contributions policy has not yet
-been decided.
+below), and the project as a whole is far from finished. Contributions are welcome; see
+[Contributing](#contributing) below.
 
 <!--
   Repository-name placeholder. The links below are the only place the repository name appears in
@@ -232,7 +232,22 @@ uv run python -m topology_by_example.site serve   # preview it locally
 
 ## Contributing
 
-The project's contributions policy has not been decided yet.
+Contributions are welcome — bug fixes, tooling improvements, new spaces, properties, theorems,
+prose improvements, and Lean formalisations (including resolutions of
+[open problems](https://topologybyexample.com/problems/)). Open a pull request against `main`
+with a clear description of the change and the checks you ran.
+
+- **Licensing.** Contributions must be submitted under a licence compatible with this repository's
+  licensing ([`LICENSING.md`](LICENSING.md)): Apache-2.0 for code (`lean/`, `src/`, `tests/`,
+  `tools/`), CC BY 4.0 for prose, and Apache-2.0 or CC BY 4.0 for structured data (material
+  derived from π-Base remains CC BY 4.0 with attribution). Any adapted third-party code must be
+  under a compatible licence and documented in `LICENSING.md`.
+- **Verification.** Published mathematical results must be checked in Lean (`lake build --wfail`
+  and `lake lint`), and the Python suite (`uv run pytest`) must pass. Never copy text verbatim
+  from copyrighted reference books.
+- **AI-assisted contributions.** AI-assisted pull requests are welcome: disclose which AI tools
+  were used in the PR description and in any new Lean file's module docstring, and review your
+  changes before submitting (see [`AGENTS.md`](AGENTS.md) for the repository's conventions).
 
 ## Licence
 

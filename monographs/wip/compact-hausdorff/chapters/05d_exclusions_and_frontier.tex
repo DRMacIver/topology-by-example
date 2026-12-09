@@ -12,18 +12,20 @@ Part~\ref{part:beyond-zfc} in three steps:
   \item \textbf{\Cref{sec:cond-exclusions}:} our Lean-verified conditional
     exclusion theorems under cardinal-arithmetic hypotheses
     ($\mathfrak{t} = \cont$, $\mathfrak{p} = \cont$,
-    $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1} > \cont$, $\CH$) and
-    under Martin's Axiom $\mathsf{MA}(\aleph_1)$, culminating in a synthesis
-    table of established strict $\ZFC$ independences
-    (\cref{tab:strict-independence}).
+    $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1} > \cont$, $\CH$),
+    Martin's Axiom $\mathsf{MA}(\aleph_1)$, Fleissner's diamond for stationary
+    systems $\diamondsuit_{\mathrm{stat}}$ in $L$, and the pure Open Coloring
+    Axiom $\mathsf{OCA}$, together with our $\mathsf{PFA}$ and
+    Ismail--Nyikos/Booth $\ZFC$ bridges, culminating in a synthesis table of
+    established strict $\ZFC$ independences (\cref{tab:strict-independence}).
   \item \textbf{\Cref{sec:frontier-size2}:} the complete resolution of all
     $1{,}568$ literal combinations of size $\le 2$ ($0$ remaining) and the
     structural analysis of the $7$ minimal unresolved size-$3$ triples
     (\cref{tab:ch-frontier-size2}).
-  \item \textbf{\Cref{sec:future-directions}:} a complete audit of all $162$
-    remaining unresolved candidates ($106$ already refuted in Lean~4 by our
-    conditional exclusion theorems; $56$ concentrated in three deep forcing or
-    open-problem frontiers) and three sharp open research questions.
+  \item \textbf{\Cref{sec:future-directions}:} a complete audit of all $160$
+    remaining unresolved candidates ($126$, or $78.8\%$, formally refuted in
+    Lean~4 by our conditional exclusion theorems; $34$ concentrated in two deep
+    forcing or open-problem frontiers) and three sharp open research questions.
 \end{enumerate}
 \end{summarybox}
 
@@ -33,15 +35,21 @@ Part~\ref{part:beyond-zfc} in three steps:
 % ============================================================================
 
 The classical exclusion theorems of set-theoretic compact topology fall into
-two natural families: \emph{cardinal-arithmetic and tower-number exclusions}
+four natural families: \emph{cardinal-arithmetic and tower-number exclusions}
 (stemming from Jones's $1937$ lemma~\cite{jones-1937},
 Arhangel'ski\u{\i}'s $1971$ free-sequence theorem~\cite{arhangelskii-1971-bicompacta},
-and \v{S}apirovski\u{\i}'s cardinal bounds) and \emph{Martin's Axiom exclusions}
+and \v{S}apirovski\u{\i}'s cardinal bounds), \emph{Martin's Axiom exclusions}
 (stemming from Solovay--Tennenbaum~\cite{solovay-tennenbaum-1971},
 \v{S}apirovski\u{\i}~\cite{sapirovskii-1972}, Fremlin,
 Szentmikl\'ossy~\cite{szentmiklossy-1980}, and
-Todor\v{c}evi\'c~\cite{todorcevic-1989-partition}). Every theorem in this
-section is machine-checked in Lean~4.
+Todor\v{c}evi\'c~\cite{todorcevic-1989-partition}), \emph{constructible-universe
+paracompactness exclusions} (Fleissner~\cite{fleissner-1974},
+Watson~\cite{watson-1982}, and Balogh~\cite{balogh-1991} under
+$\diamondsuit_{\mathrm{stat}}$ in $L$), and \emph{open-coloring and proper
+forcing exclusions} (Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995},
+Baumgartner~\cite{baumgartner-1984}, Ismail--Nyikos~\cite{ismail-nyikos-1980},
+and Balogh~\cite{balogh-1989}). Every theorem in this section is
+machine-checked in Lean~4.
 
 \subsection{Cardinal-Arithmetic and Tower-Number Exclusions}
 \label{subsec:cond-cardinal-exclusions}
@@ -450,6 +458,200 @@ $\mathsf{MA}(\aleph_1)$---so none can admit a $\ZFC$ witness, and all $38$
 conditional $\mathrm{hSep}$ witnesses under $\mathfrak{b}=\aleph_1$, $\CH$, and
 $\Diam$ are strictly independent of $\ZFC$.
 
+\subsection{Fleissner--Watson Paracompactness in \texorpdfstring{$L$}{L} and Pure \texorpdfstring{$\mathsf{OCA}$}{OCA} Exclusions}
+\label{subsec:watson-fleissner-oca}
+
+In~1974, William Fleissner~\cite{fleissner-1974} introduced a strong
+guessing principle on every regular uncountable cardinal---now called
+\emph{diamond for stationary systems} ($\diamondsuit_{\mathrm{stat}}$)---and
+proved that it holds throughout G\"odel's constructible universe $V = L$.
+Eight years later, W.~Stephen Watson~\cite{watson-1982} (refined to full
+collectionwise normality by Zolt\'an Balogh~\cite{balogh-1991}) harnessed
+$\diamondsuit_{\mathrm{stat}}$ to prove that in $L$, every normal, locally
+compact, Hausdorff, countably tight, metalindel\"of space is paracompact.
+
+\begin{definition}[Fleissner's Diamond for Stationary Systems~\cite{fleissner-1974}]
+\label{def:diamond-stat}
+Let $\kappa$ be a regular uncountable cardinal. A \emph{stationary system} on
+$\kappa$ is an assignment $S$ sending each function $f : \kappa \to \kappa$ to
+a stationary subset $S(f) \subseteq \kappa$ that is \emph{initial-segment
+coherent}: whenever $f \restriction \alpha = g \restriction \alpha$ for an
+ordinal $\alpha < \kappa$, we have $\alpha \in S(f) \iff \alpha \in S(g)$. The
+principle $\diamondsuit_{\mathrm{stat}}(\kappa)$ asserts that for every
+stationary system $S$ on $\kappa$, there exists a sequence
+$(g_\alpha)_{\alpha < \kappa}$ with $g_\alpha : \alpha \to \alpha$ such that
+for every $f : \kappa \to \kappa$, the set
+$\{\alpha \in S(f) : f \restriction \alpha = g_\alpha\}$ is stationary in
+$\kappa$. The global principle $\diamondsuit_{\mathrm{stat}}$ asserts that
+$\diamondsuit_{\mathrm{stat}}(\kappa)$ holds for every regular uncountable
+cardinal $\kappa$.
+\end{definition}
+
+As documented in \cref{app:set-theory}, our forcing and inner-model library
+formally proves via Jensen--Fleissner condensation~\cite{jensen-1972-fine-structure,
+fleissner-1974} that every transitive model of $\ZFC + V = L$ satisfies
+$\diamondsuit_{\mathrm{stat}}$ (in particular, $\diamondsuit_{\mathrm{stat}}$
+is consistent relative to $\ZFC$ in Model~1, G\"odel's constructible universe
+$L$). Combining $\diamondsuit_{\mathrm{stat}}$ with generalized Fodor
+pressing-down and Shelah-style singular compactness settles the entire
+Corson and Eberlein hereditary paracompactness boundary inside Lean~4.
+
+\begin{theorem}[Fleissner--Watson Paracompactness and Corson/Eberlein Collapse under $\diamondsuit_{\mathrm{stat}}$~\cite{fleissner-1974,watson-1982,balogh-1991}]
+\label{thm:watson-fleissner-corson}
+Assume $\diamondsuit_{\mathrm{stat}}$ (which holds in G\"odel's constructible
+universe $L$).
+\begin{enumerate}
+  \item Every normal, locally compact, Hausdorff, countably tight,
+    metalindel\"of space $X$ of arbitrary cardinality is paracompact (and in
+    particular collectionwise Hausdorff).
+  \item Every completely normal ($\Tfive$) Corson compactum---and hence every
+    completely normal Eberlein compactum---is hereditarily paracompact:
+    \[
+      \diamondsuit_{\mathrm{stat}} \;\vdash\; \mathrm{Cor} \land \Tfive \implies \mathrm{hPar},
+      \qquad
+      \diamondsuit_{\mathrm{stat}} \;\vdash\; \mathrm{Eb} \land \Tfive \implies \mathrm{hPar}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) We proceed by mutual transfinite induction on a cardinal $\kappa$ over all
+normal, locally compact, Hausdorff, countably tight, metalindel\"of spaces,
+simultaneously establishing (a) $\kappa$-collectionwise normality for discrete
+families of compact subsets and (b) paracompactness of every space admitting a
+point-countable compact-closure open cover of cardinality $\le \kappa$:
+\begin{itemize}
+  \item \emph{Regular uncountable $\kappa$ ($\diamondsuit_{\mathrm{stat}}(\kappa)$
+    step):} Given a discrete family $\{K_\alpha : \alpha < \kappa\}$ of compact
+    subsets in a normal, locally compact, Hausdorff, countably tight space
+    satisfying $(<\kappa)$-collectionwise normality for compact families,
+    enlarge each $K_\alpha$ to a compact-closure open neighbourhood and code
+    potential failure of separation along continuous initial $\kappa$-filtrations
+    as an initial-segment-coherent stationary system $S$ on $\kappa$. By
+    $\diamondsuit_{\mathrm{stat}}(\kappa)$, a guessing sequence predicts
+    separating open sets on a stationary set of stages, allowing normality
+    applied to the guessed bipartition to extract a simultaneous discrete
+    separation of all $\kappa$-many compact sets. Generalized Fodor
+    pressing-down along a continuous $\kappa$-filtration of any point-countable
+    compact-closure cover of size $\kappa$ then upgrades collectionwise
+    Hausdorffness to paracompactness, matching \cref{thm:bfs-zfc-paracompact}.
+  \item \emph{Singular $\kappa$:} At singular cardinals, Shelah-style singular
+    compactness lifts $(<\kappa)$-collectionwise normality for discrete compact
+    families and paracompactness of closed subspaces from a cofinal sequence of
+    regular cardinals $\kappa_\xi < \kappa$ to $\kappa$ itself, closing the
+    mutual induction without further diamond hypotheses.
+\end{itemize}
+(2) Every Corson compactum $X$ is Fr\'echet--Urysohn (hence countably tight)
+and, by Yakovlev's covering theorem (\cref{thm:yakovlev-corson}), every open
+subspace $U \subseteq X$ is locally compact, Hausdorff, countably tight, and
+metalindel\"of. If $X$ is completely normal ($\Tfive$), then every open
+subspace $U \subseteq X$ is normal, hence paracompact by~(1), proving that $X$
+is hereditarily paracompact. Since every Eberlein compactum is Corson compact,
+the Eberlein statement follows immediately.
+\end{proof}
+
+\Cref{thm:watson-fleissner-corson} formally refutes all $20$ remaining
+non-$\mathrm{ccc}$ candidates in $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land
+\neg\mathrm{hPar}$ ($11$ Eberlein rows plus $9$ non-$\mathrm{ccc}$ Corson
+non-Eberlein rows). Combined with
+\cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}, \textbf{every single
+one of the $26$ unresolved Corson and Eberlein candidates} ($6$ $\mathrm{ccc}$
+rows and $20$ non-$\mathrm{ccc}$ rows) is now formally refuted inside Lean~4
+under consistent axioms ($\diamondsuit_{\mathrm{stat}}$ in $L$ for all $26$;
+$\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$ additionally for the $6$
+$\mathrm{ccc}$ rows).
+
+In parallel, the pure-$\mathsf{OCA}$ tightness theorem proved in
+\cref{thm:oca-sep-t5-tight} (\cref{subsec:pure-oca}) establishes that pure
+$\mathsf{OCA}$ alone---consistent in Model~8 without assuming
+$\mathsf{MA}(\aleph_1)$ or $\mathsf{PFA}$---refutes all $20$ unresolved
+$\mathrm{Sep} \land \Tfive \land \neg(t\le\omega)$ candidates (previously
+refuted in our library only under $2^{\aleph_1} > \cont$ via Jones's lemma),
+and reduces $\Tfive \Rightarrow \mathrm{SeqC}$ in $\ZFC$ directly to the
+Moore--Mr\'owka property.
+
+\subsection{The Proper Forcing Axiom and \texorpdfstring{$\ZFC$}{ZFC} Bridges toward Balogh's Theorem}
+\label{subsec:pfa-bridges}
+
+To attack the remaining large-cardinality countably tight non-sequential
+frontier (Balogh's~$1989$ theorem~\cite{balogh-1989} that $\mathsf{PFA}$
+implies the Moore--Mr\'owka property: every compact Hausdorff countably tight
+space is sequential), we formalise the Proper Forcing Axiom $\mathsf{PFA}$
+and its $\ZFC$ topological bridges directly inside Lean~4.
+
+Following Baumgartner~\cite{baumgartner-1984} and Shelah~\cite{shelah-1998}, a
+forcing poset $P$ (in upward-extension order, where larger conditions are
+stronger) is \emph{proper} via the \emph{Baumgartner--Shelah properness game}
+if for every starting condition $p_0 \in P$, Player~II has a strategy producing
+countable sets $\sigma([D_0, \dots, D_k]) \subseteq P$ such that against any
+sequence $(D_n)_{n \in \N}$ of cofinal subsets of $P$, there exists
+$q \ge p_0$ making $D_n \cap \bigcup_{k \in \N} \sigma([D_0, \dots, D_k])$
+predense above $q$ for every $n \in \N$. The \emph{Proper Forcing Axiom}
+($\mathsf{PFA}$) asserts that for every nonempty proper poset $P$ and every
+family $\mathcal{D}$ of at most $\aleph_1$ open dense subsets of $P$, there
+exists a $\mathcal{D}$-generic filter on $P$. Inside Lean~4 we verify
+Baumgartner's Axiom~A as a sufficient criterion for properness, show that both
+$\mathrm{ccc}$ and countably closed posets satisfy Axiom~A (hence are proper),
+prove $\mathsf{PFA} \implies \mathsf{MA}(\aleph_1)$ externally (and internally
+$\mathsf{PFA} \implies \mathsf{MA}(\aleph_1) \land \mathsf{OCA}(\aleph_1) \land
+\neg\mathsf{NSV}$), and certify the relative consistency of $\mathsf{PFA}$ from
+a supercompact cardinal in Model~12 via Laver's diamond~\cite{laver-1978} and
+countable-support proper iteration (alongside the pure-$\ZFC$ Laver
+Model~11~\cite{laver-1976}, \cref{app:set-theory}).
+
+On the topological side, call a space $X$ \emph{$C$-closed}
+(Ismail--Nyikos~\cite{ismail-nyikos-1980}) if every countably compact subset of
+$X$ is closed. Our Lean~4 library proves the complete $\ZFC$ bridge reducing
+Balogh's theorem to $C$-closedness:
+
+\begin{theorem}[$\ZFC$ Ismail--Nyikos, Booth, and Balogh Sequentiality Bridges~\cite{ismail-nyikos-1980,booth-1970,balogh-1989}]
+\label{thm:ismail-nyikos-booth-bridges}
+The following hold unconditionally in $\ZFC$:
+\begin{enumerate}
+  \item \emph{(Ismail--Nyikos closure bound.)} If $X$ is a compact $C$-closed
+    space, then $\card{\cl{D}} \le \cont$ for every countable subset
+    $D \subseteq X$.
+  \item \emph{(Booth sequence-closure bound.)} If $X$ is a compact Hausdorff
+    space and $(x_n)_{n \in \N}$ is a sequence in $X$ with no convergent
+    subsequence, then $2^{\mathfrak{t}} \le \card{\cl{\{x_n : n \in \N\}}}$.
+  \item \emph{($C$-closedness + $\mathfrak{t} = \cont$ implies sequentiality.)}
+    Under $\mathfrak{t} = \cont$ (in particular, under $\mathsf{PFA}$ or
+    $\mathsf{MA}(\sigma\text{-centred})$), every compact Hausdorff $C$-closed
+    space is sequentially compact, and every sequentially compact $C$-closed
+    space is sequential.
+  \item \emph{(Countable-character reduction.)} Every compact Hausdorff
+    $C$-closed space in which every nonempty closed subspace $F \subseteq X$
+    contains a point of countable character in $F$ is sequential.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Every point $x \in \cl{D}$ is caught within an $\omega_1$-length closure
+hierarchy of countable subsets (otherwise the union over $\alpha < \omega_1$
+would be countably compact yet non-closed, contradicting $C$-closedness), and
+each countable subset has at most $\cont$ limit signatures inside a compact
+Hausdorff space, bounding $\card{\cl{D}}$ by $\aleph_1 \cdot \cont^{\aleph_0}
+= \cont$. (2) Repeats the Cantor-tree extraction of
+\cref{thm:zfc-nonseqc-card} inside the compact Hausdorff subspace
+$\cl{\{x_n : n \in \N\}}$. (3) Combining~(1) and~(2) immediately forces every
+sequence in a compact Hausdorff $C$-closed space under $\mathfrak{t} = \cont$
+to admit a convergent subsequence (otherwise $2^{\cont} = 2^{\mathfrak{t}} \le
+\card{\cl{\{x_n\}}} \le \cont$, contradicting Cantor's theorem); in any
+sequentially compact space, every sequentially closed subset is countably
+compact, so $C$-closedness forces it to be closed, yielding sequentiality.
+Item~(4) combines the countable-character dichotomy with $C$-closedness to
+extract a convergent sequence into every non-closed set.
+\end{proof}
+
+By \cref{thm:ismail-nyikos-booth-bridges}(3), establishing Balogh's~$1989$
+theorem~\cite{balogh-1989} ($\mathsf{PFA} \vdash \mathrm{Cmp} \land \Ttwo \land
+t\le\omega \Rightarrow \mathrm{Seq}$) inside Lean~4 now reduces purely to
+constructing the Step-$2$ proper forcing poset certifying that every compact
+Hausdorff countably tight space is $C$-closed under $\mathsf{PFA}$---which
+remains the final unformalised refutation step for the $18$ large
+Moore--Mr\'owka candidates ($6$ of which are already formally refuted under
+$\mathsf{MA}(\aleph_1)$ by \cref{thm:ma-sapirovskii-sep}).
+
 \begin{table}[htbp]
 \centering
 \caption{Summary of Lean-verified strict $\ZFC$ independence theorems across the Compact Hausdorff classification. Every consistency direction and every refutation direction below is backed both by a topological theorem in Parts~\ref{part:theorems}--\ref{part:beyond-zfc} and by a machine-checked CTM forcing model in \cref{app:set-theory}.}
@@ -468,7 +670,7 @@ $\mathrm{ccc} \land t\le\omega \land \neg\mathrm{Sep}$ & $S$, $K_{\mathrm{Kun}}$
 $|X|\le\cont \land \neg\mathrm{SeqC}$ (small non-$\mathrm{SeqC}$ / Efimov) & $\{0, 1\}^{\omega_1}$, $F_{77}$ family ($\mathfrak{s}=\aleph_1 \land 2^{\aleph_1}=\cont$, \cref{thm:cubes-omega1,subsec:fedorchuk-77}) & \cref{cor:ch-card-seqc} ($\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$) \\
 $\mathrm{ED} \land w\le\cont \land \neg\mathrm{ccc}$ ($1$ profile) & $\beta D(\omega_1)$ ($2^{\aleph_1}=\cont$, \cref{prop:beta-omega1}) & \cref{thm:ch-ed-weight-ccc} ($\CH$ / $2^{\aleph_1}>\cont$) \\
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \land \neg\mathrm{hSep}$ & $\Opc{\Psi(\mathcal{A}_Q)}$, $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\sigma\text{-centred})+\neg\CH$ / $\mathsf{MA}(\aleph_1)+\mathsf{NSV}$) & \cref{thm:jones-scattered-hsep} ($2^{\aleph_1}>\cont$ / $\CH$) \\
-$\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$ ($3$ profiles) & $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\aleph_1)+\mathsf{NSV}$, \cref{thm:nsv-gamma-n}) & \cref{thm:arhangelskii-jones-t5} ($2^{\aleph_1}>\cont$ / $\CH$); \cref{thm:oca-gamma-n} ($\mathsf{OCA}$ for $\gamma\N$) \\
+$\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$ ($3$ profiles) & $K_{\mathrm{NSV}}$, $\Opc{\gamma\N_\sigma}$ ($\mathsf{MA}(\aleph_1)+\mathsf{NSV}$ / $\mathsf{MA}(\sigma\text{-centred})+\neg\CH+\mathsf{NSV}_\sigma$, \cref{thm:nsv-gamma-n,thm:suslin-nsv}) & \cref{thm:arhangelskii-jones-t5} ($2^{\aleph_1}>\cont$ / $\CH$); \cref{thm:oca-sep-t5-tight} (pure $\mathsf{OCA}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -482,18 +684,19 @@ Across the twenty-eight properties there are $28 \times 2 = 56$ single-property
 literals and $\binom{28}{2} \times 4 = 1{,}512$ signed pairs of literals, for a
 total of $1{,}568$ literal combinations of size $\le 2$. \textbf{All $1{,}568$
 combinations of size $\le 2$ are $100\%$ resolved ($0$ remaining)}: every one
-is either realised by one of our $436$ verified witnesses ($179$ in $\ZFC$ plus
-$257$ conditional) or excluded by the $\ZFC$ theorems of
+is either realised by one of our $438$ verified witnesses ($179$ in $\ZFC$ plus
+$259$ conditional) or excluded by the $\ZFC$ theorems of
 Part~\ref{part:theorems}.
 
-Across the remaining $162$ unresolved candidates, the minimal unresolved
+Across the remaining $160$ unresolved candidates, the minimal unresolved
 frontier consists of just \textbf{$7$ size-$3$ literal triples}. Every
 small-cardinality Efimov triple, the non-countably-tight Efimov triple
 $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \neg\beta\N$, and both
 completely normal uncountable-tightness triples
 $\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ and
 $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$ (eliminated by
-$K_{\mathrm{NSV}}$ in \cref{sec:nsv-gamma-n}) are completely closed.
+$K_{\mathrm{NSV}}$ and $S \oplus \Opc{\gamma\N_\sigma}$ in
+\cref{sec:nsv-gamma-n}) are completely closed.
 \Cref{tab:ch-frontier-size2} displays the complete list of all $7$ remaining
 minimal size-$3$ triples.
 
@@ -520,16 +723,20 @@ problem in set-theoretic topology:
     continuously onto $2^{\omega_1}$ and therefore fails countable tightness),
     while $\mathsf{PFA}$ refutes all three via Balogh~\cite{balogh-1989} and
     Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}.
-  \item \emph{The Arkhangel'ski\u{\i}--Tall / Gruenhage--Koszmider Corson and
+  \item \emph{The Arkhangel'ski\u{\i}--Tall / Fleissner--Watson Corson and
     Eberlein boundary (Triples~3, 6):}
     $\neg\mathrm{hPar} \land \Tfive \land \mathrm{Cor}$ ($26$ candidates) and
     its Eberlein subcase $\neg\mathrm{hPar} \land \Tfive \land \mathrm{Eb}$
-    ($11$ candidates). All $6$ $\mathrm{ccc}$ candidates are formally refuted
-    in Lean~4 under both $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$
-    (\cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}), while all $26$
-    candidates are refuted under $\mathsf{MA}(\aleph_1)$
+    ($11$ candidates). \textbf{All $26$ candidates} ($6$ $\mathrm{ccc}$ rows
+    and all $20$ non-$\mathrm{ccc}$ rows, including all $11$ Eberlein rows) are
+    now formally refuted inside Lean~4 under $\diamondsuit_{\mathrm{stat}}$ in
+    $L$ by our Fleissner--Watson theorem (\cref{thm:watson-fleissner-corson}),
+    with all $6$ $\mathrm{ccc}$ candidates additionally refuted in Lean~4 under
+    both $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$
+    (\cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}); in the literature
+    all $26$ are likewise refuted under $\mathsf{MA}(\aleph_1)$
     (Gruenhage--Koszmider~\cite{gruenhage-koszmider-1996b} together with
-    Yakovlev's \cref{thm:yakovlev-corson}), under $V = L$, and under
+    Yakovlev's \cref{thm:yakovlev-corson}) and under
     $\mathsf{PFA}(S)[S]$~\cite{larson-tall-2014}.
   \item \emph{Completely normal non-countably-tight Efimov compacta
     (Triple~4):} $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \Tfive$ ($21$
@@ -549,7 +756,7 @@ problem in set-theoretic topology:
 \end{enumerate}
 
 % ============================================================================
-\section{Audit of the 162 Remaining Candidates and Open Horizons}
+\section{Audit of the 160 Remaining Candidates and Open Horizons}
 \label{sec:future-directions}
 % ============================================================================
 
@@ -559,39 +766,45 @@ Ten major structural layers are $100\%$ resolved---finite ($2/2$), countable
 dyadic ($26/26$), extremally disconnected ($7/7$), and $F$-space ($13/13$)---scattered
 compacta stand at $39/43$ ($90.7\%$), all non-Corson $\mathrm{C}_1$
 ($70/79$, $88.6\%$) and $\mathrm{FU}$ ($145/171$, $84.8\%$) profiles are
-completely resolved, the size-$\le 2$ frontier is $0/1{,}568$, the minimal
-size-$3$ frontier stands at $7$ triples, and $436$ of the $598$ candidates
-($72.9\%$) are formally resolved in Lean~4. Auditing every one of the $162$
-remaining unresolved candidates shows that the frontier now sits entirely in
-deep random/proper forcing and genuine open-problem territory:
+completely resolved, radial compacta reach $190/218$ ($87.2\%$) and
+sequentially compact spaces reach $287/353$ ($81.3\%$), the size-$\le 2$
+frontier is $0/1{,}568$, the minimal size-$3$ frontier stands at $7$ triples,
+and $438$ of the $598$ candidates ($73.2\%$) are formally resolved in Lean~4.
+Auditing every one of the $160$ remaining unresolved candidates shows that
+nearly four-fifths are already formally refuted in Lean~4, while the remaining
+thirty-four sit entirely in deep proper-forcing and genuine open-problem
+territory:
 \begin{itemize}
-  \item \textbf{$106$ of the $162$ unresolved candidates ($65.4\%$)} are
-    already formally refuted in Lean~4 by our conditional exclusion theorems
-    (\cref{sec:cond-exclusions}): $70$ under $\mathfrak{t} = \cont$ and
-    $2^{\aleph_1} > \cont$ ($|X| \le \cont \Rightarrow \mathrm{SeqC}$), $27$
-    under $\mathsf{MA}(\aleph_1)$ ($\mathrm{ccc} \land t\le\omega \Rightarrow
-    \mathrm{Sep}$), $20$ under $2^{\aleph_1} > \cont$
-    ($\mathrm{Sep} \land \Tfive \Rightarrow t\le\omega$), $18$ under
-    $\mathsf{MA}(\aleph_1)$ ($\mathrm{hSep} \Rightarrow \Tsix$), $6$ under both
-    $\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$
-    ($\mathrm{Cor} \land \mathrm{ccc} \land \Tfive \Rightarrow \Tsix$), and $2$
-    under $2^{\aleph_1} > \cont$
-    ($\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \Rightarrow \mathrm{hSep}$),
-    with overlaps.
-  \item \textbf{All $56$ remaining non-Lean-refuted candidates} fall into three
-    crisp research frontiers: $20$ non-$\mathrm{ccc}$
-    $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$ candidates
-    (refuted under $\mathsf{MA}(\aleph_1)$, $V=L$, and
-    $\mathsf{PFA}(S)[S]$~\cite{gruenhage-koszmider-1996b,larson-tall-2014}, and
-    reduced in $\ZFC$ by \cref{thm:bfs-zfc-paracompact} to collectionwise
-    Hausdorffness of open subspaces); $12$ large-cardinality countably tight
-    non-sequential $\mathrm{SeqC}$ candidates (refuted under $\mathsf{PFA}$ by
-    Balogh~\cite{balogh-1989} and closely coupled to
-    Dow--Juh\'asz~\cite{dow-juhasz-2021}); and $24$ non-separable
-    $\Tfive \land \neg(t\le\omega)$ or $\mathrm{ccc} \land \Tfive \land
-    \neg\mathrm{hSep}$ Efimov/non-tight candidates (open by
-    Juh\'asz--Szentmikl\'ossy~\cite{juhasz-szentmiklossy-1992} or governed by
-    $\mathsf{PFA}$ and $\mathsf{OCA}$).
+  \item \textbf{$126$ of the $160$ unresolved candidates ($78.8\%$)} are
+    formally refuted in Lean~4 by our conditional exclusion theorems
+    (\cref{sec:cond-exclusions,subsec:pure-oca}): $70$ under
+    $\mathfrak{t} = \cont$ and $2^{\aleph_1} > \cont$ ($|X| \le \cont
+    \Rightarrow \mathrm{SeqC}$), $27$ under $\mathsf{MA}(\aleph_1)$
+    ($\mathrm{ccc} \land t\le\omega \Rightarrow \mathrm{Sep}$), all $26$
+    remaining Corson/Eberlein candidates under $\diamondsuit_{\mathrm{stat}}$
+    in $L$ ($\mathrm{Cor}/\mathrm{Eb} \land \Tfive \Rightarrow \mathrm{hPar}$,
+    including all $11$ Eberlein rows and all $6$ $\mathrm{ccc}$ Corson rows
+    additionally refuted under $\mathsf{MA}(\aleph_1)$ and
+    $2^{\aleph_1} > \cont$), $20$ under pure $\mathsf{OCA}$ as well as
+    $2^{\aleph_1} > \cont$ ($\mathrm{Sep} \land \Tfive \Rightarrow
+    t\le\omega$), $18$ under $\mathsf{MA}(\aleph_1)$ ($\mathrm{hSep}
+    \Rightarrow \Tsix$), and $2$ under $2^{\aleph_1} > \cont$ ($\mathrm{Sep}
+    \land \mathrm{Sc} \land \Tfive \Rightarrow \mathrm{hSep}$), with overlaps.
+  \item \textbf{All $34$ remaining non-Lean-refuted candidates} fall into two
+    crisp research frontiers: $15$ large-cardinality countably tight
+    non-sequential candidates ($12$ sequentially compact candidates forming the
+    non-$\mathsf{MA}(\aleph_1)$-refuted core of the $18$ large Moore--Mr\'owka
+    rows, plus $3$ separable $\Tfive$ non-sequentially-compact candidates---all
+    refuted under $\mathsf{PFA}$ by Balogh~\cite{balogh-1989} and
+    Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}, and
+    reduced in Lean~4 by \cref{thm:ismail-nyikos-booth-bridges} to Step-$2$
+    $C$-closedness under $\mathsf{PFA}$); and $19$ non-separable
+    $\Tfive \land \neg(t\le\omega)$ candidates (spanning completely normal
+    non-tight Efimov compacta governed by
+    Juh\'asz--Szentmikl\'ossy~\cite{juhasz-szentmiklossy-1992}, large and small
+    non-separable $\mathrm{ccc}$ $\Tfive$ compacta, and the single remaining
+    connected profile in $\mathrm{ccc} \land \neg\mathrm{Sep} \land
+    \mathrm{Rad} \land \neg(t\le\omega) \land \mathrm{SeqC} \land \Tfive$).
 \end{itemize}
 
 Three open research questions summarise the entire remaining frontier:
@@ -636,8 +849,11 @@ a hereditarily separable, sequentially compact Hausdorff space of cardinality
 strictly exceeding $\cont$~\cite{dow-juhasz-2021}? Closely linked are the $18$
 unresolved candidates of
 $|X| > \cont \land w \le \cont \land t\le\omega \land \neg\mathrm{Seq} \land
-\mathrm{SeqC} \land \neg\mathrm{hSep}$ (refuted under $\mathsf{PFA}$ by
-Balogh~\cite{balogh-1989}).
+\mathrm{SeqC} \land \neg\mathrm{hSep}$ ($6$ refuted under
+$\mathsf{MA}(\aleph_1)$, and all $18$ refuted under $\mathsf{PFA}$ by
+Balogh~\cite{balogh-1989}, reduced in Lean~4 by
+\cref{thm:ismail-nyikos-booth-bridges} to Step-$2$ $C$-closedness under
+$\mathsf{PFA}$).
 \end{openproblem}
 
 \begin{openproblem}[The Arkhangel'ski\u{\i}--Tall Corson and Eberlein Boundary (Triples~3 and~6)]
@@ -645,16 +861,18 @@ Balogh~\cite{balogh-1989}).
 With all non-Corson $\mathrm{C}_1$ and $\mathrm{FU}$ profiles completely
 resolved, the entire $\mathrm{C}_1$ and $\mathrm{FU}$ frontier collapses to the
 $26$ candidates of $\mathrm{Cor} \land \Tfive \land \neg\mathrm{hPar}$
-(including all $11$ remaining Eberlein candidates). All $6$ $\mathrm{ccc}$ rows
-are formally refuted in Lean~4 under both $\mathsf{MA}(\aleph_1)$ and
-$2^{\aleph_1} > \cont$ (\cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}),
-and the Balogh--Fleissner--Shelah theorem (\cref{thm:bfs-zfc-paracompact})
-reduces all $20$ non-$\mathrm{ccc}$ rows in $\ZFC$ to collectionwise
-Hausdorffness of open subspaces; they are refuted under $\mathsf{MA}(\aleph_1)$
+(including all $11$ remaining Eberlein candidates). Every single one of these
+$26$ candidates is now formally refuted inside Lean~4 under
+$\diamondsuit_{\mathrm{stat}}$ in $L$ (\cref{thm:watson-fleissner-corson}),
+with all $6$ $\mathrm{ccc}$ rows additionally refuted under both
+$\mathsf{MA}(\aleph_1)$ and $2^{\aleph_1} > \cont$
+(\cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}). In the literature,
+all $26$ are likewise refuted under $\mathsf{MA}(\aleph_1)$
 (Gruenhage--Koszmider~\cite{gruenhage-koszmider-1996b} together with Yakovlev's
-\cref{thm:yakovlev-corson}), under $V = L$, and under
-$\mathsf{PFA}(S)[S]$~\cite{larson-tall-2014}, while their consistency remains
-an open forcing problem~\cite{pearl-2007-open-problems-ii} (Gruenhage and
-Koszmider's~$1996$ counterexample~\cite{gruenhage-koszmider-1996} is normal but
-not hereditarily normal).
+\cref{thm:yakovlev-corson}) and under $\mathsf{PFA}(S)[S]$~\cite{larson-tall-2014},
+while whether any completely normal non-hereditarily-paracompact Corson or
+Eberlein compactum is consistent with $\ZFC$ remains an open forcing
+problem~\cite{pearl-2007-open-problems-ii} (Gruenhage and Koszmider's~$1996$
+counterexample~\cite{gruenhage-koszmider-1996} is normal but not hereditarily
+normal).
 \end{openproblem}

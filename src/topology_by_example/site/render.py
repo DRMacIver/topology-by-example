@@ -172,6 +172,7 @@ _TEX_SYMBOLS: dict[str, str] = {
     "to": "→", "mapsto": "↦", "colon": ":", "mid": "∣", "neg": "¬", "dots": "…", "ldots": "…",
     "cdots": "⋯", "prec": "≺", "preceq": "≼", "{": "{", "}": "}", ",": " ", ";": " ", " ": " ",
     "!": "", "lbrace": "{", "rbrace": "}", "langle": "⟨", "rangle": "⟩", "|": "‖",
+    "diamondsuit": "♢", "clubsuit": "♣",
 }
 _ALPHABETS = {
     "mathbb": {**{c: chr(0x1D538 + i) for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")},
