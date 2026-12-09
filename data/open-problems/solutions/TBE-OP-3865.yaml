@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3865
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3865.disproved
+notes: 'No. M. Jin, H. Miao and Q. Li, "On some open problems concerning strong d-spaces and super H-sober
+  spaces", arXiv:2109.11299 (2021), a preprint (Section 3 read directly; no journal version of Section
+  3 was found), Example 3.2: a poset L (a chain with supremum ω, a point a, maximal points a_n above the
+  chain from level n on and above a, and maximal points β_n above ω and a) with a topology between the
+  upper and Scott topologies is a strong d-space, while L × L is not. The Lean proof follows the example
+  (Claims 3 and 4), with the square written as the product indexed by Bool and the indexing shifted to
+  start at 0. Departures: the topology is defined by an explicit condition (upper sets U with ω ∈ U forcing
+  a point of the chain into U, plus the condition on the a_n) which for this order is Scott openness,
+  a remark not formalized; the reduction of the strong d property to infinite subsets of the chain, stated
+  in the paper without proof, is proved. This formalizes a result of a preprint. Not claimed as new.'
