@@ -51,7 +51,7 @@ _TOPOLOGY_IMPORTS = ("TopologyByExample.Prelude", "TopologyByExample.Crosswalk.A
 COVERAGE_CHUNK_SIZE = 1024
 
 
-def _render_body(d, *, topology_body=None, expose_interface=False):
+def _render_body(d, *, topology_body=None, expose_interface=False, expose_clauses=False):
     """Generate the non-import source directly, without parsing generated Lean."""
     n = len(d["variables"])
     m = len(d["patterns"])
@@ -135,6 +135,8 @@ namespace SparseStudyCertificate
         s += "end\n"
     s += (
         "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
+        + ("@[expose]\n" if expose_clauses else "")
+        +
         f"noncomputable def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
         + balanced(cls, "i.val")
         + "\n"
@@ -249,7 +251,9 @@ def build_certificate(variables, coordinates, clauses, origins, *, node_limit=30
             if len(remaining) == 1 and unit is None:
                 unit = abs(remaining[0])
             for l in remaining:
-                scores[abs(l)] = scores.get(abs(l), 0) + 1
+                # Prefer variables in short residual clauses. This reduces the
+                # checked tree without changing SAT enumeration or leaf checks.
+                scores[abs(l)] = scores.get(abs(l), 0) + (256 >> min(len(remaining), 8))
         choices = [v for v in coords if v not in state] or list(scores)
         if unit is None and not choices:
             raise ValueError("model absent from candidate enumeration")
@@ -540,7 +544,8 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
 
 
 def render_complete_parts(content, data, *, topology=False, minimal_imports=False,
-                          module_visibility=False, expose_interface=False, shared_theory=None):
+                          module_visibility=False, expose_interface=False, shared_theory=None,
+                          expose_clauses=False):
     """Return structured source before imports are joined to generated declarations."""
     topology_options = {}
     if expose_interface:
@@ -551,7 +556,8 @@ def render_complete_parts(content, data, *, topology=False, minimal_imports=Fals
         render_topology(content, data, **topology_options)
         if topology else None
     )
-    body = _render_body(data, topology_body=topo_body, expose_interface=expose_interface)
+    body = _render_body(data, topology_body=topo_body, expose_interface=expose_interface,
+                        expose_clauses=expose_clauses)
     if topology:
         hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()
         modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK, *([shared_theory] if shared_theory else [])]
@@ -581,6 +587,28 @@ def render_complete_parts(content, data, *, topology=False, minimal_imports=Fals
         tuple(ImportSpec("import", module) for module in modules),
         body,
     )
+
+
+def render_topology_link_parts(content, data, *, shared_theory):
+    """Link an independently checked Boolean cover to the shared topology theory.
+
+    The expensive finite reduction imports no topology proof providers. Only
+    this small link waits for them, so Lake can check certificates earlier.
+    """
+    body = render_topology(content, data, expose_interface=True, shared_theory=shared_theory)
+    modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK, "CandidateTable", shared_theory,
+               *needed_hand_written_modules(body, include_core_instances=False)]
+    text = (
+        "\n/-!\nGenerated link between the Boolean coverage certificate and topology.\n\n"
+        "The generator was written by Codex (OpenAI's AI model) working under the direction of\n"
+        "David R. MacIver, who reviews it and is responsible for it.\n-/\n"
+        + GENERATED_STYLE + _GENERATED_LINTERS
+        + "open TopologyByExample.Slices TopologyByExample.Slices.Sparse\n"
+        + "set_option maxRecDepth 20000\nnamespace SparseStudyCertificate\n"
+        + body + "assert_standard_axioms topology_coverage\nend SparseStudyCertificate\n"
+    )
+    return SourceParts(_PREAMBLE, tuple(ImportSpec("public import", m) for m in dict.fromkeys(modules)),
+                       scoped_heartbeats(text, skip_private_terms=True))
 
 
 def render_complete(content, data, *, topology=False, imports=None):

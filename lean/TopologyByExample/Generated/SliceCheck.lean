@@ -62,6 +62,7 @@ public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BoxRealPower
@@ -69,6 +70,8 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
+public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
@@ -102,14 +105,20 @@ public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.CompactUncountableStar
+public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.DeletedOrdinalProperties
+public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FranklinRajagopalan
@@ -133,6 +142,9 @@ public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MillerPowerBlowUps
+public import TopologyByExample.Spaces.MisraPart03
+public import TopologyByExample.Spaces.MisraPart04
+public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion

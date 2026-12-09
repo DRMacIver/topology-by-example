@@ -287,9 +287,17 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
             path = lean_dir.joinpath(*mod.split(".")).with_suffix(".lean")
             text = path.read_text(encoding="utf-8")
             if "instance " in text and "TopologicalSpace " not in re.sub(r"\[[^\]]*TopologicalSpace[^\]]*\]", "", text):
-                for imp in mod_imports.get(mod, ()):
-                    if imp.startswith("TopologyByExample.Spaces."):
-                        space_ext_instances.setdefault(imp, set()).add(mod)
+                # A companion may import an intermediate proof module rather
+                # than the carrier directly (for example LambdaMetacompactness).
+                # Follow only space imports, retaining a cycle guard.
+                pending, seen = list(mod_imports.get(mod, ())), {mod}
+                while pending:
+                    imp = pending.pop()
+                    if imp in seen or not imp.startswith("TopologyByExample.Spaces."):
+                        continue
+                    seen.add(imp)
+                    space_ext_instances.setdefault(imp, set()).add(mod)
+                    pending.extend(mod_imports.get(imp, ()))
     result = (decl_to_mods, core_instance_mods, mod_imports, space_ext_instances)
     _DECL_INDEX_CACHE[key] = result
     return result

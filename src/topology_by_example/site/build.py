@@ -2298,7 +2298,9 @@ class Site:
             m = s.sparse.manifest
             prefix, d = m['module_prefix'], m['declarations']
             base = prefix.replace('.', '/') + '/'
-            certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
+            table_source = ('CandidateTable.lean' if 'CandidateTable.lean' in m['source_sha256']
+                            else 'CandidateCoverage.lean')
+            certificates[base + table_source] = {d['candidates']}
             shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
             if shard_files:
                 from ..sparse_studies import partition_witness_shards
