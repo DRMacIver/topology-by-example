@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4287
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/87
+notes: 'Yes: the union of an increasing sequence of subsets of ℝ with the property Ω_Γ (every open ω-cover
+  contains an open γ-cover) again has Ω_Γ. This is F. Jordan''s theorem ("There are no hereditary productive
+  γ-spaces", Topology Appl. 155 (2008)), recorded as the answer to Problem 5.2 in Update 5 of the arXiv
+  version of Tsaban''s survey (arXiv:math/0609601). The Lean proof follows the direct argument of T. Orenshtein
+  and B. Tsaban, "Linear σ-additivity and some applications", Trans. Amer. Math. Soc. 363 (2011), Theorem
+  2.8 with Lemmas 2.7 and 2.9, which was read directly; Jordan''s paper was not read. Departures: the
+  argument is run with an indexed form of S₁(Γ, Γ) (sequences of open sets instead of families, so that
+  repetitions among traces on subspaces cause no difficulty), and the step that Ω_Γ implies this indexed
+  S₁(Γ, Γ) in T₁ spaces, from which Ω_Γ agrees with S₁(Ω, Γ) (a result of Gerlits and Nagy, whose paper
+  was not read), is the agents'' own argument. Not claimed as new.'

@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3028
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3028.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/87
+notes: 'Yes: under CH there is an additive subgroup of ℤ^ℕ of cardinality 𝔠 that is a γ-space (S₁(Ω, Γ)).
+  This is the answer of T. Orenshtein and B. Tsaban, "Linear σ-additivity and some applications", Trans.
+  Amer. Math. Soc. 363 (2011), Section 5 (from their Theorems 3.6 and 5.2, under the weaker hypothesis
+  𝔭 = 𝔟), recorded in Update 17 of the arXiv version of Tsaban''s survey (arXiv:math/0609601); the paper
+  was read directly. The Lean proof formalizes Theorem 3.6 only for towers indexed by an ω₁-like order,
+  as under CH: instead of an unbounded tower of length 𝔟 it builds by transfinite recursion a tower in
+  which, after every index and for every partition of ℕ into finite intervals, some member misses infinitely
+  many of the intervals (the consequence of unboundedness that the proof uses, their Lemma 3.1); their
+  Lemma 3.7 (a modification of a lemma of Galvin and Miller, whose paper was not read) is proved for countable
+  sets by enumeration; and the bookkeeping of the rows in the thinning step differs slightly from the
+  published proof. Finite powers of Ω_Γ spaces (due to Gerlits and Nagy, whose paper was not read) are
+  handled by the agents'' own argument, and Theorem 5.2 is proved in additive form for sets containing
+  0, writing the generated subgroup as the increasing union of the sets of sums of n differences and applying
+  Jordan''s theorem. The stronger Borel version S₁(B_Ω, B_Γ) asked in the same problem is not addressed.
+  Not claimed as new.'
