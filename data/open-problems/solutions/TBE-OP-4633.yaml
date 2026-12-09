@@ -1,14 +1,9 @@
 problem_id: TBE-OP-4633
 resolution: literature_resolution
-date: '2026-12-09'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Claude Code
-model: Claude Opus
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4633.proved
-notes: >
-  Yes: beta N (Ultrafilter N) is a compact Hausdorff separable (hence ccc) space with pi-
-  character aleph_0 (the dense set of isolated principal ultrafilters) and uncountable tightness
-  (from CompactHausdorff.not_countablyTight_ultrafilter_nat). Classical properties of beta N
-  (Juhasz 1980); see also Juhasz and Szentmiklossy, Proc. Amer. Math. Soc. 136 (2008), Example
-  1. Not claimed as new.
+date: "2026-12-09"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Antigravity"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.proved"
+notes: "Formalized in ZFC via βℕ = Ultrafilter ℕ: range pure is a countable dense set of isolated points giving c(βℕ) ≤ ℵ₀ and πχ(βℕ) ≤ ℵ₀, while βℕ is not countably tight (ℵ₀ < t(βℕ))."
