@@ -1,10 +1,16 @@
 ---
-name: The closed extension of a space is finite iff the space is finite
+name: A closed extension is finite iff the space is
 kind: transfer
 operator: closed-extension
-property: finite
 rule: iff-all
+property: finite
 status: lean
-lean: TopologyByExample.HomeoGroups.closedExtension_finite_iff
+lean: TopologyByExample.ClosedExtension.finite_iff
 ---
-Adjoining a single point preserves finiteness and infiniteness. $\blacksquare$
+## Statement
+
+$X^+$ is [finite](../properties/finite.md) if and only if $X$ is finite.
+
+## Proof
+
+Adjoining a single point preserves and reflects finiteness. $\blacksquare$

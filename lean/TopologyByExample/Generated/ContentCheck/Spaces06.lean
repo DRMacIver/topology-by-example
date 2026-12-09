@@ -101,6 +101,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EventualBounds
@@ -159,6 +162,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -446,6 +450,9 @@ example : ¬(TopologyByExample.CountableHomeomorphismGroup (CofiniteTopology ℕ
 -- cofinite-naturals: homeomorphism-fixed-point-property = false
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (CofiniteTopology ℕ)) :=
     TopologyByExample.HomeoGroups.cofiniteNat_not_hfpp
+-- cofinite-naturals: noetherian = true
+example : TopologicalSpace.NoetherianSpace (CofiniteTopology ℕ) :=
+    TopologyByExample.DomainTheorySeedValues.cofiniteNat_noetherianSpace
 -- cofinite-naturals: strongly-2-homogeneous = true
 example : TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ) :=
     TopologyByExample.HomeoGroups.cofiniteNat_stronglyTwoHomogeneous
@@ -455,6 +462,9 @@ example : TopologyByExample.StronglyLocallyHomogeneousSpace (CofiniteTopology �
 -- cofinite-naturals: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ)) :=
     TopologyByExample.HomeoGroups.cofiniteNat_not_torsion
+-- cofinite-naturals: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℕ)) :=
+    TopologyByExample.DomainTheorySeedValues.cofiniteNat_not_wellFilteredSpace
 -- cofinite-reals
 noncomputable example : TopologicalSpace (CofiniteTopology ℝ) := inferInstance
 -- member cofinite-reals of cofinite-topology: hypothesis continuum; witness X := ℝ
@@ -534,9 +544,18 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     T1Space (CofiniteTopology X) := by
   exact inferInstance
+-- cofinite-reals: baire = true
+example : BaireSpace (CofiniteTopology ℝ) :=
+    TopologyByExample.DomainTheorySeedValues.cofiniteReal_baireSpace
 -- cofinite-reals: cardinality-c = true
 example : Cardinal.mk (CofiniteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
+-- cofinite-reals: noetherian = true
+example : TopologicalSpace.NoetherianSpace (CofiniteTopology ℝ) :=
+    TopologyByExample.DomainTheorySeedValues.cofiniteReal_noetherianSpace
+-- cofinite-reals: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.cofiniteReal_not_wellFilteredSpace
 -- collapsed-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- collapsed-erdos-dispersion-space: baire = true
@@ -907,6 +926,15 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.EfimovNonTightOrdProdConn.nontrivial
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
+-- either-or: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) :=
+    TopologyByExample.DomainTheorySeedValues.eitherOr_coherentSpace
+-- either-or: d-space = true
+example : TopologyByExample.DSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) :=
+    TopologyByExample.DomainTheorySeedValues.eitherOr_dSpace
+-- either-or: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) :=
+    TopologyByExample.DomainTheorySeedValues.eitherOr_not_noetherianSpace
 -- Result either-or/interval-description: The either–or topology on $[-1, 1]$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_eitherOrTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
@@ -1281,6 +1309,9 @@ example : Nontrivial TopologyByExample.OpcHewittStarDoubledCircle :=
     TopologyByExample.OpcHewittStarDoubledCircle.nontrivial
 -- opc-sequential-fan
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.SequentialFan) := inferInstance
+-- opc-sequential-fan: kc-space = true
+example : TopologyByExample.KCSpace (OnePoint TopologyByExample.SequentialFan) :=
+    TopologyByExample.DomainTheorySeedValues.opcSequentialFan_kcSpace
 -- opc-sequential-fan: semiregular = true
 example : TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.SequentialFan) :=
     TopologyByExample.OpcSequentialFan.semiregularSpace

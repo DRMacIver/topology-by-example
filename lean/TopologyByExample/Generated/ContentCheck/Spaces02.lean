@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.HalfOpenInterval
@@ -90,6 +91,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -1437,6 +1441,15 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     T1Space (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.t1Space
+-- line-two-origins: coherent = false
+example : ¬(TopologyByExample.CoherentSpace (TopologyByExample.LineWithOrigins Bool)) :=
+    TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_coherentSpace
+-- line-two-origins: compact-open-basis = false
+example : ¬(PrespectralSpace (TopologyByExample.LineWithOrigins Bool)) :=
+    TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_prespectralSpace
+-- line-two-origins: sober = true
+example : TopologyByExample.SoberSpace (TopologyByExample.LineWithOrigins Bool) :=
+    TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_soberSpace
 -- line-uncountably-many-origins
 noncomputable example : TopologicalSpace (TopologyByExample.LineWithOrigins ℝ) := inferInstance
 -- member line-uncountably-many-origins of lines-with-origins: hypothesis uncountable; witness I := ℝ
@@ -1944,6 +1957,12 @@ example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
 -- two-limit-sequence
 noncomputable example : TopologicalSpace TopologyByExample.TwoLimitSequence := inferInstance
+-- two-limit-sequence: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.TwoLimitSequence) :=
+    TopologyByExample.DomainTheorySeedValues.twoLimitSequence_not_coherentSpace
+-- two-limit-sequence: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.TwoLimitSequence :=
+    TopologyByExample.DomainTheorySeedValues.twoLimitSequence_prespectralSpace
 -- two-limit-sequence: compact = true
 example : CompactSpace TopologyByExample.TwoLimitSequence :=
     TopologyByExample.TwoLimitSequence.instCompactSpace
@@ -1959,6 +1978,9 @@ example : SecondCountableTopology TopologyByExample.TwoLimitSequence :=
 -- two-limit-sequence: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence) :=
     TopologyByExample.TwoLimitSequence.not_semiregularSpace
+-- two-limit-sequence: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.TwoLimitSequence :=
+    TopologyByExample.DomainTheorySeedValues.twoLimitSequence_soberSpace
 -- two-limit-sequence: t1 = true
 example : T1Space TopologyByExample.TwoLimitSequence :=
     TopologyByExample.TwoLimitSequence.instT1Space
@@ -1980,6 +2002,41 @@ assert_standard_axioms TopologyByExample.TwoLimitSequence.eq_of_continuous
 -- Condition nonempty of two-limit-sequence
 example : Nonempty TopologyByExample.TwoLimitSequence :=
     ⟨TopologyByExample.TwoLimitSequence.nat 0⟩
+-- two-omega-one-top-scott
+noncomputable example : TopologicalSpace TopologyByExample.TwoOmegaOneTopScottSpace := inferInstance
+-- two-omega-one-top-scott: baire = true
+example : BaireSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instBaireSpace
+-- two-omega-one-top-scott: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_cSpace
+-- two-omega-one-top-scott: countable = false
+example : ¬(Countable TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_countable
+-- two-omega-one-top-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instDSpace
+-- two-omega-one-top-scott: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_firstCountableTopology
+-- two-omega-one-top-scott: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instNoetherianSpace
+-- two-omega-one-top-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instScottTopologySpace
+-- two-omega-one-top-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instSoberSpace
+-- two-omega-one-top-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_tdSpace
+-- two-omega-one-top-scott: t0 = true
+example : T0Space TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instT0Space
+-- Condition nonempty of two-omega-one-top-scott
+example : Nonempty TopologyByExample.TwoOmegaOneTopScottSpace :=
+    inferInstance
 -- tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Space := inferInstance
 -- tychonoff-corkscrew: cardinality-at-most-2-to-c = true

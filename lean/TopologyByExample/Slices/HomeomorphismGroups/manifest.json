@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "input_sha256": "10b10030e7c4a483561dc0d8dc2ac6398244e008913c5f795f6bc8aec74ef4d8",
+  "input_sha256": "fb4e3430f0890780f9be7a2bc0472e6042abcade6e677ae90e760ae0a935e5e6",
   "properties": [
     "rigid",
     "finite-homeomorphism-group",
@@ -5840,28 +5840,28 @@
     "classify": "TopologyByExample.Slices.HomeomorphismGroups.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "4ea6966c0ac91838512bdf2d6f281ed7acd930fbe89cce32603a0c671595a558",
-    "WitnessCore.lean": "c3e0d33c28d69d38193e6fd9218033574cfe511bd0a49f4bd0431c593b0f2892",
-    "WitnessShared00.lean": "fa411fbf9db9a5b664ba5e88cc2fcb83bb7d6cd26d269447e6417ce2d6f5379e",
-    "WitnessShared01.lean": "e30656654464b4d04d111f71f651aea3bae3fc2f83279bed9870c45f841940f3",
-    "WitnessShared02.lean": "900968d7ad7febc6fb525e42a568fb27b3265a5f4fc434049b48f242f5823ce1",
-    "WitnessShared03.lean": "4821a5aa69861c6418ac4e6601ea30611190ad70b1651497ec38a723cc1146c9",
-    "WitnessShard00.lean": "219e6a997a9f8d7115c2b041332971425b68e2b2b15182bb1dd0979114a2902e",
-    "WitnessShard01.lean": "a39c1b65b4e39f3990213b8acfea903c347f99f79fe824aad56e3e2907d0d685",
-    "WitnessShard02.lean": "ae74e7fcb3e7ee77c79ece78e4790adacc633734c1ff68139845e6dc1e2f5ad2",
-    "WitnessShard03.lean": "af0d28bf6f9b70320a6cdb03c3d6720bb354a7e7b25b1ba5d951acb57ca5f7c9",
-    "WitnessShard04.lean": "3a4990988350736436a425984502ad2104a589da12834c9303b69f2d320b7397",
-    "WitnessShard05.lean": "f21276ebb685440b009093a2928e34aa712fb82fa29f8af758c2b8daf42a4d02",
-    "WitnessShard06.lean": "025707c2cbdcefe4c2caf639546bf210a3c4cd9c92c59d5f5893df0f6ba29a1e",
-    "WitnessShard07.lean": "ac93d96650550ef8ad405ba87fcbda47b2a5f9f3111f1dba5055f5d99c4fcac3",
-    "WitnessShard08.lean": "a435f55ae16b6a58c4ecb5859d6cffd5cc7c51f229cc6e7a335343e5960b52f7",
-    "WitnessShard09.lean": "4cc6df14c02811c1d9a9018ae2025b92df2689a16ba79bc66feace501d3e0b72",
-    "WitnessShard10.lean": "bb1bc44959998fbe5ff84893f05e1212c9fd6cf4b831219e19e9d25055d9d31f",
-    "WitnessShard11.lean": "7f0b367c29f79d2271dc7a614513276c7c08d078c35e6d6f95acabfbb75e1439",
-    "WitnessShard12.lean": "21760dfeff910a5af56150005c2a4140d471683a286b0dd0ed8286aac76038e1",
-    "WitnessShard13.lean": "b79538bc649aae7d8f05c8d5da53a22e434e2c04fd9de103147c026298c5d879",
-    "WitnessShard14.lean": "2e4303bfc3c31a9eb02445fd273671effd33528084d4d40755b9563463061c51",
-    "WitnessShard15.lean": "36a2f76e9f9c9c20229787010e7005fccc19f98b243dfc933295aaa470577d92",
+    "CandidateCoverage.lean": "73210677f70a7637e9b657b165e5224d0680ce37ed643e97ed5f67bf2274140f",
+    "WitnessCore.lean": "6a3a3b1dc51f1527a8febb8c812aecc78b2a54856a58b8c6d4a8aaf677af0615",
+    "WitnessShared00.lean": "9ea1cbfed0fb5fffa392952f3559043cd76470b3402b418a3cc4af3a378d987c",
+    "WitnessShared01.lean": "9da630a7a5329a1fdd543ba19ab6138e3da830f2c89c8d41489b55794c6b0bbd",
+    "WitnessShared02.lean": "4fcfef1af49cbceacb1c71c5c0fed9ee25c5ededb229738b8977bd63acd1dc22",
+    "WitnessShared03.lean": "fbcf630326084f753872cc57cbb446004c615470f5f8086b406407ceb1ca495d",
+    "WitnessShard00.lean": "1b57742344b802f80b4858a7e4e2214f92f14f0fbe689ccd3c610c0cf5ae6654",
+    "WitnessShard01.lean": "d1534bc5ba18da9de197ac5a4bb24a01e1871ea99cfdce3e50a31455dc3dd766",
+    "WitnessShard02.lean": "fe53199a96383a3ed4bc0bf9f932f38455f3c31007eb180bba1acf1d57092920",
+    "WitnessShard03.lean": "e8f67ac8f4b02b0b7117ed5ee4a06401190bb66452a76f7760e4d42bd45e117a",
+    "WitnessShard04.lean": "8884d32871187e9ef3a083178cedfc75effd5b7a878df86c7c056f655dbef7c5",
+    "WitnessShard05.lean": "ee5282c127dd8380d4016b3c6a998197846683740aff27d37a9823734d860d76",
+    "WitnessShard06.lean": "3a87a652219c97eb08c93ba46fa5c4059300572d6624aeba5b118419d0824b64",
+    "WitnessShard07.lean": "022a1a17cc8ec012078dc6f4b2442e9c3884fb3178fe79ef114a6304347026bd",
+    "WitnessShard08.lean": "f5635908fd02053777951a530e674a749bdcb2c5cdb9815b2a6a2bb6a420e87a",
+    "WitnessShard09.lean": "8cc558cab406190beef49bb404c13aacbda6f2db2494bc5261916d18621bb126",
+    "WitnessShard10.lean": "616652829b581c607796337b3e0dd9145fa4a92f826f58c4083f3e6f68a810d7",
+    "WitnessShard11.lean": "c0ec4bffc666a00a420ed5dd667197c33eb08537c50fd2e50e1025020728e5a1",
+    "WitnessShard12.lean": "89718ae6ed446810b96d355add994351d2fac677601bca45b74863563d67c66f",
+    "WitnessShard13.lean": "2e0f2ac6ea8aa5f4655a940c81f67acfee9575110572ea11dfe8a2b62e65d20b",
+    "WitnessShard14.lean": "bba455b3cec2e86e168f5f0a5732eafa7093ab4e307a0f1b582db4fbb60e9f3d",
+    "WitnessShard15.lean": "088fbf006ea1f383c550a8f0ee20685272fa2f9d371303894942fb22a468aee6",
     "AllWitnessRows.lean": "07ce809077bc18fb938c3e9567e565cbe00d021132212555d9f089299ce8f424",
     "StudyClassification.lean": "dbb518f7bf51c66fd58ed208b2bf1283319204c8dcf3ec55258fab9f4e5ec5e9"
   },
@@ -5874,7 +5874,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "ecc111a932e798d8ca620183cd7de450fa1c189fddb9a18e540c07d39c91c667",
+        "body_sha256": "a1cd39cff06db074c05a8cd7112531c6e48cee71cbc7c74c8cac27370a1ec559",
         "imports": [
           {
             "kind": "public import",
@@ -6179,6 +6179,26 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionT0"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryFrontierTheorems"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryLandmarks"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -6597,7 +6617,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "b12fbdd688aaa5ce81100e1b094913a0742aed9854253f7c3a7dd223ccb8157d",
+        "body_sha256": "f159cde3a8ace79828ecba6d907843bbc9361f9cfaafd21552f80467e8e5a80f",
         "imports": [
           {
             "kind": "public import",
@@ -6689,15 +6709,15 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffClassicalTheorems"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.CompactHausdorffCore"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CompactHausdorffOperatorTransfers"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
           },
           {
             "kind": "import",
@@ -6758,6 +6778,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -6936,7 +6968,7 @@
             "module": "TopologyByExample.Theorems.RayExtensions"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.Realcompact"
           },
           {
@@ -7036,7 +7068,7 @@
       "WitnessShared00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "9db744416cd211076a5bede1ea9e940386a6df7976c6bbec035e664d7a215359",
+        "body_sha256": "2102bd8fc003d4eba7482c3cfa37ac9e529156651f705306f867fae8c93c6eb3",
         "imports": [
           {
             "kind": "public import",
@@ -7177,6 +7209,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -7403,7 +7443,7 @@
       "WitnessShared01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "530890e6394056e3aa445a8ce747a45fadc3dced2b24442a22429ab673dc448f",
+        "body_sha256": "6aa65e71af6306ef24ade8dbcb7acefcf481a1694aa9d1950b5b13ee08c9f3ee",
         "imports": [
           {
             "kind": "public import",
@@ -7544,6 +7584,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -7774,7 +7822,7 @@
       "WitnessShared02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "3650065c303b81c95f5d65ecb2da10ffdcb475ba1e882bb42bbe387a460c161e",
+        "body_sha256": "d01bddcb4c9b2236fa69ce709c4933bc7d37fc68d67bff096d425131e4322609",
         "imports": [
           {
             "kind": "public import",
@@ -7923,6 +7971,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -8149,7 +8205,7 @@
       "WitnessShared03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "c990640c481f65570d277bbd7fa39230e268fc97f67b9ab1dbe6b7e6fe097631",
+        "body_sha256": "90d0f44aa6453b0fd55b24512b69e6246ad01ac1b75e7683d9de27e3d68e8415",
         "imports": [
           {
             "kind": "public import",
@@ -8302,6 +8358,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -8536,7 +8600,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "3cf444de8a96a2c6d8e93a70d3853ad652ba489e54c35e1af59ecdffdf0fbbba",
+        "body_sha256": "6a8b5706f048bf15a9ea29d1c55e2e52b221a22d3d802801f21c5771539605e7",
         "imports": [
           {
             "kind": "public import",
@@ -8713,6 +8777,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -8943,7 +9015,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "75c5e92d122abd997cc1a89a3e96d7bdd47a97af4efa27287370b0bc4756f30b",
+        "body_sha256": "56b09b82fefb2d61634232a02b93f279457969615a72b41fee02ff8a8f7163df",
         "imports": [
           {
             "kind": "public import",
@@ -9116,6 +9188,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -9342,7 +9422,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "1043eba833501055d2d970247c207c11dbb62bdd760383d190ff3536b5b5216d",
+        "body_sha256": "90d095a97f7c6ebfbfb266a7b2d3cb80d5336b93c91c4f78d1f7b08cf9881ae2",
         "imports": [
           {
             "kind": "public import",
@@ -9454,10 +9534,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.ComplementTopologyDispersion"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
@@ -9495,6 +9571,18 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheorySeedValues"
           },
           {
             "kind": "import",
@@ -9717,7 +9805,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "670a10f4ade84bb610b9034b260a6db18751b03f9900813523ec6b228eb63cd7",
+        "body_sha256": "5498419e24b32cfb59ba7ec46acb8af2941408fa40dea9458abecc069fd90df4",
         "imports": [
           {
             "kind": "public import",
@@ -9862,6 +9950,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -10104,7 +10200,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "2eef378b4ef7d4e3fb3785d86bca656882c94c7ebb96ec0b679075c3e7b08aca",
+        "body_sha256": "6921dfa582198cc4630439e848d622183ec7ca2e4fe19b6e57675d8859e10865",
         "imports": [
           {
             "kind": "public import",
@@ -10249,6 +10345,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -10483,7 +10587,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "af93ccf5187218ef7557198202af222fbac38f3431dfccf5a1d7ab6697b38671",
+        "body_sha256": "a24ade5c0409db304e031fe972ebaa6ec93eb2a3bff19807de4226d3869d418e",
         "imports": [
           {
             "kind": "public import",
@@ -10644,6 +10748,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -10866,7 +10978,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "9e7a0ab0e2bab21b5bd896e71635c626362b06d6f2b6c45f332d1bea58330b77",
+        "body_sha256": "a5b206df835f545c08c0e85524eb4524e77bad28b1b26b0bae42ce073de95258",
         "imports": [
           {
             "kind": "public import",
@@ -11003,6 +11115,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -11225,7 +11345,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "14de96b7ee92722b7c904e8ab129b923afafc4731efa2054be4705d6d50893b7",
+        "body_sha256": "acf506345283c364444cabb0c340c6ebea0f48a8f2838724d1b5431f9c7ab8e5",
         "imports": [
           {
             "kind": "public import",
@@ -11374,6 +11494,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -11596,7 +11724,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "d70def190dbdd09b6b9ab50b2507474968f0c21c9784307ed308a6540fb25f53",
+        "body_sha256": "28d5e10abbfd9fbd83f2161f82f06feeec5688126d333becc14b071f05656275",
         "imports": [
           {
             "kind": "public import",
@@ -11745,6 +11873,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -11967,7 +12103,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "7ee62ab26353f45b384b004a9c7c74aa0c2dc674ae06b23fe13980f6f5ca5af4",
+        "body_sha256": "42199e5aa39ccb88d42dbb9acbe9d5f63872f01243c2cede4dadedca9fe56611",
         "imports": [
           {
             "kind": "public import",
@@ -12108,6 +12244,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -12338,7 +12482,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "9c386ce26e1bd1934a8e58205b1e7f92a9b5b3d88dfe6fd9e4f462e9c12a6982",
+        "body_sha256": "df4e638a989b9ffffc2aea6ea842ee330f7d608b0ddced1ca106c252d03a498a",
         "imports": [
           {
             "kind": "public import",
@@ -12495,6 +12639,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -12721,7 +12873,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "34e91366efb23a85fb352817dde9d0b7ef82ba5ec290c4f9476788aac6dfcf8d",
+        "body_sha256": "6b66b65326868f639528b406ad4118579c2cd6c01d97d0e9218354f44ee979d2",
         "imports": [
           {
             "kind": "public import",
@@ -12862,6 +13014,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -13084,7 +13244,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "4786013b01c42f2016bfaa8a07f6e0f07e6a56bd3e36e9e7cf2d75d27565565f",
+        "body_sha256": "d69ccf6e7d16fcf51733ccc4374bec7c0b8d0811666abdd1f59b52f8d087c143",
         "imports": [
           {
             "kind": "public import",
@@ -13192,10 +13352,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.CompactPathlessCone"
           },
           {
@@ -13241,6 +13397,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -13475,7 +13639,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "e2d8c29ebd13bd645c33d184ff1638808154d862ee6c01712e9750e0e66ddddd",
+        "body_sha256": "3b520df65aaec300caff4355995edfe6a351732ea3c5a55844d768bca6880503",
         "imports": [
           {
             "kind": "public import",
@@ -13616,6 +13780,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -13838,7 +14010,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "c5fa5503fc954c109fd208b7e7f2ead35fcbb0a7b9b1bff0ca0b85016db616f5",
+        "body_sha256": "6267fec0dc4650b63b58fb9c60bdb4f565f810738701b140e9b91894159ed30d",
         "imports": [
           {
             "kind": "public import",
@@ -13983,6 +14155,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -14205,7 +14385,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "10ec42091e483dd287a32a55463bd42d4dbe729b5232cdee4e925af92c036238",
+        "body_sha256": "fcc44ec50e8a1483fbdf7bd092bad8c6855aa4d148b9b952eec125a32e81e75a",
         "imports": [
           {
             "kind": "public import",
@@ -14370,6 +14550,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",

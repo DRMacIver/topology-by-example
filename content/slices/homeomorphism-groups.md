@@ -26,7 +26,7 @@ properties:
 - metrizable
 - discrete
 - finite
-order: 11
+order: 12
 sparse:
   certificate: certificates/homeomorphism-groups/manifest.json
   allow_unresolved: true

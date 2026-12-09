@@ -97,6 +97,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
@@ -165,6 +168,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -1112,6 +1116,9 @@ example : Nontrivial TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.OmegaOneTailOpenNatHewittStar.nontrivial
 -- opc-arens-fort
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.ArensFort) := inferInstance
+-- opc-arens-fort: kc-space = false
+example : ¬(TopologyByExample.KCSpace (OnePoint TopologyByExample.ArensFort)) :=
+    TopologyByExample.DomainTheorySeedValues.opcArensFort_not_kcSpace
 -- opc-arens-fort: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.ArensFort)) :=
     TopologyByExample.OpcArensFort.not_semiregularSpace
@@ -1178,6 +1185,9 @@ example : AlexandrovDiscrete TopologyByExample.PosetTwoZeros :=
 -- poset-two-zeros: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.PosetTwoZeros) :=
     TopologyByExample.PosetTwoZeros.not_biconnected
+-- poset-two-zeros: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.PosetTwoZeros) :=
+    TopologyByExample.DomainTheorySeedValues.posetTwoZeros_not_coherentSpace
 -- poset-two-zeros: compact = true
 example : CompactSpace TopologyByExample.PosetTwoZeros :=
     TopologyByExample.PosetTwoZeros.compactSpace
@@ -1187,6 +1197,12 @@ example : ¬(CompletelyNormalSpace TopologyByExample.PosetTwoZeros) :=
 -- poset-two-zeros: countable = true
 example : Countable TopologyByExample.PosetTwoZeros :=
     inferInstance
+-- poset-two-zeros: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.PosetTwoZeros :=
+    TopologyByExample.DomainTheorySeedValues.posetTwoZeros_dSpace
+-- poset-two-zeros: finite = false
+example : ¬(Finite TopologyByExample.PosetTwoZeros) :=
+    TopologyByExample.DomainTheorySeedValues.posetTwoZeros_not_finite
 -- poset-two-zeros: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.PosetTwoZeros :=
     TopologyByExample.PosetTwoZeros.preirreducibleSpace

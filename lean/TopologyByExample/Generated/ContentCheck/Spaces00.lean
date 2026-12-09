@@ -115,6 +115,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EllentuckMetacompact
@@ -1109,6 +1112,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-countable: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension ℕ) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointCountable_coherentSpace
+-- particular-point-countable: d-space = true
+example : TopologyByExample.DSpace (TopologyByExample.ClosedExtension ℕ) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointCountable_dSpace
 -- particular-point-countable: has-closed-point = true
 example : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension ℕ) :=
     @TopologyByExample.hasClosedPoint_closedExtension ℕ _ TopologyByExample.hasClosedPoint_of_t1Space
@@ -1206,6 +1215,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- particular-point-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- particular-point-uncountable: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointUncountable_coherentSpace
+-- particular-point-uncountable: d-space = true
+example : TopologyByExample.DSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointUncountable_dSpace
 -- particular-point-uncountable: has-closed-point = true
 example : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
     @TopologyByExample.hasClosedPoint_closedExtension (WithDiscreteTopology ℝ) _ TopologyByExample.hasClosedPoint_of_t1Space
@@ -1261,6 +1276,9 @@ example : BaireSpace (PrimeSpectrum ℤ) :=
 -- prime-ideal-topology: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_biconnected
+-- prime-ideal-topology: c-space = false
+example : ¬(TopologyByExample.CSpace (PrimeSpectrum ℤ)) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_not_cSpace
 -- prime-ideal-topology: compact = true
 example : CompactSpace (PrimeSpectrum ℤ) :=
     inferInstance
@@ -1276,15 +1294,27 @@ example : PreirreducibleSpace (PrimeSpectrum ℤ) :=
 -- prime-ideal-topology: locally-path-connected = true
 example : LocallyPathConnectedSpace (PrimeSpectrum ℤ) :=
     TopologyByExample.PrimeIdealTopology.locallyPathConnectedSpace
+-- prime-ideal-topology: noetherian = true
+example : TopologicalSpace.NoetherianSpace (PrimeSpectrum ℤ) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_noetherianSpace
 -- prime-ideal-topology: normal = false
 example : ¬(NormalSpace (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_normalSpace
 -- prime-ideal-topology: r0 = false
 example : ¬(R0Space (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_r0Space
+-- prime-ideal-topology: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace (PrimeSpectrum ℤ)) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_not_scottTopologySpace
 -- prime-ideal-topology: second-countable = true
 example : SecondCountableTopology (PrimeSpectrum ℤ) :=
     TopologyByExample.PrimeIdealTopology.secondCountableTopology
+-- prime-ideal-topology: sober = true
+example : TopologyByExample.SoberSpace (PrimeSpectrum ℤ) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_soberSpace
+-- prime-ideal-topology: t-d = false
+example : ¬(TopologyByExample.TDSpace (PrimeSpectrum ℤ)) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_not_tdSpace
 -- prime-ideal-topology: t0 = true
 example : T0Space (PrimeSpectrum ℤ) :=
     inferInstance

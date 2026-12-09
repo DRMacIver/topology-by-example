@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "10b10030e7c4a483561dc0d8dc2ac6398244e008913c5f795f6bc8aec74ef4d8",
+  "input_sha256": "fb4e3430f0890780f9be7a2bc0472e6042abcade6e677ae90e760ae0a935e5e6",
   "properties": [
     "connected",
     "path-connected",
@@ -3467,682 +3467,682 @@
     {
       "pattern": "1000000000000000000000000000000",
       "recipe": "product(bucket-handle, rigid-real-power)",
-      "proof_index": 151
+      "proof_index": 1
     },
     {
       "pattern": "1100000000000000000000000000000",
       "recipe": "product(extended-topologists-sine-curve, rigid-real-power)",
-      "proof_index": 159
+      "proof_index": 2
     },
     {
       "pattern": "0010000000000000000000000000000",
       "recipe": "sum(real-power, unit-interval)",
-      "proof_index": 102
+      "proof_index": 3
     },
     {
       "pattern": "1110000000000000000000000000000",
       "recipe": "product(circle, rigid-real-power)",
-      "proof_index": 166
+      "proof_index": 4
     },
     {
       "pattern": "0000010000000000000000000000000",
       "recipe": "sum(product(complete-erdos-dispersion-space, product(baire-space, rsw-space)), sum(cantor-set, pseudo-arc))",
-      "proof_index": 68
+      "proof_index": 5
     },
     {
       "pattern": "0000010000010000000000000000000",
       "recipe": "sum(cantor-set, product(complete-erdos-dispersion-space, product(baire-space, rsw-space)))",
-      "proof_index": 78
+      "proof_index": 6
     },
     {
       "pattern": "1100000000000100000000000000000",
       "recipe": "product(closed-infinite-broom, rigid-real-power)",
-      "proof_index": 161
+      "proof_index": 7
     },
     {
       "pattern": "1110000000000100000000000000000",
       "recipe": "product(closed-half-plane, rigid-real-power)",
-      "proof_index": 171
+      "proof_index": 8
     },
     {
       "pattern": "0000000000000000010000000000000",
       "recipe": "sum(hilbert-cube, infinite-cage)",
-      "proof_index": 15
+      "proof_index": 9
     },
     {
       "pattern": "1000000000000000010000000000000",
       "recipe": "product(product(hilbert-cube, rational-tangent-disc), pseudo-arc)",
-      "proof_index": 152
+      "proof_index": 10
     },
     {
       "pattern": "1100000000000000010000000000000",
       "recipe": "product(product(product(hilbert-cube, rational-tangent-disc), torus), comb-space)",
-      "proof_index": 160
+      "proof_index": 11
     },
     {
       "pattern": "0010000000000000010000000000000",
       "recipe": "sum(hilbert-cube, rational-tangent-disc)",
-      "proof_index": 109
+      "proof_index": 12
     },
     {
       "pattern": "1110000000000000010000000000000",
       "recipe": "product(product(hilbert-cube, rational-tangent-disc), torus)",
-      "proof_index": 167
+      "proof_index": 13
     },
     {
       "pattern": "1100000000000100010000000000000",
       "recipe": "product(product(hilbert-cube, rational-tangent-disc), comb-space)",
-      "proof_index": 162
+      "proof_index": 14
     },
     {
       "pattern": "1110000000000100010000000000000",
       "recipe": "product(hilbert-cube, rational-tangent-disc)",
-      "proof_index": 174
+      "proof_index": 15
     },
     {
       "pattern": "0000000000000000110000000000000",
       "recipe": "product(sum(cantor-set, discrete-naturals), hilbert-cube-with-tail)",
-      "proof_index": 24
+      "proof_index": 16
     },
     {
       "pattern": "0010000000000000110000000000000",
       "recipe": "product(discrete-naturals, hilbert-cube-with-tail)",
-      "proof_index": 115
+      "proof_index": 17
     },
     {
       "pattern": "0000000000000001110000000000000",
       "recipe": "sum(cantor-set, hilbert-cube-with-tail)",
-      "proof_index": 36
+      "proof_index": 18
     },
     {
       "pattern": "0010000000000001110000000000000",
       "recipe": "product(finite-discrete, hilbert-cube-with-tail)",
-      "proof_index": 124
+      "proof_index": 19
     },
     {
       "pattern": "1110000000000111110000000000000",
       "recipe": "hilbert-cube-with-tail",
-      "proof_index": 178
+      "proof_index": 20
     },
     {
       "pattern": "0000000000000000001000000000000",
       "recipe": "product(baire-space, hilbert-cube-with-tail)",
-      "proof_index": 13
+      "proof_index": 21
     },
     {
       "pattern": "0000010000010000001000000000000",
       "recipe": "product(complete-erdos-dispersion-space, product(baire-space, rsw-space))",
-      "proof_index": 80
+      "proof_index": 22
     },
     {
       "pattern": "0000000000000000000100000000000",
       "recipe": "sum(sum(comb-space, real-power), finite-discrete)",
-      "proof_index": 6
+      "proof_index": 23
     },
     {
       "pattern": "0010000000000000000100000000000",
       "recipe": "sum(real-power, closed-interval-two-points)",
-      "proof_index": 105
+      "proof_index": 24
     },
     {
       "pattern": "0000010000000000000100000000000",
       "recipe": "sum(pseudo-arc, rsw-space)",
-      "proof_index": 70
+      "proof_index": 25
     },
     {
       "pattern": "0000010000010000000100000000000",
       "recipe": "sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), product(complete-erdos-dispersion-space, product(baire-space, rsw-space)))",
-      "proof_index": 79
+      "proof_index": 26
     },
     {
       "pattern": "0000000000001000000100000000000",
       "recipe": "sum(circle, rsw-space)",
-      "proof_index": 52
+      "proof_index": 27
     },
     {
       "pattern": "0000011100011000000100000000000",
       "recipe": "rsw-space",
-      "proof_index": 84
+      "proof_index": 28
     },
     {
       "pattern": "0000000000000000010100000000000",
       "recipe": "sum(metric-fan, hilbert-cube)",
-      "proof_index": 19
+      "proof_index": 29
     },
     {
       "pattern": "0010000000000000010100000000000",
       "recipe": "sum(sum(hilbert-cube, rational-tangent-disc), finite-discrete)",
-      "proof_index": 112
+      "proof_index": 30
     },
     {
       "pattern": "0000000000000000110100000000000",
       "recipe": "sum(sum(cantor-set, discrete-naturals), hilbert-cube-with-tail)",
-      "proof_index": 29
+      "proof_index": 31
     },
     {
       "pattern": "0010000000000000110100000000000",
       "recipe": "sum(discrete-naturals, hilbert-cube-with-tail)",
-      "proof_index": 119
+      "proof_index": 32
     },
     {
       "pattern": "0000000000000001110100000000000",
       "recipe": "sum(one-point-compactification(discrete-naturals), hilbert-cube)",
-      "proof_index": 42
+      "proof_index": 33
     },
     {
       "pattern": "0010000000000001110100000000000",
       "recipe": "sum(finite-discrete, hilbert-cube-with-tail)",
-      "proof_index": 127
+      "proof_index": 34
     },
     {
       "pattern": "0000000000000000000000100000000",
       "recipe": "sum(cantor-set, real-power)",
-      "proof_index": 4
+      "proof_index": 35
     },
     {
       "pattern": "0010000000000000000000100000000",
       "recipe": "sum(plane, real-power)",
-      "proof_index": 104
+      "proof_index": 36
     },
     {
       "pattern": "0000000000000000110000100000000",
       "recipe": "sum(hilbert-cube, product(cantor-set, discrete-naturals))",
-      "proof_index": 27
+      "proof_index": 37
     },
     {
       "pattern": "0000000000000001110000100000000",
       "recipe": "sum(cantor-set, hilbert-cube)",
-      "proof_index": 40
+      "proof_index": 38
     },
     {
       "pattern": "0000000000000000001000100000000",
       "recipe": "sum(real-power, baire-space)",
-      "proof_index": 14
+      "proof_index": 39
     },
     {
       "pattern": "0000000000000000000100100000000",
       "recipe": "sum(sum(cantor-set, real-power), finite-discrete)",
-      "proof_index": 11
+      "proof_index": 40
     },
     {
       "pattern": "0010000000000000000100100000000",
       "recipe": "sum(real-power, finite-discrete)",
-      "proof_index": 108
+      "proof_index": 41
     },
     {
       "pattern": "0000000000000000110100100000000",
       "recipe": "sum(hilbert-cube, sum(cantor-set, discrete-naturals))",
-      "proof_index": 34
+      "proof_index": 42
     },
     {
       "pattern": "0010000000000000110100100000000",
       "recipe": "sum(discrete-naturals, hilbert-cube)",
-      "proof_index": 122
+      "proof_index": 43
     },
     {
       "pattern": "0000000000000001110100100000000",
       "recipe": "sum(hilbert-cube, sum(cantor-set, finite-discrete))",
-      "proof_index": 47
+      "proof_index": 44
     },
     {
       "pattern": "0010000000000001110100100000000",
       "recipe": "sum(finite-discrete, hilbert-cube)",
-      "proof_index": 131
+      "proof_index": 45
     },
     {
       "pattern": "1110000000000111110011100000000",
       "recipe": "hilbert-cube",
-      "proof_index": 181
+      "proof_index": 46
     },
     {
       "pattern": "1000000000000001110011010000000",
       "recipe": "countable-power(dyadic-solenoid)",
-      "proof_index": 153
+      "proof_index": 47
     },
     {
       "pattern": "1110000000000100001011110000000",
       "recipe": "real-power",
-      "proof_index": 173
+      "proof_index": 48
     },
     {
       "pattern": "1110000000000100000000001000000",
       "recipe": "rigid-real-power",
-      "proof_index": 172
+      "proof_index": 49
     },
     {
       "pattern": "1110000000000111110000001000000",
       "recipe": "rigid-hilbert-cube",
-      "proof_index": 179
+      "proof_index": 50
     },
     {
       "pattern": "0010000000000000000100001000000",
       "recipe": "sum(one-point-space, rigid-real-power)",
-      "proof_index": 107
+      "proof_index": 51
     },
     {
       "pattern": "0010000000000001110100001000000",
       "recipe": "sum(one-point-space, rigid-hilbert-cube)",
-      "proof_index": 129
+      "proof_index": 52
     },
     {
       "pattern": "0000000000000000000100000000001",
       "recipe": "sum(baire-space, pol-compactum)",
-      "proof_index": 7
+      "proof_index": 53
     },
     {
       "pattern": "0000000000000000010100000000001",
       "recipe": "sum(infinite-broom, pol-compactum)",
-      "proof_index": 20
+      "proof_index": 54
     },
     {
       "pattern": "0000000000000000110100000000001",
       "recipe": "sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), pol-compactum)",
-      "proof_index": 30
+      "proof_index": 55
     },
     {
       "pattern": "0000000000000001110100000000001",
       "recipe": "pol-compactum",
-      "proof_index": 43
+      "proof_index": 56
     },
     {
       "pattern": "0000000000000000000000000000011",
       "recipe": "sum(baire-space, compact-cubes)",
-      "proof_index": 1
+      "proof_index": 57
     },
     {
       "pattern": "0010000000000000000000000000011",
       "recipe": "sum(disjoint-cubes, irrational-coordinate-plane)",
-      "proof_index": 103
+      "proof_index": 58
     },
     {
       "pattern": "0000000000000000010000000000011",
       "recipe": "product(metric-fan, compact-cubes)",
-      "proof_index": 16
+      "proof_index": 59
     },
     {
       "pattern": "0010000000000000010000000000011",
       "recipe": "sum(disjoint-cubes, rational-tangent-disc)",
-      "proof_index": 110
+      "proof_index": 60
     },
     {
       "pattern": "0010000000000000110000000000011",
       "recipe": "disjoint-cubes",
-      "proof_index": 116
+      "proof_index": 61
     },
     {
       "pattern": "0000000000000001110000000000011",
       "recipe": "compact-cubes",
-      "proof_index": 37
+      "proof_index": 62
     },
     {
       "pattern": "0000000000000000000100000000011",
       "recipe": "sum(sum(baire-space, compact-cubes), finite-discrete)",
-      "proof_index": 8
+      "proof_index": 63
     },
     {
       "pattern": "0010000000000000000100000000011",
       "recipe": "sum(sum(disjoint-cubes, finite-discrete), irrational-coordinate-plane)",
-      "proof_index": 106
+      "proof_index": 64
     },
     {
       "pattern": "0000000000000000010100000000011",
       "recipe": "sum(metric-fan, compact-cubes)",
-      "proof_index": 21
+      "proof_index": 65
     },
     {
       "pattern": "0010000000000000010100000000011",
       "recipe": "sum(sum(disjoint-cubes, finite-discrete), rational-tangent-disc)",
-      "proof_index": 113
+      "proof_index": 66
     },
     {
       "pattern": "0000000000000000110100000000011",
       "recipe": "sum(compact-cubes, discrete-naturals)",
-      "proof_index": 31
+      "proof_index": 67
     },
     {
       "pattern": "0010000000000000110100000000011",
       "recipe": "sum(disjoint-cubes, finite-discrete)",
-      "proof_index": 120
+      "proof_index": 68
     },
     {
       "pattern": "0000000000000001110100000000011",
       "recipe": "sum(compact-cubes, finite-discrete)",
-      "proof_index": 44
+      "proof_index": 69
     },
     {
       "pattern": "0000000000000000000000000000111",
       "recipe": "sum(baire-space, closed-half-plane)",
-      "proof_index": 2
+      "proof_index": 70
     },
     {
       "pattern": "0000000000000000010000000000111",
       "recipe": "sum(plane, infinite-broom)",
-      "proof_index": 17
+      "proof_index": 71
     },
     {
       "pattern": "0010000000000000010000000000111",
       "recipe": "product(discrete-naturals, rational-tangent-disc)",
-      "proof_index": 111
+      "proof_index": 72
     },
     {
       "pattern": "1110000000000100010000000000111",
       "recipe": "rational-tangent-disc",
-      "proof_index": 175
+      "proof_index": 73
     },
     {
       "pattern": "0000000000000000110000000000111",
       "recipe": "sum(product(cantor-set, discrete-naturals), rigid-square)",
-      "proof_index": 25
+      "proof_index": 74
     },
     {
       "pattern": "0010000000000000110000000000111",
       "recipe": "hyperbolic-region",
-      "proof_index": 117
+      "proof_index": 75
     },
     {
       "pattern": "1110000000000100110000000000111",
       "recipe": "closed-half-plane",
-      "proof_index": 176
+      "proof_index": 76
     },
     {
       "pattern": "0000000000000001110000000000111",
       "recipe": "product(cantor-set, rigid-square)",
-      "proof_index": 38
+      "proof_index": 77
     },
     {
       "pattern": "0010000000000001110000000000111",
       "recipe": "product(finite-discrete, rigid-square)",
-      "proof_index": 125
+      "proof_index": 78
     },
     {
       "pattern": "0000000000000000000100000000111",
       "recipe": "sum(discrete-rational-extension, real-projective-plane)",
-      "proof_index": 9
+      "proof_index": 79
     },
     {
       "pattern": "0000000000000000010100000000111",
       "recipe": "sum(plane, metric-fan)",
-      "proof_index": 22
+      "proof_index": 80
     },
     {
       "pattern": "0010000000000000010100000000111",
       "recipe": "sum(closed-interval-two-points, rational-tangent-disc)",
-      "proof_index": 114
+      "proof_index": 81
     },
     {
       "pattern": "0000000000000000110100000000111",
       "recipe": "sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), real-projective-plane)",
-      "proof_index": 32
+      "proof_index": 82
     },
     {
       "pattern": "0010000000000000110100000000111",
       "recipe": "sum(closed-half-plane, discrete-naturals)",
-      "proof_index": 121
+      "proof_index": 83
     },
     {
       "pattern": "0000000000000001110100000000111",
       "recipe": "sum(one-point-compactification(discrete-naturals), real-projective-plane)",
-      "proof_index": 45
+      "proof_index": 84
     },
     {
       "pattern": "0010000000000001110100000000111",
       "recipe": "sum(finite-discrete, rigid-square)",
-      "proof_index": 128
+      "proof_index": 85
     },
     {
       "pattern": "0000000000000000000000100000111",
       "recipe": "sum(plane, baire-space)",
-      "proof_index": 5
+      "proof_index": 86
     },
     {
       "pattern": "0000000000000000110000100000111",
       "recipe": "sum(plane, cantor-set)",
-      "proof_index": 28
+      "proof_index": 87
     },
     {
       "pattern": "0000000000000001110000100000111",
       "recipe": "sum(torus, cantor-set)",
-      "proof_index": 41
+      "proof_index": 88
     },
     {
       "pattern": "0000000000000000000100100000111",
       "recipe": "sum(sum(plane, baire-space), finite-discrete)",
-      "proof_index": 12
+      "proof_index": 89
     },
     {
       "pattern": "0000000000000000110100100000111",
       "recipe": "sum(sum(plane, cantor-set), finite-discrete)",
-      "proof_index": 35
+      "proof_index": 90
     },
     {
       "pattern": "0010000000000000110100100000111",
       "recipe": "sum(plane, finite-discrete)",
-      "proof_index": 123
+      "proof_index": 91
     },
     {
       "pattern": "0000000000000001110100100000111",
       "recipe": "sum(sum(torus, cantor-set), finite-discrete)",
-      "proof_index": 48
+      "proof_index": 92
     },
     {
       "pattern": "0010000000000001110100100000111",
       "recipe": "sum(torus, finite-discrete)",
-      "proof_index": 132
+      "proof_index": 93
     },
     {
       "pattern": "1110000000000001110011100000111",
       "recipe": "sphere",
-      "proof_index": 168
+      "proof_index": 94
     },
     {
       "pattern": "1110000000000011110011100000111",
       "recipe": "real-projective-plane",
-      "proof_index": 170
+      "proof_index": 95
     },
     {
       "pattern": "0010000000000000110011110000111",
       "recipe": "product(finite-discrete, plane)",
-      "proof_index": 118
+      "proof_index": 96
     },
     {
       "pattern": "1110000000000100110011110000111",
       "recipe": "plane",
-      "proof_index": 177
+      "proof_index": 97
     },
     {
       "pattern": "0010000000000001110011110000111",
       "recipe": "product(finite-discrete, torus)",
-      "proof_index": 126
+      "proof_index": 98
     },
     {
       "pattern": "1110000000000001110011110000111",
       "recipe": "torus",
-      "proof_index": 169
+      "proof_index": 99
     },
     {
       "pattern": "1110000000000111110000001000111",
       "recipe": "rigid-square",
-      "proof_index": 180
+      "proof_index": 100
     },
     {
       "pattern": "0010000000000001110100001000111",
       "recipe": "sum(one-point-space, rigid-square)",
-      "proof_index": 130
+      "proof_index": 101
     },
     {
       "pattern": "0000000000000000000000000001111",
       "recipe": "sum(product(cantor-set, comb-space), baire-space)",
-      "proof_index": 3
+      "proof_index": 102
     },
     {
       "pattern": "0000010000000000000000000001111",
       "recipe": "sum(baire-space, pseudo-arc)",
-      "proof_index": 69
+      "proof_index": 103
     },
     {
       "pattern": "0000000000001000000000000001111",
       "recipe": "sum(comb-space, baire-space)",
-      "proof_index": 49
+      "proof_index": 104
     },
     {
       "pattern": "0000010000011000000000000001111",
       "recipe": "sum(cantor-set, complete-erdos-dispersion-space)",
-      "proof_index": 81
+      "proof_index": 105
     },
     {
       "pattern": "0000000000000000010000000001111",
       "recipe": "sum(product(cantor-set, comb-space), infinite-broom)",
-      "proof_index": 18
+      "proof_index": 106
     },
     {
       "pattern": "0000010000000000010000000001111",
       "recipe": "sum(product(cantor-set, metric-fan), pseudo-arc)",
-      "proof_index": 72
+      "proof_index": 107
     },
     {
       "pattern": "0000000000001000010000000001111",
       "recipe": "product(circle, metric-fan)",
-      "proof_index": 56
+      "proof_index": 108
     },
     {
       "pattern": "1000000000001000010000000001111",
       "recipe": "infinite-broom",
-      "proof_index": 156
+      "proof_index": 109
     },
     {
       "pattern": "1000000000001010010000000001111",
       "recipe": "topologists-sine-curve",
-      "proof_index": 157
+      "proof_index": 110
     },
     {
       "pattern": "0000000000000000110000000001111",
       "recipe": "sum(bucket-handle, product(cantor-set, discrete-naturals))",
-      "proof_index": 26
+      "proof_index": 111
     },
     {
       "pattern": "0000010000000000110000000001111",
       "recipe": "sum(product(cantor-set, discrete-naturals), pseudo-arc)",
-      "proof_index": 74
+      "proof_index": 112
     },
     {
       "pattern": "0000000000001000110000000001111",
       "recipe": "sum(cantor-set, open-rigid-dendrite)",
-      "proof_index": 58
+      "proof_index": 113
     },
     {
       "pattern": "0010000000001000110000000001111",
       "recipe": "product(rigid-dendrite, discrete-naturals)",
-      "proof_index": 133
+      "proof_index": 114
     },
     {
       "pattern": "0000000000000001110000000001111",
       "recipe": "product(cantor-set, comb-space)",
-      "proof_index": 39
+      "proof_index": 115
     },
     {
       "pattern": "0000010000000001110000000001111",
       "recipe": "sum(cantor-set, pseudo-arc)",
-      "proof_index": 76
+      "proof_index": 116
     },
     {
       "pattern": "0000000000001001110000000001111",
       "recipe": "sum(cantor-set, rigid-dendrite)",
-      "proof_index": 62
+      "proof_index": 117
     },
     {
       "pattern": "1100000000001001110000000001111",
       "recipe": "extended-topologists-sine-curve",
-      "proof_index": 163
+      "proof_index": 118
     },
     {
       "pattern": "0010000000001001110000000001111",
       "recipe": "product(rigid-dendrite, finite-discrete)",
-      "proof_index": 142
+      "proof_index": 119
     },
     {
       "pattern": "1110000000001001110000000001111",
       "recipe": "hawaiian-earring",
-      "proof_index": 182
+      "proof_index": 120
     },
     {
       "pattern": "1000000000000011110000000001111",
       "recipe": "bucket-handle",
-      "proof_index": 155
+      "proof_index": 121
     },
     {
       "pattern": "1000000000001011110000000001111",
       "recipe": "closed-topologists-sine-curve",
-      "proof_index": 158
+      "proof_index": 122
     },
     {
       "pattern": "1100000000001011110000000001111",
       "recipe": "warsaw-circle",
-      "proof_index": 164
+      "proof_index": 123
     },
     {
       "pattern": "1100000000001111110000000001111",
       "recipe": "closed-infinite-broom",
-      "proof_index": 165
+      "proof_index": 124
     },
     {
       "pattern": "0000010000011000001000000001111",
       "recipe": "product(discrete-naturals, complete-erdos-dispersion-space)",
-      "proof_index": 83
+      "proof_index": 125
     },
     {
       "pattern": "0000000000000000000100000001111",
       "recipe": "sum(sum(product(cantor-set, comb-space), baire-space), finite-discrete)",
-      "proof_index": 10
+      "proof_index": 126
     },
     {
       "pattern": "0000010000000000000100000001111",
       "recipe": "sum(discrete-rational-extension, pseudo-arc)",
-      "proof_index": 71
+      "proof_index": 127
     },
     {
       "pattern": "0000000000001000000100000001111",
       "recipe": "sum(circle, discrete-rational-extension)",
-      "proof_index": 53
+      "proof_index": 128
     },
     {
       "pattern": "0000010000011000000100000001111",
       "recipe": "sum(complete-erdos-dispersion-space, sum(one-point-compactification(discrete-naturals), discrete-naturals))",
-      "proof_index": 82
+      "proof_index": 129
     },
     {
       "pattern": "0000011100011000000100000001111",
       "recipe": "sum(complete-erdos-space, sum(one-point-compactification(discrete-naturals), discrete-naturals))",
-      "proof_index": 85
+      "proof_index": 130
     },
     {
       "pattern": "0000000000000000010100000001111",
       "recipe": "sum(product(cantor-set, comb-space), metric-fan)",
-      "proof_index": 23
+      "proof_index": 131
     },
     {
       "pattern": "0000010000000000010100000001111",
       "recipe": "sum(metric-fan, pseudo-arc)",
-      "proof_index": 73
+      "proof_index": 132
     },
     {
       "pattern": "0000000000001000010100000001111",
       "recipe": "sum(circle, metric-fan)",
-      "proof_index": 57
+      "proof_index": 133
     },
     {
       "pattern": "0000000000000000110100000001111",
       "recipe": "sum(product(cantor-set, comb-space), discrete-naturals)",
-      "proof_index": 33
+      "proof_index": 134
     },
     {
       "pattern": "0000010000000000110100000001111",
       "recipe": "sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), pseudo-arc)",
-      "proof_index": 75
+      "proof_index": 135
     },
     {
       "pattern": "0000000000001000110100000001111",
       "recipe": "sum(comb-space, discrete-naturals)",
-      "proof_index": 60
+      "proof_index": 136
     },
     {
       "pattern": "0010000000001000110100000001111",
@@ -4152,257 +4152,257 @@
     {
       "pattern": "0000000000000001110100000001111",
       "recipe": "sum(product(cantor-set, comb-space), finite-discrete)",
-      "proof_index": 46
+      "proof_index": 138
     },
     {
       "pattern": "0000010000000001110100000001111",
       "recipe": "sum(one-point-compactification(discrete-naturals), pseudo-arc)",
-      "proof_index": 77
+      "proof_index": 139
     },
     {
       "pattern": "0000000000001001110100000001111",
       "recipe": "sum(comb-space, finite-discrete)",
-      "proof_index": 65
+      "proof_index": 140
     },
     {
       "pattern": "0010000000001001110100000001111",
       "recipe": "sum(rigid-dendrite, finite-discrete)",
-      "proof_index": 145
+      "proof_index": 141
     },
     {
       "pattern": "0000000000001000000000100001111",
       "recipe": "sum(circle, baire-space)",
-      "proof_index": 50
+      "proof_index": 142
     },
     {
       "pattern": "0000000000001000110000100001111",
       "recipe": "sum(sum(circle, cantor-set), real-line)",
-      "proof_index": 59
+      "proof_index": 143
     },
     {
       "pattern": "0000000000001001110000100001111",
       "recipe": "sum(circle, cantor-set)",
-      "proof_index": 64
+      "proof_index": 144
     },
     {
       "pattern": "0000000000001000000100100001111",
       "recipe": "sum(sum(circle, baire-space), finite-discrete)",
-      "proof_index": 54
+      "proof_index": 145
     },
     {
       "pattern": "0000000000001000110100100001111",
       "recipe": "sum(sum(circle, cantor-set), discrete-naturals)",
-      "proof_index": 61
+      "proof_index": 146
     },
     {
       "pattern": "0010000000001000110100100001111",
       "recipe": "sum(circle, discrete-naturals)",
-      "proof_index": 140
+      "proof_index": 147
     },
     {
       "pattern": "0000000000001001110100100001111",
       "recipe": "sum(sum(circle, cantor-set), finite-discrete)",
-      "proof_index": 67
+      "proof_index": 148
     },
     {
       "pattern": "0010000000001001110100100001111",
       "recipe": "sum(circle, finite-discrete)",
-      "proof_index": 148
+      "proof_index": 149
     },
     {
       "pattern": "1000000000000001110011010001111",
       "recipe": "dyadic-solenoid",
-      "proof_index": 154
+      "proof_index": 150
     },
     {
       "pattern": "0010000000001000110011110001111",
       "recipe": "product(circle, discrete-naturals)",
-      "proof_index": 135
+      "proof_index": 151
     },
     {
       "pattern": "0010000000001001110011110001111",
       "recipe": "product(circle, finite-discrete)",
-      "proof_index": 144
+      "proof_index": 152
     },
     {
       "pattern": "1110000000001001110011110001111",
       "recipe": "circle",
-      "proof_index": 183
+      "proof_index": 153
     },
     {
       "pattern": "1110000000001100110000001001111",
       "recipe": "open-rigid-dendrite",
-      "proof_index": 185
+      "proof_index": 154
     },
     {
       "pattern": "1110000000001111110000001001111",
       "recipe": "rigid-dendrite",
-      "proof_index": 188
+      "proof_index": 155
     },
     {
       "pattern": "0010000000001000110100001001111",
       "recipe": "sum(one-point-space, open-rigid-dendrite)",
-      "proof_index": 139
+      "proof_index": 156
     },
     {
       "pattern": "0010000000001001110100001001111",
       "recipe": "sum(rigid-dendrite, one-point-space)",
-      "proof_index": 147
+      "proof_index": 157
     },
     {
       "pattern": "0010000000001000110100100011111",
       "recipe": "real-line-plus-point",
-      "proof_index": 141
+      "proof_index": 158
     },
     {
       "pattern": "0000011110011000000000000111111",
       "recipe": "wedge(cantor-set, baire-space)",
-      "proof_index": 86
+      "proof_index": 159
     },
     {
       "pattern": "0000011110011000010000000111111",
       "recipe": "product(cantor-set, metric-fan)",
-      "proof_index": 91
+      "proof_index": 160
     },
     {
       "pattern": "0010000000001000110000000111111",
       "recipe": "two-closed-rays-and-interval",
-      "proof_index": 134
+      "proof_index": 161
     },
     {
       "pattern": "1110000000001100110000000111111",
       "recipe": "half-open-interval",
-      "proof_index": 184
+      "proof_index": 162
     },
     {
       "pattern": "0000000000001001110000000111111",
       "recipe": "sum(cantor-set, three-closed-intervals)",
-      "proof_index": 63
+      "proof_index": 163
     },
     {
       "pattern": "0010000000001001110000000111111",
       "recipe": "three-closed-intervals",
-      "proof_index": 143
+      "proof_index": 164
     },
     {
       "pattern": "1110000000001111110000000111111",
       "recipe": "unit-interval",
-      "proof_index": 187
+      "proof_index": 165
     },
     {
       "pattern": "0000011110011000000100000111111",
       "recipe": "discrete-rational-extension",
-      "proof_index": 88
+      "proof_index": 166
     },
     {
       "pattern": "0000011110011000010100000111111",
       "recipe": "sum(cantor-set, metric-fan)",
-      "proof_index": 92
+      "proof_index": 167
     },
     {
       "pattern": "0000011111011000010100000111111",
       "recipe": "metric-fan",
-      "proof_index": 99
+      "proof_index": 168
     },
     {
       "pattern": "0010000000001000110100000111111",
       "recipe": "reciprocal-sequence-and-interval",
-      "proof_index": 138
+      "proof_index": 169
     },
     {
       "pattern": "0000011110011000110100000111111",
       "recipe": "sum(cantor-set, sum(one-point-compactification(discrete-naturals), discrete-naturals))",
-      "proof_index": 94
+      "proof_index": 170
     },
     {
       "pattern": "0000011111011000110100000111111",
       "recipe": "sum(one-point-compactification(discrete-naturals), discrete-naturals)",
-      "proof_index": 100
+      "proof_index": 171
     },
     {
       "pattern": "0000000000001001110100000111111",
       "recipe": "closure-fourteen-set-example",
-      "proof_index": 66
+      "proof_index": 172
     },
     {
       "pattern": "0010000000001001110100000111111",
       "recipe": "closed-interval-two-points",
-      "proof_index": 146
+      "proof_index": 173
     },
     {
       "pattern": "0000011110011001110100000111111",
       "recipe": "sum(cantor-set, one-point-compactification(discrete-naturals))",
-      "proof_index": 97
+      "proof_index": 174
     },
     {
       "pattern": "0000011111011001110100000111111",
       "recipe": "one-point-compactification(discrete-naturals)",
-      "proof_index": 101
+      "proof_index": 175
     },
     {
       "pattern": "0000000000001000000000100111111",
       "recipe": "sum(baire-space, four-real-lines)",
-      "proof_index": 51
+      "proof_index": 176
     },
     {
       "pattern": "0000011110011000000000100111111",
       "recipe": "sum(cantor-set, baire-space)",
-      "proof_index": 87
+      "proof_index": 177
     },
     {
       "pattern": "0000000000001000000100100111111",
       "recipe": "sum(baire-space, real-line-plus-point)",
-      "proof_index": 55
+      "proof_index": 178
     },
     {
       "pattern": "0000011110011000000100100111111",
       "recipe": "sum(baire-space, finite-discrete)",
-      "proof_index": 89
+      "proof_index": 179
     },
     {
       "pattern": "0000011110011000110100100111111",
       "recipe": "sum(cantor-set, discrete-naturals)",
-      "proof_index": 95
+      "proof_index": 180
     },
     {
       "pattern": "0000011110011001110100100111111",
       "recipe": "sum(cantor-set, finite-discrete)",
-      "proof_index": 98
+      "proof_index": 181
     },
     {
       "pattern": "0010000000001000110011110111111",
       "recipe": "four-real-lines",
-      "proof_index": 136
+      "proof_index": 182
     },
     {
       "pattern": "0000011110011000110011110111111",
       "recipe": "product(cantor-set, discrete-naturals)",
-      "proof_index": 93
+      "proof_index": 183
     },
     {
       "pattern": "1110000000001100110011110111111",
       "recipe": "real-line",
-      "proof_index": 186
+      "proof_index": 184
     },
     {
       "pattern": "0000011110011001110011110111111",
       "recipe": "cantor-set",
-      "proof_index": 96
+      "proof_index": 185
     },
     {
       "pattern": "0000011110011000001011110111111",
       "recipe": "baire-space",
-      "proof_index": 90
+      "proof_index": 186
     },
     {
       "pattern": "0010011111111000110111110111111",
       "recipe": "discrete-naturals",
-      "proof_index": 149
+      "proof_index": 187
     },
     {
       "pattern": "0010011111111001110111110111111",
       "recipe": "finite-discrete",
-      "proof_index": 150
+      "proof_index": 188
     },
     {
       "pattern": "1111011111111001111011101111111",
@@ -4432,29 +4432,29 @@
     "classify": "TopologyByExample.Slices.PolishSpaces.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "e5dd63266c6dda9038e70cffd665fc5acc4d2074ff2673e15828cef20be77a5c",
-    "WitnessCore.lean": "8f8ebec8f7ca5b61784b8ea5b6bd5ab06dbf1d831674dac8dc0465812ba59410",
-    "WitnessShared00.lean": "653194313c964479b687b0ecd544d140c1abbed6537d9dd514ec05d4413e931b",
-    "WitnessShared01.lean": "515bc4f2f50d3c7c03884985768fdd350e7a63ed161595e171af87d90843c313",
-    "WitnessShared02.lean": "42a96b67eda2f1a4e9800ec39a725aa60945e40ea98456ebc28eac497e64f5b6",
-    "WitnessShared03.lean": "d1cd3d1870fc42af5a6feed69982da09ae7c771110546df8e534a1e273efb214",
-    "WitnessShard00.lean": "563382a6e1e0013ced758ddc220943f47cd93433bd9604ab157c6d420f4ed7e3",
-    "WitnessShard01.lean": "d135ebbffc580ee1880a16ee44916f47facc45af5e4a6a639713c8dc8550b14d",
-    "WitnessShard02.lean": "78b6197e80afd3d68dd73d1470b7ec66552927b7dfdbf7fb2e01b1494b271ae2",
-    "WitnessShard03.lean": "6c541924d1fb0e84510298a867b10e9942a3459de416ffb2da59ab407b6cdf5d",
-    "WitnessShard04.lean": "95e36afd87b1f50f09ddb912d1a6bc87edb0a9a4941cffd93a442646874076dc",
-    "WitnessShard05.lean": "106bb0a92911a30f54e35a98cbc9c878581dab652b62a06b99d1911b6ab7e775",
-    "WitnessShard06.lean": "6bf1ac510cb14bbc3c5aa03f73ba90ad25454a44b072ccc97c81bf8db8fe282a",
-    "WitnessShard07.lean": "1459c71bd22f86835242550794e0393085273129f8760cdbb493606546764207",
-    "WitnessShard08.lean": "c1b0b592d3295d63823fc5a5434e3cafc4cd3594beb0fe7e479df2d5e3fc16af",
-    "WitnessShard09.lean": "de6931aaf4e4d5f8c2c3ba5c38cfd9a681004ac100356e29d266b624aa3eca04",
-    "WitnessShard10.lean": "7b1824e05ab9b464fcd2c4ec42c1c330e3df354b603ef760f3ad81347166301e",
-    "WitnessShard11.lean": "09c25190b92bd4d705e764e1cbe98f4ed45fb49e5434770baa0f2c6f4b393773",
-    "WitnessShard12.lean": "383f098738bd28d60f790045d0690c6a85493389303ee051f47893116ab7e5bf",
-    "WitnessShard13.lean": "119efa22292f66815a184175bc62328f62e41738077d1d13ff120e36377cc237",
-    "WitnessShard14.lean": "b650252c640febe9f029659f7b229034bfb29b1d9a05f829a735716a2636e3c3",
-    "WitnessShard15.lean": "4b84d907eb97ea01f43d0ef8fa5611f4f1acfe0953ca5a557ab8cce8bb4c4b72",
-    "AllWitnessRows.lean": "d9b9364816b7ad662c2128c41bbb2f3c5c592b42c2dea84f88d32b82f73d622e",
+    "CandidateCoverage.lean": "8e0023847766483e3bc446fcc3a7af1f72d194f0e81545754868c9d8e5a37ca3",
+    "WitnessCore.lean": "c6301f10bd8a7d737cfcf88d728282ce7bdf8e0ea7508ea006395c6922f03c4c",
+    "WitnessShared00.lean": "0e5e2c806bd8b56775247d3367b2c40e5301bf7991ba1859bdb7425e19e278b1",
+    "WitnessShared01.lean": "074fc88417aa0146333e5d5d0d8f6f2b4c19524629d7e66d0f8b1fdf9a9a9326",
+    "WitnessShared02.lean": "ed2a4258f13f335babd185bdec9bf8f292a6fa012bbb223f19adf768e3655597",
+    "WitnessShared03.lean": "ebd8765013b3878ba45884ad30e7c570237bb83cd097be98a4853b10246bc3ee",
+    "WitnessShard00.lean": "3881a737b471c646237b34e98c0baa113db9955137d8d25f053ece161995f48d",
+    "WitnessShard01.lean": "9b22d3e853e471f423ed2c541a68a3d16c02de8368a519aba301adbea0cdd2b2",
+    "WitnessShard02.lean": "5e753ed5083e88175eab06e10e9d55d5ecdf523ed41b0abac677ea88c1b0b7ec",
+    "WitnessShard03.lean": "42c834be0b59392a6024f08d30c0d1fe872d9d41aa02039e89dd4411ebe14ae8",
+    "WitnessShard04.lean": "c32a10ba958590758741c732c814dad51e1f6b1d4b458440bd30a15d8f02078a",
+    "WitnessShard05.lean": "69829b7e833910f26f05b4fa914e832c17f53a72b7ac543d6e8754f8a7703c6f",
+    "WitnessShard06.lean": "8d6964b8943df8237ad20045c7b57807c26888deba2a206b7719486c5f8a8f73",
+    "WitnessShard07.lean": "13ab2dc61efc18c8af4fbd82138d39687d39a8757a248a8e96d4779837e99022",
+    "WitnessShard08.lean": "0ff1a0df1ea3f95d44e37ae7a1282adced9c0d2aec82aaa5d2c53333cddee171",
+    "WitnessShard09.lean": "1ed97c2958551e4dbb233235b7c98747cc955529879a10eeb3ff5373067abfdc",
+    "WitnessShard10.lean": "3aff348ff5b4bd4cb2a2e9377dac25dcade4dcca462412db9fb9e2804a0d7d15",
+    "WitnessShard11.lean": "6600e5151850491fdb406d1941e125385bf1473a7bfd0e46248ccc60c7b95feb",
+    "WitnessShard12.lean": "50deb1b9480a1bc3e671540e78c1fe9edc0959edd90103342863d2e942cca3dd",
+    "WitnessShard13.lean": "94a95c17e1ebe7693fa911ecf61e2f22212cfaadb725ffefc8e49a8e43371407",
+    "WitnessShard14.lean": "d6cb411028cacf11efedf426f72c6de40f8287c3cfb10b8cf019462b1d4d8b8c",
+    "WitnessShard15.lean": "13abbf51eff7ee7a54141c3d192c51b168d7511a238133acd7974b6c5098273d",
+    "AllWitnessRows.lean": "535652b29334be897d684014a0647ee1135849a811f6d692c69804de1b55a198",
     "StudyClassification.lean": "d4374f7ddc795dfcae6b688fc15078a0cee8a44b54023b32f216c64834087a32"
   },
   "ambient": [
@@ -4467,7 +4467,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "051d4a5df6f6193470e40bf6d93161b386a9c8eb93e6f8adfa45a92bbeb23acc",
+        "body_sha256": "606dd88ff63ef76f05e4c66378e3cab4f7bab66726b255d3ec03db81478b7847",
         "imports": [
           {
             "kind": "public import",
@@ -4772,6 +4772,26 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionT0"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryFrontierTheorems"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryLandmarks"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -5190,7 +5210,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "07241c0a68461b186b66880fb2398c0543c3f2a3dc0363586b0d05f1581c98df",
+        "body_sha256": "8036be8e23ad934ea4f22016a9c64752e3e114973b2728fa7d4c85bfd08f6b33",
         "imports": [
           {
             "kind": "public import",
@@ -5419,6 +5439,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -5737,6 +5769,10 @@
             "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
@@ -5753,7 +5789,7 @@
       "WitnessShared00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "1f33fce4691f5d8552e9a3e79bdce7b48531a0bff6dfc3a97ce631a9756b278e",
+        "body_sha256": "dad827d52658cb26df946abd39bbc34f11f1a8691fdb12f83e685d1c910b0a13",
         "imports": [
           {
             "kind": "public import",
@@ -5797,10 +5833,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.Brooms"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.Circle"
           },
           {
@@ -5809,11 +5841,15 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.DisjointCubes"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.PseudoArc"
+            "module": "TopologyByExample.Spaces.RSWPol"
           },
           {
             "kind": "public import",
@@ -5825,11 +5861,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.SineCurves"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
+            "module": "TopologyByExample.Spaces.RigidAttachments"
           },
           {
             "kind": "import",
@@ -5874,10 +5906,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CollectionwiseNormal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CombBroomArcs"
           },
           {
             "kind": "public import",
@@ -5932,8 +5960,16 @@
             "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -6036,10 +6072,6 @@
             "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
           },
           {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesAtlasV3"
-          },
-          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
           },
@@ -6049,19 +6081,15 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesClassic2"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Theorems.PolishSpacesExamples"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+            "module": "TopologyByExample.Theorems.PolishSpacesGlue"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesPseudoArc"
+            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
           },
           {
             "kind": "public import",
@@ -6114,10 +6142,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.SineCurveArcs"
           },
           {
             "kind": "import",
@@ -6188,7 +6212,7 @@
       "WitnessShared01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "44d454b7b2d41693befb8fc4967ff8509f8bc589d7de7be7366edbd23d69d05f",
+        "body_sha256": "506920b963f9e98688ea99b12c74a1d113900cab58a21a3914589db39318b38e",
         "imports": [
           {
             "kind": "public import",
@@ -6232,15 +6256,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.DiscreteNat"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.DisjointCubes"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
+            "module": "TopologyByExample.Spaces.CombSpace"
           },
           {
             "kind": "public import",
@@ -6248,7 +6264,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.IntegerBroom"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.MetricFan"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RigidDendrite"
           },
           {
             "kind": "public import",
@@ -6304,11 +6332,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+            "module": "TopologyByExample.Theorems.CombBroomArcs"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
+            "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
           },
           {
             "kind": "import",
@@ -6361,6 +6389,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -6468,15 +6504,15 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesClassic2"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.PolishSpacesClassic3"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PolishSpacesExamples"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesGlue"
           },
           {
             "kind": "public import",
@@ -6583,6 +6619,10 @@
             "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
@@ -6599,7 +6639,7 @@
       "WitnessShared02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "77c9504e759af239c661bf181f884997c968d288d89e5edd6cfbb886500150f4",
+        "body_sha256": "4e1a495252bf372cdd77ee7201bc189765c26a3275f1b9e6c4a6b00035e40873",
         "imports": [
           {
             "kind": "public import",
@@ -6643,30 +6683,34 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CollapsedErdosInfinity"
+            "module": "TopologyByExample.Spaces.Brooms"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompleteErdosInfinity"
+            "module": "TopologyByExample.Spaces.DiscreteNat"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompleteErdosInfinityProperties"
+            "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.DispersionDouble"
+            "module": "TopologyByExample.Spaces.PseudoArc"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RigidAttachments"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ArcConnectedness"
           },
           {
@@ -6700,6 +6744,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CollectionwiseNormal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CombBroomArcs"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
           },
           {
             "kind": "import",
@@ -6748,6 +6800,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -6860,6 +6920,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesPseudoArc"
           },
           {
             "kind": "import",
@@ -6978,7 +7042,7 @@
       "WitnessShared03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "d0d537ed6c48b76fd4f5fb7df121c022bf18fa6e7edd8f47b7456089e67a0df0",
+        "body_sha256": "182d79964866a4520a0516f1cb609b9cf3c904425794445f2dcbedbcabe1e8a1",
         "imports": [
           {
             "kind": "public import",
@@ -7022,15 +7086,19 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CombSpace"
+            "module": "TopologyByExample.Spaces.CollapsedErdosInfinity"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.IntegerBroom"
+            "module": "TopologyByExample.Spaces.CompleteErdosInfinity"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RSWPol"
+            "module": "TopologyByExample.Spaces.CompleteErdosInfinityProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DispersionDouble"
           },
           {
             "kind": "public import",
@@ -7042,11 +7110,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.RigidDendrite"
+            "module": "TopologyByExample.Spaces.SineCurves"
           },
           {
             "kind": "import",
@@ -7093,10 +7157,6 @@
             "module": "TopologyByExample.Theorems.CollectionwiseNormal"
           },
           {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CombBroomArcs"
-          },
-          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CompactPathlessCone"
           },
@@ -7141,8 +7201,16 @@
             "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -7237,6 +7305,10 @@
             "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesAtlasV3"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
           },
@@ -7313,6 +7385,10 @@
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.SineCurveArcs"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SlitCompletion"
           },
@@ -7385,7 +7461,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "4c752270ab2d249e85ba332df4b0c80d8a0f41e36b252fbf6d60d917aed594c1",
+        "body_sha256": "1536f53cbe9a9d83f1778a1e2775e8baab688ded0ae322e8c97fb846cb6c7e14",
         "imports": [
           {
             "kind": "public import",
@@ -7401,11 +7477,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared01"
+            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared02"
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared02"
+            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared03"
           },
           {
             "kind": "import",
@@ -7586,6 +7662,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -7828,7 +7912,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "b0d1141a9fda1323c4a596c241f777b8515a71c28643989d71ba12e42c8472bc",
+        "body_sha256": "b7e834fc43b11dbbfbef3a2458cdcc05a73aa1366dbe67f0c1f6a63d5cdc7ec0",
         "imports": [
           {
             "kind": "public import",
@@ -8037,6 +8121,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -8264,6 +8356,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
           {
@@ -8279,7 +8375,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "6cb0d5b00e756451a17c804b0922b7840137e98f0880a2349e361f1d86bc0a13",
+        "body_sha256": "eceeb2a7b060a4f67dd050e944dfe23044f25ddbfd8b420c561e1d88940aea9e",
         "imports": [
           {
             "kind": "public import",
@@ -8492,6 +8588,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -8738,7 +8842,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "432bdc973af4e8e928841535ba03133390d2368b22ed6a85b333ea70b0a752d2",
+        "body_sha256": "8188c6a3d6ff8049ad26eb424958a3374b7b731253c2f2046920eb5ee65a1ab5",
         "imports": [
           {
             "kind": "public import",
@@ -8947,6 +9051,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -9170,6 +9282,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
           {
@@ -9185,7 +9301,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "d79f6681e6b99f938233c9ed5ff7a8d0068ef6379c3990596607dc18f9a39a81",
+        "body_sha256": "6e7095376a8e074233c06bdfb0fc5d5ba9a056b28f3aa0d6f2fa55296f814dd4",
         "imports": [
           {
             "kind": "public import",
@@ -9198,10 +9314,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared00"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared01"
           },
           {
             "kind": "import",
@@ -9410,6 +9522,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -9644,7 +9764,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "e3fe05caf807733210f55a666a3f509e9ee29d8549af7b59f27a10e4e861b83f",
+        "body_sha256": "831fbef757d17ec6b079a9a3dfc4e34b0293da65c12361b1c9ad4032be8cd57d",
         "imports": [
           {
             "kind": "public import",
@@ -9657,10 +9777,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared00"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared01"
           },
           {
             "kind": "import",
@@ -9845,6 +9961,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -10091,7 +10215,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "757c4cb98fe4540458e8d3240e188f39039e7fb53b89538a8f7daed747bc16e5",
+        "body_sha256": "eedbe51172c6d62bf4e943c88fcedd49d4cacb1967303a22a67fb10a1cede895",
         "imports": [
           {
             "kind": "public import",
@@ -10304,6 +10428,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -10546,7 +10678,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "406454e99145bd303f8e88ac17cd8b16e0678cc41cc0f420b4db195d9a6a37aa",
+        "body_sha256": "f7645c2769f6795507cb6ac4d7ccaff186979f2a5909b3e65b0d9790f2fcd2b7",
         "imports": [
           {
             "kind": "public import",
@@ -10563,6 +10695,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared02"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared03"
           },
           {
             "kind": "import",
@@ -10715,6 +10851,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -10953,7 +11097,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "f93eda5d46e1eab6936a66f07236648473f18614dd035ced9909e74860be1609",
+        "body_sha256": "d421e6a833549a6f3fb95b8a81e3bbb4fd60106ecbe8328f358ce0c69ade6239",
         "imports": [
           {
             "kind": "public import",
@@ -10970,10 +11114,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared02"
           },
           {
             "kind": "import",
@@ -11190,6 +11330,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -11429,6 +11577,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
           {
@@ -11444,7 +11596,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "8da285428b07b95ce115f19c9f63a756334c7918105018c4c225c1ffbf97c815",
+        "body_sha256": "0f8b63d7faf9a362d14d4652d1449d47ce0541d5252f07644ebf7aeb3aa1d73a",
         "imports": [
           {
             "kind": "public import",
@@ -11657,6 +11809,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -11895,7 +12055,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "87aedc4f58ca0954dfdf3e5f9d1e99dfb85ac5bc87e417abc2249d0faa3a6a73",
+        "body_sha256": "5d6d6c0e1b9232e22d956d75da284be774a37b80ba162c06718f3f777037ad13",
         "imports": [
           {
             "kind": "public import",
@@ -12100,6 +12260,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -12334,7 +12502,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "7c21623a1d4e6189be6191cd57e1b945dd800b742834c8f2d6b59a2b2edeb954",
+        "body_sha256": "417be1b259d8a7d93f2f46a0045c6d93dd483db20eb604bb4eff5c34ead26a5c",
         "imports": [
           {
             "kind": "public import",
@@ -12343,10 +12511,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Slices.PolishSpaces.WitnessCore"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared00"
           },
           {
             "kind": "import",
@@ -12539,6 +12703,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -12754,6 +12926,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.UniqueSequentialLimits"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
           {
@@ -12769,7 +12945,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "ea242869c9c018adc2f20ddb297c7cacfe4231601bf2e51d6fcccea4d00f7196",
+        "body_sha256": "d66b1947e97ddfcb6efdfb4903a980a5466de06c85fd0e074bc8ee01be0b1f16",
         "imports": [
           {
             "kind": "public import",
@@ -12970,6 +13146,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -13212,7 +13396,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "f0f32fed1128056f0f9e8dddb43e8411bbd95fb216ed5e42c84f013bc3127db8",
+        "body_sha256": "719be136f1a9547a319d514653c5d844b45e9f61f5028051c2cfb40d2308c97b",
         "imports": [
           {
             "kind": "public import",
@@ -13393,6 +13577,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -13623,7 +13815,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "09f0bfcbecd5830b9940e7ef9a37d2c4c8e078a2a9364e16aa5508823ffc379a",
+        "body_sha256": "468ca370ea49f28c7ae4e48c9a093fc513836ded47b68d4e0294e4b769c036fd",
         "imports": [
           {
             "kind": "public import",
@@ -13832,6 +14024,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -14070,7 +14270,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "7eb3a0d281d8e36d8429e43b520a92fc0592cc4b4d7a81dc00049fa1b05ae7c0",
+        "body_sha256": "97f352e3ddc621bd34ef5bd8dfebbae6a861aa2bf82e5ea777bf7d9950bb2fa3",
         "imports": [
           {
             "kind": "public import",
@@ -14087,10 +14287,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.PolishSpaces.WitnessShared02"
           },
           {
             "kind": "import",
@@ -14287,6 +14483,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
             "kind": "import",
@@ -14541,7 +14745,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "1b6228699ca24676f2b4325f3af2fdeb63d335631736289a27b32025a37b0bda",
+        "body_sha256": "aab5c79fcba0ad6a3d0f8252278f9e45c1924e0b7d09ff0276e9a4b3f6f07e1b",
         "imports": [
           {
             "kind": "public import",

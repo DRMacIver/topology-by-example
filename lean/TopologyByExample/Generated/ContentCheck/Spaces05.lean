@@ -79,6 +79,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -359,6 +362,9 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     T1Space (TopologyByExample.CocountableTopology X) := by
   exact TopologyByExample.CocountableTopology.t1Space
+-- cocountable-reals: baire = true
+example : BaireSpace (TopologyByExample.CocountableTopology ℝ) :=
+    TopologyByExample.DomainTheorySeedValues.cocountableReal_baireSpace
 -- cocountable-reals: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
@@ -371,6 +377,9 @@ example : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.Co
 -- cocountable-reals: homeomorphism-fixed-point-property = false
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.CocountableTopology ℝ)) :=
     TopologyByExample.HomeoGroups.cocountableReal_not_hfpp
+-- cocountable-reals: sober = false
+example : ¬(TopologyByExample.SoberSpace (TopologyByExample.CocountableTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.cocountableReal_not_soberSpace
 -- cocountable-reals: strongly-2-homogeneous = true
 example : TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
     TopologyByExample.HomeoGroups.cocountableReal_stronglyTwoHomogeneous
@@ -637,6 +646,15 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- excluded-point-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- excluded-point-uncountable: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.excludedPointUncountable_coherentSpace
+-- excluded-point-uncountable: d-space = true
+example : TopologyByExample.DSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.excludedPointUncountable_dSpace
+-- excluded-point-uncountable: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) :=
+    TopologyByExample.DomainTheorySeedValues.excludedPointUncountable_not_noetherianSpace
 -- fedorchuk-cone-partial-duplicate
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) := inferInstance
 -- fedorchuk-cone-partial-duplicate: cardinality-at-most-c = false

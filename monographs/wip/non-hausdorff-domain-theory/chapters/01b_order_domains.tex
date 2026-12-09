@@ -1,0 +1,154 @@
+\chapter{Order and Domain Structure}
+\label{ch:order-domains}
+
+Block~2 captures the core order-theoretic hierarchy of domain theory, expressed
+purely as topological invariants of $(X, \tau)$ via its intrinsic
+specialisation order $\le_\tau$:
+\[
+  \Alex \implies \Bsp \implies \Csp \implies \LCmp \implies \Core,
+\]
+together with the intrinsic Scott topology property $\Scott$.
+
+\section{Alexandrov Spaces and Kripke Semantics}
+
+\begin{definition}[Alexandrov discrete space]
+\label{def:alexandrov}
+A topological space $X$ is \emph{Alexandrov} ($\Alex$,
+Alexandroff~\cite{alexandroff1937}) if every arbitrary intersection of open
+sets is open (Mathlib's \texttt{Alexandrov\allowbreak{}Discrete}).
+\end{definition}
+
+Equivalently, every point $x \in X$ has a smallest open neighbourhood, which
+must coincide with its principal upper set $\up x = \{y \in X \mid x \le_\tau
+y\}$. Under ambient $\Tzero$, the category of Alexandrov $\Tzero$ spaces and
+continuous maps is isomorphic to the category of partially ordered sets and
+monotone maps---the topological side of Kripke semantics for intuitionistic
+propositional logic.
+
+\begin{proposition}[Fundamental properties of Alexandrov $\Tzero$ spaces]
+Every Alexandrov $\Tzero$ space is a $B$-space (hence a $C$-space, locally
+compact, compact-open-based, and core-compact) and a $T_D$-space.
+\end{proposition}
+
+\begin{proof}
+For every $x \in X$, $\up x$ is open and compact (every open cover of $\up x$
+contains an open set $U \ni x$, and $U$ is upward closed so $\up x \subseteq
+U$). Thus $\{\up x \mid x \in X\}$ is a basis of compact open principal upper
+sets, giving $\Bsp$, and $\{x\} = \up x \cap \cl{\{x\}}$ gives $\TD$.
+\end{proof}
+
+Notably, an Alexandrov $\Tzero$ space need \emph{not} be a $d$-space or
+Scott-topologised: the upper topology on $(\N, \le)$ has no top element, so the
+directed set $\N$ has no supremum ($\Alex \land \neg\Dsp$), while adjoining
+an open dense top point via $\ClExt{\N_{\mathrm{up}}}$ yields an Alexandrov
+space that even fails $\Scott$. In \cref{thm:erne-abc} we will see exact
+topological characterisations of when an Alexandrov space is a $d$-space,
+Noetherian, or finite.
+
+\section{The Intrinsic Scott Topology}
+
+In denotational semantics, a poset $(P, \le)$ is equipped with its \emph{Scott
+topology} $\sigma(P)$, whose open sets are the upper sets $U$ that are
+\emph{inaccessible by directed suprema}: whenever a nonempty directed set
+$D \subseteq P$ has a supremum $\sup D \in U$, then $D \cap U \ne \emptyset$~\cite{scott1972}.
+To make this a pure topological invariant of $(X, \tau)$, we apply the
+definition to $(X, \le_\tau)$ itself.
+
+\begin{definition}[Intrinsic Scott topology]
+\label{def:scott}
+Let $X$ be a topological space with specialisation preorder $\le_\tau$. A
+subset $U \subseteq X$ is \emph{Scott-open} (with respect to $\le_\tau$) if
+$U$ is upward closed and whenever $D \subseteq X$ is nonempty and directed
+with a $\le_\tau$-least upper bound $x \in U$, we have $D \cap U \ne \emptyset$.
+The space $X$ \emph{has the Scott topology} ($\Scott$) if its open sets are
+precisely the Scott-open sets of $(X, \le_\tau)$. In Lean~4:
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Scott\allowbreak{}Topology\allowbreak{}Space}.
+\end{definition}
+
+Every open set of a $d$-space is automatically Scott-open (since $\sup D \in
+\cl{D}$ ensures any open neighbourhood of $\sup D$ meets $D$), so on a
+$d$-space the condition $\Scott$ says simply that the topology is as fine as
+possible for its specialisation order: every Scott-open set is open. On a
+$\Tone$ space, the only directed sets are singletons, so every subset is
+Scott-open; thus a $\Tone$ space satisfies $\Scott$ if and only if it is
+discrete! Conversely, every finite $\Tzero$ space satisfies $\Scott$.
+
+\section{\texorpdfstring{$B$}{B}-Spaces, \texorpdfstring{$C$}{C}-Spaces, and Core-Compactness}
+
+Ern\'e~\cite{erne1991} isolated two clean topological axioms that capture
+algebraic and continuous domains without mentioning directed completeness.
+
+\begin{definition}[$B$-space and $C$-space]
+\label{def:bc-spaces}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is a \emph{$B$-space} ($\Bsp$) if for every point $x \in X$ and
+    every open neighbourhood $U$ of $x$, there exists a point $y \in U$ such
+    that $\up y$ is open and $x \in \up y \subseteq U$. In Lean~4:
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}BSpace}.
+  \item $X$ is a \emph{$C$-space} ($\Csp$) if for every point $x \in X$ and
+    every open neighbourhood $U$ of $x$, there exists a point $y \in U$ such
+    that $x \in \Int(\up y) \subseteq \up y \subseteq U$. In Lean~4:
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}CSpace}.
+\end{enumerate}
+\end{definition}
+
+When $\up y$ is open, $\Int(\up y) = \up y$, so $\Bsp \implies \Csp$
+immediately. Because $\up y$ is always compact (\texttt{is\allowbreak{}Compact\_\allowbreak{}saturation\_\allowbreak{}singleton}),
+every $B$-space has a basis of compact open sets ($\Bsp \implies \COB$) and
+every $C$-space is locally compact ($\Csp \implies \LCmp$).
+
+A striking subtlety of non-Hausdorff topology is that the open-set lattice
+$\Olat(X)$ can behave like a continuous lattice even when $X$ fails to have
+compact neighbourhoods of points. This motivates \emph{core-compactness}.
+
+\begin{definition}[Way-below relation on opens and core-compactness]
+\label{def:core-compact}
+Let $X$ be a topological space, and let $V, U \in \Olat(X)$. We say $V$ is
+\emph{way below} $U$ in $\Olat(X)$, written $V \llopen U$, if every open cover
+$\mathcal{W}$ of $U$ admits a finite subcollection $\mathcal{F} \subseteq
+\mathcal{W}$ covering $V$ (in Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Way\allowbreak{}Below\allowbreak{}Open}).
+The space $X$ is \emph{core-compact} ($\Core$) if for every open set $U$ and
+every $x \in U$, there exists an open set $V$ with $x \in V$ and $V \llopen U$
+(in Lean~4: \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Core\allowbreak{}Compact\allowbreak{}Space}).
+\end{definition}
+
+Equivalently, $X$ is core-compact if and only if its open-set lattice
+$(\Olat(X), \subseteq)$ is a continuous lattice~\cite{hofmann-lawson1978,
+gierz-et-al2003}. Whenever $x \in V \subseteq K \subseteq U$ with $V$ open and
+$K$ compact, any open cover of $U$ covers $K$ and hence admits a finite
+subcover of $K \supseteq V$; therefore $\LCmp \implies \Core$ always holds.
+
+On sober (and even well-filtered) spaces, the converse $\Core \implies \LCmp$
+holds by the Hofmann--Lawson and Xi--Lawson theorems
+(\cref{thm:hofmann-lawson-xi}). Without well-filteredness, however,
+core-compactness is \emph{strictly weaker} than local compactness: the
+Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}) is a second-countable
+coherent core-compact space that is not locally compact---in fact, every
+compact subset has empty interior!
+
+\section{The Collapse to Continuous and Algebraic Domains}
+
+The central miracle connecting Block~1 and Block~2 is that adding even the
+weakest form of completeness ($\Dsp$) to a $C$-space or $B$-space triggers an
+immediate upgrade to sobriety and the Scott topology:
+\begin{itemize}
+  \item $\Csp \land \Dsp \implies \Sob \land \Scott$: the space is the Scott
+    topology of a \emph{continuous dcpo} (\cref{thm:continuous-algebraic-domains}).
+  \item $\Bsp \land \Dsp \implies \Sob \land \Scott$: the space is the Scott
+    topology of an \emph{algebraic dcpo}.
+\end{itemize}
+Furthermore, our frontier analysis required two sharp additional collapses
+forcing a $C$-space to be algebraic ($\Bsp$), both formalised in
+\texttt{Domain\allowbreak{}Theory\allowbreak{}Frontier\allowbreak{}Theorems.\allowbreak{}lean}:
+\begin{enumerate}
+  \item \textbf{Compact-open basis collapse:} $\Csp \land \COB \implies \Bsp$
+    (\texttt{b\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}c\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prespectral}). A continuous domain whose
+    Scott topology has a basis of compact open sets is automatically algebraic!
+  \item \textbf{Countable continuous domain collapse:}
+    $\Cnt \land \Csp \land \Dsp \implies \Bsp$
+    (\texttt{b\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}c\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Space}). Every countable
+    continuous domain is algebraic! (This explains why the non-algebraic
+    continuous domain $[0, 1]$ with the upper Scott topology had to be
+    uncountable, whereas $\Q \cap [0, 1]$ avoids the theorem by failing $\Dsp$.)
+\end{enumerate}

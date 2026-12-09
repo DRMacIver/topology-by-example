@@ -1,0 +1,36 @@
+% Auto-generated operator transfer table
+\begin{table}[htbp]
+\centering
+\caption{Lean-verified transfer laws for the five domain-theory operators on nonempty $T_0$ inputs. Here $\leftrightarrow$ means exact preservation and reflection (conjunction for binary operators).}
+\label{tab:operator-transfers}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Property & $X \oplus Y$ & $\mathrm{Ext}_{\mathrm{op}}(X)$ & $\mathrm{Ext}_{\mathrm{cl}}(X)$ & $X \times Y$ & $\alpha(X)$ \\
+\midrule
+$T_D$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_1 \Rightarrow T_D$ \\
+$T_1$ & $\leftrightarrow$ & False & False & $\leftrightarrow$ & $\leftrightarrow$ \\
+$\mathrm{KC}$ & $\leftrightarrow$ & False & False & $\Rightarrow$ factors & $T_2 \land \mathrm{C}_1 \Rightarrow \mathrm{KC}$ \\
+$T_2$ & $\leftrightarrow$ & False & False & $\leftrightarrow$ & $T_2 \land \mathrm{LCmp} \leftrightarrow T_2$ \\
+$d$-sp & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_1 \Rightarrow d$-sp \\
+$\mathrm{WF}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & fin.\ fac.\ / ref. & $T_2 \Rightarrow \mathrm{WF}$ \\
+$\mathrm{Sob}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_2 \Rightarrow \mathrm{Sob}$ \\
+$\mathrm{Alex}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & fin.\ $\Rightarrow$ Alex \\
+$\mathrm{Scott}$ & $\leftrightarrow$ & $\leftrightarrow$ & $d$-sp $\Rightarrow$ pres.\ / ref. & fin.\ fac.\ / ref. & fin.\ $\Rightarrow$ Scott \\
+$B$-sp & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & fin.\ $\Rightarrow B$-sp \\
+$C$-sp & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & fin.\ $\Rightarrow C$-sp \\
+$\mathrm{Core}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_2$: $\mathrm{LCmp} \leftrightarrow$ \\
+$\mathrm{Cmp}$ & $\leftrightarrow$ & True & $\leftrightarrow$ & $\leftrightarrow$ & True \\
+$\mathrm{LCmp}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_2$: $\mathrm{LCmp} \leftrightarrow$ \\
+$\mathrm{COB}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_2 \land \mathrm{LCmp} \land \mathrm{ZD}$ \\
+$\mathrm{Coh}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & fin.\ fac.\ / ref. & $T_2 \Rightarrow \mathrm{Coh}$ \\
+$\mathrm{Noeth}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_2$: fin.\ $\leftrightarrow$ Noeth \\
+$\mathrm{ZD}$ & $\leftrightarrow$ & False & False & $\leftrightarrow$ & $T_2 \land \mathrm{LCmp} \land \mathrm{ZD}$ \\
+$\mathrm{Fin}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ \\
+$\mathrm{Cnt}$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ \\
+$\mathrm{C}_1$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_1 \land \neg\mathrm{Lin} \Rightarrow \neg\mathrm{C}_1$ \\
+$\mathrm{C}_2$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $T_2 \land \mathrm{LCmp} \land \mathrm{C}_2$ \\
+$\mathrm{Baire}$ & $\leftrightarrow$ & $\leftrightarrow$ & True & LCmp$\land$WF / ref. & $\Rightarrow$ base \\
+\bottomrule
+\end{tabular}
+\end{table}
