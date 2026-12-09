@@ -12,7 +12,8 @@ public import TopologyByExample.OpenProblems.Solutions.TbeOp1086
 
 We disprove `QagtPartQ3.TkachukSecondCountableFrechetCpDiscretelyGSelective`, V. V. Tkachuk's
 question (*`C_p`-theory in 2022*, Questions and Answers in General Topology 41 (2023),
-Problem 48; text not read) whether some second-countable Tychonoff space `X` has `C_p(X)`
+Problem 48; the survey, read after this file was first written, agrees with the formalized
+reading) whether some second-countable Tychonoff space `X` has `C_p(X)`
 Fréchet–Urysohn and discretely `g`-selective. This is the special case of TBE-OP-1086: the main
 theorem of the imported module shows that no nonempty `X` with Fréchet–Urysohn `C_p(X)` has
 `C_p(X)` discretely `g`-selective, with no assumption on the weight of `X`. See that module for
