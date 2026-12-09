@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4667.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/69
 notes: 'Yes: if H is a T1 paratopological group and the image of an R_1-factorizable paratopological group
   G under a continuous open surjective homomorphism, then H is R_1-factorizable (Arhangel''skii and Tkachenko,
   Topological Groups and Related Structures, Open Problem 8.4.5 for i = 1; Sanchis and Tkachenko, Topology
