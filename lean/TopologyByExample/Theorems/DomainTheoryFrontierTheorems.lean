@@ -59,12 +59,12 @@ private theorem not_countable_Ioo_zero_one : ¬ Countable (Set.Ioo (0 : ℝ) 1) 
   rw [Cardinal.mk_Ioo_real zero_lt_one] at hle
   exact not_lt_of_ge hle Cardinal.aleph0_lt_continuum
 
-/-! ## 1. `c-space ∧ compact-open-basis → b-space` (under `T0Space`) -/
+/-! ## 1. `c-space ∧ compact-open-basis → b-space` (without `T0Space`) -/
 
-/-- In a `T0Space`, every `CSpace` with a basis of compact open sets (`PrespectralSpace`) is a
-`BSpace`. -/
-theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
-    [T0Space X] [CSpace X] [PrespectralSpace X] : BSpace X := by
+/-- Every `CSpace` with a basis of compact open sets (`PrespectralSpace`) is a `BSpace`, without
+requiring `T0Space`. -/
+theorem bSpace_of_cSpace_of_prespectral_noT0 {X : Type*} [TopologicalSpace X]
+    [CSpace X] [PrespectralSpace X] : BSpace X := by
   refine ⟨fun U hU x hx ↦ ?_⟩
   obtain ⟨K, ⟨hKopen, hKcomp⟩, hxK, hKU⟩ :=
     PrespectralSpace.isTopologicalBasis.exists_subset_of_mem_open hx hU
@@ -86,17 +86,18 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
     rw [saturation_singleton_eq] at hmem
     exact hmem
   have hmin_aux : ∀ (n : ℕ) (S : Finset X), S.card = n → S.Nonempty →
-      ∃ y₀ ∈ S, ∀ y ∈ S, SpecLE y y₀ → y = y₀ := by
+      ∃ y₀ ∈ S, ∀ y ∈ S, SpecLE y y₀ → SpecLE y₀ y := by
     intro n
     induction n with
     | zero => intro S hcard hne; exact absurd (Finset.card_eq_zero.mp hcard) hne.ne_empty
     | succ n ih =>
       intro S hcard hne
       obtain ⟨a, ha⟩ := hne
-      by_cases hamin : ∀ y ∈ S, SpecLE y a → y = a
+      by_cases hamin : ∀ y ∈ S, SpecLE y a → SpecLE a y
       · exact ⟨a, ha, hamin⟩
       · push Not at hamin
-        obtain ⟨b, hb, hba, hne'⟩ := hamin
+        obtain ⟨b, hb, hba, hnab⟩ := hamin
+        have hne' : b ≠ a := fun h ↦ hnab (h ▸ specLE_refl a)
         let S' := S.erase a
         have hb' : b ∈ S' := Finset.mem_erase.mpr ⟨hne', hb⟩
         have hcard' : S'.card = n := by
@@ -108,9 +109,8 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
         by_cases hya : y = a
         · subst hya
           have hby₀ : SpecLE b y₀ := hba.trans hyy₀
-          have hby : b = y₀ := hy₀min b hb' hby₀
-          subst hby
-          exact (SpecLE.antisymm hba hyy₀).symm
+          have hy₀b : SpecLE y₀ b := hy₀min b hb' hby₀
+          exact absurd (hyy₀.trans hy₀b) hnab
         · exact hy₀min y (Finset.mem_erase.mpr ⟨hya, hy⟩) hyy₀
   obtain ⟨y₀, hy₀Fx, hy₀min⟩ := hmin_aux Fx.card Fx rfl hFx_ne
   have hy₀Fy : y₀ ∈ Fy := (Finset.mem_filter.mp hy₀Fx).1
@@ -126,12 +126,13 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
   have hy₁y₀ : SpecLE (f z₁.val z₁.property) (f z₀.val z₀.property) := hy₁w.trans hwy₀
   have hy₁Fx : f z₁.val z₁.property ∈ Fx :=
     Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨z₁, hz₁, rfl⟩, hy₁y₀.trans hy₀x⟩
-  have hy₁eq : f z₁.val z₁.property = f z₀.val z₀.property := hy₀min _ hy₁Fx hy₁y₀
-  have hweq : w = f z₀.val z₀.property := by
-    apply SpecLE.antisymm hwy₀
-    rw [← hy₁eq]
-    exact hy₁w
-  rw [hweq] at hy₀w
+  have hy₀y₁ : SpecLE (f z₀.val z₀.property) (f z₁.val z₁.property) := hy₀min _ hy₁Fx hy₁y₀
+  have hy₀w_le : SpecLE (f z₀.val z₀.property) w := hy₀y₁.trans hy₁w
+  have hsat_eq : saturation {w} = saturation {f z₀.val z₀.property} := by
+    ext v
+    simp only [saturation_singleton_eq]
+    exact ⟨fun hwv ↦ hy₀w_le.trans hwv, fun hy₀v ↦ hwy₀.trans hy₀v⟩
+  rw [hsat_eq] at hy₀w
   have hopen : IsOpen (saturation {f z₀.val z₀.property}) := by
     have heq : saturation {f z₀.val z₀.property} =
         interior (saturation {f z₀.val z₀.property}) := by
@@ -143,6 +144,14 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
   refine ⟨f z₀.val z₀.property, hKU hy₀K, hopen, ?_⟩
   rw [saturation_singleton_eq]
   exact hy₀x
+
+/-- In a `T0Space`, every `CSpace` with a basis of compact open sets (`PrespectralSpace`) is a
+`BSpace`. Retained for compatibility; `T0Space` is not needed
+(see `bSpace_of_cSpace_of_prespectral_noT0`). -/
+@[nolint unusedArguments]
+theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
+    [T0Space X] [CSpace X] [PrespectralSpace X] : BSpace X :=
+  bSpace_of_cSpace_of_prespectral_noT0
 
 /-! ## 2. `countable ∧ c-space ∧ d-space → b-space` -/
 
@@ -898,17 +907,12 @@ private theorem exists_dyadic_open_compact_chain {X : Type*} [TopologicalSpace X
     rw [hcomm (n₂ + n₁) (n₁ + n₂) (Nat.add_comm n₂ n₁) _ ⟨k₂ * 2 ^ n₁, by omega⟩ rfl]
     exact hlevel_mono (n₁ + n₂) hmul hle
 
-/-- Every countable stably compact space (`Countable ∧ Sober ∧ Compact ∧ LocallyCompact ∧
-Coherent`) has a basis of compact open sets (`PrespectralSpace`), hence is spectral. -/
-theorem prespectralSpace_of_countable_of_stablyCompact {X : Type*} [t : TopologicalSpace X]
-    [Countable X] [SoberSpace X] [CompactSpace X] [LocallyCompactSpace X] [CoherentSpace X] :
-    PrespectralSpace X := by
+/-- Every countable, well-filtered, locally compact space has a basis of compact open sets
+(`PrespectralSpace`), without assuming compactness, coherence, or sobriety. -/
+theorem prespectralSpace_of_countable_of_wellFiltered_of_locallyCompact
+    {X : Type*} [TopologicalSpace X] [Countable X] [WellFilteredSpace X]
+    [LocallyCompactSpace X] : PrespectralSpace X := by
   classical
-  have hsc : StablyCompactSpace X := ⟨⟩
-  have hpatch : @CompactSpace X (patchTopology X) ∧ @T2Space X (patchTopology X) :=
-    @patchTopology_compact_t2 X t hsc
-  have hpatch_le_t : patchTopology X ≤ t := inf_le_left
-  have hpatch_le_coc : patchTopology X ≤ cocompactTopology X := inf_le_right
   refine ⟨TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.1) ?_⟩
   intro x U hxU hU
   obtain ⟨Vd, Kd, hVd_open, hKd_prop, hxV₀, hV₁_eq, hKd_sub_Vd⟩ :=
@@ -924,10 +928,12 @@ theorem prespectralSpace_of_countable_of_stablyCompact {X : Type*} [t : Topologi
   let W : Set X := ⋃ (n : ℕ) (k : ℕ) (hk : k ≤ 2 ^ n) (_ : (k : ℝ) / (2 : ℝ) ^ n < r), Vd n k hk
   let 𝒦 : Set (Set X) :=
     { K | ∃ (n k : ℕ) (hk : k < 2 ^ n), r < (k : ℝ) / (2 : ℝ) ^ n ∧ K = Kd n k (le_of_lt hk) }
-  have h𝒦_ne : 𝒦.Nonempty := by
-    obtain ⟨n, hn⟩ : ∃ n : ℕ, (2 : ℝ) / (2 : ℝ) ^ n < 1 - r := by
-      have hpos : (0 : ℝ) < 1 - r := sub_pos.mpr hr1
-      obtain ⟨n, hn⟩ := exists_nat_gt (2 / (1 - r))
+  have hexists_dyadic : ∀ b : ℝ, r < b → b ≤ 1 →
+      ∃ (n k : ℕ) (hk : k < 2 ^ n), r < (k : ℝ) / (2 : ℝ) ^ n ∧ (k : ℝ) / (2 : ℝ) ^ n < b := by
+    intro b hrb hb1
+    obtain ⟨n, hn⟩ : ∃ n : ℕ, (2 : ℝ) / (2 : ℝ) ^ n < b - r := by
+      have hpos : (0 : ℝ) < b - r := sub_pos.mpr hrb
+      obtain ⟨n, hn⟩ := exists_nat_gt (2 / (b - r))
       refine ⟨n, ?_⟩
       have h2n : (n : ℝ) < (2 : ℝ) ^ n := by exact_mod_cast Nat.lt_two_pow_self (n := n)
       exact (div_lt_iff₀ (by positivity)).mpr
@@ -938,13 +944,17 @@ theorem prespectralSpace_of_countable_of_stablyCompact {X : Type*} [t : Topologi
     have hr_lt : r < (k : ℝ) / (2 : ℝ) ^ n := by
       rw [lt_div_iff₀ h2n]
       linarith [Nat.lt_floor_add_one (r * (2 : ℝ) ^ n)]
-    have hk_lt1 : (k : ℝ) / (2 : ℝ) ^ n < 1 := by
+    have hk_ltb : (k : ℝ) / (2 : ℝ) ^ n < b := by
       have hfl : (Nat.floor (r * (2 : ℝ) ^ n) : ℝ) ≤ r * (2 : ℝ) ^ n :=
         Nat.floor_le (by positivity)
-      rw [div_lt_one h2n]
-      have : (2 : ℝ) < (1 - r) * (2 : ℝ) ^ n := (div_lt_iff₀ h2n).mp hn
+      rw [div_lt_iff₀ h2n]
+      have : (2 : ℝ) < (b - r) * (2 : ℝ) ^ n := (div_lt_iff₀ h2n).mp hn
       linarith
-    have hk_lt : k < 2 ^ n := by exact_mod_cast (div_lt_one h2n).mp hk_lt1
+    have hk_lt : k < 2 ^ n := by
+      exact_mod_cast (div_lt_one h2n).mp (hk_ltb.trans_le hb1)
+    exact ⟨n, k, hk_lt, hr_lt, hk_ltb⟩
+  have h𝒦_ne : 𝒦.Nonempty := by
+    obtain ⟨n, k, hk_lt, hr_lt, _⟩ := hexists_dyadic 1 hr1 le_rfl
     exact ⟨Kd n k (le_of_lt hk_lt), n, k, hk_lt, hr_lt, rfl⟩
   have hWC : W = ⋂₀ 𝒦 := by
     ext y
@@ -1017,19 +1027,30 @@ theorem prespectralSpace_of_countable_of_stablyCompact {X : Type*} [t : Topologi
   have hW_open : IsOpen W :=
     isOpen_iUnion fun n ↦ isOpen_iUnion fun k ↦ isOpen_iUnion fun hk ↦ isOpen_iUnion fun _ ↦
       hVd_open n k hk
+  have h𝒦_dir : DirectedOn (· ⊇ ·) 𝒦 := by
+    rintro K₁ ⟨n₁, k₁, hk₁, hr₁, rfl⟩ K₂ ⟨n₂, k₂, hk₂, hr₂, rfl⟩
+    let q₁ : ℝ := (k₁ : ℝ) / (2 : ℝ) ^ n₁
+    let q₂ : ℝ := (k₂ : ℝ) / (2 : ℝ) ^ n₂
+    have hq₁_le1 : q₁ ≤ 1 := by
+      have h2n : (0 : ℝ) < (2 : ℝ) ^ n₁ := by positivity
+      exact (div_le_one h2n).mpr (by exact_mod_cast le_of_lt hk₁)
+    obtain ⟨n₃, k₃, hk₃, hr₃, hq₃⟩ :=
+      hexists_dyadic (min q₁ q₂) (lt_min hr₁ hr₂) ((min_le_left _ _).trans hq₁_le1)
+    refine ⟨Kd n₃ k₃ (le_of_lt hk₃), ⟨n₃, k₃, hk₃, hr₃, rfl⟩, ?_, ?_⟩
+    · exact (hKd_sub_Vd n₃ k₃ (le_of_lt hk₃) n₁ k₁ (le_of_lt hk₁)
+        (hq₃.trans_le (min_le_left _ _))).trans (hKd_prop n₁ k₁ hk₁).2.2.1
+    · exact (hKd_sub_Vd n₃ k₃ (le_of_lt hk₃) n₂ k₂ (le_of_lt hk₂)
+        (hq₃.trans_le (min_le_right _ _))).trans (hKd_prop n₂ k₂ hk₂).2.2.1
+  have h𝒦_ks : ∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K := by
+    rintro K ⟨n, k, hk, -, rfl⟩
+    exact ⟨(hKd_prop n k hk).1, (hKd_prop n k hk).2.1⟩
   have hW_comp : IsCompact W := by
-    rw [hWC]
-    have hclosed : @IsClosed X (patchTopology X) (⋂₀ 𝒦) := by
-      refine @isClosed_sInter X (patchTopology X) 𝒦 fun K hK ↦ ?_
-      obtain ⟨n, k, hk, -, rfl⟩ := hK
-      have h := hKd_prop n k hk
-      have hco : @IsOpen X (cocompactTopology X) (Kd n k (le_of_lt hk))ᶜ :=
-        TopologicalSpace.isOpen_generateFrom_of_mem ⟨_, h.1, h.2.1, rfl⟩
-      exact @IsClosed.mk X (patchTopology X) _ (hpatch_le_coc _ hco)
-    have hcomp_patch : @IsCompact X (patchTopology X) (⋂₀ 𝒦) :=
-      @IsClosed.isCompact X (patchTopology X) (⋂₀ 𝒦) hpatch.1 hclosed
-    have hcont : @Continuous X X (patchTopology X) t id := continuous_id_of_le hpatch_le_t
-    simpa using @IsCompact.image X X (patchTopology X) t (⋂₀ 𝒦) id hcomp_patch hcont
+    rw [hWC, isCompact_iff_finite_subcover]
+    intro ι V hVopen hcov
+    obtain ⟨K, hKmem, hKsub⟩ := WellFilteredSpace.exists_subset_of_sInter_subset
+      𝒦 h𝒦_ne h𝒦_dir h𝒦_ks (⋃ i, V i) (isOpen_iUnion hVopen) hcov
+    obtain ⟨t, ht⟩ := (h𝒦_ks K hKmem).1.elim_finite_subcover V hVopen hKsub
+    exact ⟨t, (sInter_subset_of_mem hKmem).trans ht⟩
   have hxW : x ∈ W := by
     simp only [W, mem_iUnion]
     exact ⟨0, 0, by omega, by simpa using hr0, hxV₀⟩
@@ -1039,5 +1060,14 @@ theorem prespectralSpace_of_countable_of_stablyCompact {X : Type*} [t : Topologi
     have hmem : Kd n₀ k₀ (le_of_lt hk₀) ∈ 𝒦 := ⟨n₀, k₀, hk₀, hr₀, rfl⟩
     exact (sInter_subset_of_mem hmem).trans (hKd_prop n₀ k₀ hk₀).2.2.2
   exact ⟨W, ⟨hW_open, hW_comp⟩, hxW, hWU⟩
+
+/-- Every countable stably compact space (`Countable ∧ Sober ∧ Compact ∧ LocallyCompact ∧
+Coherent`) has a basis of compact open sets (`PrespectralSpace`), hence is spectral. -/
+@[nolint unusedArguments]
+theorem prespectralSpace_of_countable_of_stablyCompact {X : Type*} [TopologicalSpace X]
+    [Countable X] [SoberSpace X] [CompactSpace X] [LocallyCompactSpace X] [CoherentSpace X] :
+    PrespectralSpace X := by
+  have : WellFilteredSpace X := wellFilteredSpace_of_soberSpace
+  exact prespectralSpace_of_countable_of_wellFiltered_of_locallyCompact
 
 end TopologyByExample

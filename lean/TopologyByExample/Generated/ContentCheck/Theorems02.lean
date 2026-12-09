@@ -244,6 +244,14 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TriageBatch10Theorems
+public import TopologyByExample.Theorems.TriageBatch2Theorems
+public import TopologyByExample.Theorems.TriageBatch3Theorems
+public import TopologyByExample.Theorems.TriageBatch4Theorems
+public import TopologyByExample.Theorems.TriageBatch5Theorems
+public import TopologyByExample.Theorems.TriageBatch6Theorems
+public import TopologyByExample.Theorems.TriageBatch7Theorems
+public import TopologyByExample.Theorems.TriageBatch9Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -315,10 +323,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     FirstCountableTopology X :=
     inferInstance
+-- alexandrov-implies-p-space: Every Alexandrov space is a P-space
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    TopologyByExample.PSpace X :=
+    TopologyByExample.alexandrov_pSpace
 -- almost-discrete-countable-chain-condition-implies-countable: Almost discrete spaces satisfying the countable chain condition are countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Countable X :=
     TopologyByExample.AlmostDiscreteSpace.countable h2
+-- almost-discrete-implies-hfpp: Almost discrete spaces have the homeomorphism fixed-point property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+    TopologyByExample.almostDiscrete_hfpp
 -- anticompact-t1-weakly-locally-compact-implies-discrete: Weakly locally compact T₁ anticompact spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] [WeaklyLocallyCompactSpace X] :
     DiscreteTopology X :=
@@ -430,6 +446,14 @@ assert_standard_axioms TopologyByExample.ClosedExtension.isClosedEmbedding_some
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CompactOpenHomeoGroup X) :=
     TopologyByExample.HomeoGroups.closedExtension_compactOpenHomeoGroup_iff
+-- closed-extension-countable-extent: A closed extension preserves countable extent
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set (TopologyByExample.ClosedExtension X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.closedExtension_countableExtent
+-- closed-extension-countable-tightness: A closed extension preserves countable tightness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_countablyTightSpace
 -- closed-extension-has-closed-point: Closed extensions preserve having a closed point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X) :=
@@ -593,10 +617,6 @@ assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_clo
 example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace X] :
     ZeroDimensionalSpace X :=
     inferInstance
--- countable-dense-homogeneous-rigid-t1-separable-implies-subsingleton: Separable T₁ countable dense homogeneous rigid spaces have at most one point
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [T1Space X] [TopologicalSpace.SeparableSpace X] :
-    Subsingleton X :=
-    TopologyByExample.PolishSpaces.countableDenseHomogeneous_rigid_t1_separable_subsingleton
 -- countable-dense-intervals-path-connected: A conditionally complete linearly ordered space whose closed intervals have countable order-dense subsets is path connected
 noncomputable example := @TopologyByExample.pathPreconnectedSpace_of_countable_dense
 assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_countable_dense
@@ -713,13 +733,17 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
--- countable-stably-compact-implies-compact-open-basis: Countable stably compact spaces have a base of compact open sets
-example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [CompactSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
-    PrespectralSpace X :=
-    TopologyByExample.prespectralSpace_of_countable_of_stablyCompact
+-- countable-sober-locally-compact-coherent-implies-second-countable: Countable sober locally compact coherent spaces are second countable
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.countable_sober_locallyCompact_coherent_secondCountable
 -- countable-t1-paths-constant: In a countable T₁ space only equal points are joined by a path
 noncomputable example := @Joined.eq_of_countable
 assert_standard_axioms Joined.eq_of_countable
+-- countable-well-filtered-locally-compact-implies-compact-open-basis: Countable well-filtered locally compact spaces have a base of compact open sets
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
+    PrespectralSpace X :=
+    TopologyByExample.prespectralSpace_of_countable_of_wellFiltered_of_locallyCompact
 -- countably-compact-fully-t4-implies-compact: Countably compact and fully T₄ implies compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.FullyT4Space X] :
     CompactSpace X :=
@@ -803,6 +827,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopolo
 -- discrete-naturals-power-baire: Every power of the discrete naturals is Baire
 noncomputable example := @TopologyByExample.DiscreteNaturalsPower.baireSpace
 assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.baireSpace
+-- discrete-nonempty-implies-admits-topological-group-structure: Every nonempty discrete space admits a topological group structure
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.discrete_nonempty_admitsTopologicalGroupStructure
 -- discrete-uniquely-homogeneous-implies-abelian-homeo: Uniquely homogeneous discrete spaces have an abelian homeomorphism group
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
@@ -872,6 +900,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphism
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
     Finite.compactSpace
+-- finite-implies-f-space: Every finite space is an F-space
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    TopologyByExample.FSpace X :=
+    TopologyByExample.finite_fSpace
 -- finite-t1-implies-linearly-orderable: Every finite T₁ space is linearly orderable
 example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -882,6 +914,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cof
 -- first-countable-order-connected-subset: Order-connected subsets inherit the criterion for first countability
 noncomputable example := @TopologyByExample.OrdConnected.firstCountableTopology
 assert_standard_axioms TopologyByExample.OrdConnected.firstCountableTopology
+-- first-countable-t0-admits-group-implies-metrizable: First-countable T₀ spaces admitting a topological group structure are metrizable
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T0Space X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.firstCountable_t0_admitsGroup_metrizable
 -- fixed-point-property-embeddable-in-real-line-implies-compact: Subspaces of the real line with the fixed-point property are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] [TopologyByExample.EmbeddableInRealLine X] :
     CompactSpace X :=
@@ -939,6 +975,10 @@ assert_standard_axioms TopologyByExample.HereditarilyUnicoherentSpace.locallyCon
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasIsolatedPoint X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.homogeneous_hasIsolatedPoint_discrete
+-- homogeneous-not-weakly-locally-compact-implies-nowhere-locally-compact: Homogeneous spaces that are not weakly locally compact are nowhere locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] (h2 : ¬(WeaklyLocallyCompactSpace X)) :
+    TopologyByExample.NowhereLocallyCompactSpace X :=
+    TopologyByExample.homogeneous_not_weaklyLocallyCompact_nowhereLocallyCompact h2
 -- homogeneous-rigid-implies-subsingleton: Homogeneous rigid spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.RigidSpace X] :
     Subsingleton X :=
@@ -964,6 +1004,10 @@ assert_standard_axioms TopologyByExample.IndecomposableSpace.not_locallyConnecte
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     LocallyPathConnectedSpace X :=
     inferInstance
+-- indiscrete-implies-noetherian: Every indiscrete space is Noetherian
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+    TopologicalSpace.NoetherianSpace X :=
+    TopologyByExample.indiscrete_noetherianSpace
 -- indiscrete-implies-ultraconnected: Indiscrete spaces are ultraconnected
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     TopologyByExample.UltraconnectedSpace X :=
@@ -996,6 +1040,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (WeaklyLocallyCompactSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mp h⟩
+-- indiscrete-nontrivial-implies-not-has-closed-point: An indiscrete space with at least two points has no closed point
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] (h2 : ¬(Subsingleton X)) :
+    ¬(TopologyByExample.HasClosedPoint X) :=
+    TopologyByExample.indiscrete_not_subsingleton_not_hasClosedPoint h2
 -- indiscrete-tail-blowup-completely-normal: Indiscrete tail blow-ups and completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X)) → (CompletelyNormalSpace X)) :=
@@ -1151,6 +1199,10 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_normalSpac
 -- normal-products-countably-compact-factors: The countable compactness obstruction for normal products
 noncomputable example := @TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi
 assert_standard_axioms TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi
+-- not-separable-implies-countable-dense-homogeneous: Non-separable spaces are vacuously countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologicalSpace.SeparableSpace X)) :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.not_separable_countableDenseHomogeneous h1
 -- not-t1-biconnected-not-dispersion-locally-connected-implies-finite: Non-T₁ biconnected locally connected spaces without a dispersion point are finite
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) [LocallyConnectedSpace X] :
     Finite X :=
@@ -1224,6 +1276,10 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
 example (X : Type u) [TopologicalSpace X] :
     (BaireSpace (TopologyByExample.OpenExtension X)) ↔ (BaireSpace X) :=
     TopologyByExample.OpenExtension.baireSpace_iff
+-- open-extension-contains-beta-nat: An open extension preserves containing a copy of βℕ
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ContainsBetaNat X) → (TopologyByExample.ContainsBetaNat (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.openExtension_containsBetaNat
 -- open-extension-core-compact: An open extension is core-compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoreCompactSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CoreCompactSpace X) :=
@@ -1726,6 +1782,10 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X
 -- selection-continuous-images: Continuous-image characterisations of Hurewicz and Menger spaces
 noncomputable example := @TopologyByExample.SelectionPrinciples.continuous_image_characterisations
 assert_standard_axioms TopologyByExample.SelectionPrinciples.continuous_image_characterisations
+-- separable-cdh-implies-t0: Separable countable dense homogeneous spaces are T₀
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    T0Space X :=
+    TopologyByExample.separable_cdh_t0Space
 -- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -1802,6 +1862,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogene
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_stronglyConnectedSpace_of_functionallyHausdorffSpace
+-- strongly-connected-implies-f-space: Every strongly connected space is an F-space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
+    TopologyByExample.FSpace X :=
+    TopologyByExample.stronglyConnected_fSpace
 -- subsingleton-implies-abelian-homeomorphism-group: Spaces with at most one point have an abelian homeomorphism group
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
@@ -1840,6 +1904,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.CSpace (X ⊕ Y)) ↔ (TopologyByExample.CSpace X) ∧ (TopologyByExample.CSpace Y) :=
     TopologyByExample.cSpace_sum_iff
+-- sum-compact-open-homeo-group-reflects: Disjoint sum reflects having a compact-open topological homeomorphism group
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.CompactOpenHomeoGroup (X ⊕ Y)) → (TopologyByExample.CompactOpenHomeoGroup X)) ∧ ((TopologyByExample.CompactOpenHomeoGroup (X ⊕ Y)) → (TopologyByExample.CompactOpenHomeoGroup Y)) :=
+    ⟨fun h ↦ (let _ := h; TopologyByExample.sum_compactOpenHomeoGroup_reflects_left (X := X) (Y := Y)), fun h ↦ (let _ := h; TopologyByExample.sum_compactOpenHomeoGroup_reflects_right (X := X) (Y := Y))⟩
 -- sum-completely-normal: A disjoint sum is completely normal iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (CompletelyNormalSpace (X ⊕ Y)) ↔ (CompletelyNormalSpace X) ∧ (CompletelyNormalSpace Y) :=
@@ -2036,6 +2104,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] [Topolog
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] [TopologyByExample.ScottTopologySpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.alexandrovDiscrete_of_tdSpace_of_scott
+-- t0-bihomogeneous-implies-t1: T₀ bihomogeneous spaces are T₁
+example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.BihomogeneousSpace X] :
+    T1Space X :=
+    TopologyByExample.t0_bihomogeneous_t1
 -- t0-normal-dispersion-point-locally-connected-implies-completely-normal: T₀ normal locally connected spaces with a dispersion point are completely normal
 example (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
     CompletelyNormalSpace X :=

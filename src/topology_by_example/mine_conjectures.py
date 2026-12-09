@@ -279,6 +279,8 @@ def mine_transfer_conjectures(
     min_support: int = 2,
     include_negations: bool = True,
     same_property_only: bool = False,
+    include_secondary: bool = False,
+    use_probes_when_unrecorded: bool = True,
     limit_per_operator: int = 40,
 ) -> dict[str, Any]:
     """Mine candidate transfer rules for one or all non-stub operators."""
@@ -291,7 +293,7 @@ def mine_transfer_conjectures(
             raise ValueError(f"unknown operator: {oid}")
 
     prop_ids = list(properties) if properties else [
-        pid for pid, p in sorted(content.properties.items()) if p.main
+        pid for pid, p in sorted(content.properties.items()) if include_secondary or p.main
     ]
     signs = (True, False) if include_negations else (True,)
     results_by_op: dict[str, Any] = {}
@@ -300,10 +302,12 @@ def mine_transfer_conjectures(
     for oid in op_ids:
         op = content.operators[oid]
         instances = _collect_operator_instances(content, oid, profiles, assume=assume)
-        if not instances:
-            results_by_op[oid] = {"recorded_instances": 0, "conjectures": []}
-            continue
         probes = _collect_probe_instances(content, oid, profiles, assume=assume)
+        support_pool = instances if instances else (probes if use_probes_when_unrecorded else [])
+        if not support_pool:
+            results_by_op[oid] = {"recorded_instances": 0, "probe_instances": len(probes), "conjectures": []}
+            continue
+        refute_probes = probes if instances else ()
 
         role_sat = OperatorRoleSAT(content, oid, assume=assume)
         op_conjs: list[TransferConjecture] = []
@@ -375,7 +379,7 @@ def mine_transfer_conjectures(
                 unlocks = 0
                 cr, cp, cv = concl
 
-                for sid, rmap, rcond in instances:
+                for sid, rmap, rcond in support_pool:
                     if conds and not all(cid in rcond.get(r, set()) for r, cid in conds):
                         continue
                     if not all(rmap[r].get(p) is v for r, p, v in prems):
@@ -394,7 +398,7 @@ def mine_transfer_conjectures(
 
                 # Refutation check against evaluated base-space probes (also counts probe unlocks!)
                 probe_unlocks = 0
-                for _, rmap, rcond in probes:
+                for _, rmap, rcond in refute_probes:
                     if conds and not all(cid in rcond.get(r, set()) for r, cid in conds):
                         continue
                     if not all(rmap[r].get(p) is v for r, p, v in prems):
@@ -455,6 +459,7 @@ def mine_transfer_conjectures(
         kept = op_conjs[:limit_per_operator]
         results_by_op[oid] = {
             "recorded_instances": len(instances),
+            "probe_instances": len(probes),
             "total_candidates": len(op_conjs),
             "conjectures": [c.to_dict() for c in kept],
         }
@@ -501,6 +506,7 @@ def mine_implication_conjectures(
     content: Content,
     *,
     properties: Sequence[str],
+    ambient: Sequence[str] = (),
     assume: Sequence[str] = (),
     max_premises: int = 2,
     min_support: int = 3,
@@ -513,17 +519,32 @@ def mine_implication_conjectures(
 ) -> dict[str, Any]:
     """Mine minimal unrefuted, unentailed implications over ``properties``.
 
+    When ``ambient`` is non-empty, every candidate implication includes all ambient
+    properties as standing positive hypotheses (e.g. ``compact, t2`` for the Compact
+    Hausdorff study) and filters spaces/counterexamples accordingly.
+
     Optionally runs bounded :class:`ConstructionSearch` (``try_refute=True``) to
     automatically refute false conjectures with Lean-exportable counterexample recipes.
     """
-    prop_list = list(properties)
-    unknown = [p for p in prop_list if p not in content.properties]
+    ambient_list = list(dict.fromkeys(ambient))
+    prop_list = [p for p in dict.fromkeys(properties) if p not in ambient_list]
+    unknown = [p for p in (*ambient_list, *prop_list) if p not in content.properties]
     if unknown:
         raise ValueError(f"unknown properties: {', '.join(unknown)}")
 
+    ambient_lits: tuple[tuple[str, bool], ...] = tuple((a, True) for a in ambient_list)
     profiles = all_space_profiles(content, min_status="lean", assume=assume)
     # Precompute bitsets (Python ints) per signed literal for ultra-fast filtering!
     sids = sorted(profiles.keys())
+    ambient_mask = (1 << len(sids)) - 1
+    if ambient_lits:
+        for a, v in ambient_lits:
+            a_mask = 0
+            for i, sid in enumerate(sids):
+                if profiles[sid].get(a) is v:
+                    a_mask |= 1 << i
+            ambient_mask &= a_mask
+
     sid_bits: dict[tuple[str, bool], int] = {}
     sid_known: dict[str, int] = {}
     for p in prop_list:
@@ -559,22 +580,24 @@ def mine_implication_conjectures(
     mined: list[ImplicationConjecture] = []
 
     try:
-        for k in range(1, max_premises + 1):
+        min_k = 0 if ambient_lits else 1
+        for k in range(min_k, max_premises + 1):
             for prem_tuple in combinations(prem_lits, k):
                 # No duplicate property in premises
                 prem_props = {p for p, _ in prem_tuple}
                 if len(prem_props) != k:
                     continue
 
-                # Compute spaces satisfying all premises
-                prem_mask = (1 << len(sids)) - 1
+                # Compute spaces satisfying ambient and all premises
+                prem_mask = ambient_mask
                 for lit in prem_tuple:
                     prem_mask &= sid_bits[lit]
                 if prem_mask.bit_count() < min_support:
                     continue
 
+                full_prems = (*ambient_lits, *prem_tuple)
                 # Skip if premises themselves are inconsistent in SAT
-                if refutations.refute(prem_tuple) is not None:
+                if refutations.refute(full_prems) is not None:
                     continue
 
                 prem_fs = frozenset(prem_tuple)
@@ -588,7 +611,7 @@ def mine_implication_conjectures(
                     if prem_mask & neg_concl_mask:
                         continue
 
-                    # Support check: spaces confirming prem ∧ concl
+                    # Support check: spaces confirming ambient ∧ prem ∧ concl
                     confirm_mask = prem_mask & sid_bits[concl]
                     support = confirm_mask.bit_count()
                     if support < min_support:
@@ -600,14 +623,14 @@ def mine_implication_conjectures(
                         continue
 
                     # Check SAT entailment
-                    neg_query = (*prem_tuple, (cp, not cv))
+                    neg_query = (*full_prems, (cp, not cv))
                     if refutations.refute(neg_query) is not None:
                         minimal_prems_for_concl.setdefault(concl, []).append(prem_fs)
                         continue
 
                     unlocks = (prem_mask & ~sid_known[cp]).bit_count()
                     stmt = (
-                        ", ".join(_fmt_lit(p, v) for p, v in prem_tuple)
+                        ", ".join(_fmt_lit(p, v) for p, v in full_prems)
                         + " => "
                         + _fmt_lit(cp, cv)
                     )
@@ -644,7 +667,7 @@ def mine_implication_conjectures(
 
                     mined.append(
                         ImplicationConjecture(
-                            hypotheses=[[p, v] for p, v in prem_tuple],
+                            hypotheses=[[p, v] for p, v in full_prems],
                             conclusion=[cp, cv],
                             statement=stmt,
                             support_count=support,
@@ -668,6 +691,7 @@ def mine_implication_conjectures(
     pb_refuted.sort(key=lambda c: (len(c.hypotheses), -c.support_count, c.statement))
 
     return {
+        "ambient": ambient_list,
         "properties": prop_list,
         "max_premises": max_premises,
         "counts": {
@@ -702,6 +726,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_tr.add_argument("--min-support", type=int, default=2)
     p_tr.add_argument("--positive-only", action="store_true")
     p_tr.add_argument("--same-property-only", action="store_true", help="Only mine same-property preservation/reflection rules")
+    p_tr.add_argument("--include-secondary", action="store_true", help="Also include secondary/study properties")
     p_tr.add_argument("--limit", type=int, default=20, help="Max conjectures shown per operator")
 
     p_im = sub.add_parser("implications", help="Mine candidate single-space implications")
@@ -709,6 +734,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     scope.add_argument("--study", help="Study/slice ID from content/slices/")
     scope.add_argument("--group", help="Property group ID from content/property-groups.yaml")
     scope.add_argument("--properties", help="Comma-separated property IDs")
+    p_im.add_argument("--ambient", help="Comma-separated standing ambient property IDs (auto-populated for --study)")
     p_im.add_argument("--max-premises", type=int, default=2)
     p_im.add_argument("--min-support", type=int, default=3)
     p_im.add_argument("--include-negated-premises", action="store_true")
@@ -731,6 +757,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             min_support=args.min_support,
             include_negations=not args.positive_only,
             same_property_only=args.same_property_only,
+            include_secondary=args.include_secondary,
             limit_per_operator=args.limit,
         )
         if args.format == "json":
@@ -751,18 +778,27 @@ def main(argv: Sequence[str] | None = None) -> int:
                     )
             out_s = "\n".join(lines)
     else:
+        ambient: list[str] = []
         if args.study:
             if args.study not in content.slices:
                 raise SystemExit(f"unknown study: {args.study}")
-            props = list(content.slices[args.study].properties)
+            sl = content.slices[args.study]
+            props = list(sl.properties)
+            ambient = list(sl.ambient)
         elif args.group:
             props = _select_property_group(content, args.group)
         else:
             props = [p.strip() for p in args.properties.split(",") if p.strip()]
+        if args.ambient:
+            for a in args.ambient.split(","):
+                a = a.strip()
+                if a and a not in ambient:
+                    ambient.append(a)
 
         res = mine_implication_conjectures(
             content,
             properties=props,
+            ambient=ambient,
             assume=args.assume,
             max_premises=args.max_premises,
             min_support=args.min_support,

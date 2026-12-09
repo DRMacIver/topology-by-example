@@ -47,3 +47,5 @@ with no greatest element. Consequently the space is [countable](countable.md),
 [of second category](../../families/right-order-topologies/values/second-category.md)
 and [hereditarily connected](../../families/right-order-topologies/values/hereditarily-connected.md),
 but [not scattered](../../families/right-order-topologies/values/not-scattered.md).
+It is also a [coherent](coherent.md) [C-space](c-space.md) that
+[lacks a base of compact open sets](compact-open-basis.md).
