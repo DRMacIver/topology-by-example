@@ -110,6 +110,9 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -541,9 +544,15 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DyadicSol
 -- dyadic-solenoid: second-countable = true
 example : SecondCountableTopology TopologyByExample.DyadicSolenoid.Space :=
     inferInstance
+-- dyadic-solenoid: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.DyadicSolenoid.Space) :=
+    TopologyByExample.HomeoGroups.dyadicSolenoid_not_torsion
 -- dyadic-solenoid: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DyadicSolenoid.Space) :=
     TopologyByExample.DyadicSolenoid.not_totallyPathDisconnectedSpace
+-- dyadic-solenoid: uniquely-homogeneous = false
+example : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.DyadicSolenoid.Space) :=
+    TopologyByExample.HomeoGroups.dyadicSolenoid_not_uniquelyHomogeneous
 -- Result dyadic-solenoid/homogeneous: Homogeneity
 noncomputable example := @TopologyByExample.DyadicSolenoid.homogeneous
 assert_standard_axioms TopologyByExample.DyadicSolenoid.homogeneous

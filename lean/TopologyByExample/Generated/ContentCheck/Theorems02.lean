@@ -124,6 +124,10 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyDecomposable
 public import TopologyByExample.Theorems.HereditarilyUnicoherentSubcontinua
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupCore
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndecomposableContinua
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
@@ -338,6 +342,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.PunctiformSpace X :=
     TopologyByExample.PolishSpaces.biconnected_t2_punctiform
+-- bihomogeneous-abelian-homeo-implies-torsion-homeo: Bihomogeneous spaces with an abelian homeomorphism group have a torsion homeomorphism group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    TopologyByExample.TorsionHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.bihomogeneous_abelian_torsion
 -- bing-collectionwise-normal-moore-metrization: Bing’s collectionwise-normal Moore-space theorem
 noncomputable example := @TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
 assert_standard_axioms TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
@@ -396,6 +404,10 @@ example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
 -- closed-extension-closed-subspace: A space is a closed subspace of its closed extension
 noncomputable example := @TopologyByExample.ClosedExtension.isClosedEmbedding_some
 assert_standard_axioms TopologyByExample.ClosedExtension.isClosedEmbedding_some
+-- closed-extension-compact-open-homeo-group: Closed extension preserves and reflects having a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CompactOpenHomeoGroup X) :=
+    TopologyByExample.HomeoGroups.closedExtension_compactOpenHomeoGroup_iff
 -- closed-extension-has-closed-point: Closed extensions preserve having a closed point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X) :=
@@ -408,10 +420,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyPathConnectedSpace (TopologyByExample.ClosedExtension X))) :=
     inferInstance
+-- closed-extension-not-open-orbits: Closed extensions of nonempty spaces do not have open orbits
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.OpenOrbitsSpace (TopologyByExample.ClosedExtension X)) → False) ∧ ((TopologyByExample.HomogeneousSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    ⟨TopologyByExample.HomeoGroups.closedExtension_not_openOrbits, TopologyByExample.HomeoGroups.closedExtension_not_homogeneous⟩
 -- closed-extension-not-totally-separated: The closed extension of a nonempty space is not totally separated
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TotallySeparatedSpace (TopologyByExample.ClosedExtension X)) → False) :=
     TopologyByExample.ClosedExtension.not_totallySeparatedSpace
+-- closed-extension-rigid: A closed extension is rigid iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.RigidSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.RigidSpace X) :=
+    TopologyByExample.HomeoGroups.closedExtension_rigid_iff
 -- closed-extension-second-countable: A closed extension is second countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (SecondCountableTopology (TopologyByExample.ClosedExtension X)) ↔ (SecondCountableTopology X) :=
@@ -700,6 +720,10 @@ assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.continuum_
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
     finite_of_compact_of_discrete
+-- discrete-implies-compact-open-homeo-group: Discrete spaces have a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.HomeoGroups.discrete_compactOpenHomeoGroup
 -- discrete-implies-countable-dense-homogeneous: Discrete spaces are countable dense homogeneous
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
@@ -716,6 +740,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
     inferInstance
+-- discrete-implies-strongly-2-homogeneous: Discrete spaces are strongly 2-homogeneous
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.StronglyTwoHomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.discrete_stronglyTwoHomogeneous
 -- discrete-indiscrete-implies-subsingleton: Spaces that are both discrete and indiscrete have at most one point
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
     Subsingleton X :=
@@ -723,6 +751,14 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopolo
 -- discrete-naturals-power-baire: Every power of the discrete naturals is Baire
 noncomputable example := @TopologyByExample.DiscreteNaturalsPower.baireSpace
 assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.baireSpace
+-- discrete-uniquely-homogeneous-implies-abelian-homeo: Uniquely homogeneous discrete spaces have an abelian homeomorphism group
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+    TopologyByExample.AbelianHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.discrete_uniquelyHomogeneous_abelian
+-- discrete-uniquely-homogeneous-implies-finite: Uniquely homogeneous discrete spaces are finite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.discrete_uniquelyHomogeneous_finite
 -- disjoint-specialization-pairs-obstruct-biconnectedness: Disjoint pairs of comparable points obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_specialization_pairs
 assert_standard_axioms TopologyByExample.not_biconnected_of_specialization_pairs
@@ -776,6 +812,10 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] [SecondCountableTopology X] [RegularSpace X] :
     TopologyByExample.CountableDimensionalSpace X :=
     TopologyByExample.PolishSpaces.finiteDimensional_secondCountable_regular_countableDimensional
+-- finite-homeo-implies-countable-homeo: Finite homeomorphism group implies countable homeomorphism group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] :
+    TopologyByExample.CountableHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.finiteHomeomorphismGroup_countableHomeomorphismGroup
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -1120,6 +1160,10 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CountablyCompactSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.countablyCompactSpace
+-- open-extension-finite-homeo: An open extension has a finite homeomorphism group iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.FiniteHomeomorphismGroup X) :=
+    TopologyByExample.HomeoGroups.openExtension_finiteHomeo_iff
 -- open-extension-first-countable: An open extension is first countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.OpenExtension X)) ↔ (FirstCountableTopology X) :=
@@ -1140,6 +1184,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((CompletelyRegularSpace (TopologyByExample.OpenExtension X)) → False) :=
     TopologyByExample.OpenExtension.not_completelyRegularSpace
+-- open-extension-not-open-orbits: Open extensions of nonempty spaces do not have open orbits
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.OpenOrbitsSpace (TopologyByExample.OpenExtension X)) → False) ∧ ((TopologyByExample.HomogeneousSpace (TopologyByExample.OpenExtension X)) → False) :=
+    ⟨TopologyByExample.HomeoGroups.openExtension_not_openOrbits, TopologyByExample.HomeoGroups.openExtension_not_homogeneous⟩
 -- open-extension-not-t2: The open extension of a nonempty space is not Hausdorff
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((T2Space (TopologyByExample.OpenExtension X)) → False) :=
@@ -1159,6 +1207,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-metacompact-compact-complement: An open metacompact part with compact complement
 noncomputable example := @TopologyByExample.metacompactSpace_of_open_of_compact_compl
 assert_standard_axioms TopologyByExample.metacompactSpace_of_open_of_compact_compl
+-- open-orbits-connected-implies-homogeneous: Connected spaces with open homeomorphism orbits are homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [PreconnectedSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.openOrbits_connected_homogeneous
 -- open-sequentially-closed-set-traps-paths: A path cannot leave an open sequentially closed set
 noncomputable example := @TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
 assert_standard_axioms TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
@@ -1412,6 +1464,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpa
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((NormalSpace X) → (TopologyByExample.CountablyParacompactSpace X) → (CompactSpace Y) → (RegularSpace Y) → (SecondCountableTopology Y) → (NormalSpace (X × Y))) ∧ ((CompactSpace X) → (RegularSpace X) → (SecondCountableTopology X) → (NormalSpace Y) → (TopologyByExample.CountablyParacompactSpace Y) → (NormalSpace (X × Y))) :=
     ⟨fun _ _ _ _ _ ↦ TopologyByExample.normalSpace_prod_of_countablyParacompactSpace, fun _ _ _ _ _ ↦ TopologyByExample.normalSpace_prod_of_compact_regular_secondCountable_left⟩
+-- product-not-uniquely-homogeneous: Products reflect unique homogeneity from homogeneous factors
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((TopologyByExample.HomogeneousSpace X) → (TopologyByExample.UniquelyHomogeneousSpace (X × Y)) → (TopologyByExample.UniquelyHomogeneousSpace X)) ∧ ((TopologyByExample.HomogeneousSpace Y) → (TopologyByExample.UniquelyHomogeneousSpace (X × Y)) → (TopologyByExample.UniquelyHomogeneousSpace Y)) :=
+    ⟨fun hh hr ↦ Classical.byContradiction fun hnu ↦ by let _ := hh; exact TopologyByExample.HomeoGroups.prod_not_uniquelyHomogeneous_left (Y := Y) hnu hr, fun hh hr ↦ Classical.byContradiction fun hnu ↦ by let _ := hh; exact TopologyByExample.HomeoGroups.prod_not_uniquelyHomogeneous_right (X := X) hnu hr⟩
 -- product-nowhere-locally-compact-clauses: Nowhere local compactness of a product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.NowhereLocallyCompactSpace X) → (TopologyByExample.NowhereLocallyCompactSpace (X × Y))) ∧ ((TopologyByExample.NowhereLocallyCompactSpace Y) → (TopologyByExample.NowhereLocallyCompactSpace (X × Y))) ∧ ((TopologyByExample.NowhereLocallyCompactSpace (X × Y)) → (TopologyByExample.NowhereLocallyCompactSpace X) ∨ (TopologyByExample.NowhereLocallyCompactSpace Y)) :=
@@ -1520,6 +1576,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [Topo
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
+-- rigid-implies-compact-open-homeo-group: Rigid spaces have a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.HomeoGroups.rigid_compactOpenHomeoGroup
 -- scattered-no-isolated-implies-not-dispersion-point: Scattered spaces without isolated points have no dispersion point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     ¬(TopologyByExample.HasDispersionPoint X) :=
@@ -1559,6 +1619,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
     LindelofSpace X :=
     TopologyByExample.lindelofSpace_of_separableSpace_of_metacompactSpace
+-- separable-t1-cdh-torsion-implies-discrete: Separable T1 countable dense homogeneous spaces with torsion homeomorphism group are discrete
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T1Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    DiscreteTopology X :=
+    TopologyByExample.HomeoGroups.separable_t1_cdh_torsion_discrete
 -- sequential-implies-countable-tightness: Sequential spaces have countable tightness
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
     TopologyByExample.CountablyTightSpace X :=
@@ -1595,6 +1659,10 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [Nor
 -- sine-resolution-path-obstruction: Paths cannot leave an inserted sine interval
 noncomputable example := @TopologyByExample.SineInsertion.projection_eq_of_joined
 assert_standard_axioms TopologyByExample.SineInsertion.projection_eq_of_joined
+-- slh-t1-connected-not-tpd-implies-path-connected: Connected T1 strongly locally homogeneous spaces with nonconstant paths are path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [T1Space X] [PreconnectedSpace X] (h4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X)) :
+    TopologyByExample.PathPreconnectedSpace X :=
+    TopologyByExample.HomeoGroups.slh_t1_connected_not_totallyPathDisconnected_pathPreconnected h4
 -- stone-cech-butterfly-under-ch: Butterfly wings in the Stone–Čech remainder under CH
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_butterfly_of_ch
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_butterfly_of_ch
@@ -1604,10 +1672,18 @@ assert_standard_axioms TopologyByExample.StoneCechConstruction.existsUnique_home
 -- stone-cech-evaluation-extension: The universal extension property of the evaluation compactification
 noncomputable example := @TopologyByExample.StoneCechConstruction.existsUnique_extension
 assert_standard_axioms TopologyByExample.StoneCechConstruction.existsUnique_extension
+-- strongly-2-homogeneous-abelian-t0-implies-discrete: Strongly 2-homogeneous T0 spaces with an abelian homeomorphism group are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [T0Space X] :
+    DiscreteTopology X :=
+    TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_abelian_t0_discrete
 -- strongly-connected-functionally-hausdorff-implies-subsingleton: A strongly connected, functionally Hausdorff space has at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_stronglyConnectedSpace_of_functionallyHausdorffSpace
+-- subsingleton-implies-abelian-homeomorphism-group: Spaces with at most one point have an abelian homeomorphism group
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.AbelianHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.subsingleton_abelianHomeomorphismGroup
 -- subsingleton-implies-biconnected: Spaces with at most one point are biconnected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.BiconnectedSpace X :=
@@ -1616,6 +1692,10 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Finite X :=
     inferInstance
+-- subsingleton-implies-open-orbits: Spaces with at most one point have open homeomorphism orbits
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.OpenOrbitsSpace X :=
+    TopologyByExample.HomeoGroups.subsingleton_openOrbitsSpace
 -- subspace-completely-regular: Subspaces of completely regular spaces are completely regular
 noncomputable example := @Topology.IsInducing.completelyRegularSpace
 assert_standard_axioms Topology.IsInducing.completelyRegularSpace
@@ -1646,6 +1726,38 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (∀ s : Set (X ⊕ Y), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ∧ (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.countableExtent_sum_iff
+-- sum-ctd-abelian-homeo: Invariant-summand sum preserves abelian homeomorphism group (sum-ctd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nonempty Y] :
+    ((PreconnectedSpace X) → (TotallyDisconnectedSpace Y) → (TopologyByExample.AbelianHomeomorphismGroup X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.AbelianHomeomorphismGroup (X ⊕ Y))) :=
+    fun hc htd h1 h2 ↦ by let _ := hc; let _ := htd; let _ := h1; let _ := h2; exact TopologyByExample.HomeoGroups.sum_abelian_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_connected_nontrivial_totallyDisconnected (X := X) (Y := Y))
+-- sum-ctd-countable-homeo: Invariant-summand sum preserves countable homeomorphism group (sum-ctd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nonempty Y] :
+    ((PreconnectedSpace X) → (TotallyDisconnectedSpace Y) → (TopologyByExample.CountableHomeomorphismGroup X) → (TopologyByExample.CountableHomeomorphismGroup Y) → (TopologyByExample.CountableHomeomorphismGroup (X ⊕ Y))) :=
+    fun hc htd h1 h2 ↦ by let _ := hc; let _ := htd; let _ := h1; let _ := h2; exact TopologyByExample.HomeoGroups.sum_countableHomeo_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_connected_nontrivial_totallyDisconnected (X := X) (Y := Y))
+-- sum-ctd-open-orbits-right: Invariant-summand sum reflects open orbits to right summand (sum-ctd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nonempty Y] :
+    ((PreconnectedSpace X) → (TotallyDisconnectedSpace Y) → (TopologyByExample.OpenOrbitsSpace (X ⊕ Y)) → (TopologyByExample.OpenOrbitsSpace Y)) :=
+    fun hc htd h1 ↦ by let _ := hc; let _ := htd; let _ := h1; exact (TopologyByExample.HomeoGroups.sum_openOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_connected_nontrivial_totallyDisconnected (X := X) (Y := Y))).2
+-- sum-ctd-rigid: Invariant-summand sum preserves rigid (sum-ctd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nonempty Y] :
+    ((PreconnectedSpace X) → (TotallyDisconnectedSpace Y) → (TopologyByExample.RigidSpace X) → (TopologyByExample.RigidSpace Y) → (TopologyByExample.RigidSpace (X ⊕ Y))) :=
+    fun hc htd h1 h2 ↦ by let _ := hc; let _ := htd; let _ := h1; let _ := h2; exact TopologyByExample.HomeoGroups.sum_rigid_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_connected_nontrivial_totallyDisconnected (X := X) (Y := Y))
+-- sum-dn-countable-homeo: Invariant-summand sum preserves countable homeomorphism group (sum-dn)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology X) → (TopologyByExample.CountableHomeomorphismGroup X) → (TopologyByExample.CountableHomeomorphismGroup Y) → (TopologyByExample.HasIsolatedPoint Y) ∨ (TopologyByExample.CountableHomeomorphismGroup (X ⊕ Y))) :=
+    fun hd h1 h2 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint Y)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; let _ := h2; exact TopologyByExample.HomeoGroups.sum_countableHomeo_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_discrete_noIso (X := X) (Y := Y) hno))
+-- sum-dn-finite-homeo: Invariant-summand sum preserves finite homeomorphism group (sum-dn)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology X) → (TopologyByExample.FiniteHomeomorphismGroup X) → (TopologyByExample.FiniteHomeomorphismGroup Y) → (TopologyByExample.HasIsolatedPoint Y) ∨ (TopologyByExample.FiniteHomeomorphismGroup (X ⊕ Y))) :=
+    fun hd h1 h2 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint Y)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; let _ := h2; exact TopologyByExample.HomeoGroups.sum_finiteHomeo_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_discrete_noIso (X := X) (Y := Y) hno))
+-- sum-dn-hfpp-right: Invariant-summand sum inherits HFPP from right summand (sum-dn)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology X) → (TopologyByExample.HomeomorphismFixedPointProperty Y) → (TopologyByExample.HasIsolatedPoint Y) ∨ (TopologyByExample.HomeomorphismFixedPointProperty (X ⊕ Y))) :=
+    fun hd h1 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint Y)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; exact TopologyByExample.HomeoGroups.sum_hfpp_of_right_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_discrete_noIso (X := X) (Y := Y) hno))
+-- sum-finite-homeo-reflects: Disjoint sum reflects having a finite homeomorphism group
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.FiniteHomeomorphismGroup (X ⊕ Y)) → (TopologyByExample.FiniteHomeomorphismGroup X)) ∧ ((TopologyByExample.FiniteHomeomorphismGroup (X ⊕ Y)) → (TopologyByExample.FiniteHomeomorphismGroup Y)) :=
+    ⟨fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.sum_finiteHomeo_reflects (X := X) (Y := Y)).1), fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.sum_finiteHomeo_reflects (X := X) (Y := Y)).2)⟩
 -- sum-finite: Disjoint sums and finiteness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (Finite (X ⊕ Y)) ↔ (Finite X) ∧ (Finite Y) :=
@@ -1670,6 +1782,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (HereditarilyLindelofSpace (X ⊕ Y)) ↔ (HereditarilyLindelofSpace X) ∧ (HereditarilyLindelofSpace Y) :=
     TopologyByExample.hereditarilyLindelofSpace_sum_iff
+-- sum-hfpp-reflects: Disjoint sum reflects the homeomorphism fixed-point property to at least one summand
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HomeomorphismFixedPointProperty (X ⊕ Y)) → (TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty Y)) :=
+    fun h ↦ Or.elim (Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)) Or.inl fun h1 ↦ Or.elim (Classical.em (TopologyByExample.HomeomorphismFixedPointProperty Y)) Or.inr fun h2 ↦ False.elim (TopologyByExample.HomeoGroups.sum_not_hfpp_of_both h1 h2 h)
 -- sum-lindelof: A disjoint sum is Lindelöf iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (LindelofSpace (X ⊕ Y)) ↔ (LindelofSpace X) ∧ (LindelofSpace Y) :=
@@ -1698,6 +1814,22 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((LocallyCompactSpace X) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → (LocallyCompactSpace Y)) ∧ ((LocallyCompactSpace Y) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → (LocallyCompactSpace X)) ∧ ((TotallyDisconnectedSpace X) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → (TotallyDisconnectedSpace Y)) ∧ ((TotallyDisconnectedSpace Y) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → (TotallyDisconnectedSpace X)) :=
     ⟨fun h1 h2 ↦ by let := h1; exact by_contra fun hY ↦ TopologyByExample.PolishSpaces.sum_not_homogeneous_of_locallyCompact_not_locallyCompact hY h2, fun h1 h2 ↦ by let := h1; exact by_contra fun hX ↦ TopologyByExample.PolishSpaces.sum_not_homogeneous_of_not_locallyCompact_locallyCompact hX h2, fun h1 h2 ↦ by let := h1; exact by_contra fun hY ↦ TopologyByExample.PolishSpaces.sum_not_homogeneous_of_totallyDisconnected_not_totallyDisconnected hY h2, fun h1 h2 ↦ by let := h1; exact by_contra fun hX ↦ TopologyByExample.PolishSpaces.sum_not_homogeneous_of_not_totallyDisconnected_totallyDisconnected hX h2⟩
+-- sum-nd-finitely-many-orbits-right: Invariant-summand sum reflects finitely many orbits to right summand (sum-nd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology Y) → (TopologyByExample.FinitelyManyOrbitsSpace (X ⊕ Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace Y)) :=
+    fun hd h1 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint X)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; exact (TopologyByExample.HomeoGroups.sum_finitelyManyOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_noIso_discrete (X := X) (Y := Y) hno)).2)
+-- sum-nd-hfpp-right: Invariant-summand sum inherits HFPP from right summand (sum-nd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology Y) → (TopologyByExample.HomeomorphismFixedPointProperty Y) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty (X ⊕ Y))) :=
+    fun hd h1 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint X)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; exact TopologyByExample.HomeoGroups.sum_hfpp_of_right_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_noIso_discrete (X := X) (Y := Y) hno))
+-- sum-nd-open-orbits-left: Invariant-summand sum reflects open orbits to left summand (sum-nd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology Y) → (TopologyByExample.OpenOrbitsSpace (X ⊕ Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.OpenOrbitsSpace X)) :=
+    fun hd h1 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint X)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; exact (TopologyByExample.HomeoGroups.sum_openOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_noIso_discrete (X := X) (Y := Y) hno)).1)
+-- sum-nd-torsion-homeo: Invariant-summand sum preserves torsion homeomorphism group (sum-nd)
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((DiscreteTopology Y) → (TopologyByExample.TorsionHomeomorphismGroup X) → (TopologyByExample.TorsionHomeomorphismGroup Y) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.TorsionHomeomorphismGroup (X ⊕ Y))) :=
+    fun hd h1 h2 ↦ Or.elim (Classical.em (TopologyByExample.HasIsolatedPoint X)) Or.inl fun hno ↦ Or.inr (by let _ := hd; let _ := h1; let _ := h2; exact TopologyByExample.HomeoGroups.sum_torsion_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_noIso_discrete (X := X) (Y := Y) hno))
 -- sum-not-rigid-clauses: A disjoint sum is rigid only if both summands are rigid
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.RigidSpace (X ⊕ Y)) → (TopologyByExample.RigidSpace X)) ∧ ((TopologyByExample.RigidSpace (X ⊕ Y)) → (TopologyByExample.RigidSpace Y)) :=
@@ -1734,6 +1866,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nontrivial Y] :
     ((TopologicalSpace.SeparableSpace X) → (TopologicalSpace.SeparableSpace Y) → (TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (TopologyByExample.CountableDenseHomogeneousSpace X)) ∧ ((TopologicalSpace.SeparableSpace X) → (TopologicalSpace.SeparableSpace Y) → (TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (TopologyByExample.CountableDenseHomogeneousSpace Y)) ∧ ((TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.RigidSpace X) → (TopologyByExample.RigidSpace Y) → (TopologyByExample.RigidSpace (X ⊕ Y))) ∧ ((TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → False) :=
     ⟨fun h1 h2 h3 h4 h5 ↦ by let := h1; let := h2; let := h3; let := h4; exact (TopologyByExample.PolishSpaces.sum_cdh_iff_of_totallyDisconnected_connected_nontrivial.1 h5).1, fun h1 h2 h3 h4 h5 ↦ by let := h1; let := h2; let := h3; let := h4; exact (TopologyByExample.PolishSpaces.sum_cdh_iff_of_totallyDisconnected_connected_nontrivial.1 h5).2, fun h1 h2 h3 h4 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.sum_rigid_iff_of_totallyDisconnected_connected_nontrivial.2 ⟨h3, h4⟩, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.sum_not_homogeneous_of_totallyDisconnected_connected_nontrivial⟩
+-- sum-torsion-homeo-reflects: Disjoint sum reflects having a torsion homeomorphism group
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.TorsionHomeomorphismGroup (X ⊕ Y)) → (TopologyByExample.TorsionHomeomorphismGroup X)) ∧ ((TopologyByExample.TorsionHomeomorphismGroup (X ⊕ Y)) → (TopologyByExample.TorsionHomeomorphismGroup Y)) :=
+    ⟨fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.sum_torsion_reflects (X := X) (Y := Y)).1), fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.sum_torsion_reflects (X := X) (Y := Y)).2)⟩
 -- sum-totally-separated: A disjoint sum is totally separated iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TotallySeparatedSpace (X ⊕ Y)) ↔ (TotallySeparatedSpace X) ∧ (TotallySeparatedSpace Y) :=
@@ -1872,6 +2008,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.UniformCone X))) ∧ ((WeaklyLocallyCompactSpace (TopologyByExample.UniformCone X)) → (CompactSpace X)) :=
     ⟨TopologyByExample.UniformCone.weaklyLocallyCompactSpace_iff.mpr, TopologyByExample.UniformCone.weaklyLocallyCompactSpace_iff.mp⟩
+-- uniquely-homogeneous-hfpp-implies-subsingleton: Uniquely homogeneous spaces with the homeomorphism fixed-point property have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    Subsingleton X :=
+    TopologyByExample.HomeoGroups.uniquelyHomogeneous_hfpp_subsingleton
 -- weakly-locally-compact-perfectly-normal-implies-first-countable: Weakly locally compact perfectly normal spaces are first countable
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=

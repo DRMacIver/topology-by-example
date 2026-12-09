@@ -7,8 +7,8 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.CompactHausdorff.WitnessCore
 import TopologyByExample.Slices.CompactHausdorff.WitnessShared00
+import TopologyByExample.Slices.CompactHausdorff.WitnessShared01
 import TopologyByExample.Slices.CompactHausdorff.WitnessShared02
-import TopologyByExample.Slices.CompactHausdorff.WitnessShared03
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
@@ -152,37 +152,37 @@ private noncomputable abbrev sp9 := (ℕ → Bool) ⊕ (OnePoint TopologyByExamp
 private noncomputable abbrev sp10 := OnePoint TopologyByExample.OmegaOne
 private theorem fact0 : ¬(SecondCountableTopology (sp4)) :=
   have _h3 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ Shared00.fact12 («conditional_rule.product-second-countable-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic70 _ _ Shared00.fact100 («conditional_rule.product-second-countable-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact1 : ¬(Finite (sp4)) :=
   propLogic5 _ _ fact0 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (sp4)))
 private theorem fact2 : ¬(Countable (sp4)) :=
   have _h7 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h8 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ Shared00.fact19 («conditional_rule.product-countable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact107 («conditional_rule.product-countable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact3 : ¬(Cardinal.mk (sp4) ≤ Cardinal.continuum) :=
   have _h11 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h12 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ Shared00.fact5 («conditional_rule.product-cardinality-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact93 («conditional_rule.product-cardinality-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact4 : ¬(TopologyByExample.WeightAtMostContinuum (sp4)) :=
   have _h15 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h16 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ Shared00.fact4 («conditional_rule.product-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact92 («conditional_rule.product-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact5 : ¬(TopologicalSpace.MetrizableSpace (sp4)) :=
   have _h19 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h20 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ Shared00.fact34 («conditional_rule.product-metrizable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact122 («conditional_rule.product-metrizable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact6 : ¬(TopologicalSpace.SeparableSpace (sp4)) :=
   have _h23 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ Shared00.fact18 («conditional_rule.product-separable-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic70 _ _ Shared00.fact106 («conditional_rule.product-separable-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact7 : ¬(∀ S : Set (Set (sp4)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   have _h26 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ Shared00.fact21 («conditional_rule.product-countable-chain-condition-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic70 _ _ Shared00.fact109 («conditional_rule.product-countable-chain-condition-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact8 : ¬(FirstCountableTopology (sp4)) :=
   have _h29 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ Shared00.fact31 («conditional_rule.product-first-countable-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic70 _ _ Shared00.fact119 («conditional_rule.product-first-countable-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact9 : ∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder := TopologyByExample.OmegaOnePlusOne.linearlyOrderable
 private theorem fact10 : ¬(FirstCountableTopology (sp10)) :=
-  propLogic85 _ _ _ Shared00.fact133 Shared00.fact128 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OmegaOne)))
+  propLogic86 _ _ _ Shared02.fact168 Shared02.fact163 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OmegaOne)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact11 : ¬(TopologyByExample.CountablyTightSpace (sp10)) := by
@@ -194,137 +194,137 @@ private theorem fact11 : ¬(TopologyByExample.CountablyTightSpace (sp10)) := by
     first
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := h1) : FirstCountableTopology (sp10))
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : FirstCountableTopology (sp10))
-  have h33 : ¬(TopologyByExample.CountablyTightSpace (sp10)) := propLogic52 (TopologyByExample.CountablyTightSpace (sp10)) (FirstCountableTopology (sp10)) (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) fact9 fact10 h36
+  have h33 : ¬(TopologyByExample.CountablyTightSpace (sp10)) := propLogic38 (TopologyByExample.CountablyTightSpace (sp10)) (FirstCountableTopology (sp10)) (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) fact9 fact10 h36
   exact h33
 private theorem fact12 : ¬(TopologyByExample.RadialSpace (sp4)) :=
-  propLogic145 _ _ _ _ _ _ _ Shared00.fact36 fact11 Shared00.fact29 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic146 _ _ _ _ _ _ _ Shared00.fact124 fact11 Shared00.fact117 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact13 : ¬(FrechetUrysohnSpace (sp4)) :=
   propLogic5 _ _ fact12 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (sp4)))
 private theorem fact14 : ¬(SequentialSpace (sp10)) := TopologyByExample.OmegaOnePlusOne.not_sequentialSpace
 private theorem fact15 : ¬(SequentialSpace (sp4)) :=
   have _h40 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h41 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact14 («conditional_rule.product-sequential-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic147 _ _ _ fact14 («conditional_rule.product-sequential-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact16 : ¬(TopologyByExample.CountablyTightSpace (sp4)) :=
   have _h44 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h45 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact11 («conditional_rule.product-countable-tightness-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic147 _ _ _ fact11 («conditional_rule.product-countable-tightness-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact17 : SeqCompactSpace (sp10) :=
-  propLogic87 _ _ Shared00.fact124 («conditional_rule.one-point-compactification-first-countable-sequentially-compact» (X := (TopologyByExample.OmegaOne)))
+  propLogic88 _ _ Shared02.fact159 («conditional_rule.one-point-compactification-first-countable-sequentially-compact» (X := (TopologyByExample.OmegaOne)))
 private theorem fact18 : SeqCompactSpace (sp4) :=
-  propLogic144 _ _ _ Shared00.fact20 fact17 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic145 _ _ _ Shared00.fact108 fact17 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact19 : TopologyByExample.HasNontrivialConvergentSequence (sp4) :=
   have _h52 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h53 : Nonempty (sp10) := inferInstance
-  propLogic88 _ _ _ Shared00.fact29 («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic89 _ _ _ Shared00.fact117 («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact20 : T2Space (sp10) :=
-  propLogic84 _ _ _ Shared00.fact119 Shared00.fact135 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OmegaOne)))
+  propLogic85 _ _ _ Shared02.fact154 Shared02.fact170 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OmegaOne)))
 private theorem fact21 : T2Space (sp4) :=
-  propLogic144 _ _ _ Shared00.fact3 fact20 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic145 _ _ _ Shared00.fact91 fact20 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact22 : ¬(TopologyByExample.ContainsBetaNat (sp4)) :=
-  propLogic50 _ _ _ fact21 fact18 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (sp4)))
+  propLogic37 _ _ _ fact21 fact18 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (sp4)))
 private theorem fact23 : ¬(PerfectlyNormalSpace (sp4)) :=
   have _h62 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ Shared00.fact35 («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic70 _ _ Shared00.fact123 («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact24 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp10)) :=
-  propLogic69 _ _ Shared00.fact129 («conditional_rule.one-point-compactification-not-hereditarily-paracompact» (X := (TopologyByExample.OmegaOne)))
+  propLogic70 _ _ Shared02.fact164 («conditional_rule.one-point-compactification-not-hereditarily-paracompact» (X := (TopologyByExample.OmegaOne)))
 private theorem fact25 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp4)) :=
   have _h67 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h68 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact24 («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic147 _ _ _ fact24 («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact26 : ¬(PerfectlyNormalSpace (sp10)) :=
-  propLogic69 _ _ Shared00.fact130 («conditional_rule.one-point-compactification-perfectly-normal» (X := (TopologyByExample.OmegaOne)))
+  propLogic70 _ _ Shared02.fact165 («conditional_rule.one-point-compactification-perfectly-normal» (X := (TopologyByExample.OmegaOne)))
 private theorem fact27 : ¬(CompletelyNormalSpace (sp4)) :=
-  propLogic183 _ _ _ _ _ _ _ _ _ Shared00.fact2 Shared00.fact36 Shared00.fact26 fact26 («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic184 _ _ _ _ _ _ _ _ _ Shared00.fact90 Shared00.fact124 Shared00.fact114 fact26 («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact28 : ¬(TopologyByExample.HereditarilySeparableSpace (sp4)) :=
   have _h75 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h76 : Nonempty (sp10) := inferInstance
-  propLogic147 _ _ _ Shared00.fact32 («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic148 _ _ _ Shared00.fact120 («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact29 : TopologyByExample.ScatteredSpace (sp10) :=
-  propLogic138 _ _ Shared00.fact131 («conditional_rule.one-point-compactification-scattered» (X := (TopologyByExample.OmegaOne)))
+  propLogic139 _ _ Shared02.fact166 («conditional_rule.one-point-compactification-scattered» (X := (TopologyByExample.OmegaOne)))
 private theorem fact30 : TopologyByExample.ScatteredSpace (sp4) :=
-  propLogic144 _ _ _ Shared00.fact9 fact29 (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic145 _ _ _ Shared00.fact97 fact29 (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact31 : ZeroDimensionalSpace (sp10) :=
-  propLogic91 _ _ _ Shared00.fact136 Shared00.fact135 («conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X := (TopologyByExample.OmegaOne)))
+  propLogic92 _ _ _ Shared02.fact171 Shared02.fact170 («conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X := (TopologyByExample.OmegaOne)))
 private theorem fact32 : ZeroDimensionalSpace (sp4) :=
-  propLogic144 _ _ _ Shared00.fact10 fact31 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic145 _ _ _ Shared00.fact98 fact31 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact33 : ¬(ExtremallyDisconnected (sp4)) :=
   have _h87 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ Shared00.fact28 («conditional_rule.product-extremally-disconnected-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic70 _ _ Shared00.fact116 («conditional_rule.product-extremally-disconnected-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact34 : ¬(TopologyByExample.FSpace (sp4)) :=
   have _h90 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h91 : Nonempty (sp10) := inferInstance
-  propLogic147 _ _ _ Shared00.fact30 («conditional_rule.product-f-space-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic148 _ _ _ Shared00.fact118 («conditional_rule.product-f-space-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact35 : ¬(∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) :=
   have _h94 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h95 : Nonempty (sp10) := inferInstance
-  propLogic164 _ _ _ _ _ Shared00.fact2 Shared00.fact33 («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic165 _ _ _ _ _ Shared00.fact90 Shared00.fact121 («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact36 : ¬(TopologyByExample.DyadicSpace (sp4)) :=
   have _h98 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h99 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ Shared00.fact25 («conditional_rule.product-dyadic» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact113 («conditional_rule.product-dyadic» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact37 : ¬(FrechetUrysohnSpace (sp10)) :=
   propLogic5 _ _ fact14 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (sp10)))
 private theorem fact38 : ¬(TopologyByExample.CorsonCompactSpace (sp10)) :=
   propLogic5 _ _ fact37 (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := (sp10)))
 private theorem fact39 : ¬(TopologyByExample.EberleinCompactSpace (sp10)) :=
-  propLogic11 _ _ fact38 (fun _ ↦ «conditional_rule.eberlein-compact-implies-corson-compact» (X := (sp10)))
+  propLogic4 _ _ fact38 (fun _ ↦ «conditional_rule.eberlein-compact-implies-corson-compact» (X := (sp10)))
 private theorem fact40 : ¬(TopologyByExample.EberleinCompactSpace (sp4)) :=
   have _h108 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h109 : Nonempty (sp10) := inferInstance
-  propLogic86 _ _ _ fact39 («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact39 («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact41 : ¬(TopologyByExample.CorsonCompactSpace (sp4)) :=
   have _h112 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h113 : Nonempty (sp10) := inferInstance
-  propLogic86 _ _ _ fact38 («conditional_rule.product-corson-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact38 («conditional_rule.product-corson-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact42 : ¬(PreconnectedSpace (sp4)) :=
   have _h116 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h117 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ Shared00.fact14 («conditional_rule.product-connected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact102 («conditional_rule.product-connected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact43 : CompactSpace (sp10) :=
-  propLogic83 _ («conditional_rule.one-point-compactification-compact» (X := (TopologyByExample.OmegaOne)))
+  propLogic84 _ («conditional_rule.one-point-compactification-compact» (X := (TopologyByExample.OmegaOne)))
 private theorem fact44 : CompactSpace (sp4) :=
-  propLogic144 _ _ _ Shared00.fact2 fact43 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic145 _ _ _ Shared00.fact90 fact43 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact45 : ¬(SecondCountableTopology (sp10)) :=
-  propLogic69 _ _ Shared00.fact132 («conditional_rule.one-point-compactification-second-countable» (X := (TopologyByExample.OmegaOne)))
+  propLogic70 _ _ Shared02.fact167 («conditional_rule.one-point-compactification-second-countable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact46 : ¬(Finite (sp10)) :=
   propLogic5 _ _ fact45 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (sp10)))
 private theorem fact47 : ¬(Finite (sp1)) :=
-  propLogic81 _ _ _ fact46 («conditional_rule.sum-finite» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact46 («conditional_rule.sum-finite» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact48 : ¬(TopologicalSpace.SeparableSpace (sp10)) :=
-  propLogic141 _ _ Shared00.fact126 («conditional_rule.one-point-compactification-separable» (X := (TopologyByExample.OmegaOne)))
+  propLogic142 _ _ Shared02.fact161 («conditional_rule.one-point-compactification-separable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact49 : ¬(TopologicalSpace.SeparableSpace (sp1)) :=
-  propLogic81 _ _ _ fact48 («conditional_rule.sum-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact48 («conditional_rule.sum-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact50 : ¬(Countable (sp1)) :=
   propLogic5 _ _ fact49 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp1)))
 private theorem fact51 : ¬(Cardinal.mk ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) ≤ Cardinal.continuum) :=
   have _h137 : Nonempty (ℕ → Bool) := inferInstance
   have _h138 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
-  propLogic86 _ _ _ Shared00.fact5 («conditional_rule.product-cardinality-at-most-c» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic87 _ _ _ Shared00.fact93 («conditional_rule.product-cardinality-at-most-c» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact52 : ¬(Cardinal.mk (sp1) ≤ Cardinal.continuum) :=
-  propLogic86 _ _ _ fact51 («conditional_rule.sum-cardinality-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic87 _ _ _ fact51 («conditional_rule.sum-cardinality-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact53 : ¬(TopologyByExample.WeightAtMostContinuum ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   have _h143 : Nonempty (ℕ → Bool) := inferInstance
   have _h144 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
-  propLogic86 _ _ _ Shared00.fact4 («conditional_rule.product-weight-at-most-c» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic87 _ _ _ Shared00.fact92 («conditional_rule.product-weight-at-most-c» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact54 : ¬(TopologyByExample.WeightAtMostContinuum (sp1)) :=
-  propLogic86 _ _ _ fact53 («conditional_rule.sum-weight-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic87 _ _ _ fact53 («conditional_rule.sum-weight-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact55 : ¬(TopologicalSpace.MetrizableSpace (sp10)) :=
   propLogic5 _ _ fact26 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (sp10)))
 private theorem fact56 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
-  propLogic81 _ _ _ fact55 («conditional_rule.sum-metrizable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact55 («conditional_rule.sum-metrizable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact57 : ¬(∀ S : Set (Set (sp10)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic141 _ _ Shared00.fact116 («conditional_rule.one-point-compactification-countable-chain-condition» (X := (TopologyByExample.OmegaOne)))
+  propLogic142 _ _ Shared02.fact151 («conditional_rule.one-point-compactification-countable-chain-condition» (X := (TopologyByExample.OmegaOne)))
 private theorem fact58 : ¬(∀ S : Set (Set (sp1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic81 _ _ _ fact57 («conditional_rule.sum-countable-chain-condition» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact57 («conditional_rule.sum-countable-chain-condition» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact59 : ¬(FirstCountableTopology (sp1)) :=
-  propLogic81 _ _ _ fact10 («conditional_rule.sum-first-countable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact10 («conditional_rule.sum-first-countable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact60 : ¬(FrechetUrysohnSpace (sp1)) :=
-  propLogic81 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact61 : ¬(SequentialSpace (sp1)) :=
-  propLogic81 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact62 : ¬(TopologyByExample.CountablyTightSpace (sp1)) :=
-  propLogic81 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact63 : TopologyByExample.RadialSpace (sp10) := by
@@ -338,99 +338,99 @@ private theorem fact63 : TopologyByExample.RadialSpace (sp10) := by
       first
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := h1) : TopologyByExample.RadialSpace (sp10))
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace (sp10))
-    have h164 : TopologyByExample.RadialSpace (sp10) := propLogic1 (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) (TopologyByExample.RadialSpace (sp10)) fact9 h165
+    have h164 : TopologyByExample.RadialSpace (sp10) := propLogic3 (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) (TopologyByExample.RadialSpace (sp10)) fact9 h165
     exact h164
 private theorem fact64 : TopologyByExample.CorsonCompactSpace (ℕ → Bool) :=
-  propLogic1 _ _ Shared03.fact121 (fun _ ↦ «conditional_rule.countable-power-corson-compact» (X := (Bool)))
+  propLogic3 _ _ Shared01.fact156 (fun _ ↦ «conditional_rule.countable-power-corson-compact» (X := (Bool)))
 private theorem fact65 : TopologyByExample.CorsonCompactSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic144 _ _ _ fact64 Shared00.fact1 (fun _ _ ↦ «conditional_rule.product-corson-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic145 _ _ _ fact64 Shared00.fact89 (fun _ _ ↦ «conditional_rule.product-corson-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact66 : FrechetUrysohnSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic1 _ _ fact65 (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic3 _ _ fact65 (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact67 : TopologyByExample.RadialSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic1 _ _ fact66 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic3 _ _ fact66 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact68 : TopologyByExample.RadialSpace (sp1) :=
-  propLogic82 _ _ _ fact63 fact67 («conditional_rule.sum-radial» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic83 _ _ _ fact63 fact67 («conditional_rule.sum-radial» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact69 : SeqCompactSpace (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact132 («conditional_rule.countable-power-sequentially-compact» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact167 («conditional_rule.countable-power-sequentially-compact» (X := (Bool)))
 private theorem fact70 : SeqCompactSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic144 _ _ _ fact69 Shared00.fact20 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic145 _ _ _ fact69 Shared00.fact108 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact71 : SeqCompactSpace (sp1) :=
-  propLogic82 _ _ _ fact17 fact70 («conditional_rule.sum-sequentially-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic83 _ _ _ fact17 fact70 («conditional_rule.sum-sequentially-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact72 : TopologyByExample.HasNontrivialConvergentSequence (sp10) :=
-  propLogic0 _ _ Shared00.fact125 (fun _ ↦ «conditional_rule.one-point-compactification-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OmegaOne)))
+  propLogic6 _ _ Shared02.fact160 (fun _ ↦ «conditional_rule.one-point-compactification-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OmegaOne)))
 private theorem fact73 : TopologyByExample.HasNontrivialConvergentSequence (sp1) :=
-  propLogic88 _ _ _ fact72 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic89 _ _ _ fact72 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact74 : Cardinal.mk (sp10) ≤ Cardinal.continuum := TopologyByExample.CompactHausdorff.omegaOnePlusOne_cardinalityAtMostContinuum
 private theorem fact75 : ¬(TopologyByExample.ContainsBetaNat (sp10)) :=
-  propLogic7 _ _ fact74 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := (sp10)))
+  propLogic17 _ _ fact74 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := (sp10)))
 private theorem fact76 : T2Space (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact133 («conditional_rule.countable-power-t2» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact168 («conditional_rule.countable-power-t2» (X := (Bool)))
 private theorem fact77 : T2Space ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic144 _ _ _ fact76 Shared00.fact3 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic145 _ _ _ fact76 Shared00.fact91 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact78 : ¬(TopologyByExample.ContainsBetaNat ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
-  propLogic50 _ _ _ fact77 fact70 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic37 _ _ _ fact77 fact70 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact79 : ¬(TopologyByExample.ContainsBetaNat (sp1)) :=
-  propLogic89 _ _ _ fact75 fact78 («conditional_rule.sum-contains-beta-nat» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic90 _ _ _ fact75 fact78 («conditional_rule.sum-contains-beta-nat» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact80 : ¬(PerfectlyNormalSpace (sp1)) :=
-  propLogic81 _ _ _ fact26 («conditional_rule.sum-perfectly-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact26 («conditional_rule.sum-perfectly-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact81 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp1)) :=
-  propLogic81 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact82 : T1Space (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact134 («conditional_rule.countable-power-t1» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact169 («conditional_rule.countable-power-t1» (X := (Bool)))
 private theorem fact83 : FirstCountableTopology (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact129 («conditional_rule.countable-power-first-countable» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact164 («conditional_rule.countable-power-first-countable» (X := (Bool)))
 private theorem fact84 : ¬(DiscreteTopology (ℕ → Bool)) :=
-  propLogic114 _ _ Shared03.fact117 («conditional_rule.countable-power-discrete» (X := (Bool)))
+  propLogic115 _ _ Shared01.fact152 («conditional_rule.countable-power-discrete» (X := (Bool)))
 private theorem fact85 : ¬(CompletelyNormalSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
-  propLogic115 _ _ _ _ _ _ _ _ _ Shared00.fact35 fact82 fact83 fact84 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic116 _ _ _ _ _ _ _ _ _ Shared00.fact123 fact82 fact83 fact84 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact86 : ¬(CompletelyNormalSpace (sp1)) :=
-  propLogic86 _ _ _ fact85 («conditional_rule.sum-completely-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic87 _ _ _ fact85 («conditional_rule.sum-completely-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact87 : ¬(TopologyByExample.HereditarilySeparableSpace (sp10)) :=
-  propLogic141 _ _ Shared00.fact127 («conditional_rule.one-point-compactification-hereditarily-separable» (X := (TopologyByExample.OmegaOne)))
+  propLogic142 _ _ Shared02.fact162 («conditional_rule.one-point-compactification-hereditarily-separable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact88 : ¬(TopologyByExample.HereditarilySeparableSpace (sp1)) :=
-  propLogic81 _ _ _ fact87 («conditional_rule.sum-hereditarily-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact87 («conditional_rule.sum-hereditarily-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact89 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
-  propLogic114 _ _ Shared03.fact117 («conditional_rule.countable-power-scattered» (X := (Bool)))
+  propLogic115 _ _ Shared01.fact152 («conditional_rule.countable-power-scattered» (X := (Bool)))
 private theorem fact90 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   have _h217 : Nonempty (ℕ → Bool) := inferInstance
   have _h218 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
-  propLogic81 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic82 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact91 : ¬(TopologyByExample.ScatteredSpace (sp1)) :=
-  propLogic86 _ _ _ fact90 («conditional_rule.sum-scattered» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic87 _ _ _ fact90 («conditional_rule.sum-scattered» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact92 : ZeroDimensionalSpace (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact115 («conditional_rule.countable-power-zero-dimensional» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact150 («conditional_rule.countable-power-zero-dimensional» (X := (Bool)))
 private theorem fact93 : ZeroDimensionalSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic144 _ _ _ fact92 Shared00.fact10 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic145 _ _ _ fact92 Shared00.fact98 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact94 : ZeroDimensionalSpace (sp1) :=
-  propLogic82 _ _ _ fact31 fact93 («conditional_rule.sum-zero-dimensional» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic83 _ _ _ fact31 fact93 («conditional_rule.sum-zero-dimensional» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact95 : ¬(ExtremallyDisconnected (sp10)) :=
-  propLogic69 _ _ Shared00.fact123 («conditional_rule.one-point-compactification-extremally-disconnected» (X := (TopologyByExample.OmegaOne)))
+  propLogic70 _ _ Shared02.fact158 («conditional_rule.one-point-compactification-extremally-disconnected» (X := (TopologyByExample.OmegaOne)))
 private theorem fact96 : ¬(ExtremallyDisconnected (sp1)) :=
-  propLogic81 _ _ _ fact95 («conditional_rule.sum-extremally-disconnected» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact95 («conditional_rule.sum-extremally-disconnected» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact97 : CompletelyRegularSpace (sp10) :=
-  propLogic150 _ _ _ _ Shared00.fact119 Shared00.fact135 («conditional_rule.one-point-compactification-completely-regular-iff» (X := (TopologyByExample.OmegaOne)))
+  propLogic151 _ _ _ _ Shared02.fact154 Shared02.fact170 («conditional_rule.one-point-compactification-completely-regular-iff» (X := (TopologyByExample.OmegaOne)))
 private theorem fact98 : ¬(TopologyByExample.FSpace (sp10)) :=
-  propLogic14 _ _ _ _ fact97 fact20 fact72 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (sp10)))
+  propLogic29 _ _ _ _ fact97 fact20 fact72 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (sp10)))
 private theorem fact99 : ¬(TopologyByExample.FSpace (sp1)) :=
-  propLogic81 _ _ _ fact98 («conditional_rule.sum-f-space» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact98 («conditional_rule.sum-f-space» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact100 : CompactSpace (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact113 («conditional_rule.countable-power-compact» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact148 («conditional_rule.countable-power-compact» (X := (Bool)))
 private theorem fact101 : CompactSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic144 _ _ _ fact100 Shared00.fact2 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic145 _ _ _ fact100 Shared00.fact90 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact102 : ¬(∃ o : LinearOrder ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)), @OrderTopology ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) _ o.toPreorder) :=
   have _h243 : Nonempty (ℕ → Bool) := inferInstance
   have _h244 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
-  propLogic153 _ _ _ _ _ Shared00.fact2 Shared00.fact33 («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic154 _ _ _ _ _ Shared00.fact90 Shared00.fact121 («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact103 : ¬(∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o.toPreorder) :=
-  propLogic123 _ _ _ _ _ fact43 fact101 fact102 («conditional_rule.sum-linearly-orderable-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic124 _ _ _ _ _ fact43 fact101 fact102 («conditional_rule.sum-linearly-orderable-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact104 : ¬(TopologyByExample.DyadicSpace (sp10)) :=
-  propLogic11 _ _ fact57 (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (sp10)))
+  propLogic4 _ _ fact57 (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (sp10)))
 private theorem fact105 : ¬(TopologyByExample.DyadicSpace (sp1)) :=
-  propLogic81 _ _ _ fact104 («conditional_rule.sum-dyadic» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact104 («conditional_rule.sum-dyadic» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact106 : ¬(TopologyByExample.EberleinCompactSpace (sp1)) :=
-  propLogic81 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact107 : ¬(TopologyByExample.CorsonCompactSpace (sp1)) :=
-  propLogic81 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic82 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact108 : ¬(PreconnectedSpace (sp1)) :=
   have _h256 : Nonempty (sp10) := inferInstance
   have h258 : Nonempty (ℕ → Bool) := inferInstance
@@ -438,54 +438,54 @@ private theorem fact108 : ¬(PreconnectedSpace (sp1)) :=
   have h259 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   let : Nonempty TopologyByExample.FortTwoToC.Space := h259
   have _h257 : Nonempty ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) := inferInstance
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact109 : CompactSpace (sp1) :=
-  propLogic82 _ _ _ fact43 fact101 («conditional_rule.sum-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic83 _ _ _ fact43 fact101 («conditional_rule.sum-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact110 : T2Space (sp1) :=
-  propLogic82 _ _ _ fact20 fact77 («conditional_rule.sum-t2» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
+  propLogic83 _ _ _ fact20 fact77 («conditional_rule.sum-t2» (X := (sp10)) (Y := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 private theorem fact111 : ¬(Countable (ℕ → Bool)) := TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
 private theorem fact112 : ¬(Finite (ℕ → Bool)) :=
-  propLogic11 _ _ fact111 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (ℕ → Bool)))
+  propLogic4 _ _ fact111 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (ℕ → Bool)))
 private theorem fact113 : ¬(Finite (sp2)) :=
-  propLogic108 _ _ _ fact112 («conditional_rule.sum-finite» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic109 _ _ _ fact112 («conditional_rule.sum-finite» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact114 : ¬(TopologicalSpace.SeparableSpace (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact18 («conditional_rule.sum-separable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact106 («conditional_rule.sum-separable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact115 : ¬(TopologicalSpace.SeparableSpace (sp2)) :=
-  propLogic110 _ _ _ fact114 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact114 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact116 : ¬(Countable (sp2)) :=
   propLogic5 _ _ fact115 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp2)))
 private theorem fact117 : ¬(Cardinal.mk (sp5) ≤ Cardinal.continuum) :=
-  propLogic81 _ _ _ Shared00.fact5 («conditional_rule.sum-cardinality-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact93 («conditional_rule.sum-cardinality-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact118 : ¬(Cardinal.mk (sp2) ≤ Cardinal.continuum) :=
-  propLogic110 _ _ _ fact117 («conditional_rule.sum-cardinality-at-most-c» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact117 («conditional_rule.sum-cardinality-at-most-c» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact119 : ¬(TopologyByExample.WeightAtMostContinuum (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact4 («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact92 («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact120 : ¬(TopologyByExample.WeightAtMostContinuum (sp2)) :=
-  propLogic110 _ _ _ fact119 («conditional_rule.sum-weight-at-most-c» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact119 («conditional_rule.sum-weight-at-most-c» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact121 : ¬(TopologicalSpace.MetrizableSpace (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact34 («conditional_rule.sum-metrizable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact122 («conditional_rule.sum-metrizable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact122 : ¬(TopologicalSpace.MetrizableSpace (sp2)) :=
-  propLogic110 _ _ _ fact121 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact121 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact123 : ¬(∀ S : Set (Set (sp5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic81 _ _ _ Shared00.fact21 («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact109 («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact124 : ¬(∀ S : Set (Set (sp2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic110 _ _ _ fact123 («conditional_rule.sum-countable-chain-condition» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact123 («conditional_rule.sum-countable-chain-condition» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact125 : ¬(FirstCountableTopology (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact31 («conditional_rule.sum-first-countable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact119 («conditional_rule.sum-first-countable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact126 : ¬(FirstCountableTopology (sp2)) :=
-  propLogic110 _ _ _ fact125 («conditional_rule.sum-first-countable» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact125 («conditional_rule.sum-first-countable» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact127 : ¬(FrechetUrysohnSpace (sp5)) :=
-  propLogic86 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact128 : ¬(FrechetUrysohnSpace (sp2)) :=
-  propLogic110 _ _ _ fact127 («conditional_rule.sum-frechet-urysohn» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact127 («conditional_rule.sum-frechet-urysohn» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact129 : ¬(SequentialSpace (sp5)) :=
-  propLogic86 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact130 : ¬(SequentialSpace (sp2)) :=
-  propLogic110 _ _ _ fact129 («conditional_rule.sum-sequential» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact129 («conditional_rule.sum-sequential» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact131 : ¬(TopologyByExample.CountablyTightSpace (sp5)) :=
-  propLogic86 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact132 : ¬(TopologyByExample.CountablyTightSpace (sp2)) :=
-  propLogic110 _ _ _ fact131 («conditional_rule.sum-countable-tightness» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact131 («conditional_rule.sum-countable-tightness» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact133 : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder := TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -500,20 +500,20 @@ private theorem fact134 : TopologyByExample.RadialSpace (ℕ → Bool) := by
       first
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := h1) : TopologyByExample.RadialSpace (ℕ → Bool))
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace (ℕ → Bool))
-    have h308 : TopologyByExample.RadialSpace (ℕ → Bool) := propLogic1 (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) (TopologyByExample.RadialSpace (ℕ → Bool)) fact133 h309
+    have h308 : TopologyByExample.RadialSpace (ℕ → Bool) := propLogic3 (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) (TopologyByExample.RadialSpace (ℕ → Bool)) fact133 h309
     exact h308
 private theorem fact135 : TopologyByExample.RadialSpace (sp5) :=
-  propLogic82 _ _ _ Shared00.fact17 fact63 («conditional_rule.sum-radial» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact105 fact63 («conditional_rule.sum-radial» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact136 : TopologyByExample.RadialSpace (sp2) :=
-  propLogic187 _ _ _ fact134 fact135 («conditional_rule.sum-radial» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic188 _ _ _ fact134 fact135 («conditional_rule.sum-radial» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact137 : SeqCompactSpace (sp5) :=
-  propLogic82 _ _ _ Shared00.fact20 fact17 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact108 fact17 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact138 : SeqCompactSpace (sp2) :=
-  propLogic187 _ _ _ fact69 fact137 («conditional_rule.sum-sequentially-compact» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic188 _ _ _ fact69 fact137 («conditional_rule.sum-sequentially-compact» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact139 : TopologyByExample.HasNontrivialConvergentSequence (ℕ → Bool) :=
-  propLogic13 _ _ _ fact69 fact112 (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (h2 := h2))
+  propLogic28 _ _ _ fact69 fact112 (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (h2 := h2))
 private theorem fact140 : TopologyByExample.HasNontrivialConvergentSequence (sp2) :=
-  propLogic113 _ _ _ fact139 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic114 _ _ _ fact139 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp5)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact141 : CompletelyNormalSpace (ℕ → Bool) := by
@@ -527,310 +527,310 @@ private theorem fact141 : CompletelyNormalSpace (ℕ → Bool) := by
       first
       | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace (ℕ → Bool))
       | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace (ℕ → Bool))
-    have h323 : CompletelyNormalSpace (ℕ → Bool) := propLogic0 (CompletelyNormalSpace (ℕ → Bool)) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) fact133 h324
+    have h323 : CompletelyNormalSpace (ℕ → Bool) := propLogic6 (CompletelyNormalSpace (ℕ → Bool)) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) fact133 h324
     exact h323
 private theorem fact142 : ¬(TopologyByExample.ContainsBetaNat (ℕ → Bool)) :=
-  propLogic7 _ _ fact141 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (ℕ → Bool)))
+  propLogic17 _ _ fact141 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (ℕ → Bool)))
 private theorem fact143 : ¬(TopologyByExample.ContainsBetaNat (sp5)) :=
-  propLogic89 _ _ _ Shared00.fact15 fact75 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic90 _ _ _ Shared00.fact103 fact75 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact144 : ¬(TopologyByExample.ContainsBetaNat (sp2)) :=
-  propLogic188 _ _ _ fact142 fact143 («conditional_rule.sum-contains-beta-nat» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic189 _ _ _ fact142 fact143 («conditional_rule.sum-contains-beta-nat» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact145 : ¬(PerfectlyNormalSpace (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact35 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact123 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact146 : ¬(PerfectlyNormalSpace (sp2)) :=
-  propLogic110 _ _ _ fact145 («conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact145 («conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact147 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp5)) :=
-  propLogic86 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact148 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp2)) :=
-  propLogic110 _ _ _ fact147 («conditional_rule.sum-hereditarily-paracompact» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact147 («conditional_rule.sum-hereditarily-paracompact» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact149 : CompletelyNormalSpace (sp10) :=
-  propLogic90 _ _ _ _ Shared00.fact115 Shared00.fact119 Shared00.fact135 («conditional_rule.one-point-compactification-completely-normal-of-t2» (X := (TopologyByExample.OmegaOne)))
+  propLogic91 _ _ _ _ Shared02.fact150 Shared02.fact154 Shared02.fact170 («conditional_rule.one-point-compactification-completely-normal-of-t2» (X := (TopologyByExample.OmegaOne)))
 private theorem fact150 : CompletelyNormalSpace (sp5) :=
-  propLogic82 _ _ _ Shared00.fact7 fact149 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact95 fact149 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact151 : CompletelyNormalSpace (sp2) :=
-  propLogic187 _ _ _ fact141 fact150 («conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic188 _ _ _ fact141 fact150 («conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact152 : ¬(TopologyByExample.HereditarilySeparableSpace (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact32 («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact120 («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact153 : ¬(TopologyByExample.HereditarilySeparableSpace (sp2)) :=
-  propLogic110 _ _ _ fact152 («conditional_rule.sum-hereditarily-separable» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact152 («conditional_rule.sum-hereditarily-separable» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact154 : ¬(TopologyByExample.ScatteredSpace (sp2)) :=
-  propLogic108 _ _ _ fact89 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic109 _ _ _ fact89 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact155 : ZeroDimensionalSpace (sp5) :=
-  propLogic82 _ _ _ Shared00.fact10 fact31 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact98 fact31 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact156 : ZeroDimensionalSpace (sp2) :=
-  propLogic187 _ _ _ fact92 fact155 («conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic188 _ _ _ fact92 fact155 («conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact157 : ¬(TopologyByExample.SequentiallyDiscreteSpace (ℕ → Bool)) :=
-  propLogic12 _ _ _ fact69 fact112 (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (ℕ → Bool)))
+  propLogic27 _ _ _ fact69 fact112 (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (ℕ → Bool)))
 private theorem fact158 : ¬(ExtremallyDisconnected (ℕ → Bool)) :=
-  propLogic6 _ _ _ fact76 fact157 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (ℕ → Bool)))
+  propLogic23 _ _ _ fact76 fact157 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (ℕ → Bool)))
 private theorem fact159 : ¬(ExtremallyDisconnected (sp2)) :=
-  propLogic108 _ _ _ fact158 («conditional_rule.sum-extremally-disconnected» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic109 _ _ _ fact158 («conditional_rule.sum-extremally-disconnected» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact160 : CompletelyRegularSpace (ℕ → Bool) :=
-  propLogic104 _ _ Shared03.fact116 («conditional_rule.countable-power-completely-regular» (X := (Bool)))
+  propLogic105 _ _ Shared01.fact151 («conditional_rule.countable-power-completely-regular» (X := (Bool)))
 private theorem fact161 : ¬(TopologyByExample.FSpace (ℕ → Bool)) :=
-  propLogic14 _ _ _ _ fact160 fact76 fact139 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)))
+  propLogic29 _ _ _ _ fact160 fact76 fact139 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)))
 private theorem fact162 : ¬(TopologyByExample.FSpace (sp2)) :=
-  propLogic108 _ _ _ fact161 («conditional_rule.sum-f-space» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic109 _ _ _ fact161 («conditional_rule.sum-f-space» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact163 : CompactSpace (sp5) :=
-  propLogic82 _ _ _ Shared00.fact2 fact43 («conditional_rule.sum-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact90 fact43 («conditional_rule.sum-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact164 : ¬(∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) :=
-  propLogic92 _ _ _ _ _ Shared00.fact2 fact43 Shared00.fact33 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic93 _ _ _ _ _ Shared00.fact90 fact43 Shared00.fact121 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact165 : ¬(∃ o : LinearOrder (sp2), @OrderTopology (sp2) _ o.toPreorder) :=
-  propLogic72 _ _ _ _ _ fact100 fact163 fact164 («conditional_rule.sum-linearly-orderable-compact» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic73 _ _ _ _ _ fact100 fact163 fact164 («conditional_rule.sum-linearly-orderable-compact» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact166 : ¬(TopologyByExample.DyadicSpace (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact25 («conditional_rule.sum-dyadic» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact113 («conditional_rule.sum-dyadic» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact167 : ¬(TopologyByExample.DyadicSpace (sp2)) :=
-  propLogic110 _ _ _ fact166 («conditional_rule.sum-dyadic» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact166 («conditional_rule.sum-dyadic» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact168 : ¬(TopologyByExample.EberleinCompactSpace (sp5)) :=
-  propLogic86 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact169 : ¬(TopologyByExample.EberleinCompactSpace (sp2)) :=
-  propLogic110 _ _ _ fact168 («conditional_rule.sum-eberlein-compact» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact168 («conditional_rule.sum-eberlein-compact» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact170 : ¬(TopologyByExample.CorsonCompactSpace (sp5)) :=
-  propLogic86 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic87 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact171 : ¬(TopologyByExample.CorsonCompactSpace (sp2)) :=
-  propLogic110 _ _ _ fact170 («conditional_rule.sum-corson-compact» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic111 _ _ _ fact170 («conditional_rule.sum-corson-compact» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact172 : ¬(PreconnectedSpace (sp2)) :=
   have _h384 : Nonempty (ℕ → Bool) := inferInstance
   have h386 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   let : Nonempty TopologyByExample.FortTwoToC.Space := h386
   have _h385 : Nonempty (sp5) := inferInstance
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact173 : CompactSpace (sp2) :=
-  propLogic187 _ _ _ fact100 fact163 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic188 _ _ _ fact100 fact163 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact174 : T2Space (sp5) :=
-  propLogic82 _ _ _ Shared00.fact3 fact20 («conditional_rule.sum-t2» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact91 fact20 («conditional_rule.sum-t2» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact175 : T2Space (sp2) :=
-  propLogic187 _ _ _ fact76 fact174 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (sp5)))
+  propLogic188 _ _ _ fact76 fact174 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (sp5)))
 private theorem fact176 : ¬(Finite (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact26 («conditional_rule.sum-finite» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact114 («conditional_rule.sum-finite» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact177 : ¬(Countable (sp5)) :=
   propLogic5 _ _ fact114 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp5)))
 private theorem fact178 : TopologyByExample.HasNontrivialConvergentSequence (sp5) :=
-  propLogic88 _ _ _ Shared00.fact29 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic89 _ _ _ Shared00.fact117 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact179 : TopologyByExample.ScatteredSpace (sp5) :=
-  propLogic82 _ _ _ Shared00.fact9 fact29 («conditional_rule.sum-scattered» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic83 _ _ _ Shared00.fact97 fact29 («conditional_rule.sum-scattered» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact180 : ¬(ExtremallyDisconnected (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact28 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact116 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact181 : ¬(TopologyByExample.FSpace (sp5)) :=
-  propLogic81 _ _ _ Shared00.fact30 («conditional_rule.sum-f-space» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic82 _ _ _ Shared00.fact118 («conditional_rule.sum-f-space» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact182 : ¬(PreconnectedSpace (sp5)) :=
   have _h407 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
   have _h408 : Nonempty (sp10) := inferInstance
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp10)))
 private theorem fact183 : ¬(Finite (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact49 («conditional_rule.sum-finite» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact45 («conditional_rule.sum-finite» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact184 : ¬(TopologicalSpace.SeparableSpace (sp0)) :=
-  propLogic61 _ _ _ Shared00.fact104 («conditional_rule.sum-separable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic62 _ _ _ Shared02.fact139 («conditional_rule.sum-separable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact185 : ¬(Countable (sp0)) :=
   propLogic5 _ _ fact184 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp0)))
 private theorem fact186 : ¬(Cardinal.mk (sp0) ≤ Cardinal.continuum) :=
-  propLogic63 _ _ _ Shared02.fact37 («conditional_rule.sum-cardinality-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact33 («conditional_rule.sum-cardinality-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact187 : ¬(TopologyByExample.WeightAtMostContinuum (sp0)) :=
-  propLogic61 _ _ _ Shared00.fact86 («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic62 _ _ _ Shared02.fact121 («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact188 : ¬(TopologicalSpace.MetrizableSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact53 («conditional_rule.sum-metrizable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact49 («conditional_rule.sum-metrizable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact189 : ∀ S : Set (Set (sp0)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic65 _ _ _ Shared02.fact42 Shared00.fact88 («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic66 _ _ _ Shared00.fact38 Shared02.fact123 («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact190 : ¬(FirstCountableTopology (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact56 («conditional_rule.sum-first-countable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact52 («conditional_rule.sum-first-countable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact191 : ¬(FrechetUrysohnSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact43 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact39 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact192 : ¬(SequentialSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact63 («conditional_rule.sum-sequential» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact59 («conditional_rule.sum-sequential» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact193 : ¬(TopologyByExample.CountablyTightSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact45 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact41 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact194 : ¬(TopologyByExample.RadialSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact61 («conditional_rule.sum-radial» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact57 («conditional_rule.sum-radial» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact195 : ¬(SeqCompactSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact60 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact56 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact196 : ¬(TopologyByExample.HasNontrivialConvergentSequence (sp0)) :=
-  propLogic68 _ _ _ Shared02.fact50 Shared00.fact99 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic69 _ _ _ Shared00.fact46 Shared02.fact134 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact197 : TopologyByExample.ContainsBetaNat (sp0) :=
-  propLogic93 _ _ _ Shared02.fact36 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic94 _ _ _ Shared00.fact32 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact198 : ¬(PerfectlyNormalSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact52 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact48 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact199 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact57 («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact53 («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact200 : ¬(CompletelyNormalSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact39 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact35 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact201 : ¬(TopologyByExample.HereditarilySeparableSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact58 («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact54 («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact202 : ¬(TopologyByExample.ScatteredSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact62 («conditional_rule.sum-scattered» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact58 («conditional_rule.sum-scattered» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact203 : ZeroDimensionalSpace (sp0) :=
-  propLogic65 _ _ _ Shared02.fact64 Shared00.fact112 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic66 _ _ _ Shared00.fact60 Shared02.fact147 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact204 : ¬(ExtremallyDisconnected (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact55 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact51 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact205 : ¬(TopologyByExample.FSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact48 («conditional_rule.sum-f-space» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact44 («conditional_rule.sum-f-space» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact206 : ¬(∃ o : LinearOrder (sp0), @OrderTopology (sp0) _ o.toPreorder) :=
-  propLogic118 _ _ _ _ _ Shared02.fact38 Shared00.fact84 Shared02.fact59 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic119 _ _ _ _ _ Shared00.fact34 Shared02.fact119 Shared00.fact55 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact207 : ¬(TopologyByExample.DyadicSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact51 («conditional_rule.sum-dyadic» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact47 («conditional_rule.sum-dyadic» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact208 : ¬(TopologyByExample.EberleinCompactSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact54 («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact50 («conditional_rule.sum-eberlein-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact209 : ¬(TopologyByExample.CorsonCompactSpace (sp0)) :=
-  propLogic63 _ _ _ Shared02.fact44 («conditional_rule.sum-corson-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic64 _ _ _ Shared00.fact40 («conditional_rule.sum-corson-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact210 : ¬(PreconnectedSpace (sp0)) :=
   have _h465 : Nonempty TopologyByExample.BetaNatIdentifiedPair.Space := TopologyByExample.BetaNatIdentifiedPair.nonempty_space
   have _h466 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact211 : CompactSpace (sp0) :=
-  propLogic65 _ _ _ Shared02.fact38 Shared00.fact84 («conditional_rule.sum-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic66 _ _ _ Shared00.fact34 Shared02.fact119 («conditional_rule.sum-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact212 : T2Space (sp0) :=
-  propLogic65 _ _ _ Shared02.fact40 Shared00.fact85 («conditional_rule.sum-t2» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic66 _ _ _ Shared00.fact36 Shared02.fact120 («conditional_rule.sum-t2» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact213 : ¬(SecondCountableTopology TopologyByExample.MeasureAlgebraTwoToC.Space) :=
-  propLogic5 _ _ Shared00.fact104 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic5 _ _ Shared02.fact139 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact214 : ¬(SecondCountableTopology (sp6)) :=
-  propLogic107 _ _ fact213 («conditional_rule.uniform-cone-second-countable-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ fact213 («conditional_rule.uniform-cone-second-countable-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact215 : ¬(Finite (sp6)) :=
   propLogic5 _ _ fact214 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (sp6)))
 private theorem fact216 : ¬(TopologicalSpace.SeparableSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact104 («conditional_rule.uniform-cone-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact139 («conditional_rule.uniform-cone-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact217 : ¬(Countable (sp6)) :=
   propLogic5 _ _ fact216 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp6)))
 private theorem fact218 : ¬(Cardinal.mk (sp6) ≤ Cardinal.continuum) :=
-  propLogic106 _ _ Shared00.fact87 («conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact122 («conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact219 : ¬(TopologyByExample.WeightAtMostContinuum (sp6)) :=
-  propLogic106 _ _ Shared00.fact86 («conditional_rule.uniform-cone-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact121 («conditional_rule.uniform-cone-weight-at-most-c» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact220 : ¬(TopologicalSpace.MetrizableSpace (sp6)) :=
-  propLogic107 _ _ Shared00.fact102 («conditional_rule.uniform-cone-metrizable-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ Shared02.fact137 («conditional_rule.uniform-cone-metrizable-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact221 : ∀ S : Set (Set (sp6)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic104 _ _ Shared00.fact88 («conditional_rule.uniform-cone-countable-chain-condition» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic105 _ _ Shared02.fact123 («conditional_rule.uniform-cone-countable-chain-condition» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact222 : ¬(FirstCountableTopology (sp6)) :=
-  propLogic106 _ _ Shared00.fact101 («conditional_rule.uniform-cone-first-countable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact136 («conditional_rule.uniform-cone-first-countable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact223 : ¬(FrechetUrysohnSpace (sp6)) :=
-  propLogic107 _ _ Shared00.fact95 («conditional_rule.uniform-cone-frechet-urysohn-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ Shared02.fact130 («conditional_rule.uniform-cone-frechet-urysohn-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact224 : ¬(SequentialSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact108 («conditional_rule.uniform-cone-sequential» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact143 («conditional_rule.uniform-cone-sequential» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact225 : ¬(TopologyByExample.CountablyTightSpace (sp6)) :=
-  propLogic151 _ _ _ _ Shared00.fact84 Shared00.fact85 Shared00.fact97 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic152 _ _ _ _ Shared02.fact119 Shared02.fact120 Shared02.fact132 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact226 : ¬(TopologyByExample.RadialSpace (sp6)) :=
-  propLogic107 _ _ Shared00.fact97 («conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ Shared02.fact132 («conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact227 : ¬(SeqCompactSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact107 («conditional_rule.uniform-cone-sequentially-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact142 («conditional_rule.uniform-cone-sequentially-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact228 : TopologyByExample.HasNontrivialConvergentSequence (sp6) :=
   have _h503 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
-  propLogic83 _ («conditional_rule.uniform-cone-has-nontrivial-convergent-sequence» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic84 _ («conditional_rule.uniform-cone-has-nontrivial-convergent-sequence» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact229 : TopologyByExample.ContainsBetaNat (sp6) :=
-  propLogic104 _ _ Shared00.fact89 («conditional_rule.uniform-cone-contains-beta-nat» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic105 _ _ Shared02.fact124 («conditional_rule.uniform-cone-contains-beta-nat» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact230 : ¬(PerfectlyNormalSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact106 («conditional_rule.uniform-cone-perfectly-normal» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact141 («conditional_rule.uniform-cone-perfectly-normal» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact231 : T2Space (sp6) :=
-  propLogic1 _ _ Shared00.fact85 (fun _ ↦ «conditional_rule.uniform-cone-t2» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic3 _ _ Shared02.fact120 (fun _ ↦ «conditional_rule.uniform-cone-t2» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact232 : ¬(CompletelyNormalSpace (sp6)) :=
-  propLogic107 _ _ Shared00.fact90 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ Shared02.fact125 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact233 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp6)) :=
-  propLogic24 _ _ _ fact231 fact232 (fun _ _ ↦ «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (sp6)))
+  propLogic1 _ _ _ fact231 fact232 (fun _ _ ↦ «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (sp6)))
 private theorem fact234 : ¬(TopologyByExample.HereditarilySeparableSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact105 («conditional_rule.uniform-cone-hereditarily-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact140 («conditional_rule.uniform-cone-hereditarily-separable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact235 : ¬(TopologyByExample.ScatteredSpace (sp6)) :=
   have _h518 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
-  propLogic71 _ («conditional_rule.uniform-cone-not-scattered» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic72 _ («conditional_rule.uniform-cone-not-scattered» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact236 : ¬(ZeroDimensionalSpace (sp6)) :=
   have _h521 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
-  propLogic71 _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic72 _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact237 : ¬(TopologyByExample.FSpace (sp6)) :=
   have _h525 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
-  propLogic71 _ («conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic72 _ («conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact238 : ¬(ExtremallyDisconnected (sp6)) :=
   propLogic5 _ _ fact237 (fun _ ↦ «conditional_rule.extremally-disconnected-implies-f-space» (X := (sp6)))
 private theorem fact239 : ¬(∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) :=
-  propLogic107 _ _ Shared00.fact93 («conditional_rule.uniform-cone-not-linearly-orderable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ Shared02.fact128 («conditional_rule.uniform-cone-not-linearly-orderable» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact240 : ¬(TopologyByExample.DyadicSpace (sp6)) :=
-  propLogic107 _ _ Shared00.fact100 («conditional_rule.uniform-cone-dyadic-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic108 _ _ Shared02.fact135 («conditional_rule.uniform-cone-dyadic-reflection» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact241 : ¬(TopologyByExample.EberleinCompactSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact103 («conditional_rule.uniform-cone-eberlein-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact138 («conditional_rule.uniform-cone-eberlein-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact242 : ¬(TopologyByExample.CorsonCompactSpace (sp6)) :=
-  propLogic106 _ _ Shared00.fact96 («conditional_rule.uniform-cone-corson-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic107 _ _ Shared02.fact131 («conditional_rule.uniform-cone-corson-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact243 : TopologyByExample.PathPreconnectedSpace (sp6) :=
-  propLogic83 _ («conditional_rule.uniform-cone-path-connected» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic84 _ («conditional_rule.uniform-cone-path-connected» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact244 : PreconnectedSpace (sp6) :=
-  propLogic0 _ _ fact243 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp6)))
+  propLogic6 _ _ fact243 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp6)))
 private theorem fact245 : CompactSpace (sp6) :=
   have _h541 : Nonempty TopologyByExample.MeasureAlgebraTwoToC.Space := TopologyByExample.MeasureAlgebraTwoToC.nonempty
-  propLogic1 _ _ Shared00.fact84 (fun _ ↦ «conditional_rule.uniform-cone-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
+  propLogic3 _ _ Shared02.fact119 (fun _ ↦ «conditional_rule.uniform-cone-compact» (X := (TopologyByExample.MeasureAlgebraTwoToC.Space)))
 private theorem fact246 : ¬(SecondCountableTopology (sp8)) :=
   have _h545 : Nonempty (ℕ → Bool) := inferInstance
-  propLogic69 _ _ fact45 («conditional_rule.product-second-countable-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic70 _ _ fact45 («conditional_rule.product-second-countable-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact247 : ¬(Finite (sp8)) :=
   propLogic5 _ _ fact246 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (sp8)))
 private theorem fact248 : ¬(Countable (sp8)) :=
   have _h549 : Nonempty (ℕ → Bool) := inferInstance
   have _h550 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ fact111 («conditional_rule.product-countable» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact111 («conditional_rule.product-countable» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact249 : Cardinal.mk (ℕ → Bool) = Cardinal.continuum := TopologyByExample.PowerCardinalities.cantor
 private theorem fact250 : Cardinal.mk (ℕ → Bool) ≤ Cardinal.continuum :=
-  propLogic0 _ _ fact249 (fun h1 ↦ «conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := (ℕ → Bool)) (h1 := h1))
+  propLogic6 _ _ fact249 (fun h1 ↦ «conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := (ℕ → Bool)) (h1 := h1))
 private theorem fact251 : Cardinal.mk (sp8) ≤ Cardinal.continuum :=
-  propLogic144 _ _ _ fact250 fact74 (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (ℕ → Bool)) (Y := (sp10)) (h1 := h1) (h2 := h2))
+  propLogic145 _ _ _ fact250 fact74 (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (ℕ → Bool)) (Y := (sp10)) (h1 := h1) (h2 := h2))
 private theorem fact252 : TopologyByExample.WeightAtMostContinuum (ℕ → Bool) :=
-  propLogic1 _ _ Shared03.fact136 (fun _ ↦ «conditional_rule.countable-power-weight-at-most-c» (X := (Bool)))
+  propLogic3 _ _ Shared01.fact171 (fun _ ↦ «conditional_rule.countable-power-weight-at-most-c» (X := (Bool)))
 private theorem fact253 : TopologyByExample.WeightAtMostContinuum (sp10) :=
-  propLogic27 _ _ _ _ fact43 fact20 fact74 (fun _ _ h3 ↦ «conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := (sp10)) (h3 := h3))
+  propLogic20 _ _ _ _ fact43 fact20 fact74 (fun _ _ h3 ↦ «conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := (sp10)) (h3 := h3))
 private theorem fact254 : TopologyByExample.WeightAtMostContinuum (sp8) :=
-  propLogic144 _ _ _ fact252 fact253 (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic145 _ _ _ fact252 fact253 (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact255 : ¬(TopologicalSpace.MetrizableSpace (sp8)) :=
   have _h563 : Nonempty (ℕ → Bool) := inferInstance
   have _h564 : Nonempty (sp10) := inferInstance
-  propLogic86 _ _ _ fact55 («conditional_rule.product-metrizable» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact55 («conditional_rule.product-metrizable» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact256 : ¬(TopologicalSpace.SeparableSpace (sp8)) :=
   have _h567 : Nonempty (ℕ → Bool) := inferInstance
-  propLogic69 _ _ fact48 («conditional_rule.product-separable-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic70 _ _ fact48 («conditional_rule.product-separable-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact257 : ¬(∀ S : Set (Set (sp8)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   have _h570 : Nonempty (ℕ → Bool) := inferInstance
-  propLogic69 _ _ fact57 («conditional_rule.product-countable-chain-condition-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic70 _ _ fact57 («conditional_rule.product-countable-chain-condition-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact258 : ¬(FirstCountableTopology (sp8)) :=
   have _h573 : Nonempty (ℕ → Bool) := inferInstance
-  propLogic69 _ _ fact10 («conditional_rule.product-first-countable-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic70 _ _ fact10 («conditional_rule.product-first-countable-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact259 : ¬(TopologyByExample.RadialSpace (sp8)) :=
-  propLogic145 _ _ _ _ _ _ _ fact82 fact11 fact139 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic146 _ _ _ _ _ _ _ fact82 fact11 fact139 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact260 : ¬(FrechetUrysohnSpace (sp8)) :=
   propLogic5 _ _ fact259 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (sp8)))
 private theorem fact261 : ¬(SequentialSpace (sp8)) :=
   have _h580 : Nonempty (ℕ → Bool) := inferInstance
   have _h581 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact14 («conditional_rule.product-sequential-factors» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic147 _ _ _ fact14 («conditional_rule.product-sequential-factors» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact262 : ¬(TopologyByExample.CountablyTightSpace (sp8)) :=
   have _h584 : Nonempty (ℕ → Bool) := inferInstance
   have _h585 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact11 («conditional_rule.product-countable-tightness-factors» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic147 _ _ _ fact11 («conditional_rule.product-countable-tightness-factors» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact263 : SeqCompactSpace (sp8) :=
-  propLogic144 _ _ _ fact69 fact17 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic145 _ _ _ fact69 fact17 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact264 : TopologyByExample.HasNontrivialConvergentSequence (sp8) :=
   have _h590 : Nonempty (ℕ → Bool) := inferInstance
   have _h591 : Nonempty (sp10) := inferInstance
-  propLogic88 _ _ _ fact139 («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic89 _ _ _ fact139 («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact265 : T2Space (sp8) :=
-  propLogic144 _ _ _ fact76 fact20 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic145 _ _ _ fact76 fact20 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact266 : ¬(TopologyByExample.ContainsBetaNat (sp8)) :=
-  propLogic50 _ _ _ fact265 fact263 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (sp8)))
+  propLogic37 _ _ _ fact265 fact263 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (sp8)))
 private theorem fact267 : ¬(PerfectlyNormalSpace (sp8)) :=
   have _h598 : Nonempty (ℕ → Bool) := inferInstance
-  propLogic69 _ _ fact26 («conditional_rule.product-perfectly-normal-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic70 _ _ fact26 («conditional_rule.product-perfectly-normal-second-factor» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact268 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp8)) :=
   have _h601 : Nonempty (ℕ → Bool) := inferInstance
   have _h602 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact24 («conditional_rule.product-hereditarily-paracompact-factors» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic147 _ _ _ fact24 («conditional_rule.product-hereditarily-paracompact-factors» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact269 : ¬(CompletelyNormalSpace (sp8)) :=
-  propLogic115 _ _ _ _ _ _ _ _ _ fact26 fact82 fact83 fact84 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic116 _ _ _ _ _ _ _ _ _ fact26 fact82 fact83 fact84 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact270 : ¬(TopologyByExample.HereditarilySeparableSpace (sp8)) :=
   have _h607 : Nonempty (ℕ → Bool) := inferInstance
   have _h608 : Nonempty (sp10) := inferInstance
-  propLogic146 _ _ _ fact87 («conditional_rule.product-hereditarily-separable-factors» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic147 _ _ _ fact87 («conditional_rule.product-hereditarily-separable-factors» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact271 : ¬(TopologyByExample.ScatteredSpace (sp8)) :=
   have _h611 : Nonempty (ℕ → Bool) := inferInstance
   have _h612 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact272 : ZeroDimensionalSpace (sp8) :=
-  propLogic144 _ _ _ fact92 fact31 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic145 _ _ _ fact92 fact31 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact273 : ¬(ExtremallyDisconnected (sp8)) :=
   have _h617 : Nonempty (sp10) := inferInstance
-  propLogic69 _ _ fact158 («conditional_rule.product-extremally-disconnected-first-factor» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic70 _ _ fact158 («conditional_rule.product-extremally-disconnected-first-factor» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact274 : ¬(TopologyByExample.FSpace (sp8)) :=
   have _h620 : Nonempty (ℕ → Bool) := inferInstance
   have _h621 : Nonempty (sp10) := inferInstance
-  propLogic147 _ _ _ fact161 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic148 _ _ _ fact161 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (sp10)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact275 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) := by
@@ -841,116 +841,116 @@ private theorem fact275 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o
     first
     | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace (sp8))
     | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace (sp8))
-  have h623 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) := propLogic11 (CompletelyNormalSpace (sp8)) (∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) fact269 h624
+  have h623 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) := propLogic4 (CompletelyNormalSpace (sp8)) (∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) fact269 h624
   exact h623
 private theorem fact276 : ¬(TopologyByExample.DyadicSpace (sp8)) :=
   have _h626 : Nonempty (ℕ → Bool) := inferInstance
   have _h627 : Nonempty (sp10) := inferInstance
-  propLogic86 _ _ _ fact104 («conditional_rule.product-dyadic» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact104 («conditional_rule.product-dyadic» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact277 : ¬(TopologyByExample.EberleinCompactSpace (sp8)) :=
   have _h630 : Nonempty (ℕ → Bool) := inferInstance
   have _h631 : Nonempty (sp10) := inferInstance
-  propLogic86 _ _ _ fact39 («conditional_rule.product-eberlein-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact39 («conditional_rule.product-eberlein-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact278 : ¬(TopologyByExample.CorsonCompactSpace (sp8)) :=
   have _h634 : Nonempty (ℕ → Bool) := inferInstance
   have _h635 : Nonempty (sp10) := inferInstance
-  propLogic86 _ _ _ fact38 («conditional_rule.product-corson-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact38 («conditional_rule.product-corson-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact279 : ¬(PreconnectedSpace (ℕ → Bool)) :=
-  propLogic106 _ _ Shared03.fact118 («conditional_rule.countable-power-connected» (X := (Bool)))
+  propLogic107 _ _ Shared01.fact153 («conditional_rule.countable-power-connected» (X := (Bool)))
 private theorem fact280 : ¬(PreconnectedSpace (sp8)) :=
   have _h640 : Nonempty (ℕ → Bool) := inferInstance
   have _h641 : Nonempty (sp10) := inferInstance
-  propLogic81 _ _ _ fact279 («conditional_rule.product-connected» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact279 («conditional_rule.product-connected» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact281 : CompactSpace (sp8) :=
-  propLogic144 _ _ _ fact100 fact43 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic145 _ _ _ fact100 fact43 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact282 : ¬(Finite (sp3)) :=
-  propLogic81 _ _ _ fact46 («conditional_rule.sum-finite» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact46 («conditional_rule.sum-finite» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact283 : ¬(TopologicalSpace.SeparableSpace (sp3)) :=
-  propLogic81 _ _ _ fact48 («conditional_rule.sum-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact48 («conditional_rule.sum-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact284 : ¬(Countable (sp3)) :=
   propLogic5 _ _ fact283 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp3)))
 private theorem fact285 : Cardinal.mk ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) ≤ Cardinal.continuum :=
-  propLogic144 _ _ _ fact250 Shared03.fact139 (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))) (h1 := h1) (h2 := h2))
+  propLogic145 _ _ _ fact250 Shared02.fact85 (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))) (h1 := h1) (h2 := h2))
 private theorem fact286 : Cardinal.mk (sp3) ≤ Cardinal.continuum :=
-  propLogic82 _ _ _ fact74 fact285 («conditional_rule.sum-cardinality-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact74 fact285 («conditional_rule.sum-cardinality-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact287 : TopologyByExample.WeightAtMostContinuum ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic144 _ _ _ fact252 Shared03.fact172 (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic145 _ _ _ fact252 Shared02.fact118 (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact288 : TopologyByExample.WeightAtMostContinuum (sp3) :=
-  propLogic82 _ _ _ fact253 fact287 («conditional_rule.sum-weight-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact253 fact287 («conditional_rule.sum-weight-at-most-c» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact289 : ¬(TopologicalSpace.MetrizableSpace (sp3)) :=
-  propLogic81 _ _ _ fact55 («conditional_rule.sum-metrizable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact55 («conditional_rule.sum-metrizable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact290 : ¬(∀ S : Set (Set (sp3)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic81 _ _ _ fact57 («conditional_rule.sum-countable-chain-condition» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact57 («conditional_rule.sum-countable-chain-condition» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact291 : ¬(FirstCountableTopology (sp3)) :=
-  propLogic81 _ _ _ fact10 («conditional_rule.sum-first-countable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact10 («conditional_rule.sum-first-countable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact292 : ¬(FrechetUrysohnSpace (sp3)) :=
-  propLogic81 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact293 : ¬(SequentialSpace (sp3)) :=
-  propLogic81 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact294 : ¬(TopologyByExample.CountablyTightSpace (sp3)) :=
-  propLogic81 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact295 : TopologyByExample.CorsonCompactSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic144 _ _ _ fact64 Shared03.fact148 (fun _ _ ↦ «conditional_rule.product-corson-compact.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic145 _ _ _ fact64 Shared02.fact94 (fun _ _ ↦ «conditional_rule.product-corson-compact.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact296 : FrechetUrysohnSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic1 _ _ fact295 (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic3 _ _ fact295 (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact297 : TopologyByExample.RadialSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic1 _ _ fact296 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic3 _ _ fact296 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact298 : TopologyByExample.RadialSpace (sp3) :=
-  propLogic82 _ _ _ fact63 fact297 («conditional_rule.sum-radial» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact63 fact297 («conditional_rule.sum-radial» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact299 : SeqCompactSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic144 _ _ _ fact69 Shared03.fact145 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic145 _ _ _ fact69 Shared02.fact91 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact300 : SeqCompactSpace (sp3) :=
-  propLogic82 _ _ _ fact17 fact299 («conditional_rule.sum-sequentially-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact17 fact299 («conditional_rule.sum-sequentially-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact301 : TopologyByExample.HasNontrivialConvergentSequence (sp3) :=
-  propLogic88 _ _ _ fact72 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic89 _ _ _ fact72 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact302 : T2Space ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic144 _ _ _ fact76 Shared03.fact144 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic145 _ _ _ fact76 Shared02.fact90 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact303 : ¬(TopologyByExample.ContainsBetaNat ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) :=
-  propLogic50 _ _ _ fact302 fact299 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic37 _ _ _ fact302 fact299 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact304 : ¬(TopologyByExample.ContainsBetaNat (sp3)) :=
-  propLogic89 _ _ _ fact75 fact303 («conditional_rule.sum-contains-beta-nat» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic90 _ _ _ fact75 fact303 («conditional_rule.sum-contains-beta-nat» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact305 : ¬(PerfectlyNormalSpace (sp3)) :=
-  propLogic81 _ _ _ fact26 («conditional_rule.sum-perfectly-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact26 («conditional_rule.sum-perfectly-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact306 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp3)) :=
-  propLogic81 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact307 : ¬(CompletelyNormalSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) :=
-  propLogic115 _ _ _ _ _ _ _ _ _ Shared03.fact167 fact82 fact83 fact84 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic116 _ _ _ _ _ _ _ _ _ Shared02.fact113 fact82 fact83 fact84 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact308 : ¬(CompletelyNormalSpace (sp3)) :=
-  propLogic86 _ _ _ fact307 («conditional_rule.sum-completely-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic87 _ _ _ fact307 («conditional_rule.sum-completely-normal» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact309 : ¬(TopologyByExample.HereditarilySeparableSpace (sp3)) :=
-  propLogic81 _ _ _ fact87 («conditional_rule.sum-hereditarily-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact87 («conditional_rule.sum-hereditarily-separable» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact310 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))) :=
   have _h703 : Nonempty (ℕ → Bool) := inferInstance
   have _h704 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := (by
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
-  propLogic81 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic82 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact311 : ¬(TopologyByExample.ScatteredSpace (sp3)) :=
-  propLogic86 _ _ _ fact310 («conditional_rule.sum-scattered» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic87 _ _ _ fact310 («conditional_rule.sum-scattered» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact312 : ZeroDimensionalSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic144 _ _ _ fact92 Shared03.fact142 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic145 _ _ _ fact92 Shared02.fact88 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact313 : ZeroDimensionalSpace (sp3) :=
-  propLogic82 _ _ _ fact31 fact312 («conditional_rule.sum-zero-dimensional» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact31 fact312 («conditional_rule.sum-zero-dimensional» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact314 : ¬(ExtremallyDisconnected (sp3)) :=
-  propLogic81 _ _ _ fact95 («conditional_rule.sum-extremally-disconnected» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact95 («conditional_rule.sum-extremally-disconnected» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact315 : ¬(TopologyByExample.FSpace (sp3)) :=
-  propLogic81 _ _ _ fact98 («conditional_rule.sum-f-space» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact98 («conditional_rule.sum-f-space» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact316 : CompactSpace ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) :=
-  propLogic144 _ _ _ fact100 Shared03.fact140 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic145 _ _ _ fact100 Shared02.fact86 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact317 : ¬(∃ o : LinearOrder ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))), @OrderTopology ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) _ o.toPreorder) :=
   have _h719 : Nonempty (ℕ → Bool) := inferInstance
   have _h720 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := (by
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
-  propLogic153 _ _ _ _ _ Shared03.fact140 Shared03.fact166 («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic154 _ _ _ _ _ Shared02.fact86 Shared02.fact112 («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact318 : ¬(∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder) :=
-  propLogic123 _ _ _ _ _ fact43 fact316 fact317 («conditional_rule.sum-linearly-orderable-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic124 _ _ _ _ _ fact43 fact316 fact317 («conditional_rule.sum-linearly-orderable-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact319 : ¬(TopologyByExample.DyadicSpace (sp3)) :=
-  propLogic81 _ _ _ fact104 («conditional_rule.sum-dyadic» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact104 («conditional_rule.sum-dyadic» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact320 : ¬(TopologyByExample.EberleinCompactSpace (sp3)) :=
-  propLogic81 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact321 : ¬(TopologyByExample.CorsonCompactSpace (sp3)) :=
-  propLogic81 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic82 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact322 : ¬(PreconnectedSpace (sp3)) :=
   have _h730 : Nonempty (sp10) := inferInstance
   have h732 : Nonempty (ℕ → Bool) := inferInstance
@@ -960,57 +960,57 @@ private theorem fact322 : ¬(PreconnectedSpace (sp3)) :=
     exact (inferInstance))
   let : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := h733
   have _h731 : Nonempty ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ))) := inferInstance
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact323 : CompactSpace (sp3) :=
-  propLogic82 _ _ _ fact43 fact316 («conditional_rule.sum-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact43 fact316 («conditional_rule.sum-compact» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact324 : T2Space (sp3) :=
-  propLogic82 _ _ _ fact20 fact302 («conditional_rule.sum-t2» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
+  propLogic83 _ _ _ fact20 fact302 («conditional_rule.sum-t2» (X := (sp10)) (Y := ((ℕ → Bool) × (OnePoint (WithDiscreteTopology ℝ)))))
 private theorem fact325 : ¬(Finite (sp9)) :=
-  propLogic81 _ _ _ fact112 («conditional_rule.sum-finite» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact112 («conditional_rule.sum-finite» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact326 : ¬(TopologicalSpace.SeparableSpace (sp9)) :=
-  propLogic86 _ _ _ fact48 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact48 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact327 : ¬(Countable (sp9)) :=
   propLogic5 _ _ fact326 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp9)))
 private theorem fact328 : Cardinal.mk (sp9) ≤ Cardinal.continuum :=
-  propLogic82 _ _ _ fact250 fact74 («conditional_rule.sum-cardinality-at-most-c» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact250 fact74 («conditional_rule.sum-cardinality-at-most-c» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact329 : TopologyByExample.WeightAtMostContinuum (sp9) :=
-  propLogic82 _ _ _ fact252 fact253 («conditional_rule.sum-weight-at-most-c» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact252 fact253 («conditional_rule.sum-weight-at-most-c» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact330 : ¬(TopologicalSpace.MetrizableSpace (sp9)) :=
-  propLogic86 _ _ _ fact55 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact55 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact331 : ¬(∀ S : Set (Set (sp9)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic86 _ _ _ fact57 («conditional_rule.sum-countable-chain-condition» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact57 («conditional_rule.sum-countable-chain-condition» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact332 : ¬(FirstCountableTopology (sp9)) :=
-  propLogic86 _ _ _ fact10 («conditional_rule.sum-first-countable» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact10 («conditional_rule.sum-first-countable» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact333 : ¬(FrechetUrysohnSpace (sp9)) :=
-  propLogic86 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact334 : ¬(SequentialSpace (sp9)) :=
-  propLogic86 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact335 : ¬(TopologyByExample.CountablyTightSpace (sp9)) :=
-  propLogic86 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact336 : TopologyByExample.RadialSpace (sp9) :=
-  propLogic82 _ _ _ fact134 fact63 («conditional_rule.sum-radial» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact134 fact63 («conditional_rule.sum-radial» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact337 : SeqCompactSpace (sp9) :=
-  propLogic82 _ _ _ fact69 fact17 («conditional_rule.sum-sequentially-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact69 fact17 («conditional_rule.sum-sequentially-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact338 : TopologyByExample.HasNontrivialConvergentSequence (sp9) :=
-  propLogic88 _ _ _ fact139 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic89 _ _ _ fact139 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact339 : ¬(TopologyByExample.ContainsBetaNat (sp9)) :=
-  propLogic89 _ _ _ fact142 fact75 («conditional_rule.sum-contains-beta-nat» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic90 _ _ _ fact142 fact75 («conditional_rule.sum-contains-beta-nat» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact340 : ¬(PerfectlyNormalSpace (sp9)) :=
-  propLogic86 _ _ _ fact26 («conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact26 («conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact341 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp9)) :=
-  propLogic86 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact342 : CompletelyNormalSpace (sp9) :=
-  propLogic82 _ _ _ fact141 fact149 («conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact141 fact149 («conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact343 : ¬(TopologyByExample.HereditarilySeparableSpace (sp9)) :=
-  propLogic86 _ _ _ fact87 («conditional_rule.sum-hereditarily-separable» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact87 («conditional_rule.sum-hereditarily-separable» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact344 : ¬(TopologyByExample.ScatteredSpace (sp9)) :=
-  propLogic81 _ _ _ fact89 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact89 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact345 : ZeroDimensionalSpace (sp9) :=
-  propLogic82 _ _ _ fact92 fact31 («conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact92 fact31 («conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact346 : ¬(ExtremallyDisconnected (sp9)) :=
-  propLogic81 _ _ _ fact158 («conditional_rule.sum-extremally-disconnected» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact158 («conditional_rule.sum-extremally-disconnected» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact347 : ¬(TopologyByExample.FSpace (sp9)) :=
-  propLogic81 _ _ _ fact161 («conditional_rule.sum-f-space» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic82 _ _ _ fact161 («conditional_rule.sum-f-space» (X := (ℕ → Bool)) (Y := (sp10)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact348 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder := by
@@ -1023,98 +1023,98 @@ private theorem fact348 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.to
       let X : Type _ := ℕ → Bool
       let Y : Type _ := sp10
       exact («conditional_rule.sum-linearly-orderable-compact» (X := X) (Y := Y) : ((CompactSpace (ℕ → Bool)) → (CompactSpace (sp10)) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) → (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace (sp10)) → (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace (sp10)) → (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder) → (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder)))
-    have h785 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder := propLogic133 (CompactSpace (sp10)) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder) (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) fact100 fact43 fact133 fact9 h786
+    have h785 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder := propLogic134 (CompactSpace (sp10)) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder) (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) fact100 fact43 fact133 fact9 h786
     exact h785
 private theorem fact349 : ¬(TopologyByExample.DyadicSpace (sp9)) :=
-  propLogic86 _ _ _ fact104 («conditional_rule.sum-dyadic» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact104 («conditional_rule.sum-dyadic» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact350 : ¬(TopologyByExample.EberleinCompactSpace (sp9)) :=
-  propLogic86 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact351 : ¬(TopologyByExample.CorsonCompactSpace (sp9)) :=
-  propLogic86 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic87 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact352 : ¬(PreconnectedSpace (sp9)) :=
   have _h794 : Nonempty (ℕ → Bool) := inferInstance
   have _h795 : Nonempty (sp10) := inferInstance
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact353 : CompactSpace (sp9) :=
-  propLogic82 _ _ _ fact100 fact43 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact100 fact43 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact354 : T2Space (sp9) :=
-  propLogic82 _ _ _ fact76 fact20 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (sp10)))
+  propLogic83 _ _ _ fact76 fact20 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (sp10)))
 private theorem fact355 : ¬(Finite (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact159 («conditional_rule.sum-finite» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact105 («conditional_rule.sum-finite» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact356 : ¬(TopologicalSpace.SeparableSpace (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact164 («conditional_rule.sum-separable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact110 («conditional_rule.sum-separable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact357 : ¬(Countable (sp7)) :=
   propLogic5 _ _ fact356 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp7)))
 private theorem fact358 : Cardinal.mk (sp7) ≤ Cardinal.continuum :=
-  propLogic65 _ _ _ Shared03.fact139 fact74 («conditional_rule.sum-cardinality-at-most-c» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact85 fact74 («conditional_rule.sum-cardinality-at-most-c» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact359 : TopologyByExample.WeightAtMostContinuum (sp7) :=
-  propLogic65 _ _ _ Shared03.fact172 fact253 («conditional_rule.sum-weight-at-most-c» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact118 fact253 («conditional_rule.sum-weight-at-most-c» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact360 : ¬(TopologicalSpace.MetrizableSpace (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact150 («conditional_rule.sum-metrizable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact96 («conditional_rule.sum-metrizable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact361 : ¬(∀ S : Set (Set (sp7)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic63 _ _ _ Shared03.fact151 («conditional_rule.sum-countable-chain-condition» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact97 («conditional_rule.sum-countable-chain-condition» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact362 : ¬(FirstCountableTopology (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact149 («conditional_rule.sum-first-countable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact95 («conditional_rule.sum-first-countable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact363 : ¬(FrechetUrysohnSpace (sp7)) :=
-  propLogic61 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic62 _ _ _ fact37 («conditional_rule.sum-frechet-urysohn» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact364 : ¬(SequentialSpace (sp7)) :=
-  propLogic61 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic62 _ _ _ fact14 («conditional_rule.sum-sequential» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact365 : ¬(TopologyByExample.CountablyTightSpace (sp7)) :=
-  propLogic61 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic62 _ _ _ fact11 («conditional_rule.sum-countable-tightness» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact366 : TopologyByExample.RadialSpace (sp7) :=
-  propLogic65 _ _ _ Shared03.fact168 fact63 («conditional_rule.sum-radial» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact114 fact63 («conditional_rule.sum-radial» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact367 : SeqCompactSpace (sp7) :=
-  propLogic65 _ _ _ Shared03.fact145 fact17 («conditional_rule.sum-sequentially-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact91 fact17 («conditional_rule.sum-sequentially-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact368 : TopologyByExample.HasNontrivialConvergentSequence (sp7) :=
-  propLogic93 _ _ _ Shared03.fact162 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic94 _ _ _ Shared02.fact108 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact369 : ¬(TopologyByExample.ContainsBetaNat (sp7)) :=
-  propLogic68 _ _ _ Shared03.fact146 fact75 («conditional_rule.sum-contains-beta-nat» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic69 _ _ _ Shared02.fact92 fact75 («conditional_rule.sum-contains-beta-nat» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact370 : ¬(PerfectlyNormalSpace (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact167 («conditional_rule.sum-perfectly-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact113 («conditional_rule.sum-perfectly-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact371 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp7)) :=
-  propLogic61 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic62 _ _ _ fact24 («conditional_rule.sum-hereditarily-paracompact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact372 : CompletelyNormalSpace (sp7) :=
-  propLogic65 _ _ _ Shared03.fact141 fact149 («conditional_rule.sum-completely-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact87 fact149 («conditional_rule.sum-completely-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact373 : ¬(TopologyByExample.HereditarilySeparableSpace (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact165 («conditional_rule.sum-hereditarily-separable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact111 («conditional_rule.sum-hereditarily-separable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact374 : TopologyByExample.ScatteredSpace (sp7) :=
-  propLogic65 _ _ _ Shared03.fact169 fact29 («conditional_rule.sum-scattered» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact115 fact29 («conditional_rule.sum-scattered» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact375 : ZeroDimensionalSpace (sp7) :=
-  propLogic65 _ _ _ Shared03.fact142 fact31 («conditional_rule.sum-zero-dimensional» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact88 fact31 («conditional_rule.sum-zero-dimensional» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact376 : ¬(ExtremallyDisconnected (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact161 («conditional_rule.sum-extremally-disconnected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact107 («conditional_rule.sum-extremally-disconnected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact377 : ¬(TopologyByExample.FSpace (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact163 («conditional_rule.sum-f-space» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact109 («conditional_rule.sum-f-space» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact378 : ¬(∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) :=
-  propLogic118 _ _ _ _ _ Shared03.fact140 fact43 Shared03.fact166 («conditional_rule.sum-linearly-orderable-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic119 _ _ _ _ _ Shared02.fact86 fact43 Shared02.fact112 («conditional_rule.sum-linearly-orderable-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact379 : ¬(TopologyByExample.DyadicSpace (sp7)) :=
-  propLogic63 _ _ _ Shared03.fact158 («conditional_rule.sum-dyadic» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic64 _ _ _ Shared02.fact104 («conditional_rule.sum-dyadic» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact380 : ¬(TopologyByExample.EberleinCompactSpace (sp7)) :=
-  propLogic61 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic62 _ _ _ fact39 («conditional_rule.sum-eberlein-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact381 : ¬(TopologyByExample.CorsonCompactSpace (sp7)) :=
-  propLogic61 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic62 _ _ _ fact38 («conditional_rule.sum-corson-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact382 : ¬(PreconnectedSpace (sp7)) :=
   have _h856 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := (by
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
   have _h857 : Nonempty (sp10) := inferInstance
-  propLogic71 _ («conditional_rule.sum-not-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic72 _ («conditional_rule.sum-not-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact383 : CompactSpace (sp7) :=
-  propLogic65 _ _ _ Shared03.fact140 fact43 («conditional_rule.sum-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact86 fact43 («conditional_rule.sum-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact384 : T2Space (sp7) :=
-  propLogic65 _ _ _ Shared03.fact144 fact20 («conditional_rule.sum-t2» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
+  propLogic66 _ _ _ Shared02.fact90 fact20 («conditional_rule.sum-t2» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (sp10)))
 private theorem fact385 : ¬(Countable TopologyByExample.OmegaOne) :=
-  propLogic5 _ _ Shared00.fact126 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.OmegaOne)))
+  propLogic5 _ _ Shared02.fact161 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact386 : ¬(Countable (sp10)) :=
-  propLogic141 _ _ fact385 («conditional_rule.one-point-compactification-countable» (X := (TopologyByExample.OmegaOne)))
+  propLogic142 _ _ fact385 («conditional_rule.one-point-compactification-countable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact387 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOne) :=
-  propLogic5 _ _ Shared00.fact130 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.OmegaOne)))
+  propLogic5 _ _ Shared02.fact165 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.OmegaOne)))
 private theorem fact388 : ¬(DiscreteTopology TopologyByExample.OmegaOne) :=
   propLogic5 _ _ fact387 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact389 : ¬(LocallyConnectedSpace TopologyByExample.OmegaOne) :=
-  propLogic24 _ _ _ Shared00.fact134 fact388 (fun _ _ ↦ «conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.OmegaOne)))
+  propLogic1 _ _ _ Shared02.fact169 fact388 (fun _ _ ↦ «conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.OmegaOne)))
 private theorem fact390 : ¬(LocallyConnectedSpace (sp10)) :=
-  propLogic69 _ _ fact389 («conditional_rule.one-point-compactification-locally-connected» (X := (TopologyByExample.OmegaOne)))
+  propLogic70 _ _ fact389 («conditional_rule.one-point-compactification-locally-connected» (X := (TopologyByExample.OmegaOne)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact391 : ¬(PreconnectedSpace (sp10)) := by
@@ -1126,7 +1126,7 @@ private theorem fact391 : ¬(PreconnectedSpace (sp10)) := by
     first
     | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := h1) : LocallyConnectedSpace (sp10))
     | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyConnectedSpace (sp10))
-  have h867 : ¬(PreconnectedSpace (sp10)) := propLogic58 (PreconnectedSpace (sp10)) (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) (LocallyConnectedSpace (sp10)) fact9 fact390 h876
+  have h867 : ¬(PreconnectedSpace (sp10)) := propLogic45 (PreconnectedSpace (sp10)) (∃ o : LinearOrder (sp10), @OrderTopology (sp10) _ o.toPreorder) (LocallyConnectedSpace (sp10)) fact9 fact390 h876
   exact h867
 -- 0000000000001100000110000000: product(fort-two-to-c, omega-one-plus-one)
 set_option maxHeartbeats 0 in

@@ -43,6 +43,7 @@ public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.HilbertCube
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.KirchSpace
@@ -128,6 +129,9 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -1546,8 +1550,25 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of special-luzin-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
+-- two-open-rigid-dendrites
+noncomputable example : TopologicalSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) := inferInstance
+-- two-open-rigid-dendrites: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_abelian
+-- two-open-rigid-dendrites: finite-homeomorphism-group = true
+example : TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_finiteHomeo
+-- two-open-rigid-dendrites: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_not_hfpp
+-- two-open-rigid-dendrites: rigid = false
+example : ¬(TopologyByExample.RigidSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_not_rigid
 -- unit-interval
 noncomputable example : TopologicalSpace unitInterval := inferInstance
+-- unit-interval: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) :=
+    TopologyByExample.HomeoGroups.unitInterval_not_abelian
 -- unit-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace unitInterval :=
     TopologyByExample.arcConnectedSpace_unitInterval
@@ -1560,6 +1581,9 @@ example : ContractibleSpace unitInterval :=
 -- unit-interval: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) :=
     TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
+-- unit-interval: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup unitInterval) :=
+    TopologyByExample.HomeoGroups.unitInterval_not_countableHomeo
 -- unit-interval: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace unitInterval :=
     TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
@@ -1569,6 +1593,9 @@ example : TopologyByExample.EmbeddableInRealLine unitInterval :=
 -- unit-interval: finite = false
 example : ¬(Finite unitInterval) :=
     @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
+-- unit-interval: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace unitInterval :=
+    TopologyByExample.HomeoGroups.unitInterval_finitelyManyOrbits
 -- unit-interval: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty unitInterval :=
     TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
@@ -1587,6 +1614,9 @@ example : TopologicalSpace.MetrizableSpace unitInterval :=
 -- unit-interval: punctiform = false
 example : ¬(TopologyByExample.PunctiformSpace unitInterval) :=
     TopologyByExample.PolishSpaces.unitInterval_not_punctiform
+-- unit-interval: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval) :=
+    TopologyByExample.HomeoGroups.unitInterval_not_torsion
 -- Result unit-interval/fixed-point: Every continuous self-map has a fixed point
 noncomputable example := @TopologyByExample.UnitInterval.exists_isFixedPt
 assert_standard_axioms TopologyByExample.UnitInterval.exists_isFixedPt

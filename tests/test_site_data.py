@@ -25,7 +25,10 @@ SPARSE_STUDY = "connectedness-separation-covering"
 COMPACT_HAUSDORFF_STUDY = "compact-hausdorff"
 WIP_STUDY = "other-properties"
 POLISH_SPACES_STUDY = "polish-spaces"
-PUBLISHED_MONOS = [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, POLISH_SPACES_STUDY]
+HOMEO_GROUPS_STUDY = "homeomorphism-groups"
+PUBLISHED_MONOS = [
+    SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, HOMEO_GROUPS_STUDY, WIP_STUDY, POLISH_SPACES_STUDY,
+]
 
 
 @pytest.fixture(scope="module")
@@ -187,8 +190,8 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "compact-hausdorff", "other-properties",
-        "polish-spaces", "set-theory-by-example",
+        "01-separation-connectedness-covering", "compact-hausdorff", "homeomorphism-groups",
+        "other-properties", "polish-spaces", "set-theory-by-example",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-set-theory-by-example"' in monos_html
@@ -213,6 +216,10 @@ def test_front_page_lists(built, content):
         elif sid == POLISH_SPACES_STUDY:
             assert "191 combinations have examples in ZFC" in block
             assert "3229 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+        elif sid == HOMEO_GROUPS_STUDY:
+            assert "57 combinations have examples in ZFC" in block
+            assert "5449 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block

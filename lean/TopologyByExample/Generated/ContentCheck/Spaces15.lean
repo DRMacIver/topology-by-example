@@ -103,6 +103,9 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -379,6 +382,15 @@ example : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) :=
 -- cantor-set: linearly-orderable = true
 example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
+-- cantor-set: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → Bool) :=
+    TopologyByExample.HomeoGroups.cantor_stronglyTwoHomogeneous
+-- cantor-set: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ → Bool) :=
+    TopologyByExample.HomeoGroups.cantor_slh
+-- cantor-set: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → Bool)) :=
+    TopologyByExample.HomeoGroups.cantor_not_torsion
 -- Result cantor-set/middle-thirds: Homeomorphic to the middle-thirds set
 noncomputable example := @TopologyByExample.CantorSet.nonempty_homeomorph_cantorSet
 assert_standard_axioms TopologyByExample.CantorSet.nonempty_homeomorph_cantorSet
@@ -435,6 +447,15 @@ example : ¬(TopologyByExample.NowhereLocallyCompactSpace Circle) :=
 -- circle: punctiform = false
 example : ¬(TopologyByExample.PunctiformSpace Circle) :=
     TopologyByExample.PolishSpaces.circle_not_punctiform
+-- circle: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace Circle :=
+    TopologyByExample.HomeoGroups.circle_stronglyTwoHomogeneous
+-- circle: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace Circle :=
+    TopologyByExample.HomeoGroups.circle_slh
+-- circle: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup Circle) :=
+    TopologyByExample.HomeoGroups.circle_not_torsion
 -- Result circle/fundamental-group: The fundamental group is $\mathbb{Z}$
 noncomputable example := @TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 assert_standard_axioms TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
@@ -1041,6 +1062,9 @@ example : TopologyByExample.FiniteDimensionalSpace (ℝ × ℝ) :=
 -- plane: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × ℝ)) :=
     TopologyByExample.PolishSpaces.plane_not_hasCountableDispersionSet
+-- plane: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × ℝ) :=
+    TopologyByExample.HomeoGroups.plane_slh
 -- Result plane/punctured-plane-path-connected: The plane minus a point is path connected
 noncomputable example := @TopologyByExample.Plane.isPathConnected_compl_singleton
 assert_standard_axioms TopologyByExample.Plane.isPathConnected_compl_singleton

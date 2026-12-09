@@ -33,6 +33,7 @@ public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.HartModifiedSubspaces
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
 public import TopologyByExample.Spaces.LeftRay
@@ -89,6 +90,8 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
@@ -359,6 +362,24 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 -- cocountable-reals: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
+-- cocountable-reals: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.CocountableTopology ℝ)) :=
+    TopologyByExample.HomeoGroups.cocountableReal_not_compactOpenHomeoGroup
+-- cocountable-reals: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
+    TopologyByExample.HomeoGroups.cocountableReal_cdh
+-- cocountable-reals: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.CocountableTopology ℝ)) :=
+    TopologyByExample.HomeoGroups.cocountableReal_not_hfpp
+-- cocountable-reals: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
+    TopologyByExample.HomeoGroups.cocountableReal_stronglyTwoHomogeneous
+-- cocountable-reals: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
+    TopologyByExample.HomeoGroups.cocountableReal_slh
+-- cocountable-reals: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) :=
+    TopologyByExample.HomeoGroups.cocountableReal_not_torsion
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- comb-space: arc-connected = true
@@ -1009,6 +1030,32 @@ noncomputable example : TopologicalSpace (ℝ ⊕ Unit) := inferInstance
 -- real-line-plus-point: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (ℝ ⊕ Unit), @OrderTopology (ℝ ⊕ Unit) _ o.toPreorder) :=
     TopologyByExample.PolishSpaces.realLinePlusPoint_not_linearlyOrderable
+-- sierpinski-cube
+noncomputable example : TopologicalSpace TopologyByExample.SierpinskiCube := inferInstance
+-- sierpinski-cube: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SierpinskiCube) :=
+    TopologyByExample.SierpinskiCube.not_abelian
+-- sierpinski-cube: connected = true
+example : PreconnectedSpace TopologyByExample.SierpinskiCube :=
+    TopologyByExample.SierpinskiCube.preconnectedSpace
+-- sierpinski-cube: finite = true
+example : Finite TopologyByExample.SierpinskiCube :=
+    TopologyByExample.SierpinskiCube.finite
+-- sierpinski-cube: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.SierpinskiCube :=
+    TopologyByExample.SierpinskiCube.hfpp
+-- sierpinski-cube: t0 = true
+example : T0Space TopologyByExample.SierpinskiCube :=
+    TopologyByExample.SierpinskiCube.t0Space
+-- sierpinski-cube: t1 = false
+example : ¬(T1Space TopologyByExample.SierpinskiCube) :=
+    TopologyByExample.SierpinskiCube.not_t1Space
+-- Condition nonempty of sierpinski-cube
+example : Nonempty TopologyByExample.SierpinskiCube :=
+    inferInstance
+-- Condition nontrivial of sierpinski-cube
+example : Nontrivial TopologyByExample.SierpinskiCube :=
+    inferInstance
 -- sorgenfrey-line
 noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
 -- sorgenfrey-line: baire = true
