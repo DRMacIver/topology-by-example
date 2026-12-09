@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1499
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1499.disproved
+notes: 'No: there is an extremally disconnected Hausdorff quasitopological group (separately continuous
+  multiplication, continuous inversion) with no open-and-closed Abelian subgroup. The question was first
+  posed as Problem 3 of A. V. Arhangel''skii, Comment. Math. Univ. Carolin. 41 (2000) 803–810 (read),
+  and was answered by I. V. Protasov, Remarks on extremally disconnected semitopological groups, Comment.
+  Math. Univ. Carolin. 43 (2002) 343–347, Theorems 1 and 2 (read in full), which give such groups with
+  no open Abelian subgroup at all; Open Problem 4.5.5 of Arhangel''skii–Tkachenko (2008) asks the same
+  question. The Lean proof follows the construction of Protasov''s Theorem 2 in the countable case: the
+  group of finitary permutations of ℕ with the left-invariant topology of an idempotent ultrafilter p
+  that contains all involutions fixing a given finite set and only ''sparse'' sets (p is obtained from
+  Mathlib''s Ellis–Numakura lemma). The properties of this topology that the paper takes from Protasov''s
+  1998 paper on maximal topologies (not read) are proved by the agents'' own arguments: extremal disconnectedness
+  directly from idempotence (maximality is not proved), the Hausdorff property (a standing assumption
+  of the paper) from openness of point stabilisers, and continuity of right translations and inversion
+  from the involutions in p. Not checked by a human. Not claimed as new.'
