@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0466.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/115
 notes: 'No: the compact case of Question 2.8 of A. V. Arhangel''skii and R. Buzyakova, "Better subtopologies"
   (arXiv:2510.16254; question read directly in the arXiv version), is answered negatively by I. Juhász,
   J. van Mill and L. Soukup, "Condensations with extra properties", arXiv:2511.13850 (2025), a preprint,

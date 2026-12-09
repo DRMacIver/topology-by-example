@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0511.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/115
 notes: 'Yes, in ZFC, as an immediate corollary of a known theorem: since 𝔟 ≤ 𝔡 ≤ 𝔠, the hypothesis 𝔟 =
   𝔠 gives 𝔡 = 𝔠, and J. Ketonen, "On the existence of P-points in the Stone-Čech compactification of integers",
   Fund. Math. 92 (1976) 91-94, Theorem 1.2 (read directly), proves that 𝔡 = 𝔠 implies that a P-point exists.
