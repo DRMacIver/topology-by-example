@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3920.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/123
 notes: 'No: a Hausdorff countably compact paratopological group need not be topologically periodic (Arhangel''skii-Tkachenko,
   Open Problem 2.4.1, second part). T. Banakh and A. Ravsky, "On feebly compact paratopological groups",
   Topology Appl. 284 (2020), arXiv:1003.5343 note, after their Problem 3.23, that a Hausdorff countably
