@@ -11,7 +11,8 @@ contributors or pull requests resolve different problems concurrently.
    `lean/TopologyByExample/OpenProblems/Solutions/` (without modifying the target statement),
    with zero `sorry` and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
    For non-ZFC consistency or independence results (`Type C`), include a formalized forcing
-   notion extending `lean/Textbooks/Halbeisen`.
+   notion building on the CTM forcing library under `lean/TopologyByExample/Forcing/` (and/or
+   `lean/Textbooks/Halbeisen/`).
    - Use **your own name** in `Copyright` and `Authors:`, and an honest AI disclosure in the
      module docstring naming the AI system and the human who directed it (see `AGENTS.md`).
    - Do **not** edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`:

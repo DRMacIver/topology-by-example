@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ mono.full_title }}{% endblock %}
+{% block main %}
+{{ m.crumb("monographs/index.html", "Monographs") }}
+<h1>{{ mono.full_title }}{% if mono.status == "wip" %} <span class="draft-label">work in progress</span>{% endif %}</h1>
+<p class="monograph-meta">{% if mono.status == "companion" %}Companion work · {% endif %}Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}"><strong>Download PDF</strong></a>{% endif %}</p>
+{% if mono.status == "wip" %}
+<p class="study-status">This is an unnumbered work-in-progress monograph. Its scope and structure are expected to change, and it may be split, merged, or retired rather than graduating directly into a numbered volume.</p>
+{% elif mono.status == "companion" %}
+<p class="study-status">This is a standalone companion work in the <cite>{{ mono.series }}</cite> series, providing shared mathematical foundations backed by machine-checked Lean 4 proofs.</p>
+{% endif %}
+
+{% if mono.summary %}
+<section aria-labelledby="overview-h">
+  <h2 id="overview-h">Overview</h2>
+  <div class="prose">
+    <p>{{ mono.summary }}</p>
+  </div>
+</section>
+{% endif %}
+
+{% set outline = site.monograph_outline(mono) %}
+{% if outline %}
+<section aria-labelledby="contents-h">
+  <h2 id="contents-h">Contents of the PDF edition</h2>
+  <ul class="item-list">
+  {% for kind, heading in outline %}
+    {% if kind == "part" %}
+    <li><strong>Part: {{ heading }}</strong></li>
+    {% else %}
+    <li>{{ heading }}</li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+  {% if mono.pdf_href %}
+  <p><a href="{{ root }}{{ mono.pdf_href }}"><strong>Download the full PDF edition</strong></a> (Version {{ mono.version }}, {{ mono.date }}).</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if mono.id == "set-theory-by-example" and site.c.axioms %}
+<section aria-labelledby="axioms-link-h">
+  <h2 id="axioms-link-h">Set-theoretic axioms on this site</h2>
+  <p>Browse all <a href="{{ root }}axioms/index.html">{{ site.c.axioms|length }} set-theoretic axioms beyond ZFC</a> used across the catalogue and monographs, together with their formal statements, implications, and certified joint-consistency regimes.</p>
+</section>
+{% endif %}
+
+{% set lean_roles = site.monograph_lean_roles(mono) %}
+{% if lean_roles %}
+<section aria-labelledby="lean-backing-h">
+  <h2 id="lean-backing-h">See it in Lean</h2>
+  <p>Every theorem, model construction, and verification certificate reported in this monograph is checked in Lean; browse its formalisation in the Lean library:</p>
+  <ul class="item-list">
+  {% for role, label, count in lean_roles %}
+    <li><a href="{{ root }}lean/index.html#role-{{ role }}">{{ label }}</a> <span class="item-note">{{ count }} module{{ "s" if count != 1 }}</span></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% set src_url = site.monograph_source_url(mono) %}
+{% if src_url %}
+<p class="muted"><a href="{{ src_url }}">View monograph LaTeX source on GitHub</a>.</p>
+{% endif %}
+{% endblock %}

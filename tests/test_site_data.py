@@ -1108,6 +1108,22 @@ def test_monograph_series_and_wip_pages(built):
     wip = (built.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     assert "work in progress" in wip
     assert "Incomplete classification" in wip
+    # Standalone (non-slice) monographs have HTML companion pages, sidebar links, outlines, and Lean links
+    stbe = (built.out / "monographs" / "set-theory-by-example.html").read_text(encoding="utf-8")
+    assert "Set Theory by Example" in stbe
+    assert "Contents of the PDF edition" in stbe
+    assert "Forcing and set-theoretic models" in stbe
+    card = (built.out / "monographs" / "cardinal-invariants.html").read_text(encoding="utf-8")
+    assert "Cardinal Functions of Topological Spaces" in card
+    assert "Cardinal functions" in card
+    nav = re.search(r'<nav id="site-nav".*?</nav>', idx, re.S).group(0)
+    assert 'href="../monographs/set-theory-by-example.html"' in nav
+    assert 'href="../monographs/cardinal-invariants.html"' in nav
+    # Lean index gives Forcing, Cardinals, Axioms, and Formalised textbooks dedicated sections
+    lean_idx = (built.out / "lean" / "index.html").read_text(encoding="utf-8")
+    for anchor in ('id="role-forcing"', 'id="role-cardinals"', 'id="role-axioms"', 'id="role-textbooks"'):
+        assert anchor in lean_idx
+    assert "Engelking" in lean_idx and "Halbeisen" in lean_idx
 
 
 @pytest.mark.integration
