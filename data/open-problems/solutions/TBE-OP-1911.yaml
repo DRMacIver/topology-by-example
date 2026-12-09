@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1911.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/134
 notes: 'Yes: there is an infinite Hausdorff abelian topological group all of whose closed subgroups are
   connected (abelian variant of Arhangel''skii-Tkachenko, Open Problem 1.4.4); it is the witness of TBE-OP-1487.
   S. N. Hudson, "On the topology and geometry of arcwise connected, finite-dimensional groups", Pacific
