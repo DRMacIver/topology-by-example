@@ -1,18 +1,17 @@
 problem_id: TBE-OP-1348
 resolution: literature_resolution
 date: '2026-12-09'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Antigravity
-model: Gemini 4 Neon (High)
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1348.disproved
-notes: >
-  No (in ZFC): formalizes Theorem 1.4 of P. Koszmider and S. Shelah, 'Independent families in
-  Boolean algebras with some separation properties', Algebra Universalis 69 (2013), 305-312
-  (arXiv:1209.0177). Working directly in the Stone space K (infinite, compact, Hausdorff, totally
-  disconnected, with the subsequential completeness property), the proof deduces the weak
-  subsequential separation property (WSSP), rules out nontrivial convergent sequences, extracts a
-  nonempty closed dense-in-itself subset P, builds a continuous map f : K -> (N -> Bool) with
-  dense range, pulls back an explicit clopen tree whose finite antichains have nonempty
-  intersection, and applies WSSP along each branch to obtain an independent family of clopen sets
-  of cardinality c. Not claimed as new.
+notes: >-
+  No such infinite compact space exists. This formalizes the subsequential
+  completeness case of P. Koszmider and S. Shelah, Independent families in
+  Boolean algebras with some separation properties, Theorem 1.4 (arXiv:1209.0177).
+  Split each infinite clopen set into two infinite clopen pieces to obtain
+  a continuous surjection onto Cantor space. Clopen cylinders recording the
+  first marked prefix along a branch pull back to disjoint sets. Applying
+  subsequential completeness to even levels gives one clopen per branch,
+  and finite incompatible prefixes realize every finite membership pattern.

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0122
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0122.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/149
+notes: 'No: some continuous self-map of a tree-like continuum has no periodic point. P. Minc, A periodic
+  point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), 1487-1519, Theorem
+  5.32, constructs a tree-like continuum with a homeomorphism without periodic points, answering Problem
+  2 of Cook, Ingram and Lelek in Open Problems in Topology (1990), which the paper cites (pp. 1487-1493
+  and the final propositions read). Minc''s construction is not the one formalized: its building blocks
+  are quoted from P. Minc, Topology Appl. 46 (1992), 99-106, a modification of D. P. Bellamy, Houston
+  J. Math. 6 (1980), 1-13, and neither paper was obtained. The Lean proof follows instead the plan of
+  P. Minc, A weakly chainable tree-like continuum without the fixed point property, Trans. Amer. Math.
+  Soc. 351 (1999), 1109-1121 (read in full), whose maps have no periodic points of period at most a given
+  j. The proof is in substantial part the agents'' own: bonds of varying degree in the base, a zero-dimensional
+  fibre (an itinerary space with its shift and itinerary map, replacing ingredients the 1999 paper quotes
+  from the 1992 paper), a parametrisation of the space without quotients and simplified tree maps, which
+  together remove periodic points of every period; tree-likeness is checked against the catalogue''s nerve
+  definition. The proof has not been checked by a human. Not claimed as new.'

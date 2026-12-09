@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4448
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4448.disproved
+notes: >-
+  A six-element poset has two nonisomorphic inclusion-minimal images of relating
+  retractions from the whole poset. One is the greatest element alone. The other
+  consists of its two minimal elements and a common upper bound. Minimality here
+  is among retracts of the original ambient poset, as in the catalogue declaration.
+  Iterating retractions of the successive images would be a different condition.
+  Ward’s original Houston Problem 37, p. 374, was not independently consulted.

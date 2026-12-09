@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2503
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2503.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/151
+notes: 'Yes, with d = 1: there is a completely normal T1 space X with dim X = 1 (Čech–Lebesgue covering
+  dimension) that is not the union of two subspaces of covering dimension 0. The source of the question,
+  V. A. Chatyrko''s problem list in Open Problems in Topology II (2007), Ch. 57, Question 12, p. 630,
+  was not read, so whether the catalogue statement records the question as asked (which dimension function
+  for X and for the pieces, "hereditarily normal", any set-theoretic qualifier) has not been checked;
+  what is proved is the catalogue statement as written, in which d is existentially quantified (nothing
+  is proved for d > 1). The witness is the ZFC cosmic space of M. G. Charalambous, Resolving a question
+  of Arkhangel''skiĭ''s, Fund. Math. 192 (2006) 67–76 (paper read in full; formalized for TBE-OP-1242),
+  which has dim = 1 and Ind = 2. The deduction is the agents'' own: in a completely normal, regular, hereditarily
+  Lindelöf space a union of two subspaces of covering dimension 0 has Ind ≤ 1 (the case 0 + 0 + 1 of the
+  Urysohn inequality, derived here from the separation lemma written for TBE-OP-1242). Charalambous remarks
+  that cosmic spaces satisfy the Urysohn inequality but does not state this consequence, and no published
+  source recording this answer was found. Not checked by a human. The consequence may well be known. Not
+  claimed as new.'

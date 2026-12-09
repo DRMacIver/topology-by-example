@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2282
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SakaiSplitInterval.disproved_coLindelof
+notes: >-
+  No. The split interval is first countable but does not embed in the pointwise
+  function space of any Lindelöf domain. Masami Sakai, On embeddings into Cp(X)
+  where X is Lindelöf, Comment. Math. Univ. Carolin. 33 (1992), 165–171,
+  Corollary 2 and Example 1. The formalization establishes the obstruction by projecting
+  a closed relation of threshold cuts and showing that only countably many cuts can occur
+  on each rationally separated window.
