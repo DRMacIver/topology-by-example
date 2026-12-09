@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1579
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1579.disproved
+notes: 'No: a metabelian totally minimal Hausdorff topological group need not be precompact. W. Xi and
+  M. Shlossberg, "C-minimal topological groups", Forum Math. 33 (2021) (arXiv:2010.03208, read directly),
+  Remark 3.12 and Example 3.13, answer Question 3.10(b) of Dikranjan–Megrelishvili negatively with the
+  group Iso⁺(ℂ) ≅ ℂ ⋊ 𝕋 of orientation-preserving motions of the plane: metabelian, totally minimal and
+  not compact. They cite M. Mayer (1997, Examples 2.6(i)) and T. Banakh (2017, Theorem 13) for total minimality;
+  neither paper was read. The Lean proof of total minimality is the agents'' own elementary argument (a
+  compact set whose image is an identity neighbourhood makes a homomorphism open; otherwise commutators
+  with the half-turn and conjugation by the compact circle force every translation into the kernel), and
+  may differ from Mayer''s and Banakh''s. Non-precompactness is checked directly from the unbounded translation
+  parts. Not claimed as new.'
