@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2075.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/149
 notes: 'No: some continuous self-map of a tree-like continuum has no periodic point. P. Minc, A periodic
   point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), 1487-1519, Theorem
   5.32, constructs a tree-like continuum with a homeomorphism without periodic points, answering the self-map
