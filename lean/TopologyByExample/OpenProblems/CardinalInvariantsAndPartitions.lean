@@ -433,6 +433,7 @@ def LcsSpaceUniversalForCardinalSequenceClass : Prop :=
       ∀ (Y : Type) [TopologicalSpace Y],
         LocallyCompactSpace Y → T2Space Y → ScatteredSpace Y →
         iteratedDerivedSet (univ : Set Y) δ = ∅ →
+        (∀ β < δ, (iteratedDerivedSet (univ : Set Y) β).Nonempty) →
         (∀ β < δ,
           #((iteratedDerivedSet (univ : Set Y) β \
             iteratedDerivedSet (univ : Set Y) (β + 1) : Set Y)) ≤ μ) →

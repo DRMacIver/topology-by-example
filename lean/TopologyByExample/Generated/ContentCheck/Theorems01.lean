@@ -24,6 +24,9 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.MisraPart01
+public import TopologyByExample.Spaces.MisraPart03
+public import TopologyByExample.Spaces.MisraPart04
+public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.RealExtensions

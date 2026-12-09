@@ -26,7 +26,7 @@ _SHARD_RE = re.compile(r"WitnessShard\d{2}\.lean")
 def is_bundle_source_name(name: str) -> bool:
     return (
         name in SOURCE_NAMES
-        or name == "WitnessCore.lean"
+        or name in ("WitnessCore.lean", "CandidateTable.lean")
         or bool(_SHARED_RE.fullmatch(name))
         or bool(_SHARD_RE.fullmatch(name))
     )
@@ -41,6 +41,8 @@ def bundle_source_names(sources_or_manifest) -> tuple[str, ...]:
     )
     key_set = set(keys)
     ordered = []
+    if "CandidateTable.lean" in key_set:
+        ordered.append("CandidateTable.lean")
     if "CandidateCoverage.lean" in key_set:
         ordered.append("CandidateCoverage.lean")
     if "WitnessCore.lean" in key_set:

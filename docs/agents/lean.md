@@ -75,10 +75,12 @@ for a fixed-concurrency measurement, or `--threads auto` to use the local logica
 CPU count. An explicit `LEAN_NUM_THREADS` is respected when `--threads` is omitted.
 The tool first refuses to proceed unless Mathlib is prebuilt, moves this checkout's
 own build directory aside, and runs `lake build --wfail --no-cache`. It records
-wall and process CPU time, input hashes, compiler exit status and overlapping per-module elapsed
-times. It never deletes the previous build or the dependency cache. Run it with
+wall and process CPU time, CPU model when available, input hashes, compiler exit status and overlapping
+per-module elapsed times. It never deletes the previous build or the dependency cache. Run it with
 no other build using this checkout; choose a fresh output directory for each run.
 Other CPU-intensive work on the machine must be recorded when comparing timings.
+Prefer paired before/after runs on the same machine; matching runner labels and
+CPU counts alone do not establish comparable hardware performance.
 Restored project artifacts and incremental runs are not cold-build measurements.
 
 `--profile TopologyByExample.Theorems.Example` instead recompiles one already-built

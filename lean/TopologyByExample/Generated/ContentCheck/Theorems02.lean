@@ -27,7 +27,13 @@ public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.LambdaCompactHulls
+public import TopologyByExample.Spaces.LambdaMetacompactness
 public import TopologyByExample.Spaces.LambdaPseudocompact
+public import TopologyByExample.Spaces.LambdaRemainder
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.AlexandrovSpaces
