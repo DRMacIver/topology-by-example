@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3116.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/130
 notes: 'Yes: for every infinite compact metrizable X there is a continuous (not necessarily linear) surjection
   of C_p(X) onto C_p(X) × C_p(X). This is Proposition 5.4 of M. Krupski and W. Marciszewski, "A metrizable
   X with C_p(X) not homeomorphic to C_p(X) × C_p(X)", arXiv:1503.04229 (the arXiv version was read directly),
