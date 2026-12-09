@@ -239,7 +239,7 @@ def test_real_catalogue_and_solutions_load():
     assert len(cat.by_domain) == 10
     solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
     assert solved_by["deklanw"] == 3
-    assert solved_by["David R. MacIver"] == 14
+    assert solved_by["David R. MacIver"] >= 15
     assert solved_by["lucaswiman"] >= 17
     assert sum(solved_by.values()) == cat.solved_count
 
