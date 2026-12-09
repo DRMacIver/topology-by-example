@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1517
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CountablyCompactGenerators.disproved
+notes: >-
+  This answers Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), p. 377, Open Problem 6.6.5. Let S be the Σ-product of
+  aleph-one circles. The square of S is sequentially compact because every
+  sequence lies in a compact metrizable subproduct. It is nonmetrizable
+  because projection onto the first factor has nonclosed image in the full
+  circle product. For each countable ordinal a, pair a marker at a in one
+  factor with all elements supported up to a in the other. Taking both
+  choices of factor gives two metrizable subspaces that generate the square.
