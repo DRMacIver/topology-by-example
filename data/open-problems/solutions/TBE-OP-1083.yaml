@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1083.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/184
 notes: 'No: not every Tychonoff space X has a dense functionally countable subspace of C_p(X), so the
   answer to Problem 21 of V. V. Tkachuk, C_p-theory in 2022, Questions and Answers in General Topology
   41 (2023) (read), is negative. Problem 21 is the version for all Tychonoff spaces of Problem 22 (TBE-OP-3145),
