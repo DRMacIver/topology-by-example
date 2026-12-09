@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0627
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0627.disproved
+notes: >-
+  No. Masami Sakai, A realcompact non-Lindelöf space X such that Cp(X) is Lindelöf,
+  Questions Answers Gen. Topology 11 (1993), 123–126. The same example appears in
+  Sakai, A monotonically retractable realcompact space which is not Lindelöf,
+  Topology Proc. 52 (2018), 95–99, Proposition 2.2.
+  A surjective height function on the real line gives a subspace of the product
+  with the first uncountable ordinal whose ordinal projection is onto. A closed
+  embedding proves realcompactness. Truncating the ordinal coordinates approximates
+  finite tuples by countable subfamilies and yields a countable subcover for every
+  open cover of the pointwise function space.

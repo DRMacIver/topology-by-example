@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3312
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AbelianPotentialDensity.not_potentially_dense_precompact
+notes: >-
+  Negative. This formalizes the doubling obstruction in Dikranjan and Shakhmatov,
+  “Hewitt–Marczewski–Pondiczery type theorem for abelian groups and Markov’s
+  potential density”, Proc. Amer. Math. Soc. 138 (2010), Lemma 3.1 and Example
+  3.3 (doi:10.1090/S0002-9939-10-10302-5). In the example a large Boolean
+  factor ensures the required cardinal bound and an infinite cyclic subgroup
+  ensures Zariski density. Doubling the candidate dense subset gives only
+  countably many points, whose Hausdorff closure cannot contain the whole
+  doubled group. Thus no precompact Hausdorff group topology realizes the proposed density.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1471
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1471.proved
+notes: >-
+  Answers the cosmicity part of V. V. Tkachuk, Condensations of Cp(X) onto
+  σ-compact spaces, Problem 4.5. The image of each bounded cube is metrizable
+  by the library's Arhangel'skii–Ponomarev theorem on countably tight dyadic
+  compacta. On each cube compactness shows that the image depends on
+  countably many coordinates. Truncation and continuity give countably many
+  determining coordinates for the full power. Images of basis elements of
+  the resulting second-countable domain form a countable network.
+  No priority claim.
