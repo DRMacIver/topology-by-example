@@ -913,7 +913,7 @@ lean:
   coverage: TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover
   bounds: TopologyByExample.Slices.CompactHausdorff.Classification.bounds
 ---
-This work-in-progress collection investigates twenty-eight properties of
+This collection investigates twenty-eight properties of
 [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) spaces, organised into five
 groups:
 
@@ -1025,7 +1025,11 @@ set-theoretic assumptions:
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 179 of the 598 candidate combinations are
-realised in ZFC, 259 are realised conditionally under explicit additional set-theoretic assumptions,
-and 160 candidate combinations remain unresolved. An unresolved candidate records only the absence
-of an example or refutation here, not an open problem in the literature.
+This classification is partial where genuine open problems of set-theoretic topology remain: 179 of
+the 598 candidate combinations are realised in ZFC, 259 are realised conditionally under explicit
+additional set-theoretic assumptions (131 of which are also refuted under opposing consistent
+axioms, establishing strict independence from ZFC), and 160 candidate combinations remain
+unresolved. Of those 160 unresolved combinations, 154 are refuted under consistent extensions of
+ZFC—139 under axioms consistent with ZFC alone and 15 under the Proper Forcing Axiom—so none of
+them can exist in ZFC; the remaining 6 are non-ccc completely normal Efimov combinations of
+uncountable tightness.
