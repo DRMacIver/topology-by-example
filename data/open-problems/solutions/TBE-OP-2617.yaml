@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2617
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2617.proved
+notes: 'Yes. A regular T1 space is Hausdorff, so this is the special case of TBE-OP-2616. Formalizes K.
+  Motooka, Weak selections and countable compactness, Topology Proc. 53 (2019), Thm 1.5 (read in full):
+  every countably compact Hausdorff space with a continuous weak selection is weakly orderable. The formal
+  hypothesis asks for continuity on X × X, which the source''s Vietoris continuity on two-point sets implies.
+  Departures and reconstructions: van Douwen''s theorem that such spaces are sequentially compact (Topology
+  Appl. 34 (1990), Thm 2) is proved by a reconstruction via the infinite Ramsey theorem, van Douwen''s
+  paper not having been read; Motooka''s Lemma 3.1 is proved only for open-ray neighbourhoods, without
+  the regularity of the selection topology; the Motooka–Yamauchi theorem (Colloq. Math. 152 (2018), Thm
+  3.1) was read only through the authors'' RIMS Kôkyûroku 2064 announcement, and the proof of its Fact
+  3.4, only sketched there, is a reconstruction. Motooka''s Thm 1.6 gives the stronger conclusion of suborderability
+  in the regular case; that is not formalized here. Not claimed as new.'
