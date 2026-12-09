@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1173.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/125
 notes: 'No: a solvable totally minimal Hausdorff topological group need not be precompact. W. Xi and M.
   Shlossberg, "C-minimal topological groups", Forum Math. 33 (2021) (arXiv:2010.03208, read directly),
   Remark 3.12 and Example 3.13, answer Question 3.10(b) of Dikranjan–Megrelishvili negatively with the
