@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3369.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/157
 notes: 'No: some tree-like metric continuum has, for every ε > 0, a fixed-point-free continuous self-map
   moving every point by less than ε. P. Minc, A tree-like continuum admitting fixed point free maps with
   arbitrarily small trajectories, Topology Appl. 46 (1992), 99-106 (read in full), Theorem 4.2, constructs
