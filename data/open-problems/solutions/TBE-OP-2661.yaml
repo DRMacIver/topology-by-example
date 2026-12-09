@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2661
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2661.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'Yes, for every topology (the T₀ hypothesis is not needed): four dualizations give the same topology
+  as two. This is J. Kovár, "Sequence of dualizations of topological spaces is finite", Proc. Ninth Prague
+  Topological Symposium (2001), arXiv:math/0204132 (journal version Topology Appl. 130 (2003)). The Lean
+  proof follows Kovár''s Lemmas 2.1–2.3 (Lemma 2.1 being Burdick''s), Theorem 2.4 (compact saturated sets
+  of t stay compact saturated in the second dual, via Alexander''s subbase theorem) and Corollaries 2.5–2.6,
+  with a maximal family with the finite intersection property (Teichmüller–Tukey) in place of the transfinite
+  construction of Lemma 2.3. It settles the iteration part of Lawson and Mislove''s Problem 540, not the
+  question of which topologies are duals. The paper was not read by the formalizing agent; the proof was
+  reconstructed from a detailed summary by an OpenAI Codex literature check that read it. This formalizes
+  a published result and is not claimed as new.'

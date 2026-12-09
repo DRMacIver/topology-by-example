@@ -1,0 +1,59 @@
+% Auto-generated implication web TikZ diagram
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 1.1cm,
+  prop/.style={draw=linknavy, fill=boxbg, rounded corners=2pt, inner sep=3.5pt, font=\small\sffamily},
+  arr/.style={-{Stealth[length=5pt]}, thick, linknavy},
+  darr/.style={-{Stealth[length=5pt]}, thick, dashed, accentteal}
+]
+  % Left column: separation & sobriety
+  \node[prop] (zd) {$\mathrm{ZD}$};
+  \node[prop, below=of zd] (t2) {$T_2$};
+  \node[prop, below=of t2] (kc) {$\mathrm{KC}$};
+  \node[prop, below=of kc] (t1) {$T_1$};
+  \node[prop, below=of t1] (td) {$T_D$};
+  % Middle column: sobriety ladder
+  \node[prop, right=1.8cm of kc] (sob) {$\mathrm{Sob}$};
+  \node[prop, below=of sob] (wf) {$\mathrm{WF}$};
+  \node[prop, below=of wf] (dsp) {$d$-sp};
+  % Right column: order & local compactness ladder
+  \node[prop, right=1.8cm of zd] (fin) {$\mathrm{Fin}$};
+  \node[prop, below=of fin] (alex) {$\mathrm{Alex}$};
+  \node[prop, below=of alex] (bsp) {$B$-sp};
+  \node[prop, below=of bsp] (csp) {$C$-sp};
+  \node[prop, below=of csp] (lcmp) {$\mathrm{LCmp}$};
+  \node[prop, below=of lcmp] (core) {$\mathrm{Core}$};
+  % Far right: Noetherian & compactness
+  \node[prop, right=1.6cm of alex] (noeth) {$\mathrm{Noeth}$};
+  \node[prop, below=of noeth] (cob) {$\mathrm{COB}$};
+  \node[prop, below=of cob] (cmp) {$\mathrm{Cmp}$};
+  \node[prop, below=of cmp] (coh) {$\mathrm{Coh}$};
+  % Edges
+  \draw[arr] (zd) -- (t2);
+  \draw[arr] (t2) -- (kc);
+  \draw[arr] (kc) -- (t1);
+  \draw[arr] (t1) -- (td);
+  \draw[arr] (t2) -- (sob);
+  \draw[arr] (kc) -- (wf);
+  \draw[arr] (sob) -- (wf);
+  \draw[arr] (wf) -- (dsp);
+  \draw[arr] (t1) -- (dsp);
+  \draw[arr] (fin) -- (alex);
+  \draw[arr] (fin) -- (noeth);
+  \draw[arr] (fin) to[bend right=15] (sob);
+  \draw[arr] (alex) -- (bsp);
+  \draw[arr] (alex) to[bend left=10] (td);
+  \draw[arr] (bsp) -- (csp);
+  \draw[arr] (bsp) -- (cob);
+  \draw[arr] (csp) -- (lcmp);
+  \draw[arr] (cob) -- (lcmp);
+  \draw[arr] (lcmp) -- (core);
+  \draw[arr] (noeth) -- (cob);
+  \draw[arr] (noeth) to[bend left=25] (cmp);
+  \draw[arr] (noeth) to[bend left=35] (coh);
+  \draw[arr] (kc) to[bend right=18] (coh);
+\end{tikzpicture}
+\caption{Core unary implication web among the separation, sobriety, domain-theoretic, and compactness properties under ambient $T_0$. Multi-premise collapse theorems (such as $\mathrm{WF} \land \mathrm{Core} \to \mathrm{Sob} \land \mathrm{LCmp}$, $C\text{-sp} \land d\text{-sp} \to \mathrm{Sob} \land \mathrm{Scott}$, $T_D \land C\text{-sp} \leftrightarrow \mathrm{Alex}$, and $C\text{-sp} \land \mathrm{COB} \to B\text{-sp}$) tightly couple the vertical columns.}
+\label{fig:implication-web}
+\end{figure}

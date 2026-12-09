@@ -1,0 +1,30 @@
+id: homeomorphism-groups
+name: Homeomorphism groups
+status: research
+ambient:
+  - t0
+properties:
+  - rigid
+  - finite-homeomorphism-group
+  - countable-homeomorphism-group
+  - abelian-homeomorphism-group
+  - torsion-homeomorphism-group
+  - compact-open-homeo-group
+  - homogeneous
+  - bihomogeneous
+  - strongly-2-homogeneous
+  - uniquely-homogeneous
+  - finitely-many-orbits
+  - open-orbits
+  - homeomorphism-fixed-point-property
+  - strongly-locally-homogeneous
+  - countable-dense-homogeneous
+  - admits-topological-group-structure
+  - t1
+  - t2
+  - compact
+  - connected
+  - metrizable
+  - discrete
+  - finite
+witness_file: witnesses.txt

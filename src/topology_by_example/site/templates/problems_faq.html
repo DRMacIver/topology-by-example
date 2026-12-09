@@ -78,8 +78,8 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
   <ol>
     <li><strong>Read the exact Lean statement and all helper definitions</strong> in <code>Definitions.lean</code>, <code>DefinitionsExt.lean</code>, and the problem’s module before doing any math. Confirm there are no subtle conventions (such as Mathlib’s topology order where <code>t₁ ≤ t₂</code> means <code>t₁</code> is finer than <code>t₂</code>).</li>
     <li><strong>Check both directions early:</strong> try constructing a small counterexample space (from <code>lean/TopologyByExample/Spaces/</code> or Mathlib) in parallel with searching for a proof. Many frontier-mined problems can be resolved by a concrete counterexample or a short reduction to an existing theorem.</li>
-    <li><strong>Write the proof in a new file</strong> under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> that imports the target module and proves either <code>: TargetDecl</code> or <code>: ¬ TargetDecl</code>.</li>
-    <li><strong>Verify strictly:</strong> run <code>lake build --wfail</code>, <code>lake lint</code>, and inspect <code>#print axioms YourTheorem</code> to confirm only standard axioms appear.</li>
+    <li><strong>Write the proof in a new file</strong> under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> that imports the target module and proves either <code>: TargetDecl</code> or <code>: ¬ TargetDecl</code>. Put <strong>your own name</strong> (not David R. MacIver) in <code>Copyright</code> and <code>Authors:</code>, with an honest AI disclosure in the module docstring naming the AI system and the human operator. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—<code>lean/lakefile.toml</code> builds every module under <code>OpenProblems/Solutions/</code> automatically so concurrent PRs never conflict.</li>
+    <li><strong>Verify strictly:</strong> run <code>lake build --wfail</code>, <code>lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code>, and inspect <code>#print axioms YourTheorem</code> to confirm only standard axioms appear.</li>
   </ol>
 </section>
 
@@ -113,6 +113,6 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 
 <section class="op-section" id="claiming-credit" aria-labelledby="claiming-credit-h">
   <h2 id="claiming-credit-h">8. How do I claim credit on the leaderboard?</h2>
-  <p>Once your Lean proof passes <code>lake build --wfail</code> and <code>lake lint</code> locally, add an entry to <code>data/open-problems/solutions.yaml</code> naming the problem ID, resolution type, your name/GitHub handle, the AI agent and model used, and your Lean theorem declaration, then open a pull request. See <a href="{{ root }}problems/leaderboard.html#claim-credit">How to claim credit</a> on the leaderboard page for the exact YAML schema.</p>
+  <p>Once your Lean proof passes <code>lake build --wfail</code> and <code>lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code> locally, add a per-problem YAML file <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> naming the problem ID, resolution type, your name/GitHub handle, the AI agent and model used, and your Lean theorem declaration, then open a pull request. Because each resolved problem lives in its own YAML file and Lake discovers solution modules automatically, independent PRs touch no shared files and do not need to be stacked. See <a href="{{ root }}problems/leaderboard.html#claim-credit">How to claim credit</a> on the leaderboard page for the exact YAML schema.</p>
 </section>
 {% endblock %}

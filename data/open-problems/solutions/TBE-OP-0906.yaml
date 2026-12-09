@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0906
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0906.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
+notes: 'The counterexample is the Ψ-space of an almost disjoint family on ℕ indexed by branches of the
+  binary tree, following M. Hrušák and I. Martínez-Ruiz, "Selections and weak orderability", Fund. Math.
+  203 (2009), Theorem 2.7 (§§1–2 of the paper were read). Like every Ψ-space it is locally compact and
+  Hausdorff; a tournament on the nodes of the tree, built from the random tournament on ℕ, extends to
+  a continuous weak selection; and the family is chosen so that every linear order on the space is defeated
+  by two of its members, so the space is not weakly orderable. The formal proof follows the paper with
+  simplifications: it avoids the back-and-forth uniqueness of the random tournament, compares incomparable
+  tree nodes lexicographically, and folds the alignment conditions into a single recursion. Since the
+  space is locally compact, the paper already answers the locally compact case, which the catalogue''s
+  status note records as open. This formalizes a published result and is not claimed as new.'

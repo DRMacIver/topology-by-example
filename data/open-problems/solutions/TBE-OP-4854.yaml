@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4854
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4854.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The counterexample is the irrational slope space, a countable (hence ccc) Hausdorff space in which
+  the closures of any two nonempty open sets meet: every continuous real function on it is therefore constant,
+  so it is an F-space trivially, while the Hausdorff property gives disjoint nonempty open sets whose
+  closures meet, so it is not extremally disconnected. A standard construction; not claimed as new.'

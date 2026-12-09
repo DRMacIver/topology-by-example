@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4859
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4859.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The counterexample is the σ-product of the Cantor cube indexed by the subsets of ℝ (the points
+  with finitely many true coordinates): it is Hausdorff, ccc because it is dense in the Cantor cube, and
+  Fréchet–Urysohn (hence countably tight), yet every base has at least 2^𝔠 members, since a basic neighbourhood
+  of the point whose only true coordinate is i, inside the set where coordinate i is true, determines
+  i. A standard construction; not claimed as new.'

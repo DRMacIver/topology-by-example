@@ -43,6 +43,7 @@ public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.HilbertCube
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.KirchSpace
@@ -114,6 +115,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EllentuckMetacompact
@@ -128,6 +132,9 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -1105,6 +1112,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-countable: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension ℕ) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointCountable_coherentSpace
+-- particular-point-countable: d-space = true
+example : TopologyByExample.DSpace (TopologyByExample.ClosedExtension ℕ) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointCountable_dSpace
 -- particular-point-countable: has-closed-point = true
 example : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension ℕ) :=
     @TopologyByExample.hasClosedPoint_closedExtension ℕ _ TopologyByExample.hasClosedPoint_of_t1Space
@@ -1202,6 +1215,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- particular-point-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- particular-point-uncountable: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointUncountable_coherentSpace
+-- particular-point-uncountable: d-space = true
+example : TopologyByExample.DSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DomainTheorySeedValues.particularPointUncountable_dSpace
 -- particular-point-uncountable: has-closed-point = true
 example : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
     @TopologyByExample.hasClosedPoint_closedExtension (WithDiscreteTopology ℝ) _ TopologyByExample.hasClosedPoint_of_t1Space
@@ -1257,6 +1276,9 @@ example : BaireSpace (PrimeSpectrum ℤ) :=
 -- prime-ideal-topology: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_biconnected
+-- prime-ideal-topology: c-space = false
+example : ¬(TopologyByExample.CSpace (PrimeSpectrum ℤ)) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_not_cSpace
 -- prime-ideal-topology: compact = true
 example : CompactSpace (PrimeSpectrum ℤ) :=
     inferInstance
@@ -1272,15 +1294,27 @@ example : PreirreducibleSpace (PrimeSpectrum ℤ) :=
 -- prime-ideal-topology: locally-path-connected = true
 example : LocallyPathConnectedSpace (PrimeSpectrum ℤ) :=
     TopologyByExample.PrimeIdealTopology.locallyPathConnectedSpace
+-- prime-ideal-topology: noetherian = true
+example : TopologicalSpace.NoetherianSpace (PrimeSpectrum ℤ) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_noetherianSpace
 -- prime-ideal-topology: normal = false
 example : ¬(NormalSpace (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_normalSpace
 -- prime-ideal-topology: r0 = false
 example : ¬(R0Space (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_r0Space
+-- prime-ideal-topology: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace (PrimeSpectrum ℤ)) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_not_scottTopologySpace
 -- prime-ideal-topology: second-countable = true
 example : SecondCountableTopology (PrimeSpectrum ℤ) :=
     TopologyByExample.PrimeIdealTopology.secondCountableTopology
+-- prime-ideal-topology: sober = true
+example : TopologyByExample.SoberSpace (PrimeSpectrum ℤ) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_soberSpace
+-- prime-ideal-topology: t-d = false
+example : ¬(TopologyByExample.TDSpace (PrimeSpectrum ℤ)) :=
+    TopologyByExample.DomainTheorySeedValues.primeSpectrumInt_not_tdSpace
 -- prime-ideal-topology: t0 = true
 example : T0Space (PrimeSpectrum ℤ) :=
     inferInstance
@@ -1546,8 +1580,25 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of special-luzin-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
+-- two-open-rigid-dendrites
+noncomputable example : TopologicalSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) := inferInstance
+-- two-open-rigid-dendrites: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_abelian
+-- two-open-rigid-dendrites: finite-homeomorphism-group = true
+example : TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_finiteHomeo
+-- two-open-rigid-dendrites: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_not_hfpp
+-- two-open-rigid-dendrites: rigid = false
+example : ¬(TopologyByExample.RigidSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) :=
+    TopologyByExample.HomeoGroups.twoOpenRigidDendrites_not_rigid
 -- unit-interval
 noncomputable example : TopologicalSpace unitInterval := inferInstance
+-- unit-interval: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) :=
+    TopologyByExample.HomeoGroups.unitInterval_not_abelian
 -- unit-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace unitInterval :=
     TopologyByExample.arcConnectedSpace_unitInterval
@@ -1560,6 +1611,9 @@ example : ContractibleSpace unitInterval :=
 -- unit-interval: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) :=
     TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
+-- unit-interval: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup unitInterval) :=
+    TopologyByExample.HomeoGroups.unitInterval_not_countableHomeo
 -- unit-interval: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace unitInterval :=
     TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
@@ -1569,6 +1623,9 @@ example : TopologyByExample.EmbeddableInRealLine unitInterval :=
 -- unit-interval: finite = false
 example : ¬(Finite unitInterval) :=
     @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
+-- unit-interval: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace unitInterval :=
+    TopologyByExample.HomeoGroups.unitInterval_finitelyManyOrbits
 -- unit-interval: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty unitInterval :=
     TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
@@ -1587,6 +1644,9 @@ example : TopologicalSpace.MetrizableSpace unitInterval :=
 -- unit-interval: punctiform = false
 example : ¬(TopologyByExample.PunctiformSpace unitInterval) :=
     TopologyByExample.PolishSpaces.unitInterval_not_punctiform
+-- unit-interval: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval) :=
+    TopologyByExample.HomeoGroups.unitInterval_not_torsion
 -- Result unit-interval/fixed-point: Every continuous self-map has a fixed point
 noncomputable example := @TopologyByExample.UnitInterval.exists_isFixedPt
 assert_standard_axioms TopologyByExample.UnitInterval.exists_isFixedPt

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0361
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0361.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
+notes: Every bounded lattice has a 0,1-preserving lattice embedding into the lattice of topologies on
+  some set. This was proved by J. Harding and A. Pogel (Topology Appl. 105 (2000)); their paper was not
+  consulted, and the formal proof takes its own route. It proves Whitman's theorem that every lattice
+  embeds in a lattice of equivalence relations, in the style of Jónsson's construction with lattice-valued
+  distances, so that 0 and 1 go to the identity and the total relation; sending an equivalence relation
+  to the topology of its saturated sets then turns the order dual of the lattice of equivalence relations
+  into a sublattice of the lattice of topologies, with the identity relation going to the discrete topology
+  and the total relation to the indiscrete one. Applying Whitman's theorem to the order dual of the given
+  lattice gives the embedding. This formalizes a known result and is not claimed as new.

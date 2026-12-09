@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4834
+resolution: proved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4834.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The witness is a variant of the Tychonoff corkscrew: integer-indexed copies of the deleted square
+  [0, ω₁]² minus (ω₁, ω₁), glued alternately along the top and right edges, with two ideal ends. It is
+  regular and T₁, sequentially (hence countably) compact, and not completely regular, because every continuous
+  real function on the deleted square is eventually constant on both edges with the same value, so every
+  continuous real function on the corkscrew agrees at the two ends. A standard construction; not claimed
+  as new.'

@@ -1,0 +1,131 @@
+\chapter{Non-Hausdorff Compactness and Logic Duality}
+\label{ch:compactness-duality}
+
+In the Hausdorff category, compactness and local compactness interact cleanly
+because every compact set is closed, so finite intersections of compact sets
+are compact and compact-open sets are clopen. In the non-Hausdorff category
+these automatic properties break apart, splitting into six distinct invariants
+in Block~3: $\Cmp$, $\LCmp$, $\COB$, $\Coh$, $\Noeth$, and $\ZD$.
+
+\section{Compactness, Local Compactness, and Coherence}
+
+\begin{definition}[Coherent space]
+\label{def:coherent}
+A topological space $X$ is \emph{coherent} ($\Coh$) if the intersection of
+any two compact saturated subsets of $X$ is compact. In Lean~4:
+\texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Coherent\allowbreak{}Space}.
+\end{definition}
+
+Because every compact subset of a $\KC$ space is closed (and every subset of a
+$\Tone$ space is saturated), the intersection of two compact subsets of a $\KC$
+space is a closed subset of a compact set, hence compact; thus
+$\KC \implies \Coh$. On non-$\KC$ spaces, coherence can fail dramatically even
+for Alexandrov spaces: consider the infinite fan of pairs with two incomparable
+minimal points below an infinite discrete antichain
+(\texttt{Non\allowbreak{}Coherent\allowbreak{}Alexandrov\allowbreak{}Space}, \cref{sec:sp-noncoherent-alex}), where
+the two principal upper sets $\up a$ and $\up b$ are compact open yet their
+intersection $\up a \cap \up b$ is an infinite discrete open set, hence
+non-compact!
+
+Coherence is also independent of sobriety and local compactness: the open
+extension or disjoint sum of suitable non-coherent algebraic domains remains an
+algebraic domain (hence sober and locally compact) while failing coherence.
+When coherence is combined with compactness, local compactness, and sobriety,
+however, we enter the two premier duality classes of non-Hausdorff topology.
+
+\section{Stably Compact Spaces, Spectral Spaces, and Stone Duality}
+
+\begin{definition}[Stably compact, spectral, and Stone spaces]
+\label{def:stably-compact-spectral}
+Let $X$ be a $\Tzero$ topological space.
+\begin{enumerate}
+  \item $X$ is \emph{stably compact} if it is sober, compact, locally compact,
+    and coherent ($\Sob \land \Cmp \land \LCmp \land \Coh$).
+  \item $X$ is \emph{spectral} (Hochster~\cite{hochster1969,
+    dickmann-schwartz-tressl2019}) if it is sober, compact, has a basis of
+    compact open sets, and is coherent ($\Sob \land \Cmp \land \COB \land
+    \Coh$).
+  \item $X$ is a \emph{Stone space} (Boolean space, Stone~\cite{stone1936}) if
+    it is compact, Hausdorff, and zero-dimensional ($\Cmp \land \Ttwo \land
+    \ZD$).
+\end{enumerate}
+\end{definition}
+
+Because $\COB \implies \LCmp$ (\texttt{locally\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prespectral\allowbreak{}Space}),
+every spectral space is stably compact. Conversely, as we prove in
+\cref{thm:nachbin-hochster-duality}, adding $\Tone$ collapses stably compact
+spaces to compact Hausdorff spaces and collapses spectral spaces to Stone
+spaces. Even more sharply, our frontier analysis required the countable
+stably compact collapse: on \emph{countable} stably compact spaces, both a
+compact-open basis and second countability hold automatically:
+\[
+  \Cnt \land \Sob \land \Cmp \land \LCmp \land \Coh \implies \COB \land \mathrm{C}_2.
+\]
+These are formalised in
+\texttt{pre\allowbreak{}spectral\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}stably\allowbreak{}Compact}
+and
+\texttt{second\allowbreak{}Countable\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}of\_\allowbreak{}stably\allowbreak{}Compact}.
+Consequently, every countable stably compact space is automatically a
+second-countable spectral space! Second countability follows directly via the
+compact Hausdorff patch topology (\cref{thm:nachbin-hochster-duality}), since
+a countable compact Hausdorff space is second-countable, while the
+compact-open basis is constructed by interpolating a dyadic chain of open and
+compact saturated sets between $x \in U$ and cutting at a real level missed by
+the countable set $X$.
+
+\section{Noetherian Spaces}
+
+\begin{definition}[Noetherian topological space]
+\label{def:noetherian}
+A topological space $X$ is \emph{Noetherian} ($\Noeth$, Mathlib's
+\texttt{Noetherian\allowbreak{}Space}) if its lattice of open sets satisfies the ascending
+chain condition (equivalently, every open subset of $X$ is compact, or every
+subset of $X$ is compact).
+\end{definition}
+
+Noetherian spaces arise naturally as spectra of Noetherian commutative rings
+(such as $\Spec(\Z)$ and $\Spec(\R[x])$) and as topologies of well-quasi-ordered
+sets in verification and logic~\cite{goubault-larrecq2013}. Immediate
+consequences include:
+\begin{itemize}
+  \item $\Noeth \implies \Cmp \land \COB \land \Coh$: every open set is
+    compact (so the open sets themselves form a compact-open basis), and every
+    subset is compact (so intersections of compact saturated sets are trivially
+    compact).
+  \item $\Noeth \land \KC \implies \Fin$: in a $\KC$ space every compact subset
+    is closed; if every subset is compact then every subset is closed, so $X$
+    is discrete and compact, hence finite.
+  \item $\Noeth \land \Csp \implies \Bsp$: since $\Noeth \implies \COB$ and
+    $\Csp \land \COB \implies \Bsp$ (proved directly in
+    \texttt{b\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}noetherian\_\allowbreak{}of\_\allowbreak{}c\allowbreak{}Space}).
+  \item $\Noeth \land \Sob \land \TD \implies \Fin$
+    (\texttt{finite\_\allowbreak{}of\_\allowbreak{}noetherian\_\allowbreak{}of\_\allowbreak{}sober\_\allowbreak{}of\_\allowbreak{}td\allowbreak{}Space}): every
+    Noetherian sober $T_D$-space is finite!
+  \item $\Noeth \land \Sob \land \mathrm{C}_1 \implies \Cnt$
+    (\texttt{countable\_\allowbreak{}of\_\allowbreak{}noetherian\_\allowbreak{}of\_\allowbreak{}sober\_\allowbreak{}of\_\allowbreak{}first\allowbreak{}Countable}):
+    every first-countable Noetherian sober space is countable! Likewise,
+    $\Noeth \land \TD \land \Dsp \land \mathrm{C}_1 \implies \Cnt$
+    (\texttt{countable\_\allowbreak{}of\_\allowbreak{}noetherian\_\allowbreak{}of\_\allowbreak{}td\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}first\allowbreak{}Countable}).
+\end{itemize}
+
+These sharp theorems explain why the Noetherian layer compresses so
+dramatically---to just $\DTNumNoethTot$ candidate profiles---and why uncountable
+Noetherian spectral spaces such as $\Spec(\R[x])$ (modeled by
+\texttt{Spec\allowbreak{}Real\allowbreak{}Space}) must fail first countability.
+
+\section{Zero-Dimensionality and Its Collapse on Non-Hausdorff Spaces}
+
+A space $X$ is \emph{zero-dimensional} ($\ZD$) if it has a basis of clopen
+sets. Under our ambient $\Tzero$ hypothesis, clopen sets separate points
+symmetrically: if $x \in U$ and $y \notin U$ for a clopen set $U$, then $U$ and
+$X \setminus U$ are disjoint open neighbourhoods of $x$ and $y$. Therefore
+$\ZD \implies \Ttwo$ under ambient $\Tzero$! In particular, every non-Hausdorff
+$\Tzero$ space fails $\ZD$, and the true non-Hausdorff counterpart of
+zero-dimensionality is $\COB$. On $\KC$ (and hence $\Ttwo$) spaces, $\COB$ and
+$\ZD \land \LCmp$ coincide:
+\[
+  \KC \land \COB \implies \ZD, \qquad \ZD \land \LCmp \implies \COB.
+\]
+Thus Block~3 smoothly bridges classical Boolean/Stone duality on Hausdorff
+spaces with Hochster's spectral duality and Nachbin's stably compact duality on
+non-Hausdorff spaces.

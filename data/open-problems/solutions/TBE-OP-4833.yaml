@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4833
+resolution: proved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4833.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: 'The witness is the space of ordinals α ≤ ω₁·ω of countable cofinality (ω₁·ω + 1 with the points
+  ω₁·(n+1) deleted): it is Hausdorff and completely normal as a subspace of an ordinal space, sequentially
+  compact because every sequence of ordinals has a nonincreasing subsequence (eventually constant) or
+  a strictly increasing one (converging to its supremum, which has countable cofinality), and not weakly
+  locally compact because a compact neighbourhood of ω₁·ω would be closed in the ordinals and so contain
+  a deleted point. A standard construction; not claimed as new.'

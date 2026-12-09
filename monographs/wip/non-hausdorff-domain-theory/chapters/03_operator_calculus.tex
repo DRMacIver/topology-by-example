@@ -1,0 +1,156 @@
+\chapter{The Five-Operator Calculus}
+\label{ch:operators}
+
+To witness \DTNumWitnessed{} distinct profiles across twenty-three properties
+without constructing hundreds of ad hoc examples by hand, we develop a
+systematic operator calculus over five classical topological constructors, all
+preserving ambient $\Tzero$:
+\begin{enumerate}
+  \item \textbf{Disjoint sum} $X \oplus Y$;
+  \item \textbf{Open extension (domain lifting)} $\OpExt{X} = X_\bot$;
+  \item \textbf{Closed extension (domain topping)} $\ClExt{X} = X^\top$;
+  \item \textbf{Binary product} $X \times Y$;
+  \item \textbf{One-point compactification} $\Opc{X}$.
+\end{enumerate}
+
+All transfer theorems for these five operators across the eleven new
+domain-theoretic properties are formalised in
+\texttt{Topology\allowbreak{}By\allowbreak{}Example/\allowbreak{}Theorems/\allowbreak{}Domain\allowbreak{}Theory\allowbreak{}Operator\allowbreak{}Transfers.\allowbreak{}lean},
+extending the repository's existing transfer library for the twelve classical
+properties. \Cref{tab:operator-transfers} summarises the exact transfer laws.
+
+\input{generated/operator_table}
+
+\section{Disjoint Sum (\texorpdfstring{$X \oplus Y$}{X + Y}): Universal Conjunction}
+
+For nonempty spaces $X$ and $Y$, the disjoint sum $X \oplus Y$ places the
+specialisation orders of $X$ and $Y$ side by side with no cross-comparisons.
+Its transfer behaviour is astonishingly uniform:
+
+\begin{proposition}[Disjoint-sum conjunction law]
+On nonempty $\Tzero$ spaces $X$ and $Y$, \emph{every single one} of the
+twenty-three study properties satisfies the exact conjunction law
+\[
+  P(X \oplus Y) \iff P(X) \land P(Y).
+\]
+\end{proposition}
+
+In boolean-profile terms, $X \oplus Y$ computes the bitwise \textsc{and} of the
+23-bit profiles of $X$ and $Y$! This single operator immediately closes the
+set of realised profiles under finite meets: whenever two spaces realise
+profiles $p$ and $q$, their disjoint sum realises $p \land q$. Notice why
+non-Hausdorff properties such as $\Sob$, $\WF$, $\Dsp$, $\Scott$, $\Bsp$,
+$\Csp$, $\Core$, $\COB$, $\Coh$, and $\Noeth$ all obey exact conjunction on
+$X \oplus Y$: irreducible closed sets, directed sets, compact saturated sets,
+and open sets decompose cleanly across the two clopen summands, with the single
+subtlety for $\Coh$ and $\WF$ that a compact saturated set $K \subseteq X
+\oplus Y$ splits as $K_X \oplus K_Y$ with both summands compact saturated.
+
+\section{Open Extension (\texorpdfstring{$\OpExt{X}$}{Ext\_op(X)}): Lifting and Compactification}
+
+In \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension X}, a single new point $\bot$ is
+adjoined whose only open neighbourhood is the entire space $\OpExt{X}$, while
+$X$ sits inside $\OpExt{X}$ as an open dense subspace. In the specialisation
+order, $\bot \le_\tau x$ for every $x \in X$ and $\bot$ is strictly below $X$:
+topologically, $\OpExt{X}$ is \emph{domain lifting} $X_\bot$!
+
+Its effect on the 23-bit profile is a razor-sharp surgical transformation:
+\begin{itemize}
+  \item \textbf{Forces compactness:} $\Cmp(\OpExt{X})$ is \emph{always true},
+    since any open cover must include the whole space to cover $\bot$.
+  \item \textbf{Kills $\Tone$, $\KC$, $\Ttwo$, and $\ZD$:} for any nonempty
+    $X$, $\OpExt{X}$ fails $\Tone$ (and hence $\KC$, $\Ttwo$, $\ZD$) because
+    $\bot \in \cl{\{x\}}$ for every $x \in X$.
+  \item \textbf{Preserves and reflects all eighteen remaining properties!}
+    Every one of $\TD$, $\Dsp$, $\WF$, $\Sob$, $\Alex$, $\Scott$, $\Bsp$,
+    $\Csp$, $\Core$, $\LCmp$, $\COB$, $\Coh$, $\Noeth$, $\Fin$, $\Cnt$,
+    $\mathrm{C}_1$, $\mathrm{C}_2$, and $\Baire$ holds in $\OpExt{X}$ if and
+    only if it holds in $X$.
+\end{itemize}
+
+In particular, applying $\OpExt{-}$ to any non-compact Hausdorff space (such as
+$\N$, $\Q$, or $\R$) immediately turns it into a compact non-$\Tone$ sober
+$T_D$-space retaining its exact local compactness, coherence, countability, and
+Baireness profile; applying $\OpExt{-}$ to a non-compact algebraic or
+continuous domain lifts it to a compact pointed domain.
+
+\section{Closed Extension (\texorpdfstring{$\ClExt{X}$}{Ext\_cl(X)}): Topping and Baire Regularisation}
+
+Dual to open extension, \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Extension X} adjoins a
+single new point $\top$ that is open and dense: the nonempty open sets of
+$\ClExt{X}$ are precisely $U \cup \{\top\}$ for $U \in \Olat(X)$, and $X$ sits
+inside $\ClExt{X}$ as a closed subspace. In the specialisation order,
+$x \le_\tau \top$ for every $x \in X$: topologically, $\ClExt{X}$ is
+\emph{domain topping} $X^\top$!
+
+Its effect on the 23-bit profile is the exact dual surgical move:
+\begin{itemize}
+  \item \textbf{Forces Baireness:} $\Baire(\ClExt{X})$ is \emph{always true},
+    because every dense open set contains the open dense singleton $\{\top\}$.
+  \item \textbf{Kills $\Tone$, $\KC$, $\Ttwo$, and $\ZD$:} for any nonempty
+    $X$, $\ClExt{X}$ fails $\Tone$ because $x \in \cl{\{\top\}}$ for all $x$.
+  \item \textbf{Preserves and reflects seventeen other properties:} $\TD$,
+    $\Dsp$, $\WF$, $\Sob$, $\Alex$, $\Bsp$, $\Csp$, $\Core$, $\Cmp$, $\LCmp$,
+    $\COB$, $\Coh$, $\Noeth$, $\Fin$, $\Cnt$, $\mathrm{C}_1$, and
+    $\mathrm{C}_2$ all hold in $\ClExt{X}$ if and only if they hold in $X$.
+  \item \textbf{Subtlety on $\Scott$:} Reflection holds unconditionally
+    (\texttt{Closed\allowbreak{}Extension.\allowbreak{}scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}closed\allowbreak{}Extension}),
+    and when $X$ is a $d$-space, $\Scott$ is also preserved
+    (\texttt{Closed\allowbreak{}Extension.\allowbreak{}scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Space}).
+    However, when $X$ \emph{fails} $\Dsp$, adjoining $\top$ can \emph{destroy}
+    the Scott topology: in $X = (\N, \le)$ with the upper Alexandrov topology,
+    $\N$ has no supremum so $\Scott(X)$ holds trivially, whereas in
+    $\ClExt{X} = \N \cup \{\top\}$, $\top$ becomes the supremum of $\N$, so
+    $\{\top\}$ is open in $\ClExt{X}$ yet \emph{not} Scott-open! This exact
+    mechanism produces our witness $\ClExt{\N_{\mathrm{up}}}$ for
+    $\Alex \land \Noeth \land \neg\Dsp \land \neg\Scott$
+    (\texttt{nat\allowbreak{}Upper\allowbreak{}Closed\allowbreak{}Ext\_\allowbreak{}not\_\allowbreak{}scott\allowbreak{}Topology\allowbreak{}Space}).
+\end{itemize}
+
+\section{Products (\texorpdfstring{$X \times Y$}{X x Y}) and One-Point Compactification (\texorpdfstring{$\Opc{X}$}{alpha(X)})}
+
+Binary products $X \times Y$ preserve and reflect $\Tzero$, $\TD$, $\Tone$,
+$\Ttwo$, $\Dsp$, $\Sob$, $\Alex$, $\Bsp$, $\Csp$, $\Core$, $\Cmp$, $\LCmp$,
+$\COB$, $\Noeth$, $\ZD$, $\Fin$, $\Cnt$, $\mathrm{C}_1$, and $\mathrm{C}_2$.
+Four subtleties require care in the non-Hausdorff setting:
+\begin{enumerate}
+  \item \textbf{$\KC$ on products:} $\KC(X \times Y)$ reflects onto nonempty
+    factors (\texttt{kc\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}left},
+    \texttt{kc\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}right}),
+    though products of $\KC$ spaces need not be $\KC$ in general.
+  \item \textbf{Scott topology on products:} In general, the product of two
+    Scott topologies can be strictly coarser than the Scott topology of the
+    product poset (the famous Isbell/Johnstone failure of Cartesian closedness
+    for $\mathbf{DCPO}$ with the Scott topology). Nevertheless, $\Scott(X
+    \times Y)$ always reflects onto its factors
+    (\texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}left},
+    \texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}right}),
+    and when either factor is finite (such as the Sierpi\'nski space $\Sierp$),
+    the product topology coincides with the Scott topology
+    (\texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}left},
+    \texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}right}).
+  \item \textbf{Well-filteredness and coherence on products:} Both reflect onto
+    nonempty factors, and both are preserved whenever one factor is finite
+    (such as $X \times \Sierp$, proved in
+    \texttt{well\allowbreak{}Filtered\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}right}
+    and
+    \texttt{coherent\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}right}),
+    allowing us to pair any space with $\Sierp$ to break $\Tone$ while keeping
+    $\WF$, $\Coh$, $\Cmp$, $\Noeth$, and $\Baire$ intact.
+  \item \textbf{Baireness on products:} While products of general Baire spaces
+    need not be Baire, Baireness reflects onto nonempty factors
+    (\texttt{baire\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}left},
+    \texttt{baire\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}right})
+    and is preserved whenever $X$ is Baire and $Y$ is locally compact and
+    well-filtered
+    (\texttt{baire\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}well\allowbreak{}Filtered}).
+\end{enumerate}
+
+Finally, the one-point compactification $\Opc{X}$ plays an essential role on
+the Hausdorff and $\KC$ edges of the study: applied to a locally compact
+non-compact Hausdorff space it yields a compact Hausdorff space; applied to a
+non-locally-compact first-countable Hausdorff space (such as $\Q$) or a
+non-locally-compact sequential Hausdorff space (such as the sequential fan) it
+produces compact $\KC \land \neg\Ttwo$ spaces witnessing the gap between $\KC$
+and $\Ttwo$. Baireness also reflects from $\Opc{X}$ onto $X$
+(\texttt{One\allowbreak{}Point.\allowbreak{}baire\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}one\allowbreak{}Point}).

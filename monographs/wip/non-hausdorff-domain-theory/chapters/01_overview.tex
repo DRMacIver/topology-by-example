@@ -1,0 +1,160 @@
+\chapter{Overview and Conventions}
+\label{ch:overview}
+
+This chapter establishes the ambient Kolmogorov setting, fixes the topological
+conventions used throughout the monograph, and summarises the current
+classification across all twenty-three properties and eight headline structural
+layers.
+
+\section{The Ambient Kolmogorov Setting and Specialisation Order}
+\label{sec:ambient-t0}
+
+Every space $X$ in this study is assumed to satisfy the ambient Kolmogorov
+separation axiom ($\Tzero$): for any two distinct points $x \ne y$ in $X$,
+there exists an open set containing exactly one of them. (The empty space
+trivially shares the finite discrete profile of the one-point space; when
+stating binary and extension operator laws in \cref{ch:operators}, we restrict
+to nonempty $\Tzero$ inputs.)
+
+\begin{definition}[Specialisation order and saturation]
+\label{def:specialisation}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item The \emph{specialisation preorder} $\le_\tau$ on $X$ is defined by
+    \[
+      x \le_\tau y \iff x \in \cl{\{y\}} \iff \forall U \in \Olat(X),\; (x \in U \implies y \in U).
+    \]
+    Equivalently, $x \le_\tau y$ holds precisely when every open neighbourhood
+    of $x$ also contains $y$. In Lean~4 this relation is formalised as
+    \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spec\allowbreak{}LE},
+    matching Mathlib's \texttt{specialization\allowbreak{}Preorder} directly
+    and opposing Mathlib's \texttt{Specializes}
+    (\texttt{Spec\allowbreak{}LE x y} $\iff$ $y \leadsto x$, proved in
+    \texttt{spec\allowbreak{}LE\_\allowbreak{}iff\_\allowbreak{}specializes}).
+  \item For a subset $A \subseteq X$, its \emph{upward closure} (or
+    \emph{saturation}) and \emph{downward closure} are
+    \[
+      \up A = \{ y \in X \mid \exists a \in A,\; a \le_\tau y \}, \qquad
+      \down A = \{ y \in X \mid \exists a \in A,\; y \le_\tau a \}.
+    \]
+    A subset $S \subseteq X$ is \emph{saturated} if $S = \bigcap \{ U \in
+    \Olat(X) \mid S \subseteq U \}$, which is equivalent to being upward closed
+    with respect to $\le_\tau$ ($S = \up S$). Every open set is saturated, and
+    every closed set is downward closed.
+\end{enumerate}
+\end{definition}
+
+The ambient $\Tzero$ axiom is exactly the condition that $\le_\tau$ is
+antisymmetric, hence a \emph{partial order}. At the opposite extreme, a space
+is $\Tone$ if and only if $\le_\tau$ is the discrete equality order ($x \le_\tau
+y \iff x = y$). In the gap between $\Tzero$ and $\Tone$ lies the entire world
+of non-Hausdorff order-topology: whenever a computation refines a partial state
+$x$ into a more defined state $y$, every semidecidable test satisfied by $x$
+remains satisfied by $y$, so $x \le_\tau y$~\cite{abramsky-jung1994,
+goubault-larrecq2013}.
+
+\begin{remark}[Sign convention]
+In algebraic geometry, the opposite specialisation convention ($x \le y \iff y
+\in \cl{\{x\}}$, matching inclusion of prime ideals $\mathfrak{p} \subseteq
+\mathfrak{q}$ in $\Spec(R)$) is also common. Domain theory uniformly adopts
+$x \le_\tau y \iff x \in \cl{\{y\}}$ so that open sets are \emph{upper} sets
+and continuous maps are \emph{monotone} ($x \le_\tau y \implies f(x) \le_\tau
+f(y)$). Under this convention, in the Sierpi\'nski space $\Sierp = \{\bot,
+\top\}$ with open sets $\{\emptyset, \{\top\}, \{\bot, \top\}\}$, we have
+$\bot \le_\tau \top$, and in $\Spec(\Z)$ the generic point $(0)$ sits at the
+top of the specialisation order while maximal ideals $(p)$ are minimal points.
+\end{remark}
+
+\section{Conventions for Non-Hausdorff Topology}
+\label{sec:conventions}
+
+Several classical topological terms have competing definitions in the
+non-Hausdorff literature. To prevent ambiguity, we fix our conventions cleanly
+from the outset and match them verbatim to Mathlib and
+Goubault-Larrecq~\cite{goubault-larrecq2013}:
+
+\begin{itemize}
+  \item \textbf{Compactness} ($\Cmp$): every open cover has a finite subcover
+    (often called \emph{quasicompact} in French and algebraic-geometry texts),
+    with \emph{no} Hausdorff separation assumed.
+  \item \textbf{Local compactness} ($\LCmp$): every point $x$ and every open
+    neighbourhood $U$ of $x$ admit a compact set $K$ and an open set $V$ with
+    $x \in V \subseteq K \subseteq U$ (compact neighbourhood bases, Mathlib's
+    \texttt{Locally\allowbreak{}Compact\allowbreak{}Space}). This is strictly stronger than weak local
+    compactness (existence of a single compact neighbourhood per point) on
+    non-Hausdorff spaces: for example, the open extension $\OpExt{\Q}$ of the
+    rationals is compact (hence weakly locally compact), yet fails $\LCmp$
+    because $\Q$ fails $\LCmp$.
+  \item \textbf{Zero-dimensionality} ($\ZD$): the space has a basis of clopen
+    sets. Under ambient $\Tzero$, every zero-dimensional space is already
+    Hausdorff ($\Ttwo$) and completely regular.
+  \item \textbf{Compact-open basis} ($\COB$): the space has a basis of
+    \emph{compact open} sets (Mathlib's \texttt{Prespectral\allowbreak{}Space}). This is the
+    non-Hausdorff analogue of zero-dimensionality: on $\KC$ (hence on $\Ttwo$)
+    spaces, every compact set is closed, so $\COB$ collapses to $\ZD \land
+    \LCmp$.
+  \item \textbf{Baire space} ($\Baire$): the intersection of any countable
+    family of dense open sets is dense (Mathlib's \texttt{Baire\allowbreak{}Space}).
+  \item \textbf{Finite and countable} ($\Fin$, $\Cnt$): $\Fin$ means finite
+    cardinality; $\Cnt$ means finite or countably infinite
+    ($\card{X} \le \aleph_0$).
+\end{itemize}
+
+\section{The Twenty-Three Study Properties}
+\label{sec:property-menu}
+
+The twenty-three properties are organised into four thematic blocks:
+\begin{enumerate}
+  \item \textbf{Separation and sobriety (7):} $T_D$ ($\TD$), $T_1$ ($\Tone$),
+    $\KC$-space ($\KC$), Hausdorff ($\Ttwo$), $d$-space ($\Dsp$),
+    well-filtered ($\WF$), and sober ($\Sob$).
+  \item \textbf{Order and domain structure (5):} Alexandrov ($\Alex$), Scott
+    topology ($\Scott$), $B$-space ($\Bsp$), $C$-space ($\Csp$), and
+    core-compact ($\Core$).
+  \item \textbf{Non-Hausdorff compactness and logic duality (6):} compact
+    ($\Cmp$), locally compact ($\LCmp$), compact-open basis ($\COB$), coherent
+    ($\Coh$), Noetherian ($\Noeth$), and zero-dimensional ($\ZD$).
+  \item \textbf{Size, countability, and completeness (5):} finite ($\Fin$),
+    countable ($\Cnt$), first-countable ($\mathrm{C}_1$), second-countable
+    ($\mathrm{C}_2$), and Baire ($\Baire$).
+\end{enumerate}
+
+The twelve properties $\Tone$, $\Ttwo$, $\Alex$, $\Cmp$, $\LCmp$, $\ZD$,
+$\Fin$, $\Cnt$, $\mathrm{C}_1$, $\mathrm{C}_2$, $\Baire$, and $\KC$ connect
+directly to existing library infrastructure, alongside the eleven new
+domain-theoretic and spectral properties $\TD$, $\Dsp$, $\WF$, $\Sob$,
+$\Scott$, $\Bsp$, $\Csp$, $\Core$, $\COB$, $\Coh$, and $\Noeth$ ($12 + 11 =
+23$).
+
+\section{Classification Dashboard}
+\label{sec:dashboard}
+
+\Cref{tab:dt-status,tab:dt-headline-layers,tab:dt-properties} record the
+machine-generated counts extracted directly from the Lean-verified certificate
+manifest for Version~\MonographVersion.
+
+\input{generated/summary_tables}
+
+Two structural features stand out immediately from the dashboard. First,
+out of $2^{23} = 8{,}388{,}608$ formal boolean assignments, our
+$\DTNumExclusions$ Lean-verified $\ZFC$ implication theorems eliminate more
+than $99.97\%$ of the search space, leaving just \DTNumCandidates{} candidate
+profiles. Second, every classical subclass of central interest in computer
+science and logic---finite spaces, Hausdorff spaces, Alexandrov/Kripke spaces,
+algebraic domains, continuous domains, spectral spaces, and stably compact
+spaces---is already $100\%$ classified in $\ZFC$, and all $1{,}012$ pairwise
+property combinations are completely resolved.
+
+\begin{remark}[Splitting Volume~1's indistinguishable spaces]
+\label{rem:vol1-splitting}
+In Volume~1's 28-property grid, the right-order topologies on $\N \cup \{\infty\}$,
+on the real unit interval $[0, 1]$, and on the rational unit interval
+$\Q \cap [0, 1]$ share an identical 28-bit profile. In our 23-property study,
+they separate into three completely distinct mathematical regimes:
+$\N \cup \{\infty\}$ is a countable Noetherian algebraic domain
+($\Bsp \land \Sob \land \Noeth \land \Cnt$); $[0, 1]$ with the upper (Scott)
+topology is an uncountable non-algebraic continuous domain
+($\Csp \land \neg\Bsp \land \Sob \land \neg\Noeth \land \neg\Cnt$); and
+$\Q \cap [0, 1]$ with the upper topology is a non-dcpo $C$-space that is
+neither a $d$-space nor sober ($\Csp \land \neg\Dsp \land \neg\Sob$).
+\end{remark}

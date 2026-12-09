@@ -1,0 +1,122 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+Classical general topology is overwhelmingly Hausdorff: from metric spaces and
+manifolds to compacta and functional analysis, distinct points are expected to
+have disjoint neighbourhoods. Yet in theoretical computer science, logic, and
+algebraic geometry, the most important topological spaces are deliberately
+non-Hausdorff. A computation observes semidecidable properties---open sets
+whose complements need not be open---so the observable topology carries an
+intrinsic asymmetric order of information, the specialisation preorder
+$x \le_\tau y \iff x \in \cl{\{y\}}$. Under the Kolmogorov separation axiom
+($\Tzero$), this preorder is a partial order, and topological spaces become
+simultaneously geometric objects and ordered models of computation, modal
+logic, and ring spectra~\cite{scott1972,abramsky-jung1994,gierz-et-al2003,
+goubault-larrecq2013}.
+
+This document is Version~\MonographVersion\ of an unnumbered
+\emph{work-in-progress monograph} in the \emph{Topology by Example} series
+devoted to a systematic, Lean-verified study of twenty-three topological
+properties across the non-Hausdorff and domain-theoretic landscape. Whereas
+Volume~1 (\emph{Separation, Connectedness, and Covering}) studies twenty-eight
+general properties across all topological spaces, restricting attention to
+$\Tzero$ spaces and replacing classical normality and connectedness axioms with
+sobriety, well-filteredness, $d$-space completeness, Scott topologies,
+$B$-spaces, $C$-spaces, core-compactness, coherence, compact-open bases, and
+Noetherianity brings the core structures of domain theory, Kripke semantics,
+and spectral duality into sharp focus.
+
+\begin{summarybox}[Current Status of the Classification (Version~\MonographVersion)]
+Over the twenty-three study properties (spanning $2^{23} = 8{,}388{,}608$
+formal truth assignments), our Lean~4 implication library under the ambient
+Kolmogorov hypothesis ($\Tzero$)---comprising $\DTNumExclusions$ canonical
+$\ZFC$ exclusion theorems (\cref{app:theorems})---reduces the universe of
+possible profiles to a machine-checked cover of \textbf{\DTNumCandidates{}
+candidate combinations}. Within this cover:
+\begin{itemize}
+  \item \textbf{\DTNumWitnessed{} distinct profiles (\DTShareResolved{})} are
+    realised unconditionally in $\ZFC$ by Lean-verified $\Tzero$ spaces and
+    operator constructions, leaving \textbf{\DTNumUnresolved{} unresolved
+    candidates};
+  \item across all $1{,}012$ signed pairs of properties,
+    \textbf{\DTNumUnresolvedPairs{} remain unresolved} ($100.0\%$ of all
+    size-$\le 2$ combinations are settled in $\ZFC$);
+  \item seven of the eight headline structural layers are $100\%$ classified in
+    $\ZFC$: finite $\Tzero$ spaces ($2/2$), Hausdorff spaces
+    ($\DTNumTtwoWit/\DTNumTtwoTot$), Alexandrov / Kripke spaces
+    ($\DTNumAlexWit/\DTNumAlexTot$), algebraic domains
+    ($\DTNumAlgWit/\DTNumAlgTot$), continuous domains
+    ($\DTNumContWit/\DTNumContTot$), spectral spaces
+    ($\DTNumSpecWit/\DTNumSpecTot$), and stably compact spaces
+    ($\DTNumStabCmpWit/\DTNumStabCmpTot$);
+  \item the eighth headline layer, Noetherian $\Tzero$ spaces, stands at
+    $\DTNumNoethWit/\DTNumNoethTot$, with all $\DTNumNoethMiss$ remaining
+    candidates non-sober ($\Noeth \land \neg\Sob$, led by $8$ profiles in the
+    delicate non-sober Noetherian Scott $d$-space regime);
+  \item all eight landmark foundational theorems of non-Hausdorff topology and
+    domain theory---Hofmann--Mislove, Hofmann--Lawson and Xi--Lawson, the
+    continuous and algebraic domain characterisations, Ern\'e's ABC and
+    Alexandrov--Kripke equivalences, Day--Kelly / Isbell exponentiability, the
+    non-Hausdorff Baire category theorem, Nachbin--Hochster patch duality, and
+    Kleene's fixed-point theorem---are completely formalised in Lean~4 in pure
+    $\ZFC$ (\cref{ch:landmarks}).
+\end{itemize}
+\end{summarybox}
+
+\section*{Work-in-Progress Status and Honest Scope}
+
+Unlike a numbered volume in the \emph{Topology by Example} series, this WIP
+monograph (Version~\MonographVersion) makes no claim of complete
+classification. Its \DTNumUnresolved{} unresolved candidates record the current
+boundary of what has been formalised in Lean~4 here, not a list of open
+problems in the literature. Many remaining profiles outside the headline layers
+correspond to known constructions (such as additional non-sober well-filtered
+spaces, locally compact non-quasicontinuous Scott spaces, or core-compact
+non-locally-compact variations) or to further $\ZFC$ implication theorems not
+yet formalised. At the same time, settling every pairwise interaction, every
+headline domain-theoretic and spectral layer, and all eight foundational
+theorems gives a solid, machine-checked backbone for the subject.
+
+\section*{Pure Topological Invariance and Formal Verification}
+
+A deliberate design principle of this study is that every one of the
+twenty-three properties is a \emph{pure topological invariant}, defined without
+reference to an externally supplied order. Whenever an order-theoretic concept
+appears---directed completeness ($\Dsp$), the Scott topology ($\Scott$), the
+way-below relation ($\Csp$), or compact elements ($\Bsp$)---it is defined
+intrinsically via the specialisation order $\le_\tau$ of the topology itself.
+For a $\Tzero$ space, $\le_\tau$ is a partial order, and every homeomorphism is
+automatically an order isomorphism.
+
+Every property definition, implication theorem, landmark foundational theorem,
+operator transfer law, base-space evaluation, and candidate cover bound marked
+as verified in this monograph is machine-checked in Lean~4 against a pinned
+snapshot of Mathlib, in pure $\ZFC$ with no additional set-theoretic axioms.
+
+\section*{How to Read This Monograph}
+
+\begin{itemize}
+  \item \textbf{\Cref{ch:overview}} introduces the ambient $\Tzero$ setting,
+    the specialisation order, the twenty-three properties, and the
+    Version~\MonographVersion\ classification dashboard
+    (\cref{tab:dt-status,tab:dt-headline-layers,tab:dt-properties}).
+  \item \textbf{Part~\ref{part:foundations}} (\crefrange{ch:separation}{ch:implications})
+    develops the four thematic blocks of properties---separation and sobriety,
+    order and domain structure, non-Hausdorff compactness and duality, and
+    countability and Baireness---and maps the implication web connecting them.
+  \item \textbf{Part~\ref{part:theorems-operators}}
+    (\cref{ch:landmarks,ch:operators}) presents complete statements and proof
+    ideas for all eight Lean-verified landmark theorems of domain theory,
+    followed by the five-operator calculus ($X \oplus Y$, $\OpExt{X}$,
+    $\ClExt{X}$, $X \times Y$, and $\Opc{X}$) that generates the verified
+    witness atlas.
+  \item \textbf{Part~\ref{part:atlas-frontier}}
+    (\cref{ch:spaces,ch:frontier}) tours the key landmark spaces of the study
+    (from the Sierpi\'nski space and Scott intervals to Johnstone's non-sober
+    dcpo, the Hofmann--Lawson space, and $\Spec(\Z)$) and analyses the
+    remaining classification frontier.
+  \item \textbf{Appendices~\ref{app:zfc}--\ref{app:theorems}} provide
+    machine-generated profile tables for headline layers, the complete
+    base-space inventory with Lean type cross-references, and the full catalogue
+    of exclusion theorems enforced in the Lean~4 certificate.
+\end{itemize}
