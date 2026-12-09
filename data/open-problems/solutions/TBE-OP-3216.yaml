@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3216.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/192
 notes: 'Yes: formalizes, in the linear case, the theorem of M. Krupski, ''On κ-pseudocompactess and uniform
   homeomorphisms of function spaces'', arXiv:2211.13266 (read; a published version is listed as Results
   Math. 78 (2023), paper 154, not read), Theorem 1.1: for every infinite cardinal κ, if C_p(X) and C_p(Y)
