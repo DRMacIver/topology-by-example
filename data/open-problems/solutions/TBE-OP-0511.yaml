@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0511
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0511.proved
+notes: 'Yes, in ZFC, as an immediate corollary of a known theorem: since 𝔟 ≤ 𝔡 ≤ 𝔠, the hypothesis 𝔟 =
+  𝔠 gives 𝔡 = 𝔠, and J. Ketonen, "On the existence of P-points in the Stone-Čech compactification of integers",
+  Fund. Math. 92 (1976) 91-94, Theorem 1.2 (read directly), proves that 𝔡 = 𝔠 implies that a P-point exists.
+  The Lean proof uses the library''s existing formalization of Ketonen''s theorem (SetTheory.existsPPointUltrafilter_of_dominatingNumber_eq_continuum,
+  whose proof follows Halbeisen''s textbook) and adds only a lemma identifying the two definitions of
+  the bounding number. The cited source, Blass''s handbook chapter on combinatorial cardinal characteristics,
+  was not read directly: an OpenAI Codex literature search reports that it records Ketonen''s theorem
+  and does not pose this implication as a question, so the entry records a consequence of a known theorem
+  rather than a question from the literature. Not claimed as new.'

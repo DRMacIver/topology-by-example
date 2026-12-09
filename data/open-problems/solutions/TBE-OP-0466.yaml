@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0466
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0466.disproved
+notes: 'No: the compact case of Question 2.8 of A. V. Arhangel''skii and R. Buzyakova, "Better subtopologies"
+  (arXiv:2510.16254; question read directly in the arXiv version), is answered negatively by I. Juhász,
+  J. van Mill and L. Soukup, "Condensations with extra properties", arXiv:2511.13850 (2025), a preprint,
+  Section 4.3 (read directly): a discrete group of cardinality ℵ_ω condenses onto a compact space but
+  not onto a compact topological group, because an infinite compact group has cardinality 2^τ for some
+  τ (Comfort). They also answer the refinement to groups of the right cardinality (ℝ, and ℤ × (S¹)^τ,
+  do not condense onto compact homogeneous spaces); that refinement is not formalized here. The Lean witness
+  differs from the paper''s: the discrete group ℤ condenses onto the one-point compactification of ℕ,
+  while a countable compact Hausdorff group is finite by the Baire category theorem. The witness is locally
+  compact, so it also answers the locally compact form quoted in the preprint. Not claimed as new.'
