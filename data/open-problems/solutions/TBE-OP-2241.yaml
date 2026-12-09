@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2241
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2241.disproved
+notes: 'No: a compact, separable, totally disconnected, monotonically normal Hausdorff space need not
+  be orderable (Purisch''s orderability problem, Problem A15 of Rudin''s list in Pearl''s Problems from
+  Topology Proceedings). J. Nikiel, S. Purisch and L. B. Treybig, "Separable zero-dimensional spaces which
+  are continuous images of ordered compacta", Houston J. Math. 24 (1998), no. 1, 45–56, Theorem 4.2 (Sections
+  1 and 4 read directly), construct a compact, separable, zero-dimensional, monotonically normal space
+  that is a continuous image of an ordered compactum and not orderable, and present it as refuting Purisch''s
+  1973 conjecture that monotone normality and orderability coincide for compact, separable, zero-dimensional
+  spaces. The witness is the paper''s Construction 5, presented in Lean as a quotient of [0, 1] ×ₗ {0,
+  1, 2} (the paper''s Proposition 4.1, left there to the reader, is not formalized). The two results of
+  Heath, Lutzer and Zenor that the paper cites for monotone normality (ordered spaces are monotonically
+  normal; closed continuous images preserve it) were not read and are proved with the agents'' own arguments.
+  The non-orderability proof follows the structure of the paper''s argument, with its Claim 1 replaced
+  by a weaker statement proved by the agents'' own one-sided accumulation argument and its Claim 2 restructured
+  as a nowhere-density statement. Not checked by a human. Not claimed as new.'
