@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4778
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4778.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/121
+notes: 'The question is Question 4.35 of the survey ''Dimension theory and Alexandroff topological spaces''
+  by D. N. Georgiou, Y. Hattori, A. C. Megaritis and F. Sereti (Questions and Answers in General Topology
+  42 (2024)), which was read; it is posed there for arbitrary Alexandroff T0-spaces, finite ones included.
+  Answered yes by a finite example: the ''broom'' with n + 1 minimal points below the bottom of a chain
+  of m points, with the upper-set topology, has ind = m and dim = n. The answer follows quickly from facts
+  recorded in the survey (ind of an Alexandroff T0-space is the height of its specialization order; the
+  covering dimension of a finite space is determined by its minimal open sets). No published source recording
+  this answer was found. The construction and proof are the agents'' own, not checked by a human. It may
+  well be known or folklore. Not claimed as new.'
