@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4690
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4690.proved
+notes: >-
+  The rescaled real coordinate maps the circle onto the interval. Every continuous
+  interval-valued map on the circle coincides with it somewhere, by the intermediate
+  value theorem. The module also proves the second assertion in Pearl's problem G32.
+  Every embedded circle in a finite graph admits a retraction, and composing that
+  retraction with an antipodal rotation gives a fixed-point-free self-map. Hence
+  a finite graph that is the target of a universal map contains no simple closed
+  curve. See E. Pearl (ed.), Problems from Topology Proceedings (2003), contributed
+  problem G32, printed p. 27, and J. D. Haywood, A partial characterization of
+  universal images of graphs using decompositions of trees, Topology Proc. 22
+  (1997), 227–238, Definition 7.
