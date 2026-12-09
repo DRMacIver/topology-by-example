@@ -17,8 +17,9 @@ nonempty open set and the picker chooses a point of it; the picker wins if the c
 a closed discrete set). The question is V. V. Tkachuk's, recorded in his survey *`C_p`-theory in
 2022*, Questions and Answers in General Topology 41 (2023), Problem 47.
 
-*Sources.* The QAGT text itself was not read, so the exact printed wording of Problem 47 is
-unverified. The reading formalized in the catalogue (the picker, with perfect information, wins
+*Sources.* The QAGT survey was read after this file was first written: its Problem 47 and its
+definition of the game `CD(X)` agree with the formalized reading. That reading (the picker, with
+perfect information, wins
 `CD(C_p(X))`; the other player may name any nonempty open set; the picked set must be closed and
 discrete) agrees with the description of the game `CD(X)` by S. Clontz and J. Holshouser,
 *Limited information strategies and discrete selectivity*, Topology Appl. (2019) (read in the
