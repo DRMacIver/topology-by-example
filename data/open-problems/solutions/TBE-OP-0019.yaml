@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0019
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved
+notes: 'Yes: a normal T1 space X such that X × Y is normal for every normal T1 space Y is discrete. This
+  is the theorem of M. Atsuji and M. E. Rudin that settles Morita''s conjecture M(a). Atsuji, "On normality
+  of the product of two spaces", Fourth Prague Topological Symposium 1976, Part B (1977) 25-27, reduced
+  it to κ-Dowker spaces: if p is a non-isolated point of X and κ is the least cardinality of a set accumulating
+  at p and not containing it, X × Y is not normal whenever Y carries a decreasing κ-sequence of closed
+  sets with empty intersection and no open expansion with empty intersection. Rudin, "κ-Dowker spaces",
+  Czechoslovak Math. J. 28 (1978) 324-326, constructed a normal Hausdorff such space for every infinite
+  cardinal κ, by generalising her 1971 Dowker space (Fund. Math. 73). The Lean proof formalizes Atsuji''s
+  reduction and Rudin''s construction; the space is built in Type 1 and transported to Type. Morita''s
+  problem (Fourth Prague Topological Symposium, Part B (1977) 296-297), Atsuji''s paper and Rudin''s 1978
+  paper were read directly; the 1990 Open Problems in Topology chapter cited by the catalogue itself notes
+  that κ-Dowker spaces give M(a). Rudin''s 1971 paper was not read directly: its construction was followed
+  through the library''s formalization in TopologyByExample.Spaces.RudinPart01 and RudinPart02 and a literature
+  summary. Chiba, Przymusiński and Rudin (1986) was not consulted. The files TbeOp0019.Basic and TbeOp0019.Normal
+  are adapted from RudinPart01 and RudinPart02 (and credit their author), and Cardinals, Limit, Closed
+  and Cone generalise lemmas from them, from countably many coordinates to κ many. Not claimed as new.'
