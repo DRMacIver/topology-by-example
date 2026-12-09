@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4475.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/161
 notes: 'No: a metric continuum with the property of Kelley need not have X × [0, 1] semi-Kelley. This
   is Theorem 2.2 (1), (2) of E. Castañeda-Alvarado and I. Vidal-Escobar, "Property of being semi-Kelley
   for the cartesian products and hyperspaces", Comment. Math. Univ. Carolin. 58 (2017) 359–369, for the

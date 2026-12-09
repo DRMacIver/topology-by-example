@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0722.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/161
 notes: 'No: a metric continuum with the property of Kelley need not have X × [0, 1] with the property
   of Kelley. This is Theorem 1 (1.1), (1.2) of J. J. Charatonik and W. J. Charatonik, "Property of Kelley
   for the Cartesian products and hyperspaces", Proc. Amer. Math. Soc. 136 (2008) 341–346, which presents
