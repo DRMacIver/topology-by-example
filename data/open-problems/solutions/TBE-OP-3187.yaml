@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3187.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/202
 notes: 'Yes: for every uncountable first-countable compact Hausdorff space X, Player P has a winning strategy
   in the discrete selection game CD(C_p(X, [0, 1])), in which Player O names nonempty open sets and P
   picks a point from each, winning if the points picked form a closed discrete set. The question is Problem
