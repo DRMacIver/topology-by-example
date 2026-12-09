@@ -16,6 +16,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.Sierpinski
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -97,7 +98,7 @@ import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
 /-!
-Generated shared base-space witness facts (shard 00).
+Generated shared intermediate witness facts (shard 00).
 
 The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and
 Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
@@ -219,7 +220,7 @@ theorem fact52 : T2Space ℝ := by
   | infer_instance
   |
     have h68 : (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (T2Space ℝ) := by
-      clear * - 
+      clear * -
       let X : Type _ := ℝ
       intro h1
       first
@@ -235,4 +236,24 @@ theorem fact55 : ¬(TotallyDisconnectedSpace ℝ) :=
   propLogic2 _ _ fact50 (fun _ ↦ «conditional_rule.totally-disconnected-implies-punctiform» (X := (ℝ)))
 theorem fact56 : ¬(TotallySeparatedSpace ℝ) :=
   propLogic2 _ _ fact55 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (ℝ)))
+theorem fact57 : Finite Prop := inferInstance
+theorem fact58 : CompactSpace Prop :=
+  propLogic0 _ _ fact57 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (Prop)))
+theorem fact59 : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+theorem fact60 : PreconnectedSpace Prop :=
+  propLogic0 _ _ fact59 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Prop)))
+theorem fact61 : Countable Prop :=
+  propLogic0 _ _ fact57 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (Prop)))
+theorem fact62 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
+theorem fact63 : ¬(T2Space Prop) :=
+  propLogic2 _ _ fact62 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Prop)))
+theorem fact64 : ¬(TopologicalSpace.MetrizableSpace Prop) :=
+  propLogic6 _ _ fact63 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Prop)))
+theorem fact65 : ¬(DiscreteTopology Prop) :=
+  propLogic6 _ _ fact64 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Prop)))
+theorem fact66 : TopologyByExample.FinitelyManyOrbitsSpace Prop :=
+  propLogic1 _ _ fact57 (fun _ ↦ «conditional_rule.finite-implies-finitely-many-orbits» (X := (Prop)))
+theorem fact67 : T0Space Prop := inferInstance
+theorem fact68 : TopologyByExample.ScatteredSpace Prop :=
+  propLogic12 _ _ _ fact57 fact67 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (Prop)))
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses.Shared00

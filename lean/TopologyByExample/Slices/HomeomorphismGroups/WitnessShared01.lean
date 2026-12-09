@@ -98,7 +98,7 @@ import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
 /-!
-Generated shared base-space witness facts (shard 01).
+Generated shared intermediate witness facts (shard 01).
 
 The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and
 Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
@@ -181,7 +181,7 @@ theorem fact19 : T2Space Bool :=
 theorem fact20 : T1Space Bool :=
   propLogic0 _ _ fact19 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool)))
 theorem fact21 : TotallyDisconnectedSpace Bool :=
-  propLogic12 _ _ _ _ fact3 fact9 fact8 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
+  propLogic13 _ _ _ _ fact3 fact9 fact8 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
 theorem fact22 : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
 theorem fact23 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
 theorem fact24 : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HalfOpenInterval.not_compactSpace
@@ -202,7 +202,7 @@ theorem fact33 : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompac
 theorem fact34 : WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
   propLogic1 _ _ fact33 (fun h1 ↦ «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact» (X := (Set.Ico (0 : ℝ) 1)) (h1 := h1))
 theorem fact35 : LocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic13 _ _ _ fact32 fact34 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Set.Ico (0 : ℝ) 1)))
+  propLogic14 _ _ _ fact32 fact34 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Set.Ico (0 : ℝ) 1)))
 theorem fact36 : ¬(TopologyByExample.RigidSpace (Set.Ico (0 : ℝ) 1)) :=
   propLogic2 _ _ fact22 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (Set.Ico (0 : ℝ) 1)))
 theorem fact37 : T2Space (Set.Ico (0 : ℝ) 1) :=
@@ -218,7 +218,7 @@ theorem fact42 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.R
 theorem fact43 : CompactSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.compactSpace
 theorem fact44 : T2Space TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.t2Space
 theorem fact45 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RigidDendrite :=
-  propLogic14 _ _ _ fact43 fact44 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.RigidDendrite)))
+  propLogic12 _ _ _ fact43 fact44 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.RigidDendrite)))
 theorem fact46 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.isCompletelyMetrizableSpace
 theorem fact47 : TopologyByExample.FixedPointProperty TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.fixedPointProperty
 theorem fact48 : PreconnectedSpace TopologyByExample.RigidDendrite :=
@@ -229,7 +229,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact51 : ¬(∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) := by
   have h70 : (SecondCountableTopology TopologyByExample.RigidDendrite) → (∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RigidDendrite
     intro h1 h2
     let : SecondCountableTopology TopologyByExample.RigidDendrite := h1

@@ -77,7 +77,7 @@ def test_all_bundle_public_definitions_have_local_docstrings(toy_content):
 def test_recursive_certificate_chunks_are_documented():
     from study_certificate import build_certificate, render
 
-    data = build_certificate([f'p{i}' for i in range(7)], list(range(7)), [[1, -1]], ['tautology'])
+    data = build_certificate([f'p{i}' for i in range(10)], list(range(10)), [[1, -1]], ['tautology'])
     source = render(data)
     docs = public_definition_docs(source)
     certificates = {n.removeprefix('cert') for n in docs if n.startswith('cert')}
@@ -196,6 +196,6 @@ def test_verifier_options_match_the_pinned_package_options():
                 yield from options(value, name + '.')
             else:
                 yield f'-D{name}={str(value).lower() if isinstance(value, bool) else value}'
-    expected = set(options(config['leanOptions']))
+    expected = {*options(config['leanOptions']), *config.get('moreLeanArgs', [])}
     assert set(bundle.COMPILER_OPTIONS) == {'--error=warning', *expected}
     assert len(bundle.COMPILER_OPTIONS) == len(expected) + 1

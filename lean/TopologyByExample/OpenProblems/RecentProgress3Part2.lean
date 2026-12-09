@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Pure-Topology Problems from *Recent Progress in General Topology III* (Part 2)

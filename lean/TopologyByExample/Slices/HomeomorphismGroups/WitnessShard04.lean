@@ -144,15 +144,15 @@ private theorem fact6 : TopologyByExample.HomeomorphismFixedPointProperty (Set.I
 private theorem fact7 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
   propLogic2 _ _ fact5 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact8 : TopologicalSpace.IsCompletelyMetrizableSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic13 _ _ _ Shared01.fact31 Shared01.fact34 (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (Set.Ico (0 : ℝ) 1)))
+  propLogic14 _ _ _ Shared01.fact31 Shared01.fact34 (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact9 : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) :=
   propLogic0 _ _ Shared01.fact33 (fun h1 ↦ «conditional_rule.sigma-locally-compact-implies-sigma-compact» (X := (Set.Ico (0 : ℝ) 1)) (h1 := h1))
 private theorem fact10 : LindelofSpace (Set.Ico (0 : ℝ) 1) :=
   propLogic0 _ _ fact9 (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact11 : TopologicalSpace.SeparableSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic37 _ _ _ Shared01.fact31 fact10 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (Set.Ico (0 : ℝ) 1)))
+  propLogic41 _ _ _ Shared01.fact31 fact10 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact12 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
-  propLogic71 _ _ _ _ _ _ fact8 fact11 Shared01.fact26 Shared01.fact35 fact2 (fun _ _ _ _ _ ↦ «conditional_rule.connected-locally-compact-polish-cdh-implies-bihomogeneous» (X := (Set.Ico (0 : ℝ) 1)))
+  propLogic75 _ _ _ _ _ _ fact8 fact11 Shared01.fact26 Shared01.fact35 fact2 (fun _ _ _ _ _ ↦ «conditional_rule.connected-locally-compact-polish-cdh-implies-bihomogeneous» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact13 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (Set.Ico (0 : ℝ) 1)) :=
   propLogic6 _ _ fact2 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact14 : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
@@ -172,9 +172,9 @@ private theorem fact22 : TopologyByExample.TorsionHomeomorphismGroup TopologyByE
   propLogic1 _ _ fact19 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact23 : T0Space TopologyByExample.FourPointCrown := TopologyByExample.FourPointCrown.t0Space
 private theorem fact24 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.FourPointCrown :=
-  propLogic13 _ _ _ fact18 fact23 (fun _ _ ↦ «conditional_rule.finite-t0-implies-compact-open-homeo-group» (X := (TopologyByExample.FourPointCrown)))
+  propLogic14 _ _ _ fact18 fact23 (fun _ _ ↦ «conditional_rule.finite-t0-implies-compact-open-homeo-group» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact25 : TopologyByExample.ScatteredSpace TopologyByExample.FourPointCrown :=
-  propLogic14 _ _ _ fact18 fact23 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.FourPointCrown)))
+  propLogic12 _ _ _ fact18 fact23 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact26 : ¬(T1Space TopologyByExample.FourPointCrown) := TopologyByExample.FourPointCrown.not_t1Space
 private theorem fact27 : ¬(T2Space TopologyByExample.FourPointCrown) :=
   propLogic2 _ _ fact26 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.FourPointCrown)))
@@ -183,11 +183,11 @@ private theorem fact28 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.F
 private theorem fact29 : ¬(DiscreteTopology TopologyByExample.FourPointCrown) :=
   propLogic6 _ _ fact28 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact30 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.FourPointCrown) :=
-  propLogic72 _ _ _ fact25 fact29 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (TopologyByExample.FourPointCrown)))
+  propLogic76 _ _ _ fact25 fact29 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact31 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.FourPointCrown) :=
   propLogic6 _ _ fact30 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact32 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.FourPointCrown) :=
-  propLogic73 _ _ _ _ fact21 fact23 fact29 (fun _ _ _ ↦ «conditional_rule.strongly-2-homogeneous-abelian-t0-implies-discrete» (X := (TopologyByExample.FourPointCrown)))
+  propLogic77 _ _ _ _ fact21 fact23 fact29 (fun _ _ _ ↦ «conditional_rule.strongly-2-homogeneous-abelian-t0-implies-discrete» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact33 : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.FourPointCrown) :=
   propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact34 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.FourPointCrown :=
@@ -197,11 +197,11 @@ private theorem fact36 : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.
   propLogic3 _ _ _ fact35 fact30 (fun _ _ ↦ «conditional_rule.open-orbits-connected-implies-homogeneous» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact37 : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.FourPointCrown) := TopologyByExample.FourPointCrown.not_hfpp
 private theorem fact38 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.FourPointCrown) :=
-  propLogic73 _ _ _ _ fact21 fact23 fact29 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (TopologyByExample.FourPointCrown)))
+  propLogic77 _ _ _ _ fact21 fact23 fact29 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact39 : Countable TopologyByExample.FourPointCrown :=
   propLogic0 _ _ fact18 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact40 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.FourPointCrown) :=
-  propLogic74 _ _ _ fact39 fact29 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (TopologyByExample.FourPointCrown)) (h2 := h2))
+  propLogic78 _ _ _ fact39 fact29 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (TopologyByExample.FourPointCrown)) (h2 := h2))
 private theorem fact41 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FourPointCrown) :=
   propLogic7 _ _ _ fact23 fact27 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (TopologyByExample.FourPointCrown)))
 private theorem fact42 : CompactSpace TopologyByExample.FourPointCrown :=

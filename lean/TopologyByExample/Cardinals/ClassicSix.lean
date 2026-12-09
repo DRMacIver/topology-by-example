@@ -41,8 +41,8 @@ Hausdorff spaces (`X : Type`).
 * `realisedRows_ncard_le_zfc` (`≤ 2862`), `realisedRows_ncard_le_ch` (`≤ 703`),
   `realisedRows_ncard_le_gch` (`≤ 306`).
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -277,9 +277,9 @@ theorem hasse_of_isZfcCore {r : Rank8} (hz : r.isZfcCore = true) :
     _⟩, _⟩, _⟩, _⟩, _⟩ := hz
   constructor
   · intro i j h
-    fin_cases i <;> fin_cases j <;> simp_all [isHasseForcedTrue, get] <;> omega
+    fin_cases i <;> fin_cases j <;> simp [isHasseForcedTrue, get] at h ⊢ <;> omega
   · intro i j h
-    fin_cases i <;> fin_cases j <;> simp_all [isHasseForcedFalse, get]; omega
+    fin_cases i <;> fin_cases j <;> simp [isHasseForcedFalse, get] at h ⊢; omega
 
 /-- **Injectivity of the 40-bit encoding**: on valid dense ZFC profiles, `Rank8.row` is
 injective, so the 40 binary `a ≤ b` properties determine the weak order uniquely. -/
@@ -453,6 +453,32 @@ def maxVal (s : Rank6) : Nat :=
 def isDense (s : Rank6) : Bool :=
   s.toList.all fun x ↦ x < 7 && (List.range x).all fun y ↦ s.toList.contains y
 
+/-- Check the dense initial segment once, at its largest value. -/
+def isDenseFast (s : Rank6) : Bool :=
+  s.maxVal < 7 && (List.range (s.maxVal + 1)).all fun y ↦ s.toList.contains y
+
+/-- The faster density test checks exactly the original condition. -/
+theorem isDenseFast_eq (s : Rank6) : s.isDenseFast = s.isDense := by
+  have hmax : s.maxVal ∈ s.toList := by
+    simp only [maxVal, toList, List.mem_cons, List.not_mem_nil, or_false]
+    omega
+  have hle : ∀ x ∈ s.toList, x ≤ s.maxVal := by
+    intro x hx
+    simp only [toList, List.mem_cons, List.not_mem_nil, or_false] at hx
+    simp only [maxVal]
+    omega
+  apply Bool.eq_iff_iff.mpr
+  simp only [isDenseFast, isDense, List.all_eq_true, Bool.and_eq_true,
+    decide_eq_true_eq, List.contains_eq_mem, List.mem_range]
+  constructor
+  · rintro ⟨hb, hd⟩ x hx
+    exact ⟨(hle x hx).trans_lt hb, fun y hy ↦ hd y (by have := hle x hx; omega)⟩
+  · intro h
+    refine ⟨(h _ hmax).1, fun y hy ↦ ?_⟩
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hy) with hlt | rfl
+    · exact (h _ hmax).2 y hlt
+    · exact hmax
+
 /-- Insert `cont` at an existing level `1 ≤ cont ≤ s.maxVal`. -/
 def insertShared (s : Rank6) (cont : Nat) : Rank8 :=
   ⟨0, cont, s.c, s.d, s.w, s.L, s.chi, s.card⟩
@@ -487,7 +513,7 @@ def dense6List : List Rank6 :=
           (natRange (max d L) 6).flatMap fun card ↦
             (natRange (max d (max L chi)) (min 6 (max card chi))).filterMap fun w ↦
               let s : Rank6 := ⟨c, d, w, L, chi, card⟩
-              if s.isDense then some s else none
+              if Rank6.isDenseFast s then some s else none
 
 theorem dense6List_length : dense6List.length = 384 := by decide +kernel
 
@@ -512,7 +538,7 @@ theorem mem_dense6List_of_valid (s : Rank6)
   refine ⟨card, mem_natRange.mpr ⟨max_le hdcard hLcard, by omega⟩, ?_⟩
   rw [List.mem_filterMap]
   refine ⟨w, mem_natRange.mpr ⟨max_le hdw (max_le hLw hchiw), le_min (by omega) hjoin⟩, ?_⟩
-  simp [hdense]
+  simp [Rank6.isDenseFast_eq, hdense]
 
 /-- All `2862` ZFC-valid Classic Six dense weak-order profiles. -/
 def zfcCandidates : List Rank8 :=

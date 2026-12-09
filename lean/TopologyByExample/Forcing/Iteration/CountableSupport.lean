@@ -3976,7 +3976,7 @@ theorem definable5_uniformForcesEq {M : Set ZFSet.{u}} [TransitiveModel M] :
           (fun | 0 => ρ 0 | 1 => ρ 1 | 2 => ρ 2 | 3 => ρ 3 | _ => ρ 4) := by
         funext i; rcases i with _ | _ | _ | _ | _ <;> rfl
       change Realize M φ _ ↔ Realize M φ _
-      rw [hEq]
+      exact Iff.of_eq (congrArg (Realize M φ) hEq)
 
 theorem definable5_uniformForcesMem {M : Set ZFSet.{u}} [TransitiveModel M] :
     DefinablePred M (fun ρ => UniformForcesMem M (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) := by
@@ -3988,7 +3988,7 @@ theorem definable5_uniformForcesMem {M : Set ZFSet.{u}} [TransitiveModel M] :
           (fun | 0 => ρ 0 | 1 => ρ 1 | 2 => ρ 2 | 3 => ρ 3 | _ => ρ 4) := by
         funext i; rcases i with _ | _ | _ | _ | _ <;> rfl
       change Realize M φ _ ↔ Realize M φ _
-      rw [hEq]
+      exact Iff.of_eq (congrArg (Realize M φ) hEq)
 
 /-- Specification for a countable-support (CS) forcing iteration of length `κ` over `M : CTM`.
 At each stage `β ∈ κ`, given the preceding forcing poset `(P_β, le_β)` (with top element `∅`),

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import TopologyByExample.Theorems.DispersionPoint
 
 /-!
 # Open Problems from the *SPM Bulletin* and Curated arXiv Surveys

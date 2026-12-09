@@ -5132,8 +5132,7 @@ private theorem rnd_exhaustion_compl_density {S₀ U LFun : ZFSet.{u}} {M₀ : �
               Finset.mul_sum]
             refine Finset.sum_congr rfl fun j _ => by ring
         _ ≤ (1 / (4 * (M₀ : ℝ))) * 2 := by
-            nlinarith [rnd_geom_sum_lt_two (N + 1),
-              show (0 : ℝ) < 1 / (4 * (M₀ : ℝ)) by positivity]
+            exact mul_le_mul_of_nonneg_left (rnd_geom_sum_lt_two (N + 1)).le (by positivity)
         _ = 1 / (2 * (M₀ : ℝ)) := by ring
     have hUJM : rndDensity (apply U (zfNat.{u} jMax.val)) N ≤
         rndMeas (apply U (zfNat.{u} jMax.val)) + 1 / (4 * (M₀ : ℝ)) := by
@@ -5145,30 +5144,31 @@ private theorem rnd_exhaustion_compl_density {S₀ U LFun : ZFSet.{u}} {M₀ : �
               rndMeas (apply U (zfNat.{u} jMax.val)) := by
           refine le_rndMeas_iff.mpr fun L' => ?_
           by_cases hle : LOf jMax.val ≤ L'
-          · linarith [hLDiff jMax.val L' hle]
+          · linarith only [hLDiff jMax.val L' hle]
           · have hAnt := rndDensity_antitone (hUTree jMax.val) (show L' ≤ LOf jMax.val by omega)
             have hPos : (0 : ℝ) < 1 / ((4 * (M₀ : ℝ)) * (2 : ℝ) ^ jMax.val) := by positivity
-            linarith
-        linarith
+            linarith only [hAnt, hPos]
+        linarith only [hInf]
       have hAnt := rndDensity_antitone (hUTree jMax.val) hjMaxLe
       have h2Ge1 : (1 : ℝ) ≤ (2 : ℝ) ^ jMax.val := one_le_pow₀ (by norm_num)
       have hFrac : 1 / ((4 * (M₀ : ℝ)) * (2 : ℝ) ^ jMax.val) ≤ 1 / (4 * (M₀ : ℝ)) := by
         rw [div_le_div_iff₀ (by positivity) (by positivity)]
-        nlinarith [show (0 : ℝ) < 4 * (M₀ : ℝ) by positivity]
-      linarith
+        nlinarith only [h2Ge1, show (0 : ℝ) < 4 * (M₀ : ℝ) by positivity]
+      linarith only [hAnt, hM, hFrac]
     have hS₀Le := rndMeas_le_density S₀ N
     have hNoMax := hNo jMax.val
     have hDensEq : rndDensity S₀ N ≤ rndDensity R₀ N +
         rndDensity (apply U (zfNat.{u} jMax.val)) N + 1 / (2 * (M₀ : ℝ)) := by
       unfold rndDensity
-      linarith
+      linarith only [hDiv, hSumDiff]
     have hSumFrac : 1 / (2 * (M₀ : ℝ)) + 1 / (4 * (M₀ : ℝ)) ≤ 1 / (M₀ : ℝ) := by
       have hM₀R : (0 : ℝ) < (M₀ : ℝ) := by exact_mod_cast hM₀Pos
-      have : 1 / (M₀ : ℝ) - (1 / (2 * (M₀ : ℝ)) + 1 / (4 * (M₀ : ℝ))) = 1 / (4 * (M₀ : ℝ)) := by
+      have hFracEq : 1 / (M₀ : ℝ) - (1 / (2 * (M₀ : ℝ)) + 1 / (4 * (M₀ : ℝ))) =
+          1 / (4 * (M₀ : ℝ)) := by
         field_simp; ring
-      have : (0 : ℝ) < 1 / (4 * (M₀ : ℝ)) := by positivity
-      linarith
-    linarith
+      have hFracPos : (0 : ℝ) < 1 / (4 * (M₀ : ℝ)) := by positivity
+      linarith only [hFracEq, hFracPos]
+    linarith only [hS₀Le, hNoMax, hDensEq, hUJM, hSumFrac, hInvLt]
   · have hEq : rndLevelSet R₀ N = rndLevelSet S₀ N := by
       ext v; simp only [mem_rndLevelSet]; constructor
       · intro h; exact (ZFSet.mem_sep.mp h).1
@@ -5189,9 +5189,9 @@ private theorem rnd_exhaustion_compl_density {S₀ U LFun : ZFSet.{u}} {M₀ : �
     have hNo0 := hNo 0
     have hεPos : 0 < ε := by
       have : (0 : ℝ) < 1 / (M₀ : ℝ) := by positivity
-      linarith
+      linarith only [this, hInvLt]
     change ε / 2 ≤ rndDensity R₀ N
-    linarith [rndMeas_le_density S₀ N]
+    linarith only [rndMeas_le_density S₀ N, hD, hU0, hNo0, hεPos]
 
 /-- **Tree exhaustion measure approximation inside `M`**: if `U : ω → 𝒫^M(rndBinSeqs)` is an
 increasing sequence of subtrees of a pruned tree `S₀ ∈ M` meeting every positive-measure pruned

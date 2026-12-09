@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.WeakHilbert
 
 /-!
 # Open Problems in Topology I (1990): General, Continua, Groups, Domains & Incomplete Spaces

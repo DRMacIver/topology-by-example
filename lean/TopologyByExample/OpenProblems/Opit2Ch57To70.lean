@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems in Topology II, Chapters 57–61, 63–68, and 70
