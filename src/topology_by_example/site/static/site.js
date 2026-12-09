@@ -403,6 +403,329 @@
     return n;
   }
 
+  function normalizeGridPins(data, rawPins) {
+    var pinList = [];
+    var pinSet = {};
+    var nProps = (data && data.props) ? data.props.length : 0;
+    if (Array.isArray(rawPins)) {
+      rawPins.forEach(function (pair) {
+        var idx = +pair[0];
+        if (!pinSet[idx] && idx >= 0 && idx < nProps) {
+          pinSet[idx] = true;
+          pinList.push([idx, !!pair[1]]);
+        }
+      });
+    } else if (rawPins && typeof rawPins === "object") {
+      Object.keys(rawPins).forEach(function (k) {
+        var idx = +k;
+        if (!pinSet[idx] && idx >= 0 && idx < nProps) {
+          pinSet[idx] = true;
+          pinList.push([idx, !!rawPins[k]]);
+        }
+      });
+    }
+    return { list: pinList, set: pinSet };
+  }
+
+  /* Reorder ``items`` by moving ``fromProp`` before or after ``toProp``. Pure: tested in Node. */
+  function reorderGridItems(items, fromProp, toProp, placeAfter) {
+    if (!Array.isArray(items)) return [];
+    var fromIdx = items.indexOf(fromProp);
+    var toIdx = items.indexOf(toProp);
+    if (fromIdx < 0 || toIdx < 0 || fromProp === toProp) return items.slice();
+    var next = items.slice();
+    next.splice(fromIdx, 1);
+    var insertAt = next.indexOf(toProp) + (placeAfter ? 1 : 0);
+    next.splice(insertAt, 0, fromProp);
+    return next;
+  }
+
+  /* Deduce all property values (0 or 1) wholly determined by ``pins`` under the ZFC unconditional
+     implication theorems in ``data.theorems`` (via unit propagation + failed-literal probing).
+     Returns { values: { propIdx: 0 | 1 }, contradiction: bool }. Pure: tested in Node. */
+  function computeDeterminedByPins(data, rawPins) {
+    var pins = normalizeGridPins(data, rawPins).list;
+    var nProps = (data && data.props) ? data.props.length : 0;
+    if (!pins.length || !nProps) return { values: {}, contradiction: false };
+
+    var base = new Int8Array(nProps);
+    for (var k = 0; k < nProps; k++) base[k] = -1;
+    var contra = false;
+    for (var pi = 0; pi < pins.length; pi++) {
+      var pidx = pins[pi][0];
+      var pval = pins[pi][1] ? 1 : 0;
+      if (base[pidx] !== -1 && base[pidx] !== pval) contra = true;
+      base[pidx] = pval;
+    }
+
+    function arrToObj(arr) {
+      var out = {};
+      for (var i = 0; i < arr.length; i++) if (arr[i] !== -1) out[i] = arr[i];
+      return out;
+    }
+
+    var allTheorems = (data && data.theorems) || [];
+    var zfcClauses = [];
+    var inClause = new Uint8Array(nProps);
+    for (var ti = 0; ti < allTheorems.length; ti++) {
+      var th = allTheorems[ti];
+      if (!th || th.z === 0 || !th.l || !th.l.length) continue;
+      zfcClauses.push(th.l);
+      for (var li = 0; li < th.l.length; li++) {
+        var cp = th.l[li] >> 1;
+        if (cp >= 0 && cp < nProps) inClause[cp] = 1;
+      }
+    }
+    if (contra || !zfcClauses.length) return { values: arrToObj(base), contradiction: contra };
+
+    function unitProp(arr) {
+      var changed = true;
+      while (changed) {
+        changed = false;
+        for (var i = 0; i < zfcClauses.length; i++) {
+          var lits = zfcClauses[i];
+          var sat = false;
+          var undecCount = 0;
+          var undecP = -1;
+          var undecV = 0;
+          for (var j = 0; j < lits.length; j++) {
+            var code = lits[j];
+            var p = code >> 1;
+            var v = code & 1;
+            var cur = arr[p];
+            if (cur === v) { sat = true; break; }
+            if (cur === -1) {
+              undecCount++;
+              if (undecCount > 1) break;
+              undecP = p;
+              undecV = v;
+            }
+          }
+          if (sat) continue;
+          if (undecCount === 0) return true;
+          if (undecCount === 1) {
+            arr[undecP] = undecV;
+            changed = true;
+          }
+        }
+      }
+      return false;
+    }
+
+    if (unitProp(base)) return { values: arrToObj(base), contradiction: true };
+
+    /* Failed-literal probing: catches case-split consequences (e.g. A ∧ B → C, A ∧ ¬B → C). */
+    var probe = new Int8Array(nProps);
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (var p = 0; p < nProps; p++) {
+        if (!inClause[p] || base[p] !== -1) continue;
+        probe.set(base);
+        probe[p] = 1;
+        var ct = unitProp(probe);
+        probe.set(base);
+        probe[p] = 0;
+        var cf = unitProp(probe);
+        if (ct && cf) return { values: arrToObj(base), contradiction: true };
+        if (ct) {
+          base[p] = 0;
+          if (unitProp(base)) return { values: arrToObj(base), contradiction: true };
+          changed = true;
+        } else if (cf) {
+          base[p] = 1;
+          if (unitProp(base)) return { values: arrToObj(base), contradiction: true };
+          changed = true;
+        }
+      }
+    }
+
+    return { values: arrToObj(base), contradiction: false };
+  }
+
+  /* Suggest up to ``limit`` (default 5) properties not yet in ``state.items`` and not implied by
+     ``state.pins``, ranked by theorem connections to the active properties and informativeness
+     (splitting existing combinations among matching spaces). Pure: tested in Node. */
+  function suggestGridProperties(data, state, limit) {
+    state = state || {};
+    var maxOut = (typeof limit === "number" && limit > 0) ? limit : 5;
+    var nProps = (data && data.props) ? data.props.length : 0;
+    var allTheorems = (data && data.theorems) || [];
+    if (!nProps || !allTheorems.length) return [];
+
+    var normPins = normalizeGridPins(data, state.pins);
+    var pinList = normPins.list;
+    var pinSet = normPins.set;
+    var det = state.determined || computeDeterminedByPins(data, pinList);
+    if (det.contradiction) return [];
+
+    var colList = [];
+    var colSet = {};
+    (state.cols || []).forEach(function (c) {
+      var idx = +c;
+      if (!pinSet[idx] && !colSet[idx] && idx >= 0 && idx < nProps) {
+        colSet[idx] = true;
+        colList.push(idx);
+      }
+    });
+
+    var excludeSet = {};
+    (state.items || []).forEach(function (idx) { excludeSet[+idx] = true; });
+    colList.forEach(function (idx) { excludeSet[idx] = true; });
+    pinList.forEach(function (pair) { excludeSet[pair[0]] = true; });
+    Object.keys(det.values).forEach(function (k) { excludeSet[+k] = true; });
+
+    var activeSet = {};
+    var activeCount = 0;
+    colList.forEach(function (idx) { if (!activeSet[idx]) { activeSet[idx] = true; activeCount++; } });
+    pinList.forEach(function (pair) { if (!activeSet[pair[0]]) { activeSet[pair[0]] = true; activeCount++; } });
+
+    var q = (state.query || "").trim();
+    var matching = [];
+    var buckets = {};
+    var bucketKeys = [];
+    var spaces = data.spaces || [];
+    for (var si = 0; si < spaces.length; si++) {
+      var sp = spaces[si];
+      if (!gridRowMatches(sp.f || sp.n, sp.c, q, pinList)) continue;
+      matching.push(sp);
+      var key = "";
+      var hasU = false;
+      for (var ci = 0; ci < colList.length; ci++) {
+        var ch = sp.c.charAt(colList[ci]).toLowerCase() || "u";
+        if (ch === "u") { hasU = true; break; }
+        key += ch;
+      }
+      if (!hasU) {
+        if (!buckets[key]) { buckets[key] = []; bucketKeys.push(key); }
+        buckets[key].push(sp);
+      }
+    }
+    if (!bucketKeys.length && matching.length) {
+      buckets[""] = matching;
+      bucketKeys.push("");
+    }
+
+    var thScores = {};
+    var bestReason = {};
+
+    function recordReason(cand, w, otherMissing, name) {
+      var prev = bestReason[cand];
+      if (!prev || w > prev.w || (w === prev.w && otherMissing < prev.missing)) {
+        bestReason[cand] = { w: w, missing: otherMissing, name: name };
+      }
+    }
+
+    for (var ti = 0; ti < allTheorems.length; ti++) {
+      var th = allTheorems[ti];
+      if (!th || !th.l || !th.l.length) continue;
+      var lits = th.l;
+      var satisfied = false;
+      var remProps = [];
+      var remSeen = {};
+      var touchActive = 0;
+      var touchCols = 0;
+      var activeSeen = {};
+      for (var li = 0; li < lits.length; li++) {
+        var code = lits[li];
+        var p = code >> 1;
+        var v = code & 1;
+        if (Object.prototype.hasOwnProperty.call(det.values, p)) {
+          if (det.values[p] === v) { satisfied = true; break; }
+        } else if (!remSeen[p]) {
+          remSeen[p] = true;
+          remProps.push(p);
+          if (colSet[p]) touchCols++;
+        }
+        if (activeSet[p] && !activeSeen[p]) {
+          activeSeen[p] = true;
+          touchActive++;
+        }
+      }
+      if (satisfied) continue;
+
+      if (activeCount > 0) {
+        if (!touchActive) continue;
+        var origLen = lits.length;
+        for (var ri = 0; ri < remProps.length; ri++) {
+          var cand = remProps[ri];
+          if (excludeSet[cand]) continue;
+          var otherMissing = 0;
+          for (var rj = 0; rj < remProps.length; rj++) {
+            var op = remProps[rj];
+            if (op !== cand && !colSet[op]) otherMissing++;
+          }
+          var w;
+          if (origLen >= 3) {
+            w = otherMissing === 0 ? 6.0 : (otherMissing === 1 ? 2.5 : 1.0);
+          } else {
+            w = touchCols > 0 ? 2.2 : 0.5;
+          }
+          if (th.h) w *= 2.5;
+          if (th.z === 0) w *= 1.3;
+          thScores[cand] = (thScores[cand] || 0) + w;
+          recordReason(cand, w, otherMissing, th.n || "");
+        }
+      } else {
+        /* Fallback when nothing is checked or pinned: rank by overall theorem prominence. */
+        var baseW = (lits.length >= 3 ? 1.5 : 1.0) * (th.h ? 2.5 : 1.0);
+        for (var rk = 0; rk < remProps.length; rk++) {
+          var cand2 = remProps[rk];
+          if (excludeSet[cand2]) continue;
+          thScores[cand2] = (thScores[cand2] || 0) + baseW;
+          recordReason(cand2, baseW, lits.length, th.n || "");
+        }
+      }
+    }
+
+    var ranked = [];
+    var candKeys = Object.keys(thScores);
+    for (var ck = 0; ck < candKeys.length; ck++) {
+      var pIdx = +candKeys[ck];
+      var tCnt = 0, fCnt = 0;
+      for (var mi = 0; mi < matching.length; mi++) {
+        var ch2 = matching[mi].c.charAt(pIdx).toLowerCase();
+        if (ch2 === "t") tCnt++;
+        else if (ch2 === "f") fCnt++;
+      }
+      var settled = tCnt + fCnt;
+      if (matching.length > 0 && settled === 0) continue;
+
+      var splits = 0;
+      for (var bi = 0; bi < bucketKeys.length; bi++) {
+        var bSpaces = buckets[bucketKeys[bi]];
+        var hasT = false, hasF = false;
+        for (var bsi = 0; bsi < bSpaces.length; bsi++) {
+          var ch3 = bSpaces[bsi].c.charAt(pIdx).toLowerCase();
+          if (ch3 === "t") hasT = true;
+          else if (ch3 === "f") hasF = true;
+          if (hasT && hasF) { splits++; break; }
+        }
+      }
+
+      var splitFactor;
+      if (!matching.length) splitFactor = 1.0;
+      else if (splits > 0) splitFactor = 0.8 + 0.4 * Math.min(1.0, splits / Math.max(bucketKeys.length * 0.4, 1.0));
+      else if (tCnt > 0 && fCnt > 0) splitFactor = 0.15;
+      else splitFactor = 0.10;
+
+      var balFactor = (settled > 0 && tCnt > 0 && fCnt > 0)
+        ? (0.7 + 0.3 * Math.min(1.0, (Math.min(tCnt, fCnt) / settled) * 5.0))
+        : 0.7;
+      var covFactor = matching.length > 0 ? (0.4 + 0.6 * (settled / matching.length)) : 1.0;
+      var mainFactor = data.props[pIdx].m ? 1.35 : 0.75;
+      var finalScore = thScores[pIdx] * splitFactor * balFactor * covFactor * mainFactor;
+      ranked.push({
+        idx: pIdx,
+        score: Math.round(finalScore * 100) / 100,
+        reason: bestReason[pIdx] ? bestReason[pIdx].name : null
+      });
+    }
+
+    ranked.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+    return ranked.slice(0, maxOut);
+  }
+
   /* Compute the grid's rows from ``data`` (window.TBX_GRID) and ``state``:
      { cols: [propIdx, ...], pins: [[propIdx, bool], ...] | {propIdx: bool},
        query: string, mode: "best" | "all", sort: "most-true" | "lex" | "coolest" | "name",
@@ -410,25 +733,10 @@
      Pinned properties are never shown as columns. Pure: tested in Node. */
   function computeGridView(data, state) {
     state = state || {};
-    var pinList = [];
-    var pinSet = {};
-    if (Array.isArray(state.pins)) {
-      state.pins.forEach(function (pair) {
-        var idx = +pair[0];
-        if (!pinSet[idx] && idx >= 0 && idx < data.props.length) {
-          pinSet[idx] = true;
-          pinList.push([idx, !!pair[1]]);
-        }
-      });
-    } else if (state.pins && typeof state.pins === "object") {
-      Object.keys(state.pins).forEach(function (k) {
-        var idx = +k;
-        if (!pinSet[idx] && idx >= 0 && idx < data.props.length) {
-          pinSet[idx] = true;
-          pinList.push([idx, !!state.pins[k]]);
-        }
-      });
-    }
+    var normPins = normalizeGridPins(data, state.pins);
+    var pinList = normPins.list;
+    var pinSet = normPins.set;
+    var det = state.determined || computeDeterminedByPins(data, pinList);
     var cols = [];
     var seenCol = {};
     (state.cols || []).forEach(function (c) {
@@ -509,6 +817,8 @@
     return {
       cols: cols,
       pins: pinList,
+      determined: det.values,
+      contradiction: det.contradiction,
       mode: mode,
       rows: rows,
       matchedSpaces: matched.length,
@@ -534,6 +844,7 @@
       var addInput = panel.querySelector("#grid-add-input");
       var addResults = panel.querySelector("#grid-add-results");
       var pinsBar = panel.querySelector("#grid-pins-bar");
+      var suggestBar = panel.querySelector("#grid-suggest-bar");
       var presetSelect = panel.querySelector("#grid-preset");
       var resetBtn = panel.querySelector("#grid-reset");
       var filterInput = panel.querySelector("#grid-filter");
@@ -554,6 +865,7 @@
       var expanded = {}; /* key -> true */
       var currentView = null;
       var initialized = false;
+      var dragProp = null;
 
       function applyPreset(presetId, syncUrl) {
         var pr = null;
@@ -590,9 +902,8 @@
             !("mode" in params) && !("sort" in params) && !("u" in params) && !("q" in params)) {
           return false;
         }
-        items = data.defaults.starter.slice();
+        items = [];
         states = {};
-        items.forEach(function (idx) { states[idx] = "off"; });
         function addList(raw, st) {
           if (!raw) return;
           raw.split(",").forEach(function (id) {
@@ -603,10 +914,22 @@
             }
           });
         }
-        if ("cols" in params) addList(params.cols, "col");
-        else data.defaults.cols.forEach(function (idx) { states[idx] = "col"; });
+        if ("cols" in params) {
+          addList(params.cols, "col");
+        } else {
+          data.defaults.cols.forEach(function (idx) {
+            if (items.indexOf(idx) < 0) items.push(idx);
+            states[idx] = "col";
+          });
+        }
         addList(params.t, "t");
         addList(params.f, "f");
+        data.defaults.starter.forEach(function (idx) {
+          if (items.indexOf(idx) < 0) {
+            items.push(idx);
+            states[idx] = "off";
+          }
+        });
         if (params.mode === "all" || params.mode === "best") mode = params.mode;
         if (params.sort && /^(most-true|lex|coolest|name)$/.test(params.sort)) sort = params.sort;
         if (params.u === "1") includeUnknown = true;
@@ -647,16 +970,31 @@
         } catch (e) {}
       }
 
-      function renderPropList() {
+      function determinedTooltip(det, idx) {
+        if (!det) return "";
+        if (det.contradiction) return "Determined by contradictory pinned properties";
+        if (Object.prototype.hasOwnProperty.call(det.values, idx)) {
+          return det.values[idx]
+            ? "Always ✓ (wholly determined by pinned properties)"
+            : "Always ✗ (wholly determined by pinned properties)";
+        }
+        return "";
+      }
+
+      function renderPropList(det) {
         var html = items.map(function (idx) {
           var p = data.props[idx];
           var st = states[idx] || "off";
-          var cls = "grid-chip is-" + st + (p.m ? "" : " is-sec");
+          var isPinned = (st === "t" || st === "f");
+          var detNote = isPinned ? "" : determinedTooltip(det, idx);
+          var cls = "grid-chip is-" + st + (p.m ? "" : " is-sec") + (detNote ? " is-determined" : "");
           var checked = st === "col" ? " checked" : "";
           var pinT = st === "t";
           var pinF = st === "f";
+          var chipTitle = detNote ? detNote + " — drag to reorder" : "Drag to reorder";
           return (
-            '<div class="' + cls + '" data-prop="' + idx + '">' +
+            '<div class="' + cls + '" data-prop="' + idx + '" draggable="true" title="' + gridEsc(chipTitle) + '">' +
+            '<span class="gp-drag" aria-hidden="true">⋮⋮</span>' +
             '<label class="gp-toggle"><input type="checkbox"' + checked + '>' +
             '<span class="gp-name">' + p.h + "</span></label>" +
             '<span class="gp-pins">' +
@@ -674,6 +1012,31 @@
         if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([propListEl]);
         propListEl.innerHTML = html;
         typeset(propListEl);
+      }
+
+      function renderSuggestions(suggestions) {
+        if (!suggestBar) return;
+        if (!suggestions || !suggestions.length) {
+          suggestBar.hidden = true;
+          suggestBar.innerHTML = "";
+          return;
+        }
+        var pills = suggestions.map(function (s) {
+          var p = data.props[s.idx];
+          var tip = s.reason
+            ? "Connected via: " + s.reason + " — click to add as a column"
+            : "Add " + p.n + " as a column";
+          return (
+            '<button type="button" class="grid-suggest-pill" data-suggest="' + s.idx +
+            '" title="' + gridEsc(tip) + '">' +
+            '<span class="suggest-plus" aria-hidden="true">+</span> ' +
+            '<span class="suggest-name">' + p.h + "</span></button>"
+          );
+        }).join("");
+        if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([suggestBar]);
+        suggestBar.innerHTML = '<span class="suggest-label">Suggested:</span>' + pills;
+        suggestBar.hidden = false;
+        typeset(suggestBar);
       }
 
       function renderPinsBar(pins) {
@@ -718,20 +1081,33 @@
         currentView = view;
         var cols = view.cols;
         var headClass = cols.length <= 8 ? "dh" : "vh";
-        var ths = cols.map(function (ci) {
+        var detObj = { values: view.determined || {}, contradiction: !!view.contradiction };
+        var detCols = 0;
+        var colDetFlags = cols.map(function (ci) {
+          var d = !!view.contradiction || Object.prototype.hasOwnProperty.call(detObj.values, ci);
+          if (d) detCols++;
+          return d;
+        });
+        var ths = cols.map(function (ci, pos) {
           var p = data.props[ci];
-          return '<th scope="col" class="' + headClass + '"><span><a href="' + gridEsc(root + p.u) + '">' +
-            p.h + "</a></span></th>";
+          var isDet = colDetFlags[pos];
+          var detNote = isDet ? determinedTooltip(detObj, ci) : "";
+          var tip = detNote ? (detNote + " — drag to reorder") : "Drag to reorder column";
+          return '<th scope="col" class="' + headClass + ' grid-col-th' + (isDet ? " col-determined" : "") +
+            '" data-prop="' + ci + '" draggable="true" title="' + gridEsc(tip) +
+            '"><span><a href="' + gridEsc(root + p.u) + '">' + p.h + "</a></span></th>";
         }).join("");
         var theadHtml = '<tr><th scope="col" class="corner">Space</th>' + ths + "</tr>";
 
         var bodyParts = [];
         if (!view.rows.length) {
-          var msg = view.omittedUnknown
-            ? "No space has all selected properties settled (" + view.omittedUnknown +
-              " matching space" + (view.omittedUnknown === 1 ? "" : "s") +
-              " omitted with unknown values — check “Include unknown (?)” to show them)."
-            : "No space matches the current pins and filter.";
+          var msg = view.contradiction
+            ? "No space can satisfy these pinned properties simultaneously."
+            : (view.omittedUnknown
+              ? "No space has all selected properties settled (" + view.omittedUnknown +
+                " matching space" + (view.omittedUnknown === 1 ? "" : "s") +
+                " omitted with unknown values — check “Include unknown (?)” to show them)."
+              : "No space matches the current pins and filter.");
           bodyParts.push('<tr class="grid-empty-row"><td colspan="' + (cols.length + 1) + '">' +
             gridEsc(msg) + "</td></tr>");
         } else {
@@ -765,7 +1141,8 @@
                 extra = '<span class="nv-mark" aria-hidden="true">' + gridEsc(data.expectedMark || "◇") +
                   "</span><i> (expected, not yet formalised)</i>";
               }
-              cells.push('<td class="' + v + '"><a href="' + gridEsc(href) + '"><i>' +
+              var tdCls = v + (colDetFlags[cj] ? " col-determined" : "");
+              cells.push('<td class="' + tdCls + '"><a href="' + gridEsc(href) + '"><i>' +
                 GRID_WORDS[v] + "</i>" + extra + "</a></td>");
             }
             bodyParts.push(
@@ -803,6 +1180,7 @@
         }
         bits.push(view.cols.length + " column" + (view.cols.length === 1 ? "" : "s"));
         if (view.pins.length) bits.push(view.pins.length + " pinned");
+        if (detCols) bits.push(detCols + " determined by pins");
         if (statusEl) statusEl.textContent = bits.join(" · ") + ".";
       }
 
@@ -823,12 +1201,21 @@
           else if (st === "t") pins.push([idx, true]);
           else if (st === "f") pins.push([idx, false]);
         });
-        renderPropList();
+        var det = computeDeterminedByPins(data, pins);
+        renderPropList(det);
         renderPinsBar(pins);
+        renderSuggestions(suggestGridProperties(data, {
+          items: items,
+          cols: cols,
+          pins: pins,
+          query: query,
+          determined: det
+        }, 5));
         syncModeButtons();
         var view = computeGridView(data, {
           cols: cols,
           pins: pins,
+          determined: det,
           query: query,
           mode: mode,
           sort: sort,
@@ -836,6 +1223,109 @@
         });
         renderTable(view);
         if (syncUrl !== false) writeHash();
+      }
+
+      function clearDragStyles() {
+        var cls = ["is-dragging", "drag-before", "drag-after"];
+        Array.prototype.forEach.call(panel.querySelectorAll(".is-dragging, .drag-before, .drag-after"), function (el) {
+          cls.forEach(function (c) { el.classList.remove(c); });
+        });
+        Array.prototype.forEach.call(table.querySelectorAll(".is-dragging, .drag-before, .drag-after"), function (el) {
+          cls.forEach(function (c) { el.classList.remove(c); });
+        });
+      }
+
+      function bindDragContainer(container, itemSelector, blockSelector) {
+        container.addEventListener("dragstart", function (e) {
+          var el = e.target.closest ? e.target.closest(itemSelector) : null;
+          if (!el || (blockSelector && e.target.closest && e.target.closest(blockSelector))) {
+            if (el) e.preventDefault();
+            return;
+          }
+          dragProp = +el.getAttribute("data-prop");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            try { e.dataTransfer.setData("text/plain", String(dragProp)); } catch (err) {}
+          }
+          el.classList.add("is-dragging");
+        });
+        container.addEventListener("dragover", function (e) {
+          if (dragProp === null) return;
+          var el = e.target.closest ? e.target.closest(itemSelector) : null;
+          if (!el) return;
+          var targetProp = +el.getAttribute("data-prop");
+          if (targetProp === dragProp) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+          Array.prototype.forEach.call(container.querySelectorAll(".drag-before, .drag-after"), function (other) {
+            if (other !== el) { other.classList.remove("drag-before"); other.classList.remove("drag-after"); }
+          });
+          var rect = el.getBoundingClientRect();
+          var after = e.clientX > rect.left + rect.width / 2;
+          el.classList.toggle("drag-after", after);
+          el.classList.toggle("drag-before", !after);
+        });
+        container.addEventListener("dragleave", function (e) {
+          var el = e.target.closest ? e.target.closest(itemSelector) : null;
+          if (el && !el.contains(e.relatedTarget)) {
+            el.classList.remove("drag-before");
+            el.classList.remove("drag-after");
+          }
+        });
+        container.addEventListener("drop", function (e) {
+          if (dragProp === null) return;
+          var el = e.target.closest ? e.target.closest(itemSelector) : null;
+          if (!el) return;
+          e.preventDefault();
+          var targetProp = +el.getAttribute("data-prop");
+          var rect = el.getBoundingClientRect();
+          var after = e.clientX > rect.left + rect.width / 2;
+          var moved = dragProp;
+          dragProp = null;
+          clearDragStyles();
+          if (moved !== targetProp) {
+            items = reorderGridItems(items, moved, targetProp, after);
+            expanded = {};
+            renderAll(true);
+          }
+        });
+        container.addEventListener("dragend", function () {
+          dragProp = null;
+          clearDragStyles();
+        });
+      }
+
+      bindDragContainer(propListEl, ".grid-chip[data-prop]", ".gp-pin, .gp-remove");
+      bindDragContainer(table, "th[data-prop]", null);
+
+      /* Keyboard reordering on chips: Alt+ArrowLeft / Alt+ArrowRight */
+      propListEl.addEventListener("keydown", function (e) {
+        if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+        var chip = e.target.closest ? e.target.closest(".grid-chip[data-prop]") : null;
+        if (!chip) return;
+        var idx = +chip.getAttribute("data-prop");
+        var pos = items.indexOf(idx);
+        var nextPos = e.key === "ArrowLeft" ? pos - 1 : pos + 1;
+        if (pos < 0 || nextPos < 0 || nextPos >= items.length) return;
+        e.preventDefault();
+        items = reorderGridItems(items, idx, items[nextPos], e.key === "ArrowRight");
+        expanded = {};
+        renderAll(true);
+        var focused = propListEl.querySelector('.grid-chip[data-prop="' + idx + '"] input[type="checkbox"]');
+        if (focused) focused.focus();
+      });
+
+      /* Suggested properties bar events */
+      if (suggestBar) {
+        suggestBar.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-suggest]") : null;
+          if (!btn) return;
+          var idx = +btn.getAttribute("data-suggest");
+          if (items.indexOf(idx) < 0) items.push(idx);
+          states[idx] = "col";
+          expanded = {};
+          renderAll(true);
+        });
       }
 
       /* Property chip events */
@@ -1052,7 +1542,8 @@
         var th = head && head.cells[td.cellIndex];
         var spLink = tr.cells[0] && tr.cells[0].querySelector("a");
         var spName = spLink ? spLink.textContent.trim() : tr.cells[0].textContent.trim();
-        a.title = spName + " — " + (th ? th.textContent.trim() : "") + ": " + a.textContent.trim();
+        var detSuffix = td.classList.contains("col-determined") ? " (determined by pinned properties)" : "";
+        a.title = spName + " — " + (th ? th.textContent.trim() : "") + ": " + a.textContent.trim() + detSuffix;
       });
 
       /* Initialize from URL hash or default preset */
@@ -1600,6 +2091,9 @@
       decideCombination: decideCombination,
       decisionHtml: decisionHtml,
       gridRowMatches: gridRowMatches,
+      reorderGridItems: reorderGridItems,
+      computeDeterminedByPins: computeDeterminedByPins,
+      suggestGridProperties: suggestGridProperties,
       computeGridView: computeGridView,
       filterOpenProblems: filterOpenProblems,
       filterResolvedLog: filterResolvedLog,

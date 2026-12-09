@@ -56,6 +56,8 @@ const out = input.states.map(st => {
   return {
     cols: v.cols,
     pins: v.pins,
+    determined: v.determined,
+    contradiction: v.contradiction,
     mode: v.mode,
     matchedSpaces: v.matchedSpaces,
     omittedUnknown: v.omittedUnknown,
@@ -68,6 +70,24 @@ const out = input.states.map(st => {
   };
 });
 process.stdout.write(JSON.stringify(out));
+"""
+
+_GRID_REORDER_HARNESS = r"""
+const { reorderGridItems } = require(process.argv[1]);
+const cases = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(cases.map(c => reorderGridItems(c.items, c.from, c.to, c.after))));
+"""
+
+_GRID_DETERMINED_HARNESS = r"""
+const { computeDeterminedByPins } = require(process.argv[1]);
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(input.cases.map(pins => computeDeterminedByPins(input.data, pins))));
+"""
+
+_GRID_SUGGEST_HARNESS = r"""
+const { suggestGridProperties } = require(process.argv[1]);
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(input.cases.map(c => suggestGridProperties(input.data, c.state, c.limit))));
 """
 
 
@@ -90,6 +110,44 @@ def grid_views_in_node(data: dict, states: list[dict]) -> list[dict]:
         raise RuntimeError("node is not available")
     proc = subprocess.run([exe, "-e", _GRID_VIEW_HARNESS, str(SITE_JS)],
                           input=json.dumps({"data": data, "states": states}),
+                          capture_output=True, text=True, check=False, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(f"node failed: {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
+def grid_reorder_in_node(cases: list[dict]) -> list[list[int]]:
+    """The dynamic grid's column/label reorder helper (``reorderGridItems``) on each case."""
+    exe = node()
+    if exe is None:
+        raise RuntimeError("node is not available")
+    proc = subprocess.run([exe, "-e", _GRID_REORDER_HARNESS, str(SITE_JS)],
+                          input=json.dumps(cases), capture_output=True, text=True, check=False, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(f"node failed: {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
+def grid_determined_in_node(data: dict, cases: list) -> list[dict]:
+    """The dynamic grid's pin-deduction helper (``computeDeterminedByPins``) on each pin list."""
+    exe = node()
+    if exe is None:
+        raise RuntimeError("node is not available")
+    proc = subprocess.run([exe, "-e", _GRID_DETERMINED_HARNESS, str(SITE_JS)],
+                          input=json.dumps({"data": data, "cases": cases}),
+                          capture_output=True, text=True, check=False, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(f"node failed: {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
+def grid_suggestions_in_node(data: dict, cases: list[dict]) -> list[list[dict]]:
+    """The dynamic grid's property suggester (``suggestGridProperties``) on each ``{state, limit}``."""
+    exe = node()
+    if exe is None:
+        raise RuntimeError("node is not available")
+    proc = subprocess.run([exe, "-e", _GRID_SUGGEST_HARNESS, str(SITE_JS)],
+                          input=json.dumps({"data": data, "cases": cases}),
                           capture_output=True, text=True, check=False, timeout=60)
     if proc.returncode != 0:
         raise RuntimeError(f"node failed: {proc.stderr}")

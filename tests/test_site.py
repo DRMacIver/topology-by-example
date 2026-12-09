@@ -1750,6 +1750,7 @@ def test_grid_page_controls(built):
     # script-only dynamic controls, pre-rendered default table without a script, and grid-data.js
     assert '<section class="grid-panel js-only" id="grid-panel"' in html
     assert 'id="grid-prop-list"' in html and 'id="grid-add-input"' in html and 'id="grid-preset"' in html
+    assert 'id="grid-suggest-bar"' in html
     assert 'data-mode="best"' in html and 'data-mode="all"' in html and 'id="grid-include-unknown"' in html
     assert 'src="static/grid-data.js"' in html
     assert re.search(r'<tr data-space="[a-z0-9-]+"><th scope="row"><a href="spaces/', html)
@@ -1761,6 +1762,8 @@ def test_grid_page_controls(built):
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert gdata["defaults"]["cols"] == list(range(len(built.site.grid_default_checked)))
     assert gdata["presets"][0]["id"] == "core"
+    assert isinstance(gdata["theorems"], list) and len(gdata["theorems"]) >= 1
+    assert all("l" in th and "n" in th for th in gdata["theorems"])
 
 
 @needs_node
@@ -1846,6 +1849,99 @@ def test_dynamic_grid_view_in_node(built):
     js_default = grid_views_in_node(gdata, [{"cols": gdata["defaults"]["cols"], "pins": [], "mode": "best"}])[0]
     assert js_default["matchedSpaces"] == py_matched and js_default["omittedUnknown"] == py_omitted
     assert [(r["space"], r["others"]) for r in js_default["rows"]] == [(sids[0], sids[1:]) for _, sids in py_groups]
+
+
+@needs_node
+def test_dynamic_grid_reorder_determined_and_suggestions_in_node():
+    from topology_by_example.site.jscheck import (
+        grid_determined_in_node,
+        grid_reorder_in_node,
+        grid_suggestions_in_node,
+    )
+
+    # 1. Drag-and-drop column/label reordering
+    reordered = grid_reorder_in_node([
+        {"items": [0, 1, 2, 3], "from": 0, "to": 2, "after": False},
+        {"items": [0, 1, 2, 3], "from": 0, "to": 2, "after": True},
+        {"items": [0, 1, 2, 3], "from": 3, "to": 1, "after": False},
+        {"items": [0, 1, 2, 3], "from": 3, "to": 1, "after": True},
+        {"items": [0, 1, 2, 3], "from": 1, "to": 1, "after": False},
+        {"items": [0, 1, 2, 3], "from": 9, "to": 1, "after": False},
+    ])
+    assert reordered == [
+        [1, 0, 2, 3],
+        [1, 2, 0, 3],
+        [0, 3, 1, 2],
+        [0, 1, 3, 2],
+        [0, 1, 2, 3],
+        [0, 1, 2, 3],
+    ]
+
+    # 2. Deduction of properties wholly determined by pinned properties:
+    # Encoded literals: (propIdx << 1) | (1 if positive else 0).
+    #   p0 -> p1          : [~p0, p1]          = [0, 3]
+    #   p1 -> p2          : [~p1, p2]          = [2, 5]
+    #   p3 & p4 -> p5     : [~p3, ~p4, p5]     = [6, 8, 11]
+    #   p3 & ~p4 -> p5    : [~p3, p4, p5]      = [6, 9, 11]   (case split: p3 => p5!)
+    #   p0 -> p6 (non-ZFC): [~p0, p6], z=0     = [0, 13]      (must NOT determine p6 in ZFC!)
+    #   p2 & p7 -> p8     : [~p2, ~p7, p8], h=1 (highlighted multi-hyp theorem)
+    #   p2 -> p9          : [~p2, p9]          (2-lit theorem; p9 redundant on spaces below)
+    data = {
+        "props": [
+            {"i": f"p{k}", "n": f"P{k}", "m": 1 if k < 9 else 0}
+            for k in range(10)
+        ],
+        "theorems": [
+            {"n": "P0 implies P1", "l": [0, 3]},
+            {"n": "P1 implies P2", "l": [2, 5]},
+            {"n": "P3 and P4 imply P5", "l": [6, 8, 11]},
+            {"n": "P3 and not P4 imply P5", "l": [6, 9, 11]},
+            {"n": "Conditional P0 implies P6", "l": [0, 13], "z": 0},
+            {"n": "Notable P2 and P7 imply P8", "l": [4, 14, 17], "h": 1},
+            {"n": "P2 implies P9", "l": [4, 19]},
+        ],
+        "spaces": [
+            # c indices: 0 1 2 3 4 5 6 7 8 9
+            {"i": "s1", "n": "S1", "f": "S1", "s": 50, "c": "tttttttftt"},
+            {"i": "s2", "n": "S2", "f": "S2", "s": 40, "c": "ttttttfttt"},
+            {"i": "s3", "n": "S3", "f": "S3", "s": 30, "c": "fttffftftt"},
+            {"i": "s4", "n": "S4", "f": "S4", "s": 20, "c": "fttffftttt"},
+            {"i": "s5", "n": "S5", "f": "S5", "s": 10, "c": "fffffffuff"},
+        ],
+    }
+    dets = grid_determined_in_node(data, [
+        [],                     # nothing pinned
+        [[0, True]],            # chain: p0 -> p1 -> p2 (and NOT p6, since z=0)
+        [[2, False]],           # contraposition: ~p2 -> ~p1 -> ~p0
+        [[3, True]],            # failed-literal case split: p3 -> p5!
+        [[0, True], [2, False]],  # contradictory pins
+    ])
+    assert dets[0] == {"values": {}, "contradiction": False}
+    assert dets[1]["contradiction"] is False
+    assert dets[1]["values"] == {"0": 1, "1": 1, "2": 1, "9": 1}
+    assert "6" not in dets[1]["values"]  # conditional theorem does not force ZFC determination
+    assert dets[2]["contradiction"] is False
+    assert dets[2]["values"] == {"0": 0, "1": 0, "2": 0}
+    assert dets[3]["contradiction"] is False
+    assert dets[3]["values"] == {"3": 1, "5": 1}
+    assert dets[4]["contradiction"] is True
+
+    # 3. Property suggestions: excludes items & determined props, respects limit <= 5,
+    #    ranks highlighted/splitting theorem connections first, empty on contradiction.
+    sug = grid_suggestions_in_node(data, [
+        {"state": {"items": [0, 8], "cols": [8], "pins": [[0, True]]}, "limit": 5},
+        {"state": {"items": [0, 8], "cols": [8], "pins": [[0, True]]}, "limit": 2},
+        {"state": {"items": [0, 2], "cols": [], "pins": [[0, True], [2, False]]}, "limit": 5},
+    ])
+    # Under pin p0=True: p0, p1, p2, p9 are determined and p8 is in items;
+    # p7 connects via highlighted theorem (p2 & p7 -> p8) and splits matching spaces!
+    s0_ids = [x["idx"] for x in sug[0]]
+    assert len(sug[0]) <= 5 and len(sug[0]) >= 1
+    assert set(s0_ids).isdisjoint({0, 1, 2, 8, 9})
+    assert s0_ids[0] == 7
+    assert sug[0][0]["reason"] == "Notable P2 and P7 imply P8"
+    assert len(sug[1]) <= 2
+    assert sug[2] == []  # contradictory pins -> no suggestions
 
 
 def test_space_groups(tmp_path):

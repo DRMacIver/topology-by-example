@@ -159,13 +159,19 @@ of letters to jump to; a family is one entry, under its own name, with its membe
 about (`Site.alpha_sections`, `Site.implications_by_conclusion`).
 
 **The grid page** (`templates/grid.html`, pre-rendered default body by `Site.grid_default_body`, full client data written
-to `static/grid-data.js` as `window.TBX_GRID` by `Site.grid_client_data`) is a dynamic combination explorer across every
+to `static/grid-data.js` as `window.TBX_GRID` by `Site.grid_client_data`, including compact unconditional implication
+clauses in `theorems`) is a dynamic combination explorer across every
 published space and every property (both main and supporting). By default it checks a curated starter set of six core
 properties (`GRID_DEFAULT_CHECKED`: `t2`, `regular`, `normal`, `compact`, `connected`, `metrizable`, falling back to
 `property_order[:6]` on synthetic fixtures) alongside six unchecked starter properties (`GRID_STARTER_EXTRA`), study
-presets (`Site.grid_presets`, pinning each study's `ambient` properties to true), and a searchable "Add property" picker
-covering all properties. Each property can be checked as a column, unchecked, or pinned to true (`✓`) or false (`✗`);
-pinned properties filter the spaces strictly and are never shown as columns. For each realized combination of the
+presets (`Site.grid_presets`, pinning each study's `ambient` properties to true), a searchable "Add property" picker
+covering all properties, and a compact "Suggested" bar (`suggestGridProperties`, up to 5 properties not already in the
+list and not implied by the pinned properties, ranked by theorem connections and combination-splitting power). Each
+property can be checked as a column, unchecked, pinned to true (`✓`) or false (`✗`), or dragged (by either its chip label
+or its table column header; `reorderGridItems`, also persisted in the URL hash) to reorder columns; pinned properties
+filter the spaces strictly and are never shown as columns, and columns wholly determined by the pinned properties under
+ZFC implication theorems (`computeDeterminedByPins`: unit propagation plus failed-literal probing) are greyed out. For
+each realized combination of the
 selected columns, `computeGridView` in `site.js` (pure, tested in Node via `site/jscheck.py` with parity against
 `Site.grid_default_view`) picks the highest-ranked "coolest" representative space (`Site.space_coolness_scores`: ZFC
 over conditional, featured, Steen & Seebach / π-Base, curated space groups, base constructions, results, citations,
