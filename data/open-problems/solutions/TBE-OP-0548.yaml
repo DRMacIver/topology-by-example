@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0548.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/71
 notes: 'The same question as TBE-OP-0201, in the form of Hrušák''s chapter in Recent Progress in General
   Topology III; the statement does not require the tree to be closed under initial segments, which is
   equivalent, since pruning to the part closed under initial segments keeps every successor set and every
