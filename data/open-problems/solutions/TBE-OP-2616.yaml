@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2616.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/85
 notes: 'Yes. Formalizes K. Motooka, Weak selections and countable compactness, Topology Proc. 53 (2019),
   Thm 1.5 (read in full): every countably compact Hausdorff space with a continuous weak selection is
   weakly orderable. The formal hypothesis asks for continuity on X × X, which the source''s Vietoris continuity
