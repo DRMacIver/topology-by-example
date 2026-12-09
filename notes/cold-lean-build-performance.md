@@ -244,5 +244,131 @@ All six studies retain their property order, candidate rows, witnessed rows and
 axiom contexts. Every generated proof remains kernel-checked with the existing
 standard-axiom assertions.
 
+## Cold-build cost distribution
+
+The [full phase-profile run](https://github.com/DRMacIver/topology-by-example/actions/runs/48299754366)
+compiled all **1,724 project modules** in **26m55.19s**, with no project build
+artifacts or project cache downloads. The pinned Mathlib dependencies remained
+prebuilt. It used four logical CPUs on an AMD EPYC 9V45 host and consumed
+6,234.80 process CPU seconds, averaging 3.86 busy CPUs.
+
+This freezes the source at `fc56b8b3`, the revision used in the preceding
+26m32s comparison. Instrumented commit `9db73780` adds only `--profile` and
+`-Dprofiler.threshold=1000` to the Lean options, plus a temporary measurement
+workflow. Its stable Lean input SHA-256 is
+`6b297244420303586d7204b5f27973affd1618b6e0e263f2d0db4cf0c7531e44`.
+Main subsequently gained 565 solution modules, which are outside this cost
+profile. The proof improvement below is integrated and validated against that
+larger main revision. Neither temporary benchmark workflow is part of it.
+
+Each module's saved Lake log contains one cumulative profiling block. Summing
+those blocks gives the following distribution:
+
+| Phase | Accounted seconds, summed over modules | Share of accounted time |
+| --- | ---: | ---: |
+| Interpreted metaprograms | 1,388.87 | 24.73% |
+| Imports and initialization | 954.04 | 16.99% |
+| Other elaboration | 936.43 | 16.67% |
+| Tactics and simplification | 876.90 | 15.61% |
+| Typeclass inference | 624.13 | 11.11% |
+| Kernel declaration checking | 346.61 | 6.17% |
+| Syntax-linter timers | 204.11 | 3.63% |
+| Parsing | 162.15 | 2.89% |
+| Output serialization | 112.45 | 2.00% |
+| Compilation | 11.04 | 0.20% |
+| Other | 0.17 | <0.01% |
+
+These are **exclusive elapsed-time timers**, not process CPU timers. Nested
+timers are subtracted from their parents in the pinned Lean implementation
+([`time_task.cpp`](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/src/library/time_task.cpp),
+[`timeit.h`](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/src/util/timeit.h)).
+The 5,616.91 accounted seconds cover 88.2% of the 6,367.47 seconds obtained by
+summing Lake's module elapsed times. The remainder includes work outside those
+timers, process overhead and measurement differences; it is not assigned to a
+phase here. Module processes overlap, so neither sum divides the 26m55s wall
+time into additive pieces. Profiling overhead and host variation also prevent
+treating this run as a performance comparison with the preceding uninstrumented
+run.
+
+The tactic group combines `tactic execution`, `simp`, `dsimp`, `norm_num`,
+`ring`, `congr simp thm`, `aesop` and the `grind` timers. The elaboration group
+includes pre-definition processing, metavariable instantiation and expression
+sharing. Interpretation is IR execution of metaprograms, including elaborators,
+tactics and linters; it is not kernel evaluation. Typeclass inference can also
+be invoked from a tactic. Consequently, 15.61% is the direct tactic/simplifier
+bucket, not an estimate of all work caused by tactic proofs, and 3.63% is not
+the complete cost of syntax linting. Even `exact`, `refine` and `intro` count as
+tactic execution: this bucket is not exclusively proof search.
+
+A diagnostic recheck of `OtherProperties.WitnessShard02` with per-invocation
+profiler output identifies syntax-linter callbacks among the largest
+interpreted functions: multi-goal, syntax-based, deprecated-syntax, docstring
+and set-option linters. This is evidence to investigate interpreted linter
+overhead, not a whole-library attribution or a measured saving from disabling
+checks. Very verbose profiling perturbs timing; no percentage from that
+diagnostic is extrapolated to the full build.
+
+### Where explicit proofs can help
+
+The cold profile distinguishes handwritten tactic-heavy proofs from generated
+modules which already mostly use explicit terms:
+
+| Module or group | Accounted seconds | Direct tactic/simplifier share |
+| --- | ---: | ---: |
+| `Forcing.Examples.SigmaCentredAndCompletion` | 61.98 | 51.8% |
+| `Forcing.Iteration.CountableSupport` | 44.23 | 54.3% |
+| `Forcing.Examples.RandomAndLargeMA` | 49.73 | 45.2% |
+| `Theorems.PolishSpacesPseudoArc` | 62.35 | 35.7% |
+| All 96 generated witness shards | 924.24 | 0.4% |
+
+The witness shards alone account for 16.5% of recorded phase time. Their main
+costs are other elaboration (41.3%), interpretation (20.7%) and typeclass
+inference (9.3%). Replacing tactic scripts cannot address most of that work.
+Reducing repeated generated declarations, repeated instance inference and
+interpreted linter overhead are separate avenues; each needs a measured
+experiment. Earlier instance-caching and batch-elaboration experiments in this
+note were slower, so more explicit syntax alone is not a sufficient criterion.
+
+For handwritten proofs, a concrete successful change factors the scalar
+arithmetic of the three legs of `nFold` into three private lemmas. Seven
+repeated `unfold`/`split_ifs`/`omega` calculations in the two lifting proofs now
+apply those lemmas explicitly. This both avoids repeated search in large local
+contexts and shares the resulting proof terms. No public statement changes.
+
+The [controlled component benchmark](https://github.com/DRMacIver/topology-by-example/actions/runs/48302519197)
+freshly compiles the entire pseudo-arc module four times in baseline, optimized,
+optimized, baseline order on one standard four-CPU Intel Xeon 6975P-C runner.
+Each compilation uses one Lean thread and the same already-built imports:
+
+| Version | Mean module wall time | Mean process CPU time |
+| --- | ---: | ---: |
+| Baseline | 43.612s | 43.654s |
+| Shared arithmetic lemmas | 40.433s | 40.511s |
+
+This is **7.3% less module wall time and 7.2% less module CPU time**. Both
+optimized samples were faster than both baseline samples. Tactic work, kernel
+checking and serialization all fell. These are component rechecks, not cold
+whole-project builds; the saving is about three CPU seconds in one module,
+not a 7% improvement to the entire build.
+
+The evidence favors targeted proof sharing in the expensive forcing and
+pseudo-arc declarations, alongside investigating elaboration, imports and
+interpreted linters. Accelerating only final kernel declaration checking
+addresses a relatively small portion of the recorded work.
+
+### Proof-change integration
+
+The change is based on main `fb24a888` and leaves both published monographs
+unchanged. A full incremental `lake build --wfail --no-cache` and full-root
+environment lint passed. The 648 standalone solution modules are unchanged,
+and none imports the changed pseudo-arc module, directly or transitively; their
+prior environment-lint evidence is reused. Full pytest passed **1,530 tests**,
+with the optional local pi-Base-clone check skipped. This includes content,
+generated-file freshness, and strict/draft site checks.
+
+The validated Lean input SHA-256 is
+`3cedbbd5040056b765fbc3e73fa6e607588caa5bf4fde19fb1dad2277b2ff9b9`.
+These integration checks are not cold-build performance evidence.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
