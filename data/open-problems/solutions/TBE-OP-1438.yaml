@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1438.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/189
 notes: 'Yes: if C_p(X,[0,1]) is cofinally Polish, it is pseudocompact (Problem 87 of V. V. Tkachuk, "C_p-theory
   in 2022", Questions Answers Gen. Topology 41 (2023), read). This is the implication (5) ⇒ (2) of Theorem
   4.3 of A. V. Osipov, "On properties close to Polish cofinality in spaces of Baire-one and continuous

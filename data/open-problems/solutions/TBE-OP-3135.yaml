@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3135.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/189
 notes: 'No (Problem 90 of V. V. Tkachuk, "C_p-theory in 2022", Questions Answers Gen. Topology 41 (2023),
   read): there is a Tychonoff space X all of whose countable subsets are closed such that C_p(X,[0,1])
   has no dense cofinally Polish subspace. Example 6.4 of A. V. Osipov, "On properties close to Polish
