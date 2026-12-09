@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4041
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4041.disproved
+notes: >-
+  Bellamy's question allows a homeomorphism of period greater than one (Wayne
+  Lewis, Continuum theory problems, Topology Proceedings 8 (1983), Problem 34,
+  p. 370, read directly). Glue three copies of a tree-like continuum admitting
+  a fixed-point-free self-map at a point. Exchanging the second and third
+  branches is a nontrivial involution. Collapse them to the base point and
+  apply the original map on the first branch. The resulting map commutes with
+  the involution and has no fixed point. Tree-likeness follows by joining three
+  finite tree covers at one vertex. The input continuum and map are the formal
+  PeriodicPointFree.Xm and PeriodicPointFree.fm of Lucas Wiman's PR 149.
+  No claim of priority is made for the wedge argument.
