@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1062
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1062.proved
+notes: 'Yes: there is a complete Boolean algebra whose Scott space is not sober (X. Xu and D. Zhao, Some
+  open problems on well-filtered spaces and sober spaces, Topology Appl. 301 (2021), 107540, Question
+  3.7); the witness is the algebra RO(R) of regular open subsets of the real line, by Theorem 3.10 of
+  X. Xi, C. Shen and D. Zhao, The complete Boolean algebra of regular open subsets in the real line is
+  not sober, arXiv:2608.00408 (preprint). The Lean proof follows their Theorem 3.3, Proposition 3.4, Theorem
+  3.5 and Proposition 3.6 (in a complete Boolean algebra with their countable vanishing-base property,
+  any two nonempty Scott-open sets contain complementary elements, and the pairs of disjoint elements
+  of B x B form an irreducible Scott-closed set with no greatest element); Theorem 3.3 is phrased with
+  the complements of their sequence, so that the dual Scott topology is not needed. Their Propositions
+  3.2 and 3.9 (RO(R) has the vanishing-base property and is isomorphic to RO(R) x RO(R), via their Lemma
+  3.8 and a homeomorphism of each half-line with R) are replaced by a different route: RO(R) is isomorphic
+  to Iic H x Iic H for H = (-inf, 0), by the Boolean decomposition along H and the reflection x -> -x,
+  and the vanishing-base property is proved for Iic H. The arXiv version (v1) of the preprint and the
+  statements of Questions 3.6 and 3.7 in the arXiv version of Xu and Zhao''s paper were read directly.
+  Not claimed as new.'
