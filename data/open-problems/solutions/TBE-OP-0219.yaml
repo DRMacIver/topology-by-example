@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0219.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/104
 notes: 'Yes. M. Patrakeev, "Reverse induction proof of D property of the countable power of the Sorgenfrey
   line", Acta Math. Hungar. 165 (2021), 112–133 (arXiv:2004.10775), Theorem 3.4, proves that the countable
   power of the Sorgenfrey line is a D-space, answering the question of van Douwen and Pfeffer. The paper
