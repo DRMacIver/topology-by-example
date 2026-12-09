@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0265
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0265.proved
+notes: 'Yes: there is an extremally disconnected Dowker space (Rudin''s lecture notes, problem B2, as
+  listed in Pearl''s Problems from Topology Proceedings, p. 106), by A. Dow and J. van Mill, "An extremally
+  disconnected Dowker space", Proc. Amer. Math. Soc. 86 (1982) 669-672. Rudin''s ZFC Dowker space R is
+  a normal Hausdorff P-space. Let K be the Stone space of the regular open algebra of the Cantor cube
+  indexed by the clopen sets of R; regular open sets of a Cantor cube depend on countably many coordinates,
+  so translation by the characteristic point of p gives a continuous map R -> K under which every clopen
+  set of R is the trace of a clopen set of K. K is an extremally disconnected compactum, hence embeds
+  in the remainder of the space of ultrafilters on D = K x N, and D together with the image of R is extremally
+  disconnected, normal and not countably paracompact. Where Dow and van Mill use Efimov''s embedding theorem,
+  the formalization uses Gleason''s projectivity theorem; normality and the failure of countable paracompactness
+  are checked directly. The paper and the problem statement were read directly by the agent that wrote
+  the proof. Not claimed as new.'
