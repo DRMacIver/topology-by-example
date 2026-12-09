@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3284.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/170
 notes: 'No, in ZFC: two pseudocompact Tychonoff quasitopological groups can have a non-pseudocompact product.
   This is Example 8 of C. Hernández and M. Tkachenko, "Three examples of pseudocompact quasitopological
   groups", Topology Appl. 153 (2006) 3615–3620 (read in full), which answers in the negative Question
