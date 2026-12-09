@@ -45,8 +45,8 @@ contain the non-normal closed subspace (irrationals) × (Michael line). So every
 
 ## Status and references
 
-This is infrastructure only: it does not resolve M(b) (catalogue problem TBE-OP-0042) or M(c)
-(TBE-OP-0066), and no proof of M(b) has been formalized in this library.
+This file does not prove M(b) (catalogue problem TBE-OP-0042) or M(c) (TBE-OP-0066); both are
+proved in `TopologyByExample.OpenProblems.Solutions.Morita.ConjecturesBC`.
 
 * K. Morita, "Some problems on normality of products of spaces", Fourth Prague Topological
   Symposium, 1976, Part B (1977), 296–297 (the conjectures; not read).
