@@ -45,6 +45,23 @@ def test_duplicate_patterns_rejected():
         module.render(load_content(), data)
 
 
+def test_compound_intermediate_fact_is_shared_across_shards():
+    data = {
+        "properties": ["t0", "connected"],
+        "rows": [
+            {"pattern": "10", "verified_witnesses": ["sum(one-point-space, one-point-space)"]},
+            {"pattern": "00", "verified_witnesses": [
+                "product(sum(one-point-space, one-point-space), indiscrete-pair)"]},
+        ],
+    }
+    parts, _ = module.render_sharded_parts(load_content(), data, shard_count=2)
+    shared = "\n".join(p.body for n, p in parts.items() if n.startswith("WitnessShared"))
+    shards = [p.body for n, p in parts.items() if n.startswith("WitnessShard")]
+    assert "¬(PreconnectedSpace ((Unit) ⊕ (Unit)))" in shared
+    assert len(shards) == 2
+    assert all("Shared00.fact0" in body for body in shards)
+
+
 def test_contradictory_recipe_rejected(monkeypatch):
     from types import SimpleNamespace
 

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Problems in Topology I (1990), Part I: Set-Theoretic Topology

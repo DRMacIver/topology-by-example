@@ -1173,7 +1173,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
   have hlam_lt : lam < 1 := by
     dsimp [lam]
     have hM2 : (2 : ℝ) ≤ M := by exact_mod_cast hM
-    rw [div_lt_one (by positivity)]; linarith
+    rw [div_lt_one (by positivity)]; linarith only [hM2]
   let τ : Fin M → ℝ := fun j ↦
     (1 - lam) * (s j).val + lam * ((j.val : ℝ) / ((M - 1 : ℕ) : ℝ)) * (N : ℝ)
   have hτ0 : τ ⟨0, by omega⟩ = 0 := by simp [τ, hs0]
@@ -1187,13 +1187,13 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
     have hsab : ((s a).val : ℝ) ≤ (s b).val := by exact_mod_cast hmono hab.le
     have hab' : (a.val : ℝ) < b.val := by exact_mod_cast hab
     have h1' : (1 - lam) * (s a).val ≤ (1 - lam) * (s b).val :=
-      mul_le_mul_of_nonneg_left hsab (by linarith)
+      mul_le_mul_of_nonneg_left hsab (sub_nonneg.mpr hlam_lt.le)
     have h2' : lam * ((a.val : ℝ) / ((M - 1 : ℕ) : ℝ)) * (N : ℝ) <
         lam * ((b.val : ℝ) / ((M - 1 : ℕ) : ℝ)) * (N : ℝ) := by
       have hdiv : (a.val : ℝ) / ((M - 1 : ℕ) : ℝ) < (b.val : ℝ) / ((M - 1 : ℕ) : ℝ) :=
         div_lt_div_of_pos_right hab' hM1pos
       exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hdiv hlam_pos) hNpos
-    dsimp [τ]; linarith
+    exact add_lt_add_of_le_of_lt h1' h2'
   have hτ_near : ∀ j : Fin M, |τ j - (s j).val| < 1 / 4 := by
     intro j
     have heq : τ j - (s j).val =
@@ -1205,12 +1205,12 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
       have hj : (j.val : ℝ) ≤ (M - 1 : ℕ) := by
         have := j.isLt; exact_mod_cast (show j.val ≤ M - 1 by omega)
       have hle : (j.val : ℝ) / ((M - 1 : ℕ) : ℝ) ≤ 1 := (div_le_one hM1pos).mpr hj
-      nlinarith
+      exact (mul_le_mul_of_nonneg_right hle hNpos.le).trans_eq (one_mul _)
     have h3' : (0 : ℝ) ≤ (s j).val := Nat.cast_nonneg _
     have h4' : ((s j).val : ℝ) ≤ N := by
       have := (s j).isLt; exact_mod_cast (show (s j).val ≤ N by omega)
     have habs : |((j.val : ℝ) / ((M - 1 : ℕ) : ℝ)) * (N : ℝ) - (s j).val| ≤ N :=
-      abs_le.mpr ⟨by linarith, by linarith⟩
+      abs_le.mpr ⟨by linarith only [h1', h4'], by linarith only [h2', h3']⟩
     have hNM' : (N : ℝ) < (M : ℝ) := by exact_mod_cast (show N < M by omega)
     have hmul : lam * (N : ℝ) < 1 / 4 := by
       dsimp [lam]
@@ -1230,7 +1230,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
   constructor
   · by_cases hj0 : j.val = 0
     · have hj_eq : jM = ⟨0, by omega⟩ := Fin.ext hj0
-      rw [hj_eq, hs0]; push_cast; linarith [hxr.1]
+      rw [hj_eq, hs0]; push_cast; linarith only [hxr.1]
     · have hL : (2 * τ ⟨j.val - 1, by have := j.isLt; omega⟩ + τ jM) / 3 ≤ D.urysohnMap x := by
         have h := hxI.1; simpa [hj0, jM] using h
       have hnj1 := abs_lt.mp (hτ_near ⟨j.val - 1, by omega⟩)
@@ -1240,10 +1240,10 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
           Fin.ext (by dsimp [jM]; omega)
         simpa [this] using hstep
       have hjs' : ((s jM).val : ℝ) ≤ (s ⟨j.val - 1, by omega⟩).val + 1 := by exact_mod_cast hjs
-      linarith [hL, hnj.1, hnj1.1]
+      linarith only [hL, hnj.1, hnj1.1, hjs']
   · by_cases hjl : j.val = M - 1
     · have hj_eq : jM = ⟨M - 1, by omega⟩ := Fin.ext hjl
-      rw [hj_eq, hs1]; change D.urysohnMap x < (N : ℝ) + 1; linarith [hxr.2]
+      rw [hj_eq, hs1]; change D.urysohnMap x < (N : ℝ) + 1; linarith only [hxr.2]
     · have hR : D.urysohnMap x ≤
           (τ jM + 2 * τ ⟨j.val + 1, by have := j.isLt; omega⟩) / 3 := by
         have h := hxI.2; simpa [hjl, jM] using h
@@ -1251,7 +1251,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
       have hstep := (hwalk j.val (by have := j.isLt; omega)).2
       have hjs' : ((s ⟨j.val + 1, by have := j.isLt; omega⟩).val : ℝ) ≤ (s jM).val + 1 := by
         exact_mod_cast hstep
-      linarith [hR, hnj.2, hnj1.2]
+      linarith only [hR, hnj.2, hnj1.2, hjs']
 
 /-! ### 3. Automatic 2-crookedness of fine chains -/
 

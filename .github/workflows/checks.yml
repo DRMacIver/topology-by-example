@@ -207,7 +207,23 @@ jobs:
         id: build
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
-        run: lake build --wfail
+        run: |
+          if [ "$CLEAN" = true ]; then
+            # No project artifacts or Lake build-cache downloads in this measurement.
+            # Mathlib remains prebuilt, as required above. Use only this runner's CPUs.
+            python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
+              --output ../work/lean-build-profile
+          else
+            lake build --wfail
+          fi
+
+      - name: Cold build measurements
+        if: ${{ !cancelled() && env.CLEAN == 'true' && steps.build.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lean-cold-build-profile
+          path: work/lean-build-profile/
+          if-no-files-found: warn
 
       # Saved even when the build failed: a module that failed has no outputs, so it is rebuilt
       # (and fails again) next time, and a module with warnings replays them. The per-module

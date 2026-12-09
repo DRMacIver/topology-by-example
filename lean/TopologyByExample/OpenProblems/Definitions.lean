@@ -5,7 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Core
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.ArcConnectedness
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.CategoryTheory.Category.Init
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.BinarySouslinTree

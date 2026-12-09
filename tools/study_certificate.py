@@ -46,6 +46,9 @@ Authors: David R. MacIver
 """
 _FRAMEWORK = "TopologyByExample.Slices.Sparse"
 _TOPOLOGY_IMPORTS = ("TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl")
+# Larger kernel-checked subtrees avoid thousands of tiny declarations and split
+# proofs. Keep this finite so each reduction remains independently manageable.
+COVERAGE_CHUNK_SIZE = 1024
 
 
 def _render_body(d, *, topology_body=None, expose_interface=False):
@@ -156,7 +159,7 @@ namespace SparseStudyCertificate
         nonlocal serial, chunks
         serial += 1
         j = serial
-        small = size(t) <= 192
+        small = size(t) <= COVERAGE_CHUNK_SIZE
         if not small:
             _, v, a, b = t
             x = emit(a, pos, neg | (1 << v))
@@ -270,7 +273,8 @@ def build_certificate(variables, coordinates, clauses, origins, *, node_limit=30
     )
 
 
-def canonical_certificate(content, properties, *, ambient=(), node_limit=300000, candidate_limit=100000):
+def canonical_theory(content, properties=(), *, ambient=()):
+    """Extract the ordered theory without computing a study's SAT projection."""
     theory = Theory(content)
     try:
         clauses, origins = [], []
@@ -293,19 +297,23 @@ def canonical_certificate(content, properties, *, ambient=(), node_limit=300000,
         for p in ambient_list:
             clauses.append([theory._lit(p, True)])
             origins.append("ambient:" + p)
-        cert = build_certificate(
-            list(theory.var),
-            [theory.var[p] - 1 for p in properties],
-            clauses,
-            origins,
-            node_limit=node_limit,
-            candidate_limit=candidate_limit,
-        )
+        cert = dict(variables=list(theory.var),
+                    coordinates=[theory.var[p] - 1 for p in properties],
+                    clauses=clauses, origins=origins)
         if ambient_list:
             cert["ambient"] = ambient_list
         return cert
     finally:
         theory.close()
+
+
+def canonical_certificate(content, properties, *, ambient=(), node_limit=300000, candidate_limit=100000):
+    data = canonical_theory(content, properties, ambient=ambient)
+    cert = build_certificate(data["variables"], data["coordinates"], data["clauses"], data["origins"],
+                             node_limit=node_limit, candidate_limit=candidate_limit)
+    if ambient:
+        cert["ambient"] = list(ambient)
+    return cert
 
 
 def _satisfies_term(clause, proof):
@@ -325,7 +333,7 @@ def _satisfies_term(clause, proof):
     return f"{lit('cons', clause[0])} (Or.imp_right ({rest}) ({proof}))"
 
 
-def render_topology(c, d, *, expose_interface=False):
+def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_only=False):
     """Connect canonical implication proofs to the encoded Boolean clauses."""
     ts = [
         t
@@ -349,12 +357,15 @@ def render_topology(c, d, *, expose_interface=False):
         s += "@[expose] section\n"
     s += (
         "/-- The topological proposition represented by each coordinate of the full Boolean theory. -/\n"
-        f"def proposition (X : Type u) [TopologicalSpace X] ({'i' if len(d['variables']) > 1 else '_i'} : Fin {len(d['variables'])}) : Prop := "
-        + balanced([f"({prop(v)})" for v in d["variables"]])
+        f"def proposition (X : Type u) [TopologicalSpace X] ({'i' if shared_theory or len(d['variables']) > 1 else '_i'} : Fin {len(d['variables'])}) : Prop := "
+        + (f"{shared_theory}.proposition X i" if shared_theory else
+           balanced([f"({prop(v)})" for v in d["variables"]]))
         + "\n"
     )
     s += "/-- The truth values of the full Boolean theory on a topological space. -/\n"
-    s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
+    row_body = (f"{shared_theory}.topologyRow X" if shared_theory else
+                "fun i ↦ @decide (proposition X i) (Classical.propDecidable _)")
+    s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := {row_body}\n"
     if expose_interface:
         s += "end\n"
     ambient = list(d.get("ambient", ()))
@@ -363,6 +374,8 @@ def render_topology(c, d, *, expose_interface=False):
     amb_index = {ap: k for k, ap in enumerate(ambient)}
     fin = lambda i: f"⟨{i}, of_decide_eq_true rfl⟩"
     for j, origin in enumerate(d["origins"]):
+        if shared_theory and not origin.startswith("ambient:"):
+            continue
         if origin.startswith("ambient:"):
             ap = origin.split(":", 1)[1]
             k = amb_index[ap]
@@ -398,6 +411,8 @@ def render_topology(c, d, *, expose_interface=False):
                 else _induced(c, ics[(t.induced_by, *t.conclusion)])
             )
             lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
+        if facts_only:
+            lines[0] = "private " + lines[0]
         s += ("-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
               "@[nolint unusedArguments]\n" + "\n".join(lines) + "\n")
         raw_props = [prop(d["variables"][abs(l) - 1]) for l in d["clauses"][j]]
@@ -443,7 +458,11 @@ def render_topology(c, d, *, expose_interface=False):
             )
             + "]"
         )
-        s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
+        visibility = "" if facts_only else "private "
+        s += f"{visibility}theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
+
+    if facts_only:
+        return s
 
     def _satisfies_tree(lo, hi, lower, upper, depth):
         if hi - lo == 1:
@@ -456,9 +475,11 @@ def render_topology(c, d, *, expose_interface=False):
                 call_args = f"X h_amb_{amb_index[ap]}"
             else:
                 call_args = "X"
+            provider = (shared_theory + "." if shared_theory and
+                        not d["origins"][lo].startswith("ambient:") else "")
             return (
                 f"Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) "
-                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} {call_args})"
+                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm ({provider}satisfies{lo} {call_args})"
             )
         mid = lo + (hi - lo) // 2
         h = f"h{depth}"
@@ -519,16 +540,21 @@ def render_topology(c, d, *, expose_interface=False):
 
 
 def render_complete_parts(content, data, *, topology=False, minimal_imports=False,
-                          module_visibility=False, expose_interface=False):
+                          module_visibility=False, expose_interface=False, shared_theory=None):
     """Return structured source before imports are joined to generated declarations."""
+    topology_options = {}
+    if expose_interface:
+        topology_options["expose_interface"] = True
+    if shared_theory:
+        topology_options["shared_theory"] = shared_theory
     topo_body = (
-        (render_topology(content, data, expose_interface=True) if expose_interface else render_topology(content, data))
+        render_topology(content, data, **topology_options)
         if topology else None
     )
     body = _render_body(data, topology_body=topo_body, expose_interface=expose_interface)
     if topology:
         hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()
-        modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK]
+        modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK, *([shared_theory] if shared_theory else [])]
         if module_visibility:
             public_lines = [
                 line for line in topo_body.splitlines()
@@ -538,6 +564,7 @@ def render_complete_parts(content, data, *, topology=False, minimal_imports=Fals
                 *_TOPOLOGY_IMPORTS,
                 *needed_hand_written_modules("\n".join(public_lines), include_core_instances=False),
                 _FRAMEWORK,
+                *([shared_theory] if shared_theory else []),
             }
             return SourceParts(
                 _PREAMBLE,
@@ -566,6 +593,33 @@ def render_complete(content, data, *, topology=False, imports=None):
     required = (*_TOPOLOGY_IMPORTS, _FRAMEWORK) if topology else (_FRAMEWORK,)
     selected = parts.imports if imports is None else require_modules(imports, required)
     return parts.render(selected)
+
+
+def render_shared_theory(content, module):
+    """Emit the common topology-to-Boolean facts once, without a study certificate."""
+    data = canonical_theory(content)
+    body = render_topology(content, data, expose_interface=True, facts_only=True)
+    modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK, *needed_hand_written_modules(body)]
+    # Only property definitions occur in the exported interface. Proof providers
+    # remain private so every study need not load their full public environments.
+    interface = "\n".join(line for line in body.splitlines() if line.startswith("def proposition "))
+    public_modules = {*_TOPOLOGY_IMPORTS, _FRAMEWORK,
+                      *needed_hand_written_modules(interface, include_core_instances=False)}
+    text = (
+        "\n/-!\n# Shared Boolean theory for generated studies\n\n"
+        "Generated from the canonical implications and conditions by `tools/gen_study_bundles.py`.\n"
+        "Each study retains its own candidate certificate and explicit ambient hypotheses.\n\n"
+        "The generator was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)\n"
+        "working under the direction of David R. MacIver, who reviews it and is responsible for it.\n"
+        "-/\n" + GENERATED_STYLE + _GENERATED_LINTERS
+        + "open TopologyByExample.Slices TopologyByExample.Slices.Sparse\n"
+        + "set_option maxRecDepth 20000\npublic section\nnamespace " + module + "\n"
+        + body + "end " + module + "\n"
+    )
+    return SourceParts(_PREAMBLE + "module\n",
+                       tuple(ImportSpec("public import" if m in public_modules else "import", m)
+                             for m in dict.fromkeys(modules)),
+                       scoped_heartbeats(text, skip_private_terms=True)).render()
 
 
 def main():

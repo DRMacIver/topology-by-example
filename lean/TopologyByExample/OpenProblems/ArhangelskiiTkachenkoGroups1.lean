@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Problems from Arhangel'skii--Tkachenko (2008), Part 1 (Chapters 1--5)
