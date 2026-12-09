@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1499.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/114
 notes: 'No: there is an extremally disconnected Hausdorff quasitopological group (separately continuous
   multiplication, continuous inversion) with no open-and-closed Abelian subgroup. The question was first
   posed as Problem 3 of A. V. Arhangel''skii, Comment. Math. Univ. Carolin. 41 (2000) 803–810 (read),
