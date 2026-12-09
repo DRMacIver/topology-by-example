@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1292.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/131
 notes: 'Yes, in ZFC: there is a countable regular T₁ Fréchet–Urysohn space of uncountable π-weight. This
   is Theorem 3.5 of A. Dow, "π-weight and the Fréchet–Urysohn property", Topology Appl. 174 (2014) 56–61,
   which builds such a topology on the finite sequences of naturals with π-weight at least 𝔟; a preprint
