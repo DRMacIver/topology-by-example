@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1756
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1756.proved
+notes: 'Yes: if X ⊆ [0, 1] is meagre-additive in ℝ, then the set of all binary expansions of points of
+  X is meagre-additive in the Cantor group (Tsaban''s Problem 12.6, category part, in Open Problems in
+  Topology II), by Theorem 10 of T. Weiss, Bull. Pol. Acad. Sci. Math. 57 (2009) 91-99. Following Weiss,
+  the proof rotates X so that a meagre F_σ hull avoids the dyadic rationals, shows that the expansions
+  of the rotated set have meagre xor-sum with the basic meagre sets of sequences that eventually differ
+  from 0 on each block of a partition, extracts the resulting block-template description, and undoes the
+  rotation at the cost of one carry. Departures: the gap estimate is stated with floors of reals, and
+  Weiss''s final appeal to his Claim 2 is replaced by grouping the blocks in pairs and placing the two
+  candidate words on the two halves. Weiss''s paper was read directly by the agent that wrote the proof;
+  the problem statement was checked only through an OpenAI Codex literature search, and the two facts
+  Weiss cites from Bartoszyński and Judah (every meagre subset of the Cantor space lies in a block set;
+  one direction of their characterization of meagre-additive sets) were proved without consulting that
+  book. Not claimed as new.'
