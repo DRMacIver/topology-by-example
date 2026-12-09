@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2253.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/204
 notes: 'Yes: the countable power J^N of Johnstone''s non-sober dcpo J = N x (N u {infinity}) is C_sigma-determined
   (D. Zhao, Directed complete posets determined by Scott closed set lattices and related work, Questions
   Answers Gen. Topology 40 (2022), 91-106, Problem 9). This is the case I = N of Theorem 4.7 of Y. Chen
