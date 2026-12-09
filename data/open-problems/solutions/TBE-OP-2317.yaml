@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2317
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2317.disproved
+notes: >-
+  No. For an uncountable discrete set D, let K be its one-point compactification.
+  The space C_p(K) is Lindelöf Σ. To verify this directly, normalize functions by
+  their value at infinity and a real scale, then bound the number of coordinates
+  exceeding each positive threshold. These bounds define a closed subspace of a
+  compact cube times a separable metrizable parameter space, mapping continuously
+  onto C_p(K). Subtracting the value at infinity and applying a continuous
+  threshold map gives a surjection onto the finite-support part of the uncountable
+  unit cube. This image is σ-compact by the closed strata of bounded support size.
+  It has no countable network, since the union of the supports of countably many
+  representatives misses a coordinate. This is Problem 4.13 on p. 47 of V. V.
+  Tkachuk, Condensations of C_p(X) onto σ-compact spaces, Applied General Topology
+  10 (2009), https://doi.org/10.4995/agt.2009.1786. No priority claim is made.

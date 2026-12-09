@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2326
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2326.disproved
+notes: >-
+  No. The one-point compactification K of an uncountable discrete set D is
+  Eberlein compact. Subtract the value at infinity from each coordinate of a
+  function, then apply the continuous scalar map sending r to min(1, max(0, r−1)).
+  Continuity at infinity leaves finite support. Every finite profile is obtained
+  from a finite perturbation of zero, so this is a surjection onto the
+  finite-support part of the uncountable unit cube. This image is σ-compact by the
+  closed strata of bounded support size. It has no countable network, since the
+  union of the supports of countably many representatives misses a coordinate.
+  This is Problem 4.11 on p. 47 of V. V. Tkachuk, Condensations of C_p(X) onto
+  σ-compact spaces, Applied General Topology 10 (2009),
+  https://doi.org/10.4995/agt.2009.1786. See also Problem 71, p. 36, in Tkachuk,
+  Sixteen years of C_p-theory,
+  https://www.jstage.jst.go.jp/article/qagt/35/1/35_1/_pdf/-char/en#page=36. No
+  priority claim is made.
