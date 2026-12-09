@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1055.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/107
 notes: 'No: a Baire metric space need not have a Baire Wijsman hyperspace (Zsilinszky''s question, recorded
   as Question 4.5 in Cao, Questions Answers Gen. Topology 35 (2017)). The negative answer is Theorem 4.1
   and Corollary 4.2 of B. Beyer de Ryke, "On Baireness of the Wijsman topology", arXiv:2610.35921v1 (2026),
