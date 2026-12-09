@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1056
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1056.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
+notes: Yes. V. A. Chatyrko, The (dis)connectedness of products of Hausdorff spaces in the box topology,
+  Comment. Math. Univ. Carolin. 62 (2021), 483-489 (read directly), proves that a box product of Brown
+  spaces (any two nonempty open sets have intersecting closures) is Brown, hence connected (Proposition
+  4.1), and lists the Kirch space among the Hausdorff Brown spaces (Corollary 4.4). The Lean proof formalizes
+  Proposition 4.1 for box products of arbitrary families and applies it to countably many copies of the
+  library's Kirch space (TopologyByExample.KirchSpace), which the library already proves Hausdorff, connected
+  and Brown. Chatyrko and Nyagahakwa's question (Questions Answers Gen. Topology 33 (2015), Question 3.2)
+  was read directly. Not claimed as new.
