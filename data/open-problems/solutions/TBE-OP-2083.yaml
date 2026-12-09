@@ -6,19 +6,20 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2083.proved
-notes: >
-  Yes: formalizes the theorem of A. Illanes, 'A continuum whose hyperspace of subcontinua is not its
-  continuous image', Proc. Amer. Math. Soc. 135 (2007), no. 12, 4019–4022, which answers Question 2
-  of I. Krzemińska and J. R. Prajs (Topology Appl. 96 (1999)), as the preprint's introduction
-  states; the question is recorded in Prajs's problem list in the Topology Proceedings collection.
-  The published version was not read (the publisher's site refused automated access); the argument
-  was read in the author's preprint of the same title dated 7 April 2005, whose numbering the Lean
-  files use. The preprint allows any sequence of packman continua with a path-lifting property; we
-  use an explicit model (a circle in T x R x R with rays whose angle follows a triangle wave and
-  whose height tends to 0) and prove the needed properties for it, the path lifting only in the
-  restricted form the argument uses. In place of the facts the preprint cites from Nadler's
-  Hyperspaces of Sets (not read) and of its retraction onto the circle, the agents use their own
-  direct arguments: Claim 1 in a more general form, a chain-of-unions argument with the terminal
-  property of the circle, comparisons of Hausdorff distances, and a final step through a one-sided
-  approximation lemma instead of the preprint's description of limits of subcontinua of a packman.
-  Not checked by a human. Not claimed as new.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/172
+notes: 'Yes: formalizes the theorem of A. Illanes, ''A continuum whose hyperspace of subcontinua is not
+  its continuous image'', Proc. Amer. Math. Soc. 135 (2007), no. 12, 4019–4022, which answers Question
+  2 of I. Krzemińska and J. R. Prajs (Topology Appl. 96 (1999)), as the preprint''s introduction states;
+  the question is recorded in Prajs''s problem list in the Topology Proceedings collection. The published
+  version was not read (the publisher''s site refused automated access); the argument was read in the
+  author''s preprint of the same title dated 7 April 2005, whose numbering the Lean files use. The preprint
+  allows any sequence of packman continua with a path-lifting property; we use an explicit model (a circle
+  in T x R x R with rays whose angle follows a triangle wave and whose height tends to 0) and prove the
+  needed properties for it, the path lifting only in the restricted form the argument uses. In place of
+  the facts the preprint cites from Nadler''s Hyperspaces of Sets (not read) and of its retraction onto
+  the circle, the agents use their own direct arguments: Claim 1 in a more general form, a chain-of-unions
+  argument with the terminal property of the circle, comparisons of Hausdorff distances, and a final step
+  through a one-sided approximation lemma instead of the preprint''s description of limits of subcontinua
+  of a packman. Not checked by a human. Not claimed as new.
+
+  '
