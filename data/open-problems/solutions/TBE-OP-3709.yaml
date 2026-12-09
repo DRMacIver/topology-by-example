@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3709.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/216
 notes: 'Yes, in ZFC: for every Hausdorff space R there is a nontrivial regular T1 countably compact space
   on which every continuous map into R is constant (S. Bardyla and A. Osipov, "On regular kappa-bounded
   spaces admitting only constant continuous mappings into T1 spaces of pseudo-character <= kappa", arXiv:1912.10423,
