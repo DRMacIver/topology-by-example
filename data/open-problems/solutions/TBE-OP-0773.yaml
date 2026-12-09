@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0773
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0773.proved
+notes: 'Yes: if X, Y ⊆ ℝ are meagre-additive in ℝ, then X × Y is meagre-additive in ℝ × ℝ (Tsaban''s Problem
+  12.5, category part, in his selection-principles survey; the survey''s Update 18 records the answer),
+  by T. Weiss, Bull. Pol. Acad. Sci. Math. 57 (2009) 91-99 (Summary; Theorem 1, Corollary 3, Theorem 10
+  and Remark 11). The proof has Weiss''s structure: a meagre-additive set of reals satisfies a real-line
+  form of the Bartoszyński-Judah-Shelah block condition (obtained through Weiss''s transfer theorem to
+  the Cantor group, formalized for TBE-OP-1756); a set with that condition has X × {0} + M meagre for
+  every meagre M in the plane (Weiss''s Theorem 1 argument, which he says carries over to X × {0} in Corollary
+  3); and X × Y + M = X × {0} + ({0} × Y + M). Departures: Weiss works in [0, 1) with addition modulo
+  1 and passes to ℝ by citing Tsaban-Weiss, whereas this proof uses real addition throughout and reduces
+  to [0, 1) only inside the transfer step, by fractional parts (proved here); the plane version of Weiss''s
+  compactness Claim 2 and the recursion choosing the levels are the agents'' own arrangement (finite families
+  of candidate balls instead of uniform interval sizes), since Weiss only indicates that the argument
+  carries over. Weiss''s paper and the survey''s problem were read directly; the needed direction of the
+  Bartoszyński-Judah characterization was proved for TBE-OP-1756 without consulting their book. Not claimed
+  as new.'
