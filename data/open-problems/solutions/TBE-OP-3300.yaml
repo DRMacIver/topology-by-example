@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3300.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/139
 notes: 'No: a metabelian sequentially complete totally minimal Hausdorff topological group need not be
   compact (the metabelian case of Dikranjan–Megrelishvili, Question 8.17(iii), read in the authors'' October
   2013 version of their survey, not in the published edition). The witness is the group Iso⁺(ℂ) ≅ ℂ ⋊
