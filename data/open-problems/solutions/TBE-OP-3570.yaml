@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3570
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3570.proved
+notes: 'Yes: a Tychonoff paratopological group with a nonempty compact subset of countable character is
+  a Moscow space (Arhangel''skii–Tkachenko, Topological Groups and Related Structures, Open Problem 6.4.8,
+  second part). M. Tkachenko''s report on solutions to the book''s problems (Questions Answers Gen. Topology
+  37 (2019), item 37, read directly) records an affirmative answer by L.-H. Xie and H.-C. Zhang, o-Tightness
+  in paratopological groups, Topology Appl. 231 (2017), Corollary 4.9. That paper was not obtained, so
+  the Lean proof is the agents'' own and was not compared with it; it simplifies an unverified outline
+  written by OpenAI Codex. Steps: Ellis-type arguments make a compact subsemigroup of a Hausdorff paratopological
+  group a subgroup that is a topological group in the subspace topology, and regularity yields such a
+  compact subgroup with a countable base of neighbourhoods; a countable selection lemma for compact topological
+  groups (closely related to the compact case of V. V. Uspenskii, Dokl. Akad. Nauk SSSR 285 (1985), Theorem
+  2(1), but proved without quotient groups) gives countable o-tightness at the identity, and from it the
+  Moscow property, along the lines of A. V. Arhangel''skii (Topology Proc. 25 (2000)). Not checked by
+  a human. Not claimed as new.'
