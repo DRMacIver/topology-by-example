@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4796
+resolution: proved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4796.proved
+notes: 'Yes. On the locally compact Tychonoff space Y ⊆ OnePoint(ω₁_disc) × L of TBE-OP-4759,
+  every continuous map into the totally disconnected convergent sequence Z = OnePoint ℕ is constant
+  on each connected fiber, so Y is Z-compact and {const 0} is open in t_co^Z on C(Y, Z), while
+  every compact subset of Y misses a clopen fiber, so {const 0} is not open in t_co. Not claimed
+  as new.'

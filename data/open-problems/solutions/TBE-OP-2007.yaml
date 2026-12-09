@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2007
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2007.proved
+notes: 'Yes. By T. Banakh and A. Ravsky (Topology Proc. 47 (2016), Theorem 6.4; Proc. Amer. Math.
+  Soc. 145 (2017), Corollary 8), every first-countable Hausdorff paratopological group is
+  submetrizable (formalized in ParatopologicalSubmetrizable). Every submetrizable Tychonoff space
+  is Dieudonné complete (classical: a fine-Cauchy filter converges in the coarser metrizable
+  topology by paracompact Dieudonné completeness, and any non-cluster point in the original
+  topology is ruled out by mapping into [0, 1] × (X, t_M)). Formalizes a known result and is not
+  claimed as new.'

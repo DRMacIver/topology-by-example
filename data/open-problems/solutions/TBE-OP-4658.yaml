@@ -1,0 +1,10 @@
+problem_id: TBE-OP-4658
+resolution: proved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4658.proved
+notes: 'Yes. Follows directly from TBE-OP-4759 with Z = Bool and the locally compact Tychonoff
+  space Y ⊆ OnePoint(ω₁_disc) × L. Not claimed as new.'

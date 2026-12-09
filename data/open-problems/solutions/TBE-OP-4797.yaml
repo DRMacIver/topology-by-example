@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4797
+resolution: proved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4797.proved
+notes: 'Yes. On the locally compact Tychonoff space Y ⊆ OnePoint(ω₁_disc) × L of TBE-OP-4759,
+  {Set.univ} is Scott-open in 𝒪_Z(Y) for the totally disconnected convergent sequence Z = OnePoint ℕ,
+  making {const 0} open in t_1^Z on C(Y, Z), whereas the increasing open slab cover shows {const 0}
+  is not open in the standard Isbell topology t_Is. Not claimed as new.'
