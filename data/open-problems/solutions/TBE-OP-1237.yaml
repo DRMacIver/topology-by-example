@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1237
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1237.proved
+notes: 'Yes: if Jones''s set function T is continuous on a metric continuum S, then S is T-additive. This
+  is Corollary 3.8 of J. Camargo and C. Uzcátegui, "Continuity of the Jones'' set function T", Proc. Amer.
+  Math. Soc. 145 (2017) 893–899 (arXiv:1511.07083, read in full); the question is Bellamy''s Problem 151
+  in W. Lewis''s continuum theory problems (Problems from Topology Proceedings, 2003, p. 180; read). The
+  paper derives additivity from its Theorem 3.7 (the sets T({x}) form a continuous decomposition with
+  locally connected quotient, the local connectedness taken from S. Macías, Colloq. Math. 109 (2007) 163–170,
+  Theorem 3.4) and from S. Macías, Topics on Continua (2005), Corollary 3.2.15; neither source was obtained,
+  so the additivity proof formalized here is the agents'' own: a localization lemma for T, openness and
+  relative clopenness of the set of non-additive pairs, connectedness im kleinen at the blocks T({a})
+  of a non-additive pair, induction over finite sets and approximation of a closed set by its finite subsets.
+  It uses the partition into the sets T({x}), which follows the paper''s Theorem 3.4 (with idempotence
+  of T and the existence of minimal blocks, cited there from Macías, proved by the agents'' own arguments).
+  The Lean theorem holds for compact Hausdorff continua; metrizability is not used. Not checked by a human.
+  Not claimed as new.'

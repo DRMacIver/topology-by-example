@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4033
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4033.proved
+notes: 'Yes: if T is continuous on a decomposable metric continuum, every T({p}) has empty interior. This
+  is the contrapositive of Theorem 3.12 (one direction of Corollary 3.13) of J. Camargo and C. Uzcátegui,
+  "Continuity of the Jones'' set function T", Proc. Amer. Math. Soc. 145 (2017) 893–899 (arXiv:1511.07083,
+  read in full); the question is Bellamy''s Problem 150 in W. Lewis''s continuum theory problems (Problems
+  from Topology Proceedings, 2003, p. 180; read). The Lean proof follows the paper''s partition theorem
+  (Theorem 3.4: the sets T({x}) partition the continuum) and Theorem 3.12, rewritten with open sets instead
+  of sequences and without using metrizability. The paper takes idempotence of T from S. Macías, Topics
+  on Continua (2005), Theorem 3.2.8, the existence of a minimal block from S. Macías, Colloq. Math. 109
+  (2007) 163–170, Theorem 3.7, and the case T({p}) = S of Theorem 3.12 from the same book, Theorem 3.1.34;
+  it also uses the connectedness of T({x}). Neither Macías source was obtained; these facts are proved
+  here by the agents'' own arguments. Not checked by a human. Not claimed as new.'
