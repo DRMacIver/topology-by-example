@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3145.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/183
 notes: 'No: C_p(βℕ) has no dense functionally countable subspace, so the answer to Problem 22 of V. V.
   Tkachuk, C_p-theory in 2022, Questions and Answers in General Topology 41 (2023) (read), is negative.
   The answer follows from a published theorem: R. Hernández-Gutiérrez and S. Spadaro, arXiv:2403.15552
