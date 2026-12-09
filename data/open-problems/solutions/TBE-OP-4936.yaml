@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4936
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4936.disproved
+notes: >-
+  The line with two origins has no injective path between its origins, but
+  any two distinct points of its countable power are joined by an embedded
+  interval. When some real coordinate projections differ, linear interpolation
+  in that coordinate identifies the path parameter. When all projections
+  agree, two other coordinates trace a plane loop that distinguishes all
+  parameters except its endpoints. A coordinate at which the points differ
+  stays on the respective origins near the endpoints, separating them in the
+  image. This gives a Hausdorff image and hence an embedding by compactness.
