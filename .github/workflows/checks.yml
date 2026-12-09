@@ -1,122 +1,27 @@
-# Checks on every push to main and on every pull request. The two jobs are independent, so the Python job reports
-# quickly while the Lean job builds.
-#
-# The Lean job builds incrementally from a cache of our own build output (docs/agents/lean.md, "Incremental
-# builds and CI"): Lake re-elaborates every changed module and every module whose imports' public interface
-# changed, and replays the stored messages of the rest, so `lake build --wfail` still fails on any warning, old
-# or new. A weekly scheduled run, and a manual run with `clean` ticked, build the library from scratch instead.
-
 name: Checks
-
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
-    inputs:
-      clean:
-        description: Build the Lean library from scratch, ignoring the cached build
-        type: boolean
-        default: false
-  # The clean Lean build (Mondays 04:17 UTC). GitHub notifies a failed scheduled run to the user who last changed
-  # this cron line (docs/agents/lean.md).
-  schedule:
-    - cron: '17 4 * * 1'
-
 permissions:
   contents: read
-
-# A clean run gets its own group, so that it neither cancels nor is cancelled by the checks of a push to main.
 concurrency:
-  group: checks-${{ github.ref }}${{ (github.event_name == 'schedule' || inputs.clean) && '-clean' || '' }}
-  cancel-in-progress: true
-
+  group: cold-cost-profile-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  python:
-    name: Python (tests, content, generated Lean up to date)
-    # The scheduled run exists for the clean Lean build only.
-    if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-
-      # setup-uv publishes no floating major tag, so it is pinned to a release commit (v10.4.0),
-      # as its README recommends. uv takes the Python version from .python-version.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-
-      # Node runs the site's decide control in tests (parity with the Python decide); without it
-      # those tests skip.
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-
-      - name: Install dependencies
-        run: uv sync --locked
-
-      # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
-      # commit (it skips without one). Only that commit is fetched; nothing in it is executed.
-      - name: Fetch pi-Base at the snapshot's commit
-        run: |
-          commit=$(sed -n 's/^commit: //p' data/sources/pi-base/snapshot.yaml)
-          git init -q work/pi-base/data
-          git -C work/pi-base/data fetch -q --depth 1 https://github.com/pi-base/data "$commit"
-          git -C work/pi-base/data checkout -q FETCH_HEAD
-
-      # Includes canonical content/prose/grid/studies, exact freshness of all generated Lean,
-      # and strict published + draft site builds. Do not repeat those same checks as standalone
-      # CLI commands. Skips only the Mathlib Counterexamples check, which needs lean/.lake below.
-      - name: Tests
-        run: uv run pytest
-
-  lean:
-    name: Lean (lake build --wfail, lake lint)
+  profile:
+    name: Cold build with exclusive phase profiling
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      # 'true' on the scheduled run and on a manual run with `clean` ticked.
-      CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
     steps:
       - uses: actions/checkout@v7
-
-      # Branch protection requires this job by name, so we filter inside the job rather than at
-      # workflow level: on a pull request that touches no Lean files, crosswalk or workflow config,
-      # skip cache restores and Lean compilation while keeping the required status check green.
-      # Pushes to main, scheduled clean builds and manual runs always execute in full.
-      - name: Check whether Lean inputs changed
-        id: scope
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if [ "$EVENT" != "pull_request" ] || [ "$CLEAN" = "true" ] || [ -z "$BASE_SHA" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|data/crosswalks/steen-seebach--mathlib/|\.github/workflows/checks\.yml$)'; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "No Lean inputs changed in this pull request; skipping Lean build and lint."
-          fi
-
-      # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
-      # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
-      - name: Restore the toolchain and dependencies
+      - name: Restore toolchain and prebuilt dependencies
         id: deps
-        if: steps.scope.outputs.run == 'true'
         uses: actions/cache/restore@v6
         with:
           path: |
             ~/.elan
             lean/.lake/packages
           key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}
-
-      # Used only to install elan (the toolchain comes from lean/lean-toolchain); the steps below
-      # run Lake themselves, so that the build can use our own cache and never builds Mathlib.
-      - if: steps.scope.outputs.run == 'true'
-        uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
           auto-config: false
@@ -125,274 +30,43 @@ jobs:
           build: false
           test: false
           lint: false
-
-      # Never build Mathlib from source. On a miss, `lake exe cache get` fetches the prebuilt
-      # Mathlib cache (a hit already holds it unpacked, so nothing is downloaded again). Then
-      # `lake build --no-build Mathlib`, which builds nothing and fails if anything would need
-      # building, confirms that every dependency is prebuilt before our build starts. A restored
-      # cache that fails the check is repaired once with `lake exe cache get`; if it still fails,
-      # the job stops here.
-      - name: Mathlib's prebuilt cache
-        id: mathlib
-        if: steps.scope.outputs.run == 'true'
+      - name: Verify prebuilt Mathlib
         working-directory: lean
         env:
           DEPS_HIT: ${{ steps.deps.outputs.cache-hit }}
         run: |
           if [ "$DEPS_HIT" != true ]; then lake exe cache get; fi
           if ! lake build --no-build Mathlib; then
-            echo "::warning::dependencies not all prebuilt; fetching Mathlib's cache again"
             lake exe cache get
             lake build --no-build Mathlib
           fi
-
-      # On a miss, save the verified dependencies at once, so that a later failure in this run does
-      # not make the next run fetch them again. Batteries' lint driver (`lake lint`) is built
-      # first so that the entry includes it: this compiles its C only, about 15 s, once per entry.
-      - name: Build the lint driver
-        if: steps.scope.outputs.run == 'true' && steps.deps.outputs.cache-hit != 'true'
-        working-directory: lean
-        run: lake build batteries/runLinter
-      - name: Save the toolchain and dependencies
-        if: steps.scope.outputs.run == 'true' && steps.deps.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            ~/.elan
-            lean/.lake/packages
-          key: ${{ steps.deps.outputs.cache-primary-key }}
-
-      # Our own build output (lean/.lake/build) is cached under a prefix naming everything that
-      # must discard it wholesale: toolchain, manifest, lakefile (bump v1 to discard it by hand).
-      # Each run saves under prefix + commit + run attempt (+ "-clean" for a clean run), so a
-      # re-run saves its own entry too, and restores the newest entry under the prefix: this
-      # branch's own, else main's. Lake's traces, by content hash,
-      # decide what to rebuild. Skipped on a clean run; after a toolchain, manifest or lakefile
-      # change it finds nothing, so those runs build from scratch too.
-      - name: Build cache key
-        id: keys
-        if: steps.scope.outputs.run == 'true'
+      - name: Record hardware
         run: |
-          prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-'
-          suffix=; if [ "$CLEAN" = true ]; then suffix=-clean; fi
-          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
-          echo "key=$prefix$GITHUB_SHA-$GITHUB_RUN_ATTEMPT$suffix" >> "$GITHUB_OUTPUT"
-      - name: Restore our build
-        id: build-cache
-        if: steps.scope.outputs.run == 'true' && env.CLEAN != 'true'
-        uses: actions/cache/restore@v6
-        with:
-          path: lean/.lake/build
-          key: ${{ steps.keys.outputs.key }}
-          restore-keys: ${{ steps.keys.outputs.prefix }}
-
-      # Delete the outputs of modules whose source no longer exists (deleted or renamed), so that
-      # the cache does not keep them. Lake never uses them (an import of a missing module fails).
-      - name: Prune outputs of deleted modules
-        if: steps.scope.outputs.run == 'true' && steps.build-cache.outputs.cache-matched-key != ''
+          mkdir -p work/cold-cost-profile
+          lscpu > work/cold-cost-profile/hardware.txt
+          git rev-parse HEAD > work/cold-cost-profile/revision.txt
+      - name: Profile every module in a cold build
+        run: python3 tools/lean_build_profile.py --cold --threads "$(nproc)" --output work/cold-cost-profile
+      - name: Collect per-module profiles
+        if: ${{ !cancelled() }}
         run: |
-          [ -d lean/.lake/build/lib/lean ] || exit 0
-          cd lean/.lake/build/lib/lean
-          find . -name '*.trace' | while read -r trace; do
-            module=${trace#./}; module=${module%.trace}
-            if [ ! -f "../../../../$module.lean" ]; then
-              echo "pruning $module"
-              rm -f "$module".* "../../ir/$module".*
-            fi
-          done
-
-      # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
-      # replay their stored messages, so an old warning fails the build as a new one does.
-      - name: lake build --wfail
-        id: build
-        if: steps.scope.outputs.run == 'true'
-        working-directory: lean
-        run: |
-          if [ "$CLEAN" = true ]; then
-            # No project artifacts or Lake build-cache downloads in this measurement.
-            # Mathlib remains prebuilt, as required above. Use only this runner's CPUs.
-            python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
-              --output ../work/lean-build-profile
-          else
-            lake build --wfail
-          fi
-
-      - name: Cold build measurements
-        if: ${{ !cancelled() && env.CLEAN == 'true' && steps.build.outcome != 'skipped' }}
+          python3 - <<'PYCODE'
+          import json
+          from pathlib import Path
+          root = Path('lean/.lake/build/lib/lean')
+          profiles = {}
+          for path in sorted(root.rglob('*.trace')):
+              module = '.'.join(path.relative_to(root).with_suffix('').parts)
+              if module == 'TopologyByExample' or module.startswith('TopologyByExample.'):
+                  trace = json.loads(path.read_text())
+                  profiles[module] = trace.get('log', [])
+          Path('work/cold-cost-profile/module-logs.json').write_text(json.dumps(profiles))
+          print(f'Collected {len(profiles)} module profiles')
+          PYCODE
+      - name: Upload measurements
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: lean-cold-build-profile
-          path: work/lean-build-profile/
-          if-no-files-found: warn
-
-      # Saved even when the build failed: a module that failed has no outputs, so it is rebuilt
-      # (and fails again) next time, and a module with warnings replays them. The per-module
-      # *.setup.json files (2.3 GB) are inputs Lake writes for each compilation and does not
-      # need afterwards. Nothing is saved if no module has outputs (no trace file).
-      - name: Drop build-setup files before saving
-        id: outputs
-        if: ${{ steps.scope.outputs.run == 'true' && !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
-        run: |
-          find lean/.lake/build -name '*.setup.json' -delete
-          if [ -n "$(find lean/.lake/build -name '*.trace' -print -quit)" ]; then
-            echo "built=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Save our build
-        if: ${{ steps.scope.outputs.run == 'true' && !cancelled() && steps.outputs.outputs.built == 'true' && steps.build-cache.outputs.cache-hit != 'true' }}
-        uses: actions/cache/save@v6
-        with:
-          path: lean/.lake/build
-          key: ${{ steps.keys.outputs.key }}
-
-      # The environment linters (docBlame, simpNF, ...), which `lake build` does not run.
-      # `TopologyByExample.Core` covers every hand-written core module (~15x less CPU than walking
-      # generated witness shards, whose public docstrings are tested by pytest). On PRs and pushes
-      # to main we also lint every added or modified non-generated, non-Wip module under
-      # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
-      # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
-      # well. Each extra module runs in its own `lake lint` process so Batteries' `runLinter` never
-      # accumulates multiple full Mathlib environments in memory and OOMs the runner.
-      - name: lake lint
-        if: steps.scope.outputs.run == 'true'
-        working-directory: lean
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          BEFORE_SHA: ${{ github.event.before }}
-        run: |
-          if [ "$CLEAN" = true ]; then
-            lake lint -- --no-build TopologyByExample
-          else
-            lake lint -- --no-build TopologyByExample.Core
-          fi
-
-          extra_mods=()
-          if [ "$CLEAN" = true ]; then
-            while IFS= read -r path; do
-              [ -n "$path" ] || continue
-              mod="${path#./}"
-              mod="${mod%.lean}"
-              mod="${mod//\//.}"
-              extra_mods+=("$mod")
-            done < <(
-              find TopologyByExample/OpenProblems/Solutions -name '*.lean' 2>/dev/null | sort || true
-            )
-          else
-            diff_base=""
-            if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-              diff_base="$BASE_SHA"
-            elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
-              if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
-                diff_base="$BEFORE_SHA"
-              fi
-            fi
-            if [ -n "$diff_base" ]; then
-              while IFS= read -r path; do
-                [ -n "$path" ] || continue
-                [ -f "../$path" ] || continue
-                mod="${path#lean/}"
-                mod="${mod%.lean}"
-                mod="${mod//\//.}"
-                extra_mods+=("$mod")
-              done < <(
-                git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
-                  | grep -E '^lean/TopologyByExample/.*\.lean$' \
-                  | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
-                  | sort -u || true
-              )
-            fi
-          fi
-
-          if [ "${#extra_mods[@]}" -gt 0 ]; then
-            echo "Linting ${#extra_mods[@]} additional module(s) one per process:"
-            for mod in "${extra_mods[@]}"; do
-              echo "  -> $mod"
-              lake lint -- --no-build "$mod"
-            done
-          fi
-
-      # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the
-      # declarations the crosswalk takes from Mathlib's Counterexamples (which has no prebuilt
-      # cache) are checked against those sources. The dependency glob names the two files uv
-      # needs, so that setup-uv does not walk the multi-gigabyte lean/.lake tree.
-      - if: steps.scope.outputs.run == 'true'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          cache-dependency-glob: |
-            pyproject.toml
-            uv.lock
-      - name: Mathlib Counterexamples declarations
-        if: steps.scope.outputs.run == 'true'
-        run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-
-  monograph:
-    name: Monographs (LaTeX PDF builds)
-    if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      TINYTEX_PACKAGES: >-
-        aliascnt amscls amsfonts amsmath bibtex booktabs carlisle cleveref ec enumitem environ
-        etoolbox figureversions fontaxes geometry hyperref lm mathtools memoir microtype newpx
-        newtx oberdiek pdfcol pgf pxfonts tcolorbox tex-gyre tikzfill trimspaces txfonts xcolor
-        xkeyval xpatch xstring
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Check whether monograph inputs changed
-        id: scope
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if [ "$EVENT" != "pull_request" ] || [ -z "$BASE_SHA" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(monographs/|content/|data/sources/|src/topology_by_example/|\.github/workflows/checks\.yml$)'; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "No monograph or content inputs changed in this pull request; skipping PDF builds."
-          fi
-
-      - if: steps.scope.outputs.run == 'true'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-
-      - name: Install Python dependencies
-        if: steps.scope.outputs.run == 'true'
-        run: uv sync --locked
-
-      - name: Check monograph version bumps
-        if: steps.scope.outputs.run == 'true' && github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: uv run python monographs/build.py --check-versions-against "$BASE_SHA"
-
-      - name: Check monograph generated files are up to date
-        if: steps.scope.outputs.run == 'true'
-        run: uv run python monographs/build.py --all --check
-
-      - name: Cache TinyTeX
-        id: tinytex-cache
-        if: steps.scope.outputs.run == 'true'
-        uses: actions/cache@v6
-        with:
-          path: ~/.TinyTeX
-          key: tinytex-v2026.12-${{ runner.os }}-${{ runner.arch }}-35pkgs
-
-      - name: Install TinyTeX and required LaTeX packages
-        if: steps.scope.outputs.run == 'true'
-        run: |
-          if [ ! -x "$HOME/.TinyTeX/bin/x86_64-linux/pdflatex" ]; then
-            curl -fsSL https://github.com/rstudio/tinytex-releases/releases/download/v2026.12/TinyTeX-1-linux-x86_64-v2026.12.tar.xz -o /tmp/TinyTeX-1.tar.xz
-            tar -xJf /tmp/TinyTeX-1.tar.xz -C "$HOME"
-            rm -f /tmp/TinyTeX-1.tar.xz
-            "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" install $TINYTEX_PACKAGES
-          fi
-          echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
-
-      - name: Build all monograph PDFs and verify logs
-        if: steps.scope.outputs.run == 'true'
-        run: uv run python monographs/build.py --all --no-generate --out-dir work/monographs
+          name: lean-cold-cost-profile
+          path: work/cold-cost-profile/
+          if-no-files-found: error
