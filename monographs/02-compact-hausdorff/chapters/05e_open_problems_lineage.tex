@@ -2,20 +2,40 @@
 \label{ch:open-problems-lineage}
 
 \begin{summarybox}[Chapter Roadmap]
-Volume~2 makes no claim of completeness where genuine open problems remain. Of
-the $598$ candidate profiles surviving our unconditional $\ZFC$ exclusion
-theorems, $438$ ($73.2\%$) are formally realised ($179$ in $\ZFC$ and $259$
-conditionally), leaving $160$ unresolved candidates ($26.8\%$). Of these $160$
-candidates, $141$ ($88.1\%$) are formally refuted in Lean~4 by the conditional
-exclusion theorems of \cref{ch:exclusions-frontier}---including all $15$
-remaining large countably tight non-sequential candidates under $\mathsf{PFA}$
-via Dow and Juh\'asz~(2023)~\cite{dow-juhasz-2023}---while $19$ candidates
-($11.9\%$), every one a non-separable completely normal profile of uncountable
-tightness, currently stand without Lean refutation. This closing chapter traces
-every remaining open problem in Volume~2 across six sections:
+Volume~2 makes no claim of completeness where genuine open problems remain.
+Crucially, however, ``not settled in $\ZFC$'' hides a fundamental logical
+distinction between three very different epistemic states for a candidate
+profile $P$:
+\begin{itemize}
+  \item \emph{Settled independent of $\ZFC$:} we know both a consistent
+    extension of $\ZFC$ in which $P$ holds and one in which $P$ fails.
+  \item \emph{One-sided known (known in an extension of $\ZFC$, with
+    $\ZFC$-status versus independence open):} we know the answer in at least
+    one consistent extension of $\ZFC$---either \textbf{one-sided YES} (a
+    consistent witness is known, so $\ZFC \nvdash \neg P$, while whether $P$
+    holds in $\ZFC$ or is independent remains open) or \textbf{one-sided NO}
+    (a consistent refutation is known, so $\ZFC \nvdash P$, while whether
+    $\neg P$ holds in $\ZFC$ or is independent remains open).
+  \item \emph{Doubly open:} neither a consistent witness nor a consistent
+    refutation is known in any extension of $\ZFC$.
+\end{itemize}
+Across all $598$ surviving candidates, our Lean~4 library completely settles
+$310$ profiles ($179$ provably realised in $\ZFC$ and $131$ strictly
+independent of $\ZFC$), places $282$ profiles in the one-sided known tiers
+($128$ one-sided YES and $154$ one-sided NO, covering $96.2\%$ of the $160$
+unresolved rows), and leaves only $6$ rows doubly open inside Lean~4---all $6$
+of which are one-sided NO in the published literature under $\mathsf{PFA}$,
+leaving \textbf{zero rows doubly open in the literature} relative to a
+supercompact cardinal. This closing chapter traces the full epistemic map and
+mathematical lineage across seven sections:
 \begin{enumerate}
-  \item \textbf{\Cref{sec:anatomy-160}:} exact quantitative anatomy of the
-    $160$ unresolved candidates ($141$ Lean-refuted versus $19$ unrefuted).
+  \item \textbf{\Cref{sec:anatomy-160}:} the five-tier epistemic stratification
+    of all $598$ profiles (\cref{tab:epistemic-598}), the pure-$\mathrm{Con}(\ZFC)$
+    versus large-cardinal boundary, and the exclusion anatomy of all $160$
+    unresolved rows (\cref{tab:anatomy-160}).
+  \item \textbf{\Cref{sec:onesided-yes-frontier}:} the one-sided YES frontier
+    ($128$ Lean-verified conditional witnesses without Lean refutations; $87$
+    remaining beyond Balogh~$1989$).
   \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
     structured subfrontiers (Triples~1, 2, 4, and~5).
   \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
@@ -26,13 +46,15 @@ every remaining open problem in Volume~2 across six sections:
     Arkhangel'ski\u{\i}--Tall problem for completely normal Corson and Eberlein
     compacta (Triples~3 and~6).
   \item \textbf{\Cref{sec:nineteen-unrefuted}:} complete itemised walkthrough
-    of all $19$ non-Lean-refuted non-separable $\Tfive \land \neg(t\le\omega)$
-    profiles across their four exact structural groups.
+    of the $6$ doubly open rows inside Lean~4 (all non-$\mathrm{ccc}$
+    completely normal Efimov profiles of uncountable tightness), together with
+    the $13$ $\mathrm{ccc}$ completely normal profiles now moved into
+    one-sided NO via \cref{thm:not-two-pow-ccc-t5-tight}.
 \end{enumerate}
 \end{summarybox}
 
 % ============================================================================
-\section{Anatomy of the 160 Unresolved Candidates}
+\section{Epistemic Stratification of All 598 Profiles and Anatomy of the 160 Unresolved Candidates}
 \label{sec:anatomy-160}
 % ============================================================================
 
@@ -46,25 +68,123 @@ first-countable or Fr\'echet--Urysohn profile outside $\mathrm{Cor} \land
 \Tfive \land \neg\mathrm{hPar}$ is resolved, and $438$ of the $598$ candidates
 ($73.2\%$) carry Lean-verified witnesses.
 
-What remains is a compact, sharply structured core of $160$ unresolved
-candidates. \Cref{tab:anatomy-160} decomposes all $160$ candidates by our
-Lean-verified conditional exclusion theorems from
-\cref{ch:exclusions-frontier}. Because several candidates violate more than one
-conditional exclusion simultaneously, the individual exclusion counts overlap;
-their union covers exactly $141$ of the $160$ unresolved candidates ($88.1\%$),
-leaving precisely $19$ unrefuted candidates ($11.9\%$).
+To avoid lumping qualitatively different kinds of open questions together,
+\cref{tab:epistemic-598} partitions all $598$ surviving $\ZFC$ candidates into
+five mutually disjoint epistemic tiers, separating rows whose truth value is
+completely settled over $\ZFC$, rows whose truth value is known in at least one
+consistent extension of $\ZFC$ (leaving only $\ZFC$-provability versus
+independence open), and rows for which neither a consistent witness nor a
+consistent refutation is known.
 
 \begin{table}[htbp]
 \centering
-\caption{Decomposition of all $160$ remaining unresolved candidates by Lean-verified conditional exclusion theorems (\cref{ch:exclusions-frontier}). Individual exclusion rows overlap; their union formally refutes $141/160$ ($88.1\%$) of the unresolved universe in Lean~4, leaving $19$ non-separable $\Tfive \land \neg(t\le\omega)$ profiles.}
+\caption{Five-tier epistemic stratification of all $598$ surviving $\ZFC$ candidate profiles in Volume~2. The middle column records what is machine-checked inside our Lean~4 library; the rightmost column adds Balogh's~$1989$ Moore--Mr\'owka theorem ($\mathsf{PFA} \vdash t\le\omega \implies \mathrm{Seq}$) from the published literature, which (combined with our Lean-verified $\mathsf{OCA} + \text{Moore--Mr\'owka} \vdash \Tfive \implies \mathrm{SeqC}$) moves $41$ one-sided YES rows to settled independence and all $6$ remaining doubly open rows to one-sided NO.}
+\label{tab:epistemic-598}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.8cm}r r@{}}
+\toprule
+\textbf{Epistemic tier over $\ZFC$} & \textbf{What is known vs.\ what remains open} & \textbf{Lean~4 verified} & \textbf{With Balogh~$1989$ ($\mathsf{PFA}$)} \\
+\midrule
+\textbf{I. Provably exists in $\ZFC$} &
+Known \textbf{YES} in $\ZFC$; completely settled. &
+$179$ ($29.9\%$) &
+$179$ ($29.9\%$) \\[2pt]
+\textbf{II. Independent of $\ZFC$} &
+Known \textbf{YES} in one certified extension and \textbf{NO} in another; completely settled. &
+$131$ ($21.9\%$) &
+$172$ ($28.8\%$) \\[2pt]
+\textbf{III. One-sided YES} &
+Known \textbf{YES} in a certified extension ($\ZFC \nvdash \neg P$); open whether $P$ holds in $\ZFC$ or is independent. &
+$128$ ($21.4\%$) &
+$87$ ($14.5\%$) \\[2pt]
+\textbf{IV. One-sided NO} &
+Known \textbf{NO} in a certified extension ($\ZFC \nvdash P$); open whether $\neg P$ holds in $\ZFC$ or is independent. &
+$154$ ($25.8\%$) &
+$160$ ($26.8\%$) \\[2pt]
+\textbf{V. Doubly open} &
+Neither a consistent witness nor a consistent refutation is known in any extension of $\ZFC$. &
+$6$ ($1.0\%$) &
+$0$ ($0.0\%$) \\
+\midrule
+\textbf{Total surviving candidates} &
+$438$ realised ($179$ $\ZFC$ $+$ $259$ conditional); $160$ unresolved &
+\textbf{$598$} ($100\%$) &
+\textbf{$598$} ($100\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural conclusions stand out immediately from
+\cref{tab:epistemic-598}:
+\begin{enumerate}
+  \item \textbf{Over half of the universe is completely settled in Lean~4:}
+    $310$ of the $598$ profiles ($51.8\%$) are completely decided in Lean~4
+    ($179$ provably realised in $\ZFC$ and $131$ strictly independent of
+    $\ZFC$, rising to $351/598 = 58.7\%$ when Balogh~$1989$ is included).
+  \item \textbf{Almost every remaining open problem is one-sided, not doubly
+    open:} across the $160$ unresolved candidates (those with no known
+    witness), $154$ ($96.2\%$) are already formally refuted inside Lean~4 in a
+    certified consistent extension of $\ZFC$, so they belong firmly to
+    \textbf{Tier~IV (One-sided NO)}: no $\ZFC$ example can exist, and the sole
+    open question is whether a consistent example exists in some other model
+    of $\ZFC$ (making the row independent) or whether $\ZFC$ itself refutes
+    it. Conversely, across the $259$ conditionally realised profiles, $128$
+    sit in \textbf{Tier~III (One-sided YES)} inside Lean~4 ($87$ even after
+    accounting for Balogh~$1989$): we know each exists in a certified model of
+    $\ZFC$, and the open question is whether it already exists in $\ZFC$ or
+    can be refuted in another model.
+  \item \textbf{Exact large-cardinal versus pure-$\mathrm{Con}(\ZFC)$ boundary
+    on Tier~V:}
+    \begin{itemize}
+      \item \emph{Relative to $\mathrm{Con}(\ZFC + \exists\text{ supercompact
+        cardinal})$:} our Lean~4 library leaves exactly \textbf{$6$ rows}
+        doubly open (all non-$\mathrm{ccc}$ completely normal Efimov compacta
+        of uncountable tightness, \cref{sec:nineteen-unrefuted}), and in the
+        published literature all $6$ are refuted under $\mathsf{PFA}$ via
+        Nyikos--Soukup--Veli\v{c}kovi\'c plus Balogh~(1989), leaving
+        \textbf{zero doubly open rows} among all $598$ candidates.
+      \item \emph{Relative to pure $\mathrm{Con}(\ZFC)$ inside our Lean~4
+        forcing models:} exactly $139$ of the $160$ unresolved rows ($86.9\%$)
+        are formally refuted in Lean~4 using our pure-$\mathrm{Con}(\ZFC)$
+        models (Models~1, 4, 5a, 7a, and~8), while the remaining \textbf{$21$
+        rows}---the $15$ large countably tight non-sequential rows newly
+        refuted in Lean~4 by Dow--Juh\'asz~(2023) under $\mathsf{PFA}$
+        (Model~12) plus the $6$ non-$\mathrm{ccc}$ $\Tfive$ Efimov rows
+        refuted in the literature under $\mathsf{PFA}$---are the rows whose
+        refutations in our forcing framework pass through $\mathsf{PFA}$ (a
+        supercompact cardinal in Model~12). Note that in the published
+        literature, Todor\v{c}evi\'c~\cite{todorcevic-1989-partition} showed
+        that the Moore--Mr\'owka property ($t\le\omega \implies \mathrm{Seq}$)
+        and the $\mathsf{OCA}$ consequences of \cref{thm:oca-sep-t5-tight} can
+        be obtained without a supercompact cardinal (relative to pure
+        $\mathrm{Con}(\ZFC)$), so the large-cardinal assumption on those $21$
+        rows is a feature of our $\mathsf{PFA}$ route rather than a known
+        large-cardinal necessity.
+    \end{itemize}
+\end{enumerate}
+
+\Cref{tab:anatomy-160} decomposes all $160$ unresolved candidates by our
+eighteen Lean-verified conditional exclusion theorems from
+Chapters~\ref{ch:cardinals-ma-forcing} and~\ref{ch:exclusions-frontier}. Because
+several candidates violate more than one
+conditional exclusion simultaneously, the individual exclusion counts overlap;
+their union covers $139$ rows from pure $\mathrm{Con}(\ZFC)$ and $154$ rows
+($96.2\%$) once Dow--Juh\'asz~(2023) under $\mathsf{PFA}$ is included, leaving
+precisely the $6$ non-Lean-refuted rows of \cref{sec:nineteen-unrefuted}.
+
+\begin{table}[htbp]
+\centering
+\caption{Decomposition of all $160$ unresolved candidates by Lean-verified conditional exclusion theorems (\cref{ch:exclusions-frontier}). Individual exclusion rows overlap; their union formally refutes $154/160$ ($96.2\%$) inside Lean~4 ($139$ from pure $\mathrm{Con}(\ZFC)$ plus $15$ from $\mathsf{PFA}$), leaving $6$ non-$\mathrm{ccc}$ completely normal Efimov profiles.}
 \label{tab:anatomy-160}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.3cm}r>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.3cm}r>{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
 Conditional exclusion (Lean~4) & Axiom regime (certified model) & Unres.\ hit & Frontier role \\
 \midrule
 $|X|\le\cont \implies \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) & $\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$ (Models~1, 4, 5a, 7a, 12) & $70$ & Closes Triples~1, 2, 5 (small non-$\mathrm{SeqC}$ / Efimov sector) \\
+$\mathrm{ccc} \land \Tfive \implies t\le\omega$ (\cref{thm:not-two-pow-ccc-t5-tight}) & $2^{\aleph_1}>\cont$ / $\CH$ (Models~1, 5a; pure $\mathrm{Con}(\ZFC)$) & $39$ & All $20$ separable plus all $19$ non-separable $\mathrm{ccc}$ $\Tfive$ non-tight rows ($13$ newly refuted) \\
 $t\le\omega \land w\le\cont \implies |X|\le\cont$ (\cref{thm:pfa-dow-juhasz}) & $\mathsf{PFA}$ via Dow--Juh\'asz~$2023$ (Model~12, from supercompact) & $30$ ($15$ new) & Closes all $15$ remaining large countably tight non-$\mathrm{Seq}$ rows; also hits Triple~7 \\
 $\mathrm{ccc} \land t\le\omega \implies \mathrm{Sep}$ (\cref{thm:ma-sapirovskii-sep}) & $\mathsf{MA}(\aleph_1)$ (\v{S}apirovski\u{\i}, Model~4) & $27$ & Non-separable $\mathrm{ccc}$ countably tight compacta \\
 $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \implies \mathrm{hPar}$ (\cref{thm:watson-fleissner-corson}) & $\diamondsuit_{\mathrm{stat}}$ in $L$ (Fleissner--Watson, Model~1) & $26$ & Closes all $26$ rows of Triples~3 and~6 (Corson/Eberlein $\Tfive$) \\
@@ -72,29 +192,87 @@ $\mathrm{Sep} \land \Tfive \implies t\le\omega$ (\cref{thm:arhangelskii-jones-t5
 $\mathrm{hSep} \implies \Tsix$ (\cref{thm:ma-szentmiklossy-s}) & $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, Model~4) & $18$ & All remaining compact $S$-spaces, including Triple~7 ($6$) and Triple~5 ($12$) \\
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \implies \mathrm{hSep}$ (\cref{thm:jones-scattered-hsep}) & $2^{\aleph_1}>\cont$ / $\CH$ (Jones, Models~1, 5a) & $2$ & Both remaining non-Corson scattered candidates \\
 \midrule
-\textbf{Union of Lean-verified refutations} & \textbf{Six consistent regimes above} & \textbf{$141$} ($88.1\%$) & \textbf{No $\ZFC$ witness can exist for any of these $141$ profiles} \\
-\textbf{Non-Lean-refuted unresolved rows} & \textbf{All in $\neg\mathrm{Sep} \land \Tfive \land \neg(t\le\omega)$} & \textbf{$19$} ($11.9\%$) & \textbf{Itemised across four groups in \cref{sec:nineteen-unrefuted}} \\
+\textbf{Pure-$\mathrm{Con}(\ZFC)$ Lean refutations} & \textbf{Models~1, 4, 5a, 7a, 8} & \textbf{$139$} ($86.9\%$) & \textbf{One-sided NO from pure $\mathrm{Con}(\ZFC)$} \\
+\textbf{All Lean-verified refutations} & \textbf{Adding $\mathsf{PFA}$ (Model~12)} & \textbf{$154$} ($96.2\%$) & \textbf{One-sided NO in Lean~4; no $\ZFC$ witness can exist} \\
+\textbf{Doubly open in Lean~4} & \textbf{Non-$\mathrm{ccc}$ $\Tfive$ Efimov ($\neg(t\le\omega)$)} & \textbf{$6$} ($3.8\%$) & \textbf{All $6$ one-sided NO under $\mathsf{PFA}$ in literature (\cref{sec:nineteen-unrefuted})} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A striking structural message emerges from \cref{tab:anatomy-160}: \emph{none}
-of the $141$ Lean-refuted candidates can possibly admit an unconditional $\ZFC$
-construction, because each is already refuted in a machine-checked consistent
-extension of $\ZFC$ (relative to $\mathrm{Con}(\ZFC)$ for the $126$ rows
-covered by $\mathfrak{t}=\cont$, $2^{\aleph_1}>\cont$, $\mathsf{MA}(\aleph_1)$,
-$\diamondsuit_{\mathrm{stat}}$, and pure $\mathsf{OCA}$, and relative to
-$\mathrm{Con}(\ZFC + \exists\text{ supercompact cardinal})$ for the $15$
-additional rows covered by Dow--Juh\'asz under $\mathsf{PFA}$). For these $141$
-candidates, the only remaining mathematical question is \emph{consistent
-existence} under suitable set-theoretic hypotheses; for the $19$ unrefuted
-candidates, both consistent existence and conditional refutation remain open
-within our Lean library, and in most cases within the published literature as
-well.
+% ============================================================================
+\section{The One-Sided YES Frontier: Conditionally Realised Profiles Open Between \texorpdfstring{$\ZFC$}{ZFC} and Independence}
+\label{sec:onesided-yes-frontier}
+% ============================================================================
+
+Before turning to the $160$ unresolved rows, a complete accounting of open
+questions must also examine \textbf{Tier~III (One-sided YES)}: the $128$
+conditionally realised profiles in our Lean~4 library that have a certified
+witness in an extension of $\ZFC$ (so $\ZFC \nvdash \neg P$), yet currently lack
+both a $\ZFC$ witness and a Lean-verified refutation in any other model.
+
+These $128$ profiles split cleanly into two qualitatively different layers:
+\begin{enumerate}
+  \item \textbf{Forty-one rows settled independent in the literature under
+    Balogh~(1989) ($\mathsf{PFA}$):}
+    \begin{itemize}
+      \item $35$ small-cardinality or huge ($w > \cont$) countably tight
+        non-sequential profiles ($t\le\omega \land \neg\mathrm{Seq}$, anchored
+        by Ostaszewski's $O^*$ and its sums, cones, and wedges with huge
+        compacta), which are refuted under $\mathsf{PFA}$ by Balogh's~$1989$
+        theorem~\cite{balogh-1989} but lie outside Dow--Juh\'asz's
+        $w\le\cont \land |X|>\cont$ hypothesis; and
+      \item $6$ large completely normal non-$\mathrm{SeqC}$ profiles of
+        uncountable tightness ($\Tfive \land \neg(t\le\omega) \land
+        \neg\mathrm{SeqC}$), which are refuted under $\mathsf{PFA}$ by
+        combining Balogh's theorem with our already-formalised
+        $\mathsf{OCA} + \text{Moore--Mr\'owka} \vdash \Tfive \implies
+        \mathrm{SeqC}$ (\cref{thm:oca-sep-t5-tight}(2)).
+    \end{itemize}
+    Thus, for these $41$ rows, the gap is purely formalisation debt (formalising
+    Balogh~$1989$ in Lean~4 would immediately promote them from Tier~III to
+    Tier~II, raising settled independence to $172/259$).
+  \item \textbf{Eighty-seven rows genuinely in Tier~III even beyond
+    Balogh~(1989):} for these $87$ conditionally realised profiles, we know the
+    answer is \textbf{YES} in a certified extension of $\ZFC$, but neither a
+    $\ZFC$ construction nor a $\mathsf{PFA}$/$\mathsf{MA}$/$2^{\aleph_1}>\cont$
+    refutation is known in our library (and in several core sectors, in the
+    literature):
+    \begin{itemize}
+      \item \emph{$12$ large non-$\Tfive$ Efimov profiles
+        ($\neg\mathrm{Conv} \land \neg\beta\N \land |X| > \cont \land
+        \neg\Tfive$):} all $12$ realised under $\Diam$, sitting squarely on
+        Efimov's overarching $\ZFC$ question (does any Efimov space exist in
+        $\ZFC$, or is ``no Efimov space'' consistent?);
+      \item \emph{$21$ non-Efimov large non-$\mathrm{SeqC}$ profiles
+        ($|X| > \cont \land \neg\mathrm{SeqC} \land \neg\Tfive$ with
+        $\mathrm{Conv}$ or $\beta\N$):} realised via products/sums with
+        $\{0, 1\}^{\omega_1}$ (under $\mathfrak{s}=\aleph_1$) or $\Diam$
+        spaces;
+      \item \emph{$33$ non-countably-tight sequentially compact profiles:}
+        notably the Nyikos--Bella separable radial non-tight compacta
+        ($\mathrm{Sep} \land \mathrm{Rad} \land \neg(t\le\omega)$, built under
+        $\CH$, where $\ZFC$ existence versus independence is a well-known open
+        problem~\cite{nyikos-1992}), sequentially compact dyadic cubes
+        $\{0, 1\}^{\omega_1}$ (under $\mathfrak{s} > \aleph_1$; note that
+        $\mathrm{Dy} \land \neg(t\le\omega) \land \mathrm{SeqC}$ fails under
+        $\mathfrak{s}=\aleph_1$ by the Gerlits--Efimov cube-embedding theorem,
+        so those $6$ dyadic rows are independent in the literature even though
+        that cube-embedding refutation is not yet packaged as a conditional
+        exclusion in Lean~4), and Ostaszewski sums with long lines and
+        $\omega_1 + 1$;
+      \item \emph{$21$ sequential countably tight $\mathrm{SeqC}$ profiles
+        ($15$ small $\Tfive$ built from Mr\'owka $Q$-set spaces under
+        $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$, $\CH$,
+        $\mathfrak{b}=\aleph_1$, or $\Diam$; $1$ small non-$\Tfive$ under
+        $\Diam$; plus $5$ large $w > \cont$ $\Tfive$):} where $\ZFC$
+        constructions versus independence remain open for the specific
+        property combinations realised by our conditional witnesses.
+    \end{itemize}
+\end{enumerate}
 
 The five sections that follow trace the historical origins, landmark partial
 results, forcing-axiom boundaries, and exact candidate footprints of every
-open problem underlying these $160$ profiles.
+open problem underlying the $160$ unresolved profiles (Tiers~IV and~V).
 
 % ============================================================================
 \section{Efimov's Problem (1969) and Its Structured Subfrontiers}
@@ -169,48 +347,49 @@ that remain open:
     $|X|\le\cont \land t\le\omega \land \neg\mathrm{SeqC}$ ($48$ unresolved
     candidates), $|X|\le\cont \land \neg\mathrm{SeqC} \land \Tfive$ ($42$
     candidates), and $|X|\le\cont \land \neg\mathrm{SeqC} \land \mathrm{hSep}$
-    ($12$ candidates). \textbf{Lean-verified boundary:} every single candidate
-    in Triples~1, 2, and~5 is formally refuted in Lean~4 under all five
+    ($12$ candidates). \textbf{Epistemic status: Tier~IV (One-sided NO,
+    Lean-verified from pure $\mathrm{Con}(\ZFC)$).} Every candidate in
+    Triples~1, 2, and~5 is formally refuted in Lean~4 under all five
     hypotheses $\mathfrak{t} = \cont$, $\mathfrak{p} = \cont$,
     $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1} > \cont$, and $\CH$
     (\cref{cor:ch-card-seqc}), and Triple~5 is additionally refuted under
-    $\mathsf{MA}(\aleph_1)$ (\cref{thm:ma-szentmiklossy-s}). Because
-    $2^{\mathfrak{t}} \le |X|$ for every non-sequentially-compact compactum,
-    any consistent witness requires a model with $\mathfrak{t} < \cont$ and
-    $2^{\aleph_1} = \cont$ (such as a random-real or $T$-algebra model), while
-    avoiding the $\sigma$-completeness obstruction that forces
-    Dow--Fremlin's space onto $2^{\omega_1}$~\cite{dow-fremlin-2007,
-    hart-van-mill-2025}. Under $\mathsf{PFA}$, Balogh~\cite{balogh-1989} and
-    Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{nyikos-soukup-velickovic-1995}
-    refute all three.
+    $\mathsf{MA}(\aleph_1)$ (\cref{thm:ma-szentmiklossy-s}). Thus no $\ZFC$
+    witness can exist; whether any model with $\mathfrak{t} < \cont$ and
+    $2^{\aleph_1} = \cont$ realises them (making them independent rather than
+    $\ZFC$-impossible) remains open~\cite{dow-fremlin-2007,hart-van-mill-2025}.
   \item \emph{Completely normal non-countably-tight Efimov compacta
     (Triple~4):} $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \Tfive$ ($21$
-    unresolved candidates: $9$ small candidates refuted in Lean~4 under
-    $\mathfrak{t} = \cont$ and $2^{\aleph_1} > \cont$; $3$ large separable
-    candidates refuted in Lean~4 under pure $\mathsf{OCA}$ and
-    $2^{\aleph_1} > \cont$; and $9$ large non-separable candidates sitting
-    among the $19$ unrefuted rows of \cref{sec:nineteen-unrefuted}). Preserving
-    $\Tfive$ alongside both an uncountable free sequence and $\neg\mathrm{Conv}$
-    confronts the Juh\'asz--Szentmikl\'ossy theorem on convergent free
-    sequences~\cite{juhasz-szentmiklossy-1992}, which shows that under
-    $\mathfrak{b} = \aleph_1$ or suitable cardinal hypotheses, free sequences
-    in compact spaces often acquire convergent subfamilies unless carefully
-    obstructed.
+    unresolved candidates). \textbf{Epistemic status: $15$ rows in Tier~IV
+    (One-sided NO, Lean-verified from pure $\mathrm{Con}(\ZFC)$) and $6$ rows
+    in Tier~V inside Lean~4 (One-sided NO under $\mathsf{PFA}$ in the
+    literature).} Specifically: $9$ small candidates are refuted in Lean~4
+    under $\mathfrak{t} = \cont$ and $2^{\aleph_1} > \cont$; $3$ large
+    separable candidates are refuted in Lean~4 under pure $\mathsf{OCA}$ and
+    $2^{\aleph_1} > \cont$; $3$ large non-separable $\mathrm{ccc}$ candidates
+    are now formally refuted in Lean~4 under $2^{\aleph_1} > \cont$ by
+    \cref{thm:not-two-pow-ccc-t5-tight}; and the final $6$ large
+    non-$\mathrm{ccc}$ candidates are the sole $6$ doubly open rows inside
+    Lean~4 (\cref{sec:nineteen-unrefuted}), all $6$ refuted under
+    $\mathsf{PFA}$ in the literature. Preserving $\Tfive$ alongside an
+    uncountable free sequence and $\neg\mathrm{Conv}$ confronts the
+    Juh\'asz--Szentmikl\'ossy theorem on convergent free
+    sequences~\cite{juhasz-szentmiklossy-1992}.
   \item \emph{Completely normal $\mathrm{ccc}$ countably tight non-$\mathrm{hSep}$
-    Efimov compacta ($12$ candidates):} $6$ small candidates (refuted in Lean~4
-    under $\mathfrak{t}=\cont$ and $2^{\aleph_1}>\cont$, with the $3$
-    non-separable ones also refuted under $\mathsf{MA}(\aleph_1)$) and $6$
-    large candidates ($3$ non-separable $\mathrm{ccc}$ refuted under both
-    $\mathsf{MA}(\aleph_1)$ and $\mathsf{PFA}$, and $3$ separable candidates
-    newly refuted in Lean~4 under $\mathsf{PFA}$ by
-    \cref{thm:pfa-dow-juhasz}). Standard Fedorchuk-style $\Diam$ constructions
+    Efimov compacta ($12$ candidates):} \textbf{Epistemic status: Tier~IV
+    (One-sided NO in Lean~4: $9$ from pure $\mathrm{Con}(\ZFC)$ and $3$ from
+    $\mathsf{PFA}$).} Six small candidates are refuted under $\mathfrak{t}=\cont$
+    and $2^{\aleph_1}>\cont$, $3$ large non-separable $\mathrm{ccc}$ candidates
+    are refuted under both $\mathsf{MA}(\aleph_1)$ and $\mathsf{PFA}$, and
+    $3$ large separable candidates are refuted under $\mathsf{PFA}$ by
+    \cref{thm:pfa-dow-juhasz}. Standard Fedorchuk-style $\Diam$ constructions
     that maintain $\Tfive$ automatically force hereditary separability, leaving
-    consistent realisation of $\mathrm{ccc} \land t\le\omega \land \Tfive \land
-    \neg\mathrm{hSep} \land \neg\mathrm{Conv}$ open.
-  \item \emph{Overarching $\ZFC$ question:} whether \emph{any} Efimov space
-    exists in $\ZFC$ remains open~\cite{hart-van-mill-2025}; in our
-    classification, every realised Efimov witness uses either $\Diam$ or
-    $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$.
+    consistent realisation open.
+  \item \emph{Overarching $\ZFC$ question (Tier~III, One-sided YES):} whether
+    \emph{any} Efimov space exists in $\ZFC$ remains
+    open~\cite{hart-van-mill-2025}; in our classification, every realised
+    Efimov witness uses $\Diam$ or $\mathfrak{s} = \aleph_1 \land
+    2^{\aleph_1} = \cont$ (with $12$ large non-$\Tfive$ Efimov profiles sitting
+    in Tier~III even beyond $\mathsf{PFA}$).
 \end{enumerate}
 \end{openproblem}
 
@@ -254,8 +433,10 @@ topology:
     Forcing Axiom $\mathsf{PFA}$ that every compact Hausdorff space of
     countable tightness is sequential (indeed $C$-closed and even of countable
     character at some point of every closed subspace), establishing the
-    independence of the Moore--Mr\'owka problem from $\ZFC$ (relative to a
-    supercompact cardinal).
+    independence of the Moore--Mr\'owka problem from $\ZFC$ (under
+    $\mathsf{PFA}$ from a supercompact cardinal, and subsequently shown
+    consistent relative to pure $\mathrm{Con}(\ZFC)$ by
+    Todor\v{c}evi\'c~\cite{todorcevic-1989-partition} without large cardinals).
   \item \textbf{Dow and Eisworth~(2015)~\cite{dow-eisworth-2015}:} proved
     that $\CH$ alone is \emph{consistent} with the Moore--Mr\'owka property:
     starting from a supercompact cardinal, one can force $\CH$ together with
@@ -274,45 +455,51 @@ topology:
 
 In Volume~2, all \emph{small-cardinality} ($|X| \le \cont$) countably tight
 sequentially compact non-sequential profiles are already resolved under $\Diam$
-(anchored by Ostaszewski's $O^*$ and its sums, cones, and wedges). Across the
-$160$ unresolved candidates, exactly $30$ candidates lie in the large countably
-tight non-sequential sector
+(anchored by Ostaszewski's $O^*$ and its sums, cones, and wedges; $35$ of these
+sit in Tier~III inside Lean~4 and move to Tier~II under Balogh~$1989$). Across
+the $160$ unresolved candidates, exactly $30$ candidates lie in the large
+countably tight non-sequential sector
 $|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq}$:
 \begin{itemize}
   \item $6$ candidates in $\mathrm{hSep} \land \mathrm{SeqC}$ (Triple~7,
-    discussed in \cref{sec:lineage-dow-juhasz});
+    refuted from pure $\mathrm{Con}(\ZFC)$ under $\mathsf{MA}(\aleph_1)$ and
+    also under $\mathsf{PFA}$; \cref{sec:lineage-dow-juhasz});
   \item $3$ candidates in $\mathrm{ccc} \land \neg\mathrm{Sep} \land \Tfive
-    \land \neg\mathrm{SeqC}$ (also refuted under $\mathsf{MA}(\aleph_1)$ by
-    \cref{thm:ma-sapirovskii-sep});
+    \land \neg\mathrm{SeqC}$ (refuted from pure $\mathrm{Con}(\ZFC)$ under
+    $\mathsf{MA}(\aleph_1)$ and also under $\mathsf{PFA}$);
   \item $6$ candidates in $\mathrm{ccc} \land \neg\mathrm{Sep} \land
-    \neg\mathrm{hSep} \land \mathrm{SeqC}$ (also refuted under
-    $\mathsf{MA}(\aleph_1)$ by \cref{thm:ma-sapirovskii-sep});
-  \item \textbf{$15$ candidates newly refuted exclusively by Dow--Juh\'asz~(2023)
-    under $\mathsf{PFA}$ (\cref{thm:pfa-dow-juhasz}):} $6$ non-$\mathrm{ccc}$
-    $\mathrm{SeqC}$ candidates ($3$ non-$\Tfive$, $3$ $\Tfive$), $3$ separable
-    $\Tfive$ non-$\mathrm{SeqC}$ Efimov candidates, and $6$ separable
-    $\neg\mathrm{hSep}$ $\mathrm{SeqC}$ candidates ($3$ non-$\Tfive$, $3$
-    $\Tfive$).
+    \neg\mathrm{hSep} \land \mathrm{SeqC}$ (refuted from pure
+    $\mathrm{Con}(\ZFC)$ under $\mathsf{MA}(\aleph_1)$ and also under
+    $\mathsf{PFA}$);
+  \item \textbf{$15$ candidates refuted in Lean~4 exclusively by
+    Dow--Juh\'asz~(2023) under $\mathsf{PFA}$ (\cref{thm:pfa-dow-juhasz}):}
+    $6$ non-$\mathrm{ccc}$ $\mathrm{SeqC}$ candidates ($3$ non-$\Tfive$, $3$
+    $\Tfive$), $3$ separable $\Tfive$ non-$\mathrm{SeqC}$ Efimov candidates,
+    and $6$ separable $\neg\mathrm{hSep}$ $\mathrm{SeqC}$ candidates ($3$
+    non-$\Tfive$, $3$ $\Tfive$).
 \end{itemize}
 
-\begin{openproblem}[Consistent Existence of Large Countably Tight Non-Sequential Sequentially Compact Spaces]
+\begin{openproblem}[Large Countably Tight Non-Sequential Sequentially Compact Spaces]
 \label{oq:moore-mrowka-large}
+\textbf{Epistemic status: Tier~IV (One-sided NO in Lean~4: $15$ rows from pure
+$\mathrm{Con}(\ZFC)$ via $\mathsf{MA}(\aleph_1)$, and $15$ rows from
+$\mathrm{Con}(\ZFC + \exists\text{ supercompact})$ via $\mathsf{PFA}$).}
 By \cref{thm:pfa-dow-juhasz}, all $30$ unresolved candidates in
 $|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq}$ are
-now formally refuted in Lean~4 under $\mathsf{PFA}$ (consistent relative to a
-supercompact cardinal, Model~12), matching the exact set of $15$ previously
-unrefuted candidates that Balogh's~$1989$ sequentiality theorem would cover.
-(As recorded in \cref{rem:dj-vs-balogh}, full Balogh sequentiality is not
-formalised in Lean~4; our Lean library formalises Dow--Juh\'asz~$2023$ together
-with the $\ZFC$ Ismail--Nyikos and Booth bridges of
-\cref{thm:ismail-nyikos-booth-bridges}.) On the consistency side, however,
-realising the $18$ non-$\mathrm{hSep}$ sequentially compact rows in
+formally refuted in Lean~4 under $\mathsf{PFA}$ (Model~12), matching the exact
+set of $15$ previously unrefuted candidates that Balogh's~$1989$ sequentiality
+theorem would cover. (As recorded in \cref{rem:dj-vs-balogh}, full Balogh
+sequentiality is not formalised in Lean~4; our Lean library formalises
+Dow--Juh\'asz~$2023$ together with the $\ZFC$ Ismail--Nyikos and Booth bridges
+of \cref{thm:ismail-nyikos-booth-bridges}.) On the consistency side, whether
+the $18$ non-$\mathrm{hSep}$ sequentially compact rows in
 $|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq} \land
-\mathrm{SeqC}$ remains open: taking a disjoint sum of Ostaszewski's $O^*$ with
-a large compactum fails unless the partner is itself countably tight,
-sequentially compact, and of cardinality $> \cont$ with weight $\le \cont$,
-bringing the question into direct contact with the large hereditarily separable
-sequentially compact problem below.
+\mathrm{SeqC}$ are independent of $\ZFC$ (consistently realisable) or
+provably impossible in $\ZFC$ remains open: taking a disjoint sum of
+Ostaszewski's $O^*$ with a large compactum fails unless the partner is itself
+countably tight, sequentially compact, and of cardinality $> \cont$ with weight
+$\le \cont$, bringing the question into direct contact with the large
+hereditarily separable sequentially compact problem below.
 \end{openproblem}
 
 % ============================================================================
@@ -353,18 +540,20 @@ but has cardinality $\aleph_1 \le \cont$.
 
 \begin{openproblem}[Large Hereditarily Separable Sequentially Compact Spaces (Triple~7)]
 \label{oq:dow-juhasz}
-Triple~7 ($\neg(|X|\le\cont) \land \mathrm{SeqC} \land \mathrm{hSep}$) of
-\cref{tab:ch-frontier-size2} consists of exactly $6$ unresolved
-candidates, all sharing $w \le \cont$, $\mathrm{Sep}$, $\mathrm{ccc}$,
-$t \le \omega$, $\mathrm{SeqC}$, $\mathrm{Conv}$, $\mathrm{hSep}$, and
-$|X| > \cont$, stratified by $\Tfive \in \{\mathrm{T}, \mathrm{F}\}$ and the
-three connectedness/zero-dimensionality flavours ($\mathrm{ZD}$, $\mathrm{C}$,
-and $\neg\mathrm{ZD} \land \neg\mathrm{C}$). \textbf{Lean-verified boundary:}
-all $6$ candidates are formally refuted in Lean~4 under \emph{both}
-$\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, \cref{thm:ma-szentmiklossy-s}) and
-$\mathsf{PFA}$ (Dow--Juh\'asz~$2023$, \cref{thm:pfa-dow-juhasz}), so none can
-exist in $\ZFC$. Whether any model of $\ZFC$ admits a space realising Triple~7
-remains open.
+\textbf{Epistemic status: Tier~IV (One-sided NO, Lean-verified from pure
+$\mathrm{Con}(\ZFC)$).} Triple~7
+($\neg(|X|\le\cont) \land \mathrm{SeqC} \land \mathrm{hSep}$) of
+\cref{tab:ch-frontier-size2} consists of exactly $6$ unresolved candidates, all
+sharing $w \le \cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $t \le \omega$,
+$\mathrm{SeqC}$, $\mathrm{Conv}$, $\mathrm{hSep}$, and $|X| > \cont$,
+stratified by $\Tfive \in \{\mathrm{T}, \mathrm{F}\}$ and the three
+connectedness/zero-dimensionality flavours ($\mathrm{ZD}$, $\mathrm{C}$, and
+$\neg\mathrm{ZD} \land \neg\mathrm{C}$). All $6$ candidates are formally
+refuted in Lean~4 under \emph{both} $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy,
+\cref{thm:ma-szentmiklossy-s}, pure $\mathrm{Con}(\ZFC)$) and $\mathsf{PFA}$
+(Dow--Juh\'asz~$2023$, \cref{thm:pfa-dow-juhasz}), so none can exist in $\ZFC$.
+Whether any model of $\ZFC$ admits a space realising Triple~7 (independence) or
+whether $\ZFC$ itself refutes Triple~7 remains open.
 \end{openproblem}
 
 % ============================================================================
@@ -426,191 +615,139 @@ Five milestones trace the history of this problem:
 
 \begin{openproblem}[Completely Normal Non-Hereditarily-Paracompact Corson and Eberlein Compacta (Triples~3 and~6)]
 \label{oq:t6-hpar-eb-boundary}
-With every non-Corson first-countable and Fr\'echet--Urysohn profile completely
-resolved, the entire $\mathrm{C}_1$ and $\mathrm{FU}$ frontier of Volume~2
-collapses to Triple~3 ($\neg\mathrm{hPar} \land \Tfive \land \mathrm{Cor}$,
-$26$ candidates: $9$ first-countable, $17$ Fr\'echet--Urysohn
-non-first-countable; $2$ scattered; $6$ $\mathrm{ccc}$ and $20$
-non-$\mathrm{ccc}$) and its Eberlein subcase Triple~6
-($\neg\mathrm{hPar} \land \Tfive \land \mathrm{Eb}$, $11$ candidates, all
-non-$\mathrm{ccc}$ by Rosenthal's theorem). \textbf{Lean-verified boundary:}
-all $26$ candidates are formally refuted inside Lean~4 under
-$\diamondsuit_{\mathrm{stat}}$ in $L$ (\cref{thm:watson-fleissner-corson}), and
-all $6$ $\mathrm{ccc}$ candidates are additionally refuted in Lean~4 under both
-$\mathsf{MA}(\aleph_1)$ (\cref{thm:ma-corson-ccc}) and $2^{\aleph_1} > \cont$
+\textbf{Epistemic status: Tier~IV (One-sided NO, Lean-verified from pure
+$\mathrm{Con}(\ZFC)$).} With every non-Corson first-countable and
+Fr\'echet--Urysohn profile completely resolved, the entire $\mathrm{C}_1$ and
+$\mathrm{FU}$ frontier of Volume~2 collapses to Triple~3
+($\neg\mathrm{hPar} \land \Tfive \land \mathrm{Cor}$, $26$ candidates: $9$
+first-countable, $17$ Fr\'echet--Urysohn non-first-countable; $2$ scattered;
+$6$ $\mathrm{ccc}$ and $20$ non-$\mathrm{ccc}$) and its Eberlein subcase
+Triple~6 ($\neg\mathrm{hPar} \land \Tfive \land \mathrm{Eb}$, $11$ candidates,
+all non-$\mathrm{ccc}$ by Rosenthal's theorem). All $26$ candidates are
+formally refuted inside Lean~4 under $\diamondsuit_{\mathrm{stat}}$ in $L$
+(\cref{thm:watson-fleissner-corson}), and all $6$ $\mathrm{ccc}$ candidates are
+additionally refuted in Lean~4 under both $\mathsf{MA}(\aleph_1)$
+(\cref{thm:ma-corson-ccc}) and $2^{\aleph_1} > \cont$
 (\cref{thm:not-two-pow-corson-ccc-t5}). No $\ZFC$ example can exist, and
 whether \emph{any} completely normal non-hereditarily-paracompact Corson or
-Eberlein compactum is consistent with $\ZFC$ remains an open forcing
+Eberlein compactum is consistent with $\ZFC$ (independence) or provably
+impossible in $\ZFC$ remains an open forcing
 problem~\cite{pearl-2007-open-problems-ii}.
 \end{openproblem}
 
 % ============================================================================
-\section{The Nineteen Unrefuted Non-Separable \texorpdfstring{$\Tfive$}{T5*} Compacta of Uncountable Tightness}
+\section{The Six Doubly Open Profiles in Lean~4 and the Non-Separable \texorpdfstring{$\Tfive \land \neg(t\le\omega)$}{T5* non-tight} Sector}
 \label{sec:nineteen-unrefuted}
 % ============================================================================
 
-\subsection*{Historical Lineage}
+\subsection*{How the Non-Separable $\mathrm{ccc}$ Sector Moves to One-Sided NO}
 
-After our sixteen Lean-verified conditional exclusion theorems formally refute
-$141$ of the $160$ unresolved candidates ($88.1\%$), every single one of the
-remaining $19$ non-Lean-refuted candidates shares the conjunction
+Among the $160$ unresolved candidates, exactly $19$ lie outside our other
+conditional exclusions (before applying \cref{thm:not-two-pow-ccc-t5-tight})
+and share the conjunction
 \[
   \neg\mathrm{Sep} \;\land\; \Tfive \;\land\; \neg(t \le \omega) \;\land\; \neg\beta\N \;\land\; \neg\mathrm{Sc} \;\land\; \neg\mathrm{LO} \;\land\; \neg\mathrm{Dy} \;\land\; \neg\mathrm{Cor} \;\land\; \neg F.
 \]
-Why does this exact conjunction evade every conditional exclusion currently
-known? Three classical lines of work explain the exact obstruction:
+These $19$ candidates split sharply along the countable chain condition:
 \begin{enumerate}
-  \item \textbf{Jones~(1937)~\cite{jones-1937} and
-    Arhangel'ski\u{\i}~(1971)~\cite{arhangelskii-1971-bicompacta}:} Jones's
-    counting argument (\cref{thm:arhangelskii-jones-t5}) kills $\Tfive \land
-    \neg(t\le\omega)$ under $2^{\aleph_1} > \cont$ whenever $X$ is
-    \emph{separable}, by injecting $\pow{F}$ for an $\omega_1$-free sequence
-    $F$ into $\pow{D}$ for a countable dense set $D$. Once separability fails
-    ($\neg\mathrm{Sep}$), this injection collapses---even under $\mathrm{ccc}$,
-    since \v{S}apirovski\u{\i}'s regular-open bound
-    $\card{\mathrm{RO}(X)} \le \cont$ (\cref{thm:sapirovskii-ro-bound}) does
-    not prevent $2^{\aleph_1} \le \cont$, while under $2^{\aleph_1} > \cont$
-    the non-separable $\mathrm{ccc}$ case still requires controlling
-    regular-open separation of an uncountable free sequence without
-    separability.
-  \item \textbf{Juh\'asz and Szentmikl\'ossy~(1992)~\cite{juhasz-szentmiklossy-1992}:}
-    studied convergent free sequences in compact Hausdorff spaces and showed
-    that uncountable free sequences in compact spaces of small tightness or
-    under cardinal bounds frequently contain convergent $\omega_1$-sequences
-    or nontrivial $\omega$-sequences---creating a delicate tension between
-    $\Tfive$, $\neg(t\le\omega)$, and $\neg\mathrm{Conv}$ (affecting $9$ of
-    our $19$ unrefuted rows, namely the $9$ large non-separable rows of
-    Triple~4).
-  \item \textbf{Nyikos, Soukup, and Veli\v{c}kovi\'c~(1995)~\cite{nyikos-soukup-velickovic-1995}:}
-    on the consistency side, constructed completely normal compactifications of
-    uncountable tightness ($\gamma\N$ spaces under $\mathsf{MA}(\aleph_1) +
-    \mathsf{NSV}$ and $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH +
-    \mathsf{NSV}_\sigma$, formalised in \cref{sec:nsv-gamma-n}), resolving
-    all \emph{separable} $\Tfive \land \neg(t\le\omega)$ profiles and (via
-    disjoint sums with Suslin compacta in Model~6b) the zero-dimensional and
-    mixed radial $\mathrm{ccc}$ non-separable $\Tfive$ profiles. On the
-    exclusion side, their pure-$\mathsf{OCA}$ theorem
-    (\cref{thm:oca-sep-t5-tight}) refutes all $20$ separable
-    $\Tfive \land \neg(t\le\omega)$ unresolved rows, and their
-    $\mathsf{OCA} + \text{Moore--Mr\'owka}$ bridge forces
-    $\Tfive \implies \mathrm{SeqC}$ under $\mathsf{PFA}$---which in the
-    literature would exclude the $12$ non-$\mathrm{SeqC}$ rows among our $19$
-    under $\mathsf{PFA}$, while leaving the $7$ $\mathrm{SeqC}$ rows untouched
-    even under $\mathsf{PFA}$.
+  \item \textbf{Thirteen $\mathrm{ccc}$ rows---now Tier~IV (One-sided NO,
+    Lean-verified from pure $\mathrm{Con}(\ZFC)$):} by
+    \cref{thm:not-two-pow-ccc-t5-tight} (\v{S}apirovski\u{\i}'s regular-open
+    bound $\card{\mathrm{RO}(X)} \le \cont$ combined with countable spread
+    under $2^{\aleph_1} > \cont$ and Arhangel'ski\u{\i}'s free-sequence
+    theorem), \emph{every} compact Hausdorff completely normal $\mathrm{ccc}$
+    space is countably tight under $2^{\aleph_1} > \cont$ (in particular under
+    $\CH$, Models~1 and~5a). This single pure-$\mathrm{Con}(\ZFC)$ Lean~4
+    theorem refutes all $13$ non-separable $\mathrm{ccc}$ rows in one stroke:
+    \begin{itemize}
+      \item \emph{$6$ large ($|X| > \cont$) non-$\mathrm{SeqC}$ rows:} $3$
+        Efimov ($\neg\mathrm{Conv}$, part of Triple~4) and $3$ with
+        $\mathrm{Conv} \land \neg\mathrm{SeqC}$;
+      \item \emph{$3$ large ($|X| > \cont$) $\mathrm{SeqC}$ rows:}
+        non-radial, $w \le \cont$;
+      \item \emph{$4$ small ($|X| \le \cont$) $\mathrm{SeqC}$ rows:} $3$
+        non-radial and $1$ connected radial ($\mathrm{Rad} \land \mathrm{C}$).
+    \end{itemize}
+    Thus none of these $13$ rows can exist in $\ZFC$. Their consistent
+    existence (whether they are independent of $\ZFC$ or provably impossible in
+    $\ZFC$) remains an appealing open forcing question---especially the single
+    small connected radial profile, which is the connected counterpart of our
+    disconnected Model~6b witnesses $S \oplus \Opc{\gamma\N_\sigma}$ and
+    $D_S \oplus \Opc{\gamma\N_\sigma}$ (\cref{thm:suslin-nsv}; note that a
+    naive wedge $S \vee \Opc{\gamma\N_\sigma}$ is disconnected because
+    $\Opc{\gamma\N_\sigma}$ is zero-dimensional, while a uniform cone breaks
+    $\Tfive$ by Kat\v{e}tov's obstruction, \cref{thm:katetov-obstruction}).
+  \item \textbf{Six non-$\mathrm{ccc}$ Efimov rows---the ONLY Tier~V (Doubly
+    open) rows inside Lean~4:} once $\mathrm{ccc}$ fails,
+    \v{S}apirovski\u{\i}'s regular-open bound no longer applies, leaving
+    precisely $6$ unresolved candidates with neither a Lean~4 witness nor a
+    Lean~4 refutation.
 \end{enumerate}
 
-\subsection*{Explicit Walkthrough of All Nineteen Unrefuted Profiles}
+\subsection*{Explicit Inventory of All Six Doubly Open Profiles in Lean~4}
 
-The $19$ non-Lean-refuted unresolved candidates partition cleanly into four
-exact structural groups, catalogued completely in \cref{tab:nineteen-unrefuted}:
-
+Every one of the $6$ rows in \cref{tab:nineteen-unrefuted} is a large
+($|X| > \cont$), non-$\mathrm{ccc}$, non-separable, completely normal Efimov
+compactum of uncountable tightness ($\neg\mathrm{Conv} \land \neg\mathrm{SeqC}
+\land \neg\beta\N \land \Tfive \land \neg(t\le\omega) \land \neg\mathrm{ccc}$):
 \begin{enumerate}
-  \item \textbf{Group~A: Three huge ($w > \cont$) completely normal Efimov
-    profiles (rows~1--3).} These satisfy $|X| > \cont$, $w > \cont$,
-    $\neg\mathrm{ccc}$, $\neg\mathrm{Sep}$, $\neg(t\le\omega)$,
-    $\neg\mathrm{SeqC}$, $\neg\mathrm{Conv}$, $\neg\beta\N$, and $\Tfive$,
-    varying over the three connectedness/zero-dimensionality flavours
-    ($\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and $\mathrm{ZD}$).
-    All three belong to Triple~4 ($\neg(t\le\omega) \land \neg\mathrm{Conv}
-    \land \Tfive$). Because $w > \cont$, they sit outside Dow--Juh\'asz's
-    $w \le \cont$ hypothesis and require both uncountable tightness failure and
-    $\Tfive$ without any nontrivial convergent sequence.
-  \item \textbf{Group~B: Three non-$\mathrm{ccc}$, weight-$\le\cont$ completely
+  \item \textbf{Group~A: Three huge ($w > \cont$) non-$\mathrm{ccc}$ completely
+    normal Efimov profiles (rows~1--3).} Varying over $\neg\mathrm{ZD} \land
+    \neg\mathrm{C}$, $\mathrm{C}$, and $\mathrm{ZD}$ (all three in Triple~4).
+  \item \textbf{Group~B: Three weight-$\le\cont$ non-$\mathrm{ccc}$ completely
     normal Efimov profiles (rows~4--6).} Identical to Group~A except that
-    $w \le \cont$ holds while $|X| > \cont$ and $\neg\mathrm{ccc}$ remain
-    (again spanning $\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and
-    $\mathrm{ZD}$, and all three in Triple~4). Note that once a nontrivial
-    convergent sequence is allowed ($\mathrm{Conv}$), every corresponding
-    non-$\mathrm{ccc}$ $\Tfive \land \neg(t\le\omega)$ profile is already
-    resolved in $\ZFC$ or under $\Diam$ (via $[0, \omega_1]$ and its sums and
-    wedges with Fedorchuk compacta).
-  \item \textbf{Group~C: Nine large ($|X| > \cont$) $\mathrm{ccc}$
-    non-separable completely normal profiles (rows~7--15).} Every row in
-    Group~C has $|X| > \cont$, $w \le \cont$, $\mathrm{ccc}$,
-    $\neg\mathrm{Sep}$, $\neg(t\le\omega)$, $\neg\mathrm{Rad}$, and $\Tfive$,
-    splitting into three convergence triads (each across
-    $\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and $\mathrm{ZD}$):
-    \begin{itemize}
-      \item \emph{Rows~7--9 (Efimov, $\neg\mathrm{Conv} \land \neg\mathrm{SeqC}$):}
-        the final three rows of Triple~4, combining $\mathrm{ccc}$, $\Tfive$,
-        $\neg(t\le\omega)$, and no convergent sequences;
-      \item \emph{Rows~10--12 ($\mathrm{Conv} \land \neg\mathrm{SeqC}$):}
-        large $\mathrm{ccc}$ non-separable $\Tfive$ compacta with a convergent
-        sequence but failing sequential compactness;
-      \item \emph{Rows~13--15 ($\mathrm{SeqC} \land \mathrm{Conv}$):}
-        large $\mathrm{ccc}$ non-separable $\Tfive$ sequentially compact spaces
-        of uncountable tightness and cardinality $> \cont$ (for which even
-        $\mathsf{PFA}$ does not directly apply via $\Tfive \implies \mathrm{SeqC}$).
-    \end{itemize}
-  \item \textbf{Group~D: Four small ($|X| \le \cont$) $\mathrm{ccc}$
-    non-separable completely normal sequentially compact profiles (rows~16--19).}
-    All four satisfy $|X| \le \cont$, $w \le \cont$, $\mathrm{ccc}$,
-    $\neg\mathrm{Sep}$, $\neg(t\le\omega)$, $\mathrm{SeqC}$, $\mathrm{Conv}$,
-    and $\Tfive$:
-    \begin{itemize}
-      \item \emph{Rows~16--18 (non-radial, $\neg\mathrm{Rad}$):} across
-        $\neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$, and
-        $\mathrm{ZD}$. By \cref{thm:sapirovskii-ro-bound} and
-        \cref{sec:nsv-gamma-n}, combining a non-separable $\mathrm{ccc}$
-        $\Tfive$ space with a non-radial $\Tfive$ space of uncountable
-        tightness without breaking $\mathrm{ccc}$ or $\Tfive$ requires a
-        non-radial $\gamma\N$-type construction compatible with a Suslin
-        continuum;
-      \item \emph{Row~19 (connected radial, $\mathrm{Rad} \land \mathrm{C}$):}
-        the single remaining radial profile among all $19$ unrefuted rows.
-        Whereas the zero-dimensional and disconnected mixed counterparts are
-        realised in Model~6b by $D_S \oplus \Opc{\gamma\N_\sigma}$ and
-        $S \oplus \Opc{\gamma\N_\sigma}$ (\cref{thm:suslin-nsv}), connecting
-        the Suslin continuum $S$ and $\Opc{\gamma\N_\sigma}$ into a single
-        \emph{connected} space while preserving all of $\mathrm{ccc}$,
-        $\neg\mathrm{Sep}$, $\mathrm{Rad}$, $\neg(t\le\omega)$, and $\Tfive$
-        fails under a naive wedge $S \vee \Opc{\gamma\N_\sigma}$ (because
-        $\Opc{\gamma\N_\sigma}$ is zero-dimensional, not connected) and fails
-        under a uniform cone $\UCone{\cdot}$ (which breaks $\Tfive$ by
-        Kat\v{e}tov's obstruction, \cref{thm:katetov-obstruction}), leaving this
-        single connected radial profile open.
-    \end{itemize}
+    $w \le \cont$ holds (again spanning $\neg\mathrm{ZD} \land \neg\mathrm{C}$,
+    $\mathrm{C}$, and $\mathrm{ZD}$, and all three in Triple~4). Note that once
+    a nontrivial convergent sequence is allowed ($\mathrm{Conv}$), every
+    corresponding \emph{large} ($|X| > \cont$) non-$\mathrm{ccc}$
+    $\Tfive \land \neg(t\le\omega)$ profile is already resolved in $\ZFC$ or
+    under $\Diam$ (via $[0, \omega_1]$ and its sums and wedges with Fedorchuk
+    compacta; only $3$ small $|X| \le \cont$ non-$\mathrm{SeqC}$ rows remain
+    unresolved, and all $3$ are refuted in Lean~4 under $\CH$ and
+    $\mathfrak{t} = \cont$).
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete itemised inventory of all $19$ non-Lean-refuted unresolved candidates. Every row satisfies $\neg\mathrm{Sep} \land \Tfive \land \neg(t\le\omega) \land \neg\beta\N \land \neg\mathrm{Sc} \land \neg\mathrm{LO} \land \neg\mathrm{Dy} \land \neg\mathrm{Cor} \land \neg F$. The column ``Flavour'' records the $(\mathrm{ZD}, \mathrm{C})$ triad: $\mathrm{M} = \neg\mathrm{ZD} \land \neg\mathrm{C}$ (mixed disconnected), $\mathrm{C}$ (connected), $\mathrm{ZD}$ (zero-dimensional).}
+\caption{Complete itemised inventory of all $6$ profiles that remain doubly open inside our Lean~4 library (Tier~V in Lean~4; all $6$ belong to Triple~4 and are Tier~IV / one-sided NO under $\mathsf{PFA}$ in the published literature via Nyikos--Soukup--Veli\v{c}kovi\'c plus Balogh~$1989$). Every row satisfies $|X| > \cont$, $\neg\mathrm{ccc}$, $\neg\mathrm{Sep}$, $\neg(t\le\omega)$, $\neg\mathrm{Rad}$, $\neg\mathrm{SeqC}$, $\neg\mathrm{Conv}$, $\neg\beta\N$, $\Tfive$, $\neg\mathrm{Sc}$, $\neg\mathrm{LO}$, $\neg\mathrm{Dy}$, $\neg\mathrm{Cor}$, and $\neg F$. Flavour triad: $\mathrm{M} = \neg\mathrm{ZD} \land \neg\mathrm{C}$, $\mathrm{C}$ (connected), $\mathrm{ZD}$ (zero-dimensional).}
 \label{tab:nineteen-unrefuted}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}r l c c c c c c >{\raggedright\arraybackslash}p{4.3cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l c c >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.3cm}@{}}
 \toprule
-\# & Group & $|X|\le\cont$ & $w\le\cont$ & $\mathrm{ccc}$ & $\mathrm{Rad}$ & $\mathrm{SeqC}$ & $\mathrm{Conv}$ & Flavour and status \\
+\# & Group & $w\le\cont$ & Flavour & Lean~4 status & Literature status ($\mathsf{PFA}$) \\
 \midrule
-1--3 & A (huge $w>\cont$) & F & F & F & F & F & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (Triple~4, Efimov; $\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
-4--6 & B (non-$\mathrm{ccc}$, $w\le\cont$) & F & T & F & F & F & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (Triple~4, Efimov; $\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
-7--9 & C1 (large $\mathrm{ccc}$ Efimov) & F & T & T & F & F & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (Triple~4, Efimov; $\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
-10--12 & C2 (large $\mathrm{ccc}$ $\mathrm{Conv}\land\neg\mathrm{SeqC}$) & F & T & T & F & F & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ ($\mathsf{PFA}$ lit.\ refutes via $\Tfive\Rightarrow\mathrm{SeqC}$) \\
-13--15 & C3 (large $\mathrm{ccc}$ $\mathrm{SeqC}$) & F & T & T & F & T & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (open in both existence and $\mathsf{PFA}$ refutation) \\
-16--18 & D1 (small $\mathrm{ccc}$ non-$\mathrm{Rad}$) & T & T & T & F & T & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ (non-radial $\mathrm{ccc}$ $\Tfive$ $\neg\mathrm{Sep}$ $\neg(t\le\omega)$) \\
-19 & D2 (small $\mathrm{ccc}$ connected $\mathrm{Rad}$) & T & T & T & T & T & T & $\mathrm{C}$ only (connected counterpart of $S \oplus \Opc{\gamma\N_\sigma}$) \\
+1--3 & A (huge $w>\cont$) & F & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ & Doubly open (no Lean witness or refutation) & One-sided NO: refuted under $\mathsf{PFA}$ via $\Tfive \Rightarrow \mathrm{SeqC}$ \\
+4--6 & B (non-$\mathrm{ccc}$, $w\le\cont$) & T & $\mathrm{M}$, $\mathrm{C}$, $\mathrm{ZD}$ & Doubly open (no Lean witness or refutation) & One-sided NO: refuted under $\mathsf{PFA}$ via $\Tfive \Rightarrow \mathrm{SeqC}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{openproblem}[The Nineteen Unrefuted Non-Separable $\Tfive \land \neg(t\le\omega)$ Profiles]
+\begin{openproblem}[Closing the Last Six Doubly Open Rows in Lean~4]
 \label{oq:nineteen-unrefuted}
-Settle the remaining $19$ non-Lean-refuted candidates of
-\cref{tab:nineteen-unrefuted}:
+\textbf{Epistemic status: Tier~V (Doubly open) inside Lean~4; Tier~IV
+(One-sided NO under $\mathsf{PFA}$) in the published literature.} All $6$ rows
+of \cref{tab:nineteen-unrefuted} sit on a single well-defined boundary:
 \begin{enumerate}
-  \item On the \emph{formal refutation} side, formalising Balogh's~$1989$
-    Moore--Mr\'owka theorem under $\mathsf{PFA}$ and combining it with our
+  \item \emph{Closing the Lean~4 gap (Tier~V $\to$ Tier~IV):} formalising
+    Balogh's~$1989$ Moore--Mr\'owka theorem ($\mathsf{PFA} \vdash t\le\omega
+    \implies \mathrm{Seq}$)~\cite{balogh-1989} and combining it with our
     already-verified pure-$\mathsf{OCA}$ bridge
     (\cref{thm:oca-sep-t5-tight}(2), $\mathsf{OCA} + \text{Moore--Mr\'owka}
-    \vdash \Tfive \implies \mathrm{SeqC}$) would formally refute rows~1--12
-    ($12$ of the $19$ rows), pushing Lean-verified conditional refutations to
-    $153/160$ ($95.6\%$).
-  \item On the \emph{consistent existence} side, constructing a connected
-    $\mathrm{ccc}$, non-separable, radial, completely normal compactum of
-    uncountable tightness (row~19, perhaps by a connected $\gamma\N$-like
-    modification over a Suslin continuum in Model~6b), or any non-radial or
-    large $\mathrm{ccc}$ $\Tfive$ compactum of uncountable tightness
-    (rows~13--18), remains an attractive open research problem in
-    set-theoretic compact topology.
+    \vdash \Tfive \implies \mathrm{SeqC}$) would formally refute all $6$ rows
+    of \cref{tab:nineteen-unrefuted} inside Lean~4---pushing Lean-verified
+    conditional refutations of the $160$ unresolved rows from $154/160$
+    ($96.2\%$) to \textbf{$160/160$ ($100\%$)}, reducing Tier~V inside Lean~4
+    to \textbf{$0$ rows}, and simultaneously moving $41$ Tier~III conditional
+    witnesses to settled independence ($172/259$).
+  \item \emph{Consistent existence (Tier~IV $\to$ Tier~II) or pure-$\mathrm{Con}(\ZFC)$
+    formalisation:} on the consistency side, whether any of these $6$
+    non-$\mathrm{ccc}$ completely normal Efimov profiles can be realised in a
+    model of $\ZFC$ (resolving Triple~4 in the positive) remains open in
+    set-theoretic topology; on the formal-verification side, formalising a
+    pure-$\mathrm{Con}(\ZFC)$ model of $\mathsf{OCA}$ plus the Moore--Mr\'owka
+    property~\cite{todorcevic-1989-partition} would additionally remove the
+    supercompact-cardinal assumption from our Lean~4 forcing certification of
+    these $6$ rows (and the $15$ Dow--Juh\'asz $\mathsf{PFA}$ rows).
 \end{enumerate}
 \end{openproblem}

@@ -6,8 +6,10 @@ A conditional witness establishes only half of a set-theoretic independence
 result: that a combination of properties is \emph{consistent} with $\ZFC$. To
 prove \emph{strict $\ZFC$ independence}---that realisation is neither provable
 nor refutable in $\ZFC$---one also needs a theorem ruling out the combination
-under an incompatible consistent axiom. This chapter develops all sixteen
-Lean-verified conditional exclusion theorems in two stages:
+under an incompatible consistent axiom. Building on the pure-$\mathsf{OCA}$
+tightness and sequential-compactness exclusions of \cref{sec:nsv-gamma-n}, this
+chapter develops all seventeen additional Lean-verified conditional exclusion
+theorems in two stages:
 \begin{enumerate}
   \item \textbf{\Cref{sec:cond-exclusions}:} our Lean-verified conditional
     exclusion theorems under cardinal-arithmetic hypotheses
@@ -22,7 +24,7 @@ Lean-verified conditional exclusion theorems in two stages:
     established strict $\ZFC$ independences (\cref{tab:strict-independence}).
   \item \textbf{\Cref{sec:frontier-size2}:} the complete resolution of all
     $1{,}568$ literal combinations of size $\le 2$ ($0$ remaining), the
-    accounting of our $141/160$ ($88.1\%$) Lean-verified conditional
+    accounting of our $154/160$ ($96.2\%$) Lean-verified conditional
     refutations, and the seven minimal unresolved size-$3$ triples
     (\cref{tab:ch-frontier-size2}), handing off to
     \cref{ch:open-problems-lineage} for the complete historical and structural
@@ -220,6 +222,52 @@ inject $\pow{D}$ into $\mathrm{RO}(X)$, giving
 $2^{\aleph_1} \le \card{\mathrm{RO}(X)} \le \cont$ and contradicting
 $2^{\aleph_1} > \cont$.
 \end{proof}
+
+The same countable-spread obstruction applies without any Corson-compactness or
+separability hypothesis whenever failure of countable tightness supplies an
+$\omega_1$-free sequence:
+
+\begin{theorem}[$2^{\aleph_1} > \cont$ Countable Tightness for $\mathrm{ccc}$ Completely Normal Compacta~\cite{juhasz-1980-cardinal,handbook-set-theoretic-topology}]
+\label{thm:not-two-pow-ccc-t5-tight}
+Assume $2^{\aleph_1} > \cont$ (in particular, assume $\CH$ or $\Diam$). Then
+every compact Hausdorff completely normal space satisfying the countable chain
+condition is countably tight:
+\[
+  2^{\aleph_1} > \cont \;\vdash\; \mathrm{Cmp} \land \Ttwo \land \mathrm{ccc} \land \Tfive \implies t \le \omega.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose toward a contradiction that $X$ is compact, Hausdorff, $\mathrm{ccc}$,
+and completely normal, yet fails countable tightness. By Arhangel'ski\u{\i}'s
+free-sequence theorem, $X$ contains an $\omega_1$-free sequence
+$(x_\alpha)_{\alpha < \omega_1}$: for every $\alpha < \omega_1$,
+$\cl{\{x_\beta : \beta < \alpha\}} \cap \cl{\{x_\beta : \beta \ge \alpha\}} =
+\emptyset$. In particular, for each $\alpha < \omega_1$ the point $x_\alpha$
+does not lie in
+$\cl{\{x_\beta : \beta < \alpha\}} \cup \cl{\{x_\beta : \beta > \alpha\}} =
+\cl{\{x_\beta : \beta \ne \alpha\}}$, so the range $D = \{x_\alpha : \alpha <
+\omega_1\}$ is a discrete subspace of $X$ of cardinality $\aleph_1$. On the
+other hand, since $X$ is completely normal it contains no copy of $\beta\N$, so
+\v{S}apirovski\u{\i}'s weight and regular-open bounds
+(\cref{thm:sapirovskii-ro-bound}) give $w(X) \le \cont$ and
+$\card{\mathrm{RO}(X)} \le \cont$. Separating each $A \subseteq D$ from
+$D \setminus A$ by disjoint open sets $U_A, V_A \subseteq X$ (using complete
+normality of $X$) and sending $A \mapsto \operatorname{int}(\cl{U_A})$ injects
+$\pow{D}$ into $\mathrm{RO}(X)$, yielding
+$2^{\aleph_1} = 2^{\card{D}} \le \card{\mathrm{RO}(X)} \le \cont$, contradicting
+$2^{\aleph_1} > \cont$.
+\end{proof}
+
+\Cref{thm:not-two-pow-ccc-t5-tight} strictly strengthens
+\cref{thm:arhangelskii-jones-t5} from separable to arbitrary $\mathrm{ccc}$
+compacta: across the $160$ unresolved candidates it refutes $39$ rows in total
+($20$ separable plus all $13$ previously unrefuted non-separable $\mathrm{ccc}$
+$\Tfive \land \neg(t\le\omega)$ rows and $6$ overlapping small rows), and across
+the $259$ conditional witnesses it hits all $5$ $\mathrm{ccc}$ $\Tfive$
+uncountable-tightness witnesses---certifying the two Model~6b Suslin--NSV sums
+$S \oplus \Opc{\gamma\N_\sigma}$ and $D_S \oplus \Opc{\gamma\N_\sigma}$ as
+strictly independent of $\ZFC$.
 
 \subsection{Martin's Axiom Exclusions}
 \label{subsec:cond-ma-exclusions}
@@ -821,15 +869,16 @@ compact Hausdorff classification:
     $\mathrm{SeqC}$ rows in
     $t\le\omega \land w\le\cont \land \neg(|X|\le\cont)$. This raises
     Lean-verified conditional refutations of the $160$ unresolved candidates
-    from $126/160$ ($78.8\%$) to \textbf{$141/160$ ($88.1\%$)}, closing every
-    single remaining large countably tight non-sequential unresolved row.
+    from $139/160$ ($86.9\%$, pure $\mathrm{Con}(\ZFC)$) to
+    \textbf{$154/160$ ($96.2\%$)}, closing every single remaining large
+    countably tight non-sequential unresolved row.
   \item Across the $259$ conditionally realised witnesses,
     \cref{thm:pfa-dow-juhasz}(2) hits $42$ profiles, establishing
     \textbf{$21$ additional strict $\ZFC$ independences} (spanning Fedorchuk
     partial-duplicate, Parovi\v{c}enko, sum, product, and wedge compacta
     realised under $\Diam$ with $t\le\omega \land w\le\cont \land |X| > \cont$),
     bringing the total count of Lean-certified strictly $\ZFC$-independent
-    conditional witnesses to $129/259$.
+    conditional witnesses to $131/259$.
 \end{itemize}
 
 \begin{remark}[Honest Boundary Relative to Balogh~(1989)]
@@ -893,7 +942,7 @@ extract a convergent sequence into every non-closed set.
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of Lean-verified strict $\ZFC$ independence theorems across the Compact Hausdorff classification ($129$ of the $259$ conditional witnesses certified strictly independent in Lean~4). Every consistency direction and every refutation direction below is backed both by a topological theorem in Parts~\ref{part:theorems}--\ref{part:beyond-zfc} and by a machine-checked CTM forcing model in \cref{app:set-theory} and \emph{Set Theory by Example} (Version~0.5.0).}
+\caption{Summary of Lean-verified strict $\ZFC$ independence theorems across the Compact Hausdorff classification ($131$ of the $259$ conditional witnesses certified strictly independent in Lean~4). Every consistency direction and every refutation direction below is backed both by a topological theorem in Parts~\ref{part:theorems}--\ref{part:beyond-zfc} and by a machine-checked CTM forcing model in \cref{app:set-theory} and \emph{Set Theory by Example} (Version~0.5.0).}
 \label{tab:strict-independence}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -909,7 +958,7 @@ $\mathrm{ccc} \land t\le\omega \land \neg\mathrm{Sep}$ & $S$, $K_{\mathrm{Kun}}$
 $|X|\le\cont \land \neg\mathrm{SeqC}$ (small non-$\mathrm{SeqC}$ / Efimov) & $\{0, 1\}^{\omega_1}$, $F_{77}$ family ($\mathfrak{s}=\aleph_1 \land 2^{\aleph_1}=\cont$, \cref{thm:cubes-omega1,subsec:fedorchuk-77}) & \cref{cor:ch-card-seqc} ($\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$) \\
 $\mathrm{ED} \land w\le\cont \land \neg\mathrm{ccc}$ ($1$ profile) & $\beta D(\omega_1)$ ($2^{\aleph_1}=\cont$, \cref{prop:beta-omega1}) & \cref{thm:ch-ed-weight-ccc} ($\CH$ / $2^{\aleph_1}>\cont$) \\
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \land \neg\mathrm{hSep}$ & $\Opc{\Psi(\mathcal{A}_Q)}$, $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\sigma\text{-centred})+\neg\CH$ / $\mathsf{MA}(\aleph_1)+\mathsf{NSV}$) & \cref{thm:jones-scattered-hsep} ($2^{\aleph_1}>\cont$ / $\CH$) \\
-$\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$ ($3$ profiles) & $K_{\mathrm{NSV}}$, $\Opc{\gamma\N_\sigma}$ ($\mathsf{MA}(\aleph_1)+\mathsf{NSV}$ / $\mathsf{MA}(\sigma\text{-centred})+\neg\CH+\mathsf{NSV}_\sigma$, \cref{thm:nsv-gamma-n,thm:suslin-nsv}) & \cref{thm:arhangelskii-jones-t5} ($2^{\aleph_1}>\cont$ / $\CH$); \cref{thm:oca-sep-t5-tight} (pure $\mathsf{OCA}$) \\
+$\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ ($5$ profiles: $3$ separable, $2$ non-separable) & $K_{\mathrm{NSV}}$, $\Opc{\gamma\N_\sigma}$, $S \oplus \Opc{\gamma\N_\sigma}$, $D_S \oplus \Opc{\gamma\N_\sigma}$ (Models~6 and~6b, \cref{thm:nsv-gamma-n,thm:suslin-nsv}) & \cref{thm:not-two-pow-ccc-t5-tight} ($2^{\aleph_1}>\cont$ / $\CH$); \cref{thm:oca-sep-t5-tight} (pure $\mathsf{OCA}$, separable cases) \\
 $t\le\omega \land w\le\cont \land |X|>\cont$ ($42$ conditional profiles; $21$ newly independent) & Fedorchuk compactum, partial/stalk duplicates, Parovi\v{c}enko and wedge variants ($\Diam$, \cref{ch:diamond-efimov}) & \cref{thm:pfa-dow-juhasz} ($\mathsf{PFA}$, Dow--Juh\'asz~$2023$, Model~12) \\
 \bottomrule
 \end{tabular}
@@ -928,11 +977,13 @@ is either realised by one of our $438$ verified witnesses ($179$ in $\ZFC$ plus
 $259$ conditional) or excluded by the $\ZFC$ theorems of
 Part~\ref{part:theorems}.
 
-Across the remaining $160$ unresolved candidates, $141$ ($88.1\%$) are now
-formally refuted in Lean~4 by our conditional exclusion theorems above, leaving
-only $19$ non-Lean-refuted unresolved candidates---all inside the genuinely
-open non-separable $\Tfive \land \neg(t\le\omega)$ sector. The minimal
-unresolved frontier consists of just \textbf{$7$ size-$3$ literal triples}.
+Across the remaining $160$ unresolved candidates, $154$ ($96.2\%$) are now
+formally refuted in Lean~4 by our conditional exclusion theorems above ($139$
+from pure $\mathrm{Con}(\ZFC)$ and $15$ more from $\mathsf{PFA}$), leaving only
+$6$ non-Lean-refuted unresolved candidates---all inside the non-$\mathrm{ccc}$
+completely normal Efimov sector of uncountable tightness (all $6$ refuted in
+the literature under $\mathsf{PFA}$). The minimal unresolved frontier consists
+of just \textbf{$7$ size-$3$ literal triples}.
 Every small-cardinality Efimov triple, the non-countably-tight Efimov triple
 $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \neg\beta\N$, and both
 completely normal uncountable-tightness triples
@@ -950,10 +1001,11 @@ well as every one of the $160$ remaining unresolved candidates---sits directly
 on a classical open problem of set-theoretic topology: Efimov's problem and its
 structured subfrontiers (Triples~1, 2, 4, and~5), the Arkhangel'ski\u{\i}--Tall
 problem for completely normal Corson and Eberlein compacta (Triples~3 and~6),
-the large hereditarily separable sequentially compact problem
-(Triple~7), the Moore--Mr\'owka problem for large countably tight compacta, and
-the nineteen unrefuted non-separable $\Tfive \land \neg(t\le\omega)$ profiles.
-\Cref{ch:open-problems-lineage} examines each of these open problems in detail,
-tracing its mathematical lineage, its exact footprint across the $160$
-unresolved candidates, and the precise boundary between our Lean-verified
-refutations and what remains open in $\ZFC$.
+the large hereditarily separable sequentially compact problem (Triple~7), the
+Moore--Mr\'owka problem for large countably tight compacta, and the $6$
+remaining non-Lean-refuted non-$\mathrm{ccc}$ completely normal Efimov profiles.
+\Cref{ch:open-problems-lineage} opens with a five-tier epistemic stratification
+of all $598$ profiles---separating completely settled rows, one-sided known
+profiles (known YES or NO in an extension of $\ZFC$ with $\ZFC$-status versus
+independence open), and doubly open rows---and traces the complete mathematical
+lineage of every remaining open problem.
