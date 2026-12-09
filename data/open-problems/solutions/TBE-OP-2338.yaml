@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2338
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2338.disproved
+notes: >-
+  The Sorgenfrey line embeds as a nonclosed subgroup of a normal Hausdorff
+  abelian paratopological group. Start with a countable group containing a
+  discrete nonclosed copy of the integers and identify this cyclic subgroup
+  with the integers in the Sorgenfrey line by quotienting the product.
+  The open fundamental domain gives complete regularity, and the quotient is
+  Lindelöf. This answers the regular case of Arhangel'skii and Tkachenko,
+  Topological Groups and Related Structures, Problem 3.6.5, p. 193.
+  Lin and Liu, On paratopological groups, Theorem 6.2, answered the Hausdorff
+  case, as distinguished in Tkachenko's 2019 survey, item 22.
