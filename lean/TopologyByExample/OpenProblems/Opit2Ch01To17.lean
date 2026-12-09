@@ -2503,12 +2503,12 @@ def GutevNoguraHomogeneousMetrizableVietorisSelectionOrderable : Prop :=
     HasVietorisSelection X ∧ ¬ IsLots X
 
 /-- Continuous compact-hyperspace selection on second-countable totally disconnected spaces
-[pearl-2007-open-problems-ii, Ch. 17, Question 17, p. 158; Type A (ZFC)]. Does every infinite
-second-countable totally disconnected Hausdorff space admit a continuous Vietoris selection on
-its hyperspace `𝒞(X)` of nonempty compact subsets? -/
+[pearl-2007-open-problems-ii, Ch. 17, Question 17, p. 168; Type A (ZFC)]. Does every infinite
+second-countable Hausdorff space whose points are separated by clopen sets admit a continuous
+Vietoris selection on its hyperspace `𝒞(X)` of nonempty compact subsets? -/
 def GutevNoguraSecondCountableTotallyDisconnectedCompactSelection : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    Infinite X → T2Space X → SecondCountableTopology X → TotallyDisconnectedSpace X →
+    Infinite X → T2Space X → SecondCountableTopology X → TotallySeparatedSpace X →
     ∃ s : CompactSubsetHyperspace X → X, Continuous s ∧ ∀ K, s K ∈ K.val.val
 
 /-- Regular non-zero-dimensional space with dense selection values `{s(X) | s ∈ Sel[2^X]}`
