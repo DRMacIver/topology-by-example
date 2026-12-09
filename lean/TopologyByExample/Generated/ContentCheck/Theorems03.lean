@@ -224,6 +224,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TriageBatch5Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -1190,6 +1191,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TotallyDisconnectedSpace X) → (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X)) → (TotallyDisconnectedSpace X)) :=
     ⟨TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr, TopologyByExample.OpenExtension.hasDispersionPoint_iff.mp⟩
+-- open-extension-hereditarily-paracompact: An open extension preserves hereditary paracompactness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.openExtension_hereditarilyParacompactSpace
 -- open-extension-nonconstant-path-arc-connected: Arc connectedness with a nonconstant path passes to the open extension
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=

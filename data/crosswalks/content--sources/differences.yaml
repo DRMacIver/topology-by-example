@@ -9,14 +9,16 @@
   - T000857
   - T000869
   theirs: the cited theorems do not refute the forbidden assignment
-  note: 'The chain''s second step (indiscrete implies locally path connected) is cited from π-Base, but
-    its first step, connected and zero-dimensional implies indiscrete, has no π-Base counterpart. π-Base
-    has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected
-    zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment).
-    Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty
-    set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space
-    every component is open and lies in every open set around its points, so the space is a disjoint sum
-    of indiscrete spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional
+  note: 'The chain''s second step (indiscrete implies locally path connected) is cited
+    from π-Base, but its first step, connected and zero-dimensional implies indiscrete,
+    has no π-Base counterpart. π-Base has no theorem that a connected zero-dimensional
+    space is indiscrete, nor that a locally connected zero-dimensional space is locally
+    path connected (its deduction engine refutes neither forbidden assignment). Both
+    are elementary and verified in Lean here: in a connected space the only clopen
+    sets are the empty set and the space, so a clopen base makes it indiscrete; in
+    a locally connected zero-dimensional space every component is open and lies in
+    every open set around its points, so the space is a disjoint sum of indiscrete
+    spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional
     and not T₀; an upstream report is the owner''s decision.'
 - slice: connectedness
   source: pi-base
@@ -24,42 +26,47 @@
   subject: locally-connected-zero-dimensional-implies-locally-path-connected
   ours: []
   theirs: the cited theorems do not refute the forbidden assignment
-  note: 'No π-Base citation exists for this theorem. π-Base has no theorem that a connected zero-dimensional
-    space is indiscrete, nor that a locally connected zero-dimensional space is locally path connected
-    (its deduction engine refutes neither forbidden assignment). Both are elementary and verified in Lean
-    here: in a connected space the only clopen sets are the empty set and the space, so a clopen base
-    makes it indiscrete; in a locally connected zero-dimensional space every component is open and lies
-    in every open set around its points, so the space is a disjoint sum of indiscrete spaces. Without
-    them π-Base''s projection allows five more combinations, all zero-dimensional and not T₀; an upstream
-    report is the owner''s decision.'
+  note: 'No π-Base citation exists for this theorem. π-Base has no theorem that a
+    connected zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional
+    space is locally path connected (its deduction engine refutes neither forbidden
+    assignment). Both are elementary and verified in Lean here: in a connected space
+    the only clopen sets are the empty set and the space, so a clopen base makes it
+    indiscrete; in a locally connected zero-dimensional space every component is open
+    and lies in every open set around its points, so the space is a disjoint sum of
+    indiscrete spaces. Without them π-Base''s projection allows five more combinations,
+    all zero-dimensional and not T₀; an upstream report is the owner''s decision.'
 - slice: connectedness
   source: pi-base
   kind: clause
   subject: connected-zero-dimensional-implies-indiscrete--indiscrete-implies-locally-path-connected
   ours: forbids connected, ~locally-path-connected, zero-dimensional
   theirs: null
-  note: 'π-Base''s projected theory does not entail this clause. π-Base has no theorem that a connected
-    zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally
-    path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and
-    verified in Lean here: in a connected space the only clopen sets are the empty set and the space,
-    so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component
-    is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete
-    spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional and
-    not T₀; an upstream report is the owner''s decision.'
+  note: 'π-Base''s projected theory does not entail this clause. π-Base has no theorem
+    that a connected zero-dimensional space is indiscrete, nor that a locally connected
+    zero-dimensional space is locally path connected (its deduction engine refutes
+    neither forbidden assignment). Both are elementary and verified in Lean here:
+    in a connected space the only clopen sets are the empty set and the space, so
+    a clopen base makes it indiscrete; in a locally connected zero-dimensional space
+    every component is open and lies in every open set around its points, so the space
+    is a disjoint sum of indiscrete spaces. Without them π-Base''s projection allows
+    five more combinations, all zero-dimensional and not T₀; an upstream report is
+    the owner''s decision.'
 - slice: connectedness
   source: pi-base
   kind: clause
   subject: locally-connected-zero-dimensional-implies-locally-path-connected
   ours: forbids locally-connected, ~locally-path-connected, zero-dimensional
   theirs: null
-  note: 'π-Base''s projected theory does not entail this clause. π-Base has no theorem that a connected
-    zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally
-    path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and
-    verified in Lean here: in a connected space the only clopen sets are the empty set and the space,
-    so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component
-    is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete
-    spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional and
-    not T₀; an upstream report is the owner''s decision.'
+  note: 'π-Base''s projected theory does not entail this clause. π-Base has no theorem
+    that a connected zero-dimensional space is indiscrete, nor that a locally connected
+    zero-dimensional space is locally path connected (its deduction engine refutes
+    neither forbidden assignment). Both are elementary and verified in Lean here:
+    in a connected space the only clopen sets are the empty set and the space, so
+    a clopen base makes it indiscrete; in a locally connected zero-dimensional space
+    every component is open and lies in every open set around its points, so the space
+    is a disjoint sum of indiscrete spaces. Without them π-Base''s projection allows
+    five more combinations, all zero-dimensional and not T₀; an upstream report is
+    the owner''s decision.'
 - slice: connectedness
   source: pi-base
   kind: consistent-rows
@@ -71,14 +78,16 @@
   - '0010001000'
   - '1010001000'
   - '1110001000'
-  note: 'The five combinations π-Base''s projection allows and the study refutes: connected or locally
-    connected, zero-dimensional and not T₀, without the conclusion of the two theorems π-Base lacks. π-Base
-    has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected
-    zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment).
-    Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty
-    set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space
-    every component is open and lies in every open set around its points, so the space is a disjoint sum
-    of indiscrete spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional
+  note: 'The five combinations π-Base''s projection allows and the study refutes:
+    connected or locally connected, zero-dimensional and not T₀, without the conclusion
+    of the two theorems π-Base lacks. π-Base has no theorem that a connected zero-dimensional
+    space is indiscrete, nor that a locally connected zero-dimensional space is locally
+    path connected (its deduction engine refutes neither forbidden assignment). Both
+    are elementary and verified in Lean here: in a connected space the only clopen
+    sets are the empty set and the space, so a clopen base makes it indiscrete; in
+    a locally connected zero-dimensional space every component is open and lies in
+    every open set around its points, so the space is a disjoint sum of indiscrete
+    spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional
     and not T₀; an upstream report is the owner''s decision.'
 - slice: null
   source: grid
@@ -86,156 +95,173 @@
   subject: fort-uncountable/countable-chain-condition
   ours: 'false'
   theirs: steen-seebach-2e#24 says true, we say false
-  note: A book error in the charts (the text of Example 24 does not discuss the condition). In the Fort
-    space on an uncountable set every point other than $\infty$ is isolated, so the singletons of those
-    points are uncountably many pairwise disjoint nonempty open sets and the countable chain condition
-    fails; π-Base (S000154) agrees. Verified in Lean (FortSpaces.not_countableChainCondition).
+  note: A book error in the charts (the text of Example 24 does not discuss the condition).
+    In the Fort space on an uncountable set every point other than $\infty$ is isolated,
+    so the singletons of those points are uncountably many pairwise disjoint nonempty
+    open sets and the countable chain condition fails; π-Base (S000154) agrees. Verified
+    in Lean (FortSpaces.not_countableChainCondition).
 - slice: null
   source: grid
   kind: cell
   subject: opc-rationals/second-countable
   ours: 'false'
   theirs: steen-seebach-2e#35 says conflict, we say false
-  note: The book's own charts disagree (the General Reference Chart marks it 0, the Metrizability chart
-    1; recorded in the book layer's known_inconsistencies.yaml). The space is not second countable, indeed
-    not first countable at the point at infinity (verified in Lean, OpcRationals.not_firstCountableTopology);
-    π-Base (S000029) agrees.
+  note: The book's own charts disagree (the General Reference Chart marks it 0, the
+    Metrizability chart 1; recorded in the book layer's known_inconsistencies.yaml).
+    The space is not second countable, indeed not first countable at the point at
+    infinity (verified in Lean, OpcRationals.not_firstCountableTopology); π-Base (S000029)
+    agrees.
 - slice: null
   source: grid
   kind: cell
   subject: infinite-broom/locally-relatively-compact
   ours: 'false'
   theirs: steen-seebach-2e#119 says true, we say false
-  note: 'A book error in the charts (the text of Example 119 discusses only connectedness, local connectedness
-    and path connectedness, not local compactness). The infinite broom is not locally compact at its vertex
-    $(0, 0)$: every neighbourhood of the vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$
-    of the bristles, which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the
-    vertex has compact closure in it. So it is not weakly locally compact, hence neither locally relatively
-    compact nor σ-locally compact; π-Base (S000116) agrees. Verified in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts (the text of Example 119 discusses only connectedness,
+    local connectedness and path connectedness, not local compactness). The infinite
+    broom is not locally compact at its vertex $(0, 0)$: every neighbourhood of the
+    vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$ of the bristles,
+    which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the
+    vertex has compact closure in it. So it is not weakly locally compact, hence neither
+    locally relatively compact nor σ-locally compact; π-Base (S000116) agrees. Verified
+    in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: infinite-broom/sigma-locally-compact
   ours: 'false'
   theirs: steen-seebach-2e#119 says true, we say false
-  note: 'A book error in the charts (the text of Example 119 discusses only connectedness, local connectedness
-    and path connectedness, not local compactness). The infinite broom is not locally compact at its vertex
-    $(0, 0)$: every neighbourhood of the vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$
-    of the bristles, which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the
-    vertex has compact closure in it. So it is not weakly locally compact, hence neither locally relatively
-    compact nor σ-locally compact; π-Base (S000116) agrees. Verified in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts (the text of Example 119 discusses only connectedness,
+    local connectedness and path connectedness, not local compactness). The infinite
+    broom is not locally compact at its vertex $(0, 0)$: every neighbourhood of the
+    vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$ of the bristles,
+    which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the
+    vertex has compact closure in it. So it is not weakly locally compact, hence neither
+    locally relatively compact nor σ-locally compact; π-Base (S000116) agrees. Verified
+    in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: infinite-broom/weakly-locally-compact
   ours: 'false'
   theirs: steen-seebach-2e#119 says true, we say false
-  note: 'A book error in the charts (the text of Example 119 discusses only connectedness, local connectedness
-    and path connectedness, not local compactness). The infinite broom is not locally compact at its vertex
-    $(0, 0)$: every neighbourhood of the vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$
-    of the bristles, which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the
-    vertex has compact closure in it. So it is not weakly locally compact; π-Base (S000116) agrees. Verified
-    in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts (the text of Example 119 discusses only connectedness,
+    local connectedness and path connectedness, not local compactness). The infinite
+    broom is not locally compact at its vertex $(0, 0)$: every neighbourhood of the
+    vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$ of the bristles,
+    which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the
+    vertex has compact closure in it. So it is not weakly locally compact; π-Base
+    (S000116) agrees. Verified in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: double-pointed-reals/second-category
   ours: 'true'
   theirs: steen-seebach-2e#62 says false, we say true
-  note: A book error in the charts. The double pointed reals are the product of the real line with a two-point
-    indiscrete space; the real line is of second category (Baire category theorem), and a product of a
-    space of second category with a nonempty indiscrete space is of second category, since its open sets
-    are exactly the sets $U \times I$ with $U$ open in the first factor, so the projection carries nowhere
-    dense sets to nowhere dense sets and a meagre product would give a meagre real line. π-Base (S000054)
-    agrees. Verified in Lean (not_isMeagre_univ_prod_iff_of_indiscreteTopology).
+  note: A book error in the charts. The double pointed reals are the product of the
+    real line with a two-point indiscrete space; the real line is of second category
+    (Baire category theorem), and a product of a space of second category with a nonempty
+    indiscrete space is of second category, since its open sets are exactly the sets
+    $U \times I$ with $U$ open in the first factor, so the projection carries nowhere
+    dense sets to nowhere dense sets and a meagre product would give a meagre real
+    line. π-Base (S000054) agrees. Verified in Lean (not_isMeagre_univ_prod_iff_of_indiscreteTopology).
 - slice: null
   source: grid
   kind: cell
   subject: alexandroff-square/completely-normal
   ours: 'false'
   theirs: steen-seebach-2e#101 says conflict, we say false
-  note: 'The book''s charts disagree with each other here (the separation chart marks Example 101 completely
-    normal, the general chart not). It is not completely normal: the open diagonal $\{(t, t) : t > 0\}$
-    and the open bottom edge $\{(x, 0) : x > 0\}$ are separated sets, but any neighbourhood of the second
-    contains, for uncountably many $x$, a vertical segment above $(x, 0)$ of a common height, which a
-    neighbourhood of the diagonal must meet, since horizontal lines converge to the diagonal. π-Base (S000099)
-    agrees. Verified in Lean (AlexandroffSquare.not_completelyNormalSpace).'
+  note: 'The book''s charts disagree with each other here (the separation chart marks
+    Example 101 completely normal, the general chart not). It is not completely normal:
+    the open diagonal $\{(t, t) : t > 0\}$ and the open bottom edge $\{(x, 0) : x
+    > 0\}$ are separated sets, but any neighbourhood of the second contains, for uncountably
+    many $x$, a vertical segment above $(x, 0)$ of a common height, which a neighbourhood
+    of the diagonal must meet, since horizontal lines converge to the diagonal. π-Base
+    (S000099) agrees. Verified in Lean (AlexandroffSquare.not_completelyNormalSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: arens-square/urysohn
   ours: 'false'
   theirs: steen-seebach-2e#80 says true, we say false
-  note: 'A book error in the charts (both mark Example 80 as T₂½; the book''s separate claim that the
-    space is not functionally Hausdorff is right). The points $(\tfrac13, \tfrac12)$ and $(\tfrac23, \tfrac12)$
-    have no neighbourhoods with disjoint closures: their basic neighbourhoods reach heights $r\sqrt2$
-    with $r$ rational arbitrarily close to $\tfrac12$, and the closures of any two of them meet. π-Base
-    (S000072) agrees. Verified in Lean (ArensSquare.not_t25Space).'
+  note: 'A book error in the charts (both mark Example 80 as T₂½; the book''s separate
+    claim that the space is not functionally Hausdorff is right). The points $(\tfrac13,
+    \tfrac12)$ and $(\tfrac23, \tfrac12)$ have no neighbourhoods with disjoint closures:
+    their basic neighbourhoods reach heights $r\sqrt2$ with $r$ rational arbitrarily
+    close to $\tfrac12$, and the closures of any two of them meet. π-Base (S000072)
+    agrees. Verified in Lean (ArensSquare.not_t25Space).'
 - slice: null
   source: grid
   kind: cell
   subject: countable-complement-extension/locally-connected
   ours: 'false'
   theirs: steen-seebach-2e#63 says true, we say false
-  note: 'A book error in the charts. The countable complement extension of the real line is not locally
-    connected at $0$: the set $K = \{1/n : n \ge 1\}$ is countable, hence closed, and every open set $V
-    \ni 0$ inside $\mathbb{R} \setminus K$ contains some point $p > 0$ and misses some $1/n < p$, so $V$
-    is split by the Euclidean open sets $(-\infty, 1/n)$ and $(1/n, \infty)$. π-Base (S000055) does not
-    decide the property. Verified in Lean (CountableComplementExtension.not_locallyConnectedSpace).'
+  note: 'A book error in the charts. The countable complement extension of the real
+    line is not locally connected at $0$: the set $K = \{1/n : n \ge 1\}$ is countable,
+    hence closed, and every open set $V \ni 0$ inside $\mathbb{R} \setminus K$ contains
+    some point $p > 0$ and misses some $1/n < p$, so $V$ is split by the Euclidean
+    open sets $(-\infty, 1/n)$ and $(1/n, \infty)$. π-Base (S000055) does not decide
+    the property. Verified in Lean (CountableComplementExtension.not_locallyConnectedSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: infinite-cage/locally-relatively-compact
   ours: 'false'
   theirs: steen-seebach-2e#123 says true, we say false
-  note: 'A book error in the charts. The infinite cage is not locally compact at the point $(0, 5/2, 0)$:
-    every neighbourhood of it contains points $(1/k, y, 0)$ of the bars $A_k$, for a fixed $y > 5/2$,
-    which converge to $(0, y, 0)$, a point not in the space, so no neighbourhood of it is compact. So
-    it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact;
-    π-Base (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts. The infinite cage is not locally compact at the
+    point $(0, 5/2, 0)$: every neighbourhood of it contains points $(1/k, y, 0)$ of
+    the bars $A_k$, for a fixed $y > 5/2$, which converge to $(0, y, 0)$, a point
+    not in the space, so no neighbourhood of it is compact. So it is not weakly locally
+    compact, hence neither locally relatively compact nor σ-locally compact; π-Base
+    (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: infinite-cage/sigma-locally-compact
   ours: 'false'
   theirs: steen-seebach-2e#123 says true, we say false
-  note: 'A book error in the charts. The infinite cage is not locally compact at the point $(0, 5/2, 0)$:
-    every neighbourhood of it contains points $(1/k, y, 0)$ of the bars $A_k$, for a fixed $y > 5/2$,
-    which converge to $(0, y, 0)$, a point not in the space, so no neighbourhood of it is compact. So
-    it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact;
-    π-Base (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts. The infinite cage is not locally compact at the
+    point $(0, 5/2, 0)$: every neighbourhood of it contains points $(1/k, y, 0)$ of
+    the bars $A_k$, for a fixed $y > 5/2$, which converge to $(0, y, 0)$, a point
+    not in the space, so no neighbourhood of it is compact. So it is not weakly locally
+    compact, hence neither locally relatively compact nor σ-locally compact; π-Base
+    (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: infinite-cage/weakly-locally-compact
   ours: 'false'
   theirs: steen-seebach-2e#123 says true, we say false
-  note: 'A book error in the charts. The infinite cage is not locally compact at the point $(0, 5/2, 0)$:
-    every neighbourhood of it contains points $(1/k, y, 0)$ of the bars $A_k$, for a fixed $y > 5/2$,
-    which converge to $(0, y, 0)$, a point not in the space, so no neighbourhood of it is compact. So
-    it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact;
-    π-Base (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts. The infinite cage is not locally compact at the
+    point $(0, 5/2, 0)$: every neighbourhood of it contains points $(1/k, y, 0)$ of
+    the bars $A_k$, for a fixed $y > 5/2$, which converge to $(0, y, 0)$, a point
+    not in the space, so no neighbourhood of it is compact. So it is not weakly locally
+    compact, hence neither locally relatively compact nor σ-locally compact; π-Base
+    (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: integer-broom/completely-normal
   ours: 'false'
-  theirs: pi-base#S000118 says true, we say false; steen-seebach-2e#121 says true, we say false
-  note: 'An error in both the book''s charts and π-Base (S000118, where the value is asserted). The integer
-    broom is not completely normal: the sets $\{(2, 0)\}$ and $\{(1, 1/k) : k \ge 1\}$ are separated,
-    but any open set containing $(2, 0)$ contains $(2, 1/k)$ for all large $k$, while any open set containing
-    the points $(1, 1/k)$ contains, with each, the whole ray $\{(n, 1/k) : n \ge 1\}$, so the two meet.
-    Checked on the page image of the book (p. 200). Verified in Lean (IntegerBroom.not_completelyNormalSpace).'
+  theirs: pi-base#S000118 says true, we say false; steen-seebach-2e#121 says true,
+    we say false
+  note: 'An error in both the book''s charts and π-Base (S000118, where the value
+    is asserted). The integer broom is not completely normal: the sets $\{(2, 0)\}$
+    and $\{(1, 1/k) : k \ge 1\}$ are separated, but any open set containing $(2, 0)$
+    contains $(2, 1/k)$ for all large $k$, while any open set containing the points
+    $(1, 1/k)$ contains, with each, the whole ray $\{(n, 1/k) : n \ge 1\}$, so the
+    two meet. Checked on the page image of the book (p. 200). Verified in Lean (IntegerBroom.not_completelyNormalSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: nested-angles/locally-relatively-compact
   ours: 'false'
   theirs: steen-seebach-2e#122 says true, we say false
-  note: 'A book error in the charts. The nested angles are not locally compact at the vertex $(0, 1)$:
-    every neighbourhood of it contains, for a small $x > 0$, the points $(x, 1 - x/(n+1))$ of the angles,
-    which converge to $(x, 1)$, a point not in the space, so no neighbourhood of the vertex is compact.
-    So the space is not weakly locally compact, hence neither locally relatively compact nor σ-locally
+  note: 'A book error in the charts. The nested angles are not locally compact at
+    the vertex $(0, 1)$: every neighbourhood of it contains, for a small $x > 0$,
+    the points $(x, 1 - x/(n+1))$ of the angles, which converge to $(x, 1)$, a point
+    not in the space, so no neighbourhood of the vertex is compact. So the space is
+    not weakly locally compact, hence neither locally relatively compact nor σ-locally
     compact; π-Base (S000119) agrees. Verified in Lean (NestedAngles.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
@@ -243,10 +269,11 @@
   subject: nested-angles/sigma-locally-compact
   ours: 'false'
   theirs: steen-seebach-2e#122 says true, we say false
-  note: 'A book error in the charts. The nested angles are not locally compact at the vertex $(0, 1)$:
-    every neighbourhood of it contains, for a small $x > 0$, the points $(x, 1 - x/(n+1))$ of the angles,
-    which converge to $(x, 1)$, a point not in the space, so no neighbourhood of the vertex is compact.
-    So the space is not weakly locally compact, hence neither locally relatively compact nor σ-locally
+  note: 'A book error in the charts. The nested angles are not locally compact at
+    the vertex $(0, 1)$: every neighbourhood of it contains, for a small $x > 0$,
+    the points $(x, 1 - x/(n+1))$ of the angles, which converge to $(x, 1)$, a point
+    not in the space, so no neighbourhood of the vertex is compact. So the space is
+    not weakly locally compact, hence neither locally relatively compact nor σ-locally
     compact; π-Base (S000119) agrees. Verified in Lean (NestedAngles.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
@@ -254,10 +281,11 @@
   subject: nested-angles/weakly-locally-compact
   ours: 'false'
   theirs: steen-seebach-2e#122 says true, we say false
-  note: 'A book error in the charts. The nested angles are not locally compact at the vertex $(0, 1)$:
-    every neighbourhood of it contains, for a small $x > 0$, the points $(x, 1 - x/(n+1))$ of the angles,
-    which converge to $(x, 1)$, a point not in the space, so no neighbourhood of the vertex is compact.
-    So the space is not weakly locally compact, hence neither locally relatively compact nor σ-locally
+  note: 'A book error in the charts. The nested angles are not locally compact at
+    the vertex $(0, 1)$: every neighbourhood of it contains, for a small $x > 0$,
+    the points $(x, 1 - x/(n+1))$ of the angles, which converge to $(x, 1)$, a point
+    not in the space, so no neighbourhood of the vertex is compact. So the space is
+    not weakly locally compact, hence neither locally relatively compact nor σ-locally
     compact; π-Base (S000119) agrees. Verified in Lean (NestedAngles.not_weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
@@ -265,40 +293,44 @@
   subject: nested-rectangles/locally-relatively-compact
   ours: 'true'
   theirs: steen-seebach-2e#115 says false, we say true
-  note: 'A book error in the charts. The nested rectangles form a closed subset of the plane, so the intersection
-    with the space of a closed disc about any of its points is a compact neighbourhood of that point:
-    the space is weakly locally compact, hence, being regular, locally relatively compact, and, being
-    σ-compact, σ-locally compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts. The nested rectangles form a closed subset of
+    the plane, so the intersection with the space of a closed disc about any of its
+    points is a compact neighbourhood of that point: the space is weakly locally compact,
+    hence, being regular, locally relatively compact, and, being σ-compact, σ-locally
+    compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: nested-rectangles/sigma-locally-compact
   ours: 'true'
   theirs: steen-seebach-2e#115 says false, we say true
-  note: 'A book error in the charts. The nested rectangles form a closed subset of the plane, so the intersection
-    with the space of a closed disc about any of its points is a compact neighbourhood of that point:
-    the space is weakly locally compact, hence, being regular, locally relatively compact, and, being
-    σ-compact, σ-locally compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts. The nested rectangles form a closed subset of
+    the plane, so the intersection with the space of a closed disc about any of its
+    points is a compact neighbourhood of that point: the space is weakly locally compact,
+    hence, being regular, locally relatively compact, and, being σ-compact, σ-locally
+    compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: nested-rectangles/weakly-locally-compact
   ours: 'true'
   theirs: steen-seebach-2e#115 says false, we say true
-  note: 'A book error in the charts. The nested rectangles form a closed subset of the plane, so the intersection
-    with the space of a closed disc about any of its points is a compact neighbourhood of that point:
-    the space is weakly locally compact, hence, being regular, locally relatively compact, and, being
-    σ-compact, σ-locally compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).'
+  note: 'A book error in the charts. The nested rectangles form a closed subset of
+    the plane, so the intersection with the space of a closed disc about any of its
+    points is a compact neighbourhood of that point: the space is weakly locally compact,
+    hence, being regular, locally relatively compact, and, being σ-compact, σ-locally
+    compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: radial-interval/paracompact
   ours: 'true'
   theirs: steen-seebach-2e#141 says conflict, we say true
-  note: 'The book''s charts disagree with each other here (the metrizability chart marks Example 141 not
-    paracompact, the general chart paracompact). The space is paracompact: it is homeomorphic to the quotient
-    of the metrizable space $\mathbb{R} \times D$, $D$ discrete, collapsing the closed set $\{0\} \times
-    D$ to a point, and such a quotient of a metrizable space is paracompact. π-Base (S000135) agrees.
+  note: 'The book''s charts disagree with each other here (the metrizability chart
+    marks Example 141 not paracompact, the general chart paracompact). The space is
+    paracompact: it is homeomorphic to the quotient of the metrizable space $\mathbb{R}
+    \times D$, $D$ discrete, collapsing the closed set $\{0\} \times D$ to a point,
+    and such a quotient of a metrizable space is paracompact. π-Base (S000135) agrees.
     Verified in Lean.'
 - slice: null
   source: grid
@@ -306,153 +338,169 @@
   subject: simplified-arens-square/semiregular
   ours: 'true'
   theirs: steen-seebach-2e#81 says false, we say true
-  note: 'A book error in the charts: the text of Example 81 says the space is semiregular, and it is.
-    For each point $p$ and small $\varepsilon$, the interior of the closure of the basic neighbourhood
-    of radius $\varepsilon/2$ lies within the basic neighbourhood of radius $\varepsilon$, so the regular
-    open sets form a base. π-Base (S000073) agrees. Verified in Lean (SimplifiedArensSquare.instSemiregularSpace).'
+  note: 'A book error in the charts: the text of Example 81 says the space is semiregular,
+    and it is. For each point $p$ and small $\varepsilon$, the interior of the closure
+    of the basic neighbourhood of radius $\varepsilon/2$ lies within the basic neighbourhood
+    of radius $\varepsilon$, so the regular open sets form a base. π-Base (S000073)
+    agrees. Verified in Lean (SimplifiedArensSquare.instSemiregularSpace).'
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-naturals/countable
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 describes the indiscrete topology on any set with at least two points. Its chart marks
-    countability inapplicable because the underlying cardinality is unspecified. This member has a countable
-    underlying set. The comparison treats an inapplicable mark as false; the difference concerns the chosen
-    parameter, rather than a false claim about a fixed space in the source.
+  note: Example 4 describes the indiscrete topology on any set with at least two points.
+    Its chart marks countability inapplicable because the underlying cardinality is
+    unspecified. This member has a countable underlying set. The comparison treats
+    an inapplicable mark as false; the difference concerns the chosen parameter, rather
+    than a false claim about a fixed space in the source.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-pair/countable
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 describes the indiscrete topology on any set with at least two points. Its chart marks
-    countability inapplicable because the underlying cardinality is unspecified. This member has a countable
-    underlying set. The comparison treats an inapplicable mark as false; the difference concerns the chosen
-    parameter, rather than a false claim about a fixed space in the source.
+  note: Example 4 describes the indiscrete topology on any set with at least two points.
+    Its chart marks countability inapplicable because the underlying cardinality is
+    unspecified. This member has a countable underlying set. The comparison treats
+    an inapplicable mark as false; the difference concerns the chosen parameter, rather
+    than a false claim about a fixed space in the source.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-three/countable
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 describes the indiscrete topology on any set with at least two points. Its chart marks
-    countability inapplicable because the underlying cardinality is unspecified. This member has a countable
-    underlying set. The comparison treats an inapplicable mark as false; the difference concerns the chosen
-    parameter, rather than a false claim about a fixed space in the source.
+  note: Example 4 describes the indiscrete topology on any set with at least two points.
+    Its chart marks countability inapplicable because the underlying cardinality is
+    unspecified. This member has a countable underlying set. The comparison treats
+    an inapplicable mark as false; the difference concerns the chosen parameter, rather
+    than a false claim about a fixed space in the source.
 - slice: null
   source: grid
   kind: cell
   subject: sierpinski-space/fully-t4
   ours: 'true'
   theirs: steen-seebach-2e#11 says false, we say true
-  note: The General Reference Chart (p. 195, Example 11) marks fully T₄ as 0; visual reinspection confirms
-    the printed entry. Every open cover of Sierpiński space contains the whole space, since this is the
-    only open set containing its closed point. The singleton cover consisting of the whole space is therefore
-    an open point-star refinement. Fully normal still fails because the space is not T₁.
+  note: The General Reference Chart (p. 195, Example 11) marks fully T₄ as 0; visual
+    reinspection confirms the printed entry. Every open cover of Sierpiński space
+    contains the whole space, since this is the only open set containing its closed
+    point. The singleton cover consisting of the whole space is therefore an open
+    point-star refinement. Fully normal still fails because the space is not T₁.
 - slice: null
   source: grid
   kind: cell
   subject: excluded-point-uncountable/sigma-locally-finite-base
   ours: 'false'
   theirs: steen-seebach-2e#15 says true, we say false
-  note: The General Reference Chart (p. 195) marks this property as true. This space is compact but not
-    second countable. A countably compact space with a sigma-locally finite base is second countable,
-    so this entry is false. Visual reinspection confirms the printed marks. The source definition agrees
-    with the ambient-neighbourhood definition of local finiteness.
+  note: The General Reference Chart (p. 195) marks this property as true. This space
+    is compact but not second countable. A countably compact space with a sigma-locally
+    finite base is second countable, so this entry is false. Visual reinspection confirms
+    the printed marks. The source definition agrees with the ambient-neighbourhood
+    definition of local finiteness.
 - slice: null
   source: grid
   kind: cell
   subject: either-or/sigma-locally-finite-base
   ours: 'false'
   theirs: steen-seebach-2e#17 says true, we say false
-  note: The General Reference Chart (p. 195) marks this property as true. This space is compact but not
-    second countable. A countably compact space with a sigma-locally finite base is second countable,
-    so this entry is false. Visual reinspection confirms the printed marks. The source definition agrees
-    with the ambient-neighbourhood definition of local finiteness.
+  note: The General Reference Chart (p. 195) marks this property as true. This space
+    is compact but not second countable. A countably compact space with a sigma-locally
+    finite base is second countable, so this entry is false. Visual reinspection confirms
+    the printed marks. The source definition agrees with the ambient-neighbourhood
+    definition of local finiteness.
 - slice: null
   source: grid
   kind: cell
   subject: opc-rationals/sigma-locally-finite-base
   ours: 'false'
   theirs: steen-seebach-2e#35 says true, we say false
-  note: The General Reference Chart (p. 197) and Metrizability Chart (p. 193) mark this property as true.
-    This one-point compactification is not first countable, whereas every space with a sigma-locally finite
-    base is first countable. Visual reinspection confirms the printed marks. The source definition agrees
-    with the ambient-neighbourhood definition of local finiteness.
+  note: The General Reference Chart (p. 197) and Metrizability Chart (p. 193) mark
+    this property as true. This one-point compactification is not first countable,
+    whereas every space with a sigma-locally finite base is first countable. Visual
+    reinspection confirms the printed marks. The source definition agrees with the
+    ambient-neighbourhood definition of local finiteness.
 - slice: null
   source: grid
   kind: cell
   subject: opc-sequential-fan/sigma-locally-finite-base
   ours: 'false'
   theirs: steen-seebach-2e#99 says true, we say false
-  note: The General Reference Chart (p. 201) marks this property as true. This one-point compactification
-    is not first countable, whereas every space with a sigma-locally finite base is first countable. Visual
-    reinspection confirms the printed marks. The source definition agrees with the ambient-neighbourhood
-    definition of local finiteness.
+  note: The General Reference Chart (p. 201) marks this property as true. This one-point
+    compactification is not first countable, whereas every space with a sigma-locally
+    finite base is first countable. Visual reinspection confirms the printed marks.
+    The source definition agrees with the ambient-neighbourhood definition of local
+    finiteness.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-pair/biconnected
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 (p. 42) covers every indiscrete set with at least two points, without fixing its cardinality.
-    The General Reference Chart (p. 195) marks this property inapplicable for that family; the chart guide
-    (p. 185) distinguishes this dash from a false entry. The two-point representative cannot be partitioned
-    into two nondegenerate sets. The comparison interprets the family-level dash as false for this fixed
-    representative, producing this difference.
+  note: Example 4 (p. 42) covers every indiscrete set with at least two points, without
+    fixing its cardinality. The General Reference Chart (p. 195) marks this property
+    inapplicable for that family; the chart guide (p. 185) distinguishes this dash
+    from a false entry. The two-point representative cannot be partitioned into two
+    nondegenerate sets. The comparison interprets the family-level dash as false for
+    this fixed representative, producing this difference.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-pair/has-dispersion-point
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 (p. 42) covers every indiscrete set with at least two points, without fixing its cardinality.
-    The General Reference Chart (p. 195) marks this property inapplicable for that family; the chart guide
-    (p. 185) distinguishes this dash from a false entry. Deleting either point of the two-point representative
-    leaves a singleton. The comparison interprets the family-level dash as false for this fixed representative,
-    producing this difference.
+  note: Example 4 (p. 42) covers every indiscrete set with at least two points, without
+    fixing its cardinality. The General Reference Chart (p. 195) marks this property
+    inapplicable for that family; the chart guide (p. 185) distinguishes this dash
+    from a false entry. Deleting either point of the two-point representative leaves
+    a singleton. The comparison interprets the family-level dash as false for this
+    fixed representative, producing this difference.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-three/biconnected
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 (p. 42) covers every indiscrete set with at least two points, without fixing its cardinality.
-    The General Reference Chart (p. 195) marks this property inapplicable for that family; the chart guide
-    (p. 185) distinguishes this dash from a false entry. The three-point representative cannot be partitioned
-    into two nondegenerate sets. The comparison interprets the family-level dash as false for this fixed
-    representative, producing this difference.
+  note: Example 4 (p. 42) covers every indiscrete set with at least two points, without
+    fixing its cardinality. The General Reference Chart (p. 195) marks this property
+    inapplicable for that family; the chart guide (p. 185) distinguishes this dash
+    from a false entry. The three-point representative cannot be partitioned into
+    two nondegenerate sets. The comparison interprets the family-level dash as false
+    for this fixed representative, producing this difference.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-reals/arc-connected
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 (pp. 42–43) permits every indiscrete space with at least two points. The General Reference
-    Chart (p. 195) gives a dash, denoting inapplicability (p. 185). The indiscrete real line admits an
-    injective linear parametrisation between each pair of distinct points, since every map into it is
-    continuous. A countable indiscrete space with at least two points admits no injective path.
+  note: Example 4 (pp. 42–43) permits every indiscrete space with at least two points.
+    The General Reference Chart (p. 195) gives a dash, denoting inapplicability (p.
+    185). The indiscrete real line admits an injective linear parametrisation between
+    each pair of distinct points, since every map into it is continuous. A countable
+    indiscrete space with at least two points admits no injective path.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-reals/locally-arc-connected
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4 (pp. 42–43) allows an arbitrary underlying set of at least two points. The General Reference
-    Chart (p. 195) gives a dash, denoting inapplicability (p. 185). The only nonempty open set in an indiscrete
-    space is the whole space, so local arc connectedness is equivalent to arc connectedness. This holds
-    for the indiscrete real line and fails for a countable indiscrete space with at least two points.
+  note: Example 4 (pp. 42–43) allows an arbitrary underlying set of at least two points.
+    The General Reference Chart (p. 195) gives a dash, denoting inapplicability (p.
+    185). The only nonempty open set in an indiscrete space is the whole space, so
+    local arc connectedness is equivalent to arc connectedness. This holds for the
+    indiscrete real line and fails for a countable indiscrete space with at least
+    two points.
 - slice: null
   source: grid
   kind: cell
   subject: telophase/arc-connected
   ours: 'false'
   theirs: steen-seebach-2e#73 says true, we say false
-  note: Example 73, item 3 (p. 92) calls the telophase space arc connected, and the General Reference
-    Chart (p. 199) prints 1. A path between the two right endpoints has a continuous real coordinate with
-    both end values equal to 1. If the path were injective, its midpoint would have coordinate below 1.
-    Each coordinate strictly between that value and 1 would occur on both halves of the path. Such a coordinate
+  note: Example 73, item 3 (p. 92) calls the telophase space arc connected, and the
+    General Reference Chart (p. 199) prints 1. A path between the two right endpoints
+    has a continuous real coordinate with both end values equal to 1. If the path
+    were injective, its midpoint would have coordinate below 1. Each coordinate strictly
+    between that value and 1 would occur on both halves of the path. Such a coordinate
     has only one preimage in the space, contradicting injectivity.
 - slice: null
   source: grid
@@ -460,356 +508,381 @@
   subject: cocountable-reals/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#20 says inapplicable (so false), we say true
-  note: Example 20, p. 50, allows any uncountable set with the countable-complement topology. The space
-    considered here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this
-    column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 20, p. 50, allows any uncountable set with the countable-complement
+    topology. The space considered here has underlying set $\mathbb R$ and cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: cocountable-reals/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#20 says inapplicable (so false), we say true
-  note: Example 20, p. 50, allows any uncountable set with the countable-complement topology. The space
-    considered here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this
-    column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 20, p. 50, allows any uncountable set with the countable-complement
+    topology. The space considered here has underlying set $\mathbb R$ and cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: cofinite-reals/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#19 says inapplicable (so false), we say true
-  note: Example 19, p. 49, allows any uncountable set with the cofinite topology. The space considered
-    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
-    for the family, whose members can have different cardinalities.
+  note: Example 19, p. 49, allows any uncountable set with the cofinite topology.
+    The space considered here has underlying set $\mathbb R$ and cardinality $\mathfrak
+    c$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: cofinite-reals/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#19 says inapplicable (so false), we say true
-  note: Example 19, p. 49, allows any uncountable set with the cofinite topology. The space considered
-    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
-    for the family, whose members can have different cardinalities.
+  note: Example 19, p. 49, allows any uncountable set with the cofinite topology.
+    The space considered here has underlying set $\mathbb R$ and cardinality $\mathfrak
+    c$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: discrete-power-set-reals/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#3 says inapplicable (so false), we say true
-  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The space considered
-    here is the power set of $\mathbb R$, of cardinality $2^{\mathfrak c}$, attaining the upper bound.
-    The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The
+    space considered here is the power set of $\mathbb R$, of cardinality $2^{\mathfrak
+    c}$, attaining the upper bound. The chart marks this column inapplicable for the
+    family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: discrete-reals/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#3 says inapplicable (so false), we say true
-  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The space considered
-    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
-    for the family, whose members can have different cardinalities.
+  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The
+    space considered here has underlying set $\mathbb R$ and cardinality $\mathfrak
+    c$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: discrete-reals/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#3 says inapplicable (so false), we say true
-  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The space considered
-    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
-    for the family, whose members can have different cardinalities.
+  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The
+    space considered here has underlying set $\mathbb R$ and cardinality $\mathfrak
+    c$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: double-pointed-cocountable/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#21 says inapplicable (so false), we say true
-  note: Examples 20–21, pp. 50–51, start with any uncountable set and double its points. The space considered
-    here is $\mathbb R$ times a two-point set, hence has cardinality $\mathfrak c$. The chart marks this
-    column inapplicable for the family, whose members can have different cardinalities.
+  note: Examples 20–21, pp. 50–51, start with any uncountable set and double its points.
+    The space considered here is $\mathbb R$ times a two-point set, hence has cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: double-pointed-cocountable/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#21 says inapplicable (so false), we say true
-  note: Examples 20–21, pp. 50–51, start with any uncountable set and double its points. The space considered
-    here is $\mathbb R$ times a two-point set, hence has cardinality $\mathfrak c$. The chart marks this
-    column inapplicable for the family, whose members can have different cardinalities.
+  note: Examples 20–21, pp. 50–51, start with any uncountable set and double its points.
+    The space considered here is $\mathbb R$ times a two-point set, hence has cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: excluded-point-uncountable/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#15 says inapplicable (so false), we say true
-  note: Example 15, p. 47, allows any uncountable set with a distinguished excluded point. The space considered
-    here has the real numbers as ordinary points and one additional point, hence cardinality $\mathfrak
-    c$. The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 15, p. 47, allows any uncountable set with a distinguished excluded
+    point. The space considered here has the real numbers as ordinary points and one
+    additional point, hence cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: excluded-point-uncountable/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#15 says inapplicable (so false), we say true
-  note: Example 15, p. 47, allows any uncountable set with a distinguished excluded point. The space considered
-    here has the real numbers as ordinary points and one additional point, hence cardinality $\mathfrak
-    c$. The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 15, p. 47, allows any uncountable set with a distinguished excluded
+    point. The space considered here has the real numbers as ordinary points and one
+    additional point, hence cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: fort-uncountable/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#24 says inapplicable (so false), we say true
-  note: Example 24, p. 52, allows any uncountable set with a distinguished Fort point. The space considered
-    here is the one-point compactification of the discrete reals, hence has cardinality $\mathfrak c$.
-    The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 24, p. 52, allows any uncountable set with a distinguished Fort point.
+    The space considered here is the one-point compactification of the discrete reals,
+    hence has cardinality $\mathfrak c$. The chart marks this column inapplicable
+    for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: fort-uncountable/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#24 says inapplicable (so false), we say true
-  note: Example 24, p. 52, allows any uncountable set with a distinguished Fort point. The space considered
-    here is the one-point compactification of the discrete reals, hence has cardinality $\mathfrak c$.
-    The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 24, p. 52, allows any uncountable set with a distinguished Fort point.
+    The space considered here is the one-point compactification of the discrete reals,
+    hence has cardinality $\mathfrak c$. The chart marks this column inapplicable
+    for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: fortissimo-uncountable/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#25 says inapplicable (so false), we say true
-  note: Example 25, p. 53, allows any uncountable set with a distinguished Fortissimo point. The space
-    considered here is $\mathbb R$ with one additional point, hence has cardinality $\mathfrak c$. The
-    chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 25, p. 53, allows any uncountable set with a distinguished Fortissimo
+    point. The space considered here is $\mathbb R$ with one additional point, hence
+    has cardinality $\mathfrak c$. The chart marks this column inapplicable for the
+    family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: fortissimo-uncountable/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#25 says inapplicable (so false), we say true
-  note: Example 25, p. 53, allows any uncountable set with a distinguished Fortissimo point. The space
-    considered here is $\mathbb R$ with one additional point, hence has cardinality $\mathfrak c$. The
-    chart marks this column inapplicable for the family, whose members can have different cardinalities.
+  note: Example 25, p. 53, allows any uncountable set with a distinguished Fortissimo
+    point. The space considered here is $\mathbb R$ with one additional point, hence
+    has cardinality $\mathfrak c$. The chart marks this column inapplicable for the
+    family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-naturals/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here is $\mathbb N$, so its cardinality is smaller than $\mathfrak c$ and at
-    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
-    have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here is $\mathbb N$, so its cardinality
+    is smaller than $\mathfrak c$ and at most $2^{\mathfrak c}$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-naturals/cardinality-less-than-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here is $\mathbb N$, so its cardinality is smaller than $\mathfrak c$ and at
-    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
-    have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here is $\mathbb N$, so its cardinality
+    is smaller than $\mathfrak c$ and at most $2^{\mathfrak c}$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-pair/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here has two points, so its cardinality is smaller than $\mathfrak c$ and at
-    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
-    have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here has two points, so its cardinality
+    is smaller than $\mathfrak c$ and at most $2^{\mathfrak c}$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-pair/cardinality-less-than-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here has two points, so its cardinality is smaller than $\mathfrak c$ and at
-    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
-    have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here has two points, so its cardinality
+    is smaller than $\mathfrak c$ and at most $2^{\mathfrak c}$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-reals/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here is $\mathbb R$ and has cardinality $\mathfrak c$. The chart marks this column
-    inapplicable for the family, whose members can have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here is $\mathbb R$ and has cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-reals/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here is $\mathbb R$ and has cardinality $\mathfrak c$. The chart marks this column
-    inapplicable for the family, whose members can have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here is $\mathbb R$ and has cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-three/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here has three points, so its cardinality is smaller than $\mathfrak c$ and at
-    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
-    have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here has three points, so its cardinality
+    is smaller than $\mathfrak c$ and at most $2^{\mathfrak c}$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: indiscrete-three/cardinality-less-than-c
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
-  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
-    The space considered here has three points, so its cardinality is smaller than $\mathfrak c$ and at
-    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
-    have different cardinalities.
+  note: Example 4, p. 42, allows every set with at least two points, equipped with
+    the indiscrete topology. The space considered here has three points, so its cardinality
+    is smaller than $\mathfrak c$ and at most $2^{\mathfrak c}$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: modified-fort/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#27 says inapplicable (so false), we say true
-  note: Example 27, p. 55, starts with an arbitrary infinite set $N$ and adds two points. The space considered
-    here takes $N=\mathbb R$ and therefore has cardinality $\mathfrak c$. The chart marks this column
-    inapplicable for the family, whose members can have different cardinalities.
+  note: Example 27, p. 55, starts with an arbitrary infinite set $N$ and adds two
+    points. The space considered here takes $N=\mathbb R$ and therefore has cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: modified-fort/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#27 says inapplicable (so false), we say true
-  note: Example 27, p. 55, starts with an arbitrary infinite set $N$ and adds two points. The space considered
-    here takes $N=\mathbb R$ and therefore has cardinality $\mathfrak c$. The chart marks this column
-    inapplicable for the family, whose members can have different cardinalities.
+  note: Example 27, p. 55, starts with an arbitrary infinite set $N$ and adds two
+    points. The space considered here takes $N=\mathbb R$ and therefore has cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose
+    members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: particular-point-uncountable/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#10 says inapplicable (so false), we say true
-  note: Example 10, p. 44, allows any uncountable set with a distinguished particular point. The space
-    considered here has the real numbers as ordinary points and one additional point, hence cardinality
-    $\mathfrak c$. The chart marks this column inapplicable for the family, whose members can have different
-    cardinalities.
+  note: Example 10, p. 44, allows any uncountable set with a distinguished particular
+    point. The space considered here has the real numbers as ordinary points and one
+    additional point, hence cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: particular-point-uncountable/cardinality-c
   ours: 'true'
   theirs: steen-seebach-2e#10 says inapplicable (so false), we say true
-  note: Example 10, p. 44, allows any uncountable set with a distinguished particular point. The space
-    considered here has the real numbers as ordinary points and one additional point, hence cardinality
-    $\mathfrak c$. The chart marks this column inapplicable for the family, whose members can have different
-    cardinalities.
+  note: Example 10, p. 44, allows any uncountable set with a distinguished particular
+    point. The space considered here has the real numbers as ordinary points and one
+    additional point, hence cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
 - slice: null
   source: grid
   kind: cell
   subject: pointed-rational-extension/countably-metacompact
   ours: 'true'
   theirs: steen-seebach-2e#68 says false, we say true
-  note: The General Reference Chart, p. 199, prints 0. In the pointed rational extension of Example 68,
-    p. 88, the irrationals form a closed discrete subspace and the remaining points are countably many
-    closed singletons. Every open set is therefore a countable union of closed sets, which gives a point-finite
-    open refinement of every countable open cover.
+  note: The General Reference Chart, p. 199, prints 0. In the pointed rational extension
+    of Example 68, p. 88, the irrationals form a closed discrete subspace and the
+    remaining points are countably many closed singletons. Every open set is therefore
+    a countable union of closed sets, which gives a point-finite open refinement of
+    every countable open cover.
 - slice: null
   source: grid
   kind: cell
   subject: naturals-continuum-power/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#103 says inapplicable (so false), we say true
-  note: Example 103 treats all uncountable index cardinals, without an upper bound. This representative
-    uses exactly continuum many factors, as specified by pi-Base S000101, and has cardinality 2^c. The
-    generic book entry therefore does not determine the value for this fixed representative.
+  note: Example 103 treats all uncountable index cardinals, without an upper bound.
+    This representative uses exactly continuum many factors, as specified by pi-Base
+    S000101, and has cardinality 2^c. The generic book entry therefore does not determine
+    the value for this fixed representative.
 - slice: null
   source: grid
   kind: cell
   subject: naturals-continuum-power/countable-chain-condition
   ours: 'true'
   theirs: steen-seebach-2e#103 says conflict, we say true
-  note: The book layer has a conflict for its generic uncountable-product example. This representative
-    is the product of continuum many discrete countable factors. Its proved separability implies the countable
-    chain condition.
+  note: The book layer has a conflict for its generic uncountable-product example.
+    This representative is the product of continuum many discrete countable factors.
+    Its proved separability implies the countable chain condition.
 - slice: null
   source: grid
   kind: cell
   subject: naturals-continuum-power/separable
   ours: 'true'
   theirs: steen-seebach-2e#103 says inapplicable (so false), we say true
-  note: Example 103 ranges over all uncountable index cardinals. Its text distinguishes the separable
-    products indexed by a set of cardinality at most continuum from larger nonseparable products. This
-    representative has exactly continuum many factors, in agreement with pi-Base S000101, and is separable.
+  note: Example 103 ranges over all uncountable index cardinals. Its text distinguishes
+    the separable products indexed by a set of cardinality at most continuum from
+    larger nonseparable products. This representative has exactly continuum many factors,
+    in agreement with pi-Base S000101, and is separable.
 - slice: null
   source: grid
   kind: cell
   subject: naturals-supercontinuum-power/countable-chain-condition
   ours: 'true'
   theirs: steen-seebach-2e#103 says conflict, we say true
-  note: 'The book layer contains a conflict for its generic uncountable product of discrete naturals.
-    Every such product satisfies the countable chain condition: an uncountable disjoint open family would
-    give finite cylinders whose coordinate-value requirements have a common finite kernel, allowing two
-    compatible cylinders. This representative has 2^c factors, as in pi-Base S000222, which also records
-    the condition as true.'
+  note: 'The book layer contains a conflict for its generic uncountable product of
+    discrete naturals. Every such product satisfies the countable chain condition:
+    an uncountable disjoint open family would give finite cylinders whose coordinate-value
+    requirements have a common finite kernel, allowing two compatible cylinders. This
+    representative has 2^c factors, as in pi-Base S000222, which also records the
+    condition as true.'
 - slice: null
   source: grid
   kind: cell
   subject: tychonoff-corkscrew/countably-compact
   ours: 'false'
   theirs: steen-seebach-2e#90 says true, we say false
-  note: The General Reference Chart, p. 198, marks this property positively. The right edge of a closed
-    plank quadrant is an infinite closed discrete subspace, which cannot occur in a countably compact
-    space.
+  note: The General Reference Chart, p. 198, marks this property positively. The right
+    edge of a closed plank quadrant is an infinite closed discrete subspace, which
+    cannot occur in a countably compact space.
 - slice: null
   source: grid
   kind: cell
   subject: tychonoff-corkscrew/countably-paracompact
   ours: 'false'
   theirs: steen-seebach-2e#90 says true, we say false
-  note: The General Reference Chart, p. 199, marks this property positively. One quadrant is a closed
-    embedded deleted Tychonoff plank, which fails countable paracompactness. This property passes to closed
-    subspaces.
+  note: The General Reference Chart, p. 199, marks this property positively. One quadrant
+    is a closed embedded deleted Tychonoff plank, which fails countable paracompactness.
+    This property passes to closed subspaces.
 - slice: null
   source: grid
   kind: cell
   subject: tychonoff-corkscrew/limit-point-compact
   ours: 'false'
   theirs: steen-seebach-2e#90 says true, we say false
-  note: The General Reference Chart, p. 198, marks weak countable compactness positively. The right edge
-    of a closed plank quadrant is an infinite closed discrete set. It has no accumulation point in the
-    corkscrew.
+  note: The General Reference Chart, p. 198, marks weak countable compactness positively.
+    The right edge of a closed plank quadrant is an infinite closed discrete set.
+    It has no accumulation point in the corkscrew.
 - slice: null
   source: grid
   kind: cell
   subject: tychonoff-corkscrew/sequentially-compact
   ours: 'false'
   theirs: steen-seebach-2e#90 says true, we say false
-  note: The General Reference Chart, p. 198, marks this property positively. Enumerating the right edge
-    of one quadrant gives a sequence of distinct points in a closed discrete subspace. It has no convergent
-    subsequence.
+  note: The General Reference Chart, p. 198, marks this property positively. Enumerating
+    the right edge of one quadrant gives a sequence of distinct points in a closed
+    discrete subspace. It has no convergent subsequence.
 - slice: null
   source: grid
   kind: cell
   subject: michael-bing-subspace/cardinality-at-most-2-to-c
   ours: 'true'
   theirs: steen-seebach-2e#143 says false, we say true
-  note: The General Reference Chart, p. 203, prints 0, confirmed visually. Michael's space consists of
-    continuum many principal evaluations and the finite subsets of a coordinate set of cardinality two
-    to the continuum. Singleton supports give the matching lower bound, so its cardinality is exactly
-    two to the continuum.
+  note: The General Reference Chart, p. 203, prints 0, confirmed visually. Michael's
+    space consists of continuum many principal evaluations and the finite subsets
+    of a coordinate set of cardinality two to the continuum. Singleton supports give
+    the matching lower bound, so its cardinality is exactly two to the continuum.
 - slice: null
   source: grid
   kind: cell
   subject: michael-bing-subspace/perfectly-normal
   ours: 'true'
-  theirs: pi-base#S000137 says false, we say true; steen-seebach-2e#143 says false, we say true
-  note: The General Reference Chart, p. 202, prints 0, confirmed visually; the pinned pi-Base assertion
-    cites that chart. The principal evaluations form a closed discrete set, as does each set of vectors
-    with support size at most n. These countably many closed discrete sets cover Michael's space, so every
-    subset is F-sigma and G-delta. Its inherited normality therefore makes it perfectly normal. Its T1
-    property also satisfies the book's convention.
+  theirs: pi-base#S000137 says false, we say true; steen-seebach-2e#143 says false,
+    we say true
+  note: The General Reference Chart, p. 202, prints 0, confirmed visually; the pinned
+    pi-Base assertion cites that chart. The principal evaluations form a closed discrete
+    set, as does each set of vectors with support size at most n. These countably
+    many closed discrete sets cover Michael's space, so every subset is F-sigma and
+    G-delta. Its inherited normality therefore makes it perfectly normal. Its T1 property
+    also satisfies the book's convention.
 - slice: connectedness-separation-covering
   source: pi-base
   kind: consistent-rows
@@ -1585,18 +1658,16 @@
   - '111111111100010000010000011111'
   - '111111111110000010010000011111'
   - '111111111110000011010000011111'
-  note: pi-Base's theorem database allows 769 additional 30-property combinations that our Lean-verified
-    implication theory rules out (including zero-dimensional/totally disconnected connectedness obstructions,
-    completely metrizable locally connected obstructions, T1/non-T1 biconnected obstructions, completely
-    normal/compact/paracompact scattered connectedness obstructions, and compact normal biconnected obstructions).
+  note: pi-Base's theorem database allows 769 additional 30-property combinations
+    that our Lean-verified implication theory rules out (including zero-dimensional/totally
+    disconnected connectedness obstructions, completely metrizable locally connected
+    obstructions, T1/non-T1 biconnected obstructions, completely normal/compact/paracompact
+    scattered connectedness obstructions, and compact normal biconnected obstructions).
 - slice: other-properties
   source: pi-base
   kind: consistent-rows
   subject: other-properties
-  ours:
-  - '11111111110000001000100001'
-  - '11111111111000001000100001'
-  - '11111111111110001000100001'
+  ours: []
   theirs:
   - '00001100010000010000000000'
   - '00001110010000010000000000'
@@ -2281,10 +2352,15 @@
   - '00001111100100011111011111'
   - '11111111100100001111111111'
   - '11111111111100001111111111'
-  note: Our Lean-verified implication theory rules out 683 26-property combinations that pi-Base allows
-    (chiefly non-T0 zero-dimensional regularity obstructions and compact metrizable locally connected
-    non-locally-path-connected obstructions). Conversely, pi-Base rules out 3 connected, weakly locally
-    compact, non-sigma-compact metrizable combinations not yet formalised here.
+  note: Our Lean-verified implication theory rules out 683 26-property combinations
+    that pi-Base allows (chiefly non-T0 zero-dimensional regularity obstructions and
+    compact metrizable locally connected non-locally-path-connected obstructions).
+    Conversely, pi-Base rules out 3 connected, weakly locally compact, non-sigma-compact
+    metrizable combinations not yet formalised here. After formalizing Alexandroff's
+    theorem (connected locally compact metrizable spaces are sigma-compact), finite
+    => F-space / hereditarily paracompact, and Alexandrov => P-space, our canonical
+    theory now rules out every combination π-Base rules out on other-properties plus
+    additional combinations π-Base leaves open.
 - slice: compact-hausdorff
   source: pi-base
   kind: columns
@@ -2302,27 +2378,29 @@
   ours: all properties
   theirs: some property has no pi-base cross-id
   note: Several domain-theoretic and non-Hausdorff properties of the non-hausdorff-domain-theory
-    study (such as d-space, well-filtered, scott, b-space, c-space, core-compact, compact-open-basis,
-    and coherent) have no corresponding property in the pinned pi-Base snapshot, so a full
-    column-by-column comparison against pi-Base is not defined for this slice.
+    study (such as d-space, well-filtered, scott, b-space, c-space, core-compact,
+    compact-open-basis, and coherent) have no corresponding property in the pinned
+    pi-Base snapshot, so a full column-by-column comparison against pi-Base is not
+    defined for this slice.
 - slice: polish-spaces
   source: pi-base
   kind: columns
   subject: polish-spaces
   ours: all properties
   theirs: some property has no pi-base cross-id
-  note: Fourteen of the thirty-one properties of the polish-spaces study (punctiform, contractible,
-    fixed-point-property, nowhere-locally-compact, homogeneous, bihomogeneous,
-    countable-dense-homogeneous, admits-topological-group-structure, rigid,
-    embeddable-in-real-line, dim-at-most-one, finite-dimensional, countable-dimensional, and
-    weakly-infinite-dimensional) have no pi-Base cross-id recorded here, so a full column-by-column
-    comparison against pi-Base is not defined for this slice.
+  note: Fourteen of the thirty-one properties of the polish-spaces study (punctiform,
+    contractible, fixed-point-property, nowhere-locally-compact, homogeneous, bihomogeneous,
+    countable-dense-homogeneous, admits-topological-group-structure, rigid, embeddable-in-real-line,
+    dim-at-most-one, finite-dimensional, countable-dimensional, and weakly-infinite-dimensional)
+    have no pi-Base cross-id recorded here, so a full column-by-column comparison
+    against pi-Base is not defined for this slice.
 - slice: homeomorphism-groups
   source: pi-base
   kind: columns
   subject: homeomorphism-groups
   ours: all properties
   theirs: some property has no pi-base cross-id
-  note: The sixteen homeomorphism-group, transitivity, orbit, and local-homogeneity properties of
-    the homeomorphism-groups study have no pi-Base cross-id recorded here, so a full column-by-column
-    comparison against pi-Base is not defined for this slice.
+  note: The sixteen homeomorphism-group, transitivity, orbit, and local-homogeneity
+    properties of the homeomorphism-groups study have no pi-Base cross-id recorded
+    here, so a full column-by-column comparison against pi-Base is not defined for
+    this slice.

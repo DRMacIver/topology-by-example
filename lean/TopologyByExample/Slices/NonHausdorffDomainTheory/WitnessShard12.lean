@@ -2042,11 +2042,11 @@ private theorem fact841 : ¬(ZeroDimensionalSpace (sp59)) :=
 private theorem fact842 : ¬(Finite (sp59)) :=
   propLogic57 _ _ _ Shared01.fact725 («conditional_rule.sum-finite» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact843 : Countable (sp59) :=
-  propLogic62 _ _ _ Shared03.fact726 Shared03.fact593 («conditional_rule.sum-countable» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic62 _ _ _ Shared03.fact726 Shared03.fact592 («conditional_rule.sum-countable» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact844 : FirstCountableTopology (sp59) :=
-  propLogic62 _ _ _ Shared03.fact960 Shared03.fact595 («conditional_rule.sum-first-countable» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic62 _ _ _ Shared03.fact960 Shared03.fact594 («conditional_rule.sum-first-countable» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact845 : SecondCountableTopology (sp59) :=
-  propLogic62 _ _ _ Shared03.fact969 Shared03.fact594 («conditional_rule.sum-second-countable» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic62 _ _ _ Shared03.fact969 Shared03.fact593 («conditional_rule.sum-second-countable» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact846 : ¬(BaireSpace (sp59)) :=
   propLogic55 _ _ _ Shared03.fact732 («conditional_rule.sum-baire» (X := (ℚ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact847 : T0Space (sp59) :=
@@ -2107,7 +2107,7 @@ private theorem fact874 : TopologyByExample.DSpace (sp63) :=
 private theorem fact875 : TopologyByExample.WellFilteredSpace (sp63) :=
   have _h1854 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1855 : Nonempty ℚ := inferInstance
-  propLogic117 _ _ _ _ _ fact852 Shared03.fact975 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
+  propLogic118 _ _ _ _ _ fact852 Shared03.fact975 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact876 : TopologyByExample.SoberSpace (sp63) :=
   propLogic11 _ _ _ fact871 Shared03.fact954 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact877 : ¬(AlexandrovDiscrete (sp63)) :=
@@ -2145,7 +2145,7 @@ private theorem fact884 : ¬(PrespectralSpace (sp63)) :=
 private theorem fact885 : TopologyByExample.CoherentSpace (sp63) :=
   have _h1892 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1893 : Nonempty ℚ := inferInstance
-  propLogic118 _ _ _ _ _ fact852 Shared03.fact949 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
+  propLogic119 _ _ _ _ _ fact852 Shared03.fact949 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact886 : ¬(TopologicalSpace.NoetherianSpace (sp63)) :=
   have _h1896 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1897 : Nonempty ℚ := inferInstance
@@ -2207,7 +2207,7 @@ private theorem fact910 : TopologyByExample.DSpace (sp39) :=
 private theorem fact911 : TopologyByExample.WellFilteredSpace (sp39) :=
   propLogic62 _ _ _ Shared02.fact195 fact908 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
 private theorem fact912 : TopologyByExample.SoberSpace (sp39) :=
-  propLogic62 _ _ _ Shared02.fact183 fact907 («conditional_rule.sum-sober» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
+  propLogic62 _ _ _ Shared02.fact181 fact907 («conditional_rule.sum-sober» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
 private theorem fact913 : ¬(AlexandrovDiscrete (PrimeSpectrum ℤ)) :=
   propLogic9 _ _ _ fact906 fact901 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (PrimeSpectrum ℤ)))
 private theorem fact914 : ¬(AlexandrovDiscrete (sp39)) :=
@@ -2256,7 +2256,7 @@ private theorem fact937 : FirstCountableTopology (PrimeSpectrum ℤ) :=
 private theorem fact938 : FirstCountableTopology (sp39) :=
   propLogic62 _ _ _ Shared02.fact164 fact937 («conditional_rule.sum-first-countable» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
 private theorem fact939 : ¬(SecondCountableTopology (sp39)) :=
-  propLogic55 _ _ _ Shared02.fact178 («conditional_rule.sum-second-countable» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
+  propLogic55 _ _ _ Shared02.fact176 («conditional_rule.sum-second-countable» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
 private theorem fact940 : BaireSpace (PrimeSpectrum ℤ) := TopologyByExample.PrimeIdealTopology.baireSpace
 private theorem fact941 : BaireSpace (sp39) :=
   propLogic62 _ _ _ Shared02.fact139 fact940 («conditional_rule.sum-baire» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (PrimeSpectrum ℤ)))
@@ -3808,7 +3808,7 @@ private theorem fact1628 : ¬(R0Space (PrimeSpectrum ℤ)) := TopologyByExample.
 private theorem fact1629 : ¬(T1Space (PrimeSpectrum ℤ)) :=
   propLogic1 _ _ fact1628 (fun _ ↦ «conditional_rule.t1-implies-r0» (X := (PrimeSpectrum ℤ)))
 private theorem fact1630 : ¬(Finite (PrimeSpectrum ℤ)) :=
-  propLogic14 _ _ _ fact906 fact915 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scott» (X := (PrimeSpectrum ℤ)))
+  propLogic0 _ _ fact915 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (PrimeSpectrum ℤ)))
 private theorem fact1631 : ¬(TopologyByExample.KCSpace (PrimeSpectrum ℤ)) :=
   propLogic10 _ _ _ fact921 fact1630 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (PrimeSpectrum ℤ)))
 private theorem fact1632 : ¬(NormalSpace (PrimeSpectrum ℤ)) := TopologyByExample.PrimeIdealTopology.not_normalSpace
@@ -3822,7 +3822,7 @@ private theorem fact1636 : ¬(PerfectlyNormalSpace (PrimeSpectrum ℤ)) :=
 private theorem fact1637 : ¬(ZeroDimensionalSpace (PrimeSpectrum ℤ)) :=
   propLogic22 _ _ _ fact1635 fact1636 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (PrimeSpectrum ℤ)))
 private theorem fact1638 : TopologyByExample.ScottTopologySpace TopologyByExample.Pseudocircle :=
-  propLogic16 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scott» (X := (TopologyByExample.Pseudocircle)))
+  propLogic4 _ _ fact852 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact1639 : TopologyByExample.CSpace TopologyByExample.Pseudocircle :=
   propLogic4 _ _ fact860 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact1640 : LocallyCompactSpace TopologyByExample.Pseudocircle :=

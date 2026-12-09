@@ -246,7 +246,7 @@ private theorem fact15 : LocallyCompactSpace (Circle × Circle) :=
 private theorem fact16 : LocallyCompactSpace (sp39) :=
   propLogic62 _ _ _ fact15 Shared00.fact603 («conditional_rule.sum-locally-compact» (X := (Circle × Circle)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact17 : ¬(ZeroDimensionalSpace Circle) :=
-  propLogic121 _ _ _ _ _ Shared00.fact30 Shared00.fact39 Shared00.fact32 Shared00.fact35 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
+  propLogic122 _ _ _ _ _ Shared00.fact30 Shared00.fact39 Shared00.fact32 Shared00.fact35 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
 private theorem fact18 : ¬(PrespectralSpace Circle) :=
   propLogic2 _ _ _ Shared00.fact42 fact17 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (Circle)))
 private theorem fact19 : ¬(PrespectralSpace (Circle × Circle)) :=
@@ -986,13 +986,13 @@ private theorem fact336 : ¬(TopologicalSpace.NoetherianSpace (sp31)) :=
 private theorem fact337 : ¬(ZeroDimensionalSpace (sp31)) :=
   propLogic57 _ _ _ Shared01.fact585 («conditional_rule.sum-zero-dimensional» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact338 : ¬(Finite (sp31)) :=
-  propLogic57 _ _ _ Shared01.fact559 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic57 _ _ _ Shared01.fact558 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact339 : ¬(Countable (sp31)) :=
   propLogic57 _ _ _ Shared01.fact553 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact340 : FirstCountableTopology (Circle × Circle) :=
   propLogic68 _ _ fact22 fact22 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (Circle)) (Y := (Circle)))
 private theorem fact341 : FirstCountableTopology (sp31) :=
-  propLogic62 _ _ _ fact340 Shared01.fact561 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic62 _ _ _ fact340 Shared01.fact560 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact342 : ¬(SecondCountableTopology (sp31)) :=
   propLogic57 _ _ _ Shared01.fact568 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact343 : ¬(BaireSpace (sp31)) :=
@@ -2605,11 +2605,11 @@ private theorem fact1078 : ¬(TopologicalSpace.NoetherianSpace (sp29)) :=
 private theorem fact1079 : ¬(ZeroDimensionalSpace (sp29)) :=
   propLogic57 _ _ _ Shared03.fact619 («conditional_rule.sum-zero-dimensional» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact1080 : ¬(Finite (sp29)) :=
-  propLogic57 _ _ _ Shared03.fact591 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
+  propLogic57 _ _ _ Shared03.fact590 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact1081 : ¬(Countable (sp29)) :=
   propLogic57 _ _ _ Shared03.fact585 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact1082 : FirstCountableTopology (sp29) :=
-  propLogic62 _ _ _ fact340 Shared03.fact596 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
+  propLogic62 _ _ _ fact340 Shared03.fact595 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact1083 : ¬(SecondCountableTopology (sp29)) :=
   propLogic57 _ _ _ Shared03.fact603 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact1084 : BaireSpace (sp29) :=
@@ -2633,7 +2633,7 @@ private theorem fact1092 : ¬(TopologyByExample.SoberSpace (sp56)) :=
 private theorem fact1093 : ¬(AlexandrovDiscrete (sp56)) :=
   propLogic44 _ _ _ fact322 («conditional_rule.sum-alexandrov» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1094 : ¬(TopologyByExample.ScottTopologySpace (sp56)) :=
-  propLogic41 _ _ _ Shared03.fact589 («conditional_rule.sum-scott» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic41 _ _ _ Shared03.fact588 («conditional_rule.sum-scott» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1095 : ¬(TopologyByExample.BSpace (sp56)) :=
   propLogic44 _ _ _ fact326 («conditional_rule.sum-b-space» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1096 : ¬(TopologyByExample.CSpace (sp56)) :=
@@ -2653,17 +2653,17 @@ private theorem fact1102 : ¬(TopologicalSpace.NoetherianSpace (sp56)) :=
 private theorem fact1103 : ¬(ZeroDimensionalSpace (sp56)) :=
   propLogic41 _ _ _ Shared03.fact618 («conditional_rule.sum-zero-dimensional» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1104 : ¬(Finite (sp56)) :=
-  propLogic41 _ _ _ Shared03.fact590 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic41 _ _ _ Shared03.fact589 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1105 : ¬(Countable (sp56)) :=
   propLogic41 _ _ _ Shared03.fact584 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1106 : FirstCountableTopology (sp56) :=
-  propLogic63 _ _ _ fact340 Shared03.fact592 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic63 _ _ _ fact340 Shared03.fact591 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1107 : ¬(SecondCountableTopology (sp56)) :=
   propLogic41 _ _ _ Shared03.fact602 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1108 : BaireSpace (sp56) :=
   propLogic63 _ _ _ Shared00.fact966 Shared03.fact560 («conditional_rule.sum-baire» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1109 : T0Space (sp56) :=
-  propLogic63 _ _ _ Shared00.fact975 Shared03.fact588 («conditional_rule.sum-t0» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic63 _ _ _ Shared00.fact975 Shared03.fact596 («conditional_rule.sum-t0» (X := (Circle × Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1110 : ¬(TopologyByExample.TDSpace (sp25)) :=
   propLogic65 _ _ _ Shared03.fact1162 («conditional_rule.sum-t-d» (X := (WithDiscreteTopology ℝ)) (Y := (sp43)))
 private theorem fact1111 : ¬(T1Space (sp25)) :=
@@ -2791,7 +2791,7 @@ private theorem fact1143 : ¬(Finite (sp35)) :=
     let h_nonempty := h2483
     exact (inferInstance))
   have _h2484 : Nonempty TopologyByExample.TwoChainsTopScottSpace := inferInstance
-  propLogic44 _ _ _ Shared03.fact590 («conditional_rule.product-finite» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic44 _ _ _ Shared03.fact589 («conditional_rule.product-finite» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1144 : ¬(Countable (sp35)) :=
   have h2488 : ∃ x : TopologyByExample.OmegaOne, IsBot x := ⟨⊥, isBot_bot⟩
   have h2489 : Nonempty TopologyByExample.OmegaOne := (by
@@ -3126,9 +3126,9 @@ private theorem fact1260 : ¬(Finite (sp62)) :=
 private theorem fact1261 : ¬(Countable (sp62)) :=
   propLogic44 _ _ _ Shared00.fact971 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1262 : FirstCountableTopology (sp62) :=
-  propLogic63 _ _ _ fact340 Shared03.fact595 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic63 _ _ _ fact340 Shared03.fact594 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1263 : SecondCountableTopology (sp62) :=
-  propLogic63 _ _ _ fact428 Shared03.fact594 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic63 _ _ _ fact428 Shared03.fact593 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1264 : BaireSpace (sp62) :=
   propLogic63 _ _ _ Shared00.fact966 Shared00.fact131 («conditional_rule.sum-baire» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1265 : T0Space (sp62) :=

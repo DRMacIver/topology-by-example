@@ -23,6 +23,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Dataset-Mined Conjectures and Research Frontier Open Problems
@@ -974,5 +975,163 @@ def SharpnessPolishLocallyConnectedNonCompactNotFpp : Prop :=
       LocallyConnectedSpace X →
       ¬(CompactSpace X) →
       ¬(TopologyByExample.FixedPointProperty X)
+
+/-- Existence of a well-filtered non-sober Scott space
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (well-filtered, ~sober, scott); Type A (ZFC)]. Does there exist
+in ZFC a T0 well-filtered topological space that has the Scott topology of its specialisation
+preorder yet is not sober? (Well-filtered non-sober dcpo Scott spaces were studied by Kou,
+Jia-Jung-Li, and Xu-Shen-Xi-Zhao; resolving this closes a central frontier boundary of the
+non-Hausdorff domain theory study.) -/
+def NonHausdorffFrontierWellFilteredNonSoberScott : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.ScottTopologySpace X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      T0Space X ∧
+      TopologyByExample.WellFilteredSpace X
+
+/-- Existence of a well-filtered Scott space that is not core-compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (well-filtered, scott, ~core-compact); Type A (ZFC)]. Does there
+exist in ZFC a T0 well-filtered Scott topological space that is not core-compact? -/
+def NonHausdorffFrontierWellFilteredScottNotCoreCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(TopologyByExample.CoreCompactSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      T0Space X ∧
+      TopologyByExample.WellFilteredSpace X
+
+/-- Existence of a well-filtered Scott space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (well-filtered, scott, ~locally-compact); Type A (ZFC)]. Does
+there exist in ZFC a T0 well-filtered Scott topological space that is not locally compact? -/
+def NonHausdorffFrontierWellFilteredScottNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(LocallyCompactSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      T0Space X ∧
+      TopologyByExample.WellFilteredSpace X
+
+/-- Existence of a well-filtered Scott space that is not a Baire space
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (well-filtered, scott, ~baire); Type A (ZFC)]. Does there exist
+in ZFC a T0 well-filtered Scott topological space that is not a Baire space? -/
+def NonHausdorffFrontierWellFilteredScottNotBaire : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(BaireSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      T0Space X ∧
+      TopologyByExample.WellFilteredSpace X
+
+/-- Existence of a second-countable Scott space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (scott, ~locally-compact, second-countable); Type A (ZFC)]. Does
+there exist in ZFC a second-countable T0 Scott topological space that is not locally compact? -/
+def NonHausdorffFrontierSecondCountableScottNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(LocallyCompactSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      SecondCountableTopology X ∧
+      T0Space X
+
+/-- Existence of a first-countable Scott space that is not core-compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (scott, ~core-compact, first-countable); Type A (ZFC)]. Does
+there exist in ZFC a first-countable T0 Scott topological space that is not core-compact? -/
+def NonHausdorffFrontierFirstCountableScottNotCoreCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(TopologyByExample.CoreCompactSpace X) ∧
+      FirstCountableTopology X ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      T0Space X
+
+/-- Existence of a homogeneous non-bihomogeneous Polish space [steen-seebach-2e, Polish spaces
+minimal ZFC-unresolved size-2 combination (homogeneous, ~bihomogeneous); Type A (ZFC)]. Does there
+exist in ZFC a completely metrizable, separable (Polish) topological space that is homogeneous but
+not bihomogeneous? (K. Kuperberg 1990 constructed a compact metric continuum with this property;
+formalizing such a witness resolves a central size-2 frontier pair in the Polish spaces study.) -/
+def PolishFrontierHomogeneousNotBihomogeneous : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologicalSpace.IsCompletelyMetrizableSpace X ∧
+      TopologicalSpace.SeparableSpace X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X)
+
+/-- Existence of a non-sigma-compact Polish space with the fixed-point property [steen-seebach-2e,
+Polish spaces minimal ZFC-unresolved size-2 combination (fixed-point-property, ~sigma-compact);
+Type A (ZFC)]. Does there exist in ZFC a completely metrizable, separable (Polish) space that is
+not sigma-compact yet has the fixed-point property? -/
+def PolishFrontierFppNotSigmaCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologicalSpace.IsCompletelyMetrizableSpace X ∧
+      TopologicalSpace.SeparableSpace X ∧
+      TopologyByExample.FixedPointProperty X ∧
+      ¬(SigmaCompactSpace X)
+
+/-- Existence of a rigid non-locally-connected Polish space [steen-seebach-2e, Polish spaces
+minimal ZFC-unresolved size-2 combination (~locally-connected, rigid); Type A (ZFC)]. Does there
+exist in ZFC a completely metrizable, separable (Polish) space that is rigid and not locally
+connected? (Cook 1967 constructed a rigid compact metric continuum, which is hereditarily
+indecomposable and hence not locally connected; formalizing a witness resolves this size-2 Polish
+frontier pair.) -/
+def PolishFrontierNotLocallyConnectedRigid : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologicalSpace.IsCompletelyMetrizableSpace X ∧
+      TopologicalSpace.SeparableSpace X ∧
+      ¬(LocallyConnectedSpace X) ∧
+      TopologyByExample.RigidSpace X
+
+/-- Existence of a nowhere locally compact Polish space with the fixed-point property
+[steen-seebach-2e, Polish spaces minimal ZFC-unresolved size-2 combination (fixed-point-property,
+nowhere-locally-compact); Type A (ZFC)]. Does there exist in ZFC a completely metrizable,
+separable (Polish) space that is nowhere locally compact yet has the fixed-point property? -/
+def PolishFrontierFppNowhereLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologicalSpace.IsCompletelyMetrizableSpace X ∧
+      TopologicalSpace.SeparableSpace X ∧
+      TopologyByExample.FixedPointProperty X ∧
+      TopologyByExample.NowhereLocallyCompactSpace X
+
+/-- Existence of a uniquely homogeneous space with an uncountable homeomorphism group
+[steen-seebach-2e, Homeomorphism groups minimal ZFC-unresolved size-2 combination
+(~countable-homeomorphism-group, uniquely-homogeneous); Type A (ZFC)]. Does there exist in ZFC a
+uniquely homogeneous topological space whose autohomeomorphism group is uncountable (equivalently,
+an uncountable uniquely homogeneous space)? (Arhangel'skii, van Mill, Ungar, and Barit studied
+uniquely homogeneous spaces and strong obstructions on their cardinality and algebraic structure.)
+-/
+def HomeoGroupsFrontierUncountableUniquelyHomogeneous : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.UniquelyHomogeneousSpace X
+
+/-- Does every uniquely homogeneous space have an abelian homeomorphism group? [steen-seebach-2e,
+Sharpness of discrete-uniquely-homogeneous-implies-abelian (drop discrete); Type A (ZFC)]. Does
+every uniquely homogeneous topological space have an abelian autohomeomorphism group, dropping
+discreteness from discrete-uniquely-homogeneous-implies-abelian? (Equivalently, can a non-abelian
+group act sharply transitively as the full autohomeomorphism group of a topological space?) -/
+def SharpnessUniquelyHomogeneousAbelianHomeoGroup : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologyByExample.UniquelyHomogeneousSpace X →
+      TopologyByExample.AbelianHomeomorphismGroup X
+
+/-- Existence of a space with a torsion homeomorphism group failing compact-open continuity
+[steen-seebach-2e, Homeomorphism groups minimal ZFC-unresolved size-2 combination
+(torsion-homeomorphism-group, ~compact-open-homeo-group); Type A (ZFC)]. Does there exist in ZFC a
+topological space whose autohomeomorphism group is torsion (every autohomeomorphism has finite
+order) yet fails to be a topological group in the compact-open topology? -/
+def HomeoGroupsFrontierTorsionNotCompactOpenHomeoGroup : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X)
+
+/-- Does every zero-dimensional space have covering dimension at most one without Lindelofness?
+[engelking-1989, Sharpness of zero-dimensional-lindelof-implies-dim-at-most-one (drop lindelof);
+Type A (ZFC)]. Does every zero-dimensional (small inductive dimension zero) topological space have
+covering dimension at most one, dropping the Lindelof hypothesis? (Relates to Dowker, Roy, Mrowka,
+Pol, and Kulesza's zero-dimensional spaces with positive covering dimension.) -/
+def SharpnessZeroDimensionalDimAtMostOneNoLindelof : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      ZeroDimensionalSpace X →
+      TopologyByExample.DimAtMostOneSpace X
 
 end TopologyByExample.OpenProblems.FrontierMined

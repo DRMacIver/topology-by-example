@@ -234,7 +234,7 @@ def test_front_page_lists(built, content):
         else:
             assert "3073 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2109 candidates remain unresolved" in block
+            assert "2106 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page

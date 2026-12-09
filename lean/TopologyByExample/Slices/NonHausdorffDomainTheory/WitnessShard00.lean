@@ -954,7 +954,7 @@ private theorem fact289 : Countable (sp46) :=
 private theorem fact290 : Countable (sp8) :=
   propLogic62 _ _ _ Shared02.fact608 fact289 («conditional_rule.sum-countable» (X := ((TopologyByExample.KhalimskyLine) × (TopologyByExample.NonCoherentAlexandrovSpace))) (Y := (sp46)))
 private theorem fact291 : Countable (sp1) :=
-  propLogic64 _ _ _ Shared03.fact593 fact290 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp8)))
+  propLogic64 _ _ _ Shared03.fact592 fact290 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp8)))
 private theorem fact292 : ¬(FirstCountableTopology (sp46)) :=
   have _h739 : Nonempty TopologyByExample.NatUpperSpace := inferInstance
   propLogic30 _ _ Shared03.fact0 («conditional_rule.product-first-countable-first-factor» (X := (TopologyByExample.AlmostDisjointNoetherianNat)) (Y := (TopologyByExample.NatUpperSpace)))
@@ -1292,7 +1292,7 @@ private theorem fact442 : ¬(ZeroDimensionalSpace (sp25)) :=
 private theorem fact443 : ¬(Finite (sp25)) :=
   propLogic55 _ _ _ Shared01.fact725 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp48)))
 private theorem fact444 : Countable (sp25) :=
-  propLogic62 _ _ _ Shared03.fact593 fact130 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp48)))
+  propLogic62 _ _ _ Shared03.fact592 fact130 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp48)))
 private theorem fact445 : ¬(FirstCountableTopology (sp25)) :=
   propLogic57 _ _ _ Shared02.fact691 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp48)))
 private theorem fact446 : ¬(SecondCountableTopology (sp25)) :=
@@ -1496,7 +1496,7 @@ private theorem fact544 : ¬(ZeroDimensionalSpace (sp54)) :=
 private theorem fact545 : ¬(Finite (sp54)) :=
   propLogic66 _ _ _ Shared01.fact725 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp64)))
 private theorem fact546 : Countable (sp54) :=
-  propLogic64 _ _ _ Shared03.fact593 fact168 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp64)))
+  propLogic64 _ _ _ Shared03.fact592 fact168 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp64)))
 private theorem fact547 : ¬(FirstCountableTopology (sp54)) :=
   propLogic65 _ _ _ fact170 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp64)))
 private theorem fact548 : ¬(SecondCountableTopology (sp54)) :=
@@ -1666,7 +1666,7 @@ private theorem fact627 : ¬(Finite (sp10)) :=
 private theorem fact628 : Countable (sp27) :=
   propLogic64 _ _ _ Shared03.fact163 fact289 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp46)))
 private theorem fact629 : Countable (sp10) :=
-  propLogic64 _ _ _ Shared03.fact593 fact628 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp27)))
+  propLogic64 _ _ _ Shared03.fact592 fact628 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp27)))
 private theorem fact630 : ¬(FirstCountableTopology (sp27)) :=
   propLogic65 _ _ _ fact292 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp46)))
 private theorem fact631 : ¬(FirstCountableTopology (sp10)) :=
@@ -1952,7 +1952,7 @@ private theorem fact758 : ¬(ZeroDimensionalSpace (sp24)) :=
 private theorem fact759 : ¬(Finite (sp24)) :=
   propLogic66 _ _ _ Shared01.fact725 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp46)))
 private theorem fact760 : Countable (sp24) :=
-  propLogic64 _ _ _ Shared03.fact593 fact289 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp46)))
+  propLogic64 _ _ _ Shared03.fact592 fact289 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp46)))
 private theorem fact761 : ¬(FirstCountableTopology (sp24)) :=
   propLogic65 _ _ _ fact292 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp46)))
 private theorem fact762 : ¬(SecondCountableTopology (sp24)) :=
@@ -2942,7 +2942,7 @@ private theorem fact1148 : ¬(ZeroDimensionalSpace (sp56)) :=
 private theorem fact1149 : ¬(Finite (sp56)) :=
   propLogic44 _ _ _ Shared00.fact25 («conditional_rule.sum-finite» (X := (TopologyByExample.ArensSpace)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1150 : Countable (sp56) :=
-  propLogic63 _ _ _ Shared00.fact3 Shared03.fact593 («conditional_rule.sum-countable» (X := (TopologyByExample.ArensSpace)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic63 _ _ _ Shared00.fact3 Shared03.fact592 («conditional_rule.sum-countable» (X := (TopologyByExample.ArensSpace)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1151 : ¬(FirstCountableTopology (sp56)) :=
   propLogic44 _ _ _ Shared00.fact1 («conditional_rule.sum-first-countable» (X := (TopologyByExample.ArensSpace)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1152 : ¬(SecondCountableTopology (sp56)) :=

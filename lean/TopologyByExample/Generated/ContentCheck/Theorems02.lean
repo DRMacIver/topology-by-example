@@ -239,6 +239,9 @@ public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TriageBatch2Theorems
+public import TopologyByExample.Theorems.TriageBatch3Theorems
+public import TopologyByExample.Theorems.TriageBatch4Theorems
+public import TopologyByExample.Theorems.TriageBatch5Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -310,6 +313,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     FirstCountableTopology X :=
     inferInstance
+-- alexandrov-implies-p-space: Every Alexandrov space is a P-space
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    TopologyByExample.PSpace X :=
+    TopologyByExample.alexandrov_pSpace
 -- almost-discrete-countable-chain-condition-implies-countable: Almost discrete spaces satisfying the countable chain condition are countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Countable X :=
@@ -879,6 +886,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphism
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
     Finite.compactSpace
+-- finite-implies-f-space: Every finite space is an F-space
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    TopologyByExample.FSpace X :=
+    TopologyByExample.finite_fSpace
 -- finite-t1-implies-linearly-orderable: Every finite T₁ space is linearly orderable
 example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -1003,10 +1014,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (WeaklyLocallyCompactSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mp h⟩
--- indiscrete-nontrivial-implies-not-has-closed-point: A nontrivial indiscrete space has no closed point
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [Nontrivial X] :
+-- indiscrete-nontrivial-implies-not-has-closed-point: An indiscrete space with at least two points has no closed point
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] (h2 : ¬(Subsingleton X)) :
     ¬(TopologyByExample.HasClosedPoint X) :=
-    TopologyByExample.indiscrete_nontrivial_not_hasClosedPoint
+    TopologyByExample.indiscrete_not_subsingleton_not_hasClosedPoint h2
 -- indiscrete-tail-blowup-completely-normal: Indiscrete tail blow-ups and completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X)) → (CompletelyNormalSpace X)) :=
@@ -1162,6 +1173,10 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_normalSpac
 -- normal-products-countably-compact-factors: The countable compactness obstruction for normal products
 noncomputable example := @TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi
 assert_standard_axioms TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi
+-- not-separable-implies-countable-dense-homogeneous: Non-separable spaces are vacuously countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologicalSpace.SeparableSpace X)) :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.not_separable_countableDenseHomogeneous h1
 -- not-t1-biconnected-not-dispersion-locally-connected-implies-finite: Non-T₁ biconnected locally connected spaces without a dispersion point are finite
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) [LocallyConnectedSpace X] :
     Finite X :=
@@ -1235,6 +1250,10 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
 example (X : Type u) [TopologicalSpace X] :
     (BaireSpace (TopologyByExample.OpenExtension X)) ↔ (BaireSpace X) :=
     TopologyByExample.OpenExtension.baireSpace_iff
+-- open-extension-contains-beta-nat: An open extension preserves containing a copy of beta N
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ContainsBetaNat X) → (TopologyByExample.ContainsBetaNat (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.openExtension_containsBetaNat
 -- open-extension-core-compact: An open extension is core-compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoreCompactSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CoreCompactSpace X) :=
@@ -1737,6 +1756,10 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X
 -- selection-continuous-images: Continuous-image characterisations of Hurewicz and Menger spaces
 noncomputable example := @TopologyByExample.SelectionPrinciples.continuous_image_characterisations
 assert_standard_axioms TopologyByExample.SelectionPrinciples.continuous_image_characterisations
+-- separable-cdh-implies-t0: Separable countable dense homogeneous spaces are T₀
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    T0Space X :=
+    TopologyByExample.separable_cdh_t0Space
 -- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=

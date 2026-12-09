@@ -731,7 +731,7 @@ private theorem fact227 : ¬(TopologyByExample.SoberSpace (sp36)) :=
 private theorem fact228 : ¬(AlexandrovDiscrete (sp36)) :=
   propLogic57 _ _ _ Shared03.fact842 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
 private theorem fact229 : TopologyByExample.ScottTopologySpace (sp36) :=
-  propLogic62 _ _ _ Shared02.fact176 Shared02.fact51 («conditional_rule.sum-scott» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
+  propLogic62 _ _ _ Shared02.fact174 Shared02.fact51 («conditional_rule.sum-scott» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
 private theorem fact230 : ¬(TopologyByExample.BSpace (sp36)) :=
   propLogic57 _ _ _ Shared03.fact847 («conditional_rule.sum-b-space» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
 private theorem fact231 : ¬(TopologyByExample.CSpace (sp36)) :=
@@ -757,7 +757,7 @@ private theorem fact240 : ¬(Countable (sp36)) :=
 private theorem fact241 : ¬(FirstCountableTopology (sp36)) :=
   propLogic57 _ _ _ Shared03.fact841 («conditional_rule.sum-first-countable» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
 private theorem fact242 : ¬(SecondCountableTopology (sp36)) :=
-  propLogic55 _ _ _ Shared02.fact178 («conditional_rule.sum-second-countable» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
+  propLogic55 _ _ _ Shared02.fact176 («conditional_rule.sum-second-countable» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
 private theorem fact243 : ¬(BaireSpace (sp36)) :=
   propLogic57 _ _ _ Shared02.fact239 («conditional_rule.sum-baire» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.JohnstoneDcpoSpace)))
 private theorem fact244 : T0Space (sp36) :=
@@ -3791,7 +3791,7 @@ private theorem fact1558 : ¬(Finite (sp58)) :=
 private theorem fact1559 : ¬(Countable (sp58)) :=
   propLogic44 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1560 : FirstCountableTopology (sp58) :=
-  propLogic63 _ _ _ Shared03.fact1014 Shared03.fact595 («conditional_rule.sum-first-countable» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic63 _ _ _ Shared03.fact1014 Shared03.fact594 («conditional_rule.sum-first-countable» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1561 : ¬(SecondCountableTopology (sp58)) :=
   propLogic44 _ _ _ Shared03.fact1011 («conditional_rule.sum-second-countable» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1562 : BaireSpace (sp58) :=
@@ -4040,12 +4040,12 @@ private theorem fact1668 : BaireSpace (sp38) :=
   propLogic28 _ («conditional_rule.closed-extension-baire» (X := (sp60)))
 private theorem fact1669 : T0Space (sp38) :=
   propLogic26 _ _ fact797 («conditional_rule.closed-extension-t0» (X := (sp60)))
-private theorem fact1670 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.IrregularLattice) :=
-  propLogic0 _ _ fact1227 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.IrregularLattice)))
-private theorem fact1671 : ¬(DiscreteTopology TopologyByExample.IrregularLattice) :=
-  propLogic0 _ _ fact1670 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.IrregularLattice)))
+private theorem fact1670 : LindelofSpace TopologyByExample.IrregularLattice :=
+  propLogic3 _ _ fact1232 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.IrregularLattice)))
+private theorem fact1671 : ¬(TopologyByExample.PSpace TopologyByExample.IrregularLattice) :=
+  propLogic114 _ _ _ _ fact1201 fact1670 fact1227 (fun _ _ _ ↦ «conditional_rule.p-space-lindelof-regular» (X := (TopologyByExample.IrregularLattice)))
 private theorem fact1672 : ¬(AlexandrovDiscrete TopologyByExample.IrregularLattice) :=
-  propLogic14 _ _ _ fact1202 fact1671 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.IrregularLattice)))
+  propLogic0 _ _ fact1671 (fun _ ↦ «conditional_rule.alexandrov-implies-p-space» (X := (TopologyByExample.IrregularLattice)))
 private theorem fact1673 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.IrregularLattice) :=
   propLogic10 _ _ _ fact1203 fact1672 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.IrregularLattice)))
 private theorem fact1674 : ¬(WeaklyLocallyCompactSpace TopologyByExample.IrregularLattice) :=

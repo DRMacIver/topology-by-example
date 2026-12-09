@@ -563,11 +563,31 @@ def _queries_sat_equivalent(
 # Partial-profile near-miss detector
 # ---------------------------------------------------------------------------
 
+def _expr_satisfies_conditions(
+    content: Content,
+    expr_name: str,
+    rmap: Mapping[str, bool],
+    conditions: Sequence[str],
+) -> bool:
+    if not conditions:
+        return True
+    est = established_conditions(content, expr_name)
+    for cid in conditions:
+        if est.get(cid) == "lean":
+            continue
+        cond = content.conditions.get(cid)
+        if cond is not None and any(rmap.get(p) is v for p, v in cond.implied_by):
+            continue
+        return False
+    return True
+
+
 def _fast_targeted_refutation(
     content: Content,
     profiles: Mapping[str, Mapping[str, bool]],
     query: Sequence[tuple[str, bool]],
     *,
+    conditions: Sequence[str] = (),
     assume: Sequence[str] = (),
     max_per_side: int = 12,
 ) -> str | None:
@@ -610,13 +630,14 @@ def _fast_targeted_refutation(
     seed_unary = list(dict.fromkeys([*drop_one_seeds, *lit_spaces[rarest_lits[0]][:max_per_side]]))[: max_per_side * 2]
     for oid in unary_ops:
         for sid in seed_unary:
+            expr_name = f"{oid}({sid})"
             try:
                 ev = evaluate(content, (oid, (sid,)), axioms=assume_fs)
                 rmap = _row_bool_map(ev, min_status="lean")
             except Exception:
                 continue
-            if all(rmap.get(p) is v for p, v in query):
-                return f"{oid}({sid})"
+            if all(rmap.get(p) is v for p, v in query) and _expr_satisfies_conditions(content, expr_name, rmap, conditions):
+                return expr_name
 
     # 2. Targeted `sum(a, b)` probes when `sum` is active
     if "sum" in content.operators and not content.operators["sum"].stub:
@@ -642,13 +663,14 @@ def _fast_targeted_refutation(
                 for s2 in right_pool:
                     if s1 == s2:
                         continue
+                    expr_name = f"sum({s1}, {s2})"
                     try:
                         ev = evaluate(content, ("sum", (s1, s2)), axioms=assume_fs)
                         rmap = _row_bool_map(ev, min_status="lean")
                     except Exception:
                         continue
-                    if all(rmap.get(p) is v for p, v in query):
-                        return f"sum({s1}, {s2})"
+                    if all(rmap.get(p) is v for p, v in query) and _expr_satisfies_conditions(content, expr_name, rmap, conditions):
+                        return expr_name
     return None
 
 
@@ -1023,7 +1045,7 @@ def _mine_from_sharpness(
         if not conds and existing.query_already_covered(full_query, refutations) is not None:
             seen_queries.add(q_fs)
             continue
-        if use_search and not conds and _fast_targeted_refutation(content, profiles, full_query, assume=assume) is not None:
+        if use_search and _fast_targeted_refutation(content, profiles, full_query, conditions=conds, assume=assume) is not None:
             seen_queries.add(q_fs)
             continue
         seen_queries.add(q_fs)

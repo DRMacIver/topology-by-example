@@ -1,15 +1,14 @@
 ---
-name: A nontrivial indiscrete space has no closed point
+name: An indiscrete space with at least two points has no closed point
 kind: implication
-hypotheses: [indiscrete]
-conditions: [nontrivial]
+hypotheses: [indiscrete, ~subsingleton]
 conclusion: ~has-closed-point
 status: lean
-lean: TopologyByExample.indiscrete_nontrivial_not_hasClosedPoint
+lean: TopologyByExample.indiscrete_not_subsingleton_not_hasClosedPoint
 ---
 ## Statement
 
-No [indiscrete](../properties/indiscrete.md) space with at least two points [has a closed point](../properties/has-closed-point.md).
+No [indiscrete](../properties/indiscrete.md) space with [at least two points](../properties/subsingleton.md) [has a closed point](../properties/has-closed-point.md).
 
 ## Proof
 
