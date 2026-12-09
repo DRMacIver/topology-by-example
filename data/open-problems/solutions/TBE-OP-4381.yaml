@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4381
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4381.disproved
+notes: 'No. X. Xu, F. Xu, H. Ji and D. Qiu, "Kernel retracts of co-sober spaces", arXiv:2611.01531 (2026),
+  an unrefereed preprint, read directly, Theorem 8.1: a co-sober T0 space Y with a continuous kernel operator
+  k (k∘k = k, k(y) in the closure of {y}) whose image, with the subspace topology, is not co-sober. Y
+  adjoins an infinite chain to van Douwen''s countable compact T1 anti-Hausdorff space Z; k collapses
+  the chain to a point of Z and its image is a copy of Z, which is not co-sober. The Lean proof follows
+  the preprint, with the construction stated for an abstract seed space and instantiated at the library''s
+  formalization of van Douwen''s space. Departures: the KC property of van Douwen''s space is proved directly
+  by an accumulation-point argument instead of through the Fréchet and unique-sequential-limit properties
+  and the lemma of Künzi and van der Zypen; in Proposition 3.4 a k-irreducible set is covered by its traces
+  on a family member together with its label instead of the preprint''s sets Q_a; compactness of Y is
+  not proved, as it is not needed. This formalizes a result of a preprint. Not claimed as new.'
