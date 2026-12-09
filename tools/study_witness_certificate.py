@@ -325,10 +325,7 @@ def _exists_row(scratch, properties, ambient, index, pattern, typ, names, amb_na
         return [statement, "  " + direct], False
     small = ["(" + small_copy_fact(inv, bit, name) + ")"
              for inv, (_, bit, name) in zip(invariants, signed + signed_amb)]
-    row_proof = f"{core}mk_realises {word} " + " ".join(
-        f"(dec_true {term})" if bit == "1" else f"(dec_false {term})"
-        for bit, term in zip(pattern, small[:len(properties)])
-    )
+    row_proof = f"{core}mk_realises {word} {_realises_args(pattern, small[:len(properties)])}"
     if ambient:
         amb_small = small[len(properties):]
         amb_term = amb_small[0] if len(amb_small) == 1 else "⟨" + ", ".join(amb_small) + "⟩"
@@ -641,11 +638,12 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
             *used_shared_mods,
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
         ]
+        shard_sig_lines = [line for line in shard_bodies if line.startswith("theorem ")]
         shard_public_mods = {
             "TopologyByExample.Prelude",
             "WitnessCore",
             *needed_hand_written_modules(
-                "\n".join(shard_bodies), extra_modules=extra_space_mods, include_core_instances=False,
+                "\n".join(shard_sig_lines), extra_modules=extra_space_mods, include_core_instances=False,
             ),
         }
         shard_parts[f"Witness{shard_ns}.lean"] = SourceParts(
@@ -745,12 +743,12 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
     return parts_by_name, witnesses
 
 
-def render(content, inventory, *, include_rows=False, imports=None):
+def render(content, inventory, *, include_rows=False, imports=None, small_copies=False):
     """Render validated witnesses, optionally using an explicit import context.
 
     The imports select elaboration context only; they carry no proof authority.
     """
-    parts, witnesses = render_parts(content, inventory, include_rows=include_rows)
+    parts, witnesses = render_parts(content, inventory, include_rows=include_rows, small_copies=small_copies)
     selected = parts.imports if imports is None else require_modules(imports, _REQUIRED_IMPORTS)
     return parts.render(selected), witnesses
 
