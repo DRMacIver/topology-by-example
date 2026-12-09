@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2393.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/120
 notes: 'Yes, with κ = ℵ₁: a compact Hausdorff abelian group is determined (restriction of characters to
   every dense subgroup is a topological isomorphism of the duals with the compact-open topology) if and
   only if its weight is countable, that is, if and only if it is metrizable (Comfort''s Question 5.5,
