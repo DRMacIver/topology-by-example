@@ -1,0 +1,26 @@
+problem_id: TBE-OP-4951
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4951.proved
+notes: 'The question is Question 3.38 of the survey ''Dimension theory and Alexandroff topological spaces''
+  by D. N. Georgiou, Y. Hattori, A. C. Megaritis and F. Sereti (Questions and Answers in General Topology
+  42 (2024)), which was read: for positive integers m, n, is there an Alexandroff T0-space X with Ind(X)
+  = m and exactly n closed sets F with Ind_F(X) = m? The catalogue splits it around the pair (1, 1), which
+  is impossible (TBE-OP-4780), into TBE-OP-4951 (m >= 1, n >= 2) and TBE-OP-4952 (m >= 2, n >= 1); this
+  record is for TBE-OP-4951. Answered yes by one explicit family of finite posets with the upper-set topology,
+  a ''comb with a tail'': minimal points p_0, ..., p_m, a chain q_0 < ... < q_(m-1) with p_i below q_j
+  exactly when j >= i - 1, and a chain r_0 < ... < r_(c-1) above p_m only. It has Ind = m, and exactly
+  c + 1 closed sets with Ind_F = m when m >= 2 (the sets {p_m} together with an initial segment of the
+  r chain), c + 2 when m = 1 (also {p_0}); the space for (m, n) is the family member with c = n - 2 when
+  m = 1 and c = n - 1 when m >= 2. The key observation is that in an upper-set space the upper closure
+  of F is the least open set containing F, so Ind_F is governed by the frontier of that upper closure.
+  The family was found by the agents by computer search over small finite posets (exhaustive enumeration
+  of small posets up to isomorphism and of the comb-with-tail family, with a program computing the Ind
+  and Ind_F of this library''s definitions; the counts were rechecked independently by a second brute-force
+  program quantifying over all open sets) and then proved in general. No published answer was found by
+  one bibliographic search. The construction and proof are the agents'' own, not checked by a human. It
+  may well be known or folklore. Not claimed as new.'
