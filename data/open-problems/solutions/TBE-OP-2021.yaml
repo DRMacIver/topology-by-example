@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2021.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/197
 notes: 'Yes, for compact Hausdorff continua as the catalogue states the problem (Houston Problem Book,
   Problem 163; the problem book itself was not read, only the catalogue''s wording). For metric continua
   this is Theorem 3.12 of J. Camargo and C. Uzcátegui, "Continuity of the Jones'' set function T", Proc.
