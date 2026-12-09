@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0596
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0596.disproved
+notes: >-
+  Disproves PearlTopologyProceedings1.PearlH06InfiniteHomogCompactZeroDimHomeoFPP
+  (van Douwen's Problem H6 in Pearl, Problems from Topology Proceedings, 2003, p. 35):
+  every nontrivial compact Hausdorff zero-dimensional homogeneous space admits a
+  fixed-point-free autohomeomorphism. Pointwise homogeneity, T2 separation, and
+  zero-dimensionality yield a clopen cover by sets disjoint from their images under
+  autohomeomorphisms; compactness extracts a finite subcover, and induction over this
+  subcover enlarges the clopen set of moved points via two piecewise clopen-swap
+  involutions at each step until the entire space is moved. No prior literature
+  resolution found; not claimed as new.
