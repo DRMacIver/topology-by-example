@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1157.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/88
 notes: 'No: the product of a Lindelöf Hausdorff topological group with a precompact Hausdorff topological
   group need not be ℝ-factorizable (M. G. Tkachenko, Problems from Topology Proceedings, 2003, Contributed
   Problems L30). This uses O. Sipacheva''s example (arXiv:2303.08878, v2, read in full): G₁ = B^lin(C₁)
