@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1927
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1927.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/103
+notes: 'No: there is an omega-narrow Hausdorff paratopological group that is not topologically isomorphic
+  to a subgroup of a product of Lindelof Hausdorff paratopological groups (Arhangel''skii-Tkachenko, Open
+  Problem 5.1.8). The answer is recorded in M. Tkachenko, Report on solutions to open problems from the
+  book "Topological groups and related structures", Questions Answers Gen. Topology 37 (2019) 47-64, item
+  30 (read): Lindelof Hausdorff paratopological groups have countable Hausdorff number (Tkachenko, Topology
+  Appl. 156 (2009), Proposition 2.4), and I. Sanchez''s example (Topology Appl. 163 (2014), Example 2.28)
+  is omega-narrow with uncountable Hausdorff number. Sanchez''s construction was read in his 2013 doctoral
+  thesis (Example 2.2.22); his 2014 paper and Tkachenko''s 2009 paper were not read. The Lean witness
+  is a simplification of Sanchez''s example: finitely supported functions from the reals to the integers,
+  topologised through the coordinates and through the sum, the sum carrying a ray topology on the integers.
+  The countable-Hausdorff-number lemma is a reconstruction following an outline in a literature report
+  written with OpenAI Codex, and the product argument is done directly with a basic box. Not claimed as
+  new.'

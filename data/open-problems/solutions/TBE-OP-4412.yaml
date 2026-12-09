@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4412
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4412.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/103
+notes: 'Yes: for a G_delta-dense subgroup H of a Tychonoff R-factorizable paratopological group G, H is
+  R-factorizable if and only if it is C-embedded in G (Arhangel''skii-Tkachenko, Open Problem 8.3.1).
+  This is Theorem 3.3 of M. Tkachenko, Report on solutions to open problems from the book "Topological
+  groups and related structures", Questions Answers Gen. Topology 37 (2019) 47-64, which was read in full.
+  The implication from C-embedded to factorizable is the standard argument the report points to. For the
+  converse the Lean proof rearranges Tkachenko''s argument: the factor maps from the proof of his Lemma
+  3.2 are used directly, countably many at a time, so Sanchez''s embedding theorem for totally omega-narrow
+  groups and the product of second-countable groups are not needed. Because the formal statement uses
+  Tychonoff targets, the Banakh-Ravsky theorem that regular paratopological groups are Tychonoff is not
+  used either. Not claimed as new.'

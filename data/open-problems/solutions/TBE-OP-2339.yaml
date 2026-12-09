@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2339
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2339.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/103
+notes: 'No: there is an infinite Hausdorff precompact (abelian) paratopological group in which every countable
+  subset is closed (Arhangel''skii-Tkachenko, Open Problem 3.7.3). M. Tkachenko, Report on solutions to
+  open problems from the book "Topological groups and related structures", Questions Answers Gen. Topology
+  37 (2019) 47-64, item 23 (read), records this answer, citing Theorem 6 of M. Tkachenko, Group reflection
+  and precompact paratopological groups, Topol. Algebra Appl. 1 (2013) 22-30, whose abstract describes
+  a precompact group of size (2^omega)^+ in which every subset of size at most 2^omega is closed. That
+  paper was not obtained; only its abstract was read, together with a reconstruction of the construction
+  written with OpenAI Codex. The Lean witness is a simplification of that reconstructed construction,
+  with our own proofs: a subgroup of a power of the square of the Sorgenfrey circle, indexed by an uncountable
+  set without transfinite staging, which handles countable sets only. Not claimed as new.'
