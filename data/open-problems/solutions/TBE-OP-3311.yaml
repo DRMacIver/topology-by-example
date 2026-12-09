@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3311
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3311.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/81
+notes: 'No. The direct sums of countably many copies of Z/2 and of Z/3, with the discrete topology, are
+  homeomorphic locally compact abelian groups, but their Bohr topologies are not homeomorphic: by a theorem
+  of K. Kunen (Bohr topologies and partition theorems for vector spaces, Topology Appl. 90 (1998) 97–107;
+  author''s preprint read in full) there is no continuous injection from the first into the second. Kunen''s
+  theorem answers van Douwen''s question (Comfort''s Question 3F.3), of which this question (3F.4) is
+  the extension to locally compact abelian groups; the question was read in Comfort''s 1990 problem list,
+  and Dikranjan''s surveys (read) record Kunen''s theorem as the answer and an independent result of Dikranjan
+  and Watson for groups of very large cardinality. The Lean proof follows Kunen''s, except that his normal
+  form theorem is proved with an arbitrary nonprincipal ultrafilter, conditions and an explicit extraction
+  of the infinite set in place of a Ramsey ultrafilter and an absoluteness argument; his Lemmas 3.5 and
+  3.7 are merged; and his Theorem 4.1 is proved only for k = 4, p = 2, q = 3, with a finite pattern check
+  by kernel computation in place of his Lemma 4.3. This formalizes a published result. Not claimed as
+  new.'
