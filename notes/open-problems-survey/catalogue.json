@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "project": "Topology by Example",
   "description": "Exhaustively mined, audited, deduplicated, and ranked catalogue of 4874 open problems in pure topology and project-frontier conjectures, each paired with a Lean 4 formalization in TopologyByExample.OpenProblems.* and verified bibliographic provenance.",
-  "total_problems": 4901,
+  "total_problems": 4908,
   "total_modules": 33,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 94,
-      "A": 860,
-      "B": 3590,
-      "C": 357
+      "A": 863,
+      "B": 3592,
+      "C": 359
     },
     "by_logical_type": {
-      "Type C (Consistency)": 425,
-      "Type A (ZFC)": 4343,
+      "Type C (Consistency)": 428,
+      "Type A (ZFC)": 4347,
       "Type B (Conditional)": 133
     },
     "by_provenance": {
-      "literature": 4762,
+      "literature": 4769,
       "literature-and-frontier": 77,
       "frontier-mined": 62
     },
@@ -27,17 +27,17 @@
       "Core": 770,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
       "Wave 3 (Monographs)": 1013,
-      "Wave 1 (OPIT I & II)": 1142,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1350
+      "Wave 1 (OPIT I & II)": 1145,
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1354
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 524
+        "count": 526
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 1016
+        "count": 1018
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -49,7 +49,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1004
+        "count": 1007
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -126,7 +126,7 @@
       "Opit2Ch38To55": {
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
-        "count": 159
+        "count": 162
       },
       "Opit1SetTheoretic": {
         "wave": "Wave 1 (OPIT I & II)",
@@ -221,7 +221,7 @@
       "QagtPartQ3": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
-        "count": 224
+        "count": 226
       },
       "QagtPartQ1": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -231,7 +231,7 @@
       "QagtPartQ2": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
-        "count": 230
+        "count": 232
       },
       "Opit2Ch57To70": {
         "wave": "Wave 1 (OPIT I & II)",
@@ -139867,6 +139867,216 @@
       "status_notes": "",
       "rank": 4901,
       "id": "TBE-OP-4948"
+    },
+    {
+      "id": "TBE-OP-4949",
+      "follow_up_to": "TBE-OP-2409",
+      "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
+      "lean_file": "lean/TopologyByExample/OpenProblems/Opit2Ch38To55.lean",
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Maximal Is(V)-compactification of the unit sphere for almost transitive separable reflexive Banach spaces",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "For every separable reflexive real Banach space V whose linear isometry group Is(V) has a norm-dense orbit in the unit sphere S_V, is the maximal Is(V)-compactification of S_V equivalent to the weak-topology closed unit ball B_V?",
+      "standing_assumptions": [
+        "Separable reflexive real Banach space V whose linear isometry group Is(V) has a norm-dense orbit in S_V (almost transitive)",
+        "Linear isometry group Is(V) with strong operator topology"
+      ],
+      "origin_authors": [
+        "M. Megrelishvili",
+        "V. Pestov"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 43 (Megrelishvili), Question 2.5, p. 424 (almost-transitive follow-up per Pestov 2017, §6.5)",
+      "axioms_or_forcing_note": "ZFC open; proved for Hilbert spaces by Stoyanov. Explicitly proposed as the adjusted form of Question 2.5 by V. Pestov (Adv. Math. 311 (2017), arXiv:1601.03084, §6.5), with L^p([0, 1]) (1 < p < ∞, p ≠ 2) as a key test case.",
+      "status_notes": "Follow-up to TBE-OP-2409 adding Pestov's dense-orbit (almost transitive) hypothesis after TBE-OP-2409 as printed was refuted via non-transitive norms (Jarosz's theorem / ℝ × ℓ² with max norm).",
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.MegrelishviliAlmostTransitiveReflexiveSphereMaximalCompactificationWeakBall",
+      "lean_line": 2632,
+      "rank": 4902
+    },
+    {
+      "id": "TBE-OP-4950",
+      "follow_up_to": "TBE-OP-2409",
+      "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
+      "lean_file": "lean/TopologyByExample/OpenProblems/Opit2Ch38To55.lean",
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Maximal Is(V)-compactification of the unit sphere for transitive separable reflexive Banach spaces",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "For every separable reflexive real Banach space V whose linear isometry group Is(V) acts transitively on the unit sphere S_V, is the maximal Is(V)-compactification of S_V equivalent to the weak-topology closed unit ball B_V?",
+      "standing_assumptions": [
+        "Separable reflexive real Banach space V whose linear isometry group Is(V) acts transitively on S_V",
+        "Linear isometry group Is(V) with strong operator topology"
+      ],
+      "origin_authors": [
+        "M. Megrelishvili",
+        "V. Pestov"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 43 (Megrelishvili), Question 2.5, p. 424 (transitive-sphere follow-up)",
+      "axioms_or_forcing_note": "ZFC open; implied by an affirmative answer to Mazur's rotation problem via Stoyanov's theorem for Hilbert spaces.",
+      "status_notes": "Transitive-action follow-up to TBE-OP-2409 (stronger hypothesis than TBE-OP-4949), avoiding the non-transitive counterexamples to TBE-OP-2409 as printed.",
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.MegrelishviliTransitiveReflexiveSphereMaximalCompactificationWeakBall",
+      "lean_line": 2656,
+      "rank": 4903
+    },
+    {
+      "id": "TBE-OP-4951",
+      "follow_up_to": "TBE-OP-4780",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ3.lean",
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Realizing Ind(X) = m with exact cardinality n ≥ 2 of maximal-Ind closed sets",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 73,
+      "tier": "C",
+      "statement_prose": "For all integers m ≥ 1 and n ≥ 2, does there exist an Alexandroff T₀-space X with Ind(X) = m and exactly n closed subsets F satisfying Ind_F(X) = m?",
+      "standing_assumptions": [
+        "Alexandroff T0-spaces",
+        "m ≥ 1 and n ≥ 2"
+      ],
+      "origin_authors": [
+        "D. N. Georgiou",
+        "Y. Hattori",
+        "A. C. Megaritis",
+        "F. Sereti"
+      ],
+      "source_id": "qagt-v42n1-p1-georgiou",
+      "locator": "Question 3.38, p. 20 (follow-up with n ≥ 2)",
+      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
+      "status_notes": "Follow-up to TBE-OP-4780 restricting to n ≥ 2 after TBE-OP-4780 as printed was refuted at the single boundary case m = 1, n = 1 by clopen-complement symmetry.",
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.GeorgiouAlexandroffT0LargeIndExactKernelCardGeTwo",
+      "lean_line": 2802,
+      "rank": 4904
+    },
+    {
+      "id": "TBE-OP-4952",
+      "follow_up_to": "TBE-OP-4780",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ3.lean",
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Realizing Ind(X) = m ≥ 2 with exact cardinality n ≥ 1 of maximal-Ind closed sets",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 73,
+      "tier": "C",
+      "statement_prose": "For all integers m ≥ 2 and n ≥ 1, does there exist an Alexandroff T₀-space X with Ind(X) = m and exactly n closed subsets F satisfying Ind_F(X) = m?",
+      "standing_assumptions": [
+        "Alexandroff T0-spaces",
+        "m ≥ 2 and n ≥ 1"
+      ],
+      "origin_authors": [
+        "D. N. Georgiou",
+        "Y. Hattori",
+        "A. C. Megaritis",
+        "F. Sereti"
+      ],
+      "source_id": "qagt-v42n1-p1-georgiou",
+      "locator": "Question 3.38, p. 20 (follow-up with m ≥ 2)",
+      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
+      "status_notes": "Follow-up to TBE-OP-4780 restricting to m ≥ 2 after TBE-OP-4780 as printed was refuted at m = 1, n = 1; the m = 1 clopen-complement obstruction does not apply directly for m ≥ 2 in non-Hausdorff spaces.",
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.GeorgiouAlexandroffT0LargeIndGeTwoExactKernelCard",
+      "lean_line": 2814,
+      "rank": 4905
+    },
+    {
+      "id": "TBE-OP-4953",
+      "follow_up_to": "TBE-OP-0750",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ2.lean",
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "ZFC countable family of compact Hausdorff Fréchet spaces with Fréchet finite subproducts but non-Fréchet product",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 88,
+      "tier": "A",
+      "statement_prose": "Does there exist in ZFC a countable family of compact Hausdorff Fréchet–Urysohn spaces such that every finite subproduct is Fréchet–Urysohn, yet the full countable product is not Fréchet–Urysohn?",
+      "standing_assumptions": [
+        "Compact Hausdorff Fréchet–Urysohn spaces"
+      ],
+      "origin_authors": [
+        "Peter J. Nyikos"
+      ],
+      "source_id": "qagt-v32n2-p79-nyikos",
+      "locator": "Problem 18, p. 90 (compact Hausdorff follow-up)",
+      "axioms_or_forcing_note": "ZFC vs. independence. Consistent compact examples exist under CH (Gruenhage) and MA (Todorcevic); a ZFC example remains open.",
+      "status_notes": "Compact Hausdorff follow-up to TBE-OP-0750, ruling out the non-compact literal witness S_ω × 2 × 2 × ⋯ reported in issue #46.",
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.NyikosZfcCountableProductCompactFrechetNotFrechet",
+      "lean_line": 3016,
+      "rank": 4906
+    },
+    {
+      "id": "TBE-OP-4954",
+      "follow_up_to": "TBE-OP-0750",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ2.lean",
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "ZFC compact Hausdorff space with Fréchet finite powers but non-Fréchet countable power",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 87,
+      "tier": "A",
+      "statement_prose": "Does there exist in ZFC a compact Hausdorff space X such that every finite power X^k is Fréchet–Urysohn, yet the countable power X^ω is not Fréchet–Urysohn?",
+      "standing_assumptions": [
+        "Compact Hausdorff Fréchet–Urysohn space"
+      ],
+      "origin_authors": [
+        "Peter J. Nyikos"
+      ],
+      "source_id": "qagt-v32n2-p79-nyikos",
+      "locator": "Problem 18, p. 90 (single compact space power follow-up)",
+      "axioms_or_forcing_note": "ZFC vs. independence; single-space compact strengthening of TBE-OP-4953.",
+      "status_notes": "Single-space compact power follow-up to TBE-OP-0750, ruling out the non-compact literal witness S_ω × 2 × 2 × ⋯ reported in issue #46.",
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.NyikosZfcCompactSpaceFinitePowersFrechetCountablePowerNotFrechet",
+      "lean_line": 3027,
+      "rank": 4907
+    },
+    {
+      "id": "TBE-OP-4955",
+      "follow_up_to": "TBE-OP-3574",
+      "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
+      "lean_file": "lean/TopologyByExample/OpenProblems/Opit2Ch38To55.lean",
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Realizing Markov-Zariski closures for families of size below c in abelian groups",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "For an abelian group G with |G| <= 2^c and a family E of subsets of G with |E| < c, does there exist a precompact Hausdorff group topology on G realizing the Markov-Zariski closure of every member of E?",
+      "standing_assumptions": [
+        "Abstract abelian group of cardinality at most 2^c",
+        "Family of subsets of cardinality < c"
+      ],
+      "origin_authors": [
+        "D. Dikranjan",
+        "D. Shakhmatov"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 44, p. 398 (|E| < c follow-up)",
+      "axioms_or_forcing_note": "Consistent yes under CH (where |E| < c means countable, proved by Dikranjan–Shakhmatov 2010); open in ZFC / under ¬CH.",
+      "status_notes": "Follow-up to TBE-OP-3574 replacing |E| < 2^{|G|} with |E| < c after TBE-OP-3574 as printed was refuted by G = ℝ and E = P(ℕ) (size c < 2^c).",
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.DikranjanShakhmatovRealisingAbelianZariskiClosuresLtContinuum",
+      "lean_line": 2679,
+      "rank": 4908
     }
   ]
 }

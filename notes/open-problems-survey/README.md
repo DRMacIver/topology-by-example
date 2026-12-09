@@ -1,13 +1,13 @@
 # Open Problems in Pure Topology — Literature Survey & Formalized Frontier
 
 This directory holds the bibliographic inventory, source coverage ledger, and ranked master
-catalogue for the **4,901 formalized open problems in pure topology** under
+catalogue for the **4,908 formalized open problems in pure topology** under
 `lean/TopologyByExample/OpenProblems/`.
 
 ## Key Files
 
 * [`catalogue.json`](catalogue.json) — Live machine-readable ranked catalogue (`TBE-OP-0001`
-  through `TBE-OP-4948`, 4,901 active entries after scrubbed solved landmarks) in exact 1-to-1
+  through `TBE-OP-4955`, 4,908 active entries after scrubbed solved landmarks) in exact 1-to-1
   bijection with the Lean 4 `Prop` declarations under `lean/TopologyByExample/OpenProblems/`,
   plus the full 187-source coverage ledger. Extended via `tools/expand_open_problems.py`.
 * [`RANKED_OPEN_PROBLEMS.md`](RANKED_OPEN_PROBLEMS.md) — Human-readable snapshot of the initial
@@ -22,10 +22,10 @@ catalogue for the **4,901 formalized open problems in pure topology** under
 
 ## Current Catalogue Statistics (`catalogue.json`)
 
-* **Total formalized open problems**: **4,901** across **33 Lean modules**
+* **Total formalized open problems**: **4,908** across **33 Lean modules**
 * **Shared pure-topology definitions**: **195** (`Definitions.lean` + `DefinitionsExt.lean`)
-* **Tiers**: Tier S = 94, Tier A = 860, Tier B = 3,590, Tier C = 357
-* **Logical types**: Type A (ZFC) = 4,351, Type B (Conditional) = 133, Type C (Consistency) = 417
+* **Tiers**: Tier S = 94, Tier A = 863, Tier B = 3,592, Tier C = 359
+* **Logical types**: Type A (ZFC) = 4,347, Type B (Conditional) = 133, Type C (Consistency) = 428
 * **Directly cited reference sources**: **121** (out of 187 registered sources)
 
 ---

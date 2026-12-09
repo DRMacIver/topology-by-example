@@ -242,6 +242,10 @@ def test_real_catalogue_and_solutions_load():
     assert solved_by["David R. MacIver"] >= 39
     assert solved_by["lucaswiman"] >= 17
     assert sum(solved_by.values()) == cat.solved_count
+    assert {e.id for e in cat.follow_ups("TBE-OP-2409")} >= {"TBE-OP-4949", "TBE-OP-4950"}
+    assert {e.id for e in cat.follow_ups("TBE-OP-4780")} >= {"TBE-OP-4951", "TBE-OP-4952"}
+    assert {e.id for e in cat.follow_ups("TBE-OP-0750")} >= {"TBE-OP-4953", "TBE-OP-4954"}
+    assert {e.id for e in cat.follow_ups("TBE-OP-3574")} >= {"TBE-OP-4955"}
 
 
 def test_solutions_loader_validation_and_legacy_file(tmp_path):

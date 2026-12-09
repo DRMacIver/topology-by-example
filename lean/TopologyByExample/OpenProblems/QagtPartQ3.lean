@@ -2792,4 +2792,30 @@ def DikranjanLocallyCompactGroupSubgroupOfLocallyCompactMinimal : Prop :=
     ∃ (M : Type) (_ : Group M) (_ : TopologicalSpace M) (ι : G →* M),
       IsMinimalGroup M ∧ LocallyCompactSpace M ∧ IsEmbedding (ι : G → M)
 
+/-! ### Follow-up formulations for faithful-as-printed statements -/
+
+/-- Realizing `Ind(X) = m` with exact cardinality `n ≥ 2` of maximal-`Ind` closed sets
+(follow-up to `TBE-OP-4780`, excluding the `m = 1, n = 1` clopen-complement obstruction)
+[qagt-v42n1-p1-georgiou, Question 3.38, p. 20; Type A (ZFC)]. For all positive integers `m ≥ 1`
+and `n ≥ 2`, does there exist an Alexandroff `T₀`-space `X` with `Ind(X) = m` and exactly `n`
+closed subsets `F` satisfying `Ind_F(X) = m`? -/
+def GeorgiouAlexandroffT0LargeIndExactKernelCardGeTwo : Prop :=
+  ∀ m n : ℕ, 0 < m → 2 ≤ n →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      IsAlexandroffSpace X ∧ T0Space X ∧ ExactLargeInd m X ∧
+      #{F : Set X | IsClosed F ∧ LargeIndAtClosedLe m X F ∧
+        ¬ LargeIndAtClosedLe (m - 1) X F} = (n : Cardinal.{0})
+
+/-- Realizing `Ind(X) = m ≥ 2` with exact cardinality `n ≥ 1` of maximal-`Ind` closed sets
+(follow-up to `TBE-OP-4780`, excluding the `m = 1, n = 1` clopen-complement obstruction)
+[qagt-v42n1-p1-georgiou, Question 3.38, p. 20; Type A (ZFC)]. For all integers `m ≥ 2` and
+`n ≥ 1`, does there exist an Alexandroff `T₀`-space `X` with `Ind(X) = m` and exactly `n` closed
+subsets `F` satisfying `Ind_F(X) = m`? -/
+def GeorgiouAlexandroffT0LargeIndGeTwoExactKernelCard : Prop :=
+  ∀ m n : ℕ, 2 ≤ m → 0 < n →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      IsAlexandroffSpace X ∧ T0Space X ∧ ExactLargeInd m X ∧
+      #{F : Set X | IsClosed F ∧ LargeIndAtClosedLe m X F ∧
+        ¬ LargeIndAtClosedLe (m - 1) X F} = (n : Cardinal.{0})
+
 end TopologyByExample.OpenProblems.QagtPartQ3
