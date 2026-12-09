@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1824
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1824.proved
+notes: >-
+  Yes. This is the known positive solution to C. G. Paniagua Ramírez's
+  Problem 15 in O. Okunev, LΣ(κ)-spaces, Open Problems in Topology II.
+  F. Casarrubias Segura, O. Okunev and C. G. Paniagua Ramírez proved it
+  as Theorem 3.1 of Some results on LΣ(κ)-spaces, Commentationes Mathematicae
+  Universitatis Carolinae 49 (2008), 667–675,
+  https://dml.cz/handle/10338.dmlcz/119754.
+  In the duplicate, index each compact fiber together with a label specifying
+  at most one outer point. A neighborhood of an inner point contains both
+  copies of every sufficiently close, distinct point. Excluding one label
+  then gives upper semicontinuity, and the compact tube lemma passes this
+  argument from one point to an entire compact fiber.
