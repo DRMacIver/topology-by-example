@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4136
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4136.disproved
+notes: 'No. The domain is a countable subset of the plane: points a(k,j) = (1/(k+1), h(k,j)) and b(k,j)
+  = (-1-1/(k+1), h(k,j)) with h(k,j) = 1/(⟨k,j⟩+1) for the Cantor pairing ⟨k,j⟩, together with c(k) =
+  (1/(k+1), 0) and d = (-1, 0). The second coordinate maps it onto the convergent sequence {0} ∪ {1/(n+1)}
+  in ℝ. All fibres are countable, so the map is an s-map. It is sequentially quotient (a subsequence of
+  a sequence converging to 0 lifts to a(k, j_n) → c(k) when some k recurs, and otherwise to b(k_n, j_n)
+  → d), but it is not pseudo-sequence-covering: no compact subset of the domain maps onto the sequence
+  together with its limit. The question was read in Lin and Zhang, arXiv:1512.08686 v2, Question 4.1 (all
+  spaces Hausdorff), and their 2024 survey in Axioms 13, 728 (Question 24) still lists it as open; Lin''s
+  monograph was not read. No published source recording this answer was found. The argument is the agents''
+  own and has not been checked by a human; it may well be known. Not claimed as new.'
