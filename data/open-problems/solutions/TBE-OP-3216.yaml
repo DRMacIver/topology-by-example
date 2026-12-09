@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3216
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3216.proved
+notes: 'Yes: formalizes, in the linear case, the theorem of M. Krupski, ''On κ-pseudocompactess and uniform
+  homeomorphisms of function spaces'', arXiv:2211.13266 (read; a published version is listed as Results
+  Math. 78 (2023), paper 154, not read), Theorem 1.1: for every infinite cardinal κ, if C_p(X) and C_p(Y)
+  are uniformly homeomorphic then X is κ-pseudocompact if and only if Y is. The paper''s introduction
+  states that this answers Arhangel''skii''s question (Topology Appl. 89 (1998)), recorded as Problem
+  4.4.2 in Tkachuk''s Cp-theory problem book (the book was not consulted). A linear homeomorphism of function
+  spaces is shown to be a uniform homeomorphism. The paper uses Kennison''s definition (compact images
+  in R^κ); the catalogue''s definition (compact images in Tychonoff spaces of weight at most κ) is equivalent
+  for infinite κ, and the proof works with it directly. The characterizations the paper cites (Hewitt''s
+  and Retta''s descriptions of pseudocompactness and κ-pseudocompactness through G_κ-subsets of the Stone–Čech
+  compactification, and the embedding of a Tychonoff space of weight at most κ into a cube) are proved
+  by the agents; those papers were not read. For the transfer of pseudocompactness the paper cites Uspenskii''s
+  theorem (uniform case, not read); only the classical linear case is needed, proved by a standard Baire
+  category argument written by the agents. Krupski''s support argument is followed with the agents'' simplifications:
+  m-tuples in place of the Vietoris hyperspace, no auxiliary sets Y_n, and nonemptiness of the support
+  without a compactness argument. Not checked by a human. Not claimed as new.'
