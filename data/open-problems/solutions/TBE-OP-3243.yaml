@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3243.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/92
 notes: 'No: F. Lin, C. Liu, S. Lin and Ş. Cobzaş, "Free abelian paratopological groups over metric spaces",
   Topology Appl. 183 (2015) 90-109, Example 6.12, answered both parts of Problem 7.4.3 of Arhangel''skii
   and Tkachenko in the negative: the free Tychonoff paratopological group of a compact Hausdorff space

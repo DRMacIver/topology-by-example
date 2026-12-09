@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3233.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/92
 notes: 'M. Tkachenko and A. Tomita, "Cellularity in subgroups of paratopological groups", Topology Appl.
   192 (2015) 188-197, Example 3.1, answered Problem 5.3.5 (Hausdorff case) of Arhangel''skii and Tkachenko
   in the negative, even for topological groups: the subsemigroup of the free abelian topological group
