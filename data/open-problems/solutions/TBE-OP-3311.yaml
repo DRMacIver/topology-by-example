@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3311.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/81
 notes: 'No. The direct sums of countably many copies of Z/2 and of Z/3, with the discrete topology, are
   homeomorphic locally compact abelian groups, but their Bohr topologies are not homeomorphic: by a theorem
   of K. Kunen (Bohr topologies and partition theorems for vector spaces, Topology Appl. 90 (1998) 97–107;
