@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.ErdosBoundary
 public import TopologyByExample.Spaces.ErdosClosure
@@ -100,6 +101,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -207,6 +211,41 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces09
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- almost-disjoint-noetherian-nat
+noncomputable example : TopologicalSpace TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
+-- almost-disjoint-noetherian-nat: baire = false
+example : ¬(BaireSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_baireSpace
+-- almost-disjoint-noetherian-nat: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_cSpace
+-- almost-disjoint-noetherian-nat: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: countable = true
+example : Countable TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: finite = false
+example : ¬(Finite TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_finite
+-- almost-disjoint-noetherian-nat: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_firstCountableTopology
+-- almost-disjoint-noetherian-nat: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_scottTopologySpace
+-- almost-disjoint-noetherian-nat: t1 = true
+example : T1Space TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_wellFilteredSpace
+-- Condition nonempty of almost-disjoint-noetherian-nat
+example : Nonempty TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
 -- beta-half-line-remainder
 noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineRemainder.Space := inferInstance
 -- beta-half-line-remainder: compact = true
@@ -520,6 +559,9 @@ example : TopologyByExample.AnticompactSpace TopologyByExample.DivisorTopology :
 -- divisor-topology: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_biconnected
+-- divisor-topology: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.DivisorTopology :=
+    TopologyByExample.DomainTheorySeedValues.divisorTopology_coherentSpace
 -- divisor-topology: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_completelyNormalSpace
@@ -529,6 +571,9 @@ example : Countable TopologyByExample.DivisorTopology :=
 -- divisor-topology: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_countablyMetacompactSpace
+-- divisor-topology: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.DivisorTopology :=
+    TopologyByExample.DomainTheorySeedValues.divisorTopology_dSpace
 -- divisor-topology: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_fullyT4Space
@@ -1195,6 +1240,32 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.NyikosBellaChRadial.nontrivial required_pos_ch
 -- omega-one-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) := inferInstance
+-- omega-one-succ-scott
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+-- omega-one-succ-scott: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- omega-one-succ-scott: countable = false
+example : ¬(Countable TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_countable
+-- omega-one-succ-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- omega-one-succ-scott: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_firstCountableTopology
+-- omega-one-succ-scott: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- omega-one-succ-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_tdSpace
+-- omega-one-succ-scott: t0 = true
+example : T0Space TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- Condition nonempty of omega-one-succ-scott
+example : Nonempty TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
 -- omega-one-tail-circle-plus-point
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCirclePlusPoint := inferInstance
 -- omega-one-tail-circle-plus-point: arc-connected = false

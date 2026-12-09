@@ -34,6 +34,7 @@ public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -94,6 +95,8 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -317,6 +320,44 @@ example : Nonempty TopologyByExample.BridgeProfiles.Plank :=
     inferInstance
 -- Condition nontrivial of bridge-tree-plank
 example : Nontrivial TopologyByExample.BridgeProfiles.Plank :=
+    inferInstance
+-- cantor-two-origins
+noncomputable example : TopologicalSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
+-- cantor-two-origins: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.CantorTwoOriginsSpace) :=
+    TopologyByExample.CantorTwoOriginsSpace.not_cSpace
+-- cantor-two-origins: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CantorTwoOriginsSpace) :=
+    TopologyByExample.CantorTwoOriginsSpace.not_coherentSpace
+-- cantor-two-origins: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.CantorTwoOriginsSpace :=
+    inferInstance
+-- cantor-two-origins: compact = true
+example : CompactSpace TopologyByExample.CantorTwoOriginsSpace :=
+    inferInstance
+-- cantor-two-origins: countable = false
+example : ¬(Countable TopologyByExample.CantorTwoOriginsSpace) :=
+    TopologyByExample.CantorTwoOriginsSpace.not_countable
+-- cantor-two-origins: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CantorTwoOriginsSpace) :=
+    TopologyByExample.CantorTwoOriginsSpace.not_noetherianSpace
+-- cantor-two-origins: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.CantorTwoOriginsSpace) :=
+    TopologyByExample.CantorTwoOriginsSpace.not_scottTopologySpace
+-- cantor-two-origins: second-countable = true
+example : SecondCountableTopology TopologyByExample.CantorTwoOriginsSpace :=
+    inferInstance
+-- cantor-two-origins: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.CantorTwoOriginsSpace :=
+    inferInstance
+-- cantor-two-origins: t1 = true
+example : T1Space TopologyByExample.CantorTwoOriginsSpace :=
+    inferInstance
+-- cantor-two-origins: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.CantorTwoOriginsSpace) :=
+    TopologyByExample.CantorTwoOriginsSpace.not_zeroDimensionalSpace
+-- Condition nonempty of cantor-two-origins
+example : Nonempty TopologyByExample.CantorTwoOriginsSpace :=
     inferInstance
 -- concentric-circles
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
@@ -1026,6 +1067,32 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of miller-diamond-sum-attachment
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.S2MillerRefinements.MillerDiamondSum required_pos_diamond) :=
     TopologyByExample.S2MillerRefinements.MillerDiamondSum.nontrivial required_pos_diamond
+-- nat-top-scott
+noncomputable example : TopologicalSpace TopologyByExample.NatTopScottSpace := inferInstance
+-- nat-top-scott: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.NatTopScottSpace :=
+    inferInstance
+-- nat-top-scott: countable = true
+example : Countable TopologyByExample.NatTopScottSpace :=
+    inferInstance
+-- nat-top-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.NatTopScottSpace :=
+    inferInstance
+-- nat-top-scott: finite = false
+example : ¬(Finite TopologyByExample.NatTopScottSpace) :=
+    TopologyByExample.NatTopScottSpace.not_finite
+-- nat-top-scott: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.NatTopScottSpace :=
+    inferInstance
+-- nat-top-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.NatTopScottSpace) :=
+    TopologyByExample.NatTopScottSpace.not_tdSpace
+-- nat-top-scott: t0 = true
+example : T0Space TopologyByExample.NatTopScottSpace :=
+    inferInstance
+-- Condition nonempty of nat-top-scott
+example : Nonempty TopologyByExample.NatTopScottSpace :=
+    inferInstance
 -- omega-one-tail-rationals-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := inferInstance
 -- omega-one-tail-rationals-indiscrete: arc-connected = false
@@ -1061,6 +1128,38 @@ example : Nonempty TopologyByExample.OmegaOneTailRationalsIndiscrete :=
 -- Condition nontrivial of omega-one-tail-rationals-indiscrete
 example : Nontrivial TopologyByExample.OmegaOneTailRationalsIndiscrete :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.nontrivial
+-- power-nat-scott
+noncomputable example : TopologicalSpace TopologyByExample.PowerNatScottSpace := inferInstance
+-- power-nat-scott: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.PowerNatScottSpace :=
+    inferInstance
+-- power-nat-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.PowerNatScottSpace :=
+    inferInstance
+-- power-nat-scott: compact = true
+example : CompactSpace TopologyByExample.PowerNatScottSpace :=
+    inferInstance
+-- power-nat-scott: countable = false
+example : ¬(Countable TopologyByExample.PowerNatScottSpace) :=
+    TopologyByExample.PowerNatScottSpace.not_countable
+-- power-nat-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.PowerNatScottSpace :=
+    inferInstance
+-- power-nat-scott: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PowerNatScottSpace) :=
+    TopologyByExample.PowerNatScottSpace.not_noetherianSpace
+-- power-nat-scott: second-countable = true
+example : SecondCountableTopology TopologyByExample.PowerNatScottSpace :=
+    inferInstance
+-- power-nat-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.PowerNatScottSpace) :=
+    TopologyByExample.PowerNatScottSpace.not_tdSpace
+-- power-nat-scott: t0 = true
+example : T0Space TopologyByExample.PowerNatScottSpace :=
+    inferInstance
+-- Condition nonempty of power-nat-scott
+example : Nonempty TopologyByExample.PowerNatScottSpace :=
+    inferInstance
 -- reciprocal-sequence-and-interval
 noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
 -- reciprocal-sequence-and-interval: linearly-orderable = true

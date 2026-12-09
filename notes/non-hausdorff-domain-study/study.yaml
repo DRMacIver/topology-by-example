@@ -1,0 +1,33 @@
+id: non-hausdorff-domain-theory
+name: Non-Hausdorff topology and domain theory
+status: design
+ambient:
+  - t0
+properties:
+  # Block 1: Separation and sobriety (7)
+  - t-d
+  - t1
+  - kc-space
+  - t2
+  - d-space
+  - well-filtered
+  - sober
+  # Block 2: Order and domain structure (5)
+  - alexandrov
+  - scott
+  - b-space
+  - c-space
+  - core-compact
+  # Block 3: Non-Hausdorff compactness and logic duality (6)
+  - compact
+  - locally-compact
+  - compact-open-basis
+  - coherent
+  - noetherian
+  - zero-dimensional
+  # Block 4: Size, countability, and completeness (5)
+  - finite
+  - countable
+  - first-countable
+  - second-countable
+  - baire

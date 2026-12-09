@@ -34,6 +34,7 @@ public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
@@ -96,6 +97,8 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -1339,6 +1342,41 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     inferInstance
 -- Condition nontrivial of ultrafilter-corkscrew-tree-non-urysohn
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
+    inferInstance
+-- unit-interval-scott
+noncomputable example : TopologicalSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
+-- unit-interval-scott: c-space = true
+example : TopologyByExample.CSpace TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- unit-interval-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- unit-interval-scott: compact-open-basis = false
+example : ¬(PrespectralSpace TopologyByExample.UnitIntervalScottSpace) :=
+    TopologyByExample.UnitIntervalScottSpace.not_prespectralSpace
+-- unit-interval-scott: compact = true
+example : CompactSpace TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- unit-interval-scott: countable = false
+example : ¬(Countable TopologyByExample.UnitIntervalScottSpace) :=
+    TopologyByExample.UnitIntervalScottSpace.not_countable
+-- unit-interval-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- unit-interval-scott: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.UnitIntervalScottSpace) :=
+    TopologyByExample.UnitIntervalScottSpace.not_noetherianSpace
+-- unit-interval-scott: second-countable = true
+example : SecondCountableTopology TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- unit-interval-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.UnitIntervalScottSpace) :=
+    TopologyByExample.UnitIntervalScottSpace.not_tdSpace
+-- unit-interval-scott: t0 = true
+example : T0Space TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- Condition nonempty of unit-interval-scott
+example : Nonempty TopologyByExample.UnitIntervalScottSpace :=
     inferInstance
 -- warsaw-circle
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance

@@ -1,0 +1,436 @@
+\chapter{Eight Landmark Theorems of Domain Theory}
+\label{ch:landmarks}
+
+A classification of properties gains depth from the structural theorems that
+explain \emph{why} those properties occupy central positions in mathematics and
+computer science. This chapter presents the eight landmark foundational
+theorems of non-Hausdorff topology and domain theory that we have completely
+formalised in Lean~4 in pure $\ZFC$, primarily in
+\texttt{Topology\allowbreak{}By\allowbreak{}Example/\allowbreak{}Theorems/\allowbreak{}Domain\allowbreak{}Theory\allowbreak{}Landmarks.\allowbreak{}lean} and
+\texttt{Domain\allowbreak{}Theory\allowbreak{}Core.\allowbreak{}lean}.
+
+\section{The Hofmann--Mislove Theorem}
+\label{sec:thm-hofmann-mislove}
+
+In a sober space, compact saturated sets are completely determined by their
+open neighbourhood filters, and conversely every Scott-open filter of open sets
+is the neighbourhood filter of a unique compact saturated
+set~\cite{hofmann-mislove1981,gierz-et-al2003,goubault-larrecq2013}.
+
+\begin{definition}[Scott-open filter of open sets]
+A collection $\mathcal{F} \subseteq \Olat(X)$ of open subsets of $X$ is a
+\emph{Scott-open filter} (\texttt{Is\allowbreak{}Scott\allowbreak{}Open\allowbreak{}Open\allowbreak{}Filter}) if:
+\begin{enumerate}
+  \item $X \in \mathcal{F}$, and $U, V \in \mathcal{F} \implies U \cap V \in \mathcal{F}$;
+  \item $\mathcal{F}$ is upward closed ($U \in \mathcal{F}$, $U \subseteq V \in \Olat(X) \implies V \in \mathcal{F}$);
+  \item for every nonempty directed family $\mathcal{D} \subseteq \Olat(X)$
+    with $\bigcup \mathcal{D} \in \mathcal{F}$, there exists $U \in \mathcal{D}$
+    with $U \in \mathcal{F}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Hofmann--Mislove Theorem]
+\label{thm:hofmann-mislove}
+Let $X$ be a sober space.
+\begin{enumerate}
+  \item For every Scott-open filter $\mathcal{F} \subseteq \Olat(X)$, the
+    intersection $K = \bigcap \mathcal{F}$ is compact and saturated, and for
+    every open set $U \in \Olat(X)$,
+    \[
+      K \subseteq U \iff U \in \mathcal{F}.
+    \]
+    In Lean~4: \texttt{hofmann\allowbreak{}Mislove\_\allowbreak{}s\allowbreak{}Inter\_\allowbreak{}compact\_\allowbreak{}and\_\allowbreak{}mem}.
+  \item The assignments
+    \[
+      K \longmapsto \{ U \in \Olat(X) \mid K \subseteq U \}, \qquad
+      \mathcal{F} \longmapsto \bigcap \mathcal{F}
+    \]
+    define an order-reversing bijection between the poset of compact saturated
+    subsets of $X$ (ordered by inclusion) and the poset of Scott-open filters
+    of $\Olat(X)$ (ordered by inclusion):
+    \[
+      K_1 \subseteq K_2 \iff \Phi(K_2) \subseteq \Phi(K_1).
+    \]
+    In Lean~4: \texttt{hofmann\allowbreak{}Mislove\allowbreak{}Equiv},
+    \texttt{hofmann\allowbreak{}Mislove\allowbreak{}Equiv\_\allowbreak{}subset\_\allowbreak{}iff}, and
+    \texttt{hofmann\allowbreak{}Mislove\allowbreak{}Equiv\_\allowbreak{}symm\_\allowbreak{}subset\_\allowbreak{}iff}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Given a Scott-open filter $\mathcal{F}$ and an open set $U \notin \mathcal{F}$,
+we must show $\bigcap \mathcal{F} \not\subseteq U$. Consider the family of open
+sets $W \supseteq U$ such that $W \notin \mathcal{F}$. Because $\mathcal{F}$ is
+Scott-open, the union of any nonempty chain of opens outside $\mathcal{F}$
+remains outside $\mathcal{F}$; by Zorn's lemma there is a maximal open set
+$W_0 \supseteq U$ outside $\mathcal{F}$. Because $\mathcal{F}$ is a filter,
+$W_0$ is meet-prime in $\Olat(X)$: if $A \cap B \subseteq W_0$ with
+$A, B \not\subseteq W_0$, then $A \cup W_0, B \cup W_0 \in \mathcal{F}$ by
+maximality, forcing $(A \cap B) \cup W_0 = W_0 \in \mathcal{F}$, a
+contradiction. Hence $F_0 = X \setminus W_0$ is a nonempty irreducible closed
+set. By sobriety, $F_0 = \cl{\{x\}}$ for a unique $x \in X$. Every $V \in
+\mathcal{F}$ satisfies $V \not\subseteq W_0$, so $V$ meets $F_0 = \cl{\{x\}}$
+and hence $x \in V$; therefore $x \in \bigcap \mathcal{F} \setminus W_0
+\subseteq \bigcap \mathcal{F} \setminus U$. Compactness of $K = \bigcap
+\mathcal{F}$ follows immediately: any open cover $\mathcal{W}$ of $K$ has
+finite unions forming a directed family whose union covers $K$ and hence lies
+in $\mathcal{F}$, so some finite subunion already lies in $\mathcal{F}$ and
+covers $K$.
+\end{proof}
+
+\section{The Hofmann--Lawson and Xi--Lawson Theorems}
+\label{sec:thm-hofmann-lawson-xi}
+
+While core-compactness is strictly weaker than local compactness in general
+(\cref{sec:sp-hofmann-lawson}), sobriety bridges the gap---and remarkably,
+well-filteredness alone suffices to upgrade core-compactness to \emph{both}
+local compactness and sobriety~\cite{hofmann-lawson1978,xi-lawson2017}.
+
+\begin{theorem}[Hofmann--Lawson and Xi--Lawson Theorems]
+\label{thm:hofmann-lawson-xi}
+Let $X$ be a $\Tzero$ topological space.
+\begin{enumerate}
+  \item \textbf{Hofmann--Lawson:} If $X$ is sober, then $X$ is core-compact if
+    and only if $X$ is locally compact:
+    \[
+      \Sob \land \Core \iff \Sob \land \LCmp.
+    \]
+    In Lean~4: \texttt{locally\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}sober\_\allowbreak{}of\_\allowbreak{}core\allowbreak{}Compact} and
+    \texttt{sober\_\allowbreak{}core\allowbreak{}Compact\_\allowbreak{}iff\_\allowbreak{}sober\_\allowbreak{}locally\allowbreak{}Compact}.
+  \item \textbf{Xi--Lawson:} If $X$ is well-filtered and core-compact, then
+    $X$ is both locally compact and sober:
+    \[
+      \WF \land \Core \implies \LCmp \land \Sob.
+    \]
+    In Lean~4: \texttt{locally\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}well\allowbreak{}Filtered\_\allowbreak{}of\_\allowbreak{}core\allowbreak{}Compact}
+    and \texttt{sober\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}well\allowbreak{}Filtered\_\allowbreak{}of\_\allowbreak{}core\allowbreak{}Compact}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+The key engine is the \emph{interpolation property} of the way-below relation
+in a core-compact space (\texttt{Core\allowbreak{}Compact\allowbreak{}Space.\allowbreak{}interpolate}): whenever
+$V \llopen U$, there exists an open set $W$ with $V \llopen W \llopen U$. Given
+$x \in U$, choose $V_0$ open with $x \in V_0 \llopen U$ and iterate
+interpolation inductively to build a \emph{descending} chain
+$U = W_0 \gg W_1 \gg W_2 \gg \cdots$ with $V_0 \llopen W_n$ for every $n$. For
+a sober space, the collection
+$\mathcal{F} = \{ W \in \Olat(X) \mid \exists n,\; W_n \subseteq W \}$
+is a Scott-open filter (any directed union covering some $W_n$ covers $W_{n+1}$
+with a finite subunion, since $W_{n+1} \llopen W_n$), so by
+\cref{thm:hofmann-mislove} its intersection $K = \bigcap_n W_n$ is a compact
+saturated neighbourhood satisfying $x \in V_0 \subseteq K \subseteq U$.
+
+For the stronger Xi--Lawson theorem (assuming only $\WF \land \Core$), one
+first shows that on any well-filtered space, the intersection of any nonempty
+filtered family of compact saturated sets is again compact and saturated
+(\texttt{is\allowbreak{}Compact\_\allowbreak{}and\_\allowbreak{}is\allowbreak{}Saturated\_\allowbreak{}s\allowbreak{}Inter\_\allowbreak{}of\_\allowbreak{}well\allowbreak{}Filtered}).
+To establish local compactness without sobriety, one proves directly that every
+open set $U \ni x$ contains a compact saturated neighbourhood by refining the
+interpolation chain via well-filteredness; once $\LCmp$ holds, sobriety follows
+from \texttt{sober\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}well\allowbreak{}Filtered\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Compact}:
+if $F$ is a nonempty irreducible closed set, the family of compact saturated
+sets whose \emph{interior} meets $F$,
+$\{K \mid K \text{ compact saturated},\; \Int(K) \cap F \ne \emptyset\}$,
+is filtered (by irreducibility of $F$ and local compactness), and
+well-filteredness produces a point $x \in F$ whose closure must equal $F$.
+\end{proof}
+
+\section{Continuous and Algebraic Domain Characterisations}
+\label{sec:thm-domains}
+
+How do the intrinsic topological properties $\Csp$, $\Bsp$, and $\Dsp$ match
+Dana Scott's order-theoretic definitions of continuous and algebraic
+domains~\cite{scott1972,abramsky-jung1994,gierz-et-al2003}?
+
+\begin{definition}[Order-theoretic way-below relation and continuous/algebraic dcpos]
+Let $(X, \le_\tau)$ be the specialisation poset of a $\Tzero$ space $X$.
+\begin{enumerate}
+  \item $X$ is a \emph{dcpo} (\texttt{Is\allowbreak{}Spec\allowbreak{}Dcpo}) if every nonempty directed
+    subset of $(X, \le_\tau)$ has a least upper bound.
+  \item For $x, y \in X$, $x$ is \emph{way below} $y$, written $x \ll y$
+    (\texttt{Spec\allowbreak{}Way\allowbreak{}Below}), if whenever $D \subseteq X$ is nonempty and
+    directed with $y \le_\tau \sup D$, there exists $d \in D$ with $x \le_\tau
+    d$. An element $k \in X$ is \emph{compact} (or \emph{finite}) if $k \ll k$.
+  \item $X$ is a \emph{continuous dcpo} (\texttt{Is\allowbreak{}Continuous\allowbreak{}Dcpo}) if it is a
+    dcpo and for every $y \in X$, the set $\{x \mid x \ll y\}$ is nonempty,
+    directed, and has supremum $y$.
+  \item $X$ is an \emph{algebraic dcpo} (\texttt{Is\allowbreak{}Algebraic\allowbreak{}Dcpo}) if it is a
+    dcpo and for every $y \in X$, the set $\{k \mid k \ll k \text{ and }
+    k \le_\tau y\}$ is nonempty, directed, and has supremum $y$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Topological characterisation of continuous and algebraic domains]
+\label{thm:continuous-algebraic-domains}
+Let $X$ be a $\Tzero$ topological space.
+\begin{enumerate}
+  \item If $X$ is a $C$-space and a $d$-space, then the order-theoretic
+    way-below relation coincides with topological interior of saturation:
+    \[
+      x \ll y \iff y \in \Int(\up x).
+    \]
+    In Lean~4: \texttt{spec\allowbreak{}Way\allowbreak{}Below\_\allowbreak{}iff\_\allowbreak{}mem\_\allowbreak{}interior\_\allowbreak{}saturation}.
+  \item $X$ is a $C$-space and a $d$-space if and only if $(X, \le_\tau)$ is a
+    continuous dcpo and $\tau$ is its Scott topology:
+    \[
+      (\Csp \land \Dsp) \iff (\text{$(X, \le_\tau)$ is a continuous dcpo} \land \Scott).
+    \]
+    In Lean~4: \texttt{c\allowbreak{}Space\_\allowbreak{}d\allowbreak{}Space\_\allowbreak{}iff\_\allowbreak{}continuous\allowbreak{}Dcpo\_\allowbreak{}scott}.
+  \item $X$ is a $B$-space and a $d$-space if and only if $(X, \le_\tau)$ is an
+    algebraic dcpo and $\tau$ is its Scott topology:
+    \[
+      (\Bsp \land \Dsp) \iff (\text{$(X, \le_\tau)$ is an algebraic dcpo} \land \Scott).
+    \]
+    In Lean~4: \texttt{b\allowbreak{}Space\_\allowbreak{}d\allowbreak{}Space\_\allowbreak{}iff\_\allowbreak{}algebraic\allowbreak{}Dcpo\_\allowbreak{}scott}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+In a $C$-space that is a $d$-space, if $y \in \Int(\up x)$ and $D$ is a
+directed set with $y \le_\tau \sup D$, then $\sup D \in \Int(\up x)$; since $X$
+is a $d$-space, $\sup D \in \cl{D}$, so $\Int(\up x)$ meets $D$ at some
+$d \in D$, giving $x \le_\tau d$. Conversely, if $x \ll y$, then the $C$-space
+axiom ensures $\{z \mid y \in \Int(\up z)\}$ is directed with supremum $y$, so
+$x \le_\tau z$ for some $z$ with $y \in \Int(\up z) \subseteq \Int(\up x)$.
+Once $x \ll y \iff y \in \Int(\up x)$ is established, both equivalences follow
+cleanly by checking that the sets $\Int(\up x)$ form a basis of the Scott
+topology of $(X, \le_\tau)$, with compact elements $k \ll k$ corresponding
+precisely to points whose principal upper set $\up k$ is open.
+\end{proof}
+
+\section{Ern\'e's ABC and Alexandrov--Kripke Equivalences}
+\label{sec:thm-erne}
+
+Ern\'e~\cite{erne1991} systematically mapped the boundary between Alexandrov
+spaces (the $A$-spaces), $B$-spaces, and $C$-spaces. Together with the
+order-theoretic characterisation of completeness and Noetherianity on
+Alexandrov spaces, we obtain four crisp equivalences:
+
+\begin{theorem}[Ern\'e's ABC and Alexandrov--Kripke equivalences]
+\label{thm:erne-abc}
+Let $X$ be a $\Tzero$ topological space.
+\begin{enumerate}
+  \item \textbf{Ern\'e's $A = T_D \cap C$ theorem:}
+    \[
+      \Alex \iff (\TD \land \Csp).
+    \]
+    In Lean~4: \texttt{alexandrov\allowbreak{}Discrete\_\allowbreak{}iff\_\allowbreak{}td\allowbreak{}Space\_\allowbreak{}and\_\allowbreak{}c\allowbreak{}Space}.
+  \item \textbf{Alexandrov $d$-spaces:} If $X$ is Alexandrov, then $X$ is a
+    $d$-space if and only if $(X, \le_\tau)$ has no infinite strictly ascending
+    chain $x_0 <_\tau x_1 <_\tau x_2 <_\tau \cdots$:
+    \[
+      \Alex \implies \bigl(\Dsp \iff \text{no infinite strictly ascending chain}\bigr).
+    \]
+    In Lean~4: \texttt{alexandrov\_\allowbreak{}d\allowbreak{}Space\_\allowbreak{}iff\_\allowbreak{}no\allowbreak{}Strict\allowbreak{}Asc\allowbreak{}Chain}.
+  \item \textbf{Alexandrov Noetherian spaces:} If $X$ is Alexandrov, then $X$
+    is Noetherian if and only if every subset $S \subseteq X$ is contained in
+    the saturation of a finite subset of $S$ (equivalently, $(X, \le_\tau)$ is
+    a well-quasi-order / has no infinite descending chain and no infinite
+    antichain, with every upper set finitely generated):
+    In Lean~4: \texttt{alexandrov\_\allowbreak{}noetherian\_\allowbreak{}iff\_\allowbreak{}finite\_\allowbreak{}minimals}.
+  \item \textbf{Finite $\Tzero$ characterisation:}
+    \[
+      \Fin \iff (\Alex \land \Noeth \land \Dsp).
+    \]
+    In Lean~4: \texttt{finite\_\allowbreak{}iff\_\allowbreak{}alexandrov\_\allowbreak{}noetherian\_\allowbreak{}d\allowbreak{}Space}.
+\end{enumerate}
+\end{theorem}
+
+\section{The Day--Kelly and Isbell Exponentiability Theorem}
+\label{sec:thm-exponentiability}
+
+In Cartesian closed categories for denotational semantics, one needs function
+spaces $Y^X$ such that continuous maps $Z \times X \to Y$ correspond naturally
+to continuous maps $Z \to Y^X$. When $Y = \Sierp$ is the Sierpi\'nski space,
+continuous maps $X \to \Sierp$ correspond bijectively to open subsets of $X$,
+and the question becomes: for which topological spaces $X$ does the lattice of
+open sets $\Olat(X)$ carry a topology making evaluation
+$\mathrm{ev} \colon \Olat(X) \times X \to \Sierp$ continuous and currying
+$C(Z \times X, \Sierp) \cong C(Z, \Olat(X))$ natural?
+Day and Kelly~\cite{day-kelly1970} and Isbell~\cite{isbell1975} proved that
+the exact answer is \emph{core-compactness} (see also
+Escard\'o and Heckmann~\cite{escardo-heckmann2001}).
+
+\begin{theorem}[Day--Kelly / Isbell Exponentiability Theorem]
+\label{thm:day-kelly-isbell}
+For any topological space $X$, the following are equivalent:
+\begin{enumerate}
+  \item $X$ is core-compact ($\Core$).
+  \item $X$ is \emph{Sierpi\'nski-exponentiable}
+    (\texttt{Is\allowbreak{}Exponentiable\allowbreak{}Sierpinski}): there exists a topology on $\Olat(X)$
+    such that evaluation $\mathrm{ev}(U, x) \iff x \in U$ is continuous as a
+    map $\Olat(X) \times X \to \Sierp$, and for every space $Z$ and every
+    continuous map $f \colon Z \times X \to \Sierp$, the curried map
+    $z \mapsto \{x \in X \mid f(z, x)\}$ is continuous $Z \to \Olat(X)$.
+\end{enumerate}
+Moreover, when $X$ is core-compact, the witnessing topology on $\Olat(X)$ is
+precisely the Scott topology \texttt{scott\allowbreak{}Opens\allowbreak{}Topology X}, yielding the
+canonical currying bijection \texttt{curry\allowbreak{}Opens\allowbreak{}Equiv}.
+In Lean~4: \texttt{core\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}iff\_\allowbreak{}exponentiable\_\allowbreak{}sierpinski},
+\texttt{continuous\_\allowbreak{}eval\_\allowbreak{}scott\allowbreak{}Opens\_\allowbreak{}of\_\allowbreak{}core\allowbreak{}Compact},
+\texttt{continuous\_\allowbreak{}curry\allowbreak{}Opens\_\allowbreak{}scott\allowbreak{}Opens}, and
+\texttt{curry\allowbreak{}Opens\allowbreak{}Equiv}.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+If $X$ is core-compact, endow $\Olat(X)$ with its Scott topology
+(\texttt{scott\allowbreak{}Opens\allowbreak{}Topology X}). Currying any continuous map
+$f \colon Z \times X \to \Sierp$ is always continuous into the Scott topology
+even without core-compactness (\texttt{continuous\_\allowbreak{}curry\allowbreak{}Opens\_\allowbreak{}scott\allowbreak{}Opens}).
+For continuity of evaluation $\mathrm{ev} \colon \Olat(X) \times X \to \Sierp$,
+given $(U, x)$ with $x \in U$, core-compactness supplies $V \in \Olat(X)$ with
+$x \in V \llopen U$; then $\mathcal{U} = \{ W \in \Olat(X) \mid V \llopen W \}$
+is Scott-open in $\Olat(X)$ (by interpolation of $\llopen$), contains $U$, and
+satisfies $\mathcal{U} \times V \subseteq \mathrm{ev}^{-1}(\{\top\})$.
+
+Conversely, suppose $\Olat(X)$ carries some exponential topology $\sigma$.
+Given $x \in U \in \Olat(X)$, continuity of $\mathrm{ev}$ at $(U, x)$ yields
+$\mathcal{W} \in \sigma$ and $V \in \Olat(X)$ with $U \in \mathcal{W}$,
+$x \in V$, and $\mathcal{W} \times V \subseteq \mathrm{ev}^{-1}(\{\top\})$.
+One verifies directly via the universal property applied to directed-union
+test spaces that $\sigma$ is coarser than the Scott topology, so
+$\mathcal{W}$ is Scott-open; any open cover of $U$ has finite subunions
+directed with union $\supseteq U \in \mathcal{W}$, forcing some finite subunion
+$W_0 \in \mathcal{W}$, whence $V \subseteq W_0$. Thus $x \in V \llopen U$.
+\end{proof}
+
+\section{The Non-Hausdorff Baire Category Theorem}
+\label{sec:thm-baire}
+
+\begin{theorem}[Non-Hausdorff Baire Category Theorem]
+\label{thm:baire-lcmp-wf}
+Every locally compact well-filtered topological space is a Baire space:
+\[
+  \LCmp \land \WF \implies \Baire.
+\]
+In particular, every locally compact sober space, every continuous domain,
+every spectral space, and every stably compact space is a Baire space.
+In Lean~4: \texttt{baire\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}of\_\allowbreak{}well\allowbreak{}Filtered} and
+\texttt{baire\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}locally\allowbreak{}Compact\_\allowbreak{}of\_\allowbreak{}sober}.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Let $\{U_n\}_{n \in \N}$ be a sequence of dense open subsets of $X$, and let
+$W_0$ be any nonempty open set. We build inductively a decreasing sequence of
+nonempty open sets $W_n$ and compact saturated sets $K_n$ such that
+$W_{n+1} \subseteq K_{n+1} \subseteq W_n \cap U_n$: since $U_n$ is dense,
+$W_n \cap U_n$ is nonempty; pick a point $x_n \in W_n \cap U_n$, apply local
+compactness to find open $W_{n+1}$ and compact $C_{n+1}$ with
+$x_n \in W_{n+1} \subseteq C_{n+1} \subseteq W_n \cap U_n$, and set
+$K_{n+1} = \up C_{n+1}$ (which remains compact and still lies inside the open
+upper set $W_n \cap U_n$). Then $\{K_n\}_{n \ge 1}$ is a decreasing (hence
+filtered) chain of nonempty compact saturated sets. By well-filteredness
+applied to $U = \emptyset$, $\bigcap_{n \ge 1} K_n$ cannot be empty, so there
+exists $y \in \bigcap_{n \ge 1} K_n \subseteq W_0 \cap \bigcap_{n \in \N} U_n$.
+\end{proof}
+
+\section{Nachbin--Hochster Patch Duality}
+\label{sec:thm-patch-duality}
+
+Stably compact spaces and spectral spaces are the exact non-Hausdorff
+analogues of compact Hausdorff spaces and Stone spaces. The bridge between them
+is the \emph{patch topology} (also called the \emph{constructible topology} in
+algebraic geometry)~\cite{nachbin1965,hochster1969,priestley1970,
+goubault-larrecq2013,dickmann-schwartz-tressl2019}.
+
+\begin{definition}[Cocompact and patch topologies]
+Let $(X, \tau)$ be a topological space.
+\begin{enumerate}
+  \item The \emph{cocompact topology} $\tau^d$ (\texttt{cocompact\allowbreak{}Topology X})
+    is the topology generated by the complements $X \setminus K$ of compact
+    saturated subsets $K \subseteq X$.
+  \item The \emph{patch topology} $\tau^{\mathrm{patch}} = \tau \vee \tau^d$
+    (\texttt{patch\allowbreak{}Topology X}) is the join of $\tau$ and $\tau^d$, generated by
+    all open sets $U \in \tau$ together with all complements $X \setminus K$ of
+    compact saturated sets $K$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Nachbin--Hochster Patch Duality and $\Tone$ Collapses]
+\label{thm:nachbin-hochster-duality}
+Let $X$ be a $\Tzero$ topological space.
+\begin{enumerate}
+  \item \textbf{Nachbin / Hochster compact Hausdorff patch:} If $X$ is stably
+    compact ($\Sob \land \Cmp \land \LCmp \land \Coh$), then $(X,
+    \tau^{\mathrm{patch}})$ is compact and Hausdorff!
+    In Lean~4: \texttt{patch\allowbreak{}Topology\_\allowbreak{}compact\_\allowbreak{}t2}.
+  \item \textbf{Hochster zero-dimensional patch:} If $X$ has a compact-open
+    basis ($\COB$), then $(X, \tau^{\mathrm{patch}})$ is zero-dimensional. In
+    particular, if $X$ is spectral, then $(X, \tau^{\mathrm{patch}})$ is a
+    Stone space (compact, Hausdorff, and zero-dimensional).
+    In Lean~4: \texttt{patch\allowbreak{}Topology\_\allowbreak{}zero\allowbreak{}Dimensional} and
+    \texttt{spectral\allowbreak{}Space\_\allowbreak{}iff\_\allowbreak{}study}.
+  \item \textbf{Collapse on $\Tone$ spaces:}
+    \begin{align*}
+      (\text{stably compact} \land \Tone) &\iff (\Cmp \land \Ttwo), \\
+      (\text{spectral} \land \Tone) &\iff (\Cmp \land \Ttwo \land \ZD).
+    \end{align*}
+    In Lean~4: \texttt{stably\allowbreak{}Compact\_\allowbreak{}t1\_\allowbreak{}iff\_\allowbreak{}compact\_\allowbreak{}t2} and
+    \texttt{spectral\_\allowbreak{}t1\_\allowbreak{}iff\_\allowbreak{}stone}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+For Hausdorffness of $\tau^{\mathrm{patch}}$, given $x \ne y$ in a $\Tzero$
+space, without loss of generality $x \not\le_\tau y$, so there is an open set
+$U$ with $x \in U$ and $y \notin U$. By local compactness, find open $V$ and
+compact saturated $K$ with $x \in V \subseteq K \subseteq U$; then $V \in \tau$
+and $X \setminus K \in \tau^d$ are disjoint patch-open neighbourhoods of $x$
+and $y$.
+
+Compactness of $\tau^{\mathrm{patch}}$ is the heart of the theorem, proved via
+the Alexander subbase theorem. Given a subbasic cover
+$\mathcal{U} \cup \{X \setminus K_i \mid i \in I\}$ with no finite subcover,
+set $U_0 = \bigcup \mathcal{U}$. By compactness of $X$ (covering the $I =
+\emptyset$ case via $X = \bigcap \emptyset$), coherence, and the absence of
+finite subcovers, the finite intersections of $\{K_i\}_{i \in I}$ (including
+$X$) form a nonempty filtered family of compact saturated sets none of which is
+contained in $U_0$. By well-filteredness (from sobriety),
+$\bigcap_{i \in I} K_i \not\subseteq U_0$, contradicting that the family covers
+$X$.
+
+Finally, if $X$ has a compact-open basis $\mathcal{B}$, every $B \in \mathcal{B}$
+is both open (in $\tau$) and compact saturated (so $X \setminus B \in \tau^d$),
+hence clopen in $\tau^{\mathrm{patch}}$, and complements of arbitrary compact
+saturated sets are unions of complements of finite unions of basic compact
+opens, yielding a clopen basis for $\tau^{\mathrm{patch}}$.
+\end{proof}
+
+\section{Kleene's Fixed-Point Theorem on \texorpdfstring{$d$}{d}-Spaces}
+\label{sec:thm-kleene}
+
+The bridge from topology back to recursive program semantics is Kleene's
+fixed-point theorem~\cite{kleene1952,abramsky-jung1994,goubault-larrecq2013}:
+every continuous endomap on a pointed $d$-space has a least fixed point given
+by the supremum of the Kleene chain $\bot \le_\tau f(\bot) \le_\tau f^2(\bot)
+\le_\tau \cdots$.
+
+\begin{theorem}[Kleene's Fixed-Point Theorem on $d$-spaces]
+\label{thm:kleene}
+Let $X$ be a $d$-space with a least element $\bot \in X$ under the
+specialisation order ($\forall x \in X,\; \bot \le_\tau x$), and let
+$f \colon X \to X$ be a continuous map. Then there exists a unique point
+$\mu f \in X$ such that:
+\begin{enumerate}
+  \item $\mu f$ is the $\le_\tau$-least upper bound of the Kleene chain
+    $\{ f^n(\bot) \mid n \in \N \}$;
+  \item $f(\mu f) = \mu f$;
+  \item $\mu f \le_\tau y$ for every fixed point (indeed every pre-fixed point
+    $f(y) \le_\tau y$) $y \in X$.
+\end{enumerate}
+In Lean~4: \texttt{kleene\_\allowbreak{}least\allowbreak{}Fixed\allowbreak{}Point}.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Because $f$ is continuous, it is $\le_\tau$-monotone, so induction shows
+$f^n(\bot) \le_\tau f^{n+1}(\bot)$ for all $n \in \N$; hence the Kleene chain
+$C = \{f^n(\bot) \mid n \in \N\}$ is nonempty and directed. Since $X$ is a
+$d$-space, $C$ has a least upper bound $\mu f$ with $\mu f \in \cl{C}$. By
+monotonicity, $f^n(\bot) \le_\tau \mu f \implies f^{n+1}(\bot) \le_\tau
+f(\mu f)$, whence $\mu f \le_\tau f(\mu f)$. Conversely, by continuity of $f$,
+$f(\mu f) \in f(\cl{C}) \subseteq \cl{f(C)} \subseteq \cl{C} \subseteq
+\cl{\{\mu f\}}$, giving $f(\mu f) \le_\tau \mu f$. Antisymmetry (from $\Tzero$)
+yields $f(\mu f) = \mu f$. Finally, if $f(y) \le_\tau y$, induction shows
+$f^n(\bot) \le_\tau y$ for all $n$, so $\mu f \le_\tau y$.
+\end{proof}
