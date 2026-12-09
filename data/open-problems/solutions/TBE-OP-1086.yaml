@@ -7,17 +7,18 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1086.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/165
-notes: 'No: for no nonempty Tychonoff space X with C_p(X) Fréchet–Urysohn does the point-picker have a
-  winning strategy in CD(C_p(X)). The question (V. V. Tkachuk, C_p-theory in 2022, Questions and Answers
-  in General Topology 41 (2023), Problem 47) was not read in the original; the formalized reading (the
-  point-picker, with perfect information, wins the closed discrete selection game CD(C_p(X)), the other
-  player naming arbitrary nonempty open sets) matches the description of CD(X) in S. Clontz and J. Holshouser,
-  Limited information strategies and discrete selectivity, Topology Appl. (2019) (read as the preprint
-  arXiv:1806.06001), and a search-engine excerpt of a talk abstract by L. Chiozini quoting the question.
-  Chiozini''s paper addressing it (Acta Math. Hungar. 177 (2025) 326–338) was not read. No source that
-  was read states this answer. It can also be obtained by combining published results: C_p(X) Fréchet–Urysohn
-  makes X a γ-space, hence S₁(Ω, Γ) and so S₁(Ω, Ω) (Gerlits and Nagy 1982, not read), and by Clontz–Holshouser,
-  Theorem 23 of the preprint, the picker wins CD(C_p(X)) exactly when X fails S₁(Ω, Ω). The Lean proof
-  does not use that route: it is a direct argument by the agents (a diagonal choice along the countable
-  tree of plays, using the Fréchet–Urysohn property of C_p(X) at the zero function). Not checked by a
-  human. Not claimed as new.'
+notes: 'No: for no nonempty Tychonoff space X with C_p(X) Fréchet–Urysohn does the point-picker have
+  a winning strategy in CD(C_p(X)). The question (V. V. Tkachuk, C_p-theory in 2022, Questions and
+  Answers in General Topology 41 (2023), Problem 47) was read after the original pull request and
+  agrees with the formalized reading; that reading (the point-picker, with perfect information, wins
+  the closed discrete selection game CD(C_p(X)), the other player naming arbitrary nonempty open
+  sets) matches the description of CD(X) in S. Clontz and J. Holshouser, Limited information
+  strategies and discrete selectivity, Topology Appl. (2019) (read as the preprint
+  arXiv:1806.06001), and a search-engine excerpt of a talk abstract by L. Chiozini quoting the
+  question. Chiozini''s paper addressing it (Acta Math. Hungar. 177 (2025) 326–338) was not read. No
+  source that was read states this answer. It can also be obtained by combining published results:
+  C_p(X) Fréchet–Urysohn makes X a γ-space, hence S₁(Ω, Γ) and so S₁(Ω, Ω) (Gerlits and Nagy 1982,
+  not read), and by Clontz–Holshouser, Theorem 23 of the preprint, the picker wins CD(C_p(X))
+  exactly when X fails S₁(Ω, Ω). The Lean proof does not use that route: it is a direct argument by
+  the agents (a diagonal choice along the countable tree of plays, using the Fréchet–Urysohn
+  property of C_p(X) at the zero function). Not checked by a human. Not claimed as new.'
