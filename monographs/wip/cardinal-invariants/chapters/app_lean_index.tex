@@ -1,23 +1,27 @@
 % Appendix C: Lean 4 Module and Theorem Index
 
-This appendix indexes the eight Lean~4 modules under
-\texttt{lean/TopologyByExample/Cardinals/} that back every definition,
-inequality, space construction, and classification count in this monograph. All
-modules compile with \texttt{lake build -{}-wfail}, pass \texttt{lake lint}, and
-contain zero \texttt{sorry} placeholders. Every main classification theorem in
-\texttt{ClassicSixWitnesses.lean} is explicitly audited by
-\texttt{assert\_standard\_axioms} to depend solely on Lean's three standard
-axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+This appendix indexes the fourteen Lean~4 modules under
+\texttt{lean/TopologyByExample/Cardinals/} together with the two dedicated
+forcing relative-consistency modules under
+\texttt{lean/TopologyByExample/Forcing/Examples/} that back every definition,
+inequality, space construction, forcing model, and classification count in this
+monograph. All modules compile with \texttt{lake build -{}-wfail}, pass
+\texttt{lake lint}, and contain zero \texttt{sorry} placeholders. Every main
+classification theorem in \texttt{ClassicSixWitnesses.lean} and every
+\texttt{ConsistentWithZFC} certificate in \texttt{GchConsistency.lean} is
+explicitly audited by \texttt{assert\_standard\_axioms} to depend solely on
+Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}).
 
 \section{Module Architecture}
 \label{sec:lean-architecture}
 
-\Cref{tab:lean-modules} summarizes the eight modules in dependency order, their
+\Cref{tab:lean-modules} summarizes the sixteen modules in dependency order, their
 exact line counts, and their roles in the library.
 
 \begin{table}[ht!]
 \centering
-\caption{Overview of the \texttt{TopologyByExample.Cardinals} Lean~4 library.}
+\caption{Overview of the \texttt{TopologyByExample.Cardinals} and Bucket~B/D forcing Lean~4 modules.}
 \label{tab:lean-modules}
 \footnotesize
 \begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
@@ -27,11 +31,12 @@ Module & Lines & Role \\
 \texttt{Basic.lean} & 772 &
   All 15 classical $\aleph_0$-floored cardinal functions, countability bridges,
   homeomorphism invariance, and attainment lemmas. \\
-\texttt{Inequalities.lean} & 1{,}427 &
-  Linear Hasse diagram, exponential bounds (Posp\'{\i}\v{s}il,
+\texttt{Inequalities.lean} & 1{,}828 &
+  Linear Hasse diagram, nine exponential bounds (Posp\'{\i}\v{s}il,
   Arhangel'ski\u{\i} via Pol's closure proof, Hajnal--Juh\'asz,
-  $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$, and $w(X) \le 2^{d(X)}$ for
-  regular spaces), and $\CH$/$\GCH$ gap rules. \\
+  $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$, $w(X) \le 2^{d(X)}$ for
+  regular spaces, $w(X) \le 2^{2^{d(X) L(X)}}$, and
+  $d(X) \le \chi(X)^{c(X) L(X)}$), and $\CH$/$\GCH$ gap rules. \\
 \texttt{Operators.lean} & 1{,}006 &
   Tropical disjoint-sum exactness, finite-product formulas, subspace
   monotonicity, and continuous-surjection monotonicity. \\
@@ -49,16 +54,50 @@ Module & Lines & Role \\
   Kat\v{e}tov-on-dense and higher separable-filter refinements, K\"onig's
   diagonalization $\beth_\omega < \beth_\omega^{\aleph_0}$, and the
   singular-cofinality $\beth_\omega$ Baire, tree, and Sorgenfrey--Baire family. \\
-\texttt{ClassicSix.lean} & 1{,}057 &
+\texttt{SpacesGchCore.lean} & 2{,}125 &
+  Punctured-sequence spaces (\texttt{PunctureSeq}), general independent-tail
+  apex operator (\texttt{IndepTailApex}), dense one-point spaces
+  (\texttt{DenseOnePoint}), and controlled-size Kat\v{e}tov dense subspaces
+  (\texttt{KatetovDenseSub}). \\
+\texttt{SpacesGchSuccessors.lean} & 1{,}857 &
+  Successor-ordinal final-segment topologies (\texttt{FinalSegCantor},
+  \texttt{FinalSegBaire}) and split lexicographic cubes
+  (\texttt{SplitLexCube}). \\
+\texttt{SpacesGchFrontier.lean} & 2{,}056 &
+  Singular strong-limit $\sigma$-compact dense subspaces
+  (\texttt{SingDenseOnePoint}), Bernstein-partitioned refinements
+  (\texttt{BernsteinBetaN}, \texttt{BernsteinSigCant}), and the $\GCH$
+  first-countable dominating-family space (\texttt{FirstCountableCMaxL}). \\
+\texttt{SpacesHigherSuslin.lean} & 1{,}003 &
+  Higher normal binary $\kappa^+$-Souslin trees, compact Souslin continua
+  (\texttt{HigherSuslinContinuum}, \texttt{HigherSuslinPinned}), and all $4$
+  Bucket~B witnesses under $\GCH \land \mathtt{ExistsHigherSouslinTrees123}$. \\
+\texttt{SpacesBucketD.lean} & 376 &
+  Combinatorial countable clopen base systems on $\omega_2$
+  (\texttt{FirstCountableOmegaTwoBase}), \texttt{BucketD1Space}, and
+  \texttt{BucketD2Space}, realising both Bucket~D profiles under $\CH$. \\
+\texttt{Forcing/.../HigherSouslinGCH.lean} & 6{,}505 &
+  Closed sentences \texttt{gchSentence} and
+  \texttt{existsHigherSouslinTrees123Sentence}, and a $3$-step reverse-order
+  $\kappa$-closed $\kappa^+$-cc forcing iteration over $L$ preserving $\GCH$. \\
+\texttt{Forcing/.../BucketDGCH.lean} & 9{,}649 &
+  Closed sentences \texttt{existsBucketD1Sentence} and
+  \texttt{existsBucketD2Sentence}, and a single countably closed $\aleph_2$-cc
+  forcing over $L$ preserving $\GCH$ and adding both Bucket~D witnesses. \\
+\texttt{GchConsistency.lean} & 780 &
+  Faithfulness bridges to $\mathtt{Set.univ} : \mathtt{Set}\;\mathtt{ZFSet}$
+  and \texttt{ConsistentWithZFC} certificates for $\GCH$, Bucket~B, and
+  Bucket~D, audited by \texttt{assert\_standard\_axioms}. \\
+\texttt{ClassicSix.lean} & 1{,}133 &
   40-property binary encoding, dense-rank framework, injectivity on valid
-  profiles, and $\ZFC$/$\CH$/$\GCH$ cover theorems ($2{,}862$, $703$, $306$). \\
-\texttt{ClassicSixWitnesses.lean} & 2{,}329 &
-  Beth, singular-$\omega$, and $\aleph_n$ chains, $174$ $\ZFC$ sum-of-atoms
-  recipes ($158$ Beth + $16$ singular-$\omega$), $677$ conditional gap recipes
-  under $\aleph_\omega \le \cont$ ($672$ Beth + $5$ singular-$\omega$), $677$
-  strict $\ZFC$-independence pairs, and \texttt{assert\_standard\_axioms} checks. \\
+  profiles, and $\ZFC$/$\CH$/$\GCH$ cover theorems ($2{,}854$, $699$, $304$). \\
+\texttt{ClassicSixWitnesses.lean} & 3{,}696 &
+  Five pure-$\ZFC$ witness evaluators ($277$ profiles), $\CH$ ($279$), $\GCH$
+  ($286$), Bucket~B ($290$), Bucket~D ($288$), combined Buckets~B+D ($292$),
+  $677$ conditional gap recipes under $\aleph_\omega \le \cont$ ($954$ total),
+  $677$ strict $\ZFC$-independence pairs, and \texttt{assert\_standard\_axioms}. \\
 \midrule
-Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
+Total & 38{,}794 & Self-contained cardinal-functions and Bucket~B/D forcing library. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -113,11 +152,14 @@ Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
     \texttt{card\_le\_density\_pow\_character},
     \texttt{card\_le\_two\_pow\_character\_mul\_lindelofDegree},
     \texttt{card\_le\_two\_pow\_cellularity\_mul\_character},
+    \texttt{weight\_le\_two\_pow\_two\_pow\_density\_mul\_lindelofDegree},
+    \texttt{density\_le\_character\_pow\_cellularity\_mul\_lindelofDegree},
     \texttt{card\_le\_continuum\_of\_weight\_le\_aleph0},
     \texttt{weight\_le\_continuum\_of\_card\_le\_aleph0},
     \texttt{card\_le\_continuum\_of\_density\_le\_continuum\_of\_character\_le\_aleph0},
     \texttt{card\_le\_continuum\_of\_cellularity\_le\_aleph0\_of\_character\_le\_aleph0},
-    \texttt{card\_le\_continuum\_of\_character\_le\_aleph0\_of\_lindelofDegree\_le\_aleph0}.
+    \texttt{card\_le\_continuum\_of\_character\_le\_aleph0\_of\_lindelofDegree\_le\_aleph0},
+    \texttt{density\_le\_continuum\_of\_ccc\_lindelof\_character\_le\_continuum}.
   \item \emph{Set-theoretic hypotheses:}
     \texttt{GCH}, \texttt{ch\_of\_gch},
     \texttt{not\_strict\_between\_aleph0\_continuum\_of\_ch},
@@ -197,6 +239,67 @@ Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
     \texttt{classicSixVec\_sorgenfreyBaire}.
 \end{itemize}
 
+\subsection{\texttt{TopologyByExample.Cardinals.SpacesGchCore}, \texttt{SpacesGchSuccessors}, and \texttt{SpacesGchFrontier}}
+
+\begin{itemize}
+  \item \emph{Core $\ZFC$ operators and refinements (\texttt{SpacesGchCore.lean}):}
+    \texttt{PunctureSeq}, \texttt{classicSixVec\_punctureSeq},
+    \texttt{DiscreteWitness}, \texttt{IndepTailApex},
+    \texttt{classicSixVec\_indepTailApex},
+    \texttt{classicSixVec\_indepTailApex\_sigmaZero},
+    \texttt{classicSixVec\_indepTailApex\_fortCard},
+    \texttt{classicSixVec\_indepTailApex\_katetovDenseSig},
+    \texttt{DenseOnePoint}, \texttt{KatetovDenseSub},
+    \texttt{classicSixVec\_katetovDenseSub},
+    \texttt{classicSixVec\_indepTailApex\_denseOnePoint\_sum\_katetov}.
+  \item \emph{Successor-ordinal topologies and split cubes (\texttt{SpacesGchSuccessors.lean}):}
+    \texttt{SuccOrdIdx}, \texttt{FinalSegTop}, \texttt{FinalSegCantor},
+    \texttt{classicSixVec\_finalSegCantor}, \texttt{FinalSegBaire},
+    \texttt{classicSixVec\_finalSegBaire}, \texttt{SplitLexCube},
+    \texttt{classicSixVec\_indepTailApex\_splitLexCube\_sq},
+    \texttt{small\_exp\_aleph1\_of\_ch}, \texttt{small\_exp\_succ\_of\_gch}.
+  \item \emph{Singular strong-limit, Bernstein, and $\GCH$ families (\texttt{SpacesGchFrontier.lean}):}
+    \texttt{bethSeqFrom}, \texttt{bethOmega2}, \texttt{SingDenseOnePoint},
+    \texttt{classicSixVec\_indepTailApex\_singDenseOnePoint},
+    \texttt{exists\_bernstein\_split}, \texttt{BernsteinBetaN},
+    \texttt{classicSixVec\_bernsteinBetaN\_apex\_sum\_niemytzki},
+    \texttt{BernsteinSigCant},
+    \texttt{classicSixVec\_bernsteinSigCant\_apex\_sum\_katetov},
+    \texttt{FirstCountableCMaxL},
+    \texttt{classicSixVec\_firstCountableCMaxL}.
+\end{itemize}
+
+\subsection{\texttt{SpacesHigherSuslin}, \texttt{SpacesBucketD}, \texttt{GchConsistency}, and Forcing Models}
+
+\begin{itemize}
+  \item \emph{Bucket~B higher Souslin continua (\texttt{SpacesHigherSuslin.lean}):}
+    \texttt{HigherBinarySouslinTree}, \texttt{ExistsHigherSouslinTrees123},
+    \texttt{HigherSuslinContinuum}, \texttt{HigherSuslinPinned},
+    \texttt{classicSixVec\_higherSuslinPinned},
+    \texttt{classicSixVec\_bucketB\_122012},
+    \texttt{classicSixVec\_bucketB\_233023},
+    \texttt{classicSixVec\_bucketB\_233123},
+    \texttt{classicSixVec\_bucketB\_344234}.
+  \item \emph{Bucket~D first-countable $\aleph_1$-cc spaces (\texttt{SpacesBucketD.lean}):}
+    \texttt{FirstCountableOmegaTwoBase}, \texttt{BucketD1Witness},
+    \texttt{ExistsBucketD1Witness}, \texttt{BucketD1Space},
+    \texttt{classicSixVec\_bucketD1}, \texttt{BucketD2Witness},
+    \texttt{ExistsBucketD2Witness}, \texttt{BucketD2Space},
+    \texttt{classicSixVec\_bucketD2}.
+  \item \emph{Forcing models (\texttt{HigherSouslinGCH.lean} and \texttt{BucketDGCH.lean}):}
+    \texttt{gchSentence}, \texttt{existsHigherSouslinTrees123Sentence},
+    \texttt{exists\_ctm\_satisfies\_gch\_and\_higherSouslinTrees123},
+    \texttt{existsBucketD1Sentence}, \texttt{existsBucketD2Sentence},
+    \texttt{exists\_ctm\_satisfies\_gch\_and\_bucketD}.
+  \item \emph{Faithfulness and \texttt{ConsistentWithZFC} certificates (\texttt{GchConsistency.lean}):}
+    \texttt{gchIn\_univ\_iff}, \texttt{existsHigherSouslinTrees123In\_univ\_iff},
+    \texttt{existsBucketD1WitnessIn\_univ\_iff},
+    \texttt{existsBucketD2WitnessIn\_univ\_iff},
+    \texttt{gchConsistentWithZFC},
+    \texttt{gchAndHigherSouslinTrees123ConsistentWithZFC},
+    \texttt{gchAndBucketDWitnessesConsistentWithZFC}.
+\end{itemize}
+
 \subsection{\texttt{TopologyByExample.Cardinals.ClassicSix} and \texttt{ClassicSixWitnesses}}
 
 \begin{itemize}
@@ -204,11 +307,11 @@ Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
     \texttt{classicEightVec}, \texttt{classicSixPairs},
     \texttt{classicSixProp}, \texttt{classicSixRow}, \texttt{Rank8},
     \texttt{denseRank8}, \texttt{Rank8.row\_injective\_of\_valid},
-    \texttt{zfcCandidates\_length} ($2{,}862$),
-    \texttt{chCandidates\_length} ($703$),
-    \texttt{gchCandidates\_length} ($306$),
-    \texttt{gapCandidates\_length} ($2{,}159$),
-    \texttt{nonGchCandidates\_length} ($2{,}556$).
+    \texttt{zfcCandidates\_length} ($2{,}854$),
+    \texttt{chCandidates\_length} ($699$),
+    \texttt{gchCandidates\_length} ($304$),
+    \texttt{gapCandidates\_length} ($2{,}155$),
+    \texttt{nonGchCandidates\_length} ($2{,}550$).
   \item \emph{Upper-bound covers (\texttt{ClassicSix.lean}):}
     \texttt{denseRank8\_mem\_zfcCandidates},
     \texttt{denseRank8\_mem\_chCandidates},
@@ -219,14 +322,25 @@ Total & 12{,}599 & Self-contained topological cardinal-functions library. \\
     \texttt{realisedRows\_ncard\_le\_ch},
     \texttt{realisedRows\_ncard\_le\_gch}.
   \item \emph{Witness catalogues and independence (\texttt{ClassicSixWitnesses.lean}):}
-    \texttt{bethChain}, \texttt{singChain}, \texttt{condChain},
-    \texttt{condSingChain}, \texttt{ZfcAtom}, \texttt{evalZfcSpace},
-    \texttt{SingAtom}, \texttt{evalSingSpace}, \texttt{zfcRecipes},
-    \texttt{zfcWitnessRanks\_summary}, \texttt{realisedRows\_ncard\_ge\_zfc}
-    ($174$), \texttt{CondAtom}, \texttt{evalCondSpace}, \texttt{CondSingAtom},
-    \texttt{evalCondSingSpace}, \texttt{condRecipes},
+    \texttt{bethChain}, \texttt{singChain}, \texttt{singApexChain},
+    \texttt{succChain}, \texttt{singSuccChain}, \texttt{condChain},
+    \texttt{condSingChain}, \texttt{ZfcAtom}, \texttt{SingAtom},
+    \texttt{SingApexAtom}, \texttt{SuccAtom}, \texttt{SingSuccAtom},
+    \texttt{ZfcRecipe}, \texttt{zfcRecipes}, \texttt{zfcWitnessRanks\_summary},
+    \texttt{realisedRows\_ncard\_ge\_zfc} ($277$),
+    \texttt{chExtraRanks}, \texttt{chExtraRanks\_realised},
+    \texttt{realisedRows\_ncard\_ge\_of\_ch} ($279$),
+    \texttt{GchAtom}, \texttt{gchExtraRecipes}, \texttt{gchExtraRanks\_realised},
+    \texttt{realisedRows\_ncard\_ge\_of\_gch} ($286$),
+    \texttt{bucketBRanksLit}, \texttt{bucketDRanksLit},
+    \texttt{bucketsBD\_ranks\_summary},
+    \texttt{bucketBRanks\_realised}, \texttt{bucketDRanks\_realised},
+    \texttt{realisedRows\_ncard\_ge\_of\_gch\_higherSouslin} ($290$),
+    \texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketD} ($288$),
+    \texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketsBD} ($292$),
+    \texttt{CondAtom}, \texttt{CondSingAtom}, \texttt{condRecipes},
     \texttt{condWitnessRanks\_summary}, \texttt{condWitnessRanks\_realised},
     \texttt{strict\_independence\_677\_profiles},
-    \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} ($851$).
+    \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} ($954$).
 \end{itemize}
 \endgroup

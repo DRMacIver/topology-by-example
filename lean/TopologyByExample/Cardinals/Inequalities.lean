@@ -1346,6 +1346,390 @@ theorem card_le_two_pow_cellularity_mul_character (X : Type u) [TopologicalSpace
     _ ≤ (2 ^ κ) * (2 ^ κ) := mul_le_mul' hΛ le_rfl
     _ = 2 ^ κ := Cardinal.mul_eq_self h2κ
 
+/-- **Hausdorff weight bound via density and Lindelöf degree**: for every `T₂` space `X`,
+`w(X) ≤ 2 ^ (2 ^ (d(X) * L(X)))`. (Proof: build a network of size `≤ 2 ^ (d(X) * L(X))` from
+`≤ L(X)`-intersections of complements of closures of subsets of a dense set of size `≤ d(X)`.) -/
+theorem weight_le_two_pow_two_pow_density_mul_lindelofDegree (X : Type u) [TopologicalSpace X]
+    [T2Space X] :
+    weight X ≤ (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (density X * lindelofDegree X)) := by
+  classical
+  set d := density X
+  set L := lindelofDegree X
+  have hdinf : (ℵ₀ : Cardinal.{u}) ≤ d := aleph0_le_density X
+  have hLinf : (ℵ₀ : Cardinal.{u}) ≤ L := aleph0_le_lindelofDegree X
+  have hdLinf : (ℵ₀ : Cardinal.{u}) ≤ d * L := by
+    rw [mul_le_max_of_aleph0_le hdinf hLinf]; exact hdinf.trans (le_max_left _ _)
+  have hbound_inf : (ℵ₀ : Cardinal.{u}) ≤ (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (d * L)) :=
+    hdLinf.trans ((Cardinal.cantor _).le.trans (Cardinal.cantor _).le)
+  rw [weight_le_iff hbound_inf]
+  obtain ⟨D, hDdense, hDcard⟩ := exists_dense_mk_le_density X
+  -- Family `𝒩` of `L`-indexed intersections of `(closure (Subtype.val '' A))ᶜ` for `A : Set D`.
+  let netFun : (L.out → Set D) → Set X := fun f ↦
+    ⋂ i : L.out, (closure ((Subtype.val : D → X) '' f i))ᶜ
+  -- Every open set `U` is uniquely determined by `{f : L.out → Set D | netFun f ⊆ U}`.
+  let code : {U : Set X // IsOpen U} → Set (L.out → Set D) :=
+    fun U ↦ {f | netFun f ⊆ U.val}
+  have hcode_inj : Injective code := by
+    intro U₁ U₂ hEq
+    apply Subtype.ext
+    have hnet : ∀ U : {U : Set X // IsOpen U}, ∀ x ∈ U.val,
+        ∃ f : L.out → Set D, x ∈ netFun f ∧ netFun f ⊆ U.val := by
+      intro U x hxU
+      have hsep : ∀ y : (U.valᶜ : Set X), ∃ V W : Set X,
+          IsOpen V ∧ IsOpen W ∧ y.val ∈ V ∧ x ∈ W ∧ Disjoint V W := by
+        intro y
+        have hne : y.val ≠ x := fun h ↦ y.property (h ▸ hxU)
+        exact t2_separation hne
+      choose V W hVopen hWopen hyV hxW hVWdisj using hsep
+      let 𝒰 : Set (Set X) := insert U.val (range V)
+      have h𝒰open : ∀ O ∈ 𝒰, IsOpen O := by
+        rintro O (rfl | ⟨y, rfl⟩)
+        · exact U.property
+        · exact hVopen y
+      have h𝒰cov : ⋃₀ 𝒰 = Set.univ := by
+        ext z; simp only [mem_sUnion, mem_univ, iff_true]
+        by_cases hz : z ∈ U.val
+        · exact ⟨U.val, mem_insert _ _, hz⟩
+        · exact ⟨V ⟨z, hz⟩, Or.inr ⟨⟨z, hz⟩, rfl⟩, hyV ⟨z, hz⟩⟩
+      obtain ⟨𝒱, h𝒱sub, h𝒱card, h𝒱cov⟩ := exists_subcover_mk_le_lindelofDegree h𝒰open h𝒰cov
+      let 𝒱' : Set (Set X) := {O ∈ 𝒱 | O ∈ range V}
+      have h𝒱'card : #(Option 𝒱') ≤ #L.out := by
+        rw [Cardinal.mk_option, Cardinal.mk_out]
+        have h1 : #𝒱' ≤ L :=
+          (Cardinal.mk_le_mk_of_subset (s := 𝒱') (t := 𝒱) fun _ h ↦ h.1).trans h𝒱card
+        exact (add_le_add h1 le_rfl).trans
+          ((Cardinal.add_eq_max hLinf).trans (max_eq_left (one_le_aleph0.trans hLinf))).le
+      obtain ⟨eV, heV⟩ := exists_surjective_of_le_mk h𝒱'card
+      choose yO hyO using fun O : 𝒱' ↦ O.property.2
+      let f : L.out → Set D := fun i ↦
+        match eV i with
+        | none => ∅
+        | some O => (Subtype.val : D → X) ⁻¹' O.val
+      refine ⟨f, ?_, ?_⟩
+      · refine mem_iInter.mpr fun i ↦ ?_
+        dsimp only [f]
+        cases hi : eV i with
+        | none => simp
+        | some O =>
+          intro hxcl
+          obtain ⟨z, hzW, ⟨d, hdO, rfl⟩⟩ :=
+            mem_closure_iff.mp hxcl (W (yO O)) (hWopen (yO O)) (hxW (yO O))
+          have hzV : d.val ∈ V (yO O) := (hyO O).symm ▸ hdO
+          exact Set.disjoint_left.mp (hVWdisj (yO O)) hzV hzW
+      · intro z hzf
+        by_contra hzU
+        rcases mem_sUnion.mp (h𝒱cov.symm ▸ mem_univ z) with ⟨O, hO𝒱, hzO⟩
+        have hOmem : O ∈ 𝒱' := by
+          rcases h𝒱sub hO𝒱 with rfl | hrange
+          · exact absurd hzO hzU
+          · exact ⟨hO𝒱, hrange⟩
+        obtain ⟨i, hi⟩ := heV (some ⟨O, hOmem⟩)
+        have hzncl : z ∉ closure ((Subtype.val : D → X) '' f i) := mem_iInter.mp hzf i
+        apply hzncl
+        rw [mem_closure_iff]
+        intro G hGopen hzG
+        have hOopen : IsOpen O := h𝒰open O (h𝒱sub hO𝒱)
+        obtain ⟨w, ⟨hwG, hwO⟩, hwD⟩ :=
+          dense_iff_inter_open.mp hDdense (G ∩ O) (hGopen.inter hOopen) ⟨z, hzG, hzO⟩
+        refine ⟨w, hwG, ⟨⟨w, hwD⟩, ?_, rfl⟩⟩
+        simp only [f, hi]
+        exact hwO
+    ext x
+    constructor
+    · intro hx1
+      obtain ⟨f, hxf, hf1⟩ := hnet U₁ x hx1
+      have hf2 : f ∈ code U₂ := hEq ▸ hf1
+      exact hf2 hxf
+    · intro hx2
+      obtain ⟨f, hxf, hf2⟩ := hnet U₂ x hx2
+      have hf1 : f ∈ code U₁ := hEq.symm ▸ hf2
+      exact hf1 hxf
+  refine ⟨{U : Set X | IsOpen U}, isTopologicalBasis_opens, ?_⟩
+  calc
+    #{U : Set X | IsOpen U} ≤ #(Set (L.out → Set D)) := Cardinal.mk_le_of_injective hcode_inj
+    _ = (2 : Cardinal.{u}) ^ #(L.out → Set D) := Cardinal.mk_set
+    _ = (2 : Cardinal.{u}) ^ (#(Set D) ^ #L.out) := by
+      rw [Cardinal.mk_arrow, Cardinal.lift_id, Cardinal.lift_id]
+    _ = (2 : Cardinal.{u}) ^ (((2 : Cardinal.{u}) ^ #D) ^ L) := by
+      rw [Cardinal.mk_set, Cardinal.mk_out]
+    _ = (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (#D * L)) := by
+      rw [← Cardinal.power_mul]
+    _ ≤ (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (d * L)) :=
+      Cardinal.power_le_power_left (by norm_num)
+        (Cardinal.power_le_power_left (by norm_num) (mul_le_mul' hDcard le_rfl))
+
+/-- Zorn's lemma helper: every family `cand` of sets contains a maximal pairwise disjoint
+subfamily `𝒜 ⊆ cand`. -/
+private theorem exists_maximal_pairwiseDisjoint_subset {X : Type u} (cand : Set (Set X)) :
+    ∃ 𝒜 ⊆ cand, 𝒜.PairwiseDisjoint id ∧
+      ∀ U ∈ cand, (∀ U' ∈ 𝒜, Disjoint U U') → U ∈ 𝒜 := by
+  let Chains : Set (Set (Set X)) := {𝒞 | 𝒞 ⊆ cand ∧ 𝒞.PairwiseDisjoint id}
+  obtain ⟨𝒜, h𝒜max⟩ := zorn_subset Chains fun ch hch hchain ↦ by
+    refine ⟨⋃₀ ch, ⟨?_, ?_⟩, fun c hc ↦ subset_sUnion_of_mem hc⟩
+    · rintro U ⟨c, hc, hUc⟩
+      exact (hch hc).1 hUc
+    · rintro U₁ ⟨c₁, hc₁, hU₁⟩ U₂ ⟨c₂, hc₂, hU₂⟩ hne
+      rcases hchain.total hc₁ hc₂ with h12 | h21
+      · exact (hch hc₂).2 (h12 hU₁) hU₂ hne
+      · exact (hch hc₁).2 hU₁ (h21 hU₂) hne
+  refine ⟨𝒜, h𝒜max.prop.1, h𝒜max.prop.2, fun U hU hdisjU ↦ ?_⟩
+  have hins : insert U 𝒜 ∈ Chains := by
+    refine ⟨insert_subset hU h𝒜max.prop.1, ?_⟩
+    intro U₁ h₁ U₂ h₂ hne
+    rcases h₁ with rfl | h₁' <;> rcases h₂ with rfl | h₂'
+    · exact absurd rfl hne
+    · exact hdisjU U₂ h₂'
+    · exact (hdisjU U₁ h₁').symm
+    · exact h𝒜max.prop.2 h₁' h₂' hne
+  exact h𝒜max.le_of_ge hins (subset_insert U 𝒜) (mem_insert U 𝒜)
+
+/-- Surjection helper: any set `s` of cardinality `≤ lam` (with `ℵ₀ ≤ lam`) can be enumerated by
+`lam.out → Option s`. -/
+private theorem exists_option_surj_of_mk_le {α : Type u} {lam : Cardinal.{u}}
+    (hlam : (ℵ₀ : Cardinal.{u}) ≤ lam) (hle : #α ≤ lam) :
+    ∃ e : lam.out → Option α, ∀ a : α, ∃ i, e i = some a := by
+  have hopt : #(Option α) ≤ #lam.out := by
+    rw [Cardinal.mk_option, Cardinal.mk_out]
+    exact (add_le_add hle le_rfl).trans
+      ((Cardinal.add_eq_max hlam).trans (max_eq_left (one_le_aleph0.trans hlam))).le
+  obtain ⟨e, he⟩ := exists_surjective_of_le_mk hopt
+  exact ⟨e, fun a ↦ he (some a)⟩
+
+/-- Cardinality bound for one transfinite step of the Hausdorff density bound
+`d(X) ≤ χ(X) ^ (c(X) * L(X))`. -/
+private theorem mk_density_step_le {X : Type u} {κ lam μ : Cardinal.{u}}
+    (hlam : (ℵ₀ : Cardinal.{u}) ≤ lam) (hμinf : (ℵ₀ : Cardinal.{u}) ≤ μ)
+    (hκ_le_μ : κ ≤ μ) (hμ_pow : μ ^ lam = μ)
+    (pick : (lam.out → lam.out → Option (X × κ.out)) → Set X)
+    (hpick : ∀ F, #(pick F) ≤ (1 : Cardinal.{u}))
+    {S : Set X} (hS_card : #S ≤ μ) :
+    #((S ∪ ⋃ F : (lam.out → lam.out → Option (S × κ.out)),
+      pick (fun j i ↦ (F j i).map fun p ↦ (p.1.val, p.2))) : Set X) ≤ μ := by
+  have hOpt : #(Option (S × κ.out)) ≤ μ := by
+    rw [Cardinal.mk_option, Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_out]
+    calc
+      #S * κ + 1 ≤ μ * μ + 1 := add_le_add (mul_le_mul' hS_card hκ_le_μ) le_rfl
+      _ = μ := by
+        rw [Cardinal.mul_eq_self hμinf, Cardinal.add_eq_max hμinf,
+          max_eq_left (one_le_aleph0.trans hμinf)]
+  have hidx_card : #(lam.out → lam.out → Option (S × κ.out)) ≤ μ := by
+    calc
+      #(lam.out → lam.out → Option (S × κ.out))
+          = (#(Option (S × κ.out)) ^ #lam.out) ^ #lam.out := by
+        rw [Cardinal.mk_arrow, Cardinal.lift_id, Cardinal.lift_id,
+          Cardinal.mk_arrow, Cardinal.lift_id, Cardinal.lift_id]
+      _ = #(Option (S × κ.out)) ^ (lam * lam) := by
+        rw [Cardinal.mk_out, ← Cardinal.power_mul]
+      _ = #(Option (S × κ.out)) ^ lam := by rw [Cardinal.mul_eq_self hlam]
+      _ ≤ μ ^ lam := Cardinal.power_le_power_right hOpt
+      _ = μ := hμ_pow
+  have hbig : #(⋃ F : (lam.out → lam.out → Option (S × κ.out)),
+      pick (fun j i ↦ (F j i).map fun p ↦ (p.1.val, p.2))) ≤ μ := by
+    calc
+      _ ≤ #(lam.out → lam.out → Option (S × κ.out)) * (1 : Cardinal.{u}) :=
+        mk_iUnion_le_mul _ (fun F ↦ hpick _)
+      _ = #(lam.out → lam.out → Option (S × κ.out)) := mul_one _
+      _ ≤ μ := hidx_card
+  calc
+    _ ≤ #S + #(⋃ F : (lam.out → lam.out → Option (S × κ.out)),
+        pick (fun j i ↦ (F j i).map fun p ↦ (p.1.val, p.2))) := Cardinal.mk_union_le _ _
+    _ ≤ μ + μ := add_le_add hS_card hbig
+    _ = μ := by rw [Cardinal.add_eq_max hμinf, max_self]
+
+/-- **Hausdorff density bound via character, cellularity, and Lindelöf degree**: for every `T₂`
+space `X` (without regularity!), `d(X) ≤ χ(X) ^ (c(X) * L(X))`. -/
+theorem density_le_character_pow_cellularity_mul_lindelofDegree (X : Type u) [TopologicalSpace X]
+    [T2Space X] :
+    density X ≤ character X ^ (cellularity X * lindelofDegree X) := by
+  classical
+  by_cases hneX : Nonempty X
+  swap
+  · rw [not_nonempty_iff] at hneX
+    have hd : density X ≤ (ℵ₀ : Cardinal.{u}) :=
+      (density_le_of_dense (D := ∅) (by
+        rw [dense_iff_inter_open]; intro U _ ⟨x, _⟩; exact (IsEmpty.false x).elim)).trans
+        (max_le le_rfl (by simp))
+    have hχinf : (ℵ₀ : Cardinal.{u}) ≤ character X := aleph0_le_character X
+    have hcL_pos : (1 : Cardinal.{u}) ≤ cellularity X * lindelofDegree X := by
+      rw [mul_le_max_of_aleph0_le (aleph0_le_cellularity X) (aleph0_le_lindelofDegree X)]
+      exact one_le_aleph0.trans ((aleph0_le_cellularity X).trans (le_max_left _ _))
+    exact hd.trans (hχinf.trans (Cardinal.self_le_power (character X) hcL_pos))
+  obtain ⟨x₀⟩ := hneX
+  set κ : Cardinal.{u} := character X
+  set lam : Cardinal.{u} := cellularity X * lindelofDegree X
+  set μ : Cardinal.{u} := κ ^ lam
+  have hκinf : (ℵ₀ : Cardinal.{u}) ≤ κ := aleph0_le_character X
+  have hc_le : cellularity X ≤ lam := by
+    change cellularity X ≤ cellularity X * lindelofDegree X
+    rw [mul_le_max_of_aleph0_le (aleph0_le_cellularity X) (aleph0_le_lindelofDegree X)]
+    exact le_max_left _ _
+  have hL_le : lindelofDegree X ≤ lam := by
+    change lindelofDegree X ≤ cellularity X * lindelofDegree X
+    rw [mul_le_max_of_aleph0_le (aleph0_le_cellularity X) (aleph0_le_lindelofDegree X)]
+    exact le_max_right _ _
+  have hlam : (ℵ₀ : Cardinal.{u}) ≤ lam := (aleph0_le_cellularity X).trans hc_le
+  have h2lam_le_μ : (2 : Cardinal.{u}) ^ lam ≤ μ :=
+    Cardinal.power_le_power_right ((by norm_num : (2 : Cardinal.{u}) ≤ ℵ₀).trans hκinf)
+  have hμinf : (ℵ₀ : Cardinal.{u}) ≤ μ :=
+    (hlam.trans (Cardinal.cantor lam).le).trans h2lam_le_μ
+  have hκ_le_μ : κ ≤ μ := Cardinal.self_le_power κ (one_le_aleph0.trans hlam)
+  have hμ_pow : μ ^ lam = μ := by
+    change (κ ^ lam) ^ lam = κ ^ lam
+    rw [← Cardinal.power_mul, Cardinal.mul_eq_self hlam]
+  have hsucc_le_μ : Order.succ lam ≤ μ :=
+    (Order.succ_le_of_lt (Cardinal.cantor lam)).trans h2lam_le_μ
+  rw [density_le_iff hμinf]
+  obtain ⟨B, hBopen, hBbase⟩ := exists_indexed_nhds_basis (X := X) hκinf le_rfl
+  let Λ := (Order.succ lam).ord.ToType
+  let unionOf (f : lam.out → Option (X × κ.out)) : Set X :=
+    ⋃ i : lam.out, match f i with | none => ∅ | some p => B p.1 p.2
+  let pick (F : lam.out → lam.out → Option (X × κ.out)) : Set X :=
+    if h : (⋃ j : lam.out, closure (unionOf (F j)))ᶜ.Nonempty then
+      {Classical.choose h}
+    else ∅
+  have hpick_le : ∀ F, #(pick F) ≤ (1 : Cardinal.{u}) := fun F ↦ by
+    dsimp only [pick]; split_ifs
+    · rw [Cardinal.mk_singleton]
+    · simp
+  let step (S : Set X) : Set X :=
+    S ∪ ⋃ F : (lam.out → lam.out → Option (S × κ.out)),
+      pick (fun j i ↦ (F j i).map fun p ↦ (p.1.val, p.2))
+  let A : Λ → Set X :=
+    WellFounded.fix (wellFounded_lt (α := Λ)) fun α rec ↦
+      step ({x₀} ∪ ⋃ β : Set.Iio α, rec β.val β.property)
+  have hA_eq : ∀ α : Λ, A α = step ({x₀} ∪ ⋃ β : Set.Iio α, A β.val) := fun α ↦ by
+    dsimp only [A]; rw [WellFounded.fix_eq]
+  have hA_card : ∀ α : Λ, #(A α) ≤ μ := fun α ↦ by
+    refine wellFounded_lt.induction (C := fun α ↦ #(A α) ≤ μ) α fun α ih ↦ ?_
+    rw [hA_eq α]
+    refine mk_density_step_le hlam hμinf hκ_le_μ hμ_pow pick hpick_le ?_
+    have hU : #(⋃ β : Set.Iio α, A β.val) ≤ μ := by
+      calc
+        #(⋃ β : Set.Iio α, A β.val) ≤ #(Set.Iio α) * μ :=
+          mk_iUnion_le_mul (fun β : Set.Iio α ↦ A β.val) (fun β ↦ ih β.val β.property)
+        _ ≤ lam * μ := mul_le_mul' (mk_Iio_succ_ord α) le_rfl
+        _ ≤ μ * μ := mul_le_mul' ((Order.le_succ lam).trans hsucc_le_μ) le_rfl
+        _ = μ := Cardinal.mul_eq_self hμinf
+    calc
+      #(({x₀} : Set X) ∪ ⋃ β : Set.Iio α, A β.val : Set _)
+          ≤ #({x₀} : Set X) + #(⋃ β : Set.Iio α, A β.val) := Cardinal.mk_union_le _ _
+      _ ≤ 1 + μ := by rw [Cardinal.mk_singleton]; exact add_le_add le_rfl hU
+      _ = μ := by
+        rw [add_comm, Cardinal.add_eq_max hμinf, max_eq_left (one_le_aleph0.trans hμinf)]
+  let A_all : Set X := ⋃ α : Λ, A α
+  have hA_all_card : #A_all ≤ μ := by
+    have hΛ : #Λ = Order.succ lam := by
+      change #((Order.succ lam).ord.ToType) = Order.succ lam
+      rw [Cardinal.mk_toType, Cardinal.card_ord]
+    calc
+      #A_all ≤ #Λ * μ := mk_iUnion_le_mul A hA_card
+      _ ≤ μ * μ := mul_le_mul' (hΛ ▸ hsucc_le_μ) le_rfl
+      _ = μ := Cardinal.mul_eq_self hμinf
+  refine ⟨A_all, ?_, hA_all_card⟩
+  rw [dense_iff_inter_open]
+  intro V hVopen ⟨p, hpV⟩
+  by_contra hdisjA
+  have hAsubVc : A_all ⊆ Vᶜ := fun x hxA hxV ↦ hdisjA ⟨x, hxV, hxA⟩
+  have hsep : ∀ y : (Vᶜ : Set X), ∃ G W : Set X,
+      IsOpen G ∧ IsOpen W ∧ y.val ∈ G ∧ p ∈ W ∧ Disjoint G W := fun y ↦
+    t2_separation (fun h ↦ y.property (h ▸ hpV))
+  choose G W hGopen hWopen hyG hpW hGWdisj using hsep
+  let 𝒰 : Set (Set X) := insert V (range G)
+  have h𝒰open : ∀ O ∈ 𝒰, IsOpen O := by rintro O (rfl | ⟨y, rfl⟩); exacts [hVopen, hGopen y]
+  have h𝒰cov : ⋃₀ 𝒰 = Set.univ := by
+    ext z; simp only [mem_sUnion, mem_univ, iff_true]
+    exact if hz : z ∈ V then ⟨V, mem_insert _ _, hz⟩
+      else ⟨G ⟨z, hz⟩, Or.inr ⟨⟨z, hz⟩, rfl⟩, hyG ⟨z, hz⟩⟩
+  obtain ⟨𝒱, h𝒱sub, h𝒱card, h𝒱cov⟩ := exists_subcover_mk_le_lindelofDegree h𝒰open h𝒰cov
+  let 𝒱' : Set (Set X) := {O ∈ 𝒱 | O ∈ range G}
+  have h𝒱'card : #𝒱' ≤ lam :=
+    (Cardinal.mk_le_mk_of_subset (s := 𝒱') (t := 𝒱) fun _ h ↦ h.1).trans (h𝒱card.trans hL_le)
+  choose yO hyO using fun O : 𝒱' ↦ O.property.2
+  let cand (O : 𝒱') : Set (Set X) :=
+    {U | (∃ q : A_all × κ.out, B q.1.val q.2 = U) ∧ Disjoint U (W (yO O))}
+  choose 𝒜 h𝒜sub h𝒜disj h𝒜max using fun O : 𝒱' ↦ exists_maximal_pairwiseDisjoint_subset (cand O)
+  have h𝒜card : ∀ O : 𝒱', #(𝒜 O) ≤ lam := fun O ↦
+    (mk_le_cellularity (fun U hU ↦ by
+      rcases (h𝒜sub O hU).1 with ⟨⟨⟨x, _⟩, i⟩, rfl⟩
+      exact ⟨(hBopen x i).1, ⟨x, (hBopen x i).2⟩⟩) (h𝒜disj O)).trans hc_le
+  choose qO hqO using fun (O : 𝒱') (U : 𝒜 O) ↦ (h𝒜sub O U.property).1
+  choose αO hαO using fun (O : 𝒱') (U : 𝒜 O) ↦ mem_iUnion.mp (qO O U).1.property
+  have htot_card : #(Σ O : 𝒱', 𝒜 O) ≤ lam := by
+    calc
+      #(Σ O : 𝒱', 𝒜 O) = Cardinal.sum (fun O : 𝒱' ↦ #(𝒜 O)) := Cardinal.mk_sigma _
+      _ ≤ Cardinal.sum (fun _ : 𝒱' ↦ lam) := Cardinal.sum_le_sum _ _ h𝒜card
+      _ = #𝒱' * lam := by rw [Cardinal.sum_const, Cardinal.lift_id, Cardinal.lift_id]
+      _ ≤ lam * lam := mul_le_mul' h𝒱'card le_rfl
+      _ = lam := Cardinal.mul_eq_self hlam
+  obtain ⟨γ₀, hγ₀⟩ := bddAbove_succ_ord hlam htot_card (fun p : Σ O : 𝒱', 𝒜 O ↦ αO p.1 p.2)
+  obtain ⟨γ, hγgt⟩ := exists_gt_succ_ord hlam γ₀
+  let Sγ : Set X := {x₀} ∪ ⋃ β : Set.Iio γ, A β.val
+  have hmemSγ : ∀ (O : 𝒱') (U : 𝒜 O), (qO O U).1.val ∈ Sγ := fun O U ↦
+    Or.inr (mem_iUnion.mpr ⟨⟨αO O U, (hγ₀ ⟨O, U⟩).trans_lt hγgt⟩, hαO O U⟩)
+  obtain ⟨eV, heV⟩ := exists_option_surj_of_mk_le hlam h𝒱'card
+  choose eA heA using fun O : 𝒱' ↦ exists_option_surj_of_mk_le hlam (h𝒜card O)
+  let F : lam.out → lam.out → Option (Sγ × κ.out) := fun j i ↦
+    (eV j).bind fun O ↦ (eA O i).map fun U ↦ (⟨(qO O U).1.val, hmemSγ O U⟩, (qO O U).2)
+  let F' : lam.out → lam.out → Option (X × κ.out) :=
+    fun j i ↦ (F j i).map fun q ↦ (q.1.val, q.2)
+  have hunion_eq : ∀ (j : lam.out) (O : 𝒱'), eV j = some O → unionOf (F' j) = ⋃₀ 𝒜 O := by
+    intro j O hj; ext z
+    simp only [unionOf, F', F, hj, Option.bind_some, mem_iUnion, mem_sUnion]
+    constructor
+    · rintro ⟨i, hzi⟩
+      cases hAi : eA O i with
+      | none => simp [hAi] at hzi
+      | some U =>
+        simp only [hAi, Option.map_some] at hzi
+        exact ⟨U.val, U.property, (hqO O U) ▸ hzi⟩
+    · rintro ⟨U, hU, hzU⟩
+      obtain ⟨i, hi⟩ := heA O ⟨U, hU⟩
+      refine ⟨i, ?_⟩
+      simp only [hi, Option.map_some]
+      exact (hqO O ⟨U, hU⟩).symm ▸ hzU
+  have hunion_none : ∀ j : lam.out, eV j = none → unionOf (F' j) = ∅ := fun j hj ↦ by
+    ext z; simp [unionOf, F', F, hj]
+  have hne_compl : (⋃ j : lam.out, closure (unionOf (F' j)))ᶜ.Nonempty := by
+    refine ⟨p, ?_⟩
+    simp only [mem_compl_iff, mem_iUnion, not_exists]
+    intro j hpj
+    cases hj : eV j with
+    | none => rw [hunion_none j hj, closure_empty] at hpj; exact hpj
+    | some O =>
+      rw [hunion_eq j O hj] at hpj
+      obtain ⟨z, hzW, hzU⟩ := mem_closure_iff.mp hpj (W (yO O)) (hWopen (yO O)) (hpW (yO O))
+      rcases mem_sUnion.mp hzU with ⟨U, hU, hzU'⟩
+      exact Set.disjoint_left.mp (h𝒜sub O hU).2 hzU' hzW
+  let x : X := Classical.choose hne_compl
+  have hx_not_cl : x ∈ (⋃ j : lam.out, closure (unionOf (F' j)))ᶜ := Classical.choose_spec hne_compl
+  have hxA : x ∈ A_all := by
+    refine mem_iUnion.mpr ⟨γ, ?_⟩
+    rw [hA_eq γ]
+    refine Or.inr (mem_iUnion.mpr ⟨F, ?_⟩)
+    change x ∈ pick F'; dsimp only [pick]; rw [dite_eq_left hne_compl]; rfl
+  rcases mem_sUnion.mp (h𝒱cov.symm ▸ mem_univ x) with ⟨O, hO𝒱, hxO⟩
+  have hOmem : O ∈ 𝒱' := by
+    rcases h𝒱sub hO𝒱 with rfl | hrange
+    · exact absurd hxO (hAsubVc hxA)
+    · exact ⟨hO𝒱, hrange⟩
+  let O' : 𝒱' := ⟨O, hOmem⟩
+  have hx_not_clW : x ∉ closure (W (yO O')) := by
+    intro hxcl
+    obtain ⟨z, hzG, hzW⟩ :=
+      mem_closure_iff.mp hxcl (G (yO O')) (hGopen (yO O')) ((hyO O').symm ▸ hxO)
+    exact Set.disjoint_left.mp (hGWdisj (yO O')) hzG hzW
+  obtain ⟨j₀, hj₀⟩ := heV O'
+  have hx_not_clA : x ∉ closure (⋃₀ 𝒜 O') := fun hxcl ↦
+    hx_not_cl (mem_iUnion.mpr ⟨j₀, (hunion_eq j₀ O' hj₀).symm ▸ hxcl⟩)
+  obtain ⟨i, hiSub⟩ := hBbase x ((closure (W (yO O')))ᶜ ∩ (closure (⋃₀ 𝒜 O'))ᶜ)
+    (isClosed_closure.isOpen_compl.inter isClosed_closure.isOpen_compl)
+    ⟨hx_not_clW, hx_not_clA⟩
+  have hBin : B x i ∈ 𝒜 O' := h𝒜max O' (B x i)
+    ⟨⟨(⟨x, hxA⟩, i), rfl⟩, Set.disjoint_left.mpr fun z hzB hzW ↦ (hiSub hzB).1 (subset_closure hzW)⟩
+    fun U' hU' ↦ Set.disjoint_left.mpr fun z hzB hzU' ↦
+      (hiSub hzB).2 (subset_closure (mem_sUnion.mpr ⟨U', hU', hzU'⟩))
+  exact hx_not_clA (subset_closure (mem_sUnion.mpr ⟨B x i, hBin, (hBopen x i).2⟩))
+
 /-! ### Corollaries at `ℵ₀` and `𝔠 = 2 ^ ℵ₀` for the Classic Six -/
 
 /-- If `w(X) ≤ ℵ₀` on a `T₀` space, then `|X| ≤ 𝔠`. -/
@@ -1398,6 +1782,23 @@ theorem card_le_continuum_of_character_le_aleph0_of_lindelofDegree_le_aleph0 [T2
     _ ≤ 2 ^ ((ℵ₀ : Cardinal.{u}) * ℵ₀) :=
       Cardinal.power_le_power_left (by norm_num) (mul_le_mul' hχ hL)
     _ = 2 ^ (ℵ₀ : Cardinal.{u}) := by rw [Cardinal.mul_eq_self le_rfl]
+    _ = 𝔠 := Cardinal.two_power_aleph0
+
+/-- Hausdorff density corollary (`T₂`): if `c(X) ≤ ℵ₀`, `L(X) ≤ ℵ₀`, and `χ(X) ≤ 𝔠`, then
+`d(X) ≤ 𝔠`. (Pure ZFC, no regularity needed.) -/
+theorem density_le_continuum_of_ccc_lindelof_character_le_continuum [T2Space X]
+    (hc : cellularity X ≤ (ℵ₀ : Cardinal.{u}))
+    (hL : lindelofDegree X ≤ (ℵ₀ : Cardinal.{u})) (hχ : character X ≤ (𝔠 : Cardinal.{u})) :
+    density X ≤ (𝔠 : Cardinal.{u}) := by
+  calc
+    density X ≤ character X ^ (cellularity X * lindelofDegree X) :=
+      density_le_character_pow_cellularity_mul_lindelofDegree X
+    _ ≤ 𝔠 ^ (cellularity X * lindelofDegree X) := Cardinal.power_le_power_right hχ
+    _ ≤ 𝔠 ^ ((ℵ₀ : Cardinal.{u}) * ℵ₀) :=
+      Cardinal.power_le_power_left (ne_of_gt Cardinal.continuum_pos) (mul_le_mul' hc hL)
+    _ = (2 ^ (ℵ₀ : Cardinal.{u})) ^ (ℵ₀ : Cardinal.{u}) := by
+      rw [Cardinal.mul_eq_self le_rfl, Cardinal.two_power_aleph0]
+    _ = 2 ^ (ℵ₀ : Cardinal.{u}) := two_pow_pow_le le_rfl
     _ = 𝔠 := Cardinal.two_power_aleph0
 
 /-! ### Generalized Continuum Hypothesis (`GCH`) and no-intermediate-cardinal lemmas -/
