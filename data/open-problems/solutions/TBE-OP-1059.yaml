@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1059
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1059.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/185
+notes: 'No: X = ℕ × (A^ℕ), where A is the one-point compactification of a discrete space of cardinality
+  continuum, is locally compact and Hausdorff and condenses onto a separable Hausdorff space, but onto
+  no separable compact Hausdorff space. This follows I. Juhász, J. van Mill and L. Soukup, "Condensations
+  with extra properties", arXiv:2511.13850v1 (an unrefereed arXiv preprint), which answers Question 2.7
+  of Arhangel''skii and Buzyakova in the negative by their Theorems 3.1 and 3.2(1) and the examples of
+  §4.2 (this space is one of them); the preprint was read in full, and the question''s wording was read
+  in the arXiv version of Arhangel''skii and Buzyakova, "Better subtopologies", arXiv:2510.16254, not
+  in its published version. The Baire category half (no separable compact condensation, since A^ℕ is nowhere
+  separable) is the preprint''s Theorem 3.2(1) for compact summands, with the transfer of non-separability
+  written out. For the separable condensation the preprint embeds the summands in disjoint fibres of a
+  Tychonoff cube, using the homogeneity of the Hilbert cube; the Lean proof instead uses the Cantor cube
+  2^(2^ℕ) with an explicit countable dense set of finitely determined functions, a coding of A^ℕ into
+  the coordinates that are not eventually-zero sequences, and translation by exclusive or in place of
+  homogeneity. These details, and the proofs that A^ℕ is nowhere separable, are the agents'' own. Not
+  checked by a human. Not claimed as new.'
