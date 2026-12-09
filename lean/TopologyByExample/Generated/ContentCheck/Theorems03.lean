@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.ErdosNormTopology
+public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.MisraPart02

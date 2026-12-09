@@ -64,6 +64,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
@@ -72,6 +73,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VanDouwenCompact
+public import TopologyByExample.Spaces.VanDouwenFrechet
 public import TopologyByExample.Spaces.VanDouwenProperties
 public import TopologyByExample.Spaces.VanDouwenSequences
 public import TopologyByExample.Spaces.VanDouwenTopology

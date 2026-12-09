@@ -17,16 +17,42 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from study_certificate import render_shared_theory
 from study_certificate_bundle import generate, write_bundle, check_bundle
-from topology_by_example.content import load_content
+from topology_by_example.content import load_content, space_requirements, space_row
 from topology_by_example.sparse_studies import selected_inventory
 
 SHARED_THEORY = "TopologyByExample.Generated.StudyTheory"
+
+
+def with_named_alternatives(content, inventory, ambient=()):
+    """Offer already-proved named spaces without changing the requested row set."""
+    rows = {row["pattern"]: dict(row, verified_witnesses=list(row["verified_witnesses"]))
+            for row in inventory["rows"]}
+    for sid, space in sorted(content.spaces.items()):
+        if not space.lean or space_requirements(content, sid):
+            continue
+        current = space_row(content, sid)
+        if current.contradictions:
+            continue
+        if any((d := current.derivations.get(p)) is None or d.status != "lean" or not d.value
+               for p in ambient):
+            continue
+        facts = [current.derivations.get(p) for p in inventory["properties"]]
+        if any(d is None or d.status != "lean" for d in facts):
+            continue
+        pattern = "".join("1" if d.value else "0" for d in facts)
+        if pattern in rows and sid not in rows[pattern]["verified_witnesses"]:
+            rows[pattern]["verified_witnesses"].append(sid)
+    return dict(inventory, rows=list(rows.values()))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--output-root", type=Path, default=ROOT)
+    parser.add_argument("--reselect-witnesses", action="store_true",
+                        help="compare existing recipes with proved named spaces using proof cost")
+    parser.add_argument("--refresh-imports", action="store_true",
+                        help="recompute import plans after changing import discovery")
     args = parser.parse_args()
     content = load_content()
     shared = render_shared_theory(content, SHARED_THEORY)
@@ -41,9 +67,14 @@ def main():
         if study.sparse is None:
             continue
         old = study.sparse.manifest
+        inventory = selected_inventory(old)
+        if args.reselect_witnesses:
+            inventory = with_named_alternatives(content, inventory, old.get("ambient", ()))
         sources, manifest = generate(
-            content, list(study.properties), selected_inventory(old),
-            module_prefix=old["module_prefix"], import_plan=old.get("import_plan"),
+            content, list(study.properties), inventory,
+            module_prefix=old["module_prefix"],
+            import_plan=None if args.refresh_imports else old.get("import_plan"),
+            stable_imports="import_plan" in old,
             ambient=old.get("ambient", ()), small_copies=old.get("small_copies", False),
             shared_theory_module=SHARED_THEORY,
         )

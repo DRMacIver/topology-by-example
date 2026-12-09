@@ -111,6 +111,34 @@ def test_verification_requires_compilation_and_exact_cached_artifacts(tmp_path):
     assert all(any(x.startswith('LEAN_PATH=') and x.endswith(':/warm/library') for x in c) for c in calls if '-o' in c)
 
 
+def test_split_cover_verifier_compiles_dependencies_before_consumers(tmp_path):
+    from types import SimpleNamespace
+    from threading import Lock
+    sources, manifest, out = _fake_bundle(tmp_path)
+    for name in ('CandidateTable.lean', 'WitnessCore.lean', 'WitnessShared00.lean', 'WitnessShard00.lean'):
+        sources[name] = '-- synthetic dependency-order test\n'
+    manifest['source_sha256'] = {n: hashlib.sha256(s.encode()).hexdigest() for n, s in sources.items()}
+    module.write_bundle(sources, manifest, out)
+    finished, lock = set(), Lock()
+    dependencies = {'CandidateCoverage': {'CandidateTable'}, 'WitnessShared00': {'WitnessCore'},
+                    'WitnessShard00': {'WitnessCore', 'WitnessShared00'},
+                    'AllWitnessRows': {'WitnessShard00'},
+                    'StudyClassification': {'CandidateCoverage', 'AllWitnessRows'}}
+
+    def compiler(command, **kwargs):
+        if '-o' in command:
+            target = Path(command[command.index('-o') + 1])
+            with lock:
+                assert dependencies.get(target.stem, set()) <= finished
+                target.write_bytes(b'compiled')
+                finished.add(target.stem)
+        return SimpleNamespace(returncode=0, stdout='/warm/library' if 'printenv' in command else '', stderr='')
+
+    module.verify_bundle(sources, manifest, out, interface_source='-- interface\n',
+                         lean_dir=_fake_environment(tmp_path), runner=compiler)
+    assert finished == {Path(n).stem for n in sources} | {'CurrentInterface'}
+
+
 def test_verification_failure_and_stale_inputs_invalidate_success(tmp_path):
     from types import SimpleNamespace
     sources, manifest, out = _fake_bundle(tmp_path)
@@ -225,6 +253,12 @@ def test_shared_theory_retains_ambient_hypotheses():
     sources, manifest = module.generate(content, ["t0"], inventory, ambient=["compact"],
                                        shared_theory_module="Synthetic.SharedTheory")
     source = sources["CandidateCoverage.lean"]
+    table = sources["CandidateTable.lean"]
+    assert "Synthetic.SharedTheory" not in table
+    assert "def cert1" in table and "def cert1" not in source
+    assert "public import TopologyByExample.Slices.Sparse" in table
+    assert "public import TopologyByExample.Slices.SparseStudy.CandidateTable" in source
+    assert module.bundle_source_names(sources).index("CandidateTable.lean") < module.bundle_source_names(sources).index("CandidateCoverage.lean")
     assert "Synthetic.SharedTheory.satisfies0 X" in source
     assert "theorem rule0" not in source
     assert "h_amb_0 : CompactSpace X" in source

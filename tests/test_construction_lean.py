@@ -90,6 +90,21 @@ def test_empty_batch_has_no_witness_claims(toy):
     assert 'theorem existsWitness' not in source
 
 
+@pytest.mark.integration
+def test_shared_side_conditions_do_not_capture_consumer_locals():
+    prover = SharedProof(load_content(), term_mode=True)
+    prover.lines = ["-- consumer one"]
+    first, typ = prover.condition('discrete-ordinal-limit-successors', 'nonempty')
+    declarations = tuple(prover.declarations)
+    prover.lines = ["-- consumer two"]
+    second, next_typ = prover.condition('discrete-ordinal-limit-successors', 'nonempty')
+    assert typ == next_typ and first != second
+    assert tuple(prover.declarations) == declarations
+    assert len(prover.lines) == 2
+    assert all('consumer' not in declaration for declaration in declarations)
+    assert 'condition' in prover.lines[-1]
+
+
 def test_small_carrier_existence_transports_both_signs_without_larger_universe(toy):
     toy.spaces['s001'].lean['type'] = 'ULift.{1} Nat'
     for prop in ('alpha', 'beta'):

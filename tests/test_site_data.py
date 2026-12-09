@@ -345,7 +345,8 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     import hashlib
     shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
     expected = {
-        prefix + '.CandidateCoverage': {declarations['candidates']},
+        prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
+                  else '.CandidateCoverage'): {declarations['candidates']},
         prefix + '.AllWitnessRows': {
             declarations['row'], declarations['realised'], declarations['witness_rows'],
         } if shard_files else {

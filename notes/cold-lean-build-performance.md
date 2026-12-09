@@ -96,5 +96,58 @@ TopologyByExample.Theorems.Example` profiles one module against built imports;
 that is not a cold whole-project measurement. Incremental build and lint results
 are validation evidence, not cold performance measurements.
 
+## Second optimization pass
+
+The follow-up starts at `2b3cbb49`, after the sixth study and the next Compact
+Hausdorff theorem package landed. This is a larger library than the five-study
+comparison above. Its mathematical property orders, ambient assumptions,
+candidate rows and witnessed rows are preserved by the follow-up.
+
+The retained changes are:
+
+- Share closed side-condition proofs, including family prerequisites, within
+  each generated proof module. Each lemma retains its own explicit axiom context.
+- Select alternative witnesses by additional proof nodes and carrier-expression
+  size, accounting for facts already selected. Comparing with fully proved named
+  spaces replaces 72 recipes across the six studies, without adding or removing
+  any row. Regenerate the monograph tables that display these recipes as well.
+- Give shorter residual clauses greater weight in certificate branching. This
+  reduces the combined trees from 94,312 to 89,012 nodes (5.6%).
+- Check large witness tables with `Slices.NatTable`. A single structural check
+  proves the table's length, endpoint bounds and strict ordering; the kernel
+  checks its soundness theorem and every generated certificate.
+- Move the pure Boolean work into `CandidateTable`, importing only the generic
+  checker. The small `CandidateCoverage` module links it to the shared topology
+  theory. It no longer independently imports every general instance provider.
+  Lake can schedule the finite checks before the topology proof chains finish.
+- Follow indirect space-instance providers when discovering generated imports.
+  New witness choices exposed a missing dependency on `LambdaMetacompactness`;
+  the generated proofs now explicitly import the required provider.
+
+In a focused 3,073-row experiment, the balanced-table ordering certificate took
+2.34 CPU-seconds versus 10.34 for the previous chunked lookup check. This is a
+module experiment against built imports, not a whole-project cold measurement.
+
+The experiments also rejected several plausible changes:
+
+| Experiment | Observed result |
+| --- | --- |
+| Cache topology instances for generated carrier aliases | 19.25 versus 17.86 CPU-seconds on the sampled shard |
+| Chunked array lookup tables | 22.18 versus 10.34 CPU-seconds for the ordering experiment |
+| `decide_cbv` on the finite ordering checks | Failed after roughly 66–73 CPU-seconds; retained `decide +kernel` |
+| Elaborate private facts inside a batch command | 24.64 versus 13.60 CPU-seconds |
+| Delay hidden-variable propagation until projection coordinates are assigned | Exceeded 300,000 nodes on a study whose existing certificate had 3,655 |
+
+An exposure audit found that the large pseudo-arc module's implementation
+definitions were already private, while the forcing module's public construction
+definitions are explicitly unfolded by `SuslinNSVModel`. Blanket removal of
+`@[expose]` was not retained. The remaining handwritten profiles spread their
+cost across many tactics and kernel checks; they did not identify another
+single expensive tactic comparable to the previous pass's quick fixes.
+
+The frozen baseline cold CI run is
+[48270975444](https://github.com/DRMacIver/topology-by-example/actions/runs/48270975444).
+Final cold comparisons and validation are recorded after the completed runs.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

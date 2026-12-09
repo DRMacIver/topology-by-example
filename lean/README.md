@@ -1339,7 +1339,10 @@ uses its actual carrier and proves the conditional chart properties.
 and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
 and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 
-`Slices/SparseBounds.lean` bounds a set of rows using distinct witnesses and a
+`Slices/NatTable.lean` checks the length and ordering of a balanced natural-number
+lookup table in one traversal and proves that its lookup function is strictly increasing.
+The large generated witness tables use this certificate instead of repeatedly looking up
+adjacent entries. `Slices/SparseBounds.lean` bounds a set of rows using distinct witnesses and a
 finite candidate cover, and proves injectivity of bounded binary row encodings.
 These bounds do not enumerate the full Boolean cube.
 

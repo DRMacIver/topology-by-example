@@ -28,6 +28,8 @@ import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 import TopologyByExample.Spaces.DoubleArrow
+import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+import TopologyByExample.Spaces.FranklinRajagopalanSums
 import TopologyByExample.Spaces.Helly
 import TopologyByExample.Spaces.LexicographicHilbertCube
 import TopologyByExample.Spaces.LexicographicSquare
@@ -35,6 +37,7 @@ import TopologyByExample.Spaces.LongCircle
 import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
+import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
