@@ -4,11 +4,13 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.Club
 public import TopologyByExample.Axioms.Independence.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.Diamond
 public import TopologyByExample.Axioms.Independence.Joint
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
