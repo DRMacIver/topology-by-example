@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4583.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/132
 notes: 'No. X. Chang and P. Gartside, "Minimum topological group topologies", J. Pure Appl. Algebra 221
   (2017) (arXiv:1510.07161, read directly), Corollary 6: the compact-open topology on the homeomorphism
   group of a compact manifold with nonempty boundary is not minimal, in particular for the Möbius band,
