@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3187
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3187.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/202
+notes: 'Yes: for every uncountable first-countable compact Hausdorff space X, Player P has a winning strategy
+  in the discrete selection game CD(C_p(X, [0, 1])), in which Player O names nonempty open sets and P
+  picks a point from each, winning if the points picked form a closed discrete set. The question is Problem
+  49 of V. V. Tkachuk, C_p-theory in 2022, Questions and Answers in General Topology 41 (2023), read together
+  with the game''s definition there (Definition 5.35). No source that was read states this answer. The
+  proof is the agents'' own adaptation of the proof of Theorem 5.49 of that survey, which gives the same
+  conclusion for zero-dimensional crowded pseudocompact spaces with a point of countable character: the
+  adequate-set bookkeeping, the enlargement step and the final compactness argument are taken from that
+  proof, while the agents replaced its clopen pieces by pairwise disjoint closed neighbourhoods of points
+  of a set without isolated points, built the answers from Urysohn functions instead of finite-valued
+  functions, and supplied the set without isolated points as the condensation points of X (those with
+  no countable neighbourhood), which first countability and compactness make nonempty and crowded. The
+  Lean development proves the more general statement for every compact Hausdorff space in which some point
+  of countable character lies in a set without isolated points. Not checked by a human. Not claimed as
+  new.'
