@@ -710,13 +710,14 @@ def EveryMetrizableAdmitsUnconditionalMetricC : Prop :=
 
 /-- Nagata's question on hereditarily closure-preserving ball families
 [encyclopedia-general-topology, e-5, p. 238; Type A (ZFC)]: does every metrizable space admit a
-compatible metric whose family of open `ε`-balls is hereditarily closure-preserving for every
-`ε > 0`? -/
+compatible metric whose unindexed family `{B(x, ε) : x ∈ X}` of open `ε`-balls is hereditarily
+closure-preserving for every `ε > 0`? -/
 def NagataMetricHereditarilyClosurePreservingBalls : Prop :=
   ∀ (X : Type) [t : TopologicalSpace X], MetrizableSpace X →
     ∃ m : MetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
       ∀ ε : ℝ, 0 < ε →
-        IsHereditarilyClosurePreserving (fun x : X => @Metric.ball X m.toPseudoMetricSpace x ε)
+        IsHereditarilyClosurePreserving
+          (fun U : {U : Set X | ∃ x : X, U = @Metric.ball X m.toPseudoMetricSpace x ε} => U.val)
 
 /-- Loveland's Double Midset Conjecture [encyclopedia-general-topology, e-5, p. 239;
 Type A (ZFC)]: is every nondegenerate metric continuum in which every pair of distinct points
@@ -1427,13 +1428,17 @@ def GchImpliesTwoNonClubIsomorphicSigmaClosedAlephTwoAronszajn : Prop :=
           ∃ μ ∈ C, IsLUB S μ) →
         IsEmpty ({x : T₁ // ht₁ x ∈ C} ≃o {y : T₂ // ht₂ y ∈ C})
 
-/-- Kurepa Hypothesis at `ℵ_ω` under GCH [handbook-set-theoretic-topology, Ch. 6, p. 275;
-Type B (Conditional)]: does GCH imply the existence of an `ℵ_ω`-Kurepa tree? -/
+/-- Kurepa Hypothesis `KH_{ℵ_ω}` under GCH [handbook-set-theoretic-topology, Ch. 6, §8, p. 282;
+Type B (Conditional)]: does GCH imply the existence of an `ℵ_ω`-Kurepa family, i.e., a family
+`ℱ ⊆ 𝒫(ℵ_ω)` of size `> ℵ_ω` whose trace `{A ∩ X : A ∈ ℱ}` on every infinite `X ⊆ ℵ_ω` of size
+`< ℵ_ω` has size `≤ |X|`? -/
 def KurepaHypothesisAtAlephOmega : Prop :=
   GCH →
-    ∃ (T : Type) (_ : PartialOrder T)
-      (ht : T → (Cardinal.aleph Ordinal.omega0 : Cardinal.{0}).ord.ToType),
-      IsKappaKurepaTree (Cardinal.aleph Ordinal.omega0) ht
+    let κ : Cardinal.{0} := Cardinal.aleph Ordinal.omega0
+    ∃ ℱ : Set (Set κ.ord.ToType),
+      κ < #ℱ ∧
+      ∀ X : Set κ.ord.ToType, X.Infinite → #X < κ →
+        #{t : Set κ.ord.ToType | ∃ A ∈ ℱ, t = A ∩ X} ≤ #X
 
 /-- ZFC Baire `ω₁`-tree of size `≤ 𝔠` with special off-diagonal square
 [handbook-set-theoretic-topology, Ch. 6, p. 282; Type A (ZFC)]: does there exist in ZFC a

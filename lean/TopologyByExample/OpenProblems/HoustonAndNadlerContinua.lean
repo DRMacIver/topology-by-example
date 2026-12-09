@@ -1830,12 +1830,12 @@ def LelekSimpleClosedCurveSpanEqualsSemiSpan : Prop :=
       ∀ δ : ℝ, 0 < δ → δ < ε → HasSpanGe C δ
 
 /-- Tymchatyn's Problem 202 [cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 202,
-p. 395; Type A (ZFC)]. Does every separable metrizable hereditarily locally connected space satisfy
-`dim(X) ≤ 1`? -/
+p. 395; Type A (ZFC)]. Does every connected separable metrizable hereditarily locally connected
+space satisfy `dim(X) ≤ 1`? -/
 def TymchatynSeparableMetricHlcDimAtMostOne : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    SeparableSpace X → MetrizableSpace X → IsHereditarilyLocallyConnected X →
-    CoveringDimLe 1 X
+    SeparableSpace X → MetrizableSpace X → ConnectedSpace X →
+    IsHereditarilyLocallyConnected X → CoveringDimLe 1 X
 
 /-- Tymchatyn's Problem 205 [cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 205,
 p. 395; Type A (ZFC)]. If a separable metrizable space `X` satisfies condition `(R₂)` after

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3191
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3191.proved
+notes: >
+  Yes: for every Tychonoff space X, C_p(X) has the Ramsey property if and only if C_p(X) is an
+  alpha_2-space. Formalizes M. Sakai, 'The Ramsey property for C_p(X)', Acta Math. Hungar. 128
+  (2010), 96-105, Theorem 2.5, following the proof of B. Tsaban and L. Zdomskyy,
+  arXiv:1103.4957, Lemma 1.4 and Propositions 2.4 and 2.6. Not claimed as new.

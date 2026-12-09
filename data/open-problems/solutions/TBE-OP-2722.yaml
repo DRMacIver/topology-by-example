@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2722
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2722.proved
+notes: >
+  Yes: the countable sequential fan S_omega is a Tychonoff, R-harmonic space that is not locally
+  compact. Formalizes the ZFC witness of F. Jordan, 'Coincidence of function space topologies',
+  Topology Appl. 157 (2010) / online 2009. Not claimed as new.

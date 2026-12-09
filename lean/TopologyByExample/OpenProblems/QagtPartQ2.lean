@@ -556,12 +556,14 @@ abbrev IsMonotonicallySokolovSpace (X : Type u) [TopologicalSpace X] : Prop :=
     (∀ ℱ : ℕ → Set (Set X), Monotone ℱ →
       (∀ n, (ℱ n).Countable ∧ ∀ F ∈ ℱ n, IsClosed F) → N (⋃ n, ℱ n) = ⋃ n, N (ℱ n))
 
-/-- A Tychonoff space `X` is monotonically retractable (Rojas-Hernández–Tkachuk). -/
+/-- A Tychonoff space `X` is monotonically retractable (Rojas-Hernández–Tkachuk) if there are
+assignments `A ↦ r A` (continuous retraction with `A ⊆ range (r A)`) and `A ↦ N A` (countable
+network of the map `r A`) for countable `A ⊆ X`, monotone and continuous on increasing chains. -/
 abbrev IsMonotonicallyRetractable (X : Type u) [TopologicalSpace X] : Prop :=
   T35Space X ∧ ∃ (r : Set X → X → X) (N : Set X → Set (Set X)),
     (∀ A : Set X, A.Countable →
-      Continuous (r A) ∧ (∀ x, r A (r A x) = r A x) ∧ A ⊆ range (r A) ∧
-      (N A).Countable ∧ IsExternalNetwork (range (r A)) (N A)) ∧
+      Continuous (r A) ∧ (∀ x, r A (r A x) = r A x) ∧ A ⊆ range (r A) ∧ (N A).Countable ∧
+      ∀ x : X, ∀ W : Set X, IsOpen W → r A x ∈ W → ∃ M ∈ N A, x ∈ M ∧ r A '' M ⊆ W) ∧
     (∀ A B : Set X, A.Countable → B.Countable → A ⊆ B → N A ⊆ N B) ∧
     (∀ A : ℕ → Set X, Monotone A → (∀ n, (A n).Countable) → N (⋃ n, A n) = ⋃ n, N (A n))
 

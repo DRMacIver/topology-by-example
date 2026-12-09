@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4382
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4382.disproved
+notes: >
+  No: Alexandroff's double arrow space is compact Hausdorff and countably tight, yet does not
+  embed (in particular, does not embed as a closed subspace) into C_p(X) for any Lindelof space
+  X. Formalizes M. Sakai, 'On embeddings into C_p(X) where X is Lindelof', Comment. Math. Univ.
+  Carolin. 33 (1992), no. 1, 165-171, Theorem 1, Corollary 2, and Example 1. Not claimed as new.

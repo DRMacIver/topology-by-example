@@ -920,13 +920,19 @@ abbrev IsBinaryRealRep (f : ℕ → Bool) (r : ℝ) : Prop :=
   Tendsto (fun m => (Finset.range m).sum (fun n => if f n then ((1 : ℝ) / 2) ^ (n + 1) else 0))
     atTop (𝓝 r)
 
-/-- A convergence structure `ξ : Filter X → X → Prop` is a *hypotopology* (pretopology-like
-convergence closed under arbitrary intersections of convergent filters to `x`, i.e.,
-pseudotopology/hypotopology where `ξ` is determined by a neighborhood filter or closure). -/
+/-- Adherence of a filter `𝒟` for a convergence structure `ξ`. -/
+abbrev convAdh {X : Type u} (ξ : Filter X → X → Prop) (𝒟 : Filter X) : Set X :=
+  {y | ∃ 𝒰 : Ultrafilter X, (𝒰 : Filter X) ≤ 𝒟 ∧ ξ 𝒰 y}
+
+/-- A convergence structure `ξ : Filter X → X → Prop` is a *hypotopology* (Mynard--Wojciechowski)
+if it is centered, isotone, and a filter `ℱ` converges to `x` whenever `x` belongs to the
+`ξ`-adherence of every countably-intersecting filter `𝒟` that meets `ℱ`. -/
 abbrev IsHypotopology {X : Type u} (ξ : Filter X → X → Prop) : Prop :=
   (∀ x : X, ξ (pure x) x) ∧
   (∀ ℱ 𝒢 x, ℱ ≤ 𝒢 → ξ 𝒢 x → ξ ℱ x) ∧
-  (∀ (ι : Type u) (ℱ : ι → Filter X) (x : X), (∀ i, ξ (ℱ i) x) → ξ (⨆ i, ℱ i) x)
+  (∀ ℱ x,
+    (∀ 𝒟 : Filter X, (∀ S : ℕ → Set X, (∀ n, S n ∈ 𝒟) → (⋂ n, S n) ∈ 𝒟) →
+      (𝒟 ⊓ ℱ).NeBot → x ∈ convAdh ξ 𝒟) → ξ ℱ x)
 
 /-- Continuous map between two convergence structures `(X, ξ)` and `(Y, η)`. -/
 abbrev IsConvContinuous {X Y : Type u} (ξ : Filter X → X → Prop) (η : Filter Y → Y → Prop)
@@ -2227,17 +2233,17 @@ def TsabanS1OnTauStrictlyStrongerThanS1OmegaTau : Prop :=
   ∃ X : Set ℝ,
     SelectionS1 (omegaCovers ↥X) (tauCovers ↥X) ∧ ¬ SelectionS1On (tauCovers ↥X)
 
-/-- Whether the Ramsey partition relation `(Ω, Ω) → (Ω, Ω)^2_{k/<3}` is equivalent to
-`S₁(Ω, Ω)` for subsets of `ℝ` [tsaban-2003-selection-milestone, Problem 14.2]. -/
+/-- Whether the polarized Ramsey partition relation `(Ω; Ω) → [(Ω; Ω)]^{1,1}_{k/<3}` is equivalent
+to `S₁(Ω, Ω)` for subsets of `ℝ` [tsaban-2003-selection-milestone, Problem 14.2]. -/
 def TsabanRamseyOmegaPartitionEquivS1OmegaOmega : Prop :=
   ∀ X : Set ℝ,
     SelectionS1 (omegaCovers ↥X) (omegaCovers ↥X) ↔
-    ∀ (k : ℕ), 2 ≤ k → ∀ 𝒰 ∈ omegaCovers ↥X,
+    ∀ (k : ℕ), 2 ≤ k → ∀ 𝒰₁ ∈ omegaCovers ↥X, ∀ 𝒰₂ ∈ omegaCovers ↥X,
       ∀ c : Set ↥X → Set ↥X → Fin k,
-        (∀ U V, c U V = c V U) →
-        ∃ (𝒱 : Set (Set ↥X)) (a b : Fin k),
-          𝒱 ⊆ 𝒰 ∧ 𝒱 ∈ omegaCovers ↥X ∧
-          ∀ U ∈ 𝒱, ∀ V ∈ 𝒱, U ≠ V → c U V = a ∨ c U V = b
+        ∃ (𝒱₁ 𝒱₂ : Set (Set ↥X)) (a b : Fin k),
+          𝒱₁ ⊆ 𝒰₁ ∧ 𝒱₁ ∈ omegaCovers ↥X ∧
+          𝒱₂ ⊆ 𝒰₂ ∧ 𝒱₂ ∈ omegaCovers ↥X ∧
+          ∀ U ∈ 𝒱₁, ∀ V ∈ 𝒱₂, c U V = a ∨ c U V = b
 
 /-- Sakai's problem: whether `C_p(X)` has the Reznichenko property if and only if `X` has
 `(Ω choose O_{ω-gp})` for Tychonoff spaces `X` [tsaban-2003-selection-milestone,
