@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4652
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4652.proved"
+notes: >
+  Proves QagtPartQ1.LinLinOpenClosedFiniteToOneInverseUniformBase (F. Lin & S. Lin, QAGT 28(2),
+  Question 3.5, p. 8) in ZFC. Given an open, closed, finite-to-one continuous surjection f : X → Y
+  between regular T₁ spaces and a uniform base ℬ_Y at non-isolated points of Y, non-isolated points
+  of X map into non-isolated points Y' of Y. Peeling ⊆-maximal elements from ℬ_Y yields a nested
+  sequence of open covers {𝒢_n} that are point-finite and star-shrinking at every y ∈ Y'.
+  Stratifying Y by fiber size Y_k = {y | |f⁻¹(y)| = k} (with Y_{≥ k} open by T₂ + open map) and
+  selecting first-appearing k-sheeted members of 𝒢_n meeting Y_k produces covers 𝒲_k of Y_k ∩ Y'
+  point-finite at every y ∈ Y'. Lifting to isolated singletons together with W_i(G) ∩ f⁻¹(H)
+  (G ∈ 𝒲_k, H ∈ 𝒢_m, H ⊆ G, H ∩ Y_k ≠ ∅) yields a uniform base at non-isolated points of X.
+  Not claimed as new; may be folklore.
