@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1394
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1394.proved
+notes: >-
+  Yes. Take continuum many copies of the ordinal of length 𝔠⁺ with its order topology.
+  At each product point there is a local base of size at most 𝔠, indexed by finite
+  coordinate conditions. Choosing a point in each basic neighbourhood detects closure,
+  and the chosen points are bounded in every coordinate. They therefore lie in one
+  compact product of closed intervals. This answers Chattanooga Problem 1, p. 153,
+  https://arxiv.org/pdf/math/0312456#page=159. Noble gave an example with κ factors
+  of ordinal length κ for each infinite regular κ in Products of uncountably many
+  k-spaces, Proc. Amer. Math. Soc. 31 (1972), p. 610,
+  https://doi.org/10.1090/S0002-9939-1972-0287503-0.
