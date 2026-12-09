@@ -8659,7 +8659,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 1.5, p. 206",
       "axioms_or_forcing_note": "Consistency over ZFC (Fremlin / Bartoszyński); Bartoszyński proved cf(cov(M)) > ω under additional hypotheses, while full ZFC remains open.",
-      "status_notes": "Famous open problem of Fremlin on Cichoń's diagram; known that cf(cov(M)) = ω would force strict constraints on surrounding invariants. Literature check 2026-12-09: reported resolved (no, in ZFC) by T. Bartoszynski and H. Judah, On the cofinality of the smallest covering of the real line by meager sets II, Proc. AMS 123 (1995) 1879-1885, arXiv math/9905117, Theorem 2.9 (cf cov(M) >= add(R) >= add(C'') >= add(N)), p. 5-6; full text audited; not yet formalised here.",
+      "status_notes": "Famous open problem of Fremlin on Cichoń's diagram; known that cf(cov(M)) = ω would force strict constraints on surrounding invariants. Literature check 2026-12-09: reported resolved (no, in ZFC) by T. Bartoszynski and H. Judah, On the cofinality of the smallest covering of the real line by meager sets II, Proc. AMS 123 (1995) 1879-1885, arXiv math/9905117, Theorem 2.9 (cf cov(M) >= add(R) >= add(C'') >= add(N)), p. 5-6; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 203,
       "id": "TBE-OP-0203"
     },
@@ -23930,7 +23930,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 7.5 Notes, p. 775",
       "axioms_or_forcing_note": "Open in ZFC; related to Bella-Porter-Woods bounds on H-closed cardinalities.",
-      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Dow, J. R. Porter, Cardinalities of H-closed spaces, Topology Proc. 7 (1982) 27-50 (original result |X| <= 2^{psi_c(X)} for H-closed X); full text audited; not yet formalised here.",
+      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Dow, J. R. Porter, Cardinalities of H-closed spaces, Topology Proc. 7 (1982) 27-50 (original result |X| <= 2^{psi_c(X)} for H-closed X); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 747,
       "id": "TBE-OP-0747"
     },
@@ -30437,7 +30437,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 24 (Nyikos), Section 5, Problem 4, p. 213; Chodounsky-Dow 2013",
       "axioms_or_forcing_note": "Nyikos proved Axiom Omega implies omega_1* has nontrivial autohomeomorphisms, and Chodounsky-Dow studied rigidity consequences of Katowice-type hypotheses; open for N*.",
-      "status_notes": "Open (Nyikos Ch. 24, Problem 4). Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Chodounsky, A. Dow, K. P. Hart, H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', arXiv:1307.3930 (v2, 2015), Topology Appl. (2016); main result stated in the abstract and proved in Section 2 (pp. 2-5); full text audited; not yet formalised here.",
+      "status_notes": "Open (Nyikos Ch. 24, Problem 4). Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Chodounsky, A. Dow, K. P. Hart, H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', arXiv:1307.3930 (v2, 2015), Topology Appl. (2016); main result stated in the abstract and proved in Section 2 (pp. 2-5); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 980,
       "id": "TBE-OP-0980"
     },
@@ -40707,7 +40707,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 11, p. 574",
       "axioms_or_forcing_note": "Consistency question; Argyros proved every subsequentially complete Boolean algebra contains an uncountable independent family.",
-      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Koszmider and S. Shelah, Independent families in Boolean algebras with some separation properties, Algebra Universalis 69 (2013) 305-312, DOI 10.1007/s00012-013-0227-2, arXiv:1209.0177, Theorem 1.4 (p. 2, proof pp. 2-3 of the arXiv version); full text audited; not yet formalised here.",
+      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Koszmider and S. Shelah, Independent families in Boolean algebras with some separation properties, Algebra Universalis 69 (2013) 305-312, DOI 10.1007/s00012-013-0227-2, arXiv:1209.0177, Theorem 1.4 (p. 2, proof pp. 2-3 of the arXiv version); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1348,
       "id": "TBE-OP-1348"
     },
@@ -50138,7 +50138,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.3, p. 6",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Literature check 2026-12-09: reported resolved (no, in ZFC) by C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102 (2024), Section 2, Theorem 13 and Corollary 14 (pp. 6-7); full text audited; not yet formalised here.",
+      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Literature check 2026-12-09: reported resolved (no, in ZFC) by C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102 (2024), Section 2, Theorem 13 and Corollary 14 (pp. 6-7); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1685,
       "id": "TBE-OP-1685"
     },
@@ -51253,7 +51253,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.6(3), p. 625",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Third part of Koszmider's Problem 9.6. Literature check 2026-12-09: reported resolved (yes, in ZFC) by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek, A. Salguero-Alarcon, 'Sailing over three problems of Koszmider', J. Funct; full text audited; not yet formalised here.",
+      "status_notes": "Third part of Koszmider's Problem 9.6. Literature check 2026-12-09: reported resolved (yes, in ZFC) by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek, A. Salguero-Alarcon, 'Sailing over three problems of Koszmider', J. Funct; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1724,
       "id": "TBE-OP-1724"
     },
@@ -53692,7 +53692,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 22, Problem 532 (part 1), p. 359",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Known when P is a continuous lattice (Theorem 4.1); Lawson and Mislove conjectured continuous L-domains characterize the exact class. Lean definition IsContinuousLDomain corrected on 2026-12-09: suprema of subsets of a principal ideal down(x) are now taken within down(x) (making down(x) a complete lattice), rather than requiring global suprema in P (which restricted to continuous bc-domains with bottom). Literature check 2026-12-09: reported resolved (yes, in ZFC) by Ying-Ming Liu and Ji-Hua Liang, Solutions to two problems of J. D. Lawson and M. Mislove, Topology and its Applications 69 (1996), no. 2, 153-164, DOI 10.1016/0166-8641(95)00083-6, Zbl 0853.54005; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC. Known when P is a continuous lattice (Theorem 4.1); Lawson and Mislove conjectured continuous L-domains characterize the exact class. Lean definition IsContinuousLDomain corrected on 2026-12-09: suprema of subsets of a principal ideal down(x) are now taken within down(x) (making down(x) a complete lattice), rather than requiring global suprema in P (which restricted to continuous bc-domains with bottom). Literature check 2026-12-09: reported resolved (yes, in ZFC) by Ying-Ming Liu and Ji-Hua Liang, Solutions to two problems of J. D. Lawson and M. Mislove, Topology and its Applications 69 (1996), no. 2, 153-164, DOI 10.1016/0166-8641(95)00083-6, Zbl 0853.54005; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1811,
       "id": "TBE-OP-1811"
     },
@@ -62416,7 +62416,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 68, p. 58",
       "axioms_or_forcing_note": "Ungar (1978) proved this for compact metric spaces; Fitzpatrick and Lauer proved 1-homogeneity for all connected Hausdorff CDH spaces. 2-homogeneity is open.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. van Mill, On countable dense and n-homogeneity, Canad. Math. Bull. 56(4) (2013) 860-869, DOI 10.4153/CMB-2011-201-0, Theorem 5.1 (pp. 864-867), with Thm 3.1, Cor 3.2-3.3, Thm 3.4, Props 4.1-4.5, Lemmas 5.2-5.3, Prop 5.4; full text audited; not yet formalised here.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. van Mill, On countable dense and n-homogeneity, Canad. Math. Bull. 56(4) (2013) 860-869, DOI 10.4153/CMB-2011-201-0, Theorem 5.1 (pp. 864-867), with Thm 3.1, Cor 3.2-3.3, Thm 3.4, Props 4.1-4.5, Lemmas 5.2-5.3, Prop 5.4; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2122,
       "id": "TBE-OP-2122"
     },
@@ -77454,7 +77454,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 7, p. 130",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here.",
+      "status_notes": "Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2659,
       "id": "TBE-OP-2659"
     },
@@ -95028,7 +95028,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Unknown after Theorem 3.7, p. 468",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Nogura-Shakhmatov proved alpha_{1.5} = alpha_1 for Frechet-Urysohn topological groups, leaving non-Frechet groups open. Lean definition IsAlphaThreeHalvesSpace corrected on 2026-12-09: added pairwise disjointness of the sequence ranges, matching Nyikos and Nogura-Shakhmatov (without disjointness, alpha_{1.5} collapsed trivially to alpha_1 in every Hausdorff space). Literature check 2026-12-09: reported resolved (yes, in ZFC) by B. Tsaban and L. Zdomskyy, Arhangel'skii sheaf amalgamations in topological groups, Fundamenta Mathematicae 232 (2016), no. 3, 281-293, DOI 10.4064/fm994-1-2016, arXiv:1103.4957; Theorem 1.2, p. 283; full text audited; not yet formalised here.",
+      "status_notes": "Open in ZFC; Nogura-Shakhmatov proved alpha_{1.5} = alpha_1 for Frechet-Urysohn topological groups, leaving non-Frechet groups open. Lean definition IsAlphaThreeHalvesSpace corrected on 2026-12-09: added pairwise disjointness of the sequence ranges, matching Nyikos and Nogura-Shakhmatov (without disjointness, alpha_{1.5} collapsed trivially to alpha_1 in every Hausdorff space). Literature check 2026-12-09: reported resolved (yes, in ZFC) by B. Tsaban and L. Zdomskyy, Arhangel'skii sheaf amalgamations in topological groups, Fundamenta Mathematicae 232 (2016), no. 3, 281-293, DOI 10.4064/fm994-1-2016, arXiv:1103.4957; Theorem 1.2, p. 283; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3290,
       "id": "TBE-OP-3290"
     },
@@ -107513,7 +107513,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Ch. 4 Notes, p. 767",
       "axioms_or_forcing_note": "ZFC question on the order-theoretic structure of K(X).",
-      "status_notes": "Remains open in general; known under additional local-compactness or weight assumptions. Literature check 2026-12-09: reported refuted in ZFC by a direct argument assembled from A. Caterino, Comment. Math. Univ. Carolin. 26 (1985) 515-523 (Prop. 3, Cor. 4-5); not yet formalised here.",
+      "status_notes": "Remains open in general; known under additional local-compactness or weight assumptions. Literature check 2026-12-09: reported refuted in ZFC by a direct argument assembled from A. Caterino, Comment. Math. Univ. Carolin. 26 (1985) 515-523 (Prop. 3, Cor. 4-5); not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3738,
       "id": "TBE-OP-3738"
     },
@@ -118231,7 +118231,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 3 (Bennett-Lutzer), Question 5.21, p. 102",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; the Sorgenfrey line itself has a continuous separating family, but preservation under LOTS extensions is unknown. Formalisation defect reported in issue #46, noted 2026-12-09: an open graph that separates points symmetrically makes the diagonal open, so a space with a continuous separating family in the Lean sense is discrete, which refutes the statement for that reason; not yet corrected. Lean definition HasContinuousSeparatingFamily corrected on 2026-12-09 (issue #46): replaced the degenerate open-graph neighborhood predicate with Stepanova / Bennett-Lutzer's continuously Urysohn condition (a family f_{x,y} in C(X, [0, 1]) separating x != y and depending continuously on (x, y) off the diagonal in the uniform topology). Literature check 2026-12-09: reported resolved (no, in ZFC) by W.-X. Shi and Y.-Z. Gao, Sorgenfrey line and continuous separating families, Topology Appl. 142 (2004) 89-94 (the original negative answer; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC; the Sorgenfrey line itself has a continuous separating family, but preservation under LOTS extensions is unknown. Formalisation defect reported in issue #46, noted 2026-12-09: an open graph that separates points symmetrically makes the diagonal open, so a space with a continuous separating family in the Lean sense is discrete, which refutes the statement for that reason; not yet corrected. Lean definition HasContinuousSeparatingFamily corrected on 2026-12-09 (issue #46): replaced the degenerate open-graph neighborhood predicate with Stepanova / Bennett-Lutzer's continuously Urysohn condition (a family f_{x,y} in C(X, [0, 1]) separating x != y and depending continuously on (x, y) off the diagonal in the uniform topology). Literature check 2026-12-09: reported resolved (no, in ZFC) by W.-X. Shi and Y.-Z. Gao, Sorgenfrey line and continuous separating families, Topology Appl. 142 (2004) 89-94 (the original negative answer; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 4122,
       "id": "TBE-OP-4128"
     },
