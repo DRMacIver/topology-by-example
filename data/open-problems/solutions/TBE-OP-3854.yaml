@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3854.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/188
 notes: 'H. Bennett and D. Lutzer, Measurements and G_delta-subsets of domains, Canad. Math. Bull. 54 (2011)
   193-206, Example 4.2 (read in full), answer the question of Martin, Mislove and Reed with the domain
   of nonempty compact subsets of a space of D. K. Burke. On the notion of measurement: the Lean statement
