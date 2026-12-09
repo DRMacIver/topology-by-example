@@ -56,7 +56,7 @@ private theorem mk_le_of_isClosed_isDiscrete {Y : Type} [TopologicalSpace Y]
     (hκ : ∀ 𝒰 : Set (Set Y), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
       ∃ 𝒱 ⊆ 𝒰, #𝒱 ≤ κ ∧ ⋃₀ 𝒱 = univ) : #D ≤ κ := by
   classical
-  have hU : ∀ d : D, ∃ U : Set Y, IsOpen U ∧ U ∩ D = {d.1} := by
+  have hU : ∀ d : D, ∃ U : Set Y, IsOpen U ∧ U ∩ D = {d.val} := by
     intro d
     have : DiscreteTopology D := isDiscrete_iff_discreteTopology.mp hDd
     have hopen : IsOpen ({d} : Set D) := isOpen_discrete {d}
@@ -72,7 +72,7 @@ private theorem mk_le_of_isClosed_isDiscrete {Y : Type} [TopologicalSpace Y]
     · rintro rfl
       have hmem : d ∈ ({d} : Set D) := rfl
       rw [← hUeq] at hmem
-      exact ⟨hmem, d.2⟩
+      exact ⟨hmem, d.property⟩
   choose U hUo hUeq using hU
   let 𝒰 : Set (Set Y) := insert Dᶜ (range U)
   have h𝒰o : ∀ V ∈ 𝒰, IsOpen V := by
@@ -90,11 +90,11 @@ private theorem mk_le_of_isClosed_isDiscrete {Y : Type} [TopologicalSpace Y]
   obtain ⟨𝒱, h𝒱sub, h𝒱card, h𝒱cov⟩ := hκ 𝒰 h𝒰o h𝒰cov
   have hmem𝒱 : ∀ d : D, U d ∈ 𝒱 := by
     intro d
-    have hd : d.1 ∈ ⋃₀ 𝒱 := by rw [h𝒱cov]; trivial
+    have hd : d.val ∈ ⋃₀ 𝒱 := by rw [h𝒱cov]; trivial
     obtain ⟨V, hV𝒱, hdV⟩ := mem_sUnion.mp hd
     rcases h𝒱sub hV𝒱 with rfl | ⟨d', rfl⟩
-    · exact (hdV d.2).elim
-    · have hmem : d.1 ∈ U d' ∩ D := ⟨hdV, d.2⟩
+    · exact (hdV d.property).elim
+    · have hmem : d.val ∈ U d' ∩ D := ⟨hdV, d.property⟩
       rw [hUeq d'] at hmem
       have hdd' : d = d' := Subtype.ext hmem
       rwa [hdd']
@@ -102,7 +102,7 @@ private theorem mk_le_of_isClosed_isDiscrete {Y : Type} [TopologicalSpace Y]
   have hf : Injective f := by
     intro d₁ d₂ hEq
     have hUeq' : U d₁ = U d₂ := congrArg Subtype.val hEq
-    have h1 : d₁.1 ∈ U d₁ ∩ D := by rw [hUeq d₁]; rfl
+    have h1 : d₁.val ∈ U d₁ ∩ D := by rw [hUeq d₁]; rfl
     rw [hUeq', hUeq d₂] at h1
     exact Subtype.ext h1
   exact (Cardinal.mk_le_of_injective hf).trans h𝒱card
@@ -303,7 +303,8 @@ private theorem mem_closure_of_forall_exists_Ioc {s : Set OmegaOne} {γ : OmegaO
   obtain ⟨β, hβs, hlβ, hβγ⟩ := h l hl
   exact ⟨β, hlu ⟨hlβ, hβγ.trans_lt hu⟩, hβs⟩
 
-/-- If `γ ∈ closure C` and `γ ∉ C` in `ω₁`, then `γ ≠ ⊥` and `C` meets `(α, γ)` for every `α < γ`. -/
+/-- If `γ ∈ closure C` and `γ ∉ C` in `ω₁`, then `γ ≠ ⊥` and `C` meets `(α, γ)` for every
+`α < γ`. -/
 private theorem exists_between_of_mem_closure_not_mem {C : Set OmegaOne} {γ : OmegaOne}
     (hmem : γ ∈ closure C) (hnot : γ ∉ C) :
     γ ≠ ⊥ ∧ ∀ α < γ, ∃ μ ∈ C, α < μ ∧ μ < γ := by
@@ -438,7 +439,7 @@ private theorem max_lt_max {c d : Node E} (h : c < d) : c.max < d.max :=
 
 private theorem le_of_le_of_le_of_max_le {c₁ c₂ d : Node E}
     (h1 : c₁ ≤ d) (h2 : c₂ ≤ d) (hmax : c₁.max ≤ c₂.max) : c₁ ≤ c₂ := by
-  show c₁.set = c₂.set ∩ Iic c₁.max
+  change c₁.set = c₂.set ∩ Iic c₁.max
   rw [h1, h2, inter_assoc, inter_eq_right.mpr (Iic_subset_Iic.mpr hmax)]
 
 private theorem lt_of_le_of_le_of_max_lt {c₁ c₂ d : Node E}
@@ -487,7 +488,10 @@ private noncomputable def extend (c : Node E) (β : OmegaOne) (hβE : β ∈ E) 
   set := insert β c.set
   nonempty := ⟨β, mem_insert _ _⟩
   isClosed := by rw [Set.insert_eq]; exact isClosed_singleton.union c.isClosed
-  bddAbove := ⟨β, by rintro α (rfl | h); exact le_rfl; exact (c.le_max h).trans hgt.le⟩
+  bddAbove := ⟨β, by
+    rintro α (rfl | h)
+    · exact le_rfl
+    · exact (c.le_max h).trans hgt.le⟩
   subset_E := insert_subset hβE c.subset_E
 
 private theorem extend_max (c : Node E) (β : OmegaOne) (hβE : β ∈ E) (hgt : c.max < β) :
@@ -501,7 +505,7 @@ private theorem lt_extend (c : Node E) (β : OmegaOne) (hβE : β ∈ E) (hgt : 
     c < c.extend β hβE hgt := by
   rw [lt_iff_le_and_max_lt, extend_max]
   refine ⟨?_, hgt⟩
-  show c.set = insert β c.set ∩ Iic c.max
+  change c.set = insert β c.set ∩ Iic c.max
   ext α
   constructor
   · intro h; exact ⟨Or.inr h, c.le_max h⟩
@@ -587,7 +591,7 @@ private theorem le_of_forall_lt_le_of_isLimitNode {x y : Node E} (hx : IsLimitNo
     refine y.isClosed.closure_subset (mem_closure_of_forall_exists_Ioc hx.1 fun β hβ => ?_)
     obtain ⟨α, hαx, hβα, hαlt⟩ := hx.2 β hβ
     exact ⟨α, hx_lt_sub α hαx hαlt, hβα, hαlt.le⟩
-  show x.set = y.set ∩ Iic x.max
+  change x.set = y.set ∩ Iic x.max
   ext α
   constructor
   · intro hαx
@@ -846,7 +850,7 @@ private theorem isClosed_and_isDiscrete_of_antichain {A : Set (Node E)}
 
 /-- Any antichain inside a subspace `S ⊆ Node E` has cardinality at most `topExtent S`. -/
 private theorem mk_le_topExtent_of_antichain_subspace {S : Set (Node E)} {A : Set S}
-    (hA : ∀ x ∈ A, ∀ y ∈ A, x.1 ≤ y.1 → x = y) : #A ≤ topExtent S := by
+    (hA : ∀ x ∈ A, ∀ y ∈ A, x.val ≤ y.val → x = y) : #A ≤ topExtent S := by
   let A' : Set (Node E) := Subtype.val '' A
   have hA' : ∀ x ∈ A', ∀ y ∈ A', x ≤ y → x = y := by
     rintro _ ⟨x, hxA, rfl⟩ _ ⟨y, hyA, rfl⟩ hxy
@@ -858,15 +862,15 @@ private theorem mk_le_topExtent_of_antichain_subspace {S : Set (Node E)} {A : Se
     rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
     rintro ⟨x, hxA⟩
     have : DiscreteTopology A' := isDiscrete_iff_discreteTopology.mp hA'd
-    have hopen : IsOpen ({(⟨x.1, ⟨x, hxA, rfl⟩⟩ : A')} : Set A') := isOpen_discrete _
+    have hopen : IsOpen ({(⟨x.val, ⟨x, hxA, rfl⟩⟩ : A')} : Set A') := isOpen_discrete _
     rw [isOpen_induced_iff] at hopen
     obtain ⟨U, hUo, hUeq⟩ := hopen
     rw [isOpen_induced_iff]
     refine ⟨Subtype.val ⁻¹' U, hUo.preimage continuous_subtypeVal, ?_⟩
     ext ⟨y, hyA⟩
     simp only [mem_preimage, mem_singleton_iff, Subtype.mk.injEq]
-    have hiff : (⟨y.1, ⟨y, hyA, rfl⟩⟩ : A') ∈ Subtype.val ⁻¹' U ↔
-        (⟨y.1, ⟨y, hyA, rfl⟩⟩ : A') = ⟨x.1, ⟨x, hxA, rfl⟩⟩ := by
+    have hiff : (⟨y.val, ⟨y, hyA, rfl⟩⟩ : A') ∈ Subtype.val ⁻¹' U ↔
+        (⟨y.val, ⟨y, hyA, rfl⟩⟩ : A') = ⟨x.val, ⟨x, hxA, rfl⟩⟩ := by
       rw [hUeq, mem_singleton_iff]
     simpa [Subtype.ext_iff] using hiff
   exact mk_le_topExtent_of_isClosed_isDiscrete hAc hAd
@@ -900,7 +904,7 @@ private theorem exists_mem_iInter_of_cofinal_upward {E : Set OmegaOne} (hE : IsS
       else if ξ = ⊥ then
         {t}
       else
-        ⋃ η : Iio ξ, rec η.1 η.2
+        ⋃ η : Iio ξ, rec η.val η.property
   have hX_bot : X ⊥ = {t} := by
     dsimp only [X]
     rw [WellFoundedLT.fix_eq]
@@ -916,7 +920,7 @@ private theorem exists_mem_iInter_of_cofinal_upward {E : Set OmegaOne} (hE : IsS
     have hch : hex.choose = η := succ_injective hex.choose_spec.symm
     change X hex.choose ∪ {d | ∃ n : ℕ, ∃ c ∈ X hex.choose, ∃ α ≤ hex.choose, d = F n c α} = _
     rw [hch]
-  have hX_lim : ∀ ξ : OmegaOne, IsLimitOrd ξ → X ξ = ⋃ η : Iio ξ, X η.1 := by
+  have hX_lim : ∀ ξ : OmegaOne, IsLimitOrd ξ → X ξ = ⋃ η : Iio ξ, X η.val := by
     intro ξ hξ
     conv_lhs => dsimp only [X]; rw [WellFoundedLT.fix_eq]
     have hnot : ¬∃ η, ξ = Order.succ η := by
@@ -932,7 +936,7 @@ private theorem exists_mem_iInter_of_cofinal_upward {E : Set OmegaOne} (hE : IsS
       refine (ih η (Order.lt_succ η)).union ?_
       have : Countable (X η) := (ih η (Order.lt_succ η)).to_subtype
       have : Countable (Iic η) := (OmegaOne.countable_Iic η).to_subtype
-      let g : ℕ × X η × Iic η → Node E := fun p => F p.1 p.2.1.1 p.2.2.1
+      let g : ℕ × X η × Iic η → Node E := fun p => F p.1 p.2.1.val p.2.2.val
       refine (countable_range g).mono ?_
       rintro d ⟨n, c, hc, α, hα, rfl⟩
       exact ⟨(n, ⟨c, hc⟩, ⟨α, hα⟩), rfl⟩
@@ -942,7 +946,7 @@ private theorem exists_mem_iInter_of_cofinal_upward {E : Set OmegaOne} (hE : IsS
           lt_of_le_of_ne (Order.succ_le_of_lt hη) (fun h => hsucc ⟨η, h.symm⟩)⟩
         rw [hX_lim ξ hlim]
         have : Countable (Iio ξ) := (OmegaOne.countable_Iio ξ).to_subtype
-        exact countable_iUnion fun η => ih η.1 η.2
+        exact countable_iUnion fun η => ih η.val η.property
   have hX_mono : Monotone X := by
     intro a b hab
     refine WellFoundedLT.induction b (motive := fun b => a ≤ b → X a ⊆ X b) (fun b ih hab => ?_) hab
@@ -1154,15 +1158,15 @@ private theorem mk_omegaOne : #OmegaOne = ℵ₁ := by
 whose cardinalities must have supremum at least `#S`. -/
 private theorem mk_le_topExtent_of_aleph1_lt {S : Set (Node E)} (hS : ℵ₁ < #S) :
     #S ≤ topExtent S := by
-  let fibre (γ : OmegaOne) : Set S := {x : S | x.1.max = γ}
+  let fibre (γ : OmegaOne) : Set S := {x : S | x.val.max = γ}
   have hfib_le : ∀ γ : OmegaOne, #(fibre γ) ≤ topExtent S := fun γ =>
     mk_le_topExtent_of_antichain_subspace fun x hx y hy hxy =>
       Subtype.ext (Node.eq_of_le_and_max_eq hxy (hx.trans hy.symm))
-  let φ : S → Σ γ : OmegaOne, fibre γ := fun x => ⟨x.1.max, ⟨x, rfl⟩⟩
+  let φ : S → Σ γ : OmegaOne, fibre γ := fun x => ⟨x.val.max, ⟨x, rfl⟩⟩
   have hφ : Injective φ := fun x y hxy => by
-    have h1 : x.1.max = y.1.max := congrArg Sigma.fst hxy
-    have h2 : (⟨x, rfl⟩ : fibre x.1.max).1 = (⟨y, rfl⟩ : fibre y.1.max).1 := by
-      have := congrArg (fun p : Σ γ : OmegaOne, fibre γ => p.2.1) hxy
+    have h1 : x.val.max = y.val.max := congrArg Sigma.fst hxy
+    have h2 : (⟨x, rfl⟩ : fibre x.val.max).val = (⟨y, rfl⟩ : fibre y.val.max).val := by
+      have := congrArg (fun p : Σ γ : OmegaOne, fibre γ => p.2.val) hxy
       exact this
     exact h2
   have hsum : #S ≤ Cardinal.sum (fun γ : OmegaOne => #(fibre γ)) := by
@@ -1189,10 +1193,10 @@ private theorem mk_le_topExtent_of_aleph1_lt {S : Set (Node E)} (hS : ℵ₁ < #
 
 /-- The set of maxima of strict `S`-predecessors of `x : S`, as a subset of `ω₁`. -/
 private def predSet {S : Set (Node E)} (x : S) : Set OmegaOne :=
-  {α : OmegaOne | ∃ y : S, y.1 < x.1 ∧ y.1.max = α}
+  {α : OmegaOne | ∃ y : S, y.val < x.val ∧ y.val.max = α}
 
 private theorem predSet_subset_Iio {S : Set (Node E)} (x : S) :
-    predSet x ⊆ Iio x.1.max := by
+    predSet x ⊆ Iio x.val.max := by
   rintro α ⟨y, hyx, rfl⟩
   exact Node.max_lt_max hyx
 
@@ -1200,39 +1204,39 @@ private theorem type_Iio_omegaOne (a : OmegaOne) :
     Ordinal.type ((· < ·) : Iio a → Iio a → Prop) = OmegaOne.toOrd a := by
   let e : ((· < ·) : Iio a → Iio a → Prop) ≃r
       ((· < ·) : Iio (OmegaOne.toOrd a) → Iio (OmegaOne.toOrd a) → Prop) :=
-    { toFun := fun x => ⟨OmegaOne.toOrd x.1, OmegaOne.toOrd_lt_toOrd.mpr x.2⟩
-      invFun := fun o => ⟨OmegaOne.mk ⟨o.1, o.2.trans (OmegaOne.toOrd_lt_omega_one a)⟩,
-        mem_Iio.mpr (by rw [← OmegaOne.toOrd_lt_toOrd, OmegaOne.toOrd_mk]; exact o.2)⟩
-      left_inv := fun x => Subtype.ext (OmegaOne.mk_toOrd x.1)
+    { toFun := fun x => ⟨OmegaOne.toOrd x.val, OmegaOne.toOrd_lt_toOrd.mpr x.property⟩
+      invFun := fun o => ⟨OmegaOne.mk ⟨o.val, o.property.trans (OmegaOne.toOrd_lt_omega_one a)⟩,
+        mem_Iio.mpr (by rw [← OmegaOne.toOrd_lt_toOrd, OmegaOne.toOrd_mk]; exact o.property)⟩
+      left_inv := fun x => Subtype.ext (OmegaOne.mk_toOrd x.val)
       right_inv := fun o => Subtype.ext (OmegaOne.toOrd_mk _)
       map_rel_iff' := fun {_ _} => OmegaOne.toOrd_lt_toOrd }
   rw [← Ordinal.lift_inj.{1, 0}, e.ordinal_lift_type_eq, Ordinal.lift_id'.{0, 1},
     Ordinal.type_lt_Iio]
 
 private theorem type_predSet_le_toOrd {S : Set (Node E)} (x : S) :
-    Ordinal.type ((· < ·) : predSet x → predSet x → Prop) ≤ OmegaOne.toOrd x.1.max := by
+    Ordinal.type ((· < ·) : predSet x → predSet x → Prop) ≤ OmegaOne.toOrd x.val.max := by
   let emb : ((· < ·) : predSet x → predSet x → Prop) ↪r
-      ((· < ·) : Iio x.1.max → Iio x.1.max → Prop) :=
-    { toFun := fun α => ⟨α.1, predSet_subset_Iio x α.2⟩
+      ((· < ·) : Iio x.val.max → Iio x.val.max → Prop) :=
+    { toFun := fun α => ⟨α.val, predSet_subset_Iio x α.property⟩
       inj' := fun _ _ h => Subtype.ext (Subtype.mk.inj h)
       map_rel_iff' := Iff.rfl }
-  exact (RelEmbedding.ordinal_type_le emb).trans_eq (type_Iio_omegaOne x.1.max)
+  exact (RelEmbedding.ordinal_type_le emb).trans_eq (type_Iio_omegaOne x.val.max)
 
 /-- The `S`-height of `x : S`, as an element of `ω₁`. -/
 private noncomputable def heightS {S : Set (Node E)} (x : S) : OmegaOne :=
   OmegaOne.mk ⟨Ordinal.type ((· < ·) : predSet x → predSet x → Prop),
-    (type_predSet_le_toOrd x).trans_lt (OmegaOne.toOrd_lt_omega_one x.1.max)⟩
+    (type_predSet_le_toOrd x).trans_lt (OmegaOne.toOrd_lt_omega_one x.val.max)⟩
 
 private theorem toOrd_heightS {S : Set (Node E)} (x : S) :
     OmegaOne.toOrd (heightS x) = Ordinal.type ((· < ·) : predSet x → predSet x → Prop) :=
   OmegaOne.toOrd_mk _
 
-private theorem heightS_le_max {S : Set (Node E)} (x : S) : heightS x ≤ x.1.max := by
+private theorem heightS_le_max {S : Set (Node E)} (x : S) : heightS x ≤ x.val.max := by
   rw [← OmegaOne.toOrd_le_toOrd, toOrd_heightS]
   exact type_predSet_le_toOrd x
 
-private theorem predSet_eq_Iio_of_lt {S : Set (Node E)} {y x : S} (hyx : y.1 < x.1) :
-    predSet y = {α ∈ predSet x | α < y.1.max} := by
+private theorem predSet_eq_Iio_of_lt {S : Set (Node E)} {y x : S} (hyx : y.val < x.val) :
+    predSet y = {α ∈ predSet x | α < y.val.max} := by
   ext α
   constructor
   · rintro ⟨z, hzy, rfl⟩
@@ -1240,39 +1244,40 @@ private theorem predSet_eq_Iio_of_lt {S : Set (Node E)} {y x : S} (hyx : y.1 < x
   · rintro ⟨⟨z, hzx, rfl⟩, hlt⟩
     exact ⟨z, Node.lt_of_le_of_le_of_max_lt hzx.le hyx.le hlt, rfl⟩
 
-private theorem toOrd_heightS_eq_typein {S : Set (Node E)} {y x : S} (hyx : y.1 < x.1) :
+private theorem toOrd_heightS_eq_typein {S : Set (Node E)} {y x : S} (hyx : y.val < x.val) :
     OmegaOne.toOrd (heightS y) =
       Ordinal.typein ((· < ·) : predSet x → predSet x → Prop)
-        ⟨y.1.max, (show y.1.max ∈ predSet x from ⟨y, hyx, rfl⟩)⟩ := by
+        ⟨y.val.max, (show y.val.max ∈ predSet x from ⟨y, hyx, rfl⟩)⟩ := by
   rw [toOrd_heightS, ← Ordinal.type_Iio_lt]
-  let top : predSet x := ⟨y.1.max, show y.1.max ∈ predSet x from ⟨y, hyx, rfl⟩⟩
+  let top : predSet x := ⟨y.val.max, show y.val.max ∈ predSet x from ⟨y, hyx, rfl⟩⟩
   let e : ((· < ·) : predSet y → predSet y → Prop) ≃r
       ((· < ·) : Iio top → Iio top → Prop) :=
     { toFun := fun α =>
-        have h : α.1 ∈ predSet x ∧ α.1 < y.1.max :=
-          (Set.ext_iff.mp (predSet_eq_Iio_of_lt hyx) α.1).mp α.2
-        ⟨⟨α.1, h.1⟩, h.2⟩
+        have h : α.val ∈ predSet x ∧ α.val < y.val.max :=
+          (Set.ext_iff.mp (predSet_eq_Iio_of_lt hyx) α.val).mp α.property
+        ⟨⟨α.val, h.1⟩, h.2⟩
       invFun := fun a =>
-        ⟨a.1.1, (Set.ext_iff.mp (predSet_eq_Iio_of_lt hyx) a.1.1).mpr ⟨a.1.2, a.2⟩⟩
+        ⟨a.val.val,
+          (Set.ext_iff.mp (predSet_eq_Iio_of_lt hyx) a.val.val).mpr ⟨a.val.property, a.property⟩⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_rel_iff' := Iff.rfl }
   exact Ordinal.type_eq.mpr ⟨e⟩
 
-private theorem heightS_strictMono {S : Set (Node E)} {y x : S} (hyx : y.1 < x.1) :
+private theorem heightS_strictMono {S : Set (Node E)} {y x : S} (hyx : y.val < x.val) :
     heightS y < heightS x := by
   rw [← OmegaOne.toOrd_lt_toOrd, toOrd_heightS_eq_typein hyx, toOrd_heightS]
   exact Ordinal.typein_lt_type _ _
 
 private theorem exists_pred_heightS {S : Set (Node E)} {x : S} {η : OmegaOne}
-    (hη : η < heightS x) : ∃ y : S, y.1 < x.1 ∧ heightS y = η := by
+    (hη : η < heightS x) : ∃ y : S, y.val < x.val ∧ heightS y = η := by
   have hlt : OmegaOne.toOrd η < Ordinal.type ((· < ·) : predSet x → predSet x → Prop) := by
     rw [← toOrd_heightS]; exact OmegaOne.toOrd_lt_toOrd.mpr hη
   let a : predSet x := Ordinal.enum ((· < ·) : predSet x → predSet x → Prop) ⟨OmegaOne.toOrd η, hlt⟩
-  obtain ⟨y, hyx, hy_max⟩ := a.2
+  obtain ⟨y, hyx, hy_max⟩ := a.property
   refine ⟨y, hyx, OmegaOne.toOrd_injective ?_⟩
   rw [toOrd_heightS_eq_typein hyx]
-  have ha_eq : (⟨y.1.max, show y.1.max ∈ predSet x from ⟨y, hyx, rfl⟩⟩ : predSet x) = a :=
+  have ha_eq : (⟨y.val.max, show y.val.max ∈ predSet x from ⟨y, hyx, rfl⟩⟩ : predSet x) = a :=
     Subtype.ext hy_max
   rw [ha_eq]
   exact Ordinal.typein_enum _ _
@@ -1282,15 +1287,16 @@ private def levelS (S : Set (Node E)) (ξ : OmegaOne) : Set S :=
   {x : S | heightS x = ξ}
 
 private theorem levelS_antichain (S : Set (Node E)) (ξ : OmegaOne) :
-    ∀ x ∈ levelS S ξ, ∀ y ∈ levelS S ξ, x.1 ≤ y.1 → x = y := by
+    ∀ x ∈ levelS S ξ, ∀ y ∈ levelS S ξ, x.val ≤ y.val → x = y := by
   intro x hx y hy hxy
   by_contra hne
-  have hlt : x.1 < y.1 := lt_of_le_of_ne hxy (fun heq => hne (Subtype.ext heq))
+  have hlt : x.val < y.val := lt_of_le_of_ne hxy (fun heq => hne (Subtype.ext heq))
   have h := heightS_strictMono hlt
   rw [hx, hy] at h
   exact lt_irrefl ξ h
 
-/-- Using co-stationarity of `E`, every uncountable subspace `S ⊆ Node E` has an uncountable level. -/
+/-- Using co-stationarity of `E`, every uncountable subspace `S ⊆ Node E` has an uncountable
+level. -/
 private theorem exists_uncountable_levelS {S : Set (Node E)} (hEc : IsStationary Eᶜ)
     (hSunc : ℵ₀ < #S) : ∃ ξ : OmegaOne, ¬(levelS S ξ).Countable := by
   by_contra hall
@@ -1311,14 +1317,14 @@ private theorem exists_uncountable_levelS {S : Set (Node E)} (hEc : IsStationary
       · obtain ⟨y, -, hy⟩ := exists_pred_heightS hlt
         have : y ∈ levelS S ξ := hy
         rw [hemp] at this; exact this
-    have huniv : (univ : Set S) = ⋃ η : Iio ξ, levelS S η.1 := by
+    have huniv : (univ : Set S) = ⋃ η : Iio ξ, levelS S η.val := by
       ext x
       simp only [mem_univ, mem_iUnion, true_iff]
       exact ⟨⟨heightS x, hlt_all x⟩, rfl⟩
     have : Countable (Iio ξ) := (OmegaOne.countable_Iio ξ).to_subtype
-    exact hS_not_cnt (huniv ▸ countable_iUnion fun η => hall η.1)
+    exact hS_not_cnt (huniv ▸ countable_iUnion fun η => hall η.val)
   let C : Set OmegaOne :=
-    {γ : OmegaOne | IsLimitOrd γ ∧ ∀ ξ < γ, ∀ x ∈ levelS S ξ, x.1.max < γ}
+    {γ : OmegaOne | IsLimitOrd γ ∧ ∀ ξ < γ, ∀ x ∈ levelS S ξ, x.val.max < γ}
   have hC_club : IsClub C := by
     refine ⟨?_, ?_⟩
     · rw [← closure_subset_iff_isClosed]
@@ -1332,16 +1338,16 @@ private theorem exists_uncountable_levelS {S : Set (Node E)} (hEc : IsStationary
         exact (hμC.2 ξ hξμ x hx).trans hμγ
     · rw [not_bddAbove_iff]
       intro α₀
-      let below (α : OmegaOne) : Set S := ⋃ ξ : Iio α, levelS S ξ.1
+      let below (α : OmegaOne) : Set S := ⋃ ξ : Iio α, levelS S ξ.val
       have hbelow_cnt : ∀ α, (below α).Countable := fun α => by
         have : Countable (Iio α) := (OmegaOne.countable_Iio α).to_subtype
-        exact countable_iUnion fun ξ => hall ξ.1
+        exact countable_iUnion fun ξ => hall ξ.val
       let step (α : OmegaOne) : OmegaOne :=
-        Order.succ (max α (sSup ((fun x : S => x.1.max) '' below α)))
+        Order.succ (max α (sSup ((fun x : S => x.val.max) '' below α)))
       have hstep_gt : ∀ α, α < step α := fun α =>
         (le_max_left _ _).trans_lt (Order.lt_succ _)
-      have hstep_max : ∀ α, ∀ ξ < α, ∀ x ∈ levelS S ξ, x.1.max < step α := fun α ξ hξ x hx => by
-        have hbdd : BddAbove ((fun x : S => x.1.max) '' below α) :=
+      have hstep_max : ∀ α, ∀ ξ < α, ∀ x ∈ levelS S ξ, x.val.max < step α := fun α ξ hξ x hx => by
+        have hbdd : BddAbove ((fun x : S => x.val.max) '' below α) :=
           OmegaOne.bddAbove_of_countable ((hbelow_cnt α).image _)
         have hxmem : x ∈ below α := mem_iUnion.mpr ⟨⟨ξ, hξ⟩, hx⟩
         exact ((le_csSup hbdd ⟨x, hxmem, rfl⟩).trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
@@ -1359,14 +1365,14 @@ private theorem exists_uncountable_levelS {S : Set (Node E)} (hEc : IsStationary
       exact (hstep_max (β k) ξ hk x hx).trans_le (le_ciSup hbdd (k + 1))
   obtain ⟨γ, hγC, hγEc⟩ := hEc C hC_club
   obtain ⟨c, hc⟩ := hne_level γ
-  have hγ_mem_c : γ ∈ c.1.set := by
-    refine c.1.isClosed.closure_subset (mem_closure_of_forall_exists_Ioc hγC.1.1 fun α hα => ?_)
+  have hγ_mem_c : γ ∈ c.val.set := by
+    refine c.val.isClosed.closure_subset (mem_closure_of_forall_exists_Ioc hγC.1.1 fun α hα => ?_)
     have hsucc_lt : Order.succ α < heightS c := hc.symm ▸ hγC.1.2 α hα
     obtain ⟨y, hyc, hyh⟩ := exists_pred_heightS hsucc_lt
-    refine ⟨y.1.max, Node.subset_of_le hyc.le y.1.max_mem, ?_, ?_⟩
+    refine ⟨y.val.max, Node.subset_of_le hyc.le y.val.max_mem, ?_, ?_⟩
     · exact (Order.lt_succ α).trans_le (hyh ▸ heightS_le_max y)
     · exact (hγC.2 (Order.succ α) (hγC.1.2 α hα) y hyh).le
-  exact hγEc (c.1.subset_E hγ_mem_c)
+  exact hγEc (c.val.subset_E hγ_mem_c)
 
 /-- Every subspace `S` of `Node E` satisfies `topLindelofDegree S = topExtent S`
 (when `E` is co-stationary). -/
