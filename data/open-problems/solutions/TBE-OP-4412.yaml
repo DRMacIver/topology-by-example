@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4412.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/103
 notes: 'Yes: for a G_delta-dense subgroup H of a Tychonoff R-factorizable paratopological group G, H is
   R-factorizable if and only if it is C-embedded in G (Arhangel''skii-Tkachenko, Open Problem 8.3.1).
   This is Theorem 3.3 of M. Tkachenko, Report on solutions to open problems from the book "Topological

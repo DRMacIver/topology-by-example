@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4402.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/103
 notes: 'Yes: every infinite Hausdorff topological group G has an infinite subspace of G minus the identity
   that is closed in it, separable and homogeneous (Arhangel''skii-Tkachenko, Open Problem 1.4.2). M. Tkachenko,
   Report on solutions to open problems from the book "Topological groups and related structures", Questions

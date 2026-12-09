@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2332.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/103
 notes: 'No: if G x Z and H x Z are topologically isomorphic abelian topological groups (Z discrete), then
   G and H are topologically isomorphic (Arhangel''skii-Tkachenko, Open Problem 1.3.2), so the required
   pair does not exist. The answer is due to De Kui Peng and Wei He, On cancellable abelian groups, Topology
