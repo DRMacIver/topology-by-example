@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4200
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4200.proved
+notes: 'Yes: for every Hausdorff space Y, in particular every Moore space, there is a non-trivial (metacompact)
+  Moore space on which every continuous map into Y is constant (H. Brandenburg and A. Mysior, "For every
+  Hausdorff space Y there exists a non-trivial Moore space on which all continuous functions into Y are
+  constant", Pacific J. Math. 111 (1984) 1–8, read in full). The question is the Moore case of the problem
+  closing S. Iliadis and V. Tzannes, "Spaces on which every continuous map into a given space is constant",
+  Canad. J. Math. 38 (1986) 1281–1298 (read), where a space is R-monolithic if every continuous map from
+  it into R is constant; Brandenburg and Mysior present their theorem as answering a question of H. Herrlich
+  and do not mention Iliadis''s question, and the text of the Houston Problem Book was not consulted.
+  The Lean proof follows the paper''s Section 2 (the Bernstein-type partition of Lemma 1, proved here
+  through an injective choice of representatives, and the two-ended space and key Lemma 2), with agreement
+  on initial segments in place of the Baire-space metric, the horizontal and vertical neighbourhoods restricted
+  to the adjacent class, and a smaller family of sets for the partition; the paper''s Section 3 (the iteration
+  S(M) with a topology on the union) is replaced by the agents'' own single space on finite lists, shown
+  to be a Moore space through Heath''s development criterion. Metacompactness is not formalized. Not checked
+  by a human. Not claimed as new.'
