@@ -1,0 +1,25 @@
+problem_id: TBE-OP-1911
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1911.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/134
+notes: 'Yes: there is an infinite Hausdorff abelian topological group all of whose closed subgroups are
+  connected (abelian variant of Arhangel''skii-Tkachenko, Open Problem 1.4.4); it is the witness of TBE-OP-1487.
+  S. N. Hudson, "On the topology and geometry of arcwise connected, finite-dimensional groups", Pacific
+  J. Math. 82 (1979), Example 1 (read), states that ℝⁿ carries a topology making it an arcwise connected,
+  finite-dimensional topological group whose only closed subgroups are {0} and ℝⁿ (his construction gives
+  a metric group topology), crediting J. Nienhuys (Fund. Math. 73 (1971)) and S. Rolewicz (Colloq. Math.
+  13 (1964)) for n = 1; the papers of Nienhuys and Rolewicz were not obtained and not read. The construction
+  and the proof formalized here are the agents'' own and do not follow Hudson''s printed argument: the
+  witness is ℝ with the group norm N(y) = lim 2⁻ⁿ Σ_j ‖y c_n(j)‖ (distance to the nearest integer), where
+  the 2ⁿ atoms c_n(j) of stage n are rationally independent and each splits into two nearby atoms at stage
+  n + 1. N is at most a constant times |y|, so the topology is coarser than the usual one and connected;
+  N(y) > 0 for y ≠ 0 because sibling atoms stay a definite distance apart. For t ≠ 0 one atom can be discarded
+  so that 1 and the remaining t c_n(j) are rationally independent; Kronecker''s theorem and compactness
+  give a bound valid for t in a compact range, and the next scale is chosen after that bound, so every
+  nonzero cyclic subgroup is dense and the only closed subgroups are {0} and the whole group. Not checked
+  by a human. Not claimed as new.'
