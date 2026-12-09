@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3232
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DenseNarrowSubgroup.regular_case
+notes: >-
+  This proves the regular case of Arhangel'skii and Tkachenko, Topological
+  Groups and Related Structures (2008), p. 302, Open Problem 5.2.1.
+  Iván Sánchez answered it in Cardinal invariants of paratopological groups
+  (2013), Proposition 20, doi:10.2478/taa-2013-0005. Given an identity
+  neighborhood U, choose an open neighborhood V whose square is contained
+  in U. The dense subgroup H meets every right translate of V, so each
+  element of G belongs to H times V. A left-translate cover of H using
+  V intersected with H therefore gives a cover of G using U, with the
+  same set of translating elements.
