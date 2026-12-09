@@ -35,9 +35,9 @@ Moreover, `Y ⊕ Unit` is `Bool`-corecompact, yet composition
 `C(Y, Y ⊕ Unit) × C(Y ⊕ Unit, Bool) → C(Y, Bool)` fails to be continuous for the `Z`-Isbell
 topologies.
 
-This single construction resolves seven questions of Georgiou, Megaritis and Papadopoulos
-(*Questions and Answers in General Topology* 32 (2014), pp. 31–32): `TBE-OP-4658`, `TBE-OP-4659`,
-`TBE-OP-4730`, `TBE-OP-4759`, `TBE-OP-4760`, `TBE-OP-4796`, and `TBE-OP-4797`.
+This construction is used to resolve four `Z`-Isbell questions of Georgiou, Megaritis and
+Papadopoulos (*Questions and Answers in General Topology* 32 (2014), pp. 31–32): `TBE-OP-4659`,
+`TBE-OP-4730`, `TBE-OP-4760`, and `TBE-OP-4797`.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

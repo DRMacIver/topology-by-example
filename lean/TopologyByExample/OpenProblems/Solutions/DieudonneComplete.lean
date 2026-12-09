@@ -30,8 +30,7 @@ establish three general Dieudonné-completeness theorems in ZFC:
    pseudometric on a Dieudonné-complete closed neighborhood `closure U` of `1` to a continuous
    pseudometric on `G` dominating it on a smaller closed neighborhood `closure W₁`).
 
-These results resolve `TBE-OP-1914` (Arhangel'skii–Tkachenko Open Problem 3.2.2), `TBE-OP-2007`
-(Tkachenko Problem 8.8), and `TBE-OP-2366` (Arhangel'skii–Tkachenko Open Problem 6.9.1).
+This infrastructure is used to resolve `TBE-OP-1914` (Arhangel'skii–Tkachenko Open Problem 3.2.2).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
