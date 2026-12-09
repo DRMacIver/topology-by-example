@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3103.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/190
 notes: 'Yes: it is provable in ZFC that the class of hypotopologies is not simple; no hypotopology is
   initially dense in the class of all hypotopologies (F. Mynard and J. Wojciechowski, "When is a category
   of adherence-determined convergences simple?", arXiv:2112.11954v1 (2021, preprint), Corollary 15, read
