@@ -467,11 +467,12 @@ abbrev IsCSigmaDetermined (P : Type) [PartialOrder P] : Prop :=
 /-- Underlying carrier of Johnstone's non-sober dcpo `J = ℕ × (ℕ ∪ {∞})`. -/
 abbrev JohnstoneCarrier : Type := ℕ × Option ℕ
 
-/-- The partial order on Johnstone's dcpo `J` (where `none` denotes `∞`). -/
+/-- The partial order on Johnstone's dcpo `J` (where `none` denotes `∞`):
+`(m, n) ≤ (m', n')` iff either `m = m'` and `n ≤ n'`, or `n' = ∞` and `n ≤ m'`. -/
 abbrev johnstoneLe (a b : JohnstoneCarrier) : Prop :=
   match a.2, b.2 with
   | some n, some n' => a.1 = b.1 ∧ n ≤ n'
-  | some n, none => n ≤ b.1
+  | some n, none => a.1 = b.1 ∨ n ≤ b.1
   | none, some _ => False
   | none, none => a.1 = b.1
 
@@ -2015,26 +2016,34 @@ Type A (ZFC)]. Is `C_p(ℕ*, [0, 1])` discretely `g`-selective? -/
 def TkachukBetaNatRemainderCpIDiscretelyGSelective : Prop :=
   IsDiscretelyGSelective (CpUnitInterval BetaNatRemainder)
 
-/-- Punctured compacta of countable tightness are cellular-compact [qagt-v41n2-p75-tkachuk,
-Problem 52, p. 37; Type A (ZFC)]. If `X` is a compact Hausdorff space of countable tightness,
-must `X \ {p}` be cellular-compact for every `p ∈ X`? -/
+/-- Non-cellular-compactness of punctured compacta of countable tightness
+[qagt-v41n2-p75-tkachuk, Problem 52, p. 37 (= p. 111); Type A (ZFC)]. If `X` is a compact
+Hausdorff space of countable tightness, must `X \ {p}` fail to be cellular-compact for every
+non-isolated point `p ∈ X`? (The printed text of Theorem 5.54 and Problems 52–54 in Tkachuk's
+2023 survey drops "not" and "non-isolated"; by Theorem 5.53(f) on the same page, non-cellular-
+compactness of `X \ {p}` for non-isolated `p` is equivalent to the existence of a disjoint local
+`π`-base at `p`.) -/
 def TkachukCompactCountablyTightPuncturedCellularCompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), CompactSpace X → T2Space X → CountablyTightSpace X →
-    IsCellularCompact ({p}ᶜ : Set X)
+    ¬ IsOpen ({p} : Set X) → ¬ IsCellularCompact ({p}ᶜ : Set X)
 
-/-- Punctured compact sequential spaces are cellular-compact in ZFC [qagt-v41n2-p75-tkachuk,
-Problem 53, p. 37; Type A (ZFC)]. In ZFC, if `X` is a compact Hausdorff sequential space, must
-`X \ {p}` be cellular-compact for every `p ∈ X`? -/
+/-- Non-cellular-compactness of punctured compact sequential spaces in ZFC
+[qagt-v41n2-p75-tkachuk, Problem 53, p. 37 (= p. 111); Type A (ZFC)]. In ZFC, if `X` is a compact
+Hausdorff sequential space, must `X \ {p}` fail to be cellular-compact for every non-isolated
+point `p ∈ X`? (Restores the omitted "not" and "non-isolated" in Tkachuk's 2023 survey, matching
+Theorem 5.53(f) and Theorem 5.54 under `2^ω < 2^{ω₁}`.) -/
 def TkachukCompactSequentialPuncturedCellularCompactZfc : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), CompactSpace X → T2Space X → SequentialSpace X →
-    IsCellularCompact ({p}ᶜ : Set X)
+    ¬ IsOpen ({p} : Set X) → ¬ IsCellularCompact ({p}ᶜ : Set X)
 
-/-- Punctured compact Fréchet–Urysohn spaces are cellular-compact in ZFC [qagt-v41n2-p75-tkachuk,
-Problem 54, p. 37; Type A (ZFC)]. In ZFC, if `X` is a compact Hausdorff Fréchet–Urysohn space,
-must `X \ {p}` be cellular-compact for every `p ∈ X`? -/
+/-- Non-cellular-compactness of punctured compact Fréchet–Urysohn spaces in ZFC
+[qagt-v41n2-p75-tkachuk, Problem 54, p. 37 (= p. 111); Type A (ZFC)]. In ZFC, if `X` is a compact
+Hausdorff Fréchet–Urysohn space, must `X \ {p}` fail to be cellular-compact for every
+non-isolated point `p ∈ X`? (Restores the omitted "not" and "non-isolated" in Tkachuk's 2023
+survey, matching Theorem 5.53(f).) -/
 def TkachukCompactFrechetPuncturedCellularCompactZfc : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), CompactSpace X → T2Space X → FrechetUrysohnSpace X →
-    IsCellularCompact ({p}ᶜ : Set X)
+    ¬ IsOpen ({p} : Set X) → ¬ IsCellularCompact ({p}ᶜ : Set X)
 
 /-- Dense countably compact subspace in `C_p(X, [0, 1])` implies cellular compactness
 [qagt-v41n2-p75-tkachuk, Problem 55, p. 39; Type A (ZFC)]. If `C_p(X, [0, 1])` has a dense

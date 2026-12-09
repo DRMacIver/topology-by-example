@@ -75,8 +75,10 @@ universe u v
 
 /-! ### Helper Abbreviations -/
 
-/-- A complete lattice that is distributive and complemented (a complete Boolean algebra). -/
+/-- A nontrivial complete lattice that is distributive and complemented (a complete Boolean
+algebra, with `⊥ ≠ ⊤`). -/
 abbrev IsCompleteBoolAlg (B : Type u) [CompleteLattice B] : Prop :=
+  (⊥ : B) ≠ ⊤ ∧
   (∀ a b c : B, a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)) ∧
   (∀ a : B, ∃ b : B, a ⊓ b = ⊥ ∧ a ⊔ b = ⊤)
 

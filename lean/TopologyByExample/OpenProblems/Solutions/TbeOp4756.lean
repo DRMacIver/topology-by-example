@@ -37,8 +37,10 @@ model can fail in `ZFSet.{0}`.
 
 The question as posed in the source asks more: whether it is consistent with `2^ℵ₀ < 2^ℵ₁` that
 a separable `(a)`-space contains an uncountable closed discrete subspace. The catalogue
-statement formalized here drops that hypothesis, and the certificate says nothing about the
-question under `2^ℵ₀ < 2^ℵ₁` (which fails under `MA(ℵ₁)`).
+statement `BonanzingaMatveevSeparablePropertyAUncountableClosedDiscrete` has since been updated
+to include that hypothesis; the certificate here (`split`) applies only to the unconstrained
+existence statement `UnconstrainedStatement` below and says nothing about the question under
+`2^ℵ₀ < 2^ℵ₁` (which fails under `MA(ℵ₁)`).
 
 The two sides follow S. Gomes da Silva, *Closed discrete subsets of separable spaces and
 relative versions of normality, countable paracompactness and property (a)*, Comment. Math.
@@ -62,11 +64,19 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp4756
 open TopologyByExample.Forcing TopologyByExample.OpenProblems.GeneralAndOrdered Cardinal
 open scoped Cardinal
 
-/-- TBE-OP-4756 holds under `MA(ℵ₁)`: the Ψ-space of an almost disjoint family of size `ℵ₁` is a
-separable Tychonoff space with property `(a)` whose added points form an uncountable closed
-discrete set. -/
+/-- The unconstrained version of TBE-OP-4756 (dropping the `2^{ℵ₀} < 2^{ℵ₁}` hypothesis of
+Bonanzinga–Matveev Question 9): existence of a separable Tychonoff `(a)`-space containing an
+uncountable closed discrete subset. -/
+abbrev UnconstrainedStatement : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T35Space X ∧ TopologicalSpace.SeparableSpace X ∧ HasPropertyA X ∧
+    ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ ¬ D.Countable
+
+/-- The unconstrained version of TBE-OP-4756 holds under `MA(ℵ₁)`: the Ψ-space of an almost
+disjoint family of size `ℵ₁` is a separable Tychonoff space with property `(a)` whose added points
+form an uncountable closed discrete set. -/
 theorem of_maAlephOne (hMA : SetTheory.MartinsAxiomKappa (aleph 1)) :
-    BonanzingaMatveevSeparablePropertyAUncountableClosedDiscrete := by
+    UnconstrainedStatement := by
   obtain ⟨𝒜, h𝒜, hcard⟩ := exists_almostDisjointFamily_mk_eq_aleph_one
   have := PsiSpace.t2Space h𝒜.finite_inter
   have := PsiSpace.zeroDimensionalSpace h𝒜.finite_inter
@@ -79,21 +89,23 @@ theorem of_maAlephOne (hMA : SetTheory.MartinsAxiomKappa (aleph 1)) :
   rw [hmk, hcard] at hle
   exact (aleph0_lt_aleph_one.trans_le hle).false
 
-/-- TBE-OP-4756 fails under the continuum hypothesis: in a separable space with property `(a)`,
-every closed discrete set has cardinality below `𝔠 = ℵ₁`, so it is countable. -/
+/-- The unconstrained version of TBE-OP-4756 fails under the continuum hypothesis: in a separable
+space with property `(a)`, every closed discrete set has cardinality below `𝔠 = ℵ₁`, so it is
+countable. -/
 theorem not_of_ch (hCH : Cardinal.continuum.{0} = aleph 1) :
-    ¬ BonanzingaMatveevSeparablePropertyAUncountableClosedDiscrete := by
+    ¬ UnconstrainedStatement := by
   rintro ⟨X, _, -, _, ha, D, hDc, hDd, hDu⟩
   have hlt := mk_lt_continuum_of_hasPropertyA ha hDc hDd
   rw [hCH, ← succ_aleph0, Order.lt_succ_iff] at hlt
   exact hDu (Set.countable_coe_iff.1 (Cardinal.mk_le_aleph0_iff.1 hlt))
 
-/-- TBE-OP-4756 (a separable Tychonoff space with property `(a)` and an uncountable closed
-discrete subset) holds under `MA(ℵ₁)` and fails under CH; both hypotheses are certified
-consistent with ZFC as sentences faithful at the ambient universe. This is not a proof that the
-statement is independent of ZFC, nor that Lean leaves it undecided. -/
+/-- The unconstrained version of TBE-OP-4756 (a separable Tychonoff space with property `(a)` and
+an uncountable closed discrete subset, without `2^{ℵ₀} < 2^{ℵ₁}`) holds under `MA(ℵ₁)` and fails
+under CH; both hypotheses are certified consistent with ZFC as sentences faithful at the ambient
+universe. This is not a proof that the statement is independent of ZFC, nor that Lean leaves it
+undecided. -/
 def split :
-    SplitByConsistentHypotheses BonanzingaMatveevSeparablePropertyAUncountableClosedDiscrete where
+    SplitByConsistentHypotheses UnconstrainedStatement where
   pos := SetTheory.MartinsAxiomKappa (aleph 1)
   neg := Cardinal.continuum.{0} = aleph 1
   posConsistent := martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC
