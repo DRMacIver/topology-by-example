@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4906
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4906.proved
+notes: >-
+  Attach countably many child segments at every rational interior position of
+  every edge, halve the length at each generation, and complete the resulting
+  tree in the supremum norm on its edge coordinates. Every open ball contains
+  an infinite uniformly separated family of points on sibling edges, so no
+  compact set has interior. For any fixed-point-free self-map, the intermediate
+  value theorem on one edge gives a point whose image enters a child attached
+  at that point. Iterating gives a Cauchy sequence whose displacements tend to
+  zero. Its limit is a fixed point by continuity, a contradiction.
