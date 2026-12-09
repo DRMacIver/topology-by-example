@@ -1,8 +1,10 @@
 # Cold Lean build performance
 
-The measured five-study revision builds from scratch on the standard four-CPU
-GitHub runner in 25m34s, compared with 52m10s before these changes. This is an
-observed reduction of about 51%; the five-minute target was not reached.
+The first optimization pass reduced the measured five-study cold build from
+52m10s to 25m34s on standard four-CPU GitHub runners, an observed reduction of
+about 51%. The second pass below reduced the larger six-study library's cold
+build by a further 1.9% on one standard runner and 3.9% locally. Those are
+single comparisons, not repeated trials. The five-minute target was not reached.
 
 ## Changes
 
@@ -152,9 +154,95 @@ definitions are explicitly unfolded by `SuslinNSVModel`. Blanket removal of
 cost across many tactics and kernel checks; they did not identify another
 single expensive tactic comparable to the previous pass's quick fixes.
 
-The frozen baseline cold CI run is
-[48270975444](https://github.com/DRMacIver/topology-by-example/actions/runs/48270975444).
-Final cold comparisons and validation are recorded after the completed runs.
+### Cold measurements
+
+The second pass compares the frozen baseline `2b3cbb49` with `ab35b579`.
+Both use the same mathematical inventory. Main acquired another 556 Lean
+solution modules during this work; those additions are excluded from these
+performance comparisons and covered separately by PR integration checks.
+
+The local comparison uses all 12 logical CPUs of an Apple M2 Max. Each run
+starts without project build artifacts and disables project cache downloads;
+only the pinned dependencies are prebuilt. The optimized run preceded the
+baseline repeat. No competing Lean build was observed in the CPU snapshots,
+although ordinary desktop applications remained active.
+
+| Local revision | Project modules compiled | Wall time | Process CPU time |
+| --- | ---: | ---: | ---: |
+| Frozen baseline repeat | 1,717 | 12m17.69s | 5,572.51s |
+| Final optimization | 1,724 | 11m48.81s | 5,707.46s |
+
+This is **3.9% less wall time and 2.4% more CPU time**, not a CPU-work reduction.
+The seven extra modules are the six isolated candidate tables and their shared
+balanced-table checker. An earlier local baseline overlapped other work and is
+not used for this comparison.
+
+Separate four-CPU GitHub runs gave a
+[33m53s baseline](https://github.com/DRMacIver/topology-by-example/actions/runs/48270975444)
+and a [42m16s optimized build](https://github.com/DRMacIver/topology-by-example/actions/runs/48280914482).
+Process CPU time also rose, from 7,820.15s to 9,725.01s. However, the unchanged
+handwritten modules' summed elapsed times rose 26.3% too. Those module times
+overlap and are not CPU totals, but the broad slowdown makes comparisons across
+these hosts unreliable. A
+[paired run on one standard runner](https://github.com/DRMacIver/topology-by-example/actions/runs/48288643724)
+builds the baseline and optimized revision sequentially to control that source
+of variation. Both builds passed without project artifacts or project cache
+downloads, using four logical CPUs on an Intel Xeon 6975P-C:
+
+| Same-runner revision | Project modules compiled | Wall time | Process CPU time |
+| --- | ---: | ---: | ---: |
+| Frozen baseline | 1,717 | 27m03.69s | 6,294.09s |
+| Final optimization | 1,724 | 26m32.08s | 6,152.03s |
+
+That is **1.9% less wall time and 2.3% less CPU time** on this runner. The second
+pass gives a modest whole-build improvement, considerably smaller than its
+best isolated component results. This is one sequential pair, with the
+baseline first; it does not establish a statistically precise percentage or
+guarantee the same saving on other hardware.
+
+All completed measurements report successful builds and unchanged input
+fingerprints:
+
+- Baseline: `43e05e854235eec3114a12138478f3d26d4f24defaa3253e7ba5ef9c5900dfab`.
+- Optimized: `9928b61a0e2d170d49128ac778aa5a8cfc6a5247f67a11ef35fb586f099b05fe`.
+
+The profiler now records the CPU model when available, outside the timed
+section. The paired workflow records its hardware separately because it uses
+the earlier profiler. Neither change affects the measured Lean inputs. No
+larger paid runner or dependency-pin change is involved.
+
+### Component checks and final validation
+
+Focused rechecks of three Other Properties components use the same built
+imports and isolated output files. They include Lake setup overhead and are
+not cold whole-project builds:
+
+| Component | Baseline CPU seconds | Optimized CPU seconds |
+| --- | ---: | ---: |
+| Witness shard 08 | 42.11 | 36.95 |
+| Candidate coverage, including the new table | 59.39 | 49.47 |
+| Witness-row facade | 23.36 | 17.32 |
+
+These support retaining the component changes, but cannot be extrapolated into
+a whole-build saving. The whole-build measurements above include their import,
+scheduling and downstream costs.
+
+The final Lean inputs passed a complete cold `lake build --wfail --no-cache`
+and the full-root environment lint. All 83 standalone solution lint entry
+points passed before restoring the published separation witnesses; a source
+dependency-closure comparison confirms that none of those entry points depends
+on the subsequently changed modules, so those results are reused. Full pytest
+after the profiler metadata change passed **1,530 tests**, with one optional
+local pi-Base-clone check skipped. This includes content validation, generated
+file freshness, and strict/draft site builds. The monograph version check and
+the PR's PDF job also passed.
+
+Both published monograph directories are unchanged against the baseline:
+the separation volume and the Compact Hausdorff volume retain their witnesses,
+tables and prose. Only the four WIP volumes change their witness selections.
+All six studies retain their property order, candidate rows, witnessed rows and
+axiom contexts. Every generated proof remains kernel-checked with the existing
+standard-axiom assertions.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
