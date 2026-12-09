@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4778
+resolution: proved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4778.proved
+date: 2026-12-09
+notes: >
+  Proves QagtPartQ3.GeorgiouAlexandroffT0ExactSmallIndAndCoveringDim
+  (Georgiou–Hattori–Megaritis–Sereti, QAGT 42(1), Question 4.35, p. 26). For all positive integers
+  m and n, the disjoint union ChainPoset m ⊕ FanPoset n equipped with the upper-set Alexandroff T₀
+  topology realizes ind(X) = m and dim(X) = n: ChainPoset m has ind = m and dim = 0, while
+  FanPoset n has ind ≤ 1 ≤ m and dim = n.

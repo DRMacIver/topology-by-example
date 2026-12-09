@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4777
+resolution: proved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4777.proved
+date: 2026-12-09
+notes: >
+  Proves QagtPartQ3.GeorgiouAlexandroffT0ExactRelativeCoveringDims
+  (Georgiou–Hattori–Megaritis–Sereti, QAGT 42(1), Question 5.17, p. 31). For all positive integers
+  m ≤ n ≤ k, the three-piece disjoint union (FanPoset m ⊕ FanPoset n) ⊕ BotFan k with the subset
+  combining univ ⊆ FanPoset m (dim = dim* = r-dim = m), fanMins n ⊆ FanPoset n (dim = 0,
+  dim* = r-dim = n), and botFanTop k ⊆ BotFan k (dim = dim* = 0, r-dim = k) realizes
+  dim(Q, X) = m, dim*(Q, X) = n, and r-dim(Q, X) = k.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4775
+resolution: proved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4775.proved
+date: 2026-12-09
+notes: >
+  Proves QagtPartQ3.GeorgiouAlexandroffT0ExactLargeAndSmallInd (Georgiou–Hattori–Megaritis–Sereti,
+  QAGT 42(1), Question 3.9, p. 15). For all positive integers m ≤ n, the disjoint union
+  SimplexPoset m ⊕ ChainPoset n equipped with the upper-set Alexandroff T₀ topology realizes
+  Ind(X) = m and ind(X) = n: the face poset SimplexPoset m of the m-simplex has Ind = m and
+  ind ≤ m, while the finite chain ChainPoset n = Fin (n + 1) has a bottom element (so Ind = 0)
+  and ind = n.
