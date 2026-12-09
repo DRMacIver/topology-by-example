@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4952.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/259
 notes: 'The question is Question 3.38 of the survey ''Dimension theory and Alexandroff topological spaces''
   by D. N. Georgiou, Y. Hattori, A. C. Megaritis and F. Sereti (Questions and Answers in General Topology
   42 (2024)), which was read: for positive integers m, n, is there an Alexandroff T0-space X with Ind(X)
