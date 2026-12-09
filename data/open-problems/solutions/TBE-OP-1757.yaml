@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1757.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/118
 notes: 'Yes: if X ⊆ [0, 1] is null-additive in ℝ, then the set of all binary expansions of points of X
   (both expansions of each dyadic rational) is null-additive in the Cantor group ({0, 1}^ℕ, xor) (Tsaban''s
   Problem 12.6, null-additive part, in Open Problems in Topology II). This is Corollary 5.2 of O. Zindulka,
