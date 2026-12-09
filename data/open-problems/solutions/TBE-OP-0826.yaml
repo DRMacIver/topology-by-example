@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0826.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/207
 notes: 'Yes, in ZFC: if X is a compact Hausdorff space of countable tightness and p ∈ X is not isolated,
   then X \ {p} is not cellular-compact (the catalogue statement of Problem 52 of V. V. Tkachuk, "C_p-theory
   in 2022", Questions Answers Gen. Topology 41 (2023), p. 111). H. Barriga-Acosta and A. Dow, "Discrete
