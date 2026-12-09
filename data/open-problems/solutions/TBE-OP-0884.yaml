@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0884
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0884.disproved
+notes: >-
+  Disproved in ZFC (Arhangel'skii and Buzyakova, "Better subtopologies", QAGT 44(2) (2026),
+  Question 2.8). Let D = (Zˣ)^N (cardinality c), kappa = Set D (so #D < #kappa by Cantor's
+  theorem), and G = kappa -> D with the countable-box group topology tau. Then (G, tau) is a
+  Hausdorff topological group whose identity map is a continuous bijection onto the compact
+  Hausdorff product group (kappa -> D, sigma), yet (G, tau) is not normal (hence not
+  paracompact): the disjoint closed sets A0 and A1 of functions injective off 1 and -1
+  respectively cannot be separated by disjoint open sets, via an omega_1-stage transfinite
+  recursion using an injection omega_1 x N -> D \ {1, -1} and regularity of omega_1 (following
+  the classical Stone/Noble non-normality method for large countable-box products). No prior
+  literature resolution of Question 2.8 found; not claimed as new.
