@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4138.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/116
 notes: 'No. Xu and Zhao ("Some open problems on well-filtered spaces and sober spaces", arXiv:2005.00539,
   Question 8.11; read directly) ask whether, for every T_0 space X and strong d-space Y, the space of
   continuous maps from X to Y with the topology of pointwise convergence is a strong d-space. Take X to
