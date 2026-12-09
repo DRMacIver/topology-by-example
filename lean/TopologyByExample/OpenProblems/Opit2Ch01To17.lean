@@ -500,7 +500,7 @@ abbrev TwoWinsBM (X : Type u) [TopologicalSpace X] : Prop :=
       (∀ n, O (n + 1) ⊆ τ n (fun i => O i.val)) →
       (⋂ n, τ n (fun i => O i.val)).Nonempty
 
-/-- Player TWO has a winning `k`-tactic (for `k ≥ 1`) in `BM(X)`. -/
+/-- Player TWO has a winning `(k + 1)`-tactic in `BM(X)`. -/
 abbrev TwoWinsBMKTactic (X : Type u) [TopologicalSpace X] (k : ℕ) : Prop :=
   ∃ τ : (Fin (k + 1) → Option (Set X)) → Set X,
     (∀ h : Fin (k + 1) → Option (Set X), ∀ U : Set X,
