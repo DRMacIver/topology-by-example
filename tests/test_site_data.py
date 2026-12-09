@@ -23,12 +23,13 @@ from topology_by_example.slices import (Witness, base_rows, check_slice, decide,
 
 SPARSE_STUDY = "connectedness-separation-covering"
 COMPACT_HAUSDORFF_STUDY = "compact-hausdorff"
+COMPACT_CW_STUDY = "compact-connected-cw-complexes"
 DOMAIN_THEORY_STUDY = "non-hausdorff-domain-theory"
 WIP_STUDY = "other-properties"
 POLISH_SPACES_STUDY = "polish-spaces"
 HOMEO_GROUPS_STUDY = "homeomorphism-groups"
 PUBLISHED_MONOS = [
-    SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, HOMEO_GROUPS_STUDY, DOMAIN_THEORY_STUDY,
+    SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, COMPACT_CW_STUDY, HOMEO_GROUPS_STUDY, DOMAIN_THEORY_STUDY,
     WIP_STUDY, POLISH_SPACES_STUDY,
 ]
 
@@ -194,8 +195,8 @@ def test_front_page_lists(built, content):
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
         "01-separation-connectedness-covering", "02-compact-hausdorff",
         "set-theory-by-example",
-        "cardinal-invariants", "homeomorphism-groups", "non-hausdorff-domain-theory",
-        "other-properties", "polish-spaces",
+        "cardinal-invariants", "compact-connected-cw-complexes", "homeomorphism-groups",
+        "non-hausdorff-domain-theory", "other-properties", "polish-spaces",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-cardinal-invariants"' in monos_html
@@ -225,6 +226,10 @@ def test_front_page_lists(built, content):
         elif sid == HOMEO_GROUPS_STUDY:
             assert "57 combinations have examples in ZFC" in block
             assert "5449 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+        elif sid == COMPACT_CW_STUDY:
+            assert "16 combinations have examples in ZFC" in block
+            assert "1212 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
             assert "1117 combinations have examples in ZFC" in block

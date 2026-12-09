@@ -46,6 +46,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -102,6 +103,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -668,7 +670,7 @@ private theorem fact215 : ¬(T2Space (sp59)) :=
   have _h449 : Nonempty Prop := inferInstance
   propLogic55 _ _ _ fact214 («conditional_rule.product-t2» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact216 : TopologyByExample.SoberSpace Prop :=
-  propLogic17 _ _ _ fact205 fact204 (fun _ _ ↦ «conditional_rule.finite-t0-implies-sober» (X := (Prop)))
+  propLogic18 _ _ _ fact205 fact204 (fun _ _ ↦ «conditional_rule.finite-t0-implies-sober» (X := (Prop)))
 private theorem fact217 : TopologyByExample.WellFilteredSpace Prop :=
   propLogic4 _ _ fact216 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (Prop)))
 private theorem fact218 : TopologyByExample.DSpace Prop :=
@@ -678,7 +680,7 @@ private theorem fact219 : TopologyByExample.DSpace (sp59) :=
 private theorem fact220 : TopologyByExample.WellFilteredSpace (sp59) :=
   have _h460 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
   have _h461 : Nonempty Prop := inferInstance
-  propLogic119 _ _ _ _ _ Shared03.fact213 fact205 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
+  propLogic118 _ _ _ _ _ Shared03.fact213 fact205 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact221 : TopologyByExample.SoberSpace (sp59) :=
   propLogic26 _ _ _ Shared03.fact198 fact216 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact222 : ¬(AlexandrovDiscrete (sp59)) :=
@@ -716,7 +718,7 @@ private theorem fact229 : ¬(PrespectralSpace (sp59)) :=
 private theorem fact230 : TopologyByExample.CoherentSpace (sp59) :=
   have _h498 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
   have _h499 : Nonempty Prop := inferInstance
-  propLogic120 _ _ _ _ _ Shared03.fact189 fact205 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
+  propLogic119 _ _ _ _ _ Shared03.fact189 fact205 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact231 : ¬(TopologicalSpace.NoetherianSpace (sp59)) :=
   have _h502 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
   have _h503 : Nonempty Prop := inferInstance
@@ -803,7 +805,7 @@ private theorem fact264 : ¬(TopologyByExample.SemiregularSpace TopologyByExampl
 private theorem fact265 : ¬(RegularSpace TopologyByExample.Tangora) :=
   propLogic0 _ _ fact264 (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.Tangora)))
 private theorem fact266 : ¬(WeaklyLocallyCompactSpace TopologyByExample.Tangora) :=
-  propLogic16 _ _ _ fact251 fact265 (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.Tangora)))
+  propLogic17 _ _ _ fact251 fact265 (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.Tangora)))
 private theorem fact267 : ¬(LocallyCompactSpace TopologyByExample.Tangora) :=
   propLogic0 _ _ fact266 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.Tangora)))
 private theorem fact268 : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.Tangora) :=
@@ -1226,7 +1228,7 @@ private theorem fact428 : TopologyByExample.DSpace (sp62) :=
 private theorem fact429 : TopologyByExample.WellFilteredSpace (sp62) :=
   have _h987 : Nonempty TopologyByExample.Tangora := inferInstance
   have _h988 : Nonempty Prop := inferInstance
-  propLogic119 _ _ _ _ _ fact402 fact205 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
+  propLogic118 _ _ _ _ _ fact402 fact205 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact430 : TopologyByExample.SoberSpace (sp62) :=
   propLogic26 _ _ _ fact252 fact216 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact431 : ¬(AlexandrovDiscrete (sp62)) :=
@@ -1264,7 +1266,7 @@ private theorem fact438 : ¬(PrespectralSpace (sp62)) :=
 private theorem fact439 : TopologyByExample.CoherentSpace (sp62) :=
   have _h1025 : Nonempty TopologyByExample.Tangora := inferInstance
   have _h1026 : Nonempty Prop := inferInstance
-  propLogic120 _ _ _ _ _ fact413 fact205 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
+  propLogic119 _ _ _ _ _ fact413 fact205 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact440 : ¬(TopologicalSpace.NoetherianSpace (sp62)) :=
   have _h1029 : Nonempty TopologyByExample.Tangora := inferInstance
   have _h1030 : Nonempty Prop := inferInstance
@@ -1292,7 +1294,7 @@ private theorem fact445 : ¬(∃ o : LinearOrder TopologyByExample.Tangora, @Ord
   have h1042 : ¬(∃ o : LinearOrder TopologyByExample.Tangora, @OrderTopology TopologyByExample.Tangora _ o.toPreorder) := propLogic12 (PreconnectedSpace TopologyByExample.Tangora) (∃ o : LinearOrder TopologyByExample.Tangora, @OrderTopology TopologyByExample.Tangora _ o.toPreorder) (LocallyConnectedSpace TopologyByExample.Tangora) fact444 fact316 h1043
   exact h1042
 private theorem fact446 : ¬(Finite TopologyByExample.Tangora) :=
-  propLogic15 _ _ _ fact244 fact445 (fun _ _ ↦ «conditional_rule.finite-t1-implies-linearly-orderable» (X := (TopologyByExample.Tangora)))
+  propLogic16 _ _ _ fact244 fact445 (fun _ _ ↦ «conditional_rule.finite-t1-implies-linearly-orderable» (X := (TopologyByExample.Tangora)))
 private theorem fact447 : ¬(Finite (sp62)) :=
   have _h1045 : Nonempty TopologyByExample.Tangora := inferInstance
   have _h1046 : Nonempty Prop := inferInstance
@@ -2285,7 +2287,7 @@ private theorem fact851 : TopologyByExample.DSpace (sp60) :=
 private theorem fact852 : TopologyByExample.WellFilteredSpace (sp60) :=
   have _h1990 : Nonempty TopologyByExample.ErdosSpace := inferInstance
   have _h1991 : Nonempty Prop := inferInstance
-  propLogic119 _ _ _ _ _ Shared03.fact29 fact205 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
+  propLogic118 _ _ _ _ _ Shared03.fact29 fact205 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
 private theorem fact853 : TopologyByExample.SoberSpace (sp60) :=
   propLogic26 _ _ _ Shared03.fact19 fact216 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
 private theorem fact854 : ¬(AlexandrovDiscrete (sp60)) :=
@@ -2323,7 +2325,7 @@ private theorem fact861 : ¬(PrespectralSpace (sp60)) :=
 private theorem fact862 : TopologyByExample.CoherentSpace (sp60) :=
   have _h2028 : Nonempty TopologyByExample.ErdosSpace := inferInstance
   have _h2029 : Nonempty Prop := inferInstance
-  propLogic120 _ _ _ _ _ Shared03.fact17 fact205 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
+  propLogic119 _ _ _ _ _ Shared03.fact17 fact205 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
 private theorem fact863 : ¬(TopologicalSpace.NoetherianSpace (sp60)) :=
   have _h2032 : Nonempty TopologyByExample.ErdosSpace := inferInstance
   have _h2033 : Nonempty Prop := inferInstance
@@ -3236,7 +3238,7 @@ private theorem fact1260 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1261 : ¬(TopologyByExample.ArcConnectedSpace (sp0)) :=
   propLogic31 _ _ fact1260 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp6)))
 private theorem fact1262 : ¬(T2Space (sp0)) :=
-  propLogic20 _ _ _ fact1259 fact1261 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp0)))
+  propLogic21 _ _ _ fact1259 fact1261 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp0)))
 private theorem fact1263 : TopologyByExample.DSpace (sp0) :=
   propLogic27 _ _ fact659 («conditional_rule.closed-extension-d-space» (X := (sp6)))
 private theorem fact1264 : ¬(TopologyByExample.WellFilteredSpace (sp0)) :=
@@ -3266,7 +3268,7 @@ private theorem fact1275 : LocallyPathConnectedSpace (sp0) :=
 private theorem fact1276 : LocallyConnectedSpace (sp0) :=
   propLogic3 _ _ fact1275 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp0)))
 private theorem fact1277 : ¬(ZeroDimensionalSpace (sp0)) :=
-  propLogic16 _ _ _ fact1276 fact1266 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp0)))
+  propLogic17 _ _ _ fact1276 fact1266 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp0)))
 private theorem fact1278 : ¬(Finite (sp0)) :=
   propLogic38 _ _ fact673 («conditional_rule.closed-extension-finite» (X := (sp6)))
 private theorem fact1279 : ¬(Countable (sp0)) :=
@@ -3449,7 +3451,7 @@ private theorem fact1338 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1339 : ¬(TopologyByExample.ArcConnectedSpace (sp1)) :=
   propLogic31 _ _ fact1338 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp17)))
 private theorem fact1340 : ¬(T2Space (sp1)) :=
-  propLogic20 _ _ _ fact1337 fact1339 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp1)))
+  propLogic21 _ _ _ fact1337 fact1339 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp1)))
 private theorem fact1341 : ¬(TopologyByExample.WellFilteredSpace (sp1)) :=
   propLogic38 _ _ fact780 («conditional_rule.closed-extension-well-filtered» (X := (sp17)))
 private theorem fact1342 : ¬(TopologyByExample.SoberSpace (sp1)) :=
@@ -3473,7 +3475,7 @@ private theorem fact1350 : ¬(PrespectralSpace (sp1)) :=
 private theorem fact1351 : ¬(TopologicalSpace.NoetherianSpace (sp1)) :=
   propLogic38 _ _ fact791 («conditional_rule.closed-extension-noetherian» (X := (sp17)))
 private theorem fact1352 : ¬(ZeroDimensionalSpace (sp1)) :=
-  propLogic20 _ _ _ fact1349 fact1350 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (sp1)))
+  propLogic21 _ _ _ fact1349 fact1350 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (sp1)))
 private theorem fact1353 : ¬(Finite (sp1)) :=
   propLogic38 _ _ fact793 («conditional_rule.closed-extension-finite» (X := (sp17)))
 private theorem fact1354 : ¬(Countable (sp1)) :=
@@ -3657,7 +3659,7 @@ private theorem fact1424 : ¬(ZeroDimensionalSpace (sp55)) :=
 private theorem fact1425 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Telophase) :=
   propLogic49 _ _ _ Shared02.fact702 Shared02.fact704 (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.Telophase)))
 private theorem fact1426 : ¬(Finite TopologyByExample.Telophase) :=
-  propLogic15 _ _ _ Shared02.fact730 fact1425 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.Telophase)))
+  propLogic16 _ _ _ Shared02.fact730 fact1425 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.Telophase)))
 private theorem fact1427 : ¬(Finite (sp55)) :=
   propLogic38 _ _ fact1426 («conditional_rule.open-extension-finite» (X := (TopologyByExample.Telophase)))
 private theorem fact1428 : ¬(Countable (sp55)) :=

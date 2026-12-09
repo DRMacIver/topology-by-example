@@ -39,6 +39,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -95,6 +96,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -1988,7 +1990,7 @@ private theorem fact759 : ∀ s : Set TopologyByExample.OmegaOne, s.Countable �
 private theorem fact760 : CountablyCompactSpace TopologyByExample.OmegaOne :=
   propLogic3 _ _ fact759 (fun h1 ↦ «conditional_rule.omega-bounded-implies-countably-compact» (X := (TopologyByExample.OmegaOne)) (h1 := h1))
 private theorem fact761 : ¬(LindelofSpace TopologyByExample.OmegaOne) :=
-  propLogic20 _ _ _ fact760 Shared01.fact672 (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.OmegaOne)))
+  propLogic21 _ _ _ fact760 Shared01.fact672 (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.OmegaOne)))
 private theorem fact762 : ¬(FirstCountableTopology (OnePoint TopologyByExample.OmegaOne)) :=
   propLogic87 _ _ _ Shared01.fact676 fact761 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact763 : ¬(FirstCountableTopology (sp57)) :=
@@ -2163,7 +2165,7 @@ private theorem fact814 : TopologyByExample.KCSpace (OnePoint TopologyByExample.
 private theorem fact815 : ¬(Finite (OnePoint TopologyByExample.OmegaOne)) :=
   propLogic38 _ _ Shared00.fact196 («conditional_rule.one-point-compactification-finite» (X := (TopologyByExample.OmegaOne)))
 private theorem fact816 : ¬(TopologicalSpace.NoetherianSpace (OnePoint TopologyByExample.OmegaOne)) :=
-  propLogic20 _ _ _ fact814 fact815 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (OnePoint TopologyByExample.OmegaOne)))
+  propLogic21 _ _ _ fact814 fact815 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (OnePoint TopologyByExample.OmegaOne)))
 private theorem fact817 : ¬(TopologicalSpace.NoetherianSpace (sp60)) :=
   have _h1785 : Nonempty TopologyByExample.Telophase := inferInstance
   have _h1786 : Nonempty (OnePoint TopologyByExample.OmegaOne) := inferInstance

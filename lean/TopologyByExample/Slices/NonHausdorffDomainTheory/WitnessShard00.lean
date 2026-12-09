@@ -33,6 +33,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -89,6 +90,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -3263,7 +3265,7 @@ private theorem fact1282 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1283 : ¬(TopologyByExample.ArcConnectedSpace (sp6)) :=
   propLogic31 _ _ fact1282 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp14)))
 private theorem fact1284 : ¬(T2Space (sp6)) :=
-  propLogic20 _ _ _ fact1281 fact1283 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp6)))
+  propLogic21 _ _ _ fact1281 fact1283 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp6)))
 private theorem fact1285 : TopologyByExample.DSpace (sp6) :=
   propLogic27 _ _ fact697 («conditional_rule.closed-extension-d-space» (X := (sp14)))
 private theorem fact1286 : ¬(TopologyByExample.SoberSpace (sp6)) :=
@@ -3299,9 +3301,9 @@ private theorem fact1300 : CountablyCompactSpace (sp6) :=
 private theorem fact1301 : ¬(FirstCountableTopology (sp6)) :=
   propLogic38 _ _ fact713 («conditional_rule.closed-extension-first-countable» (X := (sp14)))
 private theorem fact1302 : ¬(PerfectlyNormalSpace (sp6)) :=
-  propLogic23 _ _ _ fact1300 fact1301 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp6)))
+  propLogic24 _ _ _ fact1300 fact1301 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp6)))
 private theorem fact1303 : ¬(ZeroDimensionalSpace (sp6)) :=
-  propLogic23 _ _ _ fact1298 fact1302 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp6)))
+  propLogic24 _ _ _ fact1298 fact1302 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp6)))
 private theorem fact1304 : ¬(Finite (sp6)) :=
   propLogic38 _ _ fact711 («conditional_rule.closed-extension-finite» (X := (sp14)))
 private theorem fact1305 : Countable (sp6) :=
@@ -3329,7 +3331,7 @@ private theorem fact1315 : CountablyCompactSpace (sp18) :=
 private theorem fact1316 : ¬(FirstCountableTopology (sp18)) :=
   propLogic38 _ _ fact737 («conditional_rule.closed-extension-first-countable» (X := (sp33)))
 private theorem fact1317 : ¬(PerfectlyNormalSpace (sp18)) :=
-  propLogic23 _ _ _ fact1315 fact1316 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp18)))
+  propLogic24 _ _ _ fact1315 fact1316 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp18)))
 private theorem fact1318 : ¬(T1Space (sp18)) :=
   propLogic40 _ _ _ _ fact1310 fact1313 fact1317 (fun _ _ _ ↦ «conditional_rule.countable-t1-normal-implies-perfectly-normal» (X := (sp18)))
 private theorem fact1319 : ¬(TopologyByExample.WellFilteredSpace (sp18)) :=
@@ -3346,7 +3348,7 @@ private theorem fact1322 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1323 : ¬(TopologyByExample.ArcConnectedSpace (sp18)) :=
   propLogic31 _ _ fact1322 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp33)))
 private theorem fact1324 : ¬(T2Space (sp18)) :=
-  propLogic20 _ _ _ fact1321 fact1323 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp18)))
+  propLogic21 _ _ _ fact1321 fact1323 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp18)))
 private theorem fact1325 : TopologyByExample.DSpace (sp18) :=
   propLogic27 _ _ fact721 («conditional_rule.closed-extension-d-space» (X := (sp33)))
 private theorem fact1326 : ¬(TopologyByExample.SoberSpace (sp18)) :=
@@ -3376,7 +3378,7 @@ private theorem fact1337 : LocallyPathConnectedSpace (sp18) :=
 private theorem fact1338 : LocallyConnectedSpace (sp18) :=
   propLogic3 _ _ fact1337 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp18)))
 private theorem fact1339 : ¬(ZeroDimensionalSpace (sp18)) :=
-  propLogic23 _ _ _ fact1338 fact1317 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp18)))
+  propLogic24 _ _ _ fact1338 fact1317 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp18)))
 private theorem fact1340 : ¬(Finite (sp18)) :=
   propLogic38 _ _ fact735 («conditional_rule.closed-extension-finite» (X := (sp33)))
 private theorem fact1341 : ¬(SecondCountableTopology (sp18)) :=

@@ -1,0 +1,144 @@
+\chapter{Verified Exclusion Theorems}
+\label{chap:exclusions}
+
+Under the ambient hypothesis of a compact connected CW-complex ($\mathrm{CW} \land \mathrm{C}
+\land \mathrm{Cmp}$), the canonical Lean~4 implication library eliminates $523{,}060$ of the
+$2^{19} = 524{,}288$ raw Boolean assignments (over $99.7\%$), leaving a certified cover of
+\CwCandCount\ candidate profiles. This chapter groups the verified exclusion theorems into four
+mathematical families; the complete indexed inventory of direct implications appears in
+\Cref{app:theorems}.
+
+\section{Homotopy, H-Spaces, and Fundamental-Group Collapses}
+
+\begin{theorem}[Contractibility, H-spaces, and fundamental-group hierarchy
+\cite{eckmann-hilton-1962}]
+For every compact connected CW-complex $X$:
+\begin{enumerate}
+  \item $\mathrm{Ctr} \Rightarrow \pi_1{=}0$, $\mathrm{Ctr} \Rightarrow \mathrm{Asph}$,
+    $\mathrm{Ctr} \Rightarrow \mathrm{Acyc}$, and $\mathrm{Ctr} \Rightarrow \mathrm{HSp}$.
+  \item $\pi_1{=}0 \Rightarrow \mathrm{Ab}\pi_1$, $\pi_1{=}0 \Rightarrow \mathrm{Fin}\pi_1$, and
+    $\pi_1{=}0 \Rightarrow \mathrm{TF}\pi_1$.
+  \item If $X$ is nonempty (in particular whenever $\neg(|X| \le 1)$),
+    $\mathrm{Fin}\pi_1 \land \mathrm{TF}\pi_1 \Rightarrow \pi_1{=}0$.
+  \item $\mathrm{HSp} \Rightarrow \mathrm{Ab}\pi_1$ (Eckmann--Hilton theorem), and for nonempty
+    $X$, $\mathrm{Grp} \Rightarrow \mathrm{HSp}$.
+\end{enumerate}
+\end{theorem}
+
+The implication $\mathrm{Ctr} \Rightarrow \mathrm{HSp}$ for compact CW-complexes is proved by
+cell-peeling induction on the finite cellular decomposition: using the radial retraction of
+$\overline{B^d} \times [0, 1]$ onto $\overline{B^d} \times \{0\} \cup \partial B^d \times [0, 1]$,
+every pair $(X, \{e\})$ with $e$ a $0$-cell admits a homotopy extension retraction
+$X \times [0, 1] \to X \times \{0\} \cup \{e\} \times [0, 1]$, which turns any contraction of $X$
+into a pointed contraction fixing $e$ so that the constant map $(x, y) \mapsto e$ satisfies both
+pointed H-space unit axioms. Clause~(3) reflects the group-theoretic fact that a finite
+torsion-free group is trivial.
+
+\section{Hurewicz and Singular Homology Collapses}
+
+Connecting homotopy to singular homology is the Hurewicz theorem in degree~$1$
+\cite{hurewicz-1935}, formalised directly from singular $1$-simplices and path concatenation in
+Lean~4:
+
+\begin{theorem}[Hurewicz theorem in degree $1$ and homology consequences]
+For every nonempty path-connected space $X$ with basepoint $x_0 \in X$, the Hurewicz homomorphism
+$h : \pi_1(X, x_0) \to H_1(X; \Z)$ is surjective with kernel the commutator subgroup
+$[\pi_1(X, x_0), \pi_1(X, x_0)]$, inducing an isomorphism $\pi_1(X, x_0)^{\mathrm{ab}} \cong
+H_1(X; \Z)$. Consequently, on every non-subsingleton compact connected CW-complex:
+\begin{enumerate}
+  \item $\pi_1{=}0 \Rightarrow H_1{=}0$.
+  \item $\mathrm{Ab}\pi_1 \land H_1{=}0 \Rightarrow \pi_1{=}0$.
+  \item $\mathrm{Ab}\pi_1 \land \mathrm{TF}H_* \Rightarrow \mathrm{TF}\pi_1$.
+  \item $\mathrm{Fin}\pi_1 \land \mathrm{TF}H_* \Rightarrow H_1{=}0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Integral vs.\ rational homology and Euler characteristic]
+For every topological space $X$:
+\begin{enumerate}
+  \item $\mathrm{Acyc} \Rightarrow \Q\mathrm{Ac}$, $\mathrm{Acyc} \Rightarrow H_1{=}0$, and
+    $\mathrm{Acyc} \Rightarrow \mathrm{TF}H_*$.
+  \item $\Q\mathrm{Ac} \land \mathrm{TF}H_* \Rightarrow \mathrm{Acyc}$.
+  \item $\Q\mathrm{Ac} \land \chi{=}0 \Rightarrow \bot$.
+\end{enumerate}
+\end{theorem}
+
+Clause~(2) holds because $\Q$ is a flat $\Z$-module, so $A \to A \otimes_{\Z} \Q$ is injective for
+every torsion-free abelian group $A$. Clause~(3) follows because a rationally acyclic space has
+$\dim_{\Q} H_0(X; \Q) = 1$ and $\dim_{\Q} H_n(X; \Q) = 0$ for all $n \ge 1$, giving $\chi(X) = 1
+\ne 0$.
+
+\section{Classification of Compact Connected $1$-Dimensional CW-Complexes}
+
+The sharpest set of exclusions in Version~\MonographVersion\ governs the $1$-dimensional stratum
+$\dim X \le 1$. By Brouwer's lower bound on the covering dimension of Euclidean cubes, a compact
+CW-complex has $\dim X \le 1$ if and only if it has no cells of dimension $\ge 2$, and compactness
+forces finitely many $0$-cells and $1$-cells: thus every compact connected $1$-dimensional
+CW-complex is homeomorphic to the geometric realisation of a finite connected multigraph.
+
+\begin{theorem}[Finite connected graph homotopy and homology classification]
+\label{thm:compact-1d-algebra}
+For every compact connected $1$-dimensional CW-complex $X$:
+\begin{enumerate}
+  \item \textbf{Bouquet homotopy equivalence:} if $X$ is nonempty, there exists $r \in \N$ such
+    that $X$ is homotopy equivalent to the finite bouquet of circles $\bigvee_{k=1}^r S^1$
+    (proved by induction on the number of $0$-cells via explicit piecewise-linear edge-contraction
+    homotopy equivalences).
+  \item \textbf{Asphericity and torsion-freeness:} $\dim \le 1 \Rightarrow \mathrm{Asph}$,
+    $\dim \le 1 \Rightarrow \mathrm{TF}\pi_1$, and $\dim \le 1 \Rightarrow \mathrm{TF}H_*$
+    (the last also proved directly by cell-peeling Mayer--Vietoris induction with
+    $U \cap V \simeq S^0$).
+  \item \textbf{Tree characterisation:} if $\neg(|X| \le 1)$, then
+    $\dim \le 1 \land H_1{=}0 \Rightarrow \mathrm{Ctr}$ (equivalently $r = 0$, since any bouquet
+    with $r \ge 1$ retracts onto $S^1$ and has $H_1 \ne 0$).
+  \item \textbf{Euler characteristic zero:} $\dim \le 1 \land \chi{=}0 \Rightarrow \mathrm{Ab}\pi_1$
+    and $\dim \le 1 \land \chi{=}0 \Rightarrow \neg(\pi_1{=}0)$ (since $\chi(\bigvee_{k=1}^r S^1)
+    = 1 - r = 0$ forces $r = 1$, i.e.\ $X \simeq S^1$ with $\pi_1 \cong \Z$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite connected graph fixed-point and symmetry classification]
+\label{thm:compact-1d-symmetry}
+For every compact connected $1$-dimensional CW-complex $X$:
+\begin{enumerate}
+  \item \textbf{Finite orbits:} $\dim \le 1 \Rightarrow \mathrm{FinO}$ (interval-stretching
+    autohomeomorphisms supported in each open $1$-cell act transitively on its interior, so the
+    number of orbits is bounded by the finite number of $0$- and $1$-cells).
+  \item \textbf{Fixed-point dichotomy:} if $\neg(|X| \le 1)$, then
+    $\dim \le 1 \land \mathrm{Ctr} \Rightarrow \mathrm{FPP}$ (every finite tree has $\mathrm{FPP}$
+    by leaf-pruning induction and the intermediate value theorem) and
+    $\dim \le 1 \land \neg\mathrm{Ctr} \Rightarrow \neg\mathrm{FPP}$ (every non-tree finite
+    connected multigraph contains a cycle edge whose deletion leaves a connected complement,
+    producing a retraction onto $S^1$).
+  \item \textbf{Homogeneity classification:} if $\neg(|X| \le 1)$ and $X$ is homogeneous, then
+    $X$ is homeomorphic to the circle $S^1$ (local punctured-neighbourhood invariants force every
+    vertex to have degree~$2$, so the finite connected multigraph is a single cycle). In
+    particular, $\dim \le 1 \land \mathrm{Hom} \land \neg(|X| \le 1)$ implies $\mathrm{Grp}$,
+    $\chi{=}0$, and $\neg(\pi_1{=}0)$.
+\end{enumerate}
+\end{theorem}
+
+Together, \Cref{thm:compact-1d-algebra} and \Cref{thm:compact-1d-symmetry} cut the $1$-dimensional
+sector of our nineteen-property study in half, eliminating over $1{,}200$ candidate profiles.
+
+\section{Fixed-Point, Symmetry, and Subsingleton Collapses}
+
+\begin{theorem}[Symmetry, fixed points, and subsingleton profiles]
+For every compact connected CW-complex $X$:
+\begin{enumerate}
+  \item $\mathrm{FPP} \Rightarrow \mathrm{HFPP}$, and
+    $\mathrm{Grp} \land \mathrm{HFPP} \Rightarrow |X| \le 1$ (whereas $\R P^2$ is homogeneous and
+    satisfies $\mathrm{FPP}$).
+  \item $\mathrm{Grp} \Rightarrow \mathrm{Hom} \Rightarrow \mathrm{FinO}$.
+  \item \textbf{Subsingleton dichotomy:} if $|X| \le 1$, then $X$ is either the one-point space
+    (contractible, satisfying every positive property except $\chi{=}0$, since $\chi(*) = 1$) or
+    the empty space ($\neg\mathrm{Ctr}$, $\neg(\pi_1{=}0)$, $\neg\mathrm{HSp}$, $\neg\mathrm{Acyc}$,
+    $\neg\Q\mathrm{Ac}$, $\neg\mathrm{FPP}$, $\neg\mathrm{Grp}$, $\neg\mathrm{HFPP}$, with
+    $\chi(\emptyset) = 0$ and all universally quantified $\pi_1$, $H_*$, and transitivity
+    properties holding vacuously).
+\end{enumerate}
+\end{theorem}
+
+The subsingleton stratum is thus \emph{completely classified} in Version~\MonographVersion: exactly
+two candidate profiles satisfy $|X| \le 1$, and both are realised by Lean~4-verified witnesses
+($\emptyset$ and $*$).

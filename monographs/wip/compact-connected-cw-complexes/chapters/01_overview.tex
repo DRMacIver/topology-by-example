@@ -1,0 +1,121 @@
+\chapter{Overview and Ambient Resolutions}
+\label{chap:overview}
+
+This chapter summarises the current numerical state of the nineteen-property classification of
+compact connected CW-complexes, gathers the Lean~4-verified theory for properties already resolved
+by the ambient hypothesis, and displays the principal implication structure and stratum
+decompositions of the certified candidate space.
+
+\section{Classification Summary}
+
+Every compact connected CW-complex determines a $19$-bit truth assignment across the nineteen study
+properties (seven homotopy and fundamental-group properties, six homology, Euler-characteristic,
+and fixed-point properties, and six dimension and homeomorphism-symmetry properties). Out of the
+$2^{19} = 524{,}288$ raw Boolean assignments, our Lean~4-verified exclusion theorems eliminate
+$523{,}060$ impossible combinations, leaving a certified sparse cover of \CwCandCount\ candidate
+profiles. Within that cover, \CwZfcCount\ profiles are currently realised by Lean~4-verified $\ZFC$
+witnesses and \CwUnresCount\ remain unresolved.
+
+\input{generated/summary_tables}
+
+\section{Properties Resolved by the Ambient Hypothesis}
+\label{sec:ambient-resolved}
+
+Whenever a monograph operates under an ambient hypothesis, several classical properties are
+completely determined---either forced universally true or collapsed to an equivalence with another
+property---and are therefore excluded from the Boolean classification slice so that the study
+focuses on genuinely independent invariants. Under our ambient hypothesis
+$\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$ (a compact connected CW-complex), the resolved
+properties divide cleanly into two layers: those already inherited from general compact Hausdorff
+spaces, and those specifically forced by the finite CW-complex structure.
+
+\subsection{Inherited from Compact Hausdorff Spaces}
+
+Every CW-complex is Hausdorff by definition, so every compact connected CW-complex is in particular
+a compact connected Hausdorff space (a continuum when nonempty). The following properties hold
+universally already at the compact Hausdorff level and belong to the general compact Hausdorff
+theory rather than CW-specific algebraic topology:
+\begin{itemize}
+  \item \textbf{Separation and covering:} $T_0$, $T_1$, $T_2$, regular, completely regular
+    (Tychonoff), normal ($T_4$), paracompact, and countably compact.
+  \item \textbf{Local compactness ($\mathrm{LCmp}$):} every compact Hausdorff space is locally
+    compact.
+  \item \textbf{Compact-open topological homeomorphism group ($\mathrm{COGrp}$):} by Arens's
+    theorem \cite{arens-1946}, $\Homeo(X)$ with the compact-open topology is a topological group for
+    every compact Hausdorff space $X$ (in fact, even for every locally compact, locally connected
+    Hausdorff space).
+\end{itemize}
+
+\subsection{Specifically Resolved by the Compact Connected CW-Complex Structure}
+
+In sharp contrast to general compact Hausdorff continua---which can be non-metrizable,
+non-separable, infinite-dimensional, non-locally-connected, rigid (Cook's continuum), homogeneous
+without being strongly locally homogeneous (solenoids), or have uncountably generated homology and
+fundamental groups (the Hawaiian earring)---the finite cellular structure of a compact connected
+CW-complex forces all of the following Lean~4-verified resolutions:
+
+\begin{theorem}[Point-set, dimensional, and algebraic finiteness of compact CW-complexes
+\cite{whitehead-1949}]
+\label{thm:ambient-cw-resolved}
+Every compact connected CW-complex $X$ satisfies:
+\begin{enumerate}
+  \item \textbf{Finite cellular decomposition:} $X$ has only finitely many cells (since selecting
+    one point from each open cell yields a closed discrete subset, which must be finite by
+    compactness).
+  \item \textbf{Separability and Polishness ($\mathrm{Sep}$, completely metrizable):} every compact
+    (indeed every locally compact connected) CW-complex is separable, second-countable, and
+    completely metrizable (a compact Polish space).
+  \item \textbf{Path-connectedness and local path-connectedness:} every CW-complex is locally
+    path-connected (and locally contractible), so connectedness implies path-connectedness.
+  \item \textbf{Finite covering dimension ($\mathrm{FDim}$):} every compact CW-complex has finite
+    Lebesgue covering dimension (by cell-peeling induction over its finitely many closed cells).
+  \item \textbf{Finitely generated fundamental group ($\mathrm{FG}\pi_1$):} $\pi_1(X, x_0)$ is
+    finitely generated at every basepoint $x_0 \in X$ (proved by cell-peeling induction via
+    Lebesgue-number subdivision on open covers $U = Y \setminus \{c\}$ and $V = e^d$).
+  \item \textbf{Finitely generated total homology ($\mathrm{FG}H_*$):} $H_n(X; \Z)$ is a finitely
+    generated abelian group for every $n \in \N$ and vanishes for all sufficiently large $n$ (proved
+    by cell-peeling induction using the Mayer--Vietoris exact sequence and Noetherianity of $\Z$).
+\end{enumerate}
+\end{theorem}
+
+In addition, two symmetry properties from the broader homeomorphism-group programme do not vanish
+identically on compact connected CW-complexes, yet collapse completely to properties already inside
+our nineteen-property slice:
+
+\begin{theorem}[Symmetry collapses on compact connected CW-complexes]
+\label{thm:ambient-symmetry-collapses}
+For every compact connected CW-complex $X$:
+\begin{enumerate}
+  \item \textbf{Rigidity collapses to subsingleton ($\mathrm{Rig} \Leftrightarrow |X| \le 1$):}
+    every subsingleton is trivially rigid, while every non-subsingleton finite-dimensional
+    connected CW-complex has a maximal-dimensional cell of dimension $d \ge 1$ whose open interior
+    is open in $X$ and supports a nontrivial autohomeomorphism fixing its complement pointwise.
+  \item \textbf{Strong local homogeneity collapses to homogeneity
+    ($\mathrm{SLH} \Leftrightarrow \mathrm{Hom}$):} Ford's theorem \cite{ford-1954} gives
+    $\mathrm{SLH} \Rightarrow \mathrm{Hom}$ on every connected space. Conversely, on a
+    finite-dimensional CW-complex any maximal-dimensional open cell is locally Euclidean (hence
+    strongly locally homogeneous around its interior points), and homogeneity transports this
+    strong local homogeneity to every point of $X$.
+\end{enumerate}
+\end{theorem}
+
+The companion Lean~4 library also records non-compact connected CW-complexes---such as $\R$,
+$\R^2$, the closed half-plane, the half-open interval $[0, 1)$, countable and uncountable
+CW-stars, countable and uncountable bouquets of circles, and the infinite-dimensional direct sum
+$\R^\infty$---precisely to witness the sharpness of \Cref{thm:ambient-cw-resolved} and
+\Cref{thm:ambient-symmetry-collapses} when compactness is dropped (for example, $\R^\infty$ is
+connected, homogeneous, and $\mathrm{SLH}$ yet fails both $\mathrm{LCmp}$ and $\mathrm{COGrp}$;
+infinite bouquets fail $\mathrm{FG}\pi_1$ and $\mathrm{FG}H_*$; and uncountable stars and bouquets
+fail $\mathrm{Sep}$).
+
+\section{Implication Structure and Stratum Decompositions}
+
+Figure~\ref{fig:cw-hasse} displays the principal unconditional implications among the nineteen
+slice properties under $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$. Tables
+\ref{tab:cw-homotopy-strata}--\ref{tab:cw-sym-strata} then partition the \CwCandCount\ certified
+candidates and \CwZfcCount\ verified $\ZFC$ witnesses along three complementary structural axes:
+fundamental-group type, dimension and fixed-point behaviour, and homeomorphism symmetry.
+
+\input{generated/hasse_diagram}
+
+\input{generated/bucket_tables}

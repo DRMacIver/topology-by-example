@@ -40,6 +40,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -97,6 +98,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -248,7 +250,7 @@ private theorem fact16 : LocallyCompactSpace (sp39) :=
   propLogic63 _ _ _ fact15 Shared00.fact612 («conditional_rule.sum-locally-compact» (X := (Circle × Circle)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact17 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
 private theorem fact18 : ¬(ZeroDimensionalSpace Circle) :=
-  propLogic121 _ _ _ _ _ Shared03.fact1002 Shared03.fact1009 Shared03.fact1004 fact17 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
+  propLogic120 _ _ _ _ _ Shared03.fact1002 Shared03.fact1009 Shared03.fact1004 fact17 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
 private theorem fact19 : ¬(PrespectralSpace Circle) :=
   propLogic2 _ _ _ Shared03.fact1010 fact18 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (Circle)))
 private theorem fact20 : ¬(PrespectralSpace (Circle × Circle)) :=
@@ -948,7 +950,7 @@ private theorem fact320 : ¬(TopologyByExample.WellFilteredSpace (sp31)) :=
 private theorem fact321 : ¬(TopologyByExample.SoberSpace (sp31)) :=
   propLogic55 _ _ _ Shared03.fact570 («conditional_rule.sum-sober» (X := (Circle × Circle)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact322 : ¬(AlexandrovDiscrete Circle) :=
-  propLogic15 _ _ _ Shared03.fact1022 Shared03.fact1018 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (Circle)))
+  propLogic16 _ _ _ Shared03.fact1022 Shared03.fact1018 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (Circle)))
 private theorem fact323 : ¬(AlexandrovDiscrete (Circle × Circle)) :=
   have _h723 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h724 : Nonempty Circle := TopologyByExample.Circle.nonempty
@@ -1163,10 +1165,10 @@ private theorem fact425 : ¬(Countable (sp38)) :=
   propLogic54 _ _ _ Shared03.fact1021 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact426 : FirstCountableTopology (sp38) :=
   propLogic63 _ _ _ fact341 Shared01.fact557 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
-private theorem fact427 : TopologyByExample.SigmaLocallyFiniteBase Circle :=
-  propLogic4 _ _ Shared03.fact1004 (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (Circle)))
+private theorem fact427 : TopologicalSpace.SeparableSpace Circle :=
+  propLogic14 _ _ _ Shared03.fact1007 Shared03.fact1002 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
 private theorem fact428 : SecondCountableTopology Circle :=
-  propLogic17 _ _ _ Shared03.fact1003 fact427 (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (Circle)))
+  propLogic18 _ _ _ Shared03.fact1004 fact427 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
 private theorem fact429 : SecondCountableTopology (Circle × Circle) :=
   propLogic90 _ _ fact428 fact428 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (Circle)) (Y := (Circle)))
 private theorem fact430 : SecondCountableTopology (sp38) :=
@@ -2340,7 +2342,7 @@ private theorem fact948 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp9
 private theorem fact949 : ¬(TopologyByExample.ArcConnectedSpace (sp0)) :=
   propLogic31 _ _ fact948 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp9)))
 private theorem fact950 : ¬(T2Space (sp0)) :=
-  propLogic20 _ _ _ fact947 fact949 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp0)))
+  propLogic21 _ _ _ fact947 fact949 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp0)))
 private theorem fact951 : ¬(TopologyByExample.WellFilteredSpace (sp0)) :=
   propLogic38 _ _ fact185 («conditional_rule.closed-extension-well-filtered» (X := (sp9)))
 private theorem fact952 : ¬(TopologyByExample.SoberSpace (sp0)) :=
@@ -2374,9 +2376,9 @@ private theorem fact965 : CountablyCompactSpace (sp0) :=
 private theorem fact966 : ¬(FirstCountableTopology (sp0)) :=
   propLogic38 _ _ fact200 («conditional_rule.closed-extension-first-countable» (X := (sp9)))
 private theorem fact967 : ¬(PerfectlyNormalSpace (sp0)) :=
-  propLogic23 _ _ _ fact965 fact966 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp0)))
+  propLogic24 _ _ _ fact965 fact966 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp0)))
 private theorem fact968 : ¬(ZeroDimensionalSpace (sp0)) :=
-  propLogic23 _ _ _ fact963 fact967 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp0)))
+  propLogic24 _ _ _ fact963 fact967 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp0)))
 private theorem fact969 : ¬(Finite (sp0)) :=
   propLogic38 _ _ fact198 («conditional_rule.closed-extension-finite» (X := (sp9)))
 private theorem fact970 : Countable (sp0) :=
@@ -2407,7 +2409,7 @@ private theorem fact979 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp3
 private theorem fact980 : ¬(TopologyByExample.ArcConnectedSpace (sp10)) :=
   propLogic31 _ _ fact979 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp30)))
 private theorem fact981 : ¬(T2Space (sp10)) :=
-  propLogic20 _ _ _ fact978 fact980 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp10)))
+  propLogic21 _ _ _ fact978 fact980 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp10)))
 private theorem fact982 : TopologyByExample.DSpace (sp10) :=
   propLogic27 _ _ fact208 («conditional_rule.closed-extension-d-space» (X := (sp30)))
 private theorem fact983 : ¬(TopologyByExample.WellFilteredSpace (sp10)) :=
@@ -2443,9 +2445,9 @@ private theorem fact997 : CountablyCompactSpace (sp10) :=
 private theorem fact998 : ¬(FirstCountableTopology (sp10)) :=
   propLogic38 _ _ fact224 («conditional_rule.closed-extension-first-countable» (X := (sp30)))
 private theorem fact999 : ¬(PerfectlyNormalSpace (sp10)) :=
-  propLogic23 _ _ _ fact997 fact998 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp10)))
+  propLogic24 _ _ _ fact997 fact998 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp10)))
 private theorem fact1000 : ¬(ZeroDimensionalSpace (sp10)) :=
-  propLogic23 _ _ _ fact995 fact999 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp10)))
+  propLogic24 _ _ _ fact995 fact999 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp10)))
 private theorem fact1001 : ¬(Finite (sp10)) :=
   propLogic38 _ _ fact222 («conditional_rule.closed-extension-finite» (X := (sp30)))
 private theorem fact1002 : Countable (sp10) :=

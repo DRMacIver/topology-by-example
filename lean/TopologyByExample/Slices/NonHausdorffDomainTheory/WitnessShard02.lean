@@ -43,6 +43,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -102,6 +103,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -975,7 +977,7 @@ private theorem fact175 : TopologyByExample.KCSpace (OnePoint (ℕ)) :=
 private theorem fact176 : ¬(Finite (OnePoint (ℕ))) :=
   propLogic38 _ _ Shared02.fact74 («conditional_rule.one-point-compactification-finite» (X := (ℕ)))
 private theorem fact177 : ¬(TopologicalSpace.NoetherianSpace (OnePoint (ℕ))) :=
-  propLogic20 _ _ _ fact175 fact176 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (OnePoint (ℕ))))
+  propLogic21 _ _ _ fact175 fact176 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (OnePoint (ℕ))))
 private theorem fact178 : ¬(TopologicalSpace.NoetherianSpace (sp45)) :=
   propLogic55 _ _ _ fact177 («conditional_rule.sum-noetherian» (X := (TopologyByExample.AlmostDisjointNoetherianNat)) (Y := (OnePoint (ℕ))))
 private theorem fact179 : ¬(ZeroDimensionalSpace (sp45)) :=
@@ -1787,7 +1789,7 @@ private theorem fact549 : FirstCountableTopology (OnePoint (ℕ)) := by
 private theorem fact550 : FirstCountableTopology (sp60) :=
   propLogic64 _ _ _ Shared03.fact621 fact549 («conditional_rule.sum-first-countable» (X := (CofiniteTopology ℕ)) (Y := (OnePoint (ℕ))))
 private theorem fact551 : SecondCountableTopology (OnePoint (ℕ)) :=
-  propLogic22 _ _ _ fact181 fact549 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (OnePoint (ℕ))))
+  propLogic23 _ _ _ fact181 fact549 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (OnePoint (ℕ))))
 private theorem fact552 : SecondCountableTopology (sp60) :=
   propLogic64 _ _ _ Shared03.fact620 fact551 («conditional_rule.sum-second-countable» (X := (CofiniteTopology ℕ)) (Y := (OnePoint (ℕ))))
 private theorem fact553 : ¬(BaireSpace (sp60)) :=
@@ -1822,7 +1824,7 @@ private theorem fact566 : TopologyByExample.AnticompactSpace (sp59) :=
     let X := ℝ
     exact (TopologyByExample.CocountableTopology.anticompactSpace))
 private theorem fact567 : TopologyByExample.KCSpace (sp59) :=
-  propLogic17 _ _ _ fact566 fact563 (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (sp59)))
+  propLogic18 _ _ _ fact566 fact563 (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (sp59)))
 private theorem fact568 : TopologyByExample.WellFilteredSpace (sp59) :=
   propLogic4 _ _ fact567 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (sp59)))
 private theorem fact569 : TopologyByExample.WellFilteredSpace (sp17) :=
@@ -1833,7 +1835,7 @@ private theorem fact571 : ¬(TopologyByExample.CompactOpenHomeoGroup (sp59)) := 
 private theorem fact572 : ¬(DiscreteTopology (sp59)) :=
   propLogic1 _ _ fact571 (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (sp59)))
 private theorem fact573 : ¬(AlexandrovDiscrete (sp59)) :=
-  propLogic15 _ _ _ fact563 fact572 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (sp59)))
+  propLogic16 _ _ _ fact563 fact572 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (sp59)))
 private theorem fact574 : ¬(AlexandrovDiscrete (sp17)) :=
   propLogic54 _ _ _ fact573 («conditional_rule.sum-alexandrov» (X := (sp59)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))))
 private theorem fact575 : TopologyByExample.TDSpace (sp59) :=
@@ -1843,7 +1845,7 @@ private theorem fact576 : ¬(TopologyByExample.ScottTopologySpace (sp59)) :=
 private theorem fact577 : ¬(TopologyByExample.ScottTopologySpace (sp17)) :=
   propLogic54 _ _ _ fact576 («conditional_rule.sum-scott» (X := (sp59)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))))
 private theorem fact578 : ¬(TopologyByExample.CSpace (sp59)) :=
-  propLogic21 _ _ _ fact564 fact560 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (sp59)))
+  propLogic22 _ _ _ fact564 fact560 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (sp59)))
 private theorem fact579 : ¬(TopologyByExample.BSpace (sp59)) :=
   propLogic0 _ _ fact578 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (sp59)))
 private theorem fact580 : ¬(TopologyByExample.BSpace (sp17)) :=
@@ -1866,7 +1868,7 @@ private theorem fact585 : ¬(TopologicalSpace.SeparableSpace (sp59)) :=
 private theorem fact586 : ¬(Countable (sp59)) :=
   propLogic0 _ _ fact585 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp59)))
 private theorem fact587 : ¬(SigmaCompactSpace (sp59)) :=
-  propLogic23 _ _ _ fact566 fact586 (fun _ _ ↦ «conditional_rule.anticompact-sigma-compact-implies-countable» (X := (sp59)))
+  propLogic24 _ _ _ fact566 fact586 (fun _ _ ↦ «conditional_rule.anticompact-sigma-compact-implies-countable» (X := (sp59)))
 private theorem fact588 : ¬(CompactSpace (sp59)) :=
   propLogic0 _ _ fact587 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (sp59)))
 private theorem fact589 : ¬(CompactSpace (sp17)) :=
@@ -1888,7 +1890,7 @@ private theorem fact596 : ¬(SecondCountableTopology (sp59)) :=
 private theorem fact597 : ¬(Finite (sp59)) :=
   propLogic0 _ _ fact596 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (sp59)))
 private theorem fact598 : ¬(TopologicalSpace.NoetherianSpace (sp59)) :=
-  propLogic20 _ _ _ fact567 fact597 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (sp59)))
+  propLogic21 _ _ _ fact567 fact597 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (sp59)))
 private theorem fact599 : ¬(TopologicalSpace.NoetherianSpace (sp17)) :=
   propLogic54 _ _ _ fact598 («conditional_rule.sum-noetherian» (X := (sp59)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))))
 private theorem fact600 : ¬(TotallySeparatedSpace (sp59)) :=
@@ -1902,7 +1904,7 @@ private theorem fact603 : ¬(Finite (sp17)) :=
 private theorem fact604 : ¬(Countable (sp17)) :=
   propLogic54 _ _ _ fact586 («conditional_rule.sum-countable» (X := (sp59)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))))
 private theorem fact605 : TopologyByExample.SequentiallyDiscreteSpace (sp59) :=
-  propLogic17 _ _ _ fact566 fact563 (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (sp59)))
+  propLogic18 _ _ _ fact566 fact563 (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (sp59)))
 private theorem fact606 : ¬(FrechetUrysohnSpace (sp59)) :=
   propLogic10 _ _ _ fact605 fact572 (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (sp59)))
 private theorem fact607 : ¬(FirstCountableTopology (sp59)) :=
@@ -3691,7 +3693,7 @@ private theorem fact1265 : TopologyByExample.SoberSpace (sp54) :=
 private theorem fact1266 : ¬(DiscreteTopology (OnePoint (ℕ))) :=
   propLogic93 _ _ Shared02.fact75 («conditional_rule.one-point-compactification-not-discrete» (X := (ℕ)))
 private theorem fact1267 : ¬(AlexandrovDiscrete (OnePoint (ℕ))) :=
-  propLogic15 _ _ _ fact147 fact1266 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (OnePoint (ℕ))))
+  propLogic16 _ _ _ fact147 fact1266 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (OnePoint (ℕ))))
 private theorem fact1268 : ¬(AlexandrovDiscrete (sp54)) :=
   propLogic55 _ _ _ fact1267 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (OnePoint (ℕ))))
 private theorem fact1269 : ¬(TopologyByExample.ScottTopologySpace (OnePoint (ℕ))) :=
@@ -3743,7 +3745,7 @@ private theorem fact1291 : PreconnectedSpace (sp56) :=
 private theorem fact1292 : TopologyByExample.ScatteredSpace (sp56) :=
   propLogic69 _ _ fact1286 («conditional_rule.open-extension-scattered» (X := (OnePoint (ℕ))))
 private theorem fact1293 : TotallyDisconnectedSpace (OnePoint (ℕ)) :=
-  propLogic22 _ _ _ fact1286 fact147 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (OnePoint (ℕ))))
+  propLogic23 _ _ _ fact1286 fact147 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (OnePoint (ℕ))))
 private theorem fact1294 : TopologyByExample.HasDispersionPoint (sp56) :=
   propLogic102 _ _ fact1293 («conditional_rule.open-extension-dispersion-point» (X := (OnePoint (ℕ))))
 private theorem fact1295 : TopologyByExample.HasIsolatedPoint (sp56) :=
@@ -3767,7 +3769,7 @@ private theorem fact1303 : ¬(LocallyPathConnectedSpace (sp56)) :=
 private theorem fact1304 : ¬(IndiscreteTopology (sp56)) :=
   propLogic0 _ _ fact1303 (fun _ ↦ «conditional_rule.indiscrete-implies-locally-path-connected» (X := (sp56)))
 private theorem fact1305 : ¬(ZeroDimensionalSpace (sp56)) :=
-  propLogic23 _ _ _ fact1291 fact1304 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (sp56)))
+  propLogic24 _ _ _ fact1291 fact1304 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (sp56)))
 private theorem fact1306 : ¬(TopologyByExample.KCSpace (sp56)) :=
   propLogic12 _ _ _ fact1299 fact1305 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (sp56)))
 private theorem fact1307 : CompactSpace (sp56) :=
@@ -4036,7 +4038,7 @@ private theorem fact1400 : TopologyByExample.BSpace ℕ :=
 private theorem fact1401 : TopologyByExample.CSpace ℕ :=
   propLogic4 _ _ fact1400 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (ℕ)))
 private theorem fact1402 : TopologyByExample.ScottTopologySpace ℕ :=
-  propLogic22 _ _ _ fact1401 Shared02.fact84 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (ℕ)))
+  propLogic23 _ _ _ fact1401 Shared02.fact84 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (ℕ)))
 -- 10000000000111000000000: sum(telophase, product(cofinite-reals, nat-upper-alexandrov))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

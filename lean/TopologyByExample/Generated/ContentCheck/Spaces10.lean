@@ -19,6 +19,10 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
@@ -54,6 +58,7 @@ public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NonUrysohnMinimal
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.ParacompactCantorChains
@@ -75,6 +80,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
@@ -156,6 +162,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SplittingNumber
@@ -340,6 +347,17 @@ example : Nonempty TopologyByExample.BridgeProfiles.Point :=
 -- Condition nontrivial of bridge-tree-point
 example : Nontrivial TopologyByExample.BridgeProfiles.Point :=
     inferInstance
+-- closed-annulus
+noncomputable example : TopologicalSpace (Circle × unitInterval) := inferInstance
+-- closed-annulus: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (Circle × unitInterval)) :=
+    TopologyByExample.circle_prod_unitInterval_not_dimAtMostOne
+-- closed-annulus: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (Circle × unitInterval) :=
+    TopologyByExample.circle_prod_unitInterval_finitelyManyOrbits
+-- closed-annulus: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (Circle × unitInterval)) :=
+    TopologyByExample.circle_prod_unitInterval_not_homogeneous
 -- closed-interval-two-points
 noncomputable example : TopologicalSpace TopologyByExample.IntervalTwoPoints.Space := inferInstance
 -- closed-interval-two-points: countable-dense-homogeneous = false
@@ -804,6 +822,9 @@ example : TopologyByExample.BihomogeneousSpace Empty :=
 -- empty-space: contractible = false
 example : ¬(ContractibleSpace Empty) :=
     TopologyByExample.PolishSpaces.empty_not_contractible
+-- empty-space: cw-complex = true
+example : TopologyByExample.CWComplexSpace Empty :=
+    TopologyByExample.empty_cwComplexSpace
 -- empty-space: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine Empty :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -1308,6 +1329,9 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure Unit :=
 -- one-point-space: contractible = true
 example : ContractibleSpace Unit :=
     TopologyByExample.PolishSpaces.unit_contractible
+-- one-point-space: cw-complex = true
+example : TopologyByExample.CWComplexSpace Unit :=
+    TopologyByExample.CWManifolds.unit_cwComplexSpace
 -- one-point-space: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine Unit :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton

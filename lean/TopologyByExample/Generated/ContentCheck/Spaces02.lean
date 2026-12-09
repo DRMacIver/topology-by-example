@@ -20,6 +20,10 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
@@ -47,6 +51,7 @@ public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MillerPowerBlowUps
 public import TopologyByExample.Spaces.OpcRationals
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
@@ -67,6 +72,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -147,6 +153,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SplittingNumber
@@ -445,6 +452,14 @@ example : Nonempty TopologyByExample.BridgeProfiles.Corkscrew :=
 -- Condition nontrivial of bridge-tree-corkscrew
 example : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew :=
     inferInstance
+-- circle-cross-rp3
+noncomputable example : TopologicalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := inferInstance
+-- circle-cross-rp3: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.circleCrossRP3_eulerCharacteristicZero
+-- circle-cross-rp3: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) :=
+    TopologyByExample.circleCrossRP3_not_rationallyAcyclic
 -- closure-fourteen-set-example
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace := inferInstance
 -- closure-fourteen-set-example: cardinality-c = true
@@ -955,6 +970,9 @@ example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
 -- half-open-interval: countable-homeomorphism-group = false
 example : ¬(TopologyByExample.CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HomeoGroups.halfOpenInterval_not_countableHomeo
+-- half-open-interval: cw-complex = true
+example : TopologyByExample.CWComplexSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.CWManifolds.halfOpenInterval_cwComplexSpace
 -- half-open-interval: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_embeddableInRealLine
@@ -964,6 +982,9 @@ example : TopologyByExample.FinitelyManyOrbitsSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
+-- half-open-interval: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.CWManifolds.halfOpenInterval_admitsHSpaceStructure
 -- half-open-interval: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HomeoGroups.halfOpenInterval_hfpp
@@ -1955,6 +1976,65 @@ example : Nonempty TopologyByExample.SwingleArensGlobal :=
 -- Condition nontrivial of swingle-arens-global
 example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
+-- torus-stick
+noncomputable example : TopologicalSpace TopologyByExample.TorusStick := inferInstance
+-- torus-stick: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_abelianFundamentalGroup
+-- torus-stick: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_aspherical
+-- torus-stick: compact = true
+example : CompactSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_compactSpace
+-- torus-stick: connected = true
+example : PreconnectedSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_preconnectedSpace
+-- torus-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_cwComplexSpace
+-- torus-stick: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_dimAtMostOne
+-- torus-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_eulerCharacteristicZero
+-- torus-stick: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_finiteFundamentalGroup
+-- torus-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_finitelyManyOrbits
+-- torus-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_fixedPointProperty
+-- torus-stick: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_admitsHSpaceStructure
+-- torus-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_homeomorphismFixedPointProperty
+-- torus-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_homogeneous
+-- torus-stick: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_simplyConnected
+-- torus-stick: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_subsingleton
+-- torus-stick: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_torsionFreeFundamentalGroup
+-- torus-stick: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.TorusStick :=
+    TopologyByExample.torusStick_torsionFreeHomology
+-- torus-stick: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.TorusStick) :=
+    TopologyByExample.torusStick_not_trivialFirstHomology
+-- Condition nonempty of torus-stick
+example : Nonempty TopologyByExample.TorusStick :=
+    inferInstance
 -- two-limit-sequence
 noncomputable example : TopologicalSpace TopologyByExample.TwoLimitSequence := inferInstance
 -- two-limit-sequence: coherent = false

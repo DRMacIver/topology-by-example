@@ -169,6 +169,8 @@ _TEX_SYMBOLS: dict[str, str] = {
     "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "ne": "≠", "neq": "≠", "lt": "<", "gt": ">",
     "in": "∈", "notin": "∉", "subseteq": "⊆", "subset": "⊂", "supseteq": "⊇", "setminus": "∖",
     "cup": "∪", "cap": "∩", "bigcup": "⋃", "bigcap": "⋂", "times": "×", "sqcup": "⊔", "cdot": "·",
+    "vee": "∨", "bigvee": "⋁", "wedge": "∧", "bigwedge": "⋀", "oplus": "⊕", "bigoplus": "⨁",
+    "cong": "≅", "simeq": "≃",
     "to": "→", "mapsto": "↦", "colon": ":", "mid": "∣", "neg": "¬", "dots": "…", "ldots": "…",
     "cdots": "⋯", "prec": "≺", "preceq": "≼", "{": "{", "}": "}", ",": " ", ";": " ", " ": " ",
     "!": "", "lbrace": "{", "rbrace": "}", "langle": "⟨", "rangle": "⟩", "|": "‖",

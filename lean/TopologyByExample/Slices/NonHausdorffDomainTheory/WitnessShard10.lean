@@ -41,6 +41,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -97,6 +98,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -731,7 +733,7 @@ private theorem fact233 : ¬(ExtremallyDisconnected TopologyByExample.ArensFort)
 private theorem fact234 : ¬(DiscreteTopology TopologyByExample.ArensFort) :=
   propLogic0 _ _ fact233 (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.ArensFort)))
 private theorem fact235 : ¬(AlexandrovDiscrete TopologyByExample.ArensFort) :=
-  propLogic15 _ _ _ Shared02.fact11 fact234 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.ArensFort)))
+  propLogic16 _ _ _ Shared02.fact11 fact234 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.ArensFort)))
 private theorem fact236 : ¬(Finite TopologyByExample.ArensFort) :=
   propLogic1 _ _ fact235 (fun _ ↦ «conditional_rule.finite-implies-alexandrov» (X := (TopologyByExample.ArensFort)))
 private theorem fact237 : ¬(Finite (sp65)) :=
@@ -2990,7 +2992,7 @@ private theorem fact1257 : ¬(TopologyByExample.DSpace (sp16)) :=
 private theorem fact1258 : ¬(TopologyByExample.DSpace (sp3)) :=
   propLogic66 _ _ _ fact1257 («conditional_rule.sum-d-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp16)))
 private theorem fact1259 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
-  propLogic16 _ _ _ fact384 fact344 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.OmegaOneTwoCopiesAlexSpace)))
+  propLogic17 _ _ _ fact384 fact344 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.OmegaOneTwoCopiesAlexSpace)))
 private theorem fact1260 : ¬(TopologyByExample.WellFilteredSpace (sp16)) :=
   propLogic54 _ _ _ fact1259 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.OmegaOneTwoCopiesAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.UnitIntervalScottSpace))))
 private theorem fact1261 : ¬(TopologyByExample.WellFilteredSpace (sp3)) :=

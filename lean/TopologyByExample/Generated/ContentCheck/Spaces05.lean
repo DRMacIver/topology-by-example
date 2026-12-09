@@ -17,6 +17,10 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
@@ -41,6 +45,7 @@ public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -52,6 +57,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -132,6 +138,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -325,6 +332,17 @@ example : Nonempty TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
 -- Condition nontrivial of beta-half-line-high-weight-remainder
 example : Nontrivial TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
     TopologyByExample.BetaHalfLineHighWeightRemainder.nontrivial
+-- circle-cross-three-sphere
+noncomputable example : TopologicalSpace (Circle × TopologyByExample.ThreeSphere) := inferInstance
+-- circle-cross-three-sphere: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.ThreeSphere) :=
+    TopologyByExample.circleCrossThreeSphere_eulerCharacteristicZero
+-- circle-cross-three-sphere: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.ThreeSphere)) :=
+    TopologyByExample.circleCrossThreeSphere_not_rationallyAcyclic
+-- circle-cross-three-sphere: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.ThreeSphere) :=
+    TopologyByExample.circleCrossThreeSphere_torsionFreeHomology
 -- cocountable-reals
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ) := inferInstance
 -- member cocountable-reals of cocountable-topology: hypothesis uncountable; witness X := ℝ
@@ -1048,6 +1066,56 @@ noncomputable example : TopologicalSpace (ℝ ⊕ Unit) := inferInstance
 -- real-line-plus-point: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (ℝ ⊕ Unit), @OrderTopology (ℝ ⊕ Unit) _ o.toPreorder) :=
     TopologyByExample.PolishSpaces.realLinePlusPoint_not_linearlyOrderable
+-- rp3-stick
+noncomputable example : TopologicalSpace TopologyByExample.RP3Stick := inferInstance
+-- rp3-stick: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_abelianFundamentalGroup
+-- rp3-stick: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RP3Stick) :=
+    TopologyByExample.rp3Stick_not_aspherical
+-- rp3-stick: compact = true
+example : CompactSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_compactSpace
+-- rp3-stick: connected = true
+example : PreconnectedSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_preconnectedSpace
+-- rp3-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_cwComplexSpace
+-- rp3-stick: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RP3Stick) :=
+    TopologyByExample.rp3Stick_not_dimAtMostOne
+-- rp3-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_eulerCharacteristicZero
+-- rp3-stick: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_finiteFundamentalGroup
+-- rp3-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_finitelyManyOrbits
+-- rp3-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RP3Stick) :=
+    TopologyByExample.rp3Stick_not_fixedPointProperty
+-- rp3-stick: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_admitsHSpaceStructure
+-- rp3-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RP3Stick :=
+    TopologyByExample.rp3Stick_homeomorphismFixedPointProperty
+-- rp3-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RP3Stick) :=
+    TopologyByExample.rp3Stick_not_homogeneous
+-- rp3-stick: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.RP3Stick) :=
+    TopologyByExample.rp3Stick_not_simplyConnected
+-- rp3-stick: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.RP3Stick) :=
+    TopologyByExample.rp3Stick_not_subsingleton
+-- Condition nonempty of rp3-stick
+example : Nonempty TopologyByExample.RP3Stick :=
+    inferInstance
 -- sierpinski-cube
 noncomputable example : TopologicalSpace TopologyByExample.SierpinskiCube := inferInstance
 -- sierpinski-cube: abelian-homeomorphism-group = false

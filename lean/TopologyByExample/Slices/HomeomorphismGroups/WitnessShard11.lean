@@ -21,6 +21,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -79,6 +80,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -138,7 +140,7 @@ private theorem fact5 : TopologyByExample.TorsionHomeomorphismGroup TopologyByEx
   propLogic1 _ _ fact3 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact6 : T0Space TopologyByExample.SierpinskiCube := TopologyByExample.SierpinskiCube.t0Space
 private theorem fact7 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.SierpinskiCube :=
-  propLogic14 _ _ _ fact2 fact6 (fun _ _ ↦ «conditional_rule.finite-t0-implies-compact-open-homeo-group» (X := (TopologyByExample.SierpinskiCube)))
+  propLogic26 _ _ _ fact2 fact6 (fun _ _ ↦ «conditional_rule.finite-t0-implies-compact-open-homeo-group» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact8 : TopologyByExample.ScatteredSpace TopologyByExample.SierpinskiCube :=
   propLogic12 _ _ _ fact2 fact6 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact9 : PreconnectedSpace TopologyByExample.SierpinskiCube := TopologyByExample.SierpinskiCube.preconnectedSpace
@@ -221,7 +223,7 @@ private theorem fact50 : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyB
 private theorem fact51 : ¬(Finite TopologyByExample.RigidSquare) :=
   propLogic2 _ _ fact34 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.RigidSquare)))
 private theorem fact52 : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RigidSquare) :=
-  propLogic19 _ _ _ fact28 fact51 (fun _ _ ↦ «conditional_rule.finite-homeo-finitely-many-orbits-implies-finite» (X := (TopologyByExample.RigidSquare)))
+  propLogic17 _ _ _ fact28 fact51 (fun _ _ ↦ «conditional_rule.finite-homeo-finitely-many-orbits-implies-finite» (X := (TopologyByExample.RigidSquare)))
 private theorem fact53 : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.RigidSquare) :=
   propLogic4 _ _ _ fact27 fact49 (fun _ _ ↦ «conditional_rule.open-orbits-rigid-implies-subsingleton» (X := (TopologyByExample.RigidSquare)))
 private theorem fact54 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RigidSquare) :=
@@ -235,7 +237,7 @@ private theorem fact57 : SecondCountableTopology TopologyByExample.RigidSquare :
 private theorem fact58 : TopologicalSpace.SeparableSpace TopologyByExample.RigidSquare :=
   propLogic1 _ _ fact57 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.RigidSquare)))
 private theorem fact59 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RigidSquare) :=
-  propLogic17 _ _ _ _ _ fact58 fact39 fact31 fact44 (fun _ _ _ _ ↦ «conditional_rule.separable-t1-cdh-torsion-implies-discrete» (X := (TopologyByExample.RigidSquare)))
+  propLogic15 _ _ _ _ _ fact58 fact39 fact31 fact44 (fun _ _ _ _ ↦ «conditional_rule.separable-t1-cdh-torsion-implies-discrete» (X := (TopologyByExample.RigidSquare)))
 private theorem fact60 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RigidSquare) :=
   propLogic4 _ _ _ fact47 fact49 (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (TopologyByExample.RigidSquare)))
 private theorem fact61 : PreconnectedSpace TopologyByExample.RigidSquare :=

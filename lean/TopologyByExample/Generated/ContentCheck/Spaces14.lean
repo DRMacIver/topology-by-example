@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
@@ -79,6 +80,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -154,6 +156,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -1230,6 +1233,53 @@ noncomputable example := @TopologyByExample.PuncturedKnasterKuratowskiFan.exists
 assert_standard_axioms TopologyByExample.PuncturedKnasterKuratowskiFan.exists_isClopen_iff
 -- Condition nonempty of punctured-knaster-kuratowski-fan
 example : Nonempty TopologyByExample.PuncturedKnasterKuratowskiFan :=
+    inferInstance
+-- real-projective-three-space
+noncomputable example : TopologicalSpace TopologyByExample.RealProjectiveThreeSpace := inferInstance
+-- real-projective-three-space: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_admitsTopologicalGroupStructure
+-- real-projective-three-space: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_aspherical
+-- real-projective-three-space: compact = true
+example : CompactSpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_compactSpace
+-- real-projective-three-space: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_cwComplexSpace
+-- real-projective-three-space: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_dimAtMostOne
+-- real-projective-three-space: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_eulerCharacteristicZero
+-- real-projective-three-space: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_finiteFundamentalGroup
+-- real-projective-three-space: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_finitelyGeneratedHomology
+-- real-projective-three-space: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_homeomorphismFixedPointProperty
+-- real-projective-three-space: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnectedSpace.mpr (Or.inr TopologyByExample.CWManifolds.realProjectiveThreeSpace_pathConnectedSpace)
+-- real-projective-three-space: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_stronglyLocallyHomogeneous
+-- real-projective-three-space: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeFundamentalGroup
+-- real-projective-three-space: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeHomology
+-- real-projective-three-space: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_trivialFirstHomology
+-- Condition nonempty of real-projective-three-space
+example : Nonempty TopologyByExample.RealProjectiveThreeSpace :=
     inferInstance
 -- tangora-connected-space
 noncomputable example : TopologicalSpace TopologyByExample.Tangora := inferInstance

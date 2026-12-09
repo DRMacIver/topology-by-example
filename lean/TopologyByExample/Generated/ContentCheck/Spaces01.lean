@@ -23,6 +23,8 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
@@ -72,6 +74,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -108,6 +111,7 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -145,6 +149,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -1314,6 +1319,44 @@ example : Nonempty TopologyByExample.SwingleScottGlobal :=
 -- Condition nontrivial of swingle-scott-global
 example : Nontrivial TopologyByExample.SwingleScottGlobal :=
     TopologyByExample.SwingleScottGlobal.nontrivial
+-- three-sphere
+noncomputable example : TopologicalSpace TopologyByExample.ThreeSphere := inferInstance
+-- three-sphere: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_admitsTopologicalGroupStructure
+-- three-sphere: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) :=
+    TopologyByExample.CWManifolds.threeSphere_not_aspherical
+-- three-sphere: compact = true
+example : CompactSpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_compactSpace
+-- three-sphere: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_cwComplexSpace
+-- three-sphere: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere) :=
+    TopologyByExample.CWManifolds.threeSphere_not_dimAtMostOne
+-- three-sphere: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_eulerCharacteristicZero
+-- three-sphere: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_finitelyGeneratedHomology
+-- three-sphere: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) :=
+    TopologyByExample.CWManifolds.threeSphere_not_homeomorphismFixedPointProperty
+-- three-sphere: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_simplyConnected
+-- three-sphere: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_stronglyLocallyHomogeneous
+-- three-sphere: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphere :=
+    TopologyByExample.CWManifolds.threeSphere_torsionFreeHomology
+-- Condition nonempty of three-sphere
+example : Nonempty TopologyByExample.ThreeSphere :=
+    inferInstance
 -- ultrafilter-corkscrew-tree-non-urysohn
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := inferInstance
 -- ultrafilter-corkscrew-tree-non-urysohn: biconnected = true
@@ -1342,6 +1385,65 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     inferInstance
 -- Condition nontrivial of ultrafilter-corkscrew-tree-non-urysohn
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
+    inferInstance
+-- uncountable-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.UncountableBouquet := inferInstance
+-- uncountable-bouquet: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_abelianFundamentalGroupSpace
+-- uncountable-bouquet: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.asphericalSpace
+-- uncountable-bouquet: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.compactOpenHomeoGroup
+-- uncountable-bouquet: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.cwComplexSpace
+-- uncountable-bouquet: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.dimAtMostOneSpace
+-- uncountable-bouquet: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_eulerCharacteristicZeroSpace
+-- uncountable-bouquet: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_finitelyGeneratedFundamentalGroupSpace
+-- uncountable-bouquet: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_finitelyGeneratedHomologySpace
+-- uncountable-bouquet: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.finitelyManyOrbitsSpace
+-- uncountable-bouquet: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_fixedPointProperty
+-- uncountable-bouquet: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.homeomorphismFixedPointProperty
+-- uncountable-bouquet: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_locallyCompactSpace
+-- uncountable-bouquet: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet :=
+    inferInstance
+-- uncountable-bouquet: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_rationallyAcyclicSpace
+-- uncountable-bouquet: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_separableSpace
+-- uncountable-bouquet: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.torsionFreeFundamentalGroupSpace
+-- uncountable-bouquet: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.UncountableBouquet.torsionFreeHomologySpace
+-- uncountable-bouquet: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.UncountableBouquet) :=
+    TopologyByExample.UncountableBouquet.not_trivialFirstHomologySpace
+-- Condition nonempty of uncountable-bouquet
+example : Nonempty TopologyByExample.UncountableBouquet :=
     inferInstance
 -- unit-interval-scott
 noncomputable example : TopologicalSpace TopologyByExample.UnitIntervalScottSpace := inferInstance

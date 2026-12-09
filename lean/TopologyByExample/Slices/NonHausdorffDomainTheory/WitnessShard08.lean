@@ -41,6 +41,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -96,6 +97,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -1752,7 +1754,7 @@ private theorem fact697 : ¬(WeaklyLocallyCompactSpace TopologyByExample.NovakSp
 private theorem fact698 : ¬(DiscreteTopology TopologyByExample.NovakSpace.Carrier) :=
   propLogic0 _ _ fact697 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (TopologyByExample.NovakSpace.Carrier)))
 private theorem fact699 : ¬(AlexandrovDiscrete TopologyByExample.NovakSpace.Carrier) :=
-  propLogic15 _ _ _ fact691 fact698 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.NovakSpace.Carrier)))
+  propLogic16 _ _ _ fact691 fact698 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.NovakSpace.Carrier)))
 private theorem fact700 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.NovakSpace.Carrier) :=
   propLogic10 _ _ _ fact692 fact699 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.NovakSpace.Carrier)))
 private theorem fact701 : ¬(LocallyCompactSpace TopologyByExample.NovakSpace.Carrier) :=
@@ -1779,7 +1781,7 @@ private theorem fact712 : RegularSpace TopologyByExample.NovakSpace.Carrier :=
 private theorem fact713 : TopologyByExample.SemiregularSpace TopologyByExample.NovakSpace.Carrier :=
   propLogic4 _ _ fact712 (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.NovakSpace.Carrier)))
 private theorem fact714 : ZeroDimensionalSpace TopologyByExample.NovakSpace.Carrier :=
-  propLogic22 _ _ _ fact710 fact713 (fun _ _ ↦ «conditional_rule.extremally-disconnected-semiregular-implies-zero-dimensional» (X := (TopologyByExample.NovakSpace.Carrier)))
+  propLogic23 _ _ _ fact710 fact713 (fun _ _ ↦ «conditional_rule.extremally-disconnected-semiregular-implies-zero-dimensional» (X := (TopologyByExample.NovakSpace.Carrier)))
 private theorem fact715 : ¬(Finite TopologyByExample.NovakSpace.Carrier) :=
   propLogic1 _ _ fact706 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.NovakSpace.Carrier)))
 private theorem fact716 : ¬(Countable TopologyByExample.NovakSpace.Carrier) :=
@@ -1881,7 +1883,7 @@ private theorem fact757 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp1
 private theorem fact758 : ¬(TopologyByExample.ArcConnectedSpace (sp3)) :=
   propLogic31 _ _ fact757 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp16)))
 private theorem fact759 : ¬(T2Space (sp3)) :=
-  propLogic20 _ _ _ fact756 fact758 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp3)))
+  propLogic21 _ _ _ fact756 fact758 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp3)))
 private theorem fact760 : ¬(TopologyByExample.SoberSpace (sp3)) :=
   propLogic38 _ _ fact237 («conditional_rule.closed-extension-sober» (X := (sp16)))
 private theorem fact761 : ¬(AlexandrovDiscrete (sp3)) :=
@@ -1915,9 +1917,9 @@ private theorem fact774 : CountablyCompactSpace (sp3) :=
 private theorem fact775 : ¬(FirstCountableTopology (sp3)) :=
   propLogic38 _ _ fact251 («conditional_rule.closed-extension-first-countable» (X := (sp16)))
 private theorem fact776 : ¬(PerfectlyNormalSpace (sp3)) :=
-  propLogic23 _ _ _ fact774 fact775 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp3)))
+  propLogic24 _ _ _ fact774 fact775 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp3)))
 private theorem fact777 : ¬(ZeroDimensionalSpace (sp3)) :=
-  propLogic23 _ _ _ fact772 fact776 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp3)))
+  propLogic24 _ _ _ fact772 fact776 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp3)))
 private theorem fact778 : ¬(Finite (sp3)) :=
   propLogic38 _ _ fact249 («conditional_rule.closed-extension-finite» (X := (sp16)))
 private theorem fact779 : Countable (sp3) :=

@@ -1,0 +1,105 @@
+\chapter{Research Frontiers and Unresolved Regions}
+\label{chap:frontier}
+
+This work-in-progress monograph certifies \CwZfcCount\ $\ZFC$ profiles out of a candidate cover of
+\CwCandCount\ compact connected CW-complex combinations, leaving \CwUnresCount\ unresolved
+candidates. As emphasised in the colophon, an unresolved candidate here does not signify an open
+problem in mathematics: it indicates a combination not yet ruled out by our currently formalised
+implication library and not yet realised by our current base atlas and operator transfers. This
+chapter partitions all \CwUnresCount\ unresolved profiles into disjoint priority sectors and
+outlines the classical algebraic-topology theorems and constructions slated for future versions.
+
+\section{Disjoint Priority Triage}
+
+Table~\ref{tab:cw-frontier-triage} assigns each of the \CwUnresCount\ unresolved candidates to its
+first matching structural sector.
+
+\input{generated/frontier_triage}
+
+\section{High-Leverage Algebraic-Topology Theorems for Version 0.2+}
+
+With compact CW finite generation ($\mathrm{FG}\pi_1$ and $\mathrm{FG}H_*$) and the full
+$1$-dimensional finite-graph classification already formalised in Version~\MonographVersion, five
+cornerstone theorems of classical algebraic topology remain to tighten the candidate cover from
+\CwCandCount\ down toward the $\approx 570$-candidate theoretical boundary of classical ZFC theory:
+
+\begin{enumerate}
+  \item \textbf{Whitehead's theorem and the homology Whitehead theorem
+    \cite{whitehead-1949,hatcher-2002}.}
+    A connected CW-complex with $\pi_1{=}0$ and $\mathrm{Asph}$ has $\pi_n(X) = 0$ for all $n \ge
+    1$ and is therefore contractible; likewise, $\pi_1{=}0$ and $\mathrm{Acyc}$ force all higher
+    homotopy groups to vanish by the relative Hurewicz theorem:
+    \[
+      \mathrm{CW} \land \mathrm{C} \land (\pi_1{=}0) \land \mathrm{Asph} \implies \mathrm{Ctr},
+      \qquad
+      \mathrm{CW} \land \mathrm{C} \land (\pi_1{=}0) \land \mathrm{Acyc} \implies \mathrm{Ctr}.
+    \]
+    Formalising cellular approximation and Whitehead's theorem will immediately collapse both
+    families in the simply connected non-contractible sector.
+  \item \textbf{P.\ A.\ Smith theory on finite-dimensional aspherical complexes.}
+    No nontrivial finite group can act freely on a finite-dimensional contractible CW-complex
+    (because $K(\Z/p\Z, 1)$ has infinite cohomological dimension). Consequently, every compact
+    (hence finite-dimensional) connected aspherical CW-complex has a torsion-free fundamental
+    group:
+    \[
+      \mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp} \land \mathrm{Asph} \implies
+      \mathrm{TF}\pi_1.
+    \]
+    This single theorem eliminates every compact aspherical candidate with torsion in $\pi_1$.
+  \item \textbf{Lefschetz fixed-point theorem \cite{lefschetz-1926}.}
+    On a compact CW-complex (finite polyhedron), any rationally acyclic space has Lefschetz number
+    $L(f) = 1 \ne 0$ for every continuous self-map $f : X \to X$, forcing the fixed-point
+    property:
+    \[
+      \mathrm{CW} \land \mathrm{Cmp} \land \Q\mathrm{Ac} \implies \mathrm{FPP}.
+    \]
+    This explains uniformly why every finite contractible CW-complex and $\R P^2$ satisfy
+    $\mathrm{FPP}$, and eliminates all compact rationally acyclic non-$\mathrm{FPP}$ candidates.
+  \item \textbf{Hopf's and Browder's theorems on finite CW H-spaces
+    \cite{hopf-1941,adams-1960}.}
+    By Hopf's theorem, the rational cohomology ring of a compact connected H-space is an exterior
+    algebra on odd-dimensional generators, and by Browder's theorem a nontrivial finite CW H-space
+    satisfies Poincar\'e duality and cannot be rationally acyclic. Hence for every non-subsingleton
+    compact connected CW-complex:
+    \[
+      \mathrm{HSp} \implies \neg\Q\mathrm{Ac} \land (\chi{=}0).
+    \]
+    In addition to collapsing the H-space sector, this immediately proves $\neg\mathrm{HSp}$ for
+    both $S^2$ ($\chi = 2$) and $\R P^2$ ($\Q\mathrm{Ac}$, $\chi = 1$), completing their
+    $19$-bit profiles as certified witnesses.
+  \item \textbf{Abelian vs.\ non-abelian $1$-dimensional H-spaces.}
+    Among non-contractible compact connected $1$-dimensional CW-complexes, an H-space has abelian
+    free fundamental group $\pi_1 \cong \Z$, hence is homotopy equivalent to $S^1$ with
+    $\chi{=}0$, closing the tiny residual gap in the $\dim \le 1$ sector.
+\end{enumerate}
+
+\section{Priority Witness Constructions for Future Versions}
+
+Alongside the exclusion theorems above, a targeted set of compact CW-complex constructions will
+populate the major unresolved sectors of Table~\ref{tab:cw-frontier-triage}:
+\begin{itemize}
+  \item \textbf{Completing $S^2$ and $\R P^2$:} proving $\neg\mathrm{HSp}$ on $S^2$ and $\R P^2$
+    immediately promotes both into the certified atlas, supplying our first homogeneous non-group
+    witnesses and our first rationally acyclic non-acyclic witness ($\R P^2$, also separating
+    $\mathrm{Hom} \land \mathrm{FPP}$ from $\mathrm{Grp}$).
+  \item \textbf{Closed surfaces and higher-genus aspherical manifolds:} orientable closed surfaces
+    $\Sigma_g$ ($g \ge 2$, homogeneous, $\neg\mathrm{Grp}$, $\mathrm{Asph}$, non-abelian
+    torsion-free $\pi_1$, $\mathrm{TF}H_*$, $\chi = 2 - 2g \ne 0$) and non-orientable surfaces
+    (such as the Klein bottle, $\mathrm{Asph}$, $\chi{=}0$, non-abelian $\mathrm{TF}\pi_1$,
+    $2$-torsion in $H_1$).
+  \item \textbf{Acyclic non-contractible complexes and homology spheres:} the Poincar\'e homology
+    $3$-sphere $S^3 / 2I$ (compact homogeneous $3$-manifold with finite non-abelian perfect
+    $\pi_1$, $H_1{=}0$, $\mathrm{TF}H_*$, $\chi{=}0$) and finite acyclic $2$-complexes built from
+    presentations of nontrivial acyclic groups (separating $\mathrm{Acyc}$ from $\pi_1{=}0$ and
+    $\mathrm{Ctr}$).
+  \item \textbf{General K\"{u}nneth and wedge homology transfers:} extending our split
+    Mayer--Vietoris theorem for $S^1 \times Y$ to general finite wedge sums $X \vee Y$ and
+    products $X \times Y$ will unlock combinations such as $S^2 \vee S^1$, $S^3 \vee S^3$,
+    $(S^1 \vee S^1) \times S^1$, and $\R P^2 \times S^1$ directly from existing base spaces.
+  \item \textbf{Compact $2$-complexes with infinitely many orbits ($\neg\mathrm{FinO}$):} every
+    compact $1$-dimensional CW-complex satisfies $\mathrm{FinO}$
+    (\Cref{thm:compact-1d-symmetry}), and all $16$ current witnesses have $\mathrm{FinO} =
+    \mathrm{True}$. Constructing a compact $2$-dimensional CW-complex with a non-PL attaching map
+    $S^1 \to S^1$ creating infinitely many distinct local-homology or local-cut-point types will
+    realise $\neg\mathrm{FinO}$ in the compact CW universe.
+\end{itemize}

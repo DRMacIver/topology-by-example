@@ -53,6 +53,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ChartCardinality
@@ -119,6 +120,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SplittingNumber
@@ -242,9 +244,15 @@ assert_decl ZeroDimensionalSpace "abbrev" Mathlib.Topology.InductiveDimension.Cl
 
 /-! ## Properties: each `lean` expression is a `Prop` about a space `X` -/
 
+-- abelian-fundamental-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.AbelianFundamentalGroupSpace X
 -- abelian-homeomorphism-group
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.AbelianHomeomorphismGroup X
+-- acyclic
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.AcyclicSpace X
 -- admits-topological-group-structure
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.AdmitsTopologicalGroupStructure X
@@ -260,6 +268,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- arc-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ArcConnectedSpace X
+-- aspherical
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.AsphericalSpace X
 -- b-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.BSpace X
@@ -359,6 +370,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- countably-paracompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CountablyParacompactSpace X
+-- cw-complex
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CWComplexSpace X
 -- d-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.DSpace X
@@ -377,6 +391,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- embeddable-in-real-line
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.EmbeddableInRealLine X
+-- euler-characteristic-zero
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.EulerCharacteristicZeroSpace X
 -- extremally-disconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ExtremallyDisconnected X
@@ -389,12 +406,21 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- finite-dimensional
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FiniteDimensionalSpace X
+-- finite-fundamental-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FiniteFundamentalGroupSpace X
 -- finite-homeomorphism-group
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FiniteHomeomorphismGroup X
 -- finite
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Finite X
+-- finitely-generated-fundamental-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X
+-- finitely-generated-homology
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FinitelyGeneratedHomologySpace X
 -- finitely-many-orbits
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FinitelyManyOrbitsSpace X
@@ -416,6 +442,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- functionally-hausdorff
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FunctionallyHausdorffSpace X
+-- h-space
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.AdmitsHSpaceStructure X
 -- has-closed-point
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HasClosedPoint X
@@ -527,6 +556,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- radial
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.RadialSpace X
+-- rationally-acyclic
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.RationallyAcyclicSpace X
 -- realcompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.RealcompactSpace X
@@ -572,6 +604,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- sigma-locally-finite-base
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.SigmaLocallyFiniteBase X
+-- simply-connected
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    SimplyConnectedSpace X
 -- sober
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.SoberSpace X
@@ -602,6 +637,12 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- t2
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T2Space X
+-- torsion-free-fundamental-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X
+-- torsion-free-homology
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.TorsionFreeHomologySpace X
 -- torsion-homeomorphism-group
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.TorsionHomeomorphismGroup X
@@ -614,6 +655,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- totally-separated
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TotallySeparatedSpace X
+-- trivial-first-homology
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.TrivialFirstHomologySpace X
 -- ultraconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.UltraconnectedSpace X
@@ -644,10 +688,18 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-! ## Properties invariant under homeomorphism: `X ≃ₜ Y → (P X ↔ P Y)` -/
 
+-- abelian-fundamental-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.AbelianFundamentalGroupSpace X) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Y) :=
+    TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff e
 -- abelian-homeomorphism-group
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.AbelianHomeomorphismGroup X) ↔ (TopologyByExample.AbelianHomeomorphismGroup Y) :=
     TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff e
+-- acyclic
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.AcyclicSpace X) ↔ (TopologyByExample.AcyclicSpace Y) :=
+    TopologyByExample.Homeomorph.acyclicSpace_iff e
 -- admits-topological-group-structure
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.AdmitsTopologicalGroupStructure X) ↔ (TopologyByExample.AdmitsTopologicalGroupStructure Y) :=
@@ -668,6 +720,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ArcConnectedSpace X) ↔ (TopologyByExample.ArcConnectedSpace Y) :=
     TopologyByExample.Homeomorph.arcConnectedSpace_iff e
+-- aspherical
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.AsphericalSpace X) ↔ (TopologyByExample.AsphericalSpace Y) :=
+    TopologyByExample.Homeomorph.asphericalSpace_iff e
 -- b-space
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.BSpace X) ↔ (TopologyByExample.BSpace Y) :=
@@ -800,6 +856,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CountablyParacompactSpace X) ↔ (TopologyByExample.CountablyParacompactSpace Y) :=
     TopologyByExample.Homeomorph.countablyParacompactSpace_iff e
+-- cw-complex
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CWComplexSpace X) ↔ (TopologyByExample.CWComplexSpace Y) :=
+    TopologyByExample.Homeomorph.cwComplexSpace_iff e
 -- d-space
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.DSpace X) ↔ (TopologyByExample.DSpace Y) :=
@@ -824,6 +884,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.EmbeddableInRealLine X) ↔ (TopologyByExample.EmbeddableInRealLine Y) :=
     TopologyByExample.Homeomorph.embeddableInRealLine_iff e
+-- euler-characteristic-zero
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.EulerCharacteristicZeroSpace X) ↔ (TopologyByExample.EulerCharacteristicZeroSpace Y) :=
+    TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff e
 -- extremally-disconnected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (ExtremallyDisconnected X) ↔ (ExtremallyDisconnected Y) :=
@@ -840,6 +904,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FiniteDimensionalSpace X) ↔ (TopologyByExample.FiniteDimensionalSpace Y) :=
     TopologyByExample.Homeomorph.finiteDimensionalSpace_iff e
+-- finite-fundamental-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FiniteFundamentalGroupSpace X) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Y) :=
+    TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff e
 -- finite-homeomorphism-group
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FiniteHomeomorphismGroup X) ↔ (TopologyByExample.FiniteHomeomorphismGroup Y) :=
@@ -848,6 +916,14 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Finite X) ↔ (Finite Y) :=
     TopologyByExample.Homeomorph.finite_iff e
+-- finitely-generated-fundamental-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) ↔ (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Y) :=
+    TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff e
+-- finitely-generated-homology
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FinitelyGeneratedHomologySpace X) ↔ (TopologyByExample.FinitelyGeneratedHomologySpace Y) :=
+    TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff e
 -- finitely-many-orbits
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FinitelyManyOrbitsSpace X) ↔ (TopologyByExample.FinitelyManyOrbitsSpace Y) :=
@@ -876,6 +952,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FunctionallyHausdorffSpace X) ↔ (TopologyByExample.FunctionallyHausdorffSpace Y) :=
     TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff e
+-- h-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.AdmitsHSpaceStructure X) ↔ (TopologyByExample.AdmitsHSpaceStructure Y) :=
+    TopologyByExample.Homeomorph.admitsHSpaceStructure_iff e
 -- has-closed-point
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HasClosedPoint X) ↔ (TopologyByExample.HasClosedPoint Y) :=
@@ -1024,6 +1104,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.RadialSpace X) ↔ (TopologyByExample.RadialSpace Y) :=
     TopologyByExample.Homeomorph.radialSpace_iff e
+-- rationally-acyclic
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.RationallyAcyclicSpace X) ↔ (TopologyByExample.RationallyAcyclicSpace Y) :=
+    TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff e
 -- realcompact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.RealcompactSpace X) ↔ (TopologyByExample.RealcompactSpace Y) :=
@@ -1084,6 +1168,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.SigmaLocallyFiniteBase X) ↔ (TopologyByExample.SigmaLocallyFiniteBase Y) :=
     TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff e
+-- simply-connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (SimplyConnectedSpace X) ↔ (SimplyConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.simplyConnectedSpace_iff e
 -- sober
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.SoberSpace X) ↔ (TopologyByExample.SoberSpace Y) :=
@@ -1124,6 +1212,14 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T2Space X) ↔ (T2Space Y) :=
     TopologyByExample.Homeomorph.t2Space_iff e
+-- torsion-free-fundamental-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.TorsionFreeFundamentalGroupSpace X) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Y) :=
+    TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff e
+-- torsion-free-homology
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.TorsionFreeHomologySpace X) ↔ (TopologyByExample.TorsionFreeHomologySpace Y) :=
+    TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff e
 -- torsion-homeomorphism-group
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.TorsionHomeomorphismGroup X) ↔ (TopologyByExample.TorsionHomeomorphismGroup Y) :=
@@ -1140,6 +1236,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TotallySeparatedSpace X) ↔ (TotallySeparatedSpace Y) :=
     TopologyByExample.Homeomorph.totallySeparatedSpace_iff e
+-- trivial-first-homology
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.TrivialFirstHomologySpace X) ↔ (TopologyByExample.TrivialFirstHomologySpace Y) :=
+    TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff e
 -- ultraconnected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.UltraconnectedSpace X) ↔ (TopologyByExample.UltraconnectedSpace Y) :=

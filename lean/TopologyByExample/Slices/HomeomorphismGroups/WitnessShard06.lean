@@ -20,6 +20,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -78,6 +79,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -175,7 +177,7 @@ private theorem fact23 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (s
   propLogic2 _ _ fact21 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp0)))
 private theorem fact24 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp0)) :=
   have _h44 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.closed-extension-not-cdh» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.closed-extension-not-cdh» (X := (ℚ)))
 private theorem fact25 : TopologicalSpace.MetrizableSpace ℚ := inferInstance
 private theorem fact26 : T2Space ℚ :=
   propLogic1 _ _ fact25 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (ℚ)))
@@ -187,12 +189,12 @@ private theorem fact29 : T0Space (sp0) :=
   propLogic94 _ _ fact28 («conditional_rule.closed-extension-t0» (X := (ℚ)))
 private theorem fact30 : ¬(T2Space (sp0)) :=
   have _h56 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.closed-extension-not-t2» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.closed-extension-not-t2» (X := (ℚ)))
 private theorem fact31 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic7 _ _ _ fact29 fact30 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (sp0)))
 private theorem fact32 : ¬(T1Space (sp0)) :=
   have _h60 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.closed-extension-not-t1» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.closed-extension-not-t1» (X := (ℚ)))
 private theorem fact33 : ¬(WeaklyLocallyCompactSpace ℚ) := TopologyByExample.Rationals.not_weaklyLocallyCompactSpace
 private theorem fact34 : ¬(CompactSpace ℚ) :=
   propLogic6 _ _ fact33 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (ℚ)))
@@ -252,22 +254,22 @@ private theorem fact60 : T0Space (sp1) :=
   propLogic94 _ _ fact28 («conditional_rule.open-extension-t0» (X := (ℚ)))
 private theorem fact61 : ¬(T2Space (sp1)) :=
   have _h119 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.open-extension-not-t2» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.open-extension-not-t2» (X := (ℚ)))
 private theorem fact62 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic7 _ _ _ fact60 fact61 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (sp1)))
 private theorem fact63 : ¬(T1Space (sp1)) :=
   have _h123 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.open-extension-not-t1» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.open-extension-not-t1» (X := (ℚ)))
 private theorem fact64 : CompactSpace (sp1) :=
   propLogic83 _ («conditional_rule.open-extension-compact» (X := (ℚ)))
 private theorem fact65 : PreconnectedSpace (sp1) :=
   propLogic83 _ («conditional_rule.open-extension-connected» (X := (ℚ)))
 private theorem fact66 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
   have _h130 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.open-extension-not-metrizable» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.open-extension-not-metrizable» (X := (ℚ)))
 private theorem fact67 : ¬(DiscreteTopology (sp1)) :=
   have _h133 : Nonempty ℚ := inferInstance
-  propLogic49 _ («conditional_rule.open-extension-not-discrete» (X := (ℚ)))
+  propLogic50 _ («conditional_rule.open-extension-not-discrete» (X := (ℚ)))
 private theorem fact68 : ¬(Finite (sp1)) :=
   propLogic93 _ _ fact41 («conditional_rule.open-extension-finite» (X := (ℚ)))
 private theorem fact69 : TopologyByExample.StronglyTwoHomogeneousSpace ℚ := TopologyByExample.HomeoGroups.rat_stronglyTwoHomogeneous
@@ -275,7 +277,7 @@ private theorem fact70 : TopologyByExample.StronglyLocallyHomogeneousSpace ℚ :
 private theorem fact71 : ¬(DiscreteTopology ℚ) :=
   propLogic6 _ _ fact33 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (ℚ)))
 private theorem fact72 : ¬(TopologyByExample.UniquelyHomogeneousSpace ℚ) :=
-  propLogic28 _ _ _ _ fact70 fact28 fact71 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (ℚ)))
+  propLogic24 _ _ _ _ fact70 fact28 fact71 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (ℚ)))
 private theorem fact73 : TopologyByExample.OpenOrbitsSpace ℚ :=
   propLogic0 _ _ fact70 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (ℚ)))
 private theorem fact74 : ¬(TopologyByExample.HasIsolatedPoint ℚ) := TopologyByExample.Rationals.not_hasIsolatedPoint

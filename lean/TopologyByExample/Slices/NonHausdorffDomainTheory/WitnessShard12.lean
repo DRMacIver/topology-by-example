@@ -31,6 +31,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CardinalitySpaceCoverage
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -89,6 +90,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SpecializationPairs
@@ -442,7 +444,7 @@ private theorem fact108 : TopologyByExample.CSpace (sp48) :=
 private theorem fact109 : TopologyByExample.DSpace (sp48) :=
   propLogic11 _ _ _ Shared03.fact746 Shared03.fact404 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact110 : TopologyByExample.ScottTopologySpace (sp48) :=
-  propLogic22 _ _ _ fact108 fact109 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (sp48)))
+  propLogic23 _ _ _ fact108 fact109 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (sp48)))
 private theorem fact111 : TopologyByExample.ScottTopologySpace (sp20) :=
   propLogic65 _ _ _ Shared02.fact933 fact110 («conditional_rule.sum-scott» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp48)))
 private theorem fact112 : TopologyByExample.ScottTopologySpace (sp1) :=
@@ -2059,13 +2061,13 @@ private theorem fact851 : TopologyByExample.TDSpace (sp63) :=
   propLogic11 _ _ _ fact850 Shared02.fact811 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact852 : Finite TopologyByExample.Pseudocircle := inferInstance
 private theorem fact853 : TopologyByExample.ScatteredSpace TopologyByExample.Pseudocircle :=
-  propLogic17 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.Pseudocircle)))
+  propLogic18 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scattered» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact854 : PreconnectedSpace TopologyByExample.Pseudocircle := TopologyByExample.Pseudocircle.preconnectedSpace
 private theorem fact855 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Pseudocircle) := TopologyByExample.Pseudocircle.not_biconnected
 private theorem fact856 : ¬(Subsingleton TopologyByExample.Pseudocircle) :=
   propLogic1 _ _ fact855 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact857 : ¬(TotallyDisconnectedSpace TopologyByExample.Pseudocircle) :=
-  propLogic23 _ _ _ fact854 fact856 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.Pseudocircle)))
+  propLogic24 _ _ _ fact854 fact856 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact858 : ¬(T1Space TopologyByExample.Pseudocircle) :=
   propLogic49 _ _ _ fact853 fact857 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact859 : ¬(T1Space (sp63)) :=
@@ -2080,7 +2082,7 @@ private theorem fact862 : ¬(PreirreducibleSpace TopologyByExample.Pseudocircle)
 private theorem fact863 : ¬(IndiscreteTopology TopologyByExample.Pseudocircle) :=
   propLogic1 _ _ fact862 (fun _ ↦ «conditional_rule.indiscrete-implies-hyperconnected» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact864 : ¬(ZeroDimensionalSpace TopologyByExample.Pseudocircle) :=
-  propLogic23 _ _ _ fact854 fact863 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.Pseudocircle)))
+  propLogic24 _ _ _ fact854 fact863 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact865 : ¬(TopologyByExample.KCSpace TopologyByExample.Pseudocircle) :=
   propLogic12 _ _ _ fact861 fact864 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact866 : ¬(TopologyByExample.KCSpace (sp63)) :=
@@ -2091,13 +2093,13 @@ private theorem fact867 : CompactSpace TopologyByExample.Pseudocircle :=
   propLogic3 _ _ fact852 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact868 : ¬(NormalSpace TopologyByExample.Pseudocircle) := TopologyByExample.Pseudocircle.not_normalSpace
 private theorem fact869 : ¬(T2Space TopologyByExample.Pseudocircle) :=
-  propLogic23 _ _ _ fact867 fact868 (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.Pseudocircle)))
+  propLogic24 _ _ _ fact867 fact868 (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact870 : ¬(T2Space (sp63)) :=
   have _h1842 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1843 : Nonempty ℚ := inferInstance
   propLogic44 _ _ _ fact869 («conditional_rule.product-t2» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact871 : TopologyByExample.SoberSpace TopologyByExample.Pseudocircle :=
-  propLogic17 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-sober» (X := (TopologyByExample.Pseudocircle)))
+  propLogic18 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-sober» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact872 : TopologyByExample.WellFilteredSpace TopologyByExample.Pseudocircle :=
   propLogic4 _ _ fact871 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact873 : TopologyByExample.DSpace TopologyByExample.Pseudocircle :=
@@ -2107,7 +2109,7 @@ private theorem fact874 : TopologyByExample.DSpace (sp63) :=
 private theorem fact875 : TopologyByExample.WellFilteredSpace (sp63) :=
   have _h1854 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1855 : Nonempty ℚ := inferInstance
-  propLogic117 _ _ _ _ _ fact852 Shared02.fact820 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
+  propLogic116 _ _ _ _ _ fact852 Shared02.fact820 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact876 : TopologyByExample.SoberSpace (sp63) :=
   propLogic11 _ _ _ fact871 Shared02.fact799 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact877 : ¬(AlexandrovDiscrete (sp63)) :=
@@ -2145,7 +2147,7 @@ private theorem fact884 : ¬(PrespectralSpace (sp63)) :=
 private theorem fact885 : TopologyByExample.CoherentSpace (sp63) :=
   have _h1892 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1893 : Nonempty ℚ := inferInstance
-  propLogic118 _ _ _ _ _ fact852 Shared02.fact794 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
+  propLogic117 _ _ _ _ _ fact852 Shared02.fact794 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact886 : ¬(TopologicalSpace.NoetherianSpace (sp63)) :=
   have _h1896 : Nonempty TopologyByExample.Pseudocircle := inferInstance
   have _h1897 : Nonempty ℚ := inferInstance
@@ -2402,7 +2404,7 @@ private theorem fact997 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp2
 private theorem fact998 : ¬(TopologyByExample.ArcConnectedSpace (sp9)) :=
   propLogic31 _ _ fact997 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp21)))
 private theorem fact999 : ¬(T2Space (sp9)) :=
-  propLogic20 _ _ _ fact996 fact998 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp9)))
+  propLogic21 _ _ _ fact996 fact998 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp9)))
 private theorem fact1000 : ¬(TopologyByExample.WellFilteredSpace (sp9)) :=
   propLogic38 _ _ fact77 («conditional_rule.closed-extension-well-filtered» (X := (sp21)))
 private theorem fact1001 : ¬(TopologyByExample.SoberSpace (sp9)) :=
@@ -2430,7 +2432,7 @@ private theorem fact1011 : LocallyPathConnectedSpace (sp9) :=
 private theorem fact1012 : LocallyConnectedSpace (sp9) :=
   propLogic3 _ _ fact1011 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp9)))
 private theorem fact1013 : ¬(ZeroDimensionalSpace (sp9)) :=
-  propLogic16 _ _ _ fact1012 fact1002 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp9)))
+  propLogic17 _ _ _ fact1012 fact1002 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp9)))
 private theorem fact1014 : ¬(Finite (sp9)) :=
   propLogic38 _ _ fact90 («conditional_rule.closed-extension-finite» (X := (sp21)))
 private theorem fact1015 : ¬(Countable (sp9)) :=
@@ -2857,7 +2859,7 @@ private theorem fact1211 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1212 : ¬(TopologyByExample.ArcConnectedSpace (sp30)) :=
   propLogic31 _ _ fact1211 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp50)))
 private theorem fact1213 : ¬(T2Space (sp30)) :=
-  propLogic20 _ _ _ fact1210 fact1212 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp30)))
+  propLogic21 _ _ _ fact1210 fact1212 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp30)))
 private theorem fact1214 : ¬(TopologyByExample.SoberSpace (sp30)) :=
   propLogic38 _ _ fact277 («conditional_rule.closed-extension-sober» (X := (sp50)))
 private theorem fact1215 : ¬(AlexandrovDiscrete (sp30)) :=
@@ -2885,7 +2887,7 @@ private theorem fact1225 : LocallyPathConnectedSpace (sp30) :=
 private theorem fact1226 : LocallyConnectedSpace (sp30) :=
   propLogic3 _ _ fact1225 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp30)))
 private theorem fact1227 : ¬(ZeroDimensionalSpace (sp30)) :=
-  propLogic16 _ _ _ fact1226 fact1215 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp30)))
+  propLogic17 _ _ _ fact1226 fact1215 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp30)))
 private theorem fact1228 : ¬(Finite (sp30)) :=
   propLogic38 _ _ fact289 («conditional_rule.closed-extension-finite» (X := (sp50)))
 private theorem fact1229 : ¬(Countable (sp30)) :=
@@ -3352,7 +3354,7 @@ private theorem fact1435 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1436 : ¬(TopologyByExample.ArcConnectedSpace (sp2)) :=
   propLogic31 _ _ fact1435 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp13)))
 private theorem fact1437 : ¬(T2Space (sp2)) :=
-  propLogic20 _ _ _ fact1434 fact1436 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp2)))
+  propLogic21 _ _ _ fact1434 fact1436 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp2)))
 private theorem fact1438 : TopologyByExample.DSpace (sp2) :=
   propLogic27 _ _ fact627 («conditional_rule.closed-extension-d-space» (X := (sp13)))
 private theorem fact1439 : ¬(TopologyByExample.WellFilteredSpace (sp2)) :=
@@ -3382,7 +3384,7 @@ private theorem fact1450 : LocallyPathConnectedSpace (sp2) :=
 private theorem fact1451 : LocallyConnectedSpace (sp2) :=
   propLogic3 _ _ fact1450 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp2)))
 private theorem fact1452 : ¬(ZeroDimensionalSpace (sp2)) :=
-  propLogic16 _ _ _ fact1451 fact1441 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp2)))
+  propLogic17 _ _ _ fact1451 fact1441 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (sp2)))
 private theorem fact1453 : ¬(Finite (sp2)) :=
   propLogic38 _ _ fact641 («conditional_rule.closed-extension-finite» (X := (sp13)))
 private theorem fact1454 : Countable (sp2) :=
@@ -3808,21 +3810,21 @@ private theorem fact1628 : ¬(R0Space (PrimeSpectrum ℤ)) := TopologyByExample.
 private theorem fact1629 : ¬(T1Space (PrimeSpectrum ℤ)) :=
   propLogic1 _ _ fact1628 (fun _ ↦ «conditional_rule.t1-implies-r0» (X := (PrimeSpectrum ℤ)))
 private theorem fact1630 : ¬(Finite (PrimeSpectrum ℤ)) :=
-  propLogic15 _ _ _ fact906 fact915 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scott» (X := (PrimeSpectrum ℤ)))
+  propLogic16 _ _ _ fact906 fact915 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scott» (X := (PrimeSpectrum ℤ)))
 private theorem fact1631 : ¬(TopologyByExample.KCSpace (PrimeSpectrum ℤ)) :=
   propLogic10 _ _ _ fact921 fact1630 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (PrimeSpectrum ℤ)))
 private theorem fact1632 : ¬(NormalSpace (PrimeSpectrum ℤ)) := TopologyByExample.PrimeIdealTopology.not_normalSpace
 private theorem fact1633 : ¬(T2Space (PrimeSpectrum ℤ)) :=
-  propLogic23 _ _ _ fact926 fact1632 (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (PrimeSpectrum ℤ)))
+  propLogic24 _ _ _ fact926 fact1632 (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (PrimeSpectrum ℤ)))
 private theorem fact1634 : LocallyPathConnectedSpace (PrimeSpectrum ℤ) := TopologyByExample.PrimeIdealTopology.locallyPathConnectedSpace
 private theorem fact1635 : LocallyConnectedSpace (PrimeSpectrum ℤ) :=
   propLogic3 _ _ fact1634 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (PrimeSpectrum ℤ)))
 private theorem fact1636 : ¬(PerfectlyNormalSpace (PrimeSpectrum ℤ)) :=
   propLogic0 _ _ fact1628 (fun _ ↦ «conditional_rule.perfectly-normal-implies-r0» (X := (PrimeSpectrum ℤ)))
 private theorem fact1637 : ¬(ZeroDimensionalSpace (PrimeSpectrum ℤ)) :=
-  propLogic23 _ _ _ fact1635 fact1636 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (PrimeSpectrum ℤ)))
+  propLogic24 _ _ _ fact1635 fact1636 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (PrimeSpectrum ℤ)))
 private theorem fact1638 : TopologyByExample.ScottTopologySpace TopologyByExample.Pseudocircle :=
-  propLogic17 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scott» (X := (TopologyByExample.Pseudocircle)))
+  propLogic18 _ _ _ fact852 fact848 (fun _ _ ↦ «conditional_rule.finite-t0-implies-scott» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact1639 : TopologyByExample.CSpace TopologyByExample.Pseudocircle :=
   propLogic4 _ _ fact860 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact1640 : LocallyCompactSpace TopologyByExample.Pseudocircle :=

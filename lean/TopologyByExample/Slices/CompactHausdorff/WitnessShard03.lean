@@ -37,6 +37,7 @@ import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcPathTools
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -94,6 +95,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -519,11 +521,11 @@ private theorem fact144 : TopologyByExample.RadialSpace (sp7) := by
     have h297 : TopologyByExample.RadialSpace (sp7) := propLogic1 (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (TopologyByExample.RadialSpace (sp7)) fact30 h298
     exact h297
 private theorem fact145 : TopologyByExample.RadialSpace (sp6) :=
-  propLogic100 _ _ _ Shared03.fact102 fact144 («conditional_rule.sum-radial» (X := (Circle)) (Y := (sp7)))
+  propLogic100 _ _ _ Shared03.fact103 fact144 («conditional_rule.sum-radial» (X := (Circle)) (Y := (sp7)))
 private theorem fact146 : SeqCompactSpace (sp6) :=
   propLogic100 _ _ _ Shared03.fact106 fact38 («conditional_rule.sum-sequentially-compact» (X := (Circle)) (Y := (sp7)))
 private theorem fact147 : TopologyByExample.HasNontrivialConvergentSequence (sp6) :=
-  propLogic106 _ _ _ Shared03.fact96 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (sp7)))
+  propLogic106 _ _ _ Shared03.fact97 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (sp7)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact148 : CompletelyNormalSpace TopologyByExample.LongRay := by
@@ -554,15 +556,15 @@ private theorem fact154 : CompletelyNormalSpace (sp6) :=
 private theorem fact155 : ¬(TopologyByExample.HereditarilySeparableSpace (sp6)) :=
   propLogic96 _ _ _ fact49 («conditional_rule.sum-hereditarily-separable» (X := (Circle)) (Y := (sp7)))
 private theorem fact156 : ¬(TopologyByExample.ScatteredSpace (sp6)) :=
-  propLogic98 _ _ _ Shared03.fact103 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (sp7)))
+  propLogic98 _ _ _ Shared03.fact104 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (sp7)))
 private theorem fact157 : ¬(ZeroDimensionalSpace (sp6)) :=
   propLogic98 _ _ _ Shared03.fact109 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (sp7)))
 private theorem fact158 : ¬(ExtremallyDisconnected (sp6)) :=
-  propLogic98 _ _ _ Shared03.fact95 («conditional_rule.sum-extremally-disconnected» (X := (Circle)) (Y := (sp7)))
+  propLogic98 _ _ _ Shared03.fact96 («conditional_rule.sum-extremally-disconnected» (X := (Circle)) (Y := (sp7)))
 private theorem fact159 : ¬(TopologyByExample.FSpace (sp6)) :=
-  propLogic98 _ _ _ Shared03.fact97 («conditional_rule.sum-f-space» (X := (Circle)) (Y := (sp7)))
+  propLogic98 _ _ _ Shared03.fact98 («conditional_rule.sum-f-space» (X := (Circle)) (Y := (sp7)))
 private theorem fact160 : ¬(∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) :=
-  propLogic117 _ _ _ _ _ Shared03.fact68 fact6 Shared03.fact100 («conditional_rule.sum-linearly-orderable-compact» (X := (Circle)) (Y := (sp7)))
+  propLogic117 _ _ _ _ _ Shared03.fact68 fact6 Shared03.fact101 («conditional_rule.sum-linearly-orderable-compact» (X := (Circle)) (Y := (sp7)))
 private theorem fact161 : ¬(TopologyByExample.DyadicSpace (sp6)) :=
   propLogic96 _ _ _ fact61 («conditional_rule.sum-dyadic» (X := (Circle)) (Y := (sp7)))
 private theorem fact162 : ¬(TopologyByExample.EberleinCompactSpace (sp6)) :=
@@ -825,7 +827,7 @@ private theorem fact275 : ¬(FirstCountableTopology (sp5)) :=
   have _h575 : Nonempty Circle := TopologyByExample.Circle.nonempty
   propLogic43 _ _ fact28 («conditional_rule.product-first-countable-second-factor» (X := (Circle)) (Y := (sp7)))
 private theorem fact276 : ¬(TopologyByExample.RadialSpace (sp5)) :=
-  propLogic162 _ _ _ _ _ _ _ Shared03.fact107 fact31 Shared03.fact96 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (Circle)) (Y := (sp7)))
+  propLogic162 _ _ _ _ _ _ _ Shared03.fact107 fact31 Shared03.fact97 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (Circle)) (Y := (sp7)))
 private theorem fact277 : ¬(FrechetUrysohnSpace (sp5)) :=
   propLogic4 _ _ fact276 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (sp5)))
 private theorem fact278 : ¬(SequentialSpace (sp5)) :=
@@ -841,7 +843,7 @@ private theorem fact280 : SeqCompactSpace (sp5) :=
 private theorem fact281 : TopologyByExample.HasNontrivialConvergentSequence (sp5) :=
   have _h592 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h593 : Nonempty (sp7) := inferInstance
-  propLogic106 _ _ _ Shared03.fact96 («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (sp7)))
+  propLogic106 _ _ _ Shared03.fact97 («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (sp7)))
 private theorem fact282 : T2Space (sp5) :=
   propLogic20 _ _ _ Shared03.fact70 fact10 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (Circle)) (Y := (sp7)))
 private theorem fact283 : ¬(TopologyByExample.ContainsBetaNat (sp5)) :=
@@ -862,22 +864,22 @@ private theorem fact287 : ¬(TopologyByExample.HereditarilySeparableSpace (sp5))
 private theorem fact288 : ¬(TopologyByExample.ScatteredSpace (sp5)) :=
   have _h613 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h614 : Nonempty (sp7) := inferInstance
-  propLogic98 _ _ _ Shared03.fact103 («conditional_rule.product-scattered» (X := (Circle)) (Y := (sp7)))
+  propLogic98 _ _ _ Shared03.fact104 («conditional_rule.product-scattered» (X := (Circle)) (Y := (sp7)))
 private theorem fact289 : ¬(ZeroDimensionalSpace (sp5)) :=
   have _h617 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h618 : Nonempty (sp7) := inferInstance
   propLogic98 _ _ _ Shared03.fact109 («conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (sp7)))
 private theorem fact290 : ¬(ExtremallyDisconnected (sp5)) :=
   have _h621 : Nonempty (sp7) := inferInstance
-  propLogic43 _ _ Shared03.fact95 («conditional_rule.product-extremally-disconnected-first-factor» (X := (Circle)) (Y := (sp7)))
+  propLogic43 _ _ Shared03.fact96 («conditional_rule.product-extremally-disconnected-first-factor» (X := (Circle)) (Y := (sp7)))
 private theorem fact291 : ¬(TopologyByExample.FSpace (sp5)) :=
   have _h624 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h625 : Nonempty (sp7) := inferInstance
-  propLogic107 _ _ _ Shared03.fact97 («conditional_rule.product-f-space-factors» (X := (Circle)) (Y := (sp7)))
+  propLogic107 _ _ _ Shared03.fact98 («conditional_rule.product-f-space-factors» (X := (Circle)) (Y := (sp7)))
 private theorem fact292 : ¬(∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) :=
   have _h628 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h629 : Nonempty (sp7) := inferInstance
-  propLogic108 _ _ _ _ _ Shared03.fact68 Shared03.fact100 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (sp7)))
+  propLogic108 _ _ _ _ _ Shared03.fact68 Shared03.fact101 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (sp7)))
 private theorem fact293 : ¬(TopologyByExample.DyadicSpace (sp5)) :=
   have _h632 : Nonempty Circle := TopologyByExample.Circle.nonempty
   have _h633 : Nonempty (sp7) := inferInstance
@@ -1055,11 +1057,11 @@ theorem existsRow163 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 0011111111111101111000001111: circle
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness176 : (¬(Finite Circle)) ∧ (¬(Countable Circle)) ∧ (Cardinal.mk Circle ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum Circle) ∧ (TopologicalSpace.MetrizableSpace Circle) ∧ (TopologicalSpace.SeparableSpace Circle) ∧ (∀ S : Set (Set Circle), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology Circle) ∧ (FrechetUrysohnSpace Circle) ∧ (SequentialSpace Circle) ∧ (TopologyByExample.CountablyTightSpace Circle) ∧ (TopologyByExample.RadialSpace Circle) ∧ (SeqCompactSpace Circle) ∧ (TopologyByExample.HasNontrivialConvergentSequence Circle) ∧ (¬(TopologyByExample.ContainsBetaNat Circle)) ∧ (PerfectlyNormalSpace Circle) ∧ (TopologyByExample.HereditarilyParacompactSpace Circle) ∧ (CompletelyNormalSpace Circle) ∧ (TopologyByExample.HereditarilySeparableSpace Circle) ∧ (¬(TopologyByExample.ScatteredSpace Circle)) ∧ (¬(ZeroDimensionalSpace Circle)) ∧ (¬(ExtremallyDisconnected Circle)) ∧ (¬(TopologyByExample.FSpace Circle)) ∧ (¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) ∧ (TopologyByExample.DyadicSpace Circle) ∧ (TopologyByExample.EberleinCompactSpace Circle) ∧ (TopologyByExample.CorsonCompactSpace Circle) ∧ (PreconnectedSpace Circle) := ⟨Shared03.fact81, Shared03.fact84, Shared03.fact72, Shared03.fact108, Shared03.fact69, Shared03.fact104, Shared03.fact86, Shared03.fact71, Shared03.fact98, Shared03.fact105, Shared03.fact91, Shared03.fact102, Shared03.fact106, Shared03.fact96, Shared03.fact78, Shared03.fact73, Shared03.fact99, Shared03.fact74, Shared03.fact90, Shared03.fact103, Shared03.fact109, Shared03.fact95, Shared03.fact97, Shared03.fact100, Shared03.fact85, Shared03.fact79, Shared03.fact80, fact298⟩
+theorem witness176 : (¬(Finite Circle)) ∧ (¬(Countable Circle)) ∧ (Cardinal.mk Circle ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum Circle) ∧ (TopologicalSpace.MetrizableSpace Circle) ∧ (TopologicalSpace.SeparableSpace Circle) ∧ (∀ S : Set (Set Circle), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (FirstCountableTopology Circle) ∧ (FrechetUrysohnSpace Circle) ∧ (SequentialSpace Circle) ∧ (TopologyByExample.CountablyTightSpace Circle) ∧ (TopologyByExample.RadialSpace Circle) ∧ (SeqCompactSpace Circle) ∧ (TopologyByExample.HasNontrivialConvergentSequence Circle) ∧ (¬(TopologyByExample.ContainsBetaNat Circle)) ∧ (PerfectlyNormalSpace Circle) ∧ (TopologyByExample.HereditarilyParacompactSpace Circle) ∧ (CompletelyNormalSpace Circle) ∧ (TopologyByExample.HereditarilySeparableSpace Circle) ∧ (¬(TopologyByExample.ScatteredSpace Circle)) ∧ (¬(ZeroDimensionalSpace Circle)) ∧ (¬(ExtremallyDisconnected Circle)) ∧ (¬(TopologyByExample.FSpace Circle)) ∧ (¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) ∧ (TopologyByExample.DyadicSpace Circle) ∧ (TopologyByExample.EberleinCompactSpace Circle) ∧ (TopologyByExample.CorsonCompactSpace Circle) ∧ (PreconnectedSpace Circle) := ⟨Shared03.fact81, Shared03.fact84, Shared03.fact72, Shared03.fact108, Shared03.fact69, Shared03.fact86, Shared03.fact87, Shared03.fact71, Shared03.fact99, Shared03.fact105, Shared03.fact90, Shared03.fact103, Shared03.fact106, Shared03.fact97, Shared03.fact78, Shared03.fact73, Shared03.fact100, Shared03.fact74, Shared03.fact89, Shared03.fact104, Shared03.fact109, Shared03.fact96, Shared03.fact98, Shared03.fact101, Shared03.fact92, Shared03.fact79, Shared03.fact80, fact298⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises176 : Core.studyRow (Circle) = (fun i ↦ (252166140 : Nat).testBit i.val) :=
-  Core.mk_realises 252166140 (dec_false Shared03.fact81) (dec_false Shared03.fact84) (dec_true Shared03.fact72) (dec_true Shared03.fact108) (dec_true Shared03.fact69) (dec_true Shared03.fact104) (dec_true Shared03.fact86) (dec_true Shared03.fact71) (dec_true Shared03.fact98) (dec_true Shared03.fact105) (dec_true Shared03.fact91) (dec_true Shared03.fact102) (dec_true Shared03.fact106) (dec_true Shared03.fact96) (dec_false Shared03.fact78) (dec_true Shared03.fact73) (dec_true Shared03.fact99) (dec_true Shared03.fact74) (dec_true Shared03.fact90) (dec_false Shared03.fact103) (dec_false Shared03.fact109) (dec_false Shared03.fact95) (dec_false Shared03.fact97) (dec_false Shared03.fact100) (dec_true Shared03.fact85) (dec_true Shared03.fact79) (dec_true Shared03.fact80) (dec_true fact298)
+  Core.mk_realises 252166140 (dec_false Shared03.fact81) (dec_false Shared03.fact84) (dec_true Shared03.fact72) (dec_true Shared03.fact108) (dec_true Shared03.fact69) (dec_true Shared03.fact86) (dec_true Shared03.fact87) (dec_true Shared03.fact71) (dec_true Shared03.fact99) (dec_true Shared03.fact105) (dec_true Shared03.fact90) (dec_true Shared03.fact103) (dec_true Shared03.fact106) (dec_true Shared03.fact97) (dec_false Shared03.fact78) (dec_true Shared03.fact73) (dec_true Shared03.fact100) (dec_true Shared03.fact74) (dec_true Shared03.fact89) (dec_false Shared03.fact104) (dec_false Shared03.fact109) (dec_false Shared03.fact96) (dec_false Shared03.fact98) (dec_false Shared03.fact101) (dec_true Shared03.fact92) (dec_true Shared03.fact79) (dec_true Shared03.fact80) (dec_true fact298)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow176 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (252166140 : Nat).testBit i.val) :=

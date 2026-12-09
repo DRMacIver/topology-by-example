@@ -43,6 +43,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -102,6 +103,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -1658,9 +1660,9 @@ private theorem fact676 : SigmaCompactSpace ℝ :=
 private theorem fact677 : LindelofSpace ℝ :=
   propLogic3 _ _ fact676 (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (ℝ)))
 private theorem fact678 : TopologicalSpace.SeparableSpace ℝ :=
-  propLogic24 _ _ _ fact623 fact677 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (ℝ)))
+  propLogic14 _ _ _ fact623 fact677 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (ℝ)))
 private theorem fact679 : SecondCountableTopology ℝ :=
-  propLogic17 _ _ _ fact623 fact678 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (ℝ)))
+  propLogic18 _ _ _ fact623 fact678 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (ℝ)))
 private theorem fact680 : SecondCountableTopology (ℝ × ℝ) :=
   propLogic90 _ _ fact679 fact679 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℝ)) (Y := (ℝ)))
 private theorem fact681 : SecondCountableTopology (sp24) :=
@@ -2364,7 +2366,7 @@ private theorem fact974 : TopologyByExample.ScatteredSpace TopologyByExample.Seq
 private theorem fact975 : T0Space TopologyByExample.SequentialFan :=
   propLogic4 _ _ fact974 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.SequentialFan)))
 private theorem fact976 : T1Space TopologyByExample.SequentialFan :=
-  propLogic22 _ _ _ fact972 fact975 (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (TopologyByExample.SequentialFan)))
+  propLogic23 _ _ _ fact972 fact975 (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (TopologyByExample.SequentialFan)))
 private theorem fact977 : T1Space (sp59) :=
   propLogic27 _ _ fact976 («conditional_rule.one-point-compactification-t1» (X := (TopologyByExample.SequentialFan)))
 private theorem fact978 : TopologyByExample.TDSpace (sp59) :=
@@ -2383,7 +2385,7 @@ private theorem fact985 : PerfectlyNormalSpace TopologyByExample.SequentialFan :
   propLogic5 _ _ _ fact971 fact984 (fun _ _ ↦ «conditional_rule.regular-hereditarily-lindelof-implies-perfectly-normal» (X := (TopologyByExample.SequentialFan)))
 private theorem fact986 : ¬(FirstCountableTopology TopologyByExample.SequentialFan) := TopologyByExample.SequentialFan.not_firstCountableTopology
 private theorem fact987 : ¬(WeaklyLocallyCompactSpace TopologyByExample.SequentialFan) :=
-  propLogic20 _ _ _ fact985 fact986 (fun _ _ ↦ «conditional_rule.weakly-locally-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
+  propLogic21 _ _ _ fact985 fact986 (fun _ _ ↦ «conditional_rule.weakly-locally-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact988 : ¬(T2Space (sp59)) :=
   propLogic33 _ _ _ fact987 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.SequentialFan)))
 private theorem fact989 : ¬(T2Space (sp47)) :=
@@ -2393,7 +2395,7 @@ private theorem fact990 : TopologyByExample.DSpace (sp59) :=
 private theorem fact991 : TopologyByExample.DSpace (sp47) :=
   propLogic63 _ _ _ Shared02.fact399 fact990 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (sp59)))
 private theorem fact992 : T25Space TopologyByExample.SequentialFan :=
-  propLogic24 _ _ _ fact975 fact971 (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.SequentialFan)))
+  propLogic14 _ _ _ fact975 fact971 (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.SequentialFan)))
 private theorem fact993 : T2Space TopologyByExample.SequentialFan :=
   propLogic3 _ _ fact992 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.SequentialFan)))
 private theorem fact994 : TopologyByExample.WellFilteredSpace (sp59) :=
@@ -2453,7 +2455,7 @@ private theorem fact1020 : ¬(Finite TopologyByExample.SequentialFan) :=
 private theorem fact1021 : ¬(Finite (sp59)) :=
   propLogic38 _ _ fact1020 («conditional_rule.one-point-compactification-finite» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1022 : ¬(TopologicalSpace.NoetherianSpace (sp59)) :=
-  propLogic20 _ _ _ fact981 fact1021 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (sp59)))
+  propLogic21 _ _ _ fact981 fact1021 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (sp59)))
 private theorem fact1023 : ¬(TopologicalSpace.NoetherianSpace (sp47)) :=
   propLogic55 _ _ _ fact1022 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (sp59)))
 private theorem fact1024 : ¬(CompletelyRegularSpace (sp59)) :=
@@ -2502,7 +2504,7 @@ private theorem fact1041 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1042 : ¬(TopologyByExample.ArcConnectedSpace (sp2)) :=
   propLogic31 _ _ fact1041 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp22)))
 private theorem fact1043 : ¬(T2Space (sp2)) :=
-  propLogic20 _ _ _ fact1040 fact1042 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp2)))
+  propLogic21 _ _ _ fact1040 fact1042 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp2)))
 private theorem fact1044 : TopologyByExample.DSpace (sp2) :=
   propLogic27 _ _ fact175 («conditional_rule.closed-extension-d-space» (X := (sp22)))
 private theorem fact1045 : ¬(TopologyByExample.SoberSpace (sp2)) :=
@@ -2538,9 +2540,9 @@ private theorem fact1059 : CountablyCompactSpace (sp2) :=
 private theorem fact1060 : ¬(FirstCountableTopology (sp2)) :=
   propLogic38 _ _ fact191 («conditional_rule.closed-extension-first-countable» (X := (sp22)))
 private theorem fact1061 : ¬(PerfectlyNormalSpace (sp2)) :=
-  propLogic23 _ _ _ fact1059 fact1060 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp2)))
+  propLogic24 _ _ _ fact1059 fact1060 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (sp2)))
 private theorem fact1062 : ¬(ZeroDimensionalSpace (sp2)) :=
-  propLogic23 _ _ _ fact1057 fact1061 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp2)))
+  propLogic24 _ _ _ fact1057 fact1061 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp2)))
 private theorem fact1063 : ¬(Finite (sp2)) :=
   propLogic38 _ _ fact189 («conditional_rule.closed-extension-finite» (X := (sp22)))
 private theorem fact1064 : ¬(Countable (sp2)) :=
@@ -3223,9 +3225,9 @@ private theorem fact1363 : ¬(Countable (sp45)) :=
     let h_uncountable := h2887
     exact (not_countable))
 private theorem fact1364 : ¬(DiscreteTopology (sp45)) :=
-  propLogic16 _ _ _ fact1362 fact1363 (fun h1 _ ↦ «conditional_rule.countable-chain-condition-discrete-implies-countable» (X := (sp45)) (h1 := h1))
+  propLogic17 _ _ _ fact1362 fact1363 (fun h1 _ ↦ «conditional_rule.countable-chain-condition-discrete-implies-countable» (X := (sp45)) (h1 := h1))
 private theorem fact1365 : ¬(T1Space (sp45)) :=
-  propLogic23 _ _ _ fact1359 fact1364 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (sp45)))
+  propLogic24 _ _ _ fact1359 fact1364 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (sp45)))
 private theorem fact1366 : FirstCountableTopology (sp45) :=
   propLogic4 _ _ fact1359 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (sp45)))
 private theorem fact1367 : ¬(Finite (sp45)) :=
@@ -3244,9 +3246,9 @@ private theorem fact1367 : ¬(Finite (sp45)) :=
 private theorem fact1368 : ¬(Subsingleton (sp45)) :=
   propLogic1 _ _ fact1367 (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (sp45)))
 private theorem fact1369 : ¬(T2Space (sp45)) :=
-  propLogic23 _ _ _ fact1361 fact1368 (fun _ _ ↦ «conditional_rule.hyperconnected-t2-implies-subsingleton» (X := (sp45)))
+  propLogic24 _ _ _ fact1361 fact1368 (fun _ _ ↦ «conditional_rule.hyperconnected-t2-implies-subsingleton» (X := (sp45)))
 private theorem fact1370 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp45)) :=
-  propLogic23 _ _ _ fact1366 fact1369 (fun _ _ ↦ «conditional_rule.first-countable-unique-sequential-limits-implies-t2» (X := (sp45)))
+  propLogic24 _ _ _ fact1366 fact1369 (fun _ _ ↦ «conditional_rule.first-countable-unique-sequential-limits-implies-t2» (X := (sp45)))
 private theorem fact1371 : ¬(TopologyByExample.KCSpace (sp45)) :=
   propLogic0 _ _ fact1370 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (sp45)))
 private theorem fact1372 : TopologyByExample.DSpace (sp45) := TopologyByExample.DomainTheorySeedValues.particularPointUncountable_dSpace
@@ -3255,11 +3257,11 @@ private theorem fact1373 : TopologyByExample.BSpace (sp45) :=
 private theorem fact1374 : TopologyByExample.CSpace (sp45) :=
   propLogic4 _ _ fact1373 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (sp45)))
 private theorem fact1375 : TopologyByExample.SoberSpace (sp45) :=
-  propLogic22 _ _ _ fact1374 fact1372 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (sp45)))
+  propLogic23 _ _ _ fact1374 fact1372 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (sp45)))
 private theorem fact1376 : TopologyByExample.WellFilteredSpace (sp45) :=
   propLogic4 _ _ fact1375 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (sp45)))
 private theorem fact1377 : TopologyByExample.ScottTopologySpace (sp45) :=
-  propLogic22 _ _ _ fact1374 fact1372 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (sp45)))
+  propLogic23 _ _ _ fact1374 fact1372 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (sp45)))
 private theorem fact1378 : LocallyCompactSpace (sp45) :=
   propLogic4 _ _ fact1359 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (sp45)))
 private theorem fact1379 : TopologyByExample.CoreCompactSpace (sp45) :=
@@ -3279,7 +3281,7 @@ private theorem fact1383 : PrespectralSpace (sp45) :=
   propLogic4 _ _ fact1373 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (sp45)))
 private theorem fact1384 : TopologyByExample.CoherentSpace (sp45) := TopologyByExample.DomainTheorySeedValues.particularPointUncountable_coherentSpace
 private theorem fact1385 : ¬(TopologicalSpace.NoetherianSpace (sp45)) :=
-  propLogic116 _ _ _ _ fact1359 fact1372 fact1367 (fun _ _ _ ↦ «conditional_rule.noetherian-alexandrov-d-space-implies-finite» (X := (sp45)))
+  propLogic115 _ _ _ _ fact1359 fact1372 fact1367 (fun _ _ _ ↦ «conditional_rule.noetherian-alexandrov-d-space-implies-finite» (X := (sp45)))
 private theorem fact1386 : LocallyConnectedSpace (sp45) :=
   propLogic4 _ _ fact1361 (fun _ ↦ «conditional_rule.open-sets-meet-locally-connected» (X := (sp45)))
 private theorem fact1387 : ¬(TopologyByExample.CountablyMetacompactSpace (sp45)) :=
@@ -3300,7 +3302,7 @@ private theorem fact1388 : ¬(TopologyByExample.CountablyParacompactSpace (sp45)
 private theorem fact1389 : ¬(PerfectlyNormalSpace (sp45)) :=
   propLogic1 _ _ fact1388 (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (sp45)))
 private theorem fact1390 : ¬(ZeroDimensionalSpace (sp45)) :=
-  propLogic23 _ _ _ fact1386 fact1389 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp45)))
+  propLogic24 _ _ _ fact1386 fact1389 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (sp45)))
 private theorem fact1391 : ¬(SecondCountableTopology (sp45)) :=
   propLogic1 _ _ fact1380 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (sp45)))
 private theorem fact1392 : BaireSpace (sp45) :=
@@ -3797,7 +3799,7 @@ private theorem fact1567 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp
 private theorem fact1568 : ¬(TopologyByExample.ArcConnectedSpace (sp3)) :=
   propLogic31 _ _ fact1567 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp27)))
 private theorem fact1569 : ¬(T2Space (sp3)) :=
-  propLogic20 _ _ _ fact1566 fact1568 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp3)))
+  propLogic21 _ _ _ fact1566 fact1568 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp3)))
 private theorem fact1570 : ¬(TopologyByExample.SoberSpace (sp3)) :=
   propLogic38 _ _ fact834 («conditional_rule.closed-extension-sober» (X := (sp27)))
 private theorem fact1571 : ¬(AlexandrovDiscrete (sp3)) :=
@@ -3821,7 +3823,7 @@ private theorem fact1579 : TopologyByExample.CoherentSpace (sp3) :=
 private theorem fact1580 : ¬(TopologicalSpace.NoetherianSpace (sp3)) :=
   propLogic38 _ _ fact844 («conditional_rule.closed-extension-noetherian» (X := (sp27)))
 private theorem fact1581 : ¬(ZeroDimensionalSpace (sp3)) :=
-  propLogic20 _ _ _ fact1577 fact1578 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (sp3)))
+  propLogic21 _ _ _ fact1577 fact1578 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (sp3)))
 private theorem fact1582 : ¬(Finite (sp3)) :=
   propLogic38 _ _ fact846 («conditional_rule.closed-extension-finite» (X := (sp27)))
 private theorem fact1583 : ¬(Countable (sp3)) :=
