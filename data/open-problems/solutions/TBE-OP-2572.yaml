@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2572.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'Yes: an infinite set can carry two homeomorphic compact Hausdorff topologies that are T₁-complementary,
   with join discrete and meet the cofinite topology (Watson, Open Problems in Topology (1990), p. 65, Problem 93).
   This is Corollary 3.8 of D. Shakhmatov and M. Tkachenko, "A compact Hausdorff topology that is a T₁-complement

@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1491.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'No: no power S^τ of the Sorgenfrey line with τ > ω is homeomorphic to a topological group (Arhangel''skii-Tkachenko,
   Open Problem 3.3.10). G. J. Ridderbos, "Group structures and rectifiability in powers of spaces", Bull. Pol. Acad.
   Sci. Math. 55 (2007) 357-363, Theorem 2.3 and Corollary 2.4, proved that no power of the Sorgenfrey line is even

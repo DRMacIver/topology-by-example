@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3455.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'Yes: every first-countable monotonically compact LOTS is metrizable (Bennett-Lutzer, Open Problems in Topology
   II, Ch. 1, Question 10(c)). G. Gruenhage proved this for all monotonically compact LOTS (Questions Answers Gen.
   Topology 26 (2008) 121-130, Theorem 4.1) and then for all monotonically compact Hausdorff spaces (Questions Answers

@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0853.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'No: a regular T₁ paratopological group with G_δ points need not be submetrizable (Arhangel''skii-Tkachenko,
   Topological Groups and Related Structures, Open Problem 3.3.1, regular case). This is the example of T. Banakh
   and A. Ravsky, Topology Proc. 47 (2016) 221-259, Section 7.1, Theorem 7.1 and Corollary 7.2 (arXiv:1503.04278):

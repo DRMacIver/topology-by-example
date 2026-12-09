@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0153.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'No: Michael''s question (Open Problems in Topology (1990), Michael''s chapter, Question 3.3) has a negative
   answer, by V. V. Filippov, "On a question of E. A. Michael", Comment. Math. Univ. Carolin. 45 (2004) 735-737,
   Example: a compact metrizable domain, a convex G_δ subset Y of a Banach space and a lower semicontinuous map with

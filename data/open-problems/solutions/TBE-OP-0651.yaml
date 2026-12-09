@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0651.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'No: a Hausdorff paratopological group need not admit a continuous isomorphism onto a Hausdorff topological
   group (Guran''s question; Arhangel''skii-Tkachenko, Open Problem 2.4.2, Hausdorff case). The counterexample is
   O. Ravsky''s Example 4.1 in "Paratopological groups I", Mat. Stud. 16 (2001) 37-48. The Lean witness (shared with

@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4715.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
 notes: 'Yes: a compact Hausdorff space of uncountable singular π-weight κ has a dense subspace of density κ (Juhász,
   Cardinal Functions in Topology - Ten Years Later (1980), the question after the corollary to 3.14). I. Juhász
   and S. Shelah, "π(X) = δ(X) for compact X", Topology Appl. 32 (1989) 289-294, prove that every compact Hausdorff
