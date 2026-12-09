@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3160
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3160.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/105
+notes: 'Yes. M. Krupski, K. Kucharski and W. Marciszewski, "Characterizing function spaces which have
+  the property (B) of Banakh", Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. RACSAM 119 (2025), Art.
+  75, Corollary 3.5 (numbering of the arXiv version arXiv:2407.18618v1, which was read directly; the journal
+  version was not consulted), answer Tkachuk''s question: C_p(X), with the pointwise topology, has the
+  property (B) for every first-countable pseudocompact non-scattered Tychonoff space X. Their proof combines
+  their Proposition 3.1 with Theorem 3.19 of V. V. Tkachuk, Bull. Belg. Math. Soc. Simon Stevin 28 (2021),
+  which was not read. The Lean proof follows Proposition 3.1 for one explicit sequence of disjoint finite
+  sets inside a nonempty dense-in-itself set, and replaces the appeal to Tkachuk''s theorem by a direct
+  argument from first countability and pseudocompactness (nested open sets with a common point of their
+  closures); that step is our own reconstruction, not the published argument. Not claimed as new.'
