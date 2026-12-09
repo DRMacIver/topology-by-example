@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0381.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/83
 notes: 'Yes: there is, in ZFC, a screenable normal T1 space that is not collectionwise normal (F. D. Tall,
   Question E1 in Open Problems in Topology, 1990). Z. Balogh, "A normal screenable nonparacompact space
   in ZFC", Proc. Amer. Math. Soc. 126 (1998) 1835-1844, constructed a normal screenable space that is
