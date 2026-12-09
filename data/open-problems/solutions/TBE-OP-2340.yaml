@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2340
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2340.proved
+notes: 'Arhangel''skii–Tkachenko Open Problem 3.7.4 (ℤ^τ case, ℤ discrete): a Hausdorff paratopological
+  group homeomorphic to ℤ^I, I uncountable, is a topological group. The answer is yes, for every index
+  set and without the Hausdorff hypothesis: W. B. Moors, "Any semitopological group that is homeomorphic
+  to a product of Čech-complete spaces is a topological group", Set-Valued Var. Anal. 21 (2013) 627–633,
+  proves it even for semitopological groups, and E. Reznichenko, "Continuity of the inverse", Moscow Univ.
+  Math. Bull. 77 (2022) 199–203 (arXiv:2106.01803), Theorems 1 and 3, reproves the paratopological case
+  via Δ-Baire spaces; M. Tkachenko''s 2019 report on the book''s problems (Questions Answers Gen. Topology
+  37, item 24) records the answer. All three were read directly; the book itself was not. The Lean proof
+  follows Reznichenko''s route, not Moors''s game-theoretic one, with the density form of Δ-nonmeagerness
+  (as in Reznichenko''s preprint arXiv:2611.04891); two steps were written for this development: a direct,
+  game-free proof that arbitrary products of nonempty complete metric spaces are Δ-nonmeager, and a variant
+  of Reznichenko''s Theorem 1 (regular Δ-nonmeager paratopological groups are topological groups) for
+  that form of the definition. Formalizes a published result. Not claimed as new.'
