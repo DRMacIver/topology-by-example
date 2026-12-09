@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1242.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/135
 notes: 'M. G. Charalambous, Resolving a question of Arkhangel''skiĭ''s, Fund. Math. 192 (2006) 67–76,
   constructs in ZFC a cosmic space with dim = 1 and ind = Ind = 2 (paper read in full). The formalization
   builds the paper''s space (the complement A of a countable dense set missing the rational circles, with
