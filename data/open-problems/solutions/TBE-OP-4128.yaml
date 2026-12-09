@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4128
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4128.disproved
+notes: >
+  No: the Sorgenfrey line admits no LOTS extension having a continuous separating family
+  (Bennett--Lutzer Question 5.21, Recent Progress in General Topology II, Ch. 3, p. 102). The
+  negative answer was originally proved by W.-X. Shi and Y.-Z. Gao, Topology Appl. 142 (2004),
+  89--94, and simplified by J.-S. Chen and W.-X. Shi, Bull. Austral. Math. Soc. 80 (2009),
+  472--475. In this formalization, a dense embedding of the Sorgenfrey line into a LOTS Y makes Y
+  separable; uniform continuity of the separating family off the diagonal then produces a countable
+  point-separating family of continuous real-valued functions on Y, which forces Y to have at most
+  countably many order jumps and hence to be second countable, contradicting the non-second-countability
+  of the Sorgenfrey line. Not claimed as new.

@@ -4099,7 +4099,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10, M(b), p. 189",
       "axioms_or_forcing_note": "ZFC (holds under V = L via Beslagic-Rudin; equivalent to Conjecture 9 of Rudin; implies M(c))",
-      "status_notes": "Open in ZFC as of 2026. Chiba-Przymusinski-Rudin showed M(b) is equivalent to the existence of a space with normal product with all metric spaces carrying an uncountable monotone open cover with no shrinking; Beslagic and Rudin proved M(b) under diamond, while the ZFC problem remains open. Literature check 2026-12-09: reported true in ZFC by Z. Balogh, Nonshrinking open covers and K. Morita's duality conjectures, Topology Appl. 115 (2001) 333-341 (reported in issue #47); confirmed here only from secondary encyclopedic sources, the paper was not read; not yet formalised here.",
+      "status_notes": "Open in ZFC as of 2026. Chiba-Przymusinski-Rudin showed M(b) is equivalent to the existence of a space with normal product with all metric spaces carrying an uncountable monotone open cover with no shrinking; Beslagic and Rudin proved M(b) under diamond, while the ZFC problem remains open. Literature check 2026-12-09: reported true in ZFC by Z. Balogh, Nonshrinking open covers and K. Morita's duality conjectures, Topology Appl. 115 (2001) 333-341 (reported in issue #47); confirmed here only from secondary encyclopedic sources, the paper was not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 42,
       "id": "TBE-OP-0042"
     },
@@ -4640,7 +4640,7 @@
       "source_id": "kunen-2011-set-theory",
       "locator": "Ch. IV, Sec. 7, p. 298",
       "axioms_or_forcing_note": "Laver-Shelah obtained omega_2-SH + CH with 2^{aleph_1} = aleph_3 from a weakly compact cardinal; achieving omega_2-SH + GCH is one of the central open problems of set theory.",
-      "status_notes": "Flagship surviving open problem.",
+      "status_notes": "Flagship surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by David Aspero and Mohammad Golshani, 'The special Aronszajn tree property at aleph_2 and GCH', arXiv:1809.07638 (v7, 24 Apr 2024), Theorem 1.2 (p. 2); see also Remark 1.3 on optimality of the weakly compact; full text audited; not yet formalised here.",
       "rank": 61,
       "id": "TBE-OP-0061"
     },
@@ -5911,7 +5911,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 1.1, p. 198 (also blass-2003-combinatorial-cardinal, Sec. 9)",
       "axioms_or_forcing_note": "Shelah (2004) proved Con(u < a) at u = ℵ₂ < a = ℵ₃; whether u = ℵ₁ < a is consistent remains a landmark open problem.",
-      "status_notes": "Open at u = ℵ₁; closely coupled to Roitman's problem because u = ℵ₁ interacts with small dominating/splitting families.",
+      "status_notes": "Open at u = ℵ₁; closely coupled to Roitman's problem because u = ℵ₁ interacts with small dominating/splitting families. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Osvaldo Guzmán and Damjan Kalajdzievski, The ultrafilter and almost disjointness numbers, arXiv:2012.02306 (Advances in Mathematics, 2021), Theorem 71 (end of Section 6); introduction states Brendle's Problem 3 (is omega_1 = u < a consistent?); full text audited; not yet formalised here.",
       "rank": 106,
       "id": "TBE-OP-0106"
     },
@@ -6224,7 +6224,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Pestov, Forty-plus annotated questions about large topological groups, Question 33, p. 446",
       "axioms_or_forcing_note": "Known affirmatively for abelian Polish groups and CLI/TSI Polish groups; open for general Polish groups.",
-      "status_notes": "Open in ZFC for general Polish groups.",
+      "status_notes": "Open in ZFC for general Polish groups. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. Ding, On surjectively universal Polish groups, Adv. Math. 231 (2012) 2557-2572 (original resolution, not read directly); full text audited; not yet formalised here.",
       "rank": 117,
       "id": "TBE-OP-0117"
     },
@@ -6367,7 +6367,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 2 (?429), p. 297",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Bellamy's and Oversteegen-Rogers's fixed-point-free maps on tree-like continua all possess periodic points.",
+      "status_notes": "Open in ZFC. Bellamy's and Oversteegen-Rogers's fixed-point-free maps on tree-like continua all possess periodic points. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029 (main construction; the one-sentence abstract states the result); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 122,
       "id": "TBE-OP-0122"
     },
@@ -6484,7 +6484,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.15, p. 201",
       "axioms_or_forcing_note": "Refuted under CH (Dow 1985) and under PFA (Fremlin / Balogh-Dow-Fremlin-Nyikos 1988); no consistent example is known in any model of ZFC.",
-      "status_notes": "Famous open problem of Dow.",
+      "status_notes": "Famous open problem of Dow. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by I. Juhasz, P. Koszmider, L. Soukup, 'A first countable, initially omega_1-compact but non-compact space', Topology and its Applications 156 (2009) 1863-1879; full text audited; not yet formalised here.",
       "rank": 126,
       "id": "TBE-OP-0126"
     },
@@ -6656,7 +6656,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8, Problem 4, p. 130",
       "axioms_or_forcing_note": "Conditional on CH (exists under diamond or clubsuit + CH; whether CH alone implies an Ostaszewski space is open)",
-      "status_notes": "Open as of 2026. Ostaszewski (1976) constructed such a space from diamond (or clubsuit + CH), and Weiss/Nyikos/Eisworth studied CH models without diamond, yet whether CH alone forces an Ostaszewski space remains open.",
+      "status_notes": "Open as of 2026. Ostaszewski (1976) constructed such a space from diamond (or clubsuit + CH), and Weiss/Nyikos/Eisworth studied CH models without diamond, yet whether CH alone forces an Ostaszewski space remains open. Literature check 2026-12-09: reported independent of ZFC (consistent no) by T. Eisworth and J. Roitman, \"CH with no Ostaszewski spaces\", Trans. Amer. Math. Soc. 351(7) (1999) 2675-2693, doi:10.1090/S0002-9947-99-02407-1 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 132,
       "id": "TBE-OP-0132"
     },
@@ -6685,7 +6685,7 @@
       "source_id": "dow-eisworth-2014-ch-moore-mrowka",
       "locator": "Introduction / Question 2",
       "axioms_or_forcing_note": "Major open consistency problem; Dow–Eisworth proved consistency for spaces of weight <= aleph_1 using CH plus a guessing principle, leaving full generality open.",
-      "status_notes": "Flagship problem of Dow–Eisworth (2014).",
+      "status_notes": "Flagship problem of Dow–Eisworth (2014). Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Todd Eisworth, 'CH and the Moore-Mrowka problem', arXiv:1409.0579 (v1, 1 Sep 2014): Theorem 3 (Section 5) together with Proposition 1.3(1) and the remark following it; see also Section 6 (Questions); full text audited; not yet formalised here.",
       "rank": 133,
       "id": "TBE-OP-0133"
     },
@@ -6998,7 +6998,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 1.2, p. 205",
       "axioms_or_forcing_note": "Consistency over ZFC; cf(a) can be uncountable, while whether a itself can be singular (e.g. a = ℵ_ω) is open.",
-      "status_notes": "Open; unlike b and t (which are proved regular in ZFC), no ZFC regularity proof for a is known, yet no model with singular a has been constructed.",
+      "status_notes": "Open; unlike b and t (which are proved regular in ZFC), no ZFC regularity proof for a is known, yet no model with singular a has been constructed. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Jörg Brendle, The almost-disjointness number may have countable cofinality, Trans. Amer. Math. Soc. 355 (2003), no. 7, 2633-2649, DOI 10.1090/S0002-9947-03-03271-9 (main theorem; abstract: Con(cf(a) = omega), e.g. a = aleph_omega); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 144,
       "id": "TBE-OP-0144"
     },
@@ -7111,7 +7111,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, Open Problem 26, p. 132",
       "axioms_or_forcing_note": "Conditional on CH (diamond implies yes; PFA implies no; CH alone remains open)",
-      "status_notes": "Open as of 2026. One of the major remaining problems surrounding the Moore-Mrowka problem: whether CH alone decides it.",
+      "status_notes": "Open as of 2026. One of the major remaining problems surrounding the Moore-Mrowka problem: whether CH alone decides it. Literature check 2026-12-09: reported independent of ZFC (consistent no) by Alan Dow and Todd Eisworth, 'CH and the Moore-Mrowka Problem', arXiv:1409.0579 (v1, 1 Sep 2014): abstract, Introduction (Proposition 1.3 and the paragraph after it); full text audited; not yet formalised here.",
       "rank": 148,
       "id": "TBE-OP-0148"
     },
@@ -7141,7 +7141,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 15.6, p. 60",
       "axioms_or_forcing_note": "Exists under CH (Arhangel'skii-van Mill) and under MA(aleph_1) (2^{omega_1}); ZFC existence is open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by R. Hernandez-Gutierrez, M. Hrusak, J. van Mill, Countable dense homogeneity and lambda-sets, Fund. Math. 226 (2014), 157-172; full text audited; not yet formalised here.",
       "rank": 149,
       "id": "TBE-OP-0149"
     },
@@ -7531,7 +7531,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 5, p. 413",
       "axioms_or_forcing_note": "ZFC open; flagship test case for non-abelian unitary duality since Chu (1966).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Andreas Thom, Convergent sequences in discrete groups, Canad. Math. Bull. 56 (2013), 424-433; arXiv:1003.4093 (v3). Theorem 1.1, Proposition 3.1/3.7, Section 4: Corollary 4.1 and Remark 4.4; full text audited; not yet formalised here.",
       "rank": 163,
       "id": "TBE-OP-0163"
     },
@@ -8659,7 +8659,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 1.5, p. 206",
       "axioms_or_forcing_note": "Consistency over ZFC (Fremlin / Bartoszyński); Bartoszyński proved cf(cov(M)) > ω under additional hypotheses, while full ZFC remains open.",
-      "status_notes": "Famous open problem of Fremlin on Cichoń's diagram; known that cf(cov(M)) = ω would force strict constraints on surrounding invariants.",
+      "status_notes": "Famous open problem of Fremlin on Cichoń's diagram; known that cf(cov(M)) = ω would force strict constraints on surrounding invariants. Literature check 2026-12-09: reported resolved (no, in ZFC) by T. Bartoszynski and H. Judah, On the cofinality of the smallest covering of the real line by meager sets II, Proc. AMS 123 (1995) 1879-1885, arXiv math/9905117, Theorem 2.9 (cf cov(M) >= add(R) >= add(C'') >= add(N)), p. 5-6; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 203,
       "id": "TBE-OP-0203"
     },
@@ -8687,7 +8687,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 12.4, Sec. 12, p. 19 (also pearl-2007-open-problems-ii, Ch. 9, Problem 12.4, p. 105)",
       "axioms_or_forcing_note": "ZFC implication question from Bartoszyński–Judah linking strong measure zero and meagre-additive sets.",
-      "status_notes": "Open in ZFC; every meagre-additive set has strong measure zero (by Galvin–Mycielski–Solovay and Bartoszyński–Judah), and under Borel's Conjecture both classes collapse to countable sets.",
+      "status_notes": "Open in ZFC; every meagre-additive set has strong measure zero (by Galvin–Mycielski–Solovay and Bartoszyński–Judah), and under Borel's Conjecture both classes collapse to countable sets. Literature check 2026-12-09: reported independent of ZFC (consistent no) by Daniel Calderón, Borel's conjecture and meager-additive sets, arXiv:2012.02396v2 (6 Apr 2021), Proc. Amer. Math. Soc. (accepted); Theorem A (p. 1), proved in Section 4 from Theorem 4.4 (p. 8); full text audited; not yet formalised here.",
       "rank": 204,
       "id": "TBE-OP-0204"
     },
@@ -8716,7 +8716,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 6.7, Sec. 6.3, p. 9 (also pearl-2007-open-problems-ii, Ch. 9, Problem 6.7, p. 97)",
       "axioms_or_forcing_note": "Fails under CH; consistency of universal Hurewicz productivity for sets of reals over ZFC.",
-      "status_notes": "Known to fail under CH (Just–Miller–Scheepers–Szeptycki); part of Tsaban Problem 6.7 on consistent productivity of U_fin/S_fin classes.",
+      "status_notes": "Known to fail under CH (Just–Miller–Scheepers–Szeptycki); part of Tsaban Problem 6.7 on consistent productivity of U_fin/S_fin classes. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by D. D. Repovš, L. Zdomskyy, 'On the interplay between productively Menger and productively Hurewicz spaces in models of b = d', Topology Appl. (2025), article 109372; full text audited; not yet formalised here.",
       "rank": 205,
       "id": "TBE-OP-0205"
     },
@@ -9089,7 +9089,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 14 (Collins-Reed-Roscoe), Problem 5, p. 249",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Metric spaces, GO-spaces, stratifiable spaces, and elastic spaces are all acyclically monotonically normal; closely tied to van Douwen's K_0-space question.",
+      "status_notes": "Open. Metric spaces, GO-spaces, stratifiable spaces, and elastic spaces are all acyclically monotonically normal; closely tied to van Douwen's K_0-space question. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. E. Rudin, 'A cyclic monotonically normal space which is not K_0', Proc. Amer. Math. Soc. 119 (1993), no. 1, 303-307 (title as cited by later papers; the paper itself was not reached); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 218,
       "id": "TBE-OP-0218"
     },
@@ -10130,7 +10130,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 6, p. 267",
       "axioms_or_forcing_note": "Conditional on GCH; Gregory proved GCH + square_{omega_1} implies an aleph_2-Suslin tree, while whether GCH alone suffices remains open.",
-      "status_notes": "Open as of 2026. Major problem of Gregory, Shelah, and Todorcevic.",
+      "status_notes": "Open as of 2026. Major problem of Gregory, Shelah, and Todorcevic. Literature check 2026-12-09: reported independent of ZFC (consistent no) by D. Asperó and M. Golshani, The special Aronszajn tree property at aleph_2 and GCH, arXiv:1809.07638 (v7, 24 Apr 2024), Theorem 1.2 and Remark 1.3; full text audited; not yet formalised here.",
       "rank": 255,
       "id": "TBE-OP-0255"
     },
@@ -10500,7 +10500,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10, Conjecture 16, p. 191",
       "axioms_or_forcing_note": "ZFC (even consistency of non-normality vs normality of uncountable box products of omega+1 is delicate)",
-      "status_notes": "Open in ZFC as of 2026. Unlike box(omega+1)^omega, even CH does not immediately settle box(omega+1)^{omega_1}; Kunen studied uncountable box products of convergent sequences and normality/paracompactness remains open.",
+      "status_notes": "Open in ZFC as of 2026. Unlike box(omega+1)^omega, even CH does not immediately settle box(omega+1)^{omega_1}; Kunen studied uncountable box products of convergent sequences and normality/paracompactness remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. Brian Lawrence, Failure of normality in the box product of uncountably many real lines, Trans. Amer. Math. Soc. 348 (1996), no. 1, 187-203, DOI 10.1090/S0002-9947-96-01375-X (main theorem, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 268,
       "id": "TBE-OP-0268"
     },
@@ -10642,7 +10642,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 17, p. 44; Ch. 3, Question B2, p. 25",
       "axioms_or_forcing_note": "ZFC (true under V = L by Watson 1982; whether a consistent counterexample exists is open)",
-      "status_notes": "Open in ZFC as of 2026. Watson (1982) proved a positive answer under V = L, and Balogh proved it under PFA/PMEA-like hypotheses for subclasses, while neither a ZFC proof nor a consistent counterexample is known.",
+      "status_notes": "Open in ZFC as of 2026. Watson (1982) proved a positive answer under V = L, and Balogh proved it under PFA/PMEA-like hypotheses for subclasses, while neither a ZFC proof nor a consistent counterexample is known. Literature check 2026-12-09: reported independent of ZFC by G. Gruenhage and P. Koszmider, 'The Arkhangel'skii-Tall problem: a consistent counterexample', Fund. Math. 149 (1996), no. 2, 143-166 (main result: consistent normal, locally compact, metacompact, non-paracompact space); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 273,
       "id": "TBE-OP-0273"
     },
@@ -11059,7 +11059,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 1.2, p. 205",
       "axioms_or_forcing_note": "Consistency over ZFC; Dow–Shelah proved cf(s) > ω in ZFC, leaving uncountable-cofinality singularity of s open.",
-      "status_notes": "Open; Dow and Shelah proved cf(s) ≥ ℵ₁ in ZFC (ruling out countable cofinality), while singular s of uncountable cofinality remains open.",
+      "status_notes": "Open; Dow and Shelah proved cf(s) ≥ ℵ₁ in ZFC (ruling out countable cofinality), while singular s of uncountable cofinality remains open. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and S. Shelah, On the cofinality of the splitting number, Indagationes Mathematicae (N.S.) 29 (2018), no. 1, 382-395; arXiv:1801.02517, Theorem 1.2 (p. 2), with Proposition 1.1 (cf(s) uncountable in ZFC); full text audited; not yet formalised here.",
       "rank": 288,
       "id": "TBE-OP-0288"
     },
@@ -11086,7 +11086,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 18 (Hart, Efimov's problem), Question 1, p. 174",
       "axioms_or_forcing_note": "Efimov spaces exist under CH, Diamond, and in the random model (Dow-Fremlin); whether MA + not-CH (or PFA) rules them out is open.",
-      "status_notes": "Open; Dow-Shelah proved there are no Efimov spaces in a specific forcing model, but MA + not-CH and PFA remain open.",
+      "status_notes": "Open; Dow-Shelah proved there are no Efimov spaces in a specific forcing model, but MA + not-CH and PFA remain open. Literature check 2026-12-09: reported independent of ZFC (consistent no) by Alan Dow and Saharon Shelah, An Efimov space from Martin's Axiom, Houston J. Math. 39 (2013), no. 4, 1423-1435 (MR3164725); full text audited; not yet formalised here.",
       "rank": 289,
       "id": "TBE-OP-0289"
     },
@@ -11114,7 +11114,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 14, p. 575",
       "axioms_or_forcing_note": "Gowers refuted the Schroeder-Bernstein property for general Banach spaces; whether it fails inside the class of C(K) spaces is open.",
-      "status_notes": "Major open problem for C(K) spaces.",
+      "status_notes": "Major open problem for C(K) spaces. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Piotr Koszmider, A C(K) Banach space which does not have the Schroeder-Bernstein property, Studia Math. 212(2) (2012) 95-117, arXiv:1106.2917; main result Corollary 6.4 (with Lemma 3.11 for the complementations); full text audited; not yet formalised here.",
       "rank": 290,
       "id": "TBE-OP-0290"
     },
@@ -12400,7 +12400,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 2 (part 1), p. 90",
       "axioms_or_forcing_note": "ZFC open problem; together with Nadler–Ward Question 1, this would characterize exactly 2-to-1 images of continua as non-tree-like continua.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Jo W. Heath, A non-treelike continuum that is not the 2-to-1 image of any continuum, Proc. Amer. Math. Soc. 124 (1996), no. 11, 3571-3578, DOI 10.1090/S0002-9939-96-03735-5 (main theorem: many pseudo-solenoids are not 2-to-1 images of any continuum); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 336,
       "id": "TBE-OP-0336"
     },
@@ -12569,7 +12569,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 7, p. 305",
       "axioms_or_forcing_note": "ZFC (Minc proved the simplicial-bonding-map case; general case open)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. C. Hoehn, A non-chainable plane continuum with span zero, Fund. Math. 211 (2011), no. 2, 149-174, DOI 10.4064/fm211-2-3; full text audited; not yet formalised here.",
       "rank": 342,
       "id": "TBE-OP-0342"
     },
@@ -12686,7 +12686,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9 & 11, pp. 65, 82",
       "axioms_or_forcing_note": "All known models without P-points (Shelah's Grigorieff iteration, iterated Silver forcing) have c = aleph_2.",
-      "status_notes": "Major surviving open problem.",
+      "status_notes": "Major surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by David Chodounsky and Osvaldo Guzman, 'There are no P-points in Silver extensions', arXiv:1703.02082 (v2), Israel J. Math. 232 (2019) 759-773; Theorem 7 (side-by-side Silver product), with the introduction explicitly citing Wohofsky's 2008 thesis question; full text audited; not yet formalised here.",
       "rank": 346,
       "id": "TBE-OP-0346"
     },
@@ -12802,7 +12802,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hoehn–Oversteegen–Tymchatyn, Continuum Theory, Problem 1.7 (general case), p. 583",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Hoehn's non-chainable span-zero continuum is not hereditarily indecomposable, leaving the hereditarily indecomposable case of Lelek's problem open.",
+      "status_notes": "Hoehn's non-chainable span-zero continuum is not hereditarily indecomposable, leaving the hereditarily indecomposable case of Lelek's problem open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016), 177-216; arXiv:1409.6324 (v2, 29 Aug 2016). Theorem 1 (stated in the introduction and proved in Section 7, p. 29-30 of the arXiv version); full text audited; not yet formalised here.",
       "rank": 350,
       "id": "TBE-OP-0350"
     },
@@ -13407,7 +13407,7 @@
       "source_id": "todorcevic-2007-walks-on-ordinals",
       "locator": "Question 3.5.40, p. 96",
       "axioms_or_forcing_note": "Maurey-Rosenthal showed theta_u > aleph_0 and Argyros-Mercourakis-Tsarpalias showed theta_u > aleph_1; upper bounds in ZFC remain open.",
-      "status_notes": "Major open problem at the interface of Banach space theory and set theory.",
+      "status_notes": "Major open problem at the interface of Banach space theory and set theory. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Lopez-Abad and S. Todorcevic, Positional graphs and conditional structure of weakly null sequences, arXiv:1111.5150 (2011; published Adv. Math. 242 (2013) 163-186); full text audited; not yet formalised here.",
       "rank": 371,
       "id": "TBE-OP-0371"
     },
@@ -13518,7 +13518,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 26, p. 226",
       "axioms_or_forcing_note": "ZFC (related to Babai-Mate and Howes-Miscenko problems)",
-      "status_notes": "Open in ZFC as of 2026. Positive under various cardinal arithmetic assumptions or extra covering hypotheses, while the general locally compact Hausdorff question remains unresolved.",
+      "status_notes": "Open in ZFC as of 2026. Positive under various cardinal arithmetic assumptions or extra covering hypotheses, while the general locally compact Hausdorff question remains unresolved. Literature check 2026-12-09: reported resolved (no, in ZFC) by K. Kunen, Locally compact linearly Lindelöf spaces, Comment. Math. Univ. Carolinae 43 (2002), no. 1, 155-158 (DML-CZ handle 10338.dmlcz/119307), Theorem 1 and the remark after it; full text audited; not yet formalised here.",
       "rank": 375,
       "id": "TBE-OP-0375"
     },
@@ -14864,7 +14864,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 4(4), p. 147",
       "axioms_or_forcing_note": "ZFC dimension coincidence problem; holds for Oka's class EM_3, consistently fails for general cosmic spaces under CH.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 15 (Gruenhage), Problem 4(4), p. 147).",
+      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 15 (Gruenhage), Problem 4(4), p. 147). Literature check 2026-12-09: I. M. Leibo, arXiv:2608.21257 (2026) claims dim = Ind for stratifiable spaces, but under a standing convention that Ind is finite; the case of finite dim without assuming Ind finite remains unaddressed, and the preprint is unrefereed.",
       "rank": 423,
       "id": "TBE-OP-0423"
     },
@@ -15925,7 +15925,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 10, p. 416",
       "axioms_or_forcing_note": "ZFC open; key obstruction to resolving Question 9(a) on non-abelian Glicksberg theorems.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Andreas Thom, Convergent sequences in discrete groups, arXiv:1003.4093 (v3, 2012); Canad. Math. Bull. 56 (2013) 424-433, DOI 10.4153/CMB-2011-155-3. Proposition 3.1 and Proposition 3.7 (free group F_2), Theorem 1.1; full text audited; not yet formalised here.",
       "rank": 461,
       "id": "TBE-OP-0461"
     },
@@ -15953,7 +15953,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.5, p. 430",
       "axioms_or_forcing_note": "ZFC open; Enflo showed l^2 is not uniformly universal and Szlenk showed no linearly universal separable reflexive Banach space exists, while Aharoni showed c_0 is uniformly universal.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by N. J. Kalton, Coarse and uniform embeddings into reflexive spaces, Quart. J. Math. 58 (2007), 393-414, doi:10.1093/qmath/ham018, Theorem 3.6 (p. 400 region; abstract states the same); full text audited; not yet formalised here.",
       "rank": 462,
       "id": "TBE-OP-0462"
     },
@@ -16433,7 +16433,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "QAGT Vol. 42, No. 2 (2024), pp. 75-112",
       "axioms_or_forcing_note": "Dikranjan-Uspenskij (2023) linked infinite powers of countably compact minimal abelian groups to measurable cardinals.",
-      "status_notes": "Sensitive to large-cardinal assumptions (measurable cardinals); surveyed in Dikranjan-He-Peng (2024).",
+      "status_notes": "Sensitive to large-cardinal assumptions (measurable cardinals); surveyed in Dikranjan-He-Peng (2024). Literature check 2026-12-09: reported independent of ZFC by D. Dikranjan and V. Uspenskij, Countably compact groups having minimal infinite powers, arXiv:2112.08488 (2021; preprint formatted for Proc. Amer. Math. Soc.), Abstract, Theorems A-C, Corollary 1.2, Corollary 1.5, Corollary 1.6(a),(b), pp. 1-5; full text audited; not yet formalised here.",
       "rank": 479,
       "id": "TBE-OP-0479"
     },
@@ -16712,7 +16712,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Bing's Question 4, p. 270",
       "axioms_or_forcing_note": "ZFC open; Young (1946) constructed a non-planar uniquely arcwise connected continuum without FPP",
-      "status_notes": "Open in ZFC; every dendroid has FPP (Borsuk 1954), but uniquely arcwise connected plane continua need not be hereditarily unicoherent.",
+      "status_notes": "Open in ZFC; every dendroid has FPP (Borsuk 1954), but uniquely arcwise connected plane continua need not be hereditarily unicoherent. Literature check 2026-12-09: reported resolved (yes, in ZFC) by C. L. Hagopian, Uniquely arcwise connected plane continua have the fixed-point property, Trans. Amer. Math. Soc. 248 (1979), no. 1, 85-104, DOI 10.1090/S0002-9947-1979-0521694-X (JSTOR 10.2307/1998738; zbMATH 0407.54028); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 489,
       "id": "TBE-OP-0489"
     },
@@ -16877,7 +16877,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 7, p. 92",
       "axioms_or_forcing_note": "ZFC open problem; Mioduszewski proved the Knaster buckethandle admits no 2-to-1 map, while Lewis constructed a decomposable arc-like continuum admitting one.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Krzempek, An exactly two-to-one map from an indecomposable chainable continuum, Bull. Polish Acad. Sci. Math. 52 (2004), no. 3, 335-339, DOI 10.4064/ba52-3-13; Example 2, pp. 336-337 (free CC-BY PDF from impan.pl, product 85557); full text audited; not yet formalised here.",
       "rank": 495,
       "id": "TBE-OP-0495"
     },
@@ -16959,7 +16959,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 31, p. 373",
       "axioms_or_forcing_note": "ZFC open problem; a major special case of whether any indecomposable continuum can be pseudo-contractible.",
-      "status_notes": "Open in ZFC. Also listed in pearl-2003-topology-proceedings-problems (Lewis, Problem 118 (UHPB 31), p. 177).",
+      "status_notes": "Open in ZFC. Also listed in pearl-2003-topology-proceedings-problems (Lewis, Problem 118 (UHPB 31), p. 177). Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Sobolewski, Pseudo-contractibility of chainable continua, Topology Appl. 154 (2007), no. 16, 2983-2987, DOI 10.1016/j.topol.2007.06.010 (main theorem: the arc is the only pseudo-contractible chainable continuum; not read directly); full text audited; not yet formalised here.",
       "rank": 498,
       "id": "TBE-OP-0498"
     },
@@ -17069,7 +17069,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 7 (?445), p. 306",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Bellamy's fixed-point-free tree-like continuum is not hereditarily indecomposable.",
+      "status_notes": "Open in ZFC. Bellamy's fixed-point-free tree-like continuum is not hereditarily indecomposable. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A hereditarily indecomposable tree-like continuum without the fixed point property, arXiv:math/9806092 (1998); Trans. Amer. Math. Soc. 352 (2000), no. 2. Theorem 1.1 (and its proof at the end of Section 3); full text audited; not yet formalised here.",
       "rank": 502,
       "id": "TBE-OP-0502"
     },
@@ -17461,7 +17461,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hoehn–Oversteegen–Tymchatyn, Continuum Theory, Problem 1.7 (planar case), p. 583",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Planar specialization of Problem 1.7.",
+      "status_notes": "Planar specialization of Problem 1.7. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016) 177-216, arXiv:1409.6324, Theorem 1 (stated in the introduction, p. 4 of the arXiv version; proved in Section 7); full text audited; not yet formalised here.",
       "rank": 516,
       "id": "TBE-OP-0516"
     },
@@ -17741,7 +17741,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 14, Problem 4.18, p. 643",
       "axioms_or_forcing_note": "Consistency question; in dimension 1 the long line is a ZFC T5 non-metrizable manifold, while in dimension >= 2 no ZFC example is known (consistent examples exist under CH / diamond).",
-      "status_notes": "Open as of 2026. Central problem in the theory of non-metrizable manifolds.",
+      "status_notes": "Open as of 2026. Central problem in the theory of non-metrizable manifolds. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Franklin D. Tall, Hereditarily normal manifolds of dimension > 1 may all be metrizable, arXiv:1607.04756 (v1 July 2016; PDF dated 24 Sep 2018), Theorems 1.1, 1.2, 1.4 and Section 4 (consistency of GA without large cardinals); full text audited; not yet formalised here.",
       "rank": 526,
       "id": "TBE-OP-0526"
     },
@@ -18604,7 +18604,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 20, p. 45",
       "axioms_or_forcing_note": "ZFC (consistent examples exist under diamond or a Souslin tree; ZFC existence is open)",
-      "status_notes": "Open in ZFC as of 2026. Ostaszewski's space (under diamond) and Rudin's Souslin-tree manifold provide consistent examples, while whether ZFC produces a perfectly normal locally compact non-paracompact space remains open.",
+      "status_notes": "Open in ZFC as of 2026. Ostaszewski's space (under diamond) and Rudin's Souslin-tree manifold provide consistent examples, while whether ZFC produces a perfectly normal locally compact non-paracompact space remains open. Literature check 2026-12-09: reported independent of ZFC by P. Larson and F. D. Tall, Locally compact perfectly normal spaces may all be paracompact, Fund. Math. 210 (2010) 285-300 (supercompact + Todorcevic's then-unpublished results; answers Watson's question); full text audited; not yet formalised here.",
       "rank": 557,
       "id": "TBE-OP-0557"
     },
@@ -19273,7 +19273,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.4(a) (?494), p. 323",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Consistent examples exist even as topological groups under MA_countable (Hart-van Mill); ZFC existence for homogeneous spaces (weaker than groups) remains open.",
+      "status_notes": "Open in ZFC. Consistent examples exist even as topological groups under MA_countable (Hart-van Mill); ZFC existence for homogeneous spaces (weaker than groups) remains open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. H. Tomita, 'A van Douwen-like ZFC theorem for small powers of countably compact groups without non-trivial convergent sequences', Topology Appl. 259 (2019) 347-364, doi:10.1016/j.topol.2019.02.040; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 581,
       "id": "TBE-OP-0581"
     },
@@ -19357,7 +19357,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 5(a), p. 571",
       "axioms_or_forcing_note": "Consistency question; under CH every Banach space of density <= c embeds isometrically into C(omega*) via Parovicenko's theorem.",
-      "status_notes": "Open consistency problem.",
+      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by C. Brech and P. Koszmider, On universal Banach spaces of density continuum, Israel J. Math. 190 (2012) 93-110, arXiv:1005.3530; full text audited; not yet formalised here.",
       "rank": 584,
       "id": "TBE-OP-0584"
     },
@@ -19863,7 +19863,7 @@
       "source_id": "todorcevic-1997-topics-in-topology",
       "locator": "Ch. I-II, pp. 1-40",
       "axioms_or_forcing_note": "True under MA(aleph_1) (Todorcevic); open in ZFC whether a non-separable ccc Rosenthal compactum can exist.",
-      "status_notes": "Classic open problem on Rosenthal compacta.",
+      "status_notes": "Classic open problem on Rosenthal compacta. Literature check 2026-12-09: reported resolved (yes, in ZFC) by S. Todorcevic, Compact subsets of the first Baire class, J. Amer. Math. Soc. 12 (1999), no. 4, 1179-1212, DOI 10.1090/S0894-0347-99-00312-4 (theorem: every Rosenthal compactum has a dense metrizable subspace); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 602,
       "id": "TBE-OP-0602"
     },
@@ -20171,7 +20171,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Question 1.1(b) (?392), p. 273",
       "axioms_or_forcing_note": "Sensitive to descriptive set-theoretic axioms: Debs and Saint Raymond (1996) established independence for Borel domains (affirmative under analytic determinacy, counterexamples in L); ZFC status for general separable metrizable spaces with compact fibers remains delicate.",
-      "status_notes": "Open in general / independent for Borel classes (Debs-Saint Raymond 1996). Affirmative when X is Polish or Y is countable.",
+      "status_notes": "Open in general / independent for Borel classes (Debs-Saint Raymond 1996). Affirmative when X is Polish or Y is countable. Literature check 2026-12-09: reported resolved (yes, in ZFC) by W. Just and H. Wicke, Some conditions under which tri-quotient or compact-covering maps are inductively perfect, Topology Appl. 55 (1994), 289-305, DOI 10.1016/0166-8641(94)90043-4, Theorem 2.4; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 613,
       "id": "TBE-OP-0613"
     },
@@ -20933,7 +20933,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.1.5, p. 541",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999).",
+      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999). Literature check 2026-12-09: reported resolved (no, in ZFC) by A. G. Leiderman, Adequate families of sets and function spaces, Comment. Math. Univ. Carolin. 29 (1988), no. 1, 31-39 (MR937546), Proposition 1, Theorem 2 and Example 2 (pp. 33-38), building on M. Talagrand, A new countably determined Banach space; full text audited; not yet formalised here.",
       "rank": 640,
       "id": "TBE-OP-0640"
     },
@@ -21546,7 +21546,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.10, Open Problem 7.10.1, p. 511",
       "axioms_or_forcing_note": "ZFC (classical M-equivalence invariance problem).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by ZhouXiang Huang, 'Countable compactness is A-invariant', arXiv:2610.12131v1 [math.GN], 8 Oct 2026, unrefereed preprint; caveat: unrefereed preprint; not yet formalised here.",
       "rank": 662,
       "id": "TBE-OP-0662"
     },
@@ -22450,7 +22450,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20 (Rogers), Question 20, p. 308",
       "axioms_or_forcing_note": "ZFC open; known 1-dimensional locally connected homogeneous continua are S^1 and the Menger universal curve",
-      "status_notes": "Open in ZFC; solenoids are homogeneous curves containing arcs but are not arcwise connected.",
+      "status_notes": "Open in ZFC; solenoids are homogeneous curves containing arcs but are not arcwise connected. Literature check 2026-12-09: reported resolved (no, in ZFC) by Janusz R. Prajs, A homogeneous arcwise connected non-locally-connected curve, Amer. J. Math. 124 (2002), no. 4, 649-675, DOI 10.1353/ajm.2002.0023 (main result as stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 694,
       "id": "TBE-OP-0694"
     },
@@ -22892,7 +22892,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 37 (Prajs), Question 4, p. 347",
       "axioms_or_forcing_note": "ZFC (implies weak chainability of path-connected homogeneous continua)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. R. Prajs, Uniformly path connected homogeneous continua, Topology Proceedings 48 (2016), 299-308 (main theorem, stated in the abstract); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 710,
       "id": "TBE-OP-0710"
     },
@@ -23221,7 +23221,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Classic problems, p. 184",
       "axioms_or_forcing_note": "ZFC (Kato proved equivalence with Nadler's question on whether C(X) has the property of Kelley)",
-      "status_notes": "Open in ZFC as of 2026. Major open problem on the property of Kelley in continuum theory.",
+      "status_notes": "Open in ZFC as of 2026. Major open problem on the property of Kelley in continuum theory. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, Property of Kelley for the Cartesian products and hyperspaces, Proc. Amer. Math. Soc. 136 (2008), no. 1, 341-346, DOI 10.1090/S0002-9939-07-08650-9 (main example; abstract read via Crossref); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 722,
       "id": "TBE-OP-0722"
     },
@@ -23250,7 +23250,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9, Remark after Theorem 9.18, p. 62",
       "axioms_or_forcing_note": "Filter Dichotomy implies NCF (Blass-Laflamme); the converse is explicitly open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent no) by H. Mildenberger and S. Shelah, 'The near coherence of filters principle does not imply the filter dichotomy principle', Trans. Amer. Math. Soc. 361 (2009), no. 5, 2305-2317, DOI 10.1090/S0002-9947-08-04806-X; Shelah publication no. 894; full text audited; not yet formalised here.",
       "rank": 723,
       "id": "TBE-OP-0723"
     },
@@ -23930,7 +23930,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 7.5 Notes, p. 775",
       "axioms_or_forcing_note": "Open in ZFC; related to Bella-Porter-Woods bounds on H-closed cardinalities.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Dow, J. R. Porter, Cardinalities of H-closed spaces, Topology Proc. 7 (1982) 27-50 (original result |X| <= 2^{psi_c(X)} for H-closed X); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 747,
       "id": "TBE-OP-0747"
     },
@@ -24070,7 +24070,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.5, p. 625",
       "axioms_or_forcing_note": "ZFC question; consistent examples constructed under CH.",
-      "status_notes": "Bridges almost disjoint families and Banach space geometry of C(K) spaces with few operators.",
+      "status_notes": "Bridges almost disjoint families and Banach space geometry of C(K) spaces with few operators. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Koszmider and N. J. Laustsen, A Banach space induced by an almost disjoint family, admitting only few operators and decompositions, Adv. Math. 381 (2021) 107613; full text audited; not yet formalised here.",
       "rank": 752,
       "id": "TBE-OP-0752"
     },
@@ -24373,7 +24373,7 @@
       "source_id": "gao-2009-invariant-descriptive-set-theory",
       "locator": "Ch. 15, p. 349",
       "axioms_or_forcing_note": "Open in ZFC; one of the primary unresolved edges in the Pi^0_3 Borel reducibility diagram.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by Ruijun Wang, Comparisons of benchmark equivalence relations, arXiv:2610.35025 (math.LO), Theorem 1.5 (restated as Theorem 4.9, Section 4.5): c_0 is not Borel reducible to measure equivalence; caveat: unrefereed preprint; not yet formalised here.",
       "rank": 763,
       "id": "TBE-OP-0763"
     },
@@ -24959,7 +24959,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 5(b), p. 571",
       "axioms_or_forcing_note": "Consistency question; without CH, [0, omega_2] is not a continuous image of omega*, motivating the Banach-space embedding test.",
-      "status_notes": "Open consistency problem.",
+      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by C. Brech and P. Koszmider, On universal Banach spaces of density continuum, Israel J. Math. 190 (2012) 93-110, arXiv:1005.3530; full text audited; not yet formalised here.",
       "rank": 784,
       "id": "TBE-OP-0784"
     },
@@ -24986,7 +24986,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 21, p. 577",
       "axioms_or_forcing_note": "Consistency question; topological counterpart of Question 20 on non-primariness of C(omega*).",
-      "status_notes": "Open consistency problem.",
+      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Saharon Shelah, More on tie-points and homeomorphism in N*, Fund. Math. 203 (2009), no. 3, 191-210, DOI 10.4064/fm203-3-1, arXiv:0711.3038, Theorem 1.2 (proved as Theorem 3.1, Section 3); full text audited; not yet formalised here.",
       "rank": 785,
       "id": "TBE-OP-0785"
     },
@@ -25208,7 +25208,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 7 (Godefroy), Problem 3.4, p. 185",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Talagrand built a non-Namioka compactum where joint continuity fails on a non-meagre set, while total absence of joint continuity points remains open. Lean statement corrected on 2026-12-09: added Nonempty B and Nonempty K, without which B = Empty trivially witnessed the existential.",
+      "status_notes": "Open in ZFC; Talagrand built a non-Namioka compactum where joint continuity fails on a non-meagre set, while total absence of joint continuity points remains open. Lean statement corrected on 2026-12-09: added Nonempty B and Nonempty K, without which B = Empty trivially witnessed the existential. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Mykhaylyuk and R. Pol, On a problem of Talagrand concerning separately continuous functions, arXiv:1809.05799 (v2, 2019); J. Inst. Math. Jussieu 20 (2021) 1719-1728, doi:10.1017/S1474748019000677. Theorem 1.2 and the remark following it (p. 2); full text audited; not yet formalised here.",
       "rank": 793,
       "id": "TBE-OP-0793"
     },
@@ -25634,7 +25634,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Watson), Problem 4, p. 103",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson), Problem 4, p. 103; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson), Problem 4, p. 103; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Reinhold, Finite intervals in the lattice of topologies, Applied Categorical Structures 8 (2000) 367-376, DOI 10.1023/A:1008647423701 (also in Papers in Honour of Bernhard Banaschewski, Springer 2000); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 808,
       "id": "TBE-OP-0808"
     },
@@ -26522,7 +26522,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.1.4 (K-analytic), p. 540",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999).",
+      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999). Literature check 2026-12-09: reported resolved (no, in ZFC) by A. G. Leiderman, Adequate families of sets and function spaces, Comment. Math. Univ. Carolin. 29 (1988), no. 1, 31-39 (MR937546, Zbl 0653.54012), Theorem 2 and Example 2; full text audited; not yet formalised here.",
       "rank": 840,
       "id": "TBE-OP-0840"
     },
@@ -28542,7 +28542,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 3 (Bellamy, The Fixed Point Property in Dimension One), p. 34",
       "axioms_or_forcing_note": "ZFC open problem; Minc (1996) refuted the general weakly chainable tree-like FPP question (p. 33), leaving the uniquely arcwise connected case open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. Sobolewski, A weakly chainable uniquely arcwise connected continuum without the fixed point property, Fundamenta Mathematicae 228 (2015), no. 1, 81-86; full text audited; not yet formalised here.",
       "rank": 912,
       "id": "TBE-OP-0912"
     },
@@ -28598,7 +28598,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 4 (Chigogidze–Kawamura–Tymchatyn, Menger Manifolds), Problem 6.4.3, p. 78",
       "axioms_or_forcing_note": "ZFC open problem; Sakai proved every Z-set in μ¹ is the fixed-point set of a homeomorphism, while arbitrary nonempty closed sets remain open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Yutaka Iwamoto, Structure of Menger manifolds and transformation groups, doctoral thesis, University of Tsukuba, January 1996, Chapter VI, Section 6.1, Theorem 6.1.1 (p. 47-48 of the thesis); full text audited; not yet formalised here.",
       "rank": 914,
       "id": "TBE-OP-0914"
     },
@@ -29292,7 +29292,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 37 (Prajs), Question 5, p. 347",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. R. Prajs, Uniformly path connected homogeneous continua, Topology Proc. 48 (2016); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 939,
       "id": "TBE-OP-0939"
     },
@@ -29320,7 +29320,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Charatonik, Means on arc-like continua, p. 198",
       "axioms_or_forcing_note": "ZFC (known to fail for sin(1/x)-curve, pseudo-arc, and Knaster continua)",
-      "status_notes": "Open in ZFC as of 2026. Bacon's 1970 problem asking whether the arc is the unique chainable continuum admitting a mean.",
+      "status_notes": "Open in ZFC as of 2026. Bacon's 1970 problem asking whether the arc is the unique chainable continuum admitting a mean. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Sobolewski, Means on chainable continua, Proc. Amer. Math. Soc. 136 (2008), no. 10, 3701-3707, DOI 10.1090/S0002-9939-08-09414-8, Theorem 2. Independently: A. Illanes and H. Villanueva, 'The arc is the only chainable continuum admitting a mean' (not read); full text audited; not yet formalised here.",
       "rank": 940,
       "id": "TBE-OP-0940"
     },
@@ -29406,7 +29406,7 @@
       "source_id": "blass-2003-combinatorial-cardinal",
       "locator": "Sec. 9 & 11, pp. 65, 82",
       "axioms_or_forcing_note": "P-point without Q-point holds in the Laver model; the reverse separation remains open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. W. Miller, There are no Q-points in Laver's model for the Borel conjecture, Proc. Amer. Math. Soc. 78 (1980) 103-106, DOI 10.1090/S0002-9939-1980-0548093-2, Theorem 2 (Mathias, Taylor) and closing Remark (4); full text audited; not yet formalised here.",
       "rank": 943,
       "id": "TBE-OP-0943"
     },
@@ -30437,7 +30437,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 24 (Nyikos), Section 5, Problem 4, p. 213; Chodounsky-Dow 2013",
       "axioms_or_forcing_note": "Nyikos proved Axiom Omega implies omega_1* has nontrivial autohomeomorphisms, and Chodounsky-Dow studied rigidity consequences of Katowice-type hypotheses; open for N*.",
-      "status_notes": "Open (Nyikos Ch. 24, Problem 4).",
+      "status_notes": "Open (Nyikos Ch. 24, Problem 4). Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Chodounsky, A. Dow, K. P. Hart, H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', arXiv:1307.3930 (v2, 2015), Topology Appl. (2016); main result stated in the abstract and proved in Section 2 (pp. 2-5); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 980,
       "id": "TBE-OP-0980"
     },
@@ -30961,7 +30961,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 33.8, p. 122",
       "axioms_or_forcing_note": "Pure descriptive-set-theoretic problem in ZFC.",
-      "status_notes": "Surviving open problem of Mauldin.",
+      "status_notes": "Surviving open problem of Mauldin. Literature check 2026-12-09: reported independent of ZFC by G. Hjorth, Universal co-analytic sets, Proc. Amer. Math. Soc. 124 (1996), no. 12, 3867-3873, DOI 10.1090/S0002-9939-96-03494-6 (main results); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 999,
       "id": "TBE-OP-0999"
     },
@@ -31499,7 +31499,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems K6, p. 39",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems K6, p. 39; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems K6, p. 39; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent no) by K. Kunen, 'Locally Connected HL Compacta', arXiv:0808.2795 (2008), Theorem 1.1 (with Lemma 2.3 and Theorem 2.5); question attributed by Nyikos (1982) to M. E. Rudin, as stated in Kunen's introduction; full text audited; not yet formalised here.",
       "rank": 1018,
       "id": "TBE-OP-1018"
     },
@@ -31553,7 +31553,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, Open Problem 4, p. 130",
       "axioms_or_forcing_note": "ZFC (equivalent to sequentiality of compact countable unions of compact sequential spaces)",
-      "status_notes": "Open in ZFC as of 2026. Arhangel'skii's Open Problem 4 on compactifications of N with sequential remainder.",
+      "status_notes": "Open in ZFC as of 2026. Arhangel'skii's Open Problem 4 on compactifications of N with sequential remainder. Literature check 2026-12-09: reported independent of ZFC by Alan Dow, Compact C-closed spaces need not be sequential, Acta Math. Hungarica 153 (2017) 1-15 : Introduction, problem (3) (Rancin's reformulation of Arhangel'skii's question), Theorem 3.1 (consistent counterexample); full text audited; not yet formalised here.",
       "rank": 1020,
       "id": "TBE-OP-1020"
     },
@@ -34169,7 +34169,7 @@
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.8 (S-stability part), p. 657",
       "axioms_or_forcing_note": "Open in ZFC; X x (omega + 1) is always S-stable.",
-      "status_notes": "Published in Arhangel'skii (1991).",
+      "status_notes": "Published in Arhangel'skii (1991). Literature check 2026-12-09: reported resolved (no, in ZFC) by H. Michalewski, An answer to a question of Arhangel'skii, Comment. Math. Univ. Carolinae 42(3) (2001), 545-550, Theorem 2 and the paragraph following it (Section 3, pp. 548-550); full text at; full text audited; not yet formalised here.",
       "rank": 1114,
       "id": "TBE-OP-1114"
     },
@@ -35684,7 +35684,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.4, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; compact Mal'tsev spaces are Dugundji compacta (Uspenskii), but whether every one is a retract of a compact group remains open.",
+      "status_notes": "Open in ZFC; compact Mal'tsev spaces are Dugundji compacta (Uspenskii), but whether every one is a retract of a compact group remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by R. Cauty, 'Espaces de Maltsev compacts qui ne sont pas des retractes de groupes compacts', Bull. Polish Acad. Sci. Math. 46 (1998), no. 1, 67-70 (primary; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 1168,
       "id": "TBE-OP-1168"
     },
@@ -35966,7 +35966,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Charatonik et al.), Problem 27, p. 326",
       "axioms_or_forcing_note": "ZFC open; companion to the C(X) fixed-point problem for dendroids",
-      "status_notes": "Open in ZFC; open alongside the C(X) and F_n(X) fixed-point problems for dendroids.",
+      "status_notes": "Open in ZFC; open alongside the C(X) and F_n(X) fixed-point problems for dendroids. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Robert Cauty, 'Sur l'approximation interne des dendroïdes par des arbres', 29-page preprint (TeX dated 2007-10-15), Université Paris 6; full text audited; not yet formalised here.",
       "rank": 1178,
       "id": "TBE-OP-1178"
     },
@@ -36156,7 +36156,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-5, p. 239",
       "axioms_or_forcing_note": "Open in ZFC; proved for planar continua in the Euclidean metric and when the midset map is continuous, open for general metric continua.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. A. de Almeida, The Double Midset Conjecture for Metric Continua, Zenodo preprint v1, 22 Nov 2026, doi:10.5281/zenodo.24447758, Theorem A (Section 1.2; proof in Section 12), with Theorems B, C and Theorem 11.1; caveat: unrefereed preprint; backed by an Apache-2.0 external Lean 4 development (not yet ported here); not yet formalised here.",
       "rank": 1185,
       "id": "TBE-OP-1185"
     },
@@ -36265,7 +36265,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 123, p. 384",
       "axioms_or_forcing_note": "ZFC open problem; Swingle (1931) constructed widely connected subsets of ℝ², while complete metrizability remains open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. S. Lipham, Widely-connected sets in the bucket-handle continuum, Fund. Math. 240 (2018), DOI 10.4064/fm378-3-2017, arXiv:1608.00292; full text audited; not yet formalised here.",
       "rank": 1189,
       "id": "TBE-OP-1189"
     },
@@ -36428,7 +36428,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 202, p. 395",
       "axioms_or_forcing_note": "ZFC open problem; known for compacta (hereditarily locally connected continua are 1-dimensional curves) and implied by Houston Problem 205.",
-      "status_notes": "Open in ZFC. Lean statement corrected on 2026-12-09: added ConnectedSpace X, matching the literature's convention (without connectedness, totally disconnected 2-dimensional separable metrizable spaces vacuously satisfied IsHereditarilyLocallyConnected).",
+      "status_notes": "Open in ZFC. Lean statement corrected on 2026-12-09: added ConnectedSpace X, matching the literature's convention (without connectedness, totally disconnected 2-dimensional separable metrizable spaces vacuously satisfied IsHereditarilyLocallyConnected). Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Levin and E. D. Tymchatyn, On the dimension of almost n-dimensional spaces, Proc. Amer. Math. Soc. 127 (1999), no. 9, 2793-2795, DOI 10.1090/S0002-9939-99-04846-7 (corollary answering Duda's question); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 1195,
       "id": "TBE-OP-1195"
     },
@@ -36847,7 +36847,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 53, p. 287",
       "axioms_or_forcing_note": "ZFC (known when X is the pseudo-arc; general case open)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Martinez-de-la-Vega and P. Minc, Uncountable families of metric compactifications of the ray, Topology Appl. 173 (2014) 28-31, DOI 10.1016/j.topol.2014.04.018 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 1210,
       "id": "TBE-OP-1210"
     },
@@ -37558,7 +37558,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 106, p. 176",
       "axioms_or_forcing_note": "ZFC (known for dim(X) > 2, locally connected X, HI X, and products)",
-      "status_notes": "Open in ZFC as of 2026. Only the 2-dimensional non-locally-connected non-HI case remains open.",
+      "status_notes": "Open in ZFC as of 2026. Only the 2-dimensional non-locally-connected non-HI case remains open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Levin, Y. Sternfeld, The space of subcontinua of a 2-dimensional continuum is infinite dimensional, Proc. Amer. Math. Soc. 125 (1997) 2771-2775, DOI 10.1090/S0002-9939-97-04172-5 (main theorem: dim X = 2 implies dim C(X) = infinity); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 1236,
       "id": "TBE-OP-1236"
     },
@@ -37585,7 +37585,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 151, p. 180",
       "axioms_or_forcing_note": "ZFC (Bellamy's Stayman Winesap apples prize problem)",
-      "status_notes": "Open in ZFC as of 2026. Central open problem in the theory of Jones's set function T.",
+      "status_notes": "Open in ZFC as of 2026. Central open problem in the theory of Jones's set function T. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Camargo and C. Uzcategui, Continuity of the Jones' set function T, Proc. Amer. Math. Soc. 145 (2017) 893-899, DOI 10.1090/proc/13379, arXiv:1511.07083; Corollary 3.8 (arXiv p. 5), via Theorems 3.4 and 3.7 (pp. 4-5); full text audited; not yet formalised here.",
       "rank": 1237,
       "id": "TBE-OP-1237"
     },
@@ -39308,7 +39308,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 94, p. 65",
       "axioms_or_forcing_note": "ZFC (Steiner proved every topology has a lattice complement; T1-complements of Hausdorff topologies remain open)",
-      "status_notes": "Open in ZFC as of 2026. Steiner (1966) proved that the full lattice of topologies is complemented, and Steiner-Steiner / Anderson-Stewart / Watson analyzed T1-complements extensively, yet whether every Hausdorff (or even completely regular) topology has a T1-complement remains open.",
+      "status_notes": "Open in ZFC as of 2026. Steiner (1966) proved that the full lattice of topologies is complemented, and Steiner-Steiner / Anderson-Stewart / Watson analyzed T1-complements extensively, yet whether every Hausdorff (or even completely regular) topology has a T1-complement remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. G. Tkachenko, V. V. Tkachuk, R. G. Wilson, I. V. Yaschenko, 'No submaximal topology on a countable set is T1-complementary', Proc. Amer. Math. Soc. 128 (2000), no. 1, 287-297; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 1298,
       "id": "TBE-OP-1298"
     },
@@ -40622,7 +40622,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 15, Problem 2' (part 1, ?385), p. 256",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Known to fail in non-metrizable CDH spaces (Fitzpatrick-Zhou and Watson-Simon examples); open for metrizable spaces and even for metric continua.",
+      "status_notes": "Open in ZFC. Known to fail in non-metrizable CDH spaces (Fitzpatrick-Zhou and Watson-Simon examples); open for metrizable spaces and even for metric continua. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. van Mill, A countable dense homogeneous space with a dense rigid open subspace, Fund. Math. 201 (2008) 91-98, DOI 10.4064/fm201-1-3; Example 1.1 (p. 92) and Theorem 4.1 (p. 96). Author's copy:; full text audited; not yet formalised here.",
       "rank": 1345,
       "id": "TBE-OP-1345"
     },
@@ -40707,7 +40707,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 11, p. 574",
       "axioms_or_forcing_note": "Consistency question; Argyros proved every subsequentially complete Boolean algebra contains an uncountable independent family.",
-      "status_notes": "Open consistency problem.",
+      "status_notes": "Open consistency problem. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Koszmider and S. Shelah, Independent families in Boolean algebras with some separation properties, Algebra Universalis 69 (2013) 305-312, DOI 10.1007/s00012-013-0227-2, arXiv:1209.0177, Theorem 1.4 (p. 2, proof pp. 2-3 of the arXiv version); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1348,
       "id": "TBE-OP-1348"
     },
@@ -41995,7 +41995,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Chattanooga 1996, Problem 1, p. 153",
       "axioms_or_forcing_note": "ZFC (Noble showed all but countably many factors must be countably compact)",
-      "status_notes": "Open in ZFC as of 2026. Classic Noble problem on whether an uncountable product of noncompact Tychonoff spaces can be a k-space.",
+      "status_notes": "Open in ZFC as of 2026. Classic Noble problem on whether an uncountable product of noncompact Tychonoff spaces can be a k-space. Literature check 2026-12-09: reported resolved (yes, in ZFC) by N. Noble, Products of uncountably many k-spaces, Proc. Amer. Math. Soc. 31 (1972), no. 2, 609-612, DOI 10.1090/S0002-9939-1972-0287503-0 (abstract: for each regular cardinal n an example X, not n-aleph0-compact, with X^n a k-space); caveat: unconfirmed: abstract only, primary text not read; Comfort (1996) still posed the question; primary text and Comfort Discussion 2.3 not read; not yet formalised here.",
       "rank": 1394,
       "id": "TBE-OP-1394"
     },
@@ -42652,7 +42652,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 4 (compact metrizable linear case), p. 605",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Krupski and Marciszewski (2016) refuted the non-compact metrizable version; the compact metrizable case remains open.",
+      "status_notes": "Krupski and Marciszewski (2016) refuted the non-compact metrizable version; the compact metrizable case remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by R. Pol, On metrizable E with C_p(E) not homeomorphic to C_p(E) x C_p(E), Mathematika 42 (1995) 49-55, Thms 3.1/4.1 (Cook continuum case); full text audited; not yet formalised here.",
       "rank": 1417,
       "id": "TBE-OP-1417"
     },
@@ -43243,7 +43243,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 87, p. 52",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. V. Osipov, On properties close to Polish cofinality in spaces of Baire-one and continuous functions, arXiv:2610.04487v1 (3 Oct 2026), Theorem 4.3 (pp. 8-9), restated as Theorem 7.2 (p. 13); caveat: unrefereed preprint; not yet formalised here.",
       "rank": 1438,
       "id": "TBE-OP-1438"
     },
@@ -43378,7 +43378,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Unknown after Theorem 5.2, p. 209",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; C_k(P) for the irrationals is stratifiable, while C_k(Q) is a central test case for stratifiability of C_k(X).",
+      "status_notes": "Open in ZFC; C_k(P) for the irrationals is stratifiable, while C_k(Q) is a central test case for stratifiability of C_k(X). Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, Non-stratifiability of C_k(X) for a class of separable metrizable X, Topology Appl. 154 (2007), no. 7, 1489-1492 (ScienceDirect pii S0166864106002914), Theorem 1 and Problem 2; full text audited; not yet formalised here.",
       "rank": 1443,
       "id": "TBE-OP-1443"
     },
@@ -47658,7 +47658,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 162, p. 390",
       "axioms_or_forcing_note": "ZFC open problem; Camargo–Uzcátegui (2017) proved continuity of T implies T-additivity (Houston P161), while P162 remains open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Camargo and C. Uzcátegui, 'Continuity of the Jones' set function T', Proc. Amer. Math. Soc. 145 (2017), no. 2, 893-899, DOI 10.1090/proc/13379, arXiv:1511.07083; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 1596,
       "id": "TBE-OP-1596"
     },
@@ -47767,7 +47767,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 2 (part 2), p. 90",
       "axioms_or_forcing_note": "ZFC open problem; verified for orientable and non-orientable local Cantor bundles (including solenoids).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Heath, 'A non-treelike continuum that is not the 2-to-1 image of any continuum', Proc. Amer. Math. Soc. 124 (1996), no. 11, 3571-3578, DOI 10.1090/S0002-9939-96-03735-5 (main theorem; abstract read); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 1600,
       "id": "TBE-OP-1600"
     },
@@ -48182,7 +48182,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 18, p. 307",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by A. Illanes, 'Hereditarily non-weakly chainable continua in products of plane continua', Fundamenta Mathematicae 239 (2017), 19-27, DOI 10.4064/fm315-10-2016; Theorem 4.1 (p. 25), Corollary 4.2 (p. 26); full text audited; not yet formalised here.",
       "rank": 1615,
       "id": "TBE-OP-1615"
     },
@@ -49484,7 +49484,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G3, p. 115",
       "axioms_or_forcing_note": "ZFC (Swingle constructed planar widely connected sets; complete metrizability open)",
-      "status_notes": "Open in ZFC as of 2026. Classic problem of Erdos on whether a widely connected space can be completely metrizable.",
+      "status_notes": "Open in ZFC as of 2026. Classic problem of Erdos on whether a widely connected space can be completely metrizable. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. S. Lipham, Widely-connected sets in the bucket-handle continuum, Fund. Math. 240 (2018), DOI 10.4064/fm378-3-2017, arXiv:1608.00292 (v8); Theorem 4 (Section 6, pp. 9-12 of arXiv v8), using Propositions 1, 6, 7, 8, 9; full text audited; not yet formalised here.",
       "rank": 1662,
       "id": "TBE-OP-1662"
     },
@@ -50138,7 +50138,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.3, p. 6",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Literature check 2026-12-09: reported resolved (no, in ZFC) by C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102 (2024), Section 2, Theorem 13 and Corollary 14 (pp. 6-7); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1685,
       "id": "TBE-OP-1685"
     },
@@ -50366,7 +50366,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 2, p. 103",
       "axioms_or_forcing_note": "Exists under CH; Velickovic showed a nontrivial (somewhere trivial) autohomeomorphism is consistent with MA + not-CH. Totally nontrivial under MA + not-CH remains open.",
-      "status_notes": "Still open in Hart-van Mill (2025), Problem 3.",
+      "status_notes": "Still open in Hart-van Mill (2025), Problem 3. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by S. Shelah and J. Steprāns, 'Martin's Axiom is consistent with the existence of nowhere trivial automorphisms', Proc. Amer. Math. Soc. 130 (2002), no. 7, 2097-2106, DOI 10.1090/S0002-9939-01-06280-3, arXiv:math/0011166; full text audited; not yet formalised here.",
       "rank": 1693,
       "id": "TBE-OP-1693"
     },
@@ -50512,7 +50512,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10 (Rudin), Conjecture 16 (paracompactness), p. 191",
       "axioms_or_forcing_note": "Companion to normality of box(omega+1)^{omega_1}; very little is known about uncountable box products in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. Brian Lawrence, Failure of normality in the box product of uncountably many real lines, Trans. Amer. Math. Soc. 348 (1996), no. 1, 187-203, DOI 10.1090/S0002-9947-96-01375-X, Zbl 0864.54017 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 1698,
       "id": "TBE-OP-1698"
     },
@@ -50944,7 +50944,7 @@
       "source_id": "todorcevic-2007-walks-on-ordinals",
       "locator": "Question 2.2.18, p. 47",
       "axioms_or_forcing_note": "T(rho_1) is always a coherent Aronszajn tree; whether coherence forces non-specialness in ZFC is open.",
-      "status_notes": "Surviving open problem from Walks on Ordinals. Lean statement corrected on 2026-12-09: C is now required to be a genuine ladder/C-sequence (ruling out C = empty), rho_1 satisfies the base case rho_1(alpha, alpha) = 0 and step recurrence, and specialty is stated for the actual walk tree T(rho_1) of restrictions.",
+      "status_notes": "Surviving open problem from Walks on Ordinals. Lean statement corrected on 2026-12-09: C is now required to be a genuine ladder/C-sequence (ruling out C = empty), rho_1 satisfies the base case rho_1(alpha, alpha) = 0 and step recurrence, and specialty is stated for the actual walk tree T(rho_1) of restrictions. Literature check 2026-12-09: reported resolved (yes, in ZFC) by T. Inamdar and A. Rinot, 'Walks on uncountable ordinals and non-structure theorems for higher Aronszajn lines', arXiv:2410.08757 (v1, Oct 2024), Section 6: Lemma 6.4 (p. 38) and Lemma 6.5 (pp. 39-40), specialised to mu = omega; full text audited; not yet formalised here.",
       "rank": 1713,
       "id": "TBE-OP-1713"
     },
@@ -51253,7 +51253,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.6(3), p. 625",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Third part of Koszmider's Problem 9.6.",
+      "status_notes": "Third part of Koszmider's Problem 9.6. Literature check 2026-12-09: reported resolved (yes, in ZFC) by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek, A. Salguero-Alarcon, 'Sailing over three problems of Koszmider', J. Funct; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1724,
       "id": "TBE-OP-1724"
     },
@@ -52594,7 +52594,7 @@
       "source_id": "spm-bulletin-18",
       "locator": "Unsolved Issue 17 (CH)",
       "axioms_or_forcing_note": "Conditional on CH; tracked as open through SPM Bulletin Issue 34+.",
-      "status_notes": "Open in SPM Bulletin.",
+      "status_notes": "Open in SPM Bulletin. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Szewczak, T. Weiss, L. Zdomskyy, Small Hurewicz and Menger sets which have large continuous images, arXiv:2406.12609 (v2, 27 Feb 2026); full text audited; not yet formalised here.",
       "rank": 1772,
       "id": "TBE-OP-1772"
     },
@@ -52763,7 +52763,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 15 (Fitzpatrick-Zhou, Densely Homogeneous Spaces), Problem 6, p. 257",
       "axioms_or_forcing_note": "Exists under CH or MA (Fitzpatrick-Zhou; Baldwin-Beaudoin); ZFC existence was posed as Problem 6.",
-      "status_notes": "Classic OPIT I Problem 6; note that later ZFC constructions of non-Polish CDH spaces (e.g. via Bernstein/meager constructions or under weak axioms) were studied extensively by van Mill, Medini, and Hernandez-Gutierrez-Hrusak-van Mill, while the size-aleph_1 variant Problem 6' remains subtle.",
+      "status_notes": "Classic OPIT I Problem 6; note that later ZFC constructions of non-Polish CDH spaces (e.g. via Bernstein/meager constructions or under weak axioms) were studied extensively by van Mill, Medini, and Hernandez-Gutierrez-Hrusak-van Mill, while the size-aleph_1 variant Problem 6' remains subtle. Literature check 2026-12-09: reported resolved (yes, in ZFC) by R. Hernandez-Gutierrez, M. Hrusak, J. van Mill, Countable dense homogeneity and lambda-sets, Fund. Math. 226 (2014) 157-172, DOI 10.4064/fm226-2-5: Theorem 4.1 (pp. 160-162), Lemma 2.3, Corollaries 4.2-4.3; full text audited; not yet formalised here.",
       "rank": 1778,
       "id": "TBE-OP-1778"
     },
@@ -53692,7 +53692,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 22, Problem 532 (part 1), p. 359",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Known when P is a continuous lattice (Theorem 4.1); Lawson and Mislove conjectured continuous L-domains characterize the exact class. Lean definition IsContinuousLDomain corrected on 2026-12-09: suprema of subsets of a principal ideal down(x) are now taken within down(x) (making down(x) a complete lattice), rather than requiring global suprema in P (which restricted to continuous bc-domains with bottom).",
+      "status_notes": "Open in ZFC. Known when P is a continuous lattice (Theorem 4.1); Lawson and Mislove conjectured continuous L-domains characterize the exact class. Lean definition IsContinuousLDomain corrected on 2026-12-09: suprema of subsets of a principal ideal down(x) are now taken within down(x) (making down(x) a complete lattice), rather than requiring global suprema in P (which restricted to continuous bc-domains with bottom). Literature check 2026-12-09: reported resolved (yes, in ZFC) by Ying-Ming Liu and Ji-Hua Liang, Solutions to two problems of J. D. Lawson and M. Mislove, Topology and its Applications 69 (1996), no. 2, 153-164, DOI 10.1016/0166-8641(95)00083-6, Zbl 0853.54005; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 1811,
       "id": "TBE-OP-1811"
     },
@@ -55321,7 +55321,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 4 variant, p. 605",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. While Krupski and Marciszewski (2016) settled the non-compact metrizable case negatively, all three equivalences (l, u, t) for compact metrizable spaces remain open.",
+      "status_notes": "Open as of 2026. While Krupski and Marciszewski (2016) settled the non-compact metrizable case negatively, all three equivalences (l, u, t) for compact metrizable spaces remain open. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. van Mill, J. Pelant, R. Pol, Note on function spaces with the topology of pointwise convergence, Arch. Math. (Basel) 80 (2003), no. 6, 655-663, DOI 10.1007/s00013-003-0032-9, Theorem 1.1 (p. 655), proved in Section 3 (pp. 657-660); full text audited; not yet formalised here.",
       "rank": 1869,
       "id": "TBE-OP-1869"
     },
@@ -59170,7 +59170,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.28 (S^2), p. 263",
       "axioms_or_forcing_note": "Smallest open sphere case of Question 4.28.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. de la Nuez González, The compact-open topology on the homeomorphism group of a surface without boundary is minimal, arXiv:2210.17280 (v3, 7 Nov 2022), DOI 10.48550/arXiv.2210.17280, Theorem 0.3 (p. 2) and Corollary 0.4; no journal version confirmed; full text audited; not yet formalised here.",
       "rank": 2006,
       "id": "TBE-OP-2006"
     },
@@ -59340,7 +59340,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 40(a), p. 397",
       "axioms_or_forcing_note": "Shakhmatov-Yanez (2021) proved class M is not closed under quotients (since free groups lie in M); closure under subgroups and finite products remains open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by T. Banakh, I. Guran, I. Protasov, Algebraically determined topologies on permutation groups, Topology Appl. 159 (2012) 2258-2268, arXiv:1201.0087, Theorem 2.1, Corollaries 3.1 and 3.2 (Section 3); full text audited; not yet formalised here.",
       "rank": 2012,
       "id": "TBE-OP-2012"
     },
@@ -59973,7 +59973,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 5 (?432), p. 299",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Natural next step beyond Ingram's 1972 atriodic simple-triod-like non-chainable continuum.",
+      "status_notes": "Open in ZFC. Natural next step beyond Ingram's 1972 atriodic simple-triod-like non-chainable continuum. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Minc, An atriodic simple-4-od-like continuum which is not simple-triod-like, Trans. Amer. Math. Soc. 338 (1993), no. 2, 537-552, DOI 10.1090/S0002-9947-1993-1197564-0 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 2035,
       "id": "TBE-OP-2035"
     },
@@ -60302,7 +60302,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 36, p. 285",
       "axioms_or_forcing_note": "ZFC (the n = 1 case is a classical theorem characterizing m-cells in C(X) via m-ods)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes and V. Martinez-de-la-Vega, 'Cells in n-fold hyperspaces', Colloq. Math. 152 (2018), no. 1, 45-53, DOI 10.4064/cm7223-9-2017, main theorem (abstract). The case n >= m is settled by an elementary argument (boundary bumping); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 2047,
       "id": "TBE-OP-2047"
     },
@@ -60331,7 +60331,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 26, p. 310",
       "axioms_or_forcing_note": "ZFC (known for n = 2 by Ingram and n = 3 by Minc; open for n >= 4)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn and H. A. Maldonado-Garcia, Combinatorial n-od covers of graphs, arXiv:2506.11979v1 (June 2025), Theorem 7.1 (p. 23, proof pp. 23-28); n = 2 case: W. T. Ingram, An atriodic tree-like continuum with positive span, Fund. Math. 77 (1972) 99-107; caveat: unrefereed preprint; not yet formalised here.",
       "rank": 2048,
       "id": "TBE-OP-2048"
     },
@@ -60801,7 +60801,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 3.1, p. 701",
       "axioms_or_forcing_note": "ZFC (proved by Bula for finite-dimensional Y, by Gutev for countable-dimensional Y, and by Levin-Rogers for compact X, Y; fails without dimension restriction by Dranishnikov).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Gutev and V. Valov, Open maps having the Bula property, Fund. Math. 205 (2009), no. 1, 91-104; full text audited; not yet formalised here.",
       "rank": 2065,
       "id": "TBE-OP-2065"
     },
@@ -60998,7 +60998,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 140, p. 179",
       "axioms_or_forcing_note": "ZFC (Bing proved every chainable continuum embeds in R^2)",
-      "status_notes": "Open in ZFC as of 2026. Classic Nadler-Quinn accessibility problem for arbitrary points of chainable continua.",
+      "status_notes": "Open in ZFC as of 2026. Classic Nadler-Quinn accessibility problem for arbitrary points of chainable continua. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Ammerlaan, A. Anušić, L. C. Hoehn, The Nadler-Quinn problem on accessible points of arc-like continua, arXiv:2407.09677 (2024); Adv. Math. 480 (2025), Paper No. 110491, MR 4947961. Theorem 1.1 (Main Theorem), p. 2; full text audited; not yet formalised here.",
       "rank": 2072,
       "id": "TBE-OP-2072"
     },
@@ -61054,7 +61054,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 27, p. 168",
       "axioms_or_forcing_note": "ZFC (Bellamy's tree-like continuum without FPP fails via a map not homotopic to the identity)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether tree-like continua have the fixed-point property for deformations.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether tree-like continua have the fixed-point property for deformations. Literature check 2026-12-09: reported resolved (yes, in ZFC) by C. L. Hagopian, The fixed-point property for deformations of tree-like continua, Fund. Math. 155 (1998), no. 2, 161-176, DOI 10.4064/fm-155-2-161-176; Theorem 1.2 and Corollary 1.3 (p. 162), proof Section 3 (pp. 163-174). Free PDF:; full text audited; not yet formalised here.",
       "rank": 2074,
       "id": "TBE-OP-2074"
     },
@@ -61082,7 +61082,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 35 (part 1), p. 169",
       "axioms_or_forcing_note": "ZFC (weaker than FPP, which fails for tree-like continua by Bellamy)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every continuous self-map of a tree-like continuum has at least a periodic point.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether every continuous self-map of a tree-like continuum has at least a periodic point. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029, Zbl 0863.54027 (main result); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2075,
       "id": "TBE-OP-2075"
     },
@@ -61247,7 +61247,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Some new questions, p. 187",
       "axioms_or_forcing_note": "ZFC (equivalently, every arcwise connected homogeneous continuum is a continuous image of the Cantor fan)",
-      "status_notes": "Open in ZFC as of 2026. Prajs's 2002 non-locally-connected arcwise connected homogeneous curve is uniformly path-connected.",
+      "status_notes": "Open in ZFC as of 2026. Prajs's 2002 non-locally-connected arcwise connected homogeneous curve is uniformly path-connected. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Janusz R. Prajs, Uniformly path connected homogeneous continua, Topology Proceedings 48 (2016), 299-308 (e-published 18 Jan 2016), main theorem stated in the abstract on p. 299; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 2081,
       "id": "TBE-OP-2081"
     },
@@ -61303,7 +61303,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Some new questions, p. 185",
       "axioms_or_forcing_note": "ZFC (any such continuum must be non-locally connected with countable-component open subsets)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every metric continuum maps continuously onto C(X).",
+      "status_notes": "Open in ZFC as of 2026. Asks whether every metric continuum maps continuously onto C(X). Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes, A continuum whose hyperspace of subcontinua is not its continuous image, Proc. Amer. Math. Soc. 135 (2007), no. 12, 4019-4022, DOI 10.1090/S0002-9939-07-08695-9 (main theorem, the whole paper); full text audited; not yet formalised here.",
       "rank": 2083,
       "id": "TBE-OP-2083"
     },
@@ -61385,7 +61385,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G8, p. 115",
       "axioms_or_forcing_note": "ZFC (must necessarily be infinite-dimensional if it exists)",
-      "status_notes": "Open in ZFC as of 2026. Asks for a universal hereditarily indecomposable metric continuum containing copies of all others.",
+      "status_notes": "Open in ZFC as of 2026. Asks for a universal hereditarily indecomposable metric continuum containing copies of all others. Literature check 2026-12-09: reported resolved (yes, in ZFC) by T. Maćkowiak, A universal hereditarily indecomposable continuum, Proc. Amer. Math. Soc. 94 (1985) 167-172, DOI 10.1090/S0002-9939-1985-0781076-0 (not read: bot-check block); full text audited; not yet formalised here.",
       "rank": 2086,
       "id": "TBE-OP-2086"
     },
@@ -62416,7 +62416,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 68, p. 58",
       "axioms_or_forcing_note": "Ungar (1978) proved this for compact metric spaces; Fitzpatrick and Lauer proved 1-homogeneity for all connected Hausdorff CDH spaces. 2-homogeneity is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. van Mill, On countable dense and n-homogeneity, Canad. Math. Bull. 56(4) (2013) 860-869, DOI 10.4153/CMB-2011-201-0, Theorem 5.1 (pp. 864-867), with Thm 3.1, Cor 3.2-3.3, Thm 3.4, Props 4.1-4.5, Lemmas 5.2-5.3, Prop 5.4; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2122,
       "id": "TBE-OP-2122"
     },
@@ -63110,7 +63110,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 3, Problem 15, p. 5",
       "axioms_or_forcing_note": "In the Miller model N* \\ {p} is C*-embedded for all p (Dow); under CH it fails at P-points. Open whether C*-embedding can hold for some points of N* and fail for others.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 15).",
+      "status_notes": "Open in 2025 (Hart-van Mill Problem 15). Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow, Extending real-valued functions in beta kappa, Fund. Math. 152 (1997), no. 1, 21-41, MR1434375, Section 3 (abstract and Section 1 state the result); full text audited; not yet formalised here.",
       "rank": 2147,
       "id": "TBE-OP-2147"
     },
@@ -63194,7 +63194,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 11, Question 12, p. 549",
       "axioms_or_forcing_note": "Open in ZFC; known under CH and under MA (Szymanski), open in ZFC alone.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Simon, A closed separable subspace of beta N which is not a retract, Trans. Amer. Math. Soc. 299 (1987), no. 2, 641-655, DOI 10.2307/2000518, MR869226 (full paper not obtained: AMS bot check); full text audited; not yet formalised here.",
       "rank": 2150,
       "id": "TBE-OP-2150"
     },
@@ -66207,7 +66207,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 14 (Martin-Mislove-Reed), Conjecture in Section 3, p. 385",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Cech-complete developable spaces admit continuous-dcpo models with measurements (Martin-Reed), while exact equivalence with Scott-domain models is open.",
+      "status_notes": "Open in ZFC; Cech-complete developable spaces admit continuous-dcpo models with measurements (Martin-Reed), while exact equivalence with Scott-domain models is open. Literature check 2026-12-09: reported resolved (no, in ZFC) by H. Bennett and D. Lutzer, Scott-representability of some spaces of Tall and Miskin, Applied General Topology 9(2) (2008) 281-292, DOI 10.4995/agt.2008.1807: Introduction p. 282, Lemma 2.3 and Corollary 2.4 pp. 284-285; full text audited; not yet formalised here.",
       "rank": 2258,
       "id": "TBE-OP-2258"
     },
@@ -66464,7 +66464,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 19 (end of section), p. 494",
       "axioms_or_forcing_note": "ZFC question (vacuously holds above no inaccessible if no strongly inaccessible cardinal exists).",
-      "status_notes": "Van Douwen showed a strongly inaccessible ordinal lacks such a base; Szentmiklóssy withdrew his unpublished claim for smaller cardinals, leaving the question open.",
+      "status_notes": "Van Douwen showed a strongly inaccessible ordinal lacks such a base; Szentmiklóssy withdrew his unpublished claim for smaller cardinals, leaving the question open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. Soukup and Z. Szentmiklóssy, Noetherian Properties, Large Cardinals, and Independence Around aleph_omega, arXiv:2512.10854v1 [math.LO], 11 Dec 2025: Theorem 1.1 (p. 2), proved as Theorem 2.10 (pp. 9-11) using Lemmas 2.1-2.4, Main Lemma, Theorems 2.6, 2.9; caveat: unrefereed preprint; not yet formalised here.",
       "rank": 2267,
       "id": "TBE-OP-2267"
     },
@@ -67231,7 +67231,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 32, p. 21",
       "axioms_or_forcing_note": "ZFC. Analogous to Okunev's theorem that every realcompact Gul'ko space is Lindelof Sigma.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n.",
+      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definition of Sokolov space used closed subsets of X and idempotent retractions; it now follows Tkachuk: for every sequence of closed sets F_n in X^n there is a continuous f : X -> X whose image has a countable network and with f^n(F_n) contained in F_n. Literature check 2026-12-09: reported resolved (no, in ZFC) by Masami Sakai, A monotonically retractable realcompact space which is not Lindelof, Topology Proceedings 52 (2018) 95-99 (e-published 22 Aug 2017), Question 1.2 (= Tkachuk 2005 Problem 3.9), Proposition 2.2 pp. 96-97; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2295,
       "id": "TBE-OP-2295"
     },
@@ -70394,7 +70394,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.10, p. 425",
       "axioms_or_forcing_note": "ZFC open; proved when G is locally compact (Megrelishvili), and fails when G is not Polish.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. van Mill, On the G-compactifications of the rational numbers, Monatsh. Math. 157 (2009) 257-266, DOI 10.1007/s00605-008-0024-8 (open access); full text audited; not yet formalised here.",
       "rank": 2408,
       "id": "TBE-OP-2408"
     },
@@ -70593,7 +70593,7 @@
       "source_id": "todorcevic-1997-topics-in-topology",
       "locator": "Ch. III, Sec. 23, Ex. 1, p. 120",
       "axioms_or_forcing_note": "Pure ZFC topological group embedding problem.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported resolved (no, in ZFC) by P.-E. Caprace and Y. Cornulier, On embeddings into compactly generated groups, Pacific J. Math. 269 (2014), no. 2, 305-321; arXiv:1211.5509. Theorem 1.2 (p. 2; proof Prop. 4.1, pp. 6-8) and Theorem 1.3 (p. 2; proof Prop. 5.1, Prop. 5.4, Cor. 5.5, pp. 8-10); full text audited; not yet formalised here.",
       "rank": 2415,
       "id": "TBE-OP-2415"
     },
@@ -71072,7 +71072,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 7.35(a), p. 301",
       "axioms_or_forcing_note": "ZFC question; by Theorem 7.33 no non-discrete locally minimal locally GTG topology exists on a countable bounded abelian group.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by Dekui Peng, Countably infinite bounded abelian groups admit no non-discrete locally minimal group topologies, arXiv:1912.12764 (2019), Theorem 1, pp. 1-2; full text audited; not yet formalised here.",
       "rank": 2432,
       "id": "TBE-OP-2432"
     },
@@ -71155,7 +71155,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 9.1(iii), p. 314",
       "axioms_or_forcing_note": "ZFC question dropping countable compactness from Question 9.1(ii).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by D. Shakhmatov, Convergent sequences in minimal groups, arXiv:0901.0175 (v1, 2009), Theorem 1.4 (p. 2), proof in Section 3 (pp. 4-7); relies on Dierolf-Schwanengel, Bull. Sci. Math. 101 (1977) 265-269, for minimality of dense subgroups of S(X); full text audited; not yet formalised here.",
       "rank": 2435,
       "id": "TBE-OP-2435"
     },
@@ -71186,7 +71186,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Problem 7.49, p. 304",
       "axioms_or_forcing_note": "ZFC conjecture; proved in the abelian case as Theorem 7.48.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by W. Xi, D. Dikranjan, W. He, Z. Xiao, Locally compact groups and locally minimal group topologies, Fund. Math. 244 (2019), no. 2, 109-124, DOI 10.4064/fm468-3-2018 (main connected-group theorem, as stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 2436,
       "id": "TBE-OP-2436"
     },
@@ -71692,7 +71692,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 6, p. 390",
       "axioms_or_forcing_note": "Topological-group analogue of the Menger-Nobeling embedding theorem.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by T. Banakh, L. Zdomskyy, Closed locally path-connected subspaces of finite-dimensional groups are locally compact, arXiv:1510.03604 (2015); Key Lemma 1.1 and Theorem 1.2 (p. 2), Corollary 1.4 (p. 3), Dimension Lemma 2.1 (p. 4), proof in Sec. 3 (pp. 4-5); full text audited; not yet formalised here.",
       "rank": 2454,
       "id": "TBE-OP-2454"
     },
@@ -71968,7 +71968,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 64, p. 377",
       "axioms_or_forcing_note": "ZFC open problem; related to Houston P65 (solved negatively by Prajs 1989).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by I. Krzemińska and J. R. Prajs, 'A non-g-contractible uniformly path connected continuum', Topology and its Applications 91 (1999), no. 2, 151-158, DOI 10.1016/S0166-8641(97)00194-6; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 2464,
       "id": "TBE-OP-2464"
     },
@@ -73189,7 +73189,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 3.3, p. 702",
       "axioms_or_forcing_note": "ZFC (follows from an affirmative answer to Problem 3.1).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Gutev and V. Valov, Open maps having the Bula property, Fund. Math. 205 (2009) 91-104, arXiv:0801.1904, Theorem 1.1 (p. 1), proof Sections 2-3 (pp. 2-5); full text audited; not yet formalised here.",
       "rank": 2508,
       "id": "TBE-OP-2508"
     },
@@ -73464,7 +73464,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 35 (part 2), p. 169",
       "axioms_or_forcing_note": "ZFC (homeomorphism specialization of Edwards's periodic-point problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every autohomeomorphism of a tree-like continuum has a periodic point.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether every autohomeomorphism of a tree-like continuum has a periodic point. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, A periodic point free homeomorphism of a tree-like continuum, Trans. Amer. Math. Soc. 348 (1996), no. 4, 1487-1519, DOI 10.1090/S0002-9947-96-01477-8, MR 96h:54029 (main result, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2518,
       "id": "TBE-OP-2518"
     },
@@ -73572,7 +73572,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Rogers), Question 2, p. 160",
       "axioms_or_forcing_note": "ZFC (rigid 1-dimensional HI continua exist, e.g., Cook's continuum)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether there exists a rigid finite-dimensional HI continuum of dimension > 1.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether there exists a rigid finite-dimensional HI continuum of dimension > 1. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Reńska, Rigid hereditarily indecomposable continua, Topology Appl. 126 (2002) 145-152, DOI 10.1016/S0166-8641(02)00075-5 (Zbl 1017.54018); full text audited; not yet formalised here.",
       "rank": 2522,
       "id": "TBE-OP-2522"
     },
@@ -73653,7 +73653,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G1, p. 114",
       "axioms_or_forcing_note": "ZFC (classic Erdos plane-connectivity problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks for a connected plane set meeting every vertical line in exactly two points with every nondegenerate connected subset also meeting some vertical line twice.",
+      "status_notes": "Open in ZFC as of 2026. Asks for a connected plane set meeting every vertical line in exactly two points with every nondegenerate connected subset also meeting some vertical line twice. Literature check 2026-12-09: reported resolved (yes, in ZFC) by B. D. Garrett, Connected plane sets which contain no nondegenerate connected simple graph, Proc. Amer. Math. Soc. 113 (1991), no. 2, 451-459, DOI 10.1090/S0002-9939-1991-0991696-9 (JSTOR 10.2307/2048531); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 2525,
       "id": "TBE-OP-2525"
     },
@@ -74509,7 +74509,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 18, p. 106",
       "axioms_or_forcing_note": "Refuted under CH by Louveau (1973); Dow and van Mill (1982) showed beta X of a P-space cannot serve as a counterexample. Consistency is open.",
-      "status_notes": "Weight-c variant of Dow Question 9; open.",
+      "status_notes": "Weight-c variant of Dow Question 9; open. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and J. Vermeer, Not all sigma-complete Boolean algebras are quotients of complete Boolean algebras, Proc. Amer. Math. Soc. 116 (1992), no. 4, 1175-1177, DOI 10.2307/2159505, MR1137221; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 2555,
       "id": "TBE-OP-2555"
     },
@@ -74567,7 +74567,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 11, p. 104",
       "axioms_or_forcing_note": "Under CH this is Rudin's theorem; under MA + not-CH partial results hold for finite-partition-equivalent P_c-points, while the general case is open.",
-      "status_notes": "Still open in Hart-van Mill (2025), Problem 9.",
+      "status_notes": "Still open in Hart-van Mill (2025), Problem 9. Literature check 2026-12-09: reported independent of ZFC by K. P. Hart, J. van Mill, 'Problems on betaN', Topology Appl. 364 (2025) 109092, DOI 10.1016/j.topol.2024.109092, arXiv:2205.11204, Question 9 with comments (p. 4); full text audited; not yet formalised here.",
       "rank": 2557,
       "id": "TBE-OP-2557"
     },
@@ -75187,7 +75187,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 5 (Weiss), Question A3, p. 80",
       "axioms_or_forcing_note": "Ward (1973) proved CIP for [0, 1]^kappa when kappa <= aleph_0; Martin and Weiss (1984) proved CIP for {0, 1}^kappa and R^kappa. Open for uncountable powers of [0, 1].",
-      "status_notes": "Open in ZFC (note: empty set has no fixed-point-free continuous map on [0, 1]^kappa by Brouwer/Tychonoff, so CIP here is for nonempty closed sets).",
+      "status_notes": "Open in ZFC (note: empty set has no fixed-point-free continuous map on [0, 1]^kappa by Brouwer/Tychonoff, so CIP here is for nonempty closed sets). Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Koszmider, On the complete invariance property in some uncountable products, Canad. Math. Bull. 35(2) (1992), 221-229, DOI 10.4153/CMB-1992-032-5; Theorem 12 (p. 227), Theorem 13 (pp. 227-228), Theorem 16 (p. 229). Copy saved as; full text audited; not yet formalised here.",
       "rank": 2578,
       "id": "TBE-OP-2578"
     },
@@ -75630,7 +75630,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 5, Problem 31, p. 10",
       "axioms_or_forcing_note": "Zelenyuk proved there is no infinite strictly increasing sequence of shift orbit closures (settling Problem 32), yet Problem 31 remains open.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 31).",
+      "status_notes": "Open in 2025 (Hart-van Mill Problem 31). Literature check 2026-12-09: reported resolved (no, in ZFC) by K. P. Hart and J. van Mill, Problems on betaN, arXiv:2205.11204 (v5), Topology Appl. 364 (2025) 109092, DOI 10.1016/j.topol.2024.109092, Problems 31-32 and comment after 32 (p. 8 of arXiv v5); full text audited; not yet formalised here.",
       "rank": 2594,
       "id": "TBE-OP-2594"
     },
@@ -77454,7 +77454,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 7, p. 130",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse.",
+      "status_notes": "Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2659,
       "id": "TBE-OP-2659"
     },
@@ -77536,7 +77536,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17 (Michael), Question 1.1, p. 273",
       "axioms_or_forcing_note": "Open in ZFC for general (non-analytic / non-Polish) separable metrizable domains.",
-      "status_notes": "Open in full generality. Positive results exist for Polish/analytic domains via descriptive set theory (Christensen, Saint Raymond, Debs).",
+      "status_notes": "Open in full generality. Positive results exist for Polish/analytic domains via descriptive set theory (Christensen, Saint Raymond, Debs). Literature check 2026-12-09: reported resolved (no, in ZFC) by G. Debs and J. Saint Raymond, Compact-covering-properties of finite-to-one mappings, Topology Appl. 81 (1997) 55-84, DOI 10.1016/S0166-8641(97)00021-7, Zbl 0883.54017 (counterexample; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 2662,
       "id": "TBE-OP-2662"
     },
@@ -78800,7 +78800,7 @@
       "source_id": "qagt-v32n2-p93-tartir",
       "locator": "Question 14, p. 94",
       "axioms_or_forcing_note": "ZFC. Originally posed by Hechler (1975).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Open as of 2026. Literature check 2026-12-09: A. V. Arhangel'skii and I. V. Yaschenko, Comment. Math. Univ. Carolin. 37(2) (1996) 343-348, Example 1.10 claims a ZFC counterexample, but full-text audit found an apparent gap in Lemma 1.8 (requiring complete separation of F_1 from Y \\ U_1 and F_2 from Y \\ U_2, contradicting their Claim 1.9); consistent with Tartir (2014) listing the question as open.",
       "rank": 2707,
       "id": "TBE-OP-2707"
     },
@@ -82425,7 +82425,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 8, p. 441",
       "axioms_or_forcing_note": "ZFC open; strengthens Question 7 since every abelian extremely amenable group is minimally almost periodic.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel J. Math. 198 (2013) 129-167, arXiv:1107.1698 (v2); full text audited; not yet formalised here.",
       "rank": 2837,
       "id": "TBE-OP-2837"
     },
@@ -82456,7 +82456,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 22, p. 420",
       "axioms_or_forcing_note": "ZFC open; tests the localization property of almost periodic interpolation on connected compact abelian groups.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by C. C. Graham, K. E. Hare, L. T. Ramsey, Union problems for I0 sets, Acta Sci. Math. (Szeged) 75 (2009) 175-195; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 2838,
       "id": "TBE-OP-2838"
     },
@@ -83582,7 +83582,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Topological Groups and Related Structures (2008), Ch. 4",
       "axioms_or_forcing_note": "Known affirmatively for abelian groups (Comfort-van Mill / Protasov); open for general non-abelian countable groups without involutions.",
-      "status_notes": "Open in ZFC for non-abelian groups.",
+      "status_notes": "Open in ZFC for non-abelian groups. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Y. Zelenyuk, Regular homeomorphisms of finite order on countable spaces, Canad. J. Math. 61(3) (2009) 708-720, DOI 10.4153/CJM-2009-038-x: Corollary 3.4 (p. 718), via Theorem 1.4 (p. 711), Theorem 3.1 (p. 716), Prop. 3.2 / Lemma 3.3 (p. 717); full text audited; not yet formalised here.",
       "rank": 2878,
       "id": "TBE-OP-2878"
     },
@@ -83775,7 +83775,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 79, p. 379",
       "axioms_or_forcing_note": "ZFC open problem on dispersion-point spaces and rational curves.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by D. S. Lipham, Dispersion points and rational curves, Proc. Amer. Math. Soc. 148 (2020), DOI 10.1090/proc/14920; arXiv:1904.04463 (v8), Example 1 with Claims 1-4, pp. 3-7, and Conclusion p. 9; full text audited; not yet formalised here.",
       "rank": 2885,
       "id": "TBE-OP-2885"
     },
@@ -84275,7 +84275,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 33 (Ingram), Problem 10, p. 296",
       "axioms_or_forcing_note": "ZFC (verified by Ingram 2002 for permutations on at most 5 elements)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: R. A. Beane, PhD dissertation (Missouri S&T, 2008) reportedly proves that inverse limits of permutation maps on [0, 1] have the property of Kelley; caveat: unconfirmed (abstract only, dissertation text unreachable); not yet formalised here.",
       "rank": 2903,
       "id": "TBE-OP-2903"
     },
@@ -84553,7 +84553,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 6, p. 627",
       "axioms_or_forcing_note": "ZFC (Charalambous 2006 gave snake-like compacta with 1 <= Dg < ind = Ind = n, without determining whether Dg must equal 1).",
-      "status_notes": "Open in ZFC as of 2026. Fedorchuk, Levin, and Shchepin showed Dg = dim on compact metrizable spaces, but for non-metrizable chainable compacta it remains unknown whether Dg can exceed 1.",
+      "status_notes": "Open in ZFC as of 2026. Fedorchuk, Levin, and Shchepin showed Dg = dim on compact metrizable spaces, but for non-metrizable chainable compacta it remains unknown whether Dg can exceed 1. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. G. Charalambous and J. Krzempek, On Dimensionsgrad, resolutions, and chainable continua, Fund. Math. 209 (2010), no. 3, 243-265, DOI 10.4064/fm209-3-3; Theorem 5.7 and Remark 5.8(2), p. 256 (supporting: Prop. 3.1, 3.2, Thm 4.5, Prop. 5.1, Cor. 5.2); full text audited; not yet formalised here.",
       "rank": 2913,
       "id": "TBE-OP-2913"
     },
@@ -85638,7 +85638,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 6.10, p. 130",
       "axioms_or_forcing_note": "Open in ZFC; complements the parallel question mu = t within the ZFC interval t <= mu <= s.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported independent of ZFC by J. E. Vaughan, Small uncountable cardinals and topology, in Open Problems in Topology (van Mill, Reed eds., North-Holland 1990), pp. 195-218, Sect. 3, p. 210 (solution to van Douwen 6.10: mu = h, credited to Nyikos-Pelant-Simon and Fric-Vojtas 1985); full text audited; not yet formalised here.",
       "rank": 2952,
       "id": "TBE-OP-2952"
     },
@@ -85976,7 +85976,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 6.1, p. 174",
       "axioms_or_forcing_note": "Davis, Reed, and Wage (1976) proved yes for density <= aleph_1 and gave a counterexample under MA + aleph_2 < c; consistency of yes is open.",
-      "status_notes": "Open consistency question.",
+      "status_notes": "Open consistency question. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Z. T. Balogh, S. W. Davis, W. Just, S. Shelah, P. J. Szeptycki, Strongly almost disjoint sets and weakly uniform bases, arXiv:math/9803167 (1998), Trans. Amer. Math. Soc. 352 (2000) 4971-4987 (journal pages from memory); full text audited; not yet formalised here.",
       "rank": 2964,
       "id": "TBE-OP-2964"
     },
@@ -86990,7 +86990,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 11, Question 18, p. 550",
       "axioms_or_forcing_note": "Conditional on MA; under CH all P-points are of the same type by Rudin/Parovicenko, whereas under MA + not CH the uniqueness of P_c-point types is open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Open as of 2026. Literature check 2026-12-09: reported independent of ZFC by K. P. Hart and J. van Mill, Problems on betaN, arXiv:2205.11204v3, Topology Appl. 364 (2025) 109092, DOI 10.1016/j.topol.2024.109092, autohomeomorphism section Problem 9 with comments (and comments to Problems 3, 6); full text audited; not yet formalised here.",
       "rank": 3000,
       "id": "TBE-OP-3000"
     },
@@ -87435,7 +87435,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 5, p. 207",
       "axioms_or_forcing_note": "Consistency question; relates Borel-order hierarchies on special sets of reals to analytic separation.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Open as of 2026. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. W. Miller, On relatively analytic and Borel subsets, J. Symbolic Logic 70(1) (2005) 346-352, arXiv:math/0305036, Theorem 8 (pp. 8-10 of arXiv version); full text audited; not yet formalised here.",
       "rank": 3016,
       "id": "TBE-OP-3016"
     },
@@ -88013,7 +88013,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 15 (Fitzpatrick-Zhou, Densely Homogeneous Spaces), Problem 6', p. 257",
       "axioms_or_forcing_note": "Exists trivially under CH (e.g. the Cantor set); ZFC existence without CH is open (related to lambda-sets / b = aleph_1).",
-      "status_notes": "Open in ZFC; consistent with not-CH fails in certain models where CDH metric spaces of size aleph_1 are constrained by cardinal invariants.",
+      "status_notes": "Open in ZFC; consistent with not-CH fails in certain models where CDH metric spaces of size aleph_1 are constrained by cardinal invariants. Literature check 2026-12-09: reported resolved (yes, in ZFC) by R. Hernandez-Gutierrez, M. Hrusak, J. van Mill, Countable dense homogeneity and lambda-sets, Fund. Math. 226 (2014) 157-172, arXiv:1809.06819: Theorem 4.1 (pp. 4-5 of arXiv version), Corollary 4.3 (p. 5), with Lemmas 2.2, 2.3, 3.1; full text audited; not yet formalised here.",
       "rank": 3037,
       "id": "TBE-OP-3037"
     },
@@ -90720,7 +90720,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 89, p. 52",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Literature check 2026-12-09: reported resolved (no, in ZFC) by A. V. Osipov, On properties close to Polish cofinality in spaces of Baire-one and continuous functions, arXiv:2610.04487v1 (2026), Theorem 4.3 (pp. 8-9) and Example 6.4 with following remark (pp. 11-12); caveat: unrefereed preprint; not yet formalised here.",
       "rank": 3134,
       "id": "TBE-OP-3134"
     },
@@ -90747,7 +90747,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 90, p. 52",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Literature check 2026-12-09: reported resolved (no, in ZFC) by A. V. Osipov, On properties close to Polish cofinality in spaces of Baire-one and continuous functions, arXiv:2610.04487v1 (3 Oct 2026); caveat: unrefereed preprint; not yet formalised here.",
       "rank": 3135,
       "id": "TBE-OP-3135"
     },
@@ -91044,7 +91044,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 88, p. 52",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. V. Osipov, On properties close to Polish cofinality in spaces of Baire-one and continuous functions, arXiv:2610.04487v1 (2026), Theorem 4.3 (pp. 8-9), restated as Theorem 7.2 (p. 13); caveat: unrefereed preprint; not yet formalised here.",
       "rank": 3146,
       "id": "TBE-OP-3146"
     },
@@ -91341,7 +91341,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 85, p. 49",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023). Literature check 2026-12-09: reported resolved (no, in ZFC) by Krupski, Kucharski, Marciszewski, Characterizing function spaces which have the property (B) of Banakh, arXiv:2407.18618 (RACSAM 119 (2025) Art. 75), Theorem 1.1 pp. 2-5; full text audited; not yet formalised here.",
       "rank": 3157,
       "id": "TBE-OP-3157"
     },
@@ -92233,7 +92233,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 13 (Marciszewski), Unknown after Theorem 5.4, p. 363",
       "axioms_or_forcing_note": "ZFC (consistent examples exist via special subsets of R; ZFC existence is open)",
-      "status_notes": "Open in ZFC; studies condensations of C_p(X) onto sigma-compact spaces.",
+      "status_notes": "Open in ZFC; studies condensations of C_p(X) onto sigma-compact spaces. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Krupski, 'A note on condensations of function spaces onto sigma-compact and analytic spaces', arXiv:1312.6081 (2013), Proc. Amer. Math. Soc. 143 (2015), no. 5; full text audited; not yet formalised here.",
       "rank": 3190,
       "id": "TBE-OP-3190"
     },
@@ -92262,7 +92262,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 5.9(i), p. 473",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; function-space specialization of Shakhmatov Question 3.15. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3). Literature check 2026-12-09: reported true by M. Sakai, The Ramsey property for C_p(X), Acta Math. Hungar. 128 (2010) 96-105 (reported in issue #47 and in an earlier scan; attribution read in Tsaban-Zdomskyy, arXiv:1103.4957); not yet formalised here.",
+      "status_notes": "Open in ZFC; function-space specialization of Shakhmatov Question 3.15. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3). Literature check 2026-12-09: reported true by M. Sakai, The Ramsey property for C_p(X), Acta Math. Hungar. 128 (2010) 96-105 (reported in issue #47 and in an earlier scan; attribution read in Tsaban-Zdomskyy, arXiv:1103.4957); not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3191,
       "id": "TBE-OP-3191"
     },
@@ -92951,7 +92951,7 @@
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.2, p. 656",
       "axioms_or_forcing_note": "Open in ZFC; omega-pseudocompactness coincides with pseudocompactness and is l-invariant.",
-      "status_notes": "Published in Arhangel'skii (1998a).",
+      "status_notes": "Published in Arhangel'skii (1998a). Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Krupski, On kappa-pseudocompactness and uniform homeomorphisms of function spaces, arXiv:2211.13266 (2022), Results in Mathematics (2023), DOI 10.1007/s00025-023-01932-4; Theorem 1.1 (p. 1), proof pp. 6-7 of the arXiv version; full text audited; not yet formalised here.",
       "rank": 3216,
       "id": "TBE-OP-3216"
     },
@@ -94497,7 +94497,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 7, p. 441",
       "axioms_or_forcing_note": "ZFC open; Iso(U) itself is universal second-countable and extremely amenable.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel J. Math. 198 (2013); full text audited; not yet formalised here.",
       "rank": 3271,
       "id": "TBE-OP-3271"
     },
@@ -94862,7 +94862,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.11, p. 43",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Comfort-Ross proved productivity of pseudocompactness for topological groups, while the quasitopological case remains open.",
+      "status_notes": "Open in ZFC; Comfort-Ross proved productivity of pseudocompactness for topological groups, while the quasitopological case remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by C. Hernández, M. G. Tkachenko, Three examples of pseudocompact quasitopological groups, Topology Appl. 153 (2006), no. 18, 3615-3620, DOI 10.1016/j.topol.2006.03.023, Example 8; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 3284,
       "id": "TBE-OP-3284"
     },
@@ -95028,7 +95028,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Unknown after Theorem 3.7, p. 468",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Nogura-Shakhmatov proved alpha_{1.5} = alpha_1 for Frechet-Urysohn topological groups, leaving non-Frechet groups open. Lean definition IsAlphaThreeHalvesSpace corrected on 2026-12-09: added pairwise disjointness of the sequence ranges, matching Nyikos and Nogura-Shakhmatov (without disjointness, alpha_{1.5} collapsed trivially to alpha_1 in every Hausdorff space).",
+      "status_notes": "Open in ZFC; Nogura-Shakhmatov proved alpha_{1.5} = alpha_1 for Frechet-Urysohn topological groups, leaving non-Frechet groups open. Lean definition IsAlphaThreeHalvesSpace corrected on 2026-12-09: added pairwise disjointness of the sequence ranges, matching Nyikos and Nogura-Shakhmatov (without disjointness, alpha_{1.5} collapsed trivially to alpha_1 in every Hausdorff space). Literature check 2026-12-09: reported resolved (yes, in ZFC) by B. Tsaban and L. Zdomskyy, Arhangel'skii sheaf amalgamations in topological groups, Fundamenta Mathematicae 232 (2016), no. 3, 281-293, DOI 10.4064/fm994-1-2016, arXiv:1103.4957; Theorem 1.2, p. 283; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3290,
       "id": "TBE-OP-3290"
     },
@@ -95990,7 +95990,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 5 discussion, p. 299",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Strengthening of Cook-Ingram-Lelek Problem 5 (since having all proper subcontinua be arcs implies atriodicity).",
+      "status_notes": "Open in ZFC. Strengthening of Cook-Ingram-Lelek Problem 5 (since having all proper subcontinua be arcs implies atriodicity). Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Minc, An atriodic simple-4-od-like continuum which is not simple-triod-like, Trans. Amer. Math. Soc. 338 (1993), no. 2, 537-552, DOI 10.1090/S0002-9947-1993-1197564-0 (main theorem/abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 3324,
       "id": "TBE-OP-3324"
     },
@@ -96072,7 +96072,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Problem 15, p. 261",
       "axioms_or_forcing_note": "ZFC (motivated by M. Smith's indecomposable continua with arbitrarily many composants)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Lipham, Large widely-connected spaces, arXiv:1611.02303 (v3, 2017), Questions Answers Gen. Topology (2022): Theorem, Lemmas 1-2, pp. 1-2; full text audited; not yet formalised here.",
       "rank": 3327,
       "id": "TBE-OP-3327"
     },
@@ -96318,7 +96318,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 51, p. 332",
       "axioms_or_forcing_note": "ZFC (proved by Illanes for pairwise disjoint shore subcontinua)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Bobok, R. Marciňa, P. Pyrih, B. Vejnar, Union of shore sets in a dendroid, Topology Appl. 161 (2014) 206-214, DOI 10.1016/j.topol.2013.10.020 (PII S0166864113004069); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 3336,
       "id": "TBE-OP-3336"
     },
@@ -96428,7 +96428,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 23, p. 283",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by G. Higuera and A. Illanes, Fixed point property on symmetric products, Topology Appl. 159 (2012), no. 1, 1-6, DOI 10.1016/j.topol.2011.07.004 (zbMATH 1234.54018), main result: a continuum X without FPP whose F_2(X) has FPP. Corroborated by A. Illanes; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 3340,
       "id": "TBE-OP-3340"
     },
@@ -97172,7 +97172,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 20, p. 168",
       "axioms_or_forcing_note": "ZFC (Ingram built uncountably many disjoint nonhomeomorphic planar tree-like non-chainable continua)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether uncountably many pairwise disjoint homeomorphic copies of a single tree-like non-chainable continuum can sit in R^2.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether uncountably many pairwise disjoint homeomorphic copies of a single tree-like non-chainable continuum can sit in R^2. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn, An uncountable family of copies of a non-chainable tree-like continuum in the plane, Proc. Amer. Math. Soc. 141 (2013), no. 7, 2543-2556, DOI 10.1090/S0002-9939-2013-11760-0 (main theorem, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 3367,
       "id": "TBE-OP-3367"
     },
@@ -97334,7 +97334,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G7 (part 1), p. 115",
       "axioms_or_forcing_note": "ZFC (classic geometric/continuum fixed-point question)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every compact locally connected separator of R^3 admits a fixed-point-free continuous self-map.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether every compact locally connected separator of R^3 admits a fixed-point-free continuous self-map. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. Minc, Fixed points and locally connected cyclic continua in E^3, Fund. Math. 107 (1980), 1-20 (EuDML 211119; open access ICM scan), abstract p.1, construction section 3 pp.5-9, Corollaries 3.2-3.3 p.10, conclusion p.20; full text audited; not yet formalised here.",
       "rank": 3373,
       "id": "TBE-OP-3373"
     },
@@ -97756,7 +97756,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2 (Juhász), §6, p. 93",
       "axioms_or_forcing_note": "Hušek constructed a Hausdorff non-regular space omitting ℵ_2 in ZFC, and GCH yields a zero-dimensional T_2 space omitting every infinite cardinal; a ZFC regular example remains unknown.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Goldstern, H. I. Judah, S. Shelah, A regular topological space having no closed subsets of cardinality aleph_2, Proc. Amer. Math. Soc. 111 (1991), no. 4, 1151-1159, DOI 10.2307/2048582, MR 1052572 (Shelah archive Sh:369); full text audited; not yet formalised here.",
       "rank": 3388,
       "id": "TBE-OP-3388"
     },
@@ -98571,7 +98571,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.6(2), p. 625",
       "axioms_or_forcing_note": "Conditional on Martin's Axiom.",
-      "status_notes": "Second part of Koszmider's Problem 9.6.",
+      "status_notes": "Second part of Koszmider's Problem 9.6. Literature check 2026-12-09: reported resolved (yes, in ZFC) by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek, A. Salguero-Alarcon, 'Sailing over three problems of Koszmider', arXiv:1910.07273 (v2, 2020), J. Funct. Anal. 2020; Theorem 1.1(b) p. 2, proof in Section 4 pp. 6-7; full text audited; not yet formalised here.",
       "rank": 3417,
       "id": "TBE-OP-3417"
     },
@@ -98736,7 +98736,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 24 (Nyikos), Problem 3, p. 211",
       "axioms_or_forcing_note": "Consistency question (all three assertions are known consequences of Axiom Omega)",
-      "status_notes": "Open as of 2026. Tests whether the known consequences of Axiom Omega can be realized simultaneously in a forcing model.",
+      "status_notes": "Open as of 2026. Tests whether the known consequences of Axiom Omega can be realized simultaneously in a forcing model. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by D. Chodounsky, A. Dow, K. P. Hart, H. de Vries, 'The Katowice problem and autohomeomorphisms of omega_0*', Topology Appl. 213 (2016) 230-237, arXiv:1307.3930 (v2), Section 3 (p. 4-5) and Theorem 4.2 (p. 6-7), which is Theorem 4.5.1 of D. Chodounsky; full text audited; not yet formalised here.",
       "rank": 3423,
       "id": "TBE-OP-3423"
     },
@@ -99570,7 +99570,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Sec. 14, p. 53",
       "axioms_or_forcing_note": "ZFC question; Medini-Milovich and Hernández-Gutiérrez-Hrušák built examples under MA(countable) and from non-meagre P-filters.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Andrea Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces, arXiv:1408.2137 (v2, 2015), Canadian Mathematical Bulletin (2016); Theorem 8.4, p. 11 (arXiv numbering); also Corollary 9.5, p. 13; full text audited; not yet formalised here.",
       "rank": 3453,
       "id": "TBE-OP-3453"
     },
@@ -99597,7 +99597,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-5, p. 238",
       "axioms_or_forcing_note": "Open in ZFC; closure-preserving open epsilon-ball families always exist for an appropriate compatible metric, while hereditarily closure-preserving remains open.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls.",
+      "status_notes": "Open in ZFC as of 2026. Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls. Literature check 2026-12-09: reported resolved (no, in ZFC) by Yun Ziqiu and Heikki J. K. Junnila, 'On a special metric', Houston J. Math. 26 (2000), no. 4, 877-882; Proposition 2.2 (pp. 878-879) and Corollary 2.3 (p. 880). Free journal PDF saved as; full text audited; not yet formalised here.",
       "rank": 3454,
       "id": "TBE-OP-3454"
     },
@@ -99679,7 +99679,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 5, p. 48",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Since C_p(X) is a topological group, a positive answer to Problem 4 would yield a positive answer here.",
+      "status_notes": "Open. Since C_p(X) is a topological group, a positive answer to Problem 4 would yield a positive answer here. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. V. Tkachuk, Some criteria for C_p(X) to be an LΣ(≤ω)-space, Rocky Mountain J. Math. 43 (2013), no. 1, 373–384, DOI 10.1216/RMJ-2013-43-1-373, Zbl 1273.54023 (main result: C_p(X) ∈ LΣ(<ω) implies X cosmic; theorem number not seen); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 3457,
       "id": "TBE-OP-3457"
     },
@@ -103212,7 +103212,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 7.35(b), p. 301",
       "axioms_or_forcing_note": "ZFC generalization of Question 7.35(a) to arbitrary prime exponent p.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by Dekui Peng, Countably infinite bounded abelian groups admit no non-discrete locally minimal group topologies, arXiv:1912.12764 (2019), Theorem 1, pp. 1-2; full text audited; not yet formalised here.",
       "rank": 3584,
       "id": "TBE-OP-3584"
     },
@@ -104043,7 +104043,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 101, p. 382",
       "axioms_or_forcing_note": "ZFC open problem on minimal monotone mappings onto the unit interval.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A monotonically irreducible map of a reducible continuum onto [0,1], Topology and its Applications 157 (2010), no. 13, 2136-2140, DOI 10.1016/j.topol.2010.05.009 (zbMATH 5775731, review by A. Illanes); main example of the paper; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 3614,
       "id": "TBE-OP-3614"
     },
@@ -104124,7 +104124,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 16 / Conjecture 3.7, p. 323",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Martínez-de-la-Vega and C. Mouron, Monotone classes of dendrites, Canad; full text audited; not yet formalised here.",
       "rank": 3617,
       "id": "TBE-OP-3617"
     },
@@ -104728,7 +104728,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 105, p. 176",
       "axioms_or_forcing_note": "ZFC (the Sierpinski curve has two homeomorphism orbits: boundary circles and interior points)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether continuous open surjections act transitively on the Sierpinski universal plane curve.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether continuous open surjections act transitively on the Sierpinski universal plane curve. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. R. Prajs, Continuous decompositions of Peano plane continua into pseudo-arcs, Fund. Math. 158 (1998) 23-40, Theorem 23 and Corollary 24 (p. 38); full text audited; not yet formalised here.",
       "rank": 3639,
       "id": "TBE-OP-3639"
     },
@@ -104809,7 +104809,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 152, p. 180",
       "axioms_or_forcing_note": "ZFC (known when S is also T-additive)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether the finest quotient collapsing every T({p}) is locally connected.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether the finest quotient collapsing every T({p}) is locally connected. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Camargo and C. Uzcategui, Continuity of the Jones' set function T, Proc. Amer. Math. Soc. 145 (2017), no. 2, 893-899, DOI 10.1090/proc/13379, arXiv:1511.07083; full text audited; not yet formalised here.",
       "rank": 3642,
       "id": "TBE-OP-3642"
     },
@@ -105445,7 +105445,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Unknown in Section 14F, p. 413",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; descriptive complexity question on the union of n-dimensional Cantor manifolds inside Euclidean compacta.",
+      "status_notes": "Open in ZFC; descriptive complexity question on the union of n-dimensional Cantor manifolds inside Euclidean compacta. Literature check 2026-12-09: reported resolved (no, in ZFC) by S. Jackson and R. D. Mauldin, 'Some complexity results in topology and analysis', Fund. Math. 141 (1992), 75-83, DOI 10.4064/fm-141-1-75-83 (EuDML 211952); full text audited; not yet formalised here.",
       "rank": 3665,
       "id": "TBE-OP-3665"
     },
@@ -105785,7 +105785,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 5.2, p. 173",
       "axioms_or_forcing_note": "Reed (1976) proved embedding (not necessarily dense) and dense embedding when zero-dimensional on a countable dense subset; general dense embedding is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Simon and G. Tironi, First countable extensions of regular spaces, Proc. Amer. Math. Soc. 132 (2004), no. 9, 2783-2792, DOI 10.1090/S0002-9939-04-07408-8, Theorem 2.7 (pp. 2789-2791); full text audited; not yet formalised here.",
       "rank": 3677,
       "id": "TBE-OP-3677"
     },
@@ -105812,7 +105812,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 2.6, p. 169",
       "axioms_or_forcing_note": "Reed (1974b) proved this equivalence for developable T_2 spaces; keeping regularity (Moore space extension) is open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by D. L. Fearnley, A Moore space with a sigma-discrete pi-base which cannot be densely embedded in any Moore space with the Baire property, Proc. Amer. Math. Soc. 127 (1999), no. 10, 3095-3100, DOI 10.1090/S0002-9939-99-04876-5 (main result; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 3678,
       "id": "TBE-OP-3678"
     },
@@ -106194,7 +106194,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 19, p. 43",
       "axioms_or_forcing_note": "Holds under V = L (Balogh); Watson (1986) built a counterexample using a compact L-space (ruled out by MA + not-CH). Open under MA(aleph_1).",
-      "status_notes": "Open conditional problem.",
+      "status_notes": "Open conditional problem. Literature check 2026-12-09: reported resolved (yes, in ZFC) by G. Gruenhage and P. Koszmider, The Arkhangel'skii-Tall problem under Martin's Axiom, Fund. Math. 149 (1996), no. 3, 275-285, DOI 10.4064/fm-149-3-275-285; full text audited; not yet formalised here.",
       "rank": 3691,
       "id": "TBE-OP-3691"
     },
@@ -106529,7 +106529,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C59, p. 20",
       "axioms_or_forcing_note": "Consistency / independence question relative to ZFC (possibly involving forcing or large cardinals).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C59, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C59, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and F. D. Tall, 'PFA(S)[S] and countably compact spaces', arXiv:1607.04368 (Topology Appl. 2017), Theorem 3.4 (p. 7) and Section 4 'Statement 3' (pp. 9-10); full text audited; not yet formalised here.",
       "rank": 3703,
       "id": "TBE-OP-3703"
     },
@@ -106710,7 +106710,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C66, p. 20",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C66, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C66, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (yes, in ZFC) by S. Bardyla, A. Osipov, On regular kappa-bounded spaces admitting only constant continuous mappings into T1 spaces of pseudo-character <= kappa, arXiv:1912.10423 (v2, Jan 2020), Theorem 3, p. 6 (paper explicitly says it answers Pearl C65 and C66); full text audited; not yet formalised here.",
       "rank": 3709,
       "id": "TBE-OP-3709"
     },
@@ -107430,7 +107430,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems S3, p. 53",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems S3, p. 53; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems S3, p. 53; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by Y. Zelenyuk, Increasing sequences of principal left ideals of βZ are finite, Fund. Math. 258 (2022), no. 3, 225-235, DOI 10.4064/fm17-8-2021, MR4456336 (main theorem, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 3735,
       "id": "TBE-OP-3735"
     },
@@ -107457,7 +107457,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems S16, p. 55",
       "axioms_or_forcing_note": "Consistency / independence question relative to ZFC (possibly involving forcing or large cardinals).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems S16, p. 55; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems S16, p. 55; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and S. Shelah, Martin's Axiom and separated MAD families, Rend. Circ. Mat. Palermo (2) 61 (2012) 107-115, DOI 10.1007/s12215-011-0078-6 (Shelah F1090); Theorem 2.1 (preprint p. 5) with Proposition 1.5 (p. 3). Author's preprint; full text audited; not yet formalised here.",
       "rank": 3736,
       "id": "TBE-OP-3736"
     },
@@ -107513,7 +107513,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Ch. 4 Notes, p. 767",
       "axioms_or_forcing_note": "ZFC question on the order-theoretic structure of K(X).",
-      "status_notes": "Remains open in general; known under additional local-compactness or weight assumptions.",
+      "status_notes": "Remains open in general; known under additional local-compactness or weight assumptions. Literature check 2026-12-09: reported refuted in ZFC by a direct argument assembled from A. Caterino, Comment. Math. Univ. Carolin. 26 (1985) 515-523 (Prop. 3, Cor. 4-5); not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3738,
       "id": "TBE-OP-3738"
     },
@@ -110590,7 +110590,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 14 (Martin-Mislove-Reed), Unknown after Theorem 4.14, p. 390",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Martin-Reed constructed such an example among continuous dcpos (Theorem 4.14), while the Scott-domain case remains open.",
+      "status_notes": "Open in ZFC; Martin-Reed constructed such an example among continuous dcpos (Theorem 4.14), while the Scott-domain case remains open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by H. Bennett and D. Lutzer, Measurements and G_delta-subsets of domains, Canad. Math. Bull. 54(2) (2011) 193-206, DOI 10.4153/CMB-2010-104-3; full text audited; not yet formalised here.",
       "rank": 3848,
       "id": "TBE-OP-3854"
     },
@@ -111259,7 +111259,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L42, p. 43",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L42, p. 43; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported answered negatively by Osipov–Reznichenko, arXiv:2610.08206, Remark 6.9 (read); not yet formalised here.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems L42, p. 43; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported answered negatively by Osipov–Reznichenko, arXiv:2610.08206, Remark 6.9 (read); not yet formalised here. Since formalised; see the solutions list.",
       "rank": 3872,
       "id": "TBE-OP-3878"
     },
@@ -112186,7 +112186,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.2.10, p. 449",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Known to hold when X is normal.",
+      "status_notes": "Open in ZFC as of 2026. Known to hold when X is normal. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. V. Osipov, On properties close to Polish cofinality in spaces of Baire-one and continuous functions, arXiv:2610.04487v1 [math.GN] (3 Oct 2026), Theorem 4.3 (1)=>(7)=>(2), pp. 8-9; caveat: unrefereed preprint; not yet formalised here.",
       "rank": 3906,
       "id": "TBE-OP-3912"
     },
@@ -113781,7 +113781,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 19 (Tkachenko), Unknown after Conjecture 4.17(a), p. 533",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Tkachenko Conjecture 4.17.",
+      "status_notes": "Open in ZFC; companion to Tkachenko Conjecture 4.17. Literature check 2026-12-09: reported resolved (no, in ZFC) by C. Hernández, M. Tkachenko, The Lindelöf property and pseudo-aleph_1-compactness in spaces and topological groups, Comment. Math. Univ. Carolin. 49 (2008), no. 4, 677-692, Theorem 3.1, Corollaries 3.2 and 3.3, pp. 684-686; full text audited; not yet formalised here.",
       "rank": 3963,
       "id": "TBE-OP-3969"
     },
@@ -114402,7 +114402,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 150 (monotone case, comment), p. 388",
       "axioms_or_forcing_note": "ZFC open problem; Kato (1984) refuted the confluent case and Prajs (1989) refuted all continuous maps, leaving monotone, open, and finite-to-one open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, 'Monotone homogeneity of dendrites', Comment. Math. Univ. Carolinae 38 (1997), no. 2, 361-370 : p. 362 Problem 5 and following paragraph, Proposition 6; full text audited; not yet formalised here.",
       "rank": 3985,
       "id": "TBE-OP-3991"
     },
@@ -114757,7 +114757,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 38, p. 374",
       "axioms_or_forcing_note": "ZFC open problem on the fixed-point property for finite posets / finite T0 spaces.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by H. C. Enos, A counterexample in finite fixed point theory, Canad. Math. Bull. 22(1) (1979), 99-100, DOI 10.4153/CMB-1979-014-6 (whole note; main example on pp. 99-100). Open access on Cambridge Core; saved as; full text audited; not yet formalised here.",
       "rank": 3998,
       "id": "TBE-OP-4004"
     },
@@ -115277,7 +115277,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 6, p. 638",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. V. Fedorchuk, E. V. Osipov, Certain classes of weakly infinite-dimensional spaces and topological games, Topology Appl. 156 (2008), no. 1, 61-69, DOI 10.1016/j.topol.2007.11.007, zbMATH 1158.54017 (review by P. Borst); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4017,
       "id": "TBE-OP-4023"
     },
@@ -115553,7 +115553,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 150, p. 180",
       "axioms_or_forcing_note": "ZFC (set function T theory)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether T({p}) has empty interior for every point of a decomposable T-continuous continuum.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether T({p}) has empty interior for every point of a decomposable T-continuous continuum. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Camargo and C. Uzcátegui, Continuity of the Jones' set function T, Proc. Amer. Math. Soc. 145 (2017), no. 2, 893-899, DOI 10.1090/proc/13379, arXiv:1511.07083; Theorem 3.12 and Corollary 3.13 (arXiv v1 p. 6), relying on Theorem 3.4 (p. 4-5); full text audited; not yet formalised here.",
       "rank": 4027,
       "id": "TBE-OP-4033"
     },
@@ -115609,7 +115609,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 155, p. 180",
       "axioms_or_forcing_note": "ZFC (mapping preservation for continuity of T)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether monotone surjections preserve continuity of Jones's set function T.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether monotone surjections preserve continuity of Jones's set function T. Literature check 2026-12-09: reported resolved (no, in ZFC) by A. Illanes and R. Leonel, Continuity of Jones' function is not preserved under monotone mappings, Topology Appl. 231 (2017) 136-158, DOI 10.1016/j.topol.2017.08.012 (PII S0166864117303929), Zbl 1384.54019; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4029,
       "id": "TBE-OP-4035"
     },
@@ -115860,7 +115860,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 71, p. 173",
       "axioms_or_forcing_note": "ZFC (topological structure of H(P))",
-      "status_notes": "Open in ZFC as of 2026. Asks whether the composant-preserving homeomorphisms of the pseudo-arc are dense in H(P).",
+      "status_notes": "Open in ZFC as of 2026. Asks whether the composant-preserving homeomorphisms of the pseudo-arc are dense in H(P). Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Codenotti and M. Lupini, 'Two generators for the homeomorphism group of the pseudo-arc', Zenodo preprint v2, 21 Nov 2026, DOI 10.5281/zenodo.24425262 (no arXiv id): Theorem B (thm:stable, the stable subgroup S is dense in H(P)); caveat: unrefereed preprint; not yet formalised here.",
       "rank": 4038,
       "id": "TBE-OP-4044"
     },
@@ -116912,7 +116912,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 44, p. 52",
       "axioms_or_forcing_note": "Bing (1951) built a non-normal screenable space; para-Lindelof screenable regular spaces are strongly CWH, and normality remains open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. Kurosaki, 'A non-normal paralindelöf screenable space', Topology Proceedings 65 (2025) 155-160 (abstract and first page, Section 1). Corroborated by P. Nyikos, 'Some screenable anti-Dowker spaces', Example 2; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4075,
       "id": "TBE-OP-4081"
     },
@@ -118231,7 +118231,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 3 (Bennett-Lutzer), Question 5.21, p. 102",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; the Sorgenfrey line itself has a continuous separating family, but preservation under LOTS extensions is unknown. Formalisation defect reported in issue #46, noted 2026-12-09: an open graph that separates points symmetrically makes the diagonal open, so a space with a continuous separating family in the Lean sense is discrete, which refutes the statement for that reason; not yet corrected. Lean definition HasContinuousSeparatingFamily corrected on 2026-12-09 (issue #46): replaced the degenerate open-graph neighborhood predicate with Stepanova / Bennett-Lutzer's continuously Urysohn condition (a family f_{x,y} in C(X, [0, 1]) separating x != y and depending continuously on (x, y) off the diagonal in the uniform topology).",
+      "status_notes": "Open in ZFC; the Sorgenfrey line itself has a continuous separating family, but preservation under LOTS extensions is unknown. Formalisation defect reported in issue #46, noted 2026-12-09: an open graph that separates points symmetrically makes the diagonal open, so a space with a continuous separating family in the Lean sense is discrete, which refutes the statement for that reason; not yet corrected. Lean definition HasContinuousSeparatingFamily corrected on 2026-12-09 (issue #46): replaced the degenerate open-graph neighborhood predicate with Stepanova / Bennett-Lutzer's continuously Urysohn condition (a family f_{x,y} in C(X, [0, 1]) separating x != y and depending continuously on (x, y) off the diagonal in the uniform topology). Literature check 2026-12-09: reported resolved (no, in ZFC) by W.-X. Shi and Y.-Z. Gao, Sorgenfrey line and continuous separating families, Topology Appl. 142 (2004) 89-94 (the original negative answer; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 4122,
       "id": "TBE-OP-4128"
     },
@@ -120238,7 +120238,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 183 (Moore case), p. 392",
       "axioms_or_forcing_note": "ZFC open problem; Moore-space case of Houston Problem 183.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by H. Brandenburg and A. Mysior, 'For every Hausdorff space Y there exists a non-trivial Moore space on which all continuous functions into Y are constant', Pacific J. Math. 111 (1984), no. 1, 1-8, DOI 10.2140/pjm.1984.111.1; full text audited; not yet formalised here.",
       "rank": 4194,
       "id": "TBE-OP-4200"
     },
@@ -120347,7 +120347,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 181, p. 392",
       "axioms_or_forcing_note": "ZFC open problem; Gladdines (1994) refuted the analogous singleton-homeomorphism problem (Houston P180).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by B. Vejnar, P. Pyrih, M. Rmoutil, P. Pošta, P. Ludvík, M. Doležal, 'Arcwise connected continuum with a free arc and with the fixed set property for monotone onto maps', Questions and Answers in General Topology 30 (2012), no. 2; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 4198,
       "id": "TBE-OP-4204"
     },
@@ -120509,7 +120509,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 38, p. 285",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes, Dendrites with unique hyperspace C_2(X), II, Topology Proc. 34 (2009) 77-96, Theorem 3.1 (p. 84), freely posted at the dendrite-to-dendrite case is D. Herrera-Carrasco, A. Illanes, M. de J. Lopez, F. Macias-Romero; full text audited; not yet formalised here.",
       "rank": 4204,
       "id": "TBE-OP-4210"
     },
@@ -120981,7 +120981,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 115, p. 177",
       "axioms_or_forcing_note": "ZFC (inverse-limit arc-continuum problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks for a 4-od-like non-triod-like arc continuum.",
+      "status_notes": "Open in ZFC as of 2026. Asks for a 4-od-like non-triod-like arc continuum. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Minc, An atriodic simple-4-od-like continuum which is not simple-triod-like, Trans. Amer. Math. Soc. 338 (1993), no. 2, 537-552, DOI 10.2307/2154416 (main theorem); zbMATH 0795.54046 (review by W. Lewis); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4221,
       "id": "TBE-OP-4227"
     },
@@ -124089,7 +124089,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H3, p. 35",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H3, p. 35; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems H3, p. 35; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Kofner, Open compact mappings, Moore spaces and orthocompactness, Rocky Mountain J. Math. 12 (1982) 107-112, DOI 10.1216/RMJ-1982-12-1-107, Examples 1 and 2 (not obtained: CAPTCHA/paywall); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4332,
       "id": "TBE-OP-4338"
     },
@@ -126471,7 +126471,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 38 (Bouziad-Troallic), Question 6 (injective case), p. 362",
       "axioms_or_forcing_note": "ZFC open; an injective FSIN group is automatically SIN, so an affirmative answer would force every injective group to be balanced.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Dekui Peng, Li-Hong Xie, Jiang Yang, 'Uniform retractions onto a probability measure algebra and an application to topological groups', arXiv:2611.01802v1 [math.GN] (1 Nov 2026), Theorem A (p. 2), with Theorem B (p. 2), Prop. 5.2 and Prop. 5.3 (pp. 12-13); caveat: unrefereed preprint; not yet formalised here.",
       "rank": 4417,
       "id": "TBE-OP-4423"
     },
@@ -126639,7 +126639,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.28 (Klein bottle), p. 263",
       "axioms_or_forcing_note": "ZFC question on closed non-orientable surfaces.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. de la Nuez González, The compact-open topology on the homeomorphism group of a surface without boundary is minimal, arXiv:2210.17280 (v3, 7 Nov 2022), Theorem 0.3 (p. 2), proof Sections 1-5 (pp. 2-14). No journal reference listed on arXiv; full text audited; not yet formalised here.",
       "rank": 4423,
       "id": "TBE-OP-4429"
     },
@@ -127899,7 +127899,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P48, p. 51",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P48, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems P48, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by E. Castañeda-Alvarado and I. Vidal-Escobar, Property of being semi-Kelley for the cartesian products and hyperspaces, Comment. Math. Univ. Carolin. 58(3) (2017) 359-369, DOI 10.14712/1213-7243.2015.217 (DML-CZ 146909); full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 4469,
       "id": "TBE-OP-4475"
     },
@@ -128261,7 +128261,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 8.7, p. 18",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. G. Charalambous and J. Krzempek, On inductive dimension modulo a simplicial complex, Topology Appl. 159 (2012) 669-678, DOI 10.1016/j.topol.2011.10.014, Zbl 1241.54022 (continua S_{n,alpha}; theorem number not seen); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4482,
       "id": "TBE-OP-4488"
     },
@@ -128429,7 +128429,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 8.1, p. 15",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open for arbitrary normal spaces; proved for hereditarily normal spaces (Theorem 7.4) and when K-Ind(X) = 0 (Proposition 8.1).",
+      "status_notes": "Open for arbitrary normal spaces; proved for hereditarily normal spaces (Theorem 7.4) and when K-Ind(X) = 0 (Proposition 8.1). Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Krzempek, On dimensions modulo a compact metric ANR and modulo a simplicial complex, arXiv:1203.4581 (2012), Topology Appl. 159 (2012); full text audited; not yet formalised here.",
       "rank": 4488,
       "id": "TBE-OP-4494"
     },
@@ -133488,7 +133488,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G38, p. 34",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G38, p. 34; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems G38, p. 34; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes, Semi-Kelley continua, Colloq. Math. 163 (2021), no. 1, 53-69, DOI 10.4064/cm8053-11-2019 (abstract: the semi-Kelley-preserving maps include retractions, monotone and open maps; theorem number and page unknown, paper paywalled); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 4669,
       "id": "TBE-OP-4694"
     },
@@ -133516,7 +133516,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G38, p. 34",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G38, p. 34; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems G38, p. 34; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes, Semi-Kelley continua, Colloq. Math. 163 (2021), no. 1, 53-69, DOI 10.4064/cm8053-11-2019 (abstract: the class of semi-Kelley-preserving maps includes retractions, monotone and open maps; full text paywalled); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
       "rank": 4670,
       "id": "TBE-OP-4695"
     },
@@ -134740,7 +134740,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.9, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. V. Fedorchuk, Dimensions K-Ind and L-Ind. Some answers, Topology Appl. 158(12) (2011) 1493-1502, DOI 10.1016/j.topol.2011.05.021 (I-c = tr-I-c = disconnected complexes, class of all spaces; read via zbMATH/MaRDI review); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
       "rank": 4714,
       "id": "TBE-OP-4739"
     },
@@ -137140,7 +137140,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #40",
       "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 8 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 8 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 8 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited; not yet formalised here.",
       "rank": 4800,
       "id": "TBE-OP-4841"
     },

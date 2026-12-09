@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1685
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1685.disproved
+notes: >
+  No: formalizes the ZFC inequality non(M) <= Delta of C. Brech, J. Brendle, and
+  G. Telles, 'The coarse weight of indiscrete coarse structures', Theorem 13, refuting
+  the strict inequality chain max{b, s, cov(N)} < Delta < Sigma < non(M). The proof
+  establishes eventually different reals below non(M), derives slalom avoidance for
+  families of size < non(M), and constructs an infinite E-discrete subset of N from any
+  base of an indiscrete finitary coarse structure of size < non(M). Not claimed as new.

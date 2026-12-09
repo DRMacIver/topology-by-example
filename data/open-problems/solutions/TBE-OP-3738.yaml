@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3738
+resolution: disproved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3738.disproved
+notes: >
+  No (ZFC counterexample): for L = Fortissimo omega_1 (the one-point Lindelofication of the
+  uncountable discrete space omega_1), let Z = beta L x (omega_1 + 1), E = L x {omega_1} subset Z,
+  and X = Z \ E. Then Z = beta X, the non-locally-compact residue R(X) = (beta L \ L) x {omega_1}
+  is not compact (otherwise L would be open in beta L and hence locally compact), yet every
+  Hausdorff compactification of X has only finitely many nontrivial fibres over beta X = Z, so
+  K(X) is a lattice. Assembled from A. Caterino, 'Special lattices of compactifications', Comment.
+  Math. Univ. Carolin. 26 (1985), 515-523 (Prop. 3 and Cor. 4-5), addressing Porter & Woods
+  (1988, Prop. 4.3(e) and Ch. 4 Notes, p. 767). Earlier papers (Unlu 1978, Visliseni-Flaksmaier)
+  were not checked for priority; not claimed as new.
