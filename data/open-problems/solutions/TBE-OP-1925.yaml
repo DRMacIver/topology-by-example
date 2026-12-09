@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1925.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/84
 notes: 'Yes. Every compact subset of an extremally disconnected Tychonoff quasitopological group is finite.
   Reznichenko (Topology Appl. 284 (2020), arXiv:1807.01549, Corollary 4; read) proved that every compact
   subset of a homogeneous extremally disconnected space is finite, and his introduction states that this
