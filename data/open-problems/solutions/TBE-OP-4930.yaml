@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4930
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IntervalHomeomorphisms.disproved
+notes: >-
+  Order the bounded nonempty intervals with rational endpoints by inclusion
+  and give them the topology of upper sets. The specialization order is this
+  partial order, so the space is T0 and fails T1. Positive rational affine
+  maps act transitively. If a homeomorphism enlarges an interval and each
+  of two abutting outside intervals, it fixes the middle one, since it
+  preserves the existence of common subintervals. This gives open point
+  stabilizers in the compact-open topology. Each compact family of intervals
+  has a finite coinitial subset, so finite pointwise agreement controls
+  compact-open neighborhoods. Composition and inversion are continuous.
