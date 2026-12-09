@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3529
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3529.disproved
+notes: >-
+  No. Let X be the countable-support subspace of the Cantor cube of weight
+  ω₁. Fix g in a dense D in C_p(X). On every countable initial face, density
+  supplies functions close to g at each finite tuple and greater than g + 1
+  at a marked point outside the face. Compactness of each finite power gives
+  finitely many functions per arity and accuracy. All their coordinate
+  supports are bounded by a countable ordinal. Recursing through ω₁ and
+  preserving these coordinates yields a point of the full cube whose
+  extended evaluation is discontinuous at g, yet agrees with an ordinary
+  evaluation on each countable subset of D. Problem 7.2 of Hernández-Hernández,
+  Ramírez-Chávez and Rojas-Hernández, https://doi.org/10.1016/j.topol.2025.109434,
+  asks for a ZFC example after giving a CH result. Aguilar-Velázquez and
+  Tkachuk, https://doi.org/10.1007/s10474-026-01603-0, Theorem 3.9, used
+  Martin's axiom. The compact-face reduction above requires neither extra
+  assumption. No priority claim is made.
