@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4934
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4934.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/187
+notes: 'A Baire space whose countable power is not Baire, in ZFC. J. van Mill and R. Pol, The Baire category
+  theorem in products of linear spaces and topological groups, Topology Appl. 22 (1986), 267–282 (read),
+  record in their introduction that the product question was answered in the negative by P. E. Cohen using
+  forcing, that work of Oxtoby and Krom gives two such spaces under the Continuum Hypothesis, and that
+  W. G. Fleissner and K. Kunen, Barely Baire spaces, Fund. Math. 101 (1978), 229–240, obtained direct
+  constructions and in addition constructed a single Baire space whose square is not Baire; since the
+  square is an open continuous image of the countable power, this answers the question. The Fleissner–Kunen
+  paper was not read. The Lean proof is the agents'' own write-up of a stationary-set argument: for a
+  stationary S ⊆ ω₁, the sequences in the discrete ω₁ with supremum in S form a Baire space; for disjoint
+  unbounded S and T the product of the two such spaces is not Baire; taking S stationary and co-stationary
+  (Ulam), the countable power of their disjoint sum is not Baire. Not checked by a human. Not claimed
+  as new.'
