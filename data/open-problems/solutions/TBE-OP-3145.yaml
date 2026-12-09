@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3145
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3145.disproved
+notes: 'No: C_p(βℕ) has no dense functionally countable subspace, so the answer to Problem 22 of V. V.
+  Tkachuk, C_p-theory in 2022, Questions and Answers in General Topology 41 (2023) (read), is negative.
+  The answer follows from a published theorem: R. Hernández-Gutiérrez and S. Spadaro, arXiv:2403.15552
+  (read), Theorem 18, quote Theorem 3.21 of V. V. Tkachuk, J. Math. Anal. Appl. 533 (2024) 127992, by
+  which, for a zero-dimensional countably compact Tychonoff space X, C_p(X) has a dense functionally countable
+  subspace if and only if X is ω-monolithic, and βℕ is zero-dimensional, compact and not ω-monolithic.
+  Neither source that was read applies that theorem to βℕ or to the problem, and Tkachuk''s 2024 paper
+  was not obtained. The Lean proof is the agents'' own argument and does not follow that paper: a dense
+  functionally countable subspace of C_p(K) for a separable compactum K is countable (cutting the countable
+  ranges of the evaluations at a dense sequence gives a continuous injection into the Cantor set), which
+  makes K second countable; βℕ is separable but not sequentially compact. Not checked by a human. Not
+  claimed as new.'
