@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0670
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0670.disproved
+notes: >-
+  Disproved in ZFC (Galindo, Hernández, and Wu, "Open Problems in Topology II" (2007), Ch. 42,
+  Question 9(a), p. 416). Take the discrete free 2-step nilpotent group G of exponent 3 on N,
+  realized as V x W where V = (N ->_0 ZMod 3), W = ({i < j} ->_0 ZMod 3), and
+  (v1, w1) * (v2, w2) = (v1 + v2, w1 + w2 + B v1 v2) with alternating cocycle
+  B v1 v2 (i, j) = v1 i * v2 j - v1 j * v2 i. Every pair alpha, beta : N -> ZMod 3 induces a
+  homomorphism Phi_{alpha, beta} : G -> H3 into the 27-element Heisenberg group over ZMod 3;
+  composing with the left regular permutation representation into UnitaryMatrix 27 proves G is
+  MAP. Pigeonhole on cosets of single-generator elements rules out any finite-index abelian
+  subgroup. Discreteness of the permutation-matrix coordinate entries, a dual-space escape
+  lemma, and a two-case analysis (finite-vertex-hit row escape vs. recursive extension via the
+  four-point bilinear identity for Q_{alpha, beta}) prove G has no nontrivial Bohr-convergent
+  sequence. No prior literature resolution found; not claimed as new.
