@@ -1,0 +1,27 @@
+problem_id: TBE-OP-3185
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3185.disproved
+notes: 'No, as printed: V. V. Tkachuk, "C_p-theory in 2022", Questions and Answers in General Topology
+  41 (2023), Problem 42, p. 105, asks whether, for a Tychonoff space X with a unique non-isolated point,
+  C_p(X, [0, 1]) is discretely selective if and only if X is not a P-space; the printed statement has
+  no cardinality hypothesis on X and is formalized that way. The convergent sequence omega + 1 (OnePoint
+  ℕ) refutes it: it is compact Hausdorff with the unique non-isolated point ∞, it is not a P-space (the
+  countably many open sets {n}ᶜ meet in {∞}), and C_p(omega + 1, [0, 1]) is not discretely selective (for
+  the open sets U_n of functions f with f(∞) < 1 and f > 1 - 1/(n + 1) at ∞, 0, ..., n, every selection
+  converges pointwise to the constant 1, which lies in no U_n, so its range is not closed). This refutation
+  is recorded in the problem''s catalogue notes; it is the special case of the survey''s Proposition 5.2(b)
+  (a first-countable space is discretely selective only if it is discrete), since C_p(omega + 1, [0, 1])
+  is metrizable and not discrete. The survey (§5.1, pp. 99-105) was read directly. No published source
+  stating this answer to the printed question was found; the short argument is the agents'' own, may well
+  be known or folklore, and was not checked by a human. The argument uses only that omega + 1 is countable
+  and not discrete, and says nothing about uncountable X. For uncountable X with a unique non-isolated
+  point p, Tkachuk''s 2024 talk slides "Disjoint local π-bases and some selection properties" (Theorem
+  6, joint work with G. Gruenhage) state that C_p(X, [0, 1]) is discretely selective if and only if X
+  \ A is not a P-space for any countable A ⊆ X \ {p}; the slides were read, the corresponding paper (presumably
+  G. Gruenhage and V. V. Tkachuk, Quaestiones Mathematicae 47 (2024) 1079-1093) was not, and this result
+  is not used in the Lean proof. Not claimed as new.'
