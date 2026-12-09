@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0042.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/162
 notes: 'Proved in ZFC following K. Chiba, T. C. Przymusiński and M. E. Rudin, Normality of product spaces
   and Morita''s conjectures, Topology Appl. 22 (1986) 19–32, and Z. Balogh, Nonshrinking open covers and
   K. Morita''s duality conjectures, Topology Appl. 115 (2001) 333–341; both papers were read. By the proof
