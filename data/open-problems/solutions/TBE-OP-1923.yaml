@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1923
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QuadraticPGroup.not_regular_lindelof_p_semi_is_group
+notes: >-
+  This settles the semitopological case of Arhangel'skii and Tkachenko,
+  Topological Groups and Related Structures (2008), p. 254, Open Problem
+  4.4.4. Take pairs (v,z) consisting of a finitely supported integral vector
+  indexed by the reals and an integer. Basic neighborhoods fix the value of
+  z plus the sum of the squared vector entries and fix countably many vector
+  coordinates. This gives a regular Lindelöf P-space. Translation by any
+  fixed pair is continuous because its vector has finite support. Every
+  neighborhood of zero contains a pair whose double has a nonzero label,
+  so addition is not jointly continuous. The paratopological case has
+  the positive answer recorded separately in TBE-OP-1125.

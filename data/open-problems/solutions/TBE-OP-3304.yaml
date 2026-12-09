@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3304
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QuadraticPGroup.not_hausdorff_lindelof_p_semi_is_group
+notes: >-
+  The regular Hausdorff abelian counterexample for TBE-OP-1923 also answers
+  Tkachenko's Hausdorff question in Paratopological and Semitopological Groups
+  Versus Topological Groups, Recent Progress in General Topology III (2014),
+  doi:10.2991/978-94-6239-024-9_20. The group is a Lindelöf P-space with
+  separately continuous translations and discontinuous doubling.
