@@ -1,0 +1,25 @@
+problem_id: TBE-OP-0722
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0722.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/161
+notes: 'No: a metric continuum with the property of Kelley need not have X × [0, 1] with the property
+  of Kelley. This is Theorem 1 (1.1), (1.2) of J. J. Charatonik and W. J. Charatonik, "Property of Kelley
+  for the Cartesian products and hyperspaces", Proc. Amer. Math. Soc. 136 (2008) 341–346, which presents
+  it as answering Kato''s question (read in full in the authors'' 2004 preprint, not in the published
+  version; numbering as in the preprint). The Lean witness is the doubled continuum of E. Castañeda-Alvarado
+  and I. Vidal-Escobar, "Property of being semi-Kelley for the cartesian products and hyperspaces", Comment.
+  Math. Univ. Carolin. 58 (2017) 359–369, Example 2.1 (read in full), so that one space also settles TBE-OP-4475;
+  its property of Kelley follows their Theorem 2.2 (1), and the failure for X × [0, 1] is Charatonik and
+  Charatonik''s argument run inside the first copy. Departures from the papers: the space is written in
+  cylinder coordinates with a straight joining arc; the property of Kelley is used in its Vietoris-neighbourhood
+  form through a metric criterion proved here; the lemma that a subcontinuum meeting the limit circle
+  either contains it or lies in it, and the description of the proper subcontinua of the circle as arcs,
+  are the agents'' own arguments; for a proper arc of the circle the approximating continua are explicit
+  arcs on nearby sheets rather than components of a preimage; and for X × [0, 1] a different argument,
+  a strip lemma for a thickening of the continuum K, replaces the components used in the papers. Not checked
+  by a human. Not claimed as new.'
