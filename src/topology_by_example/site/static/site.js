@@ -711,6 +711,163 @@
     }
   }
 
+  /* ----- verified resolutions log browser (problems/resolved/) */
+
+  function filterResolvedLog(list, opts) {
+    var q = (opts.q || "").trim();
+    var res = opts.resolution || "";
+    var contrib = opts.contributor || "";
+    var agent = opts.agent || "";
+    return list.filter(function (x) {
+      if (res && x.res !== res) return false;
+      if (contrib && x.c !== contrib) return false;
+      if (agent && x.a !== agent) return false;
+      if (q && !matches(
+        x.i + " | " + x.t + " | " + x.dt + " | " + x.rl + " | " + x.c + " | " + x.gh + " | " + x.a + " | " + x.ld,
+        q
+      )) return false;
+      return true;
+    });
+  }
+
+  function initResolvedBrowser(sec) {
+    var root = sec.getAttribute("data-root") || "";
+    var pageSize = parseInt(sec.getAttribute("data-page-size") || "50", 10) || 50;
+    var form = document.getElementById("op-res-filters");
+    var qEl = document.getElementById("op-res-q");
+    var typeEl = document.getElementById("op-res-type");
+    var contribEl = document.getElementById("op-res-contrib");
+    var agentEl = document.getElementById("op-res-agent");
+    var clearBtn = document.getElementById("op-res-clear");
+    var staticToolbar = document.getElementById("op-res-static-toolbar");
+    var staticBottom = document.getElementById("op-res-static-bottom");
+    var staticTbody = document.getElementById("op-res-static-tbody");
+    var filteredToolbar = document.getElementById("op-res-filtered-toolbar");
+    var filteredTbody = document.getElementById("op-res-filtered-tbody");
+    var countEl = document.getElementById("op-res-count");
+    var prevBtn = document.getElementById("op-res-prev");
+    var nextBtn = document.getElementById("op-res-next");
+    var pageInfo = document.getElementById("op-res-page-info");
+    var page = 0;
+    var filtered = [];
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+
+    function hasActiveFilter() {
+      return Boolean(
+        (qEl && qEl.value.trim()) ||
+        (typeEl && typeEl.value) ||
+        (contribEl && contribEl.value) ||
+        (agentEl && agentEl.value)
+      );
+    }
+
+    function setSelectValue(el, val) {
+      if (!el || !val) return;
+      for (var i = 0; i < el.options.length; i++) {
+        if (el.options[i].value === val) { el.value = val; return; }
+      }
+    }
+
+    function renderFilteredPage() {
+      var total = filtered.length;
+      var pages = Math.max(1, Math.ceil(total / pageSize));
+      if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
+      var start = page * pageSize;
+      var slice = filtered.slice(start, start + pageSize);
+      if (!total) {
+        countEl.textContent = "No matching resolutions.";
+        filteredTbody.innerHTML = '<tr><td colspan="6" class="muted">No verified resolutions match the current filters.</td></tr>';
+      } else {
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching resolution" + (total === 1 ? "" : "s") + ".";
+        filteredTbody.innerHTML = slice.map(function (x) {
+          var href = esc(root + "problems/" + x.s + ".html");
+          var leanHtml = x.lh
+            ? '<a href="' + esc(root + x.lh) + '"><code>' + esc(x.ld) + "</code></a>"
+            : "<code>" + esc(x.ld) + "</code>";
+          var prHtml = x.pr ? ' · <a href="' + esc(x.pr) + '">PR</a>' : "";
+          return (
+            "<tr>" +
+            '<td class="op-cell-id">' + esc(x.dt || "—") + "</td>" +
+            '<td><a href="' + href + '"><code>' + esc(x.i) + "</code> " + (x.th || esc(x.t)) + "</a></td>" +
+            '<td><span class="op-pill op-pill-status op-status-solved">' + esc(x.rl) + "</span></td>" +
+            "<td>" + esc(x.c) + "</td>" +
+            "<td>" + esc(x.a) + "</td>" +
+            "<td>" + leanHtml + prHtml + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+      pageInfo.textContent = "Page " + (page + 1) + " of " + pages;
+      prevBtn.disabled = page <= 0;
+      nextBtn.disabled = page + 1 >= pages;
+    }
+
+    function apply() {
+      var active = hasActiveFilter();
+      if (!active) {
+        if (staticToolbar) staticToolbar.hidden = false;
+        if (staticBottom) staticBottom.hidden = false;
+        if (staticTbody) staticTbody.hidden = false;
+        if (filteredToolbar) filteredToolbar.hidden = true;
+        if (filteredTbody) filteredTbody.hidden = true;
+        return;
+      }
+      var data = window.TBX_RESOLVED || [];
+      filtered = filterResolvedLog(data, {
+        q: qEl ? qEl.value : "",
+        resolution: typeEl ? typeEl.value : "",
+        contributor: contribEl ? contribEl.value : "",
+        agent: agentEl ? agentEl.value : ""
+      });
+      page = 0;
+      if (staticToolbar) staticToolbar.hidden = true;
+      if (staticBottom) staticBottom.hidden = true;
+      if (staticTbody) staticTbody.hidden = true;
+      if (filteredToolbar) filteredToolbar.hidden = false;
+      if (filteredTbody) filteredTbody.hidden = false;
+      renderFilteredPage();
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    [qEl, typeEl, contribEl, agentEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (qEl) qEl.value = "";
+        if (typeEl) typeEl.value = "";
+        if (contribEl) contribEl.value = "";
+        if (agentEl) agentEl.value = "";
+        if (window.location.search && window.history && window.history.replaceState) {
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
+        }
+        apply();
+      });
+    }
+    if (prevBtn) prevBtn.addEventListener("click", function () { if (page > 0) { page--; renderFilteredPage(); } });
+    if (nextBtn) nextBtn.addEventListener("click", function () { page++; renderFilteredPage(); });
+
+    if (typeof URLSearchParams !== "undefined" && window.location.search) {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("q") && qEl) qEl.value = params.get("q");
+      setSelectValue(typeEl, params.get("resolution"));
+      setSelectValue(contribEl, params.get("contributor"));
+      setSelectValue(agentEl, params.get("agent"));
+    }
+    if (hasActiveFilter()) {
+      if (window.TBX_RESOLVED) {
+        apply();
+      } else {
+        window.addEventListener("load", apply);
+      }
+    }
+  }
+
   function initCopyButtons() {
     Array.prototype.forEach.call(document.querySelectorAll(".op-copy-prompt"), function (btn) {
       btn.addEventListener("click", function () {
@@ -746,6 +903,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
     Array.prototype.forEach.call(document.querySelectorAll(".grid-tools"), initGrid);
     Array.prototype.forEach.call(document.querySelectorAll(".op-browser"), initProblemBrowser);
+    Array.prototype.forEach.call(document.querySelectorAll(".op-resolved-browser"), initResolvedBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
@@ -757,6 +915,7 @@
       decisionHtml: decisionHtml,
       gridRowMatches: gridRowMatches,
       filterOpenProblems: filterOpenProblems,
+      filterResolvedLog: filterResolvedLog,
       pickWeightedProblem: pickWeightedProblem
     };
   }

@@ -367,16 +367,19 @@ def test_open_problems_site_fixture_build(tmp_path):
     # Every page renders with valid HTML and zero broken internal links/anchors.
     assert (out_dir / "problems" / "index.html").is_file()
     assert (out_dir / "problems" / "leaderboard.html").is_file()
+    assert (out_dir / "problems" / "resolved" / "index.html").is_file()
     assert (out_dir / "problems" / "faq.html").is_file()
     assert (out_dir / "static" / "problems-index.js").is_file()
+    assert (out_dir / "static" / "resolved-index.js").is_file()
     assert (out_dir / "problems" / "tbe-op-0001.html").is_file()
     assert (out_dir / "problems" / "tbe-op-0003.html").is_file()
     assert (out_dir / "problems" / "domain" / "set-theoretic-topology.html").is_file()
 
-    # Main page reflects catalogue open count and links to leaderboard + FAQ.
+    # Main page reflects catalogue open count and links to leaderboard, resolved log, and FAQ.
     home = (out_dir / "index.html").read_text(encoding="utf-8")
     assert "<strong>2</strong> open problems" in home
     assert 'href="problems/leaderboard.html"' in home
+    assert 'href="problems/resolved/index.html"' in home
     assert 'href="problems/faq.html"' in home
 
     # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
@@ -408,17 +411,91 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert "2<sup>ℵ<sub>0</sub></sup>" in dom
     assert "2<sup>ℵ<sub>0</sub></sup>" in json.loads(index_js.split("=", 1)[1].rstrip().rstrip(";"))[0]["th"]
 
-    # Leaderboard renders contributor and agent standings.
+    # Leaderboard renders contributor and agent standings, and links out to the resolved log
+    # rather than inlining the full chronological table.
     lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
     assert "Ada Lovelace" in lb
     assert "158" in lb
     assert "Claude Code / Claude Opus" in lb
+    assert 'href="../problems/resolved/index.html"' in lb
+    assert "toy_sharpness_disproved" not in lb
+    assert "TBE-OP-0003" not in lb
+
+    # Dedicated verified resolutions log renders the chronological entries and client index.
+    res_p1 = (out_dir / "problems" / "resolved" / "index.html").read_text(encoding="utf-8")
+    assert "TBE-OP-0003" in res_p1
+    assert "TBE-OP-0004" in res_p1
+    assert "toy_sharpness_disproved" in res_p1
+    assert "Showing 1–2 of 2 verified resolutions." in res_p1
+    res_index_js = (out_dir / "static" / "resolved-index.js").read_text(encoding="utf-8")
+    res_data = json.loads(res_index_js.split("=", 1)[1].rstrip().rstrip(";"))
+    assert [row["i"] for row in res_data] == ["TBE-OP-0003", "TBE-OP-0004"]
 
     # FAQ covers quickstart, pick_problem.py, and forcing policy.
     faq = (out_dir / "problems" / "faq.html").read_text(encoding="utf-8")
     assert "lake exe cache get" in faq
     assert "tools/pick_problem.py" in faq
     assert "lean/Textbooks/Halbeisen" in faq
+
+
+def test_resolved_log_pagination_and_empty_state(tmp_path):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example.site.build import Site
+
+    assert Site.resolved_log_pagination(1, 1) == [1]
+    assert Site.resolved_log_pagination(3, 5) == [1, 2, 3, 4, 5]
+    assert Site.resolved_log_pagination(1, 12) == [1, 2, 3, None, 12]
+    assert Site.resolved_log_pagination(5, 12) == [1, 2, 3, 4, 5, 6, 7, None, 12]
+    assert Site.resolved_log_pagination(6, 12) == [1, None, 4, 5, 6, 7, 8, None, 12]
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+
+    # With page size 1, the 2 solutions split across index.html and page-2.html.
+    out_paged = tmp_path / "site_paged"
+    build_site(
+        out_paged,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=sol_path,
+            resolved_log_page_size=1,
+        ),
+        with_sources=False,
+    )
+    p1 = (out_paged / "problems" / "resolved" / "index.html").read_text(encoding="utf-8")
+    p2 = (out_paged / "problems" / "resolved" / "page-2.html").read_text(encoding="utf-8")
+    assert not (out_paged / "problems" / "resolved" / "page-3.html").exists()
+
+    assert "TBE-OP-0003" in p1 and "TBE-OP-0004" not in p1
+    assert "Showing 1–1 of 2 verified resolutions (page 1 of 2)." in p1
+    assert 'href="../../problems/resolved/page-2.html" rel="next"' in p1
+
+    assert "TBE-OP-0004" in p2 and "TBE-OP-0003" not in p2
+    assert "Showing 2–2 of 2 verified resolutions (page 2 of 2)." in p2
+    assert 'href="../../problems/resolved/index.html" rel="prev"' in p2
+    assert 'href="../../problems/resolved/index.html" aria-current="true"' in p2
+
+    # Empty solutions directory still produces a valid resolved log page with empty state.
+    empty_sol = tmp_path / "empty_solutions"
+    empty_sol.mkdir()
+    out_empty = tmp_path / "site_empty"
+    build_site(
+        out_empty,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=empty_sol,
+        ),
+        with_sources=False,
+    )
+    empty_page = (out_empty / "problems" / "resolved" / "index.html").read_text(encoding="utf-8")
+    assert "No verified resolutions merged yet" in empty_page
+    assert not (out_empty / "problems" / "resolved" / "page-2.html").exists()
 
 
 def test_site_js_open_problems_helpers():
@@ -439,6 +516,16 @@ def test_site_js_open_problems_helpers():
     if (f2.length !== 2) throw new Error("prov filter failed");
     const picked = s.pickWeightedProblem(list.slice(0, 2), "flagship", () => 0.01);
     if (!picked || picked.i !== "TBE-OP-0001") throw new Error("weighted pick failed");
+    const rlist = [
+      {{i:"TBE-OP-0003", t:"Sharpness", dt:"2026-12-08", res:"disproved", rl:"Disproved", c:"Ada Lovelace", gh:"ada", a:"Claude Code / Claude Opus", ld:"Foo.disproved"}},
+      {{i:"TBE-OP-0004", t:"Conditional", dt:"2026-12-07", res:"literature_resolution", rl:"Literature formalization", c:"Grace Hopper", gh:"grace", a:"Codex / GPT-5", ld:"Bar.proved"}}
+    ];
+    const rf1 = s.filterResolvedLog(rlist, {{contributor:"Ada Lovelace"}});
+    if (rf1.length !== 1 || rf1[0].i !== "TBE-OP-0003") throw new Error("resolved contrib filter failed");
+    const rf2 = s.filterResolvedLog(rlist, {{resolution:"literature_resolution"}});
+    if (rf2.length !== 1 || rf2[0].i !== "TBE-OP-0004") throw new Error("resolved type filter failed");
+    const rf3 = s.filterResolvedLog(rlist, {{agent:"Codex / GPT-5", q:"Bar.proved"}});
+    if (rf3.length !== 1 || rf3[0].i !== "TBE-OP-0004") throw new Error("resolved agent/query filter failed");
     console.log("OK");
     """
     res = subprocess.run([node_bin, "-e", script], check=True, capture_output=True, text=True)
