@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3330.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/164
 notes: 'The question as printed in Open Problems in Topology II (2007), Ch. 35, Problem 13 (Charatonik–Illanes,
   Question 4.7), asks whether every continuous self-map of a tree has as many periodic as non-wandering
   points. As printed, it is answered negatively by a standard example: for the full tent map on [0, 1]
