@@ -144,4 +144,23 @@
   {% endif %}
 </section>
 {% endif %}
+
+{% set notable_front = site.front_notable_theorems(root) %}
+{% if notable_front %}
+<section class="front-highlights" aria-labelledby="notable-front-h">
+  <h2 id="notable-front-h">Notable theorems</h2>
+  <p>Landmark results from across the library, each proved in full. <a href="{{ root }}{{ site.page_path('theorem') }}">Browse all {{ "{:,}".format(n.theorems) }} theorems</a>.</p>
+  <ul class="highlight-cards">
+  {% for c in notable_front %}
+    <li class="highlight-card">
+      <a class="highlight-title" href="{{ c.href }}">{{ c.title }}</a>
+      <p>{{ c.blurb }}</p>
+      {% if c.monograph_title or c.axioms %}
+      <p class="highlight-meta">{% if c.monograph_href %}<a href="{{ c.monograph_href }}">{{ c.monograph_title }}</a>{% elif c.monograph_title %}{{ c.monograph_title }}{% endif %}{% if c.monograph_title and c.axioms %} · {% endif %}{% if c.axioms %}Assumes {% for a in c.axioms %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+      {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endblock %}

@@ -20,6 +20,22 @@
 </section>
 {% endif %}
 
+{% set mhl = site.monograph_highlights_for(mono.id, root) %}
+{% if mhl %}
+<section class="monograph-highlights" aria-labelledby="highlights-{{ mono.id }}">
+  <h2 id="highlights-{{ mono.id }}">Highlights</h2>
+  <ul class="highlight-cards">
+  {% for c in mhl %}
+    <li class="highlight-card">
+      {% if c.href %}<a class="highlight-title" href="{{ c.href }}">{{ c.title }}</a>{% else %}<strong class="highlight-title">{{ c.title }}</strong>{% endif %}
+      <p>{{ c.blurb }}</p>
+      {% if c.axioms %}<p class="highlight-meta">Assumes {% for a in c.axioms %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% set outline = site.monograph_outline(mono) %}
 {% if outline %}
 <section aria-labelledby="contents-h">

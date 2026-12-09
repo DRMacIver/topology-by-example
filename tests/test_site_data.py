@@ -1124,6 +1124,16 @@ def test_monograph_series_and_wip_pages(built):
     for anchor in ('id="role-forcing"', 'id="role-cardinals"', 'id="role-axioms"', 'id="role-textbooks"'):
         assert anchor in lean_idx
     assert "Engelking" in lean_idx and "Halbeisen" in lean_idx
+    # Notable theorems & monograph highlights render across theorems, home, and monographs
+    thms = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert 'id="notable-h"' in thms and "Arhangel’skiĭ’s cardinality theorem" in thms
+    assert "Hofmann–Mislove theorem" in thms and "Dow–Juhász cardinality bound" in thms
+    front = (built.out / "index.html").read_text(encoding="utf-8")
+    assert 'id="notable-front-h"' in front
+    assert "Notable theorems in this monograph" in ch and "Arhangel’skiĭ’s cardinality theorem" in ch
+    assert "Fifteen countable transitive forcing models" in stbe
+    assert "The Classic Six classification" in card
+    assert "Highlights:" in idx
 
 
 @pytest.mark.integration

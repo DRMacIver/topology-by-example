@@ -2808,6 +2808,73 @@ class Site:
             return None
         return f"{self.config.source_base_url.rstrip('/')}/{rel}"
 
+    def _theorem_highlight_card(self, entry, root: str) -> dict[str, Any] | None:
+        """Render one curated theorem highlight, or ``None`` if the theorem is not published."""
+        t = self.c.theorems.get(entry.theorem)
+        if t is None:
+            return None
+        title = (self.renderer.inline(entry.title, f"highlights {entry.theorem}")
+                 if entry.title else self.name("theorem", entry.theorem))
+        blurb = self.renderer.inline(entry.blurb, f"highlights {entry.theorem}")
+        mono = self.monograph_by_id.get(entry.monograph) if entry.monograph else None
+        return {
+            "kind": "theorem",
+            "theorem": entry.theorem,
+            "href": root + self.href("theorem", entry.theorem),
+            "title": title,
+            "blurb": blurb,
+            "axioms": [self.axiom_literal_html(a, root) for a in t.axioms],
+            "monograph_title": mono.short_title if mono is not None else None,
+            "monograph_href": (root + mono.page_href) if (mono is not None and mono.page_href) else None,
+        }
+
+    def notable_theorems_by_theme(self, root: str) -> list[tuple[Any, list[dict[str, Any]]]]:
+        """Curated notable theorems from ``content/highlights.yaml``, grouped by declared theme."""
+        hl = self.c.highlights
+        if not hl.theorems:
+            return []
+        by_theme: dict[str, list[dict[str, Any]]] = {}
+        for entry in hl.theorems:
+            card = self._theorem_highlight_card(entry, root)
+            if card is not None:
+                by_theme.setdefault(entry.theme, []).append(card)
+        return [(th, by_theme[th.id]) for th in hl.themes if th.id in by_theme]
+
+    def front_notable_theorems(self, root: str) -> list[dict[str, Any]]:
+        """Curated notable theorems marked ``front: true`` for the front-page showcase strip."""
+        out: list[dict[str, Any]] = []
+        for entry in self.c.highlights.theorems:
+            if not entry.front:
+                continue
+            card = self._theorem_highlight_card(entry, root)
+            if card is not None:
+                out.append(card)
+        return out
+
+    def monograph_highlights_for(self, mid: str, root: str) -> list[dict[str, Any]]:
+        """Curated highlights for monograph ``mid``: theorem highlights tagged with ``mid``,
+        followed by any standalone monograph highlights."""
+        hl = self.c.highlights
+        out: list[dict[str, Any]] = []
+        for entry in hl.theorems:
+            if entry.monograph == mid:
+                card = self._theorem_highlight_card(entry, root)
+                if card is not None:
+                    out.append(card)
+        for item in hl.monograph_highlights.get(mid, ()):
+            lean_href = (root + f"lean/index.html#role-{item.lean_role}"
+                         if item.lean_role and self.has_lean_role(item.lean_role) else None)
+            out.append({
+                "kind": "standalone",
+                "title": self.renderer.inline(item.title, f"highlights {mid}"),
+                "blurb": self.renderer.inline(item.blurb, f"highlights {mid}"),
+                "href": lean_href,
+                "axioms": [],
+                "monograph_title": None,
+                "monograph_href": None,
+            })
+        return out
+
     def decl_heading(self, m: Module, d: Decl, root: str) -> Markup:
         """A declaration's heading on its module page."""
         if d.subject is not None:
