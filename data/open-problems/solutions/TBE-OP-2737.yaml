@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2737
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp2737.proved"
+notes: >
+  Proves QagtPartQ2.TkachukScatteredCompactOmegaModMonotonicallySokolov (Tkachuk, Sixteen years of
+  C_p-theory, QAGT 35(1), Problem 51, p. 29). Every compact Hausdorff scattered space K is totally
+  disconnected and hence has a basis of clopen sets, so its ω-modification (K, omegaModTopology K)
+  has a clopen basis of countable intersections of K-clopen sets and is Tychonoff (T35Space). By
+  well-founded induction on the Cantor-Bendixson rank cbRank S of K-clopen subsets S ⊆ K (which is
+  either 0 or a successor α + 1 with finite nonempty top derivative cbDeriv S α), we build ambient
+  retraction operators r^S and countable monotone ω-continuous range-superset operators D^S by
+  splitting S along a finite K-clopen partition isolating each point of cbDeriv S α and partitioning
+  each singleton-top piece into a G_δ neighborhood of the top point and countably many K-clopen
+  slices of strictly smaller rank. Setting N(ℱ) = {{c} | c ∈ D^{univ}(ℱ)} witnesses
+  IsMonotonicallySokolovSpace. Not claimed as new; may be folklore.
