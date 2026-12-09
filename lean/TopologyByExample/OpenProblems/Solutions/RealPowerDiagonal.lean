@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, Lucas Wiman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, Lucas Wiman
 -/
 module
 
@@ -17,7 +17,10 @@ coordinates of a continuous map are bounded above. In a countable family of spac
 weight at most ℵ₁, we can assign a distinct such coordinate to each basic neighbourhood
 of this kind. A function exceeding the assigned bounds misses all the images.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of Evgenii Pavlov.
+The choice of distinct coordinates adapts the indexing argument from
+`TbeOp2572.exists_injective_mem`, written by Claude under the direction of Lucas Wiman.
+
+Codex (OpenAI's AI model) wrote the present formalization under the direction of Evgenii Pavlov.
 -/
 
 @[expose] public noncomputable section
