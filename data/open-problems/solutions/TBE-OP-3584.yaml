@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3584.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/203
 notes: 'No, for every prime p: the direct sum of countably many copies of Z/pZ admits no non-discrete
   Hausdorff locally minimal group topology (LocallyMinimal.forall_prime_not_exists_nondiscrete; the catalogue
   negation needs only p = 2). This answers Question 7.35(b) of Dikranjan and Megrelishvili, Recent Progress

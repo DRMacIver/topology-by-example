@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2432.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/203
 notes: 'No: the countably infinite Boolean group (the direct sum of countably many copies of Z/2Z) admits
   no non-discrete Hausdorff locally minimal group topology. This answers Question 7.35(a) of Dikranjan
   and Megrelishvili, Recent Progress in General Topology III, Ch. 6, p. 301 (a question of Außenhofer,
