@@ -13,6 +13,6 @@ notes: >
   into the same open set U_a, leaving a subsingleton remainder, so Ind_2(X) ≤ 1. Conversely, for
   the open 3-cover U_i = {F | i ∈ F}, any pairwise disjoint open refinement has at most one
   nonempty member (as all nonempty open sets contain {0, 1, 2}), leaving a remainder containing
-  {a}, {b}, and {a, b} for some distinct a, b; covering this remainder by X \ {{b}} and X \ {{a}}
+  {a}, {b}, and {a, b} for some distinct a, b; covering this remainder by X \ { {b} } and X \ { {a} }
   forces any pairwise disjoint open refinement to separate {a} and {b}, contradicting that both
   open sets contain {a, b}. Hence ¬ Ind_3(X) ≤ 1. Not claimed as new; may be folklore.

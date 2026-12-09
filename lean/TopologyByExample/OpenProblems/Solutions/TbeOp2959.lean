@@ -28,7 +28,7 @@ open in `C × ℕ` and every `inD x ∈ O` admits `N : ℕ` with `nbhdD x N ⊆ 
    Identifying `A ⊔ D` with the compact space `C × OnePoint ℕ`, every `inD x ∈ G ∈ 𝒰` has a
    `C × OnePoint ℕ`-open neighborhood contained in `closure G`, so finitely many closures cover
    `A ∪ D`.
-3. **Failure of countable `u`-cover:** For `𝒰 = {A} ∪ {{inB b}} ∪ {nbhdD x 0}`, any countable
+3. **Failure of countable `u`-cover:** For `𝒰 = {A} ∪ { {inB b} } ∪ {nbhdD x 0}`, any countable
    `𝒱 ⊆ 𝒰` omits `nbhdD x₀ 0` for some `x₀ ∈ C`. Extending the tail open filter along
    `inB (pref x₀ m)` by Zorn's lemma gives an open ultrafilter `𝒫` converging to `inD x₀` that
    contains no member of `𝒱`.
@@ -467,7 +467,7 @@ lemma not_countable_cantor : ¬ Countable (ℕ → Bool) := by
   cases hval : f n n <;> simp [hval] at hfn
 
 /-- **TBE-OP-2959** is false: `Space2959` is `H`-Lindelöf Hausdorff, yet its open cover
-`{setA} ∪ {{inB b}} ∪ {nbhdD x 0}` contains no countable `u`-cover. -/
+`{setA} ∪ { {inB b} } ∪ {nbhdD x 0}` contains no countable `u`-cover. -/
 theorem disproved : ¬ QagtPartQ2.BellaHLindelofULindelof := by
   intro h
   let 𝒰 : Set (Set Space2959) :=

@@ -41,7 +41,7 @@ For `lo : Option X` and `hi : X`, define the half-open/closed clopen interval
      to `hi`) and pairwise disjoint `X`-clopen intervals `ordInt lo (M 0)`,
      `ordInt (some (M j)) (M (j + 1))` with endpoints drawn from `{lo} ∪ {some (b F)}` and `{b F}`.
      The union of `D` over all such endpoint pairs is countable, monotone, and `ω`-continuous.
-3. Applying the induction to `S = ordInt none ⟨α, le_rfl⟩ = univ` with `N(ℱ) = {{c} | c ∈ D(ℱ)}`
+3. Applying the induction to `S = ordInt none ⟨α, le_rfl⟩ = univ` with `N(ℱ) = { {c} | c ∈ D(ℱ) }`
    proves `IsMonotonicallySokolovSpace`.
 
 This formalization was generated with Gemini 4 Neon in Antigravity and submitted by

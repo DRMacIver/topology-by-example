@@ -16,5 +16,5 @@ notes: >
   retraction operators r^S and countable monotone ω-continuous range-superset operators D^S by
   splitting S along a finite K-clopen partition isolating each point of cbDeriv S α and partitioning
   each singleton-top piece into a G_δ neighborhood of the top point and countably many K-clopen
-  slices of strictly smaller rank. Setting N(ℱ) = {{c} | c ∈ D^{univ}(ℱ)} witnesses
+  slices of strictly smaller rank. Setting N(ℱ) = { {c} | c ∈ D^{univ}(ℱ) } witnesses
   IsMonotonicallySokolovSpace. Not claimed as new; may be folklore.

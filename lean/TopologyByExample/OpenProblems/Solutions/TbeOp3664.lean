@@ -27,7 +27,7 @@ Let `X` be the 7-point Alexandroff `T₀`-space of nonempty subsets of `Fin 3`, 
    disjoint family of open sets refining `{U_i}` has at most one nonempty member (all nonempty
    open sets contain the top element `{0, 1, 2}`). Thus the remainder `T` contains `{a}`, `{b}`,
    and `{a, b}` for some distinct `a, b : Fin 3`. Covering `T` by the two open sets
-   `X \ {{b}}` and `X \ {{a}}`, any pairwise disjoint open refinement covering `{a}` and `{b}`
+   `X \ { {b} }` and `X \ { {a} }`, any pairwise disjoint open refinement covering `{a}` and `{b}`
    must place them in distinct open sets, both of which contain `{a, b} ∈ T`, contradiction.
 
 This formalization was generated with Gemini 4 Neon in Antigravity and submitted by

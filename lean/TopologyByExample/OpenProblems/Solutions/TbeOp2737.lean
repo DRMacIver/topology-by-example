@@ -34,7 +34,7 @@ its `ω`-modification `(K, omegaModTopology K)` is monotonically Sokolov.
    `⋂ k, W_k(F) ⊆ Fᶜ`, we partition `S` into `G = S ∩ ⋂_{F ∈ ℱ, p ∉ F, k} W_k(F)` (retracted to
    `p`) and countably many pairwise disjoint `K`-clopen slices `S_j ⊆ S \ {p}` belonging to the
    monotone `ω`-continuous family `𝒮(ℱ)` of finite differences of `S \ W_k(F)`. Setting
-   `D^S(ℱ) = {p} ∪ ⋃_{T ∈ 𝒮(ℱ)} D^T(ℱ)` and `N(ℱ) = {{c} | c ∈ D^{univ}(ℱ)}` proves
+   `D^S(ℱ) = {p} ∪ ⋃_{T ∈ 𝒮(ℱ)} D^T(ℱ)` and `N(ℱ) = { {c} | c ∈ D^{univ}(ℱ) }` proves
    `IsMonotonicallySokolovSpace`.
 
 This formalization was generated with Gemini 4 Neon in Antigravity and submitted by
