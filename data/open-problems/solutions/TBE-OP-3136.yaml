@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3136
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3136.disproved
+notes: >-
+  No. Take X to be the real line with the discrete topology. Then C_p(X) is
+  the full product of continuum many real lines. It is separable, since
+  ordinary continuous functions interpolate any assignment on a finite set
+  of reals and their compact-open function space is separable. Every uniformly
+  dense subspace of a separable C_p(X) is separable by approximating each member
+  of a countable dense set by a sequence. Countable tightness of C_p(X) would
+  imply that the uncountable discrete X is Lindelöf. The original question is
+  V. V. Tkachuk, C_p-theory in 2022, Questions and Answers in General Topology
+  41 (2023), Problem 18, p. 84,
+  https://www.jstage.jst.go.jp/article/qagt/41/2/41_75/_pdf/-char/en#page=10.
