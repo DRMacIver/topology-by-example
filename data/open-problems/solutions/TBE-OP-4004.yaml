@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4004.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/191
 notes: 'No: a finite poset can be the union of two down-sets (closed sets of its T₀ Alexandrov topology)
   which, together with their intersection, have the fixed point property for monotone self-maps, while
   the poset itself has a fixed-point-free monotone self-map. The answer is due to H. C. Enos, "A counterexample
