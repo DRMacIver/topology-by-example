@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1450
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1450.disproved
+notes: >
+  No: Alexandroff's double arrow space is compact Hausdorff and first-countable (hence countably
+  tight and Tychonoff), yet admits no continuous injection into C_p(Y) for any Lindelof space Y.
+  Formalizes M. Sakai, 'On embeddings into C_p(X) where X is Lindelof', Comment. Math. Univ.
+  Carolin. 33 (1992), no. 1, 165-171, Theorem 1, Corollary 2, and Example 1. Not claimed as new.

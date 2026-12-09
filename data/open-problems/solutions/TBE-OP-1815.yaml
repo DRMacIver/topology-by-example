@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1815
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1815.proved
+notes: >
+  Yes: the lexicographically ordered Hilbert cube [0, 1]^omega with its order topology is a
+  compact Hausdorff, first-countable, crowded, extraresolvable space in ZFC. Formalizes S.
+  Garcia-Ferreira and M. Hrusak, 'On resolvability and extraresolvability', Topology Proc. 39
+  (2012), 235-250, Theorem 4.1, using Comfort and Garcia-Ferreira, Topology Proc. 23 (1998),
+  Lemma 2.1 and Theorem 2.3. Not claimed as new.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0941
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0941.disproved
+notes: >
+  No: ZFC proves cf(u) > aleph_0, refuting the consistency of countable cofinality for the
+  ultrafilter number u. Formalizes J. Brendle and S. Shelah, 'Ultrafilters on omega: their
+  ideals and their cardinal characteristics', Trans. Amer. Math. Soc. 351 (1999), Proposition
+  1.4: a strictly increasing countable union of proper filters on N cannot be an ultrafilter, so
+  every free ultrafilter on N has character of uncountable cofinality. Not claimed as new.

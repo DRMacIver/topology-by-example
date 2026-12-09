@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3702
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3702.proved
+notes: >
+  Yes: the binary product of two Hausdorff CFC spaces is CFC. Formalizes A. V. Osipov, 'On the
+  multiplicativity of CFC-spaces', Mat. Zametki 93:1 (2013), 111-116 (Math. Notes 93 (2013),
+  158-162), Theorems 1 and 2 and Corollary 2 (characterizing CFC via c-semiregularity and
+  proving productivity of c-semiregularity via Wallace's theorem). Not claimed as new.

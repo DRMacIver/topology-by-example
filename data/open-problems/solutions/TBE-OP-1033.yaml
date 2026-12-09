@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1033
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0421.disproved_compactMetric
+notes: >
+  No: the compact metrizable domain variant of Michael's selection question for convex G_delta
+  subsets of Banach spaces (Open Problems in Topology (1990), Michael's chapter, Remark 3.5)
+  fails by the same counterexample of V. V. Filippov, 'On a question of E. A. Michael', Comment.
+  Math. Univ. Carolin. 45 (2004), 735-737, formalized via the compact metrizable product-of-
+  simplices witness in TbeOp0153 and TbeOp0421. Not claimed as new.
