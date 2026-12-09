@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/87
 notes: 'Yes: the union of an increasing sequence of subsets of ℝ with the property Ω_Γ (every open ω-cover
   contains an open γ-cover) again has Ω_Γ. This is F. Jordan''s theorem ("There are no hereditary productive
   γ-spaces", Topology Appl. 155 (2008)), recorded as the answer to Problem 5.2 in Update 5 of the arXiv
