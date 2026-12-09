@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3570.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/117
 notes: 'Yes: a Tychonoff paratopological group with a nonempty compact subset of countable character is
   a Moscow space (Arhangel''skii–Tkachenko, Topological Groups and Related Structures, Open Problem 6.4.8,
   second part). M. Tkachenko''s report on solutions to the book''s problems (Questions Answers Gen. Topology
