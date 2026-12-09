@@ -255,11 +255,13 @@ abbrev BorelLevelNat {X : Type} [TopologicalSpace X] : ℕ → Set (Set X)
   | 0 => {U : Set X | IsOpen U}
   | n + 1 => {A : Set X | ∃ f : ℕ → Set X, (∀ k, (f k)ᶜ ∈ BorelLevelNat n) ∧ A = ⋃ k, f k}
 
-/-- Exact finite Borel order `n` of a topological space `X`: every Borel set belongs to
-`BorelLevelNat n`, and for `m < n` some Borel set omits `BorelLevelNat m`. -/
+/-- Exact finite Borel order `n ≥ 1` of a topological space `X` (Miller's `ord(X)`, the least
+`n` with every Borel set in `Σ⁰_n`): since `BorelLevelNat k` is `Σ⁰_(k+1)`, every Borel set
+belongs to `BorelLevelNat (n - 1)`, and for `m < n - 1` some Borel set omits
+`BorelLevelNat m`. -/
 abbrev HasExactFiniteBorelOrder (X : Type) [TopologicalSpace X] (n : ℕ) : Prop :=
-  (∀ B : Set X, IsBorelSet B → B ∈ BorelLevelNat n) ∧
-  (∀ m < n, ∃ B : Set X, IsBorelSet B ∧ B ∉ BorelLevelNat m)
+  1 ≤ n ∧ (∀ B : Set X, IsBorelSet B → B ∈ BorelLevelNat (n - 1)) ∧
+  (∀ m < n - 1, ∃ B : Set X, IsBorelSet B ∧ B ∉ BorelLevelNat m)
 
 /-! ### 1. Porter–Woods (1988): Extensions and Absolutes of Hausdorff Spaces -/
 
@@ -486,12 +488,14 @@ def RandomModelInvariantsImplyUnitIntervalBorelLifting : Prop :=
 /-- Bounded Borel-class lifting of `[0, 1]` (A. H. Stone / Fremlin)
 [monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(iv), pp. 935–936;
 Type C (Consistency)]. Is it consistent with ZFC that `([0, 1], Borel, μ)` admits a Borel
-lifting whose range is contained in a single countable Borel level `Σ⁰_α` (`α < ω₁`)? -/
+lifting whose range is contained in a single countable Borel level `Σ⁰_α` (`α < ω₁`)? The levels
+are indexed by a countable well-order `ι`: `L i` consists of the open sets and the countable
+unions of complements of members of earlier levels. -/
 def BoundedBorelClassLiftingUnitIntervalConsistent : Prop :=
   ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι), #ι ≤ ℵ₀ ∧
     ∃ (L : ι → Set (Set ℝ)),
-      (∀ i, ∀ U : Set ℝ, IsOpen U → U ∈ L i) ∧
-      (∀ i, ∀ A ∈ L i, ∃ f : ℕ → Set ℝ, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
+      (∀ i, ∀ A : Set ℝ, A ∈ L i ↔
+        IsOpen A ∨ ∃ f : ℕ → Set ℝ, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
       ∃ i₀ : ι, ∃ θ : Set ℝ → Set ℝ,
         (∀ A : Set ℝ, IsBorelSet A → θ A ∈ L i₀ ∧
           IsLebesgueNullReal (symmDiff (θ A ∩ Icc 0 1) (A ∩ Icc 0 1))) ∧
@@ -1357,7 +1361,7 @@ def HereditaryBorelOrderThreeImpliesLuzinSet : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
     SecondCountableTopology X ∧ MetrizableSpace X ∧ #X = 𝔠 ∧
     HasExactFiniteBorelOrder X 3 ∧
-    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 3) →
+    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 2) →
   SetTheory.ExistsLuzinSet
 
 /-- Existence of a separable metrizable space of Borel order `3` in the random-real constellation

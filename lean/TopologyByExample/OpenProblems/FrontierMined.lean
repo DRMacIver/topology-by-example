@@ -112,7 +112,7 @@ def WeakPPointDeletionNormal : Prop :=
 separable, completely metrizable (Polish) biconnected space with no dispersion point? -/
 def LiphamPolishBiconnectedNoDispersion : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    SeparableSpace X ∧ IsCompletelyMetrizableSpace X ∧
+    Nontrivial X ∧ SeparableSpace X ∧ IsCompletelyMetrizableSpace X ∧
     BiconnectedSpace X ∧ ¬ HasDispersionPoint X
 
 /-- Metrizable biconnected space without a dispersion point in ZFC [miller-1932, Monograph Vol.
@@ -120,14 +120,14 @@ def LiphamPolishBiconnectedNoDispersion : Prop :=
 metrizable biconnected space with no dispersion point? -/
 def Vol1ZfcMetrizableBiconnectedNoDispersion : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    MetrizableSpace X ∧ BiconnectedSpace X ∧ ¬ HasDispersionPoint X
+    Nontrivial X ∧ MetrizableSpace X ∧ BiconnectedSpace X ∧ ¬ HasDispersionPoint X
 
 /-- Completely metrizable biconnected space without a dispersion point in ZFC [lipham-2018,
 Monograph Vol. 1 Open Question 3 & 4; Type A (ZFC)]. Does there exist in ZFC a completely
 metrizable biconnected space with no dispersion point? -/
 def Vol1ZfcCompletelyMetrizableBiconnectedNoDispersion : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    IsCompletelyMetrizableSpace X ∧ BiconnectedSpace X ∧ ¬ HasDispersionPoint X
+    Nontrivial X ∧ IsCompletelyMetrizableSpace X ∧ BiconnectedSpace X ∧ ¬ HasDispersionPoint X
 
 /-- Completely normal Hausdorff scattered non-zero-dimensional space in ZFC
 [solomon-1976-scattered, Monograph Vol. 1 Open Question 1; Type A (ZFC)]. Does there exist

@@ -221,11 +221,13 @@ abbrev IsWDeltaSpace (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ (x : X) (s : ℕ → X), (∀ n, s n ∈ starPoint x (𝒰 n)) →
       ∃ y : X, MapClusterPt y atTop s
 
-/-- A space is *`ω_μ`-stratifiable* (`ω_μ`-`M₃`) for an infinite regular cardinal `κ` if there is
-a `κ`-indexed operator `G` assigning to each closed set `F` and `α < κ.ord` an open set
-`G F α ⊇ F` monotonically in `F` with `⋂ α, closure (G F α) = F`. -/
+/-- A space is *`ω_μ`-stratifiable* (`ω_μ`-`M₃`) for an infinite regular cardinal `κ` if it is
+`κ`-additive (intersections of fewer than `κ` open sets are open) and there is a `κ`-indexed
+operator `G` assigning to each closed set `F` and `α < κ.ord` an open set `G F α ⊇ F`
+monotonically in `F` with `⋂ α, closure (G F α) = F`. -/
 abbrev IsKappaStratifiable (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
   T1Space X ∧
+    (∀ 𝒰 : Set (Set X), #𝒰 < κ → (∀ U ∈ 𝒰, IsOpen U) → IsOpen (⋂₀ 𝒰)) ∧
     ∃ G : Set X → κ.ord.ToType → Set X,
       (∀ F, IsClosed F → ∀ α, IsOpen (G F α) ∧ F ⊆ G F α) ∧
       (∀ F₁ F₂, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ → ∀ α, G F₁ α ⊆ G F₂ α) ∧
@@ -259,11 +261,12 @@ abbrev IsKappaM0 (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
       (∀ i, IsClosurePreserving (fun U : ℬ i => U.val)) ∧
       IsTopologicalBasis (⋃ i, ℬ i)
 
-/-- A space is *`ω_μ`-Nagata* (`κ`-Nagata) if it is `T₁` and admits `κ`-indexed open neighborhood
-assignments `U_α(x), V_α(x)` such that `{U_α(x)}` is a local base at `x` and
-`V_α(x) ∩ V_α(y) ≠ ∅ → y ∈ U_α(x)`. -/
+/-- A space is *`ω_μ`-Nagata* (`κ`-Nagata) if it is `T₁`, `κ`-additive (intersections of fewer
+than `κ` open sets are open), and admits `κ`-indexed open neighborhood assignments `U_α(x), V_α(x)`
+such that `{U_α(x)}` is a local base at `x` and `V_α(x) ∩ V_α(y) ≠ ∅ → y ∈ U_α(x)`. -/
 abbrev IsKappaNagata (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
   T1Space X ∧
+    (∀ 𝒰 : Set (Set X), #𝒰 < κ → (∀ U ∈ 𝒰, IsOpen U) → IsOpen (⋂₀ 𝒰)) ∧
     ∃ U V : X → κ.ord.ToType → Set X,
       (∀ x α, IsOpen (U x α) ∧ x ∈ U x α ∧ IsOpen (V x α) ∧ x ∈ V x α) ∧
       (∀ x W, IsOpen W → x ∈ W → ∃ α, U x α ⊆ W) ∧

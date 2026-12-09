@@ -2270,14 +2270,16 @@ def PearlL05CompactZeroDimQuasigroupNotGroupable : Prop :=
     (∀ a b, mul b (ldiv b a) = a ∧ ∀ x, mul b x = a → x = ldiv b a) ∧
     ¬ ∃ _ : Group G, IsTopologicalGroup G
 
-/-- van Douwen's problem on compact quasigroups with jointly continuous multiplication and only
+/-- van Douwen's problem on quasigroups with jointly continuous multiplication and only
 separately continuous divisions [pearl-2003-topology-proceedings-problems, Contributed Problems
-L5(2), p. 39; Type A (ZFC)]. Does there exist a compact Hausdorff quasigroup whose
+L5(2), p. 39; Type A (ZFC)]. Does there exist a Hausdorff quasigroup (preferably compact) whose
 multiplication is jointly continuous while its division operations are separately continuous
-but not both jointly continuous? -/
+but not both jointly continuous? Compactness is not required here: for a compact Hausdorff
+quasigroup with jointly continuous multiplication both divisions have closed graphs and are
+therefore jointly continuous. -/
 def PearlL05CompactQuasigroupJointMulSeparateDiv : Prop :=
   ∃ (G : Type) (_ : TopologicalSpace G) (mul ldiv rdiv : G → G → G),
-    CompactSpace G ∧ T2Space G ∧
+    T2Space G ∧
     Continuous (fun p : G × G => mul p.1 p.2) ∧
     (∀ a, Continuous (fun b => ldiv a b) ∧ Continuous (fun b => ldiv b a)) ∧
     (∀ a, Continuous (fun b => rdiv a b) ∧ Continuous (fun b => rdiv b a)) ∧
@@ -3426,7 +3428,7 @@ topologies [pearl-2003-topology-proceedings-problems, New Classic Problems (Wats
 1(2), p. 103; Type A (ZFC)]. Do there exist an infinite set `X` and infinitely many pairwise
 `T₁`-complementary Hausdorff topologies on `X`? -/
 def PearlNewClassicWatsonInfT1ComplementaryT2 : Prop :=
-  ∃ (X : Type) (t : ℕ → TopologicalSpace X),
+  ∃ (X : Type) (t : ℕ → TopologicalSpace X), Infinite X ∧
     (∀ n, @T2Space X (t n)) ∧
     ∀ m n : ℕ, m ≠ n → t m ⊓ t n = ⊥ ∧
       ∀ U : Set X, (@IsOpen X (t m ⊔ t n) U ↔ U = ∅ ∨ Uᶜ.Finite)
