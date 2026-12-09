@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4927.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/186
 notes: 'No: the integers carry a compact T₁ topology in which the translations are homeomorphisms (so
   the space is homogeneous) and every homeomorphism is a translation (so no homeomorphism exchanges two
   points). The closed sets other than ℤ are the sets covered by a finite set and finitely many of the
