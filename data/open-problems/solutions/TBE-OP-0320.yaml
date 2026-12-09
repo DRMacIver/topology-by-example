@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0320
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0320.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/72
+notes: 'No: not every real Banach space is reflexively representable as an additive topological group
+  (Megrelishvili, Open Problems in Topology II, ch. 43, Question 6.4); c₀ is a counterexample by Theorem
+  2.4 of S. Ferri and J. Galindo, "Embedding a topological group into its WAP-compactification", Studia
+  Math. 193 (2009) 99-108. For Theorem 2.4 the Lean proof follows the paper''s double-limit argument but
+  works with ultrafilter limits in the weak operator topology of the isometry group, together with a direct
+  proof that countable bounded sets in a reflexive space have small relatively weakly open pieces, in
+  place of the WAP compactification and Megrelishvili''s characterization of reflexive representability.
+  The Ferri-Galindo paper was read in full by the agent that wrote the proof, and §§1-2 of Megrelishvili,
+  "Operator topologies and reflexive representability" (2001), were read for the background. The wording
+  of the question in Open Problems in Topology II, ch. 43, was found by an OpenAI Codex literature search
+  and checked against the author''s copy of the chapter by the agent that verified the formalization.
+  Not claimed as new.'
