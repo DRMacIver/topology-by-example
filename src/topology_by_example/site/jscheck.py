@@ -47,6 +47,29 @@ const cases = JSON.parse(require("fs").readFileSync(0, "utf8"));
 process.stdout.write(JSON.stringify(cases.map(c => gridRowMatches(c.text, c.codes, c.query, c.conds))));
 """
 
+_GRID_VIEW_HARNESS = r"""
+const { computeGridView } = require(process.argv[1]);
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const data = input.data;
+const out = input.states.map(st => {
+  const v = computeGridView(data, st);
+  return {
+    cols: v.cols,
+    pins: v.pins,
+    mode: v.mode,
+    matchedSpaces: v.matchedSpaces,
+    omittedUnknown: v.omittedUnknown,
+    totalSpaces: v.totalSpaces,
+    rows: v.rows.map(r => ({
+      key: r.key,
+      space: r.space.i,
+      others: r.others.map(o => o.i),
+    })),
+  };
+});
+process.stdout.write(JSON.stringify(out));
+"""
+
 
 def grid_rows_in_node(cases: list[dict]) -> list[bool]:
     """The grid page's row filter (``gridRowMatches``) on each case ``{text, codes, query, conds}``."""
@@ -55,6 +78,19 @@ def grid_rows_in_node(cases: list[dict]) -> list[bool]:
         raise RuntimeError("node is not available")
     proc = subprocess.run([exe, "-e", _GRID_HARNESS, str(SITE_JS)], input=json.dumps(cases), capture_output=True,
                           text=True, check=False, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(f"node failed: {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
+def grid_views_in_node(data: dict, states: list[dict]) -> list[dict]:
+    """The dynamic grid's view builder (``computeGridView``) on ``data`` for each state in ``states``."""
+    exe = node()
+    if exe is None:
+        raise RuntimeError("node is not available")
+    proc = subprocess.run([exe, "-e", _GRID_VIEW_HARNESS, str(SITE_JS)],
+                          input=json.dumps({"data": data, "states": states}),
+                          capture_output=True, text=True, check=False, timeout=60)
     if proc.returncode != 0:
         raise RuntimeError(f"node failed: {proc.stderr}")
     return json.loads(proc.stdout)

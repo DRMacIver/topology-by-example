@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2295
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2295.disproved
+notes: >-
+  No. M. Sakai, A monotonically retractable realcompact space which is not
+  Lindelöf, Topology Proceedings 52 (2018), 95–99, Question 1.2 and Proposition
+  2.2. The variable-height subspace of the product of the real line with the
+  first uncountable ordinal is realcompact and maps onto the ordinal. We
+  establish the Sokolov property directly. Given closed sets in finite powers,
+  a single height cutoff maps their tuples into the closures of countable
+  samples from the respective sets, preserving each closed set.

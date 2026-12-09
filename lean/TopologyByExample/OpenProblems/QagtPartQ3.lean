@@ -257,13 +257,14 @@ abbrev IsCellularEntourage {X : Type} (E : Set (X × X)) : Prop :=
 abbrev IsLocallyFiniteEntourage {X : Type} (E : Set (X × X)) : Prop :=
   ∀ x : X, {y : X | (x, y) ∈ E}.Finite ∧ {y : X | (y, x) ∈ E}.Finite
 
-/-- A family `ℰ` of subsets of `X × X` is a *coarse structure* on `X`. -/
+/-- A family `ℰ` of subsets of `X × X` is a (connected) *coarse structure* on `X`. -/
 abbrev IsCoarseStructureOn (X : Type) (ℰ : Set (Set (X × X))) : Prop :=
   {p : X × X | p.1 = p.2} ∈ ℰ ∧
   (∀ E ∈ ℰ, ∀ F : Set (X × X), F ⊆ E → F ∈ ℰ) ∧
   (∀ E ∈ ℰ, ∀ F ∈ ℰ, E ∪ F ∈ ℰ) ∧
   (∀ E ∈ ℰ, {p : X × X | (p.2, p.1) ∈ E} ∈ ℰ) ∧
-  ∀ E ∈ ℰ, ∀ F ∈ ℰ, {p : X × X | ∃ z : X, (p.1, z) ∈ E ∧ (z, p.2) ∈ F} ∈ ℰ
+  (∀ E ∈ ℰ, ∀ F ∈ ℰ, {p : X × X | ∃ z : X, (p.1, z) ∈ E ∧ (z, p.2) ∈ F} ∈ ℰ) ∧
+  ∀ x y : X, ({(x, y)} : Set (X × X)) ∈ ℰ
 
 /-- A coarse structure `ℰ` on `ℕ` is *finitary* if every entourage in `ℰ` is finitary. -/
 abbrev IsFinitaryCoarseNat (ℰ : Set (Set (ℕ × ℕ))) : Prop :=
@@ -390,12 +391,15 @@ abbrev IsCellularTPointUltrafilter (U : Ultrafilter ℕ) : Prop :=
     ∀ E : ℕ → Set (ℕ × ℕ), (∀ n, IsFinitaryEntourage (E n) ∧ IsCellularEntourage (E n)) →
       Monotone E → ∃ A ∈ U, ∀ n, IsEDiscreteNat (E n) A
 
-/-- A free ultrafilter `U` on `ℕ` is an *`OK_𝔠`-point* (Kunen). -/
+/-- A free ultrafilter `U` on `ℕ` is an *`OK_𝔠`-point* (Kunen): for every sequence `(A n)` of
+members of `U` there are `𝔠` members `V i` of `U` such that, for every `n ≥ 1`, the intersection
+of any `n` distinct `V i` is almost contained in `A n`. -/
 abbrev IsOKContinuumPoint (U : Ultrafilter ℕ) : Prop :=
   SetTheory.IsFreeUltrafilter U ∧
     ∀ A : ℕ → Set ℕ, (∀ n, A n ∈ U) →
       ∃ (ι : Type) (V : ι → Set ℕ), #ι = Cardinal.continuum.{0} ∧ (∀ i, V i ∈ U) ∧
-        ∀ (n : ℕ) (f : Fin n → ι), Injective f → ((⋂ j : Fin n, V (f j)) \ A n).Finite
+        ∀ (n : ℕ), 1 ≤ n → ∀ f : Fin n → ι, Injective f →
+          ((⋂ j : Fin n, V (f j)) \ A n).Finite
 
 /-- A free ultrafilter `U` on `ℕ` is *discrete* if every injection `ℕ → ℝ` maps some member of
 `U` onto a discrete subspace of `ℝ`. -/

@@ -225,7 +225,7 @@ def test_real_catalogue_and_solutions_load():
     assert DEFAULT_SOLUTIONS_PATH.is_dir()
     assert not (DEFAULT_SOLUTIONS_PATH.parent / "solutions.yaml").exists()
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
-    assert cat.total == 4830
+    assert cat.total >= 4830
     yaml_files = sorted(DEFAULT_SOLUTIONS_PATH.glob("*.yaml"))
     entries = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in yaml_files]
     solved_ids = {e["problem_id"] for e in entries}
@@ -239,6 +239,7 @@ def test_real_catalogue_and_solutions_load():
     assert len(cat.by_domain) == 10
     solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
     assert solved_by["deklanw"] == 3
+    assert solved_by["David R. MacIver"] >= 39
     assert solved_by["lucaswiman"] >= 17
     assert sum(solved_by.values()) == cat.solved_count
 

@@ -158,19 +158,22 @@ of letters to jump to; a family is one entry, under its own name, with its membe
 `Site.space_list_entries`, `Site.alpha_sections_entries`), the implications by the property their conclusion is
 about (`Site.alpha_sections`, `Site.implications_by_conclusion`).
 
-**The grid page** (`templates/grid.html`, rows written by `Site.grid_body` rather than the template engine) is built
-for ~230 rows × 44 columns: the header row and the space column are sticky inside the table's own scroll box; each
-column group has a button folding it to a narrow stub; script-only controls (`.grid-tools`) filter the rows by name
-and aliases (`<tr data-filter>`) and by up to three properties a space must have or lack (true or false cells only),
-all from the table itself (`site.js` `gridRowMatches`, tested with Node); without a script the whole table shows. A
-cell is `<td class="t|f|i|u"><a href="spaces/<id>.html#p-<property>"><i>true</i></a></td>` (for a member of a
-family, a link to its section of the family's page, `#m-<id>-p-<property>`). A family has a heading row
-(`tr.family-row`) above its members (`tr.member-row`); the filters show it when one of its members is shown, and
-folding a column group narrows it with the rest. The value in words is
-visually hidden (screen readers read it with the row and column headers, real `<th scope>`), the mark (✓ ✗ ⊥ ?) is
-drawn by the stylesheet with an empty text alternative, and hover text is added by the script. Measured on the
-synthetic 230 × 44 tree (`tests/big_fixture.py`): about 780 KB (41 KB gzipped); the previous markup (a title and
-two spans per cell, about 290 bytes) would have been about 2.9 MB.
+**The grid page** (`templates/grid.html`, pre-rendered default body by `Site.grid_default_body`, full client data written
+to `static/grid-data.js` as `window.TBX_GRID` by `Site.grid_client_data`) is a dynamic combination explorer across every
+published space and every property (both main and supporting). By default it checks a curated starter set of six core
+properties (`GRID_DEFAULT_CHECKED`: `t2`, `regular`, `normal`, `compact`, `connected`, `metrizable`, falling back to
+`property_order[:6]` on synthetic fixtures) alongside six unchecked starter properties (`GRID_STARTER_EXTRA`), study
+presets (`Site.grid_presets`, pinning each study's `ambient` properties to true), and a searchable "Add property" picker
+covering all properties. Each property can be checked as a column, unchecked, or pinned to true (`✓`) or false (`✗`);
+pinned properties filter the spaces strictly and are never shown as columns. For each realized combination of the
+selected columns, `computeGridView` in `site.js` (pure, tested in Node via `site/jscheck.py` with parity against
+`Site.grid_default_view`) picks the highest-ranked "coolest" representative space (`Site.space_coolness_scores`: ZFC
+over conditional, featured, Steen & Seebach / π-Base, curated space groups, base constructions, results, citations,
+prose richness, and non-triviality) and exposes the other matching spaces via an expandable "+N more" sub-row (plus an
+"All matching spaces" mode, sort selector, space-name filter, optional "Include unknown (?)" toggle, and URL-hash
+state). Without JavaScript, `grid.html` displays the pre-rendered default representative table cleanly. Cells link to
+the space's `#p-<property>` (or `#m-<id>-p-<property>` for family members) when anchored, and to the space page itself
+for unanchored secondary properties.
 
 **The properties by strength.** A study's minimal impossible combinations of the form "A but not B" are the
 implications between single properties: the study page draws them, right after the introduction, as a diagram

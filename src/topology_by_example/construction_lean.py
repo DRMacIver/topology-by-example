@@ -316,6 +316,35 @@ class SharedProof(ConditionalProof):
         self.declarations = []
         self._base_axioms = dict(self.ax)
         self.term_mode = term_mode
+        self._conditions = {}
+
+    def condition(self, sid, cid):
+        """Check a side condition once, with the same fixed axiom context as facts.
+
+        In particular, family conditions can have long prerequisite chains. Keep
+        their local instances inside the shared lemma, then bind only its result
+        in each consuming proof. Never retain a consumer's local hypotheses.
+        """
+        key = sid, cid
+        if key not in self._conditions:
+            outer_lines, outer_axioms = self.lines, self.ax
+            self.lines, self.ax = [], dict(self._base_axioms)
+            try:
+                proof, typ = super().condition(sid, cid)
+                name = 'condition' + str(len(self.declarations))
+                declaration = (
+                    f'theorem {name}{_binders(self.c, self.axioms)} : {typ} := by\n'
+                    + '\n'.join('  ' + line for block in self.lines for line in block.splitlines())
+                    + '\n  exact ' + proof
+                )
+                self.declarations.append(declaration)
+                self._conditions[key] = _application(name, self.axioms), typ
+            finally:
+                self.lines, self.ax = outer_lines, outer_axioms
+        proof, typ = self._conditions[key]
+        name = self.fresh()
+        self.lines.append(f'have {name} : {typ} := {proof}')
+        return name, typ
 
     def prove(self, sid, pid):
         """The name of the shared fact for ``pid`` at ``sid``; with ``term_mode``, each new

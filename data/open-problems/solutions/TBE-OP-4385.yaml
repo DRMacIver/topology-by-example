@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4385
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4385.disproved
+notes: >-
+  No. Ball and Yokura asked whether the cardinal restriction could be removed
+  in Problem H8, Topology Proceedings 7 (1982), p. 384,
+  https://topology.nipissingu.ca/tp/reprints/v07/tp07210s.pdf#page=5.
+  Take a discrete space of size ℵ_ω. The points where a function differs from its
+  value at infinity form a countable set. A diagonal choice over the cardinal
+  levels ℵ_n gives one countable set contained in none of the proposed supports.
+  A continuous function supported on this set cannot factor through any proposed
+  member. The result also follows from the stronger lower bound of Feng and
+  Gartside, Minimal Size of Basic Families, Proposition 14,
+  https://arxiv.org/pdf/0909.4563#page=10, which allows finite sums of compositions.

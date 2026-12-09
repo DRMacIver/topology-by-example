@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2767
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WeakPoints.disproved_linear
+notes: >-
+  No. The weak P-points in the natural number remainder form an infinite
+  pseudocompact space. The proof establishes pseudocompactness using the
+  row-filter OK ultrafilter in the repository. The full-domain catalogue
+  assertion now fails by the unbounded function on a discrete copy of the
+  natural numbers. V. Mykhaylyuk, Continuous extension of functions from
+  countable sets, arXiv:1604.06178, Corollary 2.4(c), proved the negative
+  answer even for bounded input functions. That bounded-domain assertion is also formalized
+  in BoundedExtender.not_bounded_extenders_weak_points.

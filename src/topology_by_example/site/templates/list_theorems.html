@@ -4,6 +4,27 @@
 {% block main %}
 <h1>Theorems</h1>
 <p>The theorems relating the properties, each with its proof. Theorems and spaces that need more than ZFC name the axioms they assume; see the <a href="{{ root }}{{ site.page_path('axiom') }}">axioms beyond ZFC</a>.</p>
+{% set notable = site.notable_theorems_by_theme(root) %}
+{% if notable %}
+<section class="notable-theorems" aria-labelledby="notable-h">
+  <h2 id="notable-h">Notable theorems</h2>
+  <p>A curated entry point to landmark classical and modern theorems across the library—metrization, compact Hausdorff and Banach-space compacta, domain theory, Polish spaces, homeomorphism groups, and set-theoretic independence.</p>
+  {% for theme, cards in notable %}
+  <h3 id="notable-{{ theme.id }}">{{ theme.name }}</h3>
+  <ul class="highlight-cards">
+  {% for c in cards %}
+    <li class="highlight-card">
+      <a class="highlight-title" href="{{ c.href }}">{{ c.title }}</a>
+      <p>{{ c.blurb }}</p>
+      {% if c.monograph_title or c.axioms %}
+      <p class="highlight-meta">{% if c.monograph_href %}<a href="{{ c.monograph_href }}">{{ c.monograph_title }}</a>{% elif c.monograph_title %}{{ c.monograph_title }}{% endif %}{% if c.monograph_title and c.axioms %} · {% endif %}{% if c.axioms %}Assumes {% for a in c.axioms %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+      {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endif %}
 {{ m.filter_box("theorem-list", "theorems") }}
 <div id="theorem-list">
 {{ m.theorem_groups(site.sorted_theorems(), h=2) }}

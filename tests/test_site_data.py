@@ -224,17 +224,17 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
             assert "57 combinations have examples in ZFC" in block
-            assert "5449 candidates remain unresolved" in block
+            assert "5044 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
             assert "1117 combinations have examples in ZFC" in block
             assert "0 further combinations have conditional examples" in block
-            assert "780 candidates remain unresolved" in block
+            assert "755 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2109 candidates remain unresolved" in block
+            assert "2106 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -327,8 +327,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5233, 'occurring': 3073, 'conditional_only': 51,
-        'without_checked_resolution': 2109, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5230, 'occurring': 3073, 'conditional_only': 51,
+        'without_checked_resolution': 2106, 'coverage_verified': True, 'incomplete': True,
     }
 
 
@@ -345,7 +345,8 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     import hashlib
     shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
     expected = {
-        prefix + '.CandidateCoverage': {declarations['candidates']},
+        prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
+                  else '.CandidateCoverage'): {declarations['candidates']},
         prefix + '.AllWitnessRows': {
             declarations['row'], declarations['realised'], declarations['witness_rows'],
         } if shard_files else {
@@ -1027,9 +1028,13 @@ def test_grid_columns_are_grouped_by_study(built):
     assert len(groups[2][1]) == 1
     assert len(groups[3][1]) == 4
     assert len(groups[4][1]) == 1
+    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert len(gdata["props"]) == len(built.site.grid_all_properties)
+    assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
+    assert len(gdata["spaces"]) == len(built.site.space_order)
+    assert len(gdata["defaults"]["cols"]) == 6
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "30", "6", "1", "4", "1", "3", "1", "6", "1", "2", "3"]
+    assert 'id="grid-panel"' in html and 'src="static/grid-data.js"' in html
 
 
 @pytest.mark.integration
@@ -1108,6 +1113,32 @@ def test_monograph_series_and_wip_pages(built):
     wip = (built.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     assert "work in progress" in wip
     assert "Incomplete classification" in wip
+    # Standalone (non-slice) monographs have HTML companion pages, sidebar links, outlines, and Lean links
+    stbe = (built.out / "monographs" / "set-theory-by-example.html").read_text(encoding="utf-8")
+    assert "Set Theory by Example" in stbe
+    assert "Contents of the PDF edition" in stbe
+    assert "Forcing and set-theoretic models" in stbe
+    card = (built.out / "monographs" / "cardinal-invariants.html").read_text(encoding="utf-8")
+    assert "Cardinal Functions of Topological Spaces" in card
+    assert "Cardinal functions" in card
+    nav = re.search(r'<nav id="site-nav".*?</nav>', idx, re.S).group(0)
+    assert 'href="../monographs/set-theory-by-example.html"' in nav
+    assert 'href="../monographs/cardinal-invariants.html"' in nav
+    # Lean index gives Forcing, Cardinals, Axioms, and Formalised textbooks dedicated sections
+    lean_idx = (built.out / "lean" / "index.html").read_text(encoding="utf-8")
+    for anchor in ('id="role-forcing"', 'id="role-cardinals"', 'id="role-axioms"', 'id="role-textbooks"'):
+        assert anchor in lean_idx
+    assert "Engelking" in lean_idx and "Halbeisen" in lean_idx
+    # Notable theorems & monograph highlights render across theorems, home, and monographs
+    thms = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert 'id="notable-h"' in thms and "Arhangel’skiĭ’s cardinality theorem" in thms
+    assert "Hofmann–Mislove theorem" in thms and "Dow–Juhász cardinality bound" in thms
+    front = (built.out / "index.html").read_text(encoding="utf-8")
+    assert 'id="notable-front-h"' in front
+    assert "Notable theorems in this monograph" in ch and "Arhangel’skiĭ’s cardinality theorem" in ch
+    assert "Fifteen countable transitive forcing models" in stbe
+    assert "The Classic Six classification" in card
+    assert "Highlights:" in idx
 
 
 @pytest.mark.integration

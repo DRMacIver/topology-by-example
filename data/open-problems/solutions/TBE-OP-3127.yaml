@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3127
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3127.proved"
+notes: >
+  Proves QagtPartQ2.TkachukOrdinalSuccOmegaModMonotonicallySokolov (Tkachuk, QAGT 35(1), Problem 54,
+  p. 29): for every ordinal α : Ordinal.{0}, the ω-modification of Set.Iic α is monotonically
+  Sokolov. Every point p in Set.Iic α is either isolated in the ω-modification (for 0, successors,
+  and limits of countable cofinality) or has uncountable cofinality, where every ω-open
+  neighborhood contains an order-clopen interval (γ, p] with γ < p; hence the ω-modification is
+  zero-dimensional Hausdorff and Tychonoff. By well-founded induction on the top endpoint hi of
+  order-clopen intervals ordInt lo hi, we construct ambient τ_ω-continuous retractions r(ℱ)
+  preserving each F ∈ ℱ together with a countable, monotone, ω-continuous range-superset operator
+  D(ℱ), splitting at isolated tops via fixed countable τ_ω-open partitions and at uncountable-
+  cofinality tops via running maxima of fixed separating ordinals b(F) < hi.
+  Not claimed as new; may be folklore.

@@ -221,11 +221,13 @@ abbrev IsWDeltaSpace (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ (x : X) (s : ℕ → X), (∀ n, s n ∈ starPoint x (𝒰 n)) →
       ∃ y : X, MapClusterPt y atTop s
 
-/-- A space is *`ω_μ`-stratifiable* (`ω_μ`-`M₃`) for an infinite regular cardinal `κ` if there is
-a `κ`-indexed operator `G` assigning to each closed set `F` and `α < κ.ord` an open set
-`G F α ⊇ F` monotonically in `F` with `⋂ α, closure (G F α) = F`. -/
+/-- A space is *`ω_μ`-stratifiable* (`ω_μ`-`M₃`) for an infinite regular cardinal `κ` if it is
+`κ`-additive (intersections of fewer than `κ` open sets are open) and there is a `κ`-indexed
+operator `G` assigning to each closed set `F` and `α < κ.ord` an open set `G F α ⊇ F`
+monotonically in `F` with `⋂ α, closure (G F α) = F`. -/
 abbrev IsKappaStratifiable (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
   T1Space X ∧
+    (∀ 𝒰 : Set (Set X), #𝒰 < κ → (∀ U ∈ 𝒰, IsOpen U) → IsOpen (⋂₀ 𝒰)) ∧
     ∃ G : Set X → κ.ord.ToType → Set X,
       (∀ F, IsClosed F → ∀ α, IsOpen (G F α) ∧ F ⊆ G F α) ∧
       (∀ F₁ F₂, IsClosed F₁ → IsClosed F₂ → F₁ ⊆ F₂ → ∀ α, G F₁ α ⊆ G F₂ α) ∧
@@ -259,11 +261,12 @@ abbrev IsKappaM0 (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
       (∀ i, IsClosurePreserving (fun U : ℬ i => U.val)) ∧
       IsTopologicalBasis (⋃ i, ℬ i)
 
-/-- A space is *`ω_μ`-Nagata* (`κ`-Nagata) if it is `T₁` and admits `κ`-indexed open neighborhood
-assignments `U_α(x), V_α(x)` such that `{U_α(x)}` is a local base at `x` and
-`V_α(x) ∩ V_α(y) ≠ ∅ → y ∈ U_α(x)`. -/
+/-- A space is *`ω_μ`-Nagata* (`κ`-Nagata) if it is `T₁`, `κ`-additive (intersections of fewer
+than `κ` open sets are open), and admits `κ`-indexed open neighborhood assignments `U_α(x), V_α(x)`
+such that `{U_α(x)}` is a local base at `x` and `V_α(x) ∩ V_α(y) ≠ ∅ → y ∈ U_α(x)`. -/
 abbrev IsKappaNagata (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
   T1Space X ∧
+    (∀ 𝒰 : Set (Set X), #𝒰 < κ → (∀ U ∈ 𝒰, IsOpen U) → IsOpen (⋂₀ 𝒰)) ∧
     ∃ U V : X → κ.ord.ToType → Set X,
       (∀ x α, IsOpen (U x α) ∧ x ∈ U x α ∧ IsOpen (V x α) ∧ x ∈ V x α) ∧
       (∀ x W, IsOpen W → x ∈ W → ∃ α, U x α ⊆ W) ∧
@@ -357,8 +360,9 @@ abbrev IsAbsoluteBorel (X : Type) [TopologicalSpace X] : Prop :=
 abbrev IsRigidSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ h : X ≃ₜ X, ∀ x : X, h x = x
 
-/-- A ring topology on a ring `R`: addition, negation, and multiplication are continuous. -/
-abbrev IsRingTopology (R : Type u) [Ring R] [TopologicalSpace R] : Prop :=
+/-- A ring topology on an associative (not necessarily unital) ring `R`: addition, negation, and
+multiplication are continuous. -/
+abbrev IsRingTopology (R : Type u) [NonUnitalRing R] [TopologicalSpace R] : Prop :=
   Continuous (fun p : R × R => p.fst + p.snd) ∧
     Continuous (fun x : R => -x) ∧
     Continuous (fun p : R × R => p.fst * p.snd)
@@ -707,13 +711,14 @@ def EveryMetrizableAdmitsUnconditionalMetricC : Prop :=
 
 /-- Nagata's question on hereditarily closure-preserving ball families
 [encyclopedia-general-topology, e-5, p. 238; Type A (ZFC)]: does every metrizable space admit a
-compatible metric whose family of open `ε`-balls is hereditarily closure-preserving for every
-`ε > 0`? -/
+compatible metric whose unindexed family `{B(x, ε) : x ∈ X}` of open `ε`-balls is hereditarily
+closure-preserving for every `ε > 0`? -/
 def NagataMetricHereditarilyClosurePreservingBalls : Prop :=
   ∀ (X : Type) [t : TopologicalSpace X], MetrizableSpace X →
     ∃ m : MetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
       ∀ ε : ℝ, 0 < ε →
-        IsHereditarilyClosurePreserving (fun x : X => @Metric.ball X m.toPseudoMetricSpace x ε)
+        IsHereditarilyClosurePreserving
+          (fun U : {U : Set X | ∃ x : X, U = @Metric.ball X m.toPseudoMetricSpace x ε} => U.val)
 
 /-- Loveland's Double Midset Conjecture [encyclopedia-general-topology, e-5, p. 239;
 Type A (ZFC)]: is every nondegenerate metric continuum in which every pair of distinct points
@@ -962,7 +967,7 @@ def RigidZeroDimAnalyticRealSubspace : Prop :=
 [encyclopedia-general-topology, g-11, p. 350; Type A (ZFC)]: does every infinite associative
 ring admit a nondiscrete Hausdorff ring topology? -/
 def EveryInfiniteAssociativeRingNondiscreteT2 : Prop :=
-  ∀ (R : Type) [Ring R], Infinite R →
+  ∀ (R : Type) [NonUnitalRing R], Infinite R →
     ∃ t : TopologicalSpace R, @IsRingTopology R _ t ∧ @T2Space R t ∧ ¬ @DiscreteTopology R t
 
 /-- Nondiscrete Hausdorff division ring topologies on infinite division rings
@@ -1424,13 +1429,17 @@ def GchImpliesTwoNonClubIsomorphicSigmaClosedAlephTwoAronszajn : Prop :=
           ∃ μ ∈ C, IsLUB S μ) →
         IsEmpty ({x : T₁ // ht₁ x ∈ C} ≃o {y : T₂ // ht₂ y ∈ C})
 
-/-- Kurepa Hypothesis at `ℵ_ω` under GCH [handbook-set-theoretic-topology, Ch. 6, p. 275;
-Type B (Conditional)]: does GCH imply the existence of an `ℵ_ω`-Kurepa tree? -/
+/-- Kurepa Hypothesis `KH_{ℵ_ω}` under GCH [handbook-set-theoretic-topology, Ch. 6, §8, p. 282;
+Type B (Conditional)]: does GCH imply the existence of an `ℵ_ω`-Kurepa family, i.e., a family
+`ℱ ⊆ 𝒫(ℵ_ω)` of size `> ℵ_ω` whose trace `{A ∩ X : A ∈ ℱ}` on every infinite `X ⊆ ℵ_ω` of size
+`< ℵ_ω` has size `≤ |X|`? -/
 def KurepaHypothesisAtAlephOmega : Prop :=
   GCH →
-    ∃ (T : Type) (_ : PartialOrder T)
-      (ht : T → (Cardinal.aleph Ordinal.omega0 : Cardinal.{0}).ord.ToType),
-      IsKappaKurepaTree (Cardinal.aleph Ordinal.omega0) ht
+    let κ : Cardinal.{0} := Cardinal.aleph Ordinal.omega0
+    ∃ ℱ : Set (Set κ.ord.ToType),
+      κ < #ℱ ∧
+      ∀ X : Set κ.ord.ToType, X.Infinite → #X < κ →
+        #{t : Set κ.ord.ToType | ∃ A ∈ ℱ, t = A ∩ X} ≤ #X
 
 /-- ZFC Baire `ω₁`-tree of size `≤ 𝔠` with special off-diagonal square
 [handbook-set-theoretic-topology, Ch. 6, p. 282; Type A (ZFC)]: does there exist in ZFC a

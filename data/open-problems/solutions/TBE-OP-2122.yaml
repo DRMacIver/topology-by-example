@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2122
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2122.proved
+notes: >
+  Yes: formalizes the ZFC proof of J. van Mill, 'On countably dense homogeneous spaces' (2013),
+  specialized to 2-homogeneity (Watson's Problem 68 in Open Problems in Topology, 1990). Every
+  connected Hausdorff countably dense homogeneous space satisfies wCDH via transfinite recursion
+  of length omega_1 and a countable-fiber pressing-down argument; pointwise-stabilizer orbits of
+  finite sets are therefore clopen in their complement (giving homogeneity), every component C of
+  X \ {p} is open with connected closure C union {p} via Kuratowski's lemma, and X \ {p} has at
+  most two components, yielding 2-homogeneity. Not claimed as new.

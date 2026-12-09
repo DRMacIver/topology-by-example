@@ -109,3 +109,141 @@
   spaces: [complete-erdos-dispersion-space, complete-metric-biconnected-space,
            oscillatory-punctiform-graph, compact-clopen-transversal,
            clopen-dispersion-tree, dispersion-point-double]
+- id: compact-hausdorff-banach
+  name: Compact Hausdorff, Corson, Eberlein, and Stone spaces
+  spaces: [cantor-cube-continuum, cantor-cube-omega-one, tychonoff-cube-omega-one,
+           reals-continuum-power, stone-cech-omega-one, measure-algebra-stone-space,
+           measure-algebra-two-to-c, connected-eberlein-comb, first-countable-corson-non-eberlein,
+           kunen-ch-corson-compactum, kunen-ch-corson-cube, kunen-ch-corson-diag-quot-prod-seq,
+           filippov-disk, gruenhage-nyikos-non-zd, gruenhage-nyikos-zd, helly-mod-double-arrow,
+           compact-suslin-interval, suslin-double-arrow, suslin-parovicenko-interval,
+           suslin-parovicenko-zero-dim, mrowka-qset-compact, cone-mrowka-qset, cone-kunen-line,
+           nsv-gamma-n-compact, nsv-gamma-n-compact-sigma-centred, nyikos-bella-ch-radial,
+           nyikos-bella-ch-radial-connected, ch-compact-s-space, ch-sequential-scattered-s,
+           luzin-compact-s-space, luzin-comb-compact, connected-ostaszewski-compactum,
+           todorcevic-strong-s-cone, todorcevic-strong-s-prod-seq, lexicographic-cube-kappa,
+           connected-lexicographic-cube-kappa, lexicographic-interval-cantor,
+           lexicographic-dowker-cone, long-lexicographic-product, long-lexicographic-ray,
+           closed-long-ray-c-plus, split-interval-pseudo-arc]
+- id: efimov-and-fedorchuk
+  name: Efimov, Fedorčuk, and Ivanov compacta
+  spaces: [efimov-non-tight-ord-ad-cone, efimov-non-tight-ord-ad-prod-conn,
+           efimov-non-tight-ord-ad-prod-zd, efimov-non-tight-ord-cone,
+           efimov-non-tight-ord-prod-conn, efimov-non-tight-ord-prod-zd,
+           efimov-non-tight-sep-cone, efimov-non-tight-sep-zd, fedorchuk-compactum,
+           fedorchuk-duplicate, fedorchuk-partial-duplicate, connected-fedorchuk-compactum,
+           connected-fedorchuk-duplicate, connected-fedorchuk-partial-duplicate,
+           fedorchuk-stalk-dup-full, fedorchuk-stalk-dup-part, fedorchuk-77-conn,
+           fedorchuk-77-sep-zd, fedorchuk-77-zd, irred-suslin-fedorchuk-77,
+           fedorchuk-cone-beta-nat, fedorchuk-cone-duplicate, fedorchuk-cone-partial-duplicate,
+           fedorchuk-cone-measure-algebra, fedorchuk-cone-measure-algebra-two-to-c,
+           fedorchuk-parovicenko-cone, fedorchuk-parovicenko-zd, measure-fedorchuk-cone,
+           measure-fedorchuk-zd-prod, ivanov-conn-square, ivanov-zd-square]
+- id: domains-and-non-hausdorff
+  name: Domains, Scott topologies, and non-Hausdorff $T_0$ spaces
+  spaces: [hofmann-lawson-space, johnstone-dcpo, nat-top-scott, omega-one-succ-scott,
+           power-nat-scott, real-scott, unit-interval-scott, two-chains-top-scott,
+           two-omega-one-top-scott, nat-upper-alexandrov, nat-upper-closed-extension,
+           nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, non-coherent-alexandrov,
+           almost-disjoint-noetherian-nat, spec-reals, khalimsky-omega-one,
+           khalimsky-sequence-interval, sierpinski-circle, mixed-ray, cantor-two-origins,
+           circle-doubled-sequence, cofinite-nat-chain, cofinite-real-chain,
+           cofinite-with-discrete-tail]
+- id: polish-and-rigid
+  name: Polish, infinite-dimensional, and rigid spaces
+  spaces: [pol-compactum, rsw-space, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
+           compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
+           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square]
+- id: scattered-and-dowker
+  name: Scattered spaces, quotients, and Dowker constructions
+  spaces: [balogh-dowker, solomon-repeated-isolated-levels, double-solomon,
+           double-solomon-repeated-isolated-levels, scattered-double-interval,
+           scattered-omega-one-interval, scattered-omega-one-double-top,
+           scattered-omega-one-nat-tail, scattered-plane-line-quotient,
+           scattered-plane-two-line-quotient, diamond-scattered-interval-quotient,
+           diamond-scattered-interval-double-quotient, stationary-graph-single-quotient,
+           stationary-graph-double-quotient]
+- id: hewitt-and-bernstein
+  name: Hewitt condensations, Bernstein spaces, and complete arc spaces
+  spaces: [balogh-arc-space, balogh-bernstein-space, bing-h-arc-space, bing-h-bernstein-space,
+           nyikos-arc-space, nyikos-bernstein-space, rudin-arc-space, rudin-bernstein-space,
+           scott-arens-bernstein-space, irregular-lattice-bernstein-space,
+           tychonoff-corkscrew-bernstein-space, deleted-corkscrew-bernstein-space,
+           bernstein-niemytzki-corkscrew, deleted-bernstein-niemytzki-corkscrew,
+           collapsed-bernstein-set, hewitt-bernstein-tpd, hewitt-condensed-bernstein-cone,
+           hewitt-condensed-bernstein-niemytzki, hewitt-condensed-comb,
+           hewitt-condensed-long-plank, hewitt-condensed-rudin-arc, hewitt-star-doubled-circle,
+           hewitt-star-indiscrete-loop, hewitt-star-indiscrete-tail, hewitt-telophase,
+           hewitt-tpd-rudin-bernstein, k-modified-hewitt-bernstein-tpd,
+           k-modified-hewitt-corkscrew, split-origin-hewitt-bernstein-tpd,
+           split-origin-hewitt-corkscrew, opc-hewitt-condensed-bernstein-cone,
+           opc-hewitt-condensed-comb, opc-hewitt-star-doubled-circle, opc-hewitt-telophase]
+- id: miller-and-swingle
+  name: Miller biconnected attachments, blow-ups, and Swingle expansions
+  spaces: [miller-biconnected-set, k-modified-miller-biconnected-set,
+           miller-arens-fort-attachment, miller-arens-square-attachment,
+           miller-deleted-rational-niemytzki-corkscrew-attachment,
+           miller-diamond-compact-attachment, miller-diamond-sum-attachment,
+           miller-franklin-power-attachment, miller-mad-psi-attachment,
+           miller-rational-niemytzki-corkscrew-attachment, miller-scott-arens-attachment,
+           miller-stone-cech-naturals-attachment, miller-todorcevic-strong-s-attachment,
+           miller-two-limit-attachment, miller-two-limit-mad-psi, miller-nyikos-blowup,
+           miller-nyikos-cantor-blowup, miller-nyikos-corkscrew-blowup,
+           miller-nyikos-deleted-corkscrew-blowup, miller-nyikos-non-urysohn-blowup,
+           miller-nyikos-rational-k-blowup, miller-nyikos-sorgenfrey-blowup,
+           miller-nyikos-two-limit-blowup, miller-nyikos-urysohn-blowup,
+           miller-power-corkscrew-blowup, miller-power-deleted-corkscrew-blowup,
+           miller-power-sorgenfrey-blowup, swingle-arens-global, swingle-arens-local,
+           swingle-power-global, swingle-power-local, swingle-scott-global, swingle-scott-local]
+- id: dispersion-and-bouquets
+  name: Dispersion trees, Knaster–Kuratowski bouquets, and metric ports
+  spaces: [attached-compact-dispersion-cantor, attached-dispersion-cantor-chain,
+           attached-knaster-omega-one-bouquet, attached-knaster-omega-one-tychonoff-bouquet,
+           cocountable-fibre-attachment, collapsed-erdos-dispersion-space,
+           compact-dispersion-cantor, corkscrew-dispersion-tree,
+           corkscrew-dispersion-tree-irregular-lattice-rudin,
+           corkscrew-dispersion-tree-non-urysohn, corkscrew-dispersion-tree-non-urysohn-rudin,
+           corkscrew-dispersion-tree-rudin, corkscrew-dispersion-tree-two-limit-rudin,
+           dispersion-cantor-chain, dispersion-tail-nat, dispersion-tail-one-point-nat,
+           dispersion-tail-rudin-dowker, dispersion-tail-solomon-scattered, erdos-norm-extension,
+           refined-erdos-infinity, knaster-balogh-bouquet, knaster-bing-h-bouquet,
+           knaster-deleted-corkscrew-bouquet, knaster-deleted-plank-bouquet,
+           knaster-non-urysohn-bouquet, knaster-nyikos-bouquet, knaster-omega-one-bouquet,
+           knaster-omega-one-plus-one-bouquet, knaster-omega-one-tychonoff-bouquet,
+           knaster-rudin-bouquet, knaster-tychonoff-corkscrew-bouquet,
+           knaster-tychonoff-plank-bouquet, metric-port-bouquet-balogh,
+           metric-port-bouquet-balogh-cube, metric-port-bouquet-ordinal]
+- id: ultrafilter-trees-and-bridges
+  name: Ultrafilter bridge trees and attachments
+  spaces: [bridge-tree-balogh, bridge-tree-bing-h, bridge-tree-corkscrew,
+           bridge-tree-corkscrew-balogh, bridge-tree-deleted-corkscrew,
+           bridge-tree-deleted-corkscrew-balogh, bridge-tree-deleted-plank,
+           bridge-tree-deleted-plank-balogh, bridge-tree-omega-one-plus-one,
+           bridge-tree-ordinal, bridge-tree-plank, bridge-tree-plank-balogh,
+           bridge-tree-plank-ordinal, bridge-tree-point, doubled-bridge-point,
+           compact-ultrafilter-cantor, compact-ultrafilter-doubled-cantor,
+           compact-ultrafilter-topology, ultrafilter-attachment-punctured-fan-naturals-power,
+           ultrafilter-attachment-punctured-fan-point, ultrafilter-cantor-chain,
+           ultrafilter-corkscrew-tree-irregular-lattice,
+           ultrafilter-corkscrew-tree-irregular-lattice-rudin,
+           ultrafilter-corkscrew-tree-non-urysohn, ultrafilter-corkscrew-tree-non-urysohn-rudin,
+           ultrafilter-corkscrew-tree-rudin, ultrafilter-corkscrew-tree-unit,
+           ultrafilter-doubled-rationals, ultrafilter-doubled-rudin-rationals,
+           ultrafilter-rudin-dowker]
+- id: tail-and-order-extensions
+  name: Tail, open-natural, and order extensions
+  spaces: [omega-one-tail-bernstein, omega-one-tail-bernstein-indiscrete, omega-one-tail-circle,
+           omega-one-tail-circle-plus-point, omega-one-tail-comb, omega-one-tail-half-disc,
+           omega-one-tail-half-disc-plus-point, omega-one-tail-hewitt-star-indiscrete-loop,
+           omega-one-tail-indiscrete-loop-circle, omega-one-tail-indiscrete-pair,
+           omega-one-tail-khalimsky-omega-one, omega-one-tail-kirch,
+           omega-one-tail-kirch-indiscrete, omega-one-tail-long-circle, omega-one-tail-novak,
+           omega-one-tail-novak-indiscrete, omega-one-tail-omega-one,
+           omega-one-tail-open-nat-hewitt-star, omega-one-tail-poset-indiscrete,
+           omega-one-tail-rationals, omega-one-tail-rationals-indiscrete,
+           omega-one-tail-sierpinski-circle, open-nat-bernstein-indiscrete,
+           open-nat-cantor-indiscrete, open-nat-hewitt-star, open-nat-indiscrete-loop-circle,
+           open-nat-indiscrete-loop-cube, open-nat-khalimsky-omega-one,
+           open-nat-sierpinski-circle, open-nat-tychonoff-plank, ray-extension-bernstein-cone,
+           ray-extension-comb, ray-extension-rudin-arc, reverse-nat-extension-bernstein,
+           reverse-nat-extension-cantor, reverse-nat-extension-omega-one]

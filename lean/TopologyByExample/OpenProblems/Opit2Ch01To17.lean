@@ -500,7 +500,7 @@ abbrev TwoWinsBM (X : Type u) [TopologicalSpace X] : Prop :=
       (∀ n, O (n + 1) ⊆ τ n (fun i => O i.val)) →
       (⋂ n, τ n (fun i => O i.val)).Nonempty
 
-/-- Player TWO has a winning `k`-tactic (for `k ≥ 1`) in `BM(X)`. -/
+/-- Player TWO has a winning `(k + 1)`-tactic in `BM(X)`. -/
 abbrev TwoWinsBMKTactic (X : Type u) [TopologicalSpace X] (k : ℕ) : Prop :=
   ∃ τ : (Fin (k + 1) → Option (Set X)) → Set X,
     (∀ h : Fin (k + 1) → Option (Set X), ∀ U : Set X,
@@ -592,17 +592,18 @@ abbrev tauCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
 abbrev largeCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
   {𝒰 | IsOpenCover 𝒰 ∧ ∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite}
 
-/-- Borel `ω`-covers of `X`. -/
+/-- Borel `ω`-covers of `X`: countable Borel `ω`-covers. -/
 abbrev borelOmegaCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ univ ∉ 𝒰 ∧ ∀ F : Finset X, ∃ U ∈ 𝒰, (F : Set X) ⊆ U}
+  {𝒰 | IsOmegaCover 𝒰 ∧ 𝒰.Countable ∧ ∀ U ∈ 𝒰, IsBorelSet U}
 
-/-- Borel `γ`-covers of `X`. -/
+/-- Borel `γ`-covers of `X`: countable Borel `γ`-covers. -/
 abbrev borelGammaCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ 𝒰.Infinite ∧ ∀ x : X, {U ∈ 𝒰 | x ∉ U}.Finite}
+  {𝒰 | IsGammaCover 𝒰 ∧ 𝒰.Countable ∧ ∀ U ∈ 𝒰, IsBorelSet U}
 
-/-- Borel `τ`-covers of `X`. -/
+/-- Borel `τ`-covers of `X`: countable Borel `τ`-covers. -/
 abbrev borelTauCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ univ ∉ 𝒰 ∧ (∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite) ∧
+  {𝒰 | IsCover 𝒰 ∧ 𝒰.Countable ∧ (∀ U ∈ 𝒰, IsBorelSet U) ∧
+    (∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite) ∧
     ∀ x y : X, {U ∈ 𝒰 | x ∈ U ∧ y ∉ U}.Finite ∨ {U ∈ 𝒰 | y ∈ U ∧ x ∉ U}.Finite}
 
 /-- Splittability principle `Split(𝒜, ℬ)`. -/
@@ -869,13 +870,17 @@ def BennettLutzerLindelofAronszajnLineNoSouslinSubline : Prop :=
 /-- Countable cellularity of an Aronszajn tree line implies a Souslin subtree
 [pearl-2007-open-problems-ii, Ch. 1, Question 20 (second part), p. 6; Type A (ZFC)]. If a
 lexicographically ordered Aronszajn tree has countable cellularity in its open interval topology,
-must the tree contain a Souslin subtree? -/
+must the tree contain a Souslin subtree? Here an Aronszajn tree is a tree of cardinality `ℵ₁`
+with countable levels (points whose sets of predecessors are order-isomorphic form a level) and
+no uncountable chains. -/
 def BennettLutzerCccAronszajnTreeContainsSouslinTree : Prop :=
   ∀ (T : Type) (po : PartialOrder T) (o : LinearOrder T),
     #T = ℵ₁ →
     (∀ t : T, WellFounded (fun a b : {s : T // po.lt s t} => po.lt a.val b.val)) →
     (∀ t : T, {s : T | po.lt s t}.Countable) →
     (∀ a b : T, po.le a b → ∀ c : T, po.le c b → po.le a c ∨ po.le c a) →
+    (∀ t : T, {s : T | ∃ e : {a : T // po.lt a s} ≃ {b : T // po.lt b t},
+      ∀ x y, po.lt x.val y.val ↔ po.lt (e x).val (e y).val}.Countable) →
     (∀ C : Set T, (∀ a ∈ C, ∀ b ∈ C, po.le a b ∨ po.le b a) → C.Countable) →
     (∀ a b c : T, po.lt a b → po.le b c → (o.lt a b ↔ o.lt a c)) →
     @topCellularity T (@Preorder.topology T o.toPreorder) ≤ ℵ₀ →
@@ -2076,8 +2081,8 @@ def TsabanS1OmegaOmegaEqualsS1OmegaOmegaGroupable : Prop :=
     SelectionS1 (omegaCovers X) (omegaCovers X) ↔ SelectionS1 (omegaCovers X) omegaGroupable
 
 /-- Equality of `U_fin(𝒪, Ω)` and `Λ_{𝒪_{ω-gp}}` for sets of reals [pearl-2007-open-problems-ii,
-Ch. 9, Problem 7.10, p. 95; Type A (ZFC)]. Does `U_fin(𝒪, Ω)` hold for `X ⊆ ℝ` iff every large
-open cover of `X` is `ω`-groupable? -/
+Ch. 9, Problem 7.10, p. 95; Type A (ZFC)]. Does `U_fin(𝒪, Ω)` hold for `X ⊆ ℝ` iff every
+countable large open cover of `X` is `ω`-groupable? -/
 def TsabanUfinOpenOmegaEqualsLargeOmegaGroupable : Prop :=
   ∀ X : Set ℝ,
     let omegaGroupable : Set (Set (Set X)) :=
@@ -2086,7 +2091,7 @@ def TsabanUfinOpenOmegaEqualsLargeOmegaGroupable : Prop :=
         (⋃ n, (F n : Set (Set X))) = 𝒰 ∧
         ((∀ n, (⋃ U ∈ F n, U) = univ) ∨ range (fun n => ⋃ U ∈ F n, U) ∈ omegaCovers X)}
     SelectionUfin (openCovers X) (omegaCovers X) ↔
-      ∀ 𝒰 ∈ largeCovers X, 𝒰 ∈ omegaGroupable
+      ∀ 𝒰 ∈ largeCovers X, 𝒰.Countable → 𝒰 ∈ omegaGroupable
 
 /-- Implication from `Split(Ω, Τ)` to `Split(Λ, Λ)` for sets of reals
 [pearl-2007-open-problems-ii, Ch. 9, Problem 8.1(2), p. 95; Type A (ZFC)]. Does `Split(Ω, Τ)`

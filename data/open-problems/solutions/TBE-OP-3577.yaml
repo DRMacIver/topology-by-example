@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3577
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AbelianCompactGeneration.abelianSigmaCompactGroupEmbedsInCompactlyGeneratedAbelian
+notes: >-
+  Use the convergence-in-measure topology from the Hartman–Mycielski
+  construction. For the nth compact set in a countable cover, put each of
+  its elements on one of n+1 equal subintervals of the unit interval, taking
+  the identity elsewhere. Each resulting family is compact, and their union
+  with the identity is compact because the supports shrink uniformly in
+  measure. In the Hausdorff quotient, these functions generate an abelian
+  group containing a topologically embedded copy of the original group.
+  Multiplication over the n+1 cells recovers every element of the nth set
+  as a function constant on the unit interval.

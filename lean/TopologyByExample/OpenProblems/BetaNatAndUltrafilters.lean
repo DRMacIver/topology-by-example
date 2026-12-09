@@ -138,12 +138,12 @@ def ZfcNonseparableExtremallyDisconnectedImageBetaNatRemainder : Prop :=
     ∃ f : BetaNatRemainder → Y, Continuous f ∧ Surjective f
 
 /-- Two-to-one continuous images of `ℕ*` [pearl-2007-open-problems-ii, Ch. 14 (Farah) §4, p. 138;
-Type A (ZFC)]. Is every compact Hausdorff space that is a at-most-two-to-one continuous image of
-`ℕ*` homeomorphic to `ℕ*`? (True under CH.) -/
+Type A (ZFC)]. Is every compact Hausdorff space that is an exactly two-to-one continuous image of
+`ℕ*` homeomorphic to `ℕ*`? (True under CH and under PFA.) -/
 def TwoToOneImageBetaNatRemainderHomeomorphic : Prop :=
   ∀ (Y : Type) (_ : TopologicalSpace Y), CompactSpace Y → T2Space Y →
     ∀ f : BetaNatRemainder → Y, Continuous f → Surjective f →
-      (∀ y : Y, (f ⁻¹' {y}).Finite ∧ (f ⁻¹' {y}).ncard ≤ 2) →
+      (∀ y : Y, (f ⁻¹' {y}).Finite ∧ (f ⁻¹' {y}).ncard = 2) →
       Nonempty (Y ≃ₜ BetaNatRemainder)
 
 /-- Nontrivial finite-to-one continuous surjection on `ℕ*` [pearl-2007-open-problems-ii, Ch. 14
@@ -303,7 +303,7 @@ def CompactWeightAleph1OneSoftRemainder : Prop :=
       CompactSpace Y ∧ T2Space Y ∧ IsEmbedding e ∧ Dense (range e) ∧
       Nonempty ({y : Y // y ∉ range e} ≃ₜ K) ∧
       ∀ A : Set ℕ, A.Infinite → Aᶜ.Infinite →
-        Disjoint (closure (e '' A)) (closure (e '' Aᶜ)) →
+        (closure (e '' A) ∩ closure (e '' Aᶜ)).Nonempty →
         ∃ h : Y ≃ₜ Y, (∀ y : Y, y ∉ range e → h y = y) ∧
           {n : ℕ | n ∈ A ∧ h (e n) ∉ e '' A}.Infinite
 

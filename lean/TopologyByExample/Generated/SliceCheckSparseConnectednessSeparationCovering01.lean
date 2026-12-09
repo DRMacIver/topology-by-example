@@ -26,12 +26,17 @@ import TopologyByExample.Spaces.BaloghSpaces
 import TopologyByExample.Spaces.BernsteinConnectedSet
 import TopologyByExample.Spaces.BernsteinPlane
 import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 import TopologyByExample.Spaces.BingPart02
 import TopologyByExample.Spaces.ButterflySpace
 import TopologyByExample.Spaces.CHBouquetProfiles
 import TopologyByExample.Spaces.CofiniteWithDiscreteTail
+import TopologyByExample.Spaces.CollapsedBernstein
 import TopologyByExample.Spaces.ContinuumCube
+import TopologyByExample.Spaces.DeletedOrdinalProperties
+import TopologyByExample.Spaces.DeletedOrdinalSquare
+import TopologyByExample.Spaces.DeletedTychonoffPlank
 import TopologyByExample.Spaces.DiscreteSourceCardinalities
 import TopologyByExample.Spaces.DispersionTailOnePointNat
 import TopologyByExample.Spaces.DispersionTailSolomonScattered
@@ -40,6 +45,8 @@ import TopologyByExample.Spaces.DoubledBridgePoint
 import TopologyByExample.Spaces.ErdosNormExtension
 import TopologyByExample.Spaces.EverywhereDoubledLine
 import TopologyByExample.Spaces.FiniteSupportSequences
+import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+import TopologyByExample.Spaces.FranklinRajagopalanSums
 import TopologyByExample.Spaces.FreeUltrafilterTopology
 import TopologyByExample.Spaces.Gao
 import TopologyByExample.Spaces.HalfDisc
@@ -69,6 +76,9 @@ import TopologyByExample.Spaces.LongCircle
 import TopologyByExample.Spaces.LongLine
 import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Spaces.MADPsiSpace
+import TopologyByExample.Spaces.MisraPart03
+import TopologyByExample.Spaces.MisraPart04
+import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.MixedRay
 import TopologyByExample.Spaces.Mysior
 import TopologyByExample.Spaces.NaturalsContinuumPower

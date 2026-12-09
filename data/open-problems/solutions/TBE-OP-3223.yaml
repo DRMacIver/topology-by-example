@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3223
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3223.disproved
+notes: >
+  No: the metrizable abelian topological group G = R x D^N (where D is an uncountable discrete
+  abelian group) is locally strongly paracompact yet not strongly paracompact. Formalizes S. A.
+  Antonyan, 'Proper actions on topological groups: applications to quotient spaces', Proc. Amer.
+  Math. Soc. 138 (2010) / arXiv:0905.2616, Remark 1.8. Not claimed as new.

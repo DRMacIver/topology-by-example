@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3132
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3132.disproved
+notes: >
+  No: the countable subspace D of Bool^(N -> Bool) consisting of functions factoring through
+  restriction to finitely many coordinates is countable Tychonoff (hence Sokolov via the
+  identity retraction) yet has no countable pi-base and therefore no point-countable pi-base.
+  Formalizes M. Sakai, 'A monotonically retractable realcompact space which is not Lindelof',
+  Topology Proc. 52 (2018), 95-99, Remark 2.4. Not claimed as new.

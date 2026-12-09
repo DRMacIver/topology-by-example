@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3956
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3956.proved
+notes: >
+  Yes: every sigma-compact Hausdorff topological group embeds into a compactly generated
+  Hausdorff topological group. Formalizes V. G. Pestov, 'Compactly generated topological
+  groups', Mat. Zametki 40 (1986), 671-676 (as presented in S. Todorcevic, Topics in Topology,
+  1997, Section 24, Theorem 1). Not claimed as new.

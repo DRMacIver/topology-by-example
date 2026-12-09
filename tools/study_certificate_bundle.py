@@ -25,7 +25,10 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from study_certificate import canonical_certificate, canonical_theory, render_complete_parts, render_shared_theory
+from study_certificate import (
+    canonical_certificate, canonical_theory, render_complete_parts, render_shared_theory,
+    render_topology_link_parts,
+)
 from study_witness_certificate import (
     render_parts as render_witness_parts,
     render_sharded_parts as render_sharded_witness_parts,
@@ -157,11 +160,17 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         shared_source = render_shared_theory(content, shared_theory_module)
     nonempty_rows = sum(1 for row in inventory["rows"] if row.get("verified_witnesses"))
     sharded = nonempty_rows >= WITNESS_SHARD_THRESHOLD
-    candidate_parts = render_complete_parts(
-        content, data, topology=True, minimal_imports=sharded,
-        module_visibility=sharded, expose_interface=True,
-        shared_theory=shared_theory_module,
-    )
+    candidate_tables = {}
+    if shared_theory_module:
+        candidate_tables["CandidateTable.lean"] = render_complete_parts(
+            content, data, expose_interface=True, expose_clauses=True,
+        )
+        candidate_parts = render_topology_link_parts(content, data, shared_theory=shared_theory_module)
+    else:
+        candidate_parts = render_complete_parts(
+            content, data, topology=True, minimal_imports=sharded,
+            module_visibility=sharded, expose_interface=True,
+        )
     # The witness renderer adds recipe nodes only after canonical theory extraction.
     if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
@@ -177,6 +186,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     if any(w["pattern"] not in candidates for w in witnesses):
         raise ValueError("a witness is absent from the canonical candidate cover")
     parts = {
+        **candidate_tables,
         "CandidateCoverage.lean": candidate_parts,
         **witness_parts_map,
         "StudyClassification.lean": render_classification_parts(
@@ -204,7 +214,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         body = section.body
         for old, new in names.items():
             body = re.sub(r"\b" + old + r"\b", new, body)
-        section_header = "public section" if filename == "CandidateCoverage.lean" else "@[expose] public section"
+        section_header = ("public section" if filename in ("CandidateCoverage.lean", "CandidateTable.lean")
+                          else "@[expose] public section")
         body = re.sub(r"^(\s*)namespace ", rf"\1{section_header}\n\1namespace ", body, count=1, flags=re.M)
         explicit_visibility = any(imp.kind.startswith("public ") for imp in section.imports)
         imports = tuple(ImportSpec(imp.kind if explicit_visibility else "public " + imp.kind,
@@ -220,7 +231,9 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         if filename == "CandidateCoverage.lean":
             req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.Sparse"]
             if shared_theory_module:
-                req.append(shared_theory_module)
+                req += [shared_theory_module, module_prefix + ".CandidateTable"]
+        elif filename == "CandidateTable.lean":
+            req = ["TopologyByExample.Slices.Sparse"]
         elif filename == "WitnessCore.lean":
             req = ["TopologyByExample.Prelude"]
         elif filename.startswith("WitnessShared"):
@@ -228,7 +241,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         elif filename.startswith("WitnessShard"):
             req = ["TopologyByExample.Prelude", module_prefix + ".WitnessCore"]
         elif filename == "AllWitnessRows.lean":
-            req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds"]
+            req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl",
+                   "TopologyByExample.Slices.SparseBounds", "TopologyByExample.Slices.NatTable"]
             if sharded:
                 req += [module_prefix + ".WitnessCore", *(module_prefix + "." + s for s in shard_stems)]
         elif filename == "StudyClassification.lean":
@@ -290,7 +304,7 @@ def write_bundle(sources, manifest, output_dir):
     for stale in (
         list(output_dir.glob("WitnessShared*.lean"))
         + list(output_dir.glob("WitnessShard*.lean"))
-        + [output_dir / "WitnessCore.lean"]
+        + [output_dir / "WitnessCore.lean", output_dir / "CandidateTable.lean"]
     ):
         if stale.is_file() and stale.name not in sources:
             stale.unlink()
@@ -598,8 +612,12 @@ def verify_bundle(sources, manifest, output_dir, *, interface_source, lean_dir=L
             else:
                 shards = [n for n in names if n.startswith("WitnessShard")]
                 if shards:
-                    pre = [n for n in names if n in ("CandidateCoverage.lean", "WitnessCore.lean")]
+                    split_cover = "CandidateTable.lean" in names
+                    first_cover = "CandidateTable.lean" if split_cover else "CandidateCoverage.lean"
+                    pre = [n for n in names if n in (first_cover, "WitnessCore.lean")]
                     shared = [n for n in names if n.startswith("WitnessShared")]
+                    if split_cover:
+                        shared.append("CandidateCoverage.lean")
                     stages = [pre, *([shared] if shared else []), shards, ["AllWitnessRows.lean"], ["StudyClassification.lean"]]
                     for stage in stages:
                         if len(stage) > 1:

@@ -84,25 +84,28 @@ abbrev tauCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
   {𝒰 | IsOpenCover 𝒰 ∧ (∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite) ∧
     ∀ x y : X, {U ∈ 𝒰 | x ∈ U ∧ y ∉ U}.Finite ∨ {U ∈ 𝒰 | y ∈ U ∧ x ∉ U}.Finite}
 
-/-- Borel covers `B` of `X`. -/
+/-- Borel covers `B` of `X`: countable covers by Borel sets (nonempty, not containing `X`). -/
 abbrev borelCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ ⋃₀ 𝒰 = univ}
+  {𝒰 | IsCover 𝒰 ∧ 𝒰.Countable ∧ ∀ U ∈ 𝒰, IsBorelSet U}
 
-/-- Borel large covers `B_Λ` of `X`. -/
+/-- Borel large covers `B_Λ` of `X`: countable Borel covers in which each point belongs to
+infinitely many members. -/
 abbrev borelLargeCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ ⋃₀ 𝒰 = univ ∧ ∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite}
+  {𝒰 | IsCover 𝒰 ∧ 𝒰.Countable ∧ (∀ U ∈ 𝒰, IsBorelSet U) ∧
+    ∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite}
 
-/-- Borel `ω`-covers `B_Ω` of `X`. -/
+/-- Borel `ω`-covers `B_Ω` of `X`: countable Borel `ω`-covers. -/
 abbrev borelOmegaCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ univ ∉ 𝒰 ∧ ∀ F : Finset X, ∃ U ∈ 𝒰, (F : Set X) ⊆ U}
+  {𝒰 | IsOmegaCover 𝒰 ∧ 𝒰.Countable ∧ ∀ U ∈ 𝒰, IsBorelSet U}
 
-/-- Borel `γ`-covers `B_Γ` of `X`. -/
+/-- Borel `γ`-covers `B_Γ` of `X`: countable Borel `γ`-covers. -/
 abbrev borelGammaCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ 𝒰.Infinite ∧ ∀ x : X, {U ∈ 𝒰 | x ∉ U}.Finite}
+  {𝒰 | IsGammaCover 𝒰 ∧ 𝒰.Countable ∧ ∀ U ∈ 𝒰, IsBorelSet U}
 
-/-- Borel `τ`-covers `B_T` of `X`. -/
+/-- Borel `τ`-covers `B_T` of `X`: countable Borel `τ`-covers. -/
 abbrev borelTauCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | (∀ U ∈ 𝒰, IsBorelSet U) ∧ univ ∉ 𝒰 ∧ (∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite) ∧
+  {𝒰 | IsCover 𝒰 ∧ 𝒰.Countable ∧ (∀ U ∈ 𝒰, IsBorelSet U) ∧
+    (∀ x : X, {U ∈ 𝒰 | x ∈ U}.Infinite) ∧
     ∀ x y : X, {U ∈ 𝒰 | x ∈ U ∧ y ∉ U}.Finite ∨ {U ∈ 𝒰 | y ∈ U ∧ x ∉ U}.Finite}
 
 /-- Splittability principle `Split(𝒜, ℬ)` for cover families. -/
@@ -159,14 +162,12 @@ abbrev IsWQNSpace (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ ε : ℕ → ℝ, (∀ n, 0 < ε n) ∧ Tendsto ε atTop (𝓝 0) ∧
       ∀ x : X, ∀ᶠ n in atTop, |f (φ n) x| ≤ ε n
 
-/-- A space `X` is a *`ΣΣ*`-space* (Bukovský–Haleš) if every sequence of continuous functions
-`f_n : X → [0, 1]` converging pointwise to `0` has a pointwise-convergent sum after passing to
-a subsequence of powers / summable control. -/
+/-- A space `X` is a *`ΣΣ*`-space* (Bukovský) if every series of non-negative continuous
+real-valued functions that converges pointwise also converges pseudo-normally: there is a
+summable sequence `ε` with `f n x ≤ ε n` for all but finitely many `n`, for each `x`. -/
 abbrev IsSigmaSigmaStarSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ f : ℕ → C(X, ℝ), (∀ n x, 0 ≤ f n x) →
-    (∀ x : X, Tendsto (fun n => f n x) atTop (𝓝 0)) →
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ x : X, ∃ M : ℝ,
-      ∀ k : ℕ, (Finset.range k).sum (fun i => f (φ i) x) ≤ M
+  ∀ f : ℕ → C(X, ℝ), (∀ n x, 0 ≤ f n x) → (∀ x : X, Summable (fun n => f n x)) →
+    ∃ ε : ℕ → ℝ, Summable ε ∧ ∀ x : X, ∀ᶠ n in atTop, f n x ≤ ε n
 
 /-- A space `X` is an *`E**_ω`-space* if every continuous image of `X` in `ℕ^ℕ` is eventually
 bounded by a countable set of functions under pointwise domination on a subsequence. -/
@@ -447,10 +448,10 @@ abbrev IsHereditarilyClosurePreserving {X : Type u} [TopologicalSpace X]
 abbrev IsSigmaHCP {X : Type u} [TopologicalSpace X] (ℋ : Set (Set X)) : Prop :=
   ∃ ℱ : ℕ → Set (Set X), ℋ = ⋃ n, ℱ n ∧ ∀ n, IsHereditarilyClosurePreserving (ℱ n)
 
-/-- A family `ℋ` is *point-discrete* (weakly HCP) if every choice of one point per member
-yields a closed discrete set. -/
+/-- A family `ℋ` is *point-discrete* (weakly HCP) if every choice of one point in each nonempty
+member yields a closed discrete set (empty members are ignored). -/
 abbrev IsPointDiscreteFamily {X : Type u} [TopologicalSpace X] (ℋ : Set (Set X)) : Prop :=
-  ∀ p : ↥ℋ → X, (∀ P : ↥ℋ, p P ∈ P.val) →
+  ∀ p : ↥(ℋ \ {∅}) → X, (∀ P : ↥(ℋ \ {∅}), p P ∈ P.val) →
     IsClosed (range p) ∧ IsDiscrete (range p)
 
 /-- A family `ℋ` is *`σ`-point-discrete*. -/
@@ -591,16 +592,21 @@ abbrev vietorisClosedTopology (X : Type u) [TopologicalSpace X] :
      {S : Set (NonemptyClosed X) | ∃ U : Set X, IsOpen U ∧ S = {F | (F.val ∩ U).Nonempty}})
 
 /-- A space `X` is *strongly Choquet* if Player `α` has a winning strategy in the strong
-Choquet game `Ch(X)`. -/
+Choquet game `Ch(X)`: the opponent plays `x n ∈ B n` with `B n` open and `B (n + 1)` inside
+`α`'s previous answer, and `α` answers with an open set containing `x n` inside `B n`. The
+strategy must answer legally at every stage of every legal play, and wins when `⋂ n, B n` is
+nonempty. -/
 abbrev IsStronglyChoquetSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ σ : List (X × Set X) → Set X,
     ∀ (x : ℕ → X) (B : ℕ → Set X),
-      (∀ n, IsOpen (B n) ∧ x n ∈ B n) →
-      (∀ n, B (n + 1) ⊆ σ ((List.range (n + 1)).map (fun i => (x i, B i)))) →
-      (∀ n, IsOpen (σ ((List.range (n + 1)).map (fun i => (x i, B i)))) ∧
-        x n ∈ σ ((List.range (n + 1)).map (fun i => (x i, B i))) ∧
-        σ ((List.range (n + 1)).map (fun i => (x i, B i))) ⊆ B n) ∧
-      (⋂ n, B n).Nonempty
+      (∀ n, (∀ i ≤ n, IsOpen (B i) ∧ x i ∈ B i) →
+        (∀ i < n, B (i + 1) ⊆ σ ((List.range (i + 1)).map (fun j => (x j, B j)))) →
+        IsOpen (σ ((List.range (n + 1)).map (fun i => (x i, B i)))) ∧
+          x n ∈ σ ((List.range (n + 1)).map (fun i => (x i, B i))) ∧
+          σ ((List.range (n + 1)).map (fun i => (x i, B i))) ⊆ B n) ∧
+      ((∀ n, IsOpen (B n) ∧ x n ∈ B n) →
+        (∀ n, B (n + 1) ⊆ σ ((List.range (n + 1)).map (fun i => (x i, B i)))) →
+        (⋂ n, B n).Nonempty)
 
 /-- A space `X` is *strongly `α`-favorable* if Player `α` has a winning stationary tactic in
 the strong Choquet game `Ch(X)`. -/
@@ -797,13 +803,15 @@ abbrev IsCofinalKurepaFamily {S : Type} (𝒦 : Set (Set S)) : Prop :=
   (∀ A : Set S, A.Countable → ∃ K ∈ 𝒦, A ⊆ K) ∧
   (∀ A : Set S, A.Countable → ({B : Set S | ∃ K ∈ 𝒦, B = K ∩ A}).Countable)
 
-/-- Open Coloring Axiom `OCA[T]` (`SOCA` / Todorcevic's OCA) on separable metrizable spaces. -/
+/-- The semi-open coloring axiom `SOCA` (Abraham–Rubin–Shelah): for every uncountable
+separable metrizable space `X` and every open symmetric coloring `K₀ ⊆ X × X`, there is an
+uncountable `H ⊆ X` all of whose pairs of distinct points lie in `K₀`, or none of whose do. -/
 abbrev AxiomSOCA : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X]
-    (K₀ : Set (X × X)), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
-    (∃ H : Set X, ¬ H.Countable ∧ ∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨
-    (∃ C : ℕ → Set X, (⋃ n, C n) = univ ∧
-      ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀)
+  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
+    ¬ (univ : Set X).Countable →
+    ∀ K₀ : Set (X × X), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
+    (∃ H : Set X, ¬ H.Countable ∧
+      ((∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨ (∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∉ K₀)))
 
 /-- `OCA[ARS]` (Abraham–Rubin–Shelah) for partitions of `[X]^2` into `n` open sets on separable
 metrizable spaces of size `ℵ₁`. -/
@@ -826,41 +834,41 @@ abbrev AxiomOGA : Prop :=
 
 /-- Dense `SOCA`: `SOCA` restricted to open dense symmetric colorings of `X × X \ Δ`. -/
 abbrev AxiomDenseSOCA : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X]
-    (K₀ : Set (X × X)), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
+  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
+    ¬ (univ : Set X).Countable →
+    ∀ K₀ : Set (X × X), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
     Dense (K₀ ∪ {p : X × X | p.1 = p.2}) →
-    (∃ H : Set X, ¬ H.Countable ∧ ∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨
-    (∃ C : ℕ → Set X, (⋃ n, C n) = univ ∧
-      ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀)
+    (∃ H : Set X, ¬ H.Countable ∧
+      ((∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨ (∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∉ K₀)))
 
 /-- Clopen `SOCA`: `SOCA` restricted to clopen symmetric colorings of `X × X \ Δ`. -/
 abbrev AxiomClopenSOCA : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X]
-    (K₀ : Set (X × X)), IsOpen K₀ → IsClosed (K₀ ∪ {p : X × X | p.1 = p.2}) →
+  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
+    ¬ (univ : Set X).Countable →
+    ∀ K₀ : Set (X × X), IsOpen K₀ → IsClosed (K₀ ∪ {p : X × X | p.1 = p.2}) →
     (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
-    (∃ H : Set X, ¬ H.Countable ∧ ∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨
-    (∃ C : ℕ → Set X, (⋃ n, C n) = univ ∧
-      ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀)
+    (∃ H : Set X, ¬ H.Countable ∧
+      ((∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨ (∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∉ K₀)))
 
-/-- Clopen Reduction principle (Ongay-Valverde): every open coloring with no countable
-1-homogeneous cover reduces to a clopen coloring on an uncountable subset. -/
+/-- Clopen Reduction principle (Ongay-Valverde): every open symmetric coloring of an uncountable
+separable metrizable space restricts to a clopen coloring on some uncountable subset. -/
 abbrev ClopenReductionPrinciple : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X]
-    (K₀ : Set (X × X)), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
-    (¬ ∃ C : ℕ → Set X, (⋃ n, C n) = univ ∧
-      ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀) →
+  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
+    ¬ (univ : Set X).Countable →
+    ∀ K₀ : Set (X × X), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
     ∃ Y : Set X, ¬ Y.Countable ∧
       IsClosed ({p : ↥Y × ↥Y | (p.1.val, p.2.val) ∈ K₀} ∪ {p : ↥Y × ↥Y | p.1 = p.2})
 
-/-- Dense Reduction principle (Ongay-Valverde): every open coloring with no countable
-1-homogeneous cover reduces to an open dense coloring on an uncountable subset. -/
+/-- Dense Reduction principle (Ongay-Valverde): every open symmetric coloring of an uncountable
+separable metrizable space restricts, on some uncountable subset, to an open dense coloring or to
+the empty coloring. -/
 abbrev DenseReductionPrinciple : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X]
-    (K₀ : Set (X × X)), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
-    (¬ ∃ C : ℕ → Set X, (⋃ n, C n) = univ ∧
-      ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀) →
+  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
+    ¬ (univ : Set X).Countable →
+    ∀ K₀ : Set (X × X), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
     ∃ Y : Set X, ¬ Y.Countable ∧
-      Dense ({p : ↥Y × ↥Y | (p.1.val, p.2.val) ∈ K₀} ∪ {p : ↥Y × ↥Y | p.1 = p.2})
+      (Dense ({p : ↥Y × ↥Y | (p.1.val, p.2.val) ∈ K₀} ∪ {p : ↥Y × ↥Y | p.1 = p.2}) ∨
+        ∀ x ∈ Y, ∀ y ∈ Y, x ≠ y → (x, y) ∉ K₀)
 
 /-- Tukey reducibility `R ≤_T S` between binary relations. -/
 abbrev IsTukeyBelow {A B C D : Type} (R : A → B → Prop) (S : C → D → Prop) : Prop :=
@@ -912,13 +920,19 @@ abbrev IsBinaryRealRep (f : ℕ → Bool) (r : ℝ) : Prop :=
   Tendsto (fun m => (Finset.range m).sum (fun n => if f n then ((1 : ℝ) / 2) ^ (n + 1) else 0))
     atTop (𝓝 r)
 
-/-- A convergence structure `ξ : Filter X → X → Prop` is a *hypotopology* (pretopology-like
-convergence closed under arbitrary intersections of convergent filters to `x`, i.e.,
-pseudotopology/hypotopology where `ξ` is determined by a neighborhood filter or closure). -/
+/-- Adherence of a filter `𝒟` for a convergence structure `ξ`. -/
+abbrev convAdh {X : Type u} (ξ : Filter X → X → Prop) (𝒟 : Filter X) : Set X :=
+  {y | ∃ 𝒰 : Ultrafilter X, (𝒰 : Filter X) ≤ 𝒟 ∧ ξ 𝒰 y}
+
+/-- A convergence structure `ξ : Filter X → X → Prop` is a *hypotopology* (Mynard--Wojciechowski)
+if it is centered, isotone, and a filter `ℱ` converges to `x` whenever `x` belongs to the
+`ξ`-adherence of every countably-intersecting filter `𝒟` that meets `ℱ`. -/
 abbrev IsHypotopology {X : Type u} (ξ : Filter X → X → Prop) : Prop :=
   (∀ x : X, ξ (pure x) x) ∧
   (∀ ℱ 𝒢 x, ℱ ≤ 𝒢 → ξ 𝒢 x → ξ ℱ x) ∧
-  (∀ (ι : Type u) (ℱ : ι → Filter X) (x : X), (∀ i, ξ (ℱ i) x) → ξ (⨆ i, ℱ i) x)
+  (∀ ℱ x,
+    (∀ 𝒟 : Filter X, (∀ S : ℕ → Set X, (∀ n, S n ∈ 𝒟) → (⋂ n, S n) ∈ 𝒟) →
+      (𝒟 ⊓ ℱ).NeBot → x ∈ convAdh ξ 𝒟) → ξ ℱ x)
 
 /-- Continuous map between two convergence structures `(X, ξ)` and `(Y, η)`. -/
 abbrev IsConvContinuous {X Y : Type u} (ξ : Filter X → X → Prop) (η : Filter Y → Y → Prop)
@@ -960,12 +974,13 @@ def SpmS1GammaTauImpliesS1TauTau : Prop :=
     SelectionS1 (gammaCovers ↥X) (tauCovers ↥X) →
     SelectionS1 (tauCovers ↥X) (tauCovers ↥X)
 
-/-- Whether `S_fin(T, Ω)` implies `S_fin(Γ, Ω)` for sets of reals
-[spm-bulletin-04, Problem 4.2]. -/
+/-- Whether `S_fin(Γ, Ω)` implies `S_fin(T, Ω)` for sets of reals
+[spm-bulletin-04, Problem 4.2]. (The converse is immediate, since every `γ`-cover is a
+`τ`-cover.) -/
 def SpmSfinTauOmegaImpliesSfinGammaOmega : Prop :=
   ∀ X : Set ℝ,
-    SelectionSfin (tauCovers ↥X) (omegaCovers ↥X) →
-    SelectionSfin (gammaCovers ↥X) (omegaCovers ↥X)
+    SelectionSfin (gammaCovers ↥X) (omegaCovers ↥X) →
+    SelectionSfin (tauCovers ↥X) (omegaCovers ↥X)
 
 /-- Under CH, whether `Split(Λ, Λ)` for subsets of `ℝ` is closed under finite unions
 [spm-bulletin-13, Unsolved Issue 9]. -/
@@ -1069,11 +1084,12 @@ def SpmVanDerWaerdenUltrafiltersProductClosed : Prop :=
     IsUltrafilterTensorProd u v w e →
     IsFamilyUltrafilter {A | IsVanDerWaerdenIdealSet A} w
 
-/-- Existence of a family `ℐ ⊆ P(ℕ)` whose `ℐ`-ultrafilters are precisely the P-points
-[spm-bulletin-22, Section 2]. -/
+/-- Existence of a family `ℐ ⊆ P(ℕ)`, containing all singletons and closed under subsets, whose
+`ℐ`-ultrafilters are precisely the P-points [spm-bulletin-22, Section 2]. -/
 def SpmIdealCharacterizingPPoints : Prop :=
-  ∃ ℐ : Set (Set ℕ), ∀ u : Ultrafilter ℕ,
-    IsFreeUltrafilter u → (IsFamilyUltrafilter ℐ u ↔ IsPPointUltrafilter u)
+  ∃ ℐ : Set (Set ℕ), (∀ n : ℕ, {n} ∈ ℐ) ∧ (∀ A ∈ ℐ, ∀ B ⊆ A, B ∈ ℐ) ∧
+    ∀ u : Ultrafilter ℕ,
+      IsFreeUltrafilter u → (IsFamilyUltrafilter ℐ u ↔ IsPPointUltrafilter u)
 
 /-- Sakai's problem: for `X ⊆ ℝ`, whether the Pytkeev property of `C_p(X)` implies that
 `C_p(X)` is Fréchet–Urysohn [spm-bulletin-23, Section 3]. -/
@@ -1495,11 +1511,12 @@ def LinZhangQuotientCompactImageSepMetricIsCompactCovering : Prop :=
       IsQuotientMap g ∧ IsCompactFiberMap g ∧ IsCompactCoveringMap g
 
 /-- Whether every space with a `σ`-point-discrete `cs`-network has a `σ`-compact-finite
-`cs`-network [lin-zhang-2015-point-countable-questions, Question 5.2]. -/
+`cs`-network or a `σ`-compact-finite `cs*`-network
+[lin-zhang-2015-point-countable-questions, Question 5.2]. -/
 def LinZhangSigmaPointDiscreteCsNetworkHasSigmaCompactFinite : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     (∃ ℋ : Set (Set X), IsSigmaPointDiscrete ℋ ∧ IsCsNetworkFamily ℋ) →
-    ∃ 𝒬 : Set (Set X), IsSigmaCompactFinite 𝒬 ∧ IsCsNetworkFamily 𝒬
+    ∃ 𝒬 : Set (Set X), IsSigmaCompactFinite 𝒬 ∧ (IsCsNetworkFamily 𝒬 ∨ IsCsStarNetwork 𝒬)
 
 /-- Whether every `snf`-countable space with a `σ`-point-discrete `cs`-network has a
 `σ`-point-discrete `sn`-network [lin-zhang-2015-point-countable-questions, Question 5.3]. -/
@@ -1877,7 +1894,7 @@ def KoszmiderNonmetrizableCompactEmbedsTotallyDisconnectedCK : Prop :=
 
 /-! ## 7. Open Coloring Axioms and Partition Principles (Ongay-Valverde 2021) -/
 
-/-- Whether Abraham–Rubin–Shelah's `OCA[ARS]` implies Todorcevic's `SOCA` (`OCA[T]`)
+/-- Whether Abraham–Rubin–Shelah's `OCA[ARS]` implies their semi-open coloring axiom `SOCA`
 [ongay-valverde-2021-kens-colorful-questions, Question 1.4]. -/
 def OngayValverdeOcaArsImpliesSoca : Prop :=
   AxiomOCAARS → AxiomSOCA
@@ -1923,16 +1940,16 @@ def OngayValverdeDenseSocaStrictlyWeakerThanSoca : Prop :=
 def OngayValverdeClopenSocaStrictlyWeakerThanSoca : Prop :=
   AxiomClopenSOCA ∧ ¬ AxiomSOCA
 
-/-- Consistency of `SOCA(ℵ₂)`: every symmetric open coloring of a separable metrizable space
-admits either a `0`-homogeneous subset of size `ℵ₂` or a partition into `ℵ₁` many
-`1`-homogeneous pieces [ongay-valverde-2021-kens-colorful-questions, Conjecture 4.7]. -/
+/-- Consistency of `SOCA(ℵ₂)`: every separable metrizable space `X` with `|X| ≥ ℵ₂` and every
+open symmetric coloring `K₀ ⊆ X × X` admit `H ⊆ X` with `|H| ≥ ℵ₂` all of whose pairs of
+distinct points lie in `K₀`, or none of whose do [ongay-valverde-2021-kens-colorful-questions,
+Conjecture 4.7]. -/
 def OngayValverdeConsistencySocaAleph2 : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X]
-    (K₀ : Set (X × X)), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
-    (∃ H : Set X, (Cardinal.aleph 2 : Cardinal.{0}) ≤ #H ∧
-      ∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨
-    (∃ (ι : Type) (C : ι → Set X), #ι ≤ (Cardinal.aleph 1 : Cardinal.{0}) ∧
-      (⋃ i, C i) = univ ∧ ∀ i, ∀ x ∈ C i, ∀ y ∈ C i, x ≠ y → (x, y) ∉ K₀)
+  ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
+    (Cardinal.aleph 2 : Cardinal.{0}) ≤ #X →
+    ∀ K₀ : Set (X × X), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
+    ∃ H : Set X, (Cardinal.aleph 2 : Cardinal.{0}) ≤ #H ∧
+      ((∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨ (∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∉ K₀))
 
 /-! ## 8. Countably Compact and Sequential Spaces (Dow–Eisworth, Bardyla–Nyikos–Zdomskyy) -/
 
@@ -1997,15 +2014,13 @@ def HartVanMillNonNormalityPuncturedRemainderEquivBetaNat : Prop :=
     (¬ NormalSpace ({x : BetaNatRemainder | x ≠ p} : Set BetaNatRemainder)) ↔
     (¬ NormalSpace ({u : Ultrafilter ℕ | u ≠ p.val} : Set (Ultrafilter ℕ)))
 
-/-- Whether the closure of the set of points in `ℕ*` at the boundary of countable discrete
-subsets (or every non-extremally-disconnected closed copy/van Douwen `F_d` type compact
-zero-dimensional F-space) admits an open continuous surjection onto `ℕ*`
-[hart-van-mill-2025, Problem 18]. -/
+/-- Whether the compact zero-dimensional F-space `F_d = ℕ* \ ⋃ {A* : A has density zero}`,
+the set of free ultrafilters all of whose members have positive upper density, admits an open
+continuous surjection onto `ℕ*` [hart-van-mill-2025, Problem 18]. -/
 def HartVanMillZeroDimFSpaceOpenMapOntoBetaNatRemainder : Prop :=
-  ∃ (F : Set BetaNatRemainder), IsClosed F ∧
-    F = closure {x : BetaNatRemainder | ∃ D : Set BetaNatRemainder,
-      D.Countable ∧ IsDiscrete D ∧ x ∈ closure D \ D} ∧
-    ∃ f : ↥F → BetaNatRemainder, Continuous f ∧ IsOpenMap f ∧ Surjective f
+  let F : Set BetaNatRemainder := {p | ∀ A ∈ p.val, ∃ δ : ℝ, 0 < δ ∧
+    ∀ N : ℕ, ∃ n ≥ N, δ * (n : ℝ) ≤ ({k : ℕ | k < n ∧ k ∈ A}.ncard : ℝ)}
+  ∃ f : ↥F → BetaNatRemainder, Continuous f ∧ IsOpenMap f ∧ Surjective f
 
 /-- Whether there is a finite upper bound on the cozero covering dimension of subspaces of
 `ℕ*` [hart-van-mill-2025, Problem 20]. -/
@@ -2162,15 +2177,19 @@ def TsabanFinitePowersSplitOmegaTau : Prop :=
     SplitCovers (omegaCovers ↥X) (tauCovers ↥X) →
     ∀ k : ℕ, SplitCovers (omegaCovers (Fin k → ↥X)) (tauCovers (Fin k → ↥X))
 
-/-- Whether satisfying the ultrafilter selection property `δ_p` for every free ultrafilter
-`p` implies `γ_p` for every free ultrafilter `p` (for `X ⊆ ℝ`)
-[tsaban-2003-selection-milestone, Problem 12.2]. -/
+/-- Whether satisfying the ultrafilter property `δ_p` for every free ultrafilter `p` implies
+`γ_p` for every free ultrafilter `p` (for `X ⊆ ℝ`) [tsaban-2003-selection-milestone, Problem
+12.2]. Here `X` satisfies `δ_p` if for every open `ω`-cover `𝒰` of `X`, `X` belongs to the
+closure of `𝒰` under `p`-limits, the `p`-limit of a sequence `(V n)` being the set of points `x`
+with `{n | x ∈ V n} ∈ p`; and `X` satisfies `γ_p` if every open `ω`-cover of `X` contains a
+sequence `(U n)` with `{n | x ∈ U n} ∈ p` for every `x`. -/
 def TsabanForAllPDeltaPImpliesGammaP : Prop :=
   ∀ X : Set ℝ,
     (∀ p : Ultrafilter ℕ, IsFreeUltrafilter p →
-      ∀ 𝒰 : ℕ → Set (Set ↥X), (∀ n, 𝒰 n ∈ omegaCovers ↥X) →
-        ∃ U : ℕ → Set ↥X, (∀ n, U n ∈ 𝒰 n) ∧
-          ∀ F : Finset ↥X, {n : ℕ | (F : Set ↥X) ⊆ U n} ∈ (p : Filter ℕ)) →
+      ∀ 𝒰 : Set (Set ↥X), 𝒰 ∈ omegaCovers ↥X →
+        ∀ 𝒱 : Set (Set ↥X), 𝒰 ⊆ 𝒱 →
+          (∀ V : ℕ → Set ↥X, (∀ n, V n ∈ 𝒱) → {x | {n : ℕ | x ∈ V n} ∈ (p : Filter ℕ)} ∈ 𝒱) →
+          univ ∈ 𝒱) →
     ∀ p : Ultrafilter ℕ, IsFreeUltrafilter p →
       ∀ 𝒰 : Set (Set ↥X), 𝒰 ∈ omegaCovers ↥X →
         ∃ U : ℕ → Set ↥X, (∀ n, U n ∈ 𝒰) ∧
@@ -2190,7 +2209,7 @@ def TsabanForAllPGammaPImpliesGammaSet : Prop :=
 [tsaban-2003-selection-milestone, Problem 12.5]. -/
 def TsabanCpPSequentialImpliesGammaP : Prop :=
   ∀ (X : Set ℝ) (p : Ultrafilter ℕ), IsFreeUltrafilter p →
-    (∀ (A : Set (CpSpace ↥X)) (f : CpSpace ↥X), f ∈ closure A →
+    (∀ A : Set (CpSpace ↥X), ¬ IsClosed A → ∃ f ∉ A,
       ∃ s : ℕ → CpSpace ↥X, (∀ n, s n ∈ A) ∧ Tendsto s (p : Filter ℕ) (𝓝 f)) →
     ∀ 𝒰 : Set (Set ↥X), 𝒰 ∈ omegaCovers ↥X →
       ∃ U : ℕ → Set ↥X, (∀ n, U n ∈ 𝒰) ∧
@@ -2214,17 +2233,17 @@ def TsabanS1OnTauStrictlyStrongerThanS1OmegaTau : Prop :=
   ∃ X : Set ℝ,
     SelectionS1 (omegaCovers ↥X) (tauCovers ↥X) ∧ ¬ SelectionS1On (tauCovers ↥X)
 
-/-- Whether the Ramsey partition relation `(Ω, Ω) → (Ω, Ω)^2_{k/<3}` is equivalent to
-`S₁(Ω, Ω)` for subsets of `ℝ` [tsaban-2003-selection-milestone, Problem 14.2]. -/
+/-- Whether the polarized Ramsey partition relation `(Ω; Ω) → [(Ω; Ω)]^{1,1}_{k/<3}` is equivalent
+to `S₁(Ω, Ω)` for subsets of `ℝ` [tsaban-2003-selection-milestone, Problem 14.2]. -/
 def TsabanRamseyOmegaPartitionEquivS1OmegaOmega : Prop :=
   ∀ X : Set ℝ,
     SelectionS1 (omegaCovers ↥X) (omegaCovers ↥X) ↔
-    ∀ (k : ℕ), 2 ≤ k → ∀ 𝒰 ∈ omegaCovers ↥X,
+    ∀ (k : ℕ), 2 ≤ k → ∀ 𝒰₁ ∈ omegaCovers ↥X, ∀ 𝒰₂ ∈ omegaCovers ↥X,
       ∀ c : Set ↥X → Set ↥X → Fin k,
-        (∀ U V, c U V = c V U) →
-        ∃ (𝒱 : Set (Set ↥X)) (a b : Fin k),
-          𝒱 ⊆ 𝒰 ∧ 𝒱 ∈ omegaCovers ↥X ∧
-          ∀ U ∈ 𝒱, ∀ V ∈ 𝒱, U ≠ V → c U V = a ∨ c U V = b
+        ∃ (𝒱₁ 𝒱₂ : Set (Set ↥X)) (a b : Fin k),
+          𝒱₁ ⊆ 𝒰₁ ∧ 𝒱₁ ∈ omegaCovers ↥X ∧
+          𝒱₂ ⊆ 𝒰₂ ∧ 𝒱₂ ∈ omegaCovers ↥X ∧
+          ∀ U ∈ 𝒱₁, ∀ V ∈ 𝒱₂, c U V = a ∨ c U V = b
 
 /-- Sakai's problem: whether `C_p(X)` has the Reznichenko property if and only if `X` has
 `(Ω choose O_{ω-gp})` for Tychonoff spaces `X` [tsaban-2003-selection-milestone,

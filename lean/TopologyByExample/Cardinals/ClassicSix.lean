@@ -24,22 +24,22 @@ Hausdorff spaces (`X : Type`).
 * `classicSixProp k X` and `classicSixRow X`: the 40 binary `a ≤ b` properties and the resulting
   40-bit profile of a topological space `X`.
 * `Rank8`, `denseRank8`: the canonical dense weak-order rank vector of an 8-tuple of cardinals.
-* `zfcCandidates`, `chCandidates`, `gchCandidates`: computable lists of all ZFC-valid (`2862`),
-  CH-valid (`703`), and GCH-valid (`306`) Classic Six weak-order profiles.
+* `zfcCandidates`, `chCandidates`, `gchCandidates`: computable lists of all ZFC-valid (`2854`),
+  CH-valid (`699`), and GCH-valid (`304`) Classic Six weak-order profiles.
 
 ## Main statements
 
-* `zfcCandidates_length` (`2862`), `chCandidates_length` (`703`), `gchCandidates_length` (`306`),
-  `gapCandidates_length` (`2159`), `nonGchCandidates_length` (`2556`).
+* `zfcCandidates_length` (`2854`), `chCandidates_length` (`699`), `gchCandidates_length` (`304`),
+  `gapCandidates_length` (`2155`), `nonGchCandidates_length` (`2550`).
 * `row_injective_of_valid`: the 40-bit binary row uniquely determines a valid dense weak-order
   rank vector.
 * `denseRank8_mem_zfcCandidates`: every infinite `T₂` space lies in `zfcCandidates`.
 * `denseRank8_mem_chCandidates`: under `CH`, every infinite `T₂` space lies in `chCandidates`,
-  refuting all `2159` gap profiles (`gapProfile_not_realised_of_ch`).
+  refuting all `2155` gap profiles (`gapProfile_not_realised_of_ch`).
 * `denseRank8_mem_gchCandidates`: under `GCH`, every infinite `T₂` space lies in `gchCandidates`,
-  refuting all `2556` non-GCH profiles (`nonGchProfile_not_realised_of_gch`).
-* `realisedRows_ncard_le_zfc` (`≤ 2862`), `realisedRows_ncard_le_ch` (`≤ 703`),
-  `realisedRows_ncard_le_gch` (`≤ 306`).
+  refuting all `2550` non-GCH profiles (`nonGchProfile_not_realised_of_gch`).
+* `realisedRows_ncard_le_zfc` (`≤ 2854`), `realisedRows_ncard_le_ch` (`≤ 699`),
+  `realisedRows_ncard_le_gch` (`≤ 304`).
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model) working under
 the direction of David R. MacIver, who reviews it and is responsible for it.
@@ -187,7 +187,7 @@ def gapCount (r : Rank8) : Nat := r.cont - r.a0 - 1
 def isDense (r : Rank8) : Bool :=
   r.toList.all fun x ↦ x < 8 && (List.range x).all fun y ↦ r.toList.contains y
 
-/-- The ZFC Hasse + join + 5 exponential rules at `ℵ₀` on a `Rank8`. -/
+/-- The ZFC Hasse + join + 6 exponential rules at `ℵ₀` on a `Rank8`. -/
 def isZfcCore (r : Rank8) : Bool :=
   r.a0 == 0 && 1 ≤ r.cont &&
   r.c ≤ r.d && r.d ≤ r.w && r.L ≤ r.w && r.chi ≤ r.w &&
@@ -197,22 +197,24 @@ def isZfcCore (r : Rank8) : Bool :=
   !(r.card == 0 && r.cont < r.w) &&
   !(r.d ≤ r.cont && r.chi == 0 && r.cont < r.card) &&
   !(r.chi == 0 && r.L == 0 && r.cont < r.card) &&
-  !(r.c == 0 && r.chi == 0 && r.cont < r.card)
+  !(r.c == 0 && r.chi == 0 && r.cont < r.card) &&
+  !(r.c == 0 && r.L == 0 && r.chi ≤ r.cont && r.cont < r.d)
 
 /-- `CH` condition on a dense rank vector: no invariant lies strictly between `ℵ₀` and `𝔠`. -/
 def isChRule (r : Rank8) : Bool :=
   r.cont == 1
 
 /-- `GCH` condition on a dense rank vector: `CH` plus no strict intermediate cardinal inside
-`|X| ≤ 2^w`, `w ≤ 2^|X|`, `|X| ≤ 2^(c·χ)`, `|X| ≤ 2^(L·χ)`, and no pair `d < u < v < |X|`
-inside Pospíšil's `|X| ≤ 2^(2^d)`. -/
+`|X| ≤ 2^w`, `w ≤ 2^|X|`, `|X| ≤ 2^(c·χ)`, `|X| ≤ 2^(L·χ)`, and no pair `u < v` inside
+Pospíšil's `|X| ≤ 2^(2^d)` or the network bound `w ≤ 2^(2^(d·L))`. -/
 def isGchRule (r : Rank8) : Bool :=
   r.cont == 1 &&
   !(r.toList.any fun u ↦ r.w < u && u < r.card) &&
   !(r.toList.any fun u ↦ r.card < u && u < r.w) &&
   !(r.toList.any fun u ↦ max r.c r.chi < u && u < r.card) &&
   !(r.toList.any fun u ↦ max r.L r.chi < u && u < r.card) &&
-  !(r.toList.any fun u ↦ r.toList.any fun v ↦ r.d < u && u < v && v < r.card)
+  !(r.toList.any fun u ↦ r.toList.any fun v ↦ r.d < u && u < v && v < r.card) &&
+  !(r.toList.any fun u ↦ r.toList.any fun v ↦ max r.d r.L < u && u < v && v < r.w)
 
 /-- If two dense `Rank8` vectors induce the same preorder on `Fin 8`, they are equal. -/
 theorem eq_of_le_iff {r₁ r₂ : Rank8} (hd₁ : r₁.isDense = true) (hd₂ : r₂.isDense = true)
@@ -540,7 +542,7 @@ theorem mem_dense6List_of_valid (s : Rank6)
   refine ⟨w, mem_natRange.mpr ⟨max_le hdw (max_le hLw hchiw), le_min (by omega) hjoin⟩, ?_⟩
   simp [Rank6.isDenseFast_eq, hdense]
 
-/-- All `2862` ZFC-valid Classic Six dense weak-order profiles. -/
+/-- All `2854` ZFC-valid Classic Six dense weak-order profiles. -/
 def zfcCandidates : List Rank8 :=
   dense6List.flatMap fun s ↦
     let m := s.maxVal
@@ -552,39 +554,39 @@ def zfcCandidates : List Rank8 :=
       if r.isZfcCore then some r else none
     shared ++ unique
 
-/-- All `703` CH-valid (0-gap) Classic Six dense weak-order profiles. -/
+/-- All `699` CH-valid (0-gap) Classic Six dense weak-order profiles. -/
 def chCandidates : List Rank8 :=
   zfcCandidates.filter Rank8.isChRule
 
-/-- All `306` GCH-valid Classic Six dense weak-order profiles. -/
+/-- All `304` GCH-valid Classic Six dense weak-order profiles. -/
 def gchCandidates : List Rank8 :=
   zfcCandidates.filter Rank8.isGchRule
 
 /-- Joint summary of all 5 exact candidate counts, checked in a single kernel reduction pass. -/
 theorem candidates_counts :
-    zfcCandidates.length = 2862 ∧
-    chCandidates.length = 703 ∧
-    gchCandidates.length = 306 ∧
-    (zfcCandidates.filter fun r ↦ !r.isChRule).length = 2159 ∧
-    (zfcCandidates.filter fun r ↦ !r.isGchRule).length = 2556 := by
+    zfcCandidates.length = 2854 ∧
+    chCandidates.length = 699 ∧
+    gchCandidates.length = 304 ∧
+    (zfcCandidates.filter fun r ↦ !r.isChRule).length = 2155 ∧
+    (zfcCandidates.filter fun r ↦ !r.isGchRule).length = 2550 := by
   decide +kernel
 
-/-- Exact count of ZFC-valid Classic Six profiles: `2862`. -/
-theorem zfcCandidates_length : zfcCandidates.length = 2862 := candidates_counts.1
+/-- Exact count of ZFC-valid Classic Six profiles: `2854`. -/
+theorem zfcCandidates_length : zfcCandidates.length = 2854 := candidates_counts.1
 
-/-- Exact count of CH-valid (0-gap) Classic Six profiles: `703`. -/
-theorem chCandidates_length : chCandidates.length = 703 := candidates_counts.2.1
+/-- Exact count of CH-valid (0-gap) Classic Six profiles: `699`. -/
+theorem chCandidates_length : chCandidates.length = 699 := candidates_counts.2.1
 
-/-- Exact count of GCH-valid Classic Six profiles: `306`. -/
-theorem gchCandidates_length : gchCandidates.length = 306 := candidates_counts.2.2.1
+/-- Exact count of GCH-valid Classic Six profiles: `304`. -/
+theorem gchCandidates_length : gchCandidates.length = 304 := candidates_counts.2.2.1
 
-/-- Exact count of gap profiles (`cont > 1`) refuted by `CH`: `2159`. -/
+/-- Exact count of gap profiles (`cont > 1`) refuted by `CH`: `2155`. -/
 theorem gapCandidates_length :
-    (zfcCandidates.filter fun r ↦ !r.isChRule).length = 2159 := candidates_counts.2.2.2.1
+    (zfcCandidates.filter fun r ↦ !r.isChRule).length = 2155 := candidates_counts.2.2.2.1
 
-/-- Exact count of non-GCH profiles refuted by `GCH`: `2556`. -/
+/-- Exact count of non-GCH profiles refuted by `GCH`: `2550`. -/
 theorem nonGchCandidates_length :
-    (zfcCandidates.filter fun r ↦ !r.isGchRule).length = 2556 := candidates_counts.2.2.2.2
+    (zfcCandidates.filter fun r ↦ !r.isGchRule).length = 2550 := candidates_counts.2.2.2.2
 
 /-- Every dense `Rank8` satisfying `isZfcCore` belongs to `zfcCandidates`. -/
 theorem mem_zfcCandidates_of_valid (r : Rank8) (hdense : r.isDense = true)
@@ -592,8 +594,8 @@ theorem mem_zfcCandidates_of_valid (r : Rank8) (hdense : r.isDense = true)
   have hz := hzfc
   simp only [Rank8.isZfcCore, Bool.and_eq_true, Bool.not_eq_true', Bool.and_eq_false_iff,
     beq_iff_eq, decide_eq_true_eq, decide_eq_false_iff_not] at hz
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha0, hcont1⟩, hcd⟩, hdw⟩, hLw⟩, hchiw⟩, hdcard⟩, hLcard⟩, hjoin⟩,
-    _⟩, _⟩, _⟩, _⟩, _⟩ := hz
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha0, hcont1⟩, hcd⟩, hdw⟩, hLw⟩, hchiw⟩, hdcard⟩, hLcard⟩, hjoin⟩,
+    _⟩, _⟩, _⟩, _⟩, _⟩, _⟩ := hz
   have hdense' : ∀ x ∈ r.toList, x < 8 ∧ ∀ y < x, y ∈ r.toList := by
     simp only [Rank8.isDense, List.all_eq_true, Bool.and_eq_true, decide_eq_true_eq,
       List.contains_eq_mem, List.mem_range] at hdense
@@ -865,11 +867,22 @@ theorem denseRank8_isZfcCore (X : Type) [TopologicalSpace X] [T2Space X] :
     have hle : card X ≤ (𝔠 : Cardinal.{0}) :=
       card_le_continuum_of_cellularity_le_aleph0_of_character_le_aleph0 hc' hchi'
     exact not_le.mpr ((denseRankCoord_lt_iff v 1 7).mp hgt) hle
+  have hexp6 : ¬ (denseRankCoord v 2 = 0 ∧ denseRankCoord v 5 = 0 ∧
+      denseRankCoord v 6 ≤ denseRankCoord v 1 ∧ denseRankCoord v 1 < denseRankCoord v 3) := by
+    rintro ⟨hc0, hL0, hchi, hgt⟩
+    have hc' : cellularity X ≤ (ℵ₀ : Cardinal.{0}) :=
+      ((denseRankCoord_eq_iff v 2 0).mp (hc0.trans ha0.symm)).le
+    have hL' : lindelofDegree X ≤ (ℵ₀ : Cardinal.{0}) :=
+      ((denseRankCoord_eq_iff v 5 0).mp (hL0.trans ha0.symm)).le
+    have hchi' : character X ≤ (𝔠 : Cardinal.{0}) := (denseRankCoord_le_iff v 6 1).mp hchi
+    have hle : density X ≤ (𝔠 : Cardinal.{0}) :=
+      density_le_continuum_of_ccc_lindelof_character_le_continuum hc' hL' hchi'
+    exact not_le.mpr ((denseRankCoord_lt_iff v 1 3).mp hgt) hle
   simp only [Rank8.isZfcCore, denseRank8, Bool.and_eq_true, Bool.not_eq_true',
     Bool.and_eq_false_iff, beq_iff_eq, beq_eq_false_iff_ne]
-  refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha0, decide_eq_true hcont⟩, decide_eq_true hcd⟩, decide_eq_true hdw⟩,
+  refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha0, decide_eq_true hcont⟩, decide_eq_true hcd⟩, decide_eq_true hdw⟩,
     decide_eq_true hLw⟩, decide_eq_true hchiw⟩, decide_eq_true hdcard⟩, decide_eq_true hLcard⟩,
-    decide_eq_true hjoin⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+    decide_eq_true hjoin⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
   · by_cases h : denseRankCoord v 4 = 0
     · exact Or.inr (decide_eq_false fun hgt ↦ hexp1 ⟨h, hgt⟩)
     · exact Or.inl h
@@ -891,15 +904,22 @@ theorem denseRank8_isZfcCore (X : Type) [TopologicalSpace X] [T2Space X] :
       · exact Or.inr (decide_eq_false fun hgt ↦ hexp5 ⟨h1, h2, hgt⟩)
       · exact Or.inl (Or.inr h2)
     · exact Or.inl (Or.inl h1)
+  · by_cases h1 : denseRankCoord v 2 = 0
+    · by_cases h2 : denseRankCoord v 5 = 0
+      · by_cases h3 : denseRankCoord v 6 ≤ denseRankCoord v 1
+        · exact Or.inr (decide_eq_false fun hgt ↦ hexp6 ⟨h1, h2, h3, hgt⟩)
+        · exact Or.inl (Or.inr (decide_eq_false h3))
+      · exact Or.inl (Or.inl (Or.inr h2))
+    · exact Or.inl (Or.inl (Or.inl h1))
 
 /-- **ZFC upper-bound cover theorem**: every Hausdorff space has its Classic Six rank
-in the `2862`-element list `zfcCandidates`. -/
+in the `2854`-element list `zfcCandidates`. -/
 theorem denseRank8_mem_zfcCandidates (X : Type) [TopologicalSpace X] [T2Space X] :
     denseRank8 (classicEightVec X) ∈ zfcCandidates :=
   mem_zfcCandidates_of_valid _ (denseRank8_isDense _) (denseRank8_isZfcCore X)
 
 /-- Under `CH` (`𝔠 = ℵ₁`), every Hausdorff space has `cont = 1` (zero gap levels),
-hence belongs to the `703`-element list `chCandidates`. -/
+hence belongs to the `699`-element list `chCandidates`. -/
 theorem denseRank8_mem_chCandidates (X : Type) [TopologicalSpace X] [T2Space X]
     (hCH : (𝔠 : Cardinal.{0}) = Cardinal.aleph 1) :
     denseRank8 (classicEightVec X) ∈ chCandidates := by
@@ -917,12 +937,12 @@ theorem denseRank8_mem_chCandidates (X : Type) [TopologicalSpace X] [T2Space X]
   have ha0 : denseRankCoord v 0 = 0 := by
     have hz := denseRank8_isZfcCore X
     simp only [Rank8.isZfcCore, Bool.and_eq_true, beq_iff_eq, denseRank8] at hz
-    exact hz.1.1.1.1.1.1.1.1.1.1.1.1.1
+    exact hz.1.1.1.1.1.1.1.1.1.1.1.1.1.1
   have hlt1 : v 0 < v j := (denseRankCoord_lt_iff v 0 j).mp (by omega)
   have hlt2 : v j < v 1 := (denseRankCoord_lt_iff v j 1).mp (by omega)
   exact not_strict_between_aleph0_continuum_of_ch hCH hlt1 hlt2
 
-/-- Every one of the `2159` gap profiles is formally impossible under `CH`. -/
+/-- Every one of the `2155` gap profiles is formally impossible under `CH`. -/
 theorem gapProfile_not_realised_of_ch (hCH : (𝔠 : Cardinal.{0}) = Cardinal.aleph 1)
     {r : Rank8} (hgap : r.isChRule = false) (X : Type) [TopologicalSpace X] [T2Space X] :
     denseRank8 (classicEightVec X) ≠ r := by
@@ -932,7 +952,7 @@ theorem gapProfile_not_realised_of_ch (hCH : (𝔠 : Cardinal.{0}) = Cardinal.al
   rw [hgap] at hmem
   exact Bool.false_ne_true hmem.2
 
-/-- Under `GCH`, every Hausdorff space belongs to the `306`-element list
+/-- Under `GCH`, every Hausdorff space belongs to the `304`-element list
 `gchCandidates`. -/
 theorem denseRank8_mem_gchCandidates (X : Type) [TopologicalSpace X] [T2Space X]
     (hGCH : GCH.{0}) :
@@ -1012,15 +1032,45 @@ theorem denseRank8_mem_gchCandidates (X : Type) [TopologicalSpace X] [T2Space X]
     have h22d_le_vj : (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ density X) ≤ v j :=
       (Cardinal.power_le_power_left (by norm_num) h2d_le_vi).trans h2vi_le_vj
     exact not_le.mpr (lt_of_le_of_lt h22d_le_vj h3) (card_le_two_pow_two_pow_density X)
+  have hno6 : ∀ u ∈ (denseRank8 v).toList, ∀ w ∈ (denseRank8 v).toList,
+      ¬ (max (denseRank8 v).d (denseRank8 v).L < u ∧ u < w ∧ w < (denseRank8 v).w) := by
+    intro u hu w hw ⟨hdLu, huw, hww⟩
+    obtain ⟨i, rfl⟩ := (Rank8.mem_toList_iff _ _).mp hu
+    obtain ⟨j, rfl⟩ := (Rank8.mem_toList_iff _ _).mp hw
+    rw [denseRank8_get] at hdLu huw hww
+    rw [denseRank8_get] at huw
+    have h1 : max (density X) (lindelofDegree X) < v i :=
+      max_lt ((denseRankCoord_lt_iff v 3 i).mp (lt_of_le_of_lt (le_max_left _ _) hdLu))
+        ((denseRankCoord_lt_iff v 5 i).mp (lt_of_le_of_lt (le_max_right _ _) hdLu))
+    have h2 : v i < v j := (denseRankCoord_lt_iff v i j).mp huw
+    have h3 : v j < weight X := (denseRankCoord_lt_iff v j 4).mp hww
+    have hdL_inf : (ℵ₀ : Cardinal.{0}) ≤ max (density X) (lindelofDegree X) :=
+      (aleph0_le_density X).trans (le_max_left _ _)
+    have h2dL_le_vi : (2 : Cardinal.{0}) ^ max (density X) (lindelofDegree X) ≤ v i := by
+      by_contra hnot
+      exact not_strict_between_of_gch hGCH hdL_inf h1 (not_le.mp hnot)
+    have h2vi_le_vj : (2 : Cardinal.{0}) ^ v i ≤ v j := by
+      by_contra hnot
+      exact not_strict_between_of_gch hGCH (hdL_inf.trans h1.le) h2 (not_le.mp hnot)
+    have h22dL_le_vj :
+        (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ (density X * lindelofDegree X)) ≤ v j := by
+      rw [Cardinal.mul_eq_max (aleph0_le_density X) (aleph0_le_lindelofDegree X)]
+      exact (Cardinal.power_le_power_left (by norm_num) h2dL_le_vi).trans h2vi_le_vj
+    exact not_le.mpr (lt_of_le_of_lt h22dL_le_vj h3)
+      (weight_le_two_pow_two_pow_density_mul_lindelofDegree X)
   simp only [Rank8.isGchRule, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false,
     beq_iff_eq, decide_eq_true_eq]
-  refine ⟨⟨⟨⟨⟨hcont1, hno1⟩, hno2⟩, hno3⟩, hno4⟩, ?_⟩
-  intro u hu hne
-  rcases List.any_eq_true.mp hne with ⟨w, hw, hpred⟩
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hpred
-  exact hno5 u hu w hw ⟨hpred.1.1, hpred.1.2, hpred.2⟩
+  refine ⟨⟨⟨⟨⟨⟨hcont1, hno1⟩, hno2⟩, hno3⟩, hno4⟩, ?_⟩, ?_⟩
+  · intro u hu hne
+    rcases List.any_eq_true.mp hne with ⟨w, hw, hpred⟩
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hpred
+    exact hno5 u hu w hw ⟨hpred.1.1, hpred.1.2, hpred.2⟩
+  · intro u hu hne
+    rcases List.any_eq_true.mp hne with ⟨w, hw, hpred⟩
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hpred
+    exact hno6 u hu w hw ⟨hpred.1.1, hpred.1.2, hpred.2⟩
 
-/-- Every one of the `2556` non-GCH profiles is formally impossible under `GCH`. -/
+/-- Every one of the `2550` non-GCH profiles is formally impossible under `GCH`. -/
 theorem nonGchProfile_not_realised_of_gch (hGCH : GCH.{0})
     {r : Rank8} (hng : r.isGchRule = false) (X : Type) [TopologicalSpace X] [T2Space X] :
     denseRank8 (classicEightVec X) ≠ r := by
@@ -1044,9 +1094,9 @@ theorem realisedRows_subset_list (L : List Rank8)
   rw [Finset.mem_coe, List.mem_toFinset, classicSixRow_eq_rank_row]
   exact List.mem_map_of_mem (hcover X)
 
-/-- **ZFC cardinality upper bound**: at most `2862` of the `2^40` binary profiles can be realised
+/-- **ZFC cardinality upper bound**: at most `2854` of the `2^40` binary profiles can be realised
 by an infinite Hausdorff space. -/
-theorem realisedRows_ncard_le_zfc : realisedRows.ncard ≤ 2862 := by
+theorem realisedRows_ncard_le_zfc : realisedRows.ncard ≤ 2854 := by
   calc
     realisedRows.ncard ≤ ((zfcCandidates.map Rank8.row).toFinset : Set (Fin 40 → Bool)).ncard :=
       Set.ncard_le_ncard
@@ -1054,11 +1104,11 @@ theorem realisedRows_ncard_le_zfc : realisedRows.ncard ≤ 2862 := by
         (Finset.finite_toSet _)
     _ = (zfcCandidates.map Rank8.row).toFinset.card := Set.ncard_coe_finset _
     _ ≤ (zfcCandidates.map Rank8.row).length := List.toFinset_card_le _
-    _ = 2862 := by rw [List.length_map, zfcCandidates_length]
+    _ = 2854 := by rw [List.length_map, zfcCandidates_length]
 
-/-- **CH cardinality upper bound**: under `CH`, at most `703` profiles are realised. -/
+/-- **CH cardinality upper bound**: under `CH`, at most `699` profiles are realised. -/
 theorem realisedRows_ncard_le_ch (hCH : (𝔠 : Cardinal.{0}) = Cardinal.aleph 1) :
-    realisedRows.ncard ≤ 703 := by
+    realisedRows.ncard ≤ 699 := by
   calc
     realisedRows.ncard ≤ ((chCandidates.map Rank8.row).toFinset : Set (Fin 40 → Bool)).ncard :=
       Set.ncard_le_ncard
@@ -1066,11 +1116,11 @@ theorem realisedRows_ncard_le_ch (hCH : (𝔠 : Cardinal.{0}) = Cardinal.aleph 1
         (Finset.finite_toSet _)
     _ = (chCandidates.map Rank8.row).toFinset.card := Set.ncard_coe_finset _
     _ ≤ (chCandidates.map Rank8.row).length := List.toFinset_card_le _
-    _ = 703 := by rw [List.length_map, chCandidates_length]
+    _ = 699 := by rw [List.length_map, chCandidates_length]
 
-/-- **GCH cardinality upper bound**: under `GCH`, at most `306` profiles are realised. -/
+/-- **GCH cardinality upper bound**: under `GCH`, at most `304` profiles are realised. -/
 theorem realisedRows_ncard_le_gch (hGCH : GCH.{0}) :
-    realisedRows.ncard ≤ 306 := by
+    realisedRows.ncard ≤ 304 := by
   calc
     realisedRows.ncard ≤ ((gchCandidates.map Rank8.row).toFinset : Set (Fin 40 → Bool)).ncard :=
       Set.ncard_le_ncard
@@ -1078,6 +1128,6 @@ theorem realisedRows_ncard_le_gch (hGCH : GCH.{0}) :
         (Finset.finite_toSet _)
     _ = (gchCandidates.map Rank8.row).toFinset.card := Set.ncard_coe_finset _
     _ ≤ (gchCandidates.map Rank8.row).length := List.toFinset_card_le _
-    _ = 306 := by rw [List.length_map, gchCandidates_length]
+    _ = 304 := by rw [List.length_map, gchCandidates_length]
 
 end TopologyByExample.Cardinals

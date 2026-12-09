@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0421
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0421.disproved
+notes: >
+  No: Michael's selection question for convex G_delta subsets of Banach spaces (Open Problems in
+  Topology (1990), Michael's chapter, Question 3.3) was answered negatively by V. V. Filippov,
+  'On a question of E. A. Michael', Comment. Math. Univ. Carolin. 45 (2004), 735-737. The Lean
+  proof reuses the product-of-simplices variant of Filippov's example formalized in TbeOp0153
+  (where the target Y is already proved convex), bridging the two affine-convexity conventions
+  via t -> 1 - t. Not claimed as new.

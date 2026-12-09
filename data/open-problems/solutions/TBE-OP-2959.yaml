@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2959
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp2959.disproved"
+notes: >
+  Disproves QagtPartQ2.BellaHLindelofULindelof (Bella, QAGT 36(2), Question 3.3, p. 72).
+  On X = (C × ℕ) ⊔ C ⊔ List Bool (with C = ℕ → Bool Cantor space), points of List Bool are
+  isolated, C × ℕ is open with the product topology, and each inD x has neighborhoods U(x, N)
+  combining the cylinder {y | y|_N = x|_N} × {m ≥ N} with the binary prefixes {pref x m | m ≥ N}.
+  X is Hausdorff and H-Lindelöf (List Bool is countable and C × OnePoint ℕ is compact with each
+  basic open neighborhood of inD x lying in the X-closure of its covering set), yet for the open
+  cover {setA} ∪ { {inB b} } ∪ {U(x, 0)}, any countable subfamily omits U(x₀, 0) for some x₀ ∈ C,
+  and a Zorn open ultrafilter extending the prefix tail filter along x₀ converges to inD x₀ while
+  avoiding every member of the countable subfamily.
+  Not claimed as new; may be folklore.

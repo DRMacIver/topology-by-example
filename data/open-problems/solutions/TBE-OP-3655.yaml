@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3655
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3655.proved"
+notes: >
+  Proves QagtPartQ1.TodorovValovIndecomposableContinuumIsAlexandroffContinuumManifold
+  (V. Todorov & V. Valov, QAGT 30(2), Question 3.4 (part 2), p. 7) in ZFC without metrizability.
+  Assuming every finite open cover ω of an indecomposable compact Hausdorff continuum X admits a
+  partition P_ω between disjoint massive closed sets A, B and an ω-map g_ω : P_ω → Y_ω onto a
+  compact Hausdorff connected space, the closed halves K_ω = U_ω ∪ P_ω and L_ω = V_ω ∪ P_ω are
+  ω-connected. Taking their topological limits K, L along an ultrafilter extending the refinement
+  tails on finite open covers yields two proper subcontinua covering X, contradicting
+  indecomposability. Not claimed as new; may be folklore.

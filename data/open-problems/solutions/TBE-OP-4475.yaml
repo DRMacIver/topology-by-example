@@ -1,0 +1,25 @@
+problem_id: TBE-OP-4475
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4475.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/161
+notes: 'No: a metric continuum with the property of Kelley need not have X × [0, 1] semi-Kelley. This
+  is Theorem 2.2 (1), (2) of E. Castañeda-Alvarado and I. Vidal-Escobar, "Property of being semi-Kelley
+  for the cartesian products and hyperspaces", Comment. Math. Univ. Carolin. 58 (2017) 359–369, for the
+  continuum of their Example 2.1, which they present as answering Question 4.4 of J. J. Charatonik and
+  W. J. Charatonik, Topology Proc. 23 (1998) (the 2017 paper was read in full; the 1998 question only
+  as quoted there). The continuum doubles that of J. J. Charatonik and W. J. Charatonik, Proc. Amer. Math.
+  Soc. 136 (2008) 341–346, Theorem 1 (read in the authors'' preprint). The maximality of the two disjoint
+  limit continua is shown by monotonicity of limits and the strip lemma, the agents'' own argument in
+  place of the paper''s. Departures from the papers: the space is written in cylinder coordinates with
+  a straight joining arc; the property of Kelley is used in its Vietoris-neighbourhood form through a
+  metric criterion proved here; the lemma that a subcontinuum meeting the limit circle either contains
+  it or lies in it, and the description of the proper subcontinua of the circle as arcs, are the agents''
+  own arguments; for a proper arc of the circle the approximating continua are explicit arcs on nearby
+  sheets rather than components of a preimage; and for X × [0, 1] a different argument, a strip lemma
+  for a thickening of the continuum K, replaces the components used in the papers. Not checked by a human.
+  Not claimed as new.'

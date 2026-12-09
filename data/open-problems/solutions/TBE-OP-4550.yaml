@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4550
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4550.disproved"
+notes: >
+  Disproves QagtPartQ1.LinLinPerfectPreimageGDeltaDiagonalUniformBase (F. Lin & S. Lin, QAGT 28(2),
+  Question 3.14, p. 10). Take Y to be the Cantor-tree Ψ-space 2^{<ω} ⊔ 2^ω (isolated finite binary
+  strings and branch limit points with clopen tail neighborhoods N(α, k)), X = Y × [0, 1], and
+  f = Prod.fst : X → Y. Then X is regular T₁ with a G_δ-diagonal, f is perfect, and Y has a uniform
+  base at non-isolated points, yet X fails to have one: any basis selects distinct sets B_α around
+  (branch α, 0) inside N(α, 0) × [0, 1], and by pigeonhole infinitely many B_α contain the same
+  non-isolated point (node s₀, 0) while escaping its open neighborhood {node s₀} × [0, 1].
+  Not claimed as new; may be folklore.
