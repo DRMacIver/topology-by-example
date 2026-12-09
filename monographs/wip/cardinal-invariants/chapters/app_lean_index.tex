@@ -1,23 +1,27 @@
 % Appendix C: Lean 4 Module and Theorem Index
 
-This appendix indexes the eleven Lean~4 modules under
-\texttt{lean/TopologyByExample/Cardinals/} that back every definition,
-inequality, space construction, and classification count in this monograph. All
-modules compile with \texttt{lake build -{}-wfail}, pass \texttt{lake lint}, and
-contain zero \texttt{sorry} placeholders. Every main classification theorem in
-\texttt{ClassicSixWitnesses.lean} is explicitly audited by
-\texttt{assert\_standard\_axioms} to depend solely on Lean's three standard
-axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+This appendix indexes the fourteen Lean~4 modules under
+\texttt{lean/TopologyByExample/Cardinals/} together with the two dedicated
+forcing relative-consistency modules under
+\texttt{lean/TopologyByExample/Forcing/Examples/} that back every definition,
+inequality, space construction, forcing model, and classification count in this
+monograph. All modules compile with \texttt{lake build -{}-wfail}, pass
+\texttt{lake lint}, and contain zero \texttt{sorry} placeholders. Every main
+classification theorem in \texttt{ClassicSixWitnesses.lean} and every
+\texttt{ConsistentWithZFC} certificate in \texttt{GchConsistency.lean} is
+explicitly audited by \texttt{assert\_standard\_axioms} to depend solely on
+Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}).
 
 \section{Module Architecture}
 \label{sec:lean-architecture}
 
-\Cref{tab:lean-modules} summarizes the eleven modules in dependency order, their
+\Cref{tab:lean-modules} summarizes the sixteen modules in dependency order, their
 exact line counts, and their roles in the library.
 
 \begin{table}[ht!]
 \centering
-\caption{Overview of the \texttt{TopologyByExample.Cardinals} Lean~4 library.}
+\caption{Overview of the \texttt{TopologyByExample.Cardinals} and Bucket~B/D forcing Lean~4 modules.}
 \label{tab:lean-modules}
 \footnotesize
 \begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
@@ -64,16 +68,36 @@ Module & Lines & Role \\
   (\texttt{SingDenseOnePoint}), Bernstein-partitioned refinements
   (\texttt{BernsteinBetaN}, \texttt{BernsteinSigCant}), and the $\GCH$
   first-countable dominating-family space (\texttt{FirstCountableCMaxL}). \\
+\texttt{SpacesHigherSuslin.lean} & 1{,}003 &
+  Higher normal binary $\kappa^+$-Souslin trees, compact Souslin continua
+  (\texttt{HigherSuslinContinuum}, \texttt{HigherSuslinPinned}), and all $4$
+  Bucket~B witnesses under $\GCH \land \mathtt{ExistsHigherSouslinTrees123}$. \\
+\texttt{SpacesBucketD.lean} & 376 &
+  Combinatorial countable clopen base systems on $\omega_2$
+  (\texttt{FirstCountableOmegaTwoBase}), \texttt{BucketD1Space}, and
+  \texttt{BucketD2Space}, realising both Bucket~D profiles under $\CH$. \\
+\texttt{Forcing/.../HigherSouslinGCH.lean} & 6{,}505 &
+  Closed sentences \texttt{gchSentence} and
+  \texttt{existsHigherSouslinTrees123Sentence}, and a $3$-step reverse-order
+  $\kappa$-closed $\kappa^+$-cc forcing iteration over $L$ preserving $\GCH$. \\
+\texttt{Forcing/.../BucketDGCH.lean} & 9{,}649 &
+  Closed sentences \texttt{existsBucketD1Sentence} and
+  \texttt{existsBucketD2Sentence}, and a single countably closed $\aleph_2$-cc
+  forcing over $L$ preserving $\GCH$ and adding both Bucket~D witnesses. \\
+\texttt{GchConsistency.lean} & 780 &
+  Faithfulness bridges to $\mathtt{Set.univ} : \mathtt{Set}\;\mathtt{ZFSet}$
+  and \texttt{ConsistentWithZFC} certificates for $\GCH$, Bucket~B, and
+  Bucket~D, audited by \texttt{assert\_standard\_axioms}. \\
 \texttt{ClassicSix.lean} & 1{,}133 &
   40-property binary encoding, dense-rank framework, injectivity on valid
   profiles, and $\ZFC$/$\CH$/$\GCH$ cover theorems ($2{,}854$, $699$, $304$). \\
-\texttt{ClassicSixWitnesses.lean} & 3{,}377 &
-  Five pure-$\ZFC$ witness evaluators ($277$ profiles), $\CH$ ($+2 \to 279$)
-  and $\GCH$ ($+7 \to 286$) evaluators, $677$ conditional gap recipes under
-  $\aleph_\omega \le \cont$ ($954$ total), $677$ strict $\ZFC$-independence
-  pairs, and \texttt{assert\_standard\_axioms} checks. \\
+\texttt{ClassicSixWitnesses.lean} & 3{,}696 &
+  Five pure-$\ZFC$ witness evaluators ($277$ profiles), $\CH$ ($279$), $\GCH$
+  ($286$), Bucket~B ($290$), Bucket~D ($288$), combined Buckets~B+D ($292$),
+  $677$ conditional gap recipes under $\aleph_\omega \le \cont$ ($954$ total),
+  $677$ strict $\ZFC$-independence pairs, and \texttt{assert\_standard\_axioms}. \\
 \midrule
-Total & 20{,}162 & Self-contained topological cardinal-functions library. \\
+Total & 38{,}794 & Self-contained cardinal-functions and Bucket~B/D forcing library. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -245,6 +269,37 @@ Total & 20{,}162 & Self-contained topological cardinal-functions library. \\
     \texttt{classicSixVec\_firstCountableCMaxL}.
 \end{itemize}
 
+\subsection{\texttt{SpacesHigherSuslin}, \texttt{SpacesBucketD}, \texttt{GchConsistency}, and Forcing Models}
+
+\begin{itemize}
+  \item \emph{Bucket~B higher Souslin continua (\texttt{SpacesHigherSuslin.lean}):}
+    \texttt{HigherBinarySouslinTree}, \texttt{ExistsHigherSouslinTrees123},
+    \texttt{HigherSuslinContinuum}, \texttt{HigherSuslinPinned},
+    \texttt{classicSixVec\_higherSuslinPinned},
+    \texttt{classicSixVec\_bucketB\_122012},
+    \texttt{classicSixVec\_bucketB\_233023},
+    \texttt{classicSixVec\_bucketB\_233123},
+    \texttt{classicSixVec\_bucketB\_344234}.
+  \item \emph{Bucket~D first-countable $\aleph_1$-cc spaces (\texttt{SpacesBucketD.lean}):}
+    \texttt{FirstCountableOmegaTwoBase}, \texttt{BucketD1Witness},
+    \texttt{ExistsBucketD1Witness}, \texttt{BucketD1Space},
+    \texttt{classicSixVec\_bucketD1}, \texttt{BucketD2Witness},
+    \texttt{ExistsBucketD2Witness}, \texttt{BucketD2Space},
+    \texttt{classicSixVec\_bucketD2}.
+  \item \emph{Forcing models (\texttt{HigherSouslinGCH.lean} and \texttt{BucketDGCH.lean}):}
+    \texttt{gchSentence}, \texttt{existsHigherSouslinTrees123Sentence},
+    \texttt{exists\_ctm\_satisfies\_gch\_and\_higherSouslinTrees123},
+    \texttt{existsBucketD1Sentence}, \texttt{existsBucketD2Sentence},
+    \texttt{exists\_ctm\_satisfies\_gch\_and\_bucketD}.
+  \item \emph{Faithfulness and \texttt{ConsistentWithZFC} certificates (\texttt{GchConsistency.lean}):}
+    \texttt{gchIn\_univ\_iff}, \texttt{existsHigherSouslinTrees123In\_univ\_iff},
+    \texttt{existsBucketD1WitnessIn\_univ\_iff},
+    \texttt{existsBucketD2WitnessIn\_univ\_iff},
+    \texttt{gchConsistentWithZFC},
+    \texttt{gchAndHigherSouslinTrees123ConsistentWithZFC},
+    \texttt{gchAndBucketDWitnessesConsistentWithZFC}.
+\end{itemize}
+
 \subsection{\texttt{TopologyByExample.Cardinals.ClassicSix} and \texttt{ClassicSixWitnesses}}
 
 \begin{itemize}
@@ -277,6 +332,12 @@ Total & 20{,}162 & Self-contained topological cardinal-functions library. \\
     \texttt{realisedRows\_ncard\_ge\_of\_ch} ($279$),
     \texttt{GchAtom}, \texttt{gchExtraRecipes}, \texttt{gchExtraRanks\_realised},
     \texttt{realisedRows\_ncard\_ge\_of\_gch} ($286$),
+    \texttt{bucketBRanksLit}, \texttt{bucketDRanksLit},
+    \texttt{bucketsBD\_ranks\_summary},
+    \texttt{bucketBRanks\_realised}, \texttt{bucketDRanks\_realised},
+    \texttt{realisedRows\_ncard\_ge\_of\_gch\_higherSouslin} ($290$),
+    \texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketD} ($288$),
+    \texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketsBD} ($292$),
     \texttt{CondAtom}, \texttt{CondSingAtom}, \texttt{condRecipes},
     \texttt{condWitnessRanks\_summary}, \texttt{condWitnessRanks\_realised},
     \texttt{strict\_independence\_677\_profiles},

@@ -131,6 +131,26 @@ evaluators, and two conditional $\aleph_\omega \le \cont$ evaluators:
     verified coverage to $286 / 304$ ($94.1\%$).
   \end{itemize}
 
+  \item \textbf{The Bucket~B and Bucket~D witnesses and forcing consistency certificates}
+  (\texttt{bucketBRanksLit}, \texttt{bucketDRanksLit}, and \texttt{GchConsistency.lean}):
+  \begin{itemize}
+    \item Under $\GCH \land \mathtt{ExistsHigherSouslinTrees123}$, the four
+    higher-Souslin constructions of \texttt{SpacesHigherSuslin.lean} realise
+    $(1,2,2,0,1,2)$, $(2,3,3,0,2,3)$, $(2,3,3,1,2,3)$, and $(3,4,4,2,3,4)$
+    (\texttt{bucketBRanks\_realised}), lifting coverage to $290 / 304$ ($95.4\%$).
+    The hypothesis $\GCH \land \mathtt{ExistsHigherSouslinTrees123}$ is certified
+    consistent with $\ZFC$ via a countable transitive forcing extension of $L$
+    (\texttt{gchAndHigherSouslinTrees123ConsistentWithZFC}).
+    \item Under $\CH \land \mathtt{ExistsBucketD1Witness} \land \mathtt{ExistsBucketD2Witness}$,
+    the two first-countable $\aleph_1$-cc spaces of \texttt{SpacesBucketD.lean}
+    realise $(1,2,2,1,0,2)$ and $(1,2,2,2,0,2)$ (\texttt{bucketDRanks\_realised}),
+    lifting $\GCH$-core coverage to $288 / 304$ ($94.7\%$), and $292 / 304$
+    ($96.1\%$) when combined with Bucket~B.  The hypothesis
+    $\GCH \land \mathtt{ExistsBucketD1Witness} \land \mathtt{ExistsBucketD2Witness}$
+    is certified consistent with $\ZFC$ via countably closed $\aleph_2$-cc forcing
+    over $L$ (\texttt{gchAndBucketDWitnessesConsistentWithZFC}).
+  \end{itemize}
+
   \item \textbf{The conditional $\aleph_\omega \le \cont$ evaluators}
   (\texttt{CondAtom} and \texttt{CondSingAtom}): assuming
   $\aleph_\omega \le \cont$ (\cite{cohen-1963,kunen-1980-independence-proofs};
@@ -157,6 +177,15 @@ evaluators, and two conditional $\aleph_\omega \le \cont$ evaluators:
   \item \emph{($\ZFC + \GCH$ lower bound)}
   Under $\GCH$, $286 \le \card{\mathcal{R}} \le 304$
   (\texttt{realisedRows\_ncard\_ge\_of\_gch}, $94.1\%$ of the $\GCH$ core).
+  \item \emph{(Bucket~B, Bucket~D, and combined $\GCH$ bounds)}
+  Under $\GCH \land \mathtt{ExistsHigherSouslinTrees123}$ (certified
+  \texttt{ConsistentWithZFC}), $290 \le \card{\mathcal{R}} \le 304$
+  (\texttt{realisedRows\_ncard\_ge\_of\_gch\_higherSouslin}, $95.4\%$);
+  under $\GCH \land \mathtt{ExistsBucketD1Witness} \land \mathtt{ExistsBucketD2Witness}$
+  (certified \texttt{ConsistentWithZFC}), $288 \le \card{\mathcal{R}} \le 304$
+  (\texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketD}, $94.7\%$); and jointly
+  $292 \le \card{\mathcal{R}} \le 304$
+  (\texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketsBD}, $96.1\%$).
   \item \emph{(Conditional lower bound under $\aleph_\omega \le \cont$)}
   Under $\aleph_\omega \le \cont$, $954 \le \card{\mathcal{R}}$
   (\texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum}), comprising
@@ -200,42 +229,44 @@ $6$ & $12$ & $0$ & $6$ & $6$ & $6$ & $12$ \\
 \end{tabular}
 \end{table}
 
-\section{The Exact Eighteen-Profile \texorpdfstring{$\GCH$}{GCH} Frontier}
+\section{The \texorpdfstring{$\GCH$}{GCH} Frontier: Buckets B and D Resolved, Twelve Profiles Remaining}
 \label{sec:frontier}
 
-Within the $304$-element $\GCH$ core, $286$ profiles ($94.1\%$) are now
-machine-verified ($277$ in pure $\ZFC$, $+2$ under $\CH$, $+7$ under $\GCH$).
-Every one of the exact $18$ residual profiles (\cref{tab:gch-frontier-18})
-encounters a genuine set-theoretic obstruction under $\GCH$ alone:
+Within the $304$-element $\GCH$ core, $286$ profiles ($94.1\%$) are realised
+under $\GCH$ alone ($277$ in pure $\ZFC$, $+2$ under $\CH$, $+7$ under $\GCH$).
+Version~0.3.0 resolves $6$ of the $18$ set-theoretic frontier profiles
+(\cref{tab:gch-frontier-18})---all $4$ profiles of Bucket~B and both profiles of
+Bucket~D---with full machine-checked forcing relative-consistency certificates
+over $\ZFC + \GCH$, leaving $12$ residual frontier profiles (Buckets~A and~C):
 
 \begin{table}[ht]
 \centering
-\caption{All $18$ unresolved profiles in the $304$-element $\GCH$ core, grouped by structural obstruction.}
+\caption{Status of the $18$ set-theoretic frontier profiles in the $304$-element $\GCH$ core ($6$ resolved with forcing models in version~0.3.0; $12$ remaining).}
 \label{tab:gch-frontier-18}
 \footnotesize
 \begin{tabular}{@{}llll@{}}
 \toprule
-Bucket & Count & Dense ranks $(c, d, w, L, \chi, \card{X})$ & Obstruction under $\GCH$ \\
+Bucket & Count & Dense ranks $(c, d, w, L, \chi, \card{X})$ & Status under $\GCH$ \\
 \midrule
-A & 11 & $(0,3,3,0,2,3)$, $(0,3,3,1,2,3)$, $(0,4,4,2,3,4)$, & $\max(c,L) < \chi < d$, $\chi > \cont$; \\
+A & 11 & $(0,3,3,0,2,3)$, $(0,3,3,1,2,3)$, $(0,4,4,2,3,4)$, & \emph{Open}: $\max(c,L) < \chi < d$, $\chi > \cont$; \\
   &    & $(1,3,3,0,2,3)$, $(1,3,3,1,2,3)$, $(1,4,4,2,3,4)$, & \cref{thm:density-chi-cL} forces $\chi$ singular \\
   &    & $(2,4,4,0,3,4)$, $(2,4,4,1,3,4)$, $(2,4,4,2,3,4)$, & with $\mathrm{cf}(\chi) \le \max(c,L)$ \\
   &    & $(2,5,5,3,4,5)$, $(3,5,5,2,4,5)$ & \\
 \midrule
-B & 4  & $(1,2,2,0,1,2)$, $(2,3,3,0,2,3)$, & $L < c = \chi < d$: higher $\kappa^+$-Suslin \\
-  &    & $(2,3,3,1,2,3)$, $(3,4,4,2,3,4)$ & barrier (realised under $\GCH + \square_\kappa$) \\
+B & 4  & $(1,2,2,0,1,2)$, $(2,3,3,0,2,3)$, & \textbf{Resolved (v0.3.0)}: higher $\kappa^+$-Souslin \\
+  &    & $(2,3,3,1,2,3)$, $(3,4,4,2,3,4)$ & continua + CTM forcing over $L$ \\
 \midrule
-C & 1  & $(0,1,3,0,3,2)$ & ccc Lindel\"of $d = \cont$, $\card{X} = 2^\cont$, \\
+C & 1  & $(0,1,3,0,3,2)$ & \emph{Open}: ccc Lindel\"of $d = \cont$, $\card{X} = 2^\cont$, \\
   &    &                 & $w = \chi = 2^{2^\cont}$ (forces $\hd = 2^\cont$) \\
 \midrule
-D & 2  & $(1,2,2,1,0,2)$, $(1,2,2,2,0,2)$ & $\chi = \aleph_0$, $c = \cont$, $\card{X} = 2^\cont$ \\
-  &    &                                   & (consistent with $\GCH$ by forcing) \\
+D & 2  & $(1,2,2,1,0,2)$, $(1,2,2,2,0,2)$ & \textbf{Resolved (v0.3.0)}: countably closed \\
+  &    &                                   & $\aleph_2$-cc forcing over $L$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{enumerate}
-  \item \textbf{Bucket A: Singular-character density jumps ($\max(c, L) < \chi < d$, $\chi > \cont$; $11$ profiles).}
+  \item \textbf{Bucket A: Singular-character density jumps ($\max(c, L) < \chi < d$, $\chi > \cont$; $11$ profiles, open).}
   By \cref{thm:density-chi-cL} ($d(X) \le \chi(X)^{c(X) \cdot L(X)}$), any
   Hausdorff space realising one of these $11$ profiles under $\GCH$ must have
   $\chi(X)^{\max(c(X), L(X))} > \chi(X)$, which forces $\chi(X)$ to be a
@@ -245,20 +276,21 @@ D & 2  & $(1,2,2,1,0,2)$, $(1,2,2,2,0,2)$ & $\chi = \aleph_0$, $c = \cont$, $\ca
   regular-cardinal final-segment topologies (where $\chi = \kappa$ and
   $d = \kappa^+$ always have $L = \kappa$).
 
-  \item \textbf{Bucket B: The higher Suslin barrier ($L < c = \chi < d$; $4$ profiles).}
+  \item \textbf{Bucket B: The higher Souslin barrier ($L < c = \chi < d$; $4$ profiles, resolved in v0.3.0).}
   The four profiles $(1,2,2,0,1,2)$, $(2,3,3,0,2,3)$, $(2,3,3,1,2,3)$, and
-  $(3,4,4,2,3,4)$ ask for $L < c = \chi < d = w = \card{X}$.  Under
-  $\GCH + \square_\kappa$ (and in particular in G\"odel's constructible
-  universe $V = L$), Jensen~\cite{jensen-1972-fine-structure} and
-  Gregory~\cite{gregory-1976} constructed $\kappa^+$-Suslin trees whose
-  associated compact Suslin continua satisfy $c = \chi = \kappa$,
-  $L = \aleph_0$, and $d = w = \card{X} = \kappa^+$ (and taking disjoint sums
-  with $\Disc(\mu)$ realises all four profiles).  However,
-  Laver and Shelah~\cite{laver-shelah-1981} proved that $\GCH$ alone does not
-  imply the existence of an $\omega_2$-Suslin line, and whether non-LOTS
-  Hausdorff witnesses exist from $\GCH$ alone remains open in our library.
+  $(3,4,4,2,3,4)$ are realised in \texttt{SpacesHigherSuslin.lean} from normal
+  binary $\kappa^+$-Souslin trees at $\kappa \in \{\aleph_1, \aleph_2, \aleph_3\}$
+  via \texttt{HigherSuslinPinned $T$} (and disjoint sums with
+  \texttt{NiemytzkiSub $\cont$} and $\Disc(\aleph_2)$).  While
+  Jensen~\cite{jensen-1972-fine-structure} and Gregory~\cite{gregory-1976}
+  constructed such trees under $\GCH + \square_\kappa$ (and Laver and
+  Shelah~\cite{laver-shelah-1981} proved $\GCH$ alone does not imply an
+  $\omega_2$-Souslin line), our formalisation in \texttt{HigherSouslinGCH.lean}
+  proves the relative consistency of $\GCH \land \mathtt{ExistsHigherSouslinTrees123}$
+  directly by a three-step reverse-order $\kappa$-closed $\kappa^+$-cc forcing
+  iteration over $L$ (\texttt{gchAndHigherSouslinTrees123ConsistentWithZFC}).
 
-  \item \textbf{Bucket C: Non-regular ccc Lindel\"of space at $d = \cont$, $\card{X} = 2^\cont$, $w = \chi = 2^{2^\cont}$ ($1$ profile).}
+  \item \textbf{Bucket C: Non-regular ccc Lindel\"of space at $d = \cont$, $\card{X} = 2^\cont$, $w = \chi = 2^{2^\cont}$ ($1$ profile, open).}
   The unique residual profile $(0,1,3,0,3,2)$ sits just below our pure-$\ZFC$
   singular strong-limit family \texttt{SingDenseOnePoint} (which achieves
   $(0, d, d+2, 0, d+2, d+1)$ at singular strong limits $\lambda > \cont$,
@@ -268,33 +300,33 @@ D & 2  & $(1,2,2,1,0,2)$, $(1,2,2,2,0,2)$ & $\chi = \aleph_0$, $c = \cont$, $\ca
   $c(X) = L(X) = \aleph_0$ and $d(X) = \aleph_1$.  No $\ZFC$ or $\GCH$-only
   construction of such a space is currently formalised.
 
-  \item \textbf{Bucket D: First-countable spaces with $c = \cont$ and $\card{X} = 2^\cont$ ($2$ profiles).}
+  \item \textbf{Bucket D: First-countable spaces with $c = \cont$ and $\card{X} = 2^\cont$ ($2$ profiles, resolved in v0.3.0).}
   The two profiles $(1,2,2,1,0,2)$ and $(1,2,2,2,0,2)$ have $\chi = \aleph_0$,
   $c = \cont$, $d = w = \card{X} = 2^\cont$, and $L \in \{\cont, 2^\cont\}$.
-  Juh\'asz, Soukup, and Szentmikl\'ossy~\cite{juhasz-soukup-szentmiklossy-2002}
-  showed by forcing that first-countable spaces of cardinality $2^\cont$ with
-  cellularity $\cont$ are consistent with $\ZFC + \GCH$ (and under $\CH$ an
-  $\omega_2$-Suslin line likewise yields $(1,2,2,1,0,2)$), while their
-  existence from $\GCH$ alone remains open.
+  Following the forcing paradigm of Juh\'asz, Soukup, and
+  Szentmikl\'ossy~\cite{juhasz-soukup-szentmiklossy-2002}, \texttt{SpacesBucketD.lean}
+  reduces both profiles under $\CH$ to purely combinatorial countable clopen
+  base systems on $\omega_2$, and \texttt{BucketDGCH.lean} forces both witnesses
+  simultaneously over $L$ by a single countably closed $\aleph_2$-cc poset
+  preserving $\GCH$ (\texttt{gchAndBucketDWitnessesConsistentWithZFC}).
 \end{enumerate}
 
-\begin{openproblem}[Priority targets for Version 0.3.0]
+\begin{openproblem}[Priority targets for Version 0.4.0]
 \label{oq:roadmap}
-Four focused directions will extend the classification beyond version~0.2.0:
+Four focused directions remain to extend the classification beyond version~0.3.0:
 \begin{enumerate}
-  \item \textbf{Formalising $\square_\kappa$ / $V = L$ higher Suslin continua:}
-  building $\kappa^+$-Suslin trees inside the constructible-universe framework
-  of \emph{Set Theory by Example} will resolve Bucket~B ($4$ profiles) and
-  Bucket~D ($2$ profiles) under $V = L$, lifting $V = L$ coverage to at least
-  $292 / 304$ ($96.1\%$).
+  \item \textbf{Singular-character constructions (Bucket~A, $11$ profiles):}
+  investigating whether non-regular Hausdorff refinements at singular
+  $\chi$ with $\mathrm{cf}(\chi) \le \max(c, L)$ (or forcing over $\GCH$) can
+  realise the $11$ remaining singular-character density-jump profiles.
+  \item \textbf{Bucket~C ($1$ profile, $(0,1,3,0,3,2)$):}
+  constructing a ccc Lindel\"of Hausdorff space with $d = \cont$,
+  $\card{X} = 2^\cont$, and $w = \chi = 2^{2^\cont}$ (either in $\ZFC/\GCH$
+  or via forcing over $\GCH$).
   \item \textbf{Moore's $\ZFC$ L-space and gap-6 completion:}
   formalising Moore's $\ZFC$ L-space~\cite{moore-2006} (and higher analogues)
   will attack the $6/12$ open gap-6 profiles (\cref{tab:gap6-complete}) where
   $\max(c, L, \chi) < d$.
-  \item \textbf{Singular-character constructions (Bucket~A):}
-  investigating whether non-regular Hausdorff refinements at singular
-  $\chi$ with $\mathrm{cf}(\chi) \le \max(c, L)$ can realise Bucket~A under
-  $\GCH$ or $\GCH + \square$.
   \item \textbf{Easton-forcing models for Tier~2 ($395$ $\CH$-only non-$\GCH$ profiles):}
   extending our forcing engine to models with $\CH$ and $2^{\aleph_1} > \aleph_2$
   will produce strict $\ZFC + \CH$-independence pairs inside Tier~2.

@@ -601,3 +601,43 @@ First-cnt.\ $L = \cont$ & \texttt{FirstCountableCMaxL} & $(2^\cont, 2^\cont, 2^\
   $(2, 2, 2, 1, 0, 2)$.
 \end{itemize}
 \end{construction}
+
+\begin{construction}[Higher $\kappa^+$-Souslin continua and Bucket~D forcing spaces (\texttt{SpacesHigherSuslin.lean}, \texttt{SpacesBucketD.lean}, \texttt{GchConsistency.lean})]
+\label{con:buckets-bd}
+\mbox{}
+\begin{itemize}
+  \item \textbf{Higher $\kappa^+$-Souslin continua and pinned spaces}
+  (\texttt{HigherSuslinContinuum $T$} and \texttt{HigherSuslinPinned $T$}):
+  given a normal binary $\kappa^+$-Souslin tree $T$ (\texttt{HigherBinarySouslinTree $\kappa$}),
+  take the Dedekind completion of its lexicographically ordered branch/node space
+  (\texttt{HigherSuslinContinuum $T$}) and adjoin $\kappa$ isolated points via
+  disjoint sum with $\Fort(\kappa)$ (\texttt{HigherSuslinPinned $T$}).  Under
+  $\GCH$, this compact Hausdorff space satisfies $L = \aleph_0$, $c = \chi = \kappa$,
+  and $d = w = \card{X} = \kappa^+$ (\texttt{classicSixVec\_higherSuslinPinned}).
+  Instantiating at $\kappa \in \{\aleph_1, \aleph_2, \aleph_3\}$ (taking disjoint
+  sums with $\mathtt{NiemytzkiSub}\;\cont$ and $\Disc(\aleph_2)$) yields all $4$
+  Bucket~B profiles $(1,2,2,0,1,2)$, $(2,3,3,0,2,3)$, $(2,3,3,1,2,3)$, and
+  $(3,4,4,2,3,4)$.  In \texttt{HigherSouslinGCH.lean}, a three-step reverse-order
+  forcing iteration over $L$---successively adding $\aleph_4$-, $\aleph_3$-, and
+  $\aleph_2$-Souslin trees by $\kappa$-closed $\kappa^+$-cc posets of size
+  $\kappa^+$---preserves $\GCH$ and all previously added trees, producing a countable
+  transitive model of $\ZFC + \GCH + \mathtt{ExistsHigherSouslinTrees123}$
+  (\texttt{gchAndHigherSouslinTrees123ConsistentWithZFC}).
+  \item \textbf{First-countable $\aleph_1$-cc spaces of size $\aleph_2$}
+  (\texttt{BucketD1Space $W_1$} and \texttt{BucketD2Space $W_2$}):
+  a purely combinatorial countable clopen neighbourhood-base system on $\omega_2$
+  (\texttt{FirstCountableOmegaTwoBase}) with basic cellularity $\le \aleph_1$
+  gives a first-countable Hausdorff space of cardinality $\aleph_2$; under $\CH$,
+  Hajnal--Juh\'asz, Posp\'{\i}\v{s}il, and Arhangel'ski\u{\i} automatically force
+  $c = \aleph_1$, $d = w = \card{X} = \aleph_2$, and $L \ge \aleph_1$.  Adding a
+  basic Lindel\"of bound $L \le \aleph_1$ (\texttt{BucketD1Witness}) yields
+  $(1,2,2,1,0,2)$ (\texttt{classicSixVec\_bucketD1}), while a closed discrete
+  subset of size $\aleph_2$ (\texttt{BucketD2Witness}) yields $(1,2,2,2,0,2)$
+  (\texttt{classicSixVec\_bucketD2}).  In \texttt{BucketDGCH.lean}, a single
+  countably closed $\aleph_2$-cc forcing poset over $L$ of countable left-separated
+  clopen base approximations (using targeted amalgamation and canonical-code
+  reflection under $\CH$) preserves $\GCH$ and simultaneously adds both witnesses,
+  yielding a countable transitive model certifying
+  \texttt{gchAndBucketDWitnessesConsistentWithZFC}.
+\end{itemize}
+\end{construction}

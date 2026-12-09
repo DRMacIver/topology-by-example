@@ -10,7 +10,7 @@ binary dichotomies (countable versus uncountable, separable versus non-separable
 first countable versus non-first-countable) by quantitative cardinal-valued
 invariants of a topological space $X$ \cite{juhasz-1980-cardinal,hodel-1984-cardinal}.
 
-In this version~0.2.0 work-in-progress draft, we bridge both viewpoints cleanly:
+In this version~0.3.0 work-in-progress draft, we bridge both viewpoints cleanly:
 \begin{enumerate}
   \item \textbf{A full cardinal-functions theory in Lean~4.}  Under
   \texttt{TopologyByExample.Cardinals}, we define fifteen classical cardinal
@@ -47,12 +47,19 @@ In this version~0.2.0 work-in-progress draft, we bridge both viewpoints cleanly:
   $\Sigma_0(\kappa) \times \Cant^{2^\kappa}$, and a $\GCH$ dominating-family
   first-countable space---we machine-verify $277$ distinct pure-$\ZFC$ witnesses
   ($91.1\%$ of the $304$-element $\GCH$ core), $279$ under $\CH$ ($91.8\%$),
-  and $286$ under $\GCH$ ($94.1\%$), isolating an exact $18$-profile
-  set-theoretic frontier.  Adjoining $677$ additional gap-profile witnesses
-  under $\aleph_\omega \le \cont$ (consistent via the Cohen model
-  $L[\mathrm{Add}(\omega, \aleph_\omega)]$ formalised in our companion
-  monograph \emph{Set Theory by Example}) yields $954$ realised profiles and
-  $677$ machine-checked strict $\ZFC$-independence pairs.
+  and $286$ under $\GCH$ ($94.1\%$).  In addition, version~0.3.0 formalises
+  both the topological constructions and complete countable-transitive-model
+  forcing consistency proofs (\texttt{ConsistentWithZFC}) for two frontier
+  buckets: all $4$ Bucket~B profiles via higher $\kappa^+$-Souslin continua
+  ($\kappa \in \{\aleph_1, \aleph_2, \aleph_3\}$, lifting coverage to
+  $290/304 = 95.4\%$) and both Bucket~D profiles via countably closed
+  $\aleph_2$-cc forcing of first-countable $\aleph_1$-cc spaces of size
+  $\aleph_2$ ($288/304 = 94.7\%$, and $292/304 = 96.1\%$ combined), leaving
+  $12$ residual $\GCH$-core frontier profiles.  Adjoining $677$ additional
+  gap-profile witnesses under $\aleph_\omega \le \cont$ (consistent via the
+  Cohen model $L[\mathrm{Add}(\omega, \aleph_\omega)]$ formalised in our
+  companion monograph \emph{Set Theory by Example}) yields $954$ realised
+  profiles and $677$ machine-checked strict $\ZFC$-independence pairs.
 \end{enumerate}
 
 \section*{Conventions}
@@ -77,5 +84,4 @@ witness count, and independence claim stated as verified has been checked by the
 Lean~4 kernel against the pinned Mathlib snapshot with zero \texttt{sorry}s and
 only the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).  Unresolved cells in the classification frontier reflect
-work not yet formalised in this version~0.2.0 draft rather than claims of
-mathematical novelty.
+mathematical novelty in this version~0.3.0 draft.
