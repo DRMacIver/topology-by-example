@@ -1,0 +1,29 @@
+problem_id: TBE-OP-1572
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1572.disproved
+notes: 'No: an arbitrary product of ℝ-factorizable Hausdorff topological groups need not be ℝ-factorizable
+  (Recent Progress in General Topology II, Tkachenko''s Problems 4.3(C) and 4.23(a)), already for two
+  factors: the Lean family is indexed by Bool, and its product is isomorphic, as a topological group,
+  to G₂ × H₂. The Lean witness is E. Reznichenko''s pair G₂ = B(L(A]), H₂ = B(R[B)) (arXiv:2303.06369,
+  v4, 2023, Theorem 5(2), read in full): free Boolean topological groups over L = A ∪ C and R = B ∪ C
+  with the left (respectively right) rays at the points of C made open, where A, B, C partition the line,
+  C is dense and uncountable, and every finite power of the line with the points outside A (or B) isolated
+  is Lindelöf (O. Okunev and K. Tamano, Proc. Amer. Math. Soc. 124 (1996), pp. 2905–2910 read directly).
+  Both groups are separable, Hausdorff and Lindelöf, hence ℝ-factorizable by Tkachenko''s theorem, which
+  is formalized here; G₂ × H₂ is not ℝ-factorizable. O. Sipacheva independently gave another example (arXiv:2303.08878),
+  not formalized here. The Lean proof departs from the published route in four places: the retraction
+  of each free Boolean group onto its space is found by a binary search instead of the formula of Gartside,
+  Reznichenko and Sipacheva (Topology Appl. 80 (1997), Theorem 7, version 2, read directly); the half
+  graph [y < x] is handled by a direct counting argument instead of an embedding into the Sorgenfrey line;
+  the Lindelöf property of the finite powers (finite powers only) is proved by an open-cover and Cantor-scheme
+  argument instead of the theorems of Baturov and Przymusiński; and Tkachenko''s theorem is proved through
+  a countable group filter basis and a separation quotient instead of Guran''s embedding into a product
+  of second-countable groups. The textbook proof of Tkachenko''s theorem (Arhangel''skii–Tkachenko 2008,
+  Theorem 8.1.6) was not read; an outline of Tkachenko''s proof was obtained only through an OpenAI Codex
+  literature search, and Guran''s Theorem 3 (Dokl. Akad. Nauk SSSR 256 (1981)) was read directly. Not
+  claimed as new.'
