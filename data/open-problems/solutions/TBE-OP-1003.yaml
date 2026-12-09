@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1003
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1003.proved
+notes: 'Yes: if X, Y ⊆ ℝ are null-additive, then X × Y is null-additive in ℝ × ℝ (Tsaban, Selection principles
+  and special sets of reals, Problem 12.5, measure part). T. Weiss, Addendum to "On meager additive and
+  null additive sets in the Cantor space 2^ω and in ℝ", Bull. Pol. Acad. Sci. Math. 62 (2014) 1-9, Theorem
+  13, proves this in ZFC; O. Zindulka, Null-additive sets and packing measures (preprint, arXiv:2610.05283,
+  Theorem 5.1 and Corollary 6.12) obtains it again, using Weiss''s Addendum for the line. The Lean proof
+  is the agents'' own route to the result, not a formalization of either published proof. It goes through
+  a box-counting covering property (IsBoxNull), close to Zindulka''s combinatorial characterization: products
+  of box-null sets are box-null in the plane and box-null planar sets are null-additive (a direct Borel-Cantelli
+  argument of the agents'' own); and every null-additive set of reals is box-null, by the agents'' adaptation
+  to the reals of the scheme of S. Shelah, Every null-additive set is meager-additive (Israel J. Math.
+  89 (1995); arXiv:math/9406228), Lemma 10, with the agents'' own digit construction to handle carries
+  in place of the prime-radix argument of Weiss''s Theorem 1, followed by the counting step of Zindulka''s
+  proof of Theorem 5.1. The catalogue statement''s elementary null sets on the line are shown to be the
+  Lebesgue null sets. The agents read Weiss''s Addendum in full, Zindulka''s preprint (Sections 2-6) and
+  Shelah''s paper (Sections 1-3) directly. Not claimed as new.'
