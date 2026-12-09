@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1059.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/185
 notes: 'No: X = ℕ × (A^ℕ), where A is the one-point compactification of a discrete space of cardinality
   continuum, is locally compact and Hausdorff and condenses onto a separable Hausdorff space, but onto
   no separable compact Hausdorff space. This follows I. Juhász, J. van Mill and L. Soukup, "Condensations
