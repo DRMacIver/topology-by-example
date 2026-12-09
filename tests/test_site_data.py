@@ -1033,8 +1033,33 @@ def test_grid_columns_are_grouped_by_study(built):
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
     assert len(gdata["spaces"]) == len(built.site.space_order)
     assert len(gdata["defaults"]["cols"]) == 6
+    assert len(gdata["theorems"]) >= 100
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert 'id="grid-panel"' in html and 'src="static/grid-data.js"' in html
+    assert 'id="grid-panel"' in html and 'id="grid-suggest-bar"' in html and 'src="static/grid-data.js"' in html
+    from topology_by_example.site.jscheck import grid_determined_in_node, grid_suggestions_in_node, node
+    if node():
+        prop_idx = {p["i"]: i for i, p in enumerate(gdata["props"])}
+        det = grid_determined_in_node(gdata, [
+            [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+            [[prop_idx["t2"], False]],
+        ])
+        assert det[0]["contradiction"] is False
+        assert det[0]["values"][str(prop_idx["normal"])] == 1
+        assert det[0]["values"][str(prop_idx["regular"])] == 1
+        assert str(prop_idx["connected"]) not in det[0]["values"]
+        assert det[1]["contradiction"] is False
+        assert det[1]["values"][str(prop_idx["metrizable"])] == 0
+        sugs = grid_suggestions_in_node(gdata, [{
+            "state": {
+                "items": gdata["defaults"]["starter"],
+                "cols": gdata["defaults"]["cols"],
+                "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+            },
+            "limit": 5,
+        }])[0]
+        assert 3 <= len(sugs) <= 5
+        excluded = set(gdata["defaults"]["starter"]) | {int(k) for k in det[0]["values"]}
+        assert all(s["idx"] not in excluded and s["reason"] for s in sugs)
 
 
 @pytest.mark.integration

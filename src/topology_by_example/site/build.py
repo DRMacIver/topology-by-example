@@ -1067,6 +1067,26 @@ class Site:
             if exp:
                 entry["e"] = exp
             spaces_out.append(entry)
+        highlight_ids: set[str] = set()
+        if self.c.highlights is not None:
+            highlight_ids = {h.theorem for h in self.c.highlights.theorems}
+        theorems_out: list[dict[str, Any]] = []
+        for tid in sorted(self.c.theorems):
+            t = self.c.theorems[tid]
+            if t.kind != "implication" or not t.unconditional:
+                continue
+            cl = t.implication_clause()
+            if not cl or not all(p in idx for p, _ in cl):
+                continue
+            tentry: dict[str, Any] = {
+                "n": self.plain("theorem", tid),
+                "l": [(idx[p] << 1) | (1 if v else 0) for p, v in cl],
+            }
+            if not t.zfc:
+                tentry["z"] = 0
+            if tid in highlight_ids:
+                tentry["h"] = 1
+            theorems_out.append(tentry)
         return {
             "drafts": bool(self.drafts),
             "expectedMark": EXPECTED_MARK,
@@ -1077,6 +1097,7 @@ class Site:
             "presets": self.grid_presets(),
             "props": props_out,
             "spaces": spaces_out,
+            "theorems": theorems_out,
         }
 
     @functools.cached_property

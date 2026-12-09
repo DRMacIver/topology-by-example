@@ -325,12 +325,21 @@ table.grid td.stub a { padding: 0.35rem 0.1rem; }
 
 .grid-prop-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
 .grid-chip { display: inline-flex; align-items: center; gap: 0.25rem; background: var(--bg);
-  border: 1px solid var(--rule-strong); border-radius: 5px; padding: 0.2rem 0.3rem 0.2rem 0.45rem;
-  transition: border-color 0.12s, background-color 0.12s; }
+  border: 1px solid var(--rule-strong); border-radius: 5px; padding: 0.2rem 0.3rem 0.2rem 0.35rem;
+  cursor: grab; transition: border-color 0.12s, background-color 0.12s, opacity 0.12s, box-shadow 0.12s; }
+.grid-chip:active { cursor: grabbing; }
 .grid-chip.is-col { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
 .grid-chip.is-off { opacity: 0.82; }
 .grid-chip.is-t { border-color: #2f7d4b; background: color-mix(in srgb, #2f7d4b 12%, var(--bg)); }
 .grid-chip.is-f { border-color: #b4532a; background: color-mix(in srgb, #b4532a 11%, var(--bg)); }
+.grid-chip.is-determined { opacity: 0.62; border-style: dashed; }
+.grid-chip.is-determined .gp-name { color: var(--muted); }
+.grid-chip.is-dragging { opacity: 0.38; }
+.grid-chip.drag-before { box-shadow: -3px 0 0 0 var(--accent); }
+.grid-chip.drag-after { box-shadow: 3px 0 0 0 var(--accent); }
+.gp-drag { color: var(--muted); font-size: 0.78rem; letter-spacing: -0.12em; user-select: none;
+  opacity: 0.6; padding: 0 0.12rem 0 0; line-height: 1; }
+.grid-chip:hover .gp-drag { opacity: 0.95; }
 .gp-toggle { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; user-select: none; }
 .gp-toggle input { width: 0.95rem; height: 0.95rem; }
 .gp-name { line-height: 1.25; }
@@ -378,6 +387,15 @@ table.grid td.stub a { padding: 0.35rem 0.1rem; }
 .grid-link-btn { border: none; background: transparent; color: var(--accent); cursor: pointer;
   padding: 0.15rem 0.3rem; text-decoration: underline; font-size: 0.82rem; }
 
+.grid-suggest-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 0.65rem; }
+.suggest-label { font-weight: 600; color: var(--muted); font-size: 0.82rem; margin-right: 0.1rem; }
+.grid-suggest-pill { display: inline-flex; align-items: center; gap: 0.22rem; background: var(--bg); color: var(--fg);
+  border: 1px dashed var(--rule-strong); border-radius: 999px; padding: 0.14rem 0.55rem 0.14rem 0.45rem;
+  font: inherit; font-size: 0.82rem; cursor: pointer; transition: border-color 0.12s, background-color 0.12s; }
+.grid-suggest-pill:hover, .grid-suggest-pill:focus-visible { border-style: solid; border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+.suggest-plus { color: var(--accent); font-weight: 700; line-height: 1; }
+
 .grid-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem;
   padding-top: 0.6rem; border-top: 1px solid var(--rule); }
 .grid-space-search { flex: 1 1 13rem; max-width: 20rem; }
@@ -399,6 +417,18 @@ table.dynamic-grid th.dh { text-align: center; vertical-align: bottom; padding: 
   min-width: 5.5rem; max-width: 9.5rem; white-space: normal; line-height: 1.25; }
 table.dynamic-grid th.dh a { text-decoration: none; }
 table.dynamic-grid th.dh a:hover { text-decoration: underline; }
+table.dynamic-grid th.grid-col-th { cursor: grab; user-select: none; transition: opacity 0.12s, box-shadow 0.12s; }
+table.dynamic-grid th.grid-col-th:active { cursor: grabbing; }
+table.dynamic-grid th.grid-col-th.is-dragging { opacity: 0.4; }
+table.dynamic-grid th.grid-col-th.drag-before { box-shadow: inset 3px 0 0 0 var(--accent); }
+table.dynamic-grid th.grid-col-th.drag-after { box-shadow: inset -3px 0 0 0 var(--accent); }
+table.dynamic-grid th.col-determined { color: var(--muted);
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface)); }
+table.dynamic-grid th.col-determined a { color: var(--muted); font-weight: 500; }
+table.dynamic-grid td.col-determined { background: color-mix(in srgb, var(--surface) 75%, var(--bg)); }
+table.dynamic-grid td.col-determined a { opacity: 0.48; }
+table.dynamic-grid td.col-determined a:hover,
+table.dynamic-grid td.col-determined a:focus-visible { opacity: 0.85; background: var(--surface-2); }
 .grid-req { font-size: 0.78rem; color: var(--muted); font-weight: 400; white-space: nowrap; }
 .grid-more-btn { margin-left: 0.35rem; border: 1px solid var(--rule-strong); background: var(--surface);
   color: var(--muted); border-radius: 999px; padding: 0.04rem 0.45rem; font-size: 0.76rem;
