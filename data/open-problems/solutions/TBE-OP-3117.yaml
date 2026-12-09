@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3117
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3117.disproved"
+notes: >
+  Disproves Opit2Ch01To17.GeorgiouIliadisMynardFiniteSpaceConcordanceTrivial
+  (Georgiou–Iliadis–Mynard, Open Problems in Topology II, Ch. 3, Problem 9 (finite case), p. 18).
+  Take Z = Fin 3 with the 3-point Alexandroff chain topology {∅, {2}, {1, 2}, univ}, Y₁ = ℕ → ℕ
+  (Baire space), Y₂ = (𝒪(Y₁), Scott), and Y = Y₁ ⊕ Y₂. The evaluation-membership set
+  𝒲 = {f ∈ C(Y, Z) | {y₁ | f(inl y₁) = 2} ∈ {u | 1 ≤ f(inr u)}} is open in the greatest splitting
+  topology on C(Y, Z) (via Scott-openness of slices of B and upward-closure), yet is not open in
+  the Isbell topology (any finite Isbell neighborhood of f₀ yields Scott-open 𝒜 ⊆ Y₂ containing
+  univ and ℬ ⊆ 𝒪(Y₂) containing ℋ₀ = {u | 0 ∈ u} such that u ∈ 𝒜 and ℋ ∈ ℬ imply u ∈ ℋ, which is
+  refuted by recursively building C_n = {s | ∀ j < n, s j ≤ g j} ∈ 𝒜 and extracting a finite
+  subcover of ℋ₀ = ⋃_k {u | 0 ∈ u ∧ z_k ∈ u} with z_k(k) = g(k) + 1). Not claimed as new; may be
+  folklore.
