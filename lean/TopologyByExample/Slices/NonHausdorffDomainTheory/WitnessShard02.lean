@@ -57,6 +57,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -117,6 +118,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -3004,13 +3006,13 @@ private theorem fact1253 : BaireSpace (sp24) :=
 private theorem fact1254 : T0Space (sp24) :=
   propLogic45 _ _ fact470 («conditional_rule.closed-extension-t0» (X := (sp42)))
 private theorem fact1255 : ¬(TopologyByExample.KCSpace (sp57)) :=
-  propLogic67 _ _ _ Shared03.fact1001 («conditional_rule.sum-kc-space» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic67 _ _ _ Shared03.fact1002 («conditional_rule.sum-kc-space» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1256 : ¬(T2Space (sp57)) :=
-  propLogic67 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic67 _ _ _ Shared03.fact1004 («conditional_rule.sum-t2» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1257 : TopologyByExample.WellFilteredSpace ℕ :=
   propLogic4 _ _ fact140 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (ℕ)))
 private theorem fact1258 : TopologyByExample.WellFilteredSpace (sp57) :=
-  propLogic76 _ _ _ fact1257 Shared03.fact1005 («conditional_rule.sum-well-filtered» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic76 _ _ _ fact1257 Shared03.fact1006 («conditional_rule.sum-well-filtered» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1259 : TopologyByExample.SoberSpace (sp57) :=
   propLogic76 _ _ _ Shared01.fact137 Shared03.fact766 («conditional_rule.sum-sober» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1260 : ¬(AlexandrovDiscrete (sp57)) :=
@@ -3022,7 +3024,7 @@ private theorem fact1262 : ¬(TopologyByExample.BSpace (sp57)) :=
 private theorem fact1263 : ¬(TopologyByExample.CSpace (sp57)) :=
   propLogic67 _ _ _ Shared03.fact749 («conditional_rule.sum-c-space» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1264 : ¬(ZeroDimensionalSpace (sp57)) :=
-  propLogic67 _ _ _ Shared03.fact1006 («conditional_rule.sum-zero-dimensional» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic67 _ _ _ Shared03.fact1007 («conditional_rule.sum-zero-dimensional» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1265 : ¬(Finite (sp57)) :=
   propLogic70 _ _ _ Shared01.fact124 («conditional_rule.sum-finite» (X := (ℕ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1266 : BaireSpace (sp57) :=

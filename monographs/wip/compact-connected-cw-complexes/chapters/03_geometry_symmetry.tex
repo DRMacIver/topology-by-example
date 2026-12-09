@@ -1,0 +1,97 @@
+\chapter{Dimension and Homeomorphism Symmetry}
+\label{chap:geometry-symmetry}
+
+The remaining six properties in our nineteen-property menu pair two low-dimensional cellular
+invariants with four symmetry invariants of the autohomeomorphism group $\Homeo(X)$, connecting
+algebraic topology directly to the general-topology classification of homeomorphism groups
+\cite{arens-1946,ford-1954}.
+
+\section{Ambient Compact CW-Complexes and Dimension}
+
+\begin{definition}[CW-complex]
+A topological space $X$ is a \emph{CW-complex} ($\mathrm{CW}$) if it is Hausdorff and admits a
+partition into open $n$-cells ($n \in \N$) equipped with continuous characteristic maps
+$\Phi_\alpha : D^n \to X$ mapping $\Int(D^n)$ homeomorphically onto each open cell $e_\alpha^n$,
+such that:
+\begin{enumerate}
+  \item \textbf{Closure-finiteness:} each boundary $\Phi_\alpha(S^{n-1})$ is covered by finitely
+    many closed cells of dimension strictly less than $n$;
+  \item \textbf{Weak topology:} a subset $A \subseteq X$ is closed if and only if
+    $A \cap \Phi_\alpha(D^n)$ is closed in $X$ for every cell $\alpha$.
+\end{enumerate}
+\end{definition}
+
+Under our ambient hypothesis $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$, compactness forces
+finitely many cells and hence finite Lebesgue covering dimension (\Cref{thm:ambient-cw-resolved}).
+The two geometric thresholds remaining inside the slice are the degenerate cardinality bound
+$|X| \le 1$ and the $1$-dimensional graph boundary $\dim X \le 1$:
+
+\begin{definition}[Subsingleton and dimension at most one]
+A topological space $X$ is:
+\begin{itemize}
+  \item a \emph{subsingleton} ($|X| \le 1$) if any two points of $X$ are equal (satisfied by the
+    empty space $\emptyset$ and the one-point space $*$);
+  \item of \emph{covering dimension at most one} ($\dim \le 1$) if every finite open cover of $X$
+    admits a finite open refinement of order at most $2$ (every point lies in at most two members).
+\end{itemize}
+\end{definition}
+
+By Brouwer's lower bound on the covering dimension of Euclidean cubes, a compact CW-complex
+satisfies $\dim X \le 1$ if and only if it has no cells of dimension $2$ or higher---that is, if
+and only if it is a \emph{finite multigraph} (a finite $1$-dimensional CW-complex). As we prove in
+\Cref{chap:exclusions}, this single geometric threshold imposes rigid algebraic and dynamical
+consequences: every compact connected $1$-dimensional CW-complex is homotopy equivalent to a finite
+bouquet of circles, has finitely many orbits, satisfies $\mathrm{FPP} \Leftrightarrow \mathrm{Ctr}$,
+and when homogeneous with more than one point must be homeomorphic to the circle $S^1$.
+
+\section{Homeomorphism Groups and Symmetry}
+
+Because compactness and finite-dimensionality already collapse $\mathrm{COGrp}$ (to universally
+true), $\mathrm{Rig}$ (to $|X| \le 1$), and $\mathrm{SLH}$ (to $\mathrm{Hom}$), exactly four
+homeomorphism-group properties remain genuinely active in the classification slice:
+
+\begin{definition}[Symmetry properties of $\Homeo(X)$]
+A topological space $X$ is:
+\begin{itemize}
+  \item \emph{homogeneous} ($\mathrm{Hom}$) if $\Homeo(X)$ acts transitively on $X$;
+  \item \emph{groupable} ($\mathrm{Grp}$, admits a topological group structure) if $X$ carries a
+    group structure making multiplication and inversion continuous;
+  \item of \emph{finitely many orbits} ($\mathrm{FinO}$) if the orbit quotient $X / \Homeo(X)$ is
+    finite;
+  \item of the \emph{homeomorphism fixed-point property} ($\mathrm{HFPP}$) if every
+    $h \in \Homeo(X)$ fixes at least one point of $X$.
+\end{itemize}
+\end{definition}
+
+Within compact connected CW-complexes, these four symmetry invariants interact sharply with
+homotopy, homology, and dimension:
+\begin{itemize}
+  \item \textbf{Groupability vs.\ algebra and fixed points.} Every nonempty topological group is
+    homogeneous, has finitely many orbits, and is an H-space (hence has abelian $\pi_1$).
+    Moreover, left translation by any non-identity element is a fixed-point-free autohomeomorphism,
+    so $\mathrm{Grp} \land \mathrm{HFPP} \Rightarrow |X| \le 1$. By contrast, $\R P^2$ is
+    homogeneous and satisfies $\mathrm{FPP}$ (hence $\mathrm{HFPP}$), showing that homogeneity
+    alone does not obstruct $\mathrm{HFPP}$.
+  \item \textbf{Homogeneity in dimension one vs.\ higher dimensions.} Among non-subsingleton
+    compact connected $1$-dimensional CW-complexes, homogeneity forces $X \simeq S^1$ and hence
+    $\mathrm{Grp}$ and $\chi{=}0$. In dimension $\ge 2$, homogeneity strictly separates from
+    groupability: $S^2$ and $\R P^2$ are homogeneous manifolds that do not admit topological group
+    structures.
+  \item \textbf{Separating $\mathrm{HFPP}$ from $\mathrm{FPP}$ across homotopy types.} Attaching a
+    unit interval $[0, 1]$ at a single point of a compact connected manifold $M$ without cut points
+    produces a compact CW-complex $M \vee [0, 1]$ homotopy equivalent to $M$ whose cut-point set is
+    precisely the half-open stem $[0, 1)$. Every autohomeomorphism fixes the attachment point
+    (giving $\mathrm{HFPP}$ and breaking $\mathrm{Hom}$), while retracting onto $M$ breaks
+    $\mathrm{FPP}$ whenever $M$ fails $\mathrm{FPP}$. Applied to $S^1$, $T^2$, $S^3$, and $\R P^3$,
+    this yields pairs of homotopy-equivalent compact CW-complexes---such as $T^2$ vs.\
+    $T^2 \vee [0, 1]$, $S^3$ vs.\ $S^3 \vee [0, 1]$, and $\R P^3$ vs.\ $\R P^3 \vee [0, 1]$---with
+    identical algebraic invariants and opposite symmetry profiles. The closed annulus
+    $S^1 \times [0, 1]$ completes the triad in the homotopy type of $S^1$ in dimension~$2$:
+    non-homogeneous with finitely many orbits yet failing $\mathrm{HFPP}$ (via circle rotations).
+  \item \textbf{Orbit finiteness in compact CW-complexes.} Every finite graph ($1$-dimensional
+    compact CW-complex) has finitely many orbits, as does every manifold with boundary or finite
+    simplicial complex whose cells meet regularly (such as $[0, 1]^2$, $S^1 \times [0, 1]$, and
+    $M \vee [0, 1]$). Whether a compact $2$-dimensional CW-complex can have infinitely many orbits
+    hinges on non-PL attaching maps of a $2$-cell creating infinitely many local topological types,
+    an open item in our v0.1 witness atlas discussed in \Cref{chap:frontier}.
+\end{itemize}

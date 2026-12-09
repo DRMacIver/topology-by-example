@@ -18,6 +18,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -45,6 +46,10 @@ public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
+public import TopologyByExample.Theorems.CWCompact1D
+public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -209,6 +214,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
@@ -289,6 +295,10 @@ namespace TopologyByExample.Generated.ContentCheck.Theorems03
 
 /-! ## Theorems and induced clauses with status `lean` -/
 
+-- acyclic-implies-finitely-generated-homology: Acyclic spaces have finitely generated homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
+    TopologyByExample.FinitelyGeneratedHomologySpace X :=
+    TopologyByExample.CWComplexes.acyclic_finitelyGeneratedHomology
 -- alexandrov-t0-implies-t-d: Alexandrov T₀ spaces are $T_D$
 example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] :
     TopologyByExample.TDSpace X :=
@@ -565,6 +575,14 @@ assert_standard_axioms Function.Surjective.compactSpace
 -- continuum-above-aleph-two-implies-not-continuum-aleph-two: If $\aleph_2<\mathfrak c$, then $\mathfrak c\ne\aleph_2$.
 noncomputable example := @TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_eq
 assert_standard_axioms TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_eq
+-- contractible-implies-rationally-acyclic: Contractible spaces are rationally acyclic
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.RationallyAcyclicSpace X :=
+    TopologyByExample.CWComplexes.contractible_rationallyAcyclic
+-- contractible-implies-simply-connected: Contractible spaces are simply connected
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    SimplyConnectedSpace X :=
+    TopologyByExample.CWComplexes.contractible_simplyConnected
 -- convex-set-path-connected: Two points of a convex set are joined by a path inside it
 noncomputable example := @TopologyByExample.joinedIn_of_convex
 assert_standard_axioms TopologyByExample.joinedIn_of_convex
@@ -712,6 +730,62 @@ assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_i
 -- countably-paracompact-locally-finite-cover: A space covered by countably compact sets inside a locally finite family of open sets is countably paracompact
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_locallyFinite
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_locallyFinite
+-- cw-compact-connected-dim1-homogeneous-implies-not-simply-connected: Non-subsingleton homogeneous compact connected one-dimensional CW-complexes are not simply connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.HomogeneousSpace X] (h6 : ¬(Subsingleton X)) :
+    ¬(SimplyConnectedSpace X) :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_homogeneous_not_subsingleton_not_simplyConnected h6
+-- cw-compact-connected-dim1-implies-aspherical: Compact connected one-dimensional CW-complexes are aspherical
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_aspherical
+-- cw-compact-connected-dim1-not-contractible-implies-not-fpp: Non-contractible compact connected one-dimensional CW-complexes lack the fixed-point property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] (h5 : ¬(ContractibleSpace X)) (h6 : ¬(Subsingleton X)) :
+    ¬(TopologyByExample.FixedPointProperty X) :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_not_contractible_not_fixedPointProperty h5 h6
+-- cw-compact-connected-dim1-trivial-h1-implies-contractible: Compact connected one-dimensional CW-complexes with trivial first homology are contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.TrivialFirstHomologySpace X] (h6 : ¬(Subsingleton X)) :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_trivialH1_contractible h6
+-- cw-complex-compact-implies-locally-compact: Compact CW-complexes are locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_locallyCompact
+-- cw-complex-compact-implies-separable: Compact CW-complexes are separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_separable
+-- cw-complex-connected-finite-dimensional-not-subsingleton-implies-not-rigid: Non-subsingleton connected finite-dimensional CW-complexes are not rigid
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.FiniteDimensionalSpace X] (h4 : ¬(Subsingleton X)) :
+    ¬(TopologyByExample.RigidSpace X) :=
+    TopologyByExample.CWComplexes.cw_connected_finiteDimensional_not_subsingleton_not_rigid h4
+-- cw-complex-connected-locally-compact-implies-separable: Connected locally compact CW-complexes are separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CWComplexes.cw_connected_locallyCompact_separable
+-- cw-complex-finite-dimensional-homogeneous-implies-strongly-locally-homogeneous: Finite-dimensional homogeneous CW-complexes are strongly locally homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologyByExample.FiniteDimensionalSpace X] [TopologyByExample.HomogeneousSpace X] :
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.CWComplexes.cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous
+-- cw-complex-implies-locally-connected: CW-complexes are locally connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.CWComplexes.cw_locallyConnected
+-- cw-complex-implies-t2: CW-complexes are Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    T2Space X :=
+    TopologyByExample.CWComplexes.cw_t2
+-- cw-complex-locally-compact-implies-compact-open-homeo-group: Locally compact CW-complexes have a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [LocallyCompactSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.CWComplexes.cw_locallyCompact_compactOpenHomeoGroup
+-- cw-connected-abelian-pi1-fg-homology-not-subsingleton-implies-fg-pi1: Connected CW-complexes with abelian fundamental group and finitely generated homology have finitely generated fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] (h5 : ¬(Subsingleton X)) :
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.cw_connected_abPi1_fgH_not_subsingleton_fgPi1 h5
+-- cw-connected-abelian-pi1-trivial-h1-not-subsingleton-implies-simply-connected: Connected CW-complexes with abelian fundamental group and trivial first homology are simply connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TrivialFirstHomologySpace X] (h5 : ¬(Subsingleton X)) :
+    SimplyConnectedSpace X :=
+    TopologyByExample.CWComplexes.cw_connected_abelianFundamentalGroup_trivialFirstHomology_not_subsingleton_simplyConnected h5
 -- dendrite-finite-boundary-neighborhoods: Finite-boundary neighbourhoods in dendrites
 noncomputable example := @TopologyByExample.DendriteTheory.exists_finite_boundary_neighborhood
 assert_standard_axioms TopologyByExample.DendriteTheory.exists_finite_boundary_neighborhood
@@ -1300,6 +1374,14 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_paracompactSpace_of_scatteredSpace_of_hasDispersionPoint
+-- path-connected-finite-torsion-free-pi1-implies-simply-connected: Nonempty path-connected spaces with finite torsion-free fundamental group are simply connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] [Nonempty X] :
+    SimplyConnectedSpace X :=
+    TopologyByExample.CWComplexes.pathPreconnected_nonempty_finite_torsionFree_simplyConnected
+-- path-connected-h-space-implies-abelian-fundamental-group: Path-connected H-spaces have abelian fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.AdmitsHSpaceStructure X] :
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.pathPreconnected_admitsHSpaceStructure_abelianFundamentalGroup
 -- pathless-cone-compact: Uniform cones with lexicographic height and compactness
 example (X : Type u) [TopologicalSpace X] :
     (CompactSpace (TopologyByExample.PathlessCone X)) ↔ (CompactSpace X) :=
@@ -1346,6 +1428,10 @@ assert_standard_axioms IsPreconnected.subset_closure
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.AbelianHomeomorphismGroup (X × Y)) → (TopologyByExample.AbelianHomeomorphismGroup X)) ∧ ((TopologyByExample.AbelianHomeomorphismGroup (X × Y)) → (TopologyByExample.AbelianHomeomorphismGroup Y)) :=
     ⟨fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.prod_abelian_reflects (X := X) (Y := Y)).1), fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.prod_abelian_reflects (X := X) (Y := Y)).2)⟩
+-- product-acyclic-contractible-factor: Multiplying by a contractible space preserves and reflects acyclicity
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((ContractibleSpace Y) → (TopologyByExample.AcyclicSpace X) → (TopologyByExample.AcyclicSpace (X × Y))) ∧ ((ContractibleSpace Y) → (TopologyByExample.AcyclicSpace (X × Y)) → (TopologyByExample.AcyclicSpace X)) ∧ ((ContractibleSpace X) → (TopologyByExample.AcyclicSpace Y) → (TopologyByExample.AcyclicSpace (X × Y))) ∧ ((ContractibleSpace X) → (TopologyByExample.AcyclicSpace (X × Y)) → (TopologyByExample.AcyclicSpace Y)) :=
+    ⟨fun hY hX ↦ (@TopologyByExample.CWComplexes.prod_acyclic_iff_of_contractible_right _ _ _ _ hY).mpr hX, fun hY hXY ↦ (@TopologyByExample.CWComplexes.prod_acyclic_iff_of_contractible_right _ _ _ _ hY).mp hXY, fun hX hY ↦ (@TopologyByExample.CWComplexes.prod_acyclic_iff_of_contractible_left _ _ _ _ hX).mpr hY, fun hX hXY ↦ (@TopologyByExample.CWComplexes.prod_acyclic_iff_of_contractible_left _ _ _ _ hX).mp hXY⟩
 -- product-admits-topological-group-structure: A product of spaces admitting group structures admits a group structure
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.AdmitsTopologicalGroupStructure Y] :
     TopologyByExample.AdmitsTopologicalGroupStructure (X × Y) :=
@@ -1590,6 +1676,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [Com
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.CountablyTightSpace X] :
     FrechetUrysohnSpace X :=
     TopologyByExample.CompactHausdorff.radial_countablyTight_frechetUrysohn
+-- rationally-acyclic-implies-not-euler-characteristic-zero: Rationally acyclic spaces do not have Euler characteristic zero
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    TopologyByExample.CWComplexes.rationallyAcyclic_not_eulerCharacteristicZero
 -- real-embedded-continuum-is-arc: A nondegenerate continuum embedded in the line is an arc
 noncomputable example := @TopologyByExample.exists_homeomorph_unitInterval_of_injective_real
 assert_standard_axioms TopologyByExample.exists_homeomorph_unitInterval_of_injective_real
@@ -1778,6 +1868,10 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
     TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace
+-- subsingleton-simply-connected-implies-contractible: Simply connected subsingleton spaces are contractible
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [SimplyConnectedSpace X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_simplyConnected_contractible
 -- subspace-completely-normal: Subspaces of completely normal spaces are completely normal
 noncomputable example := @Topology.IsInducing.completelyNormalSpace
 assert_standard_axioms Topology.IsInducing.completelyNormalSpace

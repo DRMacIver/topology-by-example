@@ -16,6 +16,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
@@ -32,6 +33,7 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -92,6 +94,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -167,20 +170,20 @@ theorem fact14 : TopologyByExample.HomogeneousSpace ℝ :=
   propLogic0 _ _ fact1 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (ℝ)))
 theorem fact15 : ¬(TopologyByExample.CountableHomeomorphismGroup ℝ) :=
   propLogic5 _ _ _ fact14 fact13 (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (ℝ)))
-theorem fact16 : ¬(DiscreteTopology ℝ) :=
+theorem fact16 : TopologyByExample.CWComplexSpace ℝ := TopologyByExample.CWManifolds.realLine_cwComplexSpace
+theorem fact17 : ¬(DiscreteTopology ℝ) :=
   propLogic4 _ _ _ fact9 fact12 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (ℝ)))
-theorem fact17 : TopologyByExample.EmbeddableInRealLine ℝ := TopologyByExample.PolishSpaces.realLine_embeddableInRealLine
-theorem fact18 : ¬(Finite ℝ) :=
+theorem fact18 : TopologyByExample.EmbeddableInRealLine ℝ := TopologyByExample.PolishSpaces.realLine_embeddableInRealLine
+theorem fact19 : ¬(Finite ℝ) :=
   propLogic3 _ _ fact5 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (ℝ)))
-theorem fact19 : ¬(TopologyByExample.FiniteHomeomorphismGroup ℝ) :=
+theorem fact20 : ¬(TopologyByExample.FiniteHomeomorphismGroup ℝ) :=
   propLogic6 _ _ fact2 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (ℝ)))
-theorem fact20 : TopologyByExample.FinitelyManyOrbitsSpace ℝ :=
+theorem fact21 : TopologyByExample.FinitelyManyOrbitsSpace ℝ :=
   propLogic2 _ _ fact14 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (ℝ)))
-theorem fact21 : ¬(TopologyByExample.HomeomorphismFixedPointProperty ℝ) :=
+theorem fact22 : ¬(TopologyByExample.HomeomorphismFixedPointProperty ℝ) :=
   propLogic7 _ _ _ fact0 fact12 (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (ℝ)))
-theorem fact22 : ∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder := TopologyByExample.PolishSpaces.realLine_linearlyOrderable
 theorem fact23 : LocallyCompactSpace ℝ :=
-  propLogic8 _ _ _ fact9 fact17 (fun _ _ ↦ «conditional_rule.connected-embeddable-in-real-line-implies-locally-compact» (X := (ℝ)))
+  propLogic8 _ _ _ fact9 fact18 (fun _ _ ↦ «conditional_rule.connected-embeddable-in-real-line-implies-locally-compact» (X := (ℝ)))
 theorem fact24 : LocallyPathConnectedSpace ℝ := TopologyByExample.RealLine.locallyPathConnectedSpace
 theorem fact25 : LocallyConnectedSpace ℝ :=
   propLogic2 _ _ fact24 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (ℝ)))
@@ -191,22 +194,9 @@ theorem fact28 : TopologyByExample.OpenOrbitsSpace ℝ :=
   propLogic2 _ _ fact27 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (ℝ)))
 theorem fact29 : ¬(TopologyByExample.PunctiformSpace ℝ) := TopologyByExample.PolishSpaces.realLine_not_punctiform
 theorem fact30 : ¬(TopologyByExample.RigidSpace ℝ) :=
-  propLogic9 _ _ _ fact17 fact29 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (ℝ)) (h2 := h2))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact31 : T2Space ℝ := by
-  first
-  | infer_instance
-  |
-    have h40 : (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (T2Space ℝ) := by
-      clear * -
-      let X : Type _ := ℝ
-      intro h1
-      first
-      | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := h1) : T2Space ℝ)
-      | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : T2Space ℝ)
-    have h39 : T2Space ℝ := propLogic0 (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) (T2Space ℝ) fact22 h40
-    exact h39
+  propLogic9 _ _ _ fact18 fact29 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (ℝ)) (h2 := h2))
+theorem fact31 : T2Space ℝ :=
+  propLogic0 _ _ fact16 (fun _ ↦ «conditional_rule.cw-complex-implies-t2» (X := (ℝ)))
 theorem fact32 : T1Space ℝ :=
   propLogic2 _ _ fact31 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (ℝ)))
 theorem fact33 : T0Space ℝ :=

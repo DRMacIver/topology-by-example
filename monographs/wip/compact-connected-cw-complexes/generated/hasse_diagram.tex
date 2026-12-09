@@ -1,0 +1,50 @@
+% Auto-generated implication Hasse diagram for compact connected CW-complex properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.82cm and 1.05cm,
+  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.2pt, font=\scriptsize\sffamily, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, thick, linknavy!80}
+]
+  % Row 1: Homotopy & pi_1
+  \node[prop] (ctr) {$\mathrm{Ctr}$};
+  \node[prop, right=of ctr] (sc) {$\pi_1{=}0$};
+  \node[prop, right=of sc] (finpi) {$\mathrm{Fin}\pi_1$};
+  \node[prop, above=0.68cm of finpi] (abpi) {$\mathrm{Ab}\pi_1$};
+  \node[prop, below=0.68cm of finpi] (tfpi) {$\mathrm{TF}\pi_1$};
+  \node[prop, above=0.68cm of sc] (asph) {$\mathrm{Asph}$};
+  \node[prop, above=0.68cm of ctr] (hsp) {$\mathrm{HSp}$};
+  % Row 2: Homology & FPP
+  \node[prop, below=1.65cm of ctr] (acyc) {$\mathrm{Acyc}$};
+  \node[prop, right=of acyc] (qac) {$\mathbb{Q}\mathrm{Ac}$};
+  \node[prop, right=of qac] (h1) {$H_1{=}0$};
+  \node[prop, below=0.68cm of acyc] (tfh) {$\mathrm{TF}H_*$};
+  \node[prop, right=of h1] (fpp) {$\mathrm{FPP}$};
+  \node[prop, right=of fpp] (hfpp) {$\mathrm{HFPP}$};
+  % Row 3: Dimension & Symmetry
+  \node[prop, below=1.65cm of tfh] (dim1) {$\dim\le 1$};
+  \node[prop, right=of dim1] (grp) {$\mathrm{Grp}$};
+  \node[prop, right=of grp] (hom) {$\mathrm{Hom}$};
+  \node[prop, right=of hom] (fino) {$\mathrm{FinO}$};
+  \draw[arr] (ctr) -- (sc);
+  \draw[arr] (ctr) -- (asph);
+  \draw[arr] (ctr) -- (hsp);
+  \draw[arr] (sc) -- (finpi);
+  \draw[arr] (sc) -- (abpi);
+  \draw[arr] (sc) -- (tfpi);
+  \draw[arr] (hsp) to[bend left=14] (abpi);
+  \draw[arr] (ctr) -- (acyc);
+  \draw[arr] (acyc) -- (qac);
+  \draw[arr] (acyc) -- (tfh);
+  \draw[arr] (acyc) to[bend left=18] (h1);
+  \draw[arr] (sc) to[bend left=12] (h1);
+  \draw[arr] (fpp) -- (hfpp);
+  \draw[arr] (grp) -- (hom);
+  \draw[arr] (hom) -- (fino);
+  \draw[arr] (dim1) to[bend right=18] (fino);
+  \draw[arr] (dim1) -- (tfh);
+  \draw[arr] (grp) to[bend left=22] (hsp);
+\end{tikzpicture}
+\caption{Selected principal implications among the nineteen homotopy, homology, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (conditional interactions such as the finite-graph classification, Hurewicz collapses, and $\chi{=}0$ obstructions are discussed in \Cref{chap:exclusions}).}
+\label{fig:cw-hasse}
+\end{figure}

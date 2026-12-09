@@ -32,6 +32,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -88,6 +89,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -201,7 +203,7 @@ private theorem fact26 : ¬(TopologyByExample.RadialSpace (sp4)) :=
 private theorem fact27 : ¬(SeqCompactSpace (sp4)) :=
   propLogic57 _ _ _ fact19 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
 private theorem fact28 : TopologyByExample.HasNontrivialConvergentSequence (sp4) :=
-  propLogic142 _ _ _ Shared01.fact287 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
+  propLogic142 _ _ _ Shared01.fact286 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
 private theorem fact29 : TopologyByExample.ContainsBetaNat (sp4) :=
   propLogic120 _ _ _ fact22 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
 private theorem fact30 : ¬(PerfectlyNormalSpace TopologyByExample.StoneCechUncountable.Space) :=
@@ -227,9 +229,9 @@ private theorem fact39 : ¬(TopologyByExample.ScatteredSpace (sp4)) :=
 private theorem fact40 : ¬(ZeroDimensionalSpace (sp4)) :=
   propLogic87 _ _ _ Shared01.fact299 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
 private theorem fact41 : ¬(ExtremallyDisconnected (sp4)) :=
-  propLogic87 _ _ _ Shared01.fact278 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
+  propLogic87 _ _ _ Shared01.fact277 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
 private theorem fact42 : ¬(TopologyByExample.FSpace (sp4)) :=
-  propLogic87 _ _ _ Shared01.fact285 («conditional_rule.sum-f-space» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
+  propLogic87 _ _ _ Shared01.fact284 («conditional_rule.sum-f-space» (X := (TopologyByExample.StoneCechUncountable.Space)) (Y := (Circle × Circle)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact43 : ¬(∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) := by
@@ -309,7 +311,7 @@ private theorem fact67 : ¬(TopologyByExample.RadialSpace (sp7)) :=
 private theorem fact68 : ¬(SeqCompactSpace (sp7)) :=
   propLogic57 _ _ _ Shared00.fact313 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
 private theorem fact69 : TopologyByExample.HasNontrivialConvergentSequence (sp7) :=
-  propLogic142 _ _ _ Shared01.fact287 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
+  propLogic142 _ _ _ Shared01.fact286 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
 private theorem fact70 : TopologyByExample.ContainsBetaNat (sp7) :=
   propLogic120 _ _ _ Shared00.fact303 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
 private theorem fact71 : ¬(PerfectlyNormalSpace (sp7)) :=
@@ -327,7 +329,7 @@ private theorem fact76 : ¬(ZeroDimensionalSpace (sp7)) :=
 private theorem fact77 : ¬(ExtremallyDisconnected (sp7)) :=
   propLogic57 _ _ _ Shared00.fact311 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
 private theorem fact78 : ¬(TopologyByExample.FSpace (sp7)) :=
-  propLogic87 _ _ _ Shared01.fact285 («conditional_rule.sum-f-space» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
+  propLogic87 _ _ _ Shared01.fact284 («conditional_rule.sum-f-space» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
 private theorem fact79 : ¬(∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) :=
   propLogic122 _ _ _ _ _ Shared00.fact297 Shared01.fact254 Shared00.fact321 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.StoneCechRemainder)) (Y := (Circle × Circle)))
 private theorem fact80 : ¬(TopologyByExample.DyadicSpace (sp7)) :=

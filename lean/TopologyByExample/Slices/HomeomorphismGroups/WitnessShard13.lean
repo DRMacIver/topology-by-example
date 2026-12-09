@@ -7,7 +7,7 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00
-import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02
+import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared03
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
@@ -22,6 +22,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -79,6 +80,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -159,7 +161,7 @@ private theorem fact9 : T0Space (sp0) :=
   propLogic93 _ _ Shared00.fact55 («conditional_rule.open-extension-t0» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact10 : ¬(T1Space (sp0)) :=
   have _h23 : Nonempty (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) := condition7
-  propLogic50 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
+  propLogic51 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact11 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
   propLogic1 _ _ _ fact9 fact10 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp0)))
 private theorem fact12 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp0)) :=
@@ -180,7 +182,7 @@ private theorem fact18 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp
   propLogic85 _ _ Shared00.fact51 («conditional_rule.open-extension-not-cdh» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact19 : ¬(T2Space (sp0)) :=
   have _h44 : Nonempty (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) := condition7
-  propLogic50 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
+  propLogic51 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact20 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic1 _ _ _ fact9 fact19 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (sp0)))
 private theorem fact21 : CompactSpace (sp0) :=
@@ -189,10 +191,10 @@ private theorem fact22 : PreconnectedSpace (sp0) :=
   propLogic84 _ («conditional_rule.open-extension-connected» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact23 : ¬(TopologicalSpace.MetrizableSpace (sp0)) :=
   have _h52 : Nonempty (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) := condition7
-  propLogic50 _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
+  propLogic51 _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact24 : ¬(DiscreteTopology (sp0)) :=
   have _h55 : Nonempty (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) := condition7
-  propLogic50 _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
+  propLogic51 _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact25 : ¬(Finite (sp0)) :=
   propLogic92 _ _ Shared00.fact46 («conditional_rule.open-extension-finite» (X := (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))))
 private theorem fact26 : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.ThreePointDiscrete) := TopologyByExample.ThreePointDiscrete.not_abelian
@@ -212,13 +214,13 @@ private theorem condition32 : Nonempty TopologyByExample.ThreePointDiscrete := b
 private theorem fact33 : TopologyByExample.FiniteHomeomorphismGroup (sp1) :=
   have _h67 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h68 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic89 _ _ _ _ _ fact29 fact31 Shared02.fact44 Shared02.fact52 («conditional_rule.sum-dn-finite-homeo» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic89 _ _ _ _ _ fact29 fact31 Shared03.fact43 Shared03.fact51 («conditional_rule.sum-dn-finite-homeo» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact34 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
   propLogic2 _ _ fact31 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact35 : TopologyByExample.CountableHomeomorphismGroup (sp1) :=
   have _h73 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h74 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic56 _ _ _ _ _ fact29 fact34 Shared02.fact48 Shared02.fact52 («conditional_rule.sum-dn-countable-homeo» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic57 _ _ _ _ _ fact29 fact34 Shared03.fact47 Shared03.fact51 («conditional_rule.sum-dn-countable-homeo» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact36 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp1)) :=
   propLogic113 _ _ _ fact26 («conditional_rule.sum-abelian-homeo-reflects» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact37 : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
@@ -226,13 +228,13 @@ private theorem fact37 : TopologyByExample.TorsionHomeomorphismGroup TopologyByE
 private theorem fact38 : TopologyByExample.TorsionHomeomorphismGroup (sp1) :=
   have _h81 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h82 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic90 _ _ _ _ _ fact29 fact37 Shared02.fact45 Shared02.fact52 («conditional_rule.sum-dn-torsion-homeo» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic90 _ _ _ _ _ fact29 fact37 Shared03.fact44 Shared03.fact51 («conditional_rule.sum-dn-torsion-homeo» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact39 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ThreePointDiscrete :=
   propLogic2 _ _ fact29 (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact40 : TopologyByExample.CompactOpenHomeoGroup (sp1) :=
   have _h87 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h88 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic56 _ _ _ _ _ fact29 fact39 Shared02.fact34 Shared02.fact52 («conditional_rule.sum-dn-compact-open» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic57 _ _ _ _ _ fact29 fact39 Shared03.fact33 Shared03.fact51 («conditional_rule.sum-dn-compact-open» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact41 : CompactSpace TopologyByExample.ThreePointDiscrete :=
   propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact42 : SecondCountableTopology TopologyByExample.ThreePointDiscrete :=
@@ -266,12 +268,12 @@ private theorem fact44 : TopologyByExample.EmbeddableInRealLine TopologyByExampl
       first
       | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete)
       | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete)
-    have h94 : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete := propLogic29 (TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete) (∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder) (SecondCountableTopology TopologyByExample.ThreePointDiscrete) fact42 fact43 h99
+    have h94 : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete := propLogic25 (TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete) (∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder) (SecondCountableTopology TopologyByExample.ThreePointDiscrete) fact42 fact43 h99
     exact h94
 private theorem fact45 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.ThreePointDiscrete :=
   propLogic2 _ _ fact29 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact46 : TotallyDisconnectedSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic20 _ _ _ _ fact41 fact44 fact45 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (TopologyByExample.ThreePointDiscrete)))
+  propLogic24 _ _ _ _ fact41 fact44 fact45 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (TopologyByExample.ThreePointDiscrete)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition47 : Nontrivial TopologyByExample.RigidDendrite := by
@@ -280,31 +282,31 @@ private theorem condition47 : Nontrivial TopologyByExample.RigidDendrite := by
 private theorem fact48 : ¬(TopologyByExample.HomogeneousSpace (sp1)) :=
   have _h103 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h105 : Nontrivial TopologyByExample.RigidDendrite := condition47
-  propLogic57 _ _ _ _ _ _ _ _ _ _ _ fact46 Shared02.fact37 («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic58 _ _ _ _ _ _ _ _ _ _ _ fact46 Shared03.fact36 («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact49 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic6 _ _ fact48 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact50 : ¬(PreconnectedSpace (sp1)) :=
   have _h111 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h112 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic50 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic51 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact51 : ¬(TotallySeparatedSpace (sp1)) :=
-  propLogic58 _ _ _ Shared02.fact58 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic59 _ _ _ Shared03.fact57 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact52 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp1)) :=
-  propLogic52 _ _ _ fact50 fact51 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
+  propLogic53 _ _ _ fact50 fact51 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
 private theorem fact53 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp1)) :=
   propLogic3 _ _ fact48 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact54 : ¬(TopologyByExample.FinitelyManyOrbitsSpace (sp1)) :=
   have _h120 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h121 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic72 _ _ _ _ fact29 Shared02.fact52 Shared02.fact50 («conditional_rule.sum-dn-finitely-many-orbits-right» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic73 _ _ _ _ fact29 Shared03.fact51 Shared03.fact49 («conditional_rule.sum-dn-finitely-many-orbits-right» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact55 : ¬(TopologyByExample.OpenOrbitsSpace (sp1)) :=
   have _h124 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h125 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic73 _ _ _ _ fact29 Shared02.fact52 Shared02.fact55 («conditional_rule.sum-dn-open-orbits-right» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic74 _ _ _ _ fact29 Shared03.fact51 Shared03.fact54 («conditional_rule.sum-dn-open-orbits-right» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact56 : TopologyByExample.HomeomorphismFixedPointProperty (sp1) :=
   have _h128 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h129 : Nonempty TopologyByExample.RigidDendrite := condition6
-  propLogic59 _ _ _ _ fact29 Shared02.fact53 Shared02.fact52 («conditional_rule.sum-dn-hfpp-right» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic60 _ _ _ _ fact29 Shared03.fact52 Shared03.fact51 («conditional_rule.sum-dn-hfpp-right» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact57 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp1)) :=
   propLogic3 _ _ fact55 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp1)))
 private theorem fact58 : TopologicalSpace.SeparableSpace TopologyByExample.ThreePointDiscrete :=
@@ -312,7 +314,7 @@ private theorem fact58 : TopologicalSpace.SeparableSpace TopologyByExample.Three
 private theorem fact59 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp1)) :=
   have _h136 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   have _h137 : Nontrivial TopologyByExample.RigidDendrite := condition47
-  propLogic91 _ _ _ _ _ _ _ _ _ _ _ fact58 Shared02.fact42 fact46 Shared02.fact37 Shared02.fact47 («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic91 _ _ _ _ _ _ _ _ _ _ _ fact58 Shared03.fact41 fact46 Shared03.fact36 Shared03.fact46 («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact60 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic6 _ _ fact49 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp1)))
 private theorem fact61 : TopologicalSpace.MetrizableSpace TopologyByExample.ThreePointDiscrete :=
@@ -322,23 +324,23 @@ private theorem fact62 : T2Space TopologyByExample.ThreePointDiscrete :=
 private theorem fact63 : T1Space TopologyByExample.ThreePointDiscrete :=
   propLogic2 _ _ fact62 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact64 : T1Space (sp1) :=
-  propLogic60 _ _ _ fact63 Shared02.fact43 («conditional_rule.sum-t1» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic61 _ _ _ fact63 Shared03.fact42 («conditional_rule.sum-t1» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact65 : T2Space (sp1) :=
-  propLogic60 _ _ _ fact62 Shared02.fact33 («conditional_rule.sum-t2» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic61 _ _ _ fact62 Shared03.fact32 («conditional_rule.sum-t2» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact66 : CompactSpace (sp1) :=
-  propLogic60 _ _ _ fact41 Shared02.fact32 («conditional_rule.sum-compact» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic61 _ _ _ fact41 Shared03.fact31 («conditional_rule.sum-compact» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact67 : TopologicalSpace.MetrizableSpace (sp1) :=
-  propLogic60 _ _ _ fact61 Shared02.fact54 («conditional_rule.sum-metrizable» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic61 _ _ _ fact61 Shared03.fact53 («conditional_rule.sum-metrizable» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact68 : ¬(DiscreteTopology (sp1)) :=
-  propLogic58 _ _ _ Shared02.fact46 («conditional_rule.sum-discrete» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic59 _ _ _ Shared03.fact45 («conditional_rule.sum-discrete» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact69 : ¬(Finite (sp1)) :=
-  propLogic58 _ _ _ Shared02.fact49 («conditional_rule.sum-finite» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic59 _ _ _ Shared03.fact48 («conditional_rule.sum-finite» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact70 : TopologyByExample.ScatteredSpace TopologyByExample.ThreePointDiscrete :=
   propLogic0 _ _ fact29 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact71 : T0Space TopologyByExample.ThreePointDiscrete :=
   propLogic0 _ _ fact70 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact72 : T0Space (sp1) :=
-  propLogic60 _ _ _ fact71 Shared02.fact56 («conditional_rule.sum-t0» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic61 _ _ _ fact71 Shared03.fact55 («conditional_rule.sum-t0» (X := (TopologyByExample.ThreePointDiscrete)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact73 : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreePointDiscrete :=
   have _h168 : Nonempty TopologyByExample.ThreePointDiscrete := condition32
   propLogic2 _ _ fact29 (fun _ ↦ «conditional_rule.discrete-nonempty-implies-admits-topological-group-structure» (X := (TopologyByExample.ThreePointDiscrete)))

@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
+public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -83,6 +84,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -161,6 +163,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -1225,6 +1228,12 @@ example : Nonempty TopologyByExample.PosetTwoZeros :=
     inferInstance
 -- real-projective-plane
 noncomputable example : TopologicalSpace TopologyByExample.RealProjectivePlane := inferInstance
+-- real-projective-plane: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.CWManifolds.realProjectivePlane_abelianFundamentalGroup
+-- real-projective-plane: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.CWManifolds.realProjectivePlane_not_aspherical
 -- real-projective-plane: bihomogeneous = true
 example : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.PolishSpaces.realProjectivePlane_bihomogeneous
@@ -1237,15 +1246,24 @@ example : ¬(ContractibleSpace TopologyByExample.RealProjectivePlane) :=
 -- real-projective-plane: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.PolishSpaces.realProjectivePlane_countableDenseHomogeneous
+-- real-projective-plane: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.CWManifolds.realProjectivePlane_cwComplexSpace
 -- real-projective-plane: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.PolishSpaces.realProjectivePlane_not_dimAtMostOne
 -- real-projective-plane: finite-dimensional = true
 example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.PolishSpaces.realProjectivePlane_finiteDimensional
+-- real-projective-plane: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.CWManifolds.realProjectivePlane_finiteFundamentalGroup
 -- real-projective-plane: finite = false
 example : ¬(Finite TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.RealProjectivePlane.not_finite
+-- real-projective-plane: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.CWManifolds.realProjectivePlane_finitelyGeneratedHomology
 -- real-projective-plane: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty TopologyByExample.RealProjectivePlane :=
     TopologyByExample.PolishSpaces.realProjectivePlane_fixedPointProperty
@@ -1264,9 +1282,24 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.RealProjectivePlane
 -- real-projective-plane: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.pathPreconnectedSpace
+-- real-projective-plane: rationally-acyclic = true
+example : TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.CWManifolds.realProjectivePlane_rationallyAcyclic
+-- real-projective-plane: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.CWManifolds.realProjectivePlane_stronglyLocallyHomogeneous
+-- real-projective-plane: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup
+-- real-projective-plane: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.CWManifolds.realProjectivePlane_not_torsionFreeHomology
 -- real-projective-plane: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.HomeoGroups.realProjectivePlane_not_torsion
+-- real-projective-plane: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.CWManifolds.realProjectivePlane_not_trivialFirstHomology
 -- Result real-projective-plane/sphere-quotient: The quotient of the sphere by antipodal points
 noncomputable example := @TopologyByExample.RealProjectivePlane.exists_isQuotientMap_sphere
 assert_standard_axioms TopologyByExample.RealProjectivePlane.exists_isQuotientMap_sphere

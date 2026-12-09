@@ -50,6 +50,11 @@ public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWCompact1D
+public import TopologyByExample.Theorems.CWCompactTheorems
+public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -226,6 +231,7 @@ public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineResolutionAtomic
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -311,6 +317,10 @@ namespace TopologyByExample.Generated.ContentCheck.Theorems02
 
 /-! ## Theorems and induced clauses with status `lean` -/
 
+-- acyclic-implies-torsion-free-homology: Acyclic spaces have torsion-free homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.CWComplexes.acyclic_torsionFreeHomology
 -- admits-topological-group-structure-fixed-point-property-implies-subsingleton: Topological groups with the fixed-point property have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] :
     Subsingleton X :=
@@ -602,6 +612,10 @@ assert_standard_axioms TopologyByExample.continuousMap_secondCountable_separable
 -- continuum-aleph-two-implies-not-ch: If $\mathfrak c=\aleph_2$, then CH fails.
 noncomputable example := @TopologyByExample.CardinalArithmeticCases.aleph_two_implies_not_ch
 assert_standard_axioms TopologyByExample.CardinalArithmeticCases.aleph_two_implies_not_ch
+-- contractible-implies-acyclic: Contractible spaces are acyclic
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.AcyclicSpace X :=
+    TopologyByExample.CWComplexes.contractible_acyclic
 -- corson-compact-weight-at-most-c-implies-cardinality-at-most-c: Corson compacta of weight at most continuum have cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologyByExample.WeightAtMostContinuum X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -759,6 +773,30 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_exists_op
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [PreirreducibleSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyParacompactSpace_of_preirreducibleSpace
+-- cw-compact-connected-dim1-euler-zero-implies-abelian-pi1: Compact connected one-dimensional CW-complexes with vanishing Euler characteristic have abelian fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.EulerCharacteristicZeroSpace X] :
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_eulerZero_abelianPi1
+-- cw-compact-connected-dim1-implies-torsion-free-pi1: Compact connected one-dimensional CW-complexes have torsion-free fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_torsionFreeFundamentalGroup
+-- cw-compact-dim1-implies-finitely-many-orbits: Compact one-dimensional CW-complexes have finitely many orbits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] :
+    TopologyByExample.FinitelyManyOrbitsSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_dimAtMostOne_finitelyManyOrbits
+-- cw-compact-implies-finitely-generated-pi1: Compact CW-complexes have finitely generated fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_finitelyGeneratedFundamentalGroup
+-- cw-complex-compact-implies-metrizable: Compact CW-complexes are metrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_metrizable
+-- cw-complex-finite-dimensional-homogeneous-implies-locally-compact: Finite-dimensional homogeneous CW-complexes are locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologyByExample.FiniteDimensionalSpace X] [TopologyByExample.HomogeneousSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.CWComplexes.cw_finiteDimensional_homogeneous_locallyCompact
 -- day-kelly-exponentiability: Day–Kelly exponentiability theorem
 noncomputable example := @TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
 assert_standard_axioms TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
@@ -892,6 +930,10 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] [SecondCountableTopology X] [RegularSpace X] :
     TopologyByExample.CountableDimensionalSpace X :=
     TopologyByExample.PolishSpaces.finiteDimensional_secondCountable_regular_countableDimensional
+-- finite-fundamental-group-implies-finitely-generated-fundamental-group: Finite fundamental group implies finitely generated fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] :
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.finiteFundamentalGroup_finitelyGeneratedFundamentalGroup
 -- finite-homeo-implies-countable-homeo: Finite homeomorphism group implies countable homeomorphism group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] :
     TopologyByExample.CountableHomeomorphismGroup X :=
@@ -1455,6 +1497,10 @@ assert_standard_axioms TopologyByExample.preirreducibleSpace_of_forall_specializ
 -- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
 noncomputable example := @IsPreconnected.subset_isClopen
 assert_standard_axioms IsPreconnected.subset_isClopen
+-- product-abelian-fundamental-group: A product of nonempty spaces has abelian fundamental group iff both factors do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.AbelianFundamentalGroupSpace (X × Y)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace X) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Y) :=
+    TopologyByExample.CWComplexes.prod_abelianFundamentalGroup_iff
 -- product-arc-connected-indiscrete: A nontrivial arc connected space times an indiscrete space is arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
     ((TopologyByExample.ArcConnectedSpace X) → (IndiscreteTopology Y) → (TopologyByExample.ArcConnectedSpace (X × Y))) :=
@@ -1471,6 +1517,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ArcConnectedSpace Y] :
     TopologyByExample.ArcConnectedSpace (X × Y) :=
     inferInstance
+-- product-aspherical: A product of nonempty spaces is aspherical iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.AsphericalSpace (X × Y)) ↔ (TopologyByExample.AsphericalSpace X) ∧ (TopologyByExample.AsphericalSpace Y) :=
+    TopologyByExample.CWComplexes.prod_aspherical_iff
 -- product-c-space: A product of two nonempty spaces is $C$-space iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.CSpace (X × Y)) ↔ (TopologyByExample.CSpace X) ∧ (TopologyByExample.CSpace Y) :=
@@ -1539,6 +1589,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.EberleinCompactSpace X] [TopologyByExample.EberleinCompactSpace Y] :
     TopologyByExample.EberleinCompactSpace (X × Y) :=
     TopologyByExample.CompactHausdorff.eberleinCompactSpace_prod
+-- product-euler-characteristic-zero-contractible-factor: Multiplying by a contractible space preserves and reflects Euler characteristic zero
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((ContractibleSpace Y) → (TopologyByExample.EulerCharacteristicZeroSpace X) → (TopologyByExample.EulerCharacteristicZeroSpace (X × Y))) ∧ ((ContractibleSpace Y) → (TopologyByExample.EulerCharacteristicZeroSpace (X × Y)) → (TopologyByExample.EulerCharacteristicZeroSpace X)) ∧ ((ContractibleSpace X) → (TopologyByExample.EulerCharacteristicZeroSpace Y) → (TopologyByExample.EulerCharacteristicZeroSpace (X × Y))) ∧ ((ContractibleSpace X) → (TopologyByExample.EulerCharacteristicZeroSpace (X × Y)) → (TopologyByExample.EulerCharacteristicZeroSpace Y)) :=
+    ⟨fun hY hX ↦ (@TopologyByExample.CWComplexes.prod_eulerCharacteristicZero_iff_of_contractible_right _ _ _ _ hY).mpr hX, fun hY hXY ↦ (@TopologyByExample.CWComplexes.prod_eulerCharacteristicZero_iff_of_contractible_right _ _ _ _ hY).mp hXY, fun hX hY ↦ (@TopologyByExample.CWComplexes.prod_eulerCharacteristicZero_iff_of_contractible_left _ _ _ _ hX).mpr hY, fun hX hXY ↦ (@TopologyByExample.CWComplexes.prod_eulerCharacteristicZero_iff_of_contractible_left _ _ _ _ hX).mp hXY⟩
 -- product-extremally-disconnected-second-factor: If a product is extremally disconnected and its first factor is nonempty, its second factor is extremally disconnected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((ExtremallyDisconnected (X × Y)) → (ExtremallyDisconnected Y)) :=
@@ -1654,6 +1708,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.PunctiformSpace X] [TopologyByExample.PunctiformSpace Y] :
     TopologyByExample.PunctiformSpace (X × Y) :=
     TopologyByExample.PolishSpaces.prod_punctiform
+-- product-rationally-acyclic-contractible-factor: Multiplying by a contractible space preserves and reflects rational acyclicity
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((ContractibleSpace Y) → (TopologyByExample.RationallyAcyclicSpace X) → (TopologyByExample.RationallyAcyclicSpace (X × Y))) ∧ ((ContractibleSpace Y) → (TopologyByExample.RationallyAcyclicSpace (X × Y)) → (TopologyByExample.RationallyAcyclicSpace X)) ∧ ((ContractibleSpace X) → (TopologyByExample.RationallyAcyclicSpace Y) → (TopologyByExample.RationallyAcyclicSpace (X × Y))) ∧ ((ContractibleSpace X) → (TopologyByExample.RationallyAcyclicSpace (X × Y)) → (TopologyByExample.RationallyAcyclicSpace Y)) :=
+    ⟨fun hY hX ↦ (@TopologyByExample.CWComplexes.prod_rationallyAcyclic_iff_of_contractible_right _ _ _ _ hY).mpr hX, fun hY hXY ↦ (@TopologyByExample.CWComplexes.prod_rationallyAcyclic_iff_of_contractible_right _ _ _ _ hY).mp hXY, fun hX hY ↦ (@TopologyByExample.CWComplexes.prod_rationallyAcyclic_iff_of_contractible_left _ _ _ _ hX).mpr hY, fun hX hXY ↦ (@TopologyByExample.CWComplexes.prod_rationallyAcyclic_iff_of_contractible_left _ _ _ _ hX).mp hXY⟩
 -- product-regular: A product of two nonempty spaces is regular iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (RegularSpace (X × Y)) ↔ (RegularSpace X) ∧ (RegularSpace Y) :=
@@ -1686,6 +1744,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExam
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.HomogeneousSpace (X × Y)) → (TopologyByExample.HomogeneousSpace Y)) ∧ ((PreconnectedSpace X) → (TotallyDisconnectedSpace Y) → (TopologyByExample.HomogeneousSpace (X × Y)) → (TopologyByExample.HomogeneousSpace X)) ∧ ((TotallyDisconnectedSpace X) → (TopologicalSpace.SeparableSpace X) → (PreconnectedSpace Y) → (SecondCountableTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X × Y)) → (TopologyByExample.HomogeneousSpace Y)) ∧ ((PreconnectedSpace X) → (SecondCountableTopology X) → (TotallyDisconnectedSpace Y) → (TopologicalSpace.SeparableSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X × Y)) → (TopologyByExample.HomogeneousSpace X)) :=
     ⟨fun h1 h2 h3 ↦ by let := h1; let := h2; exact by_contra fun hY ↦ TopologyByExample.PolishSpaces.prod_not_homogeneous_of_td_connected_not_homogeneous hY h3, fun h1 h2 h3 ↦ by let := h1; let := h2; exact by_contra fun hX ↦ TopologyByExample.PolishSpaces.prod_not_homogeneous_of_connected_not_homogeneous_td hX h3, fun h1 h2 h3 h4 h5 ↦ by let := h1; let := h2; let := h3; let := h4; exact by_contra fun hY ↦ TopologyByExample.PolishSpaces.prod_not_cdh_of_td_connected_not_homogeneous hY h5, fun h1 h2 h3 h4 h5 ↦ by let := h1; let := h2; let := h3; let := h4; exact by_contra fun hX ↦ TopologyByExample.PolishSpaces.prod_not_cdh_of_connected_not_homogeneous_td hX h5⟩
+-- product-torsion-free-fundamental-group: A product of nonempty spaces has torsion-free fundamental group iff both factors do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.TorsionFreeFundamentalGroupSpace (X × Y)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Y) :=
+    TopologyByExample.CWComplexes.prod_torsionFreeFundamentalGroup_iff
+-- product-torsion-free-homology-contractible-factor: Multiplying by a contractible space preserves and reflects torsion-free homology
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((ContractibleSpace Y) → (TopologyByExample.TorsionFreeHomologySpace X) → (TopologyByExample.TorsionFreeHomologySpace (X × Y))) ∧ ((ContractibleSpace Y) → (TopologyByExample.TorsionFreeHomologySpace (X × Y)) → (TopologyByExample.TorsionFreeHomologySpace X)) ∧ ((ContractibleSpace X) → (TopologyByExample.TorsionFreeHomologySpace Y) → (TopologyByExample.TorsionFreeHomologySpace (X × Y))) ∧ ((ContractibleSpace X) → (TopologyByExample.TorsionFreeHomologySpace (X × Y)) → (TopologyByExample.TorsionFreeHomologySpace Y)) :=
+    ⟨fun hY hX ↦ (@TopologyByExample.CWComplexes.prod_torsionFreeHomology_iff_of_contractible_right _ _ _ _ hY).mpr hX, fun hY hXY ↦ (@TopologyByExample.CWComplexes.prod_torsionFreeHomology_iff_of_contractible_right _ _ _ _ hY).mp hXY, fun hX hY ↦ (@TopologyByExample.CWComplexes.prod_torsionFreeHomology_iff_of_contractible_left _ _ _ _ hX).mpr hY, fun hX hXY ↦ (@TopologyByExample.CWComplexes.prod_torsionFreeHomology_iff_of_contractible_left _ _ _ _ hX).mp hXY⟩
 -- product-totally-disconnected: A product of two nonempty spaces is totally disconnected iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TotallyDisconnectedSpace (X × Y)) ↔ (TotallyDisconnectedSpace X) ∧ (TotallyDisconnectedSpace Y) :=
@@ -1834,6 +1900,18 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] :
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace
+-- simply-connected-implies-abelian-fundamental-group: Simply connected spaces have abelian fundamental group
+example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_abelianFundamentalGroup
+-- simply-connected-implies-connected: Simply connected spaces are connected
+example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
+    PreconnectedSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_connected
+-- simply-connected-implies-path-connected: Simply connected spaces are path connected
+example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
+    TopologyByExample.PathPreconnectedSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_pathPreconnected
 -- sine-resolution-path-obstruction: Paths cannot leave an inserted sine interval
 noncomputable example := @TopologyByExample.SineInsertion.projection_eq_of_joined
 assert_standard_axioms TopologyByExample.SineInsertion.projection_eq_of_joined
@@ -1866,10 +1944,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSp
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.FSpace X :=
     TopologyByExample.stronglyConnected_fSpace
+-- subsingleton-hfpp-implies-contractible: Subsingleton spaces with the homeomorphism fixed-point property are contractible
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_hfpp_contractible
 -- subsingleton-implies-abelian-homeomorphism-group: Spaces with at most one point have an abelian homeomorphism group
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
     TopologyByExample.HomeoGroups.subsingleton_abelianHomeomorphismGroup
+-- subsingleton-implies-aspherical: Subsingleton spaces are aspherical
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_aspherical
 -- subsingleton-implies-biconnected: Spaces with at most one point are biconnected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.BiconnectedSpace X :=
@@ -1882,6 +1968,14 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.OpenOrbitsSpace X :=
     TopologyByExample.HomeoGroups.subsingleton_openOrbitsSpace
+-- subsingleton-implies-torsion-free-homology: Subsingleton spaces have torsion-free homology
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.CWComplexes.subsingleton_torsionFreeHomology
+-- subsingleton-not-contractible-implies-euler-characteristic-zero: Non-contractible subsingleton spaces have Euler characteristic zero
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] (h2 : ¬(ContractibleSpace X)) :
+    TopologyByExample.EulerCharacteristicZeroSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_not_contractible_eulerCharacteristicZero h2
 -- subspace-completely-regular: Subspaces of completely regular spaces are completely regular
 noncomputable example := @Topology.IsInducing.completelyRegularSpace
 assert_standard_axioms Topology.IsInducing.completelyRegularSpace

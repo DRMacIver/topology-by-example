@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "07d80fa6f33cec463d1e2fd0a1c13c4f027699cba58d3b83e30584a56a0005a4",
+  "input_sha256": "4e4103b7ae2f491ac1957dbd55809e6343712078a55b523200d5b607548f7a98",
   "properties": [
     "finite",
     "countable",
@@ -1547,29 +1547,29 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "36ea4506a99f03930d5fd0bcf337d2753f2db300114db0543aa57c6cee82b0b8",
-    "CandidateCoverage.lean": "6e44b354148182d43c1a2fbb383e2b1fe8a1dd83117a28e068b05aacd25e7282",
-    "WitnessCore.lean": "a5feea2f07a69739f10f26a32d288cb04b0a2432ca5b9626dffa40a15eec1619",
+    "CandidateTable.lean": "3b878a954fc1b60f1f6470f669b3edc7758ee8ac9c2d01853b573ab462224add",
+    "CandidateCoverage.lean": "d6c38c370a38ed173c957b6699c61c9f597b1ea6918481d21b92c83d0a1b1b07",
+    "WitnessCore.lean": "4767c591f4b58cb40bf003dfb7404d2d564154c7d2f65633d6a16e8695dc98a5",
     "WitnessShared00.lean": "4733d80b6c720a26c44f9cbf21d74392eb62ab4965f0fd888d3bd1ada56d340c",
-    "WitnessShared01.lean": "b0ece74632e3e9334bab92994176bed9b8b9624c282b738ade3dcce545dc0ca1",
+    "WitnessShared01.lean": "51877fd7d29384b432b2f2e61a79930fc5bfcfe9f8c6c26ffa48da32d52bf839",
     "WitnessShared02.lean": "1f184809815780ae1985edaf04da5b71afa460df1edea5c1aaeab287e51fbecf",
-    "WitnessShared03.lean": "625f3c3b30ee89bc8e4d9a0b0ec83b68ac6ffa84100f1732f8e05d2db0f2f102",
+    "WitnessShared03.lean": "6aa534e0d5d9f829afed7b056534dff1f2a956dac3f610735c1ed3a30c989ee3",
     "WitnessShard00.lean": "01c578835fdc1089480856d29fc92dfc733cbeaa14efc69f929c43f53a45c325",
     "WitnessShard01.lean": "aab652ffc65132a07821ee99e550fc8e9d903e7da9bb2fadeff7744ccb0493ba",
     "WitnessShard02.lean": "31a68a0c56eda9141bf019c9e1896d26e1c5148428786dc12d3d66e885031e58",
-    "WitnessShard03.lean": "b7e7d01cf20a08ece255823ff7498327da2c15c5f698ccdd19d76c165c8b3bc7",
+    "WitnessShard03.lean": "e91826c627ab29157eee0739d587c3432c9943c02f6b9171d95c9b599f1bbf17",
     "WitnessShard04.lean": "fab6fc3d6334c77fc3b0834474cc395f243d339e7dd94e79843029d6170707f3",
-    "WitnessShard05.lean": "9f82ff16a7bf464c0f5e9c5de2edd6d3280d0d72ae965339bffbf6e0812cd596",
+    "WitnessShard05.lean": "e27d81b3f3263ef4f0ce67ddc3cfbe993f0103773d65dfaabddfc9de3769929e",
     "WitnessShard06.lean": "2ef17e31a2cd614338eeea44980a3536a64ea7d2c4d13dc382e53194495898ed",
     "WitnessShard07.lean": "aad9a18d445a753069fe15973a9f262ae5b4bf4135108d51a919e1d4409d07ab",
-    "WitnessShard08.lean": "6b3ca0275859c69c902fbccd353619b1da515ef9526a092e8621622852ca4f2c",
+    "WitnessShard08.lean": "e1ceb8dad7a363daef2b355e43d19f44fedbad61ec4181a451d7f1abbaaf231a",
     "WitnessShard09.lean": "6bfc63ba5b0d6d73b98c989aec7561a93e478b412d00e857391eaa92c9be1aff",
-    "WitnessShard10.lean": "2e07bdef8a9ebb8f2e97e985a98550453aba7bb9b09c7dc690399814d301df2f",
+    "WitnessShard10.lean": "3ec6abd18e26b43316d9a2dc682dd73c7d2a686c5fc93b2940154442d8e21642",
     "WitnessShard11.lean": "092c027e29c3169103cc6f45cf3ab4ad247677a4a717b7851f2cf9a9dfd2f23c",
     "WitnessShard12.lean": "686a53f739a4824d91aa5015fbb0a02162ef0783d29e2f80aaf355d3063febf5",
-    "WitnessShard13.lean": "0d3749bdac7177ab0031af4cd491ca9d121a3a71a92efa23f90363734d945c87",
-    "WitnessShard14.lean": "588b90606342bb9cffc105cfcf3ff462200ea3de9f930121bc488734287f8a2a",
-    "WitnessShard15.lean": "10462ba76cbc436af9ba171df2478aa6b748b49ff5ea3345e28baeaefe62639e",
+    "WitnessShard13.lean": "5542ba9cbecdfc9457210fc29dd748af822354ce6e6faeaf300a06b2121ec042",
+    "WitnessShard14.lean": "4e708219ca034cb468e853c703a5169e800455a87aee0fb8f9ec787c2a703bf5",
+    "WitnessShard15.lean": "eeb2c2dcd0243008a2949ffdb3afb0de96a0edb4204707c3131733ce3eb1cc7a",
     "AllWitnessRows.lean": "f83eff646c3c747a04d47b763777f13da7fd4604caa38936691a7a4cdb76b62d",
     "StudyClassification.lean": "0bc3273ec992d2647e8c6d5c839e1d70065c752bdf255b760e98113198bd8cff"
   },
@@ -1579,7 +1579,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "86ee67f8dda6954065c72fc8037cfc31b311c74398243e2087d1a9e77a268a59"
+    "source_sha256": "9e3375b5839b1b3d21ee69be66f9e8629a23b6e3f3c3f26dc0e6c597139f2d82"
   },
   "import_plan": {
     "format": 1,
@@ -1587,7 +1587,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "d1533f73c054f9f2aeca185c5344f200286b18b100b5558769c25232ff1bfc28",
+        "body_sha256": "04bd60f018ea761b3a77264a15fb244246e6064c9c50bc514cb25eaff55df2ca",
         "imports": [
           {
             "kind": "public import",
@@ -1598,7 +1598,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "2592c035a4a3d16870aea6dfd0804a29fc5342baaf91742c61c0584f8ca2b9a0",
+        "body_sha256": "be543fd5f3262b33d39eda2d0dfcb08fb5f7c12f0f86068be60c14308bbc755e",
         "imports": [
           {
             "kind": "public import",
@@ -1625,7 +1625,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "17104759f6b4ba5f4575838abf40833b158e7e2b932b1a75e7a81f46169673bc",
+        "body_sha256": "ccc5e7c2eb2f6c8a9891cb18462a36d8158e5f21263e6ad582754ee67f9c6ccd",
         "imports": [
           {
             "kind": "public import",
@@ -1702,6 +1702,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexExclusions"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -1961,10 +1969,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.MetricSigmaBasis"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.OmegaBounded"
           },
           {
@@ -2090,6 +2094,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -2627,7 +2635,7 @@
       "WitnessShared01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "8359683cbe6d6b13d50a3507ecb18a1c82c40c369de38bf0c23c1c22284847b1",
+        "body_sha256": "e59e7db424a6b36c75814544b3cb8378f569f8188fcb03537f8a3478ccba54af",
         "imports": [
           {
             "kind": "public import",
@@ -2676,6 +2684,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CWManifoldLandmarks"
           },
           {
             "kind": "public import",
@@ -2804,6 +2816,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -3050,8 +3066,12 @@
             "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -3553,7 +3573,7 @@
       "WitnessShared03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "ad80bd2f446147bb36ff8c1d9532a0f2e97dbb814cf36f3d7da726acba4b66c5",
+        "body_sha256": "a4c58aa0f08324354757ab527d815f42a810cfc918e9e6fd35407d556750eaec",
         "imports": [
           {
             "kind": "public import",
@@ -3602,6 +3622,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CWManifoldLandmarks"
           },
           {
             "kind": "public import",
@@ -3734,6 +3758,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "public import",
@@ -3988,8 +4016,12 @@
             "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -5377,7 +5409,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "05323fd318f790aed76add0ee12937af69fe457a884bb0627eaddf375761cde4",
+        "body_sha256": "277e95bb6eb78f899606d9664836fe54db334593e2df1b3c9246f93368ab7c82",
         "imports": [
           {
             "kind": "public import",
@@ -5514,6 +5546,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -5742,6 +5778,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -6227,7 +6267,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "606a2d8a530a333436c5d617cacda14b3bed4632ccd0b667fb7f8d5c3c6f0364",
+        "body_sha256": "ed99d9d32ebe20b709785c8359d8e77ea924b94c34245d17ef90652c7b4dcc3d",
         "imports": [
           {
             "kind": "public import",
@@ -6360,6 +6400,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -6596,6 +6640,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -7524,7 +7572,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "551af45399ad4a73e5ced378f993e53d7051c10d338c90d04e363e8e1eedef2a",
+        "body_sha256": "8a7b8e43b6dbca12658041260c0e243cb95c0eea5e5ae6f92be5792cc0c1039d",
         "imports": [
           {
             "kind": "public import",
@@ -7633,6 +7681,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -7857,6 +7909,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -8322,7 +8378,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "60efa5bbb3df35397145cb612dce751bfbfb49e177a24c317f25c7c63977d6c6",
+        "body_sha256": "ceb04d0df9d40d01e20093bc19ab940fd9c8bd80e4cd55c3ad451ddb7cb3db52",
         "imports": [
           {
             "kind": "public import",
@@ -8467,6 +8523,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -8691,6 +8751,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",
@@ -9651,7 +9715,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "15fc7a29078d46f725bea3451f3e741090b42c56e8953cd4bca2db27ba756b55",
+        "body_sha256": "8931380bcb019fdd68002bfe17a5b197204b3ff822f2819033b40030f0552d54",
         "imports": [
           {
             "kind": "public import",
@@ -9716,6 +9780,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.CWManifoldLandmarks"
           },
           {
             "kind": "public import",
@@ -9852,6 +9920,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -10091,6 +10163,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.SlitCompletion"
           },
           {
@@ -10162,7 +10238,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "137b0a5ebe7f6419fa0f6fb3d18837fffab8a8a40e7edb72d565fdb7db8e5d1e",
+        "body_sha256": "b1c9d2542e5ada4dd3be105e725a49e12877b5a14de3948fbd19cad1b4554399",
         "imports": [
           {
             "kind": "public import",
@@ -10275,6 +10351,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -10502,6 +10582,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.SlitCompletion"
           },
           {
@@ -10569,7 +10653,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "fcdbcfe3d41491ae1fab746d3b795e2b6c742ad200cc23338b51df44abb6d745",
+        "body_sha256": "48081f2e78f17445ac2275fe0a65bb6989658cb38fd331e498074b59e6a1617c",
         "imports": [
           {
             "kind": "public import",
@@ -10706,6 +10790,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
           },
           {
             "kind": "import",
@@ -10954,6 +11042,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
           },
           {
             "kind": "import",

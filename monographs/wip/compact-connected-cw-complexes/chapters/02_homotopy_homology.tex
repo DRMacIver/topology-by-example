@@ -1,0 +1,133 @@
+\chapter{Homotopy, Fundamental Groups, and Homology}
+\label{chap:homotopy-homology}
+
+This chapter presents the thirteen algebraic-topology properties in our nineteen-property
+classification slice, divided into seven homotopy and fundamental-group invariants and six
+singular-homology, Euler-characteristic, and fixed-point invariants. Every property is a
+topological invariant (preserved by homeomorphisms); twelve of the thirteen are homotopy-equivalence
+invariants, while the fixed-point property is a topological and retract invariant that distinguishes
+spaces within the same homotopy type.
+
+\section{Homotopy and Fundamental-Group Invariants}
+
+Because every connected CW-complex is path-connected, the isomorphism class of its fundamental
+group $\pi_1(X, x_0)$ is independent of the choice of basepoint $x_0 \in X$ whenever $X$ is
+nonempty. To keep each property uniformly defined on all topological spaces in the repository
+(including the empty space), each fundamental-group property is quantified universally over all
+basepoints $x \in X$.
+
+\begin{definition}[Contractible and simply connected]
+A topological space $X$ is \emph{contractible} ($\mathrm{Ctr}$) if it is homotopy equivalent to a
+one-point space (in particular, a contractible space is nonempty). It is \emph{simply connected}
+($\pi_1{=}0$) if it is nonempty and path-connected and for every $x, y \in X$, any two paths from
+$x$ to $y$ are path-homotopic (equivalently, $X$ is nonempty, path-connected, and $\pi_1(X, x)$ is
+trivial for every $x \in X$).
+\end{definition}
+
+\begin{definition}[Algebraic properties of $\pi_1(X)$]
+A topological space $X$ has:
+\begin{itemize}
+  \item an \emph{abelian fundamental group} ($\mathrm{Ab}\pi_1$) if $\pi_1(X, x)$ is commutative
+    for every $x \in X$;
+  \item a \emph{finite fundamental group} ($\mathrm{Fin}\pi_1$) if $\pi_1(X, x)$ is finite for
+    every $x \in X$;
+  \item a \emph{torsion-free fundamental group} ($\mathrm{TF}\pi_1$) if for every $x \in X$, every
+    $g \in \pi_1(X, x)$, and every $n \ge 1$, $g^n = 1$ implies $g = 1$.
+\end{itemize}
+\end{definition}
+
+On compact connected CW-complexes, $\pi_1(X, x_0)$ is automatically finitely generated
+(\Cref{thm:ambient-cw-resolved}), so the three remaining fundamental-group axes separate finite
+complexes cleanly: the circle $S^1$, torus $T^2$, and $S^1 \times S^3$ have abelian, infinite,
+torsion-free fundamental groups ($\Z$ and $\Z^2$); the real projective spaces $\R P^2$ and $\R P^3$
+have finite abelian torsion fundamental group $\Z/2\Z$; the product $S^1 \times \R P^3$ has
+infinite abelian fundamental group $\Z \times \Z/2\Z$ with $2$-torsion (neither finite nor
+torsion-free); and the figure-eight $S^1 \vee S^1$ has free non-abelian torsion-free fundamental
+group $F_2$.
+
+\begin{definition}[Aspherical]
+A topological space $X$ is \emph{aspherical} ($\mathrm{Asph}$) if for every $n \ge 2$ and every
+basepoint $x \in X$, the $n$-th homotopy group $\pi_n(X, x)$ is trivial (equivalently, when $X$ is
+path-connected, every continuous map $S^n \to X$ is nullhomotopic \cite{hatcher-2002}).
+\end{definition}
+
+A nonempty connected aspherical CW-complex is an Eilenberg--MacLane space $K(\pi_1(X), 1)$. Every
+contractible space and every finite connected $1$-dimensional CW-complex (such as $S^1$,
+$S^1 \vee [0, 1]$, and $S^1 \vee S^1$, whose universal covers are contractible trees) is aspherical,
+as is $T^2 = S^1 \times S^1$. By contrast, $S^2$, $S^3$, $\R P^2$, $\R P^3$, $S^1 \times S^3$, and
+$S^1 \times \R P^3$ fail asphericity because the identity map $S^k \to S^k$ ($k \ge 2$) or covering
+map $S^k \to \R P^k$ is not nullhomotopic.
+
+\begin{definition}[H-space]
+A topological space $X$ \emph{admits an H-space structure} ($\mathrm{HSp}$) if there exist a
+basepoint $e \in X$ and a continuous multiplication $\mu : X \times X \to X$ such that
+$\mu(e, e) = e$ and both maps $x \mapsto \mu(e, x)$ and $x \mapsto \mu(x, e)$ are homotopic
+relative to $\{e\}$ to $\mathrm{id}_X$.
+\end{definition}
+
+Every nonempty topological group is an H-space with strict unit laws, and every compact contractible
+CW-complex admits an H-space structure via the homotopy extension property for a $0$-cell
+(\Cref{chap:exclusions}). By the Eckmann--Hilton argument \cite{eckmann-hilton-1962}, every H-space
+has an abelian fundamental group; hence non-abelian fundamental groups such as $F_2 = \pi_1(S^1 \vee
+S^1)$ immediately obstruct H-space structures. Among spheres, $S^1$ and $S^3$ are compact Lie
+groups (hence H-spaces), whereas Adams's Hopf-invariant-one theorem shows that only $S^0, S^1, S^3,
+S^7$ admit H-space structures \cite{adams-1960}.
+
+\section{Singular Homology, Euler Characteristic, and Fixed Points}
+
+Our homology invariants are formulated via integral singular homology $H_n(X; \Z)$ and rational
+singular homology $H_n(X; \Q)$ ($n \in \N$), defined as the homology of the singular chain complex
+$C_*(X; R)$ generated freely by continuous maps $\Delta^n \to X$ from the standard topological
+$n$-simplices. On compact CW-complexes, integral homology is automatically finitely generated in
+every degree and vanishes above a finite bound (\Cref{thm:ambient-cw-resolved}).
+
+\begin{definition}[Homology properties]
+A topological space $X$ is:
+\begin{itemize}
+  \item \emph{acyclic} ($\mathrm{Acyc}$) if $X$ is nonempty and path-connected (so
+    $H_0(X; \Z) \cong \Z$) and $H_n(X; \Z) = 0$ for all $n \ge 1$;
+  \item \emph{rationally acyclic} ($\Q\mathrm{Ac}$) if $X$ is nonempty and path-connected (so
+    $H_0(X; \Q) \cong \Q$) and $H_n(X; \Q) = 0$ for all $n \ge 1$;
+  \item of \emph{trivial first homology} ($H_1{=}0$) if $H_1(X; \Z) = 0$;
+  \item of \emph{torsion-free homology} ($\mathrm{TF}H_*$) if $H_n(X; \Z)$ is a torsion-free
+    abelian group for every $n \in \N$.
+\end{itemize}
+\end{definition}
+
+Every contractible space is acyclic, and every acyclic space is rationally acyclic, has trivial
+first homology, and has torsion-free homology. Conversely, a rationally acyclic space with
+torsion-free homology must be acyclic because $\Q$ is a flat $\Z$-module, so tensoring a
+torsion-free abelian group with $\Q$ is injective. The real projective plane $\R P^2$ separates
+rational acyclicity from integral acyclicity: $H_0(\R P^2; \Z) \cong \Z$, $H_1(\R P^2; \Z) \cong
+\Z/2\Z$, and $H_n(\R P^2; \Z) = 0$ for $n \ge 2$, so its positive-degree rational homology vanishes
+despite the $2$-torsion in $H_1$.
+
+\begin{definition}[Euler characteristic zero]
+A topological space $X$ has \emph{vanishing Euler characteristic} ($\chi{=}0$) if its rational
+singular homology $H_n(X; \Q)$ is finite-dimensional in every degree, vanishes for all sufficiently
+large $n$, and satisfies
+\[
+  \chi(X) = \sum_{n=0}^{\infty} (-1)^n \dim_{\Q} H_n(X; \Q) = 0.
+\]
+\end{definition}
+
+On any compact CW-complex, the finiteness and vanishing conditions hold automatically
+(\Cref{thm:ambient-cw-resolved}), so $\chi(X)$ is always a well-defined integer. Rational
+acyclicity forces $\chi(X) = 1 \ne 0$, whereas the empty space has $\chi(\emptyset) = 0$, every
+product with $S^1$ has $\chi(S^1 \times Y) = 0$ by the split Mayer--Vietoris sequence, and among
+our compact landmarks $\chi(S^1) = \chi(T^2) = \chi(S^3) = \chi(\R P^3) = \chi(S^1 \times S^3) =
+\chi(S^1 \times \R P^3) = 0$ while $\chi(S^2) = 2$, $\chi(\R P^2) = 1$, and $\chi(S^1 \vee S^1) =
+-1$.
+
+\begin{definition}[Fixed-point property]
+A topological space $X$ has the \emph{fixed-point property} ($\mathrm{FPP}$) if every continuous
+map $f : X \to X$ admits a point $x \in X$ with $f(x) = x$.
+\end{definition}
+
+On compact connected CW-complexes, $\mathrm{FPP}$ holds for the one-point space, for every finite
+tree (including $[0, 1]$), for the closed unit square $[0, 1]^2$ by Brouwer's fixed-point theorem,
+and for $\R P^2$. By contrast, it fails for every non-contractible finite connected graph (which
+retracts onto $S^1$), for every non-subsingleton topological group ($S^1, T^2, S^3, \R P^3,
+S^1 \times S^3, S^1 \times \R P^3$), for $S^2$ (via the antipodal map), and for any space
+retracting onto one of them (such as the closed annulus $S^1 \times [0, 1]$ and the stick spaces
+$S^1 \vee [0, 1]$, $T^2 \vee [0, 1]$, $S^3 \vee [0, 1]$, and $\R P^3 \vee [0, 1]$).

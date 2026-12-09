@@ -21,6 +21,8 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -74,6 +76,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -112,6 +115,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -147,6 +151,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -365,6 +370,20 @@ example : ¬(ZeroDimensionalSpace TopologyByExample.CantorTwoOriginsSpace) :=
 -- Condition nonempty of cantor-two-origins
 example : Nonempty TopologyByExample.CantorTwoOriginsSpace :=
     inferInstance
+-- closed-square
+noncomputable example : TopologicalSpace (unitInterval × unitInterval) := inferInstance
+-- closed-square: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (unitInterval × unitInterval)) :=
+    TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_unitInterval_sq
+-- closed-square: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (unitInterval × unitInterval) :=
+    TopologyByExample.unitInterval_sq_finitelyManyOrbits
+-- closed-square: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty (unitInterval × unitInterval) :=
+    TopologyByExample.unitInterval_sq_fixedPointProperty
+-- closed-square: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) :=
+    TopologyByExample.unitInterval_sq_not_homogeneous
 -- concentric-circles
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
 -- concentric-circles: cardinality-c = true
@@ -706,6 +725,65 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-stalk-dup-full
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukStalkDupFull.Space required_pos_diamond) :=
     TopologyByExample.FedorchukStalkDupFull.nontrivial
+-- figure-eight
+noncomputable example : TopologicalSpace TopologyByExample.FigureEight := inferInstance
+-- figure-eight: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_abelianFundamentalGroupSpace
+-- figure-eight: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.asphericalSpace
+-- figure-eight: compact = true
+example : CompactSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.compactSpace
+-- figure-eight: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.cwComplexSpace
+-- figure-eight: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.dimAtMostOneSpace
+-- figure-eight: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_eulerCharacteristicZeroSpace
+-- figure-eight: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_finiteFundamentalGroupSpace
+-- figure-eight: finitely-generated-fundamental-group = true
+example : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.finitelyGeneratedFundamentalGroupSpace
+-- figure-eight: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.finitelyGeneratedHomologySpace
+-- figure-eight: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.finitelyManyOrbitsSpace
+-- figure-eight: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_fixedPointProperty
+-- figure-eight: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.homeomorphismFixedPointProperty
+-- figure-eight: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_homogeneousSpace
+-- figure-eight: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FigureEight :=
+    inferInstance
+-- figure-eight: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_rationallyAcyclicSpace
+-- figure-eight: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.torsionFreeFundamentalGroupSpace
+-- figure-eight: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.FigureEight :=
+    TopologyByExample.FigureEight.torsionFreeHomologySpace
+-- figure-eight: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEight.not_trivialFirstHomologySpace
+-- Condition nonempty of figure-eight
+example : Nonempty TopologyByExample.FigureEight :=
+    inferInstance
 -- franklin-rajagopalan-space
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan := inferInstance
 -- franklin-rajagopalan-space: cardinality-at-most-c = true

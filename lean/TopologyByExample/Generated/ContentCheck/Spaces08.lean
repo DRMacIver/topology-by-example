@@ -21,6 +21,7 @@ public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
+public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
@@ -75,6 +76,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -108,6 +110,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -143,6 +146,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -1347,6 +1351,56 @@ example : Nonempty TopologyByExample.SwinglePowerLocal :=
 -- Condition nontrivial of swingle-power-local
 example : Nontrivial TopologyByExample.SwinglePowerLocal :=
     TopologyByExample.SwinglePowerLocal.nontrivial
+-- three-sphere-stick
+noncomputable example : TopologicalSpace TopologyByExample.ThreeSphereStick := inferInstance
+-- three-sphere-stick: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphereStick) :=
+    TopologyByExample.threeSphereStick_not_aspherical
+-- three-sphere-stick: compact = true
+example : CompactSpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_compactSpace
+-- three-sphere-stick: connected = true
+example : PreconnectedSpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_preconnectedSpace
+-- three-sphere-stick: contractible = false
+example : ¬(ContractibleSpace TopologyByExample.ThreeSphereStick) :=
+    TopologyByExample.threeSphereStick_not_contractible
+-- three-sphere-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_cwComplexSpace
+-- three-sphere-stick: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphereStick) :=
+    TopologyByExample.threeSphereStick_not_dimAtMostOne
+-- three-sphere-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_eulerCharacteristicZero
+-- three-sphere-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_finitelyManyOrbits
+-- three-sphere-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphereStick) :=
+    TopologyByExample.threeSphereStick_not_fixedPointProperty
+-- three-sphere-stick: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_admitsHSpaceStructure
+-- three-sphere-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_homeomorphismFixedPointProperty
+-- three-sphere-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphereStick) :=
+    TopologyByExample.threeSphereStick_not_homogeneous
+-- three-sphere-stick: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_simplyConnected
+-- three-sphere-stick: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.ThreeSphereStick) :=
+    TopologyByExample.threeSphereStick_not_subsingleton
+-- three-sphere-stick: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphereStick :=
+    TopologyByExample.threeSphereStick_torsionFreeHomology
+-- Condition nonempty of three-sphere-stick
+example : Nonempty TopologyByExample.ThreeSphereStick :=
+    inferInstance
 -- topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.TopologistsSineCurve := inferInstance
 -- topologists-sine-curve: completely-metrizable = true

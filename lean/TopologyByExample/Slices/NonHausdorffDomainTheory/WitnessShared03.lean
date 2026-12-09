@@ -17,6 +17,7 @@ import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 import TopologyByExample.Spaces.CofiniteReal
@@ -53,6 +54,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -115,6 +117,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -2372,10 +2375,9 @@ theorem fact962 : RegularSpace Circle :=
   propLogic4 _ _ fact961 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Circle)))
 theorem fact963 : BaireSpace Circle :=
   propLogic26 _ _ _ fact960 fact962 (fun _ _ ↦ «conditional_rule.countably-compact-regular-implies-baire» (X := (Circle)))
-theorem fact964 : WeaklyLocallyCompactSpace Circle :=
-  propLogic4 _ _ fact959 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (Circle)))
+theorem fact964 : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
 theorem fact965 : LocallyCompactSpace Circle :=
-  propLogic26 _ _ _ fact962 fact964 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Circle)))
+  propLogic27 _ _ _ fact964 fact959 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Circle)))
 theorem fact966 : T2Space Circle :=
   propLogic4 _ _ fact961 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Circle)))
 theorem fact967 : TopologyByExample.KCSpace Circle :=
@@ -2385,11 +2387,11 @@ theorem fact968 : TopologyByExample.WellFilteredSpace Circle :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem condition969 : Nonempty Circle := by
-  have h1804 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  exact h1804
+  have h1802 : Nonempty Circle := TopologyByExample.Circle.nonempty
+  exact h1802
 theorem fact970 : BaireSpace (Circle × Circle) :=
-  have _h1805 : Nonempty Circle := condition969
-  have _h1806 : Nonempty Circle := condition969
+  have _h1803 : Nonempty Circle := condition969
+  have _h1804 : Nonempty Circle := condition969
   propLogic49 _ _ _ _ _ fact963 fact965 fact968 («conditional_rule.product-baire-transfers» (X := (Circle)) (Y := (Circle)))
 theorem fact971 : T2Space (Circle × Circle) :=
   propLogic50 _ _ fact966 fact966 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (Circle)) (Y := (Circle)))
@@ -2406,8 +2408,8 @@ theorem fact977 : TopologyByExample.CountableDenseHomogeneousSpace Circle := Top
 theorem fact978 : ¬(Countable Circle) :=
   propLogic86 _ _ _ fact976 fact977 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (Circle)) (h2 := h2))
 theorem fact979 : ¬(Countable (Circle × Circle)) :=
-  have _h1821 : Nonempty Circle := condition969
-  have _h1822 : Nonempty Circle := condition969
+  have _h1819 : Nonempty Circle := condition969
+  have _h1820 : Nonempty Circle := condition969
   propLogic48 _ _ fact978 («conditional_rule.product-countable» (X := (Circle)) (Y := (Circle)))
 theorem fact980 : T1Space Circle :=
   propLogic3 _ _ fact966 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Circle)))
@@ -2423,40 +2425,42 @@ theorem fact985 : TopologyByExample.TDSpace Circle :=
   propLogic3 _ _ fact980 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (Circle)))
 theorem fact986 : TopologyByExample.TDSpace (Circle × Circle) :=
   propLogic50 _ _ fact985 fact985 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (Circle)) (Y := (Circle)))
-theorem fact987 : T0Space Circle :=
-  propLogic3 _ _ fact980 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (Circle)))
-theorem fact988 : T0Space (Circle × Circle) :=
-  propLogic50 _ _ fact987 fact987 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Circle)) (Y := (Circle)))
-theorem fact989 : T1Space (Circle × Circle) :=
+theorem fact987 : TopologicalSpace.SeparableSpace Circle :=
+  propLogic27 _ _ _ fact964 fact959 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
+theorem fact988 : T0Space Circle :=
+  propLogic27 _ _ _ fact987 fact977 (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t0» (X := (Circle)))
+theorem fact989 : T0Space (Circle × Circle) :=
+  propLogic50 _ _ fact988 fact988 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact990 : T1Space (Circle × Circle) :=
   propLogic50 _ _ fact980 fact980 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (Circle)) (Y := (Circle)))
-theorem fact990 : TopologyByExample.WellFilteredSpace (Circle × Circle) :=
+theorem fact991 : TopologyByExample.WellFilteredSpace (Circle × Circle) :=
   propLogic4 _ _ fact984 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (Circle × Circle)))
-theorem fact991 : CompactSpace TopologyByExample.TwoChainsTopScottSpace :=
+theorem fact992 : CompactSpace TopologyByExample.TwoChainsTopScottSpace :=
   propLogic3 _ _ fact782 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact992 : TopologyByExample.DSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instDSpace
-theorem fact993 : ¬(Finite TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_finite
-theorem fact994 : ¬(TopologyByExample.KCSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic10 _ _ _ fact782 fact993 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact995 : TopologyByExample.SoberSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instSoberSpace
-theorem fact996 : ¬(T1Space TopologyByExample.TwoChainsTopScottSpace) :=
+theorem fact993 : TopologyByExample.DSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instDSpace
+theorem fact994 : ¬(Finite TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_finite
+theorem fact995 : ¬(TopologyByExample.KCSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic10 _ _ _ fact782 fact994 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact996 : TopologyByExample.SoberSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instSoberSpace
+theorem fact997 : ¬(T1Space TopologyByExample.TwoChainsTopScottSpace) :=
   propLogic1 _ _ fact772 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact997 : ¬(T2Space TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic1 _ _ fact996 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact998 : ¬(TotallySeparatedSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic1 _ _ fact997 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact999 : TopologyByExample.WellFilteredSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic4 _ _ fact995 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact1000 : ¬(ZeroDimensionalSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic6 _ _ _ fact771 fact998 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact1001 : ¬(TopologyByExample.KCSpace TopologyByExample.TwoLimitSequence) :=
+theorem fact998 : ¬(T2Space TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic1 _ _ fact997 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact999 : ¬(TotallySeparatedSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic1 _ _ fact998 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact1000 : TopologyByExample.WellFilteredSpace TopologyByExample.TwoChainsTopScottSpace :=
+  propLogic4 _ _ fact996 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact1001 : ¬(ZeroDimensionalSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic6 _ _ _ fact771 fact999 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact1002 : ¬(TopologyByExample.KCSpace TopologyByExample.TwoLimitSequence) :=
   propLogic1 _ _ fact708 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.TwoLimitSequence)))
-theorem fact1002 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.TwoLimitSequence) :=
+theorem fact1003 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.TwoLimitSequence) :=
   propLogic1 _ _ fact708 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.TwoLimitSequence)))
-theorem fact1003 : ¬(T2Space TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_t2Space
-theorem fact1004 : ¬(TotallySeparatedSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic1 _ _ fact1003 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoLimitSequence)))
-theorem fact1005 : TopologyByExample.WellFilteredSpace TopologyByExample.TwoLimitSequence :=
+theorem fact1004 : ¬(T2Space TopologyByExample.TwoLimitSequence) := TopologyByExample.TwoLimitSequence.not_t2Space
+theorem fact1005 : ¬(TotallySeparatedSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic1 _ _ fact1004 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoLimitSequence)))
+theorem fact1006 : TopologyByExample.WellFilteredSpace TopologyByExample.TwoLimitSequence :=
   propLogic4 _ _ fact766 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.TwoLimitSequence)))
-theorem fact1006 : ¬(ZeroDimensionalSpace TopologyByExample.TwoLimitSequence) :=
-  propLogic6 _ _ _ fact735 fact1004 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoLimitSequence)))
+theorem fact1007 : ¬(ZeroDimensionalSpace TopologyByExample.TwoLimitSequence) :=
+  propLogic6 _ _ _ fact735 fact1005 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoLimitSequence)))
 end TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.Shared03

@@ -2404,3 +2404,15 @@
     properties of the homeomorphism-groups study have no pi-Base cross-id recorded
     here, so a full column-by-column comparison against pi-Base is not defined for
     this slice.
+- slice: compact-connected-cw-complexes
+  source: pi-base
+  kind: columns
+  subject: compact-connected-cw-complexes
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The algebraic-topology properties (such as abelian-fundamental-group, finite-fundamental-group,
+    torsion-free-fundamental-group, aspherical, h-space, acyclic, rationally-acyclic,
+    trivial-first-homology, torsion-free-homology, and euler-characteristic-zero) and several
+    homeomorphism-group and dimension properties of the compact-connected-cw-complexes study have
+    no pi-Base cross-id recorded here, so a full column-by-column comparison against pi-Base is not
+    defined for this slice.

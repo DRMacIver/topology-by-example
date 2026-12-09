@@ -22,6 +22,8 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -79,6 +81,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -158,6 +161,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SplittingNumber
@@ -434,6 +438,9 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure Circle :=
 -- circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace Circle :=
     TopologyByExample.arcConnectedSpace_circle
+-- circle: aspherical = true
+example : TopologyByExample.AsphericalSpace Circle :=
+    TopologyByExample.CWManifolds.circle_aspherical
 -- circle: compact = true
 example : CompactSpace Circle :=
     TopologyByExample.Circle.compactSpace
@@ -443,12 +450,30 @@ example : ¬(ContractibleSpace Circle) :=
 -- circle: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace Circle :=
     TopologyByExample.PolishSpaces.circle_countableDenseHomogeneous
+-- circle: cw-complex = true
+example : TopologyByExample.CWComplexSpace Circle :=
+    TopologyByExample.CWManifolds.circle_cwComplexSpace
+-- circle: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace Circle :=
+    TopologyByExample.CWManifolds.circle_dimAtMostOne
 -- circle: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine Circle) :=
     TopologyByExample.PolishSpaces.circle_not_embeddableInRealLine
+-- circle: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace Circle :=
+    TopologyByExample.CWManifolds.circle_eulerCharacteristicZero
+-- circle: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace Circle) :=
+    TopologyByExample.CWManifolds.circle_not_finiteFundamentalGroup
 -- circle: finite = false
 example : ¬(Finite Circle) :=
     TopologyByExample.Circle.not_finite
+-- circle: finitely-generated-fundamental-group = true
+example : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Circle :=
+    TopologyByExample.CWManifolds.circle_finitelyGeneratedFundamentalGroup
+-- circle: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace Circle :=
+    TopologyByExample.CWManifolds.circle_finitelyGeneratedHomology
 -- circle: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet Circle :=
     TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
@@ -473,9 +498,18 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace Circle :=
 -- circle: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace Circle :=
     TopologyByExample.HomeoGroups.circle_slh
+-- circle: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace Circle :=
+    TopologyByExample.CWManifolds.circle_torsionFreeFundamentalGroup
+-- circle: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace Circle :=
+    TopologyByExample.CWManifolds.circle_torsionFreeHomology
 -- circle: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup Circle) :=
     TopologyByExample.HomeoGroups.circle_not_torsion
+-- circle: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace Circle) :=
+    TopologyByExample.CWManifolds.circle_not_trivialFirstHomology
 -- Result circle/fundamental-group: The fundamental group is $\mathbb{Z}$
 noncomputable example := @TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 assert_standard_axioms TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
@@ -1403,5 +1437,40 @@ example : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.Ultrafilte
 -- Condition nontrivial of ultrafilter-doubled-rudin-rationals
 example : Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals :=
     inferInstance
+-- uncountable-star
+noncomputable example : TopologicalSpace TopologyByExample.UncountableStar := inferInstance
+-- uncountable-star: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.compactOpenHomeoGroup
+-- uncountable-star: contractible = true
+example : ContractibleSpace TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.contractibleSpace
+-- uncountable-star: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.cwComplexSpace
+-- uncountable-star: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.dimAtMostOneSpace
+-- uncountable-star: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.finitelyManyOrbitsSpace
+-- uncountable-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.fixedPointProperty
+-- uncountable-star: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.admitsHSpaceStructure
+-- uncountable-star: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.UncountableStar) :=
+    TopologyByExample.CWStar.not_locallyCompactSpace
+-- uncountable-star: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UncountableStar) :=
+    TopologyByExample.CWStar.not_separableSpace_uncountableStar
+-- uncountable-star: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.UncountableStar) :=
+    TopologyByExample.CWStar.not_subsingleton
+-- Condition nonempty of uncountable-star
+example : Nonempty TopologyByExample.UncountableStar :=
+    TopologyByExample.CWStar.nonempty
 
 end TopologyByExample.Generated.ContentCheck.Spaces15

@@ -1,0 +1,32 @@
+id: compact-connected-cw-complexes
+series: Topology by Example
+status: wip
+title: Compact Connected CW-Complexes
+subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
+version: "0.1.0"
+date: "2026-12-09"
+slice: compact-connected-cw-complexes
+summary: >-
+  An unnumbered work-in-progress monograph classifying nineteen algebraic,
+  dimensional, and homeomorphism-group properties under the ambient hypothesis
+  of a compact connected CW-complex (equivalently, a finite connected
+  CW-complex), spanning homotopy and fundamental-group invariants
+  (contractibility, simple connectedness, abelian, finite, and torsion-free
+  fundamental group, asphericity, H-space structure), singular homology and
+  fixed-point invariants (acyclicity, rational acyclicity, trivial first
+  homology, torsion-free homology, vanishing Euler characteristic, fixed-point
+  property), and dimension and symmetry invariants (subsingleton, covering
+  dimension at most one, homogeneity, topological groupability, finitely many
+  orbits, homeomorphism fixed-point property). A dedicated ambient-resolution
+  section gathers the Lean 4-verified theory for properties already forced by
+  compactness and the CW structure---including local compactness, Arens's
+  compact-open homeomorphism group theorem, separability and Polishness, finite
+  covering dimension, finitely generated fundamental group and homology, and the
+  collapses of rigidity to subsingletons and strong local homogeneity to
+  homogeneity. Lean 4-verified exclusion theorems---including Hurewicz and
+  Mayer-Vietoris homology obstructions, finite connected graph (1-dimensional
+  CW) classification via bouquet homotopy equivalences, tree vs. cycle
+  fixed-point dichotomies, and the characterisation of homogeneous finite graphs
+  as the circle---restrict all compact connected CW-complexes from 524,288 truth
+  assignments to 1,228 candidate profiles, of which 16 are currently realised in
+  ZFC and 1,212 remain unresolved.

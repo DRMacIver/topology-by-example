@@ -22,6 +22,7 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
@@ -100,6 +101,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -179,6 +181,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SimplifiedArensArcs
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SplittingNumber
@@ -1206,6 +1209,9 @@ example : ContractibleSpace ℝ :=
 -- real-line: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace ℝ :=
     TopologyByExample.PolishSpaces.realLine_countableDenseHomogeneous
+-- real-line: cw-complex = true
+example : TopologyByExample.CWComplexSpace ℝ :=
+    TopologyByExample.CWManifolds.realLine_cwComplexSpace
 -- real-line: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine ℝ :=
     TopologyByExample.PolishSpaces.realLine_embeddableInRealLine

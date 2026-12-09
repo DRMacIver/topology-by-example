@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes00
+import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes01
+import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes02
+import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes03
 import TopologyByExample.Generated.SliceCheckSparseCompactHausdorff00
 import TopologyByExample.Generated.SliceCheckSparseCompactHausdorff01
 import TopologyByExample.Generated.SliceCheckSparseCompactHausdorff02

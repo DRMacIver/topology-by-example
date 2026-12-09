@@ -21,6 +21,8 @@ public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
@@ -77,6 +79,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -162,6 +165,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -659,6 +663,41 @@ example : Nonempty TopologyByExample.ConnectedEberleinComb.Space :=
 -- Condition nontrivial of connected-eberlein-comb
 example : Nontrivial TopologyByExample.ConnectedEberleinComb.Space :=
     TopologyByExample.ConnectedEberleinComb.nontrivial
+-- countable-star
+noncomputable example : TopologicalSpace TopologyByExample.CountableStar := inferInstance
+-- countable-star: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.compactOpenHomeoGroup
+-- countable-star: contractible = true
+example : ContractibleSpace TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.contractibleSpace
+-- countable-star: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.cwComplexSpace
+-- countable-star: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.dimAtMostOneSpace
+-- countable-star: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.finitelyManyOrbitsSpace
+-- countable-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.fixedPointProperty
+-- countable-star: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.admitsHSpaceStructure
+-- countable-star: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.CountableStar) :=
+    TopologyByExample.CWStar.not_locallyCompactSpace
+-- countable-star: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.separableSpace_countableStar
+-- countable-star: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.CountableStar) :=
+    TopologyByExample.CWStar.not_subsingleton
+-- Condition nonempty of countable-star
+example : Nonempty TopologyByExample.CountableStar :=
+    TopologyByExample.CWStar.nonempty
 -- deleted-radius
 noncomputable example : TopologicalSpace TopologyByExample.DeletedRadius := inferInstance
 -- deleted-radius: baire = true
@@ -2252,12 +2291,24 @@ example : ¬(TopologyByExample.DimAtMostOneSpace (Circle × Circle)) :=
 -- torus: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine (Circle × Circle)) :=
     TopologyByExample.PolishSpaces.torus_not_embeddableInRealLine
+-- torus: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (Circle × Circle) :=
+    TopologyByExample.CWManifolds.torus_eulerCharacteristicZero
 -- torus: finite-dimensional = true
 example : TopologyByExample.FiniteDimensionalSpace (Circle × Circle) :=
     TopologyByExample.PolishSpaces.torus_finiteDimensional
+-- torus: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace (Circle × Circle) :=
+    TopologyByExample.CWManifolds.torus_finitelyGeneratedHomology
 -- torus: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet (Circle × Circle)) :=
     TopologyByExample.PolishSpaces.torus_not_hasCountableDispersionSet
+-- torus: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace (Circle × Circle) :=
+    TopologyByExample.CWManifolds.torus_torsionFreeHomology
+-- torus: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) :=
+    TopologyByExample.CWManifolds.torus_not_trivialFirstHomology
 -- Result torus/compact-group: A compact commutative group
 noncomputable example := @TopologyByExample.Torus.compactSpace_isTopologicalGroup_comm
 assert_standard_axioms TopologyByExample.Torus.compactSpace_isTopologicalGroup_comm

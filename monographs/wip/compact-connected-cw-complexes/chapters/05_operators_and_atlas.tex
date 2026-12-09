@@ -1,0 +1,114 @@
+\chapter{Operator Calculus and Landmark Spaces}
+\label{chap:atlas}
+
+To realise distinct profiles inside the \CwCandCount-element candidate cover, our formalisation
+combines a reusable calculus of CW-complex constructions with a curated atlas of compact connected
+CW landmarks. Every space and operator transfer in this chapter is backed by a complete,
+axiom-free Lean~4 proof.
+
+\section{Whitehead's Product Theorem and Homotopy--Homology Transfers}
+
+The main algebraic-topological binary operator on compact CW-complexes is the Cartesian product
+$X \times Y$. In general, the product of two infinite CW-complexes can fail to carry the CW weak
+topology \cite{dowker-1952}, but Whitehead proved in 1949 that local compactness of one factor
+removes this obstruction \cite{whitehead-1949}:
+
+\begin{theorem}[Whitehead's CW product theorem and algebraic transfers]
+Let $X$ and $Y$ be topological spaces.
+\begin{enumerate}
+  \item \textbf{CW structure:} if $X$ and $Y$ are CW-complexes and at least one factor is locally
+    compact (in particular, whenever both are compact), then $X \times Y$ is a CW-complex with
+    $k$-cells indexed by $\bigsqcup_{m+n=k} \mathrm{cell}_m(X) \times \mathrm{cell}_n(Y)$.
+  \item \textbf{Homotopy and $\pi_1$ transfers:} for nonempty spaces $X, Y$, each of
+    $\mathrm{Ctr}$, $\pi_1{=}0$, $\mathrm{Ab}\pi_1$, $\mathrm{Fin}\pi_1$, $\mathrm{FG}\pi_1$,
+    $\mathrm{TF}\pi_1$, $\mathrm{Asph}$, and $\mathrm{HSp}$ holds on $X \times Y$ if and only if
+    it holds on both $X$ and $Y$.
+  \item \textbf{Contractible-factor homology transfers:} if $Y$ is contractible, then $X \times Y$
+    is homotopy equivalent to $X$, so $\mathrm{Acyc}$, $\Q\mathrm{Ac}$, $H_1{=}0$,
+    $\mathrm{TF}H_*$, $\mathrm{FG}H_*$, and $\chi{=}0$ each hold on $X \times Y$ if and only if
+    they hold on $X$.
+  \item \textbf{Split Mayer--Vietoris theorem for $S^1 \times Y$:} covering $S^1 = U_+ \cup U_-$
+    by two open arcs whose intersection is $S^0$ and splitting the Mayer--Vietoris sequence via
+    the projection retraction $S^1 \times Y \to Y$ yields $H_0(S^1 \times Y; R) \cong H_0(Y; R)$
+    and short exact sequences
+    \[
+      0 \to H_n(Y; R) \to H_n(S^1 \times Y; R) \to H_{n-1}(Y; R) \to 0 \qquad (n \ge 1).
+    \]
+    Consequently, for every nonempty space $Y$: $S^1 \times Y$ is never rationally acyclic;
+    $\mathrm{TF}H_*$ and $\mathrm{FG}H_*$ pass from $Y$ to $S^1 \times Y$; and whenever $Y$ has
+    bounded finite-dimensional rational homology (in particular, for every compact CW-complex $Y$),
+    the Betti numbers satisfy $\beta_n(S^1 \times Y) = \beta_n(Y) + \beta_{n-1}(Y)$, whose
+    alternating sum telescopes to $\chi(S^1 \times Y) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{The Cut-Point Stick Construction $X \vee [0, 1]$}
+
+A striking geometric tool for separating algebraic topology from autohomeomorphism symmetry is the
+generic stick-attachment construction $\mathrm{CWStick}(X, x_0) = X \vee_{x_0 \sim 0} [0, 1]$
+attaching a closed unit interval to a basepoint $x_0$ of a compact connected CW-complex $X$:
+
+\begin{theorem}[Stick-attachment symmetry separation]
+Let $X$ be a compact connected CW-complex that is homogeneous (hence strongly locally homogeneous),
+has $\neg(\dim \le 1)$, and has no cut point ($X \setminus \{x_0\}$ is connected). Then
+$X \vee [0, 1]$ is a compact connected CW-complex satisfying:
+\begin{enumerate}
+  \item \textbf{Identical homotopy type:} $X \vee [0, 1]$ strongly deformation retracts onto $X$,
+    so all twelve homotopy-invariant algebraic properties ($\mathrm{Ctr}$, $\pi_1{=}0$,
+    $\mathrm{Ab}\pi_1$, $\mathrm{Fin}\pi_1$, $\mathrm{TF}\pi_1$, $\mathrm{Asph}$, $\mathrm{HSp}$,
+    $\mathrm{Acyc}$, $\Q\mathrm{Ac}$, $H_1{=}0$, $\mathrm{TF}H_*$, $\chi{=}0$) coincide with
+    those of $X$, and $\neg\mathrm{FPP}$ transfers from $X$ to $X \vee [0, 1]$ by retraction.
+  \item \textbf{Cut-point rigidity:} the set of cut points of $X \vee [0, 1]$ is precisely the
+    half-open stem $[0, 1)$, and the attachment point $x_0$ (corresponding to $0$) is the unique
+    cut point whose removal leaves that set connected. Every autohomeomorphism therefore fixes
+    $x_0$, proving $\mathrm{HFPP}$ and $\neg\mathrm{Hom}$ (hence $\neg\mathrm{Grp}$).
+  \item \textbf{Four orbits:} because $X$ is strongly locally homogeneous and $X \setminus \{x_0\}$
+    is connected, $\Homeo(X, x_0)$ acts transitively on $X \setminus \{x_0\}$, partitioning
+    $X \vee [0, 1]$ into exactly four homeomorphism orbits ($\{x_0\}$, $X \setminus \{x_0\}$,
+    $(0, 1)$, and $\{1\}$), hence $\mathrm{FinO}$.
+\end{enumerate}
+\end{theorem}
+
+\section{The Compact Connected CW Landmark Atlas}
+
+Applying these constructions to our base spaces produces \CwZfcCount\ distinct Lean~4-verified
+$19$-bit profiles (listed in full in \Cref{app:zfc} and indexed with Lean declarations in
+\Cref{app:spaces}), organised into five natural geometric families:
+
+\begin{enumerate}
+  \item \textbf{Subsingletons (2 profiles, stratum complete):} the \emph{empty space} $\emptyset$
+    and the \emph{one-point space} $*$, realising both subsingleton candidates.
+  \item \textbf{Contractible cells (2 profiles):} the \emph{unit interval} $[0, 1]$ ($\dim \le 1$,
+    $\mathrm{FPP}$, $\mathrm{HFPP}$, $\mathrm{FinO}$, $\neg\mathrm{Hom}$) and the \emph{closed unit
+    square} $[0, 1]^2 \simeq D^2$ ($\neg(\dim \le 1)$, $\mathrm{FPP}$ by Brouwer's theorem in
+    dimension~$2$, $\neg\mathrm{Hom}$ via local punctured-loop invariants, and $2$ orbits).
+  \item \textbf{Non-contractible finite connected graphs (3 profiles):} the \emph{circle} $S^1$
+    (compact Lie group, $\pi_1 \cong \Z$, $\mathrm{Asph}$, $\chi{=}0$, $\neg\mathrm{HFPP}$), the
+    \emph{tadpole} $S^1 \vee [0, 1]$ (homotopy equivalent to $S^1$ with $\mathrm{HFPP}$ forced by
+    its trivalent branch point), and the \emph{figure-eight} $S^1 \vee S^1$ ($\pi_1 \cong F_2$,
+    $\neg\mathrm{Ab}\pi_1$, $\neg\mathrm{HSp}$, $\mathrm{Asph}$, $\chi = -1 \ne 0$, $\mathrm{HFPP}$).
+  \item \textbf{Higher-dimensional compact Lie groups (5 profiles):} the \emph{torus}
+    $T^2 = S^1 \times S^1$ ($\pi_1 \cong \Z^2$, $\mathrm{Asph}$, $\chi{=}0$), the
+    \emph{three-sphere} $S^3 \cong \mathrm{SU}(2)$ ($\pi_1{=}0$, $\neg\mathrm{Ctr}$,
+    $\neg\mathrm{Asph}$, $\mathrm{TF}H_*$, $\chi{=}0$), \emph{real projective $3$-space}
+    $\R P^3 \cong \mathrm{SO}(3)$ ($\pi_1 \cong \Z/2\Z$, $\mathrm{Fin}\pi_1$, $\neg\mathrm{TF}\pi_1$,
+    $\neg\mathrm{Asph}$, $\neg\mathrm{TF}H_*$, $\chi{=}0$), the \emph{product} $S^1 \times S^3$
+    ($\pi_1 \cong \Z$, $\neg\mathrm{Asph}$, $\mathrm{TF}H_*$, $\chi{=}0$), and the \emph{product}
+    $S^1 \times \R P^3$ ($\pi_1 \cong \Z \times \Z/2\Z$, abelian yet neither finite nor
+    torsion-free, $\neg\mathrm{Asph}$, $\neg\mathrm{TF}H_*$, $\chi{=}0$).
+  \item \textbf{Manifolds with boundary and stick attachments (4 profiles):} the \emph{closed
+    annulus} $S^1 \times [0, 1]$ ($\neg(\dim \le 1)$, $\neg\mathrm{Hom}$, $\neg\mathrm{HFPP}$, $2$
+    orbits, $S^1$ homotopy type) and the three stick attachments $T^2 \vee [0, 1]$,
+    $S^3 \vee [0, 1]$, and $\R P^3 \vee [0, 1]$ (each preserving all algebraic invariants of its
+    base Lie group while switching $\mathrm{Hom} \land \mathrm{Grp} \land \neg\mathrm{HFPP}$ to
+    $\neg\mathrm{Hom} \land \neg\mathrm{Grp} \land \mathrm{HFPP}$).
+\end{enumerate}
+
+Two additional classical compact connected CW landmarks are already formalised in the repository
+on $18$ of the $19$ properties: the \emph{two-sphere} $S^2$ ($\pi_1{=}0$, $\neg\mathrm{Asph}$,
+$\mathrm{TF}H_*$, $\chi = 2 \ne 0$, $\neg\mathrm{FPP}$, $\mathrm{Hom}$, $\neg\mathrm{Grp}$,
+$\neg\mathrm{HFPP}$) and the \emph{real projective plane} $\R P^2$ ($\pi_1 \cong \Z/2\Z$,
+$\Q\mathrm{Ac}$, $\neg\mathrm{Acyc}$, $\neg\mathrm{TF}H_*$, $\chi = 1 \ne 0$, $\mathrm{FPP}$,
+$\mathrm{Hom}$, $\neg\mathrm{Grp}$, $\mathrm{HFPP}$). Both await only a formal proof of
+$\neg\mathrm{HSp}$ (via Hopf's theorem or the Lefschetz/cup-product obstruction) to enter the
+certified $19$-bit witness list.

@@ -25,6 +25,8 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
@@ -76,6 +78,7 @@ public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
+public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
@@ -99,6 +102,7 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -190,6 +194,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
@@ -573,24 +578,63 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
     inferInstance
 -- countable-bouquet-of-circles
 noncomputable example : TopologicalSpace TopologyByExample.CountableBouquet := inferInstance
+-- countable-bouquet-of-circles: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_abelianFundamentalGroupSpace
+-- countable-bouquet-of-circles: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.asphericalSpace
 -- countable-bouquet-of-circles: baire = true
 example : BaireSpace TopologyByExample.CountableBouquet :=
     inferInstance
 -- countable-bouquet-of-circles: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CountableBouquet = Cardinal.continuum :=
     TopologyByExample.ResidualContinuumCardinalities.countableBouquet
+-- countable-bouquet-of-circles: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.compactOpenHomeoGroup
+-- countable-bouquet-of-circles: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.cwComplexSpace
+-- countable-bouquet-of-circles: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.dimAtMostOneSpace
+-- countable-bouquet-of-circles: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_eulerCharacteristicZeroSpace
+-- countable-bouquet-of-circles: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_finitelyGeneratedFundamentalGroupSpace
+-- countable-bouquet-of-circles: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_finitelyGeneratedHomologySpace
+-- countable-bouquet-of-circles: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.finitelyManyOrbitsSpace
 -- countable-bouquet-of-circles: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CountableBouquet) :=
     TopologyByExample.CountableBouquet.not_firstCountableTopology
+-- countable-bouquet-of-circles: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_fixedPointProperty
+-- countable-bouquet-of-circles: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.homeomorphismFixedPointProperty
 -- countable-bouquet-of-circles: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CountableBouquet :=
     TopologyByExample.CountableBouquet.locallyArcConnectedSpace
+-- countable-bouquet-of-circles: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_locallyCompactSpace
 -- countable-bouquet-of-circles: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CountableBouquet :=
     inferInstance
 -- countable-bouquet-of-circles: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.CountableBouquet :=
     inferInstance
+-- countable-bouquet-of-circles: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_rationallyAcyclicSpace
 -- countable-bouquet-of-circles: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.CountableBouquet :=
     inferInstance
@@ -600,6 +644,15 @@ example : SigmaCompactSpace TopologyByExample.CountableBouquet :=
 -- countable-bouquet-of-circles: t1 = true
 example : T1Space TopologyByExample.CountableBouquet :=
     inferInstance
+-- countable-bouquet-of-circles: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.torsionFreeFundamentalGroupSpace
+-- countable-bouquet-of-circles: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.torsionFreeHomologySpace
+-- countable-bouquet-of-circles: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CountableBouquet) :=
+    TopologyByExample.CountableBouquet.not_trivialFirstHomologySpace
 -- Result countable-bouquet-of-circles/not-earring: Not homeomorphic to the Hawaiian earring
 noncomputable example := @TopologyByExample.CountableBouquet.not_nonempty_homeomorph_hawaiianEarring
 assert_standard_axioms TopologyByExample.CountableBouquet.not_nonempty_homeomorph_hawaiianEarring
@@ -1350,6 +1403,38 @@ noncomputable example : TopologicalSpace (ℚ × WithDiscreteTopology ℝ) := in
 -- rationals-times-discrete-reals: countable-extent = false
 example : ¬(∀ s : Set (ℚ × WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.not_countableExtent_rationals_discrete_reals
+-- real-direct-sum
+noncomputable example : TopologicalSpace TopologyByExample.RealDirectSum := inferInstance
+-- real-direct-sum: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.admitsTopologicalGroupStructure
+-- real-direct-sum: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RealDirectSum) :=
+    TopologyByExample.RealDirectSum.not_compactOpenHomeoGroup
+-- real-direct-sum: contractible = true
+example : ContractibleSpace TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.contractibleSpace
+-- real-direct-sum: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.cwComplexSpace
+-- real-direct-sum: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.RealDirectSum) :=
+    TopologyByExample.RealDirectSum.not_finiteDimensionalSpace
+-- real-direct-sum: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealDirectSum) :=
+    TopologyByExample.RealDirectSum.not_homeomorphismFixedPointProperty
+-- real-direct-sum: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.separableSpace
+-- real-direct-sum: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.stronglyLocallyHomogeneousSpace
+-- real-direct-sum: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.RealDirectSum) :=
+    TopologyByExample.RealDirectSum.not_subsingleton
+-- Condition nonempty of real-direct-sum
+example : Nonempty TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.nonempty
 -- rigid-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.RigidDendrite := inferInstance
 -- rigid-dendrite: compact = true
@@ -1594,6 +1679,62 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of special-luzin-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
+-- tadpole
+noncomputable example : TopologicalSpace TopologyByExample.Tadpole := inferInstance
+-- tadpole: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.asphericalSpace
+-- tadpole: compact = true
+example : CompactSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.compactSpace
+-- tadpole: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.cwComplexSpace
+-- tadpole: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.dimAtMostOneSpace
+-- tadpole: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.eulerCharacteristicZeroSpace
+-- tadpole: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole) :=
+    TopologyByExample.Tadpole.not_finiteFundamentalGroupSpace
+-- tadpole: finitely-generated-fundamental-group = true
+example : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.finitelyGeneratedFundamentalGroupSpace
+-- tadpole: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.finitelyGeneratedHomologySpace
+-- tadpole: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.finitelyManyOrbitsSpace
+-- tadpole: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Tadpole) :=
+    TopologyByExample.Tadpole.not_fixedPointProperty
+-- tadpole: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.admitsHSpaceStructure
+-- tadpole: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.homeomorphismFixedPointProperty
+-- tadpole: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Tadpole) :=
+    TopologyByExample.Tadpole.not_homogeneousSpace
+-- tadpole: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole :=
+    inferInstance
+-- tadpole: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.torsionFreeFundamentalGroupSpace
+-- tadpole: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Tadpole :=
+    TopologyByExample.Tadpole.torsionFreeHomologySpace
+-- tadpole: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole) :=
+    TopologyByExample.Tadpole.not_trivialFirstHomologySpace
+-- Condition nonempty of tadpole
+example : Nonempty TopologyByExample.Tadpole :=
+    inferInstance
 -- two-open-rigid-dendrites
 noncomputable example : TopologicalSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) := inferInstance
 -- two-open-rigid-dendrites: abelian-homeomorphism-group = true
@@ -1628,6 +1769,9 @@ example : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) :=
 -- unit-interval: countable-homeomorphism-group = false
 example : ¬(TopologyByExample.CountableHomeomorphismGroup unitInterval) :=
     TopologyByExample.HomeoGroups.unitInterval_not_countableHomeo
+-- unit-interval: cw-complex = true
+example : TopologyByExample.CWComplexSpace unitInterval :=
+    TopologyByExample.CWManifolds.unitInterval_cwComplexSpace
 -- unit-interval: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace unitInterval :=
     TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
@@ -1643,6 +1787,9 @@ example : TopologyByExample.FinitelyManyOrbitsSpace unitInterval :=
 -- unit-interval: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty unitInterval :=
     TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
+-- unit-interval: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure unitInterval :=
+    TopologyByExample.CWManifolds.unitInterval_admitsHSpaceStructure
 -- unit-interval: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace unitInterval) :=
     TopologyByExample.PolishSpaces.unitInterval_not_homogeneous

@@ -51,6 +51,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -107,6 +108,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -3289,13 +3291,13 @@ private theorem fact1360 : TopologyByExample.TDSpace (sp53) :=
 private theorem fact1361 : T1Space (sp53) :=
   propLogic77 _ _ _ Shared03.fact156 Shared03.fact723 («conditional_rule.sum-t1» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1362 : ¬(TopologyByExample.KCSpace (sp53)) :=
-  propLogic61 _ _ _ Shared03.fact1001 («conditional_rule.sum-kc-space» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic61 _ _ _ Shared03.fact1002 («conditional_rule.sum-kc-space» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1363 : ¬(T2Space (sp53)) :=
-  propLogic61 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic61 _ _ _ Shared03.fact1004 («conditional_rule.sum-t2» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1364 : TopologyByExample.DSpace (sp53) :=
   propLogic77 _ _ _ Shared03.fact157 Shared03.fact724 («conditional_rule.sum-d-space» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1365 : TopologyByExample.WellFilteredSpace (sp53) :=
-  propLogic77 _ _ _ Shared03.fact163 Shared03.fact1005 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic77 _ _ _ Shared03.fact163 Shared03.fact1006 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1366 : TopologyByExample.SoberSpace (sp53) :=
   propLogic77 _ _ _ Shared03.fact153 Shared03.fact766 («conditional_rule.sum-sober» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1367 : ¬(AlexandrovDiscrete (sp53)) :=
@@ -3319,7 +3321,7 @@ private theorem fact1375 : ¬(TopologyByExample.CoherentSpace (sp53)) :=
 private theorem fact1376 : ¬(TopologicalSpace.NoetherianSpace (sp53)) :=
   propLogic56 _ _ _ Shared03.fact159 («conditional_rule.sum-noetherian» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1377 : ¬(ZeroDimensionalSpace (sp53)) :=
-  propLogic61 _ _ _ Shared03.fact1006 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic61 _ _ _ Shared03.fact1007 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1378 : ¬(Finite (sp53)) :=
   propLogic56 _ _ _ Shared03.fact158 («conditional_rule.sum-finite» (X := (TopologyByExample.MetricFan)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact1379 : Countable (sp53) :=

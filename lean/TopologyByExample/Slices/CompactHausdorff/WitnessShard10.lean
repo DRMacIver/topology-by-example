@@ -40,6 +40,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -96,6 +97,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -388,7 +390,7 @@ private theorem fact82 : CompactSpace (sp6) :=
 private theorem fact83 : T2Space (sp6) :=
   propLogic100 _ _ _ Shared02.fact256 Shared03.fact191 («conditional_rule.sum-t2» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact84 : ¬(Finite (sp8)) :=
-  propLogic98 _ _ _ Shared03.fact100 («conditional_rule.sum-finite» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic98 _ _ _ Shared03.fact101 («conditional_rule.sum-finite» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact85 : ¬(Countable (sp8)) :=
   propLogic98 _ _ _ Shared03.fact88 («conditional_rule.sum-countable» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact86 : Cardinal.mk TopologyByExample.LexicographicHilbertCube = Cardinal.continuum := TopologyByExample.LexicographicHilbertCube.cardinality_continuum
@@ -466,7 +468,7 @@ private theorem fact103 : FirstCountableTopology (sp8) :=
 private theorem fact104 : FrechetUrysohnSpace TopologyByExample.LexicographicHilbertCube :=
   propLogic1 _ _ fact102 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact105 : FrechetUrysohnSpace (sp8) :=
-  propLogic100 _ _ _ Shared03.fact103 fact104 («conditional_rule.sum-frechet-urysohn» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic100 _ _ _ Shared03.fact104 fact104 («conditional_rule.sum-frechet-urysohn» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact106 : SequentialSpace TopologyByExample.LexicographicHilbertCube :=
   propLogic1 _ _ fact104 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact107 : SequentialSpace (sp8) :=
@@ -474,11 +476,11 @@ private theorem fact107 : SequentialSpace (sp8) :=
 private theorem fact108 : TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicHilbertCube :=
   propLogic0 _ _ fact106 (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact109 : TopologyByExample.CountablyTightSpace (sp8) :=
-  propLogic100 _ _ _ Shared03.fact95 fact108 («conditional_rule.sum-countable-tightness» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic100 _ _ _ Shared03.fact94 fact108 («conditional_rule.sum-countable-tightness» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact110 : TopologyByExample.RadialSpace TopologyByExample.LexicographicHilbertCube :=
   propLogic1 _ _ fact104 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact111 : TopologyByExample.RadialSpace (sp8) :=
-  propLogic100 _ _ _ Shared03.fact106 fact110 («conditional_rule.sum-radial» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic100 _ _ _ Shared03.fact107 fact110 («conditional_rule.sum-radial» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact112 : CountablyCompactSpace TopologyByExample.LexicographicHilbertCube :=
   propLogic1 _ _ fact90 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.LexicographicHilbertCube)))
 set_option maxHeartbeats 0 in
@@ -500,7 +502,7 @@ private theorem fact113 : SeqCompactSpace TopologyByExample.LexicographicHilbert
 private theorem fact114 : SeqCompactSpace (sp8) :=
   propLogic100 _ _ _ Shared03.fact110 fact113 («conditional_rule.sum-sequentially-compact» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact115 : TopologyByExample.HasNontrivialConvergentSequence (sp8) :=
-  propLogic106 _ _ _ Shared03.fact101 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic106 _ _ _ Shared03.fact102 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact116 : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.LexicographicHilbertCube) :=
   propLogic21 _ _ fact87 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact117 : ¬(TopologyByExample.ContainsBetaNat (sp8)) :=
@@ -533,7 +535,7 @@ private theorem fact123 : TopologyByExample.HereditarilyParacompactSpace Topolog
     have h257 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube := propLogic25 (CompactSpace TopologyByExample.LexicographicHilbertCube) (FirstCountableTopology TopologyByExample.LexicographicHilbertCube) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) fact90 fact91 fact102 h258
     exact h257
 private theorem fact124 : TopologyByExample.HereditarilyParacompactSpace (sp8) :=
-  propLogic100 _ _ _ Shared03.fact104 fact123 («conditional_rule.sum-hereditarily-paracompact» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic100 _ _ _ Shared03.fact105 fact123 («conditional_rule.sum-hereditarily-paracompact» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact125 : CompletelyNormalSpace TopologyByExample.LexicographicHilbertCube := by
@@ -556,13 +558,13 @@ private theorem fact127 : ¬(TopologyByExample.HereditarilySeparableSpace Topolo
 private theorem fact128 : ¬(TopologyByExample.HereditarilySeparableSpace (sp8)) :=
   propLogic96 _ _ _ fact127 («conditional_rule.sum-hereditarily-separable» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact129 : ¬(TopologyByExample.ScatteredSpace (sp8)) :=
-  propLogic98 _ _ _ Shared03.fact107 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic98 _ _ _ Shared03.fact108 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact130 : ¬(ZeroDimensionalSpace (sp8)) :=
   propLogic98 _ _ _ Shared03.fact113 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact131 : ¬(ExtremallyDisconnected (sp8)) :=
-  propLogic98 _ _ _ Shared03.fact99 («conditional_rule.sum-extremally-disconnected» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic98 _ _ _ Shared03.fact100 («conditional_rule.sum-extremally-disconnected» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact132 : ¬(TopologyByExample.FSpace (sp8)) :=
-  propLogic98 _ _ _ Shared03.fact102 («conditional_rule.sum-f-space» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+  propLogic98 _ _ _ Shared03.fact103 («conditional_rule.sum-f-space» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact133 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) :=
   propLogic117 _ _ _ _ _ Shared03.fact72 fact90 Shared03.fact85 («conditional_rule.sum-linearly-orderable-compact» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact134 : ¬(TopologyByExample.DyadicSpace (sp8)) :=

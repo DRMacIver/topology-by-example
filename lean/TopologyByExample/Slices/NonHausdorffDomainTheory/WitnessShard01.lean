@@ -53,6 +53,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -109,6 +110,7 @@ import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
 import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -3870,15 +3872,15 @@ theorem existsRow948 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 11111110000111010000111: circle
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness984 : (TopologyByExample.TDSpace Circle) ∧ (T1Space Circle) ∧ (TopologyByExample.KCSpace Circle) ∧ (T2Space Circle) ∧ (TopologyByExample.DSpace Circle) ∧ (TopologyByExample.WellFilteredSpace Circle) ∧ (TopologyByExample.SoberSpace Circle) ∧ (¬(AlexandrovDiscrete Circle)) ∧ (¬(TopologyByExample.ScottTopologySpace Circle)) ∧ (¬(TopologyByExample.BSpace Circle)) ∧ (¬(TopologyByExample.CSpace Circle)) ∧ (TopologyByExample.CoreCompactSpace Circle) ∧ (CompactSpace Circle) ∧ (LocallyCompactSpace Circle) ∧ (¬(PrespectralSpace Circle)) ∧ (TopologyByExample.CoherentSpace Circle) ∧ (¬(TopologicalSpace.NoetherianSpace Circle)) ∧ (¬(ZeroDimensionalSpace Circle)) ∧ (¬(Finite Circle)) ∧ (¬(Countable Circle)) ∧ (FirstCountableTopology Circle) ∧ (SecondCountableTopology Circle) ∧ (BaireSpace Circle) := ⟨Shared03.fact985, Shared03.fact980, Shared03.fact967, Shared03.fact966, Shared03.fact981, Shared03.fact968, Shared03.fact983, Shared02.fact64, Shared02.fact84, Shared02.fact69, Shared02.fact74, Shared02.fact77, Shared03.fact959, Shared03.fact965, Shared02.fact68, fact1063, Shared02.fact83, Shared02.fact67, fact1064, Shared03.fact978, Shared02.fact81, Shared02.fact86, Shared03.fact963⟩
+theorem witness984 : (TopologyByExample.TDSpace Circle) ∧ (T1Space Circle) ∧ (TopologyByExample.KCSpace Circle) ∧ (T2Space Circle) ∧ (TopologyByExample.DSpace Circle) ∧ (TopologyByExample.WellFilteredSpace Circle) ∧ (TopologyByExample.SoberSpace Circle) ∧ (¬(AlexandrovDiscrete Circle)) ∧ (¬(TopologyByExample.ScottTopologySpace Circle)) ∧ (¬(TopologyByExample.BSpace Circle)) ∧ (¬(TopologyByExample.CSpace Circle)) ∧ (TopologyByExample.CoreCompactSpace Circle) ∧ (CompactSpace Circle) ∧ (LocallyCompactSpace Circle) ∧ (¬(PrespectralSpace Circle)) ∧ (TopologyByExample.CoherentSpace Circle) ∧ (¬(TopologicalSpace.NoetherianSpace Circle)) ∧ (¬(ZeroDimensionalSpace Circle)) ∧ (¬(Finite Circle)) ∧ (¬(Countable Circle)) ∧ (FirstCountableTopology Circle) ∧ (SecondCountableTopology Circle) ∧ (BaireSpace Circle) := ⟨Shared03.fact985, Shared03.fact980, Shared03.fact967, Shared03.fact966, Shared03.fact981, Shared03.fact968, Shared03.fact983, Shared02.fact64, Shared02.fact86, Shared02.fact69, Shared02.fact74, Shared02.fact77, Shared03.fact959, Shared03.fact965, Shared02.fact68, fact1063, Shared02.fact85, Shared02.fact67, fact1064, Shared03.fact978, Shared02.fact81, Shared02.fact84, Shared03.fact963⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises984 : Core.studyRow (Circle) = (fun i ↦ (7387263 : Nat).testBit i.val) :=
-  Core.mk_realises 7387263 (dec_true Shared03.fact985) (dec_true Shared03.fact980) (dec_true Shared03.fact967) (dec_true Shared03.fact966) (dec_true Shared03.fact981) (dec_true Shared03.fact968) (dec_true Shared03.fact983) (dec_false Shared02.fact64) (dec_false Shared02.fact84) (dec_false Shared02.fact69) (dec_false Shared02.fact74) (dec_true Shared02.fact77) (dec_true Shared03.fact959) (dec_true Shared03.fact965) (dec_false Shared02.fact68) (dec_true fact1063) (dec_false Shared02.fact83) (dec_false Shared02.fact67) (dec_false fact1064) (dec_false Shared03.fact978) (dec_true Shared02.fact81) (dec_true Shared02.fact86) (dec_true Shared03.fact963)
+  Core.mk_realises 7387263 (dec_true Shared03.fact985) (dec_true Shared03.fact980) (dec_true Shared03.fact967) (dec_true Shared03.fact966) (dec_true Shared03.fact981) (dec_true Shared03.fact968) (dec_true Shared03.fact983) (dec_false Shared02.fact64) (dec_false Shared02.fact86) (dec_false Shared02.fact69) (dec_false Shared02.fact74) (dec_true Shared02.fact77) (dec_true Shared03.fact959) (dec_true Shared03.fact965) (dec_false Shared02.fact68) (dec_true fact1063) (dec_false Shared02.fact85) (dec_false Shared02.fact67) (dec_false fact1064) (dec_false Shared03.fact978) (dec_true Shared02.fact81) (dec_true Shared02.fact84) (dec_true Shared03.fact963)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow984 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7387263 : Nat).testBit i.val) :=
-  ⟨(Circle), inferInstance, Shared03.fact987, realises984⟩
+  ⟨(Circle), inferInstance, Shared03.fact988, realises984⟩
 -- 00000000000101110000111: sum(nat-top-scott, sum(nat-two-tops-alexandrov, product(discrete-naturals, cantor-set)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
