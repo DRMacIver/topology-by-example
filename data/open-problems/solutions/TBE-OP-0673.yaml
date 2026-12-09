@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0673.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/72
 notes: 'No: the additive group of c₀ is not reflexively representable (Megrelishvili, Open Problems in
   Topology II, ch. 43, Question 6.7, c₀ case). This is Theorem 2.4 of S. Ferri and J. Galindo, "Embedding
   a topological group into its WAP-compactification", Studia Math. 193 (2009) 99-108. For Theorem 2.4
