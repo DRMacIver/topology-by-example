@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2409.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/119
 notes: 'No: Megrelishvili''s Question 2.5 (Open Problems in Topology II, Ch. 43) asks whether, for every
   separable reflexive real Banach space V, the maximal equivariant compactification of the unit sphere
   under the isometry group Is(V) with the strong operator topology is the closed unit ball with the weak
