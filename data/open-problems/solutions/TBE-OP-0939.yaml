@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0939.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/175
 notes: 'Yes: every path connected homogeneous metric continuum is weakly chainable. J. R. Prajs, "Uniformly
   path connected homogeneous continua", Topology Proc. 48 (2016) 299–308 (read in full), states in its
   introduction that this was shown in J. R. Prajs, "Pseudo-path connected homogeneous continua", Adv.
