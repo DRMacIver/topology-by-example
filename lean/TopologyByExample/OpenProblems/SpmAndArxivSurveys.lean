@@ -706,11 +706,11 @@ abbrev IsPolishableSubgroup {X : Type} [CommGroup X] [TopologicalSpace X]
 abbrev IsLocallyQuasiConvexPolishable {X : Type} [CommGroup X] [TopologicalSpace X]
     (H : Subgroup X) : Prop :=
   ∃ (P : Type) (_ : CommGroup P) (_ : TopologicalSpace P) (_ : IsTopologicalGroup P)
-    (_ : PolishSpace P) (φ : P →* X), Continuous φ ∧ range φ = (H : Set X) ∧
+    (_ : PolishSpace P) (φ : P →* X), Continuous φ ∧ Injective φ ∧ range φ = (H : Set X) ∧
     ∀ U : Set P, IsOpen U → (1 : P) ∈ U →
-      ∃ V : Set P, IsOpen V ∧ (1 : P) ∈ V ∧ V ⊆ U ∧
+      ∃ V : Set P, V ∈ 𝓝 (1 : P) ∧ V ⊆ U ∧
         ∀ p : P, (∀ χ : P →* Circle, Continuous χ →
-          (∀ v ∈ V, dist (χ v) (1 : Circle) ≤ 1) → dist (χ p) (1 : Circle) ≤ 1) → p ∈ V
+          (∀ v ∈ V, 0 ≤ (χ v : ℂ).re) → 0 ≤ (χ p : ℂ).re) → p ∈ V
 
 /-- A subgroup `H` of a group `G` is *unconditionally closed* if it is closed in every
 Hausdorff group topology on `G`. -/
@@ -1463,7 +1463,7 @@ def LinZhangSeqPointCountableCsStarCosmicIsQuotientSLocSep : Prop :=
 has a point-countable `cs*`-cover by `ℵ₀`-subspaces
 [lin-zhang-2015-point-countable-questions, Question 4.9(1)]. -/
 def LinZhangPseudoSeqCoveringSImageLocSepHasCsStarCoverAleph0 : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X],
     (∃ (M : Type) (_ : MetricSpace M) (f : M → X),
       IsLocallySeparable M ∧ IsPseudoSequenceCoveringMap f ∧
       ∀ x, SeparableSpace (f ⁻¹' {x} : Set M)) →
@@ -1474,7 +1474,7 @@ def LinZhangPseudoSeqCoveringSImageLocSepHasCsStarCoverAleph0 : Prop :=
 point-countable `k`-cover by `ℵ₀`-subspaces
 [lin-zhang-2015-point-countable-questions, Question 4.9(2)]. -/
 def LinZhangCompactCoveringSImageLocSepHasKCoverAleph0 : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X],
     (∃ (M : Type) (_ : MetricSpace M) (f : M → X),
       IsLocallySeparable M ∧ IsCompactCoveringMap f ∧
       ∀ x, SeparableSpace (f ⁻¹' {x} : Set M)) →
@@ -1751,19 +1751,21 @@ def DikranjanImpieriPolishableFSigmaNotContainedInChar : Prop :=
       ¬ IsCharacterizedSubgroup H
 
 /-- Whether every infinite compact metrizable abelian group `X` contains a locally
-quasi-convex Polishable subgroup that is not characterized
+quasi-convex Polishable `F_σ`-subgroup that is not characterized
 [dikranjan-impieri-2013-borel-characterized-subgroups, Question 2.21]. -/
 def DikranjanImpieriPolishableQuasiConvexNotContainedInChar : Prop :=
   ∀ (X : Type) [CommGroup X] [TopologicalSpace X] [IsTopologicalGroup X]
     [CompactSpace X] [MetrizableSpace X],
     Infinite X →
-    ∃ H : Subgroup X, IsLocallyQuasiConvexPolishable H ∧ ¬ IsCharacterizedSubgroup H
+    ∃ H : Subgroup X, IsLocallyQuasiConvexPolishable H ∧ IsFSigma (H : Set X) ∧
+      ¬ IsCharacterizedSubgroup H
 
-/-- Whether the circle group `Circle` contains a locally quasi-convex Polishable subgroup
+/-- Whether the circle group `Circle` contains a locally quasi-convex Polishable `F_σ`-subgroup
 that is not characterized [dikranjan-impieri-2013-borel-characterized-subgroups,
 Question 2.22]. -/
 def DikranjanImpieriCirclePolishableQuasiConvexNotChar : Prop :=
-  ∃ H : Subgroup Circle, IsLocallyQuasiConvexPolishable H ∧ ¬ IsCharacterizedSubgroup H
+  ∃ H : Subgroup Circle, IsLocallyQuasiConvexPolishable H ∧ IsFSigma (H : Set Circle) ∧
+    ¬ IsCharacterizedSubgroup H
 
 /-- Existence of a sequence of integers `u : ℕ → ℤ` whose characterized subgroup `t_u(𝕋)`
 is not a `G_{δσ}`-subset of `Circle` [dikranjan-impieri-2013-borel-characterized-subgroups,
@@ -1945,6 +1947,7 @@ open symmetric coloring `K₀ ⊆ X × X` admit `H ⊆ X` with `|H| ≥ ℵ₂` 
 distinct points lie in `K₀`, or none of whose do [ongay-valverde-2021-kens-colorful-questions,
 Conjecture 4.7]. -/
 def OngayValverdeConsistencySocaAleph2 : Prop :=
+  (Cardinal.aleph 2 : Cardinal.{0}) ≤ Cardinal.continuum.{0} ∧
   ∀ (X : Type) [TopologicalSpace X] [SeparableSpace X] [MetrizableSpace X],
     (Cardinal.aleph 2 : Cardinal.{0}) ≤ #X →
     ∀ K₀ : Set (X × X), IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
@@ -2034,12 +2037,14 @@ def HartVanMillSeparableClosedRetractRemainderIsRetractBetaNat : Prop :=
     (∃ r : BetaNatRemainder → ↥F, Continuous r ∧ ∀ x : ↥F, r x.val = x) →
     ∃ R : Ultrafilter ℕ → ↥F, Continuous R ∧ ∀ x : ↥F, R x.val.val = x
 
-/-- Whether `ℕ*` is covered by the `Aut(ℕ*)`-translates of the closed set `F_d` of limit
-points of countable discrete subsets [hart-van-mill-2025, Problem 35]. -/
+/-- Whether `ℕ*` is covered by the `Aut(ℕ*)`-translates of the closed nowhere dense P-set
+`F_d = ℕ* \ ⋃ {A* | A ∈ ℐ_d}` associated with the asymptotic density-zero ideal `ℐ_d`
+[hart-van-mill-2025, Problem 35]. -/
 def HartVanMillCoveringRemainderByAutImagesFd : Prop :=
   ∀ p : BetaNatRemainder, ∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder,
-    h p ∈ closure {x : BetaNatRemainder | ∃ D : Set BetaNatRemainder,
-      D.Countable ∧ IsDiscrete D ∧ x ∈ closure D \ D}
+    ∀ A : Set ℕ,
+      Tendsto (fun n : ℕ => ((A ∩ (Finset.range n : Set ℕ)).ncard : ℝ) / n) atTop (𝓝 0) →
+      A ∉ (h p).val
 
 /-- Whether every hereditarily ccc compact Hausdorff space of weight at most `𝔠` is a
 continuous image of `ℕ*` [hart-van-mill-2025, Problem 44(b)]. -/
@@ -2091,15 +2096,23 @@ def HartVanMillDecreasingChainBetaNatPointOutsideCountableDiscrete : Prop :=
     (⋂ i, K i).Nonempty →
     ∃ p ∈ ⋂ i, K i, ∀ D : Set BetaNatRemainder, D.Countable → IsDiscrete D → p ∉ closure D \ D
 
-/-- Whether for every infinite discrete `κ` and subspace `κ ⊆ X ⊆ βκ` (with `X` not compact),
-the normality / closed-embedding behavior of `X` into powers satisfies the `βκ` subspace
-characterization [hart-van-mill-2025, Problem 65]. -/
+/-- Power-duality for subspaces `κ ⊆ X ⊆ βκ` with `[X]^{<κ} = X` and `β_X κ = X`
+[hart-van-mill-2025, Problem 65]. For a regular infinite cardinal `κ` and a noncompact subspace
+`κ ⊆ X ⊆ βκ` satisfying `[X]^{<κ} = X` and `β_X κ = X`, if `Y` is a noncompact closed subspace of
+a power of `X`, must `X` embed as a closed subspace of some power of `Y`? -/
 def HartVanMillSubspaceBetweenKappaAndBetaKappaPowerDuality : Prop :=
   ∀ (κ : Type) [TopologicalSpace κ] [DiscreteTopology κ]
-    (X : Set (StoneCech κ)),
-    Infinite κ → range (stoneCechUnit : κ → StoneCech κ) ⊆ X →
-    ¬ IsCompact X →
-    ∃ (I : Type) (e : ↥X → (I → ℕ)), IsClosedEmbedding e
+    (X : Set (StoneCech κ)) (hκ : range (stoneCechUnit : κ → StoneCech κ) ⊆ X),
+    Infinite κ → Cardinal.IsRegular #κ → ¬ IsCompact X →
+    (∀ B : Set (StoneCech κ), B ⊆ X → #B < #κ → closure B ⊆ X) →
+    (∀ f : κ → ↥X, ∃ g : ↥X → ↥X, Continuous g ∧
+      ∀ a : κ, g ⟨stoneCechUnit a, hκ ⟨a, rfl⟩⟩ = f a) →
+    (∀ p : StoneCech κ,
+      (∀ f : κ → ↥X, ∃ g : ↥(insert p X) → ↥X, Continuous g ∧
+        ∀ a : κ, g ⟨stoneCechUnit a, Or.inr (hκ ⟨a, rfl⟩)⟩ = f a) →
+      p ∈ X) →
+    ∀ (I : Type) (Y : Set (I → ↥X)), IsClosed Y → ¬ IsCompact Y →
+      ∃ (J : Type) (e : ↥X → (J → ↥Y)), IsClosedEmbedding e
 
 /-! ## 10. Selection Principles and Special Sets of Reals (Tsaban 2003 & 2006) -/
 

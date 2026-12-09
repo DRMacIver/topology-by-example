@@ -449,7 +449,7 @@ abbrev GruenhageCompactPointKTacticWins (X : Type u) [TopologicalSpace X] (k : �
   ∃ σ : List X → Set X,
     (∀ l : List X, IsCompact (σ l)) ∧
     ∀ p : ℕ → X,
-      (∀ n : ℕ, p n ∉ σ (((List.range n).map p).drop (n - k))) →
+      (∀ n : ℕ, ∀ i ≤ n, p n ∉ σ (((List.range i).map p).drop (i - k))) →
       ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ {n : ℕ | p n ∈ U}.Finite
 
 /-- Player `K` has a winning `k`-Markov strategy in Gruenhage's compact-point game. -/
@@ -457,7 +457,7 @@ abbrev GruenhageCompactPointKMarkovWins (X : Type u) [TopologicalSpace X] (k : �
   ∃ σ : ℕ → List X → Set X,
     (∀ n l, IsCompact (σ n l)) ∧
     ∀ p : ℕ → X,
-      (∀ n : ℕ, p n ∉ σ n (((List.range n).map p).drop (n - k))) →
+      (∀ n : ℕ, ∀ i ≤ n, p n ∉ σ i (((List.range i).map p).drop (i - k))) →
       ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ {n : ℕ | p n ∈ U}.Finite
 
 /-- A space `X` is `σ`-metacompact if every open cover has a `σ`-point-finite open refinement. -/
@@ -1437,7 +1437,7 @@ def ChatyrkoNyagahakwaVitaliTopologyInclusionImpliesSemigroup : Prop :=
 & 1.7, pp. 2–3; Type A (ZFC)]. For every locally compact Hausdorff space `X` and `k : ℕ`, does a
 winning `k`-tactic for `K` in `Gru_{K, P}(X)` imply `X` is metacompact? -/
 def ClontzGruenhageKTacticImpliesMetacompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (k : ℕ),
+  ∀ (X : Type) [TopologicalSpace X] (k : ℕ), 1 ≤ k →
     LocallyCompactSpace X → T2Space X →
     GruenhageCompactPointKTacticWins X k → MetacompactSpace X
 
@@ -1445,7 +1445,7 @@ def ClontzGruenhageKTacticImpliesMetacompact : Prop :=
 Questions 1.6 & 1.7, pp. 2–3; Type A (ZFC)]. For every locally compact Hausdorff space `X` and `k
 : ℕ`, does a winning `k`-Markov strategy for `K` in `Gru_{K, P}(X)` imply `X` is `σ`-metacompact? -/
 def ClontzGruenhageKMarkovImpliesSigmaMetacompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (k : ℕ),
+  ∀ (X : Type) [TopologicalSpace X] (k : ℕ), 1 ≤ k →
     LocallyCompactSpace X → T2Space X →
     GruenhageCompactPointKMarkovWins X k → IsSigmaMetacompact X
 

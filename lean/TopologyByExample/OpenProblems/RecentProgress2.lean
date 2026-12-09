@@ -202,6 +202,10 @@ abbrev IsTopologicalField (K : Type u) [Field K] [TopologicalSpace K] : Prop :=
 abbrev IsOmegaBounded (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ A : Set X, A.Countable → IsCompact (closure A)
 
+/-- A space `X` is *`ω`-monolithic* if every countable subset has closure with countable network. -/
+abbrev IsOmegaMonolithic (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ A : Set X, A.Countable → HasCountableNetwork (closure A)
+
 /-- A space `X` has a *continuous separating family* (equivalently, is *continuously Urysohn*;
 Stepanova / Bennett--Lutzer) if there is a family `f : X → X → X → ℝ` of continuous `[0, 1]`-valued
 functions separating distinct points (`x ≠ y → f x y x ≠ f x y y`) that depends continuously on
@@ -1136,7 +1140,7 @@ topological group be `ω`-monolithic? -/
 def ArhangelskiiCountablyCompactSequentialGroupOmegaMonolithic : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → CountablyCompactSpace G → SequentialSpace G →
-    IsMonolithicSpace G
+    IsOmegaMonolithic G
 
 /-- Arhangel'skii Problem 10.18(b) (p. 44): Must every countably compact sequential Hausdorff
 topological group be `ω`-bounded? -/
@@ -1155,7 +1159,7 @@ def ArhangelskiiZfcNonmetrizableRaikovCompleteFrechetGroup : Prop :=
 Fréchet--Urysohn Hausdorff topological group be metrizable? -/
 def ArhangelskiiOmegaMonolithicRaikovCompleteFrechetGroupMetrizable : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsRaikovCompleteGroup G → IsMonolithicSpace G → FrechetUrysohnSpace G →
+    IsRaikovCompleteGroup G → IsOmegaMonolithic G → FrechetUrysohnSpace G →
     MetrizableSpace G
 
 /-- Arhangel'skii Problem 10.21(a) (p. 44): Does every compact Hausdorff topological group

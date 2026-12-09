@@ -208,19 +208,20 @@ abbrev IsAleph0Pseudoradial (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-! ### 1. Sequential Order of Compact Spaces (OPIT II Ch. 12 — Dow) -/
 
-/-- Assuming `¬CH`, does there exist a compact Hausdorff sequential space of sequential order
-`ω₁` (i.e., not having countable sequential order)? [pearl-2007-open-problems-ii, Ch. 12 (Dow),
-Question 3, p. 126; Consistency with ¬CH]. -/
+/-- Is it consistent with `¬CH` that there exists a compact Hausdorff sequential space of
+sequential order `ω₁` (i.e., not having countable sequential order)? [pearl-2007-open-problems-ii,
+Ch. 12 (Dow), Question 3, p. 126; Consistency with ¬CH]. -/
 def DowCompactSequentialOrderOmega1NotCh : Prop :=
-  Cardinal.continuum.{0} ≠ ℵ₁ →
+  Cardinal.continuum.{0} ≠ ℵ₁ ∧
     ∃ (X : Type) (_ : TopologicalSpace X),
       CompactSpace X ∧ T2Space X ∧ SequentialSpace X ∧ ¬ HasCountableSequentialOrder X
 
-/-- Assuming `𝔟 = 𝔠 > ℵ₁`, does there exist a compact Hausdorff sequential space of infinite
-sequential order? [pearl-2007-open-problems-ii, Ch. 12 (Dow), Question 4, p. 126; Consistency]. -/
+/-- Is it consistent with `𝔟 = 𝔠 > ℵ₁` that there exists a compact Hausdorff sequential space of
+infinite sequential order? [pearl-2007-open-problems-ii, Ch. 12 (Dow), Question 4, p. 126;
+Consistency]. -/
 def DowCompactSequentialInfiniteOrderBEqC : Prop :=
   (TopologyByExample.OpenProblems.boundingNumber = Cardinal.continuum.{0} ∧
-      ℵ₁ < Cardinal.continuum.{0}) →
+      ℵ₁ < Cardinal.continuum.{0}) ∧
     ∃ (X : Type) (_ : TopologicalSpace X),
       CompactSpace X ∧ T2Space X ∧ SequentialSpace X ∧
       ∀ n : ℕ, ¬ HasFiniteSequentialOrderLe X n

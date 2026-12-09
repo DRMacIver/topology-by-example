@@ -960,10 +960,10 @@ def PearlC20InfiniteCompactHasSubspacePointCharLeW1 : Prop :=
     ∃ (Y : Set X) (y : Y),
       topCharacterAt Y y ≤ (Cardinal.aleph 1 : Cardinal.{0}) ∧ ¬ IsOpen ({y} : Set Y)
 
-/-- van Douwen's question on singleton intersections of `≤ ℵ₁` decreasing closed sets in compacta
-[pearl-2003-topology-proceedings-problems, Contributed Problems C20(2), p. 15; Type A (ZFC)].
-Does every infinite compact Hausdorff space admit a decreasing family of at most `ℵ₁` closed
-sets with singleton intersection? -/
+/-- van Douwen's question on singleton intersections of `≤ ℵ₁` decreasing non-singleton closed sets
+in compacta [pearl-2003-topology-proceedings-problems, Contributed Problems C20(2), p. 15;
+Type A (ZFC)]. Does every infinite compact Hausdorff space admit a decreasing family of at most
+`ℵ₁` non-singleton closed sets with singleton intersection? -/
 def PearlC20InfiniteCompactSingletonChainClosedLeW1 : Prop :=
   ∀ (X : Type) [TopologicalSpace X], Infinite X → CompactSpace X → T2Space X →
     ∃ (ι : Type) (_ : LinearOrder ι) (F : ι → Set X),
@@ -1284,8 +1284,8 @@ Tukey equivalence between `ℕ × ω₂` and `ℕ → ℕ` imply that the counta
 def PearlD16TukeyEquivOmegaOmegaTwoImpliesBoxPara : Prop :=
   let D := ℕ × Set.Iio (Ordinal.omega 2 : Ordinal.{0})
   let E := ℕ → ℕ
-  ((∃ T : D → E, ∀ S : Set D, (∃ a : D, ∀ x ∈ S, x ≤ a) → ∃ b : E, ∀ x ∈ S, T x ≤ b) ∧
-   (∃ T : E → D, ∀ S : Set E, (∃ a : E, ∀ x ∈ S, x ≤ a) → ∃ b : D, ∀ x ∈ S, T x ≤ b)) →
+  ((∃ T : D → E, ∀ b : E, ∃ a : D, ∀ x : D, T x ≤ b → x ≤ a) ∧
+   (∃ T : E → D, ∀ b : D, ∃ a : E, ∀ x : E, T x ≤ b → x ≤ a)) →
     @ParacompactSpace (ℕ → OnePoint ℕ) (boxTopology (fun _ : ℕ => OnePoint ℕ))
 
 /-- Aull's question on collectionwise normal spaces with an orthobase
@@ -1976,18 +1976,25 @@ def PearlH13RefinableMapPreservesCountableDim : Prop :=
 
 /-- Koyama's problem on `c`-refinable maps preserving Haver's Property C
 [pearl-2003-topology-proceedings-problems, Contributed Problems H14, p. 36; Type A (ZFC)]. Do
-`c`-refinable maps between compact metric spaces preserve Haver's Property C? -/
+`c`-refinable maps between normal `T₁` spaces preserve Haver's Property C? -/
 def PearlH14CRefinableMapPreservesPropertyC : Prop :=
   let HasPropC (Z : Type) [TopologicalSpace Z] : Prop :=
     ∀ 𝒰 : ℕ → Set (Set Z), (∀ n, (∀ U ∈ 𝒰 n, IsOpen U) ∧ ⋃₀ 𝒰 n = univ) →
       ∃ 𝒱 : ℕ → Set (Set Z),
         (∀ n, (∀ V ∈ 𝒱 n, IsOpen V ∧ ∃ U ∈ 𝒰 n, V ⊆ U) ∧ (𝒱 n).PairwiseDisjoint id) ∧
         (⋃ n, ⋃₀ 𝒱 n) = univ
-  ∀ (X Y : Type) [MetricSpace X] [MetricSpace Y] (f : X → Y),
-    CompactSpace X → CompactSpace Y → HasPropC X → Continuous f → Surjective f →
-    (∀ ε : ℝ, 0 < ε → ∃ g : X → Y, Continuous g ∧ Surjective g ∧
-      (∀ x : X, dist (f x) (g x) < ε) ∧
-      ∀ y : Y, ∀ x₁ x₂ : X, g x₁ = y → g x₂ = y → dist x₁ x₂ < ε) →
+  let IsNormalCover (Z : Type) [TopologicalSpace Z] (𝒰 : Set (Set Z)) : Prop :=
+    ∃ 𝒲 : ℕ → Set (Set Z), 𝒲 0 = 𝒰 ∧
+      (∀ n, (∀ W ∈ 𝒲 n, IsOpen W) ∧ ⋃₀ 𝒲 n = univ) ∧
+      ∀ n, ∀ W ∈ 𝒲 (n + 1), ∃ V ∈ 𝒲 n, starSet W (𝒲 (n + 1)) ⊆ V
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),
+    NormalSpace X → T1Space X → NormalSpace Y → T1Space Y →
+    HasPropC X → Continuous f → Surjective f →
+    (∀ (𝒰 : Set (Set X)) (𝒱 : Set (Set Y)),
+      IsNormalCover X 𝒰 → IsNormalCover Y 𝒱 →
+      ∃ g : X → Y, Continuous g ∧ IsClosedMap g ∧ Surjective g ∧
+        (∀ x : X, ∃ V ∈ 𝒱, f x ∈ V ∧ g x ∈ V) ∧
+        ∀ y : Y, ∃ U ∈ 𝒰, g ⁻¹' {y} ⊆ U) →
     HasPropC Y
 
 /-- Borges's problem on expansiveness extending from a subgage to its generated full gage
@@ -3003,14 +3010,15 @@ def PearlS15RkIncomparablePartnerFewerThanTwoPowC : Prop :=
 /-- Levy's consistency problem on `2`-embedded `ℵ₁`-sized subsets of Isbell–Mrówka `Ψ`-spaces
 [pearl-2003-topology-proceedings-problems, Contributed Problems S16, p. 55;
 Type C (Consistency)]. Is it consistent with ZFC that there exists a MAD family `𝒜` of size at
-least `ℵ₁` such that any two disjoint subfamilies `𝒮, 𝒯 ⊆ 𝒜` with `#𝒮 = ℵ₁` can be separated by
-a subset of `ℕ`? -/
+least `ℵ₁` such that every `ℵ₁`-sized subset `𝒮 ⊆ 𝒜` of non-isolated points of `Ψ(𝒜)` is
+`2`-embedded (every partition `𝒯, 𝒮 \ 𝒯` is separated by a clopen subset of `Ψ(𝒜)`)? -/
 def PearlS16PsiSpaceAlephOneNonisolatedTwoEmbedded : Prop :=
   ∃ 𝒜 : Set (Set ℕ), CardinalCharacteristics.IsMADFamily 𝒜 ∧
     (Cardinal.aleph 1 : Cardinal.{0}) ≤ #𝒜 ∧
     ∀ 𝒮 ⊆ 𝒜, #𝒮 = (Cardinal.aleph 1 : Cardinal.{0}) →
       ∀ 𝒯 ⊆ 𝒮, ∃ A : Set ℕ,
-        (∀ x ∈ 𝒯, (x \ A).Finite) ∧ ∀ x ∈ 𝒮 \ 𝒯, (x ∩ A).Finite
+        (∀ x ∈ 𝒯, (x \ A).Finite) ∧ (∀ x ∈ 𝒮 \ 𝒯, (x ∩ A).Finite) ∧
+        ∀ x ∈ 𝒜, (x \ A).Finite ∨ (x ∩ A).Finite
 
 /-- Tomita's ZFC problem on countably compact group topologies on free abelian groups
 [pearl-2003-topology-proceedings-problems, Contributed Problems S22, p. 56; Type A (ZFC)]. Does

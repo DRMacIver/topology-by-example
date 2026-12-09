@@ -517,9 +517,9 @@ Ch. 18 (Pol), Question 2.2, p. 282; Type A (ZFC)]. Does there exist a chainable 
 compact Hausdorff space `X` with `ind(X) < Ind(X)`? -/
 def ChainableCompactIndLtLargeInd : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    CompactSpace X ∧ T2Space X ∧
+    CompactSpace X ∧ ConnectedSpace X ∧ T2Space X ∧
     (∀ (k : ℕ) (U : Fin k → Set X), (∀ i, IsOpen (U i)) → (⋃ i, U i = univ) →
-      ∃ f : X → unitInterval, Continuous f ∧
+      ∃ f : X → unitInterval, Continuous f ∧ Surjective f ∧
         ∀ t : unitInterval, ∃ i : Fin k, f ⁻¹' {t} ⊆ U i) ∧
     ∃ n : ℕ, SmallInductiveDimLe n X ∧ ¬ LargeInductiveDimLe n X
 

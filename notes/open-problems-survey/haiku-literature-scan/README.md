@@ -151,4 +151,13 @@ All 46 remaining unaudited Tier S and Tier A records in `ledger.json` with `defe
 - **24 Type C consistency-convention flags:** Lean statements encoding consistency/independence questions as plain ZFC propositions per the repository's Type C convention (no defect in the mathematical translation).
 - **17 false alarms:** Lean statements faithfully matching their source problems (with minor docstring/prose polishes applied to `TBE-OP-0202`, `TwoWinsBMKTactic`, and `TBE-OP-0592`).
 
-The 2026-12-09 PR #148 source fixes, Tier S/A defect audit, and metadata refresh were performed by Antigravity (Google DeepMind's AI agent) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+## Audit of Tier B and Tier C `defect_suspected` flags (2026-12-09)
+
+All 252 remaining unaudited and unsolved Tier B and Tier C records in `ledger.json` with `defect_suspected: true` (out of 270 total; 9 were already Opus-audited in PR #148, 8 already have verified genuine solutions in `data/open-problems/solutions/`, and 1 was already corrected earlier) were audited across 16 module-grouped batches against their Lean definitions and original sources:
+
+- **32 genuine Lean defects fixed** (+ 12 affected siblings across 16 Lean modules): `TBE-OP-1297` (`StarCompactSpace`), `2144` & `2148` (`BetaNatAndUltrafilters`), `2183` (+ `4292`, `CompactaAndHomogeneity`), `1585` (`ContinuaAndDimension`), `2598`, `3000`, & `3315` (`EncyclopediaAndHandbook`), `2573` & `4506` (+ `4617`, `Opit1SetTheoretic`), `2604` (+ `1752`, `3017`, `3018`) & `3063` (`Opit2Ch01To17`), `2126` (+ `0183`, `1705`, `3694`, `Opit2Ch18To37`), `3716`, `3736`, & `4472` (`PearlTopologyProceedings1`), `1431` (`PearlTopologyProceedings2`), `1321`, `1322`, `1323`, `1324`, `2526` (+ `1240`), & `3414` (`PorterWoodsMonkSetTheory`), `2249` (+ `2704`, `QagtPartQ2`), `2853` & `3288` (`RecentProgress2`), `1675` (`RecentProgress3Part2`), and `1729`, `2602`, `3309` (+ `3984`), `3426`, & `4376` (+ `4372`, `SpmAndArxivSurveys`).
+- **3 minor docstring/prose polishes:** `TBE-OP-2265`, `2413`, and `3789`.
+- **80 Type C consistency-convention flags:** Lean statements encoding consistency/independence questions as plain ZFC propositions per the repository's Type C convention.
+- **137 false alarms:** Lean statements faithfully matching their source problems (plus all 8 already-solved flagged records confirmed as Haiku false alarms).
+
+The 2026-12-09 PR #148 source fixes, Tier S/A/B/C defect audits, and metadata refreshes were performed by Antigravity (Google DeepMind's AI agent) working under the direction of David R. MacIver, who reviews it and is responsible for it.
