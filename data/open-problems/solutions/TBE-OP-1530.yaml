@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1530.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/109
 notes: 'No: a zero-dimensional (ind G = 0) Hausdorff topological group of countable cellularity need not
   be strongly zero-dimensional (A. V. Arhangel''skii and M. G. Tkachenko, Topological Groups and Related
   Structures, 2008, Open Problem 8.8.4). The witness is the library''s version of O. Sipacheva''s group
