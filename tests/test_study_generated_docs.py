@@ -196,6 +196,6 @@ def test_verifier_options_match_the_pinned_package_options():
                 yield from options(value, name + '.')
             else:
                 yield f'-D{name}={str(value).lower() if isinstance(value, bool) else value}'
-    expected = set(options(config['leanOptions']))
+    expected = {*options(config['leanOptions']), *config.get('moreLeanArgs', [])}
     assert set(bundle.COMPILER_OPTIONS) == {'--error=warning', *expected}
     assert len(bundle.COMPILER_OPTIONS) == len(expected) + 1

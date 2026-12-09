@@ -47,7 +47,7 @@ VERIFICATION_FORMAT = "topology-by-example.study-proof-evidence.v2"
 INTERFACE_NAME = "CurrentInterface.lean"
 COMPILER_OPTIONS = ["--error=warning", "-Dpp.unicode.fun=true", "-DautoImplicit=false",
                     "-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3",
-                    "-Dweak.linter.mathlibStandardSet=true"]
+                    "-Dweak.linter.mathlibStandardSet=true", "-DElab.async=false"]
 
 
 def render_classification_parts(n, m, k, *, ambient=(), content=None):

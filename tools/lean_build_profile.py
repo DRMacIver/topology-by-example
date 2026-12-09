@@ -92,8 +92,10 @@ def main():
         setup = lean / ".lake/build/ir" / path.with_suffix(".setup.json")
         if not setup.is_file():
             parser.error("module setup is missing; build the module with Lake first")
-        command = ["lake", "env", "lean", str(path.with_suffix(".lean")),
-                   "--setup=" + str(setup), "--error=warning", "--profile",
+        # Lake supplies both leanOptions and build-only moreLeanArgs. --no-build
+        # prevents profiling from silently compiling any missing dependencies.
+        command = ["lake", "--no-build", "lean", str(path.with_suffix(".lean")),
+                   "--", "--error=warning", "--profile",
                    "-Dtrace.profiler=true", "-Dtrace.profiler.threshold=20",
                    "-o", str(out / (path.name + ".olean"))]
     else:
