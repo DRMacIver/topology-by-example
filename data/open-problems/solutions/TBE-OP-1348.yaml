@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1348
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1348.disproved
+notes: >-
+  No such infinite compact space exists. This formalizes the subsequential
+  completeness case of P. Koszmider and S. Shelah, Independent families in
+  Boolean algebras with some separation properties, Theorem 1.4 (arXiv:1209.0177).
+  Split each infinite clopen set into two infinite clopen pieces to obtain
+  a continuous surjection onto Cantor space. Clopen cylinders recording the
+  first marked prefix along a branch pull back to disjoint sets. Applying
+  subsequential completeness to even levels gives one clopen per branch,
+  and finite incompatible prefixes realize every finite membership pattern.
