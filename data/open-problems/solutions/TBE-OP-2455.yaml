@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2455.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/68
 notes: 'Yes: for a set X of cardinality ℵ₁, every unconditionally closed subset of the symmetric group
   of X (closed in every Hausdorff group topology) is closed in the Zariski topology (Dikranjan and Shakhmatov,
   Question 38, in Open Problems in Topology II), by Theorem 2.1 and Corollary 3.1 of T. Banakh, I. Guran
