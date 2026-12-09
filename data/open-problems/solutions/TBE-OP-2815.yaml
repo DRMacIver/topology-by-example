@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2815.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/82
 notes: 'No: the product of an ℝ-factorizable Hausdorff group with a subgroup of a σ-compact Hausdorff
   group need not be ℝ-factorizable (Arhangel''skii–Tkachenko 2008, Open Problem 8.5.5, subgroup case).
   This formalizes O. Sipacheva''s example (arXiv:2303.08878, v2, read in full): G₁ = B^lin(C₁), the free

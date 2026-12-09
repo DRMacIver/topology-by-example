@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0243.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/82
 notes: 'No: a subgroup of a Hausdorff topological group of cozero covering dimension 0 can have positive
   cozero covering dimension (Open Problems in Topology II, ch. 41, Dikranjan–Shakhmatov Problem 5). This
   formalizes O. Sipacheva''s answer (arXiv:2507.14889, Theorem 3, read in full; arXiv:2303.04593, first
