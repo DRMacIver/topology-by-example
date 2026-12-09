@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/77
 notes: 'Yes: a normal T1 space X such that X × Y is normal for every normal T1 space Y is discrete. This
   is the theorem of M. Atsuji and M. E. Rudin that settles Morita''s conjecture M(a). Atsuji, "On normality
   of the product of two spaces", Fourth Prague Topological Symposium 1976, Part B (1977) 25-27, reduced
