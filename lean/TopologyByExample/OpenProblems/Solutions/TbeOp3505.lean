@@ -63,7 +63,8 @@ private theorem not_q : ¬ IsMichaelQSpace OnePointLindelof.LindelofSpace := by
     obtain ⟨n, _, hn⟩ := hf 0
     obtain ⟨m, hm, he⟩ := hf n
     have hnm : s n = s m := (mem_singleton_iff.mp hn).trans (mem_singleton_iff.mp he).symm
-    have heq : (e n).val = (e m).val := Option.some.inj (congrArg OnePointLindelof.LindelofSpace.val hnm)
+    have heq : (e n).val = (e m).val :=
+      Option.some.inj (congrArg OnePointLindelof.LindelofSpace.val hnm)
     exact hm.ne (e.injective (Subtype.ext heq))
 
 private theorem isbell_eq : isbellTopology OnePointLindelof.LindelofSpace ℝ = tIsbell := by
